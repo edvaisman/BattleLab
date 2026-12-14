@@ -35,7 +35,9 @@ for (const asset of registry.assets) {
   }
   if (asset.license.startsWith('CC-BY-SA-')) {
     const packRoot = fs.realpathSync('assets/packs') + path.sep;
-    for (const file of [asset.path, asset.sourceManifest]) {
+    const manifests = [asset.sourceManifest];
+    if (asset.baseSourceManifest) manifests.push(asset.baseSourceManifest);
+    for (const file of [asset.path, ...manifests]) {
       if (!file || !fs.realpathSync(file).startsWith(packRoot)) {
         throw new Error(`Share-alike content outside assets/packs for ${asset.id}`);
       }
@@ -44,12 +46,15 @@ for (const asset of registry.assets) {
       throw new Error(`Repeated file or SHA-256 mismatch for ${asset.id}`);
     }
     files.add(asset.path);
-    const manifest = JSON.parse(fs.readFileSync(asset.sourceManifest, 'utf8'));
-    const license = path.join(path.dirname(asset.path), 'LICENSE.txt');
-    if (!asset.modifications || !asset.licenseUrl || !/^[a-f0-9]{40}$/.test(manifest.revision) ||
-        !asset.source.includes(manifest.revision) || manifest.sha256['LICENSE.txt'] !== digest(license) ||
-        !Object.values(manifest.sha256).every(value => /^[a-f0-9]{64}$/.test(value))) {
-      throw new Error(`Missing pinned source, license or provenance for ${asset.id}`);
+    for (const source of manifests) {
+      const manifest = JSON.parse(fs.readFileSync(source, 'utf8'));
+      const license = path.join(path.dirname(source), 'LICENSE.txt');
+      if (!asset.modifications || !asset.licenseUrl || !/^[a-f0-9]{40}$/.test(manifest.revision) ||
+          (source === asset.sourceManifest && !asset.source.includes(manifest.revision)) ||
+          manifest.sha256[manifest.license ?? 'LICENSE.txt'] !== digest(license) ||
+          !Object.values(manifest.sha256).every(value => /^[a-f0-9]{64}$/.test(value))) {
+        throw new Error(`Missing pinned source, license or provenance for ${asset.id}`);
+      }
     }
   }
 }

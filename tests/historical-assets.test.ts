@@ -13,7 +13,7 @@ const { GLTFLoader }: typeof import('three/examples/jsm/loaders/GLTFLoader.js') 
 
 describe('Cached CC BY-SA historical characters', () => {
   afterEach(() => vi.unstubAllGlobals());
-  it.each(['rome', 'athens', 'carthage'] as const)(
+  it.each(['rome', 'athens', 'carthage', 'medieval'] as const)(
     'loads %s with matching geometry and poses at every LOD',
     async (name) => {
       vi.stubGlobal('self', globalThis);
@@ -41,6 +41,13 @@ describe('Cached CC BY-SA historical characters', () => {
         expect(position.count).toBe(measured.vertices);
         expect(position.count).toBeLessThanOrEqual(2048);
         for (const attr of ['uv', 'normal']) expect(geometry.getAttribute(attr).count).toBe(position.count);
+        const normals = geometry.getAttribute('normal');
+        let normalError = 0;
+        for (let i = 0; i < position.count; i++) {
+          const length = Math.hypot(normals.getX(i), normals.getY(i), normals.getZ(i));
+          normalError = Math.max(normalError, Math.abs(length - 1));
+        }
+        expect(normalError).toBeLessThan(1e-5);
         expect(geometry.morphTargetsRelative).toBe(true);
         const poses = geometry.morphAttributes.position!;
         expect(poses).toHaveLength(32);

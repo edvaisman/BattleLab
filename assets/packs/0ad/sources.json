@@ -25,6 +25,8 @@
     "meshes/props/weapons/gladius_03.dae": "4a4d58e497eb2cda98f7ec079cdee00b9603fe67e0b34c6764dc0bd8f3455288",
     "meshes/skeletal/new/m_armor_tunic_long.dae": "5182f7b92230eb43c38c3e747e6c3f0f15075358e28a97ddbc815677dfd0dd92",
     "meshes/skeletal/new/m_armor_tunic_short.dae": "9c8164ab958933dd0116c4154d18bb11640c321364eb3c7794c99908abc15319",
+    "meshes/skeletal/new/m_tunic_long.dae": "788346b24a3604e7408ee9c57baca4cee8c0912ec80bb7b87253207b45ff1c3b",
+    "textures/skins/props/head/celt_a.dds": "c6e5ffa5c672782a231ca4ee909f793ca1842a3816cd52b598d34e0b17e905c8",
     "textures/skins/props/head/hele_a.dds": "a31c83a6066ded08fe863767798e8cbdcafca2301532ed01ba01d5135d1e6849",
     "textures/skins/props/head/hele_e.dds": "c029601221ce42cf1272491b7cba7c5103803d3b1eddbd24b60cfedf7b109dda",
     "textures/skins/props/head/pers_face_a.png": "755d99bb85b45f37527bc3b8e0769c9177fe74256b12d63bb73ab5788878ddd6",

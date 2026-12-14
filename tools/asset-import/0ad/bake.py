@@ -71,10 +71,10 @@ def part_geometry(frames, faces, uv, budget, body):
 def level(parts, lod):
     positions, normals, uv, indices = [], [], [], []
     offset = 0
-    for i, (frames, faces, coords, budgets) in enumerate(parts):
+    for frames, faces, coords, budgets, skinned in parts:
         if budgets[lod] == 0:
             continue
-        p, n, tex, ix = part_geometry(frames, faces, coords, budgets[lod], i == 0)
+        p, n, tex, ix = part_geometry(frames, faces, coords, budgets[lod], skinned)
         indices.append(ix + offset)
         offset += len(n)
         positions.append(p)
@@ -137,6 +137,7 @@ class Glb:
     def add_lod(self, geometry, lod):
         frames, normals, uv, indices = geometry
         assert indices.max() < len(normals) < 65536
+        assert np.allclose(np.linalg.norm(normals, axis=1), 1), "Degenerate normal after decimation"
         name = f"LOD{lod}"
         attrs = {"POSITION": self.accessor(frames[0]), "NORMAL": self.accessor(normals),
                  "TEXCOORD_0": self.accessor(uv)}
@@ -174,8 +175,10 @@ def bake(folder, out):
     for source in sorted(folder.glob("*.npz")):
         name = source.stem
         glb = Glb()
+        if name == "medieval":
+            glb.doc["asset"]["copyright"] += " | Millennium A.D. © 2015 The Council of Modders, Fallen Empire Studio, Scion Development"
         with np.load(source) as data:
-            parts = [[data[f"{i}_{j}"] for j in range(4)] for i in range(len(data) // 4)]
+            parts = [[data[f"{i}_{j}"] for j in range(5)] for i in range(len(data) // 5)]
         measures[name] = []
         for lod in range(3):
             geometry = level(parts, lod)
@@ -186,7 +189,7 @@ def bake(folder, out):
             print(name, lod, result)
             measures[name].append(result)
             glb.add_lod(geometry, lod)
-        glb.add_animations([2.5, 40 / 24, 1 if name == "rome" else 35 / 24, 1.25])
+        glb.add_animations([2.5, 40 / 24, 1 if name in ("rome", "medieval") else 35 / 24, 1.25])
         glb.save(out / f"{name}.glb", source.with_suffix(".png").read_bytes())
     (out / "lod.json").write_text(json.dumps(measures, indent=2) + "\n")
 
