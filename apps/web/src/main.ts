@@ -81,6 +81,7 @@ class BattleLabApp {
   private readonly driver = new Driver(
     (frame, refresh) => {
       this.simMsSmoothed = frame.stepMs;
+      this.analytics.truncateAfter(frame.stats.last * FIXED_DT);
       for (const sample of frame.samples) {
         if ((this.analytics.samples.at(-1)?.tick ?? -1) < sample.tick) this.analytics.samples.push(sample);
       }
@@ -109,7 +110,10 @@ class BattleLabApp {
   private dragOffsetZ = 0;
 
   // Measured performance tracking
+  private lastMap = -Infinity;
+  private lastTableTick = -1;
   private lastFrameTs = performance.now();
+  private lastDrawTs = performance.now();
   private fpsSmoothed = 60;
   private frameMsSmoothed = 16.6;
   private simMsSmoothed = 0;
@@ -150,6 +154,8 @@ class BattleLabApp {
     const quality = el<HTMLSelectElement>('quality');
     quality.value = matchMedia('(max-width: 800px)').matches ? 'mobile' : 'balanced';
     const applyQuality = () => {
+      this.lowFpsTimer = 0;
+      this.autoShadowsTrimmed = false;
       this.renderer.setQuality(quality.value as 'mobile' | 'balanced' | 'cinematic');
       el<HTMLElement>('toggle-shadows-btn').classList.toggle('active', quality.value === 'cinematic');
     };
@@ -350,7 +356,7 @@ class BattleLabApp {
           (e.target as HTMLInputElement).value.trim() || `Army ${armyId + 1}`;
         this.rebuildSimulation(false);
       });
-      el<HTMLInputElement>(`army${armyId}-color-input`).addEventListener('input', (e) => {
+      el<HTMLInputElement>(`army${armyId}-color-input`).addEventListener('change', (e) => {
         this.scenario.armies[armyId].primaryColor = (e.target as HTMLInputElement).value;
         this.rebuildSimulation(false);
       });
@@ -388,6 +394,14 @@ class BattleLabApp {
       else if (ut !== 'siege_onager' && f.count < 20) f.count = 160;
       this.rebuildSimulation(false);
     });
+    for (const axis of ['x', 'z'] as const) {
+      el<HTMLInputElement>('position-' + axis).onchange = (event) => {
+        this.scenario.formations[this.selectedFormationIndex][axis] = (
+          event.target as HTMLInputElement
+        ).valueAsNumber;
+        this.rebuildSimulation(false);
+      };
+    }
     el<HTMLInputElement>('edit-form-count').addEventListener('input', (e) => {
       const v = Number((e.target as HTMLInputElement).value);
       el<HTMLElement>('edit-form-count-val').textContent = String(v);
@@ -707,6 +721,7 @@ class BattleLabApp {
       ) {
         return;
       }
+      if (e.code === 'Space' && target?.tagName === 'BUTTON') return;
       if (e.code === 'Space') {
         e.preventDefault();
         this.togglePlay();
@@ -736,9 +751,11 @@ class BattleLabApp {
     this.selectedFormationIndex = 0;
     this.inspectedAgentId = -1;
     el<HTMLElement>('agent-inspector').classList.add('hidden');
-    el<HTMLSelectElement>('preset-select').value = SCENARIO_PRESETS.some((p) => p.id === scenario.id)
-      ? scenario.id
-      : SCENARIO_PRESETS[0].id;
+    const preset = el<HTMLSelectElement>('preset-select');
+    preset.querySelector('option[value=""]')?.remove();
+    if (!SCENARIO_PRESETS.some((p) => p.id === scenario.id && p.name === scenario.name)) {
+      preset.add(new Option('Custom · ' + scenario.name, '', true, true));
+    } else preset.value = scenario.id;
     this.rebuildSimulation(resetCamera);
     this.syncTerrainControls();
     this.syncAssumptionsUi();
@@ -765,6 +782,8 @@ class BattleLabApp {
     this.accepted = structuredClone(this.scenario);
     this.dragAction = 'none';
     this.isPlaying = false;
+    this.inspectedAgentId = -1;
+    el('agent-inspector').classList.add('hidden');
     this.sound.play(false);
     this.victoryShown = false;
     el<HTMLElement>('victory-banner').classList.add('hidden');
@@ -779,9 +798,14 @@ class BattleLabApp {
 
     this.renderer.loadSimulation(this.sim, this.scenario, resetCamera);
     if (resetCamera) this.setCameraMode('free');
-    this.renderer.effects.setGizmosVisible(this.editMode, this.selectedFormationIndex);
+    this.renderer.effects.setGizmosVisible(
+      this.editMode && !document.body.classList.contains('clean'),
+      this.selectedFormationIndex,
+    );
+    this.lastMap = -Infinity;
     this.minimap.bakeTerrain(this.sim);
     this.driver.reset(this.sim, this.forceLocal);
+    if (matchMedia('(max-width: 950px)').matches) this.setEditMode(true);
     this.syncPlayback();
 
     this.syncHeaderAndScenarioForms();
@@ -811,13 +835,7 @@ class BattleLabApp {
     el<HTMLElement>('setup-lock').classList.toggle('hidden', !locked);
   }
 
-  private branchIfReviewing(): void {
-    if (this.sim.tick >= this.driver.history.last) return;
-    this.analytics.truncateAfter(this.sim.time);
-  }
-
   private setPlaying(playing: boolean): void {
-    if (playing) this.branchIfReviewing();
     this.isPlaying = playing;
     this.sound.play(playing);
     this.driver.action(playing ? { type: 'play', speed: this.speed } : { type: 'pause' });
@@ -839,7 +857,7 @@ class BattleLabApp {
             ? '▶ Resume'
             : '▶ Start Battle';
       this.renderer.effects.setGizmosVisible(
-        this.editMode && this.sim?.tick === 0,
+        this.editMode && this.sim?.tick === 0 && !document.body.classList.contains('clean'),
         this.selectedFormationIndex,
       );
     }
@@ -857,7 +875,6 @@ class BattleLabApp {
   private stepOnce(): void {
     this.isPlaying = false;
     this.sound.play(false);
-    this.branchIfReviewing();
     this.lockSetup(true);
     this.driver.action({ type: 'step' });
   }
@@ -990,6 +1007,13 @@ class BattleLabApp {
     this.library.sync();
     el<HTMLInputElement>('edit-form-name').value = f.name;
     el<HTMLSelectElement>('edit-form-unit').value = f.unitType;
+    for (const axis of ['x', 'z'] as const) {
+      const input = el<HTMLInputElement>('position-' + axis);
+      const edge = (axis === 'x' ? this.sim.terrain.width : this.sim.terrain.depth) * 0.48;
+      input.min = String(-edge);
+      input.max = String(edge);
+      input.value = String(+f[axis].toFixed(2));
+    }
     const countInput = el<HTMLInputElement>('edit-form-count');
     if (f.unitType === 'siege_onager') {
       countInput.min = '1';
@@ -1112,27 +1136,29 @@ class BattleLabApp {
     const history = this.driver.history;
     slider.min = String(history.first);
     slider.max = String(history.last);
-    slider.value = String(this.sim.tick);
+    if (!this.driver.seeking) slider.value = String(this.sim.tick);
     slider.title = `Review ${formatTime(history.first * FIXED_DT)} – ${formatTime(history.last * FIXED_DT)}. Play or step here to branch.`;
     el<HTMLElement>('perf-history').textContent =
       `${history.seconds.toFixed(1)} s · ${(history.bytes / 1048576).toFixed(1)} MiB`;
 
-    // Live population & cohesion chart
-    this.chart.render(
-      this.analytics.samples,
-      this.scenario.armies[0].primaryColor,
-      this.scenario.armies[1].primaryColor,
-      Math.max(a0.initial, a1.initial),
-    );
+    if (_forceTable || this.lastTableTick !== this.sim.tick) {
+      this.lastTableTick = this.sim.tick;
+      // Live population & cohesion chart
+      this.chart.render(
+        this.analytics.samples,
+        this.scenario.armies[0].primaryColor,
+        this.scenario.armies[1].primaryColor,
+        Math.max(a0.initial, a1.initial),
+      );
 
-    // Live formations status table
-    const liveTable = el<HTMLDivElement>('live-formations-table');
-    liveTable.innerHTML = '';
-    for (const f of this.sim.formations) {
-      const row = document.createElement('div');
-      row.className = 'live-form-row';
-      const col = this.scenario.armies[f.armyId].primaryColor;
-      row.innerHTML = `
+      // Live formations status table
+      const liveTable = el<HTMLDivElement>('live-formations-table');
+      liveTable.innerHTML = '';
+      for (const f of this.sim.formations) {
+        const row = document.createElement('div');
+        row.className = 'live-form-row';
+        const col = this.scenario.armies[f.armyId].primaryColor;
+        row.innerHTML = `
         <div class="row-between">
           <div class="form-row-left">
             <span class="color-dot" style="background:${col}"></span>
@@ -1147,14 +1173,14 @@ class BattleLabApp {
           <span>Kills ${f.kills}</span>
         </div>
       `;
-      row.addEventListener('click', () => {
-        this.selectedFormationIndex = f.index;
-        this.renderer.cameraController.followFormationIdx = f.index;
-        this.renderer.cameraController.focusPoint(f.centroidX, f.centroidZ, this.sim.terrain);
-      });
-      liveTable.appendChild(row);
+        row.addEventListener('click', () => {
+          this.selectedFormationIndex = f.index;
+          this.renderer.cameraController.followFormationIdx = f.index;
+          this.renderer.cameraController.focusPoint(f.centroidX, f.centroidZ, this.sim.terrain);
+        });
+        liveTable.appendChild(row);
+      }
     }
-
     // Engine & Transparent Accounting Telemetry
     const pop = this.sim.getPopulationCounts();
     const rStats = this.renderer.getRenderStats();
@@ -1195,10 +1221,12 @@ class BattleLabApp {
     const rawDt = Math.max(0.001, (now - this.lastFrameTs) / 1000);
     this.lastFrameTs = now;
 
-    this.frameMsSmoothed = this.frameMsSmoothed * 0.9 + rawDt * 1000 * 0.1;
-    this.fpsSmoothed = 1000 / this.frameMsSmoothed;
-
-    if (!this.autoShadowsTrimmed && this.fpsSmoothed < 22) {
+    if (
+      this.isPlaying &&
+      !this.autoShadowsTrimmed &&
+      el('toggle-shadows-btn').classList.contains('active') &&
+      this.fpsSmoothed < 22
+    ) {
       this.lowFpsTimer += rawDt;
       if (this.lowFpsTimer >= 3.0) {
         this.autoShadowsTrimmed = true;
@@ -1211,7 +1239,7 @@ class BattleLabApp {
     }
 
     const alpha = this.driver.alpha;
-    this.renderer.renderFrame(
+    const drew = this.renderer.renderFrame(
       Math.min(rawDt, 0.1),
       now * 0.001,
       this.sim,
@@ -1220,8 +1248,16 @@ class BattleLabApp {
       this.inspectedAgentId,
     );
 
-    const cam = this.renderer.cameraController;
-    this.minimap.render(this.sim, this.scenario, cam.position.x, cam.position.z, cam.yaw);
+    if (drew) {
+      this.frameMsSmoothed = this.frameMsSmoothed * 0.9 + (now - this.lastDrawTs) * 0.1;
+      this.fpsSmoothed = 1000 / this.frameMsSmoothed;
+      this.lastDrawTs = now;
+    }
+    if (now - this.lastMap >= 100 && el('minimap-wrap').offsetWidth > 0) {
+      const cam = this.renderer.cameraController;
+      this.minimap.render(this.sim, this.scenario, cam.position.x, cam.position.z, cam.yaw);
+      this.lastMap = now;
+    }
 
     this.hudRefreshTimer += rawDt;
     if (this.hudRefreshTimer >= 0.22) {

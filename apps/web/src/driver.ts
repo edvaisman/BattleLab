@@ -17,6 +17,9 @@ export class Driver {
   private lastTick = 0;
   private frame?: Frame;
   lag = 0;
+  get seeking() {
+    return this.seek !== undefined;
+  }
   get history() {
     return this.frame?.stats ?? this.view.historyStats;
   }

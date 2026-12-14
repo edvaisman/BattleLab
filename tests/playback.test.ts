@@ -55,3 +55,43 @@ it('stops the scheduler on reset', () => {
     vi.useRealTimers();
   }
 });
+
+it('discards late frame sequences and messages from a previous reset generation', async () => {
+  const { Driver } = await import('../apps/web/src/driver');
+  const scenario = getDefaultScenario();
+  scenario.formations.forEach((f) => (f.count = 3));
+  const frames: Frame[] = [];
+  const engine = new Playback((f) => frames.push(f));
+  const workers: MockWorker[] = [];
+  class MockWorker {
+    onmessage?: (e: { data: Frame }) => void;
+    constructor() {
+      workers.push(this);
+    }
+    postMessage() {}
+    terminate() {}
+  }
+  vi.stubGlobal('Worker', MockWorker);
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  vi.stubGlobal('location', { search: '' });
+  try {
+    const changed = vi.fn();
+    const driver = new Driver(changed, () => {
+      throw Error('unexpected fallback');
+    });
+    const view = new BattleSimulation(scenario, false);
+    engine.command({ type: 'init', scenario, generation: 1, budget: 16777216 });
+    engine.command({ type: 'step', sequence: 1 });
+    driver.reset(view);
+    driver.action({ type: 'step' });
+    workers[0].onmessage!({ data: frames[1] });
+    workers[0].onmessage!({ data: frames[0] });
+    expect(view.tick).toBe(1);
+    driver.reset(new BattleSimulation(scenario, false));
+    workers[0].onmessage!({ data: frames[1] });
+    expect(changed).toHaveBeenCalledTimes(1);
+  } finally {
+    engine.dispose();
+    vi.unstubAllGlobals();
+  }
+});

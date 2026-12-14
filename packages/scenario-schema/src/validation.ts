@@ -180,6 +180,16 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
   const id = asString(input.id, 80, 'scenario.id', errors);
   if (hasKey(Object.prototype, id) || FORBIDDEN_KEYS.has(id)) errors.push('Reserved scenario id');
   const name = asString(input.name, 120, 'scenario.name', errors);
+  if (
+    input.description !== undefined &&
+    (typeof input.description !== 'string' || input.description.length > 800)
+  )
+    errors.push('Invalid scenario description');
+  if (
+    input.era !== undefined &&
+    (typeof input.era !== 'string' || !input.era.trim() || input.era.length > 100)
+  )
+    errors.push('Invalid era');
   const description = typeof input.description === 'string' ? input.description.slice(0, 800) : '';
   const era = typeof input.era === 'string' && input.era.length > 0 ? input.era.slice(0, 100) : 'Custom';
   const seed = asInteger(input.seed, 0, 2_147_483_647, 'scenario.seed', errors);

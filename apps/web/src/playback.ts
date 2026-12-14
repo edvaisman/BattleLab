@@ -2,6 +2,8 @@ import {
   BattleSimulation,
   FIXED_DT,
   MAX_PROJECTILES,
+  LifecycleState,
+  unpackLifecycle,
   type BattleEvent,
   type SimSnapshot,
 } from '@battlelab/simulation-core';
@@ -124,6 +126,10 @@ export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean) 
     b[j + 1] = f[k + 3];
     a[j + 2] = dt > 0 ? (a[j] - p[j]) / dt : 0;
     a[j + 3] = dt > 0 ? (a[j + 1] - p[j + 1]) / dt : 0;
+    // Keep the preceding phase in the render view's spare lane. Correct the
+    // simulation's wrap at 100 cycles before interpolating across LOD boundaries.
+    const previous = view.animLive[j + 1];
+    p[j + 3] = snap ? f[k + 5] : previous > f[k + 5] ? previous - Math.PI * 200 : previous;
     view.animLive[j] = f[k + 4];
     view.animLive[j + 1] = f[k + 5];
     view.animLive[j + 3] = f[k + 6];
@@ -132,6 +138,16 @@ export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean) 
     view.identityPacked[i] = u[k + 9];
     view.ammo[i] = u[k + 10] >>> 16;
     view.agentKills[i] = u[k + 10] & 65535;
+  }
+  // Rendered counters follow the current tick even between 4 Hz decision updates.
+  for (const form of view.formations) {
+    const summary = frame.formation[form.index];
+    summary.aliveCount = summary.routingCount = 0;
+    for (let i = form.startAgentIdx; i < form.startAgentIdx + form.initialCount; i++) {
+      const state = unpackLifecycle(view.identityPacked[i]);
+      if (state <= LifecycleState.ROUTING) summary.aliveCount++;
+      if (state === LifecycleState.ROUTING) summary.routingCount++;
+    }
   }
   view.projCount = frame.projectiles;
   let offset = view.agentCount * STRIDE;
@@ -203,7 +219,7 @@ export class Playback {
     const start = performance.now();
     this.sim.step();
     this.stepMs = performance.now() - start;
-    this.analytics.record(this.sim);
+    if (this.sim.tick % 10 === 0) this.analytics.record(this.sim, true);
     if (this.sim.winnerArmyId >= 0) this.clock.speed = 0;
     this.dirty = true;
   }
@@ -229,6 +245,10 @@ export class Playback {
     const sim = this.sim;
     const bytes = encode(sim, buffer);
     this.lastSend = performance.now();
+    // Repeat a short tail so a pause or speed command cannot swallow a sample
+    // from a superseded frame. The UI de-duplicates by authoritative tick.
+    const samples = this.analytics.samples.slice();
+    if (samples.length > 3) this.analytics.samples.splice(0, samples.length - 3);
     this.send({
       buffer,
       bytes,
@@ -243,7 +263,7 @@ export class Playback {
       formation: sim.captureFormations(),
       walls: sim.terrain.cloneFortificationHp(),
       events: sim.consumeEvents(),
-      samples: this.analytics.samples.splice(0),
+      samples,
       stepMs: this.stepMs,
       backlog: this.clock.debt,
       dropped: this.clock.dropped,

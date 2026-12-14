@@ -16,7 +16,7 @@ export interface TerrainSceneHandle {
   group: THREE.Group;
   waterMesh: THREE.Mesh | null;
   fortificationVisuals: FortificationVisual[];
-  update(timeSec: number, terrain: BattlefieldTerrain): void;
+  update(timeSec: number, terrain: BattlefieldTerrain, cameraHeight?: number): void;
   dispose(): void;
 }
 
@@ -104,11 +104,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
       } else {
         // Sunlit Mediterranean olive/golden grassland blended with elevation
         const elevT = Math.max(0, Math.min(1, h / 18));
-        c.setRGB(
-          0.42 + elevT * 0.12 + vary,
-          0.51 + elevT * 0.04 + vary,
-          0.27 + elevT * 0.05 + vary,
-        );
+        c.setRGB(0.42 + elevT * 0.12 + vary, 0.51 + elevT * 0.04 + vary, 0.27 + elevT * 0.05 + vary);
       }
       colors[idx * 3] = c.r;
       colors[idx * 3 + 1] = c.g;
@@ -123,6 +119,8 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
   const terrMat = new THREE.MeshStandardMaterial({
     vertexColors: true,
     map: detailTex ?? undefined,
+    bumpMap: detailTex ?? undefined,
+    bumpScale: 0.045,
     roughness: 0.94,
     metalness: 0.02,
   });
@@ -131,6 +129,60 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
   terrMesh.name = 'battlefield-terrain';
   group.add(terrMesh);
   disposables.push(terrGeo, terrMat);
+
+  // Ground cover follows the seeded terrain surface. One static batch with a
+  // distance fade keeps grass from flashing at the camera's detail threshold.
+  const blade = new THREE.BufferGeometry();
+  blade.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(
+      [
+        -0.13, 0, 0, 0.0, 0, 0, -0.2, 0.22, 0.03, 0.0, 0, 0.04, 0.11, 0, 0.04, 0.1, 0.29, 0.03, 0, 0, -0.08,
+        0, 0, 0.09, 0.04, 0.25, 0.12,
+      ],
+      3,
+    ),
+  );
+  const straw = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+  straw.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      `
+      #include <begin_vertex>
+      vec3 base=instanceMatrix[3].xyz;
+      transformed.y*=1.-smoothstep(30.,60.,distance(cameraPosition,base));
+      if(transformed.y>0.)vColor.rgb*=1.6;
+    `,
+    );
+  };
+  const cover = new THREE.InstancedMesh(
+    blade,
+    straw,
+    Math.min(18000, Math.ceil(terrain.width * terrain.depth * 0.08)),
+  );
+  const patch = new THREE.Object3D(),
+    shade = new THREE.Color();
+  let state = terrain.config.seed;
+  function random() {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  }
+  let planted = 0;
+  for (let i = 0; i < cover.count; i++) {
+    const x = (random() - 0.5) * terrain.width,
+      z = (random() - 0.5) * terrain.depth;
+    const surface = terrain.getSurfaceAt(x, z);
+    if (surface !== SurfaceType.GRASS && surface !== SurfaceType.FOREST_FLOOR) continue;
+    patch.position.set(x, terrain.getHeight(x, z) - 0.04, z);
+    patch.rotation.y = random() * 6.28;
+    patch.scale.setScalar(0.62 + random() * 0.82);
+    patch.updateMatrix();
+    cover.setMatrixAt(planted, patch.matrix);
+    cover.setColorAt(planted++, shade.setHSL(0.17 + random() * 0.07, 0.35, 0.28 + random() * 0.14));
+  }
+  cover.count = planted;
+  if (planted) group.add(cover);
+  disposables.push(cover, blade, straw);
 
   // Seamless outer horizon skirt so battlefield blends smoothly into distant haze
   const skirtGeo = new THREE.RingGeometry(terrain.halfW * 0.96, 1500, 48);
@@ -200,7 +252,11 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
         for (const side of [-1, 1]) {
           for (const pz of [-crossing.length * 0.4, crossing.length * 0.4]) {
             const post = new THREE.Mesh(postGeo, railMat);
-            post.position.set(crossing.x + side * (crossing.width * 0.5), terrain.waterLevel + 0.9, crossing.z + pz);
+            post.position.set(
+              crossing.x + side * (crossing.width * 0.5),
+              terrain.waterLevel + 0.9,
+              crossing.z + pz,
+            );
             group.add(post);
           }
         }
@@ -238,7 +294,8 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
 
       // Canopy shape varies by species (oak broad, pine tall, cypress slender)
       const cx = t.variant === 2 ? t.canopyRadius * 0.42 : t.canopyRadius;
-      const cy = t.variant === 2 ? t.height * 0.72 : t.variant === 1 ? t.height * 0.62 : t.canopyRadius * 0.95;
+      const cy =
+        t.variant === 2 ? t.height * 0.72 : t.variant === 1 ? t.height * 0.62 : t.canopyRadius * 0.95;
       dummy.position.set(t.x, t.y + trunkH + cy * 0.45, t.z);
       dummy.scale.set(cx, cy, cx);
       dummy.updateMatrix();
@@ -283,7 +340,11 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
   const fortificationVisuals: FortificationVisual[] = [];
   if (terrain.fortifications.length > 0) {
     const stoneMat = new THREE.MeshStandardMaterial({ color: '#9c9588', roughness: 0.92, flatShading: true });
-    const darkStoneMat = new THREE.MeshStandardMaterial({ color: '#767066', roughness: 0.95, flatShading: true });
+    const darkStoneMat = new THREE.MeshStandardMaterial({
+      color: '#767066',
+      roughness: 0.95,
+      flatShading: true,
+    });
     const gateWoodMat = new THREE.MeshStandardMaterial({ color: '#5c3c22', roughness: 0.88 });
     disposables.push(stoneMat, darkStoneMat, gateWoodMat);
 
@@ -328,7 +389,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
       disposables.push(rubGeo);
       for (let k = 0; k < 7; k++) {
         const rx = -seg.length * 0.38 + (k / 6) * seg.length * 0.76;
-        const rz = ((k * 37) % 10 - 5) * 0.35;
+        const rz = (((k * 37) % 10) - 5) * 0.35;
         const chunk = new THREE.Mesh(rubGeo, darkStoneMat);
         chunk.position.set(rx, 0.35, rz);
         chunk.scale.set(1.3, 0.42 + (k % 3) * 0.14, 1.15);
@@ -355,7 +416,8 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
     group,
     waterMesh,
     fortificationVisuals,
-    update(timeSec: number, curTerrain: BattlefieldTerrain) {
+    update(timeSec: number, curTerrain: BattlefieldTerrain, cameraHeight = 0) {
+      cover.visible = cameraHeight < 60;
       if (waterMesh) {
         waterMesh.position.y = curTerrain.waterLevel + Math.sin(timeSec * 1.6) * 0.06;
       }

@@ -25,6 +25,10 @@ export class BattleRenderer {
   private readonly crowd = new Crowd();
   private quality: Quality = 'balanced';
   private contextLost = false;
+  private terrainKey = '';
+  private lastCamera = new THREE.Matrix4();
+  private lastRender = -Infinity;
+  private lastTick = -1;
   private readonly raycaster = new THREE.Raycaster();
   private readonly ndc = new THREE.Vector2();
   private readonly selectionRing: THREE.Mesh;
@@ -125,18 +129,23 @@ export class BattleRenderer {
   }
 
   loadSimulation(sim: BattleSimulation, scenario: ScenarioV1, resetCamera = true): void {
-    // 1. Rebuild terrain scene
-    if (this.terrainHandle) {
-      this.scene.remove(this.terrainHandle.group);
-      this.terrainHandle.dispose();
+    // The terrain's geometry and materials are immutable for the same configuration.
+    const key = JSON.stringify(scenario.terrain);
+    if (!this.terrainHandle || this.terrainKey !== key) {
+      if (this.terrainHandle) {
+        this.scene.remove(this.terrainHandle.group);
+        this.terrainHandle.dispose();
+      }
+      this.terrainKey = key;
+      this.terrainHandle = buildTerrainScene(sim.terrain);
+      this.scene.add(this.terrainHandle.group);
     }
-    this.terrainHandle = buildTerrainScene(sim.terrain);
-    this.scene.add(this.terrainHandle.group);
+    this.lastRender = -Infinity;
 
     const caps = this.renderer.capabilities;
     this.crowd.load(sim, caps.maxVertexTextures > 0 && caps.maxTextureSize >= 2048);
 
-    // 3. Rebuild banners, gizmos & particles
+    // Rebuild banners, gizmos and particles
     this.effects.rebuildForScenario(sim, scenario);
     this.selectionRing.visible = false;
 
@@ -169,14 +178,32 @@ export class BattleRenderer {
     alpha: number,
     selectedFormationIndex: number,
     inspectedAgentId: number,
-  ): void {
-    if (this.contextLost) return;
-    this.renderer.info.reset();
+  ): boolean {
+    if (this.contextLost) return false;
     this.cameraController.update(dt, sim.terrain, sim);
+    this.camera.updateMatrixWorld();
+    // Keep the camera responsive while limiting idle wind and water redraws.
+    const now = performance.now();
+    if (
+      this.lastTick === sim.tick &&
+      alpha === 1 &&
+      this.lastCamera.equals(this.camera.matrixWorld) &&
+      now - this.lastRender < 66
+    )
+      return false;
+    this.lastCamera.copy(this.camera.matrixWorld);
+    this.lastTick = sim.tick;
+    this.lastRender = now;
+    this.renderer.info.reset();
     this.syncAgents(sim, alpha, inspectedAgentId);
-    this.terrainHandle?.update(timeSec, sim.terrain);
+    this.terrainHandle?.update(
+      timeSec,
+      sim.terrain,
+      this.camera.position.y - sim.terrain.getHeight(this.camera.position.x, this.camera.position.z),
+    );
     this.effects.update(dt, timeSec, sim, alpha, selectedFormationIndex);
     this.renderer.render(this.scene, this.camera);
+    return true;
   }
 
   pickScene(clientX: number, clientY: number, checkGizmos: boolean): RenderPickResult {

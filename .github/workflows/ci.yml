@@ -39,6 +39,7 @@ jobs:
           path: |
             results.json
             test-results/*.png
+            test-results/runtime.json
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:

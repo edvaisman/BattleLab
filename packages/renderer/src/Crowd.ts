@@ -126,9 +126,13 @@ export class Crowd {
     const colors = sim.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
     for (const f of sim.formations) {
       const unit = f.unitType;
-      const choice=sim.scenario.formations[f.index].model ?? 'auto';
-      const kit = !canAnimate || choice==='procedural' ? undefined :
-        choice==='auto' ? kitFor(sim.scenario.armies[f.armyId].factionId, unit) : choice;
+      const choice = sim.scenario.formations[f.index].model ?? 'auto';
+      const kit =
+        !canAnimate || choice === 'procedural'
+          ? undefined
+          : choice === 'auto'
+            ? kitFor(sim.scenario.armies[f.armyId].factionId, unit)
+            : choice;
       const key = kit ?? unit;
       let g = groups.get(key);
       if (!g) {
@@ -234,6 +238,7 @@ export class Crowd {
             data[off + 4 + c] = anim[j + c];
             data[off + 8 + c] = this.tints[j + c];
           }
+          if (alpha < 1 && !dead) data[off + 5] = p[j + 3] + (anim[j + 1] - p[j + 3]) * alpha;
           this.lodCounts[d.lod]++;
           this.submitted++;
           if (historical && level < 3) this.imported++;

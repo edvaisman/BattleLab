@@ -167,6 +167,15 @@
       "sha256": "4f372e5749ae401035e598491f66aeee36aaef79277c90899cad076bc6c7e6b6",
       "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
       "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "proc.terrain.ground-cover-v2",
+      "category": "vegetation",
+      "author": "BattleLab Contributors",
+      "license": "MIT",
+      "source": "internal:packages/renderer/src/TerrainSceneBuilder.ts",
+      "modifications": "Original seeded grass patches, distance fade and terrain relief from V1 detail texture.",
+      "intendedUse": "Ground camera and close views"
     }
   ],
   "plannedExternalPacks": [

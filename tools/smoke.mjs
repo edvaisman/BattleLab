@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import assert from 'node:assert/strict';
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const server = process.env.BATTLELAB_URL
   ? null
@@ -92,13 +92,25 @@ try {
     await click('#step-btn');
     await wait(() => document.querySelector('#rewind-slider').max === '3');
     await click('#reset-btn');
+    await page.locator('#edit-form-count').evaluate((el) => {
+      el.value = '32';
+      el.dispatchEvent(new Event('change'));
+    });
+    await wait(() => document.querySelector('#edit-form-count-val').textContent === '32');
+    await click('#apply-template');
+    await wait(() => document.querySelector('#edit-form-count-val').textContent === '3');
     assert.equal(await page.isDisabled('#edit-form-stance'), false);
     await page.locator('#sound').click();
     assert.equal(await page.textContent('#sound'), 'Sound');
     await page.selectOption('#preset-select', 'era_encounter');
     await click('[data-cam=orbit]');
+    await page.selectOption('#quality', 'cinematic');
+    await click('#hide-hud');
+    await wait(() => document.querySelector('body').classList.contains('clean'));
     await wait(() => Number(document.querySelector('#perf-art').textContent) > 0);
     await page.screenshot({ path: 'test-results/orbit.png' });
+    await click('#restore-hud');
+    await page.selectOption('#quality', 'mobile');
     await page.selectOption('#preset-select', 'granicus_river');
     await click('[data-cam=ground]');
     await wait(() => document.querySelector('[data-cam=ground]').classList.contains('active'));
@@ -127,6 +139,28 @@ try {
       );
       assert.deepEqual(out, [], 'Controls outside ' + width + ': ' + out.join());
     }
+    await page.setViewportSize({ width: 480, height: 640 });
+    await page.selectOption('#preset-select', 'benchmark_10k');
+    await click('#play-pause-btn');
+    await wait(() => Number(document.querySelector('#rewind-slider').max) >= 26);
+    const snapshot = await page.evaluate(() =>
+      Object.fromEntries(
+        [...document.querySelectorAll('[id^="perf-"],[id^="acc-"]')].map((el) => [el.id, el.textContent]),
+      ),
+    );
+    assert.equal(snapshot['perf-backend'], 'Worker');
+    assert.equal(snapshot['acc-total'], '10,000');
+    assert.ok(parseFloat(snapshot['perf-factor']) > 0);
+    console.log('10k software WebGL sample', snapshot);
+    await writeFile(
+      'test-results/runtime.json',
+      JSON.stringify(
+        { browser: browser.version(), viewport: page.viewportSize(), renderer: 'SwiftShader', ...snapshot },
+        null,
+        2,
+      ),
+    );
+    await click('#reset-btn');
     await page.goto(url + '?local');
     await wait(() => document.querySelector('#perf-backend').textContent === 'Local');
     await click('#step-btn');
