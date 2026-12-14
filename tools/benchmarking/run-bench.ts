@@ -1,5 +1,5 @@
 import os from 'node:os';
-import { DEFAULT_ASSUMPTIONS, getPresetById, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { COMMAND_STYLES, DEFAULT_ASSUMPTIONS, getPresetById, type ScenarioV1 } from '@battlelab/scenario-schema';
 import { BattleSimulation, FIXED_DT } from '@battlelab/simulation-core';
 
 import { execFileSync } from 'node:child_process';
@@ -182,13 +182,19 @@ const windows = option('windows', quick ? '11-130,401-450' : '11-170,401-600,901
     return { start, end };
   });
 const history = args.includes('--history');
+const generals = args.includes('--commanders');
 const round = (n: number) => Number(n.toFixed(3));
 const rows = [];
 const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 for (const size of sizes) {
   const scenario = makeScaledScenario(size);
+  if (generals) {
+    scenario.commanders = { version: 1, sides: [COMMAND_STYLES.Daring, COMMAND_STYLES.Disciplined] };
+  }
   for (let run = 1; run <= repeats; run++) {
+    const began = performance.now();
     const sim = new BattleSimulation(scenario, history);
+    const setupMs = round(performance.now() - began);
     for (let i = 0; i < warmup; i++) sim.step(FIXED_DT, history);
     for (const { start, end } of windows) {
       if (sim.tick >= start) throw new Error('Windows must be ordered and disjoint');
@@ -221,6 +227,11 @@ for (const size of sizes) {
         seed: scenario.seed,
         size,
         run,
+        setupMs,
+        ...(generals && {
+          constrained: sim.deployment.constrained,
+          recentOrders: sim.orders.map((side) => side.map((order) => order.tick)),
+        }),
         start,
         end,
         meanMs: round(mean),
@@ -266,6 +277,7 @@ const report = JSON.stringify(
     cores: os.cpus().length,
     warmup,
     history,
+    commanders: generals ? ['Daring', 'Disciplined'] : null,
     repeats,
     windows,
     rows,
