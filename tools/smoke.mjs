@@ -104,6 +104,7 @@ try {
     assert.equal(await page.textContent('#sound'), 'Sound');
     await page.selectOption('#preset-select', 'era_encounter');
     await click('[data-cam=orbit]');
+    await page.locator('[data-tab=right-perf]').click();
     await page.selectOption('#quality', 'cinematic');
     await click('#hide-hud');
     await wait(() => document.querySelector('body').classList.contains('clean'));
