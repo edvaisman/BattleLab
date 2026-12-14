@@ -165,6 +165,7 @@ class BattleLabApp {
     this.chart = new TelemetryChart(el<HTMLCanvasElement>('telemetry-chart'));
     this.minimap = new MinimapCanvas(el<HTMLCanvasElement>('minimap-canvas'), (nx, nz) => {
       if (!this.sim) return;
+      if (this.renderer.cameraController.locked) this.setCameraMode('free');
       this.renderer.cameraController.focusPoint(
         nx * this.sim.terrain.halfW,
         nz * this.sim.terrain.halfD,
@@ -880,6 +881,12 @@ class BattleLabApp {
     this.driver.action({ type: 'step' });
   }
 
+  private focusFormation(index: number) {
+    const center = this.driver.motion.centers[index];
+    this.renderer.cameraController.followFormationIdx = index;
+    this.renderer.cameraController.focusPoint(center.x, center.z, this.sim.terrain);
+  }
+
   private setCameraMode(mode: CameraMode): void {
     if (mode === 'follow' || mode === 'orbit') {
       this.renderer.cameraController.followFormationIdx = this.selectedFormationIndex;
@@ -991,7 +998,7 @@ class BattleLabApp {
           this.editMode && !this.isPlaying && !this.driver.history.last,
           idx,
         );
-        this.renderer.cameraController.focusPoint(f.x, f.z, this.sim.terrain);
+        this.focusFormation(idx);
       });
       list.appendChild(row);
     });
@@ -1181,8 +1188,9 @@ class BattleLabApp {
       `;
         row.addEventListener('click', () => {
           this.selectedFormationIndex = f.index;
-          this.renderer.cameraController.followFormationIdx = f.index;
-          this.renderer.cameraController.focusPoint(f.centroidX, f.centroidZ, this.sim.terrain);
+          this.syncFormationList();
+          this.syncSelectedFormationInspector();
+          this.focusFormation(f.index);
         });
         liveTable.appendChild(row);
       }
@@ -1244,7 +1252,7 @@ class BattleLabApp {
       this.lowFpsTimer = 0;
     }
 
-    const alpha = this.driver.alpha;
+    const alpha = this.driver.sample();
     const drew = this.renderer.renderFrame(
       Math.min(rawDt, 0.1),
       now * 0.001,
@@ -1252,6 +1260,8 @@ class BattleLabApp {
       alpha,
       this.selectedFormationIndex,
       this.inspectedAgentId,
+      this.driver.motion,
+      this.isPlaying,
     );
 
     if (drew) {

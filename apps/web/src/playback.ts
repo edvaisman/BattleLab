@@ -7,6 +7,7 @@ import {
   type BattleEvent,
   type SimSnapshot,
 } from '@battlelab/simulation-core';
+import type { DisplayMotion } from '@battlelab/renderer';
 import type { ScenarioV1 } from '@battlelab/scenario-schema';
 import { BattleAnalytics, type TelemetrySample } from '@battlelab/analytics';
 
@@ -108,15 +109,21 @@ export function encode(sim: BattleSimulation, buffer: ArrayBuffer) {
   return (offset + sim.projCount) * 4;
 }
 
-export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean) {
+export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean, motion?: DisplayMotion) {
   const f = new Float32Array(frame.buffer),
     u = new Uint32Array(frame.buffer);
   const dt = (frame.tick - view.tick) * FIXED_DT;
+  if (motion) motion.fromTime = snap ? frame.tick * FIXED_DT : view.time;
   for (let i = 0, k = 0; i < view.agentCount; i++, k += STRIDE) {
     const j = i * 4,
       a = view.kinematicsA,
       b = view.kinematicsB,
       p = view.prevPose;
+    if (motion) {
+      motion.previousHeight[i] = snap ? f[k + 1] : b[j];
+      motion.previousFall[i] = snap ? f[k + 6] : view.animLive[j + 3];
+      motion.previousBlend[i] = snap ? 0 : view.animLive[j + 2];
+    }
     p[j] = snap ? f[k] : a[j];
     p[j + 1] = snap ? f[k + 2] : a[j + 1];
     p[j + 2] = snap ? f[k + 3] : b[j + 1];
@@ -153,12 +160,20 @@ export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean) 
   // Rendered counters follow the current tick even between 4 Hz decision updates.
   for (const form of view.formations) {
     const summary = frame.formation[form.index];
+    let x = 0,
+      z = 0;
     summary.aliveCount = summary.routingCount = 0;
     for (let i = form.startAgentIdx; i < form.startAgentIdx + form.initialCount; i++) {
       const state = unpackLifecycle(view.identityPacked[i]);
-      if (state <= LifecycleState.ROUTING) summary.aliveCount++;
+      if (state <= LifecycleState.ROUTING) {
+        summary.aliveCount++;
+        x += view.kinematicsA[i * 4];
+        z += view.kinematicsA[i * 4 + 1];
+      }
       if (state === LifecycleState.ROUTING) summary.routingCount++;
     }
+    if (summary.aliveCount)
+      motion?.record(form.index, x / summary.aliveCount, z / summary.aliveCount, summary.facing, snap);
   }
   view.projCount = frame.projectiles;
   let offset = view.agentCount * STRIDE;

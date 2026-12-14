@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { DisplayMotion } from './DisplayMotion.js';
 import { Impostor } from './Impostors.js';
 import { UNIT_CATALOG, type UnitTypeId } from '@battlelab/scenario-schema';
 import {
@@ -112,6 +113,7 @@ export class Crowd {
   private alpha = -1;
   private quality: Quality = 'balanced';
   private shadows = false;
+  private overview = 0;
   submitted = 0;
   imported = 0;
   upload = 0;
@@ -199,7 +201,15 @@ export class Crowd {
     this.groups = [...groups.values()];
     for (const g of this.groups) this.setup(g);
   }
-  sync(sim: BattleSimulation, camera: THREE.Camera, alpha: number, quality: Quality, shadows: boolean) {
+  sync(
+    sim: BattleSimulation,
+    camera: THREE.Camera,
+    alpha: number,
+    quality: Quality,
+    shadows: boolean,
+    motion?: DisplayMotion,
+    overview = 0,
+  ) {
     camera.updateMatrixWorld();
     this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     this.upload = 0;
@@ -208,6 +218,7 @@ export class Crowd {
       this.alpha === alpha &&
       this.quality === quality &&
       shadows === this.shadows &&
+      this.overview === overview &&
       this.matrix.equals(this.projection)
     )
       return;
@@ -217,6 +228,7 @@ export class Crowd {
     this.tick = sim.tick;
     this.alpha = alpha;
     this.shadows = shadows;
+    this.overview = overview;
     this.quality = quality;
     this.submitted = this.imported = this.frozen = this.hidden = 0;
     this.lodCounts.fill(0);
@@ -227,7 +239,10 @@ export class Crowd {
       p = sim.prevPose,
       anim = sim.animLive;
     for (const g of this.groups) {
-      for (const d of g.draws) d.count = 0;
+      for (const d of g.draws) {
+        d.count = 0;
+        if (d.impostor) (d.mesh.material as THREE.ShaderMaterial).uniforms.overview.value = overview;
+      }
       const historical = g.draws.length === 4;
       for (let chunk = 0; chunk < g.bounds.length; chunk++) {
         const start = chunk * CHUNK,
@@ -238,7 +253,7 @@ export class Crowd {
           for (let k = start; k < end; k++) {
             const j = g.indices[k] * 4;
             box.expandByPoint(pos.set(a[j], b[j], a[j + 1]));
-            box.expandByPoint(pos.set(p[j], b[j], p[j + 1]));
+            box.expandByPoint(pos.set(p[j], motion?.previousHeight[g.indices[k]] ?? b[j], p[j + 1]));
           }
           box.expandByScalar(6);
         }
@@ -246,7 +261,9 @@ export class Crowd {
         for (let k = start; k < end; k++) {
           const i = g.indices[k],
             j = i * 4;
-          pos.set(p[j] + (a[j] - p[j]) * alpha, b[j] + 1, p[j + 1] + (a[j + 1] - p[j + 1]) * alpha);
+          const fromY = motion?.previousHeight[i] ?? b[j];
+          const y = fromY + (b[j] - fromY) * alpha;
+          pos.set(p[j] + (a[j] - p[j]) * alpha, y + 1, p[j + 1] + (a[j + 1] - p[j + 1]) * alpha);
           if (!this.frustum.intersectsSphere(this.sphere)) continue;
           const distance = pos.distanceTo(camera.position);
           const dead = unpackLifecycle(sim.identityPacked[i]) === LifecycleState.DEAD;
@@ -267,14 +284,23 @@ export class Crowd {
           if (delta > Math.PI) delta -= 2 * Math.PI;
           if (delta < -Math.PI) delta += 2 * Math.PI;
           data[off] = pos.x;
-          data[off + 1] = b[j];
+          data[off + 1] = y;
           data[off + 2] = pos.z;
           data[off + 3] = p[j + 2] + delta * alpha;
           for (let c = 0; c < 4; c++) {
             data[off + 4 + c] = anim[j + c];
             data[off + 8 + c] = this.tints[j + c];
           }
-          if (alpha < 1 && !dead) data[off + 5] = p[j + 3] + (anim[j + 1] - p[j + 3]) * alpha;
+          if (alpha < 1 && !dead) {
+            data[off + 5] = p[j + 3] + (anim[j + 1] - p[j + 3]) * alpha;
+            if (motion) {
+              const from = motion.previousBlend[i],
+                to = anim[j + 2];
+              if (Math.floor(from) === Math.floor(to) && from >= to)
+                data[off + 6] = from + (to - from) * alpha;
+              data[off + 7] = motion.previousFall[i] + (anim[j + 3] - motion.previousFall[i]) * alpha;
+            }
+          }
           this.lodCounts[d.lod]++;
           this.submitted++;
           if (historical) this.imported++;

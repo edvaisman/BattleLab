@@ -6,6 +6,7 @@ import {
   type BattleSimulation,
   type FormationRuntimeState,
 } from '@battlelab/simulation-core';
+import type { DisplayMotion } from './DisplayMotion.js';
 import { createBannerTexture } from './ProceduralTextures.js';
 
 const MAX_DUST_PARTICLES = 3200;
@@ -327,6 +328,8 @@ export class EffectsAndBanners {
     sim: BattleSimulation,
     alpha: number,
     selectedFormationIndex: number,
+    motion?: DisplayMotion,
+    overview = 0,
   ): void {
     // 1. Update waving regiment banners & gizmo positions
     for (let i = 0; i < this.banners.length; i++) {
@@ -337,10 +340,15 @@ export class EffectsAndBanners {
         continue;
       }
       b.group.visible = this.bannersVisible;
-      const y = sim.terrain.getHeight(form.centroidX, form.centroidZ);
-      b.group.position.x += (form.centroidX - b.group.position.x) * Math.min(1, dt * 8);
-      b.group.position.z += (form.centroidZ - b.group.position.z) * Math.min(1, dt * 8);
-      b.group.position.y = y;
+      const center = motion?.centers[form.index];
+      const x = center?.x ?? form.centroidX,
+        z = center?.z ?? form.centroidZ;
+      const y = sim.terrain.getHeight(x, z);
+      b.group.position.set(x, y, z);
+      b.cloth.rotation.x = -1.35 * overview;
+      b.cloth.scale.setScalar(1 + overview * 0.95);
+      b.cloth.position.x = 1.12 * (1 + overview * 0.95);
+      b.moraleBar.position.z = -3.2 * overview;
 
       // Wind flutter sway
       b.cloth.rotation.y = Math.sin(timeSec * 4.2 + i * 1.3) * 0.22;
@@ -374,7 +382,7 @@ export class EffectsAndBanners {
         (form.unitType === 'cavalry' || form.engagedCount > 8)
       ) {
         const dustCount = form.unitType === 'cavalry' ? 4 : 2;
-        this.spawnDust(form.centroidX, y, form.centroidZ, dustCount, Math.min(14, form.width * 0.45), 3.4);
+        this.spawnDust(x, y, z, dustCount, Math.min(14, form.width * 0.45), 3.4);
       }
     }
 
