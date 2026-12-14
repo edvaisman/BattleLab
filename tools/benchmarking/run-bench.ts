@@ -7,6 +7,18 @@ import { writeFileSync } from 'node:fs';
 import { MAX_PROJECTILES } from '@battlelab/simulation-core';
 
 function makeScaledScenario(agentCount: number): ScenarioV1 {
+  if (agentCount > 10000 && !process.argv.includes('--dense')) {
+    const scenario = getPresetById('benchmark_10k')!;
+    scenario.id = 'scaled_' + agentCount;
+    scenario.name = 'Scaled Clash of Empires';
+    let remaining = agentCount;
+    for (const f of scenario.formations) {
+      f.count = Math.floor(f.count * agentCount/10000);
+      remaining -= f.count;
+    }
+    scenario.formations[0].count += remaining;
+    return scenario;
+  }
   if (agentCount === 10000) {
     const p = getPresetById('benchmark_10k');
     if (p) return p;

@@ -727,6 +727,7 @@ export class BattleSimulation {
     const slopeScale = assumptions.terrainSlopeEffect;
     const fatigueMult = assumptions.fatigueRate;
 
+    let lastFormation = -1, sinF = 0, cosF = 1;
     for (let i = 0; i < count; i++) {
       const id = idArr[i];
       const life = unpackLifecycle(id);
@@ -775,8 +776,11 @@ export class BattleSimulation {
 
       // Compute world slot position
       const s = this.slotIndex[i];
-      const sinF = Math.sin(form.facing);
-      const cosF = Math.cos(form.facing);
+      if (lastFormation !== fIdx) {
+        lastFormation = fIdx;
+        sinF = Math.sin(form.facing);
+        cosF = Math.cos(form.facing);
+      }
       const lx = form.slotLocalX[s];
       const lz = form.slotLocalZ[s];
       const slotX = form.anchorX + lx * cosF + lz * sinF;

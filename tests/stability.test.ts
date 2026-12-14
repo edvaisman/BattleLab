@@ -136,3 +136,16 @@ it('keeps mirrored and swapped lifecycle totals exact during contact and routing
   expect(routed).toBe(true);
   console.info('Signed survivor differences by seed and order', margins);
 });
+
+it('preserves V1 grid tie order across word boundaries and sparse clears', async () => {
+  const { SpatialGrid } = await import('@battlelab/simulation-core');
+  const grid = new SpatialGrid(760, 760, 50);
+  const k = new Float32Array(200);
+  const ids = new Uint32Array(50).fill(1);
+  for (let i=0;i<50;i++) k[4*i]=i*3-325;
+  grid.rebuild(k,ids,50);
+  for (let i=0;i<49;i++) expect(grid.findNearestEnemy(k[4*i]+1.5,0,24,1,k,ids)).toBe(i);
+  ids.fill(0);
+  grid.rebuild(k,ids,50);
+  expect(grid.findNearestEnemy(-280,0,30,1,k,ids)).toBe(-1);
+});

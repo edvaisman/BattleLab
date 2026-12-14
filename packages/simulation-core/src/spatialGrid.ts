@@ -21,6 +21,9 @@ export class SpatialGrid {
   readonly sortedIdx: Uint32Array;
   readonly usedCells: Uint32Array;
   private usedCount = 0;
+  // One bit per cell and side. Ascending set-bit traversal preserves V1 candidate and tie order.
+  private readonly rowWords: number;
+  private readonly occupied: Uint32Array;
 
   constructor(width: number, depth: number, maxAgents: number, cellSize = 3.0) {
     this.cellSize = cellSize;
@@ -30,6 +33,8 @@ export class SpatialGrid {
     this.cols = Math.ceil(width / cellSize) + 2;
     this.rows = Math.ceil(depth / cellSize) + 2;
     this.totalCells = this.cols * this.rows;
+    this.rowWords = Math.ceil(this.cols/32);
+    this.occupied = new Uint32Array(this.rowWords * this.rows * 2);
 
     this.cellCount = new Uint32Array(this.totalCells);
     this.cellStart = new Uint32Array(this.totalCells);
@@ -53,6 +58,7 @@ export class SpatialGrid {
       this.cellArmyMask[cell] = 0;
     }
     this.usedCount = 0;
+    this.occupied.fill(0);
 
     // 2. Count living agents per cell
     const inv = this.invCellSize;
@@ -84,7 +90,9 @@ export class SpatialGrid {
         this.usedCells[this.usedCount++] = cell;
       }
       this.cellCount[cell]++;
-      this.cellArmyMask[cell] |= 1 << unpackArmyId(id);
+      const side = unpackArmyId(id);
+      this.cellArmyMask[cell] |= 1 << side;
+      this.occupied[(cz + side * this.rows)*this.rowWords + (cx>>>5)] |= 1 << (cx & 31);
     }
 
     // 3. Prefix sum only over occupied cells (compact scatter layout)
@@ -153,7 +161,6 @@ export class SpatialGrid {
     kinematicsA: Float32Array,
     identityPacked: Uint32Array,
   ): number {
-    const enemyMask = 1 << enemyArmyId;
     const rCells = Math.ceil(maxRange * this.invCellSize);
     const cx = Math.floor((x + this.halfW) * this.invCellSize) + 1;
     const cz = Math.floor((z + this.halfD) * this.invCellSize) + 1;
@@ -166,26 +173,33 @@ export class SpatialGrid {
     let bestD2 = maxRange * maxRange;
     const cols = this.cols;
 
+    const first = minC >>> 5, last = maxC >>> 5;
     for (let r = minR; r <= maxR; r++) {
       const rowOffset = r * cols;
-      for (let c = minC; c <= maxC; c++) {
-        const cell = rowOffset + c;
-        const count = this.cellCount[cell];
-        if (count === 0 || (this.cellArmyMask[cell] & enemyMask) === 0) continue;
-        const start = this.cellStart[cell];
-        const limit = count < 28 ? count : 28;
-        for (let k = 0; k < limit; k++) {
-          const j = this.sortedIdx[start + k];
-          const id = identityPacked[j];
-          if (unpackArmyId(id) !== enemyArmyId) continue;
-          const life = unpackLifecycle(id);
-          if (life === LifecycleState.DYING || life === LifecycleState.DEAD) continue;
-          const dx = kinematicsA[j * 4] - x;
-          const dz = kinematicsA[j * 4 + 1] - z;
-          const d2 = dx * dx + dz * dz;
-          if (d2 < bestD2) {
-            bestD2 = d2;
-            bestIdx = j;
+      const base = (r + enemyArmyId * this.rows) * this.rowWords;
+      for (let word = first; word <= last; word++) {
+        let bits = this.occupied[base + word];
+        if (word === first) bits &= -1 << (minC & 31);
+        if (word === last) bits &= -1 >>> (31 - (maxC & 31));
+        while (bits) {
+          const cell = rowOffset + word*32 + (31 - Math.clz32(bits & -bits));
+          bits &= bits-1;
+          const count = this.cellCount[cell];
+          const start = this.cellStart[cell];
+          const limit = count < 28 ? count : 28;
+          for (let k = 0; k < limit; k++) {
+            const j = this.sortedIdx[start + k];
+            const id = identityPacked[j];
+            if (unpackArmyId(id) !== enemyArmyId) continue;
+            const life = unpackLifecycle(id);
+            if (life === LifecycleState.DYING || life === LifecycleState.DEAD) continue;
+            const dx = kinematicsA[j * 4] - x;
+            const dz = kinematicsA[j * 4 + 1] - z;
+            const d2 = dx * dx + dz * dz;
+            if (d2 < bestD2) {
+              bestD2 = d2;
+              bestIdx = j;
+            }
           }
         }
       }
