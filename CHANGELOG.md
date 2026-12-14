@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to BattleLab will be documented in this file.
+
+## [1.0.0] - 2026-12-14
+
+### Added
+- **Repository & Permanent Infrastructure**: pnpm TypeScript monorepo (`apps/web`, `packages/{scenario-schema,terrain,simulation-core,analytics,renderer}`), GitHub Actions CI (`ci.yml`), automated GitHub Pages deployment (`deploy-pages.yml`), asset registry (`assets/registry.json`) with automated license policy validation, `AGENTS.md`, `HANDOVER.md`, `ROADMAP.md`, `ATTRIBUTIONS.md`, and research audit report (`docs/research/engine-and-asset-audit.md`).
+- **Decoupled Deterministic SoA Simulation Core (`@battlelab/simulation-core`)**:
+  - WGSL-aligned `vec4f` / `u32` Structure-of-Arrays buffers (`kinematicsA`, `kinematicsB`, `prevPose`, `steeringMeta`, `identityPacked`, `animLive`).
+  - Sparse dirty-cell counting-sort uniform spatial grid with per-cell army bitmasks and stable agent indexing.
+  - Per-world seeded PRNG (`mulberry32`), fixed `20 Hz` simulation timestep, state hashing, and full typed-array keyframe snapshot rewind/replay.
+  - 7 historical unit archetypes (Light Infantry, Heavy Infantry, Spear Phalanx, Sword Cohort, Archers, Heavy Cavalry, Siege Onager) and 6 factions.
+  - 7 formation shapes (`line`, `shieldwall`, `phalanx`, `wedge`, `loose`, `square`, `column`), 7 tactical stances, rank-closing file replacement, scalar crowd-density braking, bounded turn rates, stamina/fatigue, recomputed morale with 8-sector flanking/encirclement detection, discipline-weighted rout contagion, rallying, cavalry charges, braced anti-cavalry spears, and 3D ballistic arrows/boulders.
+- **Procedural Tactical Terrain (`@battlelab/terrain`)**:
+  - 5 presets (`open_plains`, `rolling_hills`, `river_crossing`, `forested_valley`, `hilltop_fortress`) across 3 sizes (`340m`, `520m`, `760m`).
+  - Rivers with bridges and shallow fords, clustered forests with movement drag & missile canopy attenuation, and destructible stone fortifications that collapse into passable rubble breaches.
+- **3D WebGL2 Renderer (`@battlelab/renderer`, Three.js `0.186.1`)**:
+  - Procedural articulated multi-part historical meshes animated on the GPU via custom `onBeforeCompile` vertex shader (`aPartId`, `aAnim`, `aTeamTint`) in `<= 7` instanced draw calls for up to 10,000+ combatants.
+  - Golden-hour sky dome, vertex-colored & detail-textured terrain, waving heraldic regiment banners with live morale bars, instanced arrows/boulders, GPU dust/breach particle FX, adaptive shadow guard, and 4 camera modes (Free-Flight, Ground-Level 1.85m, Top-Down, Formation-Follow).
+- **Interactive Scenario Editor & Lab UI (`apps/web`)**:
+  - Direct 3D terrain drag-and-drop placement & rotation gizmos, formation/army builder, terrain generator, strict JSON save/load with allowlist validation, 5 built-in scenarios (including `Cannae-Inspired Envelopment` default and `10,000-Agent Clash of Empires` benchmark).
+  - Playback controls (Play/Pause, Slow-Mo `0.25×`–`4×`, single-tick Frame Step, Reset, interactive Rewind Timeline Scrubber), Soldier Inspector card, interactive 2D Minimap, live Population & Cohesion curves, CSV/JSON telemetry export, and transparent Epistemic Assumptions panel.
+- **Automated Verification & Benchmarks**:
+  - 15 Vitest automated tests covering determinism, population accounting, NaN/Inf invariants, terrain/river/siege mechanics, serialization/migration, rewind replay, pathological stress tests, 10k stability, and 3D geometry validity.
+  - Headless Node.js benchmark runner (`pnpm bench`) across 1k, 2.4k, 5k, and 10k agents.
