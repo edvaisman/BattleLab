@@ -25,18 +25,48 @@
       "license": "MIT",
       "modifications": "Procedural seamless canvas micro-detail grain texture for terrain blending.",
       "intendedUse": "V1 battlefield terrain surface shading"
+    },
+    {
+      "id": "ext.0ad.antiquity.rome",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/romans/infantry_swordsman_e.xml",
+      "sourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/rome.glb",
+      "sha256": "d294987451f02883705bdff0a42ebe30d92fa20de4011c4435e9241f05629545",
+      "author": "Wildfire Games",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab assembled a visual variant, converted at 0.42 m per scene unit, packed an RGBA atlas, baked idle/march/attack/fall morphs and generated three mesh detail levels.",
+      "intendedUse": "Roman infantry in BattleLab V2"
+    },
+    {
+      "id": "ext.0ad.antiquity.athens",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/athenians/infantry_spearman_e.xml",
+      "sourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/athens.glb",
+      "sha256": "1f930b9130ae62c61cbeac30d921141e0adb15d97b46f30b1f57c44be4cfdef8",
+      "author": "Wildfire Games",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab assembled a visual variant, converted at 0.42 m per scene unit, packed an RGBA atlas, baked idle/march/attack/fall morphs and generated three mesh detail levels.",
+      "intendedUse": "Athenian infantry in BattleLab V2"
+    },
+    {
+      "id": "ext.0ad.antiquity.carthage",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/carthaginians/infantry_spearman_e.xml",
+      "sourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/carthage.glb",
+      "sha256": "cf85307365dd5c7624cb63315eb0c379d2ae4dc3c50e86131fecd7c3e3d4c5a5",
+      "author": "Wildfire Games",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab assembled a visual variant, converted at 0.42 m per scene unit, packed an RGBA atlas, baked idle/march/attack/fall morphs and generated three mesh detail levels.",
+      "intendedUse": "Carthaginian infantry in BattleLab V2"
     }
   ],
   "plannedExternalPacks": [
-    {
-      "id": "ext.0ad.antiquity-pack",
-      "targetVersion": "V2",
-      "sourceUrl": "https://gitea.wildfiregames.com/0ad/0ad",
-      "license": "CC-BY-SA-3.0",
-      "destinationDir": "assets/packs/0ad/",
-      "acquisitionScript": "tools/asset-import/fetch-0ad-notes.md",
-      "notes": "Segregated CC-BY-SA-3.0 historical meshes and animations converted via headless Blender to glTF + 4 LODs."
-    },
     {
       "id": "ext.polyhaven.terrain-pbr",
       "targetVersion": "V2",
