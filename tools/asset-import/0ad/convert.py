@@ -20,6 +20,12 @@ CLIPS = {
 }
 CLIPS["carthage"] = CLIPS["athens"]
 CLIPS["medieval"] = CLIPS["rome"]
+CLIPS["egyptian"] = ["swordsman/idle_ready_shield_02", "swordsman/walk_ready_shield",
+                     "swordsman/attack_melee_shield_02", "death_a"]
+CLIPS["hittite"] = ["spearman/idle_ready_shield", "spearman/walk_ready_shield",
+                    "spearman/attack_melee_01", "death_a"]
+CLIPS["han"] = CLIPS["rome"]
+CLIPS["han_archer"] = ["archer/idle_ready", "archer/walk_ready", "archer/attack_ranged_hip", "death_a"]
 
 # Actor selections. Each row is a rig socket, DAE path, skin path and triangle
 # budget at the two decimated levels. Optional suffixes select child sockets.
@@ -56,6 +62,34 @@ KITS = {
         ("weapon_R", "props/weap_norse_sword", "props/norse_sword.png", 40, 36),
         ("coif", "props/helmet/byza_coif_open_face", "props/helmet/chainmail.png", 40, 12),
     ],
+    "egyptian": [
+        ("body", "skeletal/new/m_tunic_short", "skeletal/egyptian_axemanrg.png", 260, 160),
+        ("head", "props/new/dude_head", "props/head/egyptian_01.png", 40, 16),
+        ("helmet", "props/helmets/egyptian_helmet_a", "props/helmet/egyptian_helmet_a.png", 45, 16),
+        ("shield", "props/shields/egyptian_shield_b", "props/shield/egyptian_shield_b4.png", 22, 14),
+        ("weapon_R", "props/weapons/egyptian_khopesh", "bronze_age_materials.png", 40, 24),
+    ],
+    "hittite": [
+        ("body", "skeletal/new/m_dress_sleeves", "skeletal/pers/padded_01_07.png", 260, 160),
+        ("head", "props/new/head_longhair", "props/head/hele_a.dds", 46, 20),
+        ("helmet", "props/helmets/boar_tusk_helmet_02", "props/helmet/bronze_conical_01.png", 52, 24),
+        ("shield", "props/shields/hitites_shield_01", "props/shield/hitites_rect_01_01.png", 24, 14),
+        ("weapon_R", "props/spear_hoplite", "props/prop_weap.dds", 24, 16),
+    ],
+    "han": [
+        ("body", "skeletal/new/m_armor_pants_tunic_long", "skeletal/han/lamellar_02_lacquered_01.png", 260, 160),
+        ("head", "props/new/dude_head", "props/head/han_a.png", 40, 16),
+        ("helmet", "props/helmet/han_heavy_helmet_b", "props/helmets/han_heavy_helmet_b.png", 82, 28),
+        ("shield", "props/shield/han_02", "props/shield/han_03.dds", 52, 22),
+        ("weapon_R", "props/weapons/sword/weap_han_sword_a", "props/prop_weap.dds", 48, 40),
+    ],
+    "han_archer": [
+        ("body", "skeletal/new/m_tunic_long", "skeletal/han/lamellar_01_lacquered_03.png", 260, 160),
+        ("head", "props/new/dude_head", "props/head/han_d.png", 40, 16),
+        ("helmet", "props/helmet/han_ricehat", "props/helmets/han_ricehat.png", 46, 20),
+        ("weapon_bow", "props/weapons/bow/weap_han_bow", "structural/rome_ballista.png", 68, 36),
+        ("sheath_L", "props/quivers/han_quiver_hip", "props/maur_props_1.png", 30, 12),
+    ],
 }
 # 4 px gutters. Roman shield gets the full height of two cells.
 TILES = [(0, 0, 256, 256), (256, 256, 128, 128), (256, 0, 256, 256),
@@ -87,7 +121,8 @@ def fetch(folder, manifest_path):
                 candidate.replace(dest)
         if sha(dest) != expected:
             raise ValueError(f"Source hash mismatch for {path}")
-        files[path] = dest
+        if path != manifest.get("license", "LICENSE.txt"):
+            files[path] = dest
     return files
 
 
@@ -104,11 +139,29 @@ def values(el, dtype=float):
 
 
 def matrix(node):
-    el = node.find("matrix")
-    return values(el).reshape(4, 4) if el is not None else np.eye(4)
+    # Some older Aristeia props mix parent inverse matrices and TRS.
+    # Compose in Collada document order, including scales below the root.
+    result = np.eye(4)
+    for el in node:
+        transform = np.eye(4)
+        if el.tag == "matrix":
+            transform = values(el).reshape(4, 4)
+        elif el.tag == "translate":
+            transform[:3, 3] = values(el)
+        elif el.tag == "scale":
+            transform = np.diag([*values(el), 1])
+        elif el.tag == "rotate":
+            x, y, z, degrees = values(el)
+            angle = np.deg2rad(degrees)
+            axis = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
+            transform[:3, :3] += np.sin(angle) * axis + (1 - np.cos(angle)) * (axis @ axis)
+        else:
+            continue
+        result = result @ transform
+    return result
 
 
-def motion(path, loop):
+def motion(path, loop, armature="Biped"):
     # Animations are sampled local joint matrices, no IK solver required.
     root = collada(path)
     tracks = {}
@@ -128,7 +181,7 @@ def motion(path, loop):
         for child in node.findall("node"):
             visit(child, pose[node.get("name")])
 
-    visit(root.find(".//visual_scene/node[@name='Biped']"), np.broadcast_to(np.eye(4), (8, 4, 4)))
+    visit(root.find(f".//visual_scene/node[@name='{armature}']"), np.broadcast_to(np.eye(4), (8, 4, 4)))
     return pose
 
 
@@ -138,9 +191,15 @@ def geometry(root):
     polygons = mesh.find("triangles")
     if polygons is None:
         polygons = mesh.find("polylist")
-        assert np.all(values(polygons.find("vcount")) == 3)
     stride = 1 + max(int(i.get("offset")) for i in polygons.findall("input"))
     data = values(polygons.find("p"), int).reshape(-1, stride)
+    if polygons.tag == "polylist":
+        # Split the convex Egyptian prop quads without losing corner UVs.
+        counts = values(polygons.find("vcount"), int)
+        assert np.all((counts == 3) | (counts == 4)) and sum(counts) == len(data)
+        starts = np.cumsum(counts) - counts
+        data = data[[i for start, n in zip(starts, counts)
+                     for j in range(1, n - 1) for i in (start, start + j, start + j + 1)]]
     uv = polygons.find("input[@semantic='TEXCOORD']")
     corners = src[uv.get("source")[1:]].reshape(-1, 2)[data[:, int(uv.get("offset"))]]
     pos = src[mesh.find("vertices/input[@semantic='POSITION']").get("source")[1:]].reshape(-1, 3)
@@ -163,6 +222,46 @@ def skin_body(root, pos, rig):
     return np.einsum("vj,fjxy,vy->fvx", influences, bind, pos, optimize=True)
 
 
+def archer_prop(files, root, pos, rig):
+    # The Han prop has its own four-joint armature. The clip and mesh
+    # use different aliases in the 0 A.D. bow and Han skeleton definitions.
+    ready, active = [motion(files[f"animation/mechanical/weap_bow_{phase}.dae"], True, "Bow_Armature")
+                     for phase in ("ready", "attack")]
+    aliases = {"string": "Bow_String", "base": "Bow_Root",
+               "topBranch": "Bow_Branch_Top", "botBranch": "Bow_Branch_Bot"}
+    local = {key: np.concatenate([ready[joint], ready[joint], active[joint], ready[joint]])
+             for key, joint in aliases.items()}
+    return skin_body(root, pos, {key: rig["prop-weapon_bow"] @ pose for key, pose in local.items()})
+
+
+def settle(frames):
+    """Release a carried prop whose hand motion would take it through the floor."""
+    depth = frames[24:, :, 1].min(axis=1)
+    if depth.min() > -0.10:
+        return
+    start = 24 + int(np.argmax(depth < -0.01))
+    origin = frames[start].mean(axis=0)
+    local = frames[start] - origin
+    _, spread, axes = np.linalg.svd(local, full_matrices=False)
+    up = np.array([0., 1., 0.])
+    # Rest broad props on their large face and narrow props along their
+    # length. Retain the original heading and rigid shape for all frames.
+    normal = axes[2] if spread[0] < 5 * spread[1] else up - axes[0] * axes[0, 1]
+    if np.linalg.norm(normal) < 1e-7:
+        normal = axes[2]
+    normal = normal / np.linalg.norm(normal) * (1 if normal[1] >= 0 else -1)
+    axis = np.cross(normal, up)
+    if np.linalg.norm(axis) < 1e-7:
+        return
+    x, y, z = axis / np.linalg.norm(axis)
+    skew = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
+    for idx in range(start, len(frames)):
+        angle = np.arccos(np.clip(normal[1], 0, 1)) * min(1., (idx - start) / 2)
+        transform = np.eye(3) + np.sin(angle) * skew + (1 - np.cos(angle)) * (skew @ skew)
+        frames[idx] = local @ transform.T + origin
+        frames[idx, :, 1] -= frames[idx, :, 1].min()
+
+
 def extract(files, name, work):
     clips = [motion(files[f"animation/biped/infantry/{clip}.dae"], idx < 3)
              for idx, clip in enumerate(CLIPS[name])]
@@ -175,7 +274,9 @@ def extract(files, name, work):
         root = collada(files[f"meshes/{path}.dae"])
         pos, faces, uv = geometry(root)
         skinned = root.find(".//skin") is not None
-        if skinned:
+        if socket == "weapon_bow":
+            frames = archer_prop(files, root, pos, rig)
+        elif skinned:
             frames = skin_body(root, pos, rig)
         else:
             node = root.find(".//visual_scene/node/instance_geometry/..")
@@ -192,7 +293,10 @@ def extract(files, name, work):
         image = Image.open(files[f"textures/skins/{texture}"]).convert("RGBA")
         if not socket.startswith(("body", "shield", "helmet")):
             image.putalpha(255)
-        image = image.resize((w - 8, h - 8), Image.Resampling.LANCZOS)
+        # Alpha is a player-color mask, not coverage. Premultiplied RGBA
+        # resampling turns the brightest, fully team-tinted texels black.
+        image = Image.merge("RGBA", [ch.resize((w - 8, h - 8), Image.Resampling.LANCZOS)
+                                     for ch in image.split()])
         tile = np.pad(np.asarray(image), ((4, 4), (4, 4), (0, 0)), mode="edge")
         atlas.paste(Image.fromarray(tile), (x, y))
         uv[:, 1] = 1 - uv[:, 1]
@@ -202,6 +306,9 @@ def extract(files, name, work):
     floor = parts["0"][0][:, :, 1].min(axis=1)
     for frames, *_ in parts.values():
         frames[:, :, 1] -= floor[:, None]
+    for idx, (socket, *_) in enumerate(KITS[name]):
+        if socket in ("weapon_bow", "weapon_R", "shield_arm", "sheath_L"):
+            settle(parts[str(idx)][0])
     atlas.save(work / f"{name}.png")
     np.savez(work / f"{name}.npz", **{f"{k}_{i}": v for k, row in parts.items() for i, v in enumerate(row)})
 
@@ -211,10 +318,11 @@ if __name__ == "__main__":
     args.add_argument("cache", type=Path)
     folder = args.parse_args().cache
     files = fetch(folder, "sources.json")
-    mod = fetch(folder / "millennium", "millennium/sources.json")
-    if files.keys() & mod.keys():
-        raise ValueError("Ambiguous asset path")
-    files.update(mod)
+    for pack in ("millennium", "aristeia"):
+        mod = fetch(folder / pack, f"{pack}/sources.json")
+        if files.keys() & mod.keys():
+            raise ValueError(f"Ambiguous asset path in {pack}")
+        files.update(mod)
     with tempfile.TemporaryDirectory() as tmp:
         for model in KITS:
             extract(files, model, Path(tmp))

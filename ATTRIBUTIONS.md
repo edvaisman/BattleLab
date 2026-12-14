@@ -35,6 +35,14 @@ Millennium A.D. art © 2015 The Council of Modders, Fallen Empire Studio, Scion 
 
 This model is distributed under [Creative Commons Attribution-ShareAlike 3.0](http://creativecommons.org/licenses/by-sa/3.0/). Retain both the [Millennium A.D.](./assets/packs/0ad/millennium/LICENSE.txt) and [0 A.D.](./assets/packs/0ad/LICENSE.txt) attribution and license notices. The [Millennium A.D. source manifest](./assets/packs/0ad/millennium/sources.json) lists paths and checksums from [the pinned art revision](https://github.com/0ADMods/millenniumad/tree/91636b405ee8d0088ec3a34fba6074dbd5c9d0f3/art).
 
+### Aristeia and Han infantry
+
+The [Egyptian](assets/packs/0ad/egyptian.glb) and [Hittite](assets/packs/0ad/hittite.glb) characters use Aristeia art © 2015 The Council of Modders, Fallen Empire Studio, Scion Development, together with 0 A.D. art © 2009 [Wildfire Games](http://www.wildfiregames.com/). Keep the [Aristeia notice](assets/packs/0ad/aristeia/LICENSE.txt) and [0 A.D. notice](assets/packs/0ad/LICENSE.txt) with both models. The [Aristeia manifest](assets/packs/0ad/aristeia/sources.json) pins actor, costume, texture and accessory sources to [revision 05acd94](https://github.com/0ADMods/aristeia/tree/05acd94c7b0fa1affc5211f40307238c9a73db61/art).
+
+The [Han infantry](assets/packs/0ad/han.glb) and [Han archer](assets/packs/0ad/han_archer.glb) use 0 A.D. art © 2009 [Wildfire Games](http://www.wildfiregames.com/), including the Han quiver mesh by Stanislas Daniel Claude Dolcini. The [0 A.D. manifest](assets/packs/0ad/sources.json) lists the shared character rigs, animations, parts and textures.
+
+BattleLab contributors assembled costume variants, substituted a hand prop for the Hittite actor, sampled a separate animated accessory for the archer, and baked the same atlas and mesh tiers as the classical models. V2.1 also resamples team masks separately from color and adjusts floor contact in the fall clips of the complete pack. Each adapted model and embedded image remains under [Creative Commons Attribution-ShareAlike 3.0](http://creativecommons.org/licenses/by-sa/3.0/).
+
 ## Spatial audio
 
 Six clips from [Impact Sounds 1.0 by Kenney](https://kenney.nl/assets/impact-sounds) (2019) are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The [pack notice](assets/audio/License.txt) accompanies the samples. See [registry](assets/registry.json) for the exact mirror revision and source and output digests. FFmpeg converted the clips to mono 24 kHz MP3 for browser playback. Wind and horn tones are synthesized locally.

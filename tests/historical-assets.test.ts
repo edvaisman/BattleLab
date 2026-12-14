@@ -14,7 +14,11 @@ const { GLTFLoader }: typeof import('three/examples/jsm/loaders/GLTFLoader.js') 
 
 describe('Cached CC BY-SA historical characters', () => {
   afterEach(() => vi.unstubAllGlobals());
-  it.each(['rome', 'athens', 'carthage', 'medieval'] as const)(
+  const kits = ['rome', 'athens', 'carthage', 'medieval', 'egyptian', 'hittite', 'han', 'han_archer'] as const;
+  it('includes a measurement for every distributed model', () => {
+    expect(Object.keys(metrics).sort()).toEqual([...kits].sort());
+  });
+  it.each(kits)(
     'loads %s with matching geometry and poses at every LOD',
     async (name) => {
       vi.stubGlobal('self', globalThis);
@@ -29,6 +33,13 @@ describe('Cached CC BY-SA historical characters', () => {
       const bytes = readFileSync(`assets/packs/0ad/${name}.glb`);
       const gltf = await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer, '');
       expect(gltf.animations.map((a) => a.name)).toEqual(['idle', 'march', 'attack', 'fall']);
+      expect(gltf.parser.json.asset.copyright).toContain('CC BY-SA 3.0');
+      if (name === 'egyptian' || name === 'hittite') {
+        expect(gltf.parser.json.asset.copyright).toContain('Aristeia');
+      }
+      expect(gltf.parser.json.images).toHaveLength(1);
+      expect(gltf.parser.json.images[0].uri).toBeUndefined();
+      expect(metrics[name]).toHaveLength(3);
       let previousCount = Infinity;
       for (const [lod, measured] of metrics[name].entries()) {
         const model = gltf.scene.getObjectByName(`LOD${lod}`) as Mesh<BufferGeometry, MeshStandardMaterial>;
@@ -88,10 +99,8 @@ describe('Cached CC BY-SA historical characters', () => {
             movement = Math.max(movement, Math.abs(pose.getY(i) - start.getY(i)));
           }
           expect(extent).toBeLessThan(3);
-          if (frame < 24) {
-            expect(foot).toBeCloseTo(0, 4);
-            expect(top).toBeGreaterThan(1.25);
-          }
+          expect(foot).toBeCloseTo(0, 4);
+          if (frame < 24) expect(top).toBeGreaterThan(1.25);
           if (frame % 8 === 4) expect(movement).toBeGreaterThan(0.001);
           if (frame === 31) expect(top).toBeLessThan(0.6);
         }
