@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { overviewIndices } from './TerrainLod.js';
 import { BattlefieldTerrain, SurfaceType } from '@battlelab/terrain';
 import { createTerrainDetailTexture } from './ProceduralTextures.js';
 
@@ -124,11 +125,16 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
     roughness: 0.94,
     metalness: 0.02,
   });
-  const terrMesh = new THREE.Mesh(terrGeo, terrMat);
+  // Share static position, color, normal and UV buffers. Switching cameras changes
+  // just the index buffer. Physics and the close surface retain the full height map.
+  const overview = new THREE.BufferGeometry();
+  for (const [key, attr] of Object.entries(terrGeo.attributes)) overview.setAttribute(key, attr);
+  overview.setIndex(new THREE.BufferAttribute(overviewIndices(terrain), 1));
+  const terrMesh = new THREE.Mesh<THREE.BufferGeometry>(terrGeo, terrMat);
   terrMesh.receiveShadow = true;
   terrMesh.name = 'battlefield-terrain';
   group.add(terrMesh);
-  disposables.push(terrGeo, terrMat);
+  disposables.push(terrGeo, overview, terrMat);
 
   // Ground cover follows the seeded terrain surface. One static batch with a
   // distance fade keeps grass from flashing at the camera's detail threshold.
@@ -417,6 +423,8 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
     waterMesh,
     fortificationVisuals,
     update(timeSec: number, curTerrain: BattlefieldTerrain, cameraHeight = 0) {
+      if (cameraHeight > 64) terrMesh.geometry = overview;
+      else if (cameraHeight < 52) terrMesh.geometry = terrGeo;
       cover.visible = cameraHeight < 60;
       if (waterMesh) {
         waterMesh.position.y = curTerrain.waterLevel + Math.sin(timeSec * 1.6) * 0.06;
