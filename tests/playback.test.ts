@@ -95,3 +95,45 @@ it('discards late frame sequences and messages from a previous reset generation'
     vi.unstubAllGlobals();
   }
 });
+
+it('advances the march clock by actual distance, including while accelerating', async () => {
+  const { FOOT_STRIDE_METRES } = await import('@battlelab/simulation-core');
+  const s = getDefaultScenario();
+  s.formations.forEach((f) => (f.count = 3));
+  s.formations[0].stance = 'advance';
+  s.formations[0].unitType = 'sword_cohort';
+  const sim = new BattleSimulation(s, false);
+  let checked = 0;
+  for (let i = 0; i < 60; i++) {
+    const phase = sim.animLive[1],
+      x = sim.kinematicsA[0],
+      z = sim.kinematicsA[1];
+    sim.step();
+    if (![1, 2, 6].includes(sim.animLive[0])) continue;
+    const distance = Math.hypot(sim.kinematicsA[0] - x, sim.kinematicsA[1] - z);
+    expect(sim.animLive[1] - phase).toBeCloseTo((distance * 2 * Math.PI) / FOOT_STRIDE_METRES, 4);
+    checked++;
+  }
+  expect(checked).toBeGreaterThan(20);
+});
+
+it('blends moving poses in the display copy and drops the transition when seeking', () => {
+  const scenario = getDefaultScenario();
+  scenario.formations.forEach((f) => (f.count = 3));
+  const view = new BattleSimulation(scenario, false);
+  let current!: Frame;
+  const backend = new Playback((frame) => {
+    current = frame;
+  });
+  backend.command({ type: 'init', scenario, generation: 1, budget: 16777216 });
+  applyFrame(view, current, true);
+  for (let i = 1; i <= 5; i++) {
+    backend.command({ type: 'recycle', buffer: current.buffer });
+    backend.command({ type: 'step', sequence: i });
+    new Float32Array(current.buffer)[4] = i === 5 ? 3 : 1;
+    applyFrame(view, current, i === 5);
+    expect(view.animLive[2]).toBeCloseTo(Math.max(0, 0.5 - (i - 1) / 6), 5);
+  }
+  expect(view.animLive[0]).toBe(3);
+  backend.dispose();
+});

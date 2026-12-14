@@ -79,8 +79,7 @@ attribute vec4 aAnim;
 attribute vec4 aTeamTint;
 uniform highp sampler2D motion;
 varying vec4 cloth;
-vec3 animated() {
-  float clipId=aAnim.x;
+vec3 samplePose(float clipId) {
   bool falling=clipId>6.5;
   bool walking=(clipId>0.5 && clipId<2.5) || (clipId>5.5 && !falling);
   int row=falling?24:(walking?8:(clipId>2.5?16:0));
@@ -89,6 +88,12 @@ vec3 animated() {
   vec3 p=texelFetch(motion,ivec2(gl_VertexID,row+a),0).xyz;
   vec3 q=texelFetch(motion,ivec2(gl_VertexID,row+b),0).xyz;
   return mix(p,q,fract(f));
+}
+vec3 animated() {
+  vec3 current=samplePose(aAnim.x);
+  float weight=fract(aAnim.z)*2.;
+  if (weight<.001) return current;
+  return mix(current,samplePose(floor(aAnim.z)),smoothstep(0.,1.,weight));
 }
 `;
 

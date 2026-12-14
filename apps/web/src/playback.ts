@@ -130,6 +130,17 @@ export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean) 
     // simulation's wrap at 100 cycles before interpolating across LOD boundaries.
     const previous = view.animLive[j + 1];
     p[j + 3] = snap ? f[k + 5] : previous > f[k + 5] ? previous - Math.PI * 200 : previous;
+    // The display copy has a spare rate lane. Use its integer part for the
+    // preceding clip and half the remaining blend weight in its fraction.
+    // Reset and seek always show the exact destination pose.
+    const oldClip = view.animLive[j],
+      blend = view.animLive[j + 2];
+    const from = Math.floor(blend);
+    view.animLive[j + 2] = snap
+      ? 0
+      : oldClip !== f[k + 4]
+        ? oldClip + 0.5
+        : from + Math.max(0, blend - from - dt / 0.3);
     view.animLive[j] = f[k + 4];
     view.animLive[j + 1] = f[k + 5];
     view.animLive[j + 3] = f[k + 6];

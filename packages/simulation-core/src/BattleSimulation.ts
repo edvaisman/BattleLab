@@ -38,6 +38,9 @@ const CORR_GAIN = 0.15; // < 1/6 prevents 6-neighbor hexagonal packing oscillati
 const INFANTRY_TURN_RATE = Math.PI; // rad/s
 const CAVALRY_TURN_RATE = 2.25; // rad/s
 const DEATH_DURATION = 0.85; // seconds for non-graphic fall animation
+// Mean planted-foot displacement per full march cycle across the two baked rigs.
+// This only advances the animation clock. Movement is owned by the simulation.
+export const FOOT_STRIDE_METRES = 1.65;
 const SNAPSHOT_INTERVAL_TICKS = 40; // every 2.0 seconds of sim time
 export const DEFAULT_HISTORY_BYTES = 32 * 1024 * 1024;
 
@@ -1079,6 +1082,12 @@ export class BattleSimulation {
         rate = Math.max(0.65, speedNow * 0.38);
       }
 
+      if (def.role !== 'cavalry' && def.role !== 'siege' &&
+        (clip === AnimClipId.MARCH || clip === AnimClipId.CHARGE || clip === AnimClipId.ROUT)) {
+        const dx = kinA[i4] - x, dz = kinA[i4 + 1] - z;
+        const distance = Math.sqrt(dx * dx + dz * dz);
+        rate = dt > 0 ? distance * (2 * Math.PI / FOOT_STRIDE_METRES) / (dt * 5.2) : 0;
+      }
       anim[i4] = clip;
       anim[i4 + 1] = (anim[i4 + 1] + dt * rate * 5.2) % (Math.PI * 200);
       anim[i4 + 2] = rate;

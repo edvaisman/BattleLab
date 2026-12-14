@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { FOOT_STRIDE_METRES } from '@battlelab/simulation-core';
 import { createRequire } from 'node:module';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { BufferGeometry, Mesh, MeshStandardMaterial } from 'three';
@@ -51,6 +52,23 @@ describe('Cached CC BY-SA historical characters', () => {
         expect(geometry.morphTargetsRelative).toBe(true);
         const poses = geometry.morphAttributes.position!;
         expect(poses).toHaveLength(32);
+        if (lod === 0) {
+          // Estimate stride from the median backward displacement of vertices
+          // within 8 cm of the ground in two consecutive walk frames.
+          let stride = 0;
+          for (let t = 0; t < 8; t++) {
+            const a = poses[8 + t],
+              b = poses[8 + ((t + 1) % 8)];
+            const offsets = [];
+            for (let i = 0; i < position.count; i++) {
+              if (position.getY(i) + Math.max(a.getY(i), b.getY(i)) < 0.08)
+                offsets.push(a.getZ(i) - b.getZ(i));
+            }
+            offsets.sort((x, y) => x - y);
+            stride += offsets[Math.floor(offsets.length / 2)];
+          }
+          expect(Math.abs(stride - FOOT_STRIDE_METRES)).toBeLessThan(0.03);
+        }
         for (const [frame, pose] of poses.entries()) {
           expect(pose.count).toBe(position.count);
           let foot = Infinity,
