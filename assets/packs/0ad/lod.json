@@ -1,0 +1,89 @@
+{
+  "athens": [
+    {
+      "vertices": 1399,
+      "triangles": 2002,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 422,
+      "triangles": 450,
+      "errorMetresP50P95Max": [
+        0.00687,
+        0.02432,
+        0.06156
+      ]
+    },
+    {
+      "vertices": 231,
+      "triangles": 214,
+      "errorMetresP50P95Max": [
+        0.01485,
+        0.04732,
+        0.14917
+      ]
+    }
+  ],
+  "carthage": [
+    {
+      "vertices": 1349,
+      "triangles": 1890,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 403,
+      "triangles": 418,
+      "errorMetresP50P95Max": [
+        0.00696,
+        0.02469,
+        0.06421
+      ]
+    },
+    {
+      "vertices": 218,
+      "triangles": 201,
+      "errorMetresP50P95Max": [
+        0.01635,
+        0.05459,
+        0.10153
+      ]
+    }
+  ],
+  "rome": [
+    {
+      "vertices": 1150,
+      "triangles": 1636,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 379,
+      "triangles": 415,
+      "errorMetresP50P95Max": [
+        0.00791,
+        0.0276,
+        0.06715
+      ]
+    },
+    {
+      "vertices": 194,
+      "triangles": 198,
+      "errorMetresP50P95Max": [
+        0.01675,
+        0.05613,
+        0.10318
+      ]
+    }
+  ]
+}
