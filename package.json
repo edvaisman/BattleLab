@@ -1,6 +1,6 @@
 {
   "name": "battlelab",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -13,17 +13,21 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "bench": "tsx tools/benchmarking/run-bench.ts",
-    "validate:assets": "node tools/asset-import/validate-registry.mjs"
+    "validate:assets": "node tools/asset-import/validate-registry.mjs",
+    "smoke": "node tools/smoke.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "@types/three": "^0.186.0",
+    "playwright": "1.56.1",
+    "prettier": "3.6.2",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vite": "^6.2.0",
     "vitest": "^3.0.5"
   },
   "engines": {
-    "node": ">=20.0.0"
-  }
+    "node": ">=22.13.0"
+  },
+  "packageManager": "pnpm@11.25.0"
 }

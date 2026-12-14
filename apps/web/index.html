@@ -13,22 +13,17 @@
       name="description"
       content="Open-source interactive 3D mass battle simulation sandbox and experimental historical laboratory supporting 1,000 to 10,000 individually simulated combatants."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <div id="app">
       <div id="viewport" aria-label="3D Battlefield Viewport"></div>
 
+      <button id="restore-hud" class="ghost-btn glass-panel" type="button">Show controls</button>
       <!-- Top Command Bar -->
       <header id="top-bar" class="glass-panel">
         <div class="brand-group">
           <h1 class="brand-title">BATTLELAB</h1>
-          <span class="version-tag">V1</span>
+          <span class="version-tag">V2</span>
           <select id="preset-select" aria-label="Select Battle Scenario Preset" title="Load a built-in historical or benchmark scenario"></select>
           <div class="segmented" role="group" aria-label="Workspace mode">
             <button id="mode-edit-btn" class="seg-btn active" type="button" title="Position and rotate formations on the 3D battlefield">Edit</button>
@@ -67,7 +62,9 @@
           <button id="toggle-left-btn" class="ghost-btn active" type="button" title="Toggle Scenario Editor panel">Scenario</button>
           <button id="toggle-right-btn" class="ghost-btn active" type="button" title="Toggle Telemetry & Assumptions panel">Lab &amp; Stats</button>
           <button id="toggle-shadows-btn" class="ghost-btn active" type="button" title="Toggle directional shadows">Shadows</button>
-          <button id="help-btn" class="ghost-btn" type="button" title="Camera & Keyboard Shortcuts">?</button>
+          <button id="sound" class="ghost-btn" type="button" aria-pressed="false">Sound</button>
+          <button id="hide-hud" class="ghost-btn" type="button" title="Hide controls (H)">Hide</button>
+          <button id="help-btn"  class="ghost-btn" type="button" title="Camera & Keyboard Shortcuts">?</button>
         </div>
       </header>
 
@@ -107,7 +104,9 @@
             <span>Deployed Formations</span>
             <span id="total-agents-badge" class="mono-num muted">0 agents</span>
           </div>
-          <div id="formation-list" class="formation-list"></div>
+          <p class="helper-tip hidden" id="setup-lock">Reset to edit. Reviewing preserves history until you play or step from an earlier tick.</p>
+          <input type="search" id="filter-units" class="text-input" placeholder="Filter formations or factions" aria-label="Filter formations or factions">
+          <div id="formation-list"  class="formation-list"></div>
 
           <div id="formation-inspector" class="sub-card">
             <div class="section-label">
@@ -144,7 +143,28 @@
                 <span>Facing Angle <strong id="edit-form-facing-val" class="mono-num">0°</strong></span>
                 <input id="edit-form-facing" type="range" min="0" max="360" step="1" />
               </label>
-              <p class="helper-tip">Tip: Drag a formation footprint directly on the 3D terrain to move it, or drag its gold sphere handle to rotate.</p>
+              <div class="two-col">
+                <label class="field-label">Position X<input class="text-input" id="position-x" type="number" step="any"></label>
+                <label class="field-label">Position Z<input class="text-input" id="position-z" type="number" step="any"></label>
+              </div>
+              <label class="field-label">Visual model<select id="model" class="select-input"></select></label>
+              <div class="two-col">
+                <label class="field-label">Game pace ×<input class="text-input" type="number" id="tempo" min="0.75" max="1.25" step="0.05"></label>
+                <label class="field-label">Spacing ×<input class="text-input" type="number" id="spacing" min="0.9" max="1.5" step="0.05"></label>
+              </div>
+              <details id="library">
+                <summary>My unit and faction library</summary>
+                <p class="helper-tip">Save the selected unit, formation and army colors together. Apply any part to another formation. Fictional combinations use uncalibrated game rules.</p>
+                <label class="row-between">Banner trim<input type="color" id="trim" class="color-input"></label>
+                <div class="row-between"><button id="save-template" class="brass-btn compact">Save new</button><button id="copy-template" class="ghost-btn compact">Duplicate</button><button id="reset-template" class="ghost-btn compact">Defaults</button></div>
+                <select class="select-input" id="library-list" aria-label="Saved templates"></select>
+                <div class="row-between"><select id="apply-part" aria-label="Apply which part" class="select-input compact"><option value="all">All parts</option><option value="unit">Unit</option><option value="army">Faction</option><option value="layout">Formation</option></select>
+                <button id="apply-template" class="brass-btn compact">Apply</button>
+                <button id="remove-template" class="danger-btn compact">Delete</button></div>
+                <div class="row-between"><button id="export-library" class="ghost-btn compact">Export library</button><button id="import-library" class="ghost-btn compact">Import library</button><input id="library-file" type="file" hidden accept=".json"></div>
+                <p id="library-status" class="helper-tip" role="status"></p>
+              </details>
+              <p class="helper-tip">Drag a formation footprint directly on the 3D terrain to move it, or drag its gold sphere handle to rotate.</p>
             </div>
           </div>
         </div>
@@ -201,10 +221,14 @@
               <button id="import-scenario-btn" class="ghost-btn" type="button">Load JSON</button>
               <input id="import-file-input" type="file" accept=".json,.battlelab.json" hidden />
             </div>
-            <div id="io-status" class="status-note"></div>
+            <div id="io-status" class="status-note" role="status"></div>
           </div>
           <div class="divider-line"></div>
-          <div id="historical-dossier" class="dossier-box"></div>
+          <p class="helper-tip">Millennium A.D. art © 2015 The Council of Modders, Fallen Empire Studio, Scion Development. 0 A.D. art © 2009 <a href="https://wildfiregames.com/" target="_blank" rel="noopener">Wildfire Games</a>, adapted by BattleLab under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.
+            <a href="https://github.com/edvaisman/BattleLab/blob/main/ATTRIBUTIONS.md" target="_blank" rel="noopener">All credits and changes</a></p>
+          <p class="helper-tip">Sound effects by <a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">Kenney</a> (CC0). Wind and horn tones are synthesized.</p>
+          <p class="helper-tip"><a href="https://github.com/edvaisman/BattleLab/blob/main/docs/historical/v1-scenarios-dossier.md#sources-and-scope-for-v2" target="_blank" rel="noopener">Historical sources and uncertainties</a>. Notes describe the original presets. Edited scenarios use uncalibrated game rules.</p>
+          <div id="historical-dossier"   class="dossier-box"></div>
         </div>
       </aside>
 
@@ -239,7 +263,7 @@
 
         <div id="right-assumptions" class="tab-pane">
           <div class="row-between mb-6">
-            <span class="muted small-text">Adjust simulation parameters transparently</span>
+            <span class="muted small-text">Uncalibrated game settings · Reset to edit</span>
             <button id="reset-assumptions-btn" class="ghost-btn xs" type="button">Defaults</button>
           </div>
           <div id="assumptions-list" class="assumptions-list"></div>
@@ -251,6 +275,13 @@
         </div>
 
         <div id="right-perf" class="tab-pane">
+          <label class="field-label">Sound volume<input id="volume" type="range" min="0" max="1" step="0.01" value="0.45"></label>
+          <label for="quality">Graphics quality</label>
+          <select class="select-input" id="quality">
+            <option value="mobile">Mobile · 0.85× pixels</option>
+            <option value="balanced" selected>Balanced · up to 1.25×</option>
+            <option value="cinematic">Cinematic · up to 2× + shadows</option>
+          </select>
           <div class="section-label"><span>Measured Runtime Telemetry</span></div>
           <div class="metrics-grid">
             <div class="metric-cell"><span class="m-label">FPS</span><strong id="perf-fps" class="mono-num">—</strong></div>
@@ -261,16 +292,26 @@
 
           <div class="section-label mt-10"><span>Population Accounting</span></div>
           <div class="accounting-list mono-num">
+            <div class="acc-row"><span>Historical instances</span><strong id="perf-art"></strong></div>
+            <div class="acc-row"><span>Near / mid / far / tiny</span><strong id="perf-lod"></strong></div>
+            <div class="acc-row"><span>Culled / fallen hidden</span><strong id="perf-culled"></strong></div>
+            <div class="acc-row"><span>Triangles / unit upload</span><strong id="perf-geometry"></strong></div>
+            <div class="acc-row"><span>Geometries / textures</span><strong id="perf-memory"></strong></div>
+            <div class="acc-row"><span>Backend</span><strong id="perf-backend"></strong></div>
+            <div class="acc-row"><span>Actual / requested</span><strong id="perf-factor"></strong></div>
+            <div class="acc-row"><span>Backlog / dropped</span><strong id="perf-backlog"></strong></div>
+            <div class="acc-row"><span>Pose payload / delay</span><strong id="perf-transfer"></strong></div>
+            <div class="acc-row"><span>Retained replay</span><strong id="perf-history"></strong></div>
             <div class="acc-row"><span>Total Represented</span><strong id="acc-total">0</strong></div>
             <div class="acc-row"><span>Individually Simulated</span><strong id="acc-indiv">0</strong></div>
             <div class="acc-row"><span>Aggregate Simulated</span><strong id="acc-agg">0</strong></div>
-            <div class="acc-row"><span>Visually Rendered</span><strong id="acc-rendered">0</strong></div>
+            <div class="acc-row"><span>Submitted agents</span><strong id="acc-rendered">0</strong></div>
             <div class="acc-row"><span>Alive / Routing</span><strong id="acc-alive">0 / 0</strong></div>
             <div class="acc-row"><span>Active Projectiles</span><strong id="acc-proj">0</strong></div>
-            <div class="acc-row"><span>State Hash</span><strong id="acc-hash">00000000</strong></div>
+            <div class="acc-row"><span>Partial fingerprint</span><strong id="acc-hash">00000000</strong></div>
           </div>
           <p class="helper-tip mt-8">
-            V1 simulates every represented combatant individually at fixed 20 Hz with deterministic seeded PRNG. Aggregate hybrid tiers arrive in V4.
+            The clock targets 20 simulation ticks per second. Idle scenes redraw at reduced speed. Submitted counts include instances that may be obscured. Tiny units use animated views of their models. Historical counts include these views. Above 10,000 agents is experimental.
           </p>
         </div>
       </aside>
@@ -328,13 +369,14 @@
           </div>
         </div>
 
-        <div class="rewind-group" title="Scrub timeline to rewind to captured 2s deterministic keyframes">
+        <div class="rewind-group" title="Drag to review. Play or step from the past to branch.">
           <span class="rewind-label">Timeline</span>
           <input id="rewind-slider" type="range" min="0" max="0" value="0" step="1" aria-label="Rewind Simulation Timeline" />
         </div>
 
         <div class="camera-group" role="group" aria-label="Camera modes">
-          <button class="cam-btn active" data-cam="free" type="button" title="WASD + Q/E + Right-drag look">Free</button>
+          <button class="cam-btn" data-cam="orbit" type="button" title="Orbit selected formation (5)">Orbit</button>
+          <button class="cam-btn active"  data-cam="free" type="button" title="WASD + Q/E + Right-drag look">Free</button>
           <button class="cam-btn" data-cam="ground" type="button" title="Eye-level soldier perspective (1.85m)">Ground</button>
           <button class="cam-btn" data-cam="topdown" type="button" title="High tactical map view">Top-Down</button>
           <button class="cam-btn" data-cam="follow" type="button" title="Follow selected or active formation">Follow</button>
@@ -351,12 +393,15 @@
         <div class="modal-card glass-panel">
           <div class="row-between">
             <h3>BattleLab Controls &amp; Lab Guide</h3>
-            <button id="help-close-btn" class="icon-mini-btn" type="button">✕</button>
+            <button id="help-close-btn" class="icon-mini-btn" type="button" aria-label="Close help">✕</button>
           </div>
           <div class="help-grid">
             <div>
               <h4>Camera Navigation</h4>
               <ul>
+                <li><strong>Touch</strong> — Drag to pan, pinch to zoom. Ground view turns with a swipe.</li>
+                <li><strong>1–5</strong> — Free, Ground, Top-Down, Follow, Orbit</li>
+                <li><strong>H</strong> — Hide or restore controls</li>
                 <li><strong>WASD / Arrows</strong> — Move across battlefield</li>
                 <li><strong>Right-Drag</strong> — Look / rotate camera</li>
                 <li><strong>Middle-Drag</strong> — Pan terrain</li>
@@ -373,7 +418,7 @@
                 <li><strong>. (Period)</strong> — Step 1 fixed simulation tick</li>
                 <li><strong>Edit Mode</strong> — Drag footprints &amp; gold handle to place/rotate units</li>
                 <li><strong>Observe Mode</strong> — Click any soldier to inspect HP, stamina &amp; morale</li>
-                <li><strong>1 / 2 / 3 / 4</strong> — Free / Ground / Top-Down / Follow camera</li>
+                <li>Review any retained tick. Playing or stepping from there starts a branch.</li>
               </ul>
             </div>
           </div>

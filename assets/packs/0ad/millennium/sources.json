@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/0ADMods/millenniumad",
+  "revision": "91636b405ee8d0088ec3a34fba6074dbd5c9d0f3",
+  "root": "art/",
+  "license": "license.txt",
+  "sha256": {
+    "license.txt": "247ea9380781c56e71018bb3714faf557192f0c3ad6a3d7d231c6f20f325d0e4",
+    "meshes/props/helmet/byza_coif_open_face.dae": "ffd65f3477e0b8cb171eeb1e7c73c3f7f0aeb86bf8c9413e46468f11f3d0e8df",
+    "meshes/props/helmet/norse_helmet_a.dae": "0da43e16fbb04905868aa52eb7182d703e0bc23f82d9cf5359e7775e43f4e0d0",
+    "meshes/props/shield/shield_norse_round_e.dae": "304da056486e015df97deb42bdcd9d8227375ce9990736f852813f0eb46b59ea",
+    "meshes/props/weap_norse_sword.dae": "fd875dea0184f1eaa0d06d99bb66a16e5043d8814327e073b36e0c1deea5abe0",
+    "textures/skins/props/helmet/chainmail.png": "af9cbeef0c4c8f7055fe17257f327a34910cb6dfc6f85889d6e9024ddd86f274",
+    "textures/skins/props/helmet/norse_helmet.png": "51166a7885a9ba1d157c43ddf8d3a82d04642488f7767a48a2c7dd98b2a212ce",
+    "textures/skins/props/norse_sword.png": "4d20a24a04d5c86aa8a296eb8257e627b0089e207ca998a4ac9c451f83be4e71",
+    "textures/skins/props/shields/iron_swirl_04_white.png": "33dcad217c561e8b00e2a54015d01e929d730241711ee5bcdbf2d9cd2e6850be",
+    "textures/skins/skeletal/norse/elite/chainmail1a.png": "d9e19844488fe7628c6c2db4265993233c95999cd5c7544e08d41165fb69e620"
+  }
+}

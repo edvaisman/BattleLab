@@ -24,18 +24,16 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 ## Version 2 — Historical Depth & Cinematic Quality (Target: 10,000–30,000 Agents)
 
 **Execution order and release criteria:** [Independent V1 audit / V2 plan](./docs/reviews/v1-audit-v2-plan.md).
-- [ ] P0 stabilization: non-destructive replay, full-state determinism verification, schema/editor limits, reproducible active-clash benchmarks and CI/deploy gating
-- [ ] Real imported historical animated asset vertical slice (parallel with stabilization)
-- [ ] Worker simulation backend, explicit clock/backlog telemetry and bounded snapshot memory (#1)
-- [ ] Measured rendering LOD/culling and disposal; honest rendered counts; route improvements (#7)
-- [ ] Automated headless Blender + `@gltf-transform/cli` asset pipeline (modeled on `flanks/tools/blender/`)
-- [ ] License-segregated `0 A.D.` (CC-BY-SA 3.0) historical Collada-to-glTF ingestion with 4-LOD generation and shared texture atlases
-- [ ] GPU-instanced skeletal animation via `three-vat` (`RigVAT` + hierarchical slerp crossfades + stride-matched playback + shadow/crossfade LOD cutoffs)
-- [ ] Multi-era visual library (Bronze Age, Classical Antiquity, Early/High/Late Medieval, Early Gunpowder) with per-instance clothing/shield variation
-- [ ] Spatial WebAudio battlefield ambience & combat foley (CC0 OpenGameArt / Freesound)
-- [ ] Data-driven in-app Unit, Faction, and Formation Template Editor (zero engine code edits required)
-- [ ] Historical battle dossier UI distinguishing documented facts, disputed claims, reconstructions, and abstractions
-- [ ] Benchmarks at 10k, 20k, and 30k agents with V2 vs V1 comparisons & `v2.0.0` release
+- [x] Replay review and branching, full-state tests, shared validation, benchmark artifacts and CI-gated deployment ([#10](https://github.com/edvaisman/BattleLab/issues/10))
+- [x] Worker, clock, transport and byte-budgeted replay with CPU fallback (#1)
+- [x] Pinned Blender conversion, licensed Roman, Athenian, Carthaginian and early medieval Norse kits, four clips and three measured mesh levels plus runtime impostors (#3)
+- [x] Instanced vertex animation, compact transforms, culling, quality settings and resource disposal (#4)
+- [x] Spatial CC0 foley, synthesized wind and horn, volume and mute (#5)
+- [x] Versioned unit, formation and faction design library, historical notes and fictional showcase (#6)
+- [x] Grid navigation, corridor narrowing and dynamic breach invalidation (#7)
+- [x] [1k–30k CPU measurements](benchmarks/v2.md), mobile controls, automated browser verification and release workflow ([#11](https://github.com/edvaisman/BattleLab/pull/11))
+- [ ] Owner hardware measurements and visual review of lighting, animation, transitions, foot placement and mobile usability
+- [ ] Optional follow-up art for more roles and eras, plus further work on 30k tail latency and user-authored obstacles
 
 ---
 

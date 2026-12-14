@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { BattlefieldTerrain } from '@battlelab/terrain';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 
-export type CameraMode = 'free' | 'ground' | 'topdown' | 'follow';
+export type CameraMode = 'free' | 'ground' | 'topdown' | 'follow' | 'orbit';
 
 export class CameraController {
   readonly camera: THREE.PerspectiveCamera;
@@ -13,6 +13,36 @@ export class CameraController {
   pitch = -0.38;
   followFormationIdx = 0;
 
+  private readonly touches = new Map<number, { x: number; z: number }>();
+  private readonly touch = (e: PointerEvent) => {
+    if (e.pointerType !== 'touch') return;
+    if (e.type === 'pointerup' || e.type === 'pointercancel') {
+      this.touches.delete(e.pointerId);
+      return;
+    }
+    const before = this.touches.get(e.pointerId);
+    const next = { x: e.clientX, z: e.clientY };
+    this.touches.set(e.pointerId, next);
+    if (!before) {
+      this.domElement.setPointerCapture(e.pointerId);
+      return;
+    }
+    const dx = next.x - before.x,
+      dz = next.z - before.z;
+    const other = [...this.touches.values()].find((p) => p !== next);
+    if (other && this.mode !== 'ground') {
+      const old = Math.hypot(other.x - before.x, other.z - before.z);
+      const ratio = old / Math.max(1, Math.hypot(other.x - next.x, other.z - next.z));
+      if (old > 5) this.position.y = THREE.MathUtils.clamp(this.position.y * ratio, 4, 480);
+    } else if (this.mode === 'ground') {
+      this.yaw -= dx * 0.007;
+      this.pitch = THREE.MathUtils.clamp(this.pitch - dz * 0.007, -1.35, 0.75);
+    } else {
+      const scale = Math.max(8, this.position.y) / this.domElement.clientHeight;
+      this.position.x += (dx * Math.cos(this.yaw) + dz * Math.sin(this.yaw)) * scale;
+      this.position.z += (-dx * Math.sin(this.yaw) + dz * Math.cos(this.yaw)) * scale;
+    }
+  };
   private readonly keys = new Set<string>();
   private isDraggingLook = false;
   private isDraggingPan = false;
@@ -93,6 +123,8 @@ export class CameraController {
     this.domElement.addEventListener('mousedown', this.onMouseDownBound);
     window.addEventListener('mousemove', this.onMouseMoveBound);
     window.addEventListener('mouseup', this.onMouseUpBound);
+    for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] as const)
+      this.domElement.addEventListener(type, this.touch);
     this.domElement.addEventListener('wheel', this.onWheelBound, { passive: false });
     this.domElement.addEventListener('contextmenu', this.onContextMenuBound);
 
@@ -138,7 +170,11 @@ export class CameraController {
       this.position.set(x, this.position.y, z + 15);
     } else {
       const offsetDist = Math.max(38, Math.min(110, this.position.y * 1.4));
-      this.position.set(x - Math.sin(this.yaw) * offsetDist, Math.max(h + 24, this.position.y), z - Math.cos(this.yaw) * offsetDist);
+      this.position.set(
+        x - Math.sin(this.yaw) * offsetDist,
+        Math.max(h + 24, this.position.y),
+        z - Math.cos(this.yaw) * offsetDist,
+      );
     }
     this.applyCameraTransform();
   }
@@ -146,6 +182,22 @@ export class CameraController {
   update(dt: number, terrain: BattlefieldTerrain, sim: BattleSimulation): void {
     const boost = this.keys.has('ShiftLeft') || this.keys.has('ShiftRight') ? 2.4 : 1.0;
 
+    if (this.mode === 'orbit') {
+      const f = sim.formations[this.followFormationIdx] ?? sim.formations[0];
+      this.yaw += dt * 0.14;
+      const radius = THREE.MathUtils.clamp(f.width * 0.7, 13, 52);
+      const x = f.centroidX - Math.sin(this.yaw) * radius,
+        z = f.centroidZ - Math.cos(this.yaw) * radius;
+      const h = terrain.getHeight(f.centroidX, f.centroidZ);
+      this.position.set(
+        x,
+        Math.max(terrain.getHeight(x, z) + 3, h + radius * 0.28 + Math.sin(this.yaw * 2) * 1.5),
+        z,
+      );
+      this.camera.position.copy(this.position);
+      this.camera.lookAt(f.centroidX, h + 1.4, f.centroidZ);
+      return;
+    }
     if (this.mode === 'follow') {
       let form = sim.formations[this.followFormationIdx];
       if (!form || form.aliveCount === 0) {
@@ -232,6 +284,8 @@ export class CameraController {
     this.domElement.removeEventListener('mousedown', this.onMouseDownBound);
     window.removeEventListener('mousemove', this.onMouseMoveBound);
     window.removeEventListener('mouseup', this.onMouseUpBound);
+    for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] as const)
+      this.domElement.removeEventListener(type, this.touch);
     this.domElement.removeEventListener('wheel', this.onWheelBound);
     this.domElement.removeEventListener('contextmenu', this.onContextMenuBound);
   }

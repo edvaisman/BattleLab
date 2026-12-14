@@ -1,5 +1,7 @@
+import { digestState } from './digest.js';
 import {
   FORMATION_TEMPLATES,
+  validateScenario,
   UNIT_BY_NUMERIC_ID,
   UNIT_CATALOG,
   type ArmyId,
@@ -36,8 +38,11 @@ const CORR_GAIN = 0.15; // < 1/6 prevents 6-neighbor hexagonal packing oscillati
 const INFANTRY_TURN_RATE = Math.PI; // rad/s
 const CAVALRY_TURN_RATE = 2.25; // rad/s
 const DEATH_DURATION = 0.85; // seconds for non-graphic fall animation
+// Mean planted-foot displacement per full march cycle across the two baked rigs.
+// This only advances the animation clock. Movement is owned by the simulation.
+export const FOOT_STRIDE_METRES = 1.65;
 const SNAPSHOT_INTERVAL_TICKS = 40; // every 2.0 seconds of sim time
-const MAX_STORED_SNAPSHOTS = 120; // up to 4 minutes of rewind history
+export const DEFAULT_HISTORY_BYTES = 32 * 1024 * 1024;
 
 export class BattleSimulation {
   readonly scenario: ScenarioV1;
@@ -94,8 +99,14 @@ export class BattleSimulation {
   private formationScratchStamina: Float64Array;
   private formationScratchSlotErr: Float64Array;
 
-  constructor(scenario: ScenarioV1, recordSnapshots = true) {
-    this.scenario = structuredClone(scenario);
+  private readonly checkpointBytes: number[] = [];
+  private retainedBytes = 0;
+  private latestTick = 0;
+
+  constructor(scenario: ScenarioV1, private readonly recordHistory = true, readonly historyBudget = DEFAULT_HISTORY_BYTES) {
+    const result = validateScenario(scenario);
+    if (!result.ok || !result.value) throw new RangeError(result.errors.join(', '));
+    this.scenario = result.value;
     this.assumptions = { ...this.scenario.assumptions };
     this.terrain = new BattlefieldTerrain(this.scenario.terrain);
     this.rng = new SeededRng(this.scenario.seed);
@@ -138,9 +149,7 @@ export class BattleSimulation {
     this.spawnFormations();
     this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
 
-    if (recordSnapshots) {
-      this.snapshots.push(this.captureSnapshot());
-    }
+    if (recordHistory) this.checkpoint();
   }
 
   private spawnFormations(): void {
@@ -149,6 +158,14 @@ export class BattleSimulation {
       const fp = this.scenario.formations[fIdx];
       const def = UNIT_CATALOG[fp.unitType];
       const layout = buildFormationSlots(fp.count, fp.shape, def.radius);
+      if(fp.spacing !== undefined) {
+        layout.width *= fp.spacing;
+        layout.depth *= fp.spacing;
+        for(let j=0;j<fp.count;j++) {
+          layout.localX[j]*=fp.spacing;
+          layout.localZ[j]*=fp.spacing;
+        }
+      }
       const facing = normalizeAngle(fp.facing);
       const sinF = Math.sin(facing);
       const cosF = Math.cos(facing);
@@ -256,11 +273,58 @@ export class BattleSimulation {
     }
   }
 
-  updateAssumptions(patch: Partial<SimulationAssumptions>): void {
-    Object.assign(this.assumptions, patch);
+  get historyStats() {
+    const first = this.snapshots[0]?.tick ?? this.tick;
+    return { first, last: this.latestTick, bytes: this.retainedBytes, checkpoints: this.snapshots.length,
+      seconds: (this.latestTick - first) * FIXED_DT };
+  }
+
+  private checkpoint(): void {
+    const snap = this.captureSnapshot();
+    // Exact typed payload + UTF-8 serialized scalar metadata. JS object overhead varies by VM.
+    const metadata: Record<string, unknown> = {};
+    let bytes = 0;
+    for (const [key, value] of Object.entries(snap)) {
+      if (ArrayBuffer.isView(value)) bytes += value.byteLength;
+      else metadata[key] = value;
+    }
+    bytes += new TextEncoder().encode(JSON.stringify(metadata)).byteLength;
+    if (bytes > this.historyBudget) throw new RangeError('History budget too small for a checkpoint');
+    while (this.retainedBytes + bytes > this.historyBudget) {
+      this.retainedBytes -= this.checkpointBytes.shift()!;
+      this.snapshots.shift();
+    }
+    this.snapshots.push(snap);
+    this.checkpointBytes.push(bytes);
+    this.retainedBytes += bytes;
+  }
+
+  /** Review any retained tick without losing the future or replaying one-shot events. */
+  seek(tick: number): void {
+    const {first, last} = this.historyStats;
+    if (!Number.isInteger(tick) || tick < first || tick > last || !this.snapshots.length) {
+      throw new RangeError('Tick outside retained history');
+    }
+    let index = this.snapshots.length - 1;
+    while (this.snapshots[index].tick > tick) index--;
+    this.restoreSnapshot(this.snapshots[index]);
+    while (this.tick < tick) this.step(FIXED_DT, false);
+    this.recentEvents.length = 0;
+  }
+
+  branchHere(): void {
+    while (this.snapshots.length && this.snapshots[this.snapshots.length - 1].tick > this.tick) {
+      this.snapshots.pop();
+      this.retainedBytes -= this.checkpointBytes.pop()!;
+    }
+    this.latestTick = this.tick;
+    if (this.recordHistory && this.snapshots.at(-1)?.tick !== this.tick) this.checkpoint();
   }
 
   step(dt = FIXED_DT, recordSnapshots = true): void {
+    if (recordSnapshots && this.recordHistory && this.tick < this.latestTick) {
+      throw new Error('Reviewing history. Call branchHere before resuming.');
+    }
     this.tick++;
     this.time = this.tick * dt;
 
@@ -292,12 +356,8 @@ export class BattleSimulation {
     }
 
     // 7. Rewind keyframe capture
-    if (recordSnapshots && this.tick % SNAPSHOT_INTERVAL_TICKS === 0) {
-      this.snapshots.push(this.captureSnapshot());
-      if (this.snapshots.length > MAX_STORED_SNAPSHOTS) {
-        this.snapshots.shift();
-      }
-    }
+    this.latestTick = Math.max(this.latestTick, this.tick);
+    if (recordSnapshots && this.recordHistory && this.tick % SNAPSHOT_INTERVAL_TICKS === 0) this.checkpoint();
   }
 
   private updateFormations(stepDt: number): void {
@@ -332,8 +392,9 @@ export class BattleSimulation {
       const s = this.slotIndex[i];
       const sinF = Math.sin(form.facing);
       const cosF = Math.cos(form.facing);
-      const lx = form.slotLocalX[s];
-      const lz = form.slotLocalZ[s];
+      const narrow = form.colsEff < form.cols;
+      const lx = narrow ? ((s % form.colsEff) - (form.colsEff-1)/2)*form.width/Math.max(1,form.cols-1) : form.slotLocalX[s];
+      const lz = narrow ? form.depth/2 - Math.floor(s/form.colsEff)*FORMATION_TEMPLATES[form.shape].spacingZ : form.slotLocalZ[s];
       const slotX = form.anchorX + lx * cosF + lz * sinF;
       const slotZ = form.anchorZ - lx * sinF + lz * cosF;
       this.formationScratchSlotErr[fIdx] += Math.hypot(x - slotX, z - slotZ);
@@ -531,10 +592,11 @@ export class BattleSimulation {
           form.anchorZ = res.z;
         } else if (distToTarget > idealRange && distToTarget > 0.1) {
           const wp = this.terrain.computeRouteWaypoint(form.anchorX, form.anchorZ, goalX, goalZ);
+          form.colsEff = this.corridorColumns(form,wp.width);
           const wx = wp.x - form.anchorX;
           const wz = wp.z - form.anchorZ;
           const wd = Math.hypot(wx, wz);
-          if (wd > 1) {
+          if (wd > (Number.isFinite(wp.width) ? .9 : 1)) {
             const move = Math.min(wd, def.speed * 0.85 * stepDt);
             const res = this.terrain.resolveObstacles(
               form.anchorX + (wx / wd) * move,
@@ -563,18 +625,19 @@ export class BattleSimulation {
       }
 
       const wp = this.terrain.computeRouteWaypoint(form.anchorX, form.anchorZ, goalX, goalZ);
+      form.colsEff = this.corridorColumns(form,wp.width);
       const wx = wp.x - form.anchorX;
       const wz = wp.z - form.anchorZ;
       const wd = Math.hypot(wx, wz);
 
-      if (wd > 1.5) {
+      if (wd > (Number.isFinite(wp.width) ? .9 : 1.5)) {
         form.targetFacing = Math.atan2(wx, wz);
         const turnRate = def.role === 'cavalry' ? 1.7 : 1.35;
         form.facing = stepAngleToward(form.facing, form.targetFacing, turnRate * stepDt);
 
         // Anchor wait-for-stragglers + combat slowdown so formations stay coherent
         const lag = Math.hypot(form.centroidX - form.anchorX, form.centroidZ - form.anchorZ);
-        let speedScale = tpl.speedMultiplier;
+        let speedScale = tpl.speedMultiplier * (this.scenario.formations[form.index].tempo ?? 1);
         if (form.stance === 'charge' && distToTarget < 64) speedScale *= 1.32;
         if (lag > 12) speedScale *= 0.32;
         if (form.engagedCount > form.aliveCount * 0.28) speedScale *= 0.35;
@@ -593,6 +656,12 @@ export class BattleSimulation {
         form.anchorZ = res.z;
       }
     }
+  }
+
+  private corridorColumns(form:FormationRuntimeState,width:number) {
+    const spacing=form.width/Math.max(1,form.cols-1);
+    const desired=Math.max(1,Math.min(form.cols,Math.floor(width/spacing)));
+    return Math.max(form.colsEff-2,Math.min(form.colsEff+2,desired));
   }
 
   private selectTargetFormation(form: FormationRuntimeState): number {
@@ -678,6 +747,7 @@ export class BattleSimulation {
     const slopeScale = assumptions.terrainSlopeEffect;
     const fatigueMult = assumptions.fatigueRate;
 
+    let lastFormation = -1, sinF = 0, cosF = 1;
     for (let i = 0; i < count; i++) {
       const id = idArr[i];
       const life = unpackLifecycle(id);
@@ -726,10 +796,14 @@ export class BattleSimulation {
 
       // Compute world slot position
       const s = this.slotIndex[i];
-      const sinF = Math.sin(form.facing);
-      const cosF = Math.cos(form.facing);
-      const lx = form.slotLocalX[s];
-      const lz = form.slotLocalZ[s];
+      if (lastFormation !== fIdx) {
+        lastFormation = fIdx;
+        sinF = Math.sin(form.facing);
+        cosF = Math.cos(form.facing);
+      }
+      const narrow = form.colsEff < form.cols;
+      const lx = narrow ? ((s % form.colsEff) - (form.colsEff-1)/2)*form.width/Math.max(1,form.cols-1) : form.slotLocalX[s];
+      const lz = narrow ? form.depth/2 - Math.floor(s/form.colsEff)*FORMATION_TEMPLATES[form.shape].spacingZ : form.slotLocalZ[s];
       const slotX = form.anchorX + lx * cosF + lz * sinF;
       const slotZ = form.anchorZ - lx * sinF + lz * cosF;
 
@@ -921,7 +995,7 @@ export class BattleSimulation {
       if (life === LifecycleState.ALIVE) {
         baseMaxSpeed *= tpl.speedMultiplier;
       }
-      baseMaxSpeed *= stamSpeedMul;
+      baseMaxSpeed *= stamSpeedMul * (this.scenario.formations[fIdx].tempo ?? 1);
 
       let desVx = 0;
       let desVz = 0;
@@ -1008,6 +1082,12 @@ export class BattleSimulation {
         rate = Math.max(0.65, speedNow * 0.38);
       }
 
+      if (def.role !== 'cavalry' && def.role !== 'siege' &&
+        (clip === AnimClipId.MARCH || clip === AnimClipId.CHARGE || clip === AnimClipId.ROUT)) {
+        const dx = kinA[i4] - x, dz = kinA[i4 + 1] - z;
+        const distance = Math.sqrt(dx * dx + dz * dz);
+        rate = dt > 0 ? distance * (2 * Math.PI / FOOT_STRIDE_METRES) / (dt * 5.2) : 0;
+      }
       anim[i4] = clip;
       anim[i4 + 1] = (anim[i4 + 1] + dt * rate * 5.2) % (Math.PI * 200);
       anim[i4 + 2] = rate;
@@ -1564,17 +1644,22 @@ export class BattleSimulation {
     for (const f of this.formations) {
       const s = out[f.armyId];
       s.initial += f.initialCount;
-      s.alive += f.aliveCount;
-      s.routing += f.routingCount;
-      s.fighting += f.aliveCount - f.routingCount;
-      s.casualties += f.initialCount - f.aliveCount;
-      s.kills += f.kills;
-      if (f.aliveCount > 0) {
-        s.avgMorale += f.morale * f.aliveCount;
-        s.avgCohesion += f.cohesion * f.aliveCount;
-        s.avgStamina += f.avgStamina * f.aliveCount;
-        weight[f.armyId] += f.aliveCount;
+      // Decision metrics are sampled at 4Hz. Count current lifecycle flags for reporting.
+      let alive = 0, routing = 0;
+      for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+        const life = unpackLifecycle(this.identityPacked[i]);
+        if (life <= LifecycleState.ROUTING) alive++;
+        if (life === LifecycleState.ROUTING) routing++;
       }
+      s.alive += alive;
+      s.routing += routing;
+      s.fighting += alive - routing;
+      s.casualties += f.initialCount - alive;
+      s.kills += f.kills;
+      s.avgMorale += f.morale * alive;
+      s.avgCohesion += f.cohesion * alive;
+      s.avgStamina += f.avgStamina * alive;
+      weight[f.armyId] += alive;
     }
 
     for (let a = 0; a < 2; a++) {
@@ -1687,8 +1772,15 @@ export class BattleSimulation {
       projVel: this.projVel.slice(0, p3),
       projMeta: this.projMeta.slice(0, p4),
       projFlags: this.projFlags.slice(0, this.projCount),
+      assumptions: { ...this.assumptions },
       fortHp: this.terrain.cloneFortificationHp(),
-      formations: this.formations.map((f) => ({
+      formations: this.captureFormations(),
+    };
+  }
+
+  captureFormations(): SimSnapshot['formations'] {
+    return this.formations.map((f) => ({
+        stance: f.stance,
         aliveCount: f.aliveCount,
         routingCount: f.routingCount,
         engagedCount: f.engagedCount,
@@ -1714,11 +1806,11 @@ export class BattleSimulation {
         targetFormationIdx: f.targetFormationIdx,
         flankPhase: f.flankPhase,
         lastCloseRanksTick: f.lastCloseRanksTick,
-      })),
-    };
+      }));
   }
 
   restoreSnapshot(snap: SimSnapshot): void {
+    Object.assign(this.assumptions, snap.assumptions);
     this.tick = snap.tick;
     this.time = snap.time;
     this.rng.setState(snap.rngState);
@@ -1753,18 +1845,15 @@ export class BattleSimulation {
     this.recentEvents.length = 0;
     this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
 
-    // Trim future snapshots beyond restored tick so new timeline stays consistent
-    while (this.snapshots.length > 0 && this.snapshots[this.snapshots.length - 1].tick > snap.tick) {
-      this.snapshots.pop();
-    }
-    if (this.snapshots.length === 0 || this.snapshots[this.snapshots.length - 1].tick !== snap.tick) {
-      this.snapshots.push(snap);
-    }
   }
 
-  /**
-   * Computes a fast FNV-1a checksum over core simulation arrays for deterministic regression testing.
-   */
+  /** Includes immutable world inputs plus all future-affecting state, excluding derived caches and UI events. */
+  getStateDigest(): string {
+    return digestState({ scenario: this.scenario, maxHp: this.maxHp, snapshot: this.captureSnapshot(),
+      formations: this.formations });
+  }
+
+  /** Partial, quantized HUD fingerprint retained for comparison with V1 benchmarks. */
   getStateHash(): string {
     let h = 2166136261 >>> 0;
     const mix = (v: number): void => {

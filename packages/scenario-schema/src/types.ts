@@ -123,7 +123,16 @@ export interface ArmyConfig {
   secondaryColor: string;
 }
 
+export const MODEL_NAMES = {
+  auto: 'Match faction', procedural: 'Original V1', rome: 'Roman cohort',
+  athens: 'Athenian hoplite', carthage: 'Carthaginian infantry', medieval: 'Norse infantry'
+} as const;
+export type ModelId = keyof typeof MODEL_NAMES;
+
 export interface FormationPlacement {
+  model?: ModelId;
+  tempo?: number;
+  spacing?: number;
   id: string;
   name: string;
   armyId: ArmyId;

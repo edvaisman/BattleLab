@@ -13,6 +13,7 @@ export class MinimapCanvas {
   private readonly bgCanvas: HTMLCanvasElement;
   private readonly bgCtx: CanvasRenderingContext2D;
   private readonly size = 184;
+  private terrainKey = '';
 
   constructor(canvas: HTMLCanvasElement, onNavigate: (worldX: number, worldZ: number) => void) {
     this.canvas = canvas;
@@ -44,6 +45,8 @@ export class MinimapCanvas {
 
   bakeTerrain(sim: BattleSimulation): void {
     const t = sim.terrain;
+    const key = JSON.stringify(t.config);
+    if (this.terrainKey === key) return;
     const s = this.size;
     const img = this.bgCtx.createImageData(s, s);
     const data = img.data;
@@ -87,6 +90,7 @@ export class MinimapCanvas {
       }
     }
     this.bgCtx.putImageData(img, 0, 0);
+    this.terrainKey = key;
   }
 
   render(

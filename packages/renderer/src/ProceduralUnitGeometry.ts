@@ -392,14 +392,65 @@ function buildSiegeOnagerGeometry(): THREE.BufferGeometry {
   const stone = 0x99958b;
 
   // Heavy wheeled siege chassis beams
-  parts.push({ geom: new THREE.BoxGeometry(0.32, 0.35, 3.8), partId: PART_TORSO, tintMask: 0, color: timber, px: -0.95, py: 0.65 });
-  parts.push({ geom: new THREE.BoxGeometry(0.32, 0.35, 3.8), partId: PART_TORSO, tintMask: 0, color: timber, px: 0.95, py: 0.65 });
-  parts.push({ geom: new THREE.BoxGeometry(2.2, 0.32, 0.38), partId: PART_TORSO, tintMask: 0, color: darkWood, py: 0.65, pz: 1.45 });
-  parts.push({ geom: new THREE.BoxGeometry(2.2, 0.32, 0.38), partId: PART_TORSO, tintMask: 0, color: darkWood, py: 0.65, pz: -1.45 });
+  parts.push({
+    geom: new THREE.BoxGeometry(0.32, 0.35, 3.8),
+    partId: PART_TORSO,
+    tintMask: 0,
+    color: timber,
+    px: -0.95,
+    py: 0.65,
+  });
+  parts.push({
+    geom: new THREE.BoxGeometry(0.32, 0.35, 3.8),
+    partId: PART_TORSO,
+    tintMask: 0,
+    color: timber,
+    px: 0.95,
+    py: 0.65,
+  });
+  parts.push({
+    geom: new THREE.BoxGeometry(2.2, 0.32, 0.38),
+    partId: PART_TORSO,
+    tintMask: 0,
+    color: darkWood,
+    py: 0.65,
+    pz: 1.45,
+  });
+  parts.push({
+    geom: new THREE.BoxGeometry(2.2, 0.32, 0.38),
+    partId: PART_TORSO,
+    tintMask: 0,
+    color: darkWood,
+    py: 0.65,
+    pz: -1.45,
+  });
   // Upright torsion stop-frame
-  parts.push({ geom: new THREE.BoxGeometry(0.28, 1.8, 0.3), partId: PART_TORSO, tintMask: 0, color: timber, px: -0.88, py: 1.55, pz: 0.65 });
-  parts.push({ geom: new THREE.BoxGeometry(0.28, 1.8, 0.3), partId: PART_TORSO, tintMask: 0, color: timber, px: 0.88, py: 1.55, pz: 0.65 });
-  parts.push({ geom: new THREE.BoxGeometry(2.15, 0.32, 0.34), partId: PART_TORSO, tintMask: 0.7, color: 0xffffff, py: 2.35, pz: 0.65 });
+  parts.push({
+    geom: new THREE.BoxGeometry(0.28, 1.8, 0.3),
+    partId: PART_TORSO,
+    tintMask: 0,
+    color: timber,
+    px: -0.88,
+    py: 1.55,
+    pz: 0.65,
+  });
+  parts.push({
+    geom: new THREE.BoxGeometry(0.28, 1.8, 0.3),
+    partId: PART_TORSO,
+    tintMask: 0,
+    color: timber,
+    px: 0.88,
+    py: 1.55,
+    pz: 0.65,
+  });
+  parts.push({
+    geom: new THREE.BoxGeometry(2.15, 0.32, 0.34),
+    partId: PART_TORSO,
+    tintMask: 0.7,
+    color: 0xffffff,
+    py: 2.35,
+    pz: 0.65,
+  });
   // 4 Heavy spoked-look wheels
   for (const wx of [-1.22, 1.22]) {
     for (const wz of [-1.2, 1.2]) {
@@ -576,54 +627,19 @@ export function buildUnitGeometry(unitType: UnitTypeId): THREE.BufferGeometry {
   return bakeAndMergeParts(parts);
 }
 
-/**
- * Custom MeshStandardMaterial with GPU-driven procedural articulation via `onBeforeCompile`.
- * Animates legs, weapons, shields, capes, horses, and fall-over defeat for 10,000+ instances
- * in 1 draw call per archetype with zero per-frame CPU skeletal bone work.
- */
-export function createAnimatedSoldierMaterial(isMounted: boolean): THREE.MeshStandardMaterial {
-  const mat = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    roughness: 0.72,
-    metalness: 0.18,
-  });
-
-  mat.onBeforeCompile = (shader) => {
-    shader.uniforms.uIsMounted = { value: isMounted ? 1.0 : 0.0 };
-
-    shader.vertexShader = shader.vertexShader
-      .replace(
-        '#include <common>',
-        `#include <common>
-        attribute float aPartId;
-        attribute float aTintMask;
-        attribute vec4 aAnim;     // x: clipId, y: phase, z: rate, w: deathProgress
-        attribute vec4 aTeamTint; // rgb: faction primary color, a: variant shade
-        uniform float uIsMounted;
-        varying float vTintMask;
-        varying vec4 vTeamTint;
-        varying float vStateDim;
-
+// Used by the lit mesh, its depth pass and the distant view atlas.
+export const articulation = `
         vec3 rotXAround(vec3 p, float pivotY, float pivotZ, float ang) {
           float s = sin(ang);
           float c = cos(ang);
           vec3 q = vec3(p.x, p.y - pivotY, p.z - pivotZ);
           return vec3(q.x, q.y * c - q.z * s + pivotY, q.y * s + q.z * c + pivotZ);
         }
-        `,
-      )
-      .replace(
-        '#include <begin_vertex>',
-        `#include <begin_vertex>
-        vTintMask = aTintMask;
-        vTeamTint = aTeamTint;
 
-        float clip = aAnim.x;
-        float ph = aAnim.y;
-        float deathP = aAnim.w;
-
-        // Dim routing (clip 6) and fallen (clip 7) subtly for tactical readability
-        vStateDim = clip > 6.5 ? 0.58 : (clip > 5.5 ? 0.76 : 1.0);
+      vec3 articulate(vec3 transformed, vec4 anim) {
+        float clip = anim.x;
+        float ph = anim.y;
+        float deathP = anim.w;
 
         float moving = (clip > 0.5 && clip < 2.5) || (clip > 5.5 && clip < 6.5) ? 1.0 : 0.0;
         float charging = (clip > 1.5 && clip < 2.5) ? 1.0 : 0.0;
@@ -684,6 +700,49 @@ export function createAnimatedSoldierMaterial(isMounted: boolean): THREE.MeshSta
             transformed.y += abs(sin(ph * 1.35)) * (0.11 + charging * 0.06) * moving;
           }
         }
+        return transformed;
+      }
+`;
+
+/**
+ * Custom MeshStandardMaterial with GPU-driven procedural articulation via `onBeforeCompile`.
+ * Animates legs, weapons, shields, capes, horses, and fall-over defeat for 10,000+ instances
+ * in 1 draw call per archetype with zero per-frame CPU skeletal bone work.
+ */
+export function createAnimatedSoldierMaterial(isMounted: boolean): THREE.MeshStandardMaterial {
+  const mat = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.72,
+    metalness: 0.18,
+  });
+
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uIsMounted = { value: isMounted ? 1.0 : 0.0 };
+
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+        attribute float aPartId;
+        attribute float aTintMask;
+        attribute vec4 aAnim;     // x: clipId, y: phase, z: rate, w: deathProgress
+        attribute vec4 aTeamTint; // rgb: faction primary color, a: variant shade
+        uniform float uIsMounted;
+        varying float vTintMask;
+        varying vec4 vTeamTint;
+        varying float vStateDim;
+
+        ${articulation}
+        `,
+      )
+      .replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        vTintMask = aTintMask;
+        vTeamTint = aTeamTint;
+
+        transformed = articulate(transformed, aAnim);
+        vStateDim = aAnim.x > 6.5 ? 0.58 : (aAnim.x > 5.5 ? 0.76 : 1.0);
         `,
       );
 
@@ -706,6 +765,40 @@ export function createAnimatedSoldierMaterial(isMounted: boolean): THREE.MeshSta
       );
   };
 
-  mat.customProgramCacheKey = () => (isMounted ? 'battlelab-soldier-mounted-v1' : 'battlelab-soldier-foot-v1');
+  mat.customProgramCacheKey = () =>
+    isMounted ? 'battlelab-soldier-mounted-v1' : 'battlelab-soldier-foot-v1';
   return mat;
+}
+
+// Low-poly silhouettes for V1 fallback units beyond the readable detail radius.
+export function buildDistantUnit(unit: UnitTypeId): THREE.BufferGeometry {
+  const mounted = unit === 'cavalry';
+  const lift = mounted ? 0.95 : 0;
+  const parts: PartSpec[] = [];
+  function box(w: number, h: number, d: number, y: number, z: number, mask: number, partId = 0, x = 0) {
+    parts.push({
+      geom: new THREE.BoxGeometry(w, h, d),
+      partId,
+      tintMask: mask,
+      color: 0x908678,
+      px: x,
+      py: y,
+      pz: z,
+    });
+  }
+  if (unit === 'siege_onager') {
+    box(2.5, 1.4, 3.4, 0.7, 0, 0.25);
+    box(0.3, 2.1, 0.3, 1.85, 0, 0);
+  } else {
+    if (mounted) {
+      box(0.86, 1.15, 2.2, 0.97, 0, 0);
+      box(0.53, 0.92, 0.62, 1.61, 1, 0);
+    }
+    box(0.56, 0.77, 0.34, 1.1 + lift, 0, 0.87);
+    box(0.36, 0.38, 0.36, 1.66 + lift, 0, 0.12);
+    if (!mounted) for (const x of [-0.15, 0.15]) box(0.21, 0.72, 0.23, 0.36, 0, 0.1, x < 0 ? 2 : 3, x);
+    if (unit === 'spear_phalanx') box(0.055, 3, 0.055, 1.8, 0.18, 0.12, 4, 0.45);
+    if (unit !== 'archers') box(0.65, 0.78, 0.12, 1.04 + lift, 0.28, 0.7, 5, -0.25);
+  }
+  return bakeAndMergeParts(parts);
 }

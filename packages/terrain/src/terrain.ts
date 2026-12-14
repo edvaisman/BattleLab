@@ -1,3 +1,4 @@
+import { NavigationGrid } from './navigation.js';
 import { BATTLEFIELD_DIMENSIONS, type TerrainConfig } from '@battlelab/scenario-schema';
 import { fbm2D, TerrainRng } from './noise.js';
 
@@ -117,8 +118,7 @@ export class BattlefieldTerrain {
     this.riverAmp = Math.min(26, this.depth * 0.055);
     this.hasRiver = config.preset === 'river_crossing' || config.riverWidth > 0.05;
     this.riverHalfWidth = this.hasRiver ? 8 + Math.max(0.25, config.riverWidth) * 14 : 0;
-    this.hasFortifications =
-      config.preset === 'hilltop_fortress' || config.fortificationStrength > 0.1;
+    this.hasFortifications = config.preset === 'hilltop_fortress' || config.fortificationStrength > 0.1;
 
     if (this.hasRiver) {
       this.buildCrossings();
@@ -176,7 +176,8 @@ export class BattlefieldTerrain {
       const northRidge = Math.exp(-Math.pow((z + 82) / 56, 2)) * 16.5 * hillScale;
       const southRidge = Math.exp(-Math.pow((z - 86) / 60, 2)) * 14.5 * hillScale;
       const westKnoll = Math.exp(-(Math.pow((x + 110) / 58, 2) + Math.pow(z / 68, 2))) * 11 * hillScale;
-      const eastKnoll = Math.exp(-(Math.pow((x - 115) / 58, 2) + Math.pow((z + 10) / 68, 2))) * 10 * hillScale;
+      const eastKnoll =
+        Math.exp(-(Math.pow((x - 115) / 58, 2) + Math.pow((z + 10) / 68, 2))) * 10 * hillScale;
       h += northRidge + southRidge + westKnoll + eastKnoll;
     } else if (this.config.preset === 'forested_valley') {
       // Winding road down center (x near 0), forested ridges rising steeply on both flanks
@@ -284,8 +285,16 @@ export class BattlefieldTerrain {
       const x1 = x0 + segLen;
       const cx = (x0 + x1) * 0.5;
       const isGate = i === Math.floor(segCount / 2);
-      const isTower = i === 0 || i === segCount - 1 || i === Math.floor(segCount / 2) - 1 || i === Math.floor(segCount / 2) + 1;
-      const maxHp = isGate ? Math.round(1450 * strength) : isTower ? Math.round(3200 * strength) : Math.round(2300 * strength);
+      const isTower =
+        i === 0 ||
+        i === segCount - 1 ||
+        i === Math.floor(segCount / 2) - 1 ||
+        i === Math.floor(segCount / 2) + 1;
+      const maxHp = isGate
+        ? Math.round(1450 * strength)
+        : isTower
+          ? Math.round(3200 * strength)
+          : Math.round(2300 * strength);
       const height = isTower ? 10.5 : isGate ? 7.2 : 7.8;
       const thickness = isTower ? 7.2 : 4.8;
       this.fortifications.push({
@@ -311,7 +320,7 @@ export class BattlefieldTerrain {
 
   private populateVegetationAndRocks(rng: TerrainRng): void {
     const density = this.config.forestDensity;
-    const maxTrees = Math.floor((this.width * this.depth) / 420 * density);
+    const maxTrees = Math.floor(((this.width * this.depth) / 420) * density);
 
     for (let i = 0; i < maxTrees * 2.2 && this.trees.length < maxTrees; i++) {
       const x = rng.range(-this.halfW + 14, this.halfW - 14);
@@ -386,7 +395,11 @@ export class BattlefieldTerrain {
       const x = rng.range(-this.halfW + 16, this.halfW - 16);
       const z = rng.range(-this.halfD + 16, this.halfD - 16);
       const surface = this.getSurfaceAt(x, z);
-      if (surface === SurfaceType.DEEP_WATER || surface === SurfaceType.BRIDGE || surface === SurfaceType.ROAD) {
+      if (
+        surface === SurfaceType.DEEP_WATER ||
+        surface === SurfaceType.BRIDGE ||
+        surface === SurfaceType.ROAD
+      ) {
         continue;
       }
       const slope = this.getSlopeMagnitude(x, z);
@@ -454,6 +467,7 @@ export class BattlefieldTerrain {
     seg.hp = Math.max(0, seg.hp - damage);
     if (seg.hp <= 0) {
       seg.breached = true;
+      this.navigation = undefined;
       return true;
     }
     return false;
@@ -480,74 +494,47 @@ export class BattlefieldTerrain {
     return this.fortifications.filter((f) => !f.breached);
   }
 
-  /**
-   * Computes an intermediate waypoint when crossing a river or intact fortification line
-   * so formations funnel naturally across bridges, fords, or rubble breaches.
-   */
-  computeRouteWaypoint(
-    fromX: number,
-    fromZ: number,
-    targetX: number,
-    targetZ: number,
-  ): { x: number; z: number; viaChokepoint: boolean } {
-    // 1. River barrier check
-    if (this.hasRiver && this.crossings.length > 0) {
-      const fromSide = fromZ - this.getRiverCenterZ(fromX);
-      const targetSide = targetZ - this.getRiverCenterZ(targetX);
-      if (fromSide * targetSide < 0 && Math.abs(fromSide) > this.riverHalfWidth * 0.5) {
-        let best = this.crossings[0];
-        let bestCost = Infinity;
-        for (const c of this.crossings) {
-          const cost = Math.hypot(fromX - c.x, fromZ - c.z) + Math.hypot(targetX - c.x, targetZ - c.z) * 0.7;
-          if (cost < bestCost) {
-            bestCost = cost;
-            best = c;
-          }
-        }
-        const distToCrossing = Math.hypot(fromX - best.x, fromZ - best.z);
-        if (distToCrossing > best.width * 0.55) {
-          return { x: best.x, z: best.z, viaChokepoint: true };
-        }
-      }
-    }
+  private navigation?: NavigationGrid;
 
-    // 2. Fortification barrier check
-    if (this.hasFortifications && this.fortifications.length > 0) {
-      const fz = this.fortLineZ;
-      const crossesWall = (fromZ - fz) * (targetZ - fz) < 0;
-      if (crossesWall) {
-        const first = this.fortifications[0];
-        const last = this.fortifications[this.fortifications.length - 1];
-        const midX = (fromX + targetX) * 0.5;
-        if (midX >= first.x0 - 4 && midX <= last.x1 + 4) {
-          // Prefer nearest breached segment
-          let bestX: number | null = null;
-          let bestDist = Infinity;
-          for (const seg of this.fortifications) {
-            if (seg.breached) {
-              const d = Math.abs(fromX - seg.centerX) + Math.abs(targetX - seg.centerX) * 0.5;
-              if (d < bestDist) {
-                bestDist = d;
-                bestX = seg.centerX;
-              }
-            }
-          }
-          if (bestX !== null) {
-            if (Math.hypot(fromX - bestX, fromZ - fz) > 10) {
-              return { x: bestX, z: fz, viaChokepoint: true };
-            }
-          } else {
-            // No breach yet: route around nearest fortress wing OR hold just outside gate
-            const leftWingX = first.x0 - 16;
-            const rightWingX = last.x1 + 16;
-            const wingX = Math.abs(fromX - leftWingX) < Math.abs(fromX - rightWingX) ? leftWingX : rightWingX;
-            return { x: wingX, z: fz, viaChokepoint: true };
-          }
-        }
+  private buildNavigation() {
+    const blocked = new Uint8Array(this.surfaces.length);
+    for (let r = 0; r < this.rows; r++)
+      for (let c = 0; c < this.cols; c++) {
+        const i = r * this.cols + c;
+        const x = c * this.cellSize - this.halfW,
+          z = r * this.cellSize - this.halfD;
+        if (
+          this.surfaces[i] === SurfaceType.DEEP_WATER ||
+          Math.abs(x) >= this.halfW - 8 ||
+          Math.abs(z) >= this.halfD - 8 ||
+          this.fortifications.some(
+            (f) =>
+              !f.breached && x >= f.x0 - 1 && x <= f.x1 + 1 && Math.abs(z - f.centerZ) <= f.thickness / 2 + 1,
+          )
+        )
+          blocked[i] = 1;
       }
-    }
+    return new NavigationGrid(this.cols, this.rows, blocked, 2);
+  }
 
-    return { x: targetX, z: targetZ, viaChokepoint: false };
+  computeRouteWaypoint(fromX: number, fromZ: number, targetX: number, targetZ: number) {
+    if (!this.hasRiver && !this.hasFortifications)
+      return { x: targetX, z: targetZ, viaChokepoint: false, width: Infinity };
+    const grid = (this.navigation ??= this.buildNavigation());
+    const index = (x: number, z: number) =>
+      Math.max(0, Math.min(this.rows - 1, Math.round((z + this.halfD) / this.cellSize))) * this.cols +
+      Math.max(0, Math.min(this.cols - 1, Math.round((x + this.halfW) / this.cellSize)));
+    const goal = index(targetX, targetZ);
+    const route = grid.route(index(fromX, fromZ), goal);
+    if (!route) return { x: fromX, z: fromZ, viaChokepoint: true, width: 0 };
+    const width = Math.max(2, (route.clearance - 1) * 2 * this.cellSize);
+    const direct = route.next === goal;
+    return {
+      x: direct ? targetX : (route.next % this.cols) * this.cellSize - this.halfW,
+      z: direct ? targetZ : Math.floor(route.next / this.cols) * this.cellSize - this.halfD,
+      viaChokepoint: width < 24,
+      width,
+    };
   }
 
   /**
@@ -588,15 +575,16 @@ export class BattlefieldTerrain {
     return { x: nx, z: nz, hitObstacle };
   }
 
-  cloneFortificationHp(): Float32Array {
-    const out = new Float32Array(this.fortifications.length);
+  cloneFortificationHp(): Float64Array {
+    const out = new Float64Array(this.fortifications.length);
     for (let i = 0; i < this.fortifications.length; i++) {
       out[i] = this.fortifications[i].hp;
     }
     return out;
   }
 
-  restoreFortificationHp(hpArr: Float32Array): void {
+  restoreFortificationHp(hpArr: Float64Array): void {
+    this.navigation = undefined;
     for (let i = 0; i < this.fortifications.length && i < hpArr.length; i++) {
       this.fortifications[i].hp = hpArr[i];
       this.fortifications[i].breached = hpArr[i] <= 0;

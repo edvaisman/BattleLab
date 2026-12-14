@@ -1,31 +1,10 @@
 import * as THREE from 'three';
-import {
-  UNIT_CATALOG,
-  UNIT_TYPE_IDS,
-  type ScenarioV1,
-  type UnitTypeId,
-} from '@battlelab/scenario-schema';
-import {
-  unpackArmyId,
-  unpackUnitNumericId,
-  unpackVariant,
-  type BattleSimulation,
-} from '@battlelab/simulation-core';
+import type { ScenarioV1 } from '@battlelab/scenario-schema';
+import type { BattleSimulation } from '@battlelab/simulation-core';
+import { Crowd, type Quality } from './Crowd.js';
 import { CameraController, type CameraMode } from './CameraController.js';
 import { EffectsAndBanners } from './EffectsAndBanners.js';
-import { buildUnitGeometry, createAnimatedSoldierMaterial } from './ProceduralUnitGeometry.js';
 import { buildTerrainScene, type TerrainSceneHandle } from './TerrainSceneBuilder.js';
-
-interface UnitBatch {
-  unitType: UnitTypeId;
-  numericId: number;
-  mesh: THREE.InstancedMesh;
-  agentIndices: Int32Array;
-  animAttr: THREE.InstancedBufferAttribute;
-  tintAttr: THREE.InstancedBufferAttribute;
-  animData: Float32Array;
-  tintData: Float32Array;
-}
 
 export interface RenderPickResult {
   kind: 'none' | 'gizmo_move' | 'gizmo_rotate' | 'terrain';
@@ -43,35 +22,40 @@ export class BattleRenderer {
 
   private readonly sunLight: THREE.DirectionalLight;
   private terrainHandle: TerrainSceneHandle | null = null;
-  private readonly unitGeometries = new Map<UnitTypeId, THREE.BufferGeometry>();
-  private readonly footMaterial: THREE.MeshStandardMaterial;
-  private readonly mountedMaterial: THREE.MeshStandardMaterial;
-  private batches: UnitBatch[] = [];
-  private readonly armyGroup = new THREE.Group();
-
+  private readonly crowd = new Crowd();
+  private quality: Quality = 'balanced';
+  private contextLost = false;
+  private terrainKey = '';
+  private lastCamera = new THREE.Matrix4();
+  private lastRender = -Infinity;
+  private lastTick = -1;
   private readonly raycaster = new THREE.Raycaster();
   private readonly ndc = new THREE.Vector2();
-  private readonly tmpMat = new THREE.Matrix4();
-  private readonly tmpPos = new THREE.Vector3();
-  private readonly tmpQuat = new THREE.Quaternion();
-  private readonly tmpScale = new THREE.Vector3(1, 1, 1);
-  private readonly yAxis = new THREE.Vector3(0, 1, 0);
-
   private readonly selectionRing: THREE.Mesh;
   private shadowsEnabled = true;
-  private renderedCount = 0;
 
   constructor(container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
       powerPreference: 'high-performance',
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.info.autoReset = false;
+    this.renderer.domElement.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault();
+      this.contextLost = true;
+      container.dataset.graphics = 'lost';
+    });
+    this.renderer.domElement.addEventListener('webglcontextrestored', () => {
+      this.contextLost = false;
+      this.crowd.restore();
+      container.dataset.graphics = 'restored';
+    });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     this.renderer.setSize(container.clientWidth || 1280, container.clientHeight || 720);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
@@ -103,15 +87,8 @@ export class BattleRenderer {
     this.sunLight.shadow.bias = -0.0005;
     this.scene.add(this.sunLight);
 
-    // Pre-build reusable unit archetype geometries & GPU-animated shader materials
-    this.footMaterial = createAnimatedSoldierMaterial(false);
-    this.mountedMaterial = createAnimatedSoldierMaterial(true);
-    for (const ut of UNIT_TYPE_IDS) {
-      this.unitGeometries.set(ut, buildUnitGeometry(ut));
-    }
-
     this.effects = new EffectsAndBanners();
-    this.scene.add(this.armyGroup, this.effects.group);
+    this.scene.add(this.crowd.group, this.effects.group);
 
     // Individual soldier selection highlight ring
     const ringGeo = new THREE.RingGeometry(0.85, 1.25, 24);
@@ -138,9 +115,14 @@ export class BattleRenderer {
   setShadowsEnabled(enabled: boolean): void {
     this.shadowsEnabled = enabled;
     this.sunLight.castShadow = enabled;
-    for (const b of this.batches) {
-      b.mesh.castShadow = enabled && b.agentIndices.length <= 4500;
-    }
+    this.renderer.shadowMap.enabled = enabled;
+  }
+
+  setQuality(quality: Quality): void {
+    this.quality = quality;
+    const limit = { mobile: 0.85, balanced: 1.25, cinematic: 2 }[quality];
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, limit));
+    this.setShadowsEnabled(quality === 'cinematic');
   }
 
   setCameraMode(mode: CameraMode, sim: BattleSimulation): void {
@@ -148,89 +130,23 @@ export class BattleRenderer {
   }
 
   loadSimulation(sim: BattleSimulation, scenario: ScenarioV1, resetCamera = true): void {
-    // 1. Rebuild terrain scene
-    if (this.terrainHandle) {
-      this.scene.remove(this.terrainHandle.group);
-      this.terrainHandle.dispose();
-    }
-    this.terrainHandle = buildTerrainScene(sim.terrain);
-    this.scene.add(this.terrainHandle.group);
-
-    // 2. Rebuild unit-archetype InstancedMesh batches (<= 7 draw calls total even for 10,000 soldiers!)
-    for (const b of this.batches) {
-      this.armyGroup.remove(b.mesh);
-      b.mesh.geometry.dispose();
-    }
-    this.batches = [];
-
-    const buckets: number[][] = UNIT_TYPE_IDS.map(() => []);
-    for (let i = 0; i < sim.agentCount; i++) {
-      const unitNum = unpackUnitNumericId(sim.identityPacked[i]);
-      if (unitNum >= 0 && unitNum < buckets.length) {
-        buckets[unitNum].push(i);
+    // The terrain's geometry and materials are immutable for the same configuration.
+    const key = JSON.stringify(scenario.terrain);
+    if (!this.terrainHandle || this.terrainKey !== key) {
+      if (this.terrainHandle) {
+        this.scene.remove(this.terrainHandle.group);
+        this.terrainHandle.dispose();
       }
+      this.terrainKey = key;
+      this.terrainHandle = buildTerrainScene(sim.terrain);
+      this.scene.add(this.terrainHandle.group);
     }
+    this.lastRender = -Infinity;
 
-    const armyCols = [
-      new THREE.Color(scenario.armies[0].primaryColor),
-      new THREE.Color(scenario.armies[1].primaryColor),
-    ];
+    const caps = this.renderer.capabilities;
+    this.crowd.load(sim, caps.maxVertexTextures > 0 && caps.maxTextureSize >= 2048);
 
-    // Auto-disable dynamic soldier shadow casting above 5,000 agents for crisp 60 FPS
-    const allowSoldierShadows = this.shadowsEnabled && sim.agentCount <= 5000;
-
-    for (let uNum = 0; uNum < UNIT_TYPE_IDS.length; uNum++) {
-      const indices = buckets[uNum];
-      if (indices.length === 0) continue;
-      const unitType = UNIT_TYPE_IDS[uNum];
-      const def = UNIT_CATALOG[unitType];
-      const baseGeo = this.unitGeometries.get(unitType)!;
-      const geo = baseGeo.clone();
-
-      const animData = new Float32Array(indices.length * 4);
-      const tintData = new Float32Array(indices.length * 4);
-      const animAttr = new THREE.InstancedBufferAttribute(animData, 4);
-      animAttr.setUsage(THREE.DynamicDrawUsage);
-      const tintAttr = new THREE.InstancedBufferAttribute(tintData, 4);
-
-      for (let k = 0; k < indices.length; k++) {
-        const agentIdx = indices[k];
-        const packed = sim.identityPacked[agentIdx];
-        const armyId = unpackArmyId(packed);
-        const variant = unpackVariant(packed);
-        const col = armyCols[armyId];
-        // Subtle per-soldier tunic/armor variation (0.86 .. 1.14) so armies look organic, not cloned
-        const shade = 0.86 + ((variant & 15) / 15) * 0.28;
-        const k4 = k * 4;
-        tintData[k4] = col.r;
-        tintData[k4 + 1] = col.g;
-        tintData[k4 + 2] = col.b;
-        tintData[k4 + 3] = shade;
-      }
-
-      geo.setAttribute('aAnim', animAttr);
-      geo.setAttribute('aTeamTint', tintAttr);
-
-      const mat = def.visual.isMounted ? this.mountedMaterial : this.footMaterial;
-      const mesh = new THREE.InstancedMesh(geo, mat, indices.length);
-      mesh.frustumCulled = false;
-      mesh.castShadow = allowSoldierShadows;
-      mesh.receiveShadow = true;
-
-      this.armyGroup.add(mesh);
-      this.batches.push({
-        unitType,
-        numericId: uNum,
-        mesh,
-        agentIndices: Int32Array.from(indices),
-        animAttr,
-        tintAttr,
-        animData,
-        tintData,
-      });
-    }
-
-    // 3. Rebuild banners, gizmos & particles
+    // Rebuild banners, gizmos and particles
     this.effects.rebuildForScenario(sim, scenario);
     this.selectionRing.visible = false;
 
@@ -244,50 +160,7 @@ export class BattleRenderer {
   syncAgents(sim: BattleSimulation, alpha: number, inspectedAgentId = -1): void {
     const kinA = sim.kinematicsA;
     const kinB = sim.kinematicsB;
-    const prev = sim.prevPose;
-    const animLive = sim.animLive;
-
-    let totalRendered = 0;
-
-    for (let bIdx = 0; bIdx < this.batches.length; bIdx++) {
-      const batch = this.batches[bIdx];
-      const agents = batch.agentIndices;
-      const count = agents.length;
-      const animData = batch.animData;
-      const mesh = batch.mesh;
-
-      for (let k = 0; k < count; k++) {
-        const i = agents[k];
-        const i4 = i * 4;
-        const x = prev[i4] + (kinA[i4] - prev[i4]) * alpha;
-        const z = prev[i4 + 1] + (kinA[i4 + 1] - prev[i4 + 1]) * alpha;
-        const y = kinB[i4];
-
-        // Shortest-arc yaw interpolation
-        const prevYaw = prev[i4 + 2];
-        let dyaw = kinB[i4 + 1] - prevYaw;
-        if (dyaw > Math.PI) dyaw -= Math.PI * 2;
-        else if (dyaw < -Math.PI) dyaw += Math.PI * 2;
-        const yaw = prevYaw + dyaw * alpha;
-
-        this.tmpPos.set(x, y, z);
-        this.tmpQuat.setFromAxisAngle(this.yAxis, yaw);
-        this.tmpMat.compose(this.tmpPos, this.tmpQuat, this.tmpScale);
-        mesh.setMatrixAt(k, this.tmpMat);
-
-        const k4 = k * 4;
-        animData[k4] = animLive[i4];
-        animData[k4 + 1] = animLive[i4 + 1];
-        animData[k4 + 2] = animLive[i4 + 2];
-        animData[k4 + 3] = animLive[i4 + 3];
-      }
-
-      mesh.instanceMatrix.needsUpdate = true;
-      batch.animAttr.needsUpdate = true;
-      totalRendered += count;
-    }
-
-    this.renderedCount = totalRendered;
+    this.crowd.sync(sim, this.camera, alpha, this.quality, this.shadowsEnabled);
 
     // Highlight inspected individual soldier if selected
     if (inspectedAgentId >= 0 && inspectedAgentId < sim.agentCount) {
@@ -306,12 +179,33 @@ export class BattleRenderer {
     alpha: number,
     selectedFormationIndex: number,
     inspectedAgentId: number,
-  ): void {
+  ): boolean {
+    if (this.contextLost) return false;
     this.cameraController.update(dt, sim.terrain, sim);
+    this.camera.updateMatrixWorld();
+    // Keep the camera responsive while limiting idle wind and water redraws.
+    const now = performance.now();
+    if (
+      this.lastTick === sim.tick &&
+      alpha === 1 &&
+      this.lastCamera.equals(this.camera.matrixWorld) &&
+      now - this.lastRender < 66
+    )
+      return false;
+    this.lastCamera.copy(this.camera.matrixWorld);
+    this.lastTick = sim.tick;
+    this.lastRender = now;
+    this.renderer.info.reset();
     this.syncAgents(sim, alpha, inspectedAgentId);
-    this.terrainHandle?.update(timeSec, sim.terrain);
+    this.crowd.prepare(this.renderer);
+    this.terrainHandle?.update(
+      timeSec,
+      sim.terrain,
+      this.camera.position.y - sim.terrain.getHeight(this.camera.position.x, this.camera.position.z),
+    );
     this.effects.update(dt, timeSec, sim, alpha, selectedFormationIndex);
     this.renderer.render(this.scene, this.camera);
+    return true;
   }
 
   pickScene(clientX: number, clientY: number, checkGizmos: boolean): RenderPickResult {
@@ -379,9 +273,15 @@ export class BattleRenderer {
     return { x: hits[0].point.x, z: hits[0].point.z };
   }
 
-  getRenderStats(): { renderedAgents: number; drawCalls: number; triangles: number } {
+  getRenderStats() {
     return {
-      renderedAgents: this.renderedCount,
+      renderedAgents: this.crowd.submitted,
+      imported: this.crowd.imported,
+      frozen: this.crowd.frozen,
+      hidden: this.crowd.hidden,
+      lod: this.crowd.lodCounts,
+      upload: this.crowd.upload,
+      memory: this.renderer.info.memory,
       drawCalls: this.renderer.info.render.calls,
       triangles: this.renderer.info.render.triangles,
     };
@@ -391,10 +291,10 @@ export class BattleRenderer {
     this.cameraController.dispose();
     this.terrainHandle?.dispose();
     this.effects.dispose();
-    for (const b of this.batches) b.mesh.geometry.dispose();
-    for (const g of this.unitGeometries.values()) g.dispose();
-    this.footMaterial.dispose();
-    this.mountedMaterial.dispose();
+    this.crowd.dispose();
+    this.selectionRing.geometry.dispose();
+    (this.selectionRing.material as THREE.Material).dispose();
+    this.sunLight.shadow.dispose();
     this.renderer.dispose();
   }
 }

@@ -2,9 +2,26 @@
   "$schema": "https://battlelab.local/schemas/asset-registry-v1.json",
   "schemaVersion": 1,
   "licensePolicy": {
-    "allowedCodeLicenses": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"],
-    "allowedAssetLicenses": ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0", "MIT"],
-    "rejectedLicenses": ["UNLICENSED", "CC-BY-NC", "CC-BY-ND", "PROPRIETARY"],
+    "allowedCodeLicenses": [
+      "MIT",
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "ISC"
+    ],
+    "allowedAssetLicenses": [
+      "CC0-1.0",
+      "CC-BY-4.0",
+      "CC-BY-SA-3.0",
+      "CC-BY-SA-4.0",
+      "MIT"
+    ],
+    "rejectedLicenses": [
+      "UNLICENSED",
+      "CC-BY-NC",
+      "CC-BY-ND",
+      "PROPRIETARY"
+    ],
     "shareAlikeSegregationDir": "assets/packs/"
   },
   "assets": [
@@ -15,7 +32,7 @@
       "author": "BattleLab Contributors",
       "license": "MIT",
       "modifications": "Procedural multi-part historical unit meshes (light infantry, heavy infantry, spear phalanx, sword cohort, archer, cavalry + mount, siege onager) with vertex part IDs for GPU animation.",
-      "intendedUse": "V1 instanced army rendering (1k–10k agents)"
+      "intendedUse": "V1 instanced army rendering (1k\u201310k agents)"
     },
     {
       "id": "proc.terrain.grass-soil-detail-v1",
@@ -25,18 +42,143 @@
       "license": "MIT",
       "modifications": "Procedural seamless canvas micro-detail grain texture for terrain blending.",
       "intendedUse": "V1 battlefield terrain surface shading"
+    },
+    {
+      "id": "ext.0ad.antiquity.rome",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/romans/infantry_swordsman_e.xml",
+      "sourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/rome.glb",
+      "sha256": "d294987451f02883705bdff0a42ebe30d92fa20de4011c4435e9241f05629545",
+      "author": "Wildfire Games",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab assembled a visual variant, converted at 0.42 m per scene unit, packed an RGBA atlas, baked idle/march/attack/fall morphs and generated three mesh detail levels.",
+      "intendedUse": "Roman infantry in BattleLab V2"
+    },
+    {
+      "id": "ext.0ad.antiquity.athens",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/athenians/infantry_spearman_e.xml",
+      "sourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/athens.glb",
+      "sha256": "1f930b9130ae62c61cbeac30d921141e0adb15d97b46f30b1f57c44be4cfdef8",
+      "author": "Wildfire Games",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab assembled a visual variant, converted at 0.42 m per scene unit, packed an RGBA atlas, baked idle/march/attack/fall morphs and generated three mesh detail levels.",
+      "intendedUse": "Athenian infantry in BattleLab V2"
+    },
+    {
+      "id": "ext.0ad.antiquity.carthage",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/carthaginians/infantry_spearman_e.xml",
+      "sourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/carthage.glb",
+      "sha256": "cf85307365dd5c7624cb63315eb0c379d2ae4dc3c50e86131fecd7c3e3d4c5a5",
+      "author": "Wildfire Games",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab assembled a visual variant, converted at 0.42 m per scene unit, packed an RGBA atlas, baked idle/march/attack/fall morphs and generated three mesh detail levels.",
+      "intendedUse": "Carthaginian infantry in BattleLab V2"
+    },
+    {
+      "id": "ext.0ad.millennium.norse",
+      "category": "animated-character",
+      "source": "https://github.com/0ADMods/millenniumad/blob/91636b405ee8d0088ec3a34fba6074dbd5c9d0f3/art/actors/units/norse/infantry_swordsman_e.xml",
+      "sourceManifest": "assets/packs/0ad/millennium/sources.json",
+      "baseSourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/medieval.glb",
+      "sha256": "a413e4346912482abd173ecacc7507f345ccfd693eb60319aebd1388892026a7",
+      "author": "The Council of Modders, Fallen Empire Studio, Scion Development (Millennium A.D.), Stanislas Daniel Claude Dolcini (shield mesh), Wildfire Games (0 A.D.)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab assembled Millennium A.D. costume and coif with 0 A.D. character rig and clips, converted at 0.42 m per scene unit, packed an RGBA atlas, baked idle/march/attack/fall morphs and generated three mesh detail levels.",
+      "intendedUse": "Early medieval Norse infantry in BattleLab V2"
+    },
+    {
+      "id": "kenney.footstep_grass_000",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/footstep_grass_000.ogg",
+      "sourceSha256": "9d49497777405d78d7cf7f2888e28277f3a23192300cfd1d79d54876b20f479f",
+      "path": "assets/audio/footstep_grass_000.mp3",
+      "sha256": "2a7d7aaf1466234e621b067f930a7cc10680c9180aaa9b3d4dcf11d42700939d",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "kenney.footstep_grass_001",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/footstep_grass_001.ogg",
+      "sourceSha256": "fb28781bd22b2eefdc14077f1adf5c94d7fe9c3a130194633b55f3e0d39d9f04",
+      "path": "assets/audio/footstep_grass_001.mp3",
+      "sha256": "f3b41ab7af76bca05cbd551e14e24988e966b48b9c0750ce59a8aa67ab2a6be3",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "kenney.impactMetal_medium_000",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/impactMetal_medium_000.ogg",
+      "sourceSha256": "a96f879fec0864a8938e0c745b6996a6c5679c16a234ce31a01cc995e8401003",
+      "path": "assets/audio/impactMetal_medium_000.mp3",
+      "sha256": "3eb084b777704cf256f582e3a0b2cf9ca4aae02f0740c0c21733531023260473",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "kenney.impactPlank_medium_000",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/impactPlank_medium_000.ogg",
+      "sourceSha256": "8403cd7a043f0391574c88c55dd205743725b5363d2407f6de145f201690b68f",
+      "path": "assets/audio/impactPlank_medium_000.mp3",
+      "sha256": "6e9ff4f299e995f6a20974d05f8d90138ea969e29d966569473e97c686f9fb2b",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "kenney.impactPlate_light_000",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/impactPlate_light_000.ogg",
+      "sourceSha256": "6e797cf8a5bfc52d7ed5eb47c227974c1cf2a674954fec5b539cea7d62c7282c",
+      "path": "assets/audio/impactPlate_light_000.mp3",
+      "sha256": "85eb656b705af100a6dc01c538b7160bcaece14444007c64819cfce438a95d41",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "kenney.impactWood_heavy_000",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/impactWood_heavy_000.ogg",
+      "sourceSha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d",
+      "path": "assets/audio/impactWood_heavy_000.mp3",
+      "sha256": "4f372e5749ae401035e598491f66aeee36aaef79277c90899cad076bc6c7e6b6",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "proc.terrain.ground-cover-v2",
+      "category": "vegetation",
+      "author": "BattleLab Contributors",
+      "license": "MIT",
+      "source": "internal:packages/renderer/src/TerrainSceneBuilder.ts",
+      "modifications": "Original seeded grass patches, distance fade and terrain relief from V1 detail texture.",
+      "intendedUse": "Ground camera and close views"
     }
   ],
   "plannedExternalPacks": [
-    {
-      "id": "ext.0ad.antiquity-pack",
-      "targetVersion": "V2",
-      "sourceUrl": "https://gitea.wildfiregames.com/0ad/0ad",
-      "license": "CC-BY-SA-3.0",
-      "destinationDir": "assets/packs/0ad/",
-      "acquisitionScript": "tools/asset-import/fetch-0ad-notes.md",
-      "notes": "Segregated CC-BY-SA-3.0 historical meshes and animations converted via headless Blender to glTF + 4 LODs."
-    },
     {
       "id": "ext.polyhaven.terrain-pbr",
       "targetVersion": "V2",

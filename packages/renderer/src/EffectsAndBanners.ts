@@ -35,6 +35,12 @@ export class EffectsAndBanners {
   readonly banners: BannerNode[] = [];
   readonly gizmos: FormationGizmoItem[] = [];
 
+  private bannersVisible = true;
+  setBannersVisible(visible: boolean) {
+    this.bannersVisible = visible;
+  }
+  private lastDustTick = -1;
+  private readonly scenarioResources: Array<{ dispose(): void }> = [];
   private readonly disposables: Array<{ dispose(): void }> = [];
 
   // Instanced ballistic projectiles
@@ -70,14 +76,18 @@ export class EffectsAndBanners {
 
     // Siege boulders
     const boulderGeo = new THREE.DodecahedronGeometry(0.68, 0);
-    const boulderMat = new THREE.MeshStandardMaterial({ color: '#8f887d', roughness: 0.92, flatShading: true });
+    const boulderMat = new THREE.MeshStandardMaterial({
+      color: '#8f887d',
+      roughness: 0.92,
+      flatShading: true,
+    });
     this.boulderMesh = new THREE.InstancedMesh(boulderGeo, boulderMat, MAX_BOULDER_INSTANCES);
     this.boulderMesh.count = 0;
     this.boulderMesh.frustumCulled = false;
     this.boulderMesh.castShadow = true;
 
     this.group.add(this.arrowMesh, this.boulderMesh);
-    this.disposables.push(arrowGeo, arrowMat, boulderGeo, boulderMat);
+    this.disposables.push(this.arrowMesh, this.boulderMesh, arrowGeo, arrowMat, boulderGeo, boulderMat);
 
     // Dust & impact particle shader
     this.dustGeo = new THREE.BufferGeometry();
@@ -133,19 +143,7 @@ export class EffectsAndBanners {
   }
 
   rebuildForScenario(sim: BattleSimulation, scenario: ScenarioV1): void {
-    // Clean old banners and gizmos
-    for (const b of this.banners) {
-      this.group.remove(b.group);
-      b.moraleMat.dispose();
-    }
-    this.banners.length = 0;
-
-    for (const g of this.gizmos) {
-      this.gizmoGroup.remove(g.group);
-      g.borderMat.dispose();
-      g.fillMat.dispose();
-    }
-    this.gizmos.length = 0;
+    this.clearScenario();
 
     // Shared banner geometries
     const poleGeo = new THREE.CylinderGeometry(0.08, 0.1, 7.6, 6);
@@ -155,20 +153,20 @@ export class EffectsAndBanners {
     const finialMat = new THREE.MeshStandardMaterial({ color: '#d4af37', metalness: 0.65, roughness: 0.35 });
     const clothGeo = new THREE.PlaneGeometry(2.1, 3.1, 4, 4);
     const barGeo = new THREE.BoxGeometry(2.2, 0.24, 0.12);
-    this.disposables.push(poleGeo, poleMat, finialGeo, finialMat, clothGeo, barGeo);
+    this.scenarioResources.push(poleGeo, poleMat, finialGeo, finialMat, clothGeo, barGeo);
 
     const armyBannerMats: THREE.MeshStandardMaterial[] = [0, 1].map((armyId) => {
       const a = scenario.armies[armyId];
       const faction = FACTION_CATALOG[a.factionId];
       const tex = createBannerTexture(a.primaryColor, a.secondaryColor, faction?.bannerSymbol ?? 'eagle');
-      if (tex) this.disposables.push(tex);
+      if (tex) this.scenarioResources.push(tex);
       const m = new THREE.MeshStandardMaterial({
         map: tex ?? undefined,
         color: tex ? '#ffffff' : a.primaryColor,
         side: THREE.DoubleSide,
         roughness: 0.78,
       });
-      this.disposables.push(m);
+      this.scenarioResources.push(m);
       return m;
     });
 
@@ -256,7 +254,7 @@ export class EffectsAndBanners {
     g.position.set(form.anchorX, y + 0.35, form.anchorZ);
     g.rotation.y = form.facing;
 
-    this.disposables.push(fillGeo, edges, arrowShape, arrowMat, handleGeo, handleMat);
+    this.scenarioResources.push(fillGeo, edges, arrowShape, arrowMat, handleGeo, handleMat);
 
     return {
       formationIndex: form.index,
@@ -338,7 +336,7 @@ export class EffectsAndBanners {
         b.group.visible = false;
         continue;
       }
-      b.group.visible = true;
+      b.group.visible = this.bannersVisible;
       const y = sim.terrain.getHeight(form.centroidX, form.centroidZ);
       b.group.position.x += (form.centroidX - b.group.position.x) * Math.min(1, dt * 8);
       b.group.position.z += (form.centroidZ - b.group.position.z) * Math.min(1, dt * 8);
@@ -352,23 +350,35 @@ export class EffectsAndBanners {
       const mNorm = Math.max(0.08, Math.min(1, (form.morale + 14) / 28));
       b.moraleBar.scale.x = mNorm;
       if (form.isRouting) b.moraleMat.color.set('#e05252');
-      else if (form.moraleBand === 'wavering' || form.moraleBand === 'shaken') b.moraleMat.color.set('#e6a947');
+      else if (form.moraleBand === 'wavering' || form.moraleBand === 'shaken')
+        b.moraleMat.color.set('#e6a947');
       else b.moraleMat.color.set('#5ec47c');
 
       // Sync editor gizmo when visible
       const gItem = this.gizmos[i];
       if (gItem && this.gizmoGroup.visible) {
-        gItem.group.position.set(form.anchorX, sim.terrain.getHeight(form.anchorX, form.anchorZ) + 0.35, form.anchorZ);
+        gItem.group.position.set(
+          form.anchorX,
+          sim.terrain.getHeight(form.anchorX, form.anchorZ) + 0.35,
+          form.anchorZ,
+        );
         gItem.group.rotation.y = form.facing;
         gItem.rotHandle.visible = i === selectedFormationIndex;
       }
 
       // Kick up atmospheric marching/charging dust beneath active cavalry & moving blocks
-      if (sim.tick > 0 && (sim.tick + i) % 8 === 0 && (form.unitType === 'cavalry' || form.engagedCount > 8)) {
+      if (
+        sim.tick !== this.lastDustTick &&
+        sim.tick > 0 &&
+        (sim.tick + i) % 8 === 0 &&
+        (form.unitType === 'cavalry' || form.engagedCount > 8)
+      ) {
         const dustCount = form.unitType === 'cavalry' ? 4 : 2;
         this.spawnDust(form.centroidX, y, form.centroidZ, dustCount, Math.min(14, form.width * 0.45), 3.4);
       }
     }
+
+    this.lastDustTick = sim.tick;
 
     // 2. Update instanced ballistic arrows & siege boulders (interpolated!)
     let arrowIdx = 0;
@@ -432,7 +442,32 @@ export class EffectsAndBanners {
     }
   }
 
+  clearParticles(): void {
+    this.lastDustTick = -1;
+    this.dustLife.fill(0);
+    this.dustGeo.attributes.aLife.needsUpdate = true;
+  }
+
+  private clearScenario(): void {
+    for (const b of this.banners) {
+      this.group.remove(b.group);
+      b.moraleMat.dispose();
+    }
+    this.banners.length = 0;
+
+    for (const g of this.gizmos) {
+      this.gizmoGroup.remove(g.group);
+      g.borderMat.dispose();
+      g.fillMat.dispose();
+    }
+    this.gizmos.length = 0;
+
+    for (const resource of this.scenarioResources.splice(0)) resource.dispose();
+    this.clearParticles();
+  }
+
   dispose(): void {
+    this.clearScenario();
     for (const d of this.disposables) d.dispose();
   }
 }

@@ -2,6 +2,16 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## [2.0.0] - 2026-12-14
+
+- Added Roman, Athenian, Carthaginian and early medieval Norse infantry from licensed sources with instanced animation, distance-based detail, terrain relief and grass.
+- Matched walking phase to measured stride, added cached multi-angle views for distant units and simplified smooth ground for high cameras.
+- Added fixed-clock Worker playback, two transferable buffers, playback telemetry, local fallback, byte-bounded replay and explicit timeline branches.
+- Added a portable design library, mobile controls, cinematic orbit, clean view, CC0 spatial sound effects and a small fictional showcase.
+- Unified validation at editor, file and runtime boundaries. Removed live mechanics edits. Preserved V1 content IDs and the v1.0.0 release.
+- Added 2 m A* routing and dynamic corridor widths. River and fort scenarios can play differently.
+- Added full-state determinism checks, repeatable CPU benchmarks, software WebGL smoke and verification before Pages deployment. See [measurements](benchmarks/v2.md) and [credits](ATTRIBUTIONS.md).
+
 ## [1.0.0] - 2026-12-14
 
 ### Added

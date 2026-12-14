@@ -1,26 +1,24 @@
 import os from 'node:os';
-import {
-  DEFAULT_ASSUMPTIONS,
-  getPresetById,
-  type ScenarioV1,
-} from '@battlelab/scenario-schema';
+import { DEFAULT_ASSUMPTIONS, getPresetById, type ScenarioV1 } from '@battlelab/scenario-schema';
 import { BattleSimulation, FIXED_DT } from '@battlelab/simulation-core';
 
-interface BenchmarkRow {
-  name: string;
-  agents: number;
-  ticks: number;
-  totalMs: number;
-  avgStepMs: number;
-  p95StepMs: number;
-  maxStepMs: number;
-  simUpdatesPerSec: number;
-  realtimeFactor20Hz: number;
-  finalAlive: number;
-  stateHash: string;
-}
+import { execFileSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { MAX_PROJECTILES } from '@battlelab/simulation-core';
 
 function makeScaledScenario(agentCount: number): ScenarioV1 {
+  if (agentCount > 10000 && !process.argv.includes('--dense')) {
+    const scenario = getPresetById('benchmark_10k')!;
+    scenario.id = 'scaled_' + agentCount;
+    scenario.name = 'Scaled Clash of Empires';
+    let remaining = agentCount;
+    for (const f of scenario.formations) {
+      f.count = Math.floor(f.count * agentCount/10000);
+      remaining -= f.count;
+    }
+    scenario.formations[0].count += remaining;
+    return scenario;
+  }
   if (agentCount === 10000) {
     const p = getPresetById('benchmark_10k');
     if (p) return p;
@@ -44,83 +42,237 @@ function makeScaledScenario(agentCount: number): ScenarioV1 {
       fortificationStrength: 0,
     },
     armies: [
-      { id: 0, name: 'Army Alpha', factionId: 'roman_republic', primaryColor: '#a62626', secondaryColor: '#d4af37' },
-      { id: 1, name: 'Army Beta', factionId: 'classical_greece', primaryColor: '#255c8a', secondaryColor: '#c9a66b' },
+      {
+        id: 0,
+        name: 'Army Alpha',
+        factionId: 'roman_republic',
+        primaryColor: '#a62626',
+        secondaryColor: '#d4af37',
+      },
+      {
+        id: 1,
+        name: 'Army Beta',
+        factionId: 'classical_greece',
+        primaryColor: '#255c8a',
+        secondaryColor: '#c9a66b',
+      },
     ],
     formations: [
-      { id: 'a0_1', name: 'A0 Sword W', armyId: 0, unitType: 'sword_cohort', count: perFormation + rem, x: -45, z: 65, facing: Math.PI, shape: 'line', stance: 'advance' },
-      { id: 'a0_2', name: 'A0 Sword E', armyId: 0, unitType: 'sword_cohort', count: perFormation, x: 45, z: 65, facing: Math.PI, shape: 'line', stance: 'advance' },
-      { id: 'a0_3', name: 'A0 Archers', armyId: 0, unitType: 'archers', count: perFormation, x: 0, z: 115, facing: Math.PI, shape: 'loose', stance: 'skirmish' },
-      { id: 'a0_4', name: 'A0 Cavalry', armyId: 0, unitType: 'cavalry', count: perFormation, x: -110, z: 75, facing: Math.PI, shape: 'wedge', stance: 'charge' },
-      { id: 'a1_1', name: 'A1 Spear W', armyId: 1, unitType: 'spear_phalanx', count: perFormation, x: -45, z: -65, facing: 0, shape: 'phalanx', stance: 'advance' },
-      { id: 'a1_2', name: 'A1 Spear E', armyId: 1, unitType: 'spear_phalanx', count: perFormation, x: 45, z: -65, facing: 0, shape: 'phalanx', stance: 'advance' },
-      { id: 'a1_3', name: 'A1 Archers', armyId: 1, unitType: 'archers', count: perFormation, x: 0, z: -115, facing: 0, shape: 'loose', stance: 'skirmish' },
-      { id: 'a1_4', name: 'A1 Cavalry', armyId: 1, unitType: 'cavalry', count: perFormation, x: 110, z: -75, facing: 0, shape: 'wedge', stance: 'charge' },
+      {
+        id: 'a0_1',
+        name: 'A0 Sword W',
+        armyId: 0,
+        unitType: 'sword_cohort',
+        count: perFormation + rem,
+        x: -45,
+        z: 65,
+        facing: Math.PI,
+        shape: 'line',
+        stance: 'advance',
+      },
+      {
+        id: 'a0_2',
+        name: 'A0 Sword E',
+        armyId: 0,
+        unitType: 'sword_cohort',
+        count: perFormation,
+        x: 45,
+        z: 65,
+        facing: Math.PI,
+        shape: 'line',
+        stance: 'advance',
+      },
+      {
+        id: 'a0_3',
+        name: 'A0 Archers',
+        armyId: 0,
+        unitType: 'archers',
+        count: perFormation,
+        x: 0,
+        z: 115,
+        facing: Math.PI,
+        shape: 'loose',
+        stance: 'skirmish',
+      },
+      {
+        id: 'a0_4',
+        name: 'A0 Cavalry',
+        armyId: 0,
+        unitType: 'cavalry',
+        count: perFormation,
+        x: -110,
+        z: 75,
+        facing: Math.PI,
+        shape: 'wedge',
+        stance: 'charge',
+      },
+      {
+        id: 'a1_1',
+        name: 'A1 Spear W',
+        armyId: 1,
+        unitType: 'spear_phalanx',
+        count: perFormation,
+        x: -45,
+        z: -65,
+        facing: 0,
+        shape: 'phalanx',
+        stance: 'advance',
+      },
+      {
+        id: 'a1_2',
+        name: 'A1 Spear E',
+        armyId: 1,
+        unitType: 'spear_phalanx',
+        count: perFormation,
+        x: 45,
+        z: -65,
+        facing: 0,
+        shape: 'phalanx',
+        stance: 'advance',
+      },
+      {
+        id: 'a1_3',
+        name: 'A1 Archers',
+        armyId: 1,
+        unitType: 'archers',
+        count: perFormation,
+        x: 0,
+        z: -115,
+        facing: 0,
+        shape: 'loose',
+        stance: 'skirmish',
+      },
+      {
+        id: 'a1_4',
+        name: 'A1 Cavalry',
+        armyId: 1,
+        unitType: 'cavalry',
+        count: perFormation,
+        x: 110,
+        z: -75,
+        facing: 0,
+        shape: 'wedge',
+        stance: 'charge',
+      },
     ],
     assumptions: { ...DEFAULT_ASSUMPTIONS },
   };
 }
 
-function runBenchCase(scenario: ScenarioV1, ticks: number): BenchmarkRow {
-  const sim = new BattleSimulation(scenario, false);
-  // Warm up 10 ticks to let JIT optimize hot loops
-  for (let w = 0; w < 10; w++) sim.step(FIXED_DT, false);
-
-  const times: number[] = new Array(ticks);
-  const startAll = performance.now();
-  for (let t = 0; t < ticks; t++) {
-    const t0 = performance.now();
-    sim.step(FIXED_DT, false);
-    times[t] = performance.now() - t0;
+const args = process.argv.slice(2);
+const quick = args.includes('--quick');
+function option(key: string, fallback: string) {
+  return args.find((a) => a.startsWith('--' + key + '='))?.split('=')[1] ?? fallback;
+}
+function integer(value: string, limit: number) {
+  const n = Number(value);
+  if (!Number.isSafeInteger(n) || n < 1 || n > limit) throw new Error('Invalid benchmark argument ' + value);
+  return n;
+}
+const sizes = option('sizes', quick ? '1000' : '1000,10000,20000,30000')
+  .split(',')
+  .map((n) => integer(n, 30000));
+const repeats = integer(option('repeat', quick ? '1' : '2'), 50);
+const warmup = integer(option('warmup', '10'), 10000);
+const windows = option('windows', quick ? '11-130,401-450' : '11-170,401-600,901-1100')
+  .split(',')
+  .map((pair) => {
+    const [start, end] = pair.split('-').map((n) => integer(n, 100000));
+    if (!end || start <= warmup || end < start) throw new Error('Invalid window or warmup overlap');
+    return { start, end };
+  });
+const history = args.includes('--history');
+const round = (n: number) => Number(n.toFixed(3));
+const rows = [];
+const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+for (const size of sizes) {
+  const scenario = makeScaledScenario(size);
+  for (let run = 1; run <= repeats; run++) {
+    const sim = new BattleSimulation(scenario, history);
+    for (let i = 0; i < warmup; i++) sim.step(FIXED_DT, history);
+    for (const { start, end } of windows) {
+      if (sim.tick >= start) throw new Error('Windows must be ordered and disjoint');
+      while (sim.tick < start - 1) sim.step(FIXED_DT, history);
+      const before = sim.getPopulationCounts();
+      const times: number[] = [];
+      let peakProjectiles = 0,
+        saturatedTicks = 0,
+        peakEngaged = 0,
+        overBudget = 0;
+      while (sim.tick < end) {
+        const t = performance.now();
+        sim.step(FIXED_DT, history);
+        const elapsed = performance.now() - t;
+        times.push(elapsed);
+        if (elapsed > 50) overBudget++;
+        peakEngaged = Math.max(
+          peakEngaged,
+          sim.formations.reduce((sum, f) => sum + f.engagedCount, 0),
+        );
+        peakProjectiles = Math.max(peakProjectiles, sim.projCount);
+        if (sim.projCount === MAX_PROJECTILES) saturatedTicks++;
+      }
+      times.sort((a, b) => a - b);
+      const percentile = (p: number) => round(times[Math.ceil(times.length * p) - 1]);
+      const mean = times.reduce((sum, n) => sum + n, 0) / times.length;
+      const after = sim.getPopulationCounts();
+      const result = {
+        fixture: scenario.id,
+        seed: scenario.seed,
+        size,
+        run,
+        start,
+        end,
+        meanMs: round(mean),
+        p50: percentile(0.5),
+        p95: percentile(0.95),
+        p99: percentile(0.99),
+        max: percentile(1),
+        realtimeFactor: round(50 / mean),
+        overBudget,
+        before,
+        after,
+        peakEngaged,
+        peakProjectiles,
+        saturatedTicks,
+        capacity: MAX_PROJECTILES,
+        fingerprint: sim.getStateHash(),
+        maxRssKiB: process.resourceUsage().maxRSS,
+        history: 'historyStats' in sim ? sim.historyStats : undefined,
+      };
+      rows.push(result);
+      console.log(
+        size,
+        run,
+        start,
+        end,
+        'p95',
+        result.p95,
+        'ms, losses',
+        after.dead - before.dead,
+        'peak engaged',
+        peakEngaged,
+      );
+    }
   }
-  const totalMs = performance.now() - startAll;
-  const sorted = [...times].sort((a, b) => a - b);
-  const avgStepMs = totalMs / ticks;
-  const p95StepMs = sorted[Math.min(ticks - 1, Math.floor(ticks * 0.95))];
-  const maxStepMs = sorted[ticks - 1];
-  const simUpdatesPerSec = 1000 / Math.max(0.001, avgStepMs);
-  const realtimeFactor20Hz = 50 / Math.max(0.001, avgStepMs);
-  const pop = sim.getPopulationCounts();
-
-  return {
-    name: scenario.name,
-    agents: sim.agentCount,
-    ticks,
-    totalMs: Number(totalMs.toFixed(1)),
-    avgStepMs: Number(avgStepMs.toFixed(2)),
-    p95StepMs: Number(p95StepMs.toFixed(2)),
-    maxStepMs: Number(maxStepMs.toFixed(2)),
-    simUpdatesPerSec: Number(simUpdatesPerSec.toFixed(1)),
-    realtimeFactor20Hz: Number(realtimeFactor20Hz.toFixed(2)),
-    finalAlive: pop.alive,
-    stateHash: sim.getStateHash(),
-  };
 }
-
-const isQuick = process.argv.includes('--quick');
-const cases: Array<{ scenario: ScenarioV1; ticks: number }> = isQuick
-  ? [{ scenario: makeScaledScenario(1000), ticks: 120 }]
-  : [
-      { scenario: makeScaledScenario(1000), ticks: 300 },
-      { scenario: getPresetById('cannae_inspired')!, ticks: 300 },
-      { scenario: makeScaledScenario(5000), ticks: 240 },
-      { scenario: makeScaledScenario(10000), ticks: 160 },
-    ];
-
-const cpus = os.cpus();
-console.log('BattleLab V1 Headless CPU Simulation Benchmark');
-console.log(`Node ${process.version} | ${os.platform()} ${os.arch()} | CPU: ${cpus[0]?.model ?? 'unknown'} (${cpus.length} cores)`);
-console.log('Fixed timestep: 20 Hz (50.0 ms real-time budget per simulation tick)\n');
-
-const rows: BenchmarkRow[] = [];
-for (const c of cases) {
-  const r = runBenchCase(c.scenario, c.ticks);
-  rows.push(r);
-  console.log(
-    `${r.name.padEnd(44)} | ${String(r.agents).padStart(6)} agents | avg ${String(r.avgStepMs).padStart(6)} ms | p95 ${String(r.p95StepMs).padStart(6)} ms | ${String(r.simUpdatesPerSec).padStart(6)} ticks/s | ${r.realtimeFactor20Hz}x RT | hash ${r.stateHash}`,
-  );
-}
-
-if (process.argv.includes('--json')) {
-  console.log('\nJSON_RESULT=' + JSON.stringify({ node: process.version, cpu: cpus[0]?.model, cores: cpus.length, rows }));
-}
+const report = JSON.stringify(
+  {
+    commit,
+    node: process.version,
+    platform: os.platform(),
+    arch: os.arch(),
+    cpu: os.cpus()[0].model,
+    cores: os.cpus().length,
+    warmup,
+    history,
+    repeats,
+    windows,
+    rows,
+  },
+  null,
+  2,
+);
+const file = option('out', '');
+if (file) writeFileSync(file, report + '\n');
+if (args.includes('--json')) console.log(report);

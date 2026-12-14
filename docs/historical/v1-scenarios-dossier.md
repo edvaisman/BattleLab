@@ -55,3 +55,16 @@ BattleLab treats every historical scenario as a **transparent hypothesis space**
   - Roadway flanked by dense wooded hills; forest canopy attenuates arrow volleys (`~30%` cover) and breaks cavalry speed while column formations face simultaneous multi-angle flank shocks.
 - **Pure Game Abstractions**:
   - Multi-day running skirmishes are compressed into one cohesive tactical engagement.
+
+---
+
+## Sources and scope for V2
+
+- **Cannae** — Polybius, *Histories* 3.107–117 and Livy, *History of Rome* 22.43–50. The writers describe the battle from different perspectives. The game uses a smaller population and a simplified map. The accounts do not establish the game's numeric parameters.
+- **River crossing** — Arrian, *Anabasis of Alexander* 1.13–16 and Diodorus Siculus, *Library of History* 17.19–21. Compare their chronologies of the Granicus crossing. The in-game terrain is fictional.
+- **Wooded valley** — Cassius Dio, *Roman History* 56.18–24. The scenario compresses a much longer sequence. Landscape and timing are uncertain.
+- **Ridge fortress** — A composite game setting without a named historical site. No event is being reconstructed.
+- **Clash of Empires** — A repeatable workload for measuring the engine. Army sizes and layouts serve the benchmark.
+- **Norse and Roman** — A fictional exhibition of two different eras. The historical models and their animations are adaptations of open game art. See [sources and credits](../../ATTRIBUTIONS.md).
+
+The built-in notes describe the original presets. Editing a preset can change its relationship to the sources. Saved user notes and custom scenarios are unverified.

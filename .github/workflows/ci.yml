@@ -1,43 +1,100 @@
-name: CI
-
+name: Verify and publish
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '25 4 * * 1'
+
+permissions:
+  contents: read
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          version: 12
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm validate:assets
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+        env:
+          VITE_BASE_PATH: /BattleLab/
+      # Ubuntu's hosted runner already has Chrome's native libraries. Avoid
+      # upgrading system packages or downloading a second headed browser.
+      - name: Install Playwright headless Chromium
+        run: |
+          if ! timeout 90s pnpm exec playwright install --only-shell chromium; then
+            browser="$(command -v google-chrome)"
+            "$browser" --version
+            echo "CHROMIUM_PATH=$browser" >> "$GITHUB_ENV"
+          fi
+      - run: pnpm smoke
+        env:
+          BATTLELAB_SOAK: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
+      - run: pnpm bench --quick --out=results.json
+      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: pnpm bench --history --out=results.json
+      - uses: actions/upload-artifact@v4
         with:
-          node-version: 22
-          cache: pnpm
+          name: measurements
+          path: |
+            results.json
+            test-results/*.png
+            test-results/*.json
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile || pnpm install
-
-      - name: Validate asset registry
-        run: pnpm validate:assets
-
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Run automated tests
-        run: pnpm test
-
-      - name: Build web application
-        run: pnpm build
-
-      - name: Smoke benchmark (1k agents)
-        run: pnpm bench -- --quick
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+      - name: Unpack the verified build for comparison
+        run: mkdir expected && tar -xf artifact.tar -C expected
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Compare the live page, Worker, scripts, models and audio with the tested files
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        working-directory: expected
+        shell: bash
+        run: |
+          verify_file() {
+            local path="$1"
+            for attempt in {1..10}; do
+              if curl --fail --silent --show-error --location --max-time 20 \
+                "${SITE_URL%/}/${path#index.html}?v=$GITHUB_SHA" -o "$RUNNER_TEMP/live" &&
+                cmp -s "$path" "$RUNNER_TEMP/live"; then
+                echo "Verified $path"
+                return 0
+              fi
+              sleep 6
+            done
+            echo "::error::Deployed $path does not match the tested build"
+            return 1
+          }
+          for path in index.html assets/*.js assets/*.css packs/0ad/*.glb audio/*.mp3 registry.json; do
+            verify_file "$path"
+          done

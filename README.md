@@ -1,70 +1,46 @@
-# BattleLab — Historical & Counterfactual 3D Battle Simulation Sandbox
+# BattleLab V2
 
-**BattleLab** is an open-source, interactive 3D mass battle simulation sandbox and experimental historical laboratory. Construct scenarios visually, deploy historical or counterfactual armies across procedural terrain, modify transparent simulation assumptions, fly from high tactical overviews down to soldier eye-level, and explore emergent collective battlefield behavior.
+[Open BattleLab](https://edvaisman.github.io/BattleLab/) · [V1 archive](https://github.com/edvaisman/BattleLab/releases/tag/v1.0.0) · [Performance data](benchmarks/v2.md) · [Asset credits](ATTRIBUTIONS.md)
 
-- **Live Web App (GitHub Pages):** https://edvaisman.github.io/BattleLab/
-- **Latest Stable Release:** `v1.0.0` (1,000–10,000 individually simulated combatants)
-- **License:** MIT (code & V1 procedural assets; see [`ATTRIBUTIONS.md`](./ATTRIBUTIONS.md) & [`assets/registry.json`](./assets/registry.json))
+BattleLab is a browser-based historical sandbox. Build two armies on a 3D map, follow a formation at ground level, and review the same run from any retained tick. The rules are uncalibrated game abstractions. Open **Files & Notes** for each scenario's historical context and uncertainties.
 
----
+## Try a battle
 
-## Key Features (V1)
+1. Choose **Norse and Roman** for a 192-agent fictional encounter, **Cannae** for the default classical scene, or **Clash of Empires** for 10,000 agents.
+2. In **Scenario**, filter formations, select one, place it by coordinates or drag its footprint, and edit the role, uniform, shape or pace. **My unit and faction library** saves designs locally, exports them and applies individual parts. **Files & Notes** saves a whole scenario.
+3. Start with **Space**. Pause or step with **.**. Drag the timeline to review in either direction. **Branch here** or stepping from the past replaces the later history. **Reset** restores the starting conditions and unlocks editing. Loading another scenario starts a new timeline.
+4. Use **1–5** for free, ground, top-down, follow or orbit cameras. **H** hides controls. On touchscreens drag to pan, swipe in Ground view to turn and pinch to zoom. **Sound** enables audio after a gesture. Volume, graphics presets, playback speed measurements and GPU submission counters are in **Lab & Stats → Engine**.
 
-- **Decoupled Deterministic SoA Simulation Engine (`@battlelab/simulation-core`)**
-  - Fixed `20 Hz` timestep (`DT = 0.05 s`) with smooth 60+ FPS render interpolation and per-world seeded `mulberry32` PRNG.
-  - WGSL-aligned `vec4f`/`u32` Structure-of-Arrays buffers + sparse dirty-cell counting-sort uniform spatial grid (designed for V2 `three-vat` and V3 WebGPU compute continuity).
-  - Formations (`Line`, `Shield Wall`, `Deep Phalanx`, `Shock Wedge`, `Loose Skirmish`, `Defensive Square`, `March Column`), rank-closing file compaction, cohesion, fatigue/stamina, recomputed morale with 8-sector flanking/encirclement detection, discipline-weighted rout contagion, rallying, cavalry charges, braced spear anti-cavalry impalement, and 3D ballistic arrows & siege boulders.
-- **Procedural Tactical Battlefields (`@battlelab/terrain`)**
-  - 5 presets (`Open Plains`, `Rolling Hills`, `River Crossing`, `Forested Valley`, `Hilltop Fortress`) across 3 sizes (`340m`, `520m`, `760m`).
-  - Rivers with bridges and shallow fords, clustered forests with movement drag & missile cover, and destructible stone curtain walls/gatehouses that collapse into passable rubble breaches.
-- **Articulated GPU-Animated 3D Renderer (`@battlelab/renderer`)**
-  - 7 visually distinct historical unit archetypes (`Light Infantry`, `Heavy Infantry`, `Spear Phalanx`, `Sword Cohort`, `Archers`, `Heavy Cavalry`, `Siege Onager`) animated directly in the vertex shader (`<= 7` instanced draw calls for up to 10,000+ combatants).
-  - Waving heraldic standards with live morale bars, instanced ballistic arrows/boulders, dust & breach impact particles, and 4 camera modes (`Free Flight`, `Ground-Level 1.85m`, `Top-Down`, `Formation Follow`).
-- **Visual Scenario Editor & Experimental Lab (`apps/web`)**
-  - Click and drag formations directly on the 3D terrain to position them; drag the golden handle to rotate facing angles.
-  - 5 built-in scenarios including *Cannae-Inspired Envelopment* (2,400 soldiers, default) and *Clash of Empires* (10,000-agent benchmark).
-  - Strict validated JSON save/load (`.battlelab.json`), Pause / Slow-Mo (`0.25×`–`4×`) / Frame Step / Rewind Timeline Scrubber, Soldier Inspector, interactive 2D Minimap, live Population & Cohesion curves, CSV/JSON telemetry export, and transparent Epistemic Assumption sliders.
+WebGL 2 is required. Mobile quality reduces pixel ratio, shadow work and mesh detail. Larger worlds up to 30,000 are experimental. CPU tests met the 10k contact target in this environment. Hardware GPU frame rate and visual quality await owner testing.
 
----
+## How it works
 
-## Repository Structure
+- A dedicated Worker advances fixed 20 Hz ticks using a seeded, headless TypeScript engine. Two recyclable frame buffers carry poses and inspection data without cross-origin isolation. The same code runs locally if Workers are unavailable. Append `?local` to exercise that path.
+- Sparse checkpoints retain a bounded replay window. The HUD fingerprint is partial. Tests compare full-state digests within the same engine and runtime. Navigation uses a 2 m grid, clearance-aware A* and invalidation when a wall opens or is restored.
+- The [art pipeline](tools/asset-import/0ad/README.md) bakes four licensed historical infantry models, each with three measured levels of detail and four original motion clips. The renderer interpolates half-float vertex positions on the GPU. Distant units switch to animated views baked from the same meshes in the browser. Procedural V1 models cover unsupported roles and asset load failures.
+- V1 scenario files remain readable within the documented safety limits. Template libraries use format version 1. V2 scenario fields for visual overrides, pace and spacing are optional. V1 clients may reject those additions.
+- Source code and procedural art use MIT. The separate 0 A.D. and Millennium A.D. adaptations use CC BY-SA 3.0. Kenney sound effects use CC0. All game assets load from the same deployment. See the [registry](assets/registry.json).
 
-```text
-BattleLab/
-├── apps/web/                   # Vite + TypeScript browser app, Scenario Editor & Lab HUD
-├── packages/
-│   ├── scenario-schema/        # Strict allowlist JSON schema, migrations, unit/faction/formation catalogs & presets
-│   ├── terrain/                # Seeded procedural heightfields, rivers, forests, destructible forts & routing
-│   ├── simulation-core/        # Zero-DOM deterministic SoA battle engine, spatial grid & rewind snapshots
-│   ├── analytics/              # Time-series recorder & CSV/JSON experiment exporter
-│   └── renderer/               # Three.js 0.186+ WebGL2 instanced renderer, GPU animation shaders & cameras
-├── content/                    # Canonical JSON definitions for units, factions, formations & scenarios
-├── assets/registry.json        # Machine-readable asset provenance & license registry
-├── tools/
-│   ├── asset-import/           # Asset registry license validator & V2 0 A.D. Blender pipeline notes
-│   └── benchmarking/           # Headless Node.js 1k–10k benchmark runner
-├── tests/                      # Vitest automated test suite (determinism, invariants, stress, geometry)
-├── benchmarks/                 # Measured performance baselines (v1-baseline.md)
-└── docs/                       # Research audit, V1–V4 architecture, simulation assumptions & historical dossier
+## Build and verify
+
+Use Node 24 and pnpm 11.25.0. Run these commands from the repository root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
----
-
-## Building, Testing & Benchmarking
-
-Requires **Node.js ≥ 20** and **pnpm ≥ 10**.
-
-```bash
-pnpm install
-pnpm dev              # Start local Vite development server
-pnpm typecheck        # Strict TypeScript check across all packages
-pnpm test             # Run Vitest automated test suite (15 tests)
-pnpm validate:assets  # Verify assets/registry.json against license policy
-pnpm build            # Build production bundle in apps/web/dist
-pnpm bench            # Run headless Node CPU benchmarks (1k, 2.4k, 5k, 10k agents)
+```sh
+pnpm validate:assets
+pnpm typecheck
+pnpm test
+VITE_BASE_PATH=/BattleLab/ pnpm build
+pnpm exec playwright install chromium
+pnpm smoke
+pnpm bench --quick
 ```
 
----
+Set `BATTLELAB_SOAK=1` to include a 10k run through tick 1100, timeline recovery and six resets. Set `CHROMIUM_PATH` to use an installed Chromium. Set `BATTLELAB_URL` to test a deployed build. Playwright uses headless SwiftShader and produces screenshots and a runtime sample. GitHub Pages publishes the verified artifact from the same main commit.
 
 ## Documentation
 
