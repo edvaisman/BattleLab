@@ -32,8 +32,13 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 - [x] Versioned unit, formation and faction design library, historical notes and fictional showcase (#6)
 - [x] Grid navigation, corridor narrowing and dynamic breach invalidation (#7)
 - [x] [1k–30k CPU measurements](benchmarks/v2.md), mobile controls, automated browser verification and release workflow ([#11](https://github.com/edvaisman/BattleLab/pull/11))
+- [x] V2.1 formation movement, local rank replacement, reassessment after losses and whole-group retreats with [10k regression evidence](benchmarks/v2.1.md)
+- [x] Opening comparison, optional general traits, decisions with reasons, pinned groups and replayable plans
+- [x] Stationary-camera checks, Worker frame interpolation and top-down contrast
+- [x] Bronze Age and Han models plus fictional modern uniforms and three new scenarios
 - [ ] Owner hardware measurements and visual review of lighting, animation, transitions, foot placement and mobile usability
-- [ ] Optional follow-up art for more roles and eras, plus further work on 30k tail latency and user-authored obstacles
+- [ ] Evaluate a fully enclosed hilltop map separately from the current curtain wall
+- [ ] Optional follow-up art for more roles, plus further work on 30k tail latency and user-authored obstacles
 
 ---
 

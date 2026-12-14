@@ -1,0 +1,58 @@
+[
+  {
+    "mode": "free",
+    "playing": false,
+    "frames": 5,
+    "peak": 0,
+    "samePixels": true
+  },
+  {
+    "mode": "ground",
+    "playing": false,
+    "frames": 5,
+    "peak": 0,
+    "samePixels": true
+  },
+  {
+    "mode": "topdown",
+    "playing": false,
+    "frames": 5,
+    "peak": 0,
+    "samePixels": true
+  },
+  {
+    "mode": "follow",
+    "playing": false,
+    "frames": 5,
+    "peak": 0,
+    "samePixels": true
+  },
+  {
+    "mode": "orbit",
+    "playing": false,
+    "frames": 5,
+    "peak": 0,
+    "samePixels": true
+  },
+  {
+    "mode": "free",
+    "playing": true,
+    "frames": 7,
+    "peak": 0,
+    "samePixels": false
+  },
+  {
+    "mode": "ground",
+    "playing": true,
+    "frames": 7,
+    "peak": 0,
+    "samePixels": false
+  },
+  {
+    "mode": "topdown",
+    "playing": true,
+    "frames": 6,
+    "peak": 0,
+    "samePixels": false
+  }
+]

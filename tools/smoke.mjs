@@ -1,4 +1,4 @@
-import { checkFormations } from './formation-checks.mjs';
+import { checkFormations, checkLongBattle } from './formation-checks.mjs';
 import { checkEras } from './era-checks.mjs';
 import { checkBriefing } from './briefing-checks.mjs';
 import { checkStillness } from './stillness-checks.mjs';
@@ -308,6 +308,7 @@ try {
     await checkBriefing(browser, url);
     await checkEras(browser, url);
     await checkFormations(browser, url);
+    if (process.env.BATTLELAB_SOAK === '1') await checkLongBattle(browser, url);
     console.log('Passed WebGL2 playback, file I/O, review, fork, reset, preset, camera and resize', url);
   } finally {
     if (errors.length) console.error(errors);

@@ -67,4 +67,12 @@ BattleLab treats every historical scenario as a **transparent hypothesis space**
 - **Clash of Empires** — A repeatable workload for measuring the engine. Army sizes and layouts serve the benchmark.
 - **Norse and Roman** — A fictional exhibition of two different eras. The historical models and their animations are adaptations of open game art. See [sources and credits](../../ATTRIBUTIONS.md).
 
+### V2.1 additions
+
+- **Bronze Age · Two kingdoms** uses New Kingdom Egyptian and Hittite infantry. The two kingdoms fought at Kadesh in the 13th century BCE. Royal accounts reflect the interests of their patrons, and historians debate how to judge the outcome. See Trevor Bryce, *The Kingdom of the Hittites*, second edition (Oxford University Press, 2005), on Muwatalli II and Egyptian relations. Our 704 figures occupy an invented plain. Dress and standards take inspiration from Aristeia art. The scenario omits the chariot forces that feature prominently in accounts of Kadesh.
+- **East Asia · Han exercise** imagines a practice match between Vermilion and Jade. The Han dynasty dates from 206 BCE to 220 CE with the Xin interruption. Compare Michael Loewe, *Everyday Life in Early Imperial China During the Han Period* (Batsford, 1968), and the historical overview in *The Cambridge History of China*, volume 1 (1986). Clothing and equipment differed across regions and centuries. No source documents these invented teams, uniforms, field or scores. The two teams share the same game roster.
+- **Modern · Pulse arena** has no historical source or disputed event. Lumen and Cobalt are imaginary clubs. The costumes, wrist gestures and color effects were made for the game. Health, speed, range and timing come from abstract game rules. The preset represents no actual force, conflict or capability.
+
+Across all presets, the selectable generals are game personalities. Their opening choices and occasional orders have no historical authority. The briefing compares roster health and describes the current setup. Its percentages have no predictive interpretation.
+
 The built-in notes describe the original presets. Editing a preset can change its relationship to the sources. Saved user notes and custom scenarios are unverified.

@@ -2,6 +2,16 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## [2.1.0] - Preview checkpoint, 2026-12-14
+
+- Reworked formation movement across all scenarios. Groups share objectives, preserve their deployed wing, wait for allies at narrow crossings and slow down for lagging ranks. Groups at a map edge make room for their full footprint.
+- Replaced individual flight toward the border with group retreats, limited rallies and separate accounting for survivors who withdrew. Inactive positions can reach a stalemate. Live Stats shows the current action and the minimap marks the selected group’s next waypoint.
+- Added the opening briefing with headcounts, unit mix, explained health comparison, optional commander styles and adjustable aggression, creativity and discipline. The original opening and manually pinned orders remain available.
+- Smoothed motion between Worker frames, corrected camera transitions and strengthened contrast at high zoom levels in the top-down view.
+- Added six new unit types and animated models across Bronze Age, Han and fictional modern games. Added three presets and original sound cues. [Credits](ATTRIBUTIONS.md) cover the licensed material.
+- Added full battle, replay, withdrawal and stationary-camera checks. [Measurements](benchmarks/v2.1.md) cover formation integrity, performance and automated browser tests.
+- Legacy files still load. Movement and battle outcomes intentionally change in this release. Both earlier release tags remain available.
+
 ## [2.0.0] - 2026-12-14
 
 - Added Roman, Athenian, Carthaginian and early medieval Norse infantry from licensed sources with instanced animation, distance-based detail, terrain relief and grass.
