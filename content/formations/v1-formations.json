@@ -1,0 +1,88 @@
+{
+  "line": {
+    "id": "line",
+    "name": "Battle Line",
+    "description": "Balanced 2.2:1 frontage offering broad melee engagement and reliable maneuvering.",
+    "spacingX": 1.65,
+    "spacingZ": 1.65,
+    "aspectRatio": 2.4,
+    "defenseBonus": 0,
+    "speedMultiplier": 1,
+    "antiCavMultiplier": 1,
+    "cohesionBonus": 1
+  },
+  "shieldwall": {
+    "id": "shieldwall",
+    "name": "Shield Wall",
+    "description": "Interlocked dense ranks maximizing frontal protection and cohesion at the cost of mobility.",
+    "spacingX": 1.25,
+    "spacingZ": 1.35,
+    "aspectRatio": 2.8,
+    "defenseBonus": 0.22,
+    "speedMultiplier": 0.72,
+    "antiCavMultiplier": 1.3,
+    "cohesionBonus": 1.45
+  },
+  "phalanx": {
+    "id": "phalanx",
+    "name": "Deep Phalanx",
+    "description": "Dense multi-rank spear wall delivering crushing frontal push and anti-cavalry bracing.",
+    "spacingX": 1.28,
+    "spacingZ": 1.3,
+    "aspectRatio": 1.6,
+    "defenseBonus": 0.18,
+    "speedMultiplier": 0.76,
+    "antiCavMultiplier": 1.6,
+    "cohesionBonus": 1.5
+  },
+  "wedge": {
+    "id": "wedge",
+    "name": "Shock Wedge",
+    "description": "Triangular spearhead designed to punch through enemy front lines on charge impact.",
+    "spacingX": 2.15,
+    "spacingZ": 2.25,
+    "aspectRatio": 1.2,
+    "defenseBonus": -0.05,
+    "speedMultiplier": 1.08,
+    "antiCavMultiplier": 0.9,
+    "cohesionBonus": 1.15,
+    "isWedge": true
+  },
+  "loose": {
+    "id": "loose",
+    "name": "Loose Skirmish",
+    "description": "Dispersed spacing reducing missile and boulder casualties while traversing woods swiftly.",
+    "spacingX": 2.65,
+    "spacingZ": 2.5,
+    "aspectRatio": 2.6,
+    "defenseBonus": -0.1,
+    "speedMultiplier": 1.08,
+    "antiCavMultiplier": 0.7,
+    "cohesionBonus": 0.85
+  },
+  "square": {
+    "id": "square",
+    "name": "Defensive Square",
+    "description": "All-around defensive posture resisting flanking and cavalry charges from every direction.",
+    "spacingX": 1.35,
+    "spacingZ": 1.35,
+    "aspectRatio": 1,
+    "defenseBonus": 0.2,
+    "speedMultiplier": 0.62,
+    "antiCavMultiplier": 1.55,
+    "cohesionBonus": 1.4,
+    "isHollowSquare": true
+  },
+  "column": {
+    "id": "column",
+    "name": "March Column",
+    "description": "Narrow deep formation built to pass rapidly through bridges, forest tracks, and wall breaches.",
+    "spacingX": 1.55,
+    "spacingZ": 1.55,
+    "aspectRatio": 0.45,
+    "defenseBonus": -0.08,
+    "speedMultiplier": 1.12,
+    "antiCavMultiplier": 0.85,
+    "cohesionBonus": 1.1
+  }
+}

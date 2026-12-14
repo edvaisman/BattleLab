@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BattleLab — Historical &amp; Counterfactual 3D Battle Simulation Sandbox</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f1318'/%3E%3Cpath d='M32 10 L50 18 V34 C50 45 42 52 32 56 C22 52 14 45 14 34 V18 Z' fill='%23a62626' stroke='%23c9a66b' stroke-width='3'/%3E%3Cpath d='M32 18 L38 34 L32 46 L26 34 Z' fill='%23e0bf84'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Open-source interactive 3D mass battle simulation sandbox and experimental historical laboratory supporting 1,000 to 10,000 individually simulated combatants."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" aria-label="3D Battlefield Viewport"></div>
+
+      <!-- Top Command Bar -->
+      <header id="top-bar" class="glass-panel">
+        <div class="brand-group">
+          <h1 class="brand-title">BATTLELAB</h1>
+          <span class="version-tag">V1</span>
+          <select id="preset-select" aria-label="Select Battle Scenario Preset" title="Load a built-in historical or benchmark scenario"></select>
+          <div class="segmented" role="group" aria-label="Workspace mode">
+            <button id="mode-edit-btn" class="seg-btn active" type="button" title="Position and rotate formations on the 3D battlefield">Edit</button>
+            <button id="mode-observe-btn" class="seg-btn" type="button" title="Hide placement gizmos and inspect individual soldiers">Observe</button>
+          </div>
+        </div>
+
+        <div class="battle-balance">
+          <div class="army-readout left">
+            <span id="army0-dot" class="color-dot"></span>
+            <span id="army0-name" class="army-name">Army 1</span>
+            <span id="army0-count" class="mono-num">0</span>
+          </div>
+          <div class="balance-track-wrap">
+            <div class="balance-track">
+              <div id="balance-bar-0" class="balance-fill"></div>
+              <div id="balance-bar-1" class="balance-fill"></div>
+            </div>
+            <div class="clock-row">
+              <span id="sim-clock" class="mono-num">00:00.0</span>
+              <span class="divider-dot">•</span>
+              <span class="seed-wrap" title="Deterministic simulation seed">
+                Seed <code id="seed-display" class="mono-num">0</code>
+                <button id="reroll-seed-btn" class="icon-mini-btn" type="button" title="Generate new deterministic seed">↻</button>
+              </span>
+            </div>
+          </div>
+          <div class="army-readout right">
+            <span id="army1-count" class="mono-num">0</span>
+            <span id="army1-name" class="army-name">Army 2</span>
+            <span id="army1-dot" class="color-dot"></span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="toggle-left-btn" class="ghost-btn active" type="button" title="Toggle Scenario Editor panel">Scenario</button>
+          <button id="toggle-right-btn" class="ghost-btn active" type="button" title="Toggle Telemetry & Assumptions panel">Lab &amp; Stats</button>
+          <button id="toggle-shadows-btn" class="ghost-btn active" type="button" title="Toggle directional shadows">Shadows</button>
+          <button id="help-btn" class="ghost-btn" type="button" title="Camera & Keyboard Shortcuts">?</button>
+        </div>
+      </header>
+
+      <!-- Left Collapsible Drawer: Scenario & Formation Editor -->
+      <aside id="left-drawer" class="drawer left-drawer glass-panel" aria-label="Scenario Editor">
+        <div class="drawer-tabs">
+          <button class="tab-btn active" data-tab="left-formations" type="button">Formations</button>
+          <button class="tab-btn" data-tab="left-terrain" type="button">Battlefield</button>
+          <button class="tab-btn" data-tab="left-io" type="button">Files &amp; Notes</button>
+        </div>
+
+        <div id="left-formations" class="tab-pane active">
+          <div class="army-editor-strip">
+            <div class="army-mini-card">
+              <div class="row-between">
+                <input id="army0-name-input" class="text-input compact" type="text" maxlength="60" aria-label="Army 1 Name" />
+                <input id="army0-color-input" class="color-input" type="color" aria-label="Army 1 Color" />
+              </div>
+              <div class="row-between mt-4">
+                <select id="army0-faction-select" class="select-input compact" aria-label="Army 1 Faction"></select>
+                <button id="add-form-0-btn" class="brass-btn compact" type="button">+ Unit</button>
+              </div>
+            </div>
+            <div class="army-mini-card">
+              <div class="row-between">
+                <input id="army1-name-input" class="text-input compact" type="text" maxlength="60" aria-label="Army 2 Name" />
+                <input id="army1-color-input" class="color-input" type="color" aria-label="Army 2 Color" />
+              </div>
+              <div class="row-between mt-4">
+                <select id="army1-faction-select" class="select-input compact" aria-label="Army 2 Faction"></select>
+                <button id="add-form-1-btn" class="brass-btn compact" type="button">+ Unit</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-label">
+            <span>Deployed Formations</span>
+            <span id="total-agents-badge" class="mono-num muted">0 agents</span>
+          </div>
+          <div id="formation-list" class="formation-list"></div>
+
+          <div id="formation-inspector" class="sub-card">
+            <div class="section-label">
+              <span>Selected Formation</span>
+              <div class="btn-row-tight">
+                <button id="dup-form-btn" class="ghost-btn xs" type="button">Duplicate</button>
+                <button id="del-form-btn" class="danger-btn xs" type="button">Remove</button>
+              </div>
+            </div>
+            <div class="field-grid">
+              <label class="field-label">
+                Name
+                <input id="edit-form-name" class="text-input" type="text" maxlength="60" />
+              </label>
+              <label class="field-label">
+                Unit Archetype
+                <select id="edit-form-unit" class="select-input"></select>
+              </label>
+              <label class="field-label">
+                <span>Soldiers <strong id="edit-form-count-val" class="mono-num">100</strong></span>
+                <input id="edit-form-count" type="range" min="10" max="2500" step="10" />
+              </label>
+              <div class="two-col">
+                <label class="field-label">
+                  Shape
+                  <select id="edit-form-shape" class="select-input"></select>
+                </label>
+                <label class="field-label">
+                  Stance
+                  <select id="edit-form-stance" class="select-input"></select>
+                </label>
+              </div>
+              <label class="field-label">
+                <span>Facing Angle <strong id="edit-form-facing-val" class="mono-num">0°</strong></span>
+                <input id="edit-form-facing" type="range" min="0" max="360" step="1" />
+              </label>
+              <p class="helper-tip">Tip: Drag a formation footprint directly on the 3D terrain to move it, or drag its gold sphere handle to rotate.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="left-terrain" class="tab-pane">
+          <div class="field-grid">
+            <label class="field-label">
+              Battlefield Preset
+              <select id="terrain-preset-select" class="select-input"></select>
+            </label>
+            <label class="field-label">
+              Battlefield Dimensions
+              <select id="terrain-size-select" class="select-input">
+                <option value="small">Small (340m × 340m)</option>
+                <option value="medium">Medium (520m × 520m)</option>
+                <option value="large">Large (760m × 760m)</option>
+              </select>
+            </label>
+            <div class="row-between">
+              <label class="field-label grow">
+                Terrain Seed
+                <input id="terrain-seed-input" class="text-input mono-num" type="number" min="1" max="9999999" />
+              </label>
+              <button id="random-terrain-seed-btn" class="ghost-btn compact align-end" type="button">Random</button>
+            </div>
+            <label class="field-label">
+              <span>Hill Relief <strong id="hill-val" class="mono-num">0.30</strong></span>
+              <input id="terrain-hill-slider" type="range" min="0" max="1" step="0.05" />
+            </label>
+            <label class="field-label">
+              <span>Forest Density <strong id="forest-val" class="mono-num">0.20</strong></span>
+              <input id="terrain-forest-slider" type="range" min="0" max="1" step="0.05" />
+            </label>
+            <label class="field-label">
+              <span>River Width <strong id="river-val" class="mono-num">0.00</strong></span>
+              <input id="terrain-river-slider" type="range" min="0" max="1" step="0.05" />
+            </label>
+            <label class="field-label">
+              <span>Fortification Strength <strong id="fort-val" class="mono-num">0.00</strong></span>
+              <input id="terrain-fort-slider" type="range" min="0" max="1" step="0.05" />
+            </label>
+            <button id="apply-terrain-btn" class="brass-btn full-width" type="button">Generate Battlefield</button>
+          </div>
+        </div>
+
+        <div id="left-io" class="tab-pane">
+          <div class="field-grid">
+            <label class="field-label">
+              Scenario Name
+              <input id="scenario-name-input" class="text-input" type="text" maxlength="100" />
+            </label>
+            <div class="two-col">
+              <button id="export-scenario-btn" class="brass-btn" type="button">Save JSON</button>
+              <button id="import-scenario-btn" class="ghost-btn" type="button">Load JSON</button>
+              <input id="import-file-input" type="file" accept=".json,.battlelab.json" hidden />
+            </div>
+            <div id="io-status" class="status-note"></div>
+          </div>
+          <div class="divider-line"></div>
+          <div id="historical-dossier" class="dossier-box"></div>
+        </div>
+      </aside>
+
+      <!-- Right Collapsible Drawer: Telemetry, Curves & Scientific Assumptions -->
+      <aside id="right-drawer" class="drawer right-drawer glass-panel" aria-label="Simulation Analytics and Assumptions">
+        <div class="drawer-tabs">
+          <button class="tab-btn active" data-tab="right-stats" type="button">Live Stats</button>
+          <button class="tab-btn" data-tab="right-assumptions" type="button">Assumptions</button>
+          <button class="tab-btn" data-tab="right-perf" type="button">Engine</button>
+        </div>
+
+        <div id="right-stats" class="tab-pane active">
+          <div class="section-label">
+            <span>Population &amp; Morale Curves</span>
+            <div class="btn-row-tight">
+              <button id="export-csv-btn" class="ghost-btn xs" type="button">CSV</button>
+              <button id="export-json-btn" class="ghost-btn xs" type="button">JSON</button>
+            </div>
+          </div>
+          <canvas id="telemetry-chart" class="chart-canvas" width="286" height="145"></canvas>
+          <div class="chart-legend">
+            <span><i class="leg-swatch solid"></i> Population</span>
+            <span><i class="leg-swatch dashed"></i> Cohesion</span>
+          </div>
+
+          <div class="section-label mt-8">
+            <span>Formation States</span>
+            <span class="muted">Click to follow</span>
+          </div>
+          <div id="live-formations-table" class="live-form-list"></div>
+        </div>
+
+        <div id="right-assumptions" class="tab-pane">
+          <div class="row-between mb-6">
+            <span class="muted small-text">Adjust simulation parameters transparently</span>
+            <button id="reset-assumptions-btn" class="ghost-btn xs" type="button">Defaults</button>
+          </div>
+          <div id="assumptions-list" class="assumptions-list"></div>
+          <label class="checkbox-row mt-8">
+            <input id="friendly-fire-check" type="checkbox" />
+            <span>Enable Missile Friendly Fire</span>
+            <span class="epistemic-badge abstraction">ABSTRACTION</span>
+          </label>
+        </div>
+
+        <div id="right-perf" class="tab-pane">
+          <div class="section-label"><span>Measured Runtime Telemetry</span></div>
+          <div class="metrics-grid">
+            <div class="metric-cell"><span class="m-label">FPS</span><strong id="perf-fps" class="mono-num">—</strong></div>
+            <div class="metric-cell"><span class="m-label">Sim Step</span><strong id="perf-sim-ms" class="mono-num">—</strong></div>
+            <div class="metric-cell"><span class="m-label">Frame Time</span><strong id="perf-frame-ms" class="mono-num">—</strong></div>
+            <div class="metric-cell"><span class="m-label">Draw Calls</span><strong id="perf-draws" class="mono-num">—</strong></div>
+          </div>
+
+          <div class="section-label mt-10"><span>Population Accounting</span></div>
+          <div class="accounting-list mono-num">
+            <div class="acc-row"><span>Total Represented</span><strong id="acc-total">0</strong></div>
+            <div class="acc-row"><span>Individually Simulated</span><strong id="acc-indiv">0</strong></div>
+            <div class="acc-row"><span>Aggregate Simulated</span><strong id="acc-agg">0</strong></div>
+            <div class="acc-row"><span>Visually Rendered</span><strong id="acc-rendered">0</strong></div>
+            <div class="acc-row"><span>Alive / Routing</span><strong id="acc-alive">0 / 0</strong></div>
+            <div class="acc-row"><span>Active Projectiles</span><strong id="acc-proj">0</strong></div>
+            <div class="acc-row"><span>State Hash</span><strong id="acc-hash">00000000</strong></div>
+          </div>
+          <p class="helper-tip mt-8">
+            V1 simulates every represented combatant individually at fixed 20 Hz with deterministic seeded PRNG. Aggregate hybrid tiers arrive in V4.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Individual Soldier Inspector Card (floating) -->
+      <div id="agent-inspector" class="agent-card glass-panel hidden">
+        <div class="row-between">
+          <strong id="insp-title">Soldier #0</strong>
+          <button id="insp-close-btn" class="icon-mini-btn" type="button" aria-label="Close Inspector">✕</button>
+        </div>
+        <div id="insp-subtitle" class="muted small-text"></div>
+        <div class="bar-row">
+          <span>HP</span>
+          <div class="mini-bar"><div id="insp-hp-bar" class="mini-fill hp"></div></div>
+          <span id="insp-hp-val" class="mono-num"></span>
+        </div>
+        <div class="bar-row">
+          <span>Stamina</span>
+          <div class="mini-bar"><div id="insp-stam-bar" class="mini-fill stam"></div></div>
+          <span id="insp-stam-val" class="mono-num"></span>
+        </div>
+        <div class="insp-meta mono-num">
+          <span id="insp-state">ALIVE</span>
+          <span id="insp-morale">Morale 0</span>
+          <span id="insp-kills">Kills 0</span>
+        </div>
+      </div>
+
+      <!-- Event Feed Toast -->
+      <div id="event-toast" class="event-toast hidden" aria-live="polite"></div>
+
+      <!-- Victory Banner -->
+      <div id="victory-banner" class="victory-banner glass-panel hidden">
+        <div class="victory-kicker">SIMULATION CONCLUDED</div>
+        <h2 id="victory-title">Victory</h2>
+        <p id="victory-summary" class="muted"></p>
+        <div class="btn-row-center">
+          <button id="victory-replay-btn" class="brass-btn" type="button">Reset &amp; Re-run</button>
+          <button id="victory-dismiss-btn" class="ghost-btn" type="button">Inspect Battlefield</button>
+        </div>
+      </div>
+
+      <!-- Bottom Playback, Rewind & Camera Dock -->
+      <footer id="bottom-dock" class="glass-panel">
+        <div class="playback-group">
+          <button id="play-pause-btn" class="brass-btn play-main" type="button" title="Start / Pause simulation (Space)">▶ Start Battle</button>
+          <button id="step-btn" class="ghost-btn compact" type="button" title="Advance exactly 1 fixed tick (.)">Step</button>
+          <button id="reset-btn" class="ghost-btn compact" type="button" title="Reset battle to t=0 (R)">Reset</button>
+          <div class="speed-group" role="group" aria-label="Simulation speed">
+            <button class="speed-btn" data-speed="0.25" type="button">0.25×</button>
+            <button class="speed-btn" data-speed="0.5" type="button">0.5×</button>
+            <button class="speed-btn active" data-speed="1" type="button">1×</button>
+            <button class="speed-btn" data-speed="2" type="button">2×</button>
+            <button class="speed-btn" data-speed="4" type="button">4×</button>
+          </div>
+        </div>
+
+        <div class="rewind-group" title="Scrub timeline to rewind to captured 2s deterministic keyframes">
+          <span class="rewind-label">Timeline</span>
+          <input id="rewind-slider" type="range" min="0" max="0" value="0" step="1" aria-label="Rewind Simulation Timeline" />
+        </div>
+
+        <div class="camera-group" role="group" aria-label="Camera modes">
+          <button class="cam-btn active" data-cam="free" type="button" title="WASD + Q/E + Right-drag look">Free</button>
+          <button class="cam-btn" data-cam="ground" type="button" title="Eye-level soldier perspective (1.85m)">Ground</button>
+          <button class="cam-btn" data-cam="topdown" type="button" title="High tactical map view">Top-Down</button>
+          <button class="cam-btn" data-cam="follow" type="button" title="Follow selected or active formation">Follow</button>
+        </div>
+      </footer>
+
+      <!-- Bottom-Right Interactive Tactical Minimap -->
+      <div id="minimap-wrap" class="glass-panel" title="Click or drag on minimap to reposition camera">
+        <canvas id="minimap-canvas" width="184" height="184"></canvas>
+      </div>
+
+      <!-- Help Modal -->
+      <div id="help-modal" class="modal-backdrop hidden">
+        <div class="modal-card glass-panel">
+          <div class="row-between">
+            <h3>BattleLab Controls &amp; Lab Guide</h3>
+            <button id="help-close-btn" class="icon-mini-btn" type="button">✕</button>
+          </div>
+          <div class="help-grid">
+            <div>
+              <h4>Camera Navigation</h4>
+              <ul>
+                <li><strong>WASD / Arrows</strong> — Move across battlefield</li>
+                <li><strong>Right-Drag</strong> — Look / rotate camera</li>
+                <li><strong>Middle-Drag</strong> — Pan terrain</li>
+                <li><strong>Scroll Wheel</strong> — Zoom in / out</li>
+                <li><strong>Q / E</strong> — Lower / elevate camera</li>
+                <li><strong>Shift</strong> — Boost movement speed</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Sandbox &amp; Shortcuts</h4>
+              <ul>
+                <li><strong>Space</strong> — Start / Pause simulation</li>
+                <li><strong>R</strong> — Reset battle to t = 0</li>
+                <li><strong>. (Period)</strong> — Step 1 fixed simulation tick</li>
+                <li><strong>Edit Mode</strong> — Drag footprints &amp; gold handle to place/rotate units</li>
+                <li><strong>Observe Mode</strong> — Click any soldier to inspect HP, stamina &amp; morale</li>
+                <li><strong>1 / 2 / 3 / 4</strong> — Free / Ground / Top-Down / Follow camera</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

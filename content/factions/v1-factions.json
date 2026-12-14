@@ -1,0 +1,62 @@
+{
+  "roman_republic": {
+    "id": "roman_republic",
+    "name": "Roman Republic",
+    "era": "Classical Antiquity (3rd–1st c. BCE)",
+    "primaryColor": "#a62626",
+    "secondaryColor": "#d4af37",
+    "shieldColor": "#8d1f1f",
+    "bannerSymbol": "eagle",
+    "description": "Manipular legions organized into disciplined crimson cohorts."
+  },
+  "carthage": {
+    "id": "carthage",
+    "name": "Carthaginian Empire",
+    "era": "Classical Antiquity (3rd c. BCE)",
+    "primaryColor": "#1f5e7a",
+    "secondaryColor": "#e0b341",
+    "shieldColor": "#d9d3c3",
+    "bannerSymbol": "crescent",
+    "description": "Coalition armies combining Libyan spearmen, Iberian swordsmen, and agile cavalry."
+  },
+  "classical_greece": {
+    "id": "classical_greece",
+    "name": "Hellenic League",
+    "era": "Classical Antiquity (5th–4th c. BCE)",
+    "primaryColor": "#255c8a",
+    "secondaryColor": "#c9a66b",
+    "shieldColor": "#b88b4a",
+    "bannerSymbol": "lambda",
+    "description": "Bronze-armored hoplite phalanxes and companion horsemen."
+  },
+  "persia_achaemenid": {
+    "id": "persia_achaemenid",
+    "name": "Achaemenid Persia",
+    "era": "Classical Antiquity (5th–4th c. BCE)",
+    "primaryColor": "#b36b1a",
+    "secondaryColor": "#2d7a78",
+    "shieldColor": "#9c5c16",
+    "bannerSymbol": "sun",
+    "description": "Combined-arms imperial host featuring dense archery screens and shock cavalry."
+  },
+  "high_medieval": {
+    "id": "high_medieval",
+    "name": "High Medieval Kingdom",
+    "era": "High Middle Ages (12th–14th c. CE)",
+    "primaryColor": "#2f4f8f",
+    "secondaryColor": "#e3c46b",
+    "shieldColor": "#233b6b",
+    "bannerSymbol": "cross",
+    "description": "Feudal men-at-arms, kite-shielded footmen, bowmen, and armored knights."
+  },
+  "steppe_nomads": {
+    "id": "steppe_nomads",
+    "name": "Steppe Confederacy",
+    "era": "Antiquity / Medieval",
+    "primaryColor": "#4c6e3b",
+    "secondaryColor": "#d99a38",
+    "shieldColor": "#5c462b",
+    "bannerSymbol": "horse",
+    "description": "Mobile light infantry, swift cavalry wings, and enveloping skirmish tactics."
+  }
+}

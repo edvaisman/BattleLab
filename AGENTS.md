@@ -1,0 +1,32 @@
+# AGENTS.md — Instructions for Future Coding Agents
+
+Welcome to **BattleLab**. Read this file and [`HANDOVER.md`](./HANDOVER.md) completely before making any changes.
+
+## Mandatory Pre-Work Checklist
+
+1. Inspect `git status`, `git log -n 10 --oneline`, open GitHub Issues (`gh issue list`), and the latest GitHub Release (`gh release list`).
+2. Read [`HANDOVER.md`](./HANDOVER.md), [`ROADMAP.md`](./ROADMAP.md), and [`docs/architecture/v1-architecture.md`](./docs/architecture/v1-architecture.md).
+3. Run the verification baseline before editing:
+   ```bash
+   pnpm install
+   pnpm typecheck
+   pnpm test
+   pnpm build
+   ```
+
+## Hard Architectural Invariants
+
+1. **Zero Rendering Imports in Simulation Core**: `packages/simulation-core`, `packages/terrain`, `packages/scenario-schema`, and `packages/analytics` MUST NEVER import `three`, WebGL, WebGPU, or browser DOM globals. They must run headlessly in Node.js.
+2. **Strict Seeded Determinism**: Never call `Math.random()` inside simulation code. Use the world-owned `SeededRng` instance (`packages/simulation-core/src/rng.ts`). Never introduce module-global mutable simulation state.
+3. **WGSL-Aligned SoA Layout**: Preserve the 16-byte (`vec4f`) stride layout (`kinematicsA`, `kinematicsB`, `steeringMeta`, `animLive`) and stable dense agent indexing so V2 (`three-vat`) and V3 (WebGPU compute) can upgrade without rewriting simulation code.
+4. **Honest Telemetry & Benchmarks**: Never fabricate FPS or benchmark numbers. Distinguish `totalRepresented`, `individuallySimulated`, `alive`, and `rendered` counts at all times.
+5. **Strict License Hygiene**: Never copy code or assets from unlicensed repositories (specifically: **do not** copy code from `natepac/crowdbake` or `Biped-Potato/compute_battle_sim`, and **do not** ship raw Mixamo files or unattributed textures). Every new asset must be registered in `assets/registry.json` and `ATTRIBUTIONS.md`. Keep CC-BY-SA assets (e.g. 0 A.D. in V2) strictly segregated under `assets/packs/`.
+6. **Epistemic Transparency**: Historical scenarios must explicitly separate documented facts, disputed claims, reconstructions, and game abstractions. Modern/cross-era mechanics remain explicitly abstract and entertainment-oriented.
+
+## Workflow Rules
+
+- Keep `main` always green, tested, and deployable.
+- Develop substantial features on feature branches (`feat/...`, `fix/...`, `perf/...`) and merge via tested PRs or fast-forward after CI passes.
+- Add automated Vitest tests for every new mechanic or bugfix.
+- Update `HANDOVER.md`, `CHANGELOG.md`, and relevant GitHub Issues before ending a session.
+- Never commit secrets, tokens, `node_modules`, `dist/`, or untracked local binaries.

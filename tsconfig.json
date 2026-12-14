@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@battlelab/scenario-schema": ["packages/scenario-schema/src/index.ts"],
+      "@battlelab/terrain": ["packages/terrain/src/index.ts"],
+      "@battlelab/simulation-core": ["packages/simulation-core/src/index.ts"],
+      "@battlelab/analytics": ["packages/analytics/src/index.ts"],
+      "@battlelab/renderer": ["packages/renderer/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "apps/*/src/**/*.ts",
+    "tests/**/*.ts",
+    "tools/**/*.ts"
+  ]
+}

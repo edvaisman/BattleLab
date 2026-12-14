@@ -1,0 +1,57 @@
+# Historical Scenarios Dossier (V1)
+
+BattleLab treats every historical scenario as a **transparent hypothesis space**, never as historical proof. Each built-in scenario explicitly separates four layers of knowledge:
+
+---
+
+## 1. Cannae-Inspired Envelopment (`cannae_inspired`)
+
+- **Documented Historical Facts**:
+  - Fought in 216 BCE between the Roman Republic and Hannibal’s Carthaginian coalition near the Aufidus river in Apulia.
+  - Primary classical narratives (Polybius, Livy) agree on Hannibal deploying a forward-bowed center of lighter allied infantry anchored by heavy Libyan infantry on the flanks and strong cavalry wings, culminating in a double envelopment.
+- **Disputed Historical Claims**:
+  - Total army sizes remain debated (ancient figures range around ~50,000 Carthaginian vs ~80,000 Roman; V1 scales the tactical proportions to ~2,400 individually simulated soldiers for smooth browser observation).
+  - Whether the center withdrawal was a tightly choreographed maneuver or controlled yielding under pressure is still debated.
+- **Reasonable Reconstruction Choices**:
+  - Wide flanking stances (`flank_left` / `flank_right`) on Libyan spear blocks and cavalry wings paired with a holding light-infantry center allow double encirclement to emerge organically.
+- **Pure Game Abstractions**:
+  - All combat damage curves, stamina depletion, morale contagion radii, and cohesion spring constants are simplified mathematical parameters inspectable and editable in the **Assumptions** panel.
+
+---
+
+## 2. Battle at the River Crossings (`granicus_river`)
+
+- **Documented Historical Facts**:
+  - Contested river crossings (e.g., Granicus, 334 BCE) create extreme tactical friction: water depth slows cohesion, steep banks break cavalry momentum, and defenders exploit narrow chokepoints.
+- **Disputed Historical Claims**:
+  - Ancient accounts (Arrian vs Diodorus) disagree on crossing timing, river bank steepness, and exact cavalry-versus-infantry sequencing.
+- **Reasonable Reconstruction Choices**:
+  - Winding deep river channel crossed by one central bridge and two shallow stone fords forces formations to funnel through chokepoints while bowmen contest the banks.
+- **Pure Game Abstractions**:
+  - Deep water is treated as an impassable barrier; shallow fords apply a fixed `0.58×` movement multiplier.
+
+---
+
+## 3. Siege of the Ridge Fortress (`hilltop_siege`)
+
+- **Documented Historical Facts**:
+  - Elevated masonry fortifications confer substantial defensive leverage via slope exhaustion, elevated missile reach, and restricted assault approaches.
+- **Disputed Historical Claims**:
+  - Historical torsion artillery (onagers, mangonels) effectiveness against thick curtain masonry versus wooden gates varied widely across regions and centuries.
+- **Reasonable Reconstruction Choices**:
+  - Siege onagers prioritize the central gatehouse and curtain wall until at least two rubble breaches open, after which assault cohorts funnel through the gaps while defenders brace spear phalanxes behind the breach.
+- **Pure Game Abstractions**:
+  - Wall destruction occurs over minutes rather than days so an entire bombardment-and-assault arc can be studied in a single session.
+
+---
+
+## 4. Ambush in the Wooded Valley (`teutoburg_ambush`)
+
+- **Documented Historical Facts**:
+  - Stretched marching columns traversing forested defiles suffer rapid command fragmentation and severe flanking shocks when struck from elevated woodland cover.
+- **Disputed Historical Claims**:
+  - Archaeological work at Kalkriese continues to refine the exact duration, terrain ramparts, and engagement spacing of ancient forest ambushes.
+- **Reasonable Reconstruction Choices**:
+  - Roadway flanked by dense wooded hills; forest canopy attenuates arrow volleys (`~30%` cover) and breaks cavalry speed while column formations face simultaneous multi-angle flank shocks.
+- **Pure Game Abstractions**:
+  - Multi-day running skirmishes are compressed into one cohesive tactical engagement.

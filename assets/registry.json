@@ -1,0 +1,49 @@
+{
+  "$schema": "https://battlelab.local/schemas/asset-registry-v1.json",
+  "schemaVersion": 1,
+  "licensePolicy": {
+    "allowedCodeLicenses": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"],
+    "allowedAssetLicenses": ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0", "MIT"],
+    "rejectedLicenses": ["UNLICENSED", "CC-BY-NC", "CC-BY-ND", "PROPRIETARY"],
+    "shareAlikeSegregationDir": "assets/packs/"
+  },
+  "assets": [
+    {
+      "id": "proc.unit.articulated-rig-v1",
+      "category": "character-mesh",
+      "source": "internal:packages/renderer/src/ProceduralUnitGeometry.ts",
+      "author": "BattleLab Contributors",
+      "license": "MIT",
+      "modifications": "Procedural multi-part historical unit meshes (light infantry, heavy infantry, spear phalanx, sword cohort, archer, cavalry + mount, siege onager) with vertex part IDs for GPU animation.",
+      "intendedUse": "V1 instanced army rendering (1k–10k agents)"
+    },
+    {
+      "id": "proc.terrain.grass-soil-detail-v1",
+      "category": "texture",
+      "source": "internal:packages/renderer/src/ProceduralTextures.ts",
+      "author": "BattleLab Contributors",
+      "license": "MIT",
+      "modifications": "Procedural seamless canvas micro-detail grain texture for terrain blending.",
+      "intendedUse": "V1 battlefield terrain surface shading"
+    }
+  ],
+  "plannedExternalPacks": [
+    {
+      "id": "ext.0ad.antiquity-pack",
+      "targetVersion": "V2",
+      "sourceUrl": "https://gitea.wildfiregames.com/0ad/0ad",
+      "license": "CC-BY-SA-3.0",
+      "destinationDir": "assets/packs/0ad/",
+      "acquisitionScript": "tools/asset-import/fetch-0ad-notes.md",
+      "notes": "Segregated CC-BY-SA-3.0 historical meshes and animations converted via headless Blender to glTF + 4 LODs."
+    },
+    {
+      "id": "ext.polyhaven.terrain-pbr",
+      "targetVersion": "V2",
+      "sourceUrl": "https://polyhaven.com/textures",
+      "license": "CC0-1.0",
+      "destinationDir": "assets/environments/polyhaven/",
+      "notes": "CC0 1K grass, mud, rock, and outdoor HDRI skies."
+    }
+  ]
+}
