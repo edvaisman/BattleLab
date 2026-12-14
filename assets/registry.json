@@ -64,6 +64,20 @@
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
       "modifications": "BattleLab assembled a visual variant, converted at 0.42 m per scene unit, packed an RGBA atlas, baked idle/march/attack/fall morphs and generated three mesh detail levels.",
       "intendedUse": "Carthaginian infantry in BattleLab V2"
+    },
+    {
+      "id": "ext.0ad.millennium.norse",
+      "category": "animated-character",
+      "source": "https://github.com/0ADMods/millenniumad/blob/91636b405ee8d0088ec3a34fba6074dbd5c9d0f3/art/actors/units/norse/infantry_swordsman_e.xml",
+      "sourceManifest": "assets/packs/0ad/millennium/sources.json",
+      "baseSourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/medieval.glb",
+      "sha256": "a413e4346912482abd173ecacc7507f345ccfd693eb60319aebd1388892026a7",
+      "author": "The Council of Modders, Fallen Empire Studio, Scion Development (Millennium A.D.), Stanislas Daniel Claude Dolcini (shield mesh), Wildfire Games (0 A.D.)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab assembled Millennium A.D. costume and coif with 0 A.D. character rig and clips, converted at 0.42 m per scene unit, packed an RGBA atlas, baked idle/march/attack/fall morphs and generated three mesh detail levels.",
+      "intendedUse": "Early medieval Norse infantry in BattleLab V2"
     }
   ],
   "plannedExternalPacks": [

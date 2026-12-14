@@ -19,6 +19,7 @@ CLIPS = {
     "athens": ["hoplite/idle_ready_01", "hoplite/walk_ready", "hoplite/attack_melee_01", "death_a"],
 }
 CLIPS["carthage"] = CLIPS["athens"]
+CLIPS["medieval"] = CLIPS["rome"]
 
 # Actor selections. Each row is a rig socket, DAE path, skin path and triangle
 # budget at the two decimated levels. Optional suffixes select child sockets.
@@ -47,6 +48,14 @@ KITS = {
         ("shield_arm", "props/shield/aspis_01_front", "props/shield/aspis_cart_07.png", 44, 12),
         ("weapon_R", "props/spear_hoplite", "props/prop_weap.dds", 24, 16),
     ],
+    "medieval": [
+        ("body", "skeletal/new/m_tunic_long", "skeletal/norse/elite/chainmail1a.png", 240, 144),
+        ("head", "props/new/dude_head", "props/head/celt_a.dds", 40, 16),
+        ("helmet", "props/helmet/norse_helmet_a", "props/helmet/norse_helmet.png", 52, 16),
+        ("shield", "props/shield/shield_norse_round_e", "props/shields/iron_swirl_04_white.png", 44, 16),
+        ("weapon_R", "props/weap_norse_sword", "props/norse_sword.png", 40, 36),
+        ("coif", "props/helmet/byza_coif_open_face", "props/helmet/chainmail.png", 40, 12),
+    ],
 }
 # 4 px gutters. Roman shield gets the full height of two cells.
 TILES = [(0, 0, 256, 256), (256, 256, 128, 128), (256, 0, 256, 256),
@@ -58,16 +67,28 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def fetch(folder):
-    manifest = json.loads((OUT / "sources.json").read_text())
+def fetch(folder, manifest_path):
+    manifest = json.loads((OUT / manifest_path).read_text())
+    repo = manifest["repository"].removeprefix("https://github.com/")
+    files = {}
     for path, expected in manifest["sha256"].items():
+        if Path(path).is_absolute() or ".." in Path(path).parts:
+            raise ValueError(f"Invalid source path: {path}")
         dest = folder / path
         if not dest.exists():
             dest.parent.mkdir(parents=True, exist_ok=True)
-            url = f"https://raw.githubusercontent.com/0ad/0ad/{manifest['revision']}/binaries/data/mods/public/art/{path}"
-            subprocess.run(["curl", "--fail", "--retry", "2", url, "-o", dest], check=True)
+            url = f"https://raw.githubusercontent.com/{repo}/{manifest['revision']}/{manifest['root']}{path}"
+            with tempfile.TemporaryDirectory(dir=dest.parent) as scratch:
+                candidate = Path(scratch) / "download"
+                subprocess.run(["curl", "--fail", "--retry", "2", "--silent", "--show-error",
+                                "--max-time", "60", url, "-o", candidate], check=True)
+                if sha(candidate) != expected:
+                    raise ValueError(f"Source hash mismatch for {path}")
+                candidate.replace(dest)
         if sha(dest) != expected:
             raise ValueError(f"Source hash mismatch for {path}")
+        files[path] = dest
+    return files
 
 
 def collada(path):
@@ -142,8 +163,8 @@ def skin_body(root, pos, rig):
     return np.einsum("vj,fjxy,vy->fvx", influences, bind, pos, optimize=True)
 
 
-def extract(folder, name, work):
-    clips = [motion(folder / f"animation/biped/infantry/{clip}.dae", idx < 3)
+def extract(files, name, work):
+    clips = [motion(files[f"animation/biped/infantry/{clip}.dae"], idx < 3)
              for idx, clip in enumerate(CLIPS[name])]
     rig = {key: np.concatenate([clip[key] for clip in clips])
            for key in set.intersection(*(set(clip) for clip in clips))}
@@ -151,12 +172,13 @@ def extract(folder, name, work):
     atlas = Image.new("RGBA", (768, 512))
     attachments = {}
     for idx, (socket, path, texture, mid, far) in enumerate(KITS[name]):
-        root = collada(folder / f"meshes/{path}.dae")
+        root = collada(files[f"meshes/{path}.dae"])
         pos, faces, uv = geometry(root)
-        if socket == "body":
+        skinned = root.find(".//skin") is not None
+        if skinned:
             frames = skin_body(root, pos, rig)
         else:
-            node = root.find(".//visual_scene/node")
+            node = root.find(".//visual_scene/node/instance_geometry/..")
             parent = attachments[socket] if "/" in socket else rig["prop-" + socket]
             transform = parent @ matrix(node)
             for prop in node.findall("node"):
@@ -167,7 +189,7 @@ def extract(folder, name, work):
         frames = frames[:, :, [0, 2, 1]] * np.array([SCALE, SCALE, -SCALE])
         assert np.isfinite(frames).all()
         x, y, w, h = TILES[idx]
-        image = Image.open(folder / "textures/skins" / texture).convert("RGBA")
+        image = Image.open(files[f"textures/skins/{texture}"]).convert("RGBA")
         if not socket.startswith(("body", "shield", "helmet")):
             image.putalpha(255)
         image = image.resize((w - 8, h - 8), Image.Resampling.LANCZOS)
@@ -175,10 +197,10 @@ def extract(folder, name, work):
         atlas.paste(Image.fromarray(tile), (x, y))
         uv[:, 1] = 1 - uv[:, 1]
         uv = (np.clip(uv, 0, 1) * [w - 8, h - 8] + [x + 4, y + 4]) / atlas.size
-        parts[str(idx)] = (frames, faces, uv, [len(faces), mid, far])
+        parts[str(idx)] = (frames, faces, uv, [len(faces), mid, far], skinned)
     # Keep the lower sole in contact and move the whole actor as a unit.
     floor = parts["0"][0][:, :, 1].min(axis=1)
-    for frames, _, _, _ in parts.values():
+    for frames, *_ in parts.values():
         frames[:, :, 1] -= floor[:, None]
     atlas.save(work / f"{name}.png")
     np.savez(work / f"{name}.npz", **{f"{k}_{i}": v for k, row in parts.items() for i, v in enumerate(row)})
@@ -188,9 +210,13 @@ if __name__ == "__main__":
     args = argparse.ArgumentParser()
     args.add_argument("cache", type=Path)
     folder = args.parse_args().cache
-    fetch(folder)
+    files = fetch(folder, "sources.json")
+    mod = fetch(folder / "millennium", "millennium/sources.json")
+    if files.keys() & mod.keys():
+        raise ValueError("Ambiguous asset path")
+    files.update(mod)
     with tempfile.TemporaryDirectory() as tmp:
         for model in KITS:
-            extract(folder, model, Path(tmp))
+            extract(files, model, Path(tmp))
         subprocess.run(["blender", "--background", "--factory-startup", "--threads", "1",
                         "--python-exit-code", "1", "--python", HERE / "bake.py", "--", tmp, OUT], check=True)
