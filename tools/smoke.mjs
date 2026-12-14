@@ -1,3 +1,4 @@
+import { checkFormations } from './formation-checks.mjs';
 import { checkEras } from './era-checks.mjs';
 import { checkBriefing } from './briefing-checks.mjs';
 import { checkStillness } from './stillness-checks.mjs';
@@ -306,6 +307,7 @@ try {
     await checkStillness(browser, url);
     await checkBriefing(browser, url);
     await checkEras(browser, url);
+    await checkFormations(browser, url);
     console.log('Passed WebGL2 playback, file I/O, review, fork, reset, preset, camera and resize', url);
   } finally {
     if (errors.length) console.error(errors);
