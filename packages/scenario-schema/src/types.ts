@@ -1,0 +1,197 @@
+export type UnitTypeId =
+  | 'light_infantry'
+  | 'heavy_infantry'
+  | 'spear_phalanx'
+  | 'sword_cohort'
+  | 'archers'
+  | 'cavalry'
+  | 'siege_onager';
+
+export type UnitRole = 'melee' | 'polearm' | 'ranged' | 'cavalry' | 'siege';
+
+export type FormationShape =
+  | 'line'
+  | 'shieldwall'
+  | 'phalanx'
+  | 'wedge'
+  | 'loose'
+  | 'square'
+  | 'column';
+
+export type TacticalStance =
+  | 'advance'
+  | 'hold'
+  | 'charge'
+  | 'flank_left'
+  | 'flank_right'
+  | 'skirmish'
+  | 'bombard';
+
+export type TerrainPreset =
+  | 'open_plains'
+  | 'rolling_hills'
+  | 'river_crossing'
+  | 'forested_valley'
+  | 'hilltop_fortress';
+
+export type BattlefieldSize = 'small' | 'medium' | 'large';
+
+export type EpistemicCategory =
+  | 'empirical'
+  | 'historical_interpretation'
+  | 'game_abstraction';
+
+export type ArmyId = 0 | 1;
+
+export interface UnitVisualStyle {
+  helmet: 'galea' | 'corinthian' | 'kettle' | 'conical' | 'hood' | 'plumed' | 'crew';
+  shield: 'none' | 'buckler' | 'hoplon' | 'scutum' | 'kite';
+  weapon: 'gladius' | 'spear' | 'sarissa' | 'bow' | 'lance' | 'axe' | 'onager';
+  hasCape: boolean;
+  isMounted: boolean;
+  isSiegeEngine: boolean;
+  scale: number;
+}
+
+export interface UnitDefinition {
+  id: UnitTypeId;
+  numericId: number;
+  name: string;
+  shortName: string;
+  era: string;
+  role: UnitRole;
+  description: string;
+  maxHp: number;
+  speed: number;
+  sprintSpeed: number;
+  attack: number;
+  armor: number;
+  armorPierce: number;
+  shieldBlock: number;
+  meleeRange: number;
+  attackCooldown: number;
+  mass: number;
+  radius: number;
+  chargeBonus: number;
+  antiCavalryBonus: number;
+  projectileRange: number;
+  projectileMinRange: number;
+  projectileSpeed: number;
+  projectileDamage: number;
+  projectileSplash: number;
+  projectileWallDamage: number;
+  ammo: number;
+  baseMorale: number;
+  discipline: number;
+  fatigueRate: number;
+  defaultShape: FormationShape;
+  defaultStance: TacticalStance;
+  visual: UnitVisualStyle;
+}
+
+export interface FactionDefinition {
+  id: string;
+  name: string;
+  era: string;
+  primaryColor: string;
+  secondaryColor: string;
+  shieldColor: string;
+  bannerSymbol: 'eagle' | 'crescent' | 'lambda' | 'sun' | 'cross' | 'horse';
+  description: string;
+}
+
+export interface FormationTemplate {
+  id: FormationShape;
+  name: string;
+  description: string;
+  spacingX: number;
+  spacingZ: number;
+  aspectRatio: number;
+  defenseBonus: number;
+  speedMultiplier: number;
+  antiCavMultiplier: number;
+  cohesionBonus: number;
+  isWedge?: boolean;
+  isHollowSquare?: boolean;
+}
+
+export interface ArmyConfig {
+  id: ArmyId;
+  name: string;
+  factionId: string;
+  primaryColor: string;
+  secondaryColor: string;
+}
+
+export interface FormationPlacement {
+  id: string;
+  name: string;
+  armyId: ArmyId;
+  unitType: UnitTypeId;
+  count: number;
+  x: number;
+  z: number;
+  facing: number;
+  shape: FormationShape;
+  stance: TacticalStance;
+}
+
+export interface TerrainConfig {
+  preset: TerrainPreset;
+  size: BattlefieldSize;
+  seed: number;
+  hillHeight: number;
+  forestDensity: number;
+  riverWidth: number;
+  fortificationStrength: number;
+}
+
+export interface SimulationAssumptions {
+  moraleImpact: number;
+  fatigueRate: number;
+  chargeMultiplier: number;
+  flankingBonus: number;
+  arrowLethality: number;
+  cohesionStrength: number;
+  terrainSlopeEffect: number;
+  friendlyFire: boolean;
+}
+
+export interface AssumptionMetadata {
+  key: keyof Omit<SimulationAssumptions, 'friendlyFire'>;
+  label: string;
+  category: EpistemicCategory;
+  defaultValue: number;
+  min: number;
+  max: number;
+  step: number;
+  unit: string;
+  explanation: string;
+}
+
+export interface HistoricalNote {
+  facts: string[];
+  disputed: string[];
+  reconstruction: string[];
+  abstractions: string[];
+}
+
+export interface ScenarioV1 {
+  schemaVersion: 1;
+  id: string;
+  name: string;
+  description: string;
+  era: string;
+  seed: number;
+  terrain: TerrainConfig;
+  armies: [ArmyConfig, ArmyConfig];
+  formations: FormationPlacement[];
+  assumptions: SimulationAssumptions;
+  historicalNote?: HistoricalNote;
+}
+
+export interface ValidationResult<T> {
+  ok: boolean;
+  value?: T;
+  errors: string[];
+}
