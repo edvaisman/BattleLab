@@ -31,7 +31,7 @@
           </div>
         </div>
 
-        <div class="battle-balance">
+        <div class="battle-balance" aria-label="Soldiers still on the field">
           <div class="army-readout left">
             <span id="army0-dot" class="color-dot"></span>
             <span id="army0-name" class="army-name">Army 1</span>
@@ -272,7 +272,7 @@
 
         <div id="right-stats" class="tab-pane active">
           <div class="section-label">
-            <span>Population &amp; Morale Curves</span>
+            <span>On field &amp; cohesion</span>
             <div class="btn-row-tight">
               <button id="export-csv-btn" class="ghost-btn xs" type="button">CSV</button>
               <button id="export-json-btn" class="ghost-btn xs" type="button">JSON</button>
@@ -280,7 +280,7 @@
           </div>
           <canvas id="telemetry-chart" class="chart-canvas" width="286" height="145"></canvas>
           <div class="chart-legend">
-            <span><i class="leg-swatch solid"></i> Population</span>
+            <span><i class="leg-swatch solid"></i> On field</span>
             <span><i class="leg-swatch dashed"></i> Cohesion</span>
           </div>
 
@@ -337,6 +337,7 @@
             <div class="acc-row"><span>Aggregate Simulated</span><strong id="acc-agg">0</strong></div>
             <div class="acc-row"><span>Submitted agents</span><strong id="acc-rendered">0</strong></div>
             <div class="acc-row"><span>Alive / Routing</span><strong id="acc-alive">0 / 0</strong></div>
+            <div class="acc-row"><span>Withdrew alive</span><strong id="acc-withdrawn">0</strong></div>
             <div class="acc-row"><span>Active Projectiles</span><strong id="acc-proj">0</strong></div>
             <div class="acc-row"><span>Partial fingerprint</span><strong id="acc-hash">00000000</strong></div>
           </div>
@@ -445,6 +446,8 @@
               <h4>Sandbox &amp; Shortcuts</h4>
               <ul>
                 <li><strong>Battle briefing</strong> — Choose a general for each side or keep the original setup. Tune their traits before starting. Opening strength uses base health.</li>
+                <li><strong>Formation states</strong> — Select a group in Stats to see its next move on the minimap. Groups share a route, give way at narrow passages and regroup if ranks fall behind.</li>
+                <li><strong>Retreats</strong> — Groups fall back together. They may rally twice. Those that withdraw leave the field alive. The top bar counts everyone still on the field.</li>
                 <li><strong>Pinning</strong> — Moving or rotating a formation pins its placement and orders. Uncheck “Keep my layout and orders” to let the general change them.</li>
                 <li><strong>Space</strong> — Start / Pause simulation</li>
                 <li><strong>R</strong> — Reset battle to t = 0</li>

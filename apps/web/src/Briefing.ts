@@ -217,6 +217,7 @@ export class Briefing {
       const note = get('brief-note-' + side);
       const notes = [];
       if (data.pinned) notes.push(data.pinned + ' pinned');
+      if (data.edgeAdjusted) notes.push(data.edgeAdjusted + ' moved inside the map edge');
       if (data.constrained) notes.push(data.constrained + ' kept in place for lack of space');
       note.hidden = !notes.length;
       note.textContent = notes.join(' · ');

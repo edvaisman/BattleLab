@@ -47,6 +47,7 @@ export function placementSlots(f: FormationPlacement) {
 export interface Deployment {
   formations: FormationPlacement[];
   constrained: string[];
+  edgeAdjusted: string[];
 }
 
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(v, max));
@@ -95,7 +96,26 @@ function proposal(f: FormationPlacement, t: CommanderTraits, seed: number): Form
 // Negative tokens denote the original footprint, positive tokens a reserved
 // replacement. Unprocessed and pinned formations always reserve their ground.
 export function resolveDeployment(s: ScenarioV1, terrain: BattlefieldTerrain): Deployment {
-  const result: Deployment = { formations: s.formations.slice(), constrained: [] };
+  // Reserve turning space for the whole group. Clamping soldiers one by
+  // one piles several files on a border and makes corner holds unreachable.
+  // Keep authored coordinates in the file so a larger map restores them.
+  const edgeAdjusted: string[] = [];
+  function fit(f: FormationPlacement) {
+    const size = placementSlots(f);
+    const pad = Math.min(
+      Math.min(terrain.halfW, terrain.halfD) * 0.8,
+      Math.hypot(size.width, size.depth) * 0.5 + 14,
+    );
+    const x = clamp(f.x, pad - terrain.halfW, terrain.halfW - pad);
+    const z = clamp(f.z, pad - terrain.halfD, terrain.halfD - pad);
+    return x === f.x && z === f.z ? f : { ...f, x, z };
+  }
+  const placements = s.formations.map((f) => {
+    const bounded = fit(f);
+    if (bounded !== f) edgeAdjusted.push(f.id);
+    return bounded;
+  });
+  const result: Deployment = { formations: placements.slice(), constrained: [], edgeAdjusted };
   if (!s.commanders) return result;
   const n = s.formations.length;
   const replaced = new Uint8Array(n);
@@ -154,9 +174,9 @@ export function resolveDeployment(s: ScenarioV1, terrain: BattlefieldTerrain): D
     }
     return true;
   }
-  s.formations.forEach((f, i) => visit(f, i, 'reserve'));
+  placements.forEach((f, i) => visit(f, i, 'reserve'));
   for (let i = 0; i < n; i++) {
-    const base = s.formations[i];
+    const base = placements[i];
     const traits = s.commanders.sides[base.armyId];
     if (!traits || base.pinned) continue;
     const plan = proposal(base, traits, s.seed);
@@ -169,7 +189,7 @@ export function resolveDeployment(s: ScenarioV1, terrain: BattlefieldTerrain): D
       { ...originalGround, x: (plan.x + base.x) / 2, z: (plan.z + base.z) / 2 },
     ];
     const chosen = options.find((f) => {
-      if (Math.abs(f.x) > terrain.width * 0.48 || Math.abs(f.z) > terrain.depth * 0.48) return false;
+      if (fit(f) !== f) return false;
       // A shifted anchor must stay on the same accessible stretch of ground.
       const steps = Math.max(1, Math.ceil(Math.hypot(f.x - base.x, f.z - base.z)));
       for (let j = 1; j <= steps; j++) {

@@ -1,3 +1,4 @@
+import { FormationRoster } from './FormationRoster';
 import { Sound } from './sound.js';
 import { Library } from './library.js';
 import './style.css';
@@ -51,6 +52,7 @@ const LIFECYCLE_LABELS: Record<LifecycleState, string> = {
   [LifecycleState.ROUTING]: 'ROUTING',
   [LifecycleState.DYING]: 'FALLING',
   [LifecycleState.DEAD]: 'DEFEATED',
+  [LifecycleState.WITHDRAWN]: 'WITHDREW',
 };
 
 function el<T extends HTMLElement>(id: string): T {
@@ -84,6 +86,13 @@ class BattleLabApp {
   private readonly renderer: BattleRenderer;
   private readonly minimap: MinimapCanvas;
   private readonly chart: TelemetryChart;
+  private readonly roster = new FormationRoster(el('live-formations-table'), (index) => {
+    this.selectedFormationIndex = index;
+    this.syncFormationList();
+    this.syncSelectedFormationInspector();
+    this.focusFormation(index);
+    this.roster.render(this.sim, index);
+  });
 
   private isPlaying = false;
   private speed = 1;
@@ -890,16 +899,19 @@ class BattleLabApp {
     const playing = this.isPlaying;
     this.lockSetup(playing || !!this.driver.history.last);
     const btn = el<HTMLButtonElement>('play-pause-btn');
+    el<HTMLButtonElement>('step-btn').disabled = this.sim?.winnerArmyId >= 0;
     if (playing) {
       btn.textContent = '⏸ Pause';
       this.renderer.effects.setGizmosVisible(false, this.selectedFormationIndex);
     } else {
       btn.textContent =
-        this.sim && this.sim.tick < this.driver.history.last
-          ? '▶ Branch here'
-          : this.sim && this.sim.tick > 0
-            ? '▶ Resume'
-            : '▶ Start Battle';
+        this.sim?.winnerArmyId >= 0
+          ? '▶ Replay battle'
+          : this.sim && this.sim.tick < this.driver.history.last
+            ? '▶ Branch here'
+            : this.sim && this.sim.tick > 0
+              ? '▶ Resume'
+              : '▶ Start Battle';
       this.renderer.effects.setGizmosVisible(
         this.editMode && this.sim?.tick === 0 && !document.body.classList.contains('clean'),
         this.selectedFormationIndex,
@@ -917,6 +929,7 @@ class BattleLabApp {
   }
 
   private stepOnce(): void {
+    if (this.sim.winnerArmyId >= 0) return;
     this.briefing.flush();
     this.isPlaying = false;
     this.sound.play(false);
@@ -1155,7 +1168,13 @@ class BattleLabApp {
     if (events.length === 0) return;
     this.renderer.effects.handleBattleEvents(events);
     for (const ev of events) {
-      if (ev.type === 'command' || ev.type === 'rout' || ev.type === 'rally' || ev.type === 'breach') {
+      if (
+        ev.type === 'command' ||
+        ev.type === 'rout' ||
+        ev.type === 'rally' ||
+        ev.type === 'withdrawal' ||
+        ev.type === 'breach'
+      ) {
         this.showToast(ev.message);
       } else if (ev.type === 'victory' && !this.victoryShown) {
         this.victoryShown = true;
@@ -1163,9 +1182,23 @@ class BattleLabApp {
         const [a0, a1] = this.sim.getArmySummaries();
         el<HTMLElement>('victory-title').textContent = ev.message;
         el<HTMLElement>('victory-summary').textContent =
-          `${this.scenario.armies[0].name}: ${a0.alive}/${a0.initial} remaining · ` +
-          `${this.scenario.armies[1].name}: ${a1.alive}/${a1.initial} remaining · ` +
-          `Elapsed: ${formatTime(this.sim.time)}`;
+          [a0, a1]
+            .map(
+              (army) =>
+                this.scenario.armies[army.armyId].name +
+                ' · ' +
+                army.fighting +
+                ' active, ' +
+                army.routing +
+                ' falling back, ' +
+                army.withdrawn +
+                ' withdrew, ' +
+                army.casualties +
+                ' lost',
+            )
+            .join('\n') +
+          '\nElapsed ' +
+          formatTime(this.sim.time);
         el<HTMLElement>('victory-banner').classList.remove('hidden');
       }
     }
@@ -1198,11 +1231,22 @@ class BattleLabApp {
 
   private updateLiveHud(_forceTable = false): void {
     const [a0, a1] = this.sim.getArmySummaries();
-    el<HTMLElement>('army0-count').textContent = a0.alive.toLocaleString();
-    el<HTMLElement>('army1-count').textContent = a1.alive.toLocaleString();
-    const totalAlive = Math.max(1, a0.alive + a1.alive);
-    el<HTMLElement>('balance-bar-0').style.width = `${(a0.alive / totalAlive) * 100}%`;
-    el<HTMLElement>('balance-bar-1').style.width = `${(a1.alive / totalAlive) * 100}%`;
+    const onField = Math.max(1, a0.alive + a1.alive - a0.withdrawn - a1.withdrawn);
+    for (const army of [a0, a1]) {
+      const here = army.alive - army.withdrawn;
+      const readout = el<HTMLElement>('army' + army.armyId + '-count');
+      readout.textContent = here.toLocaleString();
+      readout.title =
+        army.fighting +
+        ' active, ' +
+        army.routing +
+        ' falling back, ' +
+        army.withdrawn +
+        ' withdrew, ' +
+        army.casualties +
+        ' lost';
+      el<HTMLElement>('balance-bar-' + army.armyId).style.width = (here / onField) * 100 + '%';
+    }
     el<HTMLElement>('sim-clock').textContent = formatTime(this.sim.time);
 
     // Rewind slider bounds
@@ -1230,36 +1274,7 @@ class BattleLabApp {
         Math.max(a0.initial, a1.initial),
       );
 
-      // Live formations status table
-      const liveTable = el<HTMLDivElement>('live-formations-table');
-      liveTable.innerHTML = '';
-      for (const f of this.sim.formations) {
-        const row = document.createElement('div');
-        row.className = 'live-form-row';
-        const col = this.scenario.armies[f.armyId].primaryColor;
-        row.innerHTML = `
-        <div class="row-between">
-          <div class="form-row-left">
-            <span class="color-dot" style="background:${col}"></span>
-            <span class="form-row-title">${escapeHtml(f.name)}</span>
-          </div>
-          <span class="morale-pill ${f.moraleBand}">${f.moraleBand}</span>
-        </div>
-        <div class="row-between mt-4 mono-num" style="font-size:10.5px;color:var(--text-muted)">
-          <span>${f.aliveCount}/${f.initialCount} alive</span>
-          <span>Coh ${Math.round(f.cohesion * 100)}%</span>
-          <span>Stam ${Math.round(f.avgStamina * 100)}%</span>
-          <span>Kills ${f.kills}</span>
-        </div>
-      `;
-        row.addEventListener('click', () => {
-          this.selectedFormationIndex = f.index;
-          this.syncFormationList();
-          this.syncSelectedFormationInspector();
-          this.focusFormation(f.index);
-        });
-        liveTable.appendChild(row);
-      }
+      this.roster.render(this.sim, this.selectedFormationIndex);
     }
     // Engine & Transparent Accounting Telemetry
     const pop = this.sim.getPopulationCounts();
@@ -1267,7 +1282,7 @@ class BattleLabApp {
     el<HTMLElement>('perf-art').textContent = String(rStats.imported);
     el<HTMLElement>('perf-lod').textContent = rStats.lod.join(' / ');
     el<HTMLElement>('perf-culled').textContent =
-      `${pop.totalRepresented - rStats.renderedAgents - rStats.hidden} / ${rStats.hidden}`;
+      `${Math.max(0, pop.totalRepresented - pop.withdrawn - rStats.renderedAgents - rStats.hidden)} / ${rStats.hidden}`;
     el<HTMLElement>('perf-geometry').textContent =
       `${rStats.triangles.toLocaleString()} / ${Math.ceil(rStats.upload / 1024)} KiB`;
     el<HTMLElement>('perf-memory').textContent = `${rStats.memory.geometries} / ${rStats.memory.textures}`;
@@ -1289,6 +1304,7 @@ class BattleLabApp {
     el<HTMLElement>('acc-rendered').textContent = rStats.renderedAgents.toLocaleString();
     el<HTMLElement>('acc-alive').textContent =
       `${pop.alive.toLocaleString()} / ${pop.routing.toLocaleString()}`;
+    el<HTMLElement>('acc-withdrawn').textContent = pop.withdrawn.toLocaleString();
     el<HTMLElement>('acc-proj').textContent = pop.activeProjectiles.toLocaleString();
     el<HTMLElement>('acc-hash').textContent = this.sim.getStateHash();
 
@@ -1337,7 +1353,14 @@ class BattleLabApp {
     }
     if (now - this.lastMap >= 100 && !document.body.classList.contains('clean') && !this.compact.matches) {
       const cam = this.renderer.cameraController;
-      this.minimap.render(this.sim, this.scenario, cam.position.x, cam.position.z, cam.yaw);
+      this.minimap.render(
+        this.sim,
+        this.scenario,
+        cam.position.x,
+        cam.position.z,
+        cam.yaw,
+        this.selectedFormationIndex,
+      );
       this.lastMap = now;
     }
 

@@ -8,6 +8,8 @@ export interface TelemetrySample {
   army1Alive: number;
   army0Routing: number;
   army1Routing: number;
+  army0Withdrawn: number;
+  army1Withdrawn: number;
   army0Morale: number;
   army1Morale: number;
   army0Cohesion: number;
@@ -56,6 +58,8 @@ export class BattleAnalytics {
       army1Alive: a1.alive,
       army0Routing: a0.routing,
       army1Routing: a1.routing,
+      army0Withdrawn: a0.withdrawn,
+      army1Withdrawn: a1.withdrawn,
       army0Morale: Number(a0.avgMorale.toFixed(2)),
       army1Morale: Number(a1.avgMorale.toFixed(2)),
       army0Cohesion: Number(a0.avgCohesion.toFixed(3)),
@@ -86,6 +90,8 @@ export class BattleAnalytics {
       'army1_cohesion',
       'army0_stamina',
       'army1_stamina',
+      'army0_withdrawn',
+      'army1_withdrawn',
     ].join(',');
     const rows = this.samples.map((s) =>
       [
@@ -101,6 +107,8 @@ export class BattleAnalytics {
         s.army1Cohesion,
         s.army0Stamina,
         s.army1Stamina,
+        s.army0Withdrawn,
+        s.army1Withdrawn,
       ].join(','),
     );
     return [header, ...rows].join('\n');

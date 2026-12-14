@@ -280,12 +280,13 @@ export class Crowd {
         for (let k = start; k < end; k++) {
           const i = g.indices[k],
             j = i * 4;
+          const state = unpackLifecycle(sim.identityPacked[i]);
+          if (state === LifecycleState.WITHDRAWN) continue;
           const fromY = motion?.previousHeight[i] ?? b[j];
           const y = fromY + (b[j] - fromY) * alpha;
           pos.set(p[j] + (a[j] - p[j]) * alpha, y + 1, p[j + 1] + (a[j + 1] - p[j + 1]) * alpha);
           if (!this.frustum.intersectsSphere(this.sphere)) continue;
           const distance = pos.distanceTo(camera.position);
-          const state = unpackLifecycle(sim.identityPacked[i]);
           const dead = state === LifecycleState.DEAD;
           if (dead && distance > 95 * scale) {
             this.hidden++;

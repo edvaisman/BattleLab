@@ -31,6 +31,7 @@ export function briefArmy(s: ScenarioV1, deployment: Deployment, side: ArmyId) {
     strength = 0,
     tempo = 0,
     pinned = 0,
+    edgeAdjusted = 0,
     constrained = 0;
   for (const f of list) {
     total += f.count;
@@ -38,6 +39,7 @@ export function briefArmy(s: ScenarioV1, deployment: Deployment, side: ArmyId) {
     tempo += (f.tempo ?? 1) * f.count;
     if (f.pinned) pinned++;
     if (deployment.constrained.includes(f.id)) constrained++;
+    if (deployment.edgeAdjusted.includes(f.id)) edgeAdjusted++;
     units.set(f.unitType, (units.get(f.unitType) ?? 0) + f.count);
     shapes.set(f.shape, (shapes.get(f.shape) ?? 0) + f.count);
     orders.set(f.stance, (orders.get(f.stance) ?? 0) + f.count);
@@ -98,6 +100,7 @@ export function briefArmy(s: ScenarioV1, deployment: Deployment, side: ArmyId) {
     detail,
     pinned,
     constrained,
+    edgeAdjusted,
     formations: list.length,
     mainShape: FORMATION_TEMPLATES[shape].name,
     pace: speed,

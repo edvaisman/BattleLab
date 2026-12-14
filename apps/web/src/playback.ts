@@ -258,14 +258,14 @@ export class Playback {
       const { first, last } = sim.historyStats;
       sim.seek(Math.max(first, Math.min(last, cmd.tick)));
     }
-    if (cmd.type === 'step' || cmd.type === 'play') {
+    if ((cmd.type === 'step' || cmd.type === 'play') && sim.winnerArmyId < 0) {
       if (sim.tick < sim.historyStats.last) {
         sim.branchHere();
         this.analytics.truncateAfter(sim.time);
       }
       if (cmd.type === 'step') this.step();
     }
-    this.clock.set(performance.now(), cmd.type === 'play' ? cmd.speed : 0);
+    this.clock.set(performance.now(), cmd.type === 'play' && sim.winnerArmyId < 0 ? cmd.speed : 0);
     this.publish();
     if (this.clock.speed) this.schedule();
   }

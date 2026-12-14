@@ -13,6 +13,7 @@ export const enum LifecycleState {
   ROUTING = 1,
   DYING = 2,
   DEAD = 3,
+  WITHDRAWN = 4,
 }
 
 export const enum AnimClipId {
@@ -33,7 +34,7 @@ export const enum ProjectileKind {
 
 export type MoraleBand = 'eager' | 'steady' | 'shaken' | 'wavering' | 'routing' | 'shattered';
 
-export type BattleEventType = 'command' | 'charge' | 'rout' | 'rally' | 'breach' | 'impact' | 'victory';
+export type BattleEventType = 'withdrawal' | 'command' | 'charge' | 'rout' | 'rally' | 'breach' | 'impact' | 'victory';
 
 export interface BattleEvent {
   tick: number;
@@ -86,6 +87,7 @@ export interface FormationRuntimeState {
   targetFormationIdx: number; // -1 if none
   flankPhase: number; // 0 = wide swing, 1 = wheel inward
   lastCloseRanksTick: number;
+  movement: import('./maneuver.js').Movement;
   slotLocalX: Float32Array;
   slotLocalZ: Float32Array;
 }
@@ -118,6 +120,7 @@ export interface ArmySummary {
   alive: number;
   fighting: number;
   routing: number;
+  withdrawn: number;
   casualties: number;
   kills: number;
   avgMorale: number;
@@ -131,6 +134,7 @@ export interface PopulationCounts {
   aggregateSimulated: number;
   alive: number;
   routing: number;
+  withdrawn: number;
   dead: number;
   activeProjectiles: number;
 }
@@ -165,6 +169,7 @@ export interface SimSnapshot {
   fortHp: Float64Array;
   assumptions: import('@battlelab/scenario-schema').SimulationAssumptions;
   formations: Array<{
+    movement: import('./maneuver.js').Movement;
     stance: TacticalStance;
     aliveCount: number;
     routingCount: number;

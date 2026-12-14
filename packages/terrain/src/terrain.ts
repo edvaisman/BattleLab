@@ -517,15 +517,27 @@ export class BattlefieldTerrain {
     return new NavigationGrid(this.cols, this.rows, blocked, 2);
   }
 
+  private cellIndex(x: number, z: number) {
+    return Math.max(0, Math.min(this.cols - 1, Math.round((x + this.halfW) / this.cellSize))) +
+      this.cols * Math.max(0, Math.min(this.rows - 1, Math.round((z + this.halfD) / this.cellSize)));
+  }
+
+  traceRoute(fromX: number, fromZ: number, toX: number, toZ: number) {
+    const grid = (this.navigation ??= this.buildNavigation());
+    return grid.trace(this.cellIndex(fromX, fromZ), this.cellIndex(toX, toZ));
+  }
+
+  routeClearance(cell: number) {
+    const grid = (this.navigation ??= this.buildNavigation());
+    return Math.max(0, (Math.sqrt(grid.distanceSquared[cell]) - 1) * this.cellSize);
+  }
+
   computeRouteWaypoint(fromX: number, fromZ: number, targetX: number, targetZ: number) {
     if (!this.hasRiver && !this.hasFortifications)
       return { x: targetX, z: targetZ, viaChokepoint: false, width: Infinity };
     const grid = (this.navigation ??= this.buildNavigation());
-    const index = (x: number, z: number) =>
-      Math.max(0, Math.min(this.rows - 1, Math.round((z + this.halfD) / this.cellSize))) * this.cols +
-      Math.max(0, Math.min(this.cols - 1, Math.round((x + this.halfW) / this.cellSize)));
-    const goal = index(targetX, targetZ);
-    const route = grid.route(index(fromX, fromZ), goal);
+    const goal = this.cellIndex(targetX, targetZ);
+    const route = grid.route(this.cellIndex(fromX, fromZ), goal);
     if (!route) return { x: fromX, z: fromZ, viaChokepoint: true, width: 0 };
     const width = Math.max(2, (route.clearance - 1) * 2 * this.cellSize);
     const direct = route.next === goal;

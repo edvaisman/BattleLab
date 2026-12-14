@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { ScenarioV1 } from '@battlelab/scenario-schema';
-import type { BattleSimulation } from '@battlelab/simulation-core';
+import { LifecycleState, unpackLifecycle, type BattleSimulation } from '@battlelab/simulation-core';
 import { Crowd, type Quality } from './Crowd.js';
 import type { DisplayMotion } from './DisplayMotion.js';
 import { CameraController, type CameraMode } from './CameraController.js';
@@ -178,7 +178,8 @@ export class BattleRenderer {
     this.crowd.sync(sim, this.camera, alpha, this.quality, this.shadowsEnabled, motion, overview);
 
     // Highlight inspected individual soldier if selected
-    if (inspectedAgentId >= 0 && inspectedAgentId < sim.agentCount) {
+    if (inspectedAgentId >= 0 && inspectedAgentId < sim.agentCount &&
+        unpackLifecycle(sim.identityPacked[inspectedAgentId]) !== LifecycleState.WITHDRAWN) {
       const i4 = inspectedAgentId * 4;
       this.selectionRing.visible = true;
       const prev = sim.prevPose;

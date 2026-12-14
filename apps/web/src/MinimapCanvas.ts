@@ -99,6 +99,7 @@ export class MinimapCanvas {
     camX: number,
     camZ: number,
     camYaw: number,
+    selectedFormationIndex = -1,
   ): void {
     const ctx = this.ctx;
     const s = this.size;
@@ -129,13 +130,47 @@ export class MinimapCanvas {
     for (let i = 0; i < sim.agentCount; i += step) {
       const id = sim.identityPacked[i];
       const life = unpackLifecycle(id);
-      if (life === LifecycleState.DYING || life === LifecycleState.DEAD) continue;
+      if (life > LifecycleState.ROUTING) continue;
       const wx = sim.kinematicsA[i * 4];
       const wz = sim.kinematicsA[i * 4 + 1];
       const px = ((wx + t.halfW) / t.width) * s;
       const py = ((wz + t.halfD) / t.depth) * s;
       ctx.fillStyle = life === LifecycleState.ROUTING ? '#f0c869' : unpackArmyId(id) === 0 ? col0 : col1;
       ctx.fillRect(px - 1, py - 1, 2, 2);
+    }
+
+    // Highlight just the selected group's next waypoint. A line past
+    // the next bend would imply it can move through solid terrain.
+    const form = sim.formations[selectedFormationIndex];
+    if (form?.aliveCount && sim.tick > 0) {
+      const m = form.movement;
+      const px = ((form.centroidX + t.halfW) / t.width) * s;
+      const py = ((form.centroidZ + t.halfD) / t.depth) * s;
+      const tx = ((m.nextX + t.halfW) / t.width) * s;
+      const ty = ((m.nextZ + t.halfD) / t.depth) * s;
+      ctx.save();
+      ctx.strokeStyle = form.isRouting ? '#ffd680' : '#f4f3e8';
+      ctx.shadowColor = '#0a0e12';
+      ctx.shadowBlur = 2.5;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(px, py, 4, 0, Math.PI * 2);
+      ctx.stroke();
+      if (m.speed > 0 && Math.hypot(tx - px, ty - py) > 8) {
+        const angle = Math.atan2(ty - py, tx - px);
+        ctx.beginPath();
+        ctx.moveTo(px + Math.cos(angle) * 4, py + Math.sin(angle) * 4);
+        ctx.lineTo(tx, ty);
+        ctx.setLineDash([3, 2]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(tx - Math.cos(angle - 0.55) * 5, ty - Math.sin(angle - 0.55) * 5);
+        ctx.lineTo(tx, ty);
+        ctx.lineTo(tx - Math.cos(angle + 0.55) * 5, ty - Math.sin(angle + 0.55) * 5);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     // Camera position + viewing cone

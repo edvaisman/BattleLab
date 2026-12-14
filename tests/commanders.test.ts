@@ -28,11 +28,17 @@ function commanded(
 ): ScenarioV1 {
   return { ...s, commanders: { version: 1, sides: [left, right] } };
 }
-it('leaves V2.0 Cannae fingerprints and the original allocation order unchanged', () => {
+it('preserves the V2.0 Cannae deployment and reproduces V2.1 movement without optional generals', () => {
   const sim = new BattleSimulation(getDefaultScenario());
   expect(sim.getStateHash()).toBe('93a1791c');
   for (let i = 0; i < 120; i++) sim.step();
-  expect(sim.getStateHash()).toBe('cca6861f');
+  // Subsequent motion now uses the same stable ranks and shared routes as
+  // commanded battles. Only the unmodified starting allocation is a V2.0 fixture.
+  expect(sim.getStateHash()).toBe('bc8f822c');
+  const digest = sim.getStateDigest();
+  sim.seek(11);
+  sim.seek(120);
+  expect(sim.getStateDigest()).toBe(digest);
   expect(sim.captureSnapshot()).not.toHaveProperty('orders');
   expect(sim.orders).toEqual([[], []]);
 });
