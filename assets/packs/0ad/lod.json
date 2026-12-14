@@ -13,17 +13,17 @@
       "vertices": 422,
       "triangles": 450,
       "errorMetresP50P95Max": [
-        0.00687,
-        0.02432,
-        0.06156
+        0.00691,
+        0.02452,
+        0.06387
       ]
     },
     {
       "vertices": 231,
       "triangles": 214,
       "errorMetresP50P95Max": [
-        0.01485,
-        0.04732,
+        0.01491,
+        0.04745,
         0.14917
       ]
     }
@@ -42,8 +42,8 @@
       "vertices": 403,
       "triangles": 418,
       "errorMetresP50P95Max": [
-        0.00696,
-        0.02469,
+        0.00699,
+        0.02486,
         0.06421
       ]
     },
@@ -51,9 +51,125 @@
       "vertices": 218,
       "triangles": 201,
       "errorMetresP50P95Max": [
-        0.01635,
-        0.05459,
+        0.01644,
+        0.05488,
         0.10153
+      ]
+    }
+  ],
+  "egyptian": [
+    {
+      "vertices": 985,
+      "triangles": 1389,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 372,
+      "triangles": 405,
+      "errorMetresP50P95Max": [
+        0.00765,
+        0.02632,
+        0.07264
+      ]
+    },
+    {
+      "vertices": 231,
+      "triangles": 227,
+      "errorMetresP50P95Max": [
+        0.01424,
+        0.04622,
+        0.10368
+      ]
+    }
+  ],
+  "han": [
+    {
+      "vertices": 1346,
+      "triangles": 1703,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 474,
+      "triangles": 479,
+      "errorMetresP50P95Max": [
+        0.00437,
+        0.02093,
+        0.07418
+      ]
+    },
+    {
+      "vertices": 295,
+      "triangles": 264,
+      "errorMetresP50P95Max": [
+        0.0095,
+        0.03094,
+        0.0905
+      ]
+    }
+  ],
+  "han_archer": [
+    {
+      "vertices": 1155,
+      "triangles": 1446,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 453,
+      "triangles": 445,
+      "errorMetresP50P95Max": [
+        0.0076,
+        0.02808,
+        0.08069
+      ]
+    },
+    {
+      "vertices": 276,
+      "triangles": 264,
+      "errorMetresP50P95Max": [
+        0.01391,
+        0.05404,
+        0.18956
+      ]
+    }
+  ],
+  "hittite": [
+    {
+      "vertices": 957,
+      "triangles": 1248,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 392,
+      "triangles": 404,
+      "errorMetresP50P95Max": [
+        0.00393,
+        0.01907,
+        0.06479
+      ]
+    },
+    {
+      "vertices": 265,
+      "triangles": 234,
+      "errorMetresP50P95Max": [
+        0.01117,
+        0.03393,
+        0.10146
       ]
     }
   ],
@@ -86,6 +202,64 @@
       ]
     }
   ],
+  "modern_heavy": [
+    {
+      "vertices": 1300,
+      "triangles": 2006,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 529,
+      "triangles": 699,
+      "errorMetresP50P95Max": [
+        0.00494,
+        0.01863,
+        0.05661
+      ]
+    },
+    {
+      "vertices": 280,
+      "triangles": 307,
+      "errorMetresP50P95Max": [
+        0.012,
+        0.03838,
+        0.09109
+      ]
+    }
+  ],
+  "modern_light": [
+    {
+      "vertices": 1139,
+      "triangles": 1702,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 475,
+      "triangles": 621,
+      "errorMetresP50P95Max": [
+        0.00421,
+        0.01749,
+        0.04487
+      ]
+    },
+    {
+      "vertices": 255,
+      "triangles": 266,
+      "errorMetresP50P95Max": [
+        0.01101,
+        0.04088,
+        0.09598
+      ]
+    }
+  ],
   "rome": [
     {
       "vertices": 1150,
@@ -100,8 +274,8 @@
       "vertices": 379,
       "triangles": 415,
       "errorMetresP50P95Max": [
-        0.00791,
-        0.0276,
+        0.0079,
+        0.02773,
         0.06715
       ]
     },
@@ -110,7 +284,7 @@
       "triangles": 198,
       "errorMetresP50P95Max": [
         0.01675,
-        0.05613,
+        0.05588,
         0.10318
       ]
     }
