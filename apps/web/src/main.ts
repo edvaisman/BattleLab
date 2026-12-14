@@ -1,0 +1,1099 @@
+import './style.css';
+import {
+  ASSUMPTION_METADATA,
+  BATTLEFIELD_DIMENSIONS,
+  DEFAULT_ASSUMPTIONS,
+  FACTION_CATALOG,
+  FORMATION_TEMPLATES,
+  SCENARIO_PRESETS,
+  TERRAIN_PRESET_LABELS,
+  UNIT_CATALOG,
+  UNIT_TYPE_IDS,
+  countScenarioAgents,
+  getDefaultScenario,
+  getPresetById,
+  parseScenarioJson,
+  serializeScenario,
+  type ArmyId,
+  type BattlefieldSize,
+  type FormationPlacement,
+  type FormationShape,
+  type ScenarioV1,
+  type TacticalStance,
+  type TerrainPreset,
+  type UnitTypeId,
+} from '@battlelab/scenario-schema';
+import {
+  BattleSimulation,
+  FIXED_DT,
+  LifecycleState,
+} from '@battlelab/simulation-core';
+import { BattleAnalytics } from '@battlelab/analytics';
+import { BattleRenderer, type CameraMode } from '@battlelab/renderer';
+import { MinimapCanvas } from './MinimapCanvas.js';
+import { TelemetryChart } from './TelemetryChart.js';
+
+const STANCE_OPTIONS: Array<{ value: TacticalStance; label: string }> = [
+  { value: 'advance', label: 'Advance' },
+  { value: 'hold', label: 'Hold Ground' },
+  { value: 'charge', label: 'All-Out Charge' },
+  { value: 'flank_left', label: 'Flank Left' },
+  { value: 'flank_right', label: 'Flank Right' },
+  { value: 'skirmish', label: 'Skirmish' },
+  { value: 'bombard', label: 'Bombard' },
+];
+
+const LIFECYCLE_LABELS: Record<LifecycleState, string> = {
+  [LifecycleState.ALIVE]: 'ACTIVE',
+  [LifecycleState.ROUTING]: 'ROUTING',
+  [LifecycleState.DYING]: 'FALLING',
+  [LifecycleState.DEAD]: 'DEFEATED',
+};
+
+function el<T extends HTMLElement>(id: string): T {
+  const node = document.getElementById(id);
+  if (!node) throw new Error(`Missing required DOM element #${id}`);
+  return node as T;
+}
+
+class BattleLabApp {
+  private scenario: ScenarioV1 = getDefaultScenario();
+  private sim!: BattleSimulation;
+  private readonly analytics = new BattleAnalytics(0.5);
+  private readonly renderer: BattleRenderer;
+  private readonly minimap: MinimapCanvas;
+  private readonly chart: TelemetryChart;
+
+  private isPlaying = false;
+  private speed = 1;
+  private accumulator = 0;
+  private editMode = true;
+  private selectedFormationIndex = 0;
+  private inspectedAgentId = -1;
+  private victoryShown = false;
+
+  // 3D drag editing state
+  private dragAction: 'none' | 'move' | 'rotate' = 'none';
+  private dragFormationIndex = -1;
+  private dragOffsetX = 0;
+  private dragOffsetZ = 0;
+
+  // Measured performance tracking
+  private lastFrameTs = performance.now();
+  private fpsSmoothed = 60;
+  private frameMsSmoothed = 16.6;
+  private simMsSmoothed = 0;
+  private lowFpsTimer = 0;
+  private autoShadowsTrimmed = false;
+  private hudRefreshTimer = 0;
+  private toastTimer = 0;
+
+  constructor() {
+    const viewport = el<HTMLDivElement>('viewport');
+    this.renderer = new BattleRenderer(viewport);
+    this.chart = new TelemetryChart(el<HTMLCanvasElement>('telemetry-chart'));
+    this.minimap = new MinimapCanvas(el<HTMLCanvasElement>('minimap-canvas'), (nx, nz) => {
+      if (!this.sim) return;
+      this.renderer.cameraController.focusPoint(
+        nx * this.sim.terrain.halfW,
+        nz * this.sim.terrain.halfD,
+        this.sim.terrain,
+      );
+    });
+
+    this.populateStaticControls();
+    this.bindUiEvents();
+    this.bindViewportPointerEvents();
+    this.bindKeyboardShortcuts();
+
+    window.addEventListener('resize', () => {
+      this.renderer.resize(window.innerWidth, window.innerHeight);
+    });
+
+    this.loadScenario(this.scenario, true);
+    requestAnimationFrame((ts) => this.loop(ts));
+  }
+
+  private populateStaticControls(): void {
+    // Scenario presets
+    const presetSel = el<HTMLSelectElement>('preset-select');
+    presetSel.innerHTML = '';
+    for (const p of SCENARIO_PRESETS) {
+      const counts = countScenarioAgents(p);
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${p.name} (${counts.total.toLocaleString()})`;
+      presetSel.appendChild(opt);
+    }
+
+    // Faction selectors
+    for (const selId of ['army0-faction-select', 'army1-faction-select']) {
+      const sel = el<HTMLSelectElement>(selId);
+      sel.innerHTML = '';
+      for (const f of Object.values(FACTION_CATALOG)) {
+        const opt = document.createElement('option');
+        opt.value = f.id;
+        opt.textContent = f.name;
+        sel.appendChild(opt);
+      }
+    }
+
+    // Unit archetypes
+    const unitSel = el<HTMLSelectElement>('edit-form-unit');
+    unitSel.innerHTML = '';
+    for (const ut of UNIT_TYPE_IDS) {
+      const def = UNIT_CATALOG[ut];
+      const opt = document.createElement('option');
+      opt.value = def.id;
+      opt.textContent = `${def.name} (${def.role})`;
+      unitSel.appendChild(opt);
+    }
+
+    // Formation shapes
+    const shapeSel = el<HTMLSelectElement>('edit-form-shape');
+    shapeSel.innerHTML = '';
+    for (const tpl of Object.values(FORMATION_TEMPLATES)) {
+      const opt = document.createElement('option');
+      opt.value = tpl.id;
+      opt.textContent = tpl.name;
+      shapeSel.appendChild(opt);
+    }
+
+    // Tactical stances
+    const stanceSel = el<HTMLSelectElement>('edit-form-stance');
+    stanceSel.innerHTML = '';
+    for (const st of STANCE_OPTIONS) {
+      const opt = document.createElement('option');
+      opt.value = st.value;
+      opt.textContent = st.label;
+      stanceSel.appendChild(opt);
+    }
+
+    // Terrain presets
+    const terrSel = el<HTMLSelectElement>('terrain-preset-select');
+    terrSel.innerHTML = '';
+    for (const [key, info] of Object.entries(TERRAIN_PRESET_LABELS)) {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = info.name;
+      terrSel.appendChild(opt);
+    }
+
+    // Scientific Assumptions controls
+    const assumpList = el<HTMLDivElement>('assumptions-list');
+    assumpList.innerHTML = '';
+    for (const meta of ASSUMPTION_METADATA) {
+      const card = document.createElement('div');
+      card.className = 'assumption-card';
+      const badgeLabel =
+        meta.category === 'empirical'
+          ? 'EMPIRICAL'
+          : meta.category === 'historical_interpretation'
+            ? 'HISTORICAL'
+            : 'ABSTRACTION';
+      card.innerHTML = `
+        <div class="row-between">
+          <span style="font-size:12px;font-weight:500">${meta.label}</span>
+          <span class="epistemic-badge ${meta.category}">${badgeLabel}</span>
+        </div>
+        <div class="row-between mt-4">
+          <input type="range" id="assump-${meta.key}" min="${meta.min}" max="${meta.max}" step="${meta.step}" value="${meta.defaultValue}" />
+          <strong id="assump-val-${meta.key}" class="mono-num" style="min-width:42px;text-align:right">${meta.defaultValue.toFixed(1)}${meta.unit}</strong>
+        </div>
+        <p class="helper-tip mt-4">${meta.explanation}</p>
+      `;
+      assumpList.appendChild(card);
+
+      const input = card.querySelector<HTMLInputElement>(`#assump-${meta.key}`)!;
+      const valEl = card.querySelector<HTMLElement>(`#assump-val-${meta.key}`)!;
+      input.addEventListener('input', () => {
+        const v = Number(input.value);
+        valEl.textContent = `${v.toFixed(1)}${meta.unit}`;
+        this.scenario.assumptions[meta.key] = v;
+        this.sim.updateAssumptions({ [meta.key]: v });
+      });
+    }
+  }
+
+  private bindUiEvents(): void {
+    // Drawer tabs
+    document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const drawer = btn.closest('.drawer');
+        if (!drawer) return;
+        const targetId = btn.dataset.tab!;
+        drawer.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        drawer.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === targetId));
+      });
+    });
+
+    // Preset switch
+    el<HTMLSelectElement>('preset-select').addEventListener('change', (e) => {
+      const id = (e.target as HTMLSelectElement).value;
+      const preset = getPresetById(id);
+      if (preset) {
+        this.loadScenario(preset, true);
+        this.showToast(`Loaded preset: ${preset.name}`);
+      }
+    });
+
+    // Edit vs Observe workspace mode
+    el<HTMLButtonElement>('mode-edit-btn').addEventListener('click', () => this.setEditMode(true));
+    el<HTMLButtonElement>('mode-observe-btn').addEventListener('click', () => this.setEditMode(false));
+
+    // Collapsible drawers & shadows & help
+    el<HTMLButtonElement>('toggle-left-btn').addEventListener('click', (e) => {
+      const drawer = el<HTMLElement>('left-drawer');
+      const collapsed = drawer.classList.toggle('collapsed');
+      (e.currentTarget as HTMLButtonElement).classList.toggle('active', !collapsed);
+    });
+    el<HTMLButtonElement>('toggle-right-btn').addEventListener('click', (e) => {
+      const drawer = el<HTMLElement>('right-drawer');
+      const collapsed = drawer.classList.toggle('collapsed');
+      (e.currentTarget as HTMLButtonElement).classList.toggle('active', !collapsed);
+    });
+    el<HTMLButtonElement>('toggle-shadows-btn').addEventListener('click', (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      const next = !btn.classList.contains('active');
+      btn.classList.toggle('active', next);
+      this.renderer.setShadowsEnabled(next);
+    });
+    el<HTMLButtonElement>('help-btn').addEventListener('click', () => {
+      el<HTMLElement>('help-modal').classList.remove('hidden');
+    });
+    el<HTMLButtonElement>('help-close-btn').addEventListener('click', () => {
+      el<HTMLElement>('help-modal').classList.add('hidden');
+    });
+    el<HTMLElement>('help-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) el<HTMLElement>('help-modal').classList.add('hidden');
+    });
+
+    // Seed reroll
+    el<HTMLButtonElement>('reroll-seed-btn').addEventListener('click', () => {
+      this.scenario.seed = Math.floor(Math.random() * 9_000_000) + 100_000;
+      this.rebuildSimulation(false);
+      this.showToast(`Deterministic seed set to ${this.scenario.seed}`);
+    });
+
+    // Army editing controls
+    for (const armyId of [0, 1] as ArmyId[]) {
+      el<HTMLInputElement>(`army${armyId}-name-input`).addEventListener('change', (e) => {
+        this.scenario.armies[armyId].name = (e.target as HTMLInputElement).value.trim() || `Army ${armyId + 1}`;
+        this.syncHeaderAndScenarioForms();
+      });
+      el<HTMLInputElement>(`army${armyId}-color-input`).addEventListener('input', (e) => {
+        this.scenario.armies[armyId].primaryColor = (e.target as HTMLInputElement).value;
+        this.rebuildSimulation(false);
+      });
+      el<HTMLSelectElement>(`army${armyId}-faction-select`).addEventListener('change', (e) => {
+        const fid = (e.target as HTMLSelectElement).value;
+        const fac = FACTION_CATALOG[fid];
+        if (!fac) return;
+        this.scenario.armies[armyId].factionId = fid;
+        this.scenario.armies[armyId].primaryColor = fac.primaryColor;
+        this.scenario.armies[armyId].secondaryColor = fac.secondaryColor;
+        this.rebuildSimulation(false);
+      });
+      el<HTMLButtonElement>(`add-form-${armyId}-btn`).addEventListener('click', () => {
+        this.addFormation(armyId);
+      });
+    }
+
+    // Selected Formation Inspector edits
+    el<HTMLInputElement>('edit-form-name').addEventListener('change', (e) => {
+      const f = this.scenario.formations[this.selectedFormationIndex];
+      if (!f) return;
+      f.name = (e.target as HTMLInputElement).value.trim() || f.name;
+      this.rebuildSimulation(false);
+    });
+    el<HTMLSelectElement>('edit-form-unit').addEventListener('change', (e) => {
+      const f = this.scenario.formations[this.selectedFormationIndex];
+      if (!f) return;
+      const ut = (e.target as HTMLSelectElement).value as UnitTypeId;
+      f.unitType = ut;
+      const def = UNIT_CATALOG[ut];
+      f.shape = def.defaultShape;
+      f.stance = def.defaultStance;
+      if (ut === 'siege_onager' && f.count > 20) f.count = 8;
+      else if (ut !== 'siege_onager' && f.count < 20) f.count = 160;
+      this.rebuildSimulation(false);
+    });
+    el<HTMLInputElement>('edit-form-count').addEventListener('input', (e) => {
+      const v = Number((e.target as HTMLInputElement).value);
+      el<HTMLElement>('edit-form-count-val').textContent = String(v);
+    });
+    el<HTMLInputElement>('edit-form-count').addEventListener('change', (e) => {
+      const f = this.scenario.formations[this.selectedFormationIndex];
+      if (!f) return;
+      f.count = Number((e.target as HTMLInputElement).value);
+      this.rebuildSimulation(false);
+    });
+    el<HTMLSelectElement>('edit-form-shape').addEventListener('change', (e) => {
+      const f = this.scenario.formations[this.selectedFormationIndex];
+      if (!f) return;
+      f.shape = (e.target as HTMLSelectElement).value as FormationShape;
+      this.rebuildSimulation(false);
+    });
+    el<HTMLSelectElement>('edit-form-stance').addEventListener('change', (e) => {
+      const f = this.scenario.formations[this.selectedFormationIndex];
+      if (!f) return;
+      f.stance = (e.target as HTMLSelectElement).value as TacticalStance;
+      if (this.sim.formations[this.selectedFormationIndex]) {
+        this.sim.formations[this.selectedFormationIndex].stance = f.stance;
+      }
+      this.syncFormationList();
+    });
+    el<HTMLInputElement>('edit-form-facing').addEventListener('input', (e) => {
+      const deg = Number((e.target as HTMLInputElement).value);
+      el<HTMLElement>('edit-form-facing-val').textContent = `${deg}°`;
+      const f = this.scenario.formations[this.selectedFormationIndex];
+      if (!f) return;
+      f.facing = (deg * Math.PI) / 180;
+      const gizmo = this.renderer.effects.gizmos[this.selectedFormationIndex];
+      if (gizmo) gizmo.group.rotation.y = f.facing;
+    });
+    el<HTMLInputElement>('edit-form-facing').addEventListener('change', () => {
+      this.rebuildSimulation(false);
+    });
+
+    el<HTMLButtonElement>('dup-form-btn').addEventListener('click', () => this.duplicateSelectedFormation());
+    el<HTMLButtonElement>('del-form-btn').addEventListener('click', () => this.removeSelectedFormation());
+
+    // Terrain configuration controls
+    const syncSliderText = (sliderId: string, outId: string): void => {
+      el<HTMLInputElement>(sliderId).addEventListener('input', (e) => {
+        el<HTMLElement>(outId).textContent = Number((e.target as HTMLInputElement).value).toFixed(2);
+      });
+    };
+    syncSliderText('terrain-hill-slider', 'hill-val');
+    syncSliderText('terrain-forest-slider', 'forest-val');
+    syncSliderText('terrain-river-slider', 'river-val');
+    syncSliderText('terrain-fort-slider', 'fort-val');
+
+    el<HTMLSelectElement>('terrain-preset-select').addEventListener('change', (e) => {
+      const preset = (e.target as HTMLSelectElement).value as TerrainPreset;
+      // Set sensible preset defaults on sliders for quick exploration
+      const defaults: Record<TerrainPreset, [number, number, number, number]> = {
+        open_plains: [0.25, 0.12, 0.0, 0.0],
+        rolling_hills: [0.65, 0.22, 0.0, 0.0],
+        river_crossing: [0.4, 0.35, 0.65, 0.0],
+        forested_valley: [0.55, 0.85, 0.0, 0.0],
+        hilltop_fortress: [0.72, 0.18, 0.0, 1.0],
+      };
+      const [hill, forest, river, fort] = defaults[preset];
+      el<HTMLInputElement>('terrain-hill-slider').value = String(hill);
+      el<HTMLElement>('hill-val').textContent = hill.toFixed(2);
+      el<HTMLInputElement>('terrain-forest-slider').value = String(forest);
+      el<HTMLElement>('forest-val').textContent = forest.toFixed(2);
+      el<HTMLInputElement>('terrain-river-slider').value = String(river);
+      el<HTMLElement>('river-val').textContent = river.toFixed(2);
+      el<HTMLInputElement>('terrain-fort-slider').value = String(fort);
+      el<HTMLElement>('fort-val').textContent = fort.toFixed(2);
+    });
+
+    el<HTMLButtonElement>('random-terrain-seed-btn').addEventListener('click', () => {
+      el<HTMLInputElement>('terrain-seed-input').value = String(Math.floor(Math.random() * 900_000) + 100);
+    });
+
+    el<HTMLButtonElement>('apply-terrain-btn').addEventListener('click', () => {
+      const size = el<HTMLSelectElement>('terrain-size-select').value as BattlefieldSize;
+      const dims = BATTLEFIELD_DIMENSIONS[size];
+      const maxX = dims.width * 0.44;
+      const maxZ = dims.depth * 0.44;
+      this.scenario.terrain = {
+        preset: el<HTMLSelectElement>('terrain-preset-select').value as TerrainPreset,
+        size,
+        seed: Math.max(1, Number(el<HTMLInputElement>('terrain-seed-input').value) || 1),
+        hillHeight: Number(el<HTMLInputElement>('terrain-hill-slider').value),
+        forestDensity: Number(el<HTMLInputElement>('terrain-forest-slider').value),
+        riverWidth: Number(el<HTMLInputElement>('terrain-river-slider').value),
+        fortificationStrength: Number(el<HTMLInputElement>('terrain-fort-slider').value),
+      };
+      // Clamp existing formations safely inside new battlefield bounds
+      for (const f of this.scenario.formations) {
+        f.x = Math.max(-maxX, Math.min(maxX, f.x));
+        f.z = Math.max(-maxZ, Math.min(maxZ, f.z));
+      }
+      this.rebuildSimulation(true);
+      this.showToast('Generated new procedural battlefield');
+    });
+
+    // Save / Load Scenario JSON
+    el<HTMLInputElement>('scenario-name-input').addEventListener('change', (e) => {
+      this.scenario.name = (e.target as HTMLInputElement).value.trim() || 'Custom Battle';
+    });
+    el<HTMLButtonElement>('export-scenario-btn').addEventListener('click', () => {
+      const json = serializeScenario(this.scenario);
+      const slug = this.scenario.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'scenario';
+      downloadTextFile(`${slug}.battlelab.json`, json, 'application/json');
+      el<HTMLElement>('io-status').textContent = `Saved ${slug}.battlelab.json`;
+    });
+    el<HTMLButtonElement>('import-scenario-btn').addEventListener('click', () => {
+      el<HTMLInputElement>('import-file-input').click();
+    });
+    el<HTMLInputElement>('import-file-input').addEventListener('change', async (e) => {
+      const input = e.target as HTMLInputElement;
+      const file = input.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      const res = parseScenarioJson(text);
+      if (!res.ok || !res.value) {
+        el<HTMLElement>('io-status').textContent = `Error: ${res.errors[0] ?? 'Invalid scenario'}`;
+      } else {
+        this.loadScenario(res.value, true);
+        el<HTMLElement>('io-status').textContent = `Loaded "${res.value.name}" successfully`;
+      }
+      input.value = '';
+    });
+
+    // Assumptions reset & friendly fire
+    el<HTMLButtonElement>('reset-assumptions-btn').addEventListener('click', () => {
+      this.scenario.assumptions = { ...DEFAULT_ASSUMPTIONS };
+      this.sim.updateAssumptions(this.scenario.assumptions);
+      this.syncAssumptionsUi();
+      this.showToast('Reset simulation assumptions to defaults');
+    });
+    el<HTMLInputElement>('friendly-fire-check').addEventListener('change', (e) => {
+      const checked = (e.target as HTMLInputElement).checked;
+      this.scenario.assumptions.friendlyFire = checked;
+      this.sim.updateAssumptions({ friendlyFire: checked });
+    });
+
+    // Analytics export
+    el<HTMLButtonElement>('export-csv-btn').addEventListener('click', () => {
+      downloadTextFile(`${this.scenario.id}-telemetry.csv`, this.analytics.toCSV(), 'text/csv');
+    });
+    el<HTMLButtonElement>('export-json-btn').addEventListener('click', () => {
+      downloadTextFile(`${this.scenario.id}-results.json`, this.analytics.toJSON(this.scenario, this.sim), 'application/json');
+    });
+
+    // Playback controls
+    el<HTMLButtonElement>('play-pause-btn').addEventListener('click', () => this.togglePlay());
+    el<HTMLButtonElement>('step-btn').addEventListener('click', () => this.stepOnce());
+    el<HTMLButtonElement>('reset-btn').addEventListener('click', () => this.rebuildSimulation(false));
+
+    document.querySelectorAll<HTMLButtonElement>('.speed-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.speed = Number(btn.dataset.speed) || 1;
+        document.querySelectorAll('.speed-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    // Rewind timeline scrubber
+    el<HTMLInputElement>('rewind-slider').addEventListener('input', (e) => {
+      const idx = Number((e.target as HTMLInputElement).value);
+      const snap = this.sim.snapshots[idx];
+      if (!snap) return;
+      this.setPlaying(false);
+      this.sim.restoreSnapshot(snap);
+      this.analytics.truncateAfter(this.sim.time);
+      this.victoryShown = this.sim.winnerArmyId >= 0;
+      el<HTMLElement>('victory-banner').classList.add('hidden');
+      this.renderer.syncAgents(this.sim, 1.0, this.inspectedAgentId);
+      this.updateLiveHud(true);
+    });
+
+    // Camera mode switches
+    document.querySelectorAll<HTMLButtonElement>('.cam-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.cam as CameraMode;
+        this.setCameraMode(mode);
+      });
+    });
+
+    // Inspector & Victory modal
+    el<HTMLButtonElement>('insp-close-btn').addEventListener('click', () => {
+      this.inspectedAgentId = -1;
+      el<HTMLElement>('agent-inspector').classList.add('hidden');
+    });
+    el<HTMLButtonElement>('victory-replay-btn').addEventListener('click', () => {
+      el<HTMLElement>('victory-banner').classList.add('hidden');
+      this.rebuildSimulation(false);
+      this.setPlaying(true);
+    });
+    el<HTMLButtonElement>('victory-dismiss-btn').addEventListener('click', () => {
+      el<HTMLElement>('victory-banner').classList.add('hidden');
+    });
+  }
+
+  private bindViewportPointerEvents(): void {
+    const dom = this.renderer.renderer.domElement;
+
+    dom.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      const pick = this.renderer.pickScene(e.clientX, e.clientY, this.editMode && !this.isPlaying);
+
+      if (pick.kind === 'gizmo_rotate' && pick.formationIndex >= 0) {
+        this.selectedFormationIndex = pick.formationIndex;
+        this.dragAction = 'rotate';
+        this.dragFormationIndex = pick.formationIndex;
+        this.syncSelectedFormationInspector();
+        this.renderer.effects.setGizmosVisible(true, this.selectedFormationIndex);
+        return;
+      }
+
+      if (pick.kind === 'gizmo_move' && pick.formationIndex >= 0) {
+        this.selectedFormationIndex = pick.formationIndex;
+        this.dragAction = 'move';
+        this.dragFormationIndex = pick.formationIndex;
+        const form = this.scenario.formations[pick.formationIndex];
+        this.dragOffsetX = form.x - pick.worldX;
+        this.dragOffsetZ = form.z - pick.worldZ;
+        this.syncSelectedFormationInspector();
+        this.syncFormationList();
+        this.renderer.effects.setGizmosVisible(true, this.selectedFormationIndex);
+        return;
+      }
+
+      if (pick.kind === 'terrain' && (!this.editMode || this.isPlaying)) {
+        // Click individual soldier on battlefield to inspect
+        const hitAgent = this.sim.pickNearestAgent(pick.worldX, pick.worldZ, 5.5);
+        this.inspectedAgentId = hitAgent;
+        if (hitAgent >= 0) {
+          this.updateAgentInspector();
+          el<HTMLElement>('agent-inspector').classList.remove('hidden');
+        } else {
+          el<HTMLElement>('agent-inspector').classList.add('hidden');
+        }
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (this.dragAction === 'none' || this.dragFormationIndex < 0) return;
+      const hit = this.renderer.raycastTerrainOnly(e.clientX, e.clientY);
+      if (!hit) return;
+      const form = this.scenario.formations[this.dragFormationIndex];
+      const runtimeForm = this.sim.formations[this.dragFormationIndex];
+      const gizmo = this.renderer.effects.gizmos[this.dragFormationIndex];
+      if (!form || !runtimeForm || !gizmo) return;
+
+      if (this.dragAction === 'move') {
+        const maxX = this.sim.terrain.halfW - 14;
+        const maxZ = this.sim.terrain.halfD - 14;
+        form.x = Math.max(-maxX, Math.min(maxX, hit.x + this.dragOffsetX));
+        form.z = Math.max(-maxZ, Math.min(maxZ, hit.z + this.dragOffsetZ));
+        runtimeForm.anchorX = form.x;
+        runtimeForm.anchorZ = form.z;
+        gizmo.group.position.set(form.x, this.sim.terrain.getHeight(form.x, form.z) + 0.35, form.z);
+      } else if (this.dragAction === 'rotate') {
+        const dx = hit.x - form.x;
+        const dz = hit.z - form.z;
+        if (dx * dx + dz * dz > 1) {
+          form.facing = Math.atan2(dx, dz);
+          runtimeForm.facing = form.facing;
+          gizmo.group.rotation.y = form.facing;
+          const deg = Math.round((((form.facing * 180) / Math.PI) % 360 + 360) % 360);
+          el<HTMLInputElement>('edit-form-facing').value = String(deg);
+          el<HTMLElement>('edit-form-facing-val').textContent = `${deg}°`;
+        }
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (this.dragAction !== 'none') {
+        this.dragAction = 'none';
+        this.dragFormationIndex = -1;
+        this.rebuildSimulation(false);
+      }
+    });
+  }
+
+  private bindKeyboardShortcuts(): void {
+    window.addEventListener('keydown', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
+        return;
+      }
+      if (e.code === 'Space') {
+        e.preventDefault();
+        this.togglePlay();
+      } else if (e.code === 'KeyR') {
+        this.rebuildSimulation(false);
+      } else if (e.code === 'Period') {
+        this.stepOnce();
+      } else if (e.code === 'Digit1') {
+        this.setCameraMode('free');
+      } else if (e.code === 'Digit2') {
+        this.setCameraMode('ground');
+      } else if (e.code === 'Digit3') {
+        this.setCameraMode('topdown');
+      } else if (e.code === 'Digit4') {
+        this.setCameraMode('follow');
+      }
+    });
+  }
+
+  private loadScenario(scenario: ScenarioV1, resetCamera: boolean): void {
+    this.scenario = structuredClone(scenario);
+    this.selectedFormationIndex = 0;
+    this.inspectedAgentId = -1;
+    el<HTMLElement>('agent-inspector').classList.add('hidden');
+    el<HTMLSelectElement>('preset-select').value = SCENARIO_PRESETS.some((p) => p.id === scenario.id)
+      ? scenario.id
+      : SCENARIO_PRESETS[0].id;
+    this.rebuildSimulation(resetCamera);
+    this.syncTerrainControls();
+    this.syncAssumptionsUi();
+    this.renderHistoricalDossier();
+  }
+
+  private rebuildSimulation(resetCamera: boolean): void {
+    this.setPlaying(false);
+    this.accumulator = 0;
+    this.victoryShown = false;
+    el<HTMLElement>('victory-banner').classList.add('hidden');
+
+    if (this.selectedFormationIndex >= this.scenario.formations.length) {
+      this.selectedFormationIndex = Math.max(0, this.scenario.formations.length - 1);
+    }
+
+    this.sim = new BattleSimulation(this.scenario, true);
+    this.analytics.reset();
+    this.analytics.record(this.sim, true);
+
+    this.renderer.loadSimulation(this.sim, this.scenario, resetCamera);
+    this.renderer.effects.setGizmosVisible(this.editMode, this.selectedFormationIndex);
+    this.minimap.bakeTerrain(this.sim);
+
+    this.syncHeaderAndScenarioForms();
+    this.syncFormationList();
+    this.syncSelectedFormationInspector();
+    this.updateLiveHud(true);
+  }
+
+  private setEditMode(enabled: boolean): void {
+    this.editMode = enabled;
+    el<HTMLButtonElement>('mode-edit-btn').classList.toggle('active', enabled);
+    el<HTMLButtonElement>('mode-observe-btn').classList.toggle('active', !enabled);
+    this.renderer.effects.setGizmosVisible(enabled && !this.isPlaying, this.selectedFormationIndex);
+  }
+
+  private setPlaying(playing: boolean): void {
+    this.isPlaying = playing;
+    const btn = el<HTMLButtonElement>('play-pause-btn');
+    if (playing) {
+      btn.textContent = '⏸ Pause';
+      this.renderer.effects.setGizmosVisible(false, this.selectedFormationIndex);
+    } else {
+      btn.textContent = this.sim && this.sim.tick > 0 ? '▶ Resume' : '▶ Start Battle';
+      this.renderer.effects.setGizmosVisible(this.editMode && this.sim?.tick === 0, this.selectedFormationIndex);
+    }
+  }
+
+  private togglePlay(): void {
+    if (this.sim.winnerArmyId >= 0) {
+      this.rebuildSimulation(false);
+      this.setPlaying(true);
+      return;
+    }
+    this.setPlaying(!this.isPlaying);
+  }
+
+  private stepOnce(): void {
+    this.setPlaying(false);
+    const t0 = performance.now();
+    this.sim.step(FIXED_DT, true);
+    this.simMsSmoothed = performance.now() - t0;
+    this.analytics.record(this.sim);
+    const events = this.sim.consumeEvents();
+    this.handleEvents(events);
+    this.renderer.syncAgents(this.sim, 1.0, this.inspectedAgentId);
+    this.updateLiveHud(true);
+  }
+
+  private setCameraMode(mode: CameraMode): void {
+    if (mode === 'follow') {
+      this.renderer.cameraController.followFormationIdx = this.selectedFormationIndex;
+    }
+    this.renderer.setCameraMode(mode, this.sim);
+    document.querySelectorAll<HTMLButtonElement>('.cam-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.cam === mode);
+    });
+  }
+
+  private addFormation(armyId: ArmyId): void {
+    const unitType: UnitTypeId = armyId === 0 ? 'sword_cohort' : 'spear_phalanx';
+    const def = UNIT_CATALOG[unitType];
+    const zSign = armyId === 0 ? 1 : -1;
+    const newForm: FormationPlacement = {
+      id: `f_${Date.now().toString(36)}_${Math.floor(Math.random() * 999)}`,
+      name: `${this.scenario.armies[armyId].name.split(' ')[0]} ${def.shortName} ${this.scenario.formations.length + 1}`,
+      armyId,
+      unitType,
+      count: 160,
+      x: ((this.scenario.formations.length % 5) - 2) * 34,
+      z: zSign * 72,
+      facing: armyId === 0 ? Math.PI : 0,
+      shape: def.defaultShape,
+      stance: def.defaultStance,
+    };
+    this.scenario.formations.push(newForm);
+    this.selectedFormationIndex = this.scenario.formations.length - 1;
+    this.rebuildSimulation(false);
+  }
+
+  private duplicateSelectedFormation(): void {
+    const cur = this.scenario.formations[this.selectedFormationIndex];
+    if (!cur) return;
+    const copy: FormationPlacement = {
+      ...cur,
+      id: `f_${Date.now().toString(36)}_${Math.floor(Math.random() * 999)}`,
+      name: `${cur.name} (Copy)`,
+      x: Math.min(this.sim.terrain.halfW - 18, cur.x + 26),
+    };
+    this.scenario.formations.push(copy);
+    this.selectedFormationIndex = this.scenario.formations.length - 1;
+    this.rebuildSimulation(false);
+  }
+
+  private removeSelectedFormation(): void {
+    if (this.scenario.formations.length <= 2) {
+      this.showToast('At least two formations are required for a battle');
+      return;
+    }
+    this.scenario.formations.splice(this.selectedFormationIndex, 1);
+    this.selectedFormationIndex = Math.max(0, this.selectedFormationIndex - 1);
+    this.rebuildSimulation(false);
+  }
+
+  private syncHeaderAndScenarioForms(): void {
+    el<HTMLElement>('army0-name').textContent = this.scenario.armies[0].name;
+    el<HTMLElement>('army1-name').textContent = this.scenario.armies[1].name;
+    el<HTMLElement>('army0-dot').style.background = this.scenario.armies[0].primaryColor;
+    el<HTMLElement>('army1-dot').style.background = this.scenario.armies[1].primaryColor;
+    el<HTMLElement>('balance-bar-0').style.background = this.scenario.armies[0].primaryColor;
+    el<HTMLElement>('balance-bar-1').style.background = this.scenario.armies[1].primaryColor;
+    el<HTMLElement>('seed-display').textContent = String(this.scenario.seed);
+    el<HTMLInputElement>('scenario-name-input').value = this.scenario.name;
+
+    for (const armyId of [0, 1] as ArmyId[]) {
+      el<HTMLInputElement>(`army${armyId}-name-input`).value = this.scenario.armies[armyId].name;
+      el<HTMLInputElement>(`army${armyId}-color-input`).value = this.scenario.armies[armyId].primaryColor;
+      el<HTMLSelectElement>(`army${armyId}-faction-select`).value = this.scenario.armies[armyId].factionId;
+    }
+
+    const counts = countScenarioAgents(this.scenario);
+    el<HTMLElement>('total-agents-badge').textContent = `${counts.total.toLocaleString()} agents`;
+  }
+
+  private syncFormationList(): void {
+    const list = el<HTMLDivElement>('formation-list');
+    list.innerHTML = '';
+    this.scenario.formations.forEach((f, idx) => {
+      const row = document.createElement('div');
+      row.className = `formation-row ${idx === this.selectedFormationIndex ? 'selected' : ''}`;
+      const col = this.scenario.armies[f.armyId].primaryColor;
+      const def = UNIT_CATALOG[f.unitType];
+      row.innerHTML = `
+        <div class="form-row-left">
+          <span class="color-dot" style="background:${col}"></span>
+          <div style="min-width:0">
+            <div class="form-row-title">${escapeHtml(f.name)}</div>
+            <div class="form-row-meta">${def.shortName} · ${f.shape} · ${f.stance}</div>
+          </div>
+        </div>
+        <span class="mono-num" style="font-size:11.5px">${f.count}</span>
+      `;
+      row.addEventListener('click', () => {
+        this.selectedFormationIndex = idx;
+        this.syncFormationList();
+        this.syncSelectedFormationInspector();
+        this.renderer.effects.setGizmosVisible(this.editMode && !this.isPlaying, idx);
+        this.renderer.cameraController.focusPoint(f.x, f.z, this.sim.terrain);
+      });
+      list.appendChild(row);
+    });
+  }
+
+  private syncSelectedFormationInspector(): void {
+    const f = this.scenario.formations[this.selectedFormationIndex];
+    const box = el<HTMLElement>('formation-inspector');
+    if (!f) {
+      box.classList.add('hidden');
+      return;
+    }
+    box.classList.remove('hidden');
+    el<HTMLInputElement>('edit-form-name').value = f.name;
+    el<HTMLSelectElement>('edit-form-unit').value = f.unitType;
+    const countInput = el<HTMLInputElement>('edit-form-count');
+    if (f.unitType === 'siege_onager') {
+      countInput.min = '1';
+      countInput.max = '24';
+      countInput.step = '1';
+    } else {
+      countInput.min = '10';
+      countInput.max = '2500';
+      countInput.step = '10';
+    }
+    countInput.value = String(f.count);
+    el<HTMLElement>('edit-form-count-val').textContent = String(f.count);
+    el<HTMLSelectElement>('edit-form-shape').value = f.shape;
+    el<HTMLSelectElement>('edit-form-stance').value = f.stance;
+    const deg = Math.round((((f.facing * 180) / Math.PI) % 360 + 360) % 360);
+    el<HTMLInputElement>('edit-form-facing').value = String(deg);
+    el<HTMLElement>('edit-form-facing-val').textContent = `${deg}°`;
+  }
+
+  private syncTerrainControls(): void {
+    const t = this.scenario.terrain;
+    el<HTMLSelectElement>('terrain-preset-select').value = t.preset;
+    el<HTMLSelectElement>('terrain-size-select').value = t.size;
+    el<HTMLInputElement>('terrain-seed-input').value = String(t.seed);
+    el<HTMLInputElement>('terrain-hill-slider').value = String(t.hillHeight);
+    el<HTMLElement>('hill-val').textContent = t.hillHeight.toFixed(2);
+    el<HTMLInputElement>('terrain-forest-slider').value = String(t.forestDensity);
+    el<HTMLElement>('forest-val').textContent = t.forestDensity.toFixed(2);
+    el<HTMLInputElement>('terrain-river-slider').value = String(t.riverWidth);
+    el<HTMLElement>('river-val').textContent = t.riverWidth.toFixed(2);
+    el<HTMLInputElement>('terrain-fort-slider').value = String(t.fortificationStrength);
+    el<HTMLElement>('fort-val').textContent = t.fortificationStrength.toFixed(2);
+  }
+
+  private syncAssumptionsUi(): void {
+    for (const meta of ASSUMPTION_METADATA) {
+      const val = this.scenario.assumptions[meta.key];
+      const input = document.getElementById(`assump-${meta.key}`) as HTMLInputElement | null;
+      const valEl = document.getElementById(`assump-val-${meta.key}`);
+      if (input) input.value = String(val);
+      if (valEl) valEl.textContent = `${val.toFixed(1)}${meta.unit}`;
+    }
+    el<HTMLInputElement>('friendly-fire-check').checked = this.scenario.assumptions.friendlyFire;
+  }
+
+  private renderHistoricalDossier(): void {
+    const box = el<HTMLDivElement>('historical-dossier');
+    const hn = this.scenario.historicalNote;
+    if (!hn) {
+      box.innerHTML = `<h4>Scenario Context</h4><p class="muted">${escapeHtml(this.scenario.description)}</p>`;
+      return;
+    }
+    const section = (title: string, items: string[]): string =>
+      items.length
+        ? `<div><h4>${title}</h4><ul>${items.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul></div>`
+        : '';
+    box.innerHTML =
+      section('Documented Historical Facts', hn.facts) +
+      section('Disputed Claims & Uncertainty', hn.disputed) +
+      section('Reconstruction Choices', hn.reconstruction) +
+      section('Pure Game Abstractions', hn.abstractions);
+  }
+
+  private handleEvents(events: ReturnType<BattleSimulation['consumeEvents']>): void {
+    if (events.length === 0) return;
+    this.renderer.effects.handleBattleEvents(events);
+    for (const ev of events) {
+      if (ev.type === 'rout' || ev.type === 'rally' || ev.type === 'breach') {
+        this.showToast(ev.message);
+      } else if (ev.type === 'victory' && !this.victoryShown) {
+        this.victoryShown = true;
+        this.setPlaying(false);
+        const [a0, a1] = this.sim.getArmySummaries();
+        el<HTMLElement>('victory-title').textContent = ev.message;
+        el<HTMLElement>('victory-summary').textContent =
+          `${this.scenario.armies[0].name}: ${a0.alive}/${a0.initial} remaining · ` +
+          `${this.scenario.armies[1].name}: ${a1.alive}/${a1.initial} remaining · ` +
+          `Elapsed: ${formatTime(this.sim.time)}`;
+        el<HTMLElement>('victory-banner').classList.remove('hidden');
+      }
+    }
+  }
+
+  private showToast(msg: string): void {
+    const toast = el<HTMLElement>('event-toast');
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    this.toastTimer = 3.2;
+  }
+
+  private updateAgentInspector(): void {
+    if (this.inspectedAgentId < 0) return;
+    const info = this.sim.inspectAgent(this.inspectedAgentId);
+    if (!info) return;
+    el<HTMLElement>('insp-title').textContent = `${info.unitName} #${info.id}`;
+    el<HTMLElement>('insp-subtitle').textContent = `${info.formationName} · ${this.scenario.armies[info.armyId].name}`;
+    const hpPct = Math.max(0, Math.min(100, (info.hp / Math.max(1, info.maxHp)) * 100));
+    el<HTMLElement>('insp-hp-bar').style.width = `${hpPct.toFixed(0)}%`;
+    el<HTMLElement>('insp-hp-val').textContent = `${Math.ceil(info.hp)}/${Math.ceil(info.maxHp)}`;
+    const stamPct = Math.max(0, Math.min(100, info.stamina * 100));
+    el<HTMLElement>('insp-stam-bar').style.width = `${stamPct.toFixed(0)}%`;
+    el<HTMLElement>('insp-stam-val').textContent = `${Math.round(stamPct)}%`;
+    el<HTMLElement>('insp-state').textContent = LIFECYCLE_LABELS[info.lifecycle];
+    el<HTMLElement>('insp-morale').textContent = `Morale ${info.morale.toFixed(1)}`;
+    el<HTMLElement>('insp-kills').textContent = `Kills ${info.kills}`;
+  }
+
+  private updateLiveHud(forceTable = false): void {
+    const [a0, a1] = this.sim.getArmySummaries();
+    el<HTMLElement>('army0-count').textContent = a0.alive.toLocaleString();
+    el<HTMLElement>('army1-count').textContent = a1.alive.toLocaleString();
+    const totalAlive = Math.max(1, a0.alive + a1.alive);
+    el<HTMLElement>('balance-bar-0').style.width = `${(a0.alive / totalAlive) * 100}%`;
+    el<HTMLElement>('balance-bar-1').style.width = `${(a1.alive / totalAlive) * 100}%`;
+    el<HTMLElement>('sim-clock').textContent = formatTime(this.sim.time);
+
+    // Rewind slider bounds
+    const slider = el<HTMLInputElement>('rewind-slider');
+    const maxSnap = Math.max(0, this.sim.snapshots.length - 1);
+    slider.max = String(maxSnap);
+    if (this.isPlaying || forceTable) {
+      slider.value = String(maxSnap);
+    }
+
+    // Live population & cohesion chart
+    this.chart.render(
+      this.analytics.samples,
+      this.scenario.armies[0].primaryColor,
+      this.scenario.armies[1].primaryColor,
+      Math.max(a0.initial, a1.initial),
+    );
+
+    // Live formations status table
+    const liveTable = el<HTMLDivElement>('live-formations-table');
+    liveTable.innerHTML = '';
+    for (const f of this.sim.formations) {
+      const row = document.createElement('div');
+      row.className = 'live-form-row';
+      const col = this.scenario.armies[f.armyId].primaryColor;
+      row.innerHTML = `
+        <div class="row-between">
+          <div class="form-row-left">
+            <span class="color-dot" style="background:${col}"></span>
+            <span class="form-row-title">${escapeHtml(f.name)}</span>
+          </div>
+          <span class="morale-pill ${f.moraleBand}">${f.moraleBand}</span>
+        </div>
+        <div class="row-between mt-4 mono-num" style="font-size:10.5px;color:var(--text-muted)">
+          <span>${f.aliveCount}/${f.initialCount} alive</span>
+          <span>Coh ${Math.round(f.cohesion * 100)}%</span>
+          <span>Stam ${Math.round(f.avgStamina * 100)}%</span>
+          <span>Kills ${f.kills}</span>
+        </div>
+      `;
+      row.addEventListener('click', () => {
+        this.selectedFormationIndex = f.index;
+        this.renderer.cameraController.followFormationIdx = f.index;
+        this.renderer.cameraController.focusPoint(f.centroidX, f.centroidZ, this.sim.terrain);
+      });
+      liveTable.appendChild(row);
+    }
+
+    // Engine & Transparent Accounting Telemetry
+    const pop = this.sim.getPopulationCounts();
+    const rStats = this.renderer.getRenderStats();
+    el<HTMLElement>('perf-fps').textContent = `${Math.round(this.fpsSmoothed)}`;
+    el<HTMLElement>('perf-sim-ms').textContent = `${this.simMsSmoothed.toFixed(1)} ms`;
+    el<HTMLElement>('perf-frame-ms').textContent = `${this.frameMsSmoothed.toFixed(1)} ms`;
+    el<HTMLElement>('perf-draws').textContent = `${rStats.drawCalls}`;
+
+    el<HTMLElement>('acc-total').textContent = pop.totalRepresented.toLocaleString();
+    el<HTMLElement>('acc-indiv').textContent = pop.individuallySimulated.toLocaleString();
+    el<HTMLElement>('acc-agg').textContent = pop.aggregateSimulated.toLocaleString();
+    el<HTMLElement>('acc-rendered').textContent = rStats.renderedAgents.toLocaleString();
+    el<HTMLElement>('acc-alive').textContent = `${pop.alive.toLocaleString()} / ${pop.routing.toLocaleString()}`;
+    el<HTMLElement>('acc-proj').textContent = pop.activeProjectiles.toLocaleString();
+    el<HTMLElement>('acc-hash').textContent = this.sim.getStateHash();
+
+    if (this.inspectedAgentId >= 0) {
+      this.updateAgentInspector();
+    }
+  }
+
+  private loop(now: number): void {
+    const rawDt = Math.min(0.1, Math.max(0.001, (now - this.lastFrameTs) / 1000));
+    this.lastFrameTs = now;
+
+    this.frameMsSmoothed = this.frameMsSmoothed * 0.9 + rawDt * 1000 * 0.1;
+    this.fpsSmoothed = this.fpsSmoothed * 0.9 + (1 / rawDt) * 0.1;
+
+    if (!this.autoShadowsTrimmed && this.fpsSmoothed < 22) {
+      this.lowFpsTimer += rawDt;
+      if (this.lowFpsTimer >= 3.0) {
+        this.autoShadowsTrimmed = true;
+        this.renderer.setShadowsEnabled(false);
+        el<HTMLButtonElement>('toggle-shadows-btn').classList.remove('active');
+        this.showToast('Adaptive quality: disabled shadow maps to keep frame rate smooth');
+      }
+    } else if (this.fpsSmoothed >= 26) {
+      this.lowFpsTimer = 0;
+    }
+
+    if (this.isPlaying) {
+      this.accumulator += rawDt * this.speed;
+      const simBudgetStart = performance.now();
+      let steps = 0;
+      let stepSumMs = 0;
+      while (this.accumulator >= FIXED_DT && steps < 6) {
+        const s0 = performance.now();
+        this.sim.step(FIXED_DT, true);
+        const stepDur = performance.now() - s0;
+        stepSumMs += stepDur;
+        this.accumulator -= FIXED_DT;
+        steps++;
+        this.analytics.record(this.sim);
+        this.handleEvents(this.sim.consumeEvents());
+        if (performance.now() - simBudgetStart > 28) {
+          // Never starve frame rendering on 10k-agent hardware stress
+          this.accumulator = Math.min(this.accumulator, FIXED_DT);
+          break;
+        }
+      }
+      if (steps > 0) {
+        this.simMsSmoothed = this.simMsSmoothed * 0.8 + (stepSumMs / steps) * 0.2;
+      }
+    }
+
+    const alpha = this.isPlaying ? Math.max(0, Math.min(1, this.accumulator / FIXED_DT)) : 1.0;
+    this.renderer.renderFrame(
+      rawDt,
+      now * 0.001,
+      this.sim,
+      alpha,
+      this.selectedFormationIndex,
+      this.inspectedAgentId,
+    );
+
+    const cam = this.renderer.cameraController;
+    this.minimap.render(this.sim, this.scenario, cam.position.x, cam.position.z, cam.yaw);
+
+    this.hudRefreshTimer += rawDt;
+    if (this.hudRefreshTimer >= 0.22) {
+      this.hudRefreshTimer = 0;
+      this.updateLiveHud(false);
+    }
+
+    if (this.toastTimer > 0) {
+      this.toastTimer -= rawDt;
+      if (this.toastTimer <= 0) {
+        el<HTMLElement>('event-toast').classList.add('hidden');
+      }
+    }
+
+    requestAnimationFrame((ts) => this.loop(ts));
+  }
+}
+
+function formatTime(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = sec - m * 60;
+  return `${String(m).padStart(2, '0')}:${s < 10 ? '0' : ''}${s.toFixed(1)}`;
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function downloadTextFile(filename: string, content: string, mime: string): void {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+new BattleLabApp();

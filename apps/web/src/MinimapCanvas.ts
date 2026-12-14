@@ -1,0 +1,157 @@
+import type { ScenarioV1 } from '@battlelab/scenario-schema';
+import {
+  LifecycleState,
+  unpackArmyId,
+  unpackLifecycle,
+  type BattleSimulation,
+} from '@battlelab/simulation-core';
+import { SurfaceType } from '@battlelab/terrain';
+
+export class MinimapCanvas {
+  private readonly canvas: HTMLCanvasElement;
+  private readonly ctx: CanvasRenderingContext2D;
+  private readonly bgCanvas: HTMLCanvasElement;
+  private readonly bgCtx: CanvasRenderingContext2D;
+  private readonly size = 184;
+
+  constructor(canvas: HTMLCanvasElement, onNavigate: (worldX: number, worldZ: number) => void) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d')!;
+    this.bgCanvas = document.createElement('canvas');
+    this.bgCanvas.width = this.size;
+    this.bgCanvas.height = this.size;
+    this.bgCtx = this.bgCanvas.getContext('2d')!;
+
+    let dragging = false;
+    const handlePointer = (e: MouseEvent): void => {
+      const rect = this.canvas.getBoundingClientRect();
+      const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const nz = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      onNavigate(nx * 2 - 1, nz * 2 - 1);
+    };
+
+    this.canvas.addEventListener('mousedown', (e) => {
+      dragging = true;
+      handlePointer(e);
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (dragging) handlePointer(e);
+    });
+    window.addEventListener('mouseup', () => {
+      dragging = false;
+    });
+  }
+
+  bakeTerrain(sim: BattleSimulation): void {
+    const t = sim.terrain;
+    const s = this.size;
+    const img = this.bgCtx.createImageData(s, s);
+    const data = img.data;
+
+    for (let py = 0; py < s; py++) {
+      const wz = (py / (s - 1) - 0.5) * t.depth;
+      for (let px = 0; px < s; px++) {
+        const wx = (px / (s - 1) - 0.5) * t.width;
+        const h = t.getHeight(wx, wz);
+        const surf = t.getSurfaceAt(wx, wz);
+        const cover = t.getForestCover(wx, wz);
+        const idx = (py * s + px) * 4;
+
+        let r = 64;
+        let g = 80;
+        let b = 50;
+
+        if (surf === SurfaceType.DEEP_WATER) {
+          r = 35;
+          g = 88;
+          b = 115;
+        } else if (surf === SurfaceType.SHALLOW_WATER) {
+          r = 76;
+          g = 112;
+          b = 118;
+        } else if (surf === SurfaceType.BRIDGE || surf === SurfaceType.ROAD) {
+          r = 128;
+          g = 114;
+          b = 88;
+        } else {
+          const elev = Math.max(-10, Math.min(35, h * 2.2));
+          r = 68 + elev - cover * 26;
+          g = 86 + elev * 0.85 - cover * 16;
+          b = 52 + elev * 0.6 - cover * 20;
+        }
+
+        data[idx] = Math.max(15, Math.min(240, r));
+        data[idx + 1] = Math.max(15, Math.min(240, g));
+        data[idx + 2] = Math.max(15, Math.min(240, b));
+        data[idx + 3] = 255;
+      }
+    }
+    this.bgCtx.putImageData(img, 0, 0);
+  }
+
+  render(
+    sim: BattleSimulation,
+    scenario: ScenarioV1,
+    camX: number,
+    camZ: number,
+    camYaw: number,
+  ): void {
+    const ctx = this.ctx;
+    const s = this.size;
+    const t = sim.terrain;
+
+    ctx.drawImage(this.bgCanvas, 0, 0);
+
+    // Fortifications overlay
+    if (t.fortifications.length > 0) {
+      ctx.lineWidth = 3;
+      for (const seg of t.fortifications) {
+        const x0 = ((seg.x0 + t.halfW) / t.width) * s;
+        const x1 = ((seg.x1 + t.halfW) / t.width) * s;
+        const z = ((seg.centerZ + t.halfD) / t.depth) * s;
+        ctx.strokeStyle = seg.breached ? 'rgba(190,150,90,0.45)' : '#d6cfc0';
+        ctx.beginPath();
+        ctx.moveTo(x0, z);
+        ctx.lineTo(x1, z);
+        ctx.stroke();
+      }
+    }
+
+    // Subsampled live agents for crisp O(1) minimap speed even at 10,000 soldiers
+    const step = sim.agentCount > 4000 ? 3 : 1;
+    const col0 = scenario.armies[0].primaryColor;
+    const col1 = scenario.armies[1].primaryColor;
+
+    for (let i = 0; i < sim.agentCount; i += step) {
+      const id = sim.identityPacked[i];
+      const life = unpackLifecycle(id);
+      if (life === LifecycleState.DYING || life === LifecycleState.DEAD) continue;
+      const wx = sim.kinematicsA[i * 4];
+      const wz = sim.kinematicsA[i * 4 + 1];
+      const px = ((wx + t.halfW) / t.width) * s;
+      const py = ((wz + t.halfD) / t.depth) * s;
+      ctx.fillStyle = life === LifecycleState.ROUTING ? '#f0c869' : unpackArmyId(id) === 0 ? col0 : col1;
+      ctx.fillRect(px - 1, py - 1, 2, 2);
+    }
+
+    // Camera position + viewing cone
+    const cx = ((camX + t.halfW) / t.width) * s;
+    const cy = ((camZ + t.halfD) / t.depth) * s;
+    const coneLen = 18;
+    const a1 = camYaw - 0.45;
+    const a2 = camYaw + 0.45;
+    ctx.strokeStyle = 'rgba(245, 222, 165, 0.85)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.sin(a1) * coneLen, cy + Math.cos(a1) * coneLen);
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.sin(a2) * coneLen, cy + Math.cos(a2) * coneLen);
+    ctx.stroke();
+
+    ctx.fillStyle = '#f5d27b';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
