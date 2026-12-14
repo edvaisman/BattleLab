@@ -44,6 +44,14 @@ function hasKey(catalog: object, id: unknown): boolean {
   return typeof id === 'string' && Object.hasOwn(catalog, id);
 }
 
+// Never call user-supplied toString/valueOf properties while reporting a type error.
+function describe(value: unknown): string {
+  if (value === null) return 'null';
+  if (Array.isArray(value)) return 'array';
+  if (typeof value === 'object') return 'object';
+  return String(value).slice(0, 120);
+}
+
 function isPlainObject(v: unknown): v is Record<string, unknown> {
   return (
     typeof v === 'object' &&
@@ -174,7 +182,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
   checkAllowedKeys(input, SCENARIO_KEYS, 'scenario', errors);
 
   if (input.schemaVersion !== 1) {
-    errors.push(`Unsupported schemaVersion "${String(input.schemaVersion)}"; expected 1`);
+    errors.push(`Unsupported schemaVersion "${describe(input.schemaVersion)}"; expected 1`);
   }
 
   const id = asString(input.id, 80, 'scenario.id', errors);
@@ -210,11 +218,11 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     checkAllowedKeys(input.terrain, TERRAIN_KEYS, 'scenario.terrain', errors);
     const preset = input.terrain.preset as TerrainPreset;
     if (!hasKey(TERRAIN_PRESET_LABELS, preset)) {
-      errors.push(`Invalid terrain preset "${String(preset)}"`);
+      errors.push(`Invalid terrain preset "${describe(preset)}"`);
     }
     const size = input.terrain.size as BattlefieldSize;
     if (!VALID_SIZES.has(size)) {
-      errors.push(`Invalid terrain size "${String(size)}"`);
+      errors.push(`Invalid terrain size "${describe(size)}"`);
     }
     terrain = {
       preset: hasKey(TERRAIN_PRESET_LABELS, preset) ? preset : 'open_plains',
@@ -254,7 +262,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
           ? a.factionId
           : 'roman_republic';
       if (typeof a.factionId !== 'string' || !hasKey(FACTION_CATALOG, a.factionId)) {
-        errors.push(`Invalid factionId "${String(a.factionId)}" at armies[${idx}]`);
+        errors.push(`Invalid factionId "${describe(a.factionId)}" at armies[${idx}]`);
       }
       const primaryColor =
         typeof a.primaryColor === 'string' && HEX_COLOR_RE.test(a.primaryColor) ? a.primaryColor : '#a62626';
@@ -312,7 +320,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       }
       const unitType = f.unitType as UnitTypeId;
       if (!hasKey(UNIT_CATALOG, unitType)) {
-        errors.push(`Invalid unitType "${String(unitType)}" at formations[${i}]`);
+        errors.push(`Invalid unitType "${describe(unitType)}" at formations[${i}]`);
       }
       const maxForUnit = unitType === 'siege_onager' ? 40 : 4000;
       const count = asInteger(f.count, 1, maxForUnit, `formations[${i}].count`, errors);
@@ -322,11 +330,11 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       const facing = asFiniteNumber(f.facing, -Math.PI * 4, Math.PI * 4, `formations[${i}].facing`, errors);
       const shape = f.shape as FormationShape;
       if (!hasKey(FORMATION_TEMPLATES, shape)) {
-        errors.push(`Invalid formation shape "${String(shape)}" at formations[${i}]`);
+        errors.push(`Invalid formation shape "${describe(shape)}" at formations[${i}]`);
       }
       const stance = f.stance as TacticalStance;
       if (!VALID_STANCES.has(stance)) {
-        errors.push(`Invalid tactical stance "${String(stance)}" at formations[${i}]`);
+        errors.push(`Invalid tactical stance "${describe(stance)}" at formations[${i}]`);
       }
       const variant: Partial<FormationPlacement> = {};
       if (f.model !== undefined) {
@@ -464,6 +472,9 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     };
   }
 
+  // Migration can add defaults. Ensure every accepted editor state can be reimported.
+  if (new TextEncoder().encode(JSON.stringify(result)).length > MAX_JSON_BYTES)
+    return { ok: false, errors: ['Scenario exceeds 256 KiB after applying defaults'] };
   return { ok: true, value: result, errors: [] };
 }
 
@@ -481,7 +492,9 @@ export function parseScenarioJson(rawText: string): ValidationResult<ScenarioV1>
 }
 
 export function serializeScenario(scenario: ScenarioV1): string {
-  return JSON.stringify(scenario, null, 2);
+  const pretty = JSON.stringify(scenario, null, 2);
+  if (new TextEncoder().encode(pretty).length <= MAX_JSON_BYTES) return pretty;
+  return JSON.stringify(scenario);
 }
 
 export function countScenarioAgents(scenario: ScenarioV1): { total: number; army0: number; army1: number } {

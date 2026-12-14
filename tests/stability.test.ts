@@ -149,3 +149,32 @@ it('preserves V1 grid tie order across word boundaries and sparse clears', async
   grid.rebuild(k,ids,50);
   expect(grid.findNearestEnemy(-280,0,30,1,k,ids)).toBe(-1);
 });
+
+it('reports bad JSON value types without invoking object coercion', () => {
+  const s = small();
+  for (const malformed of [{ toString: false }, [[{ toString: 'x' }]]]) {
+    for (const bad of [
+      { ...s, schemaVersion: malformed },
+      { ...s, terrain: { ...s.terrain, preset: malformed } },
+      { ...s, formations: [{ ...s.formations[0], unitType: malformed }, s.formations[1]] },
+    ]) {
+      const result = parseScenarioJson(JSON.stringify(bad));
+      expect(result.ok).toBe(false);
+      expect(result.errors.length).toBeGreaterThan(0);
+    }
+  }
+});
+
+it('preserves export and import roundtrips near the UTF-8 file size limit', () => {
+  const s = small();
+  const notes = Array<string>(12).fill('\u0000'.repeat(900));
+  s.historicalNote = { facts: notes, disputed: notes, reconstruction: notes, abstractions: notes };
+  const bytes = (text: string) => new TextEncoder().encode(text).length;
+  const extra = Math.floor((262144 - bytes(JSON.stringify(s))) / 4);
+  expect(extra).toBeGreaterThan(0);
+  for (let i = 0, left = extra; left > 0; i++, left -= 100) notes[i] += 'a'.repeat(Math.min(left, 100));
+  expect(bytes(JSON.stringify(s, null, 2))).toBeGreaterThan(262144);
+  expect(parseScenarioJson(serializeScenario(s)).value).toEqual(s);
+  notes[0] += 'extra';
+  expect(validateScenario(s).ok).toBe(false);
+});
