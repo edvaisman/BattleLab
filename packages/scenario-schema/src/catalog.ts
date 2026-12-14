@@ -4,6 +4,7 @@ import factions from '../../../content/factions/v1-factions.json' with { type: '
 import type {
   AssumptionMetadata,
   BattlefieldSize,
+  CommanderTraits,
   FactionDefinition,
   FormationShape,
   FormationTemplate,
@@ -12,6 +13,26 @@ import type {
   UnitDefinition,
   UnitTypeId,
 } from './types.js';
+
+export const COMMAND_STYLES = {
+  Daring: { aggression: 95, creativity: 90, discipline: 25 },
+  Inventive: { aggression: 60, creativity: 100, discipline: 45 },
+  Balanced: { aggression: 50, creativity: 50, discipline: 50 },
+  Disciplined: { aggression: 45, creativity: 25, discipline: 95 },
+  Cautious: { aggression: 15, creativity: 35, discipline: 85 },
+} as const satisfies Record<string, CommanderTraits>;
+
+export function commanderName(traits: CommanderTraits | null | undefined) {
+  if (!traits) return 'Original';
+  return (
+    Object.entries(COMMAND_STYLES).find(
+      ([, t]) =>
+        t.aggression === traits.aggression &&
+        t.creativity === traits.creativity &&
+        t.discipline === traits.discipline,
+    )?.[0] ?? 'Custom'
+  );
+}
 
 export const DEFAULT_ASSUMPTIONS: SimulationAssumptions = {
   moraleImpact: 1.0,

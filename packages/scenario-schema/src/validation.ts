@@ -9,6 +9,7 @@ import {
 import { MODEL_NAMES, type ModelId } from './types.js';
 import type {
   ArmyConfig,
+  Commanders,
   BattlefieldSize,
   FormationPlacement,
   FormationShape,
@@ -115,6 +116,7 @@ const SCENARIO_KEYS = new Set([
   'formations',
   'assumptions',
   'historicalNote',
+  'commanders',
 ]);
 
 const TERRAIN_KEYS = new Set([
@@ -140,6 +142,7 @@ const FORMATION_KEYS = new Set([
   'facing',
   'shape',
   'stance',
+  'pinned',
   'model',
   'tempo',
   'spacing',
@@ -337,6 +340,10 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         errors.push(`Invalid tactical stance "${describe(stance)}" at formations[${i}]`);
       }
       const variant: Partial<FormationPlacement> = {};
+      if (f.pinned !== undefined) {
+        if (typeof f.pinned !== 'boolean') errors.push('Formation pin must be a boolean');
+        else variant.pinned = f.pinned;
+      }
       if (f.model !== undefined) {
         if (!hasKey(MODEL_NAMES, f.model)) errors.push('Unknown visual model');
         else if (
@@ -443,6 +450,36 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     formations,
     assumptions,
   };
+
+  if (input.commanders !== undefined) {
+    const source = input.commanders;
+    if (
+      !isPlainObject(source) ||
+      source.version !== 1 ||
+      !Array.isArray(source.sides) ||
+      source.sides.length !== 2
+    )
+      return { ok: false, errors: ['Expected version 1 commanders for both armies'] };
+    checkAllowedKeys(source, new Set(['version', 'sides']), 'commanders', errors);
+    const sides: Commanders['sides'] = [null, null];
+    for (const side of [0, 1] as const) {
+      const traits = source.sides[side];
+      if (traits === null) continue;
+      const path = 'commanders.sides[' + side + ']';
+      if (!isPlainObject(traits)) {
+        errors.push('Invalid commander at ' + path);
+        continue;
+      }
+      checkAllowedKeys(traits, new Set(['aggression', 'creativity', 'discipline']), path, errors);
+      sides[side] = {
+        aggression: asInteger(traits.aggression, 0, 100, path + '.aggression', errors),
+        creativity: asInteger(traits.creativity, 0, 100, path + '.creativity', errors),
+        discipline: asInteger(traits.discipline, 0, 100, path + '.discipline', errors),
+      };
+    }
+    if (errors.length) return { ok: false, errors };
+    if (sides[0] || sides[1]) result.commanders = { version: 1, sides };
+  }
 
   if (input.historicalNote !== undefined && !isPlainObject(input.historicalNote)) {
     return { ok: false, errors: ['Invalid historical note'] };

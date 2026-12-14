@@ -33,7 +33,7 @@ export const enum ProjectileKind {
 
 export type MoraleBand = 'eager' | 'steady' | 'shaken' | 'wavering' | 'routing' | 'shattered';
 
-export type BattleEventType = 'charge' | 'rout' | 'rally' | 'breach' | 'impact' | 'victory';
+export type BattleEventType = 'command' | 'charge' | 'rout' | 'rally' | 'breach' | 'impact' | 'victory';
 
 export interface BattleEvent {
   tick: number;
@@ -136,6 +136,7 @@ export interface PopulationCounts {
 }
 
 export interface SimSnapshot {
+  orders?: import('./command.js').OrderHistory;
   tick: number;
   time: number;
   rngState: number;

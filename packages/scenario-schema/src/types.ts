@@ -9,14 +9,7 @@ export type UnitTypeId =
 
 export type UnitRole = 'melee' | 'polearm' | 'ranged' | 'cavalry' | 'siege';
 
-export type FormationShape =
-  | 'line'
-  | 'shieldwall'
-  | 'phalanx'
-  | 'wedge'
-  | 'loose'
-  | 'square'
-  | 'column';
+export type FormationShape = 'line' | 'shieldwall' | 'phalanx' | 'wedge' | 'loose' | 'square' | 'column';
 
 export type TacticalStance =
   | 'advance'
@@ -36,10 +29,7 @@ export type TerrainPreset =
 
 export type BattlefieldSize = 'small' | 'medium' | 'large';
 
-export type EpistemicCategory =
-  | 'empirical'
-  | 'historical_interpretation'
-  | 'game_abstraction';
+export type EpistemicCategory = 'empirical' | 'historical_interpretation' | 'game_abstraction';
 
 export type ArmyId = 0 | 1;
 
@@ -124,12 +114,29 @@ export interface ArmyConfig {
 }
 
 export const MODEL_NAMES = {
-  auto: 'Match faction', procedural: 'Original V1', rome: 'Roman cohort',
-  athens: 'Athenian hoplite', carthage: 'Carthaginian infantry', medieval: 'Norse infantry'
+  auto: 'Match faction',
+  procedural: 'Original V1',
+  rome: 'Roman cohort',
+  athens: 'Athenian hoplite',
+  carthage: 'Carthaginian infantry',
+  medieval: 'Norse infantry',
 } as const;
 export type ModelId = keyof typeof MODEL_NAMES;
 
+export interface CommanderTraits {
+  aggression: number;
+  creativity: number;
+  discipline: number;
+}
+
+// Null keeps the scenario author's original orders on that side.
+export interface Commanders {
+  version: 1;
+  sides: [CommanderTraits | null, CommanderTraits | null];
+}
+
 export interface FormationPlacement {
+  pinned?: boolean;
   model?: ModelId;
   tempo?: number;
   spacing?: number;
@@ -197,6 +204,7 @@ export interface ScenarioV1 {
   formations: FormationPlacement[];
   assumptions: SimulationAssumptions;
   historicalNote?: HistoricalNote;
+  commanders?: Commanders;
 }
 
 export interface ValidationResult<T> {

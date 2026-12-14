@@ -9,7 +9,9 @@ import {
   type SimulationAssumptions,
 } from '@battlelab/scenario-schema';
 import { BattlefieldTerrain, SurfaceType } from '@battlelab/terrain';
-import { buildFormationSlots, normalizeAngle, stepAngleToward } from './formationMath.js';
+import { placementSlots, resolveDeployment, SpawnRoll, type Deployment } from './deployment.js';
+import { copyOrders, nextOrder, type OrderHistory } from './command.js';
+import { normalizeAngle, stepAngleToward } from './formationMath.js';
 import { SeededRng } from './rng.js';
 import { SpatialGrid } from './spatialGrid.js';
 import {
@@ -47,6 +49,8 @@ export const DEFAULT_HISTORY_BYTES = 32 * 1024 * 1024;
 export class BattleSimulation {
   readonly scenario: ScenarioV1;
   readonly terrain: BattlefieldTerrain;
+  readonly deployment: Deployment;
+  orders: OrderHistory = [[], []];
   readonly grid: SpatialGrid;
   readonly rng: SeededRng;
   readonly agentCount: number;
@@ -110,6 +114,7 @@ export class BattleSimulation {
     this.assumptions = { ...this.scenario.assumptions };
     this.terrain = new BattlefieldTerrain(this.scenario.terrain);
     this.rng = new SeededRng(this.scenario.seed);
+    this.deployment = resolveDeployment(this.scenario, this.terrain);
 
     let total = 0;
     for (const f of this.scenario.formations) {
@@ -154,18 +159,11 @@ export class BattleSimulation {
 
   private spawnFormations(): void {
     let cursor = 0;
-    for (let fIdx = 0; fIdx < this.scenario.formations.length; fIdx++) {
-      const fp = this.scenario.formations[fIdx];
+    const roll = new SpawnRoll();
+    for (let fIdx = 0; fIdx < this.deployment.formations.length; fIdx++) {
+      const fp = this.deployment.formations[fIdx];
       const def = UNIT_CATALOG[fp.unitType];
-      const layout = buildFormationSlots(fp.count, fp.shape, def.radius);
-      if(fp.spacing !== undefined) {
-        layout.width *= fp.spacing;
-        layout.depth *= fp.spacing;
-        for(let j=0;j<fp.count;j++) {
-          layout.localX[j]*=fp.spacing;
-          layout.localZ[j]*=fp.spacing;
-        }
-      }
+      const layout = placementSlots(fp);
       const facing = normalizeAngle(fp.facing);
       const sinF = Math.sin(facing);
       const cosF = Math.cos(facing);
@@ -219,8 +217,9 @@ export class BattleSimulation {
         const lx = layout.localX[s];
         const lz = layout.localZ[s];
         // Rotate local (+X right, +Z forward) into world coordinates
-        const wx = fp.x + lx * cosF + lz * sinF + this.rng.range(-0.14, 0.14);
-        const wz = fp.z - lx * sinF + lz * cosF + this.rng.range(-0.14, 0.14);
+        roll.next(this.rng, def.attackCooldown);
+        const wx = fp.x + lx * cosF + lz * sinF + roll.dx;
+        const wz = fp.z - lx * sinF + lz * cosF + roll.dz;
         const resolved = this.terrain.resolveObstacles(wx, wz, def.radius, fp.z);
         const wy = this.terrain.getHeight(resolved.x, resolved.z);
 
@@ -245,7 +244,7 @@ export class BattleSimulation {
         this.steeringMeta[i4 + 2] = 0;
         this.steeringMeta[i4 + 3] = 0;
 
-        const variant = this.rng.int(0, 64);
+        const variant = roll.variant;
         this.identityPacked[i] = packIdentity(
           fp.armyId,
           def.numericId,
@@ -254,11 +253,11 @@ export class BattleSimulation {
           LifecycleState.ALIVE,
         );
 
-        const hpVariance = this.rng.range(0.92, 1.08);
+        const hpVariance = roll.hp;
         this.hp[i] = def.maxHp * hpVariance;
         this.maxHp[i] = def.maxHp * hpVariance;
-        this.stamina[i] = this.rng.range(0.92, 1.0);
-        this.attackCooldown[i] = this.rng.range(0, def.attackCooldown * 0.7);
+        this.stamina[i] = roll.stamina;
+        this.attackCooldown[i] = roll.cooldown;
         this.chargeTimer[i] = 0;
         this.deathTimer[i] = 0;
         this.slotIndex[i] = s;
@@ -266,7 +265,7 @@ export class BattleSimulation {
         this.agentKills[i] = 0;
 
         this.animLive[i4] = AnimClipId.IDLE;
-        this.animLive[i4 + 1] = this.rng.range(0, Math.PI * 2);
+        this.animLive[i4 + 1] = roll.phase;
         this.animLive[i4 + 2] = 1.0;
         this.animLive[i4 + 3] = 0;
       }
@@ -533,6 +532,22 @@ export class BattleSimulation {
       }
     }
 
+    if (this.scenario.commanders && this.tick % 100 === 0 && this.winnerArmyId < 0) {
+      const decisions = ([0, 1] as const).map(side =>
+        nextOrder(this.scenario, this.formations, this.orders, side, this.tick));
+      for (const order of decisions) {
+        if (!order) continue;
+        const f = this.formations[order.formationIndex];
+        f.stance = order.stance;
+        f.flankPhase = 0;
+        const history = this.orders[f.armyId];
+        history.push(order);
+        if (history.length > 3) history.shift();
+        this.pushEvent('command', f.centroidX, f.centroidZ, f.armyId, f.index,
+          f.name + ' · ' + order.stance.replace('_',' ') + '. ' + order.reason);
+      }
+    }
+
     // Second pass: formation target selection & anchor marching
     for (let fIdx = 0; fIdx < fCount; fIdx++) {
       const form = this.formations[fIdx];
@@ -637,7 +652,7 @@ export class BattleSimulation {
 
         // Anchor wait-for-stragglers + combat slowdown so formations stay coherent
         const lag = Math.hypot(form.centroidX - form.anchorX, form.centroidZ - form.anchorZ);
-        let speedScale = tpl.speedMultiplier * (this.scenario.formations[form.index].tempo ?? 1);
+        let speedScale = tpl.speedMultiplier * (this.deployment.formations[form.index].tempo ?? 1);
         if (form.stance === 'charge' && distToTarget < 64) speedScale *= 1.32;
         if (lag > 12) speedScale *= 0.32;
         if (form.engagedCount > form.aliveCount * 0.28) speedScale *= 0.35;
@@ -995,7 +1010,7 @@ export class BattleSimulation {
       if (life === LifecycleState.ALIVE) {
         baseMaxSpeed *= tpl.speedMultiplier;
       }
-      baseMaxSpeed *= stamSpeedMul * (this.scenario.formations[fIdx].tempo ?? 1);
+      baseMaxSpeed *= stamSpeedMul * (this.deployment.formations[fIdx].tempo ?? 1);
 
       let desVx = 0;
       let desVz = 0;
@@ -1775,6 +1790,7 @@ export class BattleSimulation {
       assumptions: { ...this.assumptions },
       fortHp: this.terrain.cloneFortificationHp(),
       formations: this.captureFormations(),
+      ...(this.scenario.commanders ? { orders: copyOrders(this.orders) } : {}),
     };
   }
 
@@ -1811,6 +1827,7 @@ export class BattleSimulation {
 
   restoreSnapshot(snap: SimSnapshot): void {
     Object.assign(this.assumptions, snap.assumptions);
+    this.orders = snap.orders ? copyOrders(snap.orders) : [[], []];
     this.tick = snap.tick;
     this.time = snap.time;
     this.rng.setState(snap.rngState);

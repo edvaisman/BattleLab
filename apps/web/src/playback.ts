@@ -1,5 +1,6 @@
 import {
   BattleSimulation,
+  copyOrders,
   FIXED_DT,
   MAX_PROJECTILES,
   LifecycleState,
@@ -30,6 +31,7 @@ export interface Frame {
   projectiles: number;
   bytes: number;
   formation: SimSnapshot['formations'];
+  orders?: SimSnapshot['orders'];
   walls: Float64Array;
   stats: BattleSimulation['historyStats'];
   events: BattleEvent[];
@@ -185,6 +187,7 @@ export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean, 
   view.projFlags.set(u.subarray(offset, offset + view.projCount));
   view.terrain.restoreFortificationHp(frame.walls);
   frame.formation.forEach((state, i) => Object.assign(view.formations[i], state));
+  if (frame.orders) view.orders = copyOrders(frame.orders);
   view.tick = frame.tick;
   view.time = view.tick * FIXED_DT;
   view.winnerArmyId = frame.winner;
@@ -287,6 +290,7 @@ export class Playback {
       projectiles: sim.projCount,
       stats: sim.historyStats,
       formation: sim.captureFormations(),
+      orders: sim.scenario.commanders ? copyOrders(sim.orders) : undefined,
       walls: sim.terrain.cloneFortificationHp(),
       events: sim.consumeEvents(),
       samples,
