@@ -56,8 +56,35 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+      - name: Unpack the verified build for comparison
+        run: mkdir expected && tar -xf artifact.tar -C expected
       - id: deployment
         uses: actions/deploy-pages@v4
-      - name: Check deployed subpath
-        run: curl --fail --location --retry 5 --retry-all-errors "${{ steps.deployment.outputs.page_url }}" | grep -q 'id="viewport"'
+      - name: Compare the live page, Worker, scripts, models and audio with the tested files
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        working-directory: expected
+        shell: bash
+        run: |
+          verify_file() {
+            local path="$1"
+            for attempt in {1..10}; do
+              if curl --fail --silent --show-error --location --max-time 20 \
+                "${SITE_URL%/}/${path#index.html}?v=$GITHUB_SHA" -o "$RUNNER_TEMP/live" &&
+                cmp -s "$path" "$RUNNER_TEMP/live"; then
+                echo "Verified $path"
+                return 0
+              fi
+              sleep 6
+            done
+            echo "::error::Deployed $path does not match the tested build"
+            return 1
+          }
+          for path in index.html assets/*.js assets/*.css packs/0ad/*.glb audio/*.mp3 registry.json; do
+            verify_file "$path"
+          done
