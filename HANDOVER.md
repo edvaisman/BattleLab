@@ -7,6 +7,10 @@
 
 ---
 
+## Independent review / next agent
+
+Read [`docs/reviews/v1-audit-v2-plan.md`](./docs/reviews/v1-audit-v2-plan.md) first. V1 release and successful CI/deploy are confirmed; static review identified correctness, reproducibility, validation and performance gaps. Treat the original V2 kickoff below as context, not the updated order. The next agent should prioritize the P0 fixes and an imported historical asset vertical slice in parallel, then Worker/LOD and polish. Hardware GPU and hands-on visual validation remain pending.
+
 ## 1. Current Project Status
 
 **V1 is complete, tested, benchmarked, and deployed.**

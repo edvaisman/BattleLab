@@ -6,20 +6,28 @@ BattleLab is developed incrementally across four major release milestones, keepi
 
 ## Version 1 — Complete Functional 3D Battle Sandbox (Target: 1,000–10,000 Agents)
 - [x] GitHub repository, CI/CD, GitHub Pages pipeline, research audit, and V1–V4 architecture
-- [ ] Decoupled deterministic TypeScript SoA simulation core (`@battlelab/simulation-core`)
-- [ ] Procedural battlefield generator (`@battlelab/terrain`): plains, rolling hills, forests, rivers & crossings, destructible fortifications
-- [ ] Historical unit library (light/heavy infantry, spear phalanx, sword cohort, archers, cavalry, siege onagers) & data-driven faction/formation schemas
-- [ ] Formations, cohesion, rank-closing, fatigue/stamina, recomputed morale, flank/encirclement shocks, routing & rallying, braced spears, cavalry charges, 3D ballistics
-- [ ] WebGL2 Three.js renderer with GPU-vertex-animated articulated instanced soldiers, waving standards, dust/debris FX, shadows
-- [ ] Full visual Scenario Editor (armies, formations, 3D placement/rotation, terrain config, assumption sliders, presets, JSON save/load)
-- [ ] Camera suite (Free-Flight, Ground-Level Spectator, Top-Down, Formation-Follow), Minimap, Playback/Slow-Mo/Fast-Forward/Frame-Step/Rewind
-- [ ] Live telemetry curves (population, morale, cohesion), FPS/sim timing HUD, CSV/JSON export
-- [ ] Automated test suite (determinism, accounting, NaN/Inf, pathological stress tests) & headless 1k/5k/10k benchmarks
-- [ ] Deployed GitHub Pages build & tagged `v1.0.0` release
+- [x] Decoupled deterministic TypeScript SoA simulation core (`@battlelab/simulation-core`)
+- [x] Procedural battlefield generator (`@battlelab/terrain`): plains, rolling hills, forests, rivers & crossings, destructible fortifications
+- [x] Historical unit library (light/heavy infantry, spear phalanx, sword cohort, archers, cavalry, siege onagers) & data-driven faction/formation schemas
+- [x] Formations, cohesion, rank-closing, fatigue/stamina, recomputed morale, flank/encirclement shocks, routing & rallying, braced spears, cavalry charges, 3D ballistics
+- [x] WebGL2 Three.js renderer with GPU-vertex-animated articulated instanced soldiers, waving standards, dust/debris FX, shadows
+- [x] Full visual Scenario Editor (armies, formations, 3D placement/rotation, terrain config, assumption sliders, presets, JSON save/load)
+- [x] Camera suite (Free-Flight, Ground-Level Spectator, Top-Down, Formation-Follow), Minimap, Playback/Slow-Mo/Fast-Forward/Frame-Step/Rewind
+- [x] Live telemetry curves (population, morale, cohesion), FPS/sim timing HUD, CSV/JSON export
+- [x] Automated test suite (determinism, accounting, NaN/Inf, pathological stress tests) & headless 1k/5k/10k benchmarks
+- [x] Deployed GitHub Pages build & tagged `v1.0.0` release
+
+V1.0.0 released; independent review found correctness and validation gaps. Completion here indicates committed implementation, not independent runtime verification.
 
 ---
 
 ## Version 2 — Historical Depth & Cinematic Quality (Target: 10,000–30,000 Agents)
+
+**Execution order and release criteria:** [Independent V1 audit / V2 plan](./docs/reviews/v1-audit-v2-plan.md).
+- [ ] P0 stabilization: non-destructive replay, full-state determinism verification, schema/editor limits, reproducible active-clash benchmarks and CI/deploy gating
+- [ ] Real imported historical animated asset vertical slice (parallel with stabilization)
+- [ ] Worker simulation backend, explicit clock/backlog telemetry and bounded snapshot memory (#1)
+- [ ] Measured rendering LOD/culling and disposal; honest rendered counts; route improvements (#7)
 - [ ] Automated headless Blender + `@gltf-transform/cli` asset pipeline (modeled on `flanks/tools/blender/`)
 - [ ] License-segregated `0 A.D.` (CC-BY-SA 3.0) historical Collada-to-glTF ingestion with 4-LOD generation and shared texture atlases
 - [ ] GPU-instanced skeletal animation via `three-vat` (`RigVAT` + hierarchical slerp crossfades + stride-matched playback + shadow/crossfade LOD cutoffs)

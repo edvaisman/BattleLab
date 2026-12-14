@@ -2,13 +2,15 @@
 
 Welcome to **BattleLab**. Read this file and [`HANDOVER.md`](./HANDOVER.md) completely before making any changes.
 
+**Current execution authority for V2:** [`docs/reviews/v1-audit-v2-plan.md`](./docs/reviews/v1-audit-v2-plan.md). Follow its prioritized gates and acceptance criteria; it supersedes older V2 ordering. Start with stabilization and the imported-asset vertical slice in parallel. Do not advance to V3 before V2 is genuinely usable. Automated browser smoke only; the owner performs hands-on visual testing.
+
 ## Mandatory Pre-Work Checklist
 
 1. Inspect `git status`, `git log -n 10 --oneline`, open GitHub Issues (`gh issue list`), and the latest GitHub Release (`gh release list`).
 2. Read [`HANDOVER.md`](./HANDOVER.md), [`ROADMAP.md`](./ROADMAP.md), and [`docs/architecture/v1-architecture.md`](./docs/architecture/v1-architecture.md).
 3. Run the verification baseline before editing:
    ```bash
-   pnpm install
+   pnpm install --frozen-lockfile
    pnpm typecheck
    pnpm test
    pnpm build
