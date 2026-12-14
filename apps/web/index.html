@@ -23,7 +23,7 @@
       <header id="top-bar" class="glass-panel">
         <div class="brand-group">
           <h1 class="brand-title">BATTLELAB</h1>
-          <span class="version-tag">V2</span>
+          <span class="version-tag">V2.1</span>
           <select id="preset-select" aria-label="Select Battle Scenario Preset" title="Load a built-in historical or benchmark scenario"></select>
           <div class="segmented" role="group" aria-label="Workspace mode">
             <button id="mode-edit-btn" class="seg-btn active" type="button" title="Position and rotate formations on the 3D battlefield">Edit</button>
@@ -67,6 +67,33 @@
           <button id="help-btn"  class="ghost-btn" type="button" title="Camera & Keyboard Shortcuts">?</button>
         </div>
       </header>
+
+      <section id="briefing" class="glass-panel" aria-label="Battle briefing">
+        <button id="brief-toggle" type="button" aria-expanded="true" aria-controls="brief-content">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 18V2m0 1c5-4 9 4 14 0v9c-5 4-9-4-14 0"/>
+          </svg>
+          <strong>Battle briefing</strong>
+          <span id="brief-status"></span>
+          <svg class="brief-chevron" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <div id="brief-content">
+          <button type="button" id="brief-breakdown" aria-expanded="false" aria-controls="brief-details" title="Sum of unit counts multiplied by their base health. Open for unit mix and orders.">
+            <span id="share-0"></span><span class="strength-track"><i></i><i></i></span><span id="share-1"></span>
+            <span class="strength-label">Starting strength <span aria-hidden="true">ⓘ</span></span>
+          </button>
+          <div id="brief-details" hidden>
+            <p>Each side’s share of total starting health. Multiply the number of each unit by its base HP and add the results. This measure excludes terrain, commander choices and individual variation.</p>
+            <div class="brief-grid" id="brief-totals"></div>
+          </div>
+          <div class="brief-grid" id="brief-sides"></div>
+          <div class="brief-foot">
+            <button id="brief-compare" type="button" aria-controls="brief-details" aria-expanded="false">Plan &amp; unit mix</button>
+            <button id="brief-restore" type="button" hidden>Restore original</button>
+            <span id="brief-readonly" hidden>Reset to edit</span>
+          </div>
+        </div>
+      </section>
 
       <!-- Left Collapsible Drawer: Scenario & Formation Editor -->
       <aside id="left-drawer" class="drawer left-drawer glass-panel" aria-label="Scenario Editor">
@@ -121,6 +148,8 @@
                 Name
                 <input id="edit-form-name" class="text-input" type="text" maxlength="60" />
               </label>
+              <label class="brief-pin"><input type="checkbox" id="pin-formation"> Keep my layout and orders</label>
+              <p id="plan-override" class="helper-tip" hidden></p>
               <label class="field-label">
                 Unit Archetype
                 <select id="edit-form-unit" class="select-input"></select>
@@ -400,6 +429,7 @@
               <h4>Camera Navigation</h4>
               <ul>
                 <li><strong>Touch</strong> — Drag to pan, pinch to zoom. Ground view turns with a swipe.</li>
+                <li><strong>Follow and Orbit</strong> — Select a formation in either list. Drag to turn, pinch or scroll to zoom. Orbit pauses with playback.</li>
                 <li><strong>1–5</strong> — Free, Ground, Top-Down, Follow, Orbit</li>
                 <li><strong>H</strong> — Hide or restore controls</li>
                 <li><strong>WASD / Arrows</strong> — Move across battlefield</li>
@@ -413,6 +443,8 @@
             <div>
               <h4>Sandbox &amp; Shortcuts</h4>
               <ul>
+                <li><strong>Battle briefing</strong> — Choose a general for each side or keep the original setup. Tune their traits before starting. Opening strength uses base health.</li>
+                <li><strong>Pinning</strong> — Moving or rotating a formation pins its placement and orders. Uncheck “Keep my layout and orders” to let the general change them.</li>
                 <li><strong>Space</strong> — Start / Pause simulation</li>
                 <li><strong>R</strong> — Reset battle to t = 0</li>
                 <li><strong>. (Period)</strong> — Step 1 fixed simulation tick</li>

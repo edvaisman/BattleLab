@@ -1,3 +1,4 @@
+import { checkBriefing } from './briefing-checks.mjs';
 import { checkPresentation } from './presentation-checks.mjs';
 import { chromium } from 'playwright';
 import { checkFallbacks } from './fallback-checks.mjs';
@@ -300,6 +301,7 @@ try {
     await page.close();
     await checkFallbacks(browser, url);
     await checkPresentation(browser, url);
+    await checkBriefing(browser, url);
     console.log('Passed WebGL2 playback, file I/O, review, fork, reset, preset, camera and resize', url);
   } finally {
     if (errors.length) console.error(errors);

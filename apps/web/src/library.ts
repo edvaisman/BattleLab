@@ -25,9 +25,10 @@ export class Library {
     download: (name: string, content: string, mime: string) => void,
   ) {
     for (const [id, name] of Object.entries(MODEL_NAMES)) this.model.add(new Option(name, id));
-    const update = () => {
+    const update = (event?: Event) => {
       const [s, i] = this.current(),
         f = s.formations[i];
+      if (event?.target === this.tempo || event?.target === this.spacing) f.pinned = true;
       f.model = this.model.value as ModelId;
       f.tempo = this.tempo.valueAsNumber;
       f.spacing = this.spacing.valueAsNumber;
@@ -59,6 +60,7 @@ export class Library {
       const part = document.querySelector<HTMLSelectElement>('#apply-part')!.value as DesignPart;
       const result = applyDesign(...this.current(), this.selected(), part);
       if (!result.ok || !result.value) throw Error(result.errors[0]);
+      if (part === 'layout' || part === 'all') result.value.formations[this.current()[1]].pinned = true;
       this.edit(result.value);
       this.status.textContent = 'Template applied';
     });
