@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { checkFallbacks } from './fallback-checks.mjs';
 import { preview } from 'vite';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -295,6 +296,8 @@ try {
     await click('#step-btn');
     await wait(() => document.querySelector('#rewind-slider').max === '1');
     assert.deepEqual(errors, []);
+    await page.close();
+    await checkFallbacks(browser, url);
     console.log('Passed WebGL2 playback, file I/O, review, fork, reset, preset, camera and resize', url);
   } finally {
     if (errors.length) console.error(errors);

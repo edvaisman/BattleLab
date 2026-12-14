@@ -28,7 +28,15 @@ jobs:
       - run: pnpm build
         env:
           VITE_BASE_PATH: /BattleLab/
-      - run: pnpm exec playwright install --with-deps chromium
+      # Ubuntu's hosted runner already has Chrome's native libraries. Avoid
+      # upgrading system packages or downloading a second headed browser.
+      - name: Install Playwright headless Chromium
+        run: |
+          if ! timeout 90s pnpm exec playwright install --only-shell chromium; then
+            browser="$(command -v google-chrome)"
+            "$browser" --version
+            echo "CHROMIUM_PATH=$browser" >> "$GITHUB_ENV"
+          fi
       - run: pnpm smoke
         env:
           BATTLELAB_SOAK: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
