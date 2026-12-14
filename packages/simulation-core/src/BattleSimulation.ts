@@ -389,8 +389,9 @@ export class BattleSimulation {
       const s = this.slotIndex[i];
       const sinF = Math.sin(form.facing);
       const cosF = Math.cos(form.facing);
-      const lx = form.slotLocalX[s];
-      const lz = form.slotLocalZ[s];
+      const narrow = form.colsEff < form.cols;
+      const lx = narrow ? ((s % form.colsEff) - (form.colsEff-1)/2)*form.width/Math.max(1,form.cols-1) : form.slotLocalX[s];
+      const lz = narrow ? form.depth/2 - Math.floor(s/form.colsEff)*FORMATION_TEMPLATES[form.shape].spacingZ : form.slotLocalZ[s];
       const slotX = form.anchorX + lx * cosF + lz * sinF;
       const slotZ = form.anchorZ - lx * sinF + lz * cosF;
       this.formationScratchSlotErr[fIdx] += Math.hypot(x - slotX, z - slotZ);
@@ -588,10 +589,11 @@ export class BattleSimulation {
           form.anchorZ = res.z;
         } else if (distToTarget > idealRange && distToTarget > 0.1) {
           const wp = this.terrain.computeRouteWaypoint(form.anchorX, form.anchorZ, goalX, goalZ);
+          form.colsEff = this.corridorColumns(form,wp.width);
           const wx = wp.x - form.anchorX;
           const wz = wp.z - form.anchorZ;
           const wd = Math.hypot(wx, wz);
-          if (wd > 1) {
+          if (wd > (Number.isFinite(wp.width) ? .9 : 1)) {
             const move = Math.min(wd, def.speed * 0.85 * stepDt);
             const res = this.terrain.resolveObstacles(
               form.anchorX + (wx / wd) * move,
@@ -620,11 +622,12 @@ export class BattleSimulation {
       }
 
       const wp = this.terrain.computeRouteWaypoint(form.anchorX, form.anchorZ, goalX, goalZ);
+      form.colsEff = this.corridorColumns(form,wp.width);
       const wx = wp.x - form.anchorX;
       const wz = wp.z - form.anchorZ;
       const wd = Math.hypot(wx, wz);
 
-      if (wd > 1.5) {
+      if (wd > (Number.isFinite(wp.width) ? .9 : 1.5)) {
         form.targetFacing = Math.atan2(wx, wz);
         const turnRate = def.role === 'cavalry' ? 1.7 : 1.35;
         form.facing = stepAngleToward(form.facing, form.targetFacing, turnRate * stepDt);
@@ -650,6 +653,12 @@ export class BattleSimulation {
         form.anchorZ = res.z;
       }
     }
+  }
+
+  private corridorColumns(form:FormationRuntimeState,width:number) {
+    const spacing=form.width/Math.max(1,form.cols-1);
+    const desired=Math.max(1,Math.min(form.cols,Math.floor(width/spacing)));
+    return Math.max(form.colsEff-2,Math.min(form.colsEff+2,desired));
   }
 
   private selectTargetFormation(form: FormationRuntimeState): number {
@@ -789,8 +798,9 @@ export class BattleSimulation {
         sinF = Math.sin(form.facing);
         cosF = Math.cos(form.facing);
       }
-      const lx = form.slotLocalX[s];
-      const lz = form.slotLocalZ[s];
+      const narrow = form.colsEff < form.cols;
+      const lx = narrow ? ((s % form.colsEff) - (form.colsEff-1)/2)*form.width/Math.max(1,form.cols-1) : form.slotLocalX[s];
+      const lz = narrow ? form.depth/2 - Math.floor(s/form.colsEff)*FORMATION_TEMPLATES[form.shape].spacingZ : form.slotLocalZ[s];
       const slotX = form.anchorX + lx * cosF + lz * sinF;
       const slotZ = form.anchorZ - lx * sinF + lz * cosF;
 
