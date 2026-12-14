@@ -95,6 +95,13 @@ it('previews reversible, role-aware plans and compares strength without changing
   }
   expect(briefing(scenarios[0], previews[0])[0].headline).toBe('Opening rush');
   expect(briefing(scenarios[4], previews[4])[0].headline).toBe('Wait, then advance');
+  const [rome, carthage] = briefing(original, vanilla.deployment);
+  expect(rome.detail).toMatch(/900 move forward.*180 rush ahead.*140 keep their distance/);
+  expect(carthage.detail).toMatch(/740 move out on both sides.*300 hold ground/);
+  const arena = getPresetById('modern_arena')!;
+  const [waiting] = briefing(arena, new BattleSimulation(arena, false).deployment);
+  expect(waiting.headline).toBe('Wait, then skirmish');
+  expect(waiting.detail).toContain('one group at a time');
   expect(original).toEqual(frozen);
 });
 it('honors pins and falls back to the original position when no candidate fits', () => {

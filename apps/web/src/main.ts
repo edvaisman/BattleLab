@@ -806,6 +806,7 @@ class BattleLabApp {
     const result = validateScenario(this.scenario);
     if (!result.ok || !result.value) {
       this.scenario = structuredClone(this.accepted);
+      this.briefing.update(this.scenario, this.sim);
       this.selectedFormationIndex = Math.min(
         this.scenario.formations.length - 1,
         this.selectedFormationIndex,

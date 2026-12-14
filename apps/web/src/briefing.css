@@ -158,6 +158,11 @@
 .brief-tuning {
   padding-top: 6px;
 }
+.brief-tuning p {
+  color: #c5ced8;
+  margin: 3px 0;
+  font-size: 11px;
+}
 .brief-tuning label {
   display: grid;
   grid-template-columns: 65px 1fr 24px;

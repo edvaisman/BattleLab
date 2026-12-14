@@ -76,6 +76,11 @@ export class Briefing {
         );
       };
       const tuning = get('tuning-' + side);
+      const hint = document.createElement('p');
+      hint.id = 'trait-hint-' + side;
+      hint.textContent =
+        'Aggression sets pace. Creativity varies the layout. Discipline shapes spacing and regrouping.';
+      tuning.appendChild(hint);
       get('tune-' + side).onclick = () => {
         toggle('tune-' + side, 'tuning-' + side, tuning.hidden);
       };
@@ -85,6 +90,7 @@ export class Briefing {
         label.innerHTML = `<span>${trait}</span><input type="range" min="0" max="100" step="1" id="${trait}-${side}" aria-label="Army ${side + 1} ${trait}"><output for="${trait}-${side}" id="${trait}-${side}-val"></output>`;
         tuning.appendChild(label);
         const input = get<HTMLInputElement>(trait + '-' + side);
+        input.setAttribute('aria-describedby', hint.id);
         input.oninput = () => {
           if (this.locked) return;
           const t = { ...(this.current.commanders?.sides[side] ?? COMMAND_STYLES.Balanced) };
@@ -172,9 +178,10 @@ export class Briefing {
       const name = get('brief-name-' + side);
       name.textContent = name.title = a.name;
       name.parentElement!.querySelector<HTMLElement>('.color-dot')!.style.background = color;
-      get('share-' + side).textContent = data.share + '%';
+      get('share-' + side).textContent =
+        data.share === 0 ? '<1%' : data.share === 100 ? '>99%' : data.share + '%';
       bars[side].style.background = color;
-      bars[side].style.width = data.share + '%';
+      bars[side].style.width = (100 * data.strength) / (stats[0].strength + stats[1].strength) + '%';
       get('brief-count-' + side).textContent = count(data.total);
       get('brief-headline-' + side).textContent = data.headline;
       get('brief-plan-' + side).textContent = data.detail;
@@ -188,7 +195,15 @@ export class Briefing {
       line('strong', a.name + ' · ' + count(data.strength) + ' HP');
       line('p', data.mix.map((item) => count(item.n) + ' ' + item.label).join(' · '));
       line('p', data.plan.map((item) => item.label + ' ' + count(item.n)).join(' · '));
-      line('p', data.mainShape + ' · ' + data.formations + ' groups · ' + data.pace.toFixed(2) + '× pace');
+      line(
+        'p',
+        data.mainShape +
+          ' · ' +
+          data.formations +
+          (data.formations === 1 ? ' group · ' : ' groups · ') +
+          data.pace.toFixed(2) +
+          '× pace',
+      );
       const select = get<HTMLSelectElement>('general-' + side);
       select.value = data.style;
       select.setAttribute('aria-label', a.name + ' general personality');
@@ -234,7 +249,7 @@ export class Briefing {
     get('brief-status').textContent = total
       ? 'Recent orders · ' + total
       : this.current?.commanders
-        ? 'Custom plan'
+        ? 'General orders'
         : 'Generals';
   }
 }

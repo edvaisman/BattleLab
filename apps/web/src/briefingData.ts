@@ -51,35 +51,43 @@ export function briefArmy(s: ScenarioV1, deployment: Deployment, side: ArmyId) {
   if (main === 'advance')
     headline = speed < 0.99 ? 'Measured advance' : speed > 1.05 ? 'Rapid advance' : 'Steady advance';
   if (main === 'charge') headline = 'Opening rush';
-  if (
-    main === 'hold' &&
-    traits &&
-    list.some((f) => !f.pinned && f.stance === 'hold' && UNIT_CATALOG[f.unitType].role !== 'siege')
-  )
-    headline = 'Wait, then advance';
+  const waiting = list.find(
+    (f) => !f.pinned && f.stance === 'hold' && UNIT_CATALOG[f.unitType].role !== 'siege',
+  );
+  if (main === 'hold' && traits && waiting)
+    headline =
+      UNIT_CATALOG[waiting.unitType].role === 'ranged' ? 'Wait, then skirmish' : 'Wait, then advance';
   if (orders.has('flank_left') && orders.has('flank_right')) headline = 'Wide on both sides';
   const plan = ranked(orders).map(([stance, n]) => ({ label: orderLabel[stance], n }));
   const mix = ranked(units).map(([id, n]) => ({ label: UNIT_CATALOG[id].shortName, n }));
   const movement: Record<TacticalStance, string> = {
     advance: 'move forward',
     charge: 'rush ahead',
-    hold: 'stay in place',
+    hold: 'hold ground',
     skirmish: 'keep their distance',
     flank_left: 'swing left',
     flank_right: 'swing right',
     bombard: 'stay back',
   };
-  const second = ranked(orders)[1];
-  const detail = second
-    ? plan[0].n.toLocaleString('en-US') +
-      ' ' +
-      movement[main] +
-      ' and ' +
-      second[1].toLocaleString('en-US') +
-      ' ' +
-      movement[second[0]] +
-      '.'
-    : 'All ' + total.toLocaleString('en-US') + ' ' + movement[main] + '.';
+  const format = (n: number) => n.toLocaleString('en-US');
+  const ordered = ranked(orders);
+  const phrase = (n: number, stance: TacticalStance) =>
+    format(n) + (n === 1 ? ' will ' : ' ') + movement[stance];
+  const wide = (orders.get('flank_left') ?? 0) + (orders.get('flank_right') ?? 0);
+  let detail: string;
+  if (orders.has('flank_left') && orders.has('flank_right')) {
+    const hold = orders.get('hold');
+    detail = format(wide) + ' move out on both sides' + (hold ? ' while ' + phrase(hold, 'hold') + '.' : '.');
+  } else if (ordered.length > 1) {
+    const phrases = ordered.slice(0, 3).map(([order, n]) => phrase(n, order));
+    detail = new Intl.ListFormat('en-US').format(phrases) + '.';
+  } else if (main === 'hold' && traits && waiting) {
+    detail = phrase(total, main) + '. The general can release one group at a time.';
+  } else {
+    const layout =
+      (shapes.get(shape) ?? 0) > total / 2 ? FORMATION_TEMPLATES[shape].name : 'Mixed formations';
+    detail = phrase(total, main) + '. ' + layout + ' · ' + speed.toFixed(2) + '× pace.';
+  }
   return {
     total,
     strength,
