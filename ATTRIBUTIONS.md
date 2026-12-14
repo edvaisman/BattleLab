@@ -43,6 +43,10 @@ The [Han infantry](assets/packs/0ad/han.glb) and [Han archer](assets/packs/0ad/h
 
 BattleLab contributors assembled costume variants, substituted a hand prop for the Hittite actor, sampled a separate animated accessory for the archer, and baked the same atlas and mesh tiers as the classical models. V2.1 also resamples team masks separately from color and adjusts floor contact in the fall clips of the complete pack. Each adapted model and embedded image remains under [Creative Commons Attribution-ShareAlike 3.0](http://creativecommons.org/licenses/by-sa/3.0/).
 
+### Fictional modern infantry
+
+The [light](assets/packs/0ad/modern_light.glb) and [heavy](assets/packs/0ad/modern_heavy.glb) models adapt the 0 A.D. biped, heads, faces and motion © 2009 [Wildfire Games](http://www.wildfiregames.com/). BattleLab contributors designed the uniforms, materials, wrist markers and gesture animation. Both assembled models and embedded atlases are distributed under [Creative Commons Attribution-ShareAlike 3.0](http://creativecommons.org/licenses/by-sa/3.0/). Preserve the [0 A.D. notice](assets/packs/0ad/LICENSE.txt) and attribution when redistributing them. See the [source hashes](assets/packs/0ad/sources.json) and [costume generator](tools/asset-import/0ad/modern.py).
+
 ## Spatial audio
 
 Six clips from [Impact Sounds 1.0 by Kenney](https://kenney.nl/assets/impact-sounds) (2019) are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The [pack notice](assets/audio/License.txt) accompanies the samples. See [registry](assets/registry.json) for the exact mirror revision and source and output digests. FFmpeg converted the clips to mono 24 kHz MP3 for browser playback. Wind and horn tones are synthesized locally.

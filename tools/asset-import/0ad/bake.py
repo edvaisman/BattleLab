@@ -184,6 +184,8 @@ def bake(folder, out):
             glb.doc["asset"]["copyright"] += " | Aristeia © 2015 The Council of Modders, Fallen Empire Studio, Scion Development"
         if name == "han_archer":
             glb.doc["asset"]["copyright"] += " | Quiver mesh by Stanislas Daniel Claude Dolcini"
+        if name.startswith("modern_"):
+            glb.doc["asset"]["copyright"] += " | Uniform and gesture adaptation by BattleLab Contributors"
         with np.load(source) as data:
             parts = [[data[f"{i}_{j}"] for j in range(5)] for i in range(len(data) // 5)]
         measures[name] = []
@@ -197,7 +199,7 @@ def bake(folder, out):
             measures[name].append(result)
             glb.add_lod(geometry, lod)
         action_seconds = {"athens": 35 / 24, "carthage": 35 / 24, "hittite": 37 / 24, "han_archer": 2.5}
-        glb.add_animations([2.5, 40 / 24, action_seconds.get(name, 1), 1.25])
+        glb.add_animations([2 if name.startswith("modern_") else 2.5, 40 / 24, action_seconds.get(name, 1), 1.25])
         glb.save(out / f"{name}.glb", source.with_suffix(".png").read_bytes())
     (out / "lod.json").write_text(json.dumps(measures, indent=2) + "\n")
 

@@ -151,6 +151,32 @@
       "intendedUse": "Han archers in BattleLab V2.1"
     },
     {
+      "id": "ext.0ad.fictional.modern_light",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/meshes/skeletal/new/m_pants.dae",
+      "sourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/modern_light.glb",
+      "sha256": "90ae6ce423e4caf703f5775c058677fabe9346c50f5d92adaa53f18b64338f6f",
+      "author": "Wildfire Games (0 A.D.), BattleLab Contributors (original uniforms and gestures)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab adapted the 0 A.D. biped, head and motion with original fictional uniforms, textures and animated gestures, rescaled to 0.42 m per scene unit, preserved team masks, baked four morph clips and produced three measured mesh detail levels.",
+      "intendedUse": "Fictional modern light infantry in BattleLab V2.1"
+    },
+    {
+      "id": "ext.0ad.fictional.modern_heavy",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/meshes/skeletal/new/m_armor_pants.dae",
+      "sourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/modern_heavy.glb",
+      "sha256": "3105e9f50cafbd9f65e767e6bb4ce8b50add99aa42d990b6e98826e70effddf6",
+      "author": "Wildfire Games (0 A.D.), BattleLab Contributors (original uniforms and gestures)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab adapted the 0 A.D. biped, head and motion with original fictional uniforms, textures and animated gestures, rescaled to 0.42 m per scene unit, preserved team masks, baked four morph clips and produced three measured mesh detail levels.",
+      "intendedUse": "Fictional modern heavy infantry in BattleLab V2.1"
+    },
+    {
       "id": "kenney.footstep_grass_000",
       "category": "audio",
       "author": "Kenney",

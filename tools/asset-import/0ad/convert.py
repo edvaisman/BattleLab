@@ -11,6 +11,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import modern
+
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[2] / "assets/packs/0ad"
 CLIPS = {
@@ -26,6 +28,11 @@ CLIPS["hittite"] = ["spearman/idle_ready_shield", "spearman/walk_ready_shield",
                     "spearman/attack_melee_01", "death_a"]
 CLIPS["han"] = CLIPS["rome"]
 CLIPS["han_archer"] = ["archer/idle_ready", "archer/walk_ready", "archer/attack_ranged_hip", "death_a"]
+
+for role in ("modern_light", "modern_heavy"):
+    # The action clip uses the idle lower body with an authored arm pose.
+    CLIPS[role] = ["crossbowman/idle_ready_01", "swordsman/walk_ready_2h",
+                   "crossbowman/idle_ready_01", "death_a"]
 
 # Actor selections. Each row is a rig socket, DAE path, skin path and triangle
 # budget at the two decimated levels. Optional suffixes select child sockets.
@@ -89,6 +96,14 @@ KITS = {
         ("helmet", "props/helmet/han_ricehat", "props/helmets/han_ricehat.png", 46, 20),
         ("weapon_bow", "props/weapons/bow/weap_han_bow", "structural/rome_ballista.png", 68, 36),
         ("sheath_L", "props/quivers/han_quiver_hip", "props/maur_props_1.png", 30, 12),
+    ],
+    "modern_light": [
+        ("body", "skeletal/new/m_pants", None, 264, 154),
+        ("head", "props/new/dude_head", "props/head/african_01.dds", 42, 18),
+    ],
+    "modern_heavy": [
+        ("body", "skeletal/new/m_armor_pants", None, 264, 154),
+        ("head", "props/new/dude_head", "props/head/hele_a.dds", 42, 18),
     ],
 }
 # 4 px gutters. Roman shield gets the full height of two cells.
@@ -207,11 +222,17 @@ def geometry(root):
     return np.column_stack((pos, np.ones(len(pos)))), faces, corners
 
 
+def inverse_bind(skin):
+    joints = skin.find("source/Name_array").text.split()
+    inverse = values(skin.find("source/float_array")).reshape(-1, 4, 4)
+    return dict(zip(joints, inverse, strict=True))
+
+
 def skin_body(root, pos, rig):
     skin = root.find(".//skin")
-    joints = skin.find("source/Name_array").text.split()
-    inverse, weights = (values(a) for a in skin.findall("source/float_array"))
-    inverse = inverse.reshape(-1, 4, 4) @ values(skin.find("bind_shape_matrix")).reshape(4, 4)
+    joints = inverse_bind(skin)
+    weights = values(skin.findall("source/float_array")[1])
+    inverse = np.stack(list(joints.values())) @ values(skin.find("bind_shape_matrix")).reshape(4, 4)
     bind = np.stack([rig[j] for j in joints], axis=1) @ inverse
     # Expand only once, offline. Preserve all source influences including small ones.
     influences = np.zeros((len(pos), len(joints)))
@@ -267,6 +288,10 @@ def extract(files, name, work):
              for idx, clip in enumerate(CLIPS[name])]
     rig = {key: np.concatenate([clip[key] for clip in clips])
            for key in set.intersection(*(set(clip) for clip in clips))}
+    modern_kit = name.startswith("modern_")
+    heavy = name == "modern_heavy"
+    if modern_kit:
+        modern.gesture(rig, SCALE, heavy)
     parts = {}
     atlas = Image.new("RGBA", (768, 512))
     attachments = {}
@@ -290,7 +315,11 @@ def extract(files, name, work):
         frames = frames[:, :, [0, 2, 1]] * np.array([SCALE, SCALE, -SCALE])
         assert np.isfinite(frames).all()
         x, y, w, h = TILES[idx]
-        image = Image.open(files[f"textures/skins/{texture}"]).convert("RGBA")
+        if texture is None:
+            image, uv = modern.fatigues(pos[:, :3] * SCALE, faces, uv, heavy)
+            inverse = inverse_bind(root.find(".//skin"))
+        else:
+            image = Image.open(files[f"textures/skins/{texture}"]).convert("RGBA")
         if not socket.startswith(("body", "shield", "helmet")):
             image.putalpha(255)
         # Alpha is a player-color mask, not coverage. Premultiplied RGBA
@@ -302,6 +331,8 @@ def extract(files, name, work):
         uv[:, 1] = 1 - uv[:, 1]
         uv = (np.clip(uv, 0, 1) * [w - 8, h - 8] + [x + 4, y + 4]) / atlas.size
         parts[str(idx)] = (frames, faces, uv, [len(faces), mid, far], skinned)
+    if modern_kit:
+        modern.uniform(parts, atlas, rig, inverse, SCALE, heavy)
     # Keep the lower sole in contact and move the whole actor as a unit.
     floor = parts["0"][0][:, :, 1].min(axis=1)
     for frames, *_ in parts.values():

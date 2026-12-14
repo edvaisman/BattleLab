@@ -202,6 +202,64 @@
       ]
     }
   ],
+  "modern_heavy": [
+    {
+      "vertices": 1300,
+      "triangles": 2006,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 529,
+      "triangles": 699,
+      "errorMetresP50P95Max": [
+        0.00494,
+        0.01863,
+        0.05661
+      ]
+    },
+    {
+      "vertices": 280,
+      "triangles": 307,
+      "errorMetresP50P95Max": [
+        0.012,
+        0.03838,
+        0.09109
+      ]
+    }
+  ],
+  "modern_light": [
+    {
+      "vertices": 1139,
+      "triangles": 1702,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 475,
+      "triangles": 621,
+      "errorMetresP50P95Max": [
+        0.00421,
+        0.01749,
+        0.04487
+      ]
+    },
+    {
+      "vertices": 255,
+      "triangles": 266,
+      "errorMetresP50P95Max": [
+        0.01101,
+        0.04088,
+        0.09598
+      ]
+    }
+  ],
   "rome": [
     {
       "vertices": 1150,
