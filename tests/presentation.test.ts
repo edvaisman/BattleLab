@@ -117,6 +117,23 @@ it.each(['free', 'ground', 'topdown', 'follow', 'orbit'] as const)(
   },
 );
 
+it.each(['ground', 'topdown', 'follow', 'orbit'] as const)(
+  'preserves the rendered viewpoint when unlocking %s',
+  (mode) => {
+    const { sim, control, camera } = setup();
+    const motion = new DisplayMotion(sim);
+    control.setMode(mode, sim.terrain, sim);
+    for (let i = 0; i < 40; i++) control.update(1 / 60, sim.terrain, sim, motion, true);
+    const last = camera.quaternion.clone();
+    const position = camera.position.clone();
+    control.setMode('free', sim.terrain, sim);
+    for (let i = 0; i < 30; i++) control.update(1 / 60, sim.terrain, sim, motion, false);
+    expect(camera.position.distanceTo(position)).toBeLessThan(1e-5);
+    expect(camera.quaternion.angleTo(last)).toBeLessThan(1e-6);
+    control.dispose();
+  },
+);
+
 it.each(['follow', 'orbit'] as const)(
   'tracks interpolated positions and cuts cleanly on a seek in %s',
   (mode) => {

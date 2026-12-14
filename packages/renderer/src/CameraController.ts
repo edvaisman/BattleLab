@@ -158,6 +158,13 @@ export class CameraController {
   };
 
   setMode(mode: CameraMode, terrain: BattlefieldTerrain, sim?: BattleSimulation) {
+    // Unlock the actual sight line. During a turn it can differ from the
+    // target bearing. Resetting either height or pitch here loses the subject.
+    if (mode === 'free' && this.locked) {
+      this.camera.getWorldDirection(this.direction);
+      this.yaw = Math.atan2(this.direction.x, this.direction.z);
+      this.pitch = Math.asin(clamp(this.direction.y, -1, 1));
+    }
     this.mode = mode;
     this.tracked = -1;
     this.offset = this.elevation = 0;
@@ -171,10 +178,7 @@ export class CameraController {
         z = clamp(this.position.z * 0.4, -terrain.halfD * 0.45, terrain.halfD * 0.45);
       this.position.set(x, terrain.getHeight(x, z) + 1.85, z);
       this.pitch = -0.04;
-    } else if (mode === 'free') {
-      if (this.position.y < 14) this.position.y = 48;
-      if (this.pitch < -1.1) this.pitch = -0.4;
-    } else if (sim && !sim.formations[this.followFormationIdx]) {
+    } else if (this.locked && sim && !sim.formations[this.followFormationIdx]) {
       this.followFormationIdx = 0;
     }
     this.snap();
@@ -302,7 +306,7 @@ export class CameraController {
     if (this.mode === 'ground') {
       this.position.y = Math.max(ground + 1, damp(this.position.y, ground + 1.85, 1 - Math.exp(-dt * 12)));
     } else {
-      const floor = Math.max(ground + 2.6, this.mode === 'topdown' ? 35 : 0);
+      const floor = Math.max(ground + 1.85, this.mode === 'topdown' ? 35 : 0);
       this.goal.y = clamp(this.goal.y + axis('KeyE', 'KeyQ') * speed * 0.75, floor, 480);
       this.position.y = Math.max(floor, damp(this.position.y, this.goal.y, weight));
     }
