@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { articulation } from './ProceduralUnitGeometry.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { UnitTypeId } from '@battlelab/scenario-schema';
 
@@ -93,12 +94,22 @@ vec3 animated() {
 
 // InstancedBufferGeometry avoids the implicit 64-byte instanceMatrix in InstancedMesh.
 // The shadow pass uses the same baked pose and compact world transform.
-export function installPose(material: THREE.Material, model?: Model, depth = false) {
+export function installPose(material: THREE.Material, model?: Model, depth = false, mounted = false) {
   const prior = material.onBeforeCompile.bind(material);
   const key = material.customProgramCacheKey();
   material.customProgramCacheKey = () => key + '-pose' + (model ? '-vat' : '') + (depth ? '-depth' : '');
   material.onBeforeCompile = (shader, renderer) => {
     prior(shader, renderer);
+    if (depth && !model) {
+      shader.uniforms.uIsMounted = { value: mounted ? 1 : 0 };
+      shader.vertexShader =
+        'attribute float aPartId; attribute vec4 aAnim; uniform float uIsMounted;\n' +
+        articulation +
+        shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          'vec3 transformed=articulate(position,aAnim);',
+        );
+    }
     if (model) {
       shader.uniforms.motion = { value: model.motion };
       shader.vertexShader = shader.vertexShader.replace(

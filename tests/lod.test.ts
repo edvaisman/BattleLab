@@ -63,3 +63,41 @@ it('substantially reduces the 10k overview while retaining 32-bit indices on lar
   expect(indices).toBeInstanceOf(Uint32Array);
   expect(indices.length).toBeLessThan((terrain.cols - 1) * (terrain.rows - 1) * 3);
 });
+
+it('submits just two triangles per distant agent, skips idle uploads and culls the reverse view', async () => {
+  const { createRequire } = await import('node:module');
+  const resolve = createRequire(new URL('../packages/renderer/package.json', import.meta.url));
+  const { PerspectiveCamera }: typeof import('three') = resolve('three');
+  const { BattleSimulation } = await import('@battlelab/simulation-core');
+  const { getPresetById } = await import('@battlelab/scenario-schema');
+  const { Crowd } = await import('../packages/renderer/src/Crowd');
+  const s = getPresetById('benchmark_10k')!;
+  for (const f of s.formations) f.model = 'procedural';
+  const sim = new BattleSimulation(s, false);
+  const camera = new PerspectiveCamera(80, 1, 0.4, 1600);
+  camera.position.set(0, 600, 10);
+  camera.lookAt(0, 0, 0);
+  const crowd = new Crowd();
+  crowd.load(sim, true);
+  const sync = () => crowd.sync(sim, camera, 1, 'mobile', false);
+  sync();
+  expect(crowd.submitted).toBe(10000);
+  expect(crowd.lodCounts).toEqual([0, 0, 0, 10000]);
+  expect(crowd.upload).toBe(480000);
+  for (const obj of crowd.group.children) {
+    if (!obj.visible) continue;
+    const mesh = obj as import('three').Mesh<import('three').InstancedBufferGeometry>;
+    expect(mesh.geometry.index?.count).toBe(6);
+  }
+  sync();
+  expect(crowd.upload).toBe(0);
+  crowd.restore();
+  sync();
+  expect(crowd.upload).toBe(480000);
+  camera.lookAt(0, 1200, 0);
+  sync();
+  expect(crowd.submitted).toBe(0);
+  expect(crowd.upload).toBe(0);
+  crowd.dispose();
+  expect(crowd.group.children.length).toBe(0);
+});

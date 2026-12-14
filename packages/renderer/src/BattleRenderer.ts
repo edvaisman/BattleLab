@@ -47,6 +47,7 @@ export class BattleRenderer {
     });
     this.renderer.domElement.addEventListener('webglcontextrestored', () => {
       this.contextLost = false;
+      this.crowd.restore();
       container.dataset.graphics = 'restored';
     });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
@@ -196,6 +197,7 @@ export class BattleRenderer {
     this.lastRender = now;
     this.renderer.info.reset();
     this.syncAgents(sim, alpha, inspectedAgentId);
+    this.crowd.prepare(this.renderer);
     this.terrainHandle?.update(
       timeSec,
       sim.terrain,

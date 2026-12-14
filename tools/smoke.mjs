@@ -18,6 +18,32 @@ const browser = await chromium.launch({
 });
 try {
   const page = await browser.newPage({ viewport: { width: 1152, height: 720 } });
+  // Inspect the generated offscreen textures in the browser without adding a
+  // debug API or GPU readback to the game. A successful draw can still be blank.
+  await page.addInitScript(() => {
+    window.atlases = [];
+    for (const method of ['drawElementsInstanced', 'drawArraysInstanced']) {
+      const draw = WebGL2RenderingContext.prototype[method];
+      WebGL2RenderingContext.prototype[method] = function (...args) {
+        const result = draw.apply(this, args);
+        if (args.at(-1) !== 512 || !this.getParameter(this.FRAMEBUFFER_BINDING)) return result;
+        const [, , w, h] = this.getParameter(this.VIEWPORT);
+        if (w !== 384 || h !== 768) return result;
+        const pixels = new Uint8Array(w * h * 4);
+        this.readPixels(0, 0, w, h, this.RGBA, this.UNSIGNED_BYTE, pixels);
+        const tiles = new Uint16Array(512);
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const i = (y * w + x) * 4;
+            if (pixels[i + 3] && (pixels[i] || pixels[i + 1] || pixels[i + 2]))
+              tiles[Math.floor(y / 24) * 16 + Math.floor(x / 24)]++;
+          }
+        }
+        window.atlases.push({ method, min: Math.min(...tiles), max: Math.max(...tiles) });
+        return result;
+      };
+    }
+  });
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (m) => {
@@ -51,6 +77,24 @@ try {
     );
     await mkdir('test-results', { recursive: true });
     await wait(() => Number(document.querySelector('#perf-art').textContent) > 0);
+    const checkAtlas = async () => {
+      const results = await page.evaluate(() => window.atlases);
+      console.log('Offscreen tile coverage', results);
+      assert.ok(
+        results.some((r) => r.method === 'drawElementsInstanced'),
+        'Missing historical atlas',
+      );
+      assert.ok(
+        results.some((r) => r.method === 'drawArraysInstanced'),
+        'Missing procedural atlas',
+      );
+      assert.ok(
+        results.every((r) => r.min > 0 && r.max < 576),
+        'Empty or opaque view tile',
+      );
+    };
+    await wait(() => window.atlases.some((r) => r.method === 'drawElementsInstanced'));
+    await checkAtlas();
     await page.screenshot({ path: 'test-results/formations.png' });
     await click('[data-tab=left-io]');
     const downloading = page.waitForEvent('download');
@@ -119,6 +163,7 @@ try {
     await wait(() => document.querySelector('#viewport canvas').clientWidth === 390);
     await page.screenshot({ path: 'test-results/mobile.png' });
     await page.evaluate(() => {
+      window.atlases.length = 0;
       const gl = document.querySelector('#viewport canvas').getContext('webgl2');
       const ext = gl.getExtension('WEBGL_lose_context');
       if (!ext) throw Error('Context-loss testing unavailable');
@@ -152,6 +197,8 @@ try {
     assert.equal(snapshot['perf-backend'], 'Worker');
     assert.equal(snapshot['acc-total'], '10,000');
     assert.ok(parseFloat(snapshot['perf-factor']) > 0);
+    assert.ok(Number(snapshot['perf-art']) > 0);
+    await checkAtlas();
     console.log('10k software WebGL sample', snapshot);
     await writeFile(
       'test-results/runtime.json',

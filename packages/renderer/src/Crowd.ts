@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { Impostor } from './Impostors.js';
 import { UNIT_CATALOG, type UnitTypeId } from '@battlelab/scenario-schema';
 import {
   unpackArmyId,
@@ -26,7 +27,7 @@ export function detailLevel(distance: number, last: number, scale: number) {
 }
 
 class Draw {
-  readonly mesh: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshStandardMaterial>;
+  readonly mesh: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.Material>;
   readonly values: THREE.InstancedInterleavedBuffer;
   count = 0;
   constructor(
@@ -34,8 +35,11 @@ class Draw {
     capacity: number,
     readonly lod: number,
     model?: Model,
+    readonly impostor?: Impostor,
   ) {
-    const shape = model?.geometry ?? (lod === 0 ? buildUnitGeometry(unit) : buildDistantUnit(unit));
+    const shape = impostor
+      ? new THREE.PlaneGeometry(1, 1)
+      : (model?.geometry ?? (lod === 0 ? buildUnitGeometry(unit) : buildDistantUnit(unit)));
     const geo = new THREE.InstancedBufferGeometry();
     geo.setIndex(shape.index);
     for (const [key, attr] of Object.entries(shape.attributes)) geo.setAttribute(key, attr);
@@ -45,21 +49,23 @@ class Draw {
       geo.setAttribute(name, new THREE.InterleavedBufferAttribute(this.values, 4, i * 4)),
     );
     geo.instanceCount = 0;
-    const mat = model
-      ? new THREE.MeshStandardMaterial({
-          map: model.atlas,
-          side: THREE.DoubleSide,
-          roughness: 0.84,
-          flatShading: lod === 0,
-        })
-      : createAnimatedSoldierMaterial(UNIT_CATALOG[unit].visual.isMounted);
-    installPose(mat, model);
+    const mat = impostor
+      ? impostor.material()
+      : model
+        ? new THREE.MeshStandardMaterial({
+            map: model.atlas,
+            side: THREE.DoubleSide,
+            roughness: 0.84,
+            flatShading: lod === 0,
+          })
+        : createAnimatedSoldierMaterial(UNIT_CATALOG[unit].visual.isMounted);
+    if (!impostor) installPose(mat, model);
     this.mesh = new THREE.Mesh(geo, mat);
     this.mesh.frustumCulled = false; // Visible instances compacted on CPU below.
     this.mesh.receiveShadow = lod < 2;
     if (lod === 0) {
       this.mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
-      installPose(this.mesh.customDepthMaterial, model, true);
+      installPose(this.mesh.customDepthMaterial, model, true, UNIT_CATALOG[unit].visual.isMounted);
     }
   }
   flush(shadows: boolean) {
@@ -91,6 +97,8 @@ const CHUNK = 64;
 export class Crowd {
   readonly group = new THREE.Group();
   private readonly models = new Map<Kit, Model[]>();
+  private readonly impostors = new Map<Kit | UnitTypeId, Impostor>();
+  private allowImpostors = false;
   private readonly requested = new Set<Kit>();
   private alive = true;
   private groups: Group[] = [];
@@ -110,11 +118,32 @@ export class Crowd {
   frozen = 0;
   hidden = 0;
   lodCounts = [0, 0, 0, 0];
+  restore() {
+    for (const atlas of this.impostors.values()) atlas.ready = false;
+    this.tick = -1;
+  }
+  prepare(renderer: THREE.WebGLRenderer) {
+    for (const g of this.groups) {
+      const far = g.draws.at(-1);
+      if (far?.count) far.impostor?.prepare(renderer);
+    }
+  }
   private setup(g: Group) {
     for (const d of g.draws) d.dispose();
     const models = g.kit && this.models.get(g.kit);
     const tiers = models ? [0, 1, 2, 3] : [0, 3];
-    g.draws = tiers.map((lod) => new Draw(g.unit, g.indices.length, lod, models?.[lod]));
+    let atlas: Impostor | undefined;
+    if (this.allowImpostors && (models || !g.kit)) {
+      const key = g.kit ?? g.unit;
+      atlas = this.impostors.get(key);
+      if (!atlas) {
+        atlas = new Impostor(g.unit, models?.[1]);
+        this.impostors.set(key, atlas);
+      }
+    }
+    g.draws = tiers.map(
+      (lod) => new Draw(g.unit, g.indices.length, lod, models?.[lod], lod === 3 ? atlas : undefined),
+    );
     for (const d of g.draws) this.group.add(d.mesh);
     this.tick = -1;
   }
@@ -158,6 +187,13 @@ export class Crowd {
             for (const current of this.groups) if (current.kit === kit) this.setup(current);
           })
           .catch((error) => console.warn('Using built-in geometry', kit, error));
+      }
+    }
+    this.allowImpostors = canAnimate;
+    for (const [key, atlas] of this.impostors) {
+      if (!canAnimate || !groups.has(key)) {
+        atlas.dispose();
+        this.impostors.delete(key);
       }
     }
     this.groups = [...groups.values()];
@@ -224,7 +260,7 @@ export class Crowd {
             level = Math.max(1, level);
           }
           this.previous[i] = level;
-          const d = historical ? g.draws[level] : g.draws[level === 0 ? 0 : 1];
+          const d = historical ? g.draws[level] : g.draws[level <= 1 && !dead ? 0 : 1];
           const data = d.values.array,
             off = d.count++ * 12;
           let delta = b[j + 1] - p[j + 2];
@@ -241,7 +277,7 @@ export class Crowd {
           if (alpha < 1 && !dead) data[off + 5] = p[j + 3] + (anim[j + 1] - p[j + 3]) * alpha;
           this.lodCounts[d.lod]++;
           this.submitted++;
-          if (historical && level < 3) this.imported++;
+          if (historical) this.imported++;
         }
       }
       for (const d of g.draws) this.upload += d.flush(shadows);
@@ -252,5 +288,7 @@ export class Crowd {
     for (const g of this.groups) for (const d of g.draws) d.dispose();
     for (const models of this.models.values()) disposeKit(models);
     this.models.clear();
+    for (const atlas of this.impostors.values()) atlas.dispose();
+    this.impostors.clear();
   }
 }
