@@ -132,7 +132,7 @@
             <span id="total-agents-badge" class="mono-num muted">0 agents</span>
           </div>
           <p class="helper-tip hidden" id="setup-lock">Reset to edit. Reviewing preserves history until you play or step from an earlier tick.</p>
-          <input type="search" id="filter-units" class="text-input" placeholder="Filter formations or factions" aria-label="Filter formations or factions">
+          <input type="search" id="filter-units" class="text-input" placeholder="Filter formations, factions or eras" aria-label="Filter formations, factions or eras">
           <div id="formation-list"  class="formation-list"></div>
 
           <div id="formation-inspector" class="sub-card">
@@ -152,8 +152,9 @@
               <p id="plan-override" class="helper-tip" hidden></p>
               <label class="field-label">
                 Unit Archetype
-                <select id="edit-form-unit" class="select-input"></select>
+                <select id="edit-form-unit" class="select-input" aria-describedby="unit-description"></select>
               </label>
+              <p class="helper-tip" id="unit-description"></p>
               <label class="field-label">
                 <span>Soldiers <strong id="edit-form-count-val" class="mono-num">100</strong></span>
                 <input id="edit-form-count" type="range" min="10" max="2500" step="10" />
@@ -253,9 +254,9 @@
             <div id="io-status" class="status-note" role="status"></div>
           </div>
           <div class="divider-line"></div>
-          <p class="helper-tip">Millennium A.D. art © 2015 The Council of Modders, Fallen Empire Studio, Scion Development. 0 A.D. art © 2009 <a href="https://wildfiregames.com/" target="_blank" rel="noopener">Wildfire Games</a>, adapted by BattleLab under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.
+          <p class="helper-tip">Aristeia and Millennium A.D. art © 2015 The Council of Modders, Fallen Empire Studio, Scion Development. 0 A.D. art © 2009 <a href="https://wildfiregames.com/" target="_blank" rel="noopener">Wildfire Games</a>, adapted by BattleLab under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.
             <a href="https://github.com/edvaisman/BattleLab/blob/main/ATTRIBUTIONS.md" target="_blank" rel="noopener">All credits and changes</a></p>
-          <p class="helper-tip">Sound effects by <a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">Kenney</a> (CC0). Wind and horn tones are synthesized.</p>
+          <p class="helper-tip">Sound effects by <a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">Kenney</a> (CC0). Wind, horn and arena tones are synthesized.</p>
           <p class="helper-tip"><a href="https://github.com/edvaisman/BattleLab/blob/main/docs/historical/v1-scenarios-dossier.md#sources-and-scope-for-v2" target="_blank" rel="noopener">Historical sources and uncertainties</a>. Notes describe the original presets. Edited scenarios use uncalibrated game rules.</p>
           <div id="historical-dossier"   class="dossier-box"></div>
         </div>
@@ -321,7 +322,7 @@
 
           <div class="section-label mt-10"><span>Population Accounting</span></div>
           <div class="accounting-list mono-num">
-            <div class="acc-row"><span>Historical instances</span><strong id="perf-art"></strong></div>
+            <div class="acc-row"><span>Animated kit instances</span><strong id="perf-art"></strong></div>
             <div class="acc-row"><span>Near / mid / far / tiny</span><strong id="perf-lod"></strong></div>
             <div class="acc-row"><span>Culled / fallen hidden</span><strong id="perf-culled"></strong></div>
             <div class="acc-row"><span>Triangles / unit upload</span><strong id="perf-geometry"></strong></div>

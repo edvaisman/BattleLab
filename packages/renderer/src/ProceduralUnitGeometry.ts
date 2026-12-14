@@ -138,8 +138,45 @@ function addHumanoidBase(
     py: yOff + 1.58 * s,
   });
 
-  // Historical Helmet styles
-  if (helmetType === 'galea' || helmetType === 'corinthian' || helmetType === 'plumed') {
+  if (helmetType === 'visor') {
+    // The arena fallback keeps the same two wrist bands and dark visor as the baked suit.
+    parts.push(
+      {
+        geom: new THREE.BoxGeometry(0.32 * s, 0.27 * s, 0.33 * s),
+        partId: PART_HEAD,
+        tintMask: 0.9,
+        color: 0xffffff,
+        py: yOff + 1.65 * s,
+      },
+      {
+        geom: new THREE.BoxGeometry(0.31 * s, 0.11 * s, 0.09 * s),
+        partId: PART_HEAD,
+        tintMask: 0,
+        color: 0x153043,
+        py: yOff + 1.61 * s,
+        pz: 0.15 * s,
+      },
+      {
+        geom: new THREE.BoxGeometry(0.34 * s, 0.43 * s, 0.15 * s),
+        partId: PART_TORSO,
+        tintMask: 0.25,
+        color: 0x263645,
+        py: yOff + 1.18 * s,
+        pz: -0.2 * s,
+      },
+    );
+    for (const side of [-1, 1])
+      parts.push({
+        geom: new THREE.BoxGeometry(0.155 * s, 0.08 * s, 0.16 * s),
+        partId: side > 0 ? PART_ARM_R_WEAPON : PART_ARM_L_SHIELD,
+        tintMask: 0.1,
+        color: 0xbbf9ff,
+        px: side * 0.31 * s,
+        py: yOff + 0.99 * s,
+        pz: 0.125 * s,
+        rx: -0.3,
+      });
+  } else if (helmetType === 'galea' || helmetType === 'corinthian' || helmetType === 'plumed') {
     const helmColor = helmetType === 'corinthian' ? 0xb58d42 : 0x9aa2ab;
     parts.push({
       geom: new THREE.CylinderGeometry(0.15 * s, 0.17 * s, 0.22 * s, 8),
@@ -667,7 +704,7 @@ export const articulation = `
               if (attacking > 0.5) {
                 swing = -0.95 + sin(ph * 1.8) * 1.05;
               } else if (shooting > 0.5) {
-                swing = -0.55 + sin(ph * 1.4) * 0.65;
+                swing = deathP < 0.0 ? -1.45 * sin(-deathP * 3.14159) : -0.55 + sin(ph * 1.4) * 0.65;
               }
               transformed = rotXAround(transformed, 1.32, 0.0, swing);
             } else if (aPartId > 4.5 && aPartId < 5.5) {
@@ -798,7 +835,7 @@ export function buildDistantUnit(unit: UnitTypeId): THREE.BufferGeometry {
     box(0.36, 0.38, 0.36, 1.66 + lift, 0, 0.12);
     if (!mounted) for (const x of [-0.15, 0.15]) box(0.21, 0.72, 0.23, 0.36, 0, 0.1, x < 0 ? 2 : 3, x);
     if (unit === 'spear_phalanx') box(0.055, 3, 0.055, 1.8, 0.18, 0.12, 4, 0.45);
-    if (unit !== 'archers') box(0.65, 0.78, 0.12, 1.04 + lift, 0.28, 0.7, 5, -0.25);
+    if (UNIT_CATALOG[unit].visual.shield !== 'none') box(0.65, 0.78, 0.12, 1.04 + lift, 0.28, 0.7, 5, -0.25);
   }
   return bakeAndMergeParts(parts);
 }

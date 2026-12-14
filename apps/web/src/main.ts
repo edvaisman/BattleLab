@@ -225,12 +225,21 @@ class BattleLabApp {
     // Unit archetypes
     const unitSel = el<HTMLSelectElement>('edit-form-unit');
     unitSel.innerHTML = '';
+    const groups = new Map<string, HTMLOptGroupElement>();
     for (const ut of UNIT_TYPE_IDS) {
       const def = UNIT_CATALOG[ut];
       const opt = document.createElement('option');
       opt.value = def.id;
       opt.textContent = `${def.name} (${def.role})`;
-      unitSel.appendChild(opt);
+      const era = def.visual.kit ? def.era : 'Classic units';
+      let group = groups.get(era);
+      if (!group) {
+        group = document.createElement('optgroup');
+        group.label = era;
+        groups.set(era, group);
+        unitSel.appendChild(group);
+      }
+      group.appendChild(opt);
     }
 
     // Formation shapes
@@ -411,8 +420,7 @@ class BattleLabApp {
       const def = UNIT_CATALOG[ut];
       f.shape = def.defaultShape;
       f.stance = def.defaultStance;
-      if (ut === 'siege_onager' && f.count > 20) f.count = 8;
-      else if (ut !== 'siege_onager' && f.count < 20) f.count = 160;
+      if (ut === 'siege_onager') f.count = Math.min(40, f.count);
       this.rebuildSimulation(false);
     });
     for (const axis of ['x', 'z'] as const) {
@@ -932,7 +940,9 @@ class BattleLabApp {
   }
 
   private addFormation(armyId: ArmyId): void {
-    const unitType: UnitTypeId = armyId === 0 ? 'sword_cohort' : 'spear_phalanx';
+    const unitType: UnitTypeId =
+      FACTION_CATALOG[this.scenario.armies[armyId].factionId].defaultUnit ??
+      (armyId === 0 ? 'sword_cohort' : 'spear_phalanx');
     const def = UNIT_CATALOG[unitType];
     const zSign = armyId === 0 ? 1 : -1;
     const newForm: FormationPlacement = {
@@ -1004,7 +1014,14 @@ class BattleLabApp {
       const army = this.scenario.armies[f.armyId];
       if (
         query &&
-        ![f.name, army.name, FACTION_CATALOG[army.factionId].name, UNIT_CATALOG[f.unitType].name]
+        ![
+          f.name,
+          army.name,
+          FACTION_CATALOG[army.factionId].name,
+          FACTION_CATALOG[army.factionId].era,
+          UNIT_CATALOG[f.unitType].name,
+          UNIT_CATALOG[f.unitType].era,
+        ]
           .join(' ')
           .toLowerCase()
           .includes(query)
@@ -1061,6 +1078,8 @@ class BattleLabApp {
       '× pace. The fields below keep your original setup.';
     el<HTMLInputElement>('edit-form-name').value = f.name;
     el<HTMLSelectElement>('edit-form-unit').value = f.unitType;
+    const unit = UNIT_CATALOG[f.unitType];
+    el<HTMLElement>('unit-description').textContent = unit.era + ' · ' + unit.description;
     for (const axis of ['x', 'z'] as const) {
       const input = el<HTMLInputElement>('position-' + axis);
       const edge = (axis === 'x' ? this.sim.terrain.width : this.sim.terrain.depth) * 0.48;

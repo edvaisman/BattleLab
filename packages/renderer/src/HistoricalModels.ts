@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { articulation } from './ProceduralUnitGeometry.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import type { UnitTypeId } from '@battlelab/scenario-schema';
+import { UNIT_CATALOG, FACTION_CATALOG, type ModelKit, type UnitTypeId } from '@battlelab/scenario-schema';
 
-export type Kit = 'rome' | 'athens' | 'carthage' | 'medieval';
+export type Kit = ModelKit;
 export interface Model {
   geometry: THREE.BufferGeometry;
   atlas: THREE.Texture;
@@ -11,6 +11,12 @@ export interface Model {
 }
 
 export function kitFor(faction: string, unit: UnitTypeId): Kit | undefined {
+  const { visual, role } = UNIT_CATALOG[unit];
+  if (visual.kit) return visual.kit;
+  if (faction === 'han_dynasty' && visual.weapon === 'bow') return 'han_archer';
+  const base = FACTION_CATALOG[faction]?.defaultUnit;
+  if (base && (role === 'melee' || role === 'polearm') && UNIT_CATALOG[base].role !== 'ranged')
+    return UNIT_CATALOG[base].visual.kit;
   if (unit !== 'heavy_infantry' && unit !== 'sword_cohort' && unit !== 'spear_phalanx') return;
   if (faction === 'early_norse') return 'medieval';
   if (faction === 'roman_republic' && unit !== 'spear_phalanx') return 'rome';
@@ -63,7 +69,7 @@ export function disposeKit(models: Model[]) {
   }
   for (const atlas of new Set(models.map((m) => m.atlas))) {
     atlas.dispose();
-    if (atlas.image instanceof ImageBitmap) atlas.image.close();
+    if (typeof ImageBitmap !== 'undefined' && atlas.image instanceof ImageBitmap) atlas.image.close();
   }
 }
 
@@ -84,6 +90,7 @@ vec3 samplePose(float clipId) {
   bool walking=(clipId>0.5 && clipId<2.5) || (clipId>5.5 && !falling);
   int row=falling?24:(walking?8:(clipId>2.5?16:0));
   float f=falling?clamp(aAnim.w,0.,1.)*7.:fract(aAnim.y/6.2831853)*8.;
+  if (clipId==5. && aAnim.w<0.) f=-aAnim.w*8.;
   int a=int(f), b=falling?min(a+1,7):((a+1)%8);
   vec3 p=texelFetch(motion,ivec2(gl_VertexID,row+a),0).xyz;
   vec3 q=texelFetch(motion,ivec2(gl_VertexID,row+b),0).xyz;

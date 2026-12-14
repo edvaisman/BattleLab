@@ -35,7 +35,7 @@ import {
   type SimSnapshot,
 } from './types.js';
 
-const GRAVITY = 9.81;
+export const GRAVITY = 9.81;
 const CORR_GAIN = 0.15; // < 1/6 prevents 6-neighbor hexagonal packing oscillation (inspired by FLANKS)
 const INFANTRY_TURN_RATE = Math.PI; // rad/s
 const CAVALRY_TURN_RATE = 2.25; // rad/s
@@ -693,8 +693,8 @@ export class BattleSimulation {
       if (def.role === 'siege') {
         // Siege prefers large dense non-routing enemy infantry blocks
         score = d * 0.3 - other.aliveCount * 0.45 + (other.isRouting ? 250 : 0);
-      } else if (def.role === 'cavalry' && other.unitType === 'archers') {
-        score -= 35; // Cavalry opportunistically hunts archers
+      } else if (def.role === 'cavalry' && UNIT_CATALOG[other.unitType].role === 'ranged') {
+        score -= 35; // Keep the existing ranged role preference across eras.
       }
       if (score < bestScore) {
         bestScore = score;

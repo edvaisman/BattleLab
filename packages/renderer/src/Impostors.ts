@@ -100,6 +100,7 @@ const viewVertex =
     bool walking = (aAnim.x > .5 && aAnim.x < 2.5) || aAnim.x > 5.5;
     float clip = falling ? 12. : (walking ? 4. : (aAnim.x > 2.5 ? 8. : 0.));
     float pose = falling ? clamp(aAnim.w,0.,1.) * 3. : fract(aAnim.y / 6.2831853) * 4.;
+    if (aAnim.w < 0.) pose = -aAnim.w * 4.;
     float next = falling ? min(floor(pose)+1.,3.) : mod(floor(pose)+1.,4.);
     blend = fract(pose);
     frameUV.xy = (uv + vec2(clip + floor(pose),row)) / tiles;

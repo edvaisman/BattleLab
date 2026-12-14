@@ -5,6 +5,7 @@ import {
   FORMATION_TEMPLATES,
   TERRAIN_PRESET_LABELS,
   UNIT_CATALOG,
+  supportsModel,
 } from './catalog.js';
 import { MODEL_NAMES, type ModelId } from './types.js';
 import type {
@@ -346,11 +347,8 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       }
       if (f.model !== undefined) {
         if (!hasKey(MODEL_NAMES, f.model)) errors.push('Unknown visual model');
-        else if (
-          !['auto', 'procedural'].includes(f.model as string) &&
-          !['sword_cohort', 'heavy_infantry', 'spear_phalanx', 'light_infantry'].includes(unitType)
-        ) {
-          errors.push('Historical foot models require an infantry role. Choose Match faction for this role.');
+        else if (hasKey(UNIT_CATALOG, unitType) && !supportsModel(unitType, f.model as ModelId)) {
+          errors.push('Incompatible visual model. Choose Match unit or faction for this role.');
         } else variant.model = f.model as ModelId;
       }
       if (f.tempo !== undefined) variant.tempo = asFiniteNumber(f.tempo, 0.75, 1.25, 'tempo', errors);

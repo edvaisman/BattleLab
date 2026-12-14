@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "bronze_encounter",
+  "name": "Bronze Age · Two kingdoms",
+  "description": "A fictional meeting of New Kingdom and Hittite infantry on a broad plain. Compare a fast opening with a more regimented one.",
+  "era": "Late Bronze Age",
+  "seed": 1304,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "small",
+    "seed": 1325,
+    "hillHeight": 0.23,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Egypt",
+      "factionId": "new_kingdom",
+      "primaryColor": "#047886",
+      "secondaryColor": "#fbdc80"
+    },
+    {
+      "id": 1,
+      "name": "Hatti",
+      "factionId": "hatti",
+      "primaryColor": "#a93428",
+      "secondaryColor": "#ffdaa1"
+    }
+  ],
+  "formations": [
+    {
+      "id": "south_blue_lotus",
+      "name": "Blue Lotus",
+      "armyId": 0,
+      "unitType": "egyptian_infantry",
+      "count": 96,
+      "x": -51,
+      "z": 40,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "id": "south_sun_disk",
+      "name": "Sun Disk",
+      "armyId": 0,
+      "unitType": "egyptian_infantry",
+      "count": 128,
+      "x": 0,
+      "z": 37,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "id": "south_reed",
+      "name": "Reed",
+      "armyId": 0,
+      "unitType": "egyptian_infantry",
+      "count": 96,
+      "x": 51,
+      "z": 40,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "id": "south_papyrus",
+      "name": "Papyrus",
+      "armyId": 0,
+      "unitType": "egyptian_infantry",
+      "count": 64,
+      "x": 0,
+      "z": 66,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "id": "north_red_sun",
+      "name": "Red Sun",
+      "armyId": 1,
+      "unitType": "hittite_infantry",
+      "count": 80,
+      "x": -50,
+      "z": -40,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "hold"
+    },
+    {
+      "id": "north_lion_gate",
+      "name": "Lion Gate",
+      "armyId": 1,
+      "unitType": "hittite_infantry",
+      "count": 112,
+      "x": 0,
+      "z": -38,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "hold"
+    },
+    {
+      "id": "north_twin_peaks",
+      "name": "Twin Peaks",
+      "armyId": 1,
+      "unitType": "hittite_infantry",
+      "count": 80,
+      "x": 50,
+      "z": -40,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "hold"
+    },
+    {
+      "id": "north_high_city",
+      "name": "High City",
+      "armyId": 1,
+      "unitType": "hittite_infantry",
+      "count": 48,
+      "x": 0,
+      "z": -65,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "hold"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "historicalNote": {
+    "facts": [
+      "New Kingdom Egypt and the Hittite kingdom were major Late Bronze Age powers. They fought at Kadesh in the 13th century BCE."
+    ],
+    "disputed": [
+      "Royal accounts do not give a neutral account of the outcome at Kadesh."
+    ],
+    "reconstruction": [
+      "This smaller infantry contest is invented. No part of the field recreates Kadesh. The colors, uniforms and group names are artistic interpretations."
+    ],
+    "abstractions": [
+      "Chariots and support forces are omitted. The game assigns each group a base health value and a personality to its general."
+    ]
+  },
+  "commanders": {
+    "version": 1,
+    "sides": [
+      {
+        "aggression": 95,
+        "creativity": 90,
+        "discipline": 25
+      },
+      {
+        "aggression": 45,
+        "creativity": 25,
+        "discipline": 95
+      }
+    ]
+  }
+}

@@ -142,7 +142,10 @@ export class Driver {
     if (frame.generation === this.generation) this.post({ type: 'recycle', buffer: frame.buffer });
   }
   private show(frame: Frame, snap: boolean) {
-    applyFrame(this.view, frame, snap, this.motion);
+    // A pause or speed change samples a precise tick, but doesn't end
+    // an in-progress gesture. Only a new world or a review cut does that.
+    const continuous = !!this.frame && frame.sequence !== this.reviewSequence && frame.tick >= this.view.tick;
+    applyFrame(this.view, frame, snap, this.motion, continuous);
     this.frame = frame;
     this.changed(frame, snap);
   }

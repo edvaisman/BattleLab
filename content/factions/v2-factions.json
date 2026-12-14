@@ -1,0 +1,57 @@
+{
+  "new_kingdom": {
+    "id": "new_kingdom",
+    "name": "New Kingdom Egypt",
+    "era": "Late Bronze Age",
+    "primaryColor": "#047886",
+    "secondaryColor": "#fbdc80",
+    "shieldColor": "#047886",
+    "bannerSymbol": "lotus",
+    "description": "Turquoise and gold game colors with a lotus-inspired standard.",
+    "defaultUnit": "egyptian_infantry"
+  },
+  "hatti": {
+    "id": "hatti",
+    "name": "Hittite Kingdom",
+    "era": "Late Bronze Age",
+    "primaryColor": "#a93428",
+    "secondaryColor": "#ffdaa1",
+    "shieldColor": "#a93428",
+    "bannerSymbol": "sun",
+    "description": "A warm red interpretation of Hatti with a sun standard.",
+    "defaultUnit": "hittite_infantry"
+  },
+  "han_dynasty": {
+    "id": "han_dynasty",
+    "name": "Han dynasty",
+    "era": "East Asia, 206 BCE–220 CE",
+    "primaryColor": "#ae282c",
+    "secondaryColor": "#f6c96d",
+    "shieldColor": "#ae282c",
+    "bannerSymbol": "seal",
+    "description": "A lacquer-red banner with a geometric seal motif.",
+    "defaultUnit": "han_infantry"
+  },
+  "lumen_club": {
+    "id": "lumen_club",
+    "name": "Lumen Club",
+    "era": "Fictional modern",
+    "primaryColor": "#d06811",
+    "secondaryColor": "#fff1a0",
+    "shieldColor": "#d06811",
+    "bannerSymbol": "bolt",
+    "description": "Amber uniforms for an imaginary arena team.",
+    "defaultUnit": "modern_light_infantry"
+  },
+  "cobalt_club": {
+    "id": "cobalt_club",
+    "name": "Cobalt Club",
+    "era": "Fictional modern",
+    "primaryColor": "#2368b0",
+    "secondaryColor": "#91fff4",
+    "shieldColor": "#2368b0",
+    "bannerSymbol": "chevrons",
+    "description": "Blue uniforms for an imaginary arena team.",
+    "defaultUnit": "modern_heavy_infantry"
+  }
+}

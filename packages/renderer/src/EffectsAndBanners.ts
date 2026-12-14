@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { FACTION_CATALOG, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { FACTION_CATALOG, UNIT_CATALOG, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
   ProjectileKind,
   type BattleEvent,
@@ -12,6 +12,11 @@ import { createBannerTexture } from './ProceduralTextures.js';
 const MAX_DUST_PARTICLES = 3200;
 const MAX_ARROW_INSTANCES = 4096;
 const MAX_BOULDER_INSTANCES = 256;
+
+export function isArenaPulse(sim: BattleSimulation, index: number): boolean {
+  const source = sim.formations[(sim.projFlags[index] >>> 16) & 0xfff];
+  return !!source && UNIT_CATALOG[source.unitType].visual.weapon === 'pulse';
+}
 
 interface BannerNode {
   group: THREE.Group;
@@ -45,6 +50,8 @@ export class EffectsAndBanners {
   private readonly disposables: Array<{ dispose(): void }> = [];
 
   // Instanced ballistic projectiles
+  private pulseMesh?: THREE.InstancedMesh;
+  private readonly pulseColors = [new THREE.Color(), new THREE.Color()];
   private readonly arrowMesh: THREE.InstancedMesh;
   private readonly boulderMesh: THREE.InstancedMesh;
 
@@ -146,6 +153,20 @@ export class EffectsAndBanners {
   rebuildForScenario(sim: BattleSimulation, scenario: ScenarioV1): void {
     this.clearScenario();
 
+    if (sim.formations.some((f) => UNIT_CATALOG[f.unitType].visual.weapon === 'pulse')) {
+      const shape = new THREE.OctahedronGeometry(0.35);
+      const light = new THREE.MeshBasicMaterial({ fog: false, toneMapped: false });
+      this.pulseMesh = new THREE.InstancedMesh(shape, light, MAX_ARROW_INSTANCES);
+      this.pulseMesh.name = 'Arena pulses';
+      this.pulseMesh.count = 0;
+      this.pulseMesh.frustumCulled = false;
+      this.pulseMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      this.group.add(this.pulseMesh);
+      this.scenarioResources.push(shape, light, this.pulseMesh);
+      for (const a of scenario.armies)
+        this.pulseColors[a.id].set(a.secondaryColor).lerp(new THREE.Color(0xffffff), 0.18);
+    }
+
     // Shared banner geometries
     const poleGeo = new THREE.CylinderGeometry(0.08, 0.1, 7.6, 6);
     poleGeo.translate(0, 3.8, 0);
@@ -162,7 +183,7 @@ export class EffectsAndBanners {
       const tex = createBannerTexture(a.primaryColor, a.secondaryColor, faction?.bannerSymbol ?? 'eagle');
       if (tex) this.scenarioResources.push(tex);
       const m = new THREE.MeshStandardMaterial({
-        map: tex ?? undefined,
+        map: tex,
         color: tex ? '#ffffff' : a.primaryColor,
         side: THREE.DoubleSide,
         roughness: 0.78,
@@ -389,6 +410,7 @@ export class EffectsAndBanners {
     this.lastDustTick = sim.tick;
 
     // 2. Update instanced ballistic arrows & siege boulders (interpolated!)
+    let pulseIdx = 0;
     let arrowIdx = 0;
     let boulderIdx = 0;
     const pCount = sim.projCount;
@@ -406,6 +428,11 @@ export class EffectsAndBanners {
         this.tmpScale.set(1, 1, 1);
         this.tmpMat.compose(this.tmpPos, this.tmpQuat, this.tmpScale);
         this.boulderMesh.setMatrixAt(boulderIdx++, this.tmpMat);
+      } else if (this.pulseMesh && isArenaPulse(sim, p)) {
+        if (pulseIdx >= MAX_ARROW_INSTANCES) continue;
+        this.tmpMat.makeTranslation(x, y, z);
+        this.pulseMesh.setColorAt(pulseIdx, this.pulseColors[sim.projFlags[p] & 1]);
+        this.pulseMesh.setMatrixAt(pulseIdx++, this.tmpMat);
       } else {
         if (arrowIdx >= MAX_ARROW_INSTANCES) continue;
         this.tmpDir.set(sim.projVel[p3], sim.projVel[p3 + 1], sim.projVel[p3 + 2]);
@@ -418,6 +445,16 @@ export class EffectsAndBanners {
         this.tmpScale.set(1, 1, 1);
         this.tmpMat.compose(this.tmpPos, this.tmpQuat, this.tmpScale);
         this.arrowMesh.setMatrixAt(arrowIdx++, this.tmpMat);
+      }
+    }
+    if (this.pulseMesh) {
+      this.pulseMesh.count = pulseIdx;
+      if (pulseIdx && this.pulseMesh.instanceColor) {
+        for (const a of [this.pulseMesh.instanceMatrix, this.pulseMesh.instanceColor]) {
+          a.clearUpdateRanges();
+          a.addUpdateRange(0, pulseIdx * a.itemSize);
+          a.needsUpdate = true;
+        }
       }
     }
     this.arrowMesh.count = arrowIdx;
@@ -457,6 +494,10 @@ export class EffectsAndBanners {
   }
 
   private clearScenario(): void {
+    this.lastDustTick = -1;
+    this.arrowMesh.count = this.boulderMesh.count = 0;
+    this.pulseMesh?.removeFromParent();
+    this.pulseMesh = undefined;
     for (const b of this.banners) {
       this.group.remove(b.group);
       b.moraleMat.dispose();

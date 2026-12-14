@@ -4,6 +4,7 @@ import {
   parseLibrary,
   MAX_JSON_BYTES,
   MODEL_NAMES,
+  supportsModel,
   type Design,
   type DesignPart,
   type ModelId,
@@ -95,6 +96,9 @@ export class Library {
   sync() {
     const [s, i] = this.current(),
       f = s.formations[i];
+    for (const opt of this.model.options) {
+      opt.disabled = !supportsModel(f.unitType, opt.value as ModelId);
+    }
     this.model.value = f.model ?? 'auto';
     this.tempo.value = String(f.tempo ?? 1);
     this.spacing.value = String(f.spacing ?? 1);

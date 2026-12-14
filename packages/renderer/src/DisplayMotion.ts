@@ -1,3 +1,4 @@
+import { UNIT_CATALOG } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 
 // Display-only interpolation data. Authoritative 4 Hz formation summaries and
@@ -7,12 +8,17 @@ export class DisplayMotion {
   readonly previousHeight: Float32Array;
   readonly previousFall: Float32Array;
   readonly previousBlend: Float32Array;
+  // A one-tick action can occur between published frames. Retain it in
+  // simulation seconds so a pause freezes the gesture along with the crowd.
+  readonly gestureStart?: Float32Array;
   cut = 0;
   fromTime = 0;
   constructor(view: BattleSimulation) {
     this.previousHeight = new Float32Array(view.agentCount);
     this.previousFall = new Float32Array(view.agentCount);
     this.previousBlend = new Float32Array(view.agentCount);
+    if (view.formations.some((f) => UNIT_CATALOG[f.unitType].role === 'ranged'))
+      this.gestureStart = new Float32Array(view.agentCount).fill(-Infinity);
     this.centers = view.formations.map((f) => ({
       fromX: f.centroidX,
       fromZ: f.centroidZ,

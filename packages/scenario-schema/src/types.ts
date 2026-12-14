@@ -5,7 +5,13 @@ export type UnitTypeId =
   | 'sword_cohort'
   | 'archers'
   | 'cavalry'
-  | 'siege_onager';
+  | 'siege_onager'
+  | 'egyptian_infantry'
+  | 'hittite_infantry'
+  | 'han_infantry'
+  | 'han_archers'
+  | 'modern_light_infantry'
+  | 'modern_heavy_infantry';
 
 export type UnitRole = 'melee' | 'polearm' | 'ranged' | 'cavalry' | 'siege';
 
@@ -34,9 +40,10 @@ export type EpistemicCategory = 'empirical' | 'historical_interpretation' | 'gam
 export type ArmyId = 0 | 1;
 
 export interface UnitVisualStyle {
-  helmet: 'galea' | 'corinthian' | 'kettle' | 'conical' | 'hood' | 'plumed' | 'crew';
+  helmet: 'galea' | 'corinthian' | 'kettle' | 'conical' | 'hood' | 'plumed' | 'crew' | 'visor';
+  kit?: ModelKit;
   shield: 'none' | 'buckler' | 'hoplon' | 'scutum' | 'kite';
-  weapon: 'gladius' | 'spear' | 'sarissa' | 'bow' | 'lance' | 'axe' | 'onager';
+  weapon: 'gladius' | 'spear' | 'sarissa' | 'bow' | 'lance' | 'axe' | 'onager' | 'pulse';
   hasCape: boolean;
   isMounted: boolean;
   isSiegeEngine: boolean;
@@ -86,7 +93,18 @@ export interface FactionDefinition {
   primaryColor: string;
   secondaryColor: string;
   shieldColor: string;
-  bannerSymbol: 'eagle' | 'crescent' | 'lambda' | 'sun' | 'cross' | 'horse';
+  defaultUnit?: UnitTypeId;
+  bannerSymbol:
+    | 'eagle'
+    | 'crescent'
+    | 'lambda'
+    | 'sun'
+    | 'cross'
+    | 'horse'
+    | 'lotus'
+    | 'seal'
+    | 'bolt'
+    | 'chevrons';
   description: string;
 }
 
@@ -114,14 +132,21 @@ export interface ArmyConfig {
 }
 
 export const MODEL_NAMES = {
-  auto: 'Match faction',
-  procedural: 'Original V1',
+  auto: 'Match unit or faction',
+  procedural: 'Built-in shapes',
   rome: 'Roman cohort',
   athens: 'Athenian hoplite',
   carthage: 'Carthaginian infantry',
   medieval: 'Norse infantry',
+  egyptian: 'New Kingdom infantry',
+  hittite: 'Hittite infantry',
+  han: 'Han infantry',
+  han_archer: 'Han archer',
+  modern_light: 'Light arena suit',
+  modern_heavy: 'Heavy arena suit',
 } as const;
 export type ModelId = keyof typeof MODEL_NAMES;
+export type ModelKit = Exclude<ModelId, 'auto' | 'procedural'>;
 
 export interface CommanderTraits {
   aggression: number;

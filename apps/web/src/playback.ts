@@ -2,6 +2,7 @@ import {
   BattleSimulation,
   copyOrders,
   FIXED_DT,
+  GRAVITY,
   MAX_PROJECTILES,
   LifecycleState,
   unpackLifecycle,
@@ -85,7 +86,7 @@ export class FixedClock {
 // Per soldier: world pose, clip/phase/fall, HP, stamina, identity and two packed counters.
 // Only live projectile slots travel. Neither history nor solver buffers leave the owner.
 const STRIDE = 11;
-export function encode(sim: BattleSimulation, buffer: ArrayBuffer) {
+export function encode(sim: BattleSimulation, buffer: ArrayBuffer, elapsedTicks = 1) {
   const f = new Float32Array(buffer),
     u = new Uint32Array(buffer);
   for (let i = 0, k = 0; i < sim.agentCount; i++, k += STRIDE) {
@@ -107,11 +108,30 @@ export function encode(sim: BattleSimulation, buffer: ArrayBuffer) {
     f.set(data.subarray(0, sim.projCount * 3), offset);
     offset += sim.projCount * 3;
   }
+  // Projectiles occupy a compacted array. A slot may refer to a different
+  // effect at the next publication. Reconstruct the start of this display
+  // segment from the live effect's age and fixed-step history, never an old slot.
+  if (elapsedTicks > 1) {
+    const prev = sim.agentCount * STRIDE + sim.projCount * 3;
+    for (let p = 0; p < sim.projCount; p++) {
+      const ticks = Math.min(elapsedTicks, Math.round(sim.projMeta[4 * p] / FIXED_DT));
+      if (ticks <= 1) continue;
+      const k = p * 3;
+      for (let j = k; j < k + 3; j++) f[prev + j] = sim.projPos[j] - ticks * FIXED_DT * sim.projVel[j];
+      f[prev + k + 1] -= (GRAVITY * FIXED_DT * FIXED_DT * ticks * (ticks - 1)) / 2;
+    }
+  }
   u.set(sim.projFlags.subarray(0, sim.projCount), offset);
   return (offset + sim.projCount) * 4;
 }
 
-export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean, motion?: DisplayMotion) {
+export function applyFrame(
+  view: BattleSimulation,
+  frame: Frame,
+  snap: boolean,
+  motion?: DisplayMotion,
+  continuous = !snap,
+) {
   const f = new Float32Array(frame.buffer),
     u = new Uint32Array(frame.buffer);
   const dt = (frame.tick - view.tick) * FIXED_DT;
@@ -125,6 +145,10 @@ export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean, 
       motion.previousHeight[i] = snap ? f[k + 1] : b[j];
       motion.previousFall[i] = snap ? f[k + 6] : view.animLive[j + 3];
       motion.previousBlend[i] = snap ? 0 : view.animLive[j + 2];
+      if (motion.gestureStart) {
+        if (!continuous) motion.gestureStart[i] = -Infinity;
+        else if (view.ammo[i] > u[k + 10] >>> 16) motion.gestureStart[i] = view.time;
+      }
     }
     p[j] = snap ? f[k] : a[j];
     p[j + 1] = snap ? f[k + 2] : a[j + 1];
@@ -205,6 +229,7 @@ export class Playback {
   private dirty = false;
   private stepMs = 0;
   private lastSend = -Infinity;
+  private sentTick = 0;
   private readonly analytics = new BattleAnalytics();
   constructor(private send: (frame: Frame) => void) {}
   dispose() {
@@ -272,7 +297,8 @@ export class Playback {
     }
     this.dirty = false;
     const sim = this.sim;
-    const bytes = encode(sim, buffer);
+    const bytes = encode(sim, buffer, sim.tick - this.sentTick);
+    this.sentTick = sim.tick;
     this.lastSend = performance.now();
     // Repeat a short tail so a pause or speed command cannot swallow a sample
     // from a superseded frame. The UI de-duplicates by authoritative tick.
