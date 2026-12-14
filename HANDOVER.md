@@ -1,69 +1,30 @@
-# BattleLab Handover Documentation
+# BattleLab handover
 
-**Last Updated:** 2026-12-14  
-**Latest Stable Version:** `v1.0.0` (V1 Complete Functional 3D Battle Sandbox)  
-**Repository:** `https://github.com/edvaisman/BattleLab`  
-**Live Deployment:** `https://edvaisman.github.io/BattleLab/`
+Updated 2026-12-14 for [Astra V2 integration PR #11](https://github.com/edvaisman/BattleLab/pull/11). Read the [independent audit](docs/reviews/v1-audit-v2-plan.md) and [gate issue #10](https://github.com/edvaisman/BattleLab/issues/10). The [V1 tag](https://github.com/edvaisman/BattleLab/releases/tag/v1.0.0) and its [original handover](https://github.com/edvaisman/BattleLab/blob/v1.0.0/HANDOVER.md) remain available. Verify the current [Pages deployment](https://edvaisman.github.io/BattleLab/) against the [workflow](https://github.com/edvaisman/BattleLab/actions/workflows/ci.yml) before reporting release status.
 
----
+## What changed
 
-## Independent review / next agent
+| Area | Implementation and evidence |
+|---|---|
+| [#10](https://github.com/edvaisman/BattleLab/issues/10) | c4e900e and a48b021 reproduced destructive rewind, incorrect counters and malformed schema acceptance. Tests now cover checkpoint replay, restored settings, full-state digest, allocation ceilings, branch semantics and UI import rejection. Pages depends on verification of the same build artifact. |
+| [#1](https://github.com/edvaisman/BattleLab/issues/1) | df6bb66, 8d01401 and 0967e8c implement Worker-owned clock, bounded history and buffer transfer, a local CPU fallback and row occupancy acceleration. [Measurements and methodology](benchmarks/v2.md) include 10k, 20k and 30k contact. |
+| [#3](https://github.com/edvaisman/BattleLab/issues/3) and [#4](https://github.com/edvaisman/BattleLab/issues/4) | 455e096, 1da854a and 219f836 add four licensed kits, measured mesh reductions, camera culling and GPU motion playback. [Conversion](tools/asset-import/0ad/README.md) and [attribution](ATTRIBUTIONS.md) explain the pinned inputs and redistribution terms. |
+| [#5](https://github.com/edvaisman/BattleLab/issues/5) and [#6](https://github.com/edvaisman/BattleLab/issues/6) | fb4050b adds six CC0 clips and gesture-gated Web Audio with 12 voices including ambience. The design library saves up to 64 templates and applies a role, faction, layout or all three without changing the selected formation ID or location. |
+| [#7](https://github.com/edvaisman/BattleLab/issues/7) | b72d69c adds cached 2 m A*, exact distance to obstacle cell centers and adaptive column counts. The grid is rebuilt lazily after wall opening or restore. The tests cover blocked starts and goals, corner cutting, narrow passages, river crossings and dynamic breaches. |
 
-Read [`docs/reviews/v1-audit-v2-plan.md`](./docs/reviews/v1-audit-v2-plan.md) first. V1 release and successful CI/deploy are confirmed; static review identified correctness, reproducibility, validation and performance gaps. Treat the original V2 kickoff below as context, not the updated order. The next agent should prioritize the P0 fixes and an imported historical asset vertical slice in parallel, then Worker/LOD and polish. Hardware GPU and hands-on visual validation remain pending.
+## Operating details
 
-## 1. Current Project Status
+- Main owns a display copy of the world. Only the Worker or its local fallback advances it. Two transferable buffers provide backpressure. Each pose and inspector record takes 44 bytes per agent. The renderer uses 16-byte poses plus animation and tint attributes. The Engine tab shows the populated binary payload and delivery delay. It excludes object metadata and unused buffer capacity.
+- Clock debt is capped at 250 ms of simulated time. The Engine tab distinguishes retained backlog from discarded wall time. Hidden tabs pause. A Worker failure resets to local mode and displays a notice. The idle redraw cap applies when the camera and tick are stationary.
+- World checkpoints are spaced 40 ticks apart with a 16 MiB budget at viewport widths up to 800 pixels, otherwise 32 MiB. Review replays at most 39 ticks from a regular checkpoint. Play and Step fork from the displayed tick. Reset unlocks setup. The timeline minimum advances as older checkpoints are evicted.
+- Full regression digests include authoritative arrays, active projectiles, scenario inputs, current settings, runtime formations, RNG and walls. Derived caches and transient event delivery are excluded. Comparisons assume the same build and runtime. The HUD retains the partial V1 fingerprint. Decisions remain sequential. Small symmetric fixtures show order sensitivity.
+- The original content JSON now drives runtime catalogs. V1 files load under strict validation, including both armies, 80 formations, 30k total agents, 4,000 per formation and 40 per siege formation. Files are capped at 256 KiB. V2 adds optional visual model, spacing and game pace. The library format is separately versioned. No scripts are loaded.
+- The art path uses imported glTF morph positions baked to a half-float texture per model and detail tier. Eight frames per clip allow constant-size playback for arbitrary crowd sizes. This avoids a per-agent playback texture. It trades full skeletal blending for compact sampled poses. V1 models cover other roles and failures. For tiny silhouettes, 0578243 renders a view atlas on the GPU from each model, including procedural roles. Only two triangles remain per distant instance. A single atlas has 512 tiles at 24 × 24 pixels, with eight azimuths, four elevations and four samples per clip. Color and lighting are simplified at that distance. The caches regenerate after context loss. Commit 350c195 matches foot phase to 1.65 m per stride, as measured from the baked clips, and blends clip transitions over 150 ms in the display copy. Mobile and Balanced start with shadows off.
 
-**V1 is complete, tested, benchmarked, and deployed.**
-- All 5 workspace packages (`scenario-schema`, `terrain`, `simulation-core`, `analytics`, `renderer`) and the web app (`apps/web`) compile cleanly under strict TypeScript (`pnpm typecheck`), pass 15 automated Vitest tests (`pnpm test`), pass license/provenance validation (`pnpm validate:assets`), and build cleanly (`pnpm build`).
-- Browser verification confirmed zero WebGL shader errors, zero uncaught JS exceptions, clean non-overlapping layout at `1280×712`, and working battle playback, Ground-level camera, timeline rewind, and JSON telemetry export.
+## Verification and limits
 
----
+Use the [README commands](README.md#build-and-verify) with Node 24 and pnpm 11.25.0. The test suite includes 44 Vitest cases. Asset validation covers 13 registrations. Playwright exercises the production subpath, Worker and local modes, export/import, an invalid file, timeline review and branching, graphics controls, audio, library, context recovery, viewport sizes and a 10k software-rendered sample. The GitHub Actions measurements artifact contains JSON and scripted captures. Automated tests are the agent's browser boundary.
 
-## 2. Key Architectural Decisions & Rationale
+Owner visual and hardware GPU checks remain open. Inspect close motion, feet, accessories during falls, team tints, shadow and detail transitions, sound balance and phone layout. Normals at reduced detail use the base pose. The CPU target is 10k on the measured machine. The 30k runs include stalls. The renderer needs WebGL 2. Navigation currently uses generated terrain obstacles and synchronous cached searches. A freeform fortress editor and incremental time-sliced searches remain outside this implementation. Historical outcomes have no empirical calibration. Keep V3 compute and V4 aggregation separate.
 
-1. **Clean Decoupled TypeScript Monorepo Over Direct Fork**:
-   - Audited `legiomachia`, `war-host`, `flanks`, `webgpu-crowd`, `three-vat`, `crowdbake`, `Horde`, `webgpu-crowd-simulation`, `compute_battle_sim`, `0 A.D.`, `Recoil Engine`, and `asset-commons` (full report in [`docs/research/engine-and-asset-audit.md`](./docs/research/engine-and-asset-audit.md)).
-   - Did not fork `legiomachia` (global mutable state, sim-render coupling, JS-object `Agent` scaling ceiling, no scenario editor) or `war-host` (no stamina/individual morale/general routing/limb animation/3D placement editor).
-   - Strictly excluded code/shaders from `crowdbake` and `compute_battle_sim` (both unlicensed / All Rights Reserved).
-   - Synthesized proven MIT/Apache-2.0 patterns into a zero-DOM, zero-Three.js `@battlelab/simulation-core` with per-instance `SeededRng` and fixed `20 Hz` stepping.
-2. **WGSL-Aligned SoA Layout & `three@0.186.1` Pin for V2/V3 Continuity**:
-   - Hot agent buffers (`kinematicsA`, `kinematicsB`, `steeringMeta`, `animLive`) use 16-byte `vec4f` strides and stable dense indices (`identityPacked: Uint32Array`, counting-sort `sortedIdx`), directly matching V3 WebGPU compute shaders (`webgpu-crowd` pattern) and V2 `three-vat` (`peerDependency: three >= 0.186.0`).
-3. **GPU-Animated Articulated Rigid-Part Instancing (V1)**:
-   - Renders all 7 historical unit types with animated limbs, weapons, shields, capes, galloping horses, and fall-over defeat in `<= 7` instanced draw calls via `onBeforeCompile`, achieving ground-level clarity and 10k-agent render scalability before V2 skeletal `three-vat` glTFs arrive.
-
----
-
-## 3. Known Limitations & Bugs
-
-1. **No Hardware GPU Benchmarking in Cloud VM**: Headless cloud browser uses software SwiftShader, causing `capturePage` screenshot timeouts under continuous 3D WebGL rendering. Hands-on GPU visual evaluation and 60 FPS GPU profiling at 10k must be performed on user hardware (live HUD Engine tab reports FPS/frame time/draw calls).
-2. **Corpse Accumulation & Single-LOD Geometry**: Fallen agents remain rendered in the unit `InstancedMesh` batch for visual battlefield permanence; at 10k+ in V2/V3, add static corpse freezing or distance LOD reduction so triangle counts stay bounded.
-3. **Simplified Obstacle Navigation**: `BattlefieldTerrain.computeRouteWaypoint` handles rivers (bridges/fords) and the hilltop fortification curtain wall/breaches cleanly, but arbitrary user-sculpted obstacles or multi-ring concentric forts (V2) will benefit from a full 2D A* navgrid with corridor-width narrowing (modeled on MIT `legiomachia/src/sim/nav.js`).
-4. **No Audio Yet**: Battlefield ambience and spatial combat SFX are scheduled for V2 (using CC0 OpenGameArt / Freesound assets).
-5. **No Web Worker Offload Yet**: Simulation runs on the main thread with a `28 ms/frame` safety cap (sufficient for 1k–10k at `4–25 ms/tick`, but moving `BattleSimulation` into a dedicated Web Worker will eliminate main-thread frame spikes on 10k+ clashes).
-
----
-
-## 4. Performance Bottlenecks to Address Next
-
-- **Active-Combat 10k Peak Spikes (`p95 46.98 ms`, `max 125.94 ms` on 2.3 GHz Xeon)**: Occurs on formation-update ticks (every 5th tick) when `computeFlankFactor` runs 8 radius queries across 20 dense formations + rank-closing sorts. Caching a coarse `8 m` per-army density grid (`InfluenceField`, inspired by MIT/Apache-2.0 `flanks`) will cut formation flank probing to O(1) and smooth out p95 step time dramatically.
-- **CPU `instanceMatrix` Uploads at 10k**: Writing 10,000 `THREE.Matrix4`s in JS each frame is fast enough for 10k (`~2–4 ms`), but V2/V3 should switch to compact `vec4(x, y, z, yaw)` instance attributes read directly in the shader (cutting CPU→GPU upload bandwidth 4×!).
-
----
-
-## 5. Recommended Next Steps (V2 Kickoff)
-
-Track progress via the open GitHub Issues created for V2–V4:
-1. Build the coarse `8 m` `InfluenceField` + Web Worker simulation offload to push 10k–30k CPU sim well under `10 ms/tick`.
-2. Implement the automated headless Blender + `@gltf-transform/cli` asset pipeline (modeled on `flanks/tools/blender/`) to ingest license-segregated `0 A.D.` (CC-BY-SA 3.0) historical models into `assets/packs/0ad/` with 4 LODs.
-3. Integrate MIT `three-vat` (`RigVAT`) into `@battlelab/renderer` (partitioned <= 8k/crowd to respect `VATPlaybackTexture` height limits) + Poly Haven CC0 PBR terrain materials + OpenGameArt/Freesound CC0 spatial audio.
-4. Build the in-app data-driven Unit, Faction, and Formation Template Editor.
-5. Add automated Playwright browser smoke testing with `--use-gl=angle --use-angle=swiftshader` and short single-frame render assertions in CI.
-
----
-
-## 6. Relevant External Repositories & Research
-
-See full licensing and technical breakdown in [`docs/research/engine-and-asset-audit.md`](./docs/research/engine-and-asset-audit.md):
-- **Reusable MIT/Apache-2.0/BSD-3**: `reki2000/legiomachia`, `goddrivenbullet/war-host`, `ggand0/flanks`, `iodiot/webgpu-crowd`, `MikeFernandez-Pro/three-vat`, `sweriko/Horde`, `wayne-wu/webgpu-crowd-simulation`, `ervin-macic/asset-commons`.
-- **Historical Art (CC-BY-SA 3.0, segregated in V2)**: `0 A.D.` (`gitea.wildfiregames.com/0ad/0ad`) and `0ADMods` (`aristeia`, `millenniumad`, `xiiiad`, `terra_magna`).
-- **Do NOT Copy (Unlicensed)**: `natepac/crowdbake`, `Biped-Potato/compute_battle_sim`.
+Coordinate with concurrent work by fetching main and checking branches and PRs before integration. Preserve the V1 tag. Archive the branch checks and deployed URL on #10.
