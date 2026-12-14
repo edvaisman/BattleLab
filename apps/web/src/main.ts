@@ -110,6 +110,7 @@ class BattleLabApp {
   private dragOffsetZ = 0;
 
   // Measured performance tracking
+  private readonly compact = matchMedia('(max-width: 950px), (max-height: 530px)');
   private lastMap = -Infinity;
   private lastTableTick = -1;
   private lastFrameTs = performance.now();
@@ -125,7 +126,7 @@ class BattleLabApp {
   constructor() {
     const viewport = el<HTMLDivElement>('viewport');
     this.renderer = new BattleRenderer(viewport);
-    const compact = matchMedia('(max-width: 950px), (max-height: 530px)');
+    const compact = this.compact;
     const hideDrawers = () => {
       if (!compact.matches) return;
       for (const side of ['left', 'right']) {
@@ -1141,7 +1142,12 @@ class BattleLabApp {
     el<HTMLElement>('perf-history').textContent =
       `${history.seconds.toFixed(1)} s · ${(history.bytes / 1048576).toFixed(1)} MiB`;
 
-    if (_forceTable || this.lastTableTick !== this.sim.tick) {
+    const statsVisible =
+      !document.body.classList.contains('clean') &&
+      !el('right-drawer').classList.contains('collapsed') &&
+      el('right-stats').classList.contains('active');
+    if (!statsVisible) this.lastTableTick = -1;
+    else if (_forceTable || this.lastTableTick !== this.sim.tick) {
       this.lastTableTick = this.sim.tick;
       // Live population & cohesion chart
       this.chart.render(
@@ -1253,7 +1259,7 @@ class BattleLabApp {
       this.fpsSmoothed = 1000 / this.frameMsSmoothed;
       this.lastDrawTs = now;
     }
-    if (now - this.lastMap >= 100 && el('minimap-wrap').offsetWidth > 0) {
+    if (now - this.lastMap >= 100 && !document.body.classList.contains('clean') && !this.compact.matches) {
       const cam = this.renderer.cameraController;
       this.minimap.render(this.sim, this.scenario, cam.position.x, cam.position.z, cam.yaw);
       this.lastMap = now;

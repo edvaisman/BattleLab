@@ -67,7 +67,8 @@ it('substantially reduces the 10k overview while retaining 32-bit indices on lar
 it('submits just two triangles per distant agent, skips idle uploads and culls the reverse view', async () => {
   const { createRequire } = await import('node:module');
   const resolve = createRequire(new URL('../packages/renderer/package.json', import.meta.url));
-  const { PerspectiveCamera }: typeof import('three') = resolve('three');
+  const { PerspectiveCamera }: typeof import('three/src/cameras/PerspectiveCamera.js') =
+    await import(resolve.resolve('three/src/cameras/PerspectiveCamera.js'));
   const { BattleSimulation } = await import('@battlelab/simulation-core');
   const { getPresetById } = await import('@battlelab/scenario-schema');
   const { Crowd } = await import('../packages/renderer/src/Crowd');

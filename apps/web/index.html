@@ -221,12 +221,13 @@
               <button id="import-scenario-btn" class="ghost-btn" type="button">Load JSON</button>
               <input id="import-file-input" type="file" accept=".json,.battlelab.json" hidden />
             </div>
-            <div id="io-status" class="status-note"></div>
+            <div id="io-status" class="status-note" role="status"></div>
           </div>
           <div class="divider-line"></div>
-          <p class="helper-tip">Millennium A.D. art © 2015 The Council of Modders, Fallen Empire Studio, Scion Development. 0 A.D. art © 2009 <a href="http://www.wildfiregames.com/">Wildfire Games</a>, adapted by BattleLab under <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
-            <a href="https://github.com/edvaisman/BattleLab/blob/main/ATTRIBUTIONS.md">All credits and changes</a></p>
-          <p class="helper-tip">Sound effects by <a href="https://kenney.nl/assets/impact-sounds">Kenney</a> (CC0). Wind and horn tones are synthesized.</p>
+          <p class="helper-tip">Millennium A.D. art © 2015 The Council of Modders, Fallen Empire Studio, Scion Development. 0 A.D. art © 2009 <a href="https://wildfiregames.com/" target="_blank" rel="noopener">Wildfire Games</a>, adapted by BattleLab under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.
+            <a href="https://github.com/edvaisman/BattleLab/blob/main/ATTRIBUTIONS.md" target="_blank" rel="noopener">All credits and changes</a></p>
+          <p class="helper-tip">Sound effects by <a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">Kenney</a> (CC0). Wind and horn tones are synthesized.</p>
+          <p class="helper-tip"><a href="https://github.com/edvaisman/BattleLab/blob/main/docs/historical/v1-scenarios-dossier.md#sources-and-scope-for-v2" target="_blank" rel="noopener">Historical sources and uncertainties</a>. Notes describe the original presets. Edited scenarios use uncalibrated game rules.</p>
           <div id="historical-dossier"   class="dossier-box"></div>
         </div>
       </aside>
@@ -291,7 +292,7 @@
 
           <div class="section-label mt-10"><span>Population Accounting</span></div>
           <div class="accounting-list mono-num">
-            <div class="acc-row"><span>Historical models</span><strong id="perf-art"></strong></div>
+            <div class="acc-row"><span>Historical instances</span><strong id="perf-art"></strong></div>
             <div class="acc-row"><span>Near / mid / far / tiny</span><strong id="perf-lod"></strong></div>
             <div class="acc-row"><span>Culled / fallen hidden</span><strong id="perf-culled"></strong></div>
             <div class="acc-row"><span>Triangles / unit upload</span><strong id="perf-geometry"></strong></div>
@@ -310,7 +311,7 @@
             <div class="acc-row"><span>Partial fingerprint</span><strong id="acc-hash">00000000</strong></div>
           </div>
           <p class="helper-tip mt-8">
-            The clock targets 20 simulation ticks per second. Idle scenes redraw at reduced speed. Submitted counts include instances that may be obscured. Above 10,000 agents is experimental.
+            The clock targets 20 simulation ticks per second. Idle scenes redraw at reduced speed. Submitted counts include instances that may be obscured. Tiny units use animated views of their models. Historical counts include these views. Above 10,000 agents is experimental.
           </p>
         </div>
       </aside>
@@ -392,7 +393,7 @@
         <div class="modal-card glass-panel">
           <div class="row-between">
             <h3>BattleLab Controls &amp; Lab Guide</h3>
-            <button id="help-close-btn" class="icon-mini-btn" type="button">✕</button>
+            <button id="help-close-btn" class="icon-mini-btn" type="button" aria-label="Close help">✕</button>
           </div>
           <div class="help-grid">
             <div>

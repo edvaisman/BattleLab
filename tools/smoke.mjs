@@ -55,7 +55,7 @@ try {
   page.setDefaultTimeout(45000);
   await page.goto(url);
   const wait = (fn, arg) => page.waitForFunction(fn, arg);
-  const click = (selector) => page.locator(selector).dispatchEvent('click');
+  const click = (selector) => page.locator(selector).click();
   const slider = '#rewind-slider';
   const seek = async (value) => {
     await page.locator(slider).evaluate((el, v) => {
@@ -114,12 +114,13 @@ try {
     };
     await upload(JSON.stringify(small));
     await wait(() => document.querySelector('#io-status').textContent.includes('successfully'));
-    await upload('{"bad":1}');
+    await upload(JSON.stringify({ ...small, schemaVersion: { toString: false } }));
     await wait(() => document.querySelector('#io-status').textContent.includes('Error'));
     assert.equal(await page.inputValue('#scenario-name-input'), small.name);
     await page.locator('#sound').click();
     await wait(() => document.querySelector('#sound').textContent === 'Mute');
     await click('[data-tab=left-formations]');
+    await click('#library summary');
     await click('#save-template');
     await click('#copy-template');
     assert.equal(await page.locator('#library-list option').count(), 2);
@@ -162,6 +163,12 @@ try {
     await page.setViewportSize({ width: 390, height: 780 });
     await wait(() => document.querySelector('#viewport canvas').clientWidth === 390);
     await page.screenshot({ path: 'test-results/mobile.png' });
+    await click('#toggle-left-btn');
+    await click('[data-tab=left-terrain]');
+    await click('#toggle-right-btn');
+    await click('[data-tab=right-perf]');
+    assert.ok(await page.locator('#left-drawer.collapsed').count());
+    await click('#toggle-right-btn');
     await page.evaluate(() => {
       window.atlases.length = 0;
       const gl = document.querySelector('#viewport canvas').getContext('webgl2');
@@ -189,11 +196,14 @@ try {
     await page.selectOption('#preset-select', 'benchmark_10k');
     await click('#play-pause-btn');
     await wait(() => Number(document.querySelector('#rewind-slider').max) >= 26);
-    const snapshot = await page.evaluate(() =>
-      Object.fromEntries(
-        [...document.querySelectorAll('[id^="perf-"],[id^="acc-"]')].map((el) => [el.id, el.textContent]),
-      ),
-    );
+    await wait(() => Number(document.querySelector('#perf-art').textContent) > 0);
+    const counters = () =>
+      page.evaluate(() =>
+        Object.fromEntries(
+          [...document.querySelectorAll('[id^="perf-"],[id^="acc-"]')].map((el) => [el.id, el.textContent]),
+        ),
+      );
+    const snapshot = await counters();
     assert.equal(snapshot['perf-backend'], 'Worker');
     assert.equal(snapshot['acc-total'], '10,000');
     assert.ok(parseFloat(snapshot['perf-factor']) > 0);
@@ -208,8 +218,79 @@ try {
         2,
       ),
     );
+    if (process.env.BATTLELAB_SOAK === '1') {
+      const series = [];
+      const resources = [];
+      for (const target of [150, 401, 600, 901, 1100]) {
+        await page.waitForFunction(
+          (tick) => Number(document.querySelector('#rewind-slider').max) >= tick,
+          target,
+          { timeout: 120000 },
+        );
+        const sample = await page.evaluate(() => ({
+          wallMs: Math.round(performance.now()),
+          tick: Number(document.querySelector('#rewind-slider').max),
+        }));
+        const values = await counters();
+        series.push({ ...sample, ...values });
+        console.log(
+          'Worker soak',
+          sample.tick,
+          values['perf-factor'],
+          values['perf-frame-ms'],
+          values['perf-memory'],
+        );
+        assert.equal(values['perf-backend'], 'Worker');
+        assert.equal(values['acc-indiv'], '10,000');
+        const [mb] = values['perf-history'].split(' · ').slice(-1);
+        assert.ok(parseFloat(mb) <= 16);
+      }
+      await click('#play-pause-btn');
+      assert.notEqual(series.at(-1)['acc-alive'], '10,000 / 0');
+      const head = await page.inputValue(slider);
+      const fingerprint = await page.textContent('#acc-hash');
+      const jump = async (tick) => {
+        await page.locator(slider).evaluate((el, value) => {
+          el.value = value;
+          el.dispatchEvent(new Event('input'));
+        }, tick);
+      };
+      await jump(await page.locator(slider).getAttribute('min'));
+      await wait(() => document.querySelector('#play-pause-btn').textContent.includes('Branch here'));
+      await jump(head);
+      await wait((value) => document.querySelector('#acc-hash').textContent === value, fingerprint);
+      for (let i = 0; i < 6; i++) {
+        await click('#reset-btn');
+        await click('#step-btn');
+        await wait(() => document.querySelector('#rewind-slider').max === '1');
+        await page.evaluate(
+          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        );
+        resources.push((await counters())['perf-memory'].split(' / ').map(Number));
+      }
+      await writeFile(
+        'test-results/soak.json',
+        JSON.stringify(
+          {
+            browser: browser.version(),
+            viewport: page.viewportSize(),
+            renderer: 'SwiftShader',
+            series,
+            resources,
+          },
+          null,
+          2,
+        ) + '\n',
+      );
+      console.log('Reset geometry and texture counts', resources);
+      for (const [g, t] of resources.slice(1)) {
+        assert.ok(g <= resources[0][0] + 1 && t <= resources[0][1] + 1, 'Resource growth after reset');
+      }
+    }
     await click('#reset-btn');
-    await page.goto(url + '?local');
+    const local = new URL(url);
+    local.searchParams.set('local', '1');
+    await page.goto(local.href);
     await wait(() => document.querySelector('#perf-backend').textContent === 'Local');
     await click('#step-btn');
     await wait(() => document.querySelector('#rewind-slider').max === '1');

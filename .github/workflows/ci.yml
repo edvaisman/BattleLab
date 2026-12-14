@@ -30,6 +30,8 @@ jobs:
           VITE_BASE_PATH: /BattleLab/
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm smoke
+        env:
+          BATTLELAB_SOAK: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
       - run: pnpm bench --quick --out=results.json
       - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: pnpm bench --history --out=results.json
@@ -39,7 +41,7 @@ jobs:
           path: |
             results.json
             test-results/*.png
-            test-results/runtime.json
+            test-results/*.json
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
