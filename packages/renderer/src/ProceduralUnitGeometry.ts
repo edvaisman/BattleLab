@@ -709,3 +709,28 @@ export function createAnimatedSoldierMaterial(isMounted: boolean): THREE.MeshSta
   mat.customProgramCacheKey = () => (isMounted ? 'battlelab-soldier-mounted-v1' : 'battlelab-soldier-foot-v1');
   return mat;
 }
+
+// Low-poly silhouettes for V1 fallback units beyond the readable detail radius.
+export function buildDistantUnit(unit: UnitTypeId): THREE.BufferGeometry {
+  const mounted = unit === 'cavalry';
+  const lift = mounted ? .95 : 0;
+  const parts: PartSpec[] = [];
+  function box(w:number,h:number,d:number,y:number,z:number,mask:number,partId=0,x=0) {
+    parts.push({geom:new THREE.BoxGeometry(w,h,d),partId,tintMask:mask,color:0x908678,px:x,py:y,pz:z});
+  }
+  if(unit==='siege_onager'){
+    box(2.5,1.4,3.4,.7,0,.25);
+    box(.3,2.1,.3,1.85,0,0);
+  } else {
+    if (mounted) {
+      box(.86,1.15,2.2,.97,0,0);
+      box(.53,.92,.62,1.61,1,0);
+    }
+    box(.56,.77,.34,1.10+lift,0,.87);
+    box(.36,.38,.36,1.66+lift,0,.12);
+    if (!mounted) for(const x of [-.15,.15]) box(.21,.72,.23,.36,0,.1,x<0?2:3,x);
+    if (unit==='spear_phalanx') box(.055,3,.055,1.8,.18,.12,4,.45);
+    if (unit!=='archers') box(.65,.78,.12,1.04+lift,.28,.7,5,-.25);
+  }
+  return bakeAndMergeParts(parts);
+}

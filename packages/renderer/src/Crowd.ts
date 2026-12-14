@@ -1,0 +1,249 @@
+import * as THREE from 'three';
+import { UNIT_CATALOG, type UnitTypeId } from '@battlelab/scenario-schema';
+import {
+  unpackArmyId,
+  unpackVariant,
+  unpackLifecycle,
+  LifecycleState,
+  type BattleSimulation,
+} from '@battlelab/simulation-core';
+import {
+  buildUnitGeometry,
+  buildDistantUnit,
+  createAnimatedSoldierMaterial,
+} from './ProceduralUnitGeometry.js';
+import { kitFor, loadKit, disposeKit, installPose, type Model, type Kit } from './HistoricalModels.js';
+
+export type Quality = 'mobile' | 'balanced' | 'cinematic';
+export const qualityScale = { mobile: 0.58, balanced: 1, cinematic: 1.65 };
+export function detailLevel(distance: number, last: number, scale: number) {
+  // A Schmitt trigger on each band suppresses churn from small camera adjustments.
+  const d = distance / scale;
+  if (d < (last === 0 ? 42 : 36)) return 0;
+  if (d < (last <= 1 ? 100 : 88)) return 1;
+  if (d < (last <= 2 ? 224 : 200)) return 2;
+  return 3;
+}
+
+class Draw {
+  readonly mesh: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshStandardMaterial>;
+  readonly values: THREE.InstancedInterleavedBuffer;
+  count = 0;
+  constructor(
+    unit: UnitTypeId,
+    capacity: number,
+    readonly lod: number,
+    model?: Model,
+  ) {
+    const shape = model?.geometry ?? (lod === 0 ? buildUnitGeometry(unit) : buildDistantUnit(unit));
+    const geo = new THREE.InstancedBufferGeometry();
+    geo.setIndex(shape.index);
+    for (const [key, attr] of Object.entries(shape.attributes)) geo.setAttribute(key, attr);
+    this.values = new THREE.InstancedInterleavedBuffer(new Float32Array(capacity * 12), 12);
+    this.values.setUsage(THREE.DynamicDrawUsage);
+    ['aPose', 'aAnim', 'aTeamTint'].forEach((name, i) =>
+      geo.setAttribute(name, new THREE.InterleavedBufferAttribute(this.values, 4, i * 4)),
+    );
+    geo.instanceCount = 0;
+    const mat = model
+      ? new THREE.MeshStandardMaterial({
+          map: model.atlas,
+          side: THREE.DoubleSide,
+          roughness: 0.84,
+          flatShading: lod === 0,
+        })
+      : createAnimatedSoldierMaterial(UNIT_CATALOG[unit].visual.isMounted);
+    installPose(mat, model);
+    this.mesh = new THREE.Mesh(geo, mat);
+    this.mesh.frustumCulled = false; // Visible instances compacted on CPU below.
+    this.mesh.receiveShadow = lod < 2;
+    if (lod === 0) {
+      this.mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+      installPose(this.mesh.customDepthMaterial, model, true);
+    }
+  }
+  flush(shadows: boolean) {
+    this.mesh.visible = this.count > 0;
+    this.mesh.geometry.instanceCount = this.count;
+    this.mesh.castShadow = shadows && this.lod === 0;
+    if (!this.count) return 0;
+    this.values.clearUpdateRanges();
+    this.values.addUpdateRange(0, this.count * 12);
+    this.values.needsUpdate = true;
+    return this.count * 48;
+  }
+  dispose() {
+    this.mesh.removeFromParent();
+    this.mesh.geometry.dispose();
+    this.mesh.material.dispose();
+    this.mesh.customDepthMaterial?.dispose();
+  }
+}
+
+interface Group {
+  kit?: Kit;
+  unit: UnitTypeId;
+  indices: number[];
+  draws: Draw[];
+  bounds: THREE.Box3[];
+}
+const CHUNK = 64;
+export class Crowd {
+  readonly group = new THREE.Group();
+  private readonly models = new Map<Kit, Model[]>();
+  private readonly requested = new Set<Kit>();
+  private alive = true;
+  private groups: Group[] = [];
+  private previous = new Uint8Array(0);
+  private tints = new Float32Array(0);
+  private readonly matrix = new THREE.Matrix4();
+  private readonly frustum = new THREE.Frustum();
+  private readonly sphere = new THREE.Sphere(new THREE.Vector3(), 4);
+  private readonly projection = new THREE.Matrix4();
+  private tick = -1;
+  private alpha = -1;
+  private quality: Quality = 'balanced';
+  private shadows = false;
+  submitted = 0;
+  imported = 0;
+  upload = 0;
+  frozen = 0;
+  hidden = 0;
+  lodCounts = [0, 0, 0, 0];
+  private setup(g: Group) {
+    for (const d of g.draws) d.dispose();
+    const models = g.kit && this.models.get(g.kit);
+    const tiers = models ? [0, 1, 2, 3] : [0, 3];
+    g.draws = tiers.map((lod) => new Draw(g.unit, g.indices.length, lod, models?.[lod]));
+    for (const d of g.draws) this.group.add(d.mesh);
+    this.tick = -1;
+  }
+  load(sim: BattleSimulation, canAnimate: boolean) {
+    for (const g of this.groups) for (const d of g.draws) d.dispose();
+    const groups = new Map<string, Group>();
+    this.previous = new Uint8Array(sim.agentCount).fill(3);
+    this.tints = new Float32Array(sim.agentCount * 4);
+    const colors = sim.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
+    for (const f of sim.formations) {
+      const unit = f.unitType;
+      const kit = canAnimate ? kitFor(sim.scenario.armies[f.armyId].factionId, unit) : undefined;
+      const key = kit ?? unit;
+      let g = groups.get(key);
+      if (!g) {
+        g = { kit, unit, indices: [], draws: [], bounds: [] };
+        groups.set(key, g);
+      }
+      for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+        if (g.indices.length % CHUNK === 0) g.bounds.push(new THREE.Box3());
+        g.indices.push(i);
+        const id = sim.identityPacked[i];
+        colors[unpackArmyId(id)].toArray(this.tints, i * 4);
+        this.tints[i * 4 + 3] = 0.86 + ((unpackVariant(id) & 15) / 15) * 0.28;
+      }
+      if (kit && !this.requested.has(kit)) {
+        this.requested.add(kit);
+        void loadKit(kit)
+          .then((models) => {
+            if (!this.alive) {
+              disposeKit(models);
+              return;
+            }
+            this.models.set(kit, models);
+            for (const current of this.groups) if (current.kit === kit) this.setup(current);
+          })
+          .catch((error) => console.warn('Using built-in geometry', kit, error));
+      }
+    }
+    this.groups = [...groups.values()];
+    for (const g of this.groups) this.setup(g);
+  }
+  sync(sim: BattleSimulation, camera: THREE.Camera, alpha: number, quality: Quality, shadows: boolean) {
+    camera.updateMatrixWorld();
+    this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    this.upload = 0;
+    if (
+      sim.tick === this.tick &&
+      this.alpha === alpha &&
+      this.quality === quality &&
+      shadows === this.shadows &&
+      this.matrix.equals(this.projection)
+    )
+      return;
+    const updateBounds = sim.tick !== this.tick;
+    this.matrix.copy(this.projection);
+    this.frustum.setFromProjectionMatrix(this.matrix);
+    this.tick = sim.tick;
+    this.alpha = alpha;
+    this.shadows = shadows;
+    this.quality = quality;
+    this.submitted = this.imported = this.frozen = this.hidden = 0;
+    this.lodCounts.fill(0);
+    const scale = qualityScale[quality],
+      pos = this.sphere.center;
+    const a = sim.kinematicsA,
+      b = sim.kinematicsB,
+      p = sim.prevPose,
+      anim = sim.animLive;
+    for (const g of this.groups) {
+      for (const d of g.draws) d.count = 0;
+      const historical = g.draws.length === 4;
+      for (let chunk = 0; chunk < g.bounds.length; chunk++) {
+        const start = chunk * CHUNK,
+          end = Math.min(g.indices.length, start + CHUNK),
+          box = g.bounds[chunk];
+        if (updateBounds) {
+          box.makeEmpty();
+          for (let k = start; k < end; k++) {
+            const j = g.indices[k] * 4;
+            box.expandByPoint(pos.set(a[j], b[j], a[j + 1]));
+            box.expandByPoint(pos.set(p[j], b[j], p[j + 1]));
+          }
+          box.expandByScalar(6);
+        }
+        if (!this.frustum.intersectsBox(box)) continue;
+        for (let k = start; k < end; k++) {
+          const i = g.indices[k],
+            j = i * 4;
+          pos.set(p[j] + (a[j] - p[j]) * alpha, b[j] + 1, p[j + 1] + (a[j + 1] - p[j + 1]) * alpha);
+          if (!this.frustum.intersectsSphere(this.sphere)) continue;
+          const distance = pos.distanceTo(camera.position);
+          const dead = unpackLifecycle(sim.identityPacked[i]) === LifecycleState.DEAD;
+          if (dead && distance > 95 * scale) {
+            this.hidden++;
+            continue;
+          }
+          let level = detailLevel(distance, this.previous[i], scale);
+          if (dead) {
+            this.frozen++;
+            level = Math.max(1, level);
+          }
+          this.previous[i] = level;
+          const d = historical ? g.draws[level] : g.draws[level === 0 ? 0 : 1];
+          const data = d.values.array,
+            off = d.count++ * 12;
+          let delta = b[j + 1] - p[j + 2];
+          if (delta > Math.PI) delta -= 2 * Math.PI;
+          if (delta < -Math.PI) delta += 2 * Math.PI;
+          data[off] = pos.x;
+          data[off + 1] = b[j];
+          data[off + 2] = pos.z;
+          data[off + 3] = p[j + 2] + delta * alpha;
+          for (let c = 0; c < 4; c++) {
+            data[off + 4 + c] = anim[j + c];
+            data[off + 8 + c] = this.tints[j + c];
+          }
+          this.lodCounts[d.lod]++;
+          this.submitted++;
+          if (historical && level < 3) this.imported++;
+        }
+      }
+      for (const d of g.draws) this.upload += d.flush(shadows);
+    }
+  }
+  dispose() {
+    this.alive = false;
+    for (const g of this.groups) for (const d of g.draws) d.dispose();
+    for (const models of this.models.values()) disposeKit(models);
+    this.models.clear();
+  }
+}

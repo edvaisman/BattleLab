@@ -1,0 +1,132 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { UnitTypeId } from '@battlelab/scenario-schema';
+
+export type Kit = 'rome' | 'athens' | 'carthage' | 'medieval';
+export interface Model {
+  geometry: THREE.BufferGeometry;
+  atlas: THREE.Texture;
+  motion: THREE.DataTexture;
+}
+
+export function kitFor(faction: string, unit: UnitTypeId): Kit | undefined {
+  if (unit !== 'heavy_infantry' && unit !== 'sword_cohort' && unit !== 'spear_phalanx') return;
+  if (faction === 'early_norse') return 'medieval';
+  if (faction === 'roman_republic' && unit !== 'spear_phalanx') return 'rome';
+  if (faction === 'classical_greece' && unit !== 'sword_cohort') return 'athens';
+  if (faction === 'carthage' && unit !== 'sword_cohort') return 'carthage';
+}
+
+export async function loadKit(kit: Kit) {
+  const url = new URL('packs/0ad/' + kit + '.glb', document.baseURI);
+  const { scene } = await new GLTFLoader().loadAsync(url.href);
+  return [0, 1, 2].map((lod) => {
+    const mesh = scene.getObjectByName('LOD' + lod) as THREE.Mesh<
+      THREE.BufferGeometry,
+      THREE.MeshStandardMaterial
+    >;
+    const geometry = mesh.geometry;
+    const base = geometry.attributes.position;
+    const targets = geometry.morphAttributes.position;
+    const atlas = mesh.material.map;
+    if (!atlas || !targets || targets.length !== 32 || !geometry.morphTargetsRelative)
+      throw new Error('Invalid baked animation');
+    // Pack once per model, independent of population. Each texel is one absolute XYZ pose.
+    const data = new Uint16Array(base.count * targets.length * 4);
+    targets.forEach((frame, row) => {
+      for (let v = 0; v < base.count; v++) {
+        for (let c = 0; c < 3; c++)
+          data[(row * base.count + v) * 4 + c] = THREE.DataUtils.toHalfFloat(
+            base.getComponent(v, c) + frame.getComponent(v, c),
+          );
+      }
+    });
+    const motion = new THREE.DataTexture(
+      data,
+      base.count,
+      targets.length,
+      THREE.RGBAFormat,
+      THREE.HalfFloatType,
+    );
+    motion.needsUpdate = true;
+    geometry.morphAttributes = {};
+    mesh.material.dispose();
+    return { geometry, atlas, motion };
+  });
+}
+
+export function disposeKit(models: Model[]) {
+  for (const model of models) {
+    model.geometry.dispose();
+    model.motion.dispose();
+  }
+  for (const atlas of new Set(models.map((m) => m.atlas))) {
+    atlas.dispose();
+    if (atlas.image instanceof ImageBitmap) atlas.image.close();
+  }
+}
+
+const pose = `
+attribute vec4 aPose;
+vec3 orient(vec3 p) {
+  float s=sin(aPose.w), c=cos(aPose.w);
+  return vec3(c*p.x+s*p.z,p.y,c*p.z-s*p.x);
+}
+`;
+const vat = `
+attribute vec4 aAnim;
+attribute vec4 aTeamTint;
+uniform highp sampler2D motion;
+varying vec4 cloth;
+vec3 animated() {
+  float clipId=aAnim.x;
+  bool falling=clipId>6.5;
+  bool walking=(clipId>0.5 && clipId<2.5) || (clipId>5.5 && !falling);
+  int row=falling?24:(walking?8:(clipId>2.5?16:0));
+  float f=falling?clamp(aAnim.w,0.,1.)*7.:fract(aAnim.y/6.2831853)*8.;
+  int a=int(f), b=falling?min(a+1,7):((a+1)%8);
+  vec3 p=texelFetch(motion,ivec2(gl_VertexID,row+a),0).xyz;
+  vec3 q=texelFetch(motion,ivec2(gl_VertexID,row+b),0).xyz;
+  return mix(p,q,fract(f));
+}
+`;
+
+// InstancedBufferGeometry avoids the implicit 64-byte instanceMatrix in InstancedMesh.
+// The shadow pass uses the same baked pose and compact world transform.
+export function installPose(material: THREE.Material, model?: Model, depth = false) {
+  const prior = material.onBeforeCompile.bind(material);
+  const key = material.customProgramCacheKey();
+  material.customProgramCacheKey = () => key + '-pose' + (model ? '-vat' : '') + (depth ? '-depth' : '');
+  material.onBeforeCompile = (shader, renderer) => {
+    prior(shader, renderer);
+    if (model) {
+      shader.uniforms.motion = { value: model.motion };
+      shader.vertexShader = shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        'vec3 transformed=animated(); cloth=aTeamTint;',
+      );
+      if (!depth)
+        shader.fragmentShader =
+          'varying vec4 cloth;\n' +
+          shader.fragmentShader.replace(
+            '#include <map_fragment>',
+            `
+        vec4 sampleColor=texture2D(map,vMapUv);
+        diffuseColor.rgb*=sampleColor.rgb*mix(cloth.rgb*cloth.a,vec3(1.),sampleColor.a);
+      `,
+          );
+    }
+    shader.vertexShader =
+      pose +
+      (model ? vat : '') +
+      shader.vertexShader
+        .replace(
+          '#include <defaultnormal_vertex>',
+          'objectNormal=orient(objectNormal);\n#include <defaultnormal_vertex>',
+        )
+        .replace(
+          '#include <project_vertex>',
+          'transformed=orient(transformed)+aPose.xyz;\n#include <project_vertex>',
+        );
+  };
+}

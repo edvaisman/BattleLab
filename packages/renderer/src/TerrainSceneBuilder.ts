@@ -254,6 +254,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
     canopyMesh.instanceMatrix.needsUpdate = true;
     if (canopyMesh.instanceColor) canopyMesh.instanceColor.needsUpdate = true;
     group.add(trunkMesh, canopyMesh);
+    disposables.push(trunkMesh, canopyMesh);
     disposables.push(trunkGeo, trunkMat, canopyGeo, canopyMat);
   }
 
@@ -274,6 +275,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
     }
     rockMesh.instanceMatrix.needsUpdate = true;
     group.add(rockMesh);
+    disposables.push(rockMesh);
     disposables.push(rockGeo, rockMat);
   }
 

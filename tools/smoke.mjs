@@ -50,6 +50,8 @@ try {
         document.querySelector('#viewport canvas'),
     );
     await mkdir('test-results', { recursive: true });
+    await wait(() => Number(document.querySelector("#perf-art").textContent) > 0);
+    await page.screenshot({path:"test-results/formations.png"});
     await click('[data-tab=left-io]');
     const downloading = page.waitForEvent('download');
     await click('#export-scenario-btn');

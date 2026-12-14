@@ -110,6 +110,14 @@ class BattleLabApp {
   constructor() {
     const viewport = el<HTMLDivElement>('viewport');
     this.renderer = new BattleRenderer(viewport);
+    const quality=el<HTMLSelectElement>('quality');
+    quality.value=matchMedia('(max-width: 800px)').matches?'mobile':'balanced';
+    const applyQuality=()=>{
+      this.renderer.setQuality(quality.value as 'mobile'|'balanced'|'cinematic');
+      el<HTMLElement>('toggle-shadows-btn').classList.toggle('active',quality.value==='cinematic');
+    };
+    quality.addEventListener('change',applyQuality);
+    applyQuality();
     this.chart = new TelemetryChart(el<HTMLCanvasElement>('telemetry-chart'));
     this.minimap = new MinimapCanvas(el<HTMLCanvasElement>('minimap-canvas'), (nx, nz) => {
       if (!this.sim) return;
@@ -517,6 +525,7 @@ class BattleLabApp {
       this.isPlaying = false;
       this.victoryShown = false;
       el<HTMLElement>('victory-banner').classList.add('hidden');
+      this.renderer.effects.clearParticles();
       this.driver.action({ type: 'seek', tick });
     });
 
@@ -1045,6 +1054,11 @@ class BattleLabApp {
     // Engine & Transparent Accounting Telemetry
     const pop = this.sim.getPopulationCounts();
     const rStats = this.renderer.getRenderStats();
+    el<HTMLElement>('perf-art').textContent = String(rStats.imported);
+    el<HTMLElement>('perf-lod').textContent = rStats.lod.join(' / ');
+    el<HTMLElement>('perf-culled').textContent = `${pop.totalRepresented-rStats.renderedAgents-rStats.hidden} / ${rStats.hidden}`;
+    el<HTMLElement>('perf-geometry').textContent = `${rStats.triangles.toLocaleString()} / ${Math.ceil(rStats.upload/1024)} KiB`;
+    el<HTMLElement>('perf-memory').textContent = `${rStats.memory.geometries} / ${rStats.memory.textures}`;
     const metrics = this.driver.metrics;
     el<HTMLElement>('perf-backend').textContent = this.driver.mode;
     el<HTMLElement>('perf-factor').textContent = `${(metrics?.factor ?? 0).toFixed(2)}× / ${this.speed}×`;

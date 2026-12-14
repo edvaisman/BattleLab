@@ -58,5 +58,15 @@
     "shieldColor": "#5c462b",
     "bannerSymbol": "horse",
     "description": "Mobile light infantry, swift cavalry wings, and enveloping skirmish tactics."
+  },
+  "early_norse": {
+    "id": "early_norse",
+    "name": "Norse host",
+    "era": "Early Medieval",
+    "primaryColor": "#27685a",
+    "secondaryColor": "#d8c897",
+    "shieldColor": "#25584d",
+    "bannerSymbol": "sun",
+    "description": "Early medieval Norse visual theme with abstract game statistics."
   }
 }

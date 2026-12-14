@@ -13,12 +13,6 @@
       name="description"
       content="Open-source interactive 3D mass battle simulation sandbox and experimental historical laboratory supporting 1,000 to 10,000 individually simulated combatants."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <div id="app">
@@ -28,7 +22,7 @@
       <header id="top-bar" class="glass-panel">
         <div class="brand-group">
           <h1 class="brand-title">BATTLELAB</h1>
-          <span class="version-tag">V1</span>
+          <span class="version-tag">V2</span>
           <select id="preset-select" aria-label="Select Battle Scenario Preset" title="Load a built-in historical or benchmark scenario"></select>
           <div class="segmented" role="group" aria-label="Workspace mode">
             <button id="mode-edit-btn" class="seg-btn active" type="button" title="Position and rotate formations on the 3D battlefield">Edit</button>
@@ -205,7 +199,9 @@
             <div id="io-status" class="status-note"></div>
           </div>
           <div class="divider-line"></div>
-          <div id="historical-dossier" class="dossier-box"></div>
+          <p class="helper-tip">Millennium A.D. art © 2015 The Council of Modders, Fallen Empire Studio, Scion Development. 0 A.D. art © 2009 <a href="http://www.wildfiregames.com/">Wildfire Games</a>, adapted by BattleLab under <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+            <a href="https://github.com/edvaisman/BattleLab/blob/main/ATTRIBUTIONS.md">All credits and changes</a></p>
+          <div id="historical-dossier"  class="dossier-box"></div>
         </div>
       </aside>
 
@@ -252,6 +248,12 @@
         </div>
 
         <div id="right-perf" class="tab-pane">
+          <label for="quality">Graphics quality</label>
+          <select class="select-input" id="quality">
+            <option value="mobile">Mobile · 0.85× pixels</option>
+            <option value="balanced" selected>Balanced · up to 1.25×</option>
+            <option value="cinematic">Cinematic · up to 2× + shadows</option>
+          </select>
           <div class="section-label"><span>Measured Runtime Telemetry</span></div>
           <div class="metrics-grid">
             <div class="metric-cell"><span class="m-label">FPS</span><strong id="perf-fps" class="mono-num">—</strong></div>
@@ -262,6 +264,11 @@
 
           <div class="section-label mt-10"><span>Population Accounting</span></div>
           <div class="accounting-list mono-num">
+            <div class="acc-row"><span>Historical models</span><strong id="perf-art"></strong></div>
+            <div class="acc-row"><span>Near / mid / far / tiny</span><strong id="perf-lod"></strong></div>
+            <div class="acc-row"><span>Culled / fallen hidden</span><strong id="perf-culled"></strong></div>
+            <div class="acc-row"><span>Triangles / unit upload</span><strong id="perf-geometry"></strong></div>
+            <div class="acc-row"><span>Geometries / textures</span><strong id="perf-memory"></strong></div>
             <div class="acc-row"><span>Backend</span><strong id="perf-backend"></strong></div>
             <div class="acc-row"><span>Actual / requested</span><strong id="perf-factor"></strong></div>
             <div class="acc-row"><span>Backlog / dropped</span><strong id="perf-backlog"></strong></div>
@@ -276,7 +283,7 @@
             <div class="acc-row"><span>Partial fingerprint</span><strong id="acc-hash">00000000</strong></div>
           </div>
           <p class="helper-tip mt-8">
-            V1 simulates every represented combatant individually at fixed 20 Hz with deterministic seeded PRNG. Aggregate hybrid tiers arrive in V4.
+            BattleLab simulates every represented combatant individually at fixed 20 Hz with deterministic seeded PRNG. Aggregate hybrid tiers arrive in V4.
           </p>
         </div>
       </aside>
@@ -334,7 +341,7 @@
           </div>
         </div>
 
-        <div class="rewind-group" title="Scrub timeline to rewind to captured 2s deterministic keyframes">
+        <div class="rewind-group" title="Drag to review. Play or step from the past to branch.">
           <span class="rewind-label">Timeline</span>
           <input id="rewind-slider" type="range" min="0" max="0" value="0" step="1" aria-label="Rewind Simulation Timeline" />
         </div>
