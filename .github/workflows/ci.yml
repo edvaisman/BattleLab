@@ -1,43 +1,62 @@
-name: CI
-
+name: Verify and publish
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat/astra-v2']
   pull_request:
     branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '25 4 * * 1'
+
+permissions:
+  contents: read
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          version: 12
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm validate:assets
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+        env:
+          VITE_BASE_PATH: /BattleLab/
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm smoke
+      - run: pnpm bench --quick --out=results.json
+      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: pnpm bench --history --out=results.json
+      - uses: actions/upload-artifact@v4
         with:
-          node-version: 22
-          cache: pnpm
+          name: measurements
+          path: |
+            results.json
+            test-results/*.png
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile || pnpm install
-
-      - name: Validate asset registry
-        run: pnpm validate:assets
-
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Run automated tests
-        run: pnpm test
-
-      - name: Build web application
-        run: pnpm build
-
-      - name: Smoke benchmark (1k agents)
-        run: pnpm bench -- --quick
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Check deployed subpath
+        run: curl --fail --location --retry 5 --retry-all-errors "${{ steps.deployment.outputs.page_url }}" | grep -q 'id="viewport"'

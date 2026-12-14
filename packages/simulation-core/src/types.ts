@@ -161,8 +161,10 @@ export interface SimSnapshot {
   projVel: Float32Array;
   projMeta: Float32Array;
   projFlags: Uint32Array;
-  fortHp: Float32Array;
+  fortHp: Float64Array;
+  assumptions: import('@battlelab/scenario-schema').SimulationAssumptions;
   formations: Array<{
+    stance: TacticalStance;
     aliveCount: number;
     routingCount: number;
     engagedCount: number;

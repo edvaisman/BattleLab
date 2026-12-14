@@ -116,7 +116,7 @@ export class BattleAnalytics {
         assumptions: sim.assumptions,
         finalTimeSec: sim.time,
         finalTick: sim.tick,
-        stateHash: sim.getStateHash(),
+        partialFingerprint: sim.getStateHash(),
         winnerArmyId: sim.winnerArmyId,
         armySummaries: sim.getArmySummaries(),
         samples: this.samples,

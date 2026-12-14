@@ -107,7 +107,8 @@
             <span>Deployed Formations</span>
             <span id="total-agents-badge" class="mono-num muted">0 agents</span>
           </div>
-          <div id="formation-list" class="formation-list"></div>
+          <p class="helper-tip hidden" id="setup-lock">Reset to edit. Reviewing preserves history until you play or step from an earlier tick.</p>
+          <div id="formation-list"  class="formation-list"></div>
 
           <div id="formation-inspector" class="sub-card">
             <div class="section-label">
@@ -261,13 +262,14 @@
 
           <div class="section-label mt-10"><span>Population Accounting</span></div>
           <div class="accounting-list mono-num">
+            <div class="acc-row"><span>Retained replay</span><strong id="perf-history"></strong></div>
             <div class="acc-row"><span>Total Represented</span><strong id="acc-total">0</strong></div>
             <div class="acc-row"><span>Individually Simulated</span><strong id="acc-indiv">0</strong></div>
             <div class="acc-row"><span>Aggregate Simulated</span><strong id="acc-agg">0</strong></div>
-            <div class="acc-row"><span>Visually Rendered</span><strong id="acc-rendered">0</strong></div>
+            <div class="acc-row"><span>Submitted agents</span><strong id="acc-rendered">0</strong></div>
             <div class="acc-row"><span>Alive / Routing</span><strong id="acc-alive">0 / 0</strong></div>
             <div class="acc-row"><span>Active Projectiles</span><strong id="acc-proj">0</strong></div>
-            <div class="acc-row"><span>State Hash</span><strong id="acc-hash">00000000</strong></div>
+            <div class="acc-row"><span>Partial fingerprint</span><strong id="acc-hash">00000000</strong></div>
           </div>
           <p class="helper-tip mt-8">
             V1 simulates every represented combatant individually at fixed 20 Hz with deterministic seeded PRNG. Aggregate hybrid tiers arrive in V4.

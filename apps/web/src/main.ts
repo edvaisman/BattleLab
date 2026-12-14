@@ -13,6 +13,8 @@ import {
   getDefaultScenario,
   getPresetById,
   parseScenarioJson,
+  validateScenario,
+  MAX_JSON_BYTES,
   serializeScenario,
   type ArmyId,
   type BattlefieldSize,
@@ -59,6 +61,7 @@ function el<T extends HTMLElement>(id: string): T {
 class BattleLabApp {
   private scenario: ScenarioV1 = getDefaultScenario();
   private sim!: BattleSimulation;
+  private accepted!: ScenarioV1;
   private readonly analytics = new BattleAnalytics(0.5);
   private readonly renderer: BattleRenderer;
   private readonly minimap: MinimapCanvas;
@@ -187,7 +190,7 @@ class BattleLabApp {
       card.className = 'assumption-card';
       const badgeLabel =
         meta.category === 'empirical'
-          ? 'EMPIRICAL'
+          ? 'MODEL ASSUMPTION'
           : meta.category === 'historical_interpretation'
             ? 'HISTORICAL'
             : 'ABSTRACTION';
@@ -210,7 +213,9 @@ class BattleLabApp {
         const v = Number(input.value);
         valEl.textContent = `${v.toFixed(1)}${meta.unit}`;
         this.scenario.assumptions[meta.key] = v;
-        this.sim.updateAssumptions({ [meta.key]: v });
+      });
+      input.addEventListener('change', () => {
+        this.rebuildSimulation(false);
       });
     }
   }
@@ -279,7 +284,7 @@ class BattleLabApp {
     for (const armyId of [0, 1] as ArmyId[]) {
       el<HTMLInputElement>(`army${armyId}-name-input`).addEventListener('change', (e) => {
         this.scenario.armies[armyId].name = (e.target as HTMLInputElement).value.trim() || `Army ${armyId + 1}`;
-        this.syncHeaderAndScenarioForms();
+        this.rebuildSimulation(false);
       });
       el<HTMLInputElement>(`army${armyId}-color-input`).addEventListener('input', (e) => {
         this.scenario.armies[armyId].primaryColor = (e.target as HTMLInputElement).value;
@@ -338,10 +343,7 @@ class BattleLabApp {
       const f = this.scenario.formations[this.selectedFormationIndex];
       if (!f) return;
       f.stance = (e.target as HTMLSelectElement).value as TacticalStance;
-      if (this.sim.formations[this.selectedFormationIndex]) {
-        this.sim.formations[this.selectedFormationIndex].stance = f.stance;
-      }
-      this.syncFormationList();
+      this.rebuildSimulation(false);
     });
     el<HTMLInputElement>('edit-form-facing').addEventListener('input', (e) => {
       const deg = Number((e.target as HTMLInputElement).value);
@@ -421,6 +423,7 @@ class BattleLabApp {
     // Save / Load Scenario JSON
     el<HTMLInputElement>('scenario-name-input').addEventListener('change', (e) => {
       this.scenario.name = (e.target as HTMLInputElement).value.trim() || 'Custom Battle';
+      this.rebuildSimulation(false);
     });
     el<HTMLButtonElement>('export-scenario-btn').addEventListener('click', () => {
       const json = serializeScenario(this.scenario);
@@ -435,7 +438,19 @@ class BattleLabApp {
       const input = e.target as HTMLInputElement;
       const file = input.files?.[0];
       if (!file) return;
-      const text = await file.text();
+      input.value = '';
+      const status = el<HTMLElement>('io-status');
+      if (file.size > MAX_JSON_BYTES) {
+        status.textContent = 'Error: file exceeds 256 KiB';
+        return;
+      }
+      let text: string;
+      try {
+        text = await file.text();
+      } catch {
+        status.textContent = 'Error: could not read file';
+        return;
+      }
       const res = parseScenarioJson(text);
       if (!res.ok || !res.value) {
         el<HTMLElement>('io-status').textContent = `Error: ${res.errors[0] ?? 'Invalid scenario'}`;
@@ -449,14 +464,14 @@ class BattleLabApp {
     // Assumptions reset & friendly fire
     el<HTMLButtonElement>('reset-assumptions-btn').addEventListener('click', () => {
       this.scenario.assumptions = { ...DEFAULT_ASSUMPTIONS };
-      this.sim.updateAssumptions(this.scenario.assumptions);
+      this.rebuildSimulation(false);
       this.syncAssumptionsUi();
       this.showToast('Reset simulation assumptions to defaults');
     });
     el<HTMLInputElement>('friendly-fire-check').addEventListener('change', (e) => {
       const checked = (e.target as HTMLInputElement).checked;
       this.scenario.assumptions.friendlyFire = checked;
-      this.sim.updateAssumptions({ friendlyFire: checked });
+      this.rebuildSimulation(false);
     });
 
     // Analytics export
@@ -481,12 +496,11 @@ class BattleLabApp {
 
     // Rewind timeline scrubber
     el<HTMLInputElement>('rewind-slider').addEventListener('input', (e) => {
-      const idx = Number((e.target as HTMLInputElement).value);
-      const snap = this.sim.snapshots[idx];
-      if (!snap) return;
+      const tick = Number((e.target as HTMLInputElement).value);
       this.setPlaying(false);
-      this.sim.restoreSnapshot(snap);
-      this.analytics.truncateAfter(this.sim.time);
+      this.sim.seek(tick);
+      this.accumulator = 0;
+      this.setPlaying(false);
       this.victoryShown = this.sim.winnerArmyId >= 0;
       el<HTMLElement>('victory-banner').classList.add('hidden');
       this.renderer.syncAgents(this.sim, 1.0, this.inspectedAgentId);
@@ -521,7 +535,7 @@ class BattleLabApp {
 
     dom.addEventListener('mousedown', (e) => {
       if (e.button !== 0) return;
-      const pick = this.renderer.pickScene(e.clientX, e.clientY, this.editMode && !this.isPlaying);
+      const pick = this.renderer.pickScene(e.clientX, e.clientY, this.editMode && !this.isPlaying && !this.sim.historyStats.last);
 
       if (pick.kind === 'gizmo_rotate' && pick.formationIndex >= 0) {
         this.selectedFormationIndex = pick.formationIndex;
@@ -545,7 +559,7 @@ class BattleLabApp {
         return;
       }
 
-      if (pick.kind === 'terrain' && (!this.editMode || this.isPlaying)) {
+      if (pick.kind === 'terrain' && (!this.editMode || this.isPlaying || this.sim.historyStats.last > 0)) {
         // Click individual soldier on battlefield to inspect
         const hitAgent = this.sim.pickNearestAgent(pick.worldX, pick.worldZ, 5.5);
         this.inspectedAgentId = hitAgent;
@@ -638,6 +652,21 @@ class BattleLabApp {
   }
 
   private rebuildSimulation(resetCamera: boolean): void {
+    const result = validateScenario(this.scenario);
+    if (!result.ok || !result.value) {
+      this.scenario = structuredClone(this.accepted);
+      this.selectedFormationIndex = Math.min(this.scenario.formations.length-1,this.selectedFormationIndex);
+      this.syncHeaderAndScenarioForms();
+      this.syncFormationList();
+      this.syncSelectedFormationInspector();
+      this.syncTerrainControls();
+      this.syncAssumptionsUi();
+      this.showToast(result.errors[0]);
+      return;
+    }
+    this.scenario = result.value;
+    this.accepted = structuredClone(this.scenario);
+    this.dragAction = 'none';
     this.setPlaying(false);
     this.accumulator = 0;
     this.victoryShown = false;
@@ -648,6 +677,7 @@ class BattleLabApp {
     }
 
     this.sim = new BattleSimulation(this.scenario, true);
+    this.setPlaying(false);
     this.analytics.reset();
     this.analytics.record(this.sim, true);
 
@@ -662,20 +692,40 @@ class BattleLabApp {
   }
 
   private setEditMode(enabled: boolean): void {
+    if (enabled && (this.isPlaying || this.sim.historyStats.last)) {
+      this.showToast('Reset the battle to edit the starting conditions');
+      return;
+    }
     this.editMode = enabled;
     el<HTMLButtonElement>('mode-edit-btn').classList.toggle('active', enabled);
     el<HTMLButtonElement>('mode-observe-btn').classList.toggle('active', !enabled);
     this.renderer.effects.setGizmosVisible(enabled && !this.isPlaying, this.selectedFormationIndex);
   }
 
+  private lockSetup(locked: boolean): void {
+    document.querySelectorAll<HTMLInputElement>(
+      '#reroll-seed-btn, #mode-edit-btn, #scenario-name-input, :is(#left-formations, #left-terrain, #right-assumptions) :is(input, select, button)'
+    ).forEach(node => node.disabled = locked);
+    if (locked && this.editMode) this.setEditMode(false);
+    el<HTMLElement>('setup-lock').classList.toggle('hidden', !locked);
+  }
+
+  private branchIfReviewing(): void {
+    if (this.sim.tick >= this.sim.historyStats.last) return;
+    this.sim.branchHere();
+    this.analytics.truncateAfter(this.sim.time);
+  }
+
   private setPlaying(playing: boolean): void {
+    if (playing) this.branchIfReviewing();
+    this.lockSetup(playing || !!this.sim?.historyStats.last);
     this.isPlaying = playing;
     const btn = el<HTMLButtonElement>('play-pause-btn');
     if (playing) {
       btn.textContent = '⏸ Pause';
       this.renderer.effects.setGizmosVisible(false, this.selectedFormationIndex);
     } else {
-      btn.textContent = this.sim && this.sim.tick > 0 ? '▶ Resume' : '▶ Start Battle';
+      btn.textContent = this.sim && this.sim.tick < this.sim.historyStats.last ? '▶ Branch here' : this.sim && this.sim.tick > 0 ? '▶ Resume' : '▶ Start Battle';
       this.renderer.effects.setGizmosVisible(this.editMode && this.sim?.tick === 0, this.selectedFormationIndex);
     }
   }
@@ -691,6 +741,8 @@ class BattleLabApp {
 
   private stepOnce(): void {
     this.setPlaying(false);
+    this.branchIfReviewing();
+    this.lockSetup(true);
     const t0 = performance.now();
     this.sim.step(FIXED_DT, true);
     this.simMsSmoothed = performance.now() - t0;
@@ -798,7 +850,7 @@ class BattleLabApp {
         this.selectedFormationIndex = idx;
         this.syncFormationList();
         this.syncSelectedFormationInspector();
-        this.renderer.effects.setGizmosVisible(this.editMode && !this.isPlaying, idx);
+        this.renderer.effects.setGizmosVisible(this.editMode && !this.isPlaying && !this.sim.historyStats.last, idx);
         this.renderer.cameraController.focusPoint(f.x, f.z, this.sim.terrain);
       });
       list.appendChild(row);
@@ -818,12 +870,12 @@ class BattleLabApp {
     const countInput = el<HTMLInputElement>('edit-form-count');
     if (f.unitType === 'siege_onager') {
       countInput.min = '1';
-      countInput.max = '24';
+      countInput.max = '40';
       countInput.step = '1';
     } else {
-      countInput.min = '10';
-      countInput.max = '2500';
-      countInput.step = '10';
+      countInput.min = '1';
+      countInput.max = '4000';
+      countInput.step = '1';
     }
     countInput.value = String(f.count);
     el<HTMLElement>('edit-form-count-val').textContent = String(f.count);
@@ -922,7 +974,7 @@ class BattleLabApp {
     el<HTMLElement>('insp-kills').textContent = `Kills ${info.kills}`;
   }
 
-  private updateLiveHud(forceTable = false): void {
+  private updateLiveHud(_forceTable = false): void {
     const [a0, a1] = this.sim.getArmySummaries();
     el<HTMLElement>('army0-count').textContent = a0.alive.toLocaleString();
     el<HTMLElement>('army1-count').textContent = a1.alive.toLocaleString();
@@ -933,11 +985,12 @@ class BattleLabApp {
 
     // Rewind slider bounds
     const slider = el<HTMLInputElement>('rewind-slider');
-    const maxSnap = Math.max(0, this.sim.snapshots.length - 1);
-    slider.max = String(maxSnap);
-    if (this.isPlaying || forceTable) {
-      slider.value = String(maxSnap);
-    }
+    const history = this.sim.historyStats;
+    slider.min = String(history.first);
+    slider.max = String(history.last);
+    slider.value = String(this.sim.tick);
+    slider.title = `Review ${formatTime(history.first * FIXED_DT)} – ${formatTime(history.last * FIXED_DT)}. Play or step here to branch.`;
+    el<HTMLElement>('perf-history').textContent = `${history.seconds.toFixed(1)} s · ${(history.bytes / 1048576).toFixed(1)} MiB`;
 
     // Live population & cohesion chart
     this.chart.render(

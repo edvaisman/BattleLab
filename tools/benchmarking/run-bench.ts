@@ -82,7 +82,7 @@ for (const size of sizes) {
       if (sim.tick >= start) throw new Error('Windows must be ordered and disjoint');
       while (sim.tick < start - 1) sim.step(FIXED_DT, history);
       const before = sim.getPopulationCounts();
-      const times = [];
+      const times: number[] = [];
       let peakProjectiles = 0, saturatedTicks = 0, peakEngaged = 0, overBudget = 0;
       while (sim.tick < end) {
         const t = performance.now();

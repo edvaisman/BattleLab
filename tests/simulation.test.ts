@@ -88,7 +88,7 @@ describe('Scenario Schema Validation & Serialization', () => {
 });
 
 describe('Simulation Determinism, Accounting & Core Invariants', () => {
-  it('produces bit-identical state hashes across independent runs with the same seed', () => {
+  it('produces matching full-state digests across independent runs with the same seed', () => {
     const scenario = getDefaultScenario();
     const simA = new BattleSimulation(scenario, false);
     const simB = new BattleSimulation(scenario, false);
@@ -98,7 +98,7 @@ describe('Simulation Determinism, Accounting & Core Invariants', () => {
       simB.step(FIXED_DT, false);
     }
 
-    expect(simA.getStateHash()).toBe(simB.getStateHash());
+    expect(simA.getStateDigest()).toBe(simB.getStateDigest());
     expect(simA.getArmySummaries()).toEqual(simB.getArmySummaries());
   });
 
@@ -113,7 +113,7 @@ describe('Simulation Determinism, Accounting & Core Invariants', () => {
       sim1.step(FIXED_DT, false);
       sim2.step(FIXED_DT, false);
     }
-    expect(sim1.getStateHash()).not.toBe(sim2.getStateHash());
+    expect(sim1.getStateDigest()).not.toBe(sim2.getStateDigest());
   });
 
   it('maintains exact population accounting and finite states throughout prolonged combat', () => {
@@ -150,18 +150,19 @@ describe('Simulation Determinism, Accounting & Core Invariants', () => {
 
     for (let t = 0; t < 80; t++) sim.step(FIXED_DT, true);
     const snapAt80 = sim.captureSnapshot();
-    const hashAt80 = sim.getStateHash();
+    const hashAt80 = sim.getStateDigest();
 
     for (let t = 0; t < 100; t++) sim.step(FIXED_DT, true);
-    const hashAt180First = sim.getStateHash();
+    const hashAt180First = sim.getStateDigest();
 
     // Rewind to tick 80 and replay 100 ticks
     sim.restoreSnapshot(snapAt80);
     expect(sim.tick).toBe(80);
-    expect(sim.getStateHash()).toBe(hashAt80);
+    expect(sim.getStateDigest()).toBe(hashAt80);
+    sim.branchHere();
 
     for (let t = 0; t < 100; t++) sim.step(FIXED_DT, true);
-    expect(sim.getStateHash()).toBe(hashAt180First);
+    expect(sim.getStateDigest()).toBe(hashAt180First);
   });
 });
 

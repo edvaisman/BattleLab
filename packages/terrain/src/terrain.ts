@@ -588,15 +588,15 @@ export class BattlefieldTerrain {
     return { x: nx, z: nz, hitObstacle };
   }
 
-  cloneFortificationHp(): Float32Array {
-    const out = new Float32Array(this.fortifications.length);
+  cloneFortificationHp(): Float64Array {
+    const out = new Float64Array(this.fortifications.length);
     for (let i = 0; i < this.fortifications.length; i++) {
       out[i] = this.fortifications[i].hp;
     }
     return out;
   }
 
-  restoreFortificationHp(hpArr: Float32Array): void {
+  restoreFortificationHp(hpArr: Float64Array): void {
     for (let i = 0; i < this.fortifications.length && i < hpArr.length; i++) {
       this.fortifications[i].hp = hpArr[i];
       this.fortifications[i].breached = hpArr[i] <= 0;
