@@ -1,18 +1,38 @@
 import { it, expect } from 'vitest';
-import { getDefaultScenario, getPresetById, validateScenario, serializeScenario, parseScenarioJson } from '@battlelab/scenario-schema';
+import {
+  getDefaultScenario,
+  getPresetById,
+  validateScenario,
+  serializeScenario,
+  parseScenarioJson,
+} from '@battlelab/scenario-schema';
 import { BattleSimulation, SeededRng } from '@battlelab/simulation-core';
 
 function small() {
   const s = getDefaultScenario();
   s.formations = s.armies.map((army) => ({
-    ...s.formations[0], armyId: army.id, id: 'test' + army.id, count: 40, x: 0,
-    facing: army.id ? 0 : Math.PI, z: army.id ? -3 : 3,
+    ...s.formations[0],
+    armyId: army.id,
+    id: 'test' + army.id,
+    count: 40,
+    x: 0,
+    facing: army.id ? 0 : Math.PI,
+    z: army.id ? -3 : 3,
   }));
   return s;
 }
 it('rejects malformed catalogs, types, coordinates and allocations at both boundaries', () => {
-  for (const patch of [{id:'toString'}, {unitType:'constructor'}, {unitType:['archers']},
-    {shape:'__proto__'}, {count:0.5}, {count:4001}, {count:NaN}, {x:Infinity}, {armyId:1}]) {
+  for (const patch of [
+    { id: 'toString' },
+    { unitType: 'constructor' },
+    { unitType: ['archers'] },
+    { shape: '__proto__' },
+    { count: 0.5 },
+    { count: 4001 },
+    { count: NaN },
+    { x: Infinity },
+    { armyId: 1 },
+  ]) {
     const s = small();
     Object.assign(s.formations[0], patch);
     expect(validateScenario(s).ok).toBe(false);
@@ -22,37 +42,41 @@ it('rejects malformed catalogs, types, coordinates and allocations at both bound
     const s = small();
     s.armies[0].factionId = key;
     expect(validateScenario(s).ok).toBe(false);
-    Object.assign(s.terrain, {preset:key});
+    Object.assign(s.terrain, { preset: key });
     expect(validateScenario(s).errors.join()).toContain('terrain preset');
   }
   const s = small();
-  Object.assign(s.assumptions, {friendlyFire:'false'});
+  Object.assign(s.assumptions, { friendlyFire: 'false' });
   expect(validateScenario(s).ok).toBe(false);
-  expect(parseScenarioJson('"'+ '漢'.repeat(100000)+'"').errors[0]).toContain('byte');
+  expect(parseScenarioJson('"' + '漢'.repeat(100000) + '"').errors[0]).toContain('byte');
   const large = small();
-  large.formations = Array.from({length: 8}, (_,i) => ({...large.formations[i%2], id:'f'+i, count:3750}));
+  large.formations = Array.from({ length: 8 }, (_, i) => ({
+    ...large.formations[i % 2],
+    id: 'f' + i,
+    count: 3750,
+  }));
   expect(parseScenarioJson(serializeScenario(large)).value).toEqual(large);
   large.formations[0].count++;
   expect(() => new BattleSimulation(large)).toThrow(/30000/);
 });
 it('preserves the unsnapped head during preview, forks only on request, and bounds repeated rewinds', () => {
   const sim = new BattleSimulation(small(), true, 60000);
-  for (let t=0;t<1057;t++) sim.step();
+  for (let t = 0; t < 1057; t++) sim.step();
   const head = sim.getStateDigest();
   const stats = sim.historyStats;
   expect(stats.first).toBeGreaterThan(0);
   expect(stats.bytes).toBeLessThanOrEqual(60000);
-  expect(() => sim.seek(stats.first-1)).toThrow();
-  for (let i=0;i<4;i++) {
-    sim.seek(stats.first+3);
+  expect(() => sim.seek(stats.first - 1)).toThrow();
+  for (let i = 0; i < 4; i++) {
+    sim.seek(stats.first + 3);
     expect(() => sim.step()).toThrow(/branchHere/);
     sim.seek(stats.last);
     expect(sim.getStateDigest()).toBe(head);
     expect(sim.historyStats).toEqual(stats);
   }
-  sim.seek(stats.first+4);
+  sim.seek(stats.first + 4);
   sim.branchHere();
-  expect(sim.historyStats.last).toBe(stats.first+4);
+  expect(sim.historyStats.last).toBe(stats.first + 4);
   expect(() => sim.seek(stats.last)).toThrow();
   while (sim.tick < stats.last) sim.step();
   expect(sim.getStateDigest()).toBe(head);
@@ -61,10 +85,10 @@ it('replays active projectiles, wall precision, stance and assumptions through m
   const sim = new BattleSimulation(getPresetById('hilltop_siege')!);
   while (sim.tick < 600 && !sim.projCount) sim.step();
   expect(sim.projCount).toBeGreaterThan(0);
-  sim.terrain.damageFortification(0, .0123456789);
+  sim.terrain.damageFortification(0, 0.0123456789);
   const snap = sim.captureSnapshot();
   const digest = sim.getStateDigest();
-  sim.projVel[0] += .001;
+  sim.projVel[0] += 0.001;
   expect(sim.getStateDigest()).not.toBe(digest);
   sim.assumptions.friendlyFire = !sim.assumptions.friendlyFire;
   sim.formations[0].stance = 'hold';
@@ -74,7 +98,7 @@ it('replays active projectiles, wall precision, stance and assumptions through m
   const run = () => {
     sim.restoreSnapshot(snap);
     sim.terrain.damageFortification(0, 1e6);
-    for (let i=0;i<95;i++) sim.step(undefined, false);
+    for (let i = 0; i < 95; i++) sim.step(undefined, false);
     expect(sim.terrain.fortifications[0].breached).toBe(true);
     return sim.getStateDigest();
   };
@@ -87,22 +111,22 @@ it('keeps mirrored and swapped lifecycle totals exact during contact and routing
   let routed = false;
   const margins = [];
   for (const seed of [4, 187, 3001, 5002]) {
-    for (const swapped of [false,true]) {
+    for (const swapped of [false, true]) {
       const s = small();
       s.seed = seed;
       if (swapped) s.formations.reverse();
       const sim = new BattleSimulation(s);
-      for (let t=0;t<500;t++) {
+      for (let t = 0; t < 500; t++) {
         sim.step();
         const pop = sim.getPopulationCounts();
-        const [a,b] = sim.getArmySummaries();
+        const [a, b] = sim.getArmySummaries();
         expect(a.alive + b.alive).toBe(pop.alive);
         expect(a.routing + b.routing).toBe(pop.routing);
         expect(a.casualties + b.casualties).toBe(pop.dead);
         routed ||= pop.routing > 0;
       }
-      const [a,b] = sim.getArmySummaries();
-      margins.push(a.alive-b.alive);
+      const [a, b] = sim.getArmySummaries();
+      margins.push(a.alive - b.alive);
       const end = sim.getStateDigest();
       sim.seek(210);
       sim.seek(500);

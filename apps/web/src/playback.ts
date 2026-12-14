@@ -1,0 +1,254 @@
+import {
+  BattleSimulation,
+  FIXED_DT,
+  MAX_PROJECTILES,
+  type BattleEvent,
+  type SimSnapshot,
+} from '@battlelab/simulation-core';
+import type { ScenarioV1 } from '@battlelab/scenario-schema';
+import { BattleAnalytics, type TelemetrySample } from '@battlelab/analytics';
+
+export type Action =
+  | { type: 'play'; speed: number }
+  | { type: 'pause' | 'step' }
+  | { type: 'seek'; tick: number };
+export type Command =
+  | { type: 'init'; scenario: ScenarioV1; generation: number; budget: number }
+  | { type: 'recycle'; buffer: ArrayBuffer }
+  | (Action & { sequence: number });
+export interface Frame {
+  generation: number;
+  sequence: number;
+  serial: number;
+  buffer: ArrayBuffer;
+  tick: number;
+  winner: number;
+  rng: number;
+  projectiles: number;
+  bytes: number;
+  formation: SimSnapshot['formations'];
+  walls: Float64Array;
+  stats: BattleSimulation['historyStats'];
+  events: BattleEvent[];
+  samples: TelemetrySample[];
+  stepMs: number;
+  backlog: number;
+  dropped: number;
+  factor: number;
+  sentAt: number;
+}
+
+// Wall seconds are accumulated in simulation time. Only excess above 250ms is dropped.
+// One tick per turn keeps pause, reset and seek commands responsive under overload.
+export class FixedClock {
+  last = 0;
+  speed = 0;
+  debt = 0;
+  dropped = 0;
+  factor = 0;
+  private elapsed = 0;
+  private ticks = 0;
+  set(now: number, speed: number) {
+    this.last = now;
+    this.speed = speed;
+    this.debt = 0;
+    this.elapsed = this.ticks = this.factor = 0;
+  }
+  advance(now: number) {
+    const delta = Math.max(0, now - this.last) / 1000;
+    this.last = now;
+    if (!this.speed) return false;
+    this.elapsed += delta;
+    this.debt += delta * this.speed;
+    if (this.debt > 0.25) {
+      this.dropped += (this.debt - 0.25) / this.speed;
+      this.debt = 0.25;
+    }
+    const step = this.debt + 1e-9 >= FIXED_DT;
+    if (step) {
+      this.debt = Math.max(0, this.debt - FIXED_DT);
+      this.ticks++;
+    }
+    if (this.elapsed >= 0.5) {
+      this.factor = (this.ticks * FIXED_DT) / this.elapsed;
+      this.elapsed = this.ticks = 0;
+    }
+    return step;
+  }
+}
+
+// Per soldier: world pose, clip/phase/fall, HP, stamina, identity and two packed counters.
+// Only live projectile slots travel. Neither history nor solver buffers leave the owner.
+const STRIDE = 11;
+export function encode(sim: BattleSimulation, buffer: ArrayBuffer) {
+  const f = new Float32Array(buffer),
+    u = new Uint32Array(buffer);
+  for (let i = 0, k = 0; i < sim.agentCount; i++, k += STRIDE) {
+    const j = i * 4;
+    f[k] = sim.kinematicsA[j];
+    f[k + 1] = sim.kinematicsB[j];
+    f[k + 2] = sim.kinematicsA[j + 1];
+    f[k + 3] = sim.kinematicsB[j + 1];
+    f[k + 4] = sim.animLive[j];
+    f[k + 5] = sim.animLive[j + 1];
+    f[k + 6] = sim.animLive[j + 3];
+    f[k + 7] = sim.hp[i];
+    f[k + 8] = sim.stamina[i];
+    u[k + 9] = sim.identityPacked[i];
+    u[k + 10] = (sim.ammo[i] << 16) | sim.agentKills[i];
+  }
+  let offset = sim.agentCount * STRIDE;
+  for (const data of [sim.projPos, sim.projPrev, sim.projVel]) {
+    f.set(data.subarray(0, sim.projCount * 3), offset);
+    offset += sim.projCount * 3;
+  }
+  u.set(sim.projFlags.subarray(0, sim.projCount), offset);
+  return (offset + sim.projCount) * 4;
+}
+
+export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean) {
+  const f = new Float32Array(frame.buffer),
+    u = new Uint32Array(frame.buffer);
+  const dt = (frame.tick - view.tick) * FIXED_DT;
+  for (let i = 0, k = 0; i < view.agentCount; i++, k += STRIDE) {
+    const j = i * 4,
+      a = view.kinematicsA,
+      b = view.kinematicsB,
+      p = view.prevPose;
+    p[j] = snap ? f[k] : a[j];
+    p[j + 1] = snap ? f[k + 2] : a[j + 1];
+    p[j + 2] = snap ? f[k + 3] : b[j + 1];
+    a[j] = f[k];
+    b[j] = f[k + 1];
+    a[j + 1] = f[k + 2];
+    b[j + 1] = f[k + 3];
+    a[j + 2] = dt > 0 ? (a[j] - p[j]) / dt : 0;
+    a[j + 3] = dt > 0 ? (a[j + 1] - p[j + 1]) / dt : 0;
+    view.animLive[j] = f[k + 4];
+    view.animLive[j + 1] = f[k + 5];
+    view.animLive[j + 3] = f[k + 6];
+    view.hp[i] = f[k + 7];
+    view.stamina[i] = f[k + 8];
+    view.identityPacked[i] = u[k + 9];
+    view.ammo[i] = u[k + 10] >>> 16;
+    view.agentKills[i] = u[k + 10] & 65535;
+  }
+  view.projCount = frame.projectiles;
+  let offset = view.agentCount * STRIDE;
+  for (const data of [view.projPos, view.projPrev, view.projVel]) {
+    const end = offset + view.projCount * 3;
+    data.set(f.subarray(offset, end));
+    offset = end;
+  }
+  view.projFlags.set(u.subarray(offset, offset + view.projCount));
+  view.terrain.restoreFortificationHp(frame.walls);
+  frame.formation.forEach((state, i) => Object.assign(view.formations[i], state));
+  view.tick = frame.tick;
+  view.time = view.tick * FIXED_DT;
+  view.winnerArmyId = frame.winner;
+  view.rng.setState(frame.rng);
+}
+
+export class Playback {
+  private sim!: BattleSimulation;
+  private generation = 0;
+  private sequence = 0;
+  private serial = 0;
+  private timer?: ReturnType<typeof setTimeout>;
+  private clock = new FixedClock();
+  private buffers: ArrayBuffer[] = [];
+  private dirty = false;
+  private stepMs = 0;
+  private lastSend = -Infinity;
+  private readonly analytics = new BattleAnalytics();
+  constructor(private send: (frame: Frame) => void) {}
+  dispose() {
+    clearTimeout(this.timer);
+    this.clock.speed = 0;
+  }
+  command(cmd: Command) {
+    if (cmd.type === 'recycle') {
+      this.buffers.push(cmd.buffer);
+      if (this.dirty) this.publish();
+      return;
+    }
+    this.dispose();
+    if (cmd.type === 'init') {
+      this.generation = cmd.generation;
+      this.sim = new BattleSimulation(cmd.scenario, true, cmd.budget);
+      const capacity = 4 * (this.sim.agentCount * STRIDE + MAX_PROJECTILES * 10);
+      this.buffers = [new ArrayBuffer(capacity), new ArrayBuffer(capacity)];
+      this.analytics.record(this.sim, true);
+      this.publish();
+      return;
+    }
+    this.sequence = cmd.sequence;
+    const sim = this.sim;
+    if (cmd.type === 'seek') {
+      const { first, last } = sim.historyStats;
+      sim.seek(Math.max(first, Math.min(last, cmd.tick)));
+    }
+    if (cmd.type === 'step' || cmd.type === 'play') {
+      if (sim.tick < sim.historyStats.last) {
+        sim.branchHere();
+        this.analytics.truncateAfter(sim.time);
+      }
+      if (cmd.type === 'step') this.step();
+    }
+    this.clock.set(performance.now(), cmd.type === 'play' ? cmd.speed : 0);
+    this.publish();
+    if (this.clock.speed) this.schedule();
+  }
+  private step() {
+    const start = performance.now();
+    this.sim.step();
+    this.stepMs = performance.now() - start;
+    this.analytics.record(this.sim);
+    if (this.sim.winnerArmyId >= 0) this.clock.speed = 0;
+    this.dirty = true;
+  }
+  private schedule() {
+    const delay =
+      ((FIXED_DT - this.clock.debt) * 1000) / this.clock.speed - (performance.now() - this.clock.last);
+    this.timer = setTimeout(
+      () => {
+        if (this.clock.advance(performance.now())) this.step();
+        if (this.dirty && (!this.clock.speed || performance.now() - this.lastSend >= 30)) this.publish();
+        if (this.clock.speed) this.schedule();
+      },
+      Math.max(0, delay),
+    );
+  }
+  private publish() {
+    const buffer = this.buffers.pop();
+    if (!buffer) {
+      this.dirty = true;
+      return;
+    }
+    this.dirty = false;
+    const sim = this.sim;
+    const bytes = encode(sim, buffer);
+    this.lastSend = performance.now();
+    this.send({
+      buffer,
+      bytes,
+      generation: this.generation,
+      sequence: this.sequence,
+      serial: ++this.serial,
+      tick: sim.tick,
+      winner: sim.winnerArmyId,
+      rng: sim.rng.getState(),
+      projectiles: sim.projCount,
+      stats: sim.historyStats,
+      formation: sim.captureFormations(),
+      walls: sim.terrain.cloneFortificationHp(),
+      events: sim.consumeEvents(),
+      samples: this.analytics.samples.splice(0),
+      stepMs: this.stepMs,
+      backlog: this.clock.debt,
+      dropped: this.clock.dropped,
+      factor: this.clock.factor,
+      sentAt: performance.timeOrigin + performance.now(),
+    });
+  }
+}

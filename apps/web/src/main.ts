@@ -1,4 +1,5 @@
 import './style.css';
+import { Driver } from './driver.js';
 import {
   ASSUMPTION_METADATA,
   BATTLEFIELD_DIMENSIONS,
@@ -69,7 +70,22 @@ class BattleLabApp {
 
   private isPlaying = false;
   private speed = 1;
-  private accumulator = 0;
+  private forceLocal = false;
+  private readonly driver = new Driver((frame, refresh) => {
+    this.simMsSmoothed = frame.stepMs;
+    for (const sample of frame.samples) {
+      if ((this.analytics.samples.at(-1)?.tick ?? -1) < sample.tick) this.analytics.samples.push(sample);
+    }
+    this.handleEvents(frame.events);
+    if (refresh) {
+      this.syncPlayback();
+      this.updateLiveHud(true);
+    }
+  }, () => {
+    this.forceLocal = true;
+    this.rebuildSimulation(false);
+    this.showToast('Worker unavailable. Restarted in local mode.');
+  });
   private editMode = true;
   private selectedFormationIndex = 0;
   private inspectedAgentId = -1;
@@ -490,6 +506,7 @@ class BattleLabApp {
     document.querySelectorAll<HTMLButtonElement>('.speed-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.speed = Number(btn.dataset.speed) || 1;
+        if (this.isPlaying) this.driver.action({type:'play', speed:this.speed});
         document.querySelectorAll('.speed-btn').forEach((b) => b.classList.toggle('active', b === btn));
       });
     });
@@ -497,14 +514,10 @@ class BattleLabApp {
     // Rewind timeline scrubber
     el<HTMLInputElement>('rewind-slider').addEventListener('input', (e) => {
       const tick = Number((e.target as HTMLInputElement).value);
-      this.setPlaying(false);
-      this.sim.seek(tick);
-      this.accumulator = 0;
-      this.setPlaying(false);
-      this.victoryShown = this.sim.winnerArmyId >= 0;
+      this.isPlaying = false;
+      this.victoryShown = false;
       el<HTMLElement>('victory-banner').classList.add('hidden');
-      this.renderer.syncAgents(this.sim, 1.0, this.inspectedAgentId);
-      this.updateLiveHud(true);
+      this.driver.action({ type: 'seek', tick });
     });
 
     // Camera mode switches
@@ -535,7 +548,7 @@ class BattleLabApp {
 
     dom.addEventListener('mousedown', (e) => {
       if (e.button !== 0) return;
-      const pick = this.renderer.pickScene(e.clientX, e.clientY, this.editMode && !this.isPlaying && !this.sim.historyStats.last);
+      const pick = this.renderer.pickScene(e.clientX, e.clientY, this.editMode && !this.isPlaying && !this.driver.history.last);
 
       if (pick.kind === 'gizmo_rotate' && pick.formationIndex >= 0) {
         this.selectedFormationIndex = pick.formationIndex;
@@ -559,8 +572,9 @@ class BattleLabApp {
         return;
       }
 
-      if (pick.kind === 'terrain' && (!this.editMode || this.isPlaying || this.sim.historyStats.last > 0)) {
+      if (pick.kind === 'terrain' && (!this.editMode || this.isPlaying || this.driver.history.last > 0)) {
         // Click individual soldier on battlefield to inspect
+        this.sim.grid.rebuild(this.sim.kinematicsA, this.sim.identityPacked, this.sim.agentCount);
         const hitAgent = this.sim.pickNearestAgent(pick.worldX, pick.worldZ, 5.5);
         this.inspectedAgentId = hitAgent;
         if (hitAgent >= 0) {
@@ -667,8 +681,7 @@ class BattleLabApp {
     this.scenario = result.value;
     this.accepted = structuredClone(this.scenario);
     this.dragAction = 'none';
-    this.setPlaying(false);
-    this.accumulator = 0;
+    this.isPlaying = false;
     this.victoryShown = false;
     el<HTMLElement>('victory-banner').classList.add('hidden');
 
@@ -676,14 +689,15 @@ class BattleLabApp {
       this.selectedFormationIndex = Math.max(0, this.scenario.formations.length - 1);
     }
 
-    this.sim = new BattleSimulation(this.scenario, true);
-    this.setPlaying(false);
+    this.sim = new BattleSimulation(this.scenario, false);
     this.analytics.reset();
     this.analytics.record(this.sim, true);
 
     this.renderer.loadSimulation(this.sim, this.scenario, resetCamera);
     this.renderer.effects.setGizmosVisible(this.editMode, this.selectedFormationIndex);
     this.minimap.bakeTerrain(this.sim);
+    this.driver.reset(this.sim,this.forceLocal);
+    this.syncPlayback();
 
     this.syncHeaderAndScenarioForms();
     this.syncFormationList();
@@ -692,7 +706,7 @@ class BattleLabApp {
   }
 
   private setEditMode(enabled: boolean): void {
-    if (enabled && (this.isPlaying || this.sim.historyStats.last)) {
+    if (enabled && (this.isPlaying || this.driver.history.last)) {
       this.showToast('Reset the battle to edit the starting conditions');
       return;
     }
@@ -711,21 +725,26 @@ class BattleLabApp {
   }
 
   private branchIfReviewing(): void {
-    if (this.sim.tick >= this.sim.historyStats.last) return;
-    this.sim.branchHere();
+    if (this.sim.tick >= this.driver.history.last) return;
     this.analytics.truncateAfter(this.sim.time);
   }
 
   private setPlaying(playing: boolean): void {
     if (playing) this.branchIfReviewing();
-    this.lockSetup(playing || !!this.sim?.historyStats.last);
     this.isPlaying = playing;
+    this.driver.action(playing ? {type:'play', speed:this.speed} : {type:'pause'});
+    this.syncPlayback();
+  }
+
+  private syncPlayback(): void {
+    const playing = this.isPlaying;
+    this.lockSetup(playing || !!this.driver.history.last);
     const btn = el<HTMLButtonElement>('play-pause-btn');
     if (playing) {
       btn.textContent = '⏸ Pause';
       this.renderer.effects.setGizmosVisible(false, this.selectedFormationIndex);
     } else {
-      btn.textContent = this.sim && this.sim.tick < this.sim.historyStats.last ? '▶ Branch here' : this.sim && this.sim.tick > 0 ? '▶ Resume' : '▶ Start Battle';
+      btn.textContent = this.sim && this.sim.tick < this.driver.history.last ? '▶ Branch here' : this.sim && this.sim.tick > 0 ? '▶ Resume' : '▶ Start Battle';
       this.renderer.effects.setGizmosVisible(this.editMode && this.sim?.tick === 0, this.selectedFormationIndex);
     }
   }
@@ -740,17 +759,10 @@ class BattleLabApp {
   }
 
   private stepOnce(): void {
-    this.setPlaying(false);
+    this.isPlaying = false;
     this.branchIfReviewing();
     this.lockSetup(true);
-    const t0 = performance.now();
-    this.sim.step(FIXED_DT, true);
-    this.simMsSmoothed = performance.now() - t0;
-    this.analytics.record(this.sim);
-    const events = this.sim.consumeEvents();
-    this.handleEvents(events);
-    this.renderer.syncAgents(this.sim, 1.0, this.inspectedAgentId);
-    this.updateLiveHud(true);
+    this.driver.action({ type: 'step' });
   }
 
   private setCameraMode(mode: CameraMode): void {
@@ -850,7 +862,7 @@ class BattleLabApp {
         this.selectedFormationIndex = idx;
         this.syncFormationList();
         this.syncSelectedFormationInspector();
-        this.renderer.effects.setGizmosVisible(this.editMode && !this.isPlaying && !this.sim.historyStats.last, idx);
+        this.renderer.effects.setGizmosVisible(this.editMode && !this.isPlaying && !this.driver.history.last, idx);
         this.renderer.cameraController.focusPoint(f.x, f.z, this.sim.terrain);
       });
       list.appendChild(row);
@@ -985,7 +997,7 @@ class BattleLabApp {
 
     // Rewind slider bounds
     const slider = el<HTMLInputElement>('rewind-slider');
-    const history = this.sim.historyStats;
+    const history = this.driver.history;
     slider.min = String(history.first);
     slider.max = String(history.last);
     slider.value = String(this.sim.tick);
@@ -1033,6 +1045,11 @@ class BattleLabApp {
     // Engine & Transparent Accounting Telemetry
     const pop = this.sim.getPopulationCounts();
     const rStats = this.renderer.getRenderStats();
+    const metrics = this.driver.metrics;
+    el<HTMLElement>('perf-backend').textContent = this.driver.mode;
+    el<HTMLElement>('perf-factor').textContent = `${(metrics?.factor ?? 0).toFixed(2)}× / ${this.speed}×`;
+    el<HTMLElement>('perf-backlog').textContent = `${Math.round((metrics?.backlog ?? 0)*1000)} ms / ${(metrics?.dropped ?? 0).toFixed(2)} s`;
+    el<HTMLElement>('perf-transfer').textContent = `${Math.ceil((metrics?.bytes ?? 0)/1024)} KiB · ${this.driver.lag.toFixed(1)} ms`;
     el<HTMLElement>('perf-fps').textContent = `${Math.round(this.fpsSmoothed)}`;
     el<HTMLElement>('perf-sim-ms').textContent = `${this.simMsSmoothed.toFixed(1)} ms`;
     el<HTMLElement>('perf-frame-ms').textContent = `${this.frameMsSmoothed.toFixed(1)} ms`;
@@ -1052,11 +1069,11 @@ class BattleLabApp {
   }
 
   private loop(now: number): void {
-    const rawDt = Math.min(0.1, Math.max(0.001, (now - this.lastFrameTs) / 1000));
+    const rawDt = Math.max(0.001, (now - this.lastFrameTs) / 1000);
     this.lastFrameTs = now;
 
     this.frameMsSmoothed = this.frameMsSmoothed * 0.9 + rawDt * 1000 * 0.1;
-    this.fpsSmoothed = this.fpsSmoothed * 0.9 + (1 / rawDt) * 0.1;
+    this.fpsSmoothed = 1000 / this.frameMsSmoothed;
 
     if (!this.autoShadowsTrimmed && this.fpsSmoothed < 22) {
       this.lowFpsTimer += rawDt;
@@ -1070,34 +1087,9 @@ class BattleLabApp {
       this.lowFpsTimer = 0;
     }
 
-    if (this.isPlaying) {
-      this.accumulator += rawDt * this.speed;
-      const simBudgetStart = performance.now();
-      let steps = 0;
-      let stepSumMs = 0;
-      while (this.accumulator >= FIXED_DT && steps < 6) {
-        const s0 = performance.now();
-        this.sim.step(FIXED_DT, true);
-        const stepDur = performance.now() - s0;
-        stepSumMs += stepDur;
-        this.accumulator -= FIXED_DT;
-        steps++;
-        this.analytics.record(this.sim);
-        this.handleEvents(this.sim.consumeEvents());
-        if (performance.now() - simBudgetStart > 28) {
-          // Never starve frame rendering on 10k-agent hardware stress
-          this.accumulator = Math.min(this.accumulator, FIXED_DT);
-          break;
-        }
-      }
-      if (steps > 0) {
-        this.simMsSmoothed = this.simMsSmoothed * 0.8 + (stepSumMs / steps) * 0.2;
-      }
-    }
-
-    const alpha = this.isPlaying ? Math.max(0, Math.min(1, this.accumulator / FIXED_DT)) : 1.0;
+    const alpha = this.driver.alpha;
     this.renderer.renderFrame(
-      rawDt,
+      Math.min(rawDt, 0.1),
       now * 0.001,
       this.sim,
       alpha,

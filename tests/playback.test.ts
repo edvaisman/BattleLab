@@ -1,0 +1,57 @@
+import { it, expect, vi } from 'vitest';
+import { BattleSimulation } from '@battlelab/simulation-core';
+import { getDefaultScenario } from '@battlelab/scenario-schema';
+import { FixedClock, Playback, applyFrame, type Frame } from '../apps/web/src/playback';
+
+it('accounts for real stalls and bounds catchup independently of display rate', () => {
+  const clock = new FixedClock();
+  clock.set(0, 2);
+  expect(clock.advance(1000)).toBe(true);
+  expect(clock.dropped).toBeCloseTo(0.875);
+  expect(clock.debt).toBeCloseTo(0.2);
+  expect(clock.factor).toBeCloseTo(0.05);
+  clock.set(1000, 0);
+  expect(clock.advance(3000)).toBe(false);
+});
+
+it('recycles two transferable buffers, keeps the last pending tick and replays headlessly', () => {
+  const scenario = getDefaultScenario();
+  scenario.formations.forEach((f) => (f.count = 4));
+  const view = new BattleSimulation(scenario, false);
+  const reference = new BattleSimulation(scenario);
+  const frames: Frame[] = [];
+  const backend = new Playback((frame) => frames.push(structuredClone(frame, { transfer: [frame.buffer] })));
+  backend.command({ type: 'init', scenario, generation: 7, budget: 16777216 });
+  for (let i = 1; i <= 120; i++) {
+    backend.command({ type: 'step', sequence: i });
+    reference.step();
+  }
+  expect(frames.length).toBe(2);
+  backend.command({ type: 'recycle', buffer: frames.shift()!.buffer });
+  const current = frames.pop()!;
+  expect(current.generation).toBe(7);
+  expect(current.sequence).toBe(120);
+  applyFrame(view, current, true);
+  expect(view.getStateHash()).toEqual(reference.getStateHash());
+  expect(view.getArmySummaries()).toEqual(reference.getArmySummaries());
+  backend.command({ type: 'seek', tick: 8, sequence: 121 });
+  backend.command({ type: 'recycle', buffer: current.buffer });
+  expect(frames.at(-1)?.stats.last).toBe(120);
+  expect(frames.at(-1)?.tick).toBe(8);
+  backend.command({ type: 'recycle', buffer: frames.shift()!.buffer });
+  backend.command({ type: 'step', sequence: 122 });
+  expect(frames.at(-1)?.stats.last).toBe(9);
+  backend.dispose();
+});
+it('stops the scheduler on reset', () => {
+  vi.useFakeTimers();
+  try {
+    const engine = new Playback(() => {});
+    engine.command({ type: 'init', scenario: getDefaultScenario(), generation: 1, budget: 16777216 });
+    engine.command({ type: 'play', speed: 4, sequence: 1 });
+    engine.dispose();
+    expect(vi.getTimerCount()).toBe(0);
+  } finally {
+    vi.useRealTimers();
+  }
+});

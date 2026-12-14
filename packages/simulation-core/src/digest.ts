@@ -1,7 +1,8 @@
 // Non-cryptographic regression digest. Compare within the same engine, build and runtime.
 // Sort object keys and hash typed views as bytes, including signed zeros and float mantissas.
 export function digestState(state: unknown): string {
-  let a = 2166136261, b = 0x9e3779b9;
+  let a = 2166136261,
+    b = 0x9e3779b9;
   const scratch = new DataView(new ArrayBuffer(8));
   const bytes = new Uint8Array(scratch.buffer);
   function feed(byte: number) {
@@ -46,5 +47,5 @@ export function digestState(state: unknown): string {
     }
   }
   visit(state);
-  return [a,b].map(n => (n >>> 0).toString(16).padStart(8,'0')).join('');
+  return [a, b].map((n) => (n >>> 0).toString(16).padStart(8, '0')).join('');
 }

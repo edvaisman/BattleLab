@@ -1743,7 +1743,12 @@ export class BattleSimulation {
       projFlags: this.projFlags.slice(0, this.projCount),
       assumptions: { ...this.assumptions },
       fortHp: this.terrain.cloneFortificationHp(),
-      formations: this.formations.map((f) => ({
+      formations: this.captureFormations(),
+    };
+  }
+
+  captureFormations(): SimSnapshot['formations'] {
+    return this.formations.map((f) => ({
         stance: f.stance,
         aliveCount: f.aliveCount,
         routingCount: f.routingCount,
@@ -1770,8 +1775,7 @@ export class BattleSimulation {
         targetFormationIdx: f.targetFormationIdx,
         flankPhase: f.flankPhase,
         lastCloseRanksTick: f.lastCloseRanksTick,
-      })),
-    };
+      }));
   }
 
   restoreSnapshot(snap: SimSnapshot): void {
