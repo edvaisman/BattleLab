@@ -993,3 +993,75 @@ input[type='range'] {
 .help-grid strong {
   color: var(--text-primary);
 }
+
+/* Layout and touch controls */
+#viewport canvas { touch-action:none }
+:disabled { opacity:.55; cursor:default }
+a, summary { color:var(--accent-brass-bright) }
+summary { cursor:pointer }
+#library > * { margin:7px 0 }
+#library select, .field-label input, .field-label select { min-width:0; max-width:100% }
+#library-list { width:100% }
+.tab-pane > * { flex-shrink:0 }
+#restore-hud { display:none; position:fixed; bottom:12px; right:12px; z-index:40 }
+.clean #app > :not(#viewport,#restore-hud,#victory-banner) { display:none }
+.clean #restore-hud { display:block; opacity:.65 }
+.graphics-help { max-width:32rem; margin:15vh auto; padding:24px; line-height:1.6 }
+.modal-card { max-height:90dvh; overflow:auto }
+#bottom-dock { max-width:calc(100vw - 32px); white-space:nowrap }
+#minimap-wrap { bottom:75px; width:132px; height:132px }
+.right-drawer { bottom:215px }
+.top-actions button { padding:6px }
+@media(max-width:1400px){
+  .army-name { max-width:70px }
+  .army-readout { min-width:0 }
+  .brand-title,.version-tag { display:none }
+  #preset-select { max-width:174px }
+}
+@media(max-width:1150px){
+  .army-name,.seed-wrap,.divider-dot { display:none }
+  .balance-track-wrap { min-width:70px }
+  #bottom-dock { gap:6px; padding:0 6px }
+  .speed-btn,.cam-btn { padding:6px 5px }
+  .rewind-group { min-width:92px }
+  .rewind-label { display:none }
+}
+@media(max-width:950px),(max-height:530px){
+  #top-bar { inset:5px 5px auto; height:auto; flex-wrap:wrap; justify-content:space-between; padding:5px; gap:5px }
+  .segmented { display:none }
+  .brand-group { min-width:0; flex:1 }
+  #preset-select { width:100%; max-width:none; height:32px }
+  .battle-balance { max-width:43%; gap:4px; flex:1 }
+  .balance-track-wrap { min-width:44px }
+  .army-readout { font-size:11px; gap:3px }
+  .top-actions { gap:3px; justify-content:space-evenly; flex-basis:100% }
+  .top-actions button { font-size:11px; padding:4px 6px; min-height:30px }
+  #bottom-dock { inset:auto 5px max(5px, env(safe-area-inset-bottom)); transform:none; max-width:none; height:auto; padding:5px; display:grid; grid-template-columns:1fr 1fr }
+  #bottom-dock > * { min-width:0; justify-content:center }
+  .playback-group { grid-column:span 2; flex-wrap:wrap }
+  .rewind-group input { width:100% }
+  .cam-btn,.speed-btn { font-size:11px; padding:5px; min-height:30px }
+  .camera-group { gap:4px; grid-column:span 2 }
+  .rewind-group { grid-column:span 2 }
+  .drawer { width:min(320px,calc(100vw - 16px)); top:90px; bottom:113px; left:8px; right:auto; z-index:24 }
+  .right-drawer { right:8px; left:auto }
+  .agent-card { left:10px; bottom:115px }
+  .event-toast { top:90px; max-width:95vw; width:max-content; text-align:center }
+  #minimap-wrap { display:none }
+  .glass-panel { backdrop-filter:none; background:rgba(15,19,25,.94) }
+  .help-grid { grid-template-columns:1fr }
+  .victory-banner { min-width:0; width:min(92vw,420px) }
+}
+@media(max-width:500px){
+  .drawer { bottom:151px }
+  .agent-card { bottom:155px }
+  .speed-group { width:100%; justify-content:center }
+  .top-actions button { padding-inline:4px; font-size:10.5px }
+}
+@media(max-height:530px) and (min-width:501px) {
+  #bottom-dock { display:flex; overflow-x:auto; justify-content:safe center }
+  #bottom-dock > * { flex:none }
+  .rewind-group { width:90px }
+  .drawer { bottom:56px }
+  .agent-card { bottom:56px }
+}

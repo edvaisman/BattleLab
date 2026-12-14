@@ -33,6 +33,11 @@ for (const asset of registry.assets) {
   if (rejected.has(asset.license) || !allowed.has(asset.license)) {
     throw new Error(`Disallowed license "${asset.license}" on asset "${asset.id}"`);
   }
+  if (asset.category === 'audio') {
+    if (asset.license !== 'CC0-1.0' || !asset.sourceSha256 || !asset.path.startsWith('assets/audio/') ||
+        digest(asset.path) !== asset.sha256 || files.has(asset.path)) throw Error('Invalid audio source '+asset.id);
+    files.add(asset.path);
+  }
   if (asset.license.startsWith('CC-BY-SA-')) {
     const packRoot = fs.realpathSync('assets/packs') + path.sep;
     const manifests = [asset.sourceManifest];

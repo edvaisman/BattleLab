@@ -34,3 +34,7 @@ BattleLab contributors assembled visual variants from 0 A.D. parts, rescaled and
 Millennium A.D. art © 2015 The Council of Modders, Fallen Empire Studio, Scion Development. The round shield mesh credits Stanislas Daniel Claude Dolcini. The [Norse model](./assets/packs/0ad/medieval.glb) combines their costume and accessories with 0 A.D. body, head, textures, rig and animations © 2009 [Wildfire Games](http://www.wildfiregames.com/). BattleLab contributors adapted these assets in the same way as the classical models, including skinning a second mesh to the character rig.
 
 This model is distributed under [Creative Commons Attribution-ShareAlike 3.0](http://creativecommons.org/licenses/by-sa/3.0/). Retain both the [Millennium A.D.](./assets/packs/0ad/millennium/LICENSE.txt) and [0 A.D.](./assets/packs/0ad/LICENSE.txt) attribution and license notices. The [Millennium A.D. source manifest](./assets/packs/0ad/millennium/sources.json) lists paths and checksums from [the pinned art revision](https://github.com/0ADMods/millenniumad/tree/91636b405ee8d0088ec3a34fba6074dbd5c9d0f3/art).
+
+## Spatial audio
+
+Six clips from [Impact Sounds 1.0 by Kenney](https://kenney.nl/assets/impact-sounds) (2019) are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The [pack notice](assets/audio/License.txt) accompanies the samples. See [registry](assets/registry.json) for the exact mirror revision and source and output digests. FFmpeg converted the clips to mono 24 kHz MP3 for browser playback. Wind and horn tones are synthesized locally.

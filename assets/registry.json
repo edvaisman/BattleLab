@@ -2,9 +2,26 @@
   "$schema": "https://battlelab.local/schemas/asset-registry-v1.json",
   "schemaVersion": 1,
   "licensePolicy": {
-    "allowedCodeLicenses": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"],
-    "allowedAssetLicenses": ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0", "MIT"],
-    "rejectedLicenses": ["UNLICENSED", "CC-BY-NC", "CC-BY-ND", "PROPRIETARY"],
+    "allowedCodeLicenses": [
+      "MIT",
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "ISC"
+    ],
+    "allowedAssetLicenses": [
+      "CC0-1.0",
+      "CC-BY-4.0",
+      "CC-BY-SA-3.0",
+      "CC-BY-SA-4.0",
+      "MIT"
+    ],
+    "rejectedLicenses": [
+      "UNLICENSED",
+      "CC-BY-NC",
+      "CC-BY-ND",
+      "PROPRIETARY"
+    ],
     "shareAlikeSegregationDir": "assets/packs/"
   },
   "assets": [
@@ -15,7 +32,7 @@
       "author": "BattleLab Contributors",
       "license": "MIT",
       "modifications": "Procedural multi-part historical unit meshes (light infantry, heavy infantry, spear phalanx, sword cohort, archer, cavalry + mount, siege onager) with vertex part IDs for GPU animation.",
-      "intendedUse": "V1 instanced army rendering (1k–10k agents)"
+      "intendedUse": "V1 instanced army rendering (1k\u201310k agents)"
     },
     {
       "id": "proc.terrain.grass-soil-detail-v1",
@@ -78,6 +95,78 @@
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
       "modifications": "BattleLab assembled Millennium A.D. costume and coif with 0 A.D. character rig and clips, converted at 0.42 m per scene unit, packed an RGBA atlas, baked idle/march/attack/fall morphs and generated three mesh detail levels.",
       "intendedUse": "Early medieval Norse infantry in BattleLab V2"
+    },
+    {
+      "id": "kenney.footstep_grass_000",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/footstep_grass_000.ogg",
+      "sourceSha256": "9d49497777405d78d7cf7f2888e28277f3a23192300cfd1d79d54876b20f479f",
+      "path": "assets/audio/footstep_grass_000.mp3",
+      "sha256": "2a7d7aaf1466234e621b067f930a7cc10680c9180aaa9b3d4dcf11d42700939d",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "kenney.footstep_grass_001",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/footstep_grass_001.ogg",
+      "sourceSha256": "fb28781bd22b2eefdc14077f1adf5c94d7fe9c3a130194633b55f3e0d39d9f04",
+      "path": "assets/audio/footstep_grass_001.mp3",
+      "sha256": "f3b41ab7af76bca05cbd551e14e24988e966b48b9c0750ce59a8aa67ab2a6be3",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "kenney.impactMetal_medium_000",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/impactMetal_medium_000.ogg",
+      "sourceSha256": "a96f879fec0864a8938e0c745b6996a6c5679c16a234ce31a01cc995e8401003",
+      "path": "assets/audio/impactMetal_medium_000.mp3",
+      "sha256": "3eb084b777704cf256f582e3a0b2cf9ca4aae02f0740c0c21733531023260473",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "kenney.impactPlank_medium_000",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/impactPlank_medium_000.ogg",
+      "sourceSha256": "8403cd7a043f0391574c88c55dd205743725b5363d2407f6de145f201690b68f",
+      "path": "assets/audio/impactPlank_medium_000.mp3",
+      "sha256": "6e9ff4f299e995f6a20974d05f8d90138ea969e29d966569473e97c686f9fb2b",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "kenney.impactPlate_light_000",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/impactPlate_light_000.ogg",
+      "sourceSha256": "6e797cf8a5bfc52d7ed5eb47c227974c1cf2a674954fec5b539cea7d62c7282c",
+      "path": "assets/audio/impactPlate_light_000.mp3",
+      "sha256": "85eb656b705af100a6dc01c538b7160bcaece14444007c64819cfce438a95d41",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
+    },
+    {
+      "id": "kenney.impactWood_heavy_000",
+      "category": "audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://github.com/ETdoFresh/kenney.nl/blob/45df48c4d45f8716216b1a9e22df0b69cd9f5932/kenney_impactsounds/Audio/impactWood_heavy_000.ogg",
+      "sourceSha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d",
+      "path": "assets/audio/impactWood_heavy_000.mp3",
+      "sha256": "4f372e5749ae401035e598491f66aeee36aaef79277c90899cad076bc6c7e6b6",
+      "modifications": "FFmpeg mono 24 kHz MP3 at 64 kbps",
+      "intendedUse": "Spatial game foley"
     }
   ],
   "plannedExternalPacks": [

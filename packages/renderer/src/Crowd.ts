@@ -126,7 +126,9 @@ export class Crowd {
     const colors = sim.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
     for (const f of sim.formations) {
       const unit = f.unitType;
-      const kit = canAnimate ? kitFor(sim.scenario.armies[f.armyId].factionId, unit) : undefined;
+      const choice=sim.scenario.formations[f.index].model ?? 'auto';
+      const kit = !canAnimate || choice==='procedural' ? undefined :
+        choice==='auto' ? kitFor(sim.scenario.armies[f.armyId].factionId, unit) : choice;
       const key = kit ?? unit;
       let g = groups.get(key);
       if (!g) {

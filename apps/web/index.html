@@ -18,6 +18,7 @@
     <div id="app">
       <div id="viewport" aria-label="3D Battlefield Viewport"></div>
 
+      <button id="restore-hud" class="ghost-btn glass-panel" type="button">Show controls</button>
       <!-- Top Command Bar -->
       <header id="top-bar" class="glass-panel">
         <div class="brand-group">
@@ -61,7 +62,9 @@
           <button id="toggle-left-btn" class="ghost-btn active" type="button" title="Toggle Scenario Editor panel">Scenario</button>
           <button id="toggle-right-btn" class="ghost-btn active" type="button" title="Toggle Telemetry & Assumptions panel">Lab &amp; Stats</button>
           <button id="toggle-shadows-btn" class="ghost-btn active" type="button" title="Toggle directional shadows">Shadows</button>
-          <button id="help-btn" class="ghost-btn" type="button" title="Camera & Keyboard Shortcuts">?</button>
+          <button id="sound" class="ghost-btn" type="button" aria-pressed="false">Sound</button>
+          <button id="hide-hud" class="ghost-btn" type="button" title="Hide controls (H)">Hide</button>
+          <button id="help-btn"  class="ghost-btn" type="button" title="Camera & Keyboard Shortcuts">?</button>
         </div>
       </header>
 
@@ -102,6 +105,7 @@
             <span id="total-agents-badge" class="mono-num muted">0 agents</span>
           </div>
           <p class="helper-tip hidden" id="setup-lock">Reset to edit. Reviewing preserves history until you play or step from an earlier tick.</p>
+          <input type="search" id="filter-units" class="text-input" placeholder="Filter formations or factions" aria-label="Filter formations or factions">
           <div id="formation-list"  class="formation-list"></div>
 
           <div id="formation-inspector" class="sub-card">
@@ -139,7 +143,24 @@
                 <span>Facing Angle <strong id="edit-form-facing-val" class="mono-num">0°</strong></span>
                 <input id="edit-form-facing" type="range" min="0" max="360" step="1" />
               </label>
-              <p class="helper-tip">Tip: Drag a formation footprint directly on the 3D terrain to move it, or drag its gold sphere handle to rotate.</p>
+              <label class="field-label">Visual model<select id="model" class="select-input"></select></label>
+              <div class="two-col">
+                <label class="field-label">Game pace ×<input class="text-input" type="number" id="tempo" min="0.75" max="1.25" step="0.05"></label>
+                <label class="field-label">Spacing ×<input class="text-input" type="number" id="spacing" min="0.9" max="1.5" step="0.05"></label>
+              </div>
+              <details id="library">
+                <summary>My unit and faction library</summary>
+                <p class="helper-tip">Save the selected unit, formation and army colors together. Apply any part to another formation. Fictional combinations use uncalibrated game rules.</p>
+                <label class="row-between">Banner trim<input type="color" id="trim" class="color-input"></label>
+                <div class="row-between"><button id="save-template" class="brass-btn compact">Save new</button><button id="copy-template" class="ghost-btn compact">Duplicate</button><button id="reset-template" class="ghost-btn compact">Defaults</button></div>
+                <select class="select-input" id="library-list" aria-label="Saved templates"></select>
+                <div class="row-between"><select id="apply-part" aria-label="Apply which part" class="select-input compact"><option value="all">All parts</option><option value="unit">Unit</option><option value="army">Faction</option><option value="layout">Formation</option></select>
+                <button id="apply-template" class="brass-btn compact">Apply</button>
+                <button id="remove-template" class="danger-btn compact">Delete</button></div>
+                <div class="row-between"><button id="export-library" class="ghost-btn compact">Export library</button><button id="import-library" class="ghost-btn compact">Import library</button><input id="library-file" type="file" hidden accept=".json"></div>
+                <p id="library-status" class="helper-tip" role="status"></p>
+              </details>
+              <p class="helper-tip">Drag a formation footprint directly on the 3D terrain to move it, or drag its gold sphere handle to rotate.</p>
             </div>
           </div>
         </div>
@@ -201,7 +222,8 @@
           <div class="divider-line"></div>
           <p class="helper-tip">Millennium A.D. art © 2015 The Council of Modders, Fallen Empire Studio, Scion Development. 0 A.D. art © 2009 <a href="http://www.wildfiregames.com/">Wildfire Games</a>, adapted by BattleLab under <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
             <a href="https://github.com/edvaisman/BattleLab/blob/main/ATTRIBUTIONS.md">All credits and changes</a></p>
-          <div id="historical-dossier"  class="dossier-box"></div>
+          <p class="helper-tip">Sound effects by <a href="https://kenney.nl/assets/impact-sounds">Kenney</a> (CC0). Wind and horn tones are synthesized.</p>
+          <div id="historical-dossier"   class="dossier-box"></div>
         </div>
       </aside>
 
@@ -236,7 +258,7 @@
 
         <div id="right-assumptions" class="tab-pane">
           <div class="row-between mb-6">
-            <span class="muted small-text">Adjust simulation parameters transparently</span>
+            <span class="muted small-text">Uncalibrated game settings · Reset to edit</span>
             <button id="reset-assumptions-btn" class="ghost-btn xs" type="button">Defaults</button>
           </div>
           <div id="assumptions-list" class="assumptions-list"></div>
@@ -248,6 +270,7 @@
         </div>
 
         <div id="right-perf" class="tab-pane">
+          <label class="field-label">Sound volume<input id="volume" type="range" min="0" max="1" step="0.01" value="0.45"></label>
           <label for="quality">Graphics quality</label>
           <select class="select-input" id="quality">
             <option value="mobile">Mobile · 0.85× pixels</option>
@@ -347,7 +370,8 @@
         </div>
 
         <div class="camera-group" role="group" aria-label="Camera modes">
-          <button class="cam-btn active" data-cam="free" type="button" title="WASD + Q/E + Right-drag look">Free</button>
+          <button class="cam-btn" data-cam="orbit" type="button" title="Orbit selected formation (5)">Orbit</button>
+          <button class="cam-btn active"  data-cam="free" type="button" title="WASD + Q/E + Right-drag look">Free</button>
           <button class="cam-btn" data-cam="ground" type="button" title="Eye-level soldier perspective (1.85m)">Ground</button>
           <button class="cam-btn" data-cam="topdown" type="button" title="High tactical map view">Top-Down</button>
           <button class="cam-btn" data-cam="follow" type="button" title="Follow selected or active formation">Follow</button>
@@ -370,6 +394,9 @@
             <div>
               <h4>Camera Navigation</h4>
               <ul>
+                <li><strong>Touch</strong> — Drag to pan, pinch to zoom. Ground view turns with a swipe.</li>
+                <li><strong>1–5</strong> — Free, Ground, Top-Down, Follow, Orbit</li>
+                <li><strong>H</strong> — Hide or restore controls</li>
                 <li><strong>WASD / Arrows</strong> — Move across battlefield</li>
                 <li><strong>Right-Drag</strong> — Look / rotate camera</li>
                 <li><strong>Middle-Drag</strong> — Pan terrain</li>

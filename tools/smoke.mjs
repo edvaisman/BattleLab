@@ -50,8 +50,8 @@ try {
         document.querySelector('#viewport canvas'),
     );
     await mkdir('test-results', { recursive: true });
-    await wait(() => Number(document.querySelector("#perf-art").textContent) > 0);
-    await page.screenshot({path:"test-results/formations.png"});
+    await wait(() => Number(document.querySelector('#perf-art').textContent) > 0);
+    await page.screenshot({ path: 'test-results/formations.png' });
     await click('[data-tab=left-io]');
     const downloading = page.waitForEvent('download');
     await click('#export-scenario-btn');
@@ -73,6 +73,12 @@ try {
     await upload('{"bad":1}');
     await wait(() => document.querySelector('#io-status').textContent.includes('Error'));
     assert.equal(await page.inputValue('#scenario-name-input'), small.name);
+    await page.locator('#sound').click();
+    await wait(() => document.querySelector('#sound').textContent === 'Mute');
+    await click('[data-tab=left-formations]');
+    await click('#save-template');
+    await click('#copy-template');
+    assert.equal(await page.locator('#library-list option').count(), 2);
     await click('#step-btn');
     await wait(() => document.querySelector('#rewind-slider').max === '1');
     assert.equal(await page.isDisabled('#edit-form-stance'), true);
@@ -87,12 +93,44 @@ try {
     await wait(() => document.querySelector('#rewind-slider').max === '3');
     await click('#reset-btn');
     assert.equal(await page.isDisabled('#edit-form-stance'), false);
+    await page.locator('#sound').click();
+    assert.equal(await page.textContent('#sound'), 'Sound');
+    await page.selectOption('#preset-select', 'era_encounter');
+    await click('[data-cam=orbit]');
+    await wait(() => Number(document.querySelector('#perf-art').textContent) > 0);
+    await page.screenshot({ path: 'test-results/orbit.png' });
     await page.selectOption('#preset-select', 'granicus_river');
     await click('[data-cam=ground]');
     await wait(() => document.querySelector('[data-cam=ground]').classList.contains('active'));
     await page.setViewportSize({ width: 390, height: 780 });
     await wait(() => document.querySelector('#viewport canvas').clientWidth === 390);
     await page.screenshot({ path: 'test-results/mobile.png' });
+    await page.evaluate(() => {
+      const gl = document.querySelector('#viewport canvas').getContext('webgl2');
+      const ext = gl.getExtension('WEBGL_lose_context');
+      if (!ext) throw Error('Context-loss testing unavailable');
+      gl.canvas.addEventListener('webglcontextlost', () => setTimeout(() => ext.restoreContext(), 300), {
+        once: true,
+      });
+      ext.loseContext();
+    });
+    await wait(() => document.querySelector('#viewport').dataset.graphics === 'restored');
+    for (const width of [320, 390, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 740 });
+      const out = await page.evaluate(() =>
+        [...document.querySelectorAll('#top-bar button,#top-bar select,#bottom-dock button,#rewind-slider')]
+          .filter((e) => {
+            const r = e.getBoundingClientRect();
+            return r.width > 0 && (r.left < 0 || r.right > innerWidth + 0.5 || r.bottom > innerHeight + 0.5);
+          })
+          .map((e) => e.id || e.textContent),
+      );
+      assert.deepEqual(out, [], 'Controls outside ' + width + ': ' + out.join());
+    }
+    await page.goto(url + '?local');
+    await wait(() => document.querySelector('#perf-backend').textContent === 'Local');
+    await click('#step-btn');
+    await wait(() => document.querySelector('#rewind-slider').max === '1');
     assert.deepEqual(errors, []);
     console.log('Passed WebGL2 playback, file I/O, review, fork, reset, preset, camera and resize', url);
   } finally {

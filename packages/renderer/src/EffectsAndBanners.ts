@@ -35,7 +35,11 @@ export class EffectsAndBanners {
   readonly banners: BannerNode[] = [];
   readonly gizmos: FormationGizmoItem[] = [];
 
-  private lastDustTick=-1;
+  private bannersVisible = true;
+  setBannersVisible(visible: boolean) {
+    this.bannersVisible = visible;
+  }
+  private lastDustTick = -1;
   private readonly scenarioResources: Array<{ dispose(): void }> = [];
   private readonly disposables: Array<{ dispose(): void }> = [];
 
@@ -72,14 +76,18 @@ export class EffectsAndBanners {
 
     // Siege boulders
     const boulderGeo = new THREE.DodecahedronGeometry(0.68, 0);
-    const boulderMat = new THREE.MeshStandardMaterial({ color: '#8f887d', roughness: 0.92, flatShading: true });
+    const boulderMat = new THREE.MeshStandardMaterial({
+      color: '#8f887d',
+      roughness: 0.92,
+      flatShading: true,
+    });
     this.boulderMesh = new THREE.InstancedMesh(boulderGeo, boulderMat, MAX_BOULDER_INSTANCES);
     this.boulderMesh.count = 0;
     this.boulderMesh.frustumCulled = false;
     this.boulderMesh.castShadow = true;
 
     this.group.add(this.arrowMesh, this.boulderMesh);
-    this.disposables.push(this.arrowMesh,this.boulderMesh,arrowGeo, arrowMat, boulderGeo, boulderMat);
+    this.disposables.push(this.arrowMesh, this.boulderMesh, arrowGeo, arrowMat, boulderGeo, boulderMat);
 
     // Dust & impact particle shader
     this.dustGeo = new THREE.BufferGeometry();
@@ -328,7 +336,7 @@ export class EffectsAndBanners {
         b.group.visible = false;
         continue;
       }
-      b.group.visible = true;
+      b.group.visible = this.bannersVisible;
       const y = sim.terrain.getHeight(form.centroidX, form.centroidZ);
       b.group.position.x += (form.centroidX - b.group.position.x) * Math.min(1, dt * 8);
       b.group.position.z += (form.centroidZ - b.group.position.z) * Math.min(1, dt * 8);
@@ -342,25 +350,35 @@ export class EffectsAndBanners {
       const mNorm = Math.max(0.08, Math.min(1, (form.morale + 14) / 28));
       b.moraleBar.scale.x = mNorm;
       if (form.isRouting) b.moraleMat.color.set('#e05252');
-      else if (form.moraleBand === 'wavering' || form.moraleBand === 'shaken') b.moraleMat.color.set('#e6a947');
+      else if (form.moraleBand === 'wavering' || form.moraleBand === 'shaken')
+        b.moraleMat.color.set('#e6a947');
       else b.moraleMat.color.set('#5ec47c');
 
       // Sync editor gizmo when visible
       const gItem = this.gizmos[i];
       if (gItem && this.gizmoGroup.visible) {
-        gItem.group.position.set(form.anchorX, sim.terrain.getHeight(form.anchorX, form.anchorZ) + 0.35, form.anchorZ);
+        gItem.group.position.set(
+          form.anchorX,
+          sim.terrain.getHeight(form.anchorX, form.anchorZ) + 0.35,
+          form.anchorZ,
+        );
         gItem.group.rotation.y = form.facing;
         gItem.rotHandle.visible = i === selectedFormationIndex;
       }
 
       // Kick up atmospheric marching/charging dust beneath active cavalry & moving blocks
-      if (sim.tick !== this.lastDustTick && sim.tick > 0 && (sim.tick + i) % 8 === 0 && (form.unitType === 'cavalry' || form.engagedCount > 8)) {
+      if (
+        sim.tick !== this.lastDustTick &&
+        sim.tick > 0 &&
+        (sim.tick + i) % 8 === 0 &&
+        (form.unitType === 'cavalry' || form.engagedCount > 8)
+      ) {
         const dustCount = form.unitType === 'cavalry' ? 4 : 2;
         this.spawnDust(form.centroidX, y, form.centroidZ, dustCount, Math.min(14, form.width * 0.45), 3.4);
       }
     }
 
-    this.lastDustTick=sim.tick;
+    this.lastDustTick = sim.tick;
 
     // 2. Update instanced ballistic arrows & siege boulders (interpolated!)
     let arrowIdx = 0;
@@ -425,12 +443,12 @@ export class EffectsAndBanners {
   }
 
   clearParticles(): void {
-    this.lastDustTick=-1;
+    this.lastDustTick = -1;
     this.dustLife.fill(0);
-    this.dustGeo.attributes.aLife.needsUpdate=true;
+    this.dustGeo.attributes.aLife.needsUpdate = true;
   }
 
-  private clearScenario():void {
+  private clearScenario(): void {
     for (const b of this.banners) {
       this.group.remove(b.group);
       b.moraleMat.dispose();

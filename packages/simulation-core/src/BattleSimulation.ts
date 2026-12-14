@@ -155,6 +155,14 @@ export class BattleSimulation {
       const fp = this.scenario.formations[fIdx];
       const def = UNIT_CATALOG[fp.unitType];
       const layout = buildFormationSlots(fp.count, fp.shape, def.radius);
+      if(fp.spacing !== undefined) {
+        layout.width *= fp.spacing;
+        layout.depth *= fp.spacing;
+        for(let j=0;j<fp.count;j++) {
+          layout.localX[j]*=fp.spacing;
+          layout.localZ[j]*=fp.spacing;
+        }
+      }
       const facing = normalizeAngle(fp.facing);
       const sinF = Math.sin(facing);
       const cosF = Math.cos(facing);
@@ -623,7 +631,7 @@ export class BattleSimulation {
 
         // Anchor wait-for-stragglers + combat slowdown so formations stay coherent
         const lag = Math.hypot(form.centroidX - form.anchorX, form.centroidZ - form.anchorZ);
-        let speedScale = tpl.speedMultiplier;
+        let speedScale = tpl.speedMultiplier * (this.scenario.formations[form.index].tempo ?? 1);
         if (form.stance === 'charge' && distToTarget < 64) speedScale *= 1.32;
         if (lag > 12) speedScale *= 0.32;
         if (form.engagedCount > form.aliveCount * 0.28) speedScale *= 0.35;
@@ -974,7 +982,7 @@ export class BattleSimulation {
       if (life === LifecycleState.ALIVE) {
         baseMaxSpeed *= tpl.speedMultiplier;
       }
-      baseMaxSpeed *= stamSpeedMul;
+      baseMaxSpeed *= stamSpeedMul * (this.scenario.formations[fIdx].tempo ?? 1);
 
       let desVx = 0;
       let desVz = 0;

@@ -6,6 +6,7 @@ import {
   TERRAIN_PRESET_LABELS,
   UNIT_CATALOG,
 } from './catalog.js';
+import { MODEL_NAMES, type ModelId } from './types.js';
 import type {
   ArmyConfig,
   BattlefieldSize,
@@ -44,7 +45,12 @@ function hasKey(catalog: object, id: unknown): boolean {
 }
 
 function isPlainObject(v: unknown): v is Record<string, unknown> {
-  return typeof v === 'object' && v !== null && !Array.isArray(v) && (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null);
+  return (
+    typeof v === 'object' &&
+    v !== null &&
+    !Array.isArray(v) &&
+    (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null)
+  );
 }
 
 function checkAllowedKeys(
@@ -126,6 +132,9 @@ const FORMATION_KEYS = new Set([
   'facing',
   'shape',
   'stance',
+  'model',
+  'tempo',
+  'spacing',
 ]);
 
 const ASSUMPTION_KEYS = new Set([
@@ -190,7 +199,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
   } else {
     checkAllowedKeys(input.terrain, TERRAIN_KEYS, 'scenario.terrain', errors);
     const preset = input.terrain.preset as TerrainPreset;
-    if (!(hasKey(TERRAIN_PRESET_LABELS, preset))) {
+    if (!hasKey(TERRAIN_PRESET_LABELS, preset)) {
       errors.push(`Invalid terrain preset "${String(preset)}"`);
     }
     const size = input.terrain.size as BattlefieldSize;
@@ -230,18 +239,19 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         errors.push(`scenario.armies[${idx}].id must equal ${idx}`);
       }
       const aName = asString(a.name, 80, `armies[${idx}].name`, errors);
-      const factionId = typeof a.factionId === 'string' && hasKey(FACTION_CATALOG, a.factionId)
-        ? a.factionId
-        : 'roman_republic';
-      if (typeof a.factionId !== 'string' || !(hasKey(FACTION_CATALOG, a.factionId))) {
+      const factionId =
+        typeof a.factionId === 'string' && hasKey(FACTION_CATALOG, a.factionId)
+          ? a.factionId
+          : 'roman_republic';
+      if (typeof a.factionId !== 'string' || !hasKey(FACTION_CATALOG, a.factionId)) {
         errors.push(`Invalid factionId "${String(a.factionId)}" at armies[${idx}]`);
       }
-      const primaryColor = typeof a.primaryColor === 'string' && HEX_COLOR_RE.test(a.primaryColor)
-        ? a.primaryColor
-        : '#a62626';
-      const secondaryColor = typeof a.secondaryColor === 'string' && HEX_COLOR_RE.test(a.secondaryColor)
-        ? a.secondaryColor
-        : '#d4af37';
+      const primaryColor =
+        typeof a.primaryColor === 'string' && HEX_COLOR_RE.test(a.primaryColor) ? a.primaryColor : '#a62626';
+      const secondaryColor =
+        typeof a.secondaryColor === 'string' && HEX_COLOR_RE.test(a.secondaryColor)
+          ? a.secondaryColor
+          : '#d4af37';
       if (typeof a.primaryColor !== 'string' || !HEX_COLOR_RE.test(a.primaryColor)) {
         errors.push(`Invalid hex primaryColor at armies[${idx}]`);
       }
@@ -291,7 +301,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         errors.push(`formations[${i}].armyId must be 0 or 1`);
       }
       const unitType = f.unitType as UnitTypeId;
-      if (!(hasKey(UNIT_CATALOG, unitType))) {
+      if (!hasKey(UNIT_CATALOG, unitType)) {
         errors.push(`Invalid unitType "${String(unitType)}" at formations[${i}]`);
       }
       const maxForUnit = unitType === 'siege_onager' ? 40 : 4000;
@@ -301,14 +311,27 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       const z = asFiniteNumber(f.z, -halfD, halfD, `formations[${i}].z`, errors);
       const facing = asFiniteNumber(f.facing, -Math.PI * 4, Math.PI * 4, `formations[${i}].facing`, errors);
       const shape = f.shape as FormationShape;
-      if (!(hasKey(FORMATION_TEMPLATES, shape))) {
+      if (!hasKey(FORMATION_TEMPLATES, shape)) {
         errors.push(`Invalid formation shape "${String(shape)}" at formations[${i}]`);
       }
       const stance = f.stance as TacticalStance;
       if (!VALID_STANCES.has(stance)) {
         errors.push(`Invalid tactical stance "${String(stance)}" at formations[${i}]`);
       }
+      const variant: Partial<FormationPlacement> = {};
+      if (f.model !== undefined) {
+        if (!hasKey(MODEL_NAMES, f.model)) errors.push('Unknown visual model');
+        else if (
+          !['auto', 'procedural'].includes(f.model as string) &&
+          !['sword_cohort', 'heavy_infantry', 'spear_phalanx', 'light_infantry'].includes(unitType)
+        ) {
+          errors.push('Historical foot models require an infantry role. Choose Match faction for this role.');
+        } else variant.model = f.model as ModelId;
+      }
+      if (f.tempo !== undefined) variant.tempo = asFiniteNumber(f.tempo, 0.75, 1.25, 'tempo', errors);
+      if (f.spacing !== undefined) variant.spacing = asFiniteNumber(f.spacing, 0.9, 1.5, 'spacing', errors);
       formations.push({
+        ...variant,
         id: fId,
         name: fName,
         armyId,
@@ -324,7 +347,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
   }
 
   for (const army of [0, 1]) {
-    if (!formations.some(f => f.armyId === army)) errors.push('Each army needs at least one formation');
+    if (!formations.some((f) => f.armyId === army)) errors.push('Each army needs at least one formation');
   }
 
   if (totalAgents > MAX_TOTAL_AGENTS) {
@@ -339,13 +362,49 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     checkAllowedKeys(input.assumptions, ASSUMPTION_KEYS, 'scenario.assumptions', errors);
     if (typeof input.assumptions.friendlyFire !== 'boolean') errors.push('friendlyFire must be a boolean');
     assumptions = {
-      moraleImpact: asFiniteNumber(input.assumptions.moraleImpact, 0.2, 2.5, 'assumptions.moraleImpact', errors),
+      moraleImpact: asFiniteNumber(
+        input.assumptions.moraleImpact,
+        0.2,
+        2.5,
+        'assumptions.moraleImpact',
+        errors,
+      ),
       fatigueRate: asFiniteNumber(input.assumptions.fatigueRate, 0.0, 2.5, 'assumptions.fatigueRate', errors),
-      chargeMultiplier: asFiniteNumber(input.assumptions.chargeMultiplier, 0.5, 4.0, 'assumptions.chargeMultiplier', errors),
-      flankingBonus: asFiniteNumber(input.assumptions.flankingBonus, 1.0, 2.5, 'assumptions.flankingBonus', errors),
-      arrowLethality: asFiniteNumber(input.assumptions.arrowLethality, 0.2, 2.5, 'assumptions.arrowLethality', errors),
-      cohesionStrength: asFiniteNumber(input.assumptions.cohesionStrength, 0.2, 2.5, 'assumptions.cohesionStrength', errors),
-      terrainSlopeEffect: asFiniteNumber(input.assumptions.terrainSlopeEffect, 0.0, 2.5, 'assumptions.terrainSlopeEffect', errors),
+      chargeMultiplier: asFiniteNumber(
+        input.assumptions.chargeMultiplier,
+        0.5,
+        4.0,
+        'assumptions.chargeMultiplier',
+        errors,
+      ),
+      flankingBonus: asFiniteNumber(
+        input.assumptions.flankingBonus,
+        1.0,
+        2.5,
+        'assumptions.flankingBonus',
+        errors,
+      ),
+      arrowLethality: asFiniteNumber(
+        input.assumptions.arrowLethality,
+        0.2,
+        2.5,
+        'assumptions.arrowLethality',
+        errors,
+      ),
+      cohesionStrength: asFiniteNumber(
+        input.assumptions.cohesionStrength,
+        0.2,
+        2.5,
+        'assumptions.cohesionStrength',
+        errors,
+      ),
+      terrainSlopeEffect: asFiniteNumber(
+        input.assumptions.terrainSlopeEffect,
+        0.0,
+        2.5,
+        'assumptions.terrainSlopeEffect',
+        errors,
+      ),
       friendlyFire: input.assumptions.friendlyFire === true,
     };
   }
@@ -368,7 +427,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
   };
 
   if (input.historicalNote !== undefined && !isPlainObject(input.historicalNote)) {
-    return {ok: false, errors: ['Invalid historical note']};
+    return { ok: false, errors: ['Invalid historical note'] };
   }
   if (isPlainObject(input.historicalNote)) {
     const hn = input.historicalNote;
@@ -376,7 +435,11 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     checkAllowedKeys(hn, keys, 'historicalNote', errors);
     for (const key of keys) {
       const list = hn[key];
-      if (!Array.isArray(list) || list.length > 12 || list.some(item => typeof item !== 'string' || item.length > 1024)) {
+      if (
+        !Array.isArray(list) ||
+        list.length > 12 ||
+        list.some((item) => typeof item !== 'string' || item.length > 1024)
+      ) {
         errors.push('Invalid historical note ' + key);
       }
     }
