@@ -43,6 +43,9 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 ---
 
 ## Version 3 — GPU-Accelerated Extreme-Scale Simulation (Target: 100,000+ Agents)
+
+**Research proposal, not an implemented migration:** the owner's revised priorities and [executed engine investigation](docs/research/v3-open-engine-evaluation/README.md) favor a behavior-first V3 and free/open-source foundations. The proposed first work item is a bounded Recoil proof slice evaluated against the browser behavior contract, followed by an explicit foundation decision. [Next-session requirements](docs/research/v3-open-engine-evaluation/next-session-brief.md) move contextual group behavior, knowledge, protection, resources and whole-encounter correctness ahead of the older scale targets listed below. These older items remain recorded for a later roadmap revision; do not start a 100k port merely because they were the original V3 checklist.
+
 - [ ] WebGPU WGSL compute simulation backend (`@battlelab/gpu-simulation`) reusing V1's `vec4f`/`u32` SoA buffer contract
 - [ ] O(N) GPU counting-sort spatial grid (2-level prefix sum, based on MIT `webgpu-crowd`)
 - [ ] GPU PBD short-range contact friction + TTC tangential avoidance + XSPH squad cohesion (math from BSD-3 `webgpu-crowd-simulation`)

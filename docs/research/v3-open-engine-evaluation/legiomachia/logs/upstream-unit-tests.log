@@ -1,0 +1,15 @@
+equipment checks passed: 3000 bodies; unchanged PRNG stream, joints and era overrides
+✔ src/sim/equipment-looks.test.mjs (157.747296ms)
+PASS: deterministic traits, 7 archetypes, target commitment/leash, sidearms/reload/bearer, feint/bash/cover
+✔ src/sim/personality.test.mjs (195.294462ms)
+spatial grid oracle: passed
+packed precision, enemy order and shared-buffer truncation: passed
+✔ src/sim/spatial-grid.test.mjs (192.741832ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 207.64396

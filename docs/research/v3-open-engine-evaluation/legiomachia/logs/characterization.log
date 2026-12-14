@@ -1,0 +1,448 @@
+{
+  "phalanx": [
+    {
+      "direction": "front",
+      "experimentalHeadingAlias": false,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 100
+    },
+    {
+      "direction": "side",
+      "experimentalHeadingAlias": false,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 100
+    },
+    {
+      "direction": "rear",
+      "experimentalHeadingAlias": false,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 100
+    },
+    {
+      "direction": "front",
+      "experimentalHeadingAlias": true,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 60
+    },
+    {
+      "direction": "side",
+      "experimentalHeadingAlias": true,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 115
+    },
+    {
+      "direction": "rear",
+      "experimentalHeadingAlias": true,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 135
+    }
+  ],
+  "feignedRetreat": [
+    {
+      "enemy": "sword",
+      "experimentalAliveAlias": false,
+      "experimentalExtent": false,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": null,
+        "tz": null,
+        "txText": "NaN",
+        "tzText": "NaN",
+        "finiteGoal": false,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "sword",
+      "experimentalAliveAlias": false,
+      "experimentalExtent": true,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -86,
+        "txText": "0",
+        "tzText": "-86",
+        "finiteGoal": true,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "sword",
+      "experimentalAliveAlias": true,
+      "experimentalExtent": false,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": null,
+        "tz": null,
+        "txText": "NaN",
+        "tzText": "NaN",
+        "finiteGoal": false,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "sword",
+      "experimentalAliveAlias": true,
+      "experimentalExtent": true,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -86,
+        "txText": "0",
+        "tzText": "-86",
+        "finiteGoal": true,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "archer",
+      "experimentalAliveAlias": false,
+      "experimentalExtent": false,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": null,
+        "tz": null,
+        "txText": "NaN",
+        "tzText": "NaN",
+        "finiteGoal": false,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "archer",
+      "experimentalAliveAlias": false,
+      "experimentalExtent": true,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -86,
+        "txText": "0",
+        "tzText": "-86",
+        "finiteGoal": true,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "archer",
+      "experimentalAliveAlias": true,
+      "experimentalExtent": false,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "txText": "0",
+        "tzText": "-40",
+        "finiteGoal": true,
+        "hold": null
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "archer",
+      "experimentalAliveAlias": true,
+      "experimentalExtent": true,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "txText": "0",
+        "tzText": "-40",
+        "finiteGoal": true,
+        "hold": null
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    }
+  ],
+  "closeRangeBullets": [
+    {
+      "distance": 5,
+      "seed": 1,
+      "actualInitialSpeed": 85.6480766848048,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 7,
+      "actualInitialSpeed": 82.50969805098828,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 19,
+      "actualInitialSpeed": 82.74857229914817,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 41,
+      "actualInitialSpeed": 86.79017460847552,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 63,
+      "actualInitialSpeed": 83.67364084423973,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 81,
+      "actualInitialSpeed": 86.72269155462796,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 101,
+      "actualInitialSpeed": 83.14180329818797,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 137,
+      "actualInitialSpeed": 86.19668442613255,
+      "hpLost": 0
+    },
+    {
+      "distance": 15,
+      "seed": 1,
+      "actualInitialSpeed": 85.64807536660238,
+      "hpLost": 99.14729353622533
+    },
+    {
+      "distance": 15,
+      "seed": 7,
+      "actualInitialSpeed": 82.50969600799108,
+      "hpLost": 86.45629175705835
+    },
+    {
+      "distance": 15,
+      "seed": 19,
+      "actualInitialSpeed": 82.74857911203392,
+      "hpLost": 89.06213068519719
+    },
+    {
+      "distance": 15,
+      "seed": 41,
+      "actualInitialSpeed": 86.7901703520249,
+      "hpLost": 79.3534550757613
+    },
+    {
+      "distance": 15,
+      "seed": 63,
+      "actualInitialSpeed": 83.67364065196368,
+      "hpLost": 57.35190968494862
+    },
+    {
+      "distance": 15,
+      "seed": 81,
+      "actualInitialSpeed": 86.72269472867124,
+      "hpLost": 79.9842338997405
+    },
+    {
+      "distance": 15,
+      "seed": 101,
+      "actualInitialSpeed": 83.14180608505905,
+      "hpLost": 83.93573867273517
+    },
+    {
+      "distance": 15,
+      "seed": 137,
+      "actualInitialSpeed": 86.19668087742758,
+      "hpLost": 62.18878090265207
+    }
+  ],
+  "fastProjectileSampling": [
+    {
+      "speed": 85,
+      "dt": 0.016666666666666666,
+      "experimentalAgeSeconds": 0.2,
+      "continuousCenterlineIntersections": 64,
+      "sampledHits": 64
+    },
+    {
+      "speed": 300,
+      "dt": 0.016666666666666666,
+      "experimentalAgeSeconds": 0.2,
+      "continuousCenterlineIntersections": 64,
+      "sampledHits": 22
+    },
+    {
+      "speed": 900,
+      "dt": 0.016666666666666666,
+      "experimentalAgeSeconds": 0.2,
+      "continuousCenterlineIntersections": 64,
+      "sampledHits": 6
+    }
+  ]
+}
+PASS: characterized phalanx field mismatch, regiment retreat mismatch, and projectile limits.

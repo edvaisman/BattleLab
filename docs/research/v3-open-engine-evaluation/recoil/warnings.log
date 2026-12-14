@@ -1,0 +1,31 @@
+[t=00:00:00.177450] Warning: [IsPathOnSpinningDisk] Error 'No such file or directory' getting readlink() for file '/workspace/scratch/2a7a15bafccd/v3-research/recoil/engine/games/RecoilExampleMod.sdd'
+[t=00:00:00.214684] Warning: [ArchiveData] version "4" included in name "Altair_Crossing_V4"
+[t=00:00:01.675631][f=-000001] Warning: [IsPathOnSpinningDisk] Error 'No such file or directory' getting readlink() for file '/workspace/scratch/2a7a15bafccd/v3-research/recoil/engine/games/RecoilExampleMod.sdd'
+[t=00:00:01.805093][f=-000001] Warning: [IsPathOnSpinningDisk] Error 'No such file or directory' getting readlink() for file '/workspace/scratch/2a7a15bafccd/v3-research/recoil/engine/games/RecoilExampleMod.sdd'
+[t=00:00:02.015949][f=-000001] Warning: [CSMFReadMap::CreateSplatDetailTextures] Invalid SMF splatDetailTex maps/iwantDNTS.tga. Creating fallback texture
+[t=00:00:02.449664][f=-000001] Warning: WeaponDef (flaremissle) cylinderTargetting is deprecated and will be removed in the next release (use cylinderTargeting).
+[t=00:00:02.450125][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and explodeAs for commander is missing!
+[t=00:00:02.450139][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and selfDestructAs for commander is missing!
+[t=00:00:02.450218][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and explodeAs for constructor is missing!
+[t=00:00:02.450233][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and selfDestructAs for constructor is missing!
+[t=00:00:02.450285][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and explodeAs for duron is missing!
+[t=00:00:02.450299][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and selfDestructAs for duron is missing!
+[t=00:00:02.450347][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and explodeAs for energyreactor is missing!
+[t=00:00:02.450357][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and selfDestructAs for energyreactor is missing!
+[t=00:00:02.450434][f=-000001] Warning: [CreateYardMap] energyreactor: given yardmap contains 7 excess char(s)!
+[t=00:00:02.450495][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and explodeAs for extractor is missing!
+[t=00:00:02.450504][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and selfDestructAs for extractor is missing!
+[t=00:00:02.450555][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and explodeAs for factory is missing!
+[t=00:00:02.450566][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and selfDestructAs for factory is missing!
+[t=00:00:02.450624][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and explodeAs for flare is missing!
+[t=00:00:02.450636][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and selfDestructAs for flare is missing!
+[t=00:00:02.450680][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and explodeAs for llt is missing!
+[t=00:00:02.450690][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and selfDestructAs for llt is missing!
+[t=00:00:02.450757][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and explodeAs for stumpy is missing!
+[t=00:00:02.450767][f=-000001] Error: Couldn't find WeaponDef NOWEAPON and selfDestructAs for stumpy is missing!
+[t=00:00:03.164850][f=-000001] Error: Could not finalize groundFX texture atlas. Use fewer/smaller textures.
+[t=00:00:03.284887][f=-000001] Error: Failed to load: gui_center_n_select.lua  ([string "LuaRules/Gadgets/gui_center_n_select.lua"]:6: attempt to index global 'widget' (a nil value))
+[t=00:00:03.285461][f=-000001] Error: Failed to load: map_startbox.lua  ([string "LuaRules/Gadgets/map_startbox.lua"]:15: attempt to index global 'widget' (a nil value))
+[t=00:00:03.293995][f=-000001] Error: Failed to load: gui_center_n_select.lua  ([string "LuaRules/Gadgets/gui_center_n_select.lua"]:6: attempt to index global 'widget' (a nil value))
+[t=00:00:03.294641][f=-000001] Error: Failed to load: map_startbox.lua  ([string "LuaRules/Gadgets/map_startbox.lua"]:15: attempt to index global 'widget' (a nil value))
+[t=00:00:03.483624][f=-000001] [LuaUI] Error: Failed to load: BlockUserWidgets.lua  ([LuaVFS::Include(synced=false)][loadvfs] file=LuaUI/SystemWidgets/BlockUserWidgets.lua status=-1 cenv=true vfsmode=rMmeb File not seen by VFS (missing or in different VFS mode))

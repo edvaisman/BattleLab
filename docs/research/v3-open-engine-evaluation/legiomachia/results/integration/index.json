@@ -1,0 +1,234 @@
+{
+  "pin": "b03eb764c77991b7cc7e63038979d9191e849647",
+  "cases": [
+    {
+      "name": "mongol-vs-eastern-stock",
+      "file": "mongol-vs-eastern-stock.json",
+      "initialAgents": 466,
+      "finalAgents": 600,
+      "initialTeamCounts": [
+        123,
+        343
+      ],
+      "finalActiveTeamCounts": [
+        0,
+        332
+      ],
+      "initialTracked": 154,
+      "survivingTracked": 30,
+      "shotCounts": {
+        "1:archer": 445,
+        "1:xbow": 236,
+        "1:ele": 160,
+        "1:chr": 91,
+        "1:hcav": 178,
+        "0:archer": 8
+      },
+      "movingShotCounts": {
+        "1:ele": 154,
+        "1:chr": 88,
+        "1:hcav": 177
+      },
+      "retreatingShotCounts": {
+        "1:chr": 58,
+        "1:ele": 34,
+        "1:hcav": 55
+      },
+      "meleeCalls": {
+        "0:mg_harcher": 189,
+        "0:mg_lightcav": 32,
+        "1:camel": 15,
+        "0:mg_lancer": 84,
+        "1:cata": 46,
+        "1:pike": 108,
+        "1:officer": 1,
+        "1:sword": 4,
+        "0:archer": 5,
+        "1:axe": 14,
+        "0:spear": 1,
+        "0:officer": 5,
+        "0:mg_heavy": 38,
+        "1:xbow": 1,
+        "1:spear": 1,
+        "0:guard": 13,
+        "0:general": 2
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "riderless",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 48585.2248,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 49.1113,
+      "maximumFiniteCoordinateMagnitude": 318.0285938308814,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 10,
+      "finalStateHash": "72a5b8b4120a6d0740223ed1a664108ac3e88602c53058bee4e29498ab171fe1",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 63.1594,
+      "shotSpeedMean": 2.9069,
+      "measuredWallSeconds": 6.3599435810000005
+    },
+    {
+      "name": "mongol-vs-eastern-patched",
+      "file": "mongol-vs-eastern-patched.json",
+      "initialAgents": 466,
+      "finalAgents": 588,
+      "initialTeamCounts": [
+        123,
+        343
+      ],
+      "finalActiveTeamCounts": [
+        41,
+        289
+      ],
+      "initialTracked": 154,
+      "survivingTracked": 54,
+      "shotCounts": {
+        "1:archer": 668,
+        "1:xbow": 415,
+        "1:ele": 65,
+        "0:mg_harcher": 651,
+        "0:mg_lightcav": 305,
+        "1:chr": 53,
+        "1:hcav": 137,
+        "0:archer": 19
+      },
+      "movingShotCounts": {
+        "1:ele": 64,
+        "0:mg_harcher": 630,
+        "0:mg_lightcav": 305,
+        "1:chr": 53,
+        "1:hcav": 136,
+        "1:xbow": 1
+      },
+      "retreatingShotCounts": {
+        "0:mg_harcher": 363,
+        "0:mg_lightcav": 149,
+        "1:ele": 30,
+        "1:chr": 35,
+        "1:hcav": 52,
+        "1:xbow": 1
+      },
+      "meleeCalls": {
+        "0:mg_lancer": 103,
+        "1:pike": 85,
+        "1:cata": 35,
+        "1:camel": 1,
+        "0:archer": 13,
+        "1:sword": 5,
+        "1:spear": 34,
+        "1:archer": 2,
+        "1:axe": 36,
+        "0:officer": 1,
+        "0:spear": 4,
+        "1:officer": 3,
+        "0:general": 5,
+        "0:guard": 22
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "riderless",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 64909.6618,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 42.2273,
+      "maximumFiniteCoordinateMagnitude": 310.5972412448486,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 10,
+      "finalStateHash": "2fca9debe0560b3a019678b36eee0d14f127a2dac2e87ce4f71e2ce5e054bcae",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 70.597,
+      "shotSpeedMean": 4.5354,
+      "measuredWallSeconds": 5.441899235
+    },
+    {
+      "name": "mounted-archer-order-sequence",
+      "file": "mounted-archer-order-sequence.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        0
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {
+        "0:mg_harcher": 190
+      },
+      "movingShotCounts": {
+        "0:mg_harcher": 175
+      },
+      "retreatingShotCounts": {
+        "0:mg_harcher": 62
+      },
+      "meleeCalls": {
+        "1:sword": 12
+      },
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 5104.9476,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 39.5847,
+      "maximumFiniteCoordinateMagnitude": 83.82853723612193,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "40c46293cc699b590c2e9c3d07de8eeb04f887be9b2ce9ffd23d8a6df9cbcef6",
+      "checkpointCount": 121,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 36.4942,
+      "shotSpeedMean": 6.7507,
+      "measuredWallSeconds": 0.5416598720000002
+    },
+    {
+      "name": "heavy-cavalry-order-sequence",
+      "file": "heavy-cavalry-order-sequence.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        14
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {
+        "1:sword": 20,
+        "0:cata": 31
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 4593.9869,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 49.3283,
+      "maximumFiniteCoordinateMagnitude": 241.97592740521904,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "09efe4c24346a8ee88aef56e69b52ce437a3932922b5e3d0a18513b42caa6cb1",
+      "checkpointCount": 121,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.6530863469999986
+    }
+  ]
+}

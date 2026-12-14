@@ -1,0 +1,435 @@
+{
+  "pin": "b03eb764c77991b7cc7e63038979d9191e849647",
+  "archive_sha256": "e77c57ac5534b82ed11c70be5f69af71628f92d42e48cbc5519ad4c2f1968c5c",
+  "tracked_file_count": 106,
+  "source_files_identical": true,
+  "mismatches": [],
+  "missing": [],
+  "note": "Generated node_modules and dist are not upstream archive files.",
+  "files": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "sha256": "5a08b00947692407cb4849fb94cd5337a3d02b93d375f73536cd3a42b686437a"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "sha256": "d7900c0d73a0021cfc22c1f4d05c50c3486da2f3a71a52d762a20136904be865"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "e45b5868530aed81eaaf4209f43b088234edaf5f131a3a0187646e24dc839f93"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "ff2324d04ebe12b73e62c2c3f594e593aa180a105c55c1723bc863a6c5782168"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "ddb4585858abab8a094be57125842f0b65a388a809f1b1a4365a76f3bfc1426b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "21fa4aa9242fa5cce5ed13f881d023a63712d641eb9c6f7e82f498b183be362b"
+    },
+    {
+      "path": "docs/field.png",
+      "sha256": "173c3f3b4e40702c80989b2333f0112428bd43658cc675073067362ac17ab51e"
+    },
+    {
+      "path": "docs/head-budgets.md",
+      "sha256": "fb8e6436dbf7d7bb90bac2383d9eaef49198442a01e43e66355dbc3d1c47d23e"
+    },
+    {
+      "path": "docs/refactor-plan.md",
+      "sha256": "a69dfb815141b45ad70f3677f68120f35d1a2e0558e1b42f47e0cbb605164b45"
+    },
+    {
+      "path": "docs/river.png",
+      "sha256": "2c2736476f52b27ae9c49a9c025b2e9fd8291714321c313627105b8ed7c574d8"
+    },
+    {
+      "path": "docs/siege.png",
+      "sha256": "8a961df55b6f97a1afa0ea367c621dcd7e41f1110575393d9632e438b8ba78ca"
+    },
+    {
+      "path": "index.html",
+      "sha256": "d7b4aa654e04598e7e14c5d80e3fb487afb8327a2dbb9a094bafd76744b0d0b0"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "bf859be30b036ed2c7b1f52bfe99bfcca5edabc3c7c46b40f9e92e58a9b56205"
+    },
+    {
+      "path": "package.json",
+      "sha256": "d123a986e8d9784633e29a95155df8d51164509e738329625cdecc57e904a9a4"
+    },
+    {
+      "path": "src/anim/human.js",
+      "sha256": "d1d75098aef2636ebfecc719fc577d9ee89ce8af8f6d923af305bf2183576c9a"
+    },
+    {
+      "path": "src/anim/quadruped.js",
+      "sha256": "139d1d00f1399a730793f4aaf553f62c0315864b715a2a61df6166b28d976195"
+    },
+    {
+      "path": "src/audio/music.js",
+      "sha256": "54d07bb7f3f31d234f8947645274a2e8b7c15041cd172d36fa1209699c53e365"
+    },
+    {
+      "path": "src/audio/sound.js",
+      "sha256": "eed64baf4a1361833d6c6784eb293e235fc13b8038e9795ebff4deeecb2489d6"
+    },
+    {
+      "path": "src/audio/synth.js",
+      "sha256": "a8d3adb0d1836de80a79171950b58d5a62f394f0308716e2f0e6d83cc2aff282"
+    },
+    {
+      "path": "src/audio/tracks.js",
+      "sha256": "b6f547fd86a80c2036fbb91368757b147c3241926321b47ad5b15702313cea69"
+    },
+    {
+      "path": "src/camera/camera-events.js",
+      "sha256": "c30c48b3876e1bf056a2d89d28db23a21dfc90c490dc6994e8f7840c73add243"
+    },
+    {
+      "path": "src/camera/camera-input.js",
+      "sha256": "aeaad2de55abac1b6b7cb5ef37661fba71f33b8ae742c4764ea3222c375aace8"
+    },
+    {
+      "path": "src/camera/camera.js",
+      "sha256": "7714ce883465bc03fa891cc42552db68917d06c6edddd27ad8340b3aeef5c998"
+    },
+    {
+      "path": "src/camera/overview.js",
+      "sha256": "d35b8b64195f6f93057de91eed7da2f29eb6ade936aa7e74e577c914f347c83a"
+    },
+    {
+      "path": "src/camera/shots.js",
+      "sha256": "30766a0cb6d2aafafe13b52a9629e54c16c7cae3abbc3591df3e8e0a23fcf44d"
+    },
+    {
+      "path": "src/eras/aztec.js",
+      "sha256": "4986639453d16ef71d8c32ac5c21372ea03b670e28186aa754102660c2988f78"
+    },
+    {
+      "path": "src/eras/carthage.js",
+      "sha256": "e9c30c666681cc4b42917f5ed739b26df598b2195d1f00db03d41085103e6b9e"
+    },
+    {
+      "path": "src/eras/china.js",
+      "sha256": "69cb8ec6ad1593c3ee8213d7cf768cc259093e050c4fdc774c63bf79d198b576"
+    },
+    {
+      "path": "src/eras/deploy.js",
+      "sha256": "d6ce3483913930d5cbc78572bf5fddf831e9f8b2c370e502acf21bcf876d3070"
+    },
+    {
+      "path": "src/eras/deploy_rome.js",
+      "sha256": "a0b482d474beba2e436ad859b62bd86bd3f56bc60ed100b72ed69159f0d5c114"
+    },
+    {
+      "path": "src/eras/europe.js",
+      "sha256": "4494b158ba631def7afa3751003161662c461f58cb4f390ec688eb3dc5ef3e07"
+    },
+    {
+      "path": "src/eras/greece.js",
+      "sha256": "11aceb14196d9559ce01caa1b071fb4a9e87f3e478ac404f35a52e6b3e14c534"
+    },
+    {
+      "path": "src/eras/index.js",
+      "sha256": "9605ac66ae92a803519c047ebb92a6a0d353738535a2ce3de4e4869954dd94dd"
+    },
+    {
+      "path": "src/eras/india.js",
+      "sha256": "b79d1d7a3211a31e3e956176849eb422c778513f91ca3b9e5a457c82c99045b9"
+    },
+    {
+      "path": "src/eras/japan.js",
+      "sha256": "29a6d4b0fc48bca7c84c9f11078a666685634b6d43e2ddeb2b970889ff990d37"
+    },
+    {
+      "path": "src/eras/korea.js",
+      "sha256": "236b6992a8050a285b109999a82aa1f05822b44885e67ae44fa2ceeb314b1f22"
+    },
+    {
+      "path": "src/eras/look.js",
+      "sha256": "2eacc6a830dc0754ead911326e8326dd81ad6f33e5fd87c7c7e9379c04af0713"
+    },
+    {
+      "path": "src/eras/mongol.js",
+      "sha256": "c7be2009ece709241293009c4f44a63ce97d1b246fcd1720c7c30151dede1d8b"
+    },
+    {
+      "path": "src/eras/ottoman.js",
+      "sha256": "edd5ce4cfac9210a908221bfb54f68972cc1260c95212c67ec90d30a7eb2fce9"
+    },
+    {
+      "path": "src/eras/rome.js",
+      "sha256": "523329e2ac3c6654b9d10c0e5577cc2e94693326b185791eecff6ef875751df1"
+    },
+    {
+      "path": "src/i18n.js",
+      "sha256": "03ed2b637c944329820ec397064fb414c756deb70406390adb8007a3dbd1534d"
+    },
+    {
+      "path": "src/main.js",
+      "sha256": "82ee1bd3ba5d357581904d0ed10af967cffcca09e7bdcabbc8d72998ba0df262"
+    },
+    {
+      "path": "src/render/arch.js",
+      "sha256": "9b59e10e1967d42122b015932652fb20d0b9e83ad80304359a4ec2ac6992d31b"
+    },
+    {
+      "path": "src/render/bodies.js",
+      "sha256": "94c7d6ea0a83c21f8d2a52dcc60fa541dec8dddf6d912af35f0042111062957d"
+    },
+    {
+      "path": "src/render/fx.js",
+      "sha256": "df5cb6b093a5fcbce8f3bf4eeb74ccb9c1b54820cc8f240cad4c287d774db594"
+    },
+    {
+      "path": "src/render/head-profiles.js",
+      "sha256": "21cc3b2421511d34dacb718585eccf8b76d3447d850e7b8b65efd12bc75b3513"
+    },
+    {
+      "path": "src/render/segments.js",
+      "sha256": "a76ab76c2cdee86142d3e083fe8ff914333fa3250aa1ab37ddbb562a5add731e"
+    },
+    {
+      "path": "src/render/stageRender.js",
+      "sha256": "faa5f8317f59610a02e6045136afcb6f1a0fcd98b235b3bbdca6dfdfcf4e4cdd"
+    },
+    {
+      "path": "src/render/tree-geometries.js",
+      "sha256": "1fcb3ef33f26eb8ff40a7e1ddb3cb4219b4dd79ce6720141ea68509287f21a19"
+    },
+    {
+      "path": "src/scenario/scenario-builder.js",
+      "sha256": "4ed5c456da63787c02f4bf6896db9832afa0f74d3f1ec1cf898c7cd3ac14fa5f"
+    },
+    {
+      "path": "src/scenario/scenario.js",
+      "sha256": "9e160ea0fb1823d3206e8c8de62a615f5b693d8db658385f573299212ebc1766"
+    },
+    {
+      "path": "src/sim/agent.js",
+      "sha256": "507d0bca169a09734780c773fac9b70954c999b21f13c405b4623e78cd0c57ca"
+    },
+    {
+      "path": "src/sim/ai.js",
+      "sha256": "da9504ac53b4eaf2fe087952e2353258ba890a4494911b7735e7c777d15c3c9b"
+    },
+    {
+      "path": "src/sim/ai/mounted.js",
+      "sha256": "08f244a42d7125d5e3fa909889f3865ce595f3ea42f3c39440910636e82eefb0"
+    },
+    {
+      "path": "src/sim/ai/regiment.js",
+      "sha256": "7cbd4216ddb066c9cc47071043a6117de21c913ce26c4ef8c2e59f8626c76db3"
+    },
+    {
+      "path": "src/sim/ai/shared.js",
+      "sha256": "7a99fbc0b48caae2903db38275cb98da7528029718a7687b89a1ceb98ed664f4"
+    },
+    {
+      "path": "src/sim/combat.js",
+      "sha256": "b58bff28d875be8bf21e2c1f45f37ed6d1aa227b2039327c538c6389f28846af"
+    },
+    {
+      "path": "src/sim/command.js",
+      "sha256": "a8593bd13905e90acf31c03deceb5d949caa5b118f49efb02eba3cde4e52934c"
+    },
+    {
+      "path": "src/sim/command/escort.js",
+      "sha256": "b987312b753c92ff3f1fc45c2a1723d2b818edc7736cf8d4069bc9ccceddac52"
+    },
+    {
+      "path": "src/sim/command/formations.js",
+      "sha256": "cb3a1cde2651f0a8e47424ffff9997596d217327e20f936dc1b70ad085ac6adf"
+    },
+    {
+      "path": "src/sim/command/siege-defence.js",
+      "sha256": "cbd421b2314bbd0e6ee5f087d121a8d677dee899ab0ec13ebbfef60e9c745622"
+    },
+    {
+      "path": "src/sim/defs.js",
+      "sha256": "87fecf920c65b4c2e79bf9a8d4260b51431cb0317c455a2715fdd837e143255b"
+    },
+    {
+      "path": "src/sim/dynamics.js",
+      "sha256": "57efff62d3ce532b879738195bff88f256d93cf65dc171ac10a746f64123567c"
+    },
+    {
+      "path": "src/sim/engineering.js",
+      "sha256": "79b1487cf78ac76e040db9fa8f0d447a413ec13930084b38df08566e3dd71c7a"
+    },
+    {
+      "path": "src/sim/equipment-looks.js",
+      "sha256": "53f7997425e8b79ea4af333496ac48d26e9b608e5a6e2857d03fcdf8e4b8091b"
+    },
+    {
+      "path": "src/sim/equipment-looks.test.mjs",
+      "sha256": "0b3b326208e7576243dee7019d637c16ac11257ef4b0cf282a58832b31d52ad3"
+    },
+    {
+      "path": "src/sim/fire.js",
+      "sha256": "223df051edd191f1e7a09bf92e2765880c813fe8014986dbe8565114dc6dce3a"
+    },
+    {
+      "path": "src/sim/landing.js",
+      "sha256": "241c7dc9963b8da58bae2526d05e9ec37b9a9ed739bbd4b8d540bcd5ee715211"
+    },
+    {
+      "path": "src/sim/mounts.js",
+      "sha256": "5dd16a1961fbef887680eefe828845bd8f1e5c1bfe95c9362dfe9d43bbf696fd"
+    },
+    {
+      "path": "src/sim/nav.js",
+      "sha256": "f262ec25af5e9014eb737bafff132cf4d3fccf0f8d6d60bbcbc64945cd733eab"
+    },
+    {
+      "path": "src/sim/objective.js",
+      "sha256": "99dc8e8a16ed96bbc8894774e6e72ac7e93ea3f45add39d3b41b043c439322b0"
+    },
+    {
+      "path": "src/sim/personality.js",
+      "sha256": "f6cbce4c3af8047bd519bad79e5818e49e4f112e17e4e989445db6a9513157ed"
+    },
+    {
+      "path": "src/sim/personality.test.mjs",
+      "sha256": "4b1bb40acbfd184a4d401061b0db9fc712c385437937a71e12ac08e7f81b201a"
+    },
+    {
+      "path": "src/sim/projectiles.js",
+      "sha256": "00e1cc6c1855982ae5558f5cc6fc87ac487f91510581003617c80be50da6f02b"
+    },
+    {
+      "path": "src/sim/ragdoll.js",
+      "sha256": "4788aa31c8e621834f670d6042aff4e00d644080712358ed1df899af7bb87919"
+    },
+    {
+      "path": "src/sim/spatial-grid.js",
+      "sha256": "722cf755df72b6d4d4ddb9cf264845493130ca6b6b9a4526aced583077c0f963"
+    },
+    {
+      "path": "src/sim/spatial-grid.test.mjs",
+      "sha256": "10be38f0e0b5612aafac7ad7422076bcf2406a27db2907a404616e1677a21d72"
+    },
+    {
+      "path": "src/sim/stage-flags.js",
+      "sha256": "d17797832bbd882b47b590f94a209f02924671ca154deed6fa9fbece0dd7ca43"
+    },
+    {
+      "path": "src/sim/stage-geometry.js",
+      "sha256": "d61151ad9cc575895a6ac541c13bd248ca762362890abad70677ca46b117e079"
+    },
+    {
+      "path": "src/sim/stage.js",
+      "sha256": "05f17eb8a198c3f95b97e6c02809965e5c186b33fb2c8b013e7d1c54e3143db2"
+    },
+    {
+      "path": "src/sim/stageEvents.js",
+      "sha256": "42c6c01e48836afc9fc770fcd1fcb2d787767ba56ee7ef895a216788382ad4cb"
+    },
+    {
+      "path": "src/sim/stages/environment.js",
+      "sha256": "4f85f6e68d0e6f0e19ca180dc25e895328e6c7ee6f6bd918c194ebf4db3a7632"
+    },
+    {
+      "path": "src/sim/stages/harbor.js",
+      "sha256": "8000caeb22d26e22014fdb49f504bc76427fb24f64683d688d6bc902757098c7"
+    },
+    {
+      "path": "src/sim/stages/siege.js",
+      "sha256": "9c33129eec489209b660a5bd26e0e6f9aa964352c2c4a65ea8a696304a4a8a01"
+    },
+    {
+      "path": "src/sim/wall-geometry.js",
+      "sha256": "976c541211f2f8c2e5562dfa682bd251e59ff24166e6ec8121435a5f1cd831a1"
+    },
+    {
+      "path": "src/sim/world.js",
+      "sha256": "9df984b39939bdf1b3bb1a4b7d18b0cabe75fdd9f79d8357e9dbbae88ef33e3d"
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "e21981284c058decef6cb3e15753c676b88c127999c04a0e4de5b9c0e7cc0dfa"
+    },
+    {
+      "path": "src/terrain.js",
+      "sha256": "554d4d822b0de27d41666b3791992a010fd0b6c1e71862b3d836280f192ba150"
+    },
+    {
+      "path": "src/ui/i18n-dom.js",
+      "sha256": "5cd0ef7bf559e4020267f88ae9975c0b894a5829bbaac4014eac060f3163bee5"
+    },
+    {
+      "path": "src/ui/minimap.js",
+      "sha256": "1edc00b5c5dd3c001292f6e2fb633844b6352c022e9a20a2998af80d698ef2f5"
+    },
+    {
+      "path": "src/ui/panels.js",
+      "sha256": "a7e9141cd1e6215c56749f5626fe7d525065399b91e0a20c71ca3f6457e13fef"
+    },
+    {
+      "path": "src/util.js",
+      "sha256": "bf4316b367b3b1fba010a49b68c87014a41724d3bb2b7e48a7dddadd8fa1b445"
+    },
+    {
+      "path": "src/weather.js",
+      "sha256": "5b220142550c2943add03e9e5e769a01bf1d9e3fdf293f2e91d459ef8a1e01a1"
+    },
+    {
+      "path": "tools/balance.mjs",
+      "sha256": "776fea431d1ae2ed4f55edaa7c7cf0d4005c4684d2c659f79ecd6bd1d32740fb"
+    },
+    {
+      "path": "tools/baseline.json",
+      "sha256": "2498d217a06d0db8529a82517b1e5882f567531d66d6e52649c18fa667b44445"
+    },
+    {
+      "path": "tools/battle.mjs",
+      "sha256": "92c1c8a9b50e9cf45de988f6f5689c179804211319f179c8d01801c27f6126d5"
+    },
+    {
+      "path": "tools/bench.mjs",
+      "sha256": "2b63e0b6ba687023de1e4a913b556a7d03f43a74b6b93aa23ad86d1fab9f044e"
+    },
+    {
+      "path": "tools/density.mjs",
+      "sha256": "78207cb0ffc3507ef79bd01b09787fa89697d9ee4172a31a1be3c51c0c1cbbf8"
+    },
+    {
+      "path": "tools/facing-probe.mjs",
+      "sha256": "34a2c0270d4e38195f52bfd73a8469bbeb9529fd0beb50812b7600a9f1f0a181"
+    },
+    {
+      "path": "tools/head-check.mjs",
+      "sha256": "24c4f5fcff3979cd405dd6314a5ca081d7c2db14462391aeabaefb326e172269"
+    },
+    {
+      "path": "tools/i18n-check.mjs",
+      "sha256": "01756cf728467e5ed3521f9cc538658bedac371f61df28300a0b7fba20d31119"
+    },
+    {
+      "path": "tools/refactor-check.mjs",
+      "sha256": "8a2e7fdd3e1c53184002b74d73d846d3af77a96c93cc74d6650e215ad9d20b0c"
+    },
+    {
+      "path": "tools/test.mjs",
+      "sha256": "124317d41fabc7a7c684391e15d0a528bf847e4dbd68fa7625922883200707e0"
+    },
+    {
+      "path": "tools/ui-check.mjs",
+      "sha256": "3417da5e89c9a415c99772be8c0129026205e648cdd1ea5ac46cfd9fb9482d56"
+    },
+    {
+      "path": "tools/ui.mjs",
+      "sha256": "695a6f856944af9692b7b3910bcb8ceff479f9c24bb89b26031ca3708090f8f8"
+    },
+    {
+      "path": "vite.config.js",
+      "sha256": "37f7c42ef02c665c69c6cebdb9358fff04bc91bdddeea3799537a43b0b685f00"
+    }
+  ]
+}

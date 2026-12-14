@@ -1,0 +1,92 @@
+{
+  "sourceCommit": "e3e0a6b463c5fd8f059292938c0b971243c4cdd8",
+  "purpose": "Verify projectile-stage limitations before introducing direct-fire weapons; not a battle outcome or accuracy benchmark.",
+  "sourceUnmodified": true,
+  "cases": [
+    {
+      "name": "endpoint_positive_control",
+      "syntheticSpeedMps": 200,
+      "dt": 0.05,
+      "targetX": 10,
+      "initialVy": 0,
+      "endpoint": {
+        "x": 10,
+        "y": 0.7643073545455933,
+        "z": 0
+      },
+      "hpBefore": 90.79167175292969,
+      "hpAfter": 82.89043426513672,
+      "damaged": true,
+      "projectileRemaining": 0
+    },
+    {
+      "name": "cross_target_in_one_tick",
+      "syntheticSpeedMps": 800,
+      "dt": 0.05,
+      "targetX": 10,
+      "initialVy": 0,
+      "endpoint": {
+        "x": 40,
+        "y": 0.7643073545455933,
+        "z": 0
+      },
+      "hpBefore": 90.79167175292969,
+      "hpAfter": 90.79167175292969,
+      "damaged": false,
+      "projectileRemaining": 1
+    },
+    {
+      "name": "shorter_tick_same_speed_positive_control",
+      "syntheticSpeedMps": 800,
+      "dt": 0.0125,
+      "targetX": 10,
+      "initialVy": 0,
+      "endpoint": {
+        "x": 10,
+        "y": 0.7872995420455933,
+        "z": 0
+      },
+      "hpBefore": 90.79167175292969,
+      "hpAfter": 82.89043426513672,
+      "damaged": true,
+      "projectileRemaining": 0
+    },
+    {
+      "name": "fast_endpoint_positive_control",
+      "syntheticSpeedMps": 800,
+      "dt": 0.05,
+      "targetX": 40,
+      "initialVy": 0,
+      "endpoint": {
+        "x": 40,
+        "y": 0.9267354057788849,
+        "z": 0
+      },
+      "hpBefore": 90.79167175292969,
+      "hpAfter": 82.89043426513672,
+      "damaged": true,
+      "projectileRemaining": 0
+    },
+    {
+      "name": "low_rising_endpoint",
+      "syntheticSpeedMps": 200,
+      "dt": 0.05,
+      "targetX": 10,
+      "initialVy": 1,
+      "endpoint": {
+        "x": 10,
+        "y": 0.8143073545455933,
+        "z": 0
+      },
+      "hpBefore": 90.79167175292969,
+      "hpAfter": 90.79167175292969,
+      "damaged": false,
+      "projectileRemaining": 1
+    }
+  ],
+  "observed": {
+    "positiveControlsDamage": true,
+    "crossedTargetWithoutDamage": true,
+    "risingEndpointWithoutDamage": true
+  }
+}

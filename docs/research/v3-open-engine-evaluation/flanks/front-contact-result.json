@@ -1,0 +1,153 @@
+{
+  "source_pin": "7250037cb8321078dfc39bc71cc45d460f772406",
+  "source_modified": false,
+  "command": [
+    "/workspace/scratch/2a7a15bafccd/v3-research/flanks/repo/target/debug/flanks",
+    "--headless",
+    "--ticks",
+    "2700",
+    "--seed",
+    "1"
+  ],
+  "cwd": "/workspace/scratch/2a7a15bafccd/v3-research/flanks/repo",
+  "environment_overrides": {
+    "FL_TEST_FRONT": "1",
+    "FL_UNITS": "2000",
+    "FL_REG_SIZE": "200",
+    "FL_HASH": "150",
+    "FL_LOG_ROOM": "1",
+    "FL_LOG_DISORDER": "1",
+    "NO_COLOR": "1",
+    "RUST_LOG": "info"
+  },
+  "requested_ticks": 2700,
+  "simulation_hz": 30,
+  "wall_timeout_seconds": 120,
+  "observational_only": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "process_wall_seconds": 32.99541266599954,
+  "hash_samples": [
+    {
+      "tick": 150,
+      "unit_records": 3945,
+      "state_hash": "da41bd8c92502b40"
+    },
+    {
+      "tick": 300,
+      "unit_records": 3860,
+      "state_hash": "df842942dcef78aa"
+    },
+    {
+      "tick": 450,
+      "unit_records": 3617,
+      "state_hash": "8d9304446f8bc361"
+    },
+    {
+      "tick": 600,
+      "unit_records": 3447,
+      "state_hash": "c728cc949e48f82a"
+    },
+    {
+      "tick": 750,
+      "unit_records": 3230,
+      "state_hash": "c0a8f7f6018f9142"
+    },
+    {
+      "tick": 900,
+      "unit_records": 3074,
+      "state_hash": "2cf1812f83fda09f"
+    },
+    {
+      "tick": 1050,
+      "unit_records": 2914,
+      "state_hash": "358ca4ceac6e1ebd"
+    },
+    {
+      "tick": 1200,
+      "unit_records": 2798,
+      "state_hash": "e196e6864423b03e"
+    },
+    {
+      "tick": 1350,
+      "unit_records": 2658,
+      "state_hash": "34a4b3e47325909c"
+    },
+    {
+      "tick": 1500,
+      "unit_records": 2543,
+      "state_hash": "92787b4af04591fe"
+    },
+    {
+      "tick": 1650,
+      "unit_records": 2446,
+      "state_hash": "c935201771518637"
+    },
+    {
+      "tick": 1800,
+      "unit_records": 2328,
+      "state_hash": "8626c09f1d6753df"
+    },
+    {
+      "tick": 1950,
+      "unit_records": 2228,
+      "state_hash": "f05499a24cc1d1f4"
+    },
+    {
+      "tick": 2100,
+      "unit_records": 2148,
+      "state_hash": "dc119fff98764874"
+    },
+    {
+      "tick": 2250,
+      "unit_records": 2070,
+      "state_hash": "000657bed9574d7a"
+    },
+    {
+      "tick": 2400,
+      "unit_records": 2003,
+      "state_hash": "c5c59536c9551126"
+    },
+    {
+      "tick": 2550,
+      "unit_records": 1948,
+      "state_hash": "8ff2e4a2e04ea424"
+    },
+    {
+      "tick": 2700,
+      "unit_records": 1890,
+      "state_hash": "cb56c601b6b21361"
+    }
+  ],
+  "front_stage_lines": [
+    "[front-test] all regiments ordered into contact",
+    "[front-test] regiment 6 held near the front, NO order \u2014 watching drift",
+    "[front-test] held regiment 6 drift over 20s: 2.23 m",
+    "[front-test] salient regiment 6 ordered through the line"
+  ],
+  "held_drift_observations": [
+    {
+      "regiment": 6,
+      "distance_metres": 2.23
+    }
+  ],
+  "run_summaries": [
+    {
+      "ticks": 2700,
+      "simulated_seconds": 90.0,
+      "reported_wall_seconds": 32.64,
+      "timed_ticks": 2699,
+      "ticks_per_wall_second": 82.7,
+      "outcome": "undecided"
+    }
+  ],
+  "completed_requested_horizon": true,
+  "reached_hold_and_salient": true,
+  "quality_claim": "No drift threshold, formation-quality threshold, visual validation, performance target or final-victory requirement is inferred.",
+  "initial_regiments_by_team": [
+    10,
+    10
+  ],
+  "initial_soldiers_per_regiment": 200,
+  "initial_soldiers_total": 4000
+}

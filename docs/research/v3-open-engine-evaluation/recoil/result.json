@@ -1,0 +1,158 @@
+{
+  "engine": "Recoil2026.09.03",
+  "fixture": "24 moving stock Duron robots, one stationary enemy; 60 simulation seconds; move, interrupt, return; fire disabled",
+  "runs": [
+    {
+      "iteration": 0,
+      "exit_code": 0,
+      "wall_seconds": 9.549,
+      "completed": true,
+      "state_rows": 1464,
+      "selected_state_sha256": "9c72adcc2f110dd04ea63b663ddcd221f469a383be413e1c68ee0e0cfb7f39d4",
+      "los_observed": [
+        "false",
+        "true"
+      ],
+      "missing_rows": 0,
+      "goal_samples_engine_units": {
+        "0": {
+          "count": 24,
+          "mean_distance": 0.0,
+          "max_distance": 0.0,
+          "near_goal_80": 24
+        },
+        "120": {
+          "count": 24,
+          "mean_distance": 836.697,
+          "max_distance": 883.604,
+          "near_goal_80": 0
+        },
+        "150": {
+          "count": 24,
+          "mean_distance": 631.946,
+          "max_distance": 648.99,
+          "near_goal_80": 0
+        },
+        "300": {
+          "count": 24,
+          "mean_distance": 410.368,
+          "max_distance": 546.562,
+          "near_goal_80": 0
+        },
+        "600": {
+          "count": 24,
+          "mean_distance": 46.942,
+          "max_distance": 378.195,
+          "near_goal_80": 22
+        },
+        "870": {
+          "count": 24,
+          "mean_distance": 48.237,
+          "max_distance": 511.45,
+          "near_goal_80": 23
+        },
+        "900": {
+          "count": 24,
+          "mean_distance": 812.829,
+          "max_distance": 1232.031,
+          "near_goal_80": 0
+        },
+        "1200": {
+          "count": 24,
+          "mean_distance": 367.902,
+          "max_distance": 813.775,
+          "near_goal_80": 0
+        },
+        "1800": {
+          "count": 24,
+          "mean_distance": 21.637,
+          "max_distance": 78.629,
+          "near_goal_80": 24
+        }
+      },
+      "first_visible_frame": 1020,
+      "finite_sampled_numbers": true,
+      "all_sampled_health_unchanged": true,
+      "warning_and_error_log_lines": 31
+    },
+    {
+      "iteration": 1,
+      "exit_code": 0,
+      "wall_seconds": 6.946,
+      "completed": true,
+      "state_rows": 1464,
+      "selected_state_sha256": "9c72adcc2f110dd04ea63b663ddcd221f469a383be413e1c68ee0e0cfb7f39d4",
+      "los_observed": [
+        "false",
+        "true"
+      ],
+      "missing_rows": 0,
+      "goal_samples_engine_units": {
+        "0": {
+          "count": 24,
+          "mean_distance": 0.0,
+          "max_distance": 0.0,
+          "near_goal_80": 24
+        },
+        "120": {
+          "count": 24,
+          "mean_distance": 836.697,
+          "max_distance": 883.604,
+          "near_goal_80": 0
+        },
+        "150": {
+          "count": 24,
+          "mean_distance": 631.946,
+          "max_distance": 648.99,
+          "near_goal_80": 0
+        },
+        "300": {
+          "count": 24,
+          "mean_distance": 410.368,
+          "max_distance": 546.562,
+          "near_goal_80": 0
+        },
+        "600": {
+          "count": 24,
+          "mean_distance": 46.942,
+          "max_distance": 378.195,
+          "near_goal_80": 22
+        },
+        "870": {
+          "count": 24,
+          "mean_distance": 48.237,
+          "max_distance": 511.45,
+          "near_goal_80": 23
+        },
+        "900": {
+          "count": 24,
+          "mean_distance": 812.829,
+          "max_distance": 1232.031,
+          "near_goal_80": 0
+        },
+        "1200": {
+          "count": 24,
+          "mean_distance": 367.902,
+          "max_distance": 813.775,
+          "near_goal_80": 0
+        },
+        "1800": {
+          "count": 24,
+          "mean_distance": 21.637,
+          "max_distance": 78.629,
+          "near_goal_80": 24
+        }
+      },
+      "first_visible_frame": 1020,
+      "finite_sampled_numbers": true,
+      "all_sampled_health_unchanged": true,
+      "warning_and_error_log_lines": 31
+    }
+  ],
+  "selected_state_equal": true,
+  "limits": [
+    "Does not test historical doctrine, combat, browser display, or cross-platform determinism.",
+    "No engine source changes; local game fixture additions only.",
+    "Timing includes startup and artificial game-speed cap; not a performance comparison."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "logical_cpu_count": 9,
+  "note": "Headless Node tests on this host; no browser/GPU rendering benchmark. npm ci used upstream lockfile and --ignore-scripts."
+}

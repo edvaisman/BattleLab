@@ -2,6 +2,12 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## Unreleased research — 2026-12-14
+
+- Added an open-source V3 foundation investigation with pinned inputs, executable probes, measured results and source-qualified limitations. Research only; production simulation and assets are unchanged.
+- Preserved BattleLab projectile/baseline evidence, Legiomachia mounted-role and integration defects, FLANKS native integration/longer contact results, and Recoil native movement/order/LOS results.
+- Added a model/evidence contract, uncertainty ledger, independent review and next-session brief for behavior-first V3 planning, including a future Mongols-versus-Marines scenario. No such cross-era battle has been simulated by this research.
+
 ## [2.1.0] - Preview checkpoint, 2026-12-14
 
 - Reworked formation movement across all scenarios. Groups share objectives, preserve their deployed wing, wait for allies at narrow crossings and slow down for lagging ranks. Groups at a map edge make room for their full footprint.

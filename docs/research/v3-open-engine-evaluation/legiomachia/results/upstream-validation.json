@@ -1,0 +1,36 @@
+[
+  {
+    "name": "upstream-baseline",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 5.548761201999696,
+    "log": "logs/upstream-baseline.log"
+  },
+  {
+    "name": "upstream-unit-tests",
+    "command": [
+      "node",
+      "--test",
+      "src/sim/personality.test.mjs",
+      "src/sim/spatial-grid.test.mjs",
+      "src/sim/equipment-looks.test.mjs"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.26289837500007707,
+    "log": "logs/upstream-unit-tests.log"
+  },
+  {
+    "name": "upstream-build",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.743036075999953,
+    "log": "logs/upstream-build.log"
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "pin": "b03eb764c77991b7cc7e63038979d9191e849647",
+  "scope": "Same-host fixed-step re-simulation from seed and scheduled commands; not save/load or cross-platform replay.",
+  "replays": [
+    {
+      "name": "base-horse-archer",
+      "seed": 7,
+      "seconds": 90,
+      "checkpointEquality": true,
+      "shotsEquality": true,
+      "stateChangesEquality": true,
+      "checkpointCount": 91,
+      "originalFinalHash": "35b50c45b87cd1c971ad7fed160bcbb99ed77e8fb6dca0cc570b75c840f6d25c",
+      "repeatedFinalHash": "35b50c45b87cd1c971ad7fed160bcbb99ed77e8fb6dca0cc570b75c840f6d25c"
+    },
+    {
+      "name": "mongol-horse-archer-patched",
+      "seed": 7,
+      "seconds": 90,
+      "checkpointEquality": true,
+      "shotsEquality": true,
+      "stateChangesEquality": true,
+      "checkpointCount": 91,
+      "originalFinalHash": "f31fb0c434564a3dc450f14c5df2a348c70f458e56f589af6fb60bb1914a93b6",
+      "repeatedFinalHash": "f31fb0c434564a3dc450f14c5df2a348c70f458e56f589af6fb60bb1914a93b6"
+    },
+    {
+      "name": "heavy-cavalry",
+      "seed": 7,
+      "seconds": 90,
+      "checkpointEquality": true,
+      "shotsEquality": true,
+      "stateChangesEquality": true,
+      "checkpointCount": 91,
+      "originalFinalHash": "86f827dc38e6ed1a4c3d0b3811499abed21f1f0c4f2e0db8960cb587d0ce548d",
+      "repeatedFinalHash": "86f827dc38e6ed1a4c3d0b3811499abed21f1f0c4f2e0db8960cb587d0ce548d"
+    },
+    {
+      "name": "mounted-archer-order-sequence",
+      "seed": 7,
+      "seconds": 120,
+      "checkpointEquality": true,
+      "shotsEquality": true,
+      "stateChangesEquality": true,
+      "checkpointCount": 121,
+      "originalFinalHash": "40c46293cc699b590c2e9c3d07de8eeb04f887be9b2ce9ffd23d8a6df9cbcef6",
+      "repeatedFinalHash": "40c46293cc699b590c2e9c3d07de8eeb04f887be9b2ce9ffd23d8a6df9cbcef6"
+    }
+  ]
+}

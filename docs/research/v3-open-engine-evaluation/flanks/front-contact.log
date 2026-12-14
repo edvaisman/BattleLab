@@ -1,0 +1,276 @@
+2026-12-14T21:36:24.349830Z  INFO flanks::terrain: terrain: Grassland map, 1024 x 768 m, 513 x 385 vertices, 192 chunks, 393216 triangles
+2026-12-14T21:36:24.351138Z  INFO flanks::cli: [seed] spawn seed 1, enemy army rolls from it (--seed, or FL_SEED headless)
+2026-12-14T21:36:24.351333Z  INFO flanks: task pools: compute 3, async compute 5 (the sim), file loading 1
+2026-12-14T21:36:24.362960Z  INFO flanks::regiments: spawned 10 vs 10 regiments (8 heavy, 6 spear, 4 archer) x 200 units (4000 total units)
+2026-12-14T21:36:24.363009Z  INFO flanks::game_state: battle started: 2000 per team, map Grassland, scenario Normal, AI on, auto attack off, auto-engage nearby units off
+2026-12-14T21:36:24.396517Z  INFO flanks::scenes::rout: [rout-test] t=0s blue: 200 alive, morale 26, steady, fled 0 | cas 0.0 xchg 0.0 flank -0.0 (0%) noen 4.0 fat 0.0 r 0m z -37 en false
+2026-12-14T21:36:24.402980Z  INFO flanks::scenes::logs: [room] t=0s regiments by state, the median of their medians (lowest to highest) | standing 20: comrade 1.20 m (1.18 to 1.23), 1.85 m2 a man
+2026-12-14T21:36:24.403006Z  INFO flanks::scenes::logs: [room] t=0s stepping back from an enemy inside the fighting distance: 0 man-ticks in 5 s, 0.0 men a tick
+2026-12-14T21:36:25.038250Z  INFO flanks::scenes::rout: [rout-test] t=2s blue: 200 alive, morale 26, steady, fled 0 | cas 0.0 xchg 0.0 flank -0.0 (0%) noen 4.0 fat 0.0 r 9m z -37 en false
+2026-12-14T21:36:25.384875Z  INFO flanks::scenes::front: [front-test] all regiments ordered into contact
+2026-12-14T21:36:25.690619Z  INFO flanks::sim::job: regiment 19 stands and shoots at block 9 in its path
+2026-12-14T21:36:25.701876Z  INFO flanks::sim::job: regiment 18 stands and shoots at block 8 in its path
+2026-12-14T21:36:25.713665Z  INFO flanks::sim::job: regiment 9 stands and shoots at block 19 in its path
+2026-12-14T21:36:25.726140Z  INFO flanks::sim::job: regiment 8 stands and shoots at block 18 in its path
+2026-12-14T21:36:25.737060Z  INFO flanks::scenes::rout: [rout-test] t=4s blue: 200 alive, morale 26, steady, fled 0 | cas 0.0 xchg 0.0 flank -0.0 (0%) noen 4.0 fat 0.1 r 12m z -35 en false
+2026-12-14T21:36:26.067434Z  INFO flanks::sim::diag: [hash] tick 150 n 3945 state da41bd8c92502b40
+2026-12-14T21:36:26.085938Z  INFO flanks::scenes::logs: [room] t=5s regiments by state, the median of their medians (lowest to highest) | moving 20: comrade 1.15 m (0.98 to 1.29), 1.88 m2 a man
+2026-12-14T21:36:26.085982Z  INFO flanks::scenes::logs: [room] t=5s stepping back from an enemy inside the fighting distance: 0 man-ticks in 5 s, 0.0 men a tick
+2026-12-14T21:36:26.203203Z  INFO flanks::formation: regiment 18 closes ranks (168 men)
+2026-12-14T21:36:26.307894Z  INFO flanks::formation: regiment 9 closes ranks (174 men)
+2026-12-14T21:36:26.318908Z  INFO flanks::formation: regiment 8 closes ranks (170 men)
+2026-12-14T21:36:26.420994Z  INFO flanks::scenes::rout: [rout-test] t=6s blue: 200 alive, morale 22, steady, fled 0 | cas 0.0 xchg 0.0 flank -0.0 (0%) noen 0.0 fat 0.4 r 13m z -24 en true
+2026-12-14T21:36:27.002138Z  INFO flanks::orders: regiment 7 arrived, holding
+2026-12-14T21:36:27.021510Z  INFO flanks::frontline: regiment 7 ENGAGED
+2026-12-14T21:36:27.021547Z  INFO flanks::frontline: regiment 17 ENGAGED
+2026-12-14T21:36:27.076973Z  INFO flanks::scenes::rout: [rout-test] t=8s blue: 200 alive, morale 22, steady, fled 0 | cas 0.0 xchg 0.0 flank -0.0 (0%) noen 0.0 fat 0.7 r 14m z -14 en true
+2026-12-14T21:36:27.077010Z  INFO flanks::scenes::logs: [disorder] t=8s 2 engaged regiments, mean disorder 0.73 m
+2026-12-14T21:36:27.087059Z  INFO flanks::frontline: regiment 4 ENGAGED
+2026-12-14T21:36:27.087127Z  INFO flanks::frontline: regiment 6 ENGAGED
+2026-12-14T21:36:27.087135Z  INFO flanks::frontline: regiment 14 ENGAGED
+2026-12-14T21:36:27.087139Z  INFO flanks::frontline: regiment 16 ENGAGED
+2026-12-14T21:36:27.087626Z  INFO flanks::orders: regiment 15 arrived, holding
+2026-12-14T21:36:27.097069Z  INFO flanks::frontline: regiment 5 ENGAGED
+2026-12-14T21:36:27.097104Z  INFO flanks::frontline: regiment 15 ENGAGED
+2026-12-14T21:36:27.572089Z  INFO flanks::frontline: regiment 2 ENGAGED
+2026-12-14T21:36:27.572250Z  INFO flanks::frontline: regiment 12 ENGAGED
+2026-12-14T21:36:27.572996Z  INFO flanks::orders: regiment 1 arrived, holding
+2026-12-14T21:36:27.573355Z  INFO flanks::orders: regiment 13 arrived, holding
+2026-12-14T21:36:27.584967Z  INFO flanks::frontline: regiment 0 ENGAGED
+2026-12-14T21:36:27.585018Z  INFO flanks::frontline: regiment 1 ENGAGED
+2026-12-14T21:36:27.585024Z  INFO flanks::frontline: regiment 3 ENGAGED
+2026-12-14T21:36:27.585031Z  INFO flanks::frontline: regiment 10 ENGAGED
+2026-12-14T21:36:27.585035Z  INFO flanks::frontline: regiment 11 ENGAGED
+2026-12-14T21:36:27.585038Z  INFO flanks::frontline: regiment 13 ENGAGED
+2026-12-14T21:36:27.775836Z  INFO flanks::sim::diag: [hash] tick 300 n 3860 state df842942dcef78aa
+2026-12-14T21:36:27.793345Z  INFO flanks::scenes::rout: [rout-test] t=10s blue: 200 alive, morale 22, steady, fled 0 | cas 0.0 xchg 0.0 flank -0.0 (0%) noen 0.0 fat 1.1 r 14m z -6 en true
+2026-12-14T21:36:27.799362Z  INFO flanks::scenes::logs: [room] t=10s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.91 m (0.77 to 1.09), 2.06 m2 a man | moving 4: comrade 1.32 m (1.31 to 1.35), 2.09 m2 a man
+2026-12-14T21:36:27.799389Z  INFO flanks::scenes::logs: [room] t=10s stepping back from an enemy inside the fighting distance: 289 man-ticks in 5 s, 1.9 men a tick
+2026-12-14T21:36:28.349688Z  INFO flanks::formation: regiment 18 closes ranks (149 men)
+2026-12-14T21:36:28.486579Z  INFO flanks::formation: regiment 8 closes ranks (147 men)
+2026-12-14T21:36:28.610032Z  INFO flanks::scenes::logs: [disorder] t=12s 16 engaged regiments, mean disorder 1.36 m
+2026-12-14T21:36:28.610032Z  INFO flanks::scenes::rout: [rout-test] t=12s blue: 200 alive, morale 22, steady, fled 0 | cas 0.0 xchg 0.0 flank -0.0 (0%) noen 0.0 fat 1.6 r 13m z -3 en true
+2026-12-14T21:36:28.937730Z  INFO flanks::sim::diag: [spike] step 7.2 + grid 16.9 ms (46 damage events, 3802 units)
+2026-12-14T21:36:29.467763Z  INFO flanks::scenes::rout: [rout-test] t=14s blue: 200 alive, morale 23, steady, fled 0 | cas 0.0 xchg 1.0 flank -0.0 (0%) noen 0.0 fat 2.1 r 13m z -2 en true
+2026-12-14T21:36:29.603795Z  INFO flanks::formation: regiment 19 closes ranks (173 men)
+2026-12-14T21:36:29.617369Z  INFO flanks::formation: regiment 18 closes ranks (127 men)
+2026-12-14T21:36:29.743567Z  INFO flanks::formation: regiment 9 closes ranks (112 men)
+2026-12-14T21:36:29.757286Z  INFO flanks::formation: regiment 8 closes ranks (121 men)
+2026-12-14T21:36:29.867131Z  INFO flanks::sim::diag: [hash] tick 450 n 3617 state 8d9304446f8bc361
+2026-12-14T21:36:29.894075Z  INFO flanks::scenes::logs: [room] t=15s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.83 m (0.78 to 0.89), 1.05 m2 a man | moving 4: comrade 1.28 m (1.19 to 1.33), 2.55 m2 a man
+2026-12-14T21:36:29.894130Z  INFO flanks::scenes::logs: [room] t=15s stepping back from an enemy inside the fighting distance: 888 man-ticks in 5 s, 5.9 men a tick
+2026-12-14T21:36:30.063243Z  INFO flanks::sim::diag: [spike] step 13.6 + grid 1.7 ms (49 damage events, 3600 units)
+2026-12-14T21:36:30.307123Z  INFO flanks::scenes::logs: [disorder] t=16s 16 engaged regiments, mean disorder 2.20 m
+2026-12-14T21:36:30.307122Z  INFO flanks::scenes::rout: [rout-test] t=16s blue: 200 alive, morale 22, steady, fled 0 | cas 0.0 xchg -0.1 flank -0.0 (0%) noen 0.0 fat 2.6 r 13m z -2 en true
+2026-12-14T21:36:31.136166Z  INFO flanks::scenes::rout: [rout-test] t=18s blue: 198 alive, morale 21, steady, fled 0 | cas 0.0 xchg -1.3 flank -0.0 (0%) noen 0.0 fat 3.1 r 13m z -2 en true
+2026-12-14T21:36:31.440524Z  INFO flanks::sim::diag: [spike] step 44.8 + grid 1.4 ms (51 damage events, 3513 units)
+2026-12-14T21:36:31.471836Z  INFO flanks::sim::diag: [spike] step 7.3 + grid 6.9 ms (55 damage events, 3511 units)
+2026-12-14T21:36:31.999531Z  INFO flanks::sim::diag: [hash] tick 600 n 3447 state c728cc949e48f82a
+2026-12-14T21:36:32.013866Z  INFO flanks::scenes::logs: [disorder] t=20s 16 engaged regiments, mean disorder 2.42 m
+2026-12-14T21:36:32.013848Z  INFO flanks::scenes::rout: [rout-test] t=20s blue: 196 alive, morale 22, steady, fled 0 | cas 0.0 xchg -0.4 flank -0.0 (0%) noen 0.0 fat 3.7 r 13m z -2 en true
+2026-12-14T21:36:32.024021Z  INFO flanks::scenes::logs: [room] t=20s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.84 m (0.79 to 0.90), 1.66 m2 a man | moving 4: comrade 1.36 m (1.33 to 1.36), 2.35 m2 a man
+2026-12-14T21:36:32.024050Z  INFO flanks::scenes::logs: [room] t=20s stepping back from an enemy inside the fighting distance: 372 man-ticks in 5 s, 2.5 men a tick
+2026-12-14T21:36:32.154423Z  INFO flanks::formation: regiment 19 closes ranks (152 men)
+2026-12-14T21:36:32.167862Z  INFO flanks::formation: regiment 18 closes ranks (94 men)
+2026-12-14T21:36:32.303962Z  INFO flanks::formation: regiment 9 closes ranks (84 men)
+2026-12-14T21:36:32.317626Z  INFO flanks::formation: regiment 8 closes ranks (94 men)
+2026-12-14T21:36:32.867431Z  INFO flanks::scenes::rout: [rout-test] t=22s blue: 195 alive, morale 22, steady, fled 0 | cas 0.0 xchg 0.3 flank -0.0 (0%) noen 0.0 fat 4.2 r 13m z -2 en true
+2026-12-14T21:36:33.424901Z  INFO flanks::formation: regiment 19 closes ranks (135 men)
+2026-12-14T21:36:33.567466Z  INFO flanks::formation: regiment 9 closes ranks (54 men)
+2026-12-14T21:36:33.581478Z  INFO flanks::formation: regiment 8 closes ranks (78 men)
+2026-12-14T21:36:33.707811Z  INFO flanks::scenes::logs: [disorder] t=24s 16 engaged regiments, mean disorder 2.55 m
+2026-12-14T21:36:33.707811Z  INFO flanks::scenes::rout: [rout-test] t=24s blue: 194 alive, morale 22, steady, fled 0 | cas 0.0 xchg 0.1 flank -0.0 (0%) noen 0.0 fat 4.7 r 13m z -2 en true
+2026-12-14T21:36:34.083677Z  INFO flanks::sim::diag: [hash] tick 750 n 3230 state c0a8f7f6018f9142
+2026-12-14T21:36:34.110054Z  INFO flanks::scenes::logs: [room] t=25s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.84 m (0.81 to 0.90), 2.00 m2 a man | moving 4: comrade 1.35 m (1.03 to 1.41), 2.30 m2 a man
+2026-12-14T21:36:34.110108Z  INFO flanks::scenes::logs: [room] t=25s stepping back from an enemy inside the fighting distance: 426 man-ticks in 5 s, 2.8 men a tick
+2026-12-14T21:36:34.494090Z  INFO flanks::scenes::rout: [rout-test] t=26s blue: 192 alive, morale 23, steady, fled 0 | cas 0.0 xchg 1.2 flank -0.0 (0%) noen 0.0 fat 5.2 r 13m z -2 en true
+2026-12-14T21:36:34.629719Z  INFO flanks::formation: regiment 18 closes ranks (74 men)
+2026-12-14T21:36:34.739538Z  INFO flanks::formation: regiment 9 closes ranks (32 men)
+2026-12-14T21:36:35.236407Z  INFO flanks::scenes::logs: [disorder] t=28s 16 engaged regiments, mean disorder 2.67 m
+2026-12-14T21:36:35.236409Z  INFO flanks::scenes::rout: [rout-test] t=28s blue: 191 alive, morale 21, steady, fled 0 | cas 0.0 xchg -0.9 flank -0.0 (0%) noen 0.0 fat 5.7 r 14m z -2 en true
+2026-12-14T21:36:35.407483Z  INFO flanks::sim::diag: [spike] step 6.2 + grid 11.4 ms (53 damage events, 3122 units)
+2026-12-14T21:36:35.765082Z  INFO flanks::formation: regiment 18 closes ranks (63 men)
+2026-12-14T21:36:35.890310Z  INFO flanks::formation: regiment 8 closes ranks (66 men)
+2026-12-14T21:36:35.991053Z  INFO flanks::sim::diag: [hash] tick 900 n 3074 state 2cf1812f83fda09f
+2026-12-14T21:36:36.004349Z  INFO flanks::scenes::rout: [rout-test] t=30s blue: 188 alive, morale 22, steady, fled 0 | cas 0.0 xchg 0.5 flank -0.0 (0%) noen 0.0 fat 6.3 r 14m z -2 en true
+2026-12-14T21:36:36.013040Z  INFO flanks::scenes::logs: [room] t=30s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.85 m (0.82 to 0.91), 2.46 m2 a man | moving 4: comrade 1.33 m (1.14 to 1.36), 2.21 m2 a man
+2026-12-14T21:36:36.013077Z  INFO flanks::scenes::logs: [room] t=30s stepping back from an enemy inside the fighting distance: 697 man-ticks in 5 s, 4.6 men a tick
+2026-12-14T21:36:36.781607Z  INFO flanks::scenes::logs: [disorder] t=32s 16 engaged regiments, mean disorder 2.75 m
+2026-12-14T21:36:36.781618Z  INFO flanks::scenes::rout: [rout-test] t=32s blue: 188 alive, morale 22, steady, fled 0 | cas 0.0 xchg 0.0 flank -0.0 (0%) noen 0.0 fat 6.8 r 14m z -2 en true
+2026-12-14T21:36:36.900642Z  INFO flanks::formation: regiment 19 closes ranks (115 men)
+2026-12-14T21:36:37.021518Z  INFO flanks::formation: regiment 9 closes ranks (15 men)
+2026-12-14T21:36:37.034075Z  INFO flanks::formation: regiment 8 closes ranks (55 men)
+2026-12-14T21:36:37.514598Z  INFO flanks::scenes::rout: [rout-test] t=34s blue: 186 alive, morale 19, steady, fled 0 | cas 0.0 xchg -2.6 flank -0.0 (0%) noen 0.0 fat 7.3 r 14m z -2 en true
+2026-12-14T21:36:37.865038Z  INFO flanks::sim::diag: [hash] tick 1050 n 2914 state 358ca4ceac6e1ebd
+2026-12-14T21:36:37.886897Z  INFO flanks::scenes::logs: [room] t=35s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.86 m (0.82 to 0.90), 2.94 m2 a man | moving 4: comrade 1.32 m (1.25 to 1.74), 2.20 m2 a man
+2026-12-14T21:36:37.886938Z  INFO flanks::scenes::logs: [room] t=35s stepping back from an enemy inside the fighting distance: 678 man-ticks in 5 s, 4.5 men a tick
+2026-12-14T21:36:37.899577Z  INFO flanks::scenes::front: [front-test] regiment 6 held near the front, NO order — watching drift
+2026-12-14T21:36:38.019113Z  INFO flanks::formation: regiment 18 closes ranks (49 men)
+2026-12-14T21:36:38.174221Z  INFO flanks::sim::diag: [spike] step 12.8 + grid 1.3 ms (60 damage events, 2893 units)
+2026-12-14T21:36:38.259099Z  INFO flanks::scenes::logs: [disorder] t=36s 16 engaged regiments, mean disorder 2.83 m
+2026-12-14T21:36:38.259102Z  INFO flanks::scenes::rout: [rout-test] t=36s blue: 183 alive, morale 21, steady, fled 0 | cas 0.0 xchg -0.6 flank -0.0 (0%) noen 0.0 fat 7.8 r 14m z -2 en true
+2026-12-14T21:36:38.995636Z  INFO flanks::scenes::rout: [rout-test] t=38s blue: 180 alive, morale 20, steady, fled 0 | cas -2.0 xchg 0.6 flank -0.0 (0%) noen 0.0 fat 8.3 r 14m z -2 en true
+2026-12-14T21:36:39.228672Z  INFO flanks::formation: regiment 8 closes ranks (36 men)
+2026-12-14T21:36:39.664615Z  INFO flanks::sim::diag: [hash] tick 1200 n 2798 state e196e6864423b03e
+2026-12-14T21:36:39.677035Z  INFO flanks::scenes::logs: [disorder] t=40s 16 engaged regiments, mean disorder 2.88 m
+2026-12-14T21:36:39.677035Z  INFO flanks::scenes::rout: [rout-test] t=40s blue: 180 alive, morale 20, steady, fled 0 | cas -2.0 xchg 0.3 flank -0.0 (0%) noen 0.0 fat 8.9 r 14m z -2 en true
+2026-12-14T21:36:39.684272Z  INFO flanks::scenes::logs: [room] t=40s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.86 m (0.81 to 0.94), 3.26 m2 a man | moving 4: comrade 1.37 m (1.11 to 1.42), 2.01 m2 a man
+2026-12-14T21:36:39.684299Z  INFO flanks::scenes::logs: [room] t=40s stepping back from an enemy inside the fighting distance: 950 man-ticks in 5 s, 6.3 men a tick
+2026-12-14T21:36:39.761611Z  INFO flanks::sim::job: regiment 8 walks on
+2026-12-14T21:36:40.239944Z  INFO flanks::formation: regiment 9 closes ranks (4 men)
+2026-12-14T21:36:40.348283Z  INFO flanks::scenes::rout: [rout-test] t=42s blue: 179 alive, morale 20, steady, fled 0 | cas -2.0 xchg 0.1 flank -0.0 (0%) noen 0.0 fat 9.4 r 14m z -2 en true
+2026-12-14T21:36:40.527683Z  INFO flanks::sim::job: regiment 18 runs (skirmish): block 8 coming, gap 57.3 m
+2026-12-14T21:36:40.605641Z  INFO flanks::sim::job: regiment 19 opens for regiment 18 from the side: 1 ranks to a group, 3.2 m ahead and 3.2 m behind
+2026-12-14T21:36:40.642482Z  INFO flanks::sim::job: regiment 8 runs (skirmish): block 17 near, gap 14.0 m
+2026-12-14T21:36:40.712182Z  INFO flanks::sim::job: regiment 19 walks on
+2026-12-14T21:36:40.723108Z  INFO flanks::formation: regiment 19 closes
+2026-12-14T21:36:40.724514Z  INFO flanks::sim::job: regiment 18 ends its run (skirmish)
+2026-12-14T21:36:40.820628Z  INFO flanks::sim::job: regiment 18 stands and shoots at block 8 in its path
+2026-12-14T21:36:40.866025Z  INFO flanks::sim::diag: [spike] step 7.2 + grid 6.8 ms (52 damage events, 2704 units)
+2026-12-14T21:36:41.057994Z  INFO flanks::scenes::logs: [disorder] t=44s 16 engaged regiments, mean disorder 2.97 m
+2026-12-14T21:36:41.057995Z  INFO flanks::scenes::rout: [rout-test] t=44s blue: 177 alive, morale 20, steady, fled 0 | cas -2.0 xchg -0.1 flank -0.0 (0%) noen 0.0 fat 9.9 r 14m z -2 en true
+2026-12-14T21:36:41.296543Z  INFO flanks::formation: regiment 8 closes ranks (26 men)
+2026-12-14T21:36:41.319689Z  INFO flanks::sim::job: regiment 8 ends its run (skirmish)
+2026-12-14T21:36:41.387641Z  INFO flanks::sim::diag: [hash] tick 1350 n 2658 state 34a4b3e47325909c
+2026-12-14T21:36:41.405980Z  INFO flanks::scenes::logs: [room] t=45s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.85 m (0.82 to 0.90), 3.75 m2 a man | moving 3: comrade 1.26 m (1.23 to 1.52), 2.59 m2 a man
+2026-12-14T21:36:41.406013Z  INFO flanks::scenes::logs: [room] t=45s stepping back from an enemy inside the fighting distance: 767 man-ticks in 5 s, 5.1 men a tick
+2026-12-14T21:36:41.416909Z  INFO flanks::sim::job: regiment 8 stands and shoots at block 18 in its path
+2026-12-14T21:36:41.739523Z  INFO flanks::scenes::rout: [rout-test] t=46s blue: 176 alive, morale 20, steady, fled 0 | cas -2.0 xchg 0.1 flank -0.0 (0%) noen 0.0 fat 10.4 r 14m z -1 en true
+2026-12-14T21:36:41.934804Z  INFO flanks::sim::job: regiment 8 runs (skirmish): block 19 near, gap 14.4 m
+2026-12-14T21:36:41.990926Z  INFO flanks::sim::job: regiment 19 runs (skirmish): block 8 near, gap 13.2 m
+2026-12-14T21:36:42.365705Z  INFO flanks::scenes::logs: [disorder] t=48s 16 engaged regiments, mean disorder 3.09 m
+2026-12-14T21:36:42.365773Z  INFO flanks::scenes::rout: [rout-test] t=48s blue: 170 alive, morale 17, steady, fled 0 | cas -2.0 xchg -2.5 flank -0.0 (0%) noen 0.0 fat 10.9 r 14m z -1 en true
+2026-12-14T21:36:42.902363Z  INFO flanks::sim::diag: [spike] step 33.0 + grid 1.4 ms (42 damage events, 2544 units)
+2026-12-14T21:36:42.927774Z  INFO flanks::morale: regiment 8 BREAKS at morale -13.8 (21 of 200 left)
+2026-12-14T21:36:42.941329Z  INFO flanks::frontline: regiment 19 CHEERS
+2026-12-14T21:36:42.959001Z  INFO flanks::sim::job: regiment 19 ends its run (skirmish)
+2026-12-14T21:36:42.970466Z  INFO flanks::sim::job: regiment 18 walks on
+2026-12-14T21:36:43.036878Z  INFO flanks::sim::diag: [hash] tick 1500 n 2543 state 92787b4af04591fe
+2026-12-14T21:36:43.048866Z  INFO flanks::scenes::rout: [rout-test] t=50s blue: 168 alive, morale 19, steady, fled 0 | cas -2.0 xchg -1.0 flank -0.0 (0%) noen 0.0 fat 11.5 r 14m z -1 en true
+2026-12-14T21:36:43.055073Z  INFO flanks::scenes::logs: [room] t=50s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.86 m (0.83 to 0.93), 3.91 m2 a man | moving 3: comrade 1.37 m (0.92 to 2.31), 3.10 m2 a man
+2026-12-14T21:36:43.055102Z  INFO flanks::scenes::logs: [room] t=50s stepping back from an enemy inside the fighting distance: 1189 man-ticks in 5 s, 7.9 men a tick
+2026-12-14T21:36:43.761510Z  INFO flanks::scenes::logs: [disorder] t=52s 16 engaged regiments, mean disorder 3.19 m
+2026-12-14T21:36:43.761524Z  INFO flanks::scenes::rout: [rout-test] t=52s blue: 167 alive, morale 19, steady, fled 0 | cas -2.0 xchg -1.1 flank -0.0 (0%) noen 0.0 fat 12.0 r 14m z -1 en true
+2026-12-14T21:36:43.960672Z  INFO flanks::sim::diag: [spike] step 16.7 + grid 1.3 ms (50 damage events, 2489 units)
+2026-12-14T21:36:44.102283Z  INFO flanks::orders: regiment 19 arrived, holding
+2026-12-14T21:36:44.464346Z  INFO flanks::scenes::rout: [rout-test] t=54s blue: 166 alive, morale 20, steady, fled 0 | cas -2.0 xchg 0.7 flank -0.0 (0%) noen 0.0 fat 12.5 r 14m z -1 en true
+2026-12-14T21:36:44.475314Z  INFO flanks::sim::job: regiment 18 runs (skirmish): block 7 near, gap 14.3 m
+2026-12-14T21:36:44.654757Z  INFO flanks::sim::job: regiment 19 opens for regiment 18 from the side: 1 ranks to a group, 2.4 m ahead and 4.1 m behind
+2026-12-14T21:36:44.813814Z  INFO flanks::sim::diag: [hash] tick 1650 n 2446 state c935201771518637
+2026-12-14T21:36:44.832462Z  INFO flanks::scenes::logs: [room] t=55s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.86 m (0.84 to 0.94), 3.92 m2 a man | moving 2: comrade 1.89 m (1.26 to 1.89), 19.56 m2 a man | standing 1: comrade 1.09 m (1.09 to 1.09), 4.12 m2 a man
+2026-12-14T21:36:44.832514Z  INFO flanks::scenes::logs: [room] t=55s stepping back from an enemy inside the fighting distance: 1767 man-ticks in 5 s, 11.8 men a tick
+2026-12-14T21:36:44.843557Z  INFO flanks::scenes::front: [front-test] held regiment 6 drift over 20s: 2.23 m
+2026-12-14T21:36:44.843593Z  INFO flanks::scenes::front: [front-test] salient regiment 6 ordered through the line
+2026-12-14T21:36:45.058819Z  INFO flanks::sim::job: regiment 19 closes
+2026-12-14T21:36:45.070494Z  INFO flanks::sim::job: regiment 18 ends its run (skirmish)
+2026-12-14T21:36:45.082064Z  INFO flanks::orders: regiment 18 arrived, holding
+2026-12-14T21:36:45.206113Z  INFO flanks::scenes::logs: [disorder] t=56s 16 engaged regiments, mean disorder 3.32 m
+2026-12-14T21:36:45.206213Z  INFO flanks::scenes::rout: [rout-test] t=56s blue: 166 alive, morale 19, steady, fled 0 | cas -2.0 xchg -0.4 flank -0.0 (0%) noen 0.0 fat 13.0 r 14m z -1 en true
+2026-12-14T21:36:45.931471Z  INFO flanks::scenes::rout: [rout-test] t=58s blue: 162 alive, morale 18, steady, fled 0 | cas -2.0 xchg -1.6 flank -0.0 (0%) noen 0.0 fat 13.5 r 14m z -1 en true
+2026-12-14T21:36:46.282292Z  INFO flanks::sim::job: regiment 18 runs (skirmish): block 7 near, gap 14.5 m
+2026-12-14T21:36:46.357127Z  INFO flanks::sim::job: regiment 19 opens for regiment 18 from the side: 1 ranks to a group, 3.2 m ahead and 3.2 m behind
+2026-12-14T21:36:46.547348Z  INFO flanks::sim::job: regiment 18 ends its run (skirmish)
+2026-12-14T21:36:46.571652Z  INFO flanks::sim::diag: [hash] tick 1800 n 2328 state 8626c09f1d6753df
+2026-12-14T21:36:46.585412Z  INFO flanks::scenes::logs: [disorder] t=60s 16 engaged regiments, mean disorder 3.69 m
+2026-12-14T21:36:46.585412Z  INFO flanks::scenes::rout: [rout-test] t=60s blue: 161 alive, morale 20, steady, fled 0 | cas -2.0 xchg 0.5 flank -0.0 (0%) noen 0.0 fat 14.1 r 14m z -1 en true
+2026-12-14T21:36:46.590667Z  INFO flanks::scenes::logs: [room] t=60s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.86 m (0.83 to 0.94), 4.27 m2 a man | moving 1: comrade 2.80 m (2.80 to 2.80), 47.06 m2 a man | standing 2: comrade 1.39 m (1.15 to 1.39), 8.76 m2 a man
+2026-12-14T21:36:46.590694Z  INFO flanks::scenes::logs: [room] t=60s stepping back from an enemy inside the fighting distance: 812 man-ticks in 5 s, 5.4 men a tick
+2026-12-14T21:36:46.638922Z  INFO flanks::sim::job: regiment 19 closes
+2026-12-14T21:36:47.207457Z  INFO flanks::scenes::rout: [rout-test] t=62s blue: 158 alive, morale 19, steady, fled 0 | cas -2.0 xchg -0.6 flank -0.0 (0%) noen 0.0 fat 14.6 r 14m z -1 en true
+2026-12-14T21:36:47.513320Z  INFO flanks::sim::diag: [spike] step 14.8 + grid 4.9 ms (36 damage events, 2273 units)
+2026-12-14T21:36:47.616603Z  INFO flanks::sim::diag: [spike] step 11.3 + grid 3.9 ms (47 damage events, 2267 units)
+2026-12-14T21:36:47.668581Z  INFO flanks::sim::job: regiment 18 stands off its target 7 (gap 15.1 m, reach 121.7 m, place 68.9 m off, lead 1.6 m, fresh order)
+2026-12-14T21:36:47.668631Z  INFO flanks::sim::job: regiment 19 stands off its target 7 (gap 49.7 m, reach 123.2 m, place 38.2 m off, lead 3.3 m, fresh order)
+2026-12-14T21:36:47.971561Z  INFO flanks::scenes::logs: [disorder] t=64s 16 engaged regiments, mean disorder 4.33 m
+2026-12-14T21:36:47.971561Z  INFO flanks::scenes::rout: [rout-test] t=64s blue: 154 alive, morale 20, steady, fled 0 | cas -2.0 xchg 0.1 flank -0.0 (0%) noen 0.0 fat 15.1 r 14m z -1 en true
+2026-12-14T21:36:48.029312Z  INFO flanks::sim::job: regiment 18 runs (skirmish): block 7 near, gap 15.0 m
+2026-12-14T21:36:48.113378Z  INFO flanks::sim::job: regiment 19 opens for regiment 18 from the side: 1 ranks to a group, 3.2 m ahead and 3.2 m behind
+2026-12-14T21:36:48.125501Z  INFO flanks::sim::job: regiment 18 ends its run (skirmish)
+2026-12-14T21:36:48.125552Z  INFO flanks::sim::job: regiment 18 stands off its target 7 (gap 15.1 m, reach 121.7 m, place 69.0 m off, lead 0.9 m, fresh order)
+2026-12-14T21:36:48.210256Z  INFO flanks::sim::job: regiment 19 closes
+2026-12-14T21:36:48.324682Z  INFO flanks::sim::diag: [hash] tick 1950 n 2228 state f05499a24cc1d1f4
+2026-12-14T21:36:48.341168Z  INFO flanks::scenes::logs: [room] t=65s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.88 m (0.83 to 1.03), 4.45 m2 a man | moving 3: comrade 1.38 m (1.36 to 3.16), 1.92 m2 a man
+2026-12-14T21:36:48.341229Z  INFO flanks::scenes::logs: [room] t=65s stepping back from an enemy inside the fighting distance: 671 man-ticks in 5 s, 4.5 men a tick
+2026-12-14T21:36:48.690599Z  INFO flanks::scenes::rout: [rout-test] t=66s blue: 153 alive, morale 20, steady, fled 0 | cas -2.0 xchg 0.5 flank -0.0 (0%) noen 0.0 fat 15.6 r 14m z -1 en true
+2026-12-14T21:36:49.327682Z  INFO flanks::scenes::logs: [disorder] t=68s 16 engaged regiments, mean disorder 5.11 m
+2026-12-14T21:36:49.327754Z  INFO flanks::scenes::rout: [rout-test] t=68s blue: 149 alive, morale 16, steady, fled 0 | cas -4.0 xchg -1.1 flank -0.0 (0%) noen 0.0 fat 16.1 r 14m z -1 en true
+2026-12-14T21:36:49.376861Z  INFO flanks::sim::job: regiment 18 runs (skirmish): block 7 near, gap 15.0 m
+2026-12-14T21:36:49.444997Z  INFO flanks::sim::job: regiment 19 opens for regiment 18 from the side: 1 ranks to a group, 3.2 m ahead and 3.2 m behind
+2026-12-14T21:36:49.455264Z  INFO flanks::sim::job: regiment 18 ends its run (skirmish)
+2026-12-14T21:36:49.455306Z  INFO flanks::sim::job: regiment 18 stands off its target 7 (gap 15.1 m, reach 121.7 m, place 68.9 m off, lead 0.7 m, fresh order)
+2026-12-14T21:36:49.523736Z  INFO flanks::sim::job: regiment 19 closes
+2026-12-14T21:36:49.607013Z  INFO flanks::sim::diag: [spike] step 24.2 + grid 6.7 ms (31 damage events, 2164 units)
+2026-12-14T21:36:49.710736Z  INFO flanks::sim::diag: [spike] step 18.6 + grid 5.6 ms (29 damage events, 2164 units)
+2026-12-14T21:36:49.732711Z  INFO flanks::sim::diag: [spike] step 7.5 + grid 6.8 ms (37 damage events, 2164 units)
+2026-12-14T21:36:49.760307Z  INFO flanks::sim::diag: [spike] step 6.1 + grid 11.5 ms (41 damage events, 2164 units)
+2026-12-14T21:36:49.911728Z  INFO flanks::sim::diag: [spike] step 11.8 + grid 12.8 ms (31 damage events, 2158 units)
+2026-12-14T21:36:49.967369Z  INFO flanks::sim::diag: [spike] step 10.7 + grid 8.2 ms (41 damage events, 2156 units)
+2026-12-14T21:36:50.116358Z  INFO flanks::sim::diag: [hash] tick 2100 n 2148 state dc119fff98764874
+2026-12-14T21:36:50.127851Z  INFO flanks::scenes::rout: [rout-test] t=70s blue: 147 alive, morale 17, steady, fled 0 | cas -4.0 xchg -0.0 flank -0.0 (0%) noen 0.0 fat 16.7 r 14m z -1 en true
+2026-12-14T21:36:50.132862Z  INFO flanks::scenes::logs: [room] t=70s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.89 m (0.86 to 1.58), 5.02 m2 a man | moving 3: comrade 1.39 m (1.37 to 3.87), 1.85 m2 a man
+2026-12-14T21:36:50.132888Z  INFO flanks::scenes::logs: [room] t=70s stepping back from an enemy inside the fighting distance: 559 man-ticks in 5 s, 3.7 men a tick
+2026-12-14T21:36:50.143037Z  INFO flanks::sim::job: regiment 18 runs (skirmish): block 7 near, gap 14.9 m
+2026-12-14T21:36:50.213916Z  INFO flanks::sim::job: regiment 19 opens for regiment 18 from the side: 1 ranks to a group, 3.2 m ahead and 3.2 m behind
+2026-12-14T21:36:50.225655Z  INFO flanks::sim::job: regiment 18 ends its run (skirmish)
+2026-12-14T21:36:50.225698Z  INFO flanks::sim::job: regiment 18 stands off its target 7 (gap 15.0 m, reach 121.7 m, place 69.0 m off, lead 0.7 m, fresh order)
+2026-12-14T21:36:50.304081Z  INFO flanks::sim::job: regiment 19 closes
+2026-12-14T21:36:50.490723Z  INFO flanks::sim::job: regiment 18 runs (skirmish): block 7 near, gap 14.9 m
+2026-12-14T21:36:50.573824Z  INFO flanks::sim::job: regiment 19 opens for regiment 18 from the side: 1 ranks to a group, 3.2 m ahead and 3.2 m behind
+2026-12-14T21:36:50.676918Z  INFO flanks::sim::job: regiment 18 ends its run (skirmish)
+2026-12-14T21:36:50.676991Z  INFO flanks::sim::job: regiment 18 stands off its target 7 (gap 15.2 m, reach 121.7 m, place 68.9 m off, lead 0.7 m, fresh order)
+2026-12-14T21:36:50.704506Z  INFO flanks::frontline: regiment 6 CHEERS
+2026-12-14T21:36:50.745761Z  INFO flanks::sim::job: regiment 19 closes
+2026-12-14T21:36:50.789267Z  INFO flanks::scenes::logs: [disorder] t=72s 16 engaged regiments, mean disorder 5.65 m
+2026-12-14T21:36:50.789321Z  INFO flanks::scenes::rout: [rout-test] t=72s blue: 143 alive, morale 18, steady, fled 0 | cas -4.0 xchg 0.3 flank -0.0 (0%) noen 0.0 fat 17.2 r 15m z -1 en true
+2026-12-14T21:36:51.215537Z  INFO flanks::sim::job: regiment 18 runs (skirmish): block 7 near, gap 14.8 m
+2026-12-14T21:36:51.306603Z  INFO flanks::sim::job: regiment 19 opens for regiment 18 from the side: 1 ranks to a group, 3.2 m ahead and 3.2 m behind
+2026-12-14T21:36:51.407049Z  INFO flanks::sim::job: regiment 18 ends its run (skirmish)
+2026-12-14T21:36:51.407113Z  INFO flanks::sim::job: regiment 18 stands off its target 7 (gap 15.2 m, reach 121.7 m, place 68.8 m off, lead 0.7 m, fresh order)
+2026-12-14T21:36:51.504390Z  INFO flanks::scenes::rout: [rout-test] t=74s blue: 143 alive, morale 18, steady, fled 0 | cas -4.0 xchg 0.2 flank -0.0 (0%) noen 0.0 fat 17.7 r 15m z -0 en true
+2026-12-14T21:36:51.504553Z  INFO flanks::sim::job: regiment 19 closes
+2026-12-14T21:36:51.746592Z  INFO flanks::sim::diag: [spike] step 13.1 + grid 2.6 ms (35 damage events, 2075 units)
+2026-12-14T21:36:51.832907Z  INFO flanks::sim::diag: [spike] step 21.2 + grid 2.6 ms (36 damage events, 2073 units)
+2026-12-14T21:36:51.903863Z  INFO flanks::sim::diag: [hash] tick 2250 n 2070 state 000657bed9574d7a
+2026-12-14T21:36:51.920890Z  INFO flanks::scenes::logs: [room] t=75s regiments by state, the median of their medians (lowest to highest) | fighting 16: comrade 0.90 m (0.86 to 2.42), 4.70 m2 a man | moving 3: comrade 1.38 m (1.37 to 4.09), 1.91 m2 a man
+2026-12-14T21:36:51.920995Z  INFO flanks::scenes::logs: [room] t=75s stepping back from an enemy inside the fighting distance: 456 man-ticks in 5 s, 3.0 men a tick
+2026-12-14T21:36:52.056610Z  INFO flanks::sim::job: regiment 18 runs (skirmish): block 7 near, gap 15.0 m
+2026-12-14T21:36:52.136019Z  INFO flanks::sim::job: regiment 19 opens for regiment 18 from the side: 1 ranks to a group, 3.2 m ahead and 3.2 m behind
+2026-12-14T21:36:52.149565Z  INFO flanks::sim::job: regiment 18 ends its run (skirmish)
+2026-12-14T21:36:52.149611Z  INFO flanks::sim::job: regiment 18 stands off its target 7 (gap 15.1 m, reach 121.7 m, place 68.9 m off, lead 0.7 m, fresh order)
+2026-12-14T21:36:52.226345Z  INFO flanks::sim::job: regiment 19 closes
+2026-12-14T21:36:52.268563Z  INFO flanks::scenes::logs: [disorder] t=76s 16 engaged regiments, mean disorder 5.56 m
+2026-12-14T21:36:52.268563Z  INFO flanks::scenes::rout: [rout-test] t=76s blue: 139 alive, morale 16, steady, fled 0 | cas -4.0 xchg -1.1 flank -0.0 (0%) noen 0.0 fat 18.2 r 15m z -0 en true
+2026-12-14T21:36:52.974716Z  INFO flanks::scenes::rout: [rout-test] t=78s blue: 138 alive, morale 19, steady, fled 0 | cas -4.0 xchg 1.7 flank -0.0 (0%) noen 0.0 fat 18.7 r 15m z 0 en true
+2026-12-14T21:36:53.112504Z  INFO flanks::frontline: regiment 6 DISENGAGED
+2026-12-14T21:36:53.144383Z  INFO flanks::sim::diag: [spike] step 13.3 + grid 3.0 ms (26 damage events, 2026 units)
+2026-12-14T21:36:53.210319Z  INFO flanks::frontline: regiment 16 DISENGAGED
+2026-12-14T21:36:53.210826Z  INFO flanks::orders: regiment 16 arrived, holding
+2026-12-14T21:36:53.445065Z  INFO flanks::sim::diag: [spike] step 3.2 + grid 25.6 ms (27 damage events, 2012 units)
+2026-12-14T21:36:53.707168Z  INFO flanks::sim::diag: [hash] tick 2400 n 2003 state c5c59536c9551126
+2026-12-14T21:36:53.719066Z  INFO flanks::scenes::logs: [disorder] t=80s 14 engaged regiments, mean disorder 3.20 m
+2026-12-14T21:36:53.719074Z  INFO flanks::scenes::rout: [rout-test] t=80s blue: 136 alive, morale 18, steady, fled 0 | cas -4.0 xchg 0.9 flank -0.0 (0%) noen 0.0 fat 19.3 r 15m z 1 en true
+2026-12-14T21:36:53.722903Z  INFO flanks::scenes::logs: [room] t=80s regiments by state, the median of their medians (lowest to highest) | fighting 14: comrade 0.89 m (0.86 to 1.33), 4.42 m2 a man | moving 4: comrade 1.62 m (1.36 to 4.60), 30.80 m2 a man | standing 1: comrade 1.25 m (1.25 to 1.25), 2.99 m2 a man
+2026-12-14T21:36:53.722937Z  INFO flanks::scenes::logs: [room] t=80s stepping back from an enemy inside the fighting distance: 486 man-ticks in 5 s, 3.2 men a tick
+2026-12-14T21:36:53.869586Z  INFO flanks::formation: regiment 16 closes ranks (106 men)
+2026-12-14T21:36:53.928439Z  INFO flanks::sim::diag: [spike] step 22.8 + grid 3.6 ms (26 damage events, 1996 units)
+2026-12-14T21:36:53.977301Z  INFO flanks::orders: regiment 6 arrived, holding
+2026-12-14T21:36:54.012396Z  INFO flanks::formation: regiment 6 closes ranks (98 men)
+2026-12-14T21:36:54.435397Z  INFO flanks::scenes::rout: [rout-test] t=82s blue: 134 alive, morale 20, steady, fled 0 | cas -4.0 xchg 2.8 flank -0.0 (0%) noen 0.0 fat 19.8 r 15m z 1 en true
+2026-12-14T21:36:55.109910Z  INFO flanks::scenes::logs: [disorder] t=84s 14 engaged regiments, mean disorder 3.11 m
+2026-12-14T21:36:55.109922Z  INFO flanks::scenes::rout: [rout-test] t=84s blue: 134 alive, morale 20, steady, fled 0 | cas -4.0 xchg 3.4 flank -0.0 (0%) noen 0.0 fat 20.3 r 15m z 2 en true
+2026-12-14T21:36:55.443371Z  INFO flanks::sim::diag: [hash] tick 2550 n 1948 state 8ff2e4a2e04ea424
+2026-12-14T21:36:55.458410Z  INFO flanks::scenes::logs: [room] t=85s regiments by state, the median of their medians (lowest to highest) | fighting 14: comrade 0.89 m (0.85 to 1.39), 4.59 m2 a man | moving 3: comrade 1.40 m (1.36 to 5.63), 1.83 m2 a man | standing 2: comrade 1.39 m (1.36 to 1.39), 20.91 m2 a man
+2026-12-14T21:36:55.458444Z  INFO flanks::scenes::logs: [room] t=85s stepping back from an enemy inside the fighting distance: 881 man-ticks in 5 s, 5.9 men a tick
+2026-12-14T21:36:55.778455Z  INFO flanks::scenes::rout: [rout-test] t=86s blue: 133 alive, morale 17, steady, fled 0 | cas -4.0 xchg 0.1 flank -0.0 (0%) noen 0.0 fat 20.8 r 15m z 2 en true
+2026-12-14T21:36:56.172407Z  INFO flanks::morale: regiment 17 BREAKS at morale -12.5 (29 of 200 left)
+2026-12-14T21:36:56.408952Z  INFO flanks::sim::job: regiment 18 runs (skirmish): block 7 near, gap 15.0 m
+2026-12-14T21:36:56.440723Z  INFO flanks::scenes::logs: [disorder] t=88s 14 engaged regiments, mean disorder 3.06 m
+2026-12-14T21:36:56.440730Z  INFO flanks::scenes::rout: [rout-test] t=88s blue: 131 alive, morale 17, steady, fled 0 | cas -4.0 xchg -0.0 flank -0.0 (0%) noen 0.0 fat 21.3 r 16m z 3 en true
+2026-12-14T21:36:56.482336Z  INFO flanks::sim::job: regiment 19 opens for regiment 18 from the side: 1 ranks to a group, 3.2 m ahead and 3.2 m behind
+2026-12-14T21:36:56.494687Z  INFO flanks::sim::job: regiment 18 ends its run (skirmish)
+2026-12-14T21:36:56.494731Z  INFO flanks::sim::job: regiment 18 stands off its target 7 (gap 15.1 m, reach 121.7 m, place 68.9 m off, lead 0.7 m, fresh order)
+2026-12-14T21:36:56.526839Z  INFO flanks::morale: regiment 18 BREAKS at morale -11.7 (40 of 200 left)
+2026-12-14T21:36:56.570082Z  INFO flanks::sim::job: regiment 19 closes
+2026-12-14T21:36:56.802619Z  INFO flanks::frontline: regiment 17 DISENGAGED
+2026-12-14T21:36:57.042472Z  INFO flanks::sim::diag: [hash] tick 2700 n 1890 state cb56c601b6b21361
+2026-12-14T21:36:57.043310Z  INFO flanks::cli: [run] ticks 2700 wall 32.64 s (2699 ticks timed) 82.7 ticks/s result undecided

@@ -1,0 +1,8 @@
+/source/
+/source-extraction/
+/upstream-*.tar.gz
+/figures/
+/results/behavior/*-seed-*.json
+/results/integration/*-replay.json
+/results/integration/mongol-vs-eastern-*.json
+/results/integration/*-order-sequence.json

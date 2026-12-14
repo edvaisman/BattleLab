@@ -1,0 +1,18 @@
+Observed first cargo test attempt, unchanged source at 7250037cb8321078dfc39bc71cc45d460f772406.
+Exit code: 101. Captured error excerpt (the full initial log was overwritten by the subsequent cached retry):
+
+thread 'main' panicked at wayland-sys-0.31.11/build.rs:10:47:
+called `Result::unwrap()` on an `Err` value:
+pkg-config exited with status code 1
+> PKG_CONFIG_ALLOW_SYSTEM_LIBS=1 PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --libs --cflags wayland-client
+
+Package wayland-client was not found in the pkg-config search path.
+Perhaps you should add the directory containing `wayland-client.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'wayland-client', required by 'virtual:world', not found
+
+The system library `wayland-client` required by crate `wayland-sys` was not found.
+The file `wayland-client.pc` needs to be installed and the PKG_CONFIG_PATH environment variable must contain its parent directory.
+The PKG_CONFIG_PATH environment variable is not set.
+
+This is a build-environment failure, not a simulation test failure.

@@ -1,0 +1,8 @@
+{
+  "command": [
+    "node",
+    "scripts/run-characterization.mjs"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 31.841930065999804
+}

@@ -1,0 +1,13 @@
+--- a/src/eras/mongol.js
++++ b/src/eras/mongol.js
+@@ -28,8 +28,8 @@
+   return L;
+ }
+ const TYPES_MG = {
+-  mg_harcher: { kind: K_CAV, name: L('弓騎兵', 'Horse archer'), animal: 'horse', rider: W_BOW, hcav: true, hp: 185, riderHp: 110, max: 13.5, march: 3.6, accel: 4.6, turn: 2.2, radius: 0.62, ext: 0.62, mass: 580, chargeDist: 130, disc: 0.7, feigned: true },
+-  mg_lightcav: { kind: K_CAV, name: L('軽騎兵', 'Light horse archer'), animal: 'horse', rider: W_BOW, hcav: true, hp: 150, riderHp: 95, max: 14, march: 3.8, accel: 4.8, turn: 2.4, radius: 0.6, ext: 0.6, mass: 540, chargeDist: 140, disc: 0.6, feigned: true },
++  mg_harcher: { kind: K_CAV, name: L('弓騎兵', 'Horse archer'), animal: 'horse', rider: W_BOW, hcav: true, skirm: true, range: 70, hp: 185, riderHp: 110, max: 13.5, march: 3.6, accel: 4.6, turn: 2.2, radius: 0.62, ext: 0.62, mass: 580, chargeDist: 130, disc: 0.7, feigned: true },
++  mg_lightcav: { kind: K_CAV, name: L('軽騎兵', 'Light horse archer'), animal: 'horse', rider: W_BOW, hcav: true, skirm: true, range: 70, hp: 150, riderHp: 95, max: 14, march: 3.8, accel: 4.8, turn: 2.4, radius: 0.6, ext: 0.6, mass: 540, chargeDist: 140, disc: 0.6, feigned: true },
+   mg_lancer: { kind: K_CAV, name: L('槍騎兵', 'Mongol lancer'), animal: 'horse', rider: W_SPEAR, hp: 210, riderHp: 125, max: 12.5, march: 3.4, accel: 4.2, turn: 2.0, radius: 0.63, ext: 0.63, mass: 640, chargeDist: 150, disc: 0.7 },
+   mg_heavy: { kind: K_CAV, name: L('重騎兵', 'Heavy cavalry'), animal: 'horse', rider: W_SWORD, barding: true, hp: 310, riderHp: 160, max: 11, march: 3.2, accel: 3.6, turn: 1.8, radius: 0.65, ext: 0.64, mass: 800, chargeDist: 130, disc: 0.8 },
+   mg_engineer: { kind: K_ENG, name: L('攻城技術者', 'Siege engine'), sub: 'onager', hp: 600, max: 0.7, march: 0.7, accel: 0.5, turn: 0.5, radius: 1.5, ext: 1.1, mass: 3000, crew: 5, range: 300, disc: 1 },

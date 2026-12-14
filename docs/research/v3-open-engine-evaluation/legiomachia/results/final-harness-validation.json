@@ -1,0 +1,22 @@
+[
+  {
+    "name": "behavior-final",
+    "command": [
+      "node",
+      "scripts/run-behavior.mjs"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 14.857053951000125,
+    "log": "logs/behavior-final.log"
+  },
+  {
+    "name": "integration-final",
+    "command": [
+      "node",
+      "scripts/run-integration.mjs"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 16.40387589800048,
+    "log": "logs/integration-final.log"
+  }
+]

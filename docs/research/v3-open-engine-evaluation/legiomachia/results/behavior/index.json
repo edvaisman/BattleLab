@@ -1,0 +1,873 @@
+{
+  "pin": "b03eb764c77991b7cc7e63038979d9191e849647",
+  "pilot": false,
+  "cases": [
+    {
+      "name": "base-horse-archer",
+      "seed": 7,
+      "seconds": 90,
+      "file": "base-horse-archer-seed-7.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        0
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {
+        "0:hcav": 152
+      },
+      "movingShotCounts": {
+        "0:hcav": 152
+      },
+      "retreatingShotCounts": {
+        "0:hcav": 38
+      },
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 5195.4514,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 26.3945,
+      "maximumFiniteCoordinateMagnitude": 54.132159210092574,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "35b50c45b87cd1c971ad7fed160bcbb99ed77e8fb6dca0cc570b75c840f6d25c",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 27.6713,
+      "shotSpeedMean": 9.157,
+      "measuredWallSeconds": 0.954349705
+    },
+    {
+      "name": "mongol-horse-archer",
+      "seed": 7,
+      "seconds": 90,
+      "file": "mongol-horse-archer-seed-7.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        8
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {
+        "0:mg_harcher": 12,
+        "1:sword": 16
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 6393.6164,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 27.5394,
+      "maximumFiniteCoordinateMagnitude": 191.12903994117397,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "fba069482b07b7e6a37a1a2443b1d26d548a096e0d4a3bed934c7eacea29ae82",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.5865715690000002
+    },
+    {
+      "name": "mongol-horse-archer-flag-only",
+      "seed": 7,
+      "seconds": 90,
+      "file": "mongol-horse-archer-flag-only-seed-7.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        32
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 6728.7319,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 25.2659,
+      "maximumFiniteCoordinateMagnitude": 49.979881482588866,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "87bf40caa5f44f0f1589aaa88dabfa8963ab17c6b785fbf4d605b387b308f9a3",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.4046658710000002
+    },
+    {
+      "name": "mongol-horse-archer-patched",
+      "seed": 7,
+      "seconds": 90,
+      "file": "mongol-horse-archer-patched-seed-7.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        0
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {
+        "0:mg_harcher": 154
+      },
+      "movingShotCounts": {
+        "0:mg_harcher": 153
+      },
+      "retreatingShotCounts": {
+        "0:mg_harcher": 43
+      },
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 5002.6,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 28.0966,
+      "maximumFiniteCoordinateMagnitude": 85.43031529357371,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "f31fb0c434564a3dc450f14c5df2a348c70f458e56f589af6fb60bb1914a93b6",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 28.7972,
+      "shotSpeedMean": 9.2677,
+      "measuredWallSeconds": 0.7941045140000002
+    },
+    {
+      "name": "mongol-light-horse-archer",
+      "seed": 7,
+      "seconds": 90,
+      "file": "mongol-light-horse-archer-seed-7.json",
+      "initialAgents": 40,
+      "finalAgents": 42,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        6,
+        11
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 6,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {
+        "1:sword": 19,
+        "0:mg_lightcav": 11
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "riderless",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 5771.808,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 32.3594,
+      "maximumFiniteCoordinateMagnitude": 220.1548480020838,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "30c83d654bc28935adcd02dedaf4c964e5ccb1b6bc2c3aad2ca82a2f38813116",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.5335960049999999
+    },
+    {
+      "name": "mongol-light-horse-archer-patched",
+      "seed": 7,
+      "seconds": 90,
+      "file": "mongol-light-horse-archer-patched-seed-7.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        0
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {
+        "0:mg_lightcav": 143
+      },
+      "movingShotCounts": {
+        "0:mg_lightcav": 143
+      },
+      "retreatingShotCounts": {
+        "0:mg_lightcav": 35
+      },
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 4870.9059,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 28.9898,
+      "maximumFiniteCoordinateMagnitude": 67.99521081091035,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "7c8eab10f794180835554b6fbf8cdfb8eac8f2b42c2eef51ed449a124df86829",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 29.546,
+      "shotSpeedMean": 9.584,
+      "measuredWallSeconds": 0.4299325769999996
+    },
+    {
+      "name": "heavy-cavalry",
+      "seed": 7,
+      "seconds": 90,
+      "file": "heavy-cavalry-seed-7.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        12
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {
+        "1:sword": 22,
+        "0:cata": 28
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 5567.4853,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 30.7566,
+      "maximumFiniteCoordinateMagnitude": 233.47683817730672,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "86f827dc38e6ed1a4c3d0b3811499abed21f1f0c4f2e0db8960cb587d0ce548d",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.43970762699999977
+    },
+    {
+      "name": "base-horse-archer",
+      "seed": 19,
+      "seconds": 90,
+      "file": "base-horse-archer-seed-19.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        0
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {
+        "0:hcav": 132
+      },
+      "movingShotCounts": {
+        "0:hcav": 132
+      },
+      "retreatingShotCounts": {
+        "0:hcav": 22
+      },
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 4325.826,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 26.5351,
+      "maximumFiniteCoordinateMagnitude": 50.67344321588021,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "f657cf0a9682857fa840478677ea84db65a79d8fc367f8435f951575348b4356",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 27.0809,
+      "shotSpeedMean": 9.1153,
+      "measuredWallSeconds": 0.5931654609999996
+    },
+    {
+      "name": "mongol-horse-archer",
+      "seed": 19,
+      "seconds": 90,
+      "file": "mongol-horse-archer-seed-19.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        6
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {
+        "1:sword": 22,
+        "0:mg_harcher": 12
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 6341.338,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 35.508,
+      "maximumFiniteCoordinateMagnitude": 174.5151197906664,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "281c6a1378f5b820c2daea3ac52036febe57424d03cc3257be40396600f51f75",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.48712938099999975
+    },
+    {
+      "name": "mongol-horse-archer-flag-only",
+      "seed": 19,
+      "seconds": 90,
+      "file": "mongol-horse-archer-flag-only-seed-19.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        32
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 6742.4872,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 25.0984,
+      "maximumFiniteCoordinateMagnitude": 49.913554103886554,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "c953906472d07ab695d99b5a1aa0235df6ff583c34fc70021e699b72a8fdbcd6",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.39062859599999955
+    },
+    {
+      "name": "mongol-horse-archer-patched",
+      "seed": 19,
+      "seconds": 90,
+      "file": "mongol-horse-archer-patched-seed-19.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        1
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {
+        "0:mg_harcher": 152
+      },
+      "movingShotCounts": {
+        "0:mg_harcher": 152
+      },
+      "retreatingShotCounts": {
+        "0:mg_harcher": 40
+      },
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 4809.3742,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 55.6904,
+      "maximumFiniteCoordinateMagnitude": 163.65434154269337,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "1c6df3399b175d617cb126c9d3f9aa5cab40c0e539ef8c6a71ae760f9d828f10",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 28.9816,
+      "shotSpeedMean": 9.2684,
+      "measuredWallSeconds": 0.6419996209999991
+    },
+    {
+      "name": "mongol-light-horse-archer",
+      "seed": 19,
+      "seconds": 90,
+      "file": "mongol-light-horse-archer-seed-19.json",
+      "initialAgents": 40,
+      "finalAgents": 41,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        7,
+        8
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 7,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {
+        "0:mg_lightcav": 8,
+        "1:sword": 16
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "riderless",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 6078.6424,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 32.5092,
+      "maximumFiniteCoordinateMagnitude": 149.24146699079412,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "5cd77a44dc1f60902570d3bd0b35b670af3e2a77c5055211a0bc62d76aaea2c3",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.488934722
+    },
+    {
+      "name": "mongol-light-horse-archer-patched",
+      "seed": 19,
+      "seconds": 90,
+      "file": "mongol-light-horse-archer-patched-seed-19.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        0
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {
+        "0:mg_lightcav": 139
+      },
+      "movingShotCounts": {
+        "0:mg_lightcav": 139
+      },
+      "retreatingShotCounts": {
+        "0:mg_lightcav": 42
+      },
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 4827.8127,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 27.0299,
+      "maximumFiniteCoordinateMagnitude": 49.91349858783413,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "e44d97b349738a38e9687c3dc7554099c340641ba47c8c8be13ca8a94ab2a8ac",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 27.6629,
+      "shotSpeedMean": 9.5749,
+      "measuredWallSeconds": 0.3932814049999997
+    },
+    {
+      "name": "heavy-cavalry",
+      "seed": 19,
+      "seconds": 90,
+      "file": "heavy-cavalry-seed-19.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        3
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {
+        "1:sword": 45,
+        "0:cata": 41
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 5336.66,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 26.8233,
+      "maximumFiniteCoordinateMagnitude": 187.04429944881764,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "3db753d2dd41ca3f494fabaa78b31296f5b371f19788eb58e61efcd1174da4bd",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.4606338190000006
+    },
+    {
+      "name": "base-horse-archer",
+      "seed": 41,
+      "seconds": 90,
+      "file": "base-horse-archer-seed-41.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        0
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {
+        "0:hcav": 154
+      },
+      "movingShotCounts": {
+        "0:hcav": 154
+      },
+      "retreatingShotCounts": {
+        "0:hcav": 40
+      },
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 5199.0644,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 29.7293,
+      "maximumFiniteCoordinateMagnitude": 88.14606420489731,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "4f1dae610e293e0e323c1e20a0e78b18cb781c9f78036c88e4515b3733539589",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 29.2508,
+      "shotSpeedMean": 8.9696,
+      "measuredWallSeconds": 0.5324043060000003
+    },
+    {
+      "name": "mongol-horse-archer",
+      "seed": 41,
+      "seconds": 90,
+      "file": "mongol-horse-archer-seed-41.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        8
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {
+        "1:sword": 15,
+        "0:mg_harcher": 5
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 6406.6313,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 29.3595,
+      "maximumFiniteCoordinateMagnitude": 122.70729988046614,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "29458fe85ef3c29f2689fff735425e742f4b9358103d3f737ba8aceced736b2c",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.4257589759999992
+    },
+    {
+      "name": "mongol-horse-archer-flag-only",
+      "seed": 41,
+      "seconds": 90,
+      "file": "mongol-horse-archer-flag-only-seed-41.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        32
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 6710.7498,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 24.8912,
+      "maximumFiniteCoordinateMagnitude": 49.945191316037075,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "c96282374fa876f4a82cd457928261c20553388cccb256dfe2b6ec56c42f49cb",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.3689337770000002
+    },
+    {
+      "name": "mongol-horse-archer-patched",
+      "seed": 41,
+      "seconds": 90,
+      "file": "mongol-horse-archer-patched-seed-41.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        0
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {
+        "0:mg_harcher": 158
+      },
+      "movingShotCounts": {
+        "0:mg_harcher": 158
+      },
+      "retreatingShotCounts": {
+        "0:mg_harcher": 43
+      },
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 5209.7037,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 28.1225,
+      "maximumFiniteCoordinateMagnitude": 69.08041395226559,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "39a75ea3dc9d3487ba9bb970ebac293caec193318a0851e186be74a63fedcc24",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 28.3584,
+      "shotSpeedMean": 9.3949,
+      "measuredWallSeconds": 0.35955105700000056
+    },
+    {
+      "name": "mongol-light-horse-archer",
+      "seed": 41,
+      "seconds": 90,
+      "file": "mongol-light-horse-archer-seed-41.json",
+      "initialAgents": 40,
+      "finalAgents": 41,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        7,
+        4
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 7,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {
+        "1:sword": 23,
+        "0:mg_lightcav": 6
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "riderless",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 6400.7788,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 33.8763,
+      "maximumFiniteCoordinateMagnitude": 157.10381384002355,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "13f55a2732f7ca5cf439904728e3a7410b8cfe02fa90270f30d48ffc819ed087",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.423189088000001
+    },
+    {
+      "name": "mongol-light-horse-archer-patched",
+      "seed": 41,
+      "seconds": 90,
+      "file": "mongol-light-horse-archer-patched-seed-41.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        0
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {
+        "0:mg_lightcav": 143
+      },
+      "movingShotCounts": {
+        "0:mg_lightcav": 143
+      },
+      "retreatingShotCounts": {
+        "0:mg_lightcav": 36
+      },
+      "meleeCalls": {},
+      "modesObserved": [
+        "form"
+      ],
+      "aggregateTravelMetres": 4936.076,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 27.6508,
+      "maximumFiniteCoordinateMagnitude": 61.709596280645215,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "40cf3dfac5a3d5cd2229592cbb73108d858722960d45a0ea704b3c05455eadfc",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": 28.49,
+      "shotSpeedMean": 9.7386,
+      "measuredWallSeconds": 0.34706469499999915
+    },
+    {
+      "name": "heavy-cavalry",
+      "seed": 41,
+      "seconds": 90,
+      "file": "heavy-cavalry-seed-41.json",
+      "initialAgents": 40,
+      "finalAgents": 40,
+      "initialTeamCounts": [
+        8,
+        32
+      ],
+      "finalActiveTeamCounts": [
+        8,
+        0
+      ],
+      "initialTracked": 8,
+      "survivingTracked": 8,
+      "shotCounts": {},
+      "movingShotCounts": {},
+      "retreatingShotCounts": {},
+      "meleeCalls": {
+        "0:cata": 38,
+        "1:sword": 34
+      },
+      "modesObserved": [
+        "charge",
+        "form",
+        "melee",
+        "withdraw"
+      ],
+      "aggregateTravelMetres": 5298.1206,
+      "nearestEnemyDistanceMeanAcrossOneSecondSamples": 21.8877,
+      "maximumFiniteCoordinateMagnitude": 143.07652657917785,
+      "nonfiniteCount": 0,
+      "nonfiniteRegimentFieldCount": 0,
+      "finalStateHash": "f1f836c63e877131752a2d35d03f64348eb8dde40dc642677a0e59e763e2951e",
+      "checkpointCount": 91,
+      "originAttributionWarnings": 0,
+      "shotRangeMean": null,
+      "shotSpeedMean": null,
+      "measuredWallSeconds": 0.4294618730000002
+    }
+  ]
+}

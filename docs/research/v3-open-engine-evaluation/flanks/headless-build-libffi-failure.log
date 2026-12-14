@@ -1,0 +1,53 @@
+   Compiling bevy_mesh v0.19.0
+   Compiling bevy_image v0.19.0
+   Compiling wgpu-naga-bridge v29.0.4
+   Compiling wayland-sys v0.31.11
+error: failed to run custom build command for `wayland-sys v0.31.11`
+
+Caused by:
+  process didn't exit successfully: `/workspace/scratch/2a7a15bafccd/v3-research/flanks/repo/target/debug/build/wayland-sys-55d791c988ac6185/build-script-build` (exit status: 101)
+  --- stdout
+  cargo:rerun-if-env-changed=WAYLAND_CLIENT_NO_PKG_CONFIG
+  cargo:rerun-if-env-changed=PKG_CONFIG_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG
+  cargo:rerun-if-env-changed=PKG_CONFIG
+  cargo:rerun-if-env-changed=WAYLAND_CLIENT_STATIC
+  cargo:rerun-if-env-changed=WAYLAND_CLIENT_DYNAMIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_STATIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_DYNAMIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
+
+  --- stderr
+
+  thread 'main' (24) panicked at /workspace/scratch/2a7a15bafccd/v3-research/flanks/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wayland-sys-0.31.11/build.rs:10:47:
+  called `Result::unwrap()` on an `Err` value: 
+  pkg-config exited with status code 1
+  > PKG_CONFIG_PATH=/workspace/scratch/2a7a15bafccd/v3-research/flanks/native/usr/lib/x86_64-linux-gnu/pkgconfig PKG_CONFIG_SYSROOT_DIR=/workspace/scratch/2a7a15bafccd/v3-research/flanks/native PKG_CONFIG_ALLOW_SYSTEM_LIBS=1 PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --libs --cflags wayland-client
+
+  pkg-config output:
+    Package libffi was not found in the pkg-config search path.
+    Perhaps you should add the directory containing `libffi.pc'
+    to the PKG_CONFIG_PATH environment variable
+    Package 'libffi', required by 'wayland-client', not found
+
+  The system library `wayland-client` required by crate `wayland-sys` was not found.
+  The file `wayland-client.pc` needs to be installed and the PKG_CONFIG_PATH environment variable must contain its parent directory.
+  PKG_CONFIG_PATH contains the following:
+      - /workspace/scratch/2a7a15bafccd/v3-research/flanks/native/usr/lib/x86_64-linux-gnu/pkgconfig
+
+  HINT: you may need to install a package such as wayland-client, wayland-client-dev or wayland-client-devel.
+
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...

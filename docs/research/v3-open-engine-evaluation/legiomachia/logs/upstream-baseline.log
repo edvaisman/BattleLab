@@ -1,0 +1,8 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> legiomachia@0.1.0 test
+> node tools/test.mjs
+
+snapshot: stage=field size=S seed=7 mode=annihilate secs=90
+counts() = [166, 175]  regsAlive = [214, 176]  agents = 811
+PASS: counts within ±3 of baseline { c0: 166, c1: 175 }

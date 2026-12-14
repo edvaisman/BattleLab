@@ -1,0 +1,13 @@
+
+running 6 tests
+test a_battle_over_the_men_limit_is_refused ... ok
+test the_thread_count_changes_nothing ... ok
+test the_command_line_ends_the_run_as_told ... ok
+test a_path_scene_repeats ... ok
+test a_scripted_scene_repeats has been running for over 60 seconds
+test an_ai_battle_repeats has been running for over 60 seconds
+test an_ai_battle_repeats ... ok
+test a_scripted_scene_repeats ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 67.97s
+

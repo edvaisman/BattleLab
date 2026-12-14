@@ -1,0 +1,1422 @@
+{
+  "pin": "b03eb764c77991b7cc7e63038979d9191e849647",
+  "phalanx": [
+    {
+      "direction": "front",
+      "experimentalHeadingAlias": false,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 100
+    },
+    {
+      "direction": "side",
+      "experimentalHeadingAlias": false,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 100
+    },
+    {
+      "direction": "rear",
+      "experimentalHeadingAlias": false,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 100
+    },
+    {
+      "direction": "front",
+      "experimentalHeadingAlias": true,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 60
+    },
+    {
+      "direction": "side",
+      "experimentalHeadingAlias": true,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 115
+    },
+    {
+      "direction": "rear",
+      "experimentalHeadingAlias": true,
+      "upstreamFaceDefined": false,
+      "heading": 0,
+      "inputDamage": 100,
+      "actualDamage": 135
+    }
+  ],
+  "feignedRetreat": [
+    {
+      "enemy": "sword",
+      "experimentalAliveAlias": false,
+      "experimentalExtent": false,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": null,
+        "tz": null,
+        "txText": "NaN",
+        "tzText": "NaN",
+        "finiteGoal": false,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "sword",
+      "experimentalAliveAlias": false,
+      "experimentalExtent": true,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -86,
+        "txText": "0",
+        "tzText": "-86",
+        "finiteGoal": true,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "sword",
+      "experimentalAliveAlias": true,
+      "experimentalExtent": false,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": null,
+        "tz": null,
+        "txText": "NaN",
+        "tzText": "NaN",
+        "finiteGoal": false,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "sword",
+      "experimentalAliveAlias": true,
+      "experimentalExtent": true,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -86,
+        "txText": "0",
+        "tzText": "-86",
+        "finiteGoal": true,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "archer",
+      "experimentalAliveAlias": false,
+      "experimentalExtent": false,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": null,
+        "tz": null,
+        "txText": "NaN",
+        "tzText": "NaN",
+        "finiteGoal": false,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "archer",
+      "experimentalAliveAlias": false,
+      "experimentalExtent": true,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -86,
+        "txText": "0",
+        "tzText": "-86",
+        "finiteGoal": true,
+        "hold": false
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "archer",
+      "experimentalAliveAlias": true,
+      "experimentalExtent": false,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "txText": "0",
+        "tzText": "-40",
+        "finiteGoal": true,
+        "hold": null
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "enemy": "archer",
+      "experimentalAliveAlias": true,
+      "experimentalExtent": true,
+      "upstreamExtentDefined": false,
+      "actuallyActive": 4,
+      "upstreamAlivePropertyCount": 0,
+      "before": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "ax": 0,
+        "az": -40
+      },
+      "afterKite": {
+        "order": "charge",
+        "tx": 0,
+        "tz": -40,
+        "txText": "0",
+        "tzText": "-40",
+        "finiteGoal": true,
+        "hold": null
+      },
+      "afterRegimentUpdate": {
+        "order": "charge",
+        "ax": 0,
+        "az": -39.82,
+        "deltaZ": 0.17999999999999972,
+        "pathTarget": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    }
+  ],
+  "closeRangeBullets": [
+    {
+      "distance": 5,
+      "seed": 1,
+      "actualInitialSpeed": 85.6480766848048,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 7,
+      "actualInitialSpeed": 82.50969805098828,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 19,
+      "actualInitialSpeed": 82.74857229914817,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 41,
+      "actualInitialSpeed": 86.79017460847552,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 63,
+      "actualInitialSpeed": 83.67364084423973,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 81,
+      "actualInitialSpeed": 86.72269155462796,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 101,
+      "actualInitialSpeed": 83.14180329818797,
+      "hpLost": 0
+    },
+    {
+      "distance": 5,
+      "seed": 137,
+      "actualInitialSpeed": 86.19668442613255,
+      "hpLost": 0
+    },
+    {
+      "distance": 15,
+      "seed": 1,
+      "actualInitialSpeed": 85.64807536660238,
+      "hpLost": 99.14729353622533
+    },
+    {
+      "distance": 15,
+      "seed": 7,
+      "actualInitialSpeed": 82.50969600799108,
+      "hpLost": 86.45629175705835
+    },
+    {
+      "distance": 15,
+      "seed": 19,
+      "actualInitialSpeed": 82.74857911203392,
+      "hpLost": 89.06213068519719
+    },
+    {
+      "distance": 15,
+      "seed": 41,
+      "actualInitialSpeed": 86.7901703520249,
+      "hpLost": 79.3534550757613
+    },
+    {
+      "distance": 15,
+      "seed": 63,
+      "actualInitialSpeed": 83.67364065196368,
+      "hpLost": 57.35190968494862
+    },
+    {
+      "distance": 15,
+      "seed": 81,
+      "actualInitialSpeed": 86.72269472867124,
+      "hpLost": 79.9842338997405
+    },
+    {
+      "distance": 15,
+      "seed": 101,
+      "actualInitialSpeed": 83.14180608505905,
+      "hpLost": 83.93573867273517
+    },
+    {
+      "distance": 15,
+      "seed": 137,
+      "actualInitialSpeed": 86.19668087742758,
+      "hpLost": 62.18878090265207
+    }
+  ],
+  "fastProjectileSampling": [
+    {
+      "speed": 85,
+      "dt": 0.016666666666666666,
+      "experimentalAgeSeconds": 0.2,
+      "continuousCenterlineIntersections": 64,
+      "sampledHits": 64,
+      "phases": [
+        {
+          "startX": -0.37528645833333335,
+          "endX": 1.0413802083333334,
+          "hit": true
+        },
+        {
+          "startX": -0.385859375,
+          "endX": 1.0308072916666666,
+          "hit": true
+        },
+        {
+          "startX": -0.39643229166666666,
+          "endX": 1.020234375,
+          "hit": true
+        },
+        {
+          "startX": -0.4070052083333333,
+          "endX": 1.0096614583333334,
+          "hit": true
+        },
+        {
+          "startX": -0.417578125,
+          "endX": 0.9990885416666667,
+          "hit": true
+        },
+        {
+          "startX": -0.4281510416666667,
+          "endX": 0.988515625,
+          "hit": true
+        },
+        {
+          "startX": -0.43872395833333333,
+          "endX": 0.9779427083333334,
+          "hit": true
+        },
+        {
+          "startX": -0.44929687500000004,
+          "endX": 0.9673697916666667,
+          "hit": true
+        },
+        {
+          "startX": -0.45986979166666664,
+          "endX": 0.9567968750000001,
+          "hit": true
+        },
+        {
+          "startX": -0.47044270833333335,
+          "endX": 0.9462239583333334,
+          "hit": true
+        },
+        {
+          "startX": -0.481015625,
+          "endX": 0.9356510416666668,
+          "hit": true
+        },
+        {
+          "startX": -0.49158854166666666,
+          "endX": 0.9250781250000001,
+          "hit": true
+        },
+        {
+          "startX": -0.5021614583333334,
+          "endX": 0.9145052083333334,
+          "hit": true
+        },
+        {
+          "startX": -0.512734375,
+          "endX": 0.9039322916666668,
+          "hit": true
+        },
+        {
+          "startX": -0.5233072916666667,
+          "endX": 0.8933593750000001,
+          "hit": true
+        },
+        {
+          "startX": -0.5338802083333334,
+          "endX": 0.8827864583333334,
+          "hit": true
+        },
+        {
+          "startX": -0.544453125,
+          "endX": 0.8722135416666668,
+          "hit": true
+        },
+        {
+          "startX": -0.5550260416666667,
+          "endX": 0.861640625,
+          "hit": true
+        },
+        {
+          "startX": -0.5655989583333334,
+          "endX": 0.8510677083333333,
+          "hit": true
+        },
+        {
+          "startX": -0.576171875,
+          "endX": 0.8404947916666667,
+          "hit": true
+        },
+        {
+          "startX": -0.5867447916666667,
+          "endX": 0.829921875,
+          "hit": true
+        },
+        {
+          "startX": -0.5973177083333334,
+          "endX": 0.8193489583333333,
+          "hit": true
+        },
+        {
+          "startX": -0.607890625,
+          "endX": 0.8087760416666667,
+          "hit": true
+        },
+        {
+          "startX": -0.6184635416666667,
+          "endX": 0.798203125,
+          "hit": true
+        },
+        {
+          "startX": -0.6290364583333334,
+          "endX": 0.7876302083333333,
+          "hit": true
+        },
+        {
+          "startX": -0.639609375,
+          "endX": 0.7770572916666667,
+          "hit": true
+        },
+        {
+          "startX": -0.6501822916666666,
+          "endX": 0.7664843750000001,
+          "hit": true
+        },
+        {
+          "startX": -0.6607552083333333,
+          "endX": 0.7559114583333334,
+          "hit": true
+        },
+        {
+          "startX": -0.671328125,
+          "endX": 0.7453385416666667,
+          "hit": true
+        },
+        {
+          "startX": -0.6819010416666667,
+          "endX": 0.7347656250000001,
+          "hit": true
+        },
+        {
+          "startX": -0.6924739583333334,
+          "endX": 0.7241927083333334,
+          "hit": true
+        },
+        {
+          "startX": -0.7030468750000001,
+          "endX": 0.7136197916666667,
+          "hit": true
+        },
+        {
+          "startX": -0.7136197916666667,
+          "endX": 0.7030468750000001,
+          "hit": true
+        },
+        {
+          "startX": -0.7241927083333334,
+          "endX": 0.6924739583333334,
+          "hit": true
+        },
+        {
+          "startX": -0.7347656250000001,
+          "endX": 0.6819010416666667,
+          "hit": true
+        },
+        {
+          "startX": -0.7453385416666667,
+          "endX": 0.671328125,
+          "hit": true
+        },
+        {
+          "startX": -0.7559114583333334,
+          "endX": 0.6607552083333333,
+          "hit": true
+        },
+        {
+          "startX": -0.7664843750000001,
+          "endX": 0.6501822916666666,
+          "hit": true
+        },
+        {
+          "startX": -0.7770572916666667,
+          "endX": 0.639609375,
+          "hit": true
+        },
+        {
+          "startX": -0.7876302083333333,
+          "endX": 0.6290364583333334,
+          "hit": true
+        },
+        {
+          "startX": -0.7982031250000001,
+          "endX": 0.6184635416666666,
+          "hit": true
+        },
+        {
+          "startX": -0.8087760416666667,
+          "endX": 0.607890625,
+          "hit": true
+        },
+        {
+          "startX": -0.8193489583333333,
+          "endX": 0.5973177083333334,
+          "hit": true
+        },
+        {
+          "startX": -0.829921875,
+          "endX": 0.5867447916666667,
+          "hit": true
+        },
+        {
+          "startX": -0.8404947916666667,
+          "endX": 0.576171875,
+          "hit": true
+        },
+        {
+          "startX": -0.8510677083333333,
+          "endX": 0.5655989583333334,
+          "hit": true
+        },
+        {
+          "startX": -0.861640625,
+          "endX": 0.5550260416666667,
+          "hit": true
+        },
+        {
+          "startX": -0.8722135416666668,
+          "endX": 0.544453125,
+          "hit": true
+        },
+        {
+          "startX": -0.8827864583333334,
+          "endX": 0.5338802083333334,
+          "hit": true
+        },
+        {
+          "startX": -0.8933593750000001,
+          "endX": 0.5233072916666667,
+          "hit": true
+        },
+        {
+          "startX": -0.9039322916666668,
+          "endX": 0.512734375,
+          "hit": true
+        },
+        {
+          "startX": -0.9145052083333334,
+          "endX": 0.5021614583333334,
+          "hit": true
+        },
+        {
+          "startX": -0.9250781250000001,
+          "endX": 0.49158854166666666,
+          "hit": true
+        },
+        {
+          "startX": -0.9356510416666667,
+          "endX": 0.48101562500000006,
+          "hit": true
+        },
+        {
+          "startX": -0.9462239583333334,
+          "endX": 0.47044270833333335,
+          "hit": true
+        },
+        {
+          "startX": -0.9567968750000001,
+          "endX": 0.45986979166666664,
+          "hit": true
+        },
+        {
+          "startX": -0.9673697916666667,
+          "endX": 0.44929687500000004,
+          "hit": true
+        },
+        {
+          "startX": -0.9779427083333334,
+          "endX": 0.43872395833333333,
+          "hit": true
+        },
+        {
+          "startX": -0.9885156250000001,
+          "endX": 0.4281510416666666,
+          "hit": true
+        },
+        {
+          "startX": -0.9990885416666667,
+          "endX": 0.417578125,
+          "hit": true
+        },
+        {
+          "startX": -1.0096614583333334,
+          "endX": 0.4070052083333333,
+          "hit": true
+        },
+        {
+          "startX": -1.020234375,
+          "endX": 0.3964322916666667,
+          "hit": true
+        },
+        {
+          "startX": -1.0308072916666666,
+          "endX": 0.3858593750000001,
+          "hit": true
+        },
+        {
+          "startX": -1.0413802083333334,
+          "endX": 0.3752864583333333,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "speed": 300,
+      "dt": 0.016666666666666666,
+      "experimentalAgeSeconds": 0.2,
+      "continuousCenterlineIntersections": 64,
+      "sampledHits": 22,
+      "phases": [
+        {
+          "startX": -0.40328125,
+          "endX": 4.59671875,
+          "hit": false
+        },
+        {
+          "startX": -0.46984375,
+          "endX": 4.53015625,
+          "hit": false
+        },
+        {
+          "startX": -0.53640625,
+          "endX": 4.46359375,
+          "hit": false
+        },
+        {
+          "startX": -0.60296875,
+          "endX": 4.3970312499999995,
+          "hit": false
+        },
+        {
+          "startX": -0.6695312499999999,
+          "endX": 4.33046875,
+          "hit": false
+        },
+        {
+          "startX": -0.73609375,
+          "endX": 4.26390625,
+          "hit": false
+        },
+        {
+          "startX": -0.80265625,
+          "endX": 4.19734375,
+          "hit": false
+        },
+        {
+          "startX": -0.8692187499999999,
+          "endX": 4.13078125,
+          "hit": false
+        },
+        {
+          "startX": -0.93578125,
+          "endX": 4.06421875,
+          "hit": false
+        },
+        {
+          "startX": -1.00234375,
+          "endX": 3.99765625,
+          "hit": false
+        },
+        {
+          "startX": -1.06890625,
+          "endX": 3.93109375,
+          "hit": false
+        },
+        {
+          "startX": -1.1354687499999998,
+          "endX": 3.86453125,
+          "hit": false
+        },
+        {
+          "startX": -1.20203125,
+          "endX": 3.79796875,
+          "hit": false
+        },
+        {
+          "startX": -1.26859375,
+          "endX": 3.73140625,
+          "hit": false
+        },
+        {
+          "startX": -1.3351562499999998,
+          "endX": 3.66484375,
+          "hit": true
+        },
+        {
+          "startX": -1.4017187500000001,
+          "endX": 3.59828125,
+          "hit": true
+        },
+        {
+          "startX": -1.46828125,
+          "endX": 3.53171875,
+          "hit": true
+        },
+        {
+          "startX": -1.5348437499999998,
+          "endX": 3.46515625,
+          "hit": true
+        },
+        {
+          "startX": -1.6014062500000001,
+          "endX": 3.39859375,
+          "hit": true
+        },
+        {
+          "startX": -1.66796875,
+          "endX": 3.33203125,
+          "hit": true
+        },
+        {
+          "startX": -1.7345312499999999,
+          "endX": 3.26546875,
+          "hit": true
+        },
+        {
+          "startX": -1.8010937499999997,
+          "endX": 3.1989062500000003,
+          "hit": true
+        },
+        {
+          "startX": -1.86765625,
+          "endX": 3.13234375,
+          "hit": true
+        },
+        {
+          "startX": -1.9342187499999999,
+          "endX": 3.06578125,
+          "hit": true
+        },
+        {
+          "startX": -2.0007812499999997,
+          "endX": 2.9992187500000003,
+          "hit": true
+        },
+        {
+          "startX": -2.06734375,
+          "endX": 2.93265625,
+          "hit": false
+        },
+        {
+          "startX": -2.13390625,
+          "endX": 2.86609375,
+          "hit": false
+        },
+        {
+          "startX": -2.2004687499999998,
+          "endX": 2.7995312500000002,
+          "hit": false
+        },
+        {
+          "startX": -2.26703125,
+          "endX": 2.73296875,
+          "hit": false
+        },
+        {
+          "startX": -2.33359375,
+          "endX": 2.66640625,
+          "hit": false
+        },
+        {
+          "startX": -2.40015625,
+          "endX": 2.59984375,
+          "hit": false
+        },
+        {
+          "startX": -2.46671875,
+          "endX": 2.53328125,
+          "hit": false
+        },
+        {
+          "startX": -2.53328125,
+          "endX": 2.46671875,
+          "hit": false
+        },
+        {
+          "startX": -2.59984375,
+          "endX": 2.40015625,
+          "hit": false
+        },
+        {
+          "startX": -2.66640625,
+          "endX": 2.33359375,
+          "hit": false
+        },
+        {
+          "startX": -2.73296875,
+          "endX": 2.26703125,
+          "hit": false
+        },
+        {
+          "startX": -2.79953125,
+          "endX": 2.20046875,
+          "hit": false
+        },
+        {
+          "startX": -2.86609375,
+          "endX": 2.13390625,
+          "hit": false
+        },
+        {
+          "startX": -2.93265625,
+          "endX": 2.06734375,
+          "hit": false
+        },
+        {
+          "startX": -2.99921875,
+          "endX": 2.00078125,
+          "hit": true
+        },
+        {
+          "startX": -3.06578125,
+          "endX": 1.9342187499999999,
+          "hit": true
+        },
+        {
+          "startX": -3.13234375,
+          "endX": 1.86765625,
+          "hit": true
+        },
+        {
+          "startX": -3.19890625,
+          "endX": 1.8010937500000002,
+          "hit": true
+        },
+        {
+          "startX": -3.26546875,
+          "endX": 1.7345312499999999,
+          "hit": true
+        },
+        {
+          "startX": -3.33203125,
+          "endX": 1.66796875,
+          "hit": true
+        },
+        {
+          "startX": -3.39859375,
+          "endX": 1.6014062500000001,
+          "hit": true
+        },
+        {
+          "startX": -3.46515625,
+          "endX": 1.5348437499999998,
+          "hit": true
+        },
+        {
+          "startX": -3.53171875,
+          "endX": 1.46828125,
+          "hit": true
+        },
+        {
+          "startX": -3.59828125,
+          "endX": 1.4017187500000001,
+          "hit": true
+        },
+        {
+          "startX": -3.6648437499999997,
+          "endX": 1.3351562500000003,
+          "hit": true
+        },
+        {
+          "startX": -3.73140625,
+          "endX": 1.26859375,
+          "hit": false
+        },
+        {
+          "startX": -3.79796875,
+          "endX": 1.20203125,
+          "hit": false
+        },
+        {
+          "startX": -3.8645312499999998,
+          "endX": 1.1354687500000002,
+          "hit": false
+        },
+        {
+          "startX": -3.93109375,
+          "endX": 1.06890625,
+          "hit": false
+        },
+        {
+          "startX": -3.99765625,
+          "endX": 1.00234375,
+          "hit": false
+        },
+        {
+          "startX": -4.064218749999999,
+          "endX": 0.9357812500000007,
+          "hit": false
+        },
+        {
+          "startX": -4.13078125,
+          "endX": 0.8692187499999999,
+          "hit": false
+        },
+        {
+          "startX": -4.19734375,
+          "endX": 0.8026562500000001,
+          "hit": false
+        },
+        {
+          "startX": -4.26390625,
+          "endX": 0.7360937500000002,
+          "hit": false
+        },
+        {
+          "startX": -4.33046875,
+          "endX": 0.6695312500000004,
+          "hit": false
+        },
+        {
+          "startX": -4.3970312499999995,
+          "endX": 0.6029687500000005,
+          "hit": false
+        },
+        {
+          "startX": -4.46359375,
+          "endX": 0.5364062499999998,
+          "hit": false
+        },
+        {
+          "startX": -4.53015625,
+          "endX": 0.4698437499999999,
+          "hit": false
+        },
+        {
+          "startX": -4.59671875,
+          "endX": 0.40328125000000004,
+          "hit": false
+        }
+      ]
+    },
+    {
+      "speed": 900,
+      "dt": 0.016666666666666666,
+      "experimentalAgeSeconds": 0.2,
+      "continuousCenterlineIntersections": 64,
+      "sampledHits": 6,
+      "phases": [
+        {
+          "startX": -0.48140625,
+          "endX": 14.51859375,
+          "hit": false
+        },
+        {
+          "startX": -0.70421875,
+          "endX": 14.29578125,
+          "hit": false
+        },
+        {
+          "startX": -0.92703125,
+          "endX": 14.07296875,
+          "hit": false
+        },
+        {
+          "startX": -1.14984375,
+          "endX": 13.85015625,
+          "hit": false
+        },
+        {
+          "startX": -1.37265625,
+          "endX": 13.62734375,
+          "hit": false
+        },
+        {
+          "startX": -1.5954687499999998,
+          "endX": 13.40453125,
+          "hit": false
+        },
+        {
+          "startX": -1.81828125,
+          "endX": 13.18171875,
+          "hit": false
+        },
+        {
+          "startX": -2.04109375,
+          "endX": 12.95890625,
+          "hit": false
+        },
+        {
+          "startX": -2.26390625,
+          "endX": 12.73609375,
+          "hit": false
+        },
+        {
+          "startX": -2.48671875,
+          "endX": 12.51328125,
+          "hit": false
+        },
+        {
+          "startX": -2.70953125,
+          "endX": 12.29046875,
+          "hit": false
+        },
+        {
+          "startX": -2.9323437500000002,
+          "endX": 12.067656249999999,
+          "hit": false
+        },
+        {
+          "startX": -3.15515625,
+          "endX": 11.844843749999999,
+          "hit": false
+        },
+        {
+          "startX": -3.37796875,
+          "endX": 11.62203125,
+          "hit": false
+        },
+        {
+          "startX": -3.6007812500000003,
+          "endX": 11.39921875,
+          "hit": false
+        },
+        {
+          "startX": -3.82359375,
+          "endX": 11.17640625,
+          "hit": false
+        },
+        {
+          "startX": -4.0464062499999995,
+          "endX": 10.95359375,
+          "hit": false
+        },
+        {
+          "startX": -4.269218749999999,
+          "endX": 10.73078125,
+          "hit": false
+        },
+        {
+          "startX": -4.49203125,
+          "endX": 10.50796875,
+          "hit": false
+        },
+        {
+          "startX": -4.71484375,
+          "endX": 10.28515625,
+          "hit": true
+        },
+        {
+          "startX": -4.93765625,
+          "endX": 10.06234375,
+          "hit": true
+        },
+        {
+          "startX": -5.16046875,
+          "endX": 9.83953125,
+          "hit": true
+        },
+        {
+          "startX": -5.3832812500000005,
+          "endX": 9.61671875,
+          "hit": false
+        },
+        {
+          "startX": -5.60609375,
+          "endX": 9.39390625,
+          "hit": false
+        },
+        {
+          "startX": -5.82890625,
+          "endX": 9.17109375,
+          "hit": false
+        },
+        {
+          "startX": -6.05171875,
+          "endX": 8.94828125,
+          "hit": false
+        },
+        {
+          "startX": -6.27453125,
+          "endX": 8.725468750000001,
+          "hit": false
+        },
+        {
+          "startX": -6.49734375,
+          "endX": 8.502656250000001,
+          "hit": false
+        },
+        {
+          "startX": -6.72015625,
+          "endX": 8.279843750000001,
+          "hit": false
+        },
+        {
+          "startX": -6.94296875,
+          "endX": 8.05703125,
+          "hit": false
+        },
+        {
+          "startX": -7.16578125,
+          "endX": 7.83421875,
+          "hit": false
+        },
+        {
+          "startX": -7.38859375,
+          "endX": 7.61140625,
+          "hit": false
+        },
+        {
+          "startX": -7.61140625,
+          "endX": 7.38859375,
+          "hit": false
+        },
+        {
+          "startX": -7.83421875,
+          "endX": 7.16578125,
+          "hit": false
+        },
+        {
+          "startX": -8.05703125,
+          "endX": 6.94296875,
+          "hit": false
+        },
+        {
+          "startX": -8.27984375,
+          "endX": 6.7201562500000005,
+          "hit": false
+        },
+        {
+          "startX": -8.50265625,
+          "endX": 6.497343750000001,
+          "hit": false
+        },
+        {
+          "startX": -8.72546875,
+          "endX": 6.274531250000001,
+          "hit": false
+        },
+        {
+          "startX": -8.948281249999999,
+          "endX": 6.051718750000001,
+          "hit": false
+        },
+        {
+          "startX": -9.171093749999999,
+          "endX": 5.828906250000001,
+          "hit": false
+        },
+        {
+          "startX": -9.393906249999999,
+          "endX": 5.606093750000001,
+          "hit": false
+        },
+        {
+          "startX": -9.616718749999999,
+          "endX": 5.383281250000001,
+          "hit": false
+        },
+        {
+          "startX": -9.839531249999999,
+          "endX": 5.1604687500000015,
+          "hit": true
+        },
+        {
+          "startX": -10.062343749999998,
+          "endX": 4.937656250000002,
+          "hit": true
+        },
+        {
+          "startX": -10.285156249999998,
+          "endX": 4.714843750000002,
+          "hit": true
+        },
+        {
+          "startX": -10.50796875,
+          "endX": 4.49203125,
+          "hit": false
+        },
+        {
+          "startX": -10.73078125,
+          "endX": 4.26921875,
+          "hit": false
+        },
+        {
+          "startX": -10.95359375,
+          "endX": 4.04640625,
+          "hit": false
+        },
+        {
+          "startX": -11.17640625,
+          "endX": 3.8235937500000006,
+          "hit": false
+        },
+        {
+          "startX": -11.39921875,
+          "endX": 3.6007812500000007,
+          "hit": false
+        },
+        {
+          "startX": -11.62203125,
+          "endX": 3.377968750000001,
+          "hit": false
+        },
+        {
+          "startX": -11.844843749999999,
+          "endX": 3.155156250000001,
+          "hit": false
+        },
+        {
+          "startX": -12.067656249999999,
+          "endX": 2.932343750000001,
+          "hit": false
+        },
+        {
+          "startX": -12.290468749999999,
+          "endX": 2.7095312500000013,
+          "hit": false
+        },
+        {
+          "startX": -12.513281249999999,
+          "endX": 2.4867187500000014,
+          "hit": false
+        },
+        {
+          "startX": -12.736093749999998,
+          "endX": 2.2639062500000016,
+          "hit": false
+        },
+        {
+          "startX": -12.958906249999998,
+          "endX": 2.0410937500000017,
+          "hit": false
+        },
+        {
+          "startX": -13.181718749999998,
+          "endX": 1.8182812500000018,
+          "hit": false
+        },
+        {
+          "startX": -13.40453125,
+          "endX": 1.5954687500000002,
+          "hit": false
+        },
+        {
+          "startX": -13.62734375,
+          "endX": 1.3726562500000004,
+          "hit": false
+        },
+        {
+          "startX": -13.85015625,
+          "endX": 1.1498437500000005,
+          "hit": false
+        },
+        {
+          "startX": -14.07296875,
+          "endX": 0.9270312500000006,
+          "hit": false
+        },
+        {
+          "startX": -14.29578125,
+          "endX": 0.7042187500000008,
+          "hit": false
+        },
+        {
+          "startX": -14.518593749999999,
+          "endX": 0.4814062500000009,
+          "hit": false
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Characterization checks deliberately confirm current behavior/defects; a PASS is not a quality certification.",
+    "Phalanx and alive aliases are local object getters in test fixtures, never an upstream source modification.",
+    "Phalanx test isolates the special damageInf multiplier; stock resolveMelee has other directional modifiers.",
+    "Projectile tests use a fixed unshielded target on a flat plane, no aim or motion AI.",
+    "Fast 300/900 m/s projectiles are synthetic API inputs; upstream fireMissile clamps actual launch speed to roughly 85 before small jitter.",
+    "These probes show numerical capability/limits, not historical or modern weapon accuracy."
+  ]
+}

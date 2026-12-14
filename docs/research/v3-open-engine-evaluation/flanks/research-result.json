@@ -1,0 +1,142 @@
+{
+  "evaluated_at_utc": "2026-12-14T21:38:35.788117+00:00",
+  "candidate": "FLANKS",
+  "upstream": "https://github.com/ggand0/flanks",
+  "pin": "7250037cb8321078dfc39bc71cc45d460f772406",
+  "upstream_worktree_clean": true,
+  "source_modified": false,
+  "open_source_runtime_code": {
+    "eligible": true,
+    "project_license": "MIT OR Apache-2.0",
+    "audio_asset_license_exception": "ElevenLabs/Pixabay audio is separately licensed; exclude/replace for strictly open-source asset distribution."
+  },
+  "build": {
+    "status": "succeeded",
+    "rust": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "bevy": "0.19.0",
+    "profile": "dev/test with opt-level=0 for project and dependencies, debug=0",
+    "final_cached_compile_seconds": 209,
+    "native_dependency_repairs": "Official Debian development files locally extracted; no system installation. See native-setup-result.json.",
+    "initial_build_failures": [
+      "missing wayland-client.pc",
+      "missing transitive libffi.pc"
+    ],
+    "headless_cargo_feature": false,
+    "binary_bytes": 352180240
+  },
+  "upstream_integration_tests": {
+    "status": "passed",
+    "exit_code": 0,
+    "passed": 6,
+    "failed": 0,
+    "ignored": 0,
+    "wall_seconds": 67.97,
+    "command": [
+      "./target/debug/deps/headless-adf725de97461fc1"
+    ],
+    "cwd": "/workspace/scratch/2a7a15bafccd/v3-research/flanks/repo",
+    "environment_overrides": {
+      "RUST_LOG": "info"
+    },
+    "test_source": "tests/headless.rs",
+    "per_simulation_max_ticks": 600,
+    "simulation_hz": 30,
+    "per_simulation_max_simulated_seconds": 20,
+    "ai_and_front_initial_soldiers_total": 4000,
+    "path_initial_soldiers_total": 260,
+    "checks": [
+      "repeat hashes: path, AI, front",
+      "hash invariance with 6 threads",
+      "CLI exit and final hash",
+      "maximum men guard"
+    ],
+    "does_not_prove": [
+      "long-run tactical quality",
+      "35s hold and 55s salient",
+      "graphics",
+      "10k\u2013200k performance"
+    ],
+    "initial_execution": {
+      "exit_code": 101,
+      "passed": 0,
+      "failed": 6,
+      "causes": [
+        "RUST_LOG inherited warn suppressed required hash output",
+        "Git LFS heightmap pointer parsed as PNG for walled town scenarios"
+      ],
+      "not_combat_or_movement_failures": true,
+      "log": "headless-tests-initial-setup-failure.log"
+    }
+  },
+  "additional_contact_observation": {
+    "status": "completed",
+    "exit_code": 0,
+    "initial_soldiers_total": 4000,
+    "initial_regiments_by_team": [
+      10,
+      10
+    ],
+    "ticks": 2700,
+    "simulated_seconds": 90,
+    "reported_wall_seconds": 32.64,
+    "process_wall_seconds": 32.99541266599954,
+    "outcome": "undecided",
+    "final_unit_records": 1890,
+    "final_hash": "cb56c601b6b21361",
+    "held_drift_observations": [
+      {
+        "regiment": 6,
+        "distance_metres": 2.23
+      }
+    ],
+    "contact_hold_salient_stages_reached": true,
+    "quality_threshold_asserted": false,
+    "performance_comparison_valid": false,
+    "performance_caveat": "Unoptimized diagnostic-heavy build; some overlap with suite; no graphics/FPS measured.",
+    "detail": "front-contact-result.json",
+    "raw_log": "front-contact.log"
+  },
+  "source_test_inventory": {
+    "source_unit_test_attributes": 143,
+    "source_ignored_bracing_diagnostics": 1,
+    "integration_test_attributes": 6,
+    "source_unit_tests_executed_in_this_task": false
+  },
+  "pinned_lfs_heightmap": {
+    "path": "assets/terrain/hill_height.png",
+    "bytes": 114536,
+    "sha256": "381bb27f625a316488686bb26374f62025e9ab6b93761a5332266b1d852d9e94",
+    "matches_pinned_oid": true,
+    "other_lfs_assets_unfetched": true
+  },
+  "battlelab_heads_checked": {
+    "main": "d46f6b1408df8c5b1cec2e87c3ecb55e242c01a2",
+    "feat/astra-v2.1": "e3e0a6b463c5fd8f059292938c0b971243c4cdd8",
+    "changes_since_prior_e3_review": false,
+    "gap_memo": "BATTLELAB_GAP_MEMO.md"
+  },
+  "candidate_limitations": [
+    "Early prototype by author description",
+    "Four foot roles only; fifth kind requires widening two-bit packing",
+    "No implemented cavalry/horse archer or modern firearms/suppression semantics in reviewed code",
+    "Native Rust/Bevy, not API-compatible with browser TypeScript core",
+    "No independent reproduction of author 200k RTX3090 claim",
+    "No visual or usability inspection"
+  ],
+  "archive_files": [
+    "research-result.json",
+    "FLANKS_REVIEW.md",
+    "BATTLELAB_GAP_MEMO.md",
+    "COMMANDS.md",
+    "setup-native.py",
+    "native-setup-result.json",
+    "run-contact.py",
+    "front-contact-result.json",
+    "front-contact.log",
+    "headless-tests.log",
+    "headless-tests-initial-setup-failure.log",
+    "headless-build-initial-failure.txt",
+    "headless-build-libffi-failure.log",
+    "heightmap-fetch.log"
+  ]
+}

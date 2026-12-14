@@ -1,0 +1,361 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 23561,
+      "sha256": "3fb6531421bb6eb96fd52d1238d6959604ecba1cc8b1d45ce6a2d641bfb3fdc5"
+    },
+    {
+      "path": "battlelab/README.md",
+      "bytes": 3199,
+      "sha256": "184dc64c245910455fb8367c7fb1ce19974e0c59c628407773c87333ef8f0033"
+    },
+    {
+      "path": "battlelab/baseline.json",
+      "bytes": 351,
+      "sha256": "a0e7d5aeb4fe9b0a119a1e9b565db26ae898b98b79fef0081c1c080dbbcaae6f"
+    },
+    {
+      "path": "battlelab/build.log",
+      "bytes": 480,
+      "sha256": "6bc9245710cad4162546ff3debfb8a1e91e59d68a0eb73ebc831830400f7a245"
+    },
+    {
+      "path": "battlelab/install.log",
+      "bytes": 2015,
+      "sha256": "1da441def74a1362d36d1fecd92a60abf757fc39e4a29f92124f2268b94fc1ed"
+    },
+    {
+      "path": "battlelab/projectile-probe.mjs",
+      "bytes": 3191,
+      "sha256": "f6575b64ec96a587332dfadb5673e4a9e982b7d91df1f361fa4a056167756a1c"
+    },
+    {
+      "path": "battlelab/projectile-result.json",
+      "bytes": 2250,
+      "sha256": "9c25277a2c2277c1459e9d6577c7a3685143548d059e92fc466bc5d07cd8336a"
+    },
+    {
+      "path": "battlelab/test.log",
+      "bytes": 3915,
+      "sha256": "d18e289246bc059df55cd14b6fe2654c982cc7b4c46f75d910483bf1b565b7d1"
+    },
+    {
+      "path": "battlelab/typecheck.log",
+      "bytes": 15,
+      "sha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+    },
+    {
+      "path": "flanks/BATTLELAB_GAP_MEMO.md",
+      "bytes": 11445,
+      "sha256": "7adb26ac2607e1b21e90a8b6db8c64eb887d88387b1480fb1c1f52d15f2d219c"
+    },
+    {
+      "path": "flanks/COMMANDS.md",
+      "bytes": 5281,
+      "sha256": "eb98801bf3b581755065566eb4ef9dc50225e89d4dac698dcc1e329ff95c75ae"
+    },
+    {
+      "path": "flanks/FLANKS_REVIEW.md",
+      "bytes": 11605,
+      "sha256": "b185c53b3400a4d9bbb8870f1b3826368a915049b1df80f31f041d85725a29a2"
+    },
+    {
+      "path": "flanks/front-contact-result.json",
+      "bytes": 3536,
+      "sha256": "0c5cb25cdbf9271c8a33754fddfcd9a9f0e474a1983f031e1f36064d8fd37f29"
+    },
+    {
+      "path": "flanks/front-contact.log",
+      "bytes": 36110,
+      "sha256": "8e566f91accdbfe99a191804fe00c3e5dcbf9520ed239d6b45b84164cabe7146"
+    },
+    {
+      "path": "flanks/headless-build-initial-failure.txt",
+      "bytes": 1043,
+      "sha256": "d8d2c82f3ddd6c3fb473a56c7092f74c6566349261668c7ed51f94a71deb7c53"
+    },
+    {
+      "path": "flanks/headless-build-libffi-failure.log",
+      "bytes": 3076,
+      "sha256": "4e30b08556581b7ccb9496f3203f6405b26929d3eec7822262e2871a10f28ac2"
+    },
+    {
+      "path": "flanks/headless-tests-initial-setup-failure.log",
+      "bytes": 9224,
+      "sha256": "a01ff2606540f61b19cef9c882e21ce250d20297d1edd9b7b190fc33a7297f8e"
+    },
+    {
+      "path": "flanks/headless-tests.log",
+      "bytes": 493,
+      "sha256": "e6da3fc854fcab6e4585375ac7cd3df369d4bf58bd78dd0b844481b093d22d96"
+    },
+    {
+      "path": "flanks/heightmap-fetch.log",
+      "bytes": 119,
+      "sha256": "9ec5050f19ac36ec226ef0d312f1b0419241dc61113d4def79dd46054af8d17b"
+    },
+    {
+      "path": "flanks/native-setup-result.json",
+      "bytes": 3373,
+      "sha256": "91c7ea481fe406283a8ba5c37fa54af5f98cce9237e8e239e8ca88c90d1d9cc8"
+    },
+    {
+      "path": "flanks/research-result.json",
+      "bytes": 4795,
+      "sha256": "52135021d6eefa76068f273a6ebb3565ff9f3893c0aedc9c2faeccfe5bd3dc90"
+    },
+    {
+      "path": "flanks/run-contact.py",
+      "bytes": 3351,
+      "sha256": "483bc08a490089dfc46f3e803be15a8a522c9c99dcab2fbb4e51e2a601a70ab5"
+    },
+    {
+      "path": "flanks/setup-native.py",
+      "bytes": 2330,
+      "sha256": "946b8255e7168753ec6325dd7432cd25a181c6bf64f16957ce967b2705674adb"
+    },
+    {
+      "path": "legiomachia/.gitignore",
+      "bytes": 214,
+      "sha256": "5c2a02289929763f152f75779226ceb13b87014bf63f46c21005f3e9cf713bc6"
+    },
+    {
+      "path": "legiomachia/FINDINGS.md",
+      "bytes": 17236,
+      "sha256": "738821504b17ed2af2dd0ad28ab7dd9fb0afe0bc30a3b3bf912ae4ff70747679"
+    },
+    {
+      "path": "legiomachia/README.md",
+      "bytes": 4604,
+      "sha256": "ab1f22e24b3371ee85d42e29640825a80b6b824d7eff66aa870b0c21897cbde1"
+    },
+    {
+      "path": "legiomachia/UPSTREAM-LICENSE.txt",
+      "bytes": 1065,
+      "sha256": "ddb4585858abab8a094be57125842f0b65a388a809f1b1a4365a76f3bfc1426b"
+    },
+    {
+      "path": "legiomachia/environment.json",
+      "bytes": 276,
+      "sha256": "e49decee768846e5acbced3df3eedc9c5afacd73fed13a6fdea1f5eb06a11618"
+    },
+    {
+      "path": "legiomachia/logs/behavior-final.log",
+      "bytes": 16863,
+      "sha256": "fdb07eec24e3a3eb4778b50c64f746f0f98653d6d2b65babbfde70f6b428c57a"
+    },
+    {
+      "path": "legiomachia/logs/characterization-initial-diagnostic.log",
+      "bytes": 709,
+      "sha256": "de29403f393aff0842ba0b5c894689b5d7a720a6be1bc5d5e4b69a3f59d3ecc1"
+    },
+    {
+      "path": "legiomachia/logs/characterization.log",
+      "bytes": 9839,
+      "sha256": "c638d7dbd2c00ac07c007abd8658fba2dd3565d6be6639e5a0998cbd328b0797"
+    },
+    {
+      "path": "legiomachia/logs/integration-final.log",
+      "bytes": 5082,
+      "sha256": "c36bd31bbb26f391872d7f2555af6231d9aa40f13a843239572e1b242df9ebba"
+    },
+    {
+      "path": "legiomachia/logs/npm-ci.log",
+      "bytes": 384,
+      "sha256": "c6ee11937b04ff71971635ff924141744d4143922c6435a0ef871a99f1329fb6"
+    },
+    {
+      "path": "legiomachia/logs/upstream-baseline.log",
+      "bytes": 376,
+      "sha256": "603a775b028b9568a509f0eda37aa882a439621dc033969b85288fc98076dc0e"
+    },
+    {
+      "path": "legiomachia/logs/upstream-build.log",
+      "bytes": 908,
+      "sha256": "92cc82555705cb1bca79fcc7769edf149e323fbe2413c0c438400f6e2c2ccdd8"
+    },
+    {
+      "path": "legiomachia/logs/upstream-unit-tests.log",
+      "bytes": 552,
+      "sha256": "ee3f225b64b699faf0d0cc1e395e59e8e30611ea6f17605f36925f522562ee7f"
+    },
+    {
+      "path": "legiomachia/patches/mounted-archer-definition-experiment.patch",
+      "bytes": 1895,
+      "sha256": "8baf395fc3c273358c8865059ad11c7832f52f44937400a024b734cf21b9638d"
+    },
+    {
+      "path": "legiomachia/results/behavior/index.json",
+      "bytes": 23890,
+      "sha256": "9f51f55b2e60d1bfd6193a1f5018e7a89c29949c031cd3b3d72e9f3e9b9742d4"
+    },
+    {
+      "path": "legiomachia/results/characterization/report.json",
+      "bytes": 32622,
+      "sha256": "417e291abd7efce28786568cc369fe4d07f957b00de0f0bd887ce4740cbf0764"
+    },
+    {
+      "path": "legiomachia/results/characterization-command.json",
+      "bytes": 134,
+      "sha256": "f097af27597ddd2f3a47ee7bc166873db9e263542bb2cc96b442275e353ec6c4"
+    },
+    {
+      "path": "legiomachia/results/characterization-first-attempt.json",
+      "bytes": 133,
+      "sha256": "86d07ee3621f9d2528d238a20d968aca34d580b590024b9b195a6f929634eaaf"
+    },
+    {
+      "path": "legiomachia/results/compact-summary.json",
+      "bytes": 15919,
+      "sha256": "1d1fc4bac17ee3ba74052aa76a0088bb5bdf6afe7ee49afff98d6ac8da85edbe"
+    },
+    {
+      "path": "legiomachia/results/final-harness-validation.json",
+      "bytes": 433,
+      "sha256": "0cefaa3e6a90432b0653dcd806570698b1cc6d15f85f3405e967378c88e281fb"
+    },
+    {
+      "path": "legiomachia/results/integration/index.json",
+      "bytes": 6023,
+      "sha256": "a0b3e884b984b444e5285f50fb677cd649d0713f910b8c4b6cae255beef7a885"
+    },
+    {
+      "path": "legiomachia/results/integration/replays.json",
+      "bytes": 1830,
+      "sha256": "a9d868b478b6abdd7f2c589d33d206332fcd8e25151a1191fb34ef267cc71b87"
+    },
+    {
+      "path": "legiomachia/results/npm-ci.json",
+      "bytes": 234,
+      "sha256": "642a9cfe85065a47df4bbde619a0affc601b3047442d57f2bd78932691f2d560"
+    },
+    {
+      "path": "legiomachia/results/research-validation.json",
+      "bytes": 446,
+      "sha256": "c9a0f89c86fcfef945799bc1522088f5c886afa5d510bc84daa679efcfad7989"
+    },
+    {
+      "path": "legiomachia/results/source-integrity.json",
+      "bytes": 14445,
+      "sha256": "19a13ab1a4e55ee2bd1dcd5ac8c7569067df1f53ded7b3dbf9ca472bee2ad5f4"
+    },
+    {
+      "path": "legiomachia/results/trace-manifest.json",
+      "bytes": 382812,
+      "sha256": "65cce651f1565ff64e92da90af0ab25b201dc6eaf9b094c9ba94c1c4669d4b05"
+    },
+    {
+      "path": "legiomachia/results/upstream-validation.json",
+      "bytes": 724,
+      "sha256": "917a44d3c3437bc7174141a19532be34db5bb1bf84c128bb8a0c5be35bad1f23"
+    },
+    {
+      "path": "legiomachia/scripts/behavior-harness.mjs",
+      "bytes": 13934,
+      "sha256": "b26aa61f6d32797d0f6daa36093659be266463d0e07fbb4246cf8a99bb0e0647"
+    },
+    {
+      "path": "legiomachia/scripts/plot-results.py",
+      "bytes": 2964,
+      "sha256": "6bee901a9b06ab4fbbe936e89e6b9de40dd4c4083b3b3186520c16e2b0528c28"
+    },
+    {
+      "path": "legiomachia/scripts/reproduce.py",
+      "bytes": 5030,
+      "sha256": "2e7d69fa46f290a41c918b7fced86bdd5ad02808b350f52722a9d9660125ffcc"
+    },
+    {
+      "path": "legiomachia/scripts/run-behavior.mjs",
+      "bytes": 1674,
+      "sha256": "a3b657d3e233706984f595b0a91d40e9bbd5c3185d35038667d9f5de48652d89"
+    },
+    {
+      "path": "legiomachia/scripts/run-characterization.mjs",
+      "bytes": 8211,
+      "sha256": "8b1d6bfdd558960d27b6daa3f947a24905994e4db52401f1ffb4ad33d4a28309"
+    },
+    {
+      "path": "legiomachia/scripts/run-integration.mjs",
+      "bytes": 4123,
+      "sha256": "7c6223d94e84b0b8a296ea11f3e3e227db510e2a0f67bb4b0aefe442af012b21"
+    },
+    {
+      "path": "legiomachia/source-provenance.json",
+      "bytes": 484,
+      "sha256": "25336ed0709d88653140512abeed3490659969f30737610a39e74bc4ee0c65b1"
+    },
+    {
+      "path": "model-evidence.md",
+      "bytes": 42741,
+      "sha256": "a46c88ab8bff833f1b019a6c9cbeef9c2e50fa1cc681258b7c14293fd68ebc1f"
+    },
+    {
+      "path": "next-session-brief.md",
+      "bytes": 7109,
+      "sha256": "03af403ec0dbf2fb48746d6b7e08a2ccdf9425f760a84588f8ca9ff30bce479a"
+    },
+    {
+      "path": "recoil/README.md",
+      "bytes": 5635,
+      "sha256": "428bcd78cb7484b5eff7d720f02455c3f7fbf29c9b8d3056a5b8dd12df81d4be"
+    },
+    {
+      "path": "recoil/acquisition.json",
+      "bytes": 284,
+      "sha256": "db026692085f8be14e2bcf897b5ee7d130bdfb9e15b7238608c3ae6910d20569"
+    },
+    {
+      "path": "recoil/fixture/COPYING",
+      "bytes": 17987,
+      "sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6"
+    },
+    {
+      "path": "recoil/fixture/battlelab_headless.lua",
+      "bytes": 473,
+      "sha256": "a0e1938ab227ec863154c5bd4912142957221812799a973b8dec1d5d8c02a106"
+    },
+    {
+      "path": "recoil/fixture/battlelab_probe.lua",
+      "bytes": 2319,
+      "sha256": "4d4785a4397531131d6e6f73bacc9a8c2b4ea7e0b851d93dfa09fad9b0f1ec35"
+    },
+    {
+      "path": "recoil/fixture/run_probe.py",
+      "bytes": 4111,
+      "sha256": "1611caf5a371253497c8850816c2909829b1d57c214283f91bd34d5bab177d37"
+    },
+    {
+      "path": "recoil/fixture/startscript.txt",
+      "bytes": 558,
+      "sha256": "960abaaa8cd56465c317b660cddc4d90410babb8da2e12799eb9f5225b3d7e3a"
+    },
+    {
+      "path": "recoil/map-acquisition.json",
+      "bytes": 461,
+      "sha256": "70023f67ef96f8b25f96dbf86a9db27e8d592dad68ed4cbc527e7479d87ff235"
+    },
+    {
+      "path": "recoil/probe.log",
+      "bytes": 134534,
+      "sha256": "d452c83810498090cbaabc3d00adc8c19823296b4a3d24ff8351fb281c97847f"
+    },
+    {
+      "path": "recoil/result.json",
+      "bytes": 4227,
+      "sha256": "1b0f74c86c8f5a1459048345ac5ccf928b16f5d9bcf8fd6c9526e4d73b83341f"
+    },
+    {
+      "path": "recoil/warnings.log",
+      "bytes": 4241,
+      "sha256": "13987adcab1cc894ca6ef50f2704d145669cf3e3f77906aa5ce0f8a752c5b725"
+    },
+    {
+      "path": "skeptical-review.md",
+      "bytes": 13913,
+      "sha256": "ddcc7d260fc180cc310b5615b8b00b8c30abe694f67054aff53caa14934b8ba8"
+    }
+  ],
+  "count": 71,
+  "totalBytes": 949419
+}

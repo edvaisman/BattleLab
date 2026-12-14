@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/reki2000/legiomachia",
+  "sha": "b03eb764c77991b7cc7e63038979d9191e849647",
+  "archive_url": "https://codeload.github.com/reki2000/legiomachia/tar.gz/b03eb764c77991b7cc7e63038979d9191e849647",
+  "archive_sha256": "e77c57ac5534b82ed11c70be5f69af71628f92d42e48cbc5519ad4c2f1968c5c",
+  "archive_bytes": 1865935,
+  "acquired_at_utc": "2026-12-14T21:19:41.186586+00:00",
+  "current_upstream_sha_verified": "b03eb764c77991b7cc7e63038979d9191e849647"
+}

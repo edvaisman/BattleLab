@@ -1,0 +1,22 @@
+[
+  {
+    "name": "behavior-matrix",
+    "command": [
+      "node",
+      "scripts/run-behavior.mjs"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 11.845951790000072,
+    "log": "logs/behavior-matrix.log"
+  },
+  {
+    "name": "integration-and-replay",
+    "command": [
+      "node",
+      "scripts/run-integration.mjs"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 16.791605473000345,
+    "log": "logs/integration-and-replay.log"
+  }
+]

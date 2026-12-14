@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## V3 research checkpoint — 14 December 2026
+
+On the research branch only, [the open-engine investigation](docs/research/v3-open-engine-evaluation/README.md) records an unchanged V2.1 baseline (108 tests/typecheck/build), a controlled projectile defect, executed Legiomachia behavior probes, six passing FLANKS headless tests plus a 4,000-soldier 90-second observation, and two Recoil native movement/LOS runs. It includes primary-source model requirements for a future Mongols-versus-Marines scenario, a skeptical review, and a [next-session brief](docs/research/v3-open-engine-evaluation/next-session-brief.md).
+
+The owner now requires free/open-source foundations and recognizable contextual behavior ahead of extreme counts or AAA graphics. The proposed first V3 task is a bounded Recoil proof slice evaluated against the browser model contract, followed by an explicit foundation decision. No V3 runtime change, engine migration, production merge or deployment is made by this research. V2.1 release/owner gates below remain open. The older V3 GPU/SoA plan is under review, not silently replaced by these documents. The associated planning topics are #8 (V3), #7 (movement) and #10 (release gates); no issue messages were posted by this research task.
+
 Updated 2026-12-14 for Astra V2.1, built on [V2.0 PR #11](https://github.com/edvaisman/BattleLab/pull/11). Read the [independent audit](docs/reviews/v1-audit-v2-plan.md) and [gate issue #10](https://github.com/edvaisman/BattleLab/issues/10). The [V1 tag](https://github.com/edvaisman/BattleLab/releases/tag/v1.0.0) and its [original handover](https://github.com/edvaisman/BattleLab/blob/v1.0.0/HANDOVER.md) remain available. Verify the current [Pages deployment](https://edvaisman.github.io/BattleLab/) against the [workflow](https://github.com/edvaisman/BattleLab/actions/workflows/ci.yml) before reporting release status.
 
 ## V2.1 gameplay and review

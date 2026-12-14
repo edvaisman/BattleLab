@@ -1,0 +1,54 @@
+$ vitest run
+
+ RUN  v3.2.7 /workspace/scratch/2a7a15bafccd/v3-research/repository
+
+(node:94) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/historical-assets.test.ts (11 tests) 590ms
+ ✓ tests/playback.test.ts (6 tests) 688ms
+ ✓ tests/era-rendering.test.ts (5 tests) 460ms
+ ✓ tests/presentation.test.ts (21 tests) 753ms
+ ✓ tests/lod.test.ts (5 tests) 364ms
+stdout | tests/stability.test.ts > keeps mirrored and swapped lifecycle totals exact during contact and routing
+Signed survivor differences by seed and order [
+   0, 4, 1,  -5,
+  -8, 4, 8, -11
+]
+
+ ✓ tests/stability.test.ts (7 tests) 1884ms
+   ✓ preserves the unsnapped head during preview, forks only on request, and bounds repeated rewinds  411ms
+   ✓ replays active projectiles, wall precision, stance and assumptions through multiple restores  848ms
+   ✓ keeps mirrored and swapped lifecycle totals exact during contact and routing  594ms
+ ✓ tests/library.test.ts (3 tests) 76ms
+ ✓ tests/renderer-geometry.test.ts (1 test) 364ms
+   ✓ Procedural 3D Unit Geometries > builds valid non-empty articulated geometries with GPU shader attributes for every unit type  362ms
+ ✓ tests/commanders.test.ts (7 tests) 2603ms
+   ✓ preserves the V2.0 Cannae deployment and reproduces V2.1 movement without optional generals  1347ms
+   ✓ never adds a new placement overlap or spawns changed groups inside a barrier  426ms
+   ✓ restores decisions, cooldown and stances across checkpoint review and branching  406ms
+ ✓ tests/eras.test.ts (6 tests) 1903ms
+   ✓ plays, reviews and finishes bronze_encounter with the same roster after export  1189ms
+   ✓ plays, reviews and finishes han_exercise with the same roster after export  511ms
+ ✓ tests/navigation.test.ts (4 tests) 2232ms
+   ✓ crosses a river at a walkable point, constricts the layout and replays the route  2047ms
+ ✓ tests/maneuver.test.ts (18 tests) 7119ms
+   ✓ keeps slot identities and turns continuously while the two deployed wings stay on their own side  1752ms
+   ✓ keeps distinct lanes for neighbours sharing a goal and queues a follower at a bridge  757ms
+   ✓ follows a continuous route through intersecting barriers and restores a bend without aliasing  484ms
+   ✓ stops target oscillation on the supplied 10k hilltop layout without needing generals  2231ms
+   ✓ assembles at the near bank of a bending river before steering individual ranks to a remote bridge  521ms
+ ✓ tests/simulation.test.ts (14 tests) 9536ms
+   ✓ Simulation Determinism, Accounting & Core Invariants > produces matching full-state digests across independent runs with the same seed  2217ms
+   ✓ Simulation Determinism, Accounting & Core Invariants > produces different battle progression under different seeds  1138ms
+   ✓ Simulation Determinism, Accounting & Core Invariants > maintains exact population accounting and finite states throughout prolonged combat  1476ms
+   ✓ Simulation Determinism, Accounting & Core Invariants > replays bit-identically after snapshot capture, restore (rewind), and pause/resume  774ms
+   ✓ Terrain Features, Formations & Siege Mechanics > advances formations coherently and routes across river crossings without entering deep water  897ms
+   ✓ Terrain Features, Formations & Siege Mechanics > damages and breaches destructible hilltop fortifications under siege bombardment  1372ms
+   ✓ Pathological Stress Scenarios & Analytics > simulates the 10,000-agent Clash of Empires benchmark cleanly with zero NaN states  1251ms
+
+ Test Files  13 passed (13)
+      Tests  108 passed (108)
+   Start at  23:25:53
+   Duration  10.17s (transform 1.25s, setup 0ms, collect 5.06s, tests 28.57s, environment 2ms, prepare 1.18s)
+
