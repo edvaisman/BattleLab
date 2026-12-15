@@ -81,7 +81,7 @@ packets with relative clocks. The raw trials are fictional experiments. Read the
 protocol, findings and attribution notices before interpreting the measurements.
 """
         add('README.txt', instructions.encode())
-        for path in ['LICENSE', 'ATTRIBUTIONS.md', 'docs/architecture/v3-foundation-decision.md',
+        for path in ['LICENSE', 'ATTRIBUTIONS.md', 'docs/architecture/v3-engine-comparison.md',
                      'docs/research/fortress/protocol.md', 'docs/research/fortress/follow-up.md',
                      'docs/research/fortress/README.md', 'benchmarks/behavior/README.md']:
             copy(Path(path), path)

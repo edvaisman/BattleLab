@@ -1,8 +1,10 @@
 # Reading the fortress evidence
 
-[Decision and results](../../docs/architecture/v3-foundation-decision.md) · [Run the tests](../../docs/research/fortress/README.md) · [Predefined comparisons](../../docs/research/fortress/protocol.md) · [Diagnostic additions](../../docs/research/fortress/follow-up.md)
+[Decision and results](../../docs/architecture/v3-engine-comparison.md) · [Run the tests](../../docs/research/fortress/README.md) · [Predefined comparisons](../../docs/research/fortress/protocol.md) · [Diagnostic additions](../../docs/research/fortress/follow-up.md)
 
 In the paired files, `.ndjson` starts with a metadata line followed by one JSON record per run. The matching `.json` contains that metadata, a SHA-256 of the newline-delimited file and a computed summary under `data`. Run `pnpm behavior:verify` on this revision to check the summaries and replay the included examples.
+
+[Implementation](implementation.json) fingerprints the release sources, the final reproduction tools, the native executables and the two staged games. See [collection history and optional native verification](../../docs/research/fortress/README.md#which-source-produced-the-data) for the incremental runner snapshots.
 
 | File stem | Rows after header | What each row means |
 | --- | ---: | --- |

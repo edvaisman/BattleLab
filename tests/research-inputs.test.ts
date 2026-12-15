@@ -9,12 +9,14 @@ it('binds measured code to names and bytes independently of checkout and enumera
   try {
     mkdirSync(join(folder, 'app/cache'), { recursive: true });
     writeFileSync(join(folder, 'app/cache/temp.txt'), 'ignored');
-    for (const file of ['app/policy.lua', 'app/adapter.ts']) writeFileSync(join(folder, file), 'one');
+    for (const file of ['app/Lantern Court.smf', 'app/policy.lua', 'app/adapter.ts'])
+      writeFileSync(join(folder, file), 'one');
     const files = filesIn(folder, ['app'], new Set(['cache']));
-    expect(files).toEqual(['app/adapter.ts', 'app/policy.lua']);
+    expect(files).toEqual(['app/Lantern Court.smf', 'app/adapter.ts', 'app/policy.lua']);
     const proof = fingerprints(folder, files);
     expect(() => assertMatch(proof, fingerprints(folder, [...files].reverse()))).not.toThrow();
-    expect(() => assertMatch(proof, fingerprints(folder, files.slice(1)))).toThrow('adapter.ts');
+    expect(() => assertMatch(proof, fingerprints(folder, files.slice(1)))).toThrow('Lantern Court.smf');
+    expect(() => fingerprints(folder, ['app/../policy.lua'])).toThrow(/Unexpected/);
     expect(() => fingerprints(folder, [...files, ...files])).toThrow(/Unexpected/);
     writeFileSync(join(folder, 'app/policy.lua'), 'two');
     expect(() => assertMatch(proof, fingerprints(folder, files))).toThrow('policy.lua');

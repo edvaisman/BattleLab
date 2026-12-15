@@ -26,7 +26,7 @@ export function fingerprints(root: string, files: string[]) {
   for (const name of [...files].sort()) {
     if (
       Object.hasOwn(sha256, name) ||
-      !/^[a-zA-Z0-9_./-]+$/.test(name) ||
+      !/^[a-zA-Z0-9_./ -]+$/.test(name) ||
       name.includes('..') ||
       name.startsWith('/')
     )

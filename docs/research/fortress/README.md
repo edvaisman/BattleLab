@@ -1,6 +1,6 @@
 # The fortress test
 
-[Foundation recommendation](../../architecture/v3-foundation-decision.md) · [Predefined comparison](protocol.md) · [Separate diagnostics](follow-up.md) · [Evidence](../../../benchmarks/behavior) · [Tools](../../../tools/behavior)
+[Foundation recommendation](../../architecture/v3-engine-comparison.md) · [Predefined comparison](protocol.md) · [Separate diagnostics](follow-up.md) · [Evidence](../../../benchmarks/behavior) · [Tools](../../../tools/behavior)
 
 Use this study to tell three questions apart.
 
@@ -27,6 +27,23 @@ Verification reconstructs the tables from the trial rows. It checks the declared
 To replay an individual measured start in V2.1, choose the scenario and generals in the offline report, expand **Try one of these starts in V2.1** and pick a world seed. Download the intact start and open it via **Scenario → Files & Notes → Load JSON**. With unchanged settings, compare the end time, counts and HUD fingerprint on the same build. The 325 intact starts cover 64 new seeds plus the published seed in five configurations. The verifier passes each generated scenario through the actual scenario parser and matches the input fingerprint, including terrain heights and initial positions. The other two front conditions require the experimental runner because they alter the walls after deployment.
 
 The baseline hash includes source files for the simulation, terrain, scenario schema, game content, the release observer and the workspace lockfile. If a later version changes any of these, use a separate worktree at the study revision for historical verification. Use a fresh output directory when measuring a changed game.
+
+### Which source produced the data?
+
+[The input index](../../../benchmarks/behavior/implementation.json) records the final reproduction kit. The tools grew during collection. The release model stayed fixed throughout. These check-ins preserve the corresponding measurement code, including some sessions already running when the commit was made. Later commits added checks, diagnostics and the viewer. Use the final revision for verifying the combined observations.
+
+| Stage | Source snapshot in this branch |
+| --- | --- |
+| Released game observer and paired sweeps | [e01e50e](https://github.com/edvaisman/BattleLab/tree/e01e50e/tools/behavior) |
+| Corrected paired court | [46ad134](https://github.com/edvaisman/BattleLab/tree/46ad134/tools/behavior) |
+| Occupancy and order | [2440e09](https://github.com/edvaisman/BattleLab/tree/2440e09/tools/behavior) |
+| Paired passage | [1b656e7](https://github.com/edvaisman/BattleLab/tree/1b656e7/tools/behavior) |
+| Wall strength | [3f73aac](https://github.com/edvaisman/BattleLab/tree/3f73aac/tools/behavior) |
+| Per-step observer | [e27675e](https://github.com/edvaisman/BattleLab/tree/e27675e/tools/behavior) |
+| Front approach | [6be43cd](https://github.com/edvaisman/BattleLab/tree/6be43cd/tools/behavior) |
+| Order refresh | [8087d15](https://github.com/edvaisman/BattleLab/tree/8087d15/tools/behavior) |
+
+The ordinary verifier checks a separate SHA-256 index of the tools, runner dependencies and workspace metadata. After the optional native installation below, `node --import tsx tools/behavior/provenance.ts --engine "$ENGINE"` additionally compares the release executables, license, freshly generated game directories and maps to that index. Staging covers the small and wide base games before adding an individual recipe or diagnostic switches. All data files are generated locally. For a new experiment, use `--record --out test-results/reports` with the engine option and a fresh, existing reports directory. Recording refuses to overwrite an index.
 
 ## Run Lantern Court
 
