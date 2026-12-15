@@ -68,3 +68,56 @@ it('reproduces the blocked control when no one temporarily yields', () => {
   expect(w.kinematicsA[1]).toBeLessThan(34);
   expect(w.formations[0].movement.withdrawn).toBe(0);
 });
+
+it('lets an isolated returnee move through a dense group without taking a slot', () => {
+  for (const permit of [true, false]) {
+    const s = createMission('crossroads'),
+      lone = s.formations[0],
+      line = s.formations[2],
+      other = s.formations.at(-1)!;
+    Object.assign(lone, { unitType: 'heavy_infantry', count: 1, x: 0, z: 10, duty: 'line' });
+    Object.assign(line, {
+      unitType: 'heavy_infantry',
+      id: 'line',
+      count: 120,
+      x: 0,
+      z: 40,
+      shape: 'column',
+      duty: 'line',
+      stance: 'hold',
+      facing: 0.4,
+    });
+    Object.assign(other, { id: 'other', count: 2, x: 270, z: -230, duty: 'line' });
+    s.formations = [lone, line, other];
+    Object.assign(s.mission!, {
+      x: 0,
+      z: -90,
+      radius: 40,
+      sustain: 240,
+      orders: [
+        { tick: 1, group: lone.id, order: 'leave' },
+        { tick: 1, group: 'line', order: 'hold' },
+        { tick: 1, group: 'other', order: 'hold' },
+      ],
+    });
+    expect(validateScenario(s).errors).toEqual([]);
+    const w = new BattleSimulation(s, false),
+      m = w.mission!,
+      a = w.kinematicsA,
+      slots = w.slotIndex.slice();
+    if (!permit) m.passing.prepare = () => {};
+    let closest = Infinity,
+      requests = 0;
+    for (let i = 0; i < 450; i++) {
+      w.step();
+      for (let j = 1; j <= 120; j++) {
+        if (m.passing.gap[j]) requests++;
+        closest = Math.min(closest, Math.hypot(a[j * 4] - a[0], a[j * 4 + 1] - a[1]));
+      }
+    }
+    expect(requests > 0).toBe(permit);
+    expect(a[1] > 70).toBe(permit);
+    expect(closest).toBeGreaterThan(0.8);
+    expect(w.slotIndex).toEqual(slots);
+  }
+});

@@ -3,13 +3,19 @@ import { createMission } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { panelCovers } from '../packages/simulation-core/src/v3/markers.js';
 
-function scene(drill: 'patient' | 'bold', stock = 100) {
+function scene(drill: 'patient' | 'bold', stock = 100, staticBoard = false) {
   const s = createMission('junction'),
     front = s.formations[1],
     other = s.formations.find((f) => f.armyId === 1 && f.unitType === 'archers')!;
   Object.assign(front, { count: 16, shape: 'line', drill, x: 0, z: 15 });
   Object.assign(other, { count: 16, x: 0, z: -16 });
   s.formations = [front, other];
+  if (staticBoard) {
+    // The rival stays in view but outside the objective. The observer
+    // can stay on its own assigned ground with no new physical contact.
+    front.stance = 'hold';
+    Object.assign(s.mission!, { z: 35, radius: 24 });
+  }
   s.mission!.stock = stock;
   s.mission!.orders = [{ tick: 1, group: other.id, order: 'hold' }];
   return new BattleSimulation(s);
@@ -61,4 +67,15 @@ it('acts on a sustained visible signal without reading the other inventory', () 
   expect(g.stats.guarded).toBe(1);
   expect(g.active).toBe(16);
   expect(until(scene('bold', 0), 100).stats.guarded).toBe(0);
+});
+
+it('does not start a new warning cycle on the same uninterrupted observation', () => {
+  const w = scene('patient', 0, true);
+  const g = until(w, 90);
+  const first = g.contact!.firstSeen;
+  expect(g.stats.warned).toBe(1);
+  until(w, 275);
+  expect(g.pressureSince).toBe(-1);
+  expect(g.contact?.firstSeen).toBe(first);
+  expect(g.stats.warned).toBe(1);
 });

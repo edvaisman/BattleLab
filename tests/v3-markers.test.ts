@@ -119,3 +119,47 @@ describe('color marker clock', () => {
     expect(w.projPos[1]).toBeCloseTo(w.terrain.getHeight(12.5, 0) + 1.3, 5);
   });
 });
+
+it('only stops the group for a relay order if a real token carrier can play from here', () => {
+  for (const near of [false, true]) {
+    const s = createMission('crossroads'),
+      front = s.formations[0],
+      other = s.formations.at(-1)!;
+    Object.assign(front, {
+      unitType: 'archers',
+      x: 0,
+      z: 16,
+      count: 144,
+      shape: 'column',
+      duty: 'line',
+      drill: 'flexible',
+      stance: 'advance',
+      facing: Math.PI,
+    });
+    Object.assign(other, { x: 0, z: -16, count: 16, duty: 'line' });
+    s.formations = [front, other];
+    s.mission!.orders = [{ tick: 1, group: other.id, order: 'hold' }];
+    const w = new BattleSimulation(s, false),
+      g = w.mission!.current.groups[0],
+      a = w.kinematicsA;
+    const byDepth = Array.from({ length: 144 }, (_, i) => i).sort((i, h) => a[i * 4 + 1] - a[h * 4 + 1]);
+    const id = near ? byDepth[0] : byDepth.at(-1)!;
+    w.ammo.fill(0);
+    w.ammo[id] = 1;
+    w.attackCooldown[id] = 0.4;
+    w.step();
+    const c = g.contact!;
+    expect(c.seen).toBe(true);
+    expect(Math.hypot(c.x - w.formations[0].centroidX, c.z - w.formations[0].centroidZ)).toBeLessThan(
+      g.profile.reach,
+    );
+    expect(Math.hypot(c.x - a[id * 4], c.z - a[id * 4 + 1]) < g.profile.reach).toBe(near);
+    expect(g.intent).toBe(near ? 'relay' : 'join');
+    expect(g.tokens).toBe(1);
+    while (w.tick < 11 && w.winnerArmyId < 0) w.step();
+    expect(g.stats.spent).toBe(near ? 1 : 0);
+    while (w.tick < 61 && w.winnerArmyId < 0) w.step();
+    expect(g.stats.spent).toBe(1);
+    expect(g.tokens).toBe(0);
+  }
+});

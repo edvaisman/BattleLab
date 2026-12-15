@@ -65,6 +65,7 @@ export interface Company {
   lastZ: number;
   progressAt: number;
   stuck: boolean;
+  crowded: number;
   /** Friendly group pacing our approach, or -1 if this group may enter. */
   preceding: number;
   reformAfter: number;
@@ -145,6 +146,7 @@ export function company(
     lastZ: f.z,
     progressAt: 0,
     stuck: false,
+    crowded: 0,
     preceding: -1,
     reformAfter: 0,
     compactUntil: 0,

@@ -1,7 +1,7 @@
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationMovement } from '../maneuver.js';
 import type { Passing } from './passing.js';
-import { LifecycleState, unpackLifecycle } from '../types.js';
+import { LifecycleState, unpackArmyId, unpackLifecycle } from '../types.js';
 import { sine, cosine } from './numeric.js';
 
 import type { Company, MissionState } from './state.js';
@@ -14,6 +14,48 @@ export function assignedBridge(w: BattleSimulation, c: Company) {
   for (const crossing of t.crossings)
     if (Math.abs(crossing.x - c.homeX) < Math.abs(chosen.x - c.homeX)) chosen = crossing;
   return chosen;
+}
+
+/** Once the guide is clear of a crossing, a few late arrivals on the
+ * other bank cannot stop the people walking right beside it. A guide with
+ * nobody in reach still waits. Nobody receives exit credit from this test. */
+export function hasNearbyReturnee(w: BattleSimulation, f: Group, reach: number) {
+  const m = f.movement;
+  if ((f.anchorZ - m.gateZ) * Math.sign(m.goalZ - m.gateZ) < m.gateDepth + reach) return false;
+  const a = w.kinematicsA;
+  for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++)
+    if (
+      unpackLifecycle(w.identityPacked[i]) === LifecycleState.ROUTING &&
+      (a[4 * i] - f.anchorX) ** 2 + (a[4 * i + 1] - f.anchorZ) ** 2 <= reach * reach
+    )
+      return true;
+  return false;
+}
+
+/** A diagnostic for a stalled exit, computed from local physical contacts.
+ * It never steers a person, reports a hidden position or changes a score. */
+export function crowded(w: BattleSimulation, f: Group) {
+  let count = 0;
+  const a = w.kinematicsA;
+  for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+    if (unpackLifecycle(w.identityPacked[i]) !== LifecycleState.ROUTING) continue;
+    const x = a[i * 4],
+      z = a[i * 4 + 1];
+    let directions = 0;
+    w.grid.forEachInRadius(x, z, 4, 1 << (f.armyId ^ 1), 32, (j) => {
+      if (
+        unpackArmyId(w.identityPacked[j]) === f.armyId ||
+        unpackLifecycle(w.identityPacked[j]) !== LifecycleState.ALIVE
+      )
+        return;
+      const dx = a[4 * j] - x,
+        dz = a[4 * j + 1] - z;
+      if (dx * dx + dz * dz > 16 || w.terrain.barrierTime(x, z, x + dx, z + dz) < Infinity) return;
+      directions |= Math.abs(dx) > Math.abs(dz) ? (dx < 0 ? 1 : 2) : dz < 0 ? 4 : 8;
+    });
+    if (directions === 15) count++;
+  }
+  return count;
 }
 
 export function riverFront(w: BattleSimulation, s: MissionState, f: Group) {

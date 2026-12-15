@@ -1,4 +1,4 @@
-import { assignedBridge, riverFront } from './traffic.js';
+import { assignedBridge, crowded, hasNearbyReturnee, riverFront } from './traffic.js';
 import { distance2, heading } from './numeric.js';
 import { PLAZA_ORDERS, UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
@@ -18,6 +18,26 @@ import { inZone, plazaX, withdrawAt } from './objective.js';
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 const distance = (f: Group, x: number, z: number) => distance2(x - f.centroidX, z - f.centroidZ);
+/** A banner in reach of the center does not imply that a remaining
+ * token is in reach. Check only the observed flag and our own roster.
+ * A short cooldown can expire in place, so it need not break the order. */
+function available(w: BattleSimulation, f: Group, g: Company) {
+  const c = g.contact;
+  if (!g.tokens || !c?.seen) return false;
+  const a = w.kinematicsA;
+  for (let j = 0; j < f.initialCount; j++) {
+    const i = f.startAgentIdx + j;
+    if (!w.ammo[i] || w.mission!.carried[i] || unpackLifecycle(w.identityPacked[i]) !== LifecycleState.ALIVE)
+      continue;
+    const crew = g.crews[j >> 2];
+    if (crew && (crew.active < 2 || crew.operator !== (j & 3))) continue;
+    const x = a[i * 4],
+      z = a[i * 4 + 1];
+    const d = distance2(c.x - x, c.z - z);
+    if (d > 2 && d <= g.profile.reach && w.terrain.barrierTime(x, z, c.x, c.z) === Infinity) return true;
+  }
+  return false;
+}
 function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observation {
   const traits = w.scenario.commanders?.sides[f.armyId];
   const c = g.contact;
@@ -44,11 +64,16 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     gap: c?.seen ? distance(f, c.x, c.z) : null,
     receding: !!(c?.seen && (c.movingAwayUntil ?? 0) > w.tick),
     hasTokens: g.tokens > 0,
+    markerAvailable: available(w, f, g),
+    exhaustedRole: g.profile.role === 'support' && !g.crews.length && !g.tokens && g.stats.spent > 0,
     blocked: !!gate && m.opening === 'sealed' && distance(f, 0, w.terrain.fortLineZ + 10) < 16,
     pressured: g.pressureUntil > w.tick && w.tick - g.pressureSince >= reaction,
     warned: !!(
       c?.seen &&
       c.signal &&
+      // One warning per continuous sighting. Fresh pressure can still
+      // trigger another response after the rest period.
+      (c.firstSeen ?? c.tick) > g.panelReady - 30 &&
       w.tick - (c.firstSeen ?? c.tick) >= reaction &&
       distance(f, c.x, c.z) < 40
     ),
@@ -539,7 +564,8 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     // Separation from the slots can mean the group has already advanced.
     // Match the walking pace when the group is ahead. Limit forward lag.
     if (lag < 3) leash = 1;
-    if (lag > Math.max(10, f.depth * 0.7)) leash = 0;
+    const reach = Math.max(10, f.depth * 0.7);
+    if (lag > reach && !hasNearbyReturnee(w, f, reach)) leash = 0;
   }
   const shifting = !!route.blend && route.blend < 1;
   const limit =
@@ -547,16 +573,26 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   route.speed = d < 0.2 ? 0 : speed * tempo * leash * limit * (0.7 + 0.3 * f.avgStamina);
   if (w.tick - g.progressAt >= 120) {
     const stalled =
-      (d > 2 || route.phase === 'blocked') &&
+      (d > 2 || route.phase === 'blocked' || f.isRouting) &&
       !front &&
       !quiet &&
       distance2(g.lastX - f.centroidX, g.lastZ - f.centroidZ) < 1.5;
+    const nearby = stalled && f.isRouting ? crowded(w, f) : 0;
     if (stalled) {
       g.waits++;
-      if (!g.stuck)
-        record(s, w.tick, f.index, 'blocked', 'No progress for six seconds. Recheck the passage.');
+      if (!g.stuck || (nearby > 0 && !g.crowded))
+        record(
+          s,
+          w.tick,
+          f.index,
+          'blocked',
+          nearby
+            ? 'Return blocked by a crowd of opposing players.'
+            : 'No progress for six seconds. Recheck the passage.',
+        );
       route.traceTick = -1;
     } else if (g.stuck) record(s, w.tick, f.index, 'recovered', 'Movement resumed');
+    g.crowded = nearby;
     g.stuck = stalled;
     g.progressAt = w.tick;
     g.lastX = f.centroidX;

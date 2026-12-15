@@ -19,6 +19,8 @@ function view(i = 0): Observation {
     contestable: false,
     gap: 20,
     hasTokens: i === 1,
+    markerAvailable: i === 1,
+    exhaustedRole: false,
     blocked: false,
     pressured: false,
     defending: false,
@@ -91,4 +93,14 @@ it('keeps one job per group, makes progress even under overload, and preserves t
   expect(Math.min(...counts)).toBeGreaterThanOrEqual(18);
   expect(q.peakDelay).toBeLessThanOrEqual(11);
   expect(q.coalesced).toBeGreaterThan(0);
+});
+
+it('retains assigned and crewed roles when an independent support piece would be finished', () => {
+  const council = new Council();
+  const o = { ...view(), exhaustedRole: true, profile: profile(createMission('grand').formations[0]) };
+  expect(o.profile.role).toBe('support');
+  expect(council.propose(o)?.order).toBe('leave');
+  expect(council.propose({ ...o, defending: true })?.order).toBe('join');
+  expect(council.propose({ ...o, exhaustedRole: false })?.order).toBe('join');
+  expect(council.propose({ ...o, reserve: true })?.order).toBe('wait');
 });

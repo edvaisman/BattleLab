@@ -4,8 +4,9 @@ import type { FormationMovement } from '../maneuver.js';
 import { LifecycleState, unpackArmyId, unpackLifecycle } from '../types.js';
 import { cosine, sine, distance2 } from './numeric.js';
 
-/** A narrow person trying to return to a slot immediately in front of
- * a much wider departing piece can cancel its entire step. Collect requests
+/** A person trying to return to a slot immediately in front of a wide
+ * departing piece or an isolated straggler can cancel its entire step.
+ * Collect requests
  * against the common starting pose. The closest one wins. This changes a
  * walking destination for one tick only, never a position or slot owner. */
 export class Passing {
@@ -24,7 +25,9 @@ export class Passing {
       b = w.kinematicsB,
       ids = w.identityPacked;
     for (const f of w.formations) {
-      if (!f.isRouting || !f.aliveCount || b[f.startAgentIdx * 4 + 2] < 1.25) continue;
+      if (!f.isRouting || !f.aliveCount) continue;
+      const last = f.aliveCount <= 4 && w.tick - f.movement.routedAt > 120;
+      if (!last && b[f.startAgentIdx * 4 + 2] < 1.25) continue;
       const cos = cosine(f.facing),
         sin = sine(f.facing);
       for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
@@ -49,7 +52,7 @@ export class Passing {
           if (unpackArmyId(ids[j]) !== f.armyId || unpackLifecycle(ids[j]) !== LifecycleState.ALIVE) return;
           const k = j * 4,
             small = b[k + 2];
-          if (small * 1.7 >= radius) return;
+          if (last ? small > radius + 0.3 : small * 1.7 >= radius) return;
           const rx = a[k] - x,
             rz = a[k + 1] - z;
           const ahead = rx * dx + rz * dz;

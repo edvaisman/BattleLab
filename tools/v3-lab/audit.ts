@@ -68,6 +68,9 @@ export class Audit {
   private peakQueue = 0;
   private peakStrip = 0;
   private readonly crossingsByPerson: Uint8Array;
+  private readonly slotSeen: Int32Array;
+  private readonly lastSlot: Int32Array;
+  private rankChanges = 0;
   private pastGate = -1;
   private readonly gates: number[][] = [];
   private readonly travel: Record<string, { entries: Pair; returns: Pair; first: number; last: number }> = {};
@@ -106,6 +109,8 @@ export class Audit {
       state = w.mission!.current;
     this.ids = w.identityPacked.slice();
     this.crossingsByPerson = new Uint8Array(n);
+    this.slotSeen = new Int32Array(n);
+    this.lastSlot = w.slotIndex.slice();
     this.life = Uint8Array.from(this.ids, unpackLifecycle);
     this.stock = state.groups.map((g) => g.tokens);
     this.base = state.initial;
@@ -236,6 +241,22 @@ export class Audit {
             ))
         )
           this.fail('identity/lifecycle', i, life);
+        // A person owns one slot even after leaving. A fill swaps the
+        // two owners. Its active member can move up by one rank per check.
+        const slot = w.slotIndex[i],
+          entry = f.startAgentIdx + slot;
+        if (slot < 0 || slot >= f.initialCount || this.slotSeen[entry] === w.tick)
+          this.fail('slot owner', i, slot);
+        this.slotSeen[entry] = w.tick;
+        if (this.lastSlot[i] !== slot) {
+          if (!period) this.fail('slot timing', i, slot);
+          if (old === Life.ALIVE) {
+            if (Math.floor(this.lastSlot[i] / f.cols) !== Math.floor(slot / f.cols) + 1)
+              this.fail('rank change', i, slot);
+            this.rankChanges++;
+          }
+          this.lastSlot[i] = slot;
+        }
         this.life[i] = life;
         if (this.seats[i] !== r.carried[i]) this.fail('passenger membership', i);
         stock += w.ammo[i];
@@ -389,7 +410,9 @@ export class Audit {
       group.distance += d;
       if (g.stuck || f.movement.phase === 'blocked') group.blocked++;
       const active =
-        f.movement.speed > 0.1 && Math.hypot(f.movement.goalX - f.anchorX, f.movement.goalZ - f.anchorZ) > 5;
+        f.isRouting ||
+        (f.movement.speed > 0.1 &&
+          Math.hypot(f.movement.goalX - f.anchorX, f.movement.goalZ - f.anchorZ) > 5);
       if (Math.hypot(f.centroidX - group.lastX, f.centroidZ - group.lastZ) >= 1.5 || !active) {
         group.lastX = f.centroidX;
         group.lastZ = f.centroidZ;
@@ -480,6 +503,7 @@ export class Audit {
       completed: 0,
       left: f.movement.withdrawn,
       departing: 0,
+      surrounded: f.aliveCount ? s.groups[f.index].crowded : 0,
     }));
     const assigned = pair(),
       participants = pair(),
@@ -581,6 +605,7 @@ export class Audit {
         stats,
       },
       motion: {
+        rankChanges: this.rankChanges,
         maxStep: round(Math.sqrt(this.peakStep2)),
         maxCart: round(Math.sqrt(this.peakCart2)),
         gates: s.routeVersion,

@@ -534,7 +534,13 @@ export class MissionPanel {
       state.paths.pending[f.index] >= 0
         ? 'Route queued for ' + seconds(w.tick - state.paths.pending[f.index]) + '.'
         : '',
-      g.stuck ? 'Rechecking a blocked path.' : '',
+      g.crowded && f.aliveCount
+        ? 'At the last check, ' +
+          count(g.crowded) +
+          ' had opposing players on all sides. Only members reaching the exit count as withdrawn.'
+        : g.stuck && f.aliveCount
+          ? 'Rechecking a blocked path.'
+          : '',
       g.profile.rider ? (g.riding ? 'Mounted.' : 'Continuing on foot.') : '',
       g.crews.length
         ? g.crews.filter((a) => a.active >= 2).length +

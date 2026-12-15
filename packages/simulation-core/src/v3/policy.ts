@@ -32,6 +32,8 @@ export interface Observation {
   contestable: boolean;
   gap: number | null;
   hasTokens: boolean;
+  markerAvailable: boolean;
+  exhaustedRole: boolean;
   blocked: boolean;
   pressured: boolean;
   warned?: boolean;
@@ -82,7 +84,7 @@ export function legal(o: Observation, order: Intent) {
     );
   if (order === 'circle') return o.profile.role === 'outrider' && o.canRide && o.hasTokens && o.gap !== null;
   if (order === 'rotate') return o.profile.role === 'team' && o.people >= 2 && o.hasTokens && o.gap !== null;
-  if (order === 'relay') return o.hasTokens && o.gap !== null;
+  if (order === 'relay') return o.hasTokens && o.markerAvailable && o.gap !== null;
   return true;
 }
 export function player(order: Directive, tick: number): Proposal | null {
@@ -196,6 +198,11 @@ const candidates: readonly Candidate[] = [
   },
   { order: 'wait', reason: 'Await a new route', rate: (o) => (o.blocked ? 0.88 : 0) },
   { order: 'wait', reason: 'Await release by the general', rate: (o) => (o.reserve ? 0.92 : 0) },
+  {
+    order: 'leave',
+    reason: 'Independent support pieces have played their last marker',
+    rate: (o) => (o.exhaustedRole && !o.reserve && !o.defending ? 0.95 : 0),
+  },
   {
     order: 'leave',
     reason: 'Too few members remain to continue',
