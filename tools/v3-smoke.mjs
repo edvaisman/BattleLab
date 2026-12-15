@@ -2,7 +2,7 @@
 import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const server = await preview({
   configFile: false,
@@ -51,6 +51,12 @@ async function test(name) {
   p.on('response', (r) => {
     if (!r.ok() && r.status() !== 304) errors.push(r.url());
   });
+  const capture = async (file) => {
+    const folder = process.env.V3_CAPTURES;
+    if (!folder) return;
+    await mkdir(folder, { recursive: true });
+    await p.screenshot({ path: folder + '/' + name + '-' + file + '.png', animations: 'disabled' });
+  };
   const check = (fn, arg) => p.waitForFunction(fn, arg, { timeout: 60000 });
   const tap = async (s) => {
     await p.locator(s).tap();
@@ -105,8 +111,10 @@ async function test(name) {
     });
     info.animatedRiders = Number(await p.getAttribute('#perf-art', 'data-mounted'));
     info.fortress = true;
+    await capture('courtyard');
     await tap('#mission-open');
     await layout(390, 780, 'overview');
+    await capture('briefing');
     await tab('settings');
     await layout(320, 568, 'settings');
     await p.fill('#m-limit', '160');
@@ -226,6 +234,21 @@ async function test(name) {
     await layout(1024, 768, 'overview');
     await layout(1320, 768, 'overview');
     await tab('settings');
+    await select('#m-preset', 'district');
+    await tap('#m-load');
+    await check(() => document.querySelector('#m-measure').textContent === 'Squares');
+    await tab('groups');
+    await tap('[data-order="plaza-d"]');
+    await check(() => document.querySelector('#m-lock').textContent.includes('plaza-d'));
+    await tap('#m-play');
+    await waitTicks(5);
+    await tap('#mission-open');
+    await tab('groups');
+    await check(() => document.querySelector('#m-extra').textContent.includes('Square D'));
+    await tab('overview');
+    await capture('district');
+    info.redirect = true;
+    await tab('settings');
     await select('#m-preset', 'relay');
     await select('#m-opponent', 'peer');
     await tap('#m-load');
@@ -257,6 +280,7 @@ async function test(name) {
     await tap('#play-pause-btn');
     assert.equal((await get('#acc-total')).replace(/\D/g, ''), '10000');
     info.largeTick = await tick();
+    await capture('grand');
     await p.goto(url + '?mission=court&local');
     await check(() => document.querySelector('#perf-backend').textContent.includes('Local'));
     await tap('#step-btn');

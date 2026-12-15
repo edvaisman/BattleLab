@@ -1,0 +1,144 @@
+[
+  {
+    "name": "chromium",
+    "version": "156.0.8078.79",
+    "viewport": [
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "overview"
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "over": 0,
+        "bottom": 568,
+        "outside": [],
+        "section": "settings"
+      },
+      {
+        "width": 812,
+        "height": 375,
+        "over": 0,
+        "bottom": 375,
+        "outside": [],
+        "section": "groups"
+      },
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "groups"
+      },
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "replay"
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "over": 0,
+        "bottom": 753,
+        "outside": [],
+        "section": "overview"
+      },
+      {
+        "width": 1320,
+        "height": 768,
+        "over": 0,
+        "bottom": 753,
+        "outside": [],
+        "section": "overview"
+      }
+    ],
+    "errors": [],
+    "animatedRiders": 12,
+    "fortress": true,
+    "savedTick": 50,
+    "shareBytes": 1404,
+    "context": true,
+    "redirect": true,
+    "largeTick": 142,
+    "local": true
+  },
+  {
+    "name": "webkit",
+    "version": "26.0",
+    "viewport": [
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "overview"
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "over": 0,
+        "bottom": 568,
+        "outside": [],
+        "section": "settings"
+      },
+      {
+        "width": 812,
+        "height": 375,
+        "over": 0,
+        "bottom": 375,
+        "outside": [],
+        "section": "groups"
+      },
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "groups"
+      },
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "replay"
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "over": 0,
+        "bottom": 768,
+        "outside": [],
+        "section": "overview"
+      },
+      {
+        "width": 1320,
+        "height": 768,
+        "over": 0,
+        "bottom": 768,
+        "outside": [],
+        "section": "overview"
+      }
+    ],
+    "errors": [],
+    "animatedRiders": 12,
+    "fortress": true,
+    "savedTick": 31,
+    "shareBytes": 1412,
+    "context": true,
+    "redirect": true,
+    "largeTick": 46,
+    "local": true
+  }
+]
