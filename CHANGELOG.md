@@ -2,6 +2,13 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## Unreleased browser rules and AI direction — 2026-12-15
+
+- Added the owner requirement to develop mechanics and AI from established practices and suitable open-source code/research/demos before equivalent custom work.
+- Made local browser execution the V3 delivery requirement, superseding older native-only delivery recommendations while preserving their research evidence.
+- Documented bounded hierarchical planning, action/knowledge boundaries, deterministic budgets/replay, workload acceptance and a verified source/license shortlist. No runtime dependency or implementation was added.
+- Aligned AGENTS.md, the implementation prompt, scenario-suite entry point, handover, roadmap and historical next-session notice.
+
 ## Unreleased scenario scale refinement — 2026-12-15
 
 - Raised main field/fortress acceptance to several thousand people with independently tasked formations, reserves and interacting routes; tiny scenes remain diagnostics.

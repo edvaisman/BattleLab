@@ -1,5 +1,7 @@
 # Next-session brief for the V3 implementation prompt
 
+**Historical delivery recommendation — superseded 15 December 2026:** The owner's latest [browser rules and AI direction](../../architecture/v3-browser-ai-direction.md) requires local browser execution and reuse of suitable open-source components. The native-first delivery recommendations below are retained as the original research record. Use the [current implementation handoff](../../prompts/v3-implementation.md) for execution; existing native experiments remain comparative evidence and potential donors.
+
 This is a planning input, not an instruction to merge an engine migration now. Read the research README, model/evidence contract and measured engine results before turning this into an implementation prompt.
 
 ## Owner's intended outcome

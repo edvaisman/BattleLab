@@ -4,6 +4,8 @@
 
 **Purpose:** Make it straightforward to ask, “What if these forces fought in this situation, with these constraints?” and watch a coherent, inspectable encounter. Qualify the shared foundation across a useful range of land battles; avoid building six unrelated demonstrations.
 
+**Browser and AI direction, 15 December 2026:** Apply [the rules and AI development requirements](../architecture/v3-browser-ai-direction.md). The battle executes locally in the browser, using measured, bounded decision work and suitable open-source reuse. This does not reduce the group-scale acceptance targets below.
+
 **Owner scale refinement, 15 December 2026:** Main acceptance battles now use thousands of people and multiple independently controlled formations. Tiny scenes remain diagnostics, not proof of the desired group dynamics. S5 requires connected-district qualification beyond a small armored-column fixture. S6 fixes a platoon-sized Marine force of 40 people and varies opponents from hundreds into thousands across the existing eras. These requirements supersede the earlier small main-scenario counts.
 
 This supplements the [V3 implementation prompt](../prompts/v3-implementation.md) for the next handoff. It does not interrupt or replace the independent foundation investigation on the separate foundation-benchmarks branch. Complete and inspect that investigation before reconciling the implementation handoff. The initial playable slice can remain the small infantry/mounted roster already proposed. The broader suite below defines when we may call the land-battle foundation reusable.

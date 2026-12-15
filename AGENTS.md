@@ -2,6 +2,8 @@
 
 Welcome to **BattleLab**. Read this file and [`HANDOVER.md`](./HANDOVER.md) completely before making any changes.
 
+**Latest V3 owner direction, 15 December 2026:** Follow [the browser rules/AI requirements](docs/architecture/v3-browser-ai-direction.md), [implementation handoff](docs/prompts/v3-implementation.md) and [scenario suite](docs/research/v3-scenario-suite.md). V3 must execute locally in the browser and evaluate suitable open-source code/research/demos before custom infrastructure. This supersedes earlier native-only delivery options and extreme-scale-first ordering. Preserve the current runtime and release gates while developing V3 in isolation; historical native research remains evidence, not delivery authority.
+
 **Current execution authority for V2:** [`docs/reviews/v1-audit-v2-plan.md`](./docs/reviews/v1-audit-v2-plan.md). Follow its prioritized gates and acceptance criteria; it supersedes older V2 ordering. Start with stabilization and the imported-asset vertical slice in parallel. Do not advance to V3 before V2 is genuinely usable. Automated browser smoke only; the owner performs hands-on visual testing.
 
 ## Mandatory Pre-Work Checklist

@@ -1,8 +1,10 @@
 # BattleLab V3 — credible tactical behavior on an open foundation
 
-Continue BattleLab in https://github.com/edvaisman/BattleLab. Reconcile the investigations and current repository state first, resolve any remaining bounded engine proof, then implement the next major version on the selected foundation. Work autonomously through implementation and verification; produce a playable V3 candidate and a complete GitHub handoff.
+Continue BattleLab in https://github.com/edvaisman/BattleLab. Reconcile the investigations and current repository state first, resolve the bounded browser foundation/component choices, then implement the next major version. Work autonomously through implementation and verification; produce a playable browser V3 candidate and a complete GitHub handoff.
 
 **Latest owner acceptance refinement:** Read [the scenario and capability suite](../research/v3-scenario-suite.md). Its group-scale workloads supersede earlier small main-battle counts. Small scenes remain necessary engine/mechanism diagnostics, not the finished product.
+
+**Latest browser and AI direction, 15 December 2026:** Read [the rules and AI development requirements](../architecture/v3-browser-ai-direction.md). Deliver local browser execution. Reuse appropriate open-source code, research demonstrations and established game-AI practices before building equivalents. Earlier native-only delivery options are superseded; native research remains useful evidence.
 
 Start with two historical infantry profiles, mounted missile troops, mounted shock troops and a modern dismounted team. Then qualify the six reusable families: field/fortress battles of roughly 4,000–8,000 people total with selected 8,000–10,000 checks; connected urban district tests at 2,000 people/60 vehicles and 4,000/120; and a fixed synthetic 40-person Marine roster versus growing forces from existing eras. Add the crewed-gun and narrow ground-platform capabilities needed for this suite before expanding content breadth. Campaign systems, complex interiors, extreme scale and a freeform terrain editor remain later work.
 
@@ -16,10 +18,11 @@ Hard requirements:
 
 - Free/open-source foundations and required shipped code, with appropriately open reusable assets. No paid or closed-source runtime, required proprietary service, commercial-game mod dependency, unlicensed repository, or merely free-to-download asset mistaken for open content. GPL and other copyleft licenses are eligible; preserve notices and applicable obligations.
 - All durable code, source assets or reproducible asset recipes, tests, evidence, decisions and handoffs belong in this GitHub project. Use normal GitHub build/release artifacts for binaries; keep dependency trees and local executables out of source control.
+- The authoritative battle and baseline decision layer run locally in the browser. Use proven JavaScript/TypeScript or browser/Wasm components. No required remote model service, native launcher or large training program; any optional learned policy must pass the same local budget, action, information and replay contracts.
 - Agents use headless tests and scripted browser/graphics checks. Do not conduct manual browser playtesting. The owner performs hands-on visual and hardware review.
 - Work on isolated branches/worktrees, preserve others' work and keep the existing release usable. Check current branches, PRs and ownership before editing. With multiple agents, assign distinct ownership and one integration lead; do not duplicate engine implementations or independently redesign shared interfaces.
 
-This instruction supersedes the old V3 priority of 100,000-agent GPU compute and the assumption that the foundation must be an MIT browser core. Prioritize behavior and whole-encounter correctness; native delivery is eligible. You are authorized to evaluate, select and implement an eligible foundation without asking me again about routine technical decisions.
+This instruction supersedes the old V3 priority of 100,000-agent GPU compute and earlier permission to deliver a native-only application. Prioritize browser delivery, behavior and whole-encounter correctness. The foundation need not be MIT-only. You are authorized to evaluate, select and implement an eligible browser foundation without asking me again about routine technical decisions.
 
 V3 development may proceed in isolation while V2.1 owner/release checks remain open. Preserve those release gates; do not present pending checks as passed. Do not stop implementation merely to wait for a manual playtest.
 
@@ -41,39 +44,41 @@ If the research directory is absent from your checkout, retrieve that branch/com
 
 Do not repeat the engine catalogue or replace executed evidence with README claims. The following are earlier observed findings, tied to their recorded revisions. Check the current source and independent results before carrying an old defect or limitation forward as a current fact:
 
-- V2.1 has substantial formation/retreat repairs and a passing 108-test baseline. Its current projectile resolver nevertheless exhibits endpoint tunneling and descending-only body collision; its capability model lacks important cross-era semantics.
+- V2.1 has substantial formation/retreat repairs and a passing 108-test baseline. The resolver at the audited revision nevertheless exhibited endpoint tunneling and descending-only body collision; the capability model at that revision lacked important cross-era semantics.
 - Legiomachia has working mounted controllers, but stock Mongol definitions fail to activate archery; group retreat and phalanx-specific wiring have separate defects. Treat it as a selective donor, not an automatically reliable replacement.
 - FLANKS builds, passes six headless integration tests and completed a 4,000-soldier, 90-second observation. Its implemented repertoire is four foot roles. Those results do not establish cavalry, modern combat, or its advertised maximum scale.
 - Recoil executed a repeatable native movement/order/visibility fixture. Historical combat, human/horse animation and BattleLab integration remain unproved. Its existing robot probe is not the V3 acceptance test.
 
-## 3. First milestone: resolve remaining proof and make the foundation decision
+## 3. First milestone: establish the browser foundation and reuse choices
 
-Use the reconciled investigation evidence from section 2. If the following native extension questions remain open, give Recoil the first bounded proof; reuse any equivalent completed proof instead of rebuilding it. Use a pinned version, a small map with known traversable areas and occluders, simple licensed assets, and ordinary game-level extensions. Use its native facilities wherever suitable. Do not start by forking engine internals or building another navigation/collision engine inside it.
+Use the reconciled investigation evidence from section 2 and the reuse shortlist in the browser/AI note. Run only the bounded proofs needed to resolve an actual choice. Evaluate existing browser-capable mechanics, navigation and decision components before writing equivalents; record specific adoption/rejection reasons. Native Recoil/Circuit and legacy-game implementations remain comparative references or selected donors. A complete native engine port is not a prerequisite or an assumed shortcut.
 
 Use dozens of agents and minimal, inspectable policies to prove the extension paths. A scripted state transition can establish feasibility here; it does not satisfy the later autonomous behavior tests. Full doctrine tuning and information/command depth follow foundation selection. Build one small connected scenario demonstrating:
 
-- Readable foot and horse/rider poses during movement, turning, stopping and weapon/protection actions. Native piece animation or another suitable pipeline is acceptable; imported skeletal GLTF is not mandatory. Static proxies sliding over the ground are insufficient for this gate.
+- Readable foot and horse/rider poses during movement, turning, stopping and weapon/protection actions. Piece-based animation available in the selected browser runtime or another suitable pipeline is acceptable; imported skeletal GLTF is not mandatory. Static proxies sliding over the ground are insufficient for this gate.
 - Group orders with local execution and a demonstrated interruption/recovery path.
 - Distinct mounted missile and mounted shock behavior, plus contextual protection for a shield-bearing foot profile.
 - A target that enters/leaves visibility and a simple last-seen record available to the controller.
 - Correct ranged resolution, finite resources, reload/recovery availability and a meaningful end condition.
 - A simple usable launch flow, scenario save/load and an inspectable event trace or replay.
 
-Keep this to one implementation attempt and a focused remediation pass, then record the foundation decision. Record environment/setup failures separately from evidence of an unsuitable engine. Do not expand the proof into a general engine rewrite or a broad asset conversion project.
+Keep each material unresolved choice to a bounded implementation attempt and focused remediation pass, then record the decision. Record environment/setup failures separately from evidence of unsuitable behavior. Do not expand the proof into a general engine rewrite or broad asset conversion project.
 
-Use the existing browser evidence for comparison against the same behavior contract. Implement a browser probe only when a specific unresolved question could change the foundation decision. If Recoil passes at acceptable integration cost, select it and continue. Do not build two complete V3 products.
+Compare candidate components with the existing browser evidence under the same behavior and workload contract. Prove Worker/headless integration, seeded scheduling, state ownership and save/replay. Reuse completed evidence. Select a coherent stack and continue; do not build multiple complete V3 products or adopt every library on the shortlist.
 
 Record the decision in `docs/architecture/v3-foundation-decision.md`, including actual reused facilities, custom code, engine overrides, content workflow, delivery cost, failures and evidence:
 
-- Choose Recoil if normal extensions deliver the required model and materially reduce foundational work at acceptable content/UI cost.
-- Choose the browser path if it supports the same compact model more simply and native integration requires pervasive bypasses or disproportionate work.
-- If access/setup prevents a fair native test after a focused setup pass, mark native suitability untested and provisionally continue on an accessible, runnable eligible path. Do not call an unavailable dependency an engine defect or select a foundation that prevents implementation from proceeding.
+- Select a browser-capable foundation/component set that materially reduces custom work while meeting the required model, delivery and inspection contracts.
+- Keep or write a bounded custom component only when the reuse comparison demonstrates a concrete gap or disproportionate integration cost.
+- Mark unsupported or untested capabilities honestly. A successful native probe or attractive crowd demo cannot close browser delivery, formation or performance gates.
 
-Then continue implementation on the selected foundation. Do not end the task with only a recommendation. Update AGENTS.md and the roadmap explicitly when the decision supersedes old browser/SoA assumptions. Preserve current contracts until that documented change; native code need not imitate browser buffer layouts. Preserve the purposes of headless simulation, controlled randomness, reproducibility and inspectability.
+Then continue implementation on the selected browser foundation. Do not end the implementation task with only a recommendation. Document any required architecture changes and update AGENTS.md and the roadmap explicitly. Preserve existing contracts until that documented change and retain headless simulation, controlled randomness, reproducibility and inspectability.
 
 ## 4. Build a compact, coherent battle model
 
 Separate equipment capabilities, dated doctrine/training profiles, and current situation. Use group intent with individual/local execution, with clear ownership of orders and state transitions. Avoid competing controllers overwriting one another.
+
+Mechanics define legal actions and effects; AI selects proposed actions using permitted knowledge. Build the decision layer from appropriate state machines, behavior trees, utility scoring and bounded planning. Budget higher-level decisions per group/command rather than per soldier per render frame. Use deterministic work quotas and simulation-time scheduling, explicit overload fallbacks and traceable reasons. Follow the browser/AI note for concrete reuse candidates, information tests and replay requirements.
 
 Aggregate fatigue, disruption and willingness states, simple contact memory, and incapacitation or coarse capability loss are sufficient when they produce the required observable behavior. Detailed injuries, reporting networks and extensive doctrine calibration are later work.
 
@@ -119,7 +124,7 @@ Provide a usable route from launch to a preset battle, with reference-profile se
 
 The inspector should explain consequential behavior: current order, perceived threat/contact, readiness, ammunition, protection, cohesion and the reason for a transition. Keep internal coefficients behind an advanced view. Preserve useful existing assets, scenario data and inspection concepts where integration is economical; validate imports and explicitly identify unsupported legacy semantics.
 
-If Recoil wins, deliver an honest native installation/launch workflow and state tested platforms; do not imply the existing Pages URL runs a native engine. A browser editor/viewer is optional if it saves work, not a requirement to maintain a second simulation.
+Deliver a usable browser launch/save/load/replay workflow and state the tested browser/device envelope. The authoritative battle runs locally; a remote simulation with a browser viewer does not satisfy this requirement. Prove packaging and startup for any Wasm component, and keep the normal web deployment review gates.
 
 ## 8. Verification, scale and completion
 

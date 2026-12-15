@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Browser rules and AI development direction — 15 December 2026
+
+The owner requires [both the mechanics and AI decision layers](docs/architecture/v3-browser-ai-direction.md) to use established practices and appropriate open-source code, research and older-game implementations before equivalent custom infrastructure is written. The delivered battle runs locally in the browser. The baseline uses bounded, inspectable policies; no remote model or AlphaStar-scale training is required.
+
+The note defines action/knowledge boundaries, hierarchical planning, deterministic work quotas, replay and overload behavior. It provides a license-aware shortlist (Yuka, Mistreevous, Recast/Detour browser bindings, CircuitAI and Quake III source) and separates reusable code from design references. These are candidates, not adopted or benchmarked dependencies. The scenario suite's group-scale requirements remain in force.
+
+This latest direction supersedes the older native-only Recoil delivery option recorded below and in the original research. Preserve that research and reconcile the independent foundation investigation before implementation. The prompt, roadmap and AGENTS.md now point to the browser requirement. This update changes documentation only. The unchanged source at b84a4ff passed frozen install, typecheck, 108 tests and build before editing.
+
 ## Reusable foundation acceptance design — 15 December 2026
 
 The owner-requested [scenario and capability specification](docs/research/v3-scenario-suite.md) now makes main field/fortress battles approximately 4,000–8,000 people total, with selected 8,000–10,000 checks. Small scenes are diagnostics, not completion evidence for group dynamics. S5 requires a connected 2,000-person/60-vehicle district and 4,000-person/120-vehicle check beyond its local platform fixture. S6 fixes a synthetic 40-person Marine roster and sweeps 100–8,000 opponents from existing eras, with conditional hold outcomes and assigned-versus-engaged counts.

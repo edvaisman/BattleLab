@@ -42,11 +42,17 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 
 ---
 
-## Version 3 — GPU-Accelerated Extreme-Scale Simulation (Target: 100,000+ Agents)
+## Version 3 — Browser Tactical Behavior and Reusable Land-Battle Foundation
+
+**Latest owner direction, 15 December 2026:** [Develop the rules and AI layers from proven practices and suitable open-source components](docs/architecture/v3-browser-ai-direction.md), with local browser execution, bounded planning, deterministic replay and measured performance. Evaluate reuse before custom infrastructure. Native-only delivery is superseded; native studies remain comparative evidence.
 
 **Owner scale refinement, 15 December 2026:** The [scenario suite](docs/research/v3-scenario-suite.md) requires several-thousand-person main battles, coordinated formations/reserves, connected urban district qualification at 2,000 people/60 vehicles then 4,000/120, and a fixed 40-person Marine roster versus increasing forces from existing eras. Tiny scenes are diagnostics. Selected 8,000–10,000-person field/passage checks qualify useful group scale; 100k/million-person work below remains deferred. These are acceptance targets, not implemented results.
 
-**Research proposal, not an implemented migration:** the owner's revised priorities and [executed engine investigation](docs/research/v3-open-engine-evaluation/README.md) favor a behavior-first V3 and free/open-source foundations. The proposed first work item is a bounded Recoil proof slice evaluated against the browser behavior contract, followed by an explicit foundation decision. [Next-session requirements](docs/research/v3-open-engine-evaluation/next-session-brief.md) move contextual group behavior, knowledge, protection, resources and whole-encounter correctness ahead of the older scale targets listed below. These older items remain recorded for a later roadmap revision; do not start a 100k port merely because they were the original V3 checklist.
+**Research proposal, not an implemented migration:** reconcile the [executed engine investigation](docs/research/v3-open-engine-evaluation/README.md) and independent foundation results, then make bounded browser foundation/component decisions through the [current implementation handoff](docs/prompts/v3-implementation.md). Earlier native-first recommendations are historical. Contextual group behavior, knowledge, protection, resources and whole-encounter correctness precede extreme counts.
+
+### Deferred extreme-scale backlog from the earlier V3 proposal
+
+The following remains recorded for later review, not the current implementation order or permission to replace browser delivery with a native application.
 
 - [ ] WebGPU WGSL compute simulation backend (`@battlelab/gpu-simulation`) reusing V1's `vec4f`/`u32` SoA buffer contract
 - [ ] O(N) GPU counting-sort spatial grid (2-level prefix sum, based on MIT `webgpu-crowd`)
