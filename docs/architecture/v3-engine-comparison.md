@@ -8,7 +8,27 @@ V2.1 can count remaining groups and inactivity without requiring control of the 
 
 The [ordering control](../../benchmarks/behavior/order.json) changed the outcome on 47 of 64 seeds after the roster order of two otherwise matched groups changed. This checks the sensitivity of individual runs. It does not imply a fixed advantage for the first team, which won 58 of 128 trials.
 
-The larger V2.1 release sweep, strength controls and quiet-machine translation timing are pending. Keep them separate from this recommendation. No full-sample advantage estimate or device capacity claim follows from the early runs.
+### Does the existing editor setting explain the outcome?
+
+The [wall-setting check](../../benchmarks/behavior/strength.json) compares each of 12 new seeds under five conditions per preset, with the original commanders. The ordinary wall conditions use the editor endpoints. Two further conditions open the rest of the front immediately after the second section changes. These paired copies match through the change tick, including the world digest. A fifth condition starts open. The unmodified V2.1 game decides every result.
+
+| V2.1 start | Grand Siege, garrison / visitors / draws | Hilltop, garrison / visitors / draws |
+| --- | --- | --- |
+| Maximum | 11 / 1 / 0 | 0 / 12 / 0 |
+| Maximum, later widening | 11 / 0 / 1 | 0 / 12 / 0 |
+| Minimum | 9 / 0 / 3 | 0 / 12 / 0 |
+| Minimum, later widening | 1 / 0 / 11 | 0 / 12 / 0 |
+| Open from the start | 12 / 0 / 0 | 12 / 0 / 0 |
+
+On Hilltop, changing the timing of full access reversed the outcome in all 12 pairs. In Grand Siege at the minimum setting, later widening turned eight garrison wins into draws with no resulting visitor wins. Median peak visitor occupancy increased from 496 to 1,346.5. Those draw-heavy games are inconclusive about competitive balance. The original scoring rules can reward a state that looks quite different from control of the court. Neither a higher editor setting nor a single global advantage multiplier can explain both maps. This supports measuring actual entry, possession and route completion in the replacement rules.
+
+These are auxiliary comparisons with their own seeds. The 975-start V2.1 release sweep is still incomplete. Keep the holdout and the new objective experiments separate.
+
+## Flat movement on a quiet host
+
+The [ordinary run](../../benchmarks/behavior/scale.json) asked 100, 400, 2,500 and 10,000 people to travel the same 32 game units on open ground. Each size ran three times per engine in alternating order, with no competing benchmark process. The [pose control](../../benchmarks/behavior/fixed.json) repeated the 24 trials with native joint updates disabled. Every actor in all 48 runs ended within one unit of its place. Each engine reproduced its own quantized endpoints at every size, including across the change to native joint updates.
+
+For 10,000 people, 12 game seconds required a median 0.909 s in the V2.1 TypeScript loop and 25.022 s in headless Recoil. With the native pose script disabled, the medians were 1.027 s and 12.051 s. The Recoil change reduced median elapsed time by 51.8%. Both engines were unrendered. The browser game normally does presentation work on the GPU, while the native test includes synchronized pose updates in the first run. The two batches ran in sequence with variable host clocks. Timing differences include the adapters, the native clock and other runtime work. The start of the process and loading are excluded. These numbers cover one uniform translation without interaction. They do not measure a rendered game, contested movement, mobile frame rates or V3 throughput.
 
 ## Passage behavior at scale
 

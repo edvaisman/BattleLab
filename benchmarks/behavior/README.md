@@ -2,7 +2,7 @@
 
 [Decision and results](../../docs/architecture/v3-engine-comparison.md) · [Run the tests](../../docs/research/fortress/README.md) · [Predefined comparisons](../../docs/research/fortress/protocol.md) · [Diagnostic additions](../../docs/research/fortress/follow-up.md)
 
-In the paired files, `.ndjson` starts with a metadata line followed by one JSON record per run. The matching `.json` contains that metadata, a SHA-256 of the newline-delimited file and a computed summary under `data`. During the running sweep, check the included examples with `node --import tsx tools/behavior/recheck.ts`. Full `pnpm behavior:verify` requires all release, strength and translation files.
+In the paired files, `.ndjson` starts with a metadata line followed by one JSON record per run. The matching `.json` contains that metadata, a SHA-256 of the newline-delimited file and a computed summary under `data`. The 120 wall-setting trials use a separate 12-seed design. The 975-row release panel and final combined decision are pending. During the running sweep, check the included examples with `node --import tsx tools/behavior/recheck.ts`. Full `pnpm behavior:verify` requires all release, strength and translation files.
 
 [Implementation](implementation.json) fingerprints the release sources, the final reproduction tools, the native executables and the two staged games. See [collection history and optional native verification](../../docs/research/fortress/README.md#which-source-produced-the-data) for the incremental runner snapshots.
 

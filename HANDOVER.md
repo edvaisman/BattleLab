@@ -4,7 +4,7 @@ Updated 2026-12-15 for Astra V2.1, built on [V2.0 PR #11](https://github.com/edv
 
 ## Isolated engine study
 
-The [comparison](docs/architecture/v3-engine-comparison.md) explains the browser choice and the native movement advantages. The [protocol](docs/research/fortress/protocol.md) and [record dictionary](benchmarks/behavior/README.md) identify the inputs. Keep V2.1 frozen. Finish both release shards and strength runs before quiet-host translation timings. Verify the complete evidence before publishing the final study. This branch contains no product release. V3 work proceeds separately on `feat/astra-v3`.
+The [comparison](docs/architecture/v3-engine-comparison.md) explains the browser choice and the native movement advantages. The [protocol](docs/research/fortress/protocol.md) and [record dictionary](benchmarks/behavior/README.md) identify the inputs. Keep V2.1 frozen. The [120 wall-setting observations](benchmarks/behavior/strength.json) are complete. Both [flat movement](benchmarks/behavior/scale.json) and [fixed pose](benchmarks/behavior/fixed.json) studies ran after pausing the other jobs. The two release shards still need to finish. Keep them separate from the 12-seed controls. Verify the complete evidence before publishing the final study. This branch contains no product release. V3 work proceeds separately on `feat/astra-v3`.
 
 ## V2.1 gameplay and review
 
