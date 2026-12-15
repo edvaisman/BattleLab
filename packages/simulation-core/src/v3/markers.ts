@@ -136,9 +136,9 @@ export class MarkerGame {
             const n = w.projCount++,
               q = n * 3;
             const speed = 25;
-            w.projPos[q] = x;
-            w.projPos[q + 1] = w.kinematicsB[k] + 1.3;
-            w.projPos[q + 2] = z;
+            w.projPos[q] = w.projPrev[q] = x;
+            w.projPos[q + 1] = w.projPrev[q + 1] = w.kinematicsB[k] + 1.3;
+            w.projPos[q + 2] = w.projPrev[q + 2] = z;
             w.projVel[q] = (speed * dx) / d;
             w.projVel[q + 1] = 0;
             w.projVel[q + 2] = (speed * dz) / d;
@@ -242,9 +242,12 @@ export class MarkerGame {
   }
 
   step(w: BattleSimulation, s: MissionState, flags: Uint8Array) {
+    // Markers already on the board move over the elapsed interval. New
+    // markers come from the end pose and first advance on the next tick.
+    // Commit all consequences together after both sides have played.
+    this.integrate(w, s, flags);
     this.play(w, s, flags);
     s.peakActiveMarkers = Math.max(s.peakActiveMarkers, w.projCount);
-    this.integrate(w, s, flags);
     for (let k = 0; k < this.count; k++) {
       const i = this.touched[k],
         j = this.source[i];
