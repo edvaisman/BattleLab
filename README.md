@@ -21,6 +21,12 @@ WebGL 2 is required. Mobile quality reduces pixel ratio, shadow work and mesh de
 - In **Scenario → Battlefield**, select **Hilltop Fortress**. The army selector defaults to the 2,030-unit setup or Grand Siege when the current total is 10,000. **Generate Battlefield** replaces the armies and retains the generals, simulation seed and game settings. Pick **Keep current armies** to keep the roster. Changing a terrain slider on an existing fortress keeps its armies by default.
 - To compare an older save, use **Scenario → Files & Notes → Load JSON**. Keep the generals on **Original**. The old positions and roster load on the new terrain. If there are no active siege units with ammunition, an advancing group can claim the gate by occupying the approach. Progress persists if the group leaves. A siege group stands by after two openings and falls back if its field force is gone.
 
+## Compare the engines
+
+The [fortress study](docs/research/fortress/README.md) tests the wall, commander profiles and remaining groups in V2.1. A separate 48-character game runs the same scoring and group rules in BattleLab and Recoil. Movement checks exercise both engines with up to 10,000 actors. See the [findings and recommendation](docs/architecture/v3-engine-comparison.md) and [trial data](benchmarks/behavior/README.md).
+
+After installing the workspace, use `node --import tsx tools/behavior/recheck.ts` to verify the included replay examples. Full panel verification needs the outstanding long-run records. The [native launch instructions](docs/research/fortress/README.md#launch-the-unmodified-native-engine) cover the optional Linux spectator game. This research leaves the deployed browser version alone.
+
 ## How it works
 
 - A dedicated Worker advances fixed 20 Hz ticks using a seeded, headless TypeScript engine. Two recyclable frame buffers carry poses and inspection data without cross-origin isolation. The same code runs locally if Workers are unavailable. Append `?local` to exercise that path.

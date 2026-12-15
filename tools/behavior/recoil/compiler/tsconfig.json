@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "strict": true,
+    "lib": ["ES2023"],
+    "types": [],
+    "rootDir": "../..",
+    "outDir": "build"
+  },
+  "tstl": {
+    "luaTarget": "5.1",
+    "luaLibImport": "inline",
+    "noImplicitSelf": true
+  },
+  "files": ["../../policy.ts"]
+}

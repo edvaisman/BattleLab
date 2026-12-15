@@ -2,6 +2,10 @@
 
 Updated 2026-12-15 for Astra V2.1, built on [V2.0 PR #11](https://github.com/edvaisman/BattleLab/pull/11). Read the [independent audit](docs/reviews/v1-audit-v2-plan.md) and [gate issue #10](https://github.com/edvaisman/BattleLab/issues/10). The [V1 tag](https://github.com/edvaisman/BattleLab/releases/tag/v1.0.0) and its [original handover](https://github.com/edvaisman/BattleLab/blob/v1.0.0/HANDOVER.md) remain available. Verify the current [Pages deployment](https://edvaisman.github.io/BattleLab/) against the [workflow](https://github.com/edvaisman/BattleLab/actions/workflows/ci.yml) before reporting release status.
 
+## Isolated engine study
+
+The [comparison](docs/architecture/v3-engine-comparison.md) explains the browser choice and the native movement advantages. The [protocol](docs/research/fortress/protocol.md) and [record dictionary](benchmarks/behavior/README.md) identify the inputs. Keep V2.1 frozen. The [120 wall-setting observations](benchmarks/behavior/strength.json) are complete. Both [flat movement](benchmarks/behavior/scale.json) and [fixed pose](benchmarks/behavior/fixed.json) studies ran after pausing the other jobs. The two release shards still need to finish. Keep them separate from the 12-seed controls. Verify the complete evidence before publishing the final study. This branch contains no product release. V3 work proceeds separately on `feat/astra-v3`.
+
 ## V2.1 gameplay and review
 
 V2.1 was developed on `feat/astra-v2.1`. Commit b058be8 encloses the hilltop and adds the Grand Siege. The [measurements](benchmarks/v2.1.md) separate the old open-wall checkpoint from the enclosed-map results.

@@ -14,6 +14,11 @@
     "test:watch": "vitest",
     "test:formations": "node --import tsx tools/benchmarking/formation-check.ts --verify",
     "bench": "tsx tools/benchmarking/run-bench.ts",
+    "behavior:verify": "node --import tsx tools/behavior/provenance.ts && node --import tsx tools/behavior/report.ts --verify --out benchmarks/behavior && node --import tsx tools/behavior/recheck.ts",
+    "behavior:court": "node --import tsx tools/behavior/court.ts",
+    "behavior:sweep": "node --import tsx tools/behavior/sweep.ts",
+    "behavior:render": "node --import tsx tools/behavior/viewer/render.ts",
+    "behavior:smoke": "node tools/behavior/viewer/check.mjs",
     "validate:assets": "node tools/asset-import/validate-registry.mjs",
     "smoke": "node tools/smoke.mjs"
   },

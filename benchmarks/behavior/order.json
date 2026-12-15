@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "hash": "8ddfbc41fb493b5765b5cdaeac6c5d21223242230a01e445b19164d63ab07a28",
+    "series": "fortress/v1/symmetry",
+    "node": "v24.22.3"
+  },
+  "sha256": "360aef25ed7f2ffd3249a874e36aff040048ba2cf53a533538d0de0c9d6c491d",
+  "data": {
+    "zeroFirst": {
+      "n": 64,
+      "visitors": 27,
+      "garrison": 36,
+      "draws": 1,
+      "timeouts": 0,
+      "rate": 0.5625,
+      "interval": [
+        0.4408620895699301,
+        0.6770599029559693
+      ]
+    },
+    "oneFirst": {
+      "n": 64,
+      "visitors": 29,
+      "garrison": 31,
+      "draws": 4,
+      "timeouts": 0,
+      "rate": 0.484375,
+      "interval": [
+        0.3663355166543264,
+        0.6041839852141988
+      ]
+    },
+    "oneFirstVsZeroFirst": {
+      "n": 64,
+      "both": 11,
+      "neither": 8,
+      "gains": 20,
+      "losses": 25,
+      "delta": -0.078125,
+      "p": 0.5514843298025207
+    },
+    "firstWins": 58,
+    "sameSide": 17,
+    "pairs": 64
+  }
+}

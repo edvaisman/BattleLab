@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>BattleLab · The fortress test</title>
+    <style>
+      /* embedded styles */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="rail wrap">
+        <a class="brand" href="#top">
+          <svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32">
+            <path fill="currentColor" d="M3 3h6v5h4V3h6v5h4V3h6v9l-4 5v11h-6v-8a3 3 0 0 0-6 0v8H7V17l-4-5z" />
+          </svg>
+          BattleLab
+        </a>
+        <nav aria-label="Study sections">
+          <a href="#balance">Balance</a><a href="#replay">10k replay</a><a href="#court">Engines</a
+          ><a href="#scale">Scale</a><a href="#decision">Decision</a>
+        </nav>
+        <span class="offline">Offline report</span>
+      </div>
+    </header>
+    <main id="top" class="wrap">
+      <noscript>Open this local file in a browser with JavaScript enabled to read the results.</noscript>
+      <div id="fault" role="alert" hidden></div>
+      <section class="lead">
+        <div>
+          <div class="eyebrow">V2.1 · Before V3</div>
+          <h1>The fortress test</h1>
+          <p class="deck" id="deck"></p>
+        </div>
+        <aside class="verdict">
+          <div class="eyebrow">Recommendation</div>
+          <h2 id="headline"></h2>
+          <a href="#decision">Read the reasoning <span aria-hidden="true">↓</span></a>
+        </aside>
+      </section>
+      <section id="balance">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">01 &nbsp; / &nbsp; Released simulation</div>
+            <h2>Does the front wall help?</h2>
+          </div>
+          <label>Scenario and generals<select id="profile"></select></label>
+        </div>
+        <div class="card">
+          <div id="kpis" class="kpis"></div>
+          <div class="inset">
+            <div class="legend">
+              <span class="key defense">Garrison win</span><span class="key attack">Attacker win</span
+              ><span class="key tie">Draw</span><span class="key limit">Time limit</span>
+            </div>
+            <div id="bars" aria-live="polite"></div>
+            <p id="stats"></p>
+            <p id="timing" class="note"></p>
+          </div>
+        </div>
+        <p class="note" id="method"></p>
+        <details id="trials">
+          <summary>Try one of these starts in V2.1</summary>
+          <div class="trial-picker">
+            <label>World seed and intact result<select id="trial-seed"></select></label>
+            <a id="trial-save" download>Download intact start</a>
+          </div>
+          <p id="trial-description" aria-live="polite"></p>
+          <div class="scroll">
+            <table>
+              <caption>
+                One seed with the same armies in three starting conditions
+              </caption>
+              <thead>
+                <tr>
+                  <th>Observation</th>
+                  <th>Intact</th>
+                  <th>Two gaps</th>
+                  <th>Open front</th>
+                </tr>
+              </thead>
+              <tbody id="trial-body"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            Use Scenario → Files &amp; Notes → Load JSON in BattleLab V2.1. The file contains the intact setup
+            and the generals selected above. Keep the original settings to compare the final HUD fingerprint
+            on the same build. The two open starts require the benchmark runner. The replay below always shows
+            the published Grand Siege seed.
+          </p>
+        </details>
+        <details>
+          <summary>What changes with each general?</summary>
+          <p>
+            The custom attacker has 100 aggression, 100 creativity and 50 discipline. The Disciplined defender
+            uses 45, 25 and 95. Each profile can alter initial layout and subsequent orders. Each row uses the
+            same world seeds.
+          </p>
+          <div class="scroll">
+            <table>
+              <caption>
+                Garrison wins, draws and timeouts by setup
+              </caption>
+              <thead>
+                <tr>
+                  <th>Setup</th>
+                  <th>Intact</th>
+                  <th>Two gaps</th>
+                  <th>Open front</th>
+                </tr>
+              </thead>
+              <tbody id="matrix"></tbody>
+            </table>
+          </div>
+          <p id="profiles"></p>
+        </details>
+        <details id="strength" hidden>
+          <summary>Can the editor’s wall setting change the outcome?</summary>
+          <p>
+            Both presets start at maximum wall strength. On 12 fresh seeds we compared that setting with the
+            effective minimum of 0.35. The original commanders stayed in place.
+          </p>
+          <p>
+            For each strength we also ran a copy that removed the rest of the front at the second opening.
+            Each copy had to match its reference up to that instant. The last row for each map removes the
+            front before play.
+          </p>
+          <div class="scroll">
+            <table>
+              <caption>
+                Original commanders · medians in simulated seconds · separate from the primary test
+              </caption>
+              <thead>
+                <tr>
+                  <th>Map</th>
+                  <th>Condition</th>
+                  <th>First opening</th>
+                  <th>Second opening</th>
+                  <th>Garrison wins</th>
+                  <th>Draws</th>
+                  <th>No entry</th>
+                </tr>
+              </thead>
+              <tbody id="strength-body"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            Entry counts an active visitor observed inside on a one-second sample or at the end. The game
+            still decides every result.
+          </p>
+        </details>
+      </section>
+      <section id="replay">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">02 &nbsp; / &nbsp; Grand Siege · Seed 1000001</div>
+            <h2>Follow all 10,000 positions</h2>
+          </div>
+          <label>Replay<select id="case"></select></label>
+        </div>
+        <div class="replay">
+          <div class="screen">
+            <canvas
+              id="field"
+              width="1060"
+              height="1040"
+              aria-label="Recorded Grand Siege positions and wall openings"
+            ></canvas>
+            <div class="screen-head"><span id="fort-live"></span><span id="fort-time"></span></div>
+            <div id="busy" role="status">Reading initial positions…</div>
+          </div>
+          <div class="side">
+            <div id="case-description"></div>
+            <div class="metrics">
+              <div>
+                <b class="attack ink">Attackers</b><strong id="active0"></strong><small id="inside0"></small>
+              </div>
+              <div>
+                <b class="defense ink">Garrison</b><strong id="active1"></strong><small id="inside1"></small>
+              </div>
+            </div>
+            <label>Highlight formation<select id="formation"></select></label>
+            <p id="unit-info" class="dim"></p>
+            <div class="history">
+              <b>Active inside the walls</b>
+              <svg
+                id="history"
+                viewBox="0 0 400 108"
+                role="img"
+                aria-label="Courtyard population over time"
+              ></svg>
+              <div class="ends"><span>Start</span><span id="elapsed"></span></div>
+            </div>
+            <div id="fort-end"></div>
+          </div>
+          <div class="controls" id="fort-controls">
+            <div class="toolbar">
+              <button class="play" id="fort-play">Play</button>
+              <input
+                aria-label="Grand Siege time"
+                id="fort-position"
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value="0"
+              />
+              <select aria-label="Grand Siege speed" id="fort-speed">
+                <option>1×</option>
+                <option>4×</option>
+                <option selected>10×</option>
+                <option>30×</option>
+              </select>
+            </div>
+            <div id="fort-steps" class="steps"></div>
+          </div>
+        </div>
+        <p class="note">
+          Each point is an individual. Dim points are routing. The recording shows samples every two simulated
+          seconds and the exact final tick, with coordinates rounded to half a game unit. The counts use full
+          precision. Select any formation to inspect it. Replay speed only changes the display.
+        </p>
+        <details>
+          <summary>Why can a garrison hold the courtyard and still draw?</summary>
+          <p id="stalls"></p>
+          <p id="hold"></p>
+          <p id="symmetry"></p>
+        </details>
+      </section>
+      <section id="court">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">03 &nbsp; / &nbsp; Matched prototype</div>
+            <h2>One rulebook, two engines</h2>
+          </div>
+          <label
+            >Gate and order timing<select id="comparison">
+              <option value="intact-1">Timed gate · one-frame delay</option>
+              <option value="intact-0">Timed gate · same-frame order</option>
+              <option value="intact-6">Timed gate · six-frame delay</option>
+              <option value="gate-1">Gate open at the start</option>
+              <option value="open-1">Front removed at the start</option>
+              <option value="sealed-1">Sealed throughout</option>
+            </select></label
+          >
+        </div>
+        <p class="explain">
+          Lantern Court gives each side 12 foot characters and 12 riders. After 20 seconds, the side with more
+          eligible characters in the gold circle earns time. The first to accumulate 12 seconds wins. A color
+          tag temporarily removes a character from the count. The games share the same goal, group orders and
+          scoring code.
+        </p>
+        <div class="arena">
+          <div class="arena-label">
+            <span>Recorded at 5 Hz &nbsp;·&nbsp; <span id="seed"></span></span><b id="arena-time"></b>
+          </div>
+          <div class="twins">
+            <article>
+              <div class="title">
+                <h3>BattleLab</h3>
+                <span>20 Hz</span>
+              </div>
+              <canvas id="lab" width="840" height="638" aria-label="BattleLab court positions"></canvas>
+              <div id="lab-score" class="points"></div>
+              <div class="log" id="lab-log"></div>
+            </article>
+            <article>
+              <div class="title">
+                <h3>Recoil</h3>
+                <span>30 Hz</span>
+              </div>
+              <canvas id="native" width="840" height="638" aria-label="Recoil court positions"></canvas>
+              <div id="native-score" class="points"></div>
+              <div class="log" id="native-log"></div>
+            </article>
+          </div>
+          <div class="controls">
+            <div class="toolbar">
+              <button class="play" id="arena-play">Play</button>
+              <input
+                type="range"
+                aria-label="Court time"
+                id="arena-position"
+                min="0"
+                max="80"
+                step="0.2"
+                value="0"
+              />
+              <select aria-label="Court speed" id="arena-speed">
+                <option>0.5×</option>
+                <option selected>1×</option>
+                <option>2×</option>
+                <option>4×</option>
+              </select>
+            </div>
+            <div class="steps" id="arena-steps"></div>
+          </div>
+        </div>
+        <p class="note">
+          Visitors are blue here, as in the native prototype. Garrison members are coral. Circles show foot
+          groups and diamonds show riders. A gold rim marks a raised panel. Dim pieces are temporarily
+          ineligible. The view freezes each run at its own decision.
+        </p>
+        <div class="card inset">
+          <h3>What the two engines did</h3>
+          <p id="court-note"></p>
+          <div class="scroll">
+            <table>
+              <caption id="court-caption"></caption>
+              <thead>
+                <tr>
+                  <th>Timed gate</th>
+                  <th>BattleLab</th>
+                  <th>Recoil</th>
+                </tr>
+              </thead>
+              <tbody id="court-metrics"></tbody>
+            </table>
+          </div>
+          <p class="note" id="court-desc"></p>
+        </div>
+        <details>
+          <summary>Check timing, visibility and the controls</summary>
+          <div class="scroll">
+            <table>
+              <caption>
+                Order timing in Recoil after gate removal
+              </caption>
+              <thead>
+                <tr>
+                  <th>Delay</th>
+                  <th>All 24 enter</th>
+                  <th>Entered</th>
+                  <th>Stalled</th>
+                  <th>Garrison wins</th>
+                </tr>
+              </thead>
+              <tbody id="handoff"></tbody>
+            </table>
+          </div>
+          <p id="guard"></p>
+          <p id="senses"></p>
+          <p id="order-control"></p>
+          <p>
+            Only Recoil supplies a native visibility reading. Both engines also use the common distance and
+            opening test. Recoil executes individual move orders and BattleLab uses its formation follower.
+            Differences include turning, avoidance, body shape, observation and timing. These examples do not
+            isolate one cause for every result.
+          </p>
+        </details>
+        <details id="gallery" hidden>
+          <summary>View three frames captured by the native renderer</summary>
+          <p id="photo-text"></p>
+          <div id="shots"></div>
+        </details>
+      </section>
+      <section id="scale">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">04 &nbsp; / &nbsp; A crowded entrance</div>
+            <h2>What happens as the queue grows?</h2>
+          </div>
+          <label id="queue-pick" hidden>Movement test<select id="queue-option"></select></label>
+        </div>
+        <p class="explain">
+          Half the actors receive one order to move 133 units into the enclosure. The other half stay at the
+          back. The two openings appear at 12 and 43 seconds. The open-front control has no front barrier.
+          There is no combat or scoring.
+        </p>
+        <div id="queue-view" class="arena" hidden>
+          <div class="arena-label"><span id="queue-caption"></span><b id="queue-time"></b></div>
+          <div class="twins">
+            <article>
+              <div class="title">
+                <h3>BattleLab</h3>
+                <select id="approach" aria-label="BattleLab route">
+                  <option value="battlelab">Corridor</option>
+                  <option value="front">Front route</option>
+                </select>
+              </div>
+              <canvas
+                id="queue-lab"
+                width="930"
+                height="550"
+                aria-label="BattleLab crowd and wall positions"
+              ></canvas>
+              <div class="points" id="queue-lab-result"></div>
+            </article>
+            <article>
+              <div class="title">
+                <h3>Recoil</h3>
+                <select id="native-approach" aria-label="Recoil orders">
+                  <option value="recoil">One order</option>
+                  <option value="refresh">Retry at 100 s</option>
+                </select>
+              </div>
+              <canvas
+                id="queue-native"
+                width="930"
+                height="550"
+                aria-label="Recoil crowd and wall positions"
+              ></canvas>
+              <div class="points" id="queue-native-result"></div>
+            </article>
+          </div>
+          <div class="controls" id="queue-controls">
+            <div class="toolbar">
+              <button class="play" id="queue-play">Play</button>
+              <input
+                type="range"
+                aria-label="Queue time"
+                id="queue-position"
+                min="0"
+                max="200"
+                step="1"
+                value="0"
+              />
+              <select aria-label="Queue speed" id="queue-speed">
+                <option>1×</option>
+                <option>4×</option>
+                <option selected>10×</option>
+                <option>20×</option>
+              </select>
+            </div>
+            <div class="steps" id="queue-steps"></div>
+          </div>
+        </div>
+        <p class="note" id="queue-legend" hidden>
+          Only the moving half is shown, sampled once per second. Gold points are within three units of their
+          assigned places. The pale dots mark those places. The walls are snapped to the same grid on both
+          sides.
+        </p>
+        <div class="card inset">
+          <h3>Where the movers ended up</h3>
+          <div class="scroll">
+            <table>
+              <caption>
+                Timed openings · 200 simulated seconds · first pass
+              </caption>
+              <thead>
+                <tr>
+                  <th>Moving actors</th>
+                  <th>Engine</th>
+                  <th>Ever inside</th>
+                  <th>Within 3 units</th>
+                  <th>Stalled</th>
+                  <th>Group splits</th>
+                </tr>
+              </thead>
+              <tbody id="queue-table"></tbody>
+            </table>
+          </div>
+          <p id="queue-note"></p>
+          <p class="note" id="queue-method"></p>
+        </div>
+        <details>
+          <summary>What changes with BattleLab’s usual front approach?</summary>
+          <p>
+            Above, switch the BattleLab route while paused to compare the same instant. The first test uses a
+            general path through the grid. The released game usually uses a separate front approach which
+            keeps the crossing available to trailing members. This second test uses that code and marks moving
+            groups as advancing. Both tests use the same external order and leave Recoil unchanged.
+          </p>
+          <div class="scroll">
+            <table>
+              <caption>
+                BattleLab only · timed openings · final positions within three units
+              </caption>
+              <thead>
+                <tr>
+                  <th>Movers</th>
+                  <th>General corridor</th>
+                  <th>Fortress front</th>
+                  <th>Change</th>
+                  <th>Stalls on front route</th>
+                  <th>Exact repeat</th>
+                </tr>
+              </thead>
+              <tbody id="alternative"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            This exercise isolates the movement layer. Grand Siege adds its own order choices, terrain and
+            combat. The alternative route uses the same per-tick instructions as the corridor test.
+          </p>
+        </details>
+        <details>
+          <summary>Can Recoil recover more movers with a second order?</summary>
+          <p>
+            In a separate run we repeated the original destination once at 100 seconds for every mover still
+            more than three units from its slot. Each recorded position through that instant had to match the
+            original run. No actor received a new waypoint.
+          </p>
+          <div class="scroll">
+            <table>
+              <caption>
+                Recoil only · timed openings · final positions within three units
+              </caption>
+              <thead>
+                <tr>
+                  <th>Movers</th>
+                  <th>Repeat orders</th>
+                  <th>Original</th>
+                  <th>With repeat order</th>
+                  <th>Change</th>
+                  <th>Exact rerun</th>
+                </tr>
+              </thead>
+              <tbody id="refreshed"></tbody>
+            </table>
+          </div>
+        </details>
+        <details id="spacing" hidden>
+          <summary>How tightly did the actors crowd together?</summary>
+          <p>
+            The starting grid spaces actors 2.4 units apart. Every second after the move order we counted
+            movers who came within a quarter of that spacing of another mover. Each mover counts at most once
+            per observation.
+          </p>
+          <div class="scroll">
+            <table>
+              <caption>
+                Timed openings · at most 0.6 units between centers
+              </caption>
+              <thead>
+                <tr>
+                  <th>Movers</th>
+                  <th>Engine and route</th>
+                  <th>Peak crowded</th>
+                  <th>At time</th>
+                  <th>Share of mover samples</th>
+                  <th>Peak identical positions</th>
+                </tr>
+              </thead>
+              <tbody id="spacing-body"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            The last column counts matching coordinates after rounding to tenths. These measures compare
+            spacing across the two movement systems. The actors have different physical shapes in each engine.
+          </p>
+        </details>
+        <details id="walls" hidden>
+          <summary>Did anyone cross a solid wall?</summary>
+          <p>
+            Joining positions one second apart can cut a corner. We repeated the timed openings and checked
+            each simulation step. Every repeat had to match the original one-second observations.
+          </p>
+          <div class="scroll">
+            <table>
+              <caption>
+                Center-line crossings beyond a 0.05-unit rounding tolerance
+              </caption>
+              <thead>
+                <tr>
+                  <th>Movers</th>
+                  <th>Engine</th>
+                  <th>At 1 Hz</th>
+                  <th>Step rate</th>
+                  <th>At step rate</th>
+                  <th>Distinct actors flagged</th>
+                </tr>
+              </thead>
+              <tbody id="walls-body"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            Each flag means a line between consecutive actor centers crossed a solid section. This method
+            cannot establish clearance for the full body or its visual model.
+          </p>
+        </details>
+      </section>
+      <section>
+        <div class="eyebrow">05 &nbsp; / &nbsp; Separate movement test</div>
+        <h2>Can every actor reach its slot?</h2>
+        <p class="explain">
+          Each group receives a 32-unit move across flat ground. This checks individual endpoints at 12
+          simulated seconds, without opponents, scoring or rendering. BattleLab runs as a Node process and
+          Recoil uses its native headless build.
+        </p>
+        <div class="card inset">
+          <div class="scroll">
+            <table>
+              <caption>
+                Median of three runs per size and engine
+              </caption>
+              <thead>
+                <tr>
+                  <th>Actors</th>
+                  <th>Engine</th>
+                  <th>Within 1 unit</th>
+                  <th>Within 3</th>
+                  <th>95th percentile error</th>
+                  <th>Elapsed</th>
+                </tr>
+              </thead>
+              <tbody id="scale-body"></tbody>
+            </table>
+          </div>
+          <p class="note" id="scale-desc"></p>
+          <p id="pose-cost"></p>
+        </div>
+      </section>
+      <section id="decision" class="decision">
+        <div class="eyebrow">06 &nbsp; / &nbsp; Engineering judgment</div>
+        <h2 id="why"></h2>
+        <ol id="reasons"></ol>
+        <div class="next" id="next"></div>
+      </section>
+      <footer>
+        <p>
+          BattleLab &nbsp; / &nbsp; Fictional game mechanics · Released reference 99b0f9d ·
+          <span id="version"></span>
+        </p>
+        <a href="#top">Back to the top ↑</a>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      /* embedded data */
+    </script>
+    <script>
+      /* embedded viewer */
+    </script>
+  </body>
+</html>

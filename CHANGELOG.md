@@ -2,6 +2,14 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## Unreleased research · Astra
+
+- Added [fortress balance benchmarks](docs/research/fortress/README.md) with paired seeds, commander and wall controls, an occupancy observer, roster-order checks and saved positional evidence.
+- Built Lantern Court, a shared behavior test running in the existing TypeScript simulation and a separately installed Recoil 2026.09.03. Added a spectator mode, replay checks, crowd measurements through 10,000 actors, and an offline comparison viewer.
+- Measured both endpoints of the V2.1 wall setting, later widening and open starts for both presets. The 120 trials retain the original adjudication, including games ending in a draw.
+- Measured 48 quiet-host movement trials through 10,000 people and retained per-actor endpoints and native pose controls.
+- Published a [foundation recommendation](docs/architecture/v3-engine-comparison.md) for owner review. No shipped simulation rules, V1 saves, historical kits or deployed gameplay changed.
+
 ## [2.1.0] - 2026-12-15
 
 - Enclosed Hilltop Fortress on all four sides. Added a 10,000-unit Grand Siege, automatic siege and garrison setup, a keep-armies option and an occupation objective for old armies without siege units. The minimap, Live Stats and replay track the gate and breaches.
