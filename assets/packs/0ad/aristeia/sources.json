@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/0ADMods/aristeia",
+  "revision": "05acd94c7b0fa1affc5211f40307238c9a73db61",
+  "root": "art/",
+  "sha256": {
+    "LICENSE.txt": "247ea9380781c56e71018bb3714faf557192f0c3ad6a3d7d231c6f20f325d0e4",
+    "actors/units/egyptian/infantry_swordsman_b.xml": "fd3435670a3307bde2978f9087502777adee62741d6cc82745b57176ab167ba8",
+    "actors/units/hittites/infantry_spearman_e.xml": "93fcd5cb9c0c0de937c24bdff49113b3465fd6a750995ff01ebc4d4d927d4523",
+    "meshes/props/helmets/boar_tusk_helmet_02.dae": "d0deb6778f7fd4f994a6a63c14325dc5b512cd415a68914e78f5679260085e80",
+    "meshes/props/helmets/egyptian_helmet_a.dae": "f6e51494f11ec6439f71fd9374a62e6d4672b65b866e0663b64bdbe44154b3a3",
+    "meshes/props/shields/egyptian_shield_b.dae": "d2f711ba76f06bf2f8014e1aacf38e00406a60295a71fc6a8bfe4f00b577de1b",
+    "meshes/props/shields/hitites_shield_01.dae": "ca5563830dcabbc0f6cc1a86d7842c9a6694c4a384c63b32c2bc1f58edc0d2a3",
+    "meshes/props/weapons/egyptian_khopesh.dae": "394e094de0fc3e6547b44c905de1ff57e978abaa889204ba876afe57935ecf9a",
+    "textures/skins/bronze_age_materials.png": "361526911401a2e68d88a6b0feb8b6914b644ddf2ee8cd2241ad01550943956b",
+    "textures/skins/props/head/egyptian_01.png": "ef120460f6262f2b2c6c8a7882b1abedab32f2f84ef4845a2f2437b36c6f759d",
+    "textures/skins/props/helmet/bronze_conical_01.png": "c970896b7545312e61f5c1815851f1caf039d0651f1f72ff25a59af7912ab0dc",
+    "textures/skins/props/helmet/egyptian_helmet_a.png": "8f11b8d209b313fd768ebfb8ef7c3b28715e9e9c26eaa07c02548b6676c7d460",
+    "textures/skins/props/shield/egyptian_shield_b4.png": "972150c4f67c27e10d6d9a866624199593d98e16ea1576fe62544824c0a96cda",
+    "textures/skins/props/shield/hitites_rect_01_01.png": "88d5649e9acf17528b5042366f0f3d424bcecac358d5ea5432381e132fc79add",
+    "textures/skins/skeletal/egyptian_axemanrg.png": "dc7c980cbfa1f249ee00c4114d48a6f3b22b3a053944a419eec5dd358d90d273"
+  }
+}

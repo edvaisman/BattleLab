@@ -71,7 +71,7 @@ export class SpatialGrid {
     for (let i = 0; i < agentCount; i++) {
       const id = identityPacked[i];
       const life = unpackLifecycle(id);
-      if (life === LifecycleState.DYING || life === LifecycleState.DEAD) {
+      if (life > LifecycleState.ROUTING) {
         this.agentCell[i] = -1;
         continue;
       }
@@ -92,7 +92,10 @@ export class SpatialGrid {
       this.cellCount[cell]++;
       const side = unpackArmyId(id);
       this.cellArmyMask[cell] |= 1 << side;
-      this.occupied[(cz + side * this.rows)*this.rowWords + (cx>>>5)] |= 1 << (cx & 31);
+      // Retreating groups still occupy space but are no longer objectives.
+      if (life === LifecycleState.ALIVE) {
+        this.occupied[(cz + side * this.rows)*this.rowWords + (cx>>>5)] |= 1 << (cx & 31);
+      }
     }
 
     // 3. Prefix sum only over occupied cells (compact scatter layout)
@@ -192,7 +195,7 @@ export class SpatialGrid {
             const id = identityPacked[j];
             if (unpackArmyId(id) !== enemyArmyId) continue;
             const life = unpackLifecycle(id);
-            if (life === LifecycleState.DYING || life === LifecycleState.DEAD) continue;
+            if (life !== LifecycleState.ALIVE) continue;
             const dx = kinematicsA[j * 4] - x;
             const dz = kinematicsA[j * 4 + 1] - z;
             const d2 = dx * dx + dz * dz;
@@ -233,6 +236,7 @@ export class SpatialGrid {
       let friends = 0;
 
       this.forEachInRadius(px, pz, sampleRadius, enemyMask | ownMask, 20, (idx) => {
+        if (unpackLifecycle(identityPacked[idx]) !== LifecycleState.ALIVE) return;
         const a = unpackArmyId(identityPacked[idx]);
         if (a === enemyArmyId) enemies++;
         else if (a === ownArmyId) friends++;

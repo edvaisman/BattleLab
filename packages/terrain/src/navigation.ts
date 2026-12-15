@@ -131,12 +131,21 @@ export class NavigationGrid {
     this.cache.set(key, result);
     return result;
   }
-  private search(from: number, to: number): Route | null {
+  /** One shared centreline for a group that must negotiate more than
+   * one barrier. Keep ordinary cached next-step queries allocation-light. */
+  trace(from: number, to: number) {
+    const path: number[]=[];
+    this.search(from,to,path);
+    return path;
+  }
+  private search(from: number, to: number, trace?: number[]): Route | null {
     const start = this.nearest(from),
       goal = this.nearest(to);
     if (start < 0 || goal < 0) return null;
-    if (start !== from || start === goal)
+    if ((!trace && start !== from) || start === goal) {
+      trace?.push(start);
       return { next: start, clearance: Math.sqrt(this.distanceSquared[start]) };
+    }
     while (this.count) {
       const i = this.touched[--this.count];
       this.cost[i] = Infinity;
@@ -154,6 +163,10 @@ export class NavigationGrid {
       if (here === goal) {
         const path: number[] = [];
         for (let i = goal; i !== start; i = this.parent[i]) path.push(i);
+        if(trace) {
+          trace.push(start);
+          for(let n=path.length-1;n>=0;n--)trace.push(path[n]);
+        }
         // Walk straight runs without cutting corners. Look ahead 24 m for width changes.
         let next = path.at(-1)!,
           clearance = this.distanceSquared[start];

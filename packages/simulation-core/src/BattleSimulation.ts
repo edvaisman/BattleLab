@@ -1,3 +1,4 @@
+import { FormationMovement, movementState, copyMovement } from './maneuver.js';
 import { digestState } from './digest.js';
 import {
   FORMATION_TEMPLATES,
@@ -9,7 +10,9 @@ import {
   type SimulationAssumptions,
 } from '@battlelab/scenario-schema';
 import { BattlefieldTerrain, SurfaceType } from '@battlelab/terrain';
-import { buildFormationSlots, normalizeAngle, stepAngleToward } from './formationMath.js';
+import { placementSlots, resolveDeployment, SpawnRoll, type Deployment } from './deployment.js';
+import { copyOrders, nextOrder, type OrderHistory } from './command.js';
+import { normalizeAngle, stepAngleToward } from './formationMath.js';
 import { SeededRng } from './rng.js';
 import { SpatialGrid } from './spatialGrid.js';
 import {
@@ -33,7 +36,7 @@ import {
   type SimSnapshot,
 } from './types.js';
 
-const GRAVITY = 9.81;
+export const GRAVITY = 9.81;
 const CORR_GAIN = 0.15; // < 1/6 prevents 6-neighbor hexagonal packing oscillation (inspired by FLANKS)
 const INFANTRY_TURN_RATE = Math.PI; // rad/s
 const CAVALRY_TURN_RATE = 2.25; // rad/s
@@ -47,6 +50,9 @@ export const DEFAULT_HISTORY_BYTES = 32 * 1024 * 1024;
 export class BattleSimulation {
   readonly scenario: ScenarioV1;
   readonly terrain: BattlefieldTerrain;
+  readonly deployment: Deployment;
+  orders: OrderHistory = [[], []];
+  private readonly movement: FormationMovement;
   readonly grid: SpatialGrid;
   readonly rng: SeededRng;
   readonly agentCount: number;
@@ -98,18 +104,25 @@ export class BattleSimulation {
   private formationScratchEngaged: Int32Array;
   private formationScratchStamina: Float64Array;
   private formationScratchSlotErr: Float64Array;
+  private readonly occupant: Int32Array;
 
   private readonly checkpointBytes: number[] = [];
   private retainedBytes = 0;
   private latestTick = 0;
 
-  constructor(scenario: ScenarioV1, private readonly recordHistory = true, readonly historyBudget = DEFAULT_HISTORY_BYTES) {
+  constructor(
+    scenario: ScenarioV1,
+    private readonly recordHistory = true,
+    readonly historyBudget = DEFAULT_HISTORY_BYTES,
+  ) {
     const result = validateScenario(scenario);
     if (!result.ok || !result.value) throw new RangeError(result.errors.join(', '));
     this.scenario = result.value;
     this.assumptions = { ...this.scenario.assumptions };
     this.terrain = new BattlefieldTerrain(this.scenario.terrain);
     this.rng = new SeededRng(this.scenario.seed);
+    this.deployment = resolveDeployment(this.scenario, this.terrain);
+    this.movement = new FormationMovement(this.deployment.formations, this.terrain);
 
     let total = 0;
     for (const f of this.scenario.formations) {
@@ -145,6 +158,7 @@ export class BattleSimulation {
     this.formationScratchEngaged = new Int32Array(fCount);
     this.formationScratchStamina = new Float64Array(fCount);
     this.formationScratchSlotErr = new Float64Array(fCount);
+    this.occupant = new Int32Array(Math.max(...this.deployment.formations.map((f) => f.count)));
 
     this.spawnFormations();
     this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
@@ -154,18 +168,11 @@ export class BattleSimulation {
 
   private spawnFormations(): void {
     let cursor = 0;
-    for (let fIdx = 0; fIdx < this.scenario.formations.length; fIdx++) {
-      const fp = this.scenario.formations[fIdx];
+    const roll = new SpawnRoll();
+    for (let fIdx = 0; fIdx < this.deployment.formations.length; fIdx++) {
+      const fp = this.deployment.formations[fIdx];
       const def = UNIT_CATALOG[fp.unitType];
-      const layout = buildFormationSlots(fp.count, fp.shape, def.radius);
-      if(fp.spacing !== undefined) {
-        layout.width *= fp.spacing;
-        layout.depth *= fp.spacing;
-        for(let j=0;j<fp.count;j++) {
-          layout.localX[j]*=fp.spacing;
-          layout.localZ[j]*=fp.spacing;
-        }
-      }
+      const layout = placementSlots(fp);
       const facing = normalizeAngle(fp.facing);
       const sinF = Math.sin(facing);
       const cosF = Math.cos(facing);
@@ -209,6 +216,7 @@ export class BattleSimulation {
         targetFormationIdx: -1,
         flankPhase: 0,
         lastCloseRanksTick: 0,
+        movement: movementState(fp),
         slotLocalX: layout.localX,
         slotLocalZ: layout.localZ,
       };
@@ -219,9 +227,10 @@ export class BattleSimulation {
         const lx = layout.localX[s];
         const lz = layout.localZ[s];
         // Rotate local (+X right, +Z forward) into world coordinates
-        const wx = fp.x + lx * cosF + lz * sinF + this.rng.range(-0.14, 0.14);
-        const wz = fp.z - lx * sinF + lz * cosF + this.rng.range(-0.14, 0.14);
-        const resolved = this.terrain.resolveObstacles(wx, wz, def.radius, fp.z);
+        roll.next(this.rng, def.attackCooldown);
+        const wx = fp.x + lx * cosF + lz * sinF + roll.dx;
+        const wz = fp.z - lx * sinF + lz * cosF + roll.dz;
+        const resolved = this.terrain.resolveObstacles(wx, wz, def.radius, fp.z, fp.x);
         const wy = this.terrain.getHeight(resolved.x, resolved.z);
 
         const i4 = i * 4;
@@ -245,20 +254,14 @@ export class BattleSimulation {
         this.steeringMeta[i4 + 2] = 0;
         this.steeringMeta[i4 + 3] = 0;
 
-        const variant = this.rng.int(0, 64);
-        this.identityPacked[i] = packIdentity(
-          fp.armyId,
-          def.numericId,
-          fIdx,
-          variant,
-          LifecycleState.ALIVE,
-        );
+        const variant = roll.variant;
+        this.identityPacked[i] = packIdentity(fp.armyId, def.numericId, fIdx, variant, LifecycleState.ALIVE);
 
-        const hpVariance = this.rng.range(0.92, 1.08);
+        const hpVariance = roll.hp;
         this.hp[i] = def.maxHp * hpVariance;
         this.maxHp[i] = def.maxHp * hpVariance;
-        this.stamina[i] = this.rng.range(0.92, 1.0);
-        this.attackCooldown[i] = this.rng.range(0, def.attackCooldown * 0.7);
+        this.stamina[i] = roll.stamina;
+        this.attackCooldown[i] = roll.cooldown;
         this.chargeTimer[i] = 0;
         this.deathTimer[i] = 0;
         this.slotIndex[i] = s;
@@ -266,7 +269,7 @@ export class BattleSimulation {
         this.agentKills[i] = 0;
 
         this.animLive[i4] = AnimClipId.IDLE;
-        this.animLive[i4 + 1] = this.rng.range(0, Math.PI * 2);
+        this.animLive[i4 + 1] = roll.phase;
         this.animLive[i4 + 2] = 1.0;
         this.animLive[i4 + 3] = 0;
       }
@@ -275,8 +278,13 @@ export class BattleSimulation {
 
   get historyStats() {
     const first = this.snapshots[0]?.tick ?? this.tick;
-    return { first, last: this.latestTick, bytes: this.retainedBytes, checkpoints: this.snapshots.length,
-      seconds: (this.latestTick - first) * FIXED_DT };
+    return {
+      first,
+      last: this.latestTick,
+      bytes: this.retainedBytes,
+      checkpoints: this.snapshots.length,
+      seconds: (this.latestTick - first) * FIXED_DT,
+    };
   }
 
   private checkpoint(): void {
@@ -301,7 +309,7 @@ export class BattleSimulation {
 
   /** Review any retained tick without losing the future or replaying one-shot events. */
   seek(tick: number): void {
-    const {first, last} = this.historyStats;
+    const { first, last } = this.historyStats;
     if (!Number.isInteger(tick) || tick < first || tick > last || !this.snapshots.length) {
       throw new RangeError('Tick outside retained history');
     }
@@ -344,6 +352,8 @@ export class BattleSimulation {
       this.updateFormations(dt * 5);
     }
 
+    for (const f of this.formations) this.movement.advance(f, dt);
+
     // 4. Individual agent movement, crowd interaction, stamina, melee & missile firing
     this.updateAgents(dt);
 
@@ -369,12 +379,16 @@ export class BattleSimulation {
     this.formationScratchEngaged.fill(0);
     this.formationScratchStamina.fill(0);
     this.formationScratchSlotErr.fill(0);
+    for (const form of this.formations) form.movement.ammo = 0;
 
     // Aggregate per-agent metrics back to formations
+    let sinF = 0,
+      cosF = 1,
+      previousGroup = -1;
     for (let i = 0; i < this.agentCount; i++) {
       const id = this.identityPacked[i];
       const life = unpackLifecycle(id);
-      if (life === LifecycleState.DYING || life === LifecycleState.DEAD) continue;
+      if (life > LifecycleState.ROUTING) continue;
       const fIdx = unpackFormationIdx(id);
       const form = this.formations[fIdx];
       const i4 = i * 4;
@@ -387,22 +401,23 @@ export class BattleSimulation {
       if (life === LifecycleState.ROUTING) this.formationScratchRouting[fIdx]++;
       if (this.targetId[i] >= 0) this.formationScratchEngaged[fIdx]++;
       this.formationScratchStamina[fIdx] += this.stamina[i];
+      form.movement.ammo += this.ammo[i];
 
       // Measure slot error for cohesion metric
       const s = this.slotIndex[i];
-      const sinF = Math.sin(form.facing);
-      const cosF = Math.cos(form.facing);
-      const narrow = form.colsEff < form.cols;
-      const lx = narrow ? ((s % form.colsEff) - (form.colsEff-1)/2)*form.width/Math.max(1,form.cols-1) : form.slotLocalX[s];
-      const lz = narrow ? form.depth/2 - Math.floor(s/form.colsEff)*FORMATION_TEMPLATES[form.shape].spacingZ : form.slotLocalZ[s];
-      const slotX = form.anchorX + lx * cosF + lz * sinF;
-      const slotZ = form.anchorZ - lx * sinF + lz * cosF;
-      this.formationScratchSlotErr[fIdx] += Math.hypot(x - slotX, z - slotZ);
+      if (previousGroup !== fIdx) {
+        sinF = Math.sin(form.facing);
+        cosF = Math.cos(form.facing);
+        previousGroup = fIdx;
+      }
+      const slot = this.movement.slot(form, s, x, z, cosF, sinF);
+      this.formationScratchSlotErr[fIdx] += Math.hypot(x - slot.x, z - slot.z);
     }
 
     const emaDecay = Math.exp(-stepDt / 3.0);
 
-    // First pass: update counts, centroids, cohesion, flank ring, and morale
+    // Publish the whole field before scoring neighbours. Cascading morale
+    // changes must never depend on which side comes first in the file.
     for (let fIdx = 0; fIdx < fCount; fIdx++) {
       const form = this.formations[fIdx];
       const alive = this.formationScratchAlive[fIdx];
@@ -426,9 +441,14 @@ export class BattleSimulation {
       form.centroidZ = this.formationScratchCentroidZ[fIdx] / alive;
       form.avgStamina = this.formationScratchStamina[fIdx] / alive;
       const meanSlotErr = this.formationScratchSlotErr[fIdx] / alive;
+      form.movement.mismatch = meanSlotErr * 0.85;
       const tpl = FORMATION_TEMPLATES[form.shape];
       form.cohesion = Math.max(0, Math.min(1, 1 - meanSlotErr / (14 * tpl.cohesionBonus)));
-
+    }
+    for (let fIdx = 0; fIdx < fCount; fIdx++) {
+      const form = this.formations[fIdx];
+      const alive = form.aliveCount;
+      if (!alive) continue;
       const def = UNIT_CATALOG[form.unitType];
       const enemyArmyId = (form.armyId ^ 1) as ArmyId;
 
@@ -492,8 +512,9 @@ export class BattleSimulation {
       const supportBoost = (Math.min(3, steadyFriends) / 3) * 4 * (1 - flanked);
       const fatiguePen = form.avgStamina < 0.55 ? -(0.55 - form.avgStamina) * 14 : 0;
       const disorderPen = form.engagedCount > 0 && form.cohesion < 0.55 ? -(0.55 - form.cohesion) * 6 : 0;
-      const shapeBonus = form.shape === 'shieldwall' || form.shape === 'phalanx' || form.shape === 'square' ? 2 : 0;
-      const flankPen = -10 * flanked / Math.max(0.7, def.discipline);
+      const shapeBonus =
+        form.shape === 'shieldwall' || form.shape === 'phalanx' || form.shape === 'square' ? 2 : 0;
+      const flankPen = (-10 * flanked) / Math.max(0.7, def.discipline);
 
       if (form.routLockTimer > 0) {
         form.routLockTimer = Math.max(0, form.routLockTimer - stepDt);
@@ -501,201 +522,199 @@ export class BattleSimulation {
       const routLockPen = form.routLockTimer > 0 ? -18 * (form.routLockTimer / 12) : 0;
 
       const shockSum =
-        (casualtyPen + flankPen + contagionPen + fatiguePen + disorderPen + (exchangeTerm < 0 ? exchangeTerm : 0)) *
+        (casualtyPen +
+          flankPen +
+          contagionPen +
+          fatiguePen +
+          disorderPen +
+          (exchangeTerm < 0 ? exchangeTerm : 0)) *
         this.assumptions.moraleImpact;
-      const positiveSum = def.baseMorale + supportBoost + enemyRoutBoost + shapeBonus + (exchangeTerm > 0 ? exchangeTerm : 0);
+      const positiveSum =
+        def.baseMorale + supportBoost + enemyRoutBoost + shapeBonus + (exchangeTerm > 0 ? exchangeTerm : 0);
 
       form.morale = Math.max(-30, Math.min(25, positiveSum + shockSum + routLockPen));
-
-      // Shatter & Rout / Rally transitions
-      if (lossFrac >= 0.88) {
+    }
+    // Commit routs and rallies only after both sides have been evaluated.
+    for (const form of this.formations) {
+      if (!form.aliveCount) continue;
+      const fIdx = form.index;
+      if (form.aliveCount <= form.initialCount * 0.12) {
         form.isShattered = true;
       }
       if (!form.isRouting && (form.morale <= -11 || form.isShattered)) {
         form.isRouting = true;
         form.routLockTimer = 12.0;
+        this.movement.beginRout(form, this.tick);
         this.setFormationRouting(form, true);
         this.pushEvent('rout', form.centroidX, form.centroidZ, form.armyId, fIdx, `${form.name} is routing!`);
-      } else if (form.isRouting && !form.isShattered && form.routLockTimer <= 0 && form.morale > -6) {
+      } else if (
+        form.isRouting &&
+        !form.isShattered &&
+        form.routLockTimer <= 0 &&
+        form.morale > -6 &&
+        form.movement.rallies < 2 &&
+        form.cohesion > 0.2
+      ) {
+        form.movement.rallies++;
+        form.movement.regroupUntil = this.tick + 60;
+        form.movement.gateSide = 0;
+        form.movement.gateHalf = 0;
         form.isRouting = false;
         this.setFormationRouting(form, false);
         form.anchorX = form.centroidX;
         form.anchorZ = form.centroidZ;
-        this.pushEvent('rally', form.centroidX, form.centroidZ, form.armyId, fIdx, `${form.name} has rallied!`);
+        this.pushEvent(
+          'rally',
+          form.centroidX,
+          form.centroidZ,
+          form.armyId,
+          fIdx,
+          `${form.name} has rallied!`,
+        );
       }
 
+      if (form.isRouting) {
+        const elapsed = this.tick - form.movement.routedAt;
+        if (elapsed >= 600) form.isShattered = true;
+        const arrived =
+          Math.hypot(form.centroidX - form.movement.goalX, form.centroidZ - form.movement.goalZ) < 12;
+        if (form.isShattered && elapsed >= 160 && (arrived || elapsed >= 720)) {
+          this.withdraw(form);
+          continue;
+        }
+      }
       form.moraleBand = this.classifyMorale(form.morale, form.isRouting, form.isShattered);
 
-      // Rank-closing file compaction every 2.0s if casualties opened front-rank gaps
-      if (!form.isRouting && this.tick - form.lastCloseRanksTick >= 40 && form.deaths > 0) {
+      // Recenter the surviving files periodically, without shuffling ranks.
+      if (this.tick === 1 || this.tick - form.lastCloseRanksTick >= 20) {
         this.closeFormationRanks(form);
         form.lastCloseRanksTick = this.tick;
       }
     }
 
-    // Second pass: formation target selection & anchor marching
-    for (let fIdx = 0; fIdx < fCount; fIdx++) {
-      const form = this.formations[fIdx];
-      if (form.aliveCount === 0 || form.isRouting) continue;
-
-      const def = UNIT_CATALOG[form.unitType];
-      const tpl = FORMATION_TEMPLATES[form.shape];
-      const targetIdx = this.selectTargetFormation(form);
-      form.targetFormationIdx = targetIdx;
-
-      if (targetIdx < 0) continue;
-      const target = this.formations[targetIdx];
-
-      // Determine desired anchor target based on stance
-      let goalX = target.centroidX;
-      let goalZ = target.centroidZ;
-      const dxToTarget = target.centroidX - form.anchorX;
-      const dzToTarget = target.centroidZ - form.anchorZ;
-      const distToTarget = Math.hypot(dxToTarget, dzToTarget);
-
-      if (form.stance === 'bombard' && def.role === 'siege') {
-        // Siege onagers stay stationary and face intact fortification or densest enemy block
-        const intactForts = this.terrain.getIntactFortifications();
-        if (intactForts.length > 0 && form.armyId === 0) {
-          const gate = intactForts.find((f) => f.isGate) ?? intactForts[0];
-          form.targetFacing = Math.atan2(gate.centerX - form.anchorX, gate.centerZ - form.anchorZ);
-        } else {
-          form.targetFacing = Math.atan2(dxToTarget, dzToTarget);
-        }
-        form.facing = stepAngleToward(form.facing, form.targetFacing, 0.7 * stepDt);
-        continue;
+    if (this.scenario.commanders && this.tick % 100 === 0 && this.winnerArmyId < 0) {
+      const decisions = ([0, 1] as const).map((side) =>
+        nextOrder(this.scenario, this.formations, this.orders, side, this.tick),
+      );
+      for (const order of decisions) {
+        if (!order) continue;
+        const f = this.formations[order.formationIndex];
+        f.stance = order.stance;
+        f.flankPhase = 0;
+        f.movement.stageTick = -1;
+        const history = this.orders[f.armyId];
+        history.push(order);
+        if (history.length > 3) history.shift();
+        this.pushEvent(
+          'command',
+          f.centroidX,
+          f.centroidZ,
+          f.armyId,
+          f.index,
+          f.name + ' · ' + order.stance.replace('_', ' ') + '. ' + order.reason,
+        );
       }
+    }
 
-      if (form.stance === 'hold') {
-        // Pivot toward approaching enemy; only nudge anchor slightly if enemy is right in front
-        form.targetFacing = Math.atan2(dxToTarget, dzToTarget);
-        form.facing = stepAngleToward(form.facing, form.targetFacing, 1.2 * stepDt);
-        continue;
+    // In the enclosure the siege role scores openings. It cannot keep a
+    // defeated side in play by standing idle after the field force routs.
+    if (
+      this.terrain.enclosure &&
+      !this.formations.some(
+        (f) => f.armyId === 0 && f.aliveCount && !f.isRouting && UNIT_CATALOG[f.unitType].role !== 'siege',
+      )
+    ) {
+      for (const f of this.formations) {
+        if (f.armyId !== 0 || !f.aliveCount || f.isRouting || UNIT_CATALOG[f.unitType].role !== 'siege')
+          continue;
+        f.isShattered = f.isRouting = true;
+        f.moraleBand = this.classifyMorale(f.morale, true, true);
+        this.movement.beginRout(f, this.tick);
+        this.setFormationRouting(f, true);
+        this.pushEvent(
+          'rout',
+          f.centroidX,
+          f.centroidZ,
+          f.armyId,
+          f.index,
+          f.name + ' fell back with the field force.',
+        );
       }
+    }
+    this.movement.plan(this.formations, this.tick);
+    if (this.terrain.enclosure) this.contestGate(stepDt);
+  }
 
-      if (form.stance === 'skirmish' && def.role === 'ranged') {
-        const idealRange = def.projectileRange * 0.76;
-        form.targetFacing = Math.atan2(dxToTarget, dzToTarget);
-        form.facing = stepAngleToward(form.facing, form.targetFacing, 1.8 * stepDt);
-        if (distToTarget < 28 && distToTarget > 0.1) {
-          // Skirmishers pull back from incoming melee
-          const awayX = -dxToTarget / distToTarget;
-          const awayZ = -dzToTarget / distToTarget;
-          const move = def.speed * 0.78 * stepDt;
-          const res = this.terrain.resolveObstacles(
-            form.anchorX + awayX * move,
-            form.anchorZ + awayZ * move,
-            4,
-            form.anchorZ,
-          );
-          form.anchorX = res.x;
-          form.anchorZ = res.z;
-        } else if (distToTarget > idealRange && distToTarget > 0.1) {
-          const wp = this.terrain.computeRouteWaypoint(form.anchorX, form.anchorZ, goalX, goalZ);
-          form.colsEff = this.corridorColumns(form,wp.width);
-          const wx = wp.x - form.anchorX;
-          const wz = wp.z - form.anchorZ;
-          const wd = Math.hypot(wx, wz);
-          if (wd > (Number.isFinite(wp.width) ? .9 : 1)) {
-            const move = Math.min(wd, def.speed * 0.85 * stepDt);
-            const res = this.terrain.resolveObstacles(
-              form.anchorX + (wx / wd) * move,
-              form.anchorZ + (wz / wd) * move,
-              4,
-              form.anchorZ,
-            );
-            form.anchorX = res.x;
-            form.anchorZ = res.z;
-          }
-        }
-        continue;
-      }
-
-      // Flanking wings swing wide before wheeling inward onto enemy flanks
-      if ((form.stance === 'flank_left' || form.stance === 'flank_right') && form.flankPhase === 0) {
-        const sideSign = form.stance === 'flank_left' ? -1 : 1;
-        const swingX = target.centroidX + sideSign * Math.min(120, Math.max(55, target.width * 1.45));
-        const swingZ = target.centroidZ;
-        if (Math.hypot(form.anchorX - swingX, form.anchorZ - swingZ) < 28 || distToTarget < 34) {
-          form.flankPhase = 1;
-        } else {
-          goalX = swingX;
-          goalZ = swingZ;
-        }
-      }
-
-      const wp = this.terrain.computeRouteWaypoint(form.anchorX, form.anchorZ, goalX, goalZ);
-      form.colsEff = this.corridorColumns(form,wp.width);
-      const wx = wp.x - form.anchorX;
-      const wz = wp.z - form.anchorZ;
-      const wd = Math.hypot(wx, wz);
-
-      if (wd > (Number.isFinite(wp.width) ? .9 : 1.5)) {
-        form.targetFacing = Math.atan2(wx, wz);
-        const turnRate = def.role === 'cavalry' ? 1.7 : 1.35;
-        form.facing = stepAngleToward(form.facing, form.targetFacing, turnRate * stepDt);
-
-        // Anchor wait-for-stragglers + combat slowdown so formations stay coherent
-        const lag = Math.hypot(form.centroidX - form.anchorX, form.centroidZ - form.anchorZ);
-        let speedScale = tpl.speedMultiplier * (this.scenario.formations[form.index].tempo ?? 1);
-        if (form.stance === 'charge' && distToTarget < 64) speedScale *= 1.32;
-        if (lag > 12) speedScale *= 0.32;
-        if (form.engagedCount > form.aliveCount * 0.28) speedScale *= 0.35;
-
-        // Forest & river ford slowdown on anchor
-        const surf = this.terrain.getSurfaceAt(form.anchorX, form.anchorZ);
-        if (surf === SurfaceType.SHALLOW_WATER) speedScale *= 0.6;
-        const cover = this.terrain.getForestCover(form.anchorX, form.anchorZ);
-        if (cover > 0.2) speedScale *= def.role === 'cavalry' ? 0.65 : 0.85;
-
-        const moveDist = Math.min(wd, def.speed * speedScale * stepDt);
-        const nx = form.anchorX + (wx / wd) * moveDist;
-        const nz = form.anchorZ + (wz / wd) * moveDist;
-        const res = this.terrain.resolveObstacles(nx, nz, 3.0, form.anchorZ);
-        form.anchorX = res.x;
-        form.anchorZ = res.z;
-      }
+  // Old imported armies may have no siege role. An advancing formation
+  // can claim the gate objective by occupying its approach. Progress is
+  // stored in gate HP, so review and capture use the same checkpoint.
+  private contestGate(dt: number) {
+    const gate = this.terrain.fortifications[4];
+    if (
+      gate.breached ||
+      this.formations.some(
+        (f) =>
+          f.armyId === 0 &&
+          f.aliveCount &&
+          !f.isRouting &&
+          UNIT_CATALOG[f.unitType].role === 'siege' &&
+          f.movement.ammo > 0,
+      )
+    )
+      return;
+    const claimant = this.formations.find((f) => {
+      if (f.armyId !== 0 || !f.aliveCount || f.isRouting || f.movement.phase !== 'gate') return false;
+      const dz = f.centroidZ - gate.centerZ;
+      return (
+        dz > 0 &&
+        dz <= f.depth * 0.5 + 11 &&
+        Math.abs(f.centroidX) < gate.length * 0.5 + Math.min(14, f.width * 0.2 + 2)
+      );
+    });
+    if (!claimant) return;
+    claimant.movement.progressTick = this.tick;
+    if (this.terrain.damageFortification(gate.id, 100 * dt)) {
+      this.pushEvent(
+        'breach',
+        gate.centerX,
+        gate.centerZ,
+        0,
+        claimant.index,
+        claimant.name + ' claimed the gate. Passage open.',
+      );
     }
   }
 
-  private corridorColumns(form:FormationRuntimeState,width:number) {
-    const spacing=form.width/Math.max(1,form.cols-1);
-    const desired=Math.max(1,Math.min(form.cols,Math.floor(width/spacing)));
-    return Math.max(form.colsEff-2,Math.min(form.colsEff+2,desired));
-  }
-
-  private selectTargetFormation(form: FormationRuntimeState): number {
-    let bestIdx = -1;
-    let bestScore = Infinity;
-    const def = UNIT_CATALOG[form.unitType];
-
-    for (let j = 0; j < this.formations.length; j++) {
-      const other = this.formations[j];
-      if (other.armyId === form.armyId || other.aliveCount === 0) continue;
-      const d = Math.hypot(other.centroidX - form.centroidX, other.centroidZ - form.centroidZ);
-      let score = d;
-      if (other.isRouting) score += 160; // Prefer non-routing threats
-      if (def.role === 'siege') {
-        // Siege prefers large dense non-routing enemy infantry blocks
-        score = d * 0.3 - other.aliveCount * 0.45 + (other.isRouting ? 250 : 0);
-      } else if (def.role === 'cavalry' && other.unitType === 'archers') {
-        score -= 35; // Cavalry opportunistically hunts archers
-      }
-      if (score < bestScore) {
-        bestScore = score;
-        bestIdx = j;
-      }
+  private withdraw(form: FormationRuntimeState) {
+    for (let i = form.startAgentIdx; i < form.startAgentIdx + form.initialCount; i++) {
+      const id = this.identityPacked[i];
+      if (unpackLifecycle(id) !== LifecycleState.ROUTING) continue;
+      this.identityPacked[i] = withLifecycle(id, LifecycleState.WITHDRAWN);
+      this.kinematicsA[i * 4 + 2] = this.kinematicsA[i * 4 + 3] = 0;
+      form.movement.withdrawn++;
     }
-    return bestIdx;
+    form.aliveCount = form.routingCount = form.engagedCount = 0;
+    form.moraleBand = 'shattered';
+    form.movement.phase = 'withdrawn';
+    this.pushEvent(
+      'withdrawal',
+      form.centroidX,
+      form.centroidZ,
+      form.armyId,
+      form.index,
+      form.name + ' left the field with ' + form.movement.withdrawn + ' survivors.',
+    );
   }
 
   private setFormationRouting(form: FormationRuntimeState, routing: boolean): void {
     const end = form.startAgentIdx + form.initialCount;
+    form.routingCount = routing ? form.aliveCount : 0;
+    form.engagedCount = 0;
     const targetLife = routing ? LifecycleState.ROUTING : LifecycleState.ALIVE;
     for (let i = form.startAgentIdx; i < end; i++) {
       const id = this.identityPacked[i];
       const life = unpackLifecycle(id);
-      if (life === LifecycleState.DYING || life === LifecycleState.DEAD) continue;
+      if (life > LifecycleState.ROUTING) continue;
       this.identityPacked[i] = withLifecycle(id, targetLife);
       if (routing) {
         this.targetId[i] = -1;
@@ -703,27 +722,49 @@ export class BattleSimulation {
     }
   }
 
-  /**
-   * File rank-closing (inspired by FLANKS): shifts living rear-rank soldiers forward into vacated
-   * front-rank slots so formations preserve a cohesive fighting front as casualties accumulate.
-   */
-  private closeFormationRanks(form: FormationRuntimeState): void {
-    const start = form.startAgentIdx;
-    const count = form.initialCount;
-    const living: number[] = [];
-    for (let k = 0; k < count; k++) {
-      const i = start + k;
-      const life = unpackLifecycle(this.identityPacked[i]);
-      if (life === LifecycleState.ALIVE) {
-        living.push(i);
+  // The live ranks contract about their own center. An empty slot no longer
+  // makes every soldier behind it run diagonally across a whole file.
+  private closeFormationRanks(form: FormationRuntimeState) {
+    let x = 0,
+      z = 0;
+    const start = form.startAgentIdx,
+      end = start + form.initialCount;
+    if (
+      !form.isRouting &&
+      form.aliveCount < form.initialCount &&
+      form.shape !== 'square' &&
+      form.shape !== 'wedge' &&
+      UNIT_CATALOG[form.unitType].role !== 'siege'
+    ) {
+      // Each file fills vacancies independently. An unengaged member
+      // may step forward by one rank per check. Swap only slot ownership,
+      // leaving agent IDs, world positions and other files untouched.
+      for (let i = start; i < end; i++) this.occupant[this.slotIndex[i]] = i;
+      const cols = form.cols;
+      const last = form.initialCount % cols;
+      for (let s = cols; s < form.initialCount; s++) {
+        const i = this.occupant[s];
+        if (this.targetId[i] >= 0 || unpackLifecycle(this.identityPacked[i]) !== LifecycleState.ALIVE)
+          continue;
+        const partial = s >= form.initialCount - last;
+        const front = s - cols + (partial ? Math.floor((cols - last) / 2) : 0);
+        const other = this.occupant[front];
+        if (unpackLifecycle(this.identityPacked[other]) <= LifecycleState.ROUTING) continue;
+        this.occupant[front] = i;
+        this.occupant[s] = other;
+        this.slotIndex[i] = front;
+        this.slotIndex[other] = s;
       }
     }
-    if (living.length === 0 || living.length === count) return;
-    // Assign lowest slot indices (front ranks) to living soldiers sorted by current slot index
-    living.sort((a, b) => this.slotIndex[a] - this.slotIndex[b]);
-    for (let rankIdx = 0; rankIdx < living.length; rankIdx++) {
-      this.slotIndex[living[rankIdx]] = rankIdx;
+    for (let i = start; i < end; i++) {
+      if (unpackLifecycle(this.identityPacked[i]) > LifecycleState.ROUTING) continue;
+      const slot = this.slotIndex[i];
+      x += form.slotLocalX[slot];
+      z += form.slotLocalZ[slot];
     }
+    const m = form.movement;
+    m.nextCenterX = x / form.aliveCount;
+    m.nextCenterZ = z / form.aliveCount;
   }
 
   private updateAgents(dt: number): void {
@@ -747,13 +788,15 @@ export class BattleSimulation {
     const slopeScale = assumptions.terrainSlopeEffect;
     const fatigueMult = assumptions.fatigueRate;
 
-    let lastFormation = -1, sinF = 0, cosF = 1;
+    let lastFormation = -1,
+      sinF = 0,
+      cosF = 1;
     for (let i = 0; i < count; i++) {
       const id = idArr[i];
       const life = unpackLifecycle(id);
       const i4 = i * 4;
 
-      if (life === LifecycleState.DEAD) continue;
+      if (life >= LifecycleState.DEAD) continue;
 
       if (life === LifecycleState.DYING) {
         const t = this.deathTimer[i] + dt;
@@ -801,23 +844,21 @@ export class BattleSimulation {
         sinF = Math.sin(form.facing);
         cosF = Math.cos(form.facing);
       }
-      const narrow = form.colsEff < form.cols;
-      const lx = narrow ? ((s % form.colsEff) - (form.colsEff-1)/2)*form.width/Math.max(1,form.cols-1) : form.slotLocalX[s];
-      const lz = narrow ? form.depth/2 - Math.floor(s/form.colsEff)*FORMATION_TEMPLATES[form.shape].spacingZ : form.slotLocalZ[s];
-      const slotX = form.anchorX + lx * cosF + lz * sinF;
-      const slotZ = form.anchorZ - lx * sinF + lz * cosF;
-
+      const m = form.movement;
+      const slot = this.movement.slot(form, s, x, z, cosF, sinF);
+      const slotX = slot.x,
+        slotZ = slot.z;
+      const edgeX = this.terrain.halfW - 11,
+        edgeZ = this.terrain.halfD - 11;
       let goalX = slotX;
       let goalZ = slotZ;
       let wantSprint = false;
       let engagedInMelee = false;
       let firingMissile = false;
 
-      // 1. Routing behavior: flee away from battlefield center/enemies toward own map edge
+      // Falling back is still group movement. Never send individuals
+      // in divergent directions or along an infinite map-edge vector.
       if (life === LifecycleState.ROUTING) {
-        const fleeDirZ = armyId === 0 ? 1 : -1;
-        goalX = x + (x >= 0 ? 12 : -12);
-        goalZ = z + fleeDirZ * 50;
         wantSprint = true;
       } else if (def.role === 'siege') {
         // Siege onager stays anchored and fires boulders
@@ -833,35 +874,41 @@ export class BattleSimulation {
           }
         }
       } else {
-        // 2. Target validation & staggered enemy acquisition
+        // Local contact can pull a member a few places forward, never across
+        // the entire field. Bound pursuit by assigned ground as well as range.
+        const hold = form.stance === 'hold' || m.phase === 'regroup';
+        const free = hold ? 3.5 : def.role === 'cavalry' ? 12 : def.role === 'ranged' ? 4.5 : 8;
+        const leash = Math.max(3, Math.min(16, free / Math.sqrt(cohesionPull)));
+        const err2 = (x - slotX) ** 2 + (z - slotZ) ** 2;
+        const outOfPlace = err2 > leash * leash;
         let tgt = this.targetId[i];
         if (tgt >= 0) {
-          const tLife = unpackLifecycle(idArr[tgt]);
-          if (tLife === LifecycleState.DYING || tLife === LifecycleState.DEAD) {
+          const tx = kinA[tgt * 4],
+            tz = kinA[tgt * 4 + 1];
+          const close = (tx - x) ** 2 + (tz - z) ** 2 <= (def.meleeRange + 0.35) ** 2;
+          if (
+            unpackLifecycle(idArr[tgt]) !== LifecycleState.ALIVE ||
+            (!close &&
+              (outOfPlace || (tx - slotX) ** 2 + (tz - slotZ) ** 2 > (leash + def.meleeRange + 1) ** 2))
+          ) {
             tgt = -1;
             this.targetId[i] = -1;
-          } else {
-            const tdx = kinA[tgt * 4] - x;
-            const tdz = kinA[tgt * 4 + 1] - z;
-            const leash = (def.role === 'cavalry' ? 28 : 16) / Math.max(0.45, cohesionPull);
-            if (tdx * tdx + tdz * tdz > leash * leash) {
-              tgt = -1;
-              this.targetId[i] = -1;
-            }
           }
         }
-
         if (tgt < 0 && ((i + this.tick) & 3) === 0) {
-          const searchR =
-            form.stance === 'hold'
-              ? 12
-              : def.role === 'cavalry'
-                ? 24
-                : def.role === 'ranged'
-                  ? 10
-                  : 15;
-          tgt = grid.findNearestEnemy(x, z, searchR, enemyArmyId, kinA, idArr);
-          this.targetId[i] = tgt;
+          const searchR = outOfPlace ? def.meleeRange + 0.3 : leash + def.meleeRange;
+          const candidate = grid.findNearestEnemy(x, z, searchR, enemyArmyId, kinA, idArr);
+          if (candidate >= 0) {
+            const tx = kinA[candidate * 4],
+              tz = kinA[candidate * 4 + 1];
+            if (
+              (tx - x) ** 2 + (tz - z) ** 2 <= (def.meleeRange + 0.35) ** 2 ||
+              (tx - slotX) ** 2 + (tz - slotZ) ** 2 <= (leash + def.meleeRange) ** 2
+            ) {
+              tgt = candidate;
+              this.targetId[i] = tgt;
+            }
+          }
         }
 
         // 3. Ranged archery firing (when not locked in close melee)
@@ -920,10 +967,10 @@ export class BattleSimulation {
             }
           } else {
             // Blend pursuit toward enemy with cohesion pull back toward slot
-            const slotDist = Math.hypot(slotX - x, slotZ - z);
-            const slotWeight = Math.min(0.65, (slotDist / 16) * 0.42 * cohesionPull);
-            goalX = tx * (1 - slotWeight) + slotX * slotWeight;
-            goalZ = tz * (1 - slotWeight) + slotZ * slotWeight;
+            const slotDist = Math.hypot(tx - slotX, tz - slotZ);
+            const pull = slotDist > leash ? leash / slotDist : 1;
+            goalX = slotX + (tx - slotX) * pull;
+            goalZ = slotZ + (tz - slotZ) * pull;
             if (form.stance === 'charge' || def.role === 'cavalry') wantSprint = true;
           }
         } else if (form.stance === 'charge' && form.targetFormationIdx >= 0) {
@@ -933,6 +980,10 @@ export class BattleSimulation {
           }
         }
       }
+
+      // Leave a buffer for the crowd solver at the physical map clamp.
+      goalX = Math.max(-edgeX, Math.min(edgeX, goalX));
+      goalZ = Math.max(-edgeZ, Math.min(edgeZ, goalZ));
 
       // 5. Inline O(1)-capped spatial separation & scalar crowd-density yield (inspired by FLANKS)
       let corrX = 0;
@@ -975,7 +1026,7 @@ export class BattleSimulation {
                 corrZ += dz * invD * overlap;
               } else {
                 // Deterministic micro-nudge to resolve exact overlap
-                const ang = ((i * 2654435761) >>> 0) % 360 * (Math.PI / 180);
+                const ang = (((i * 2654435761) >>> 0) % 360) * (Math.PI / 180);
                 corrX += Math.cos(ang) * 0.25;
                 corrZ += Math.sin(ang) * 0.25;
               }
@@ -994,12 +1045,14 @@ export class BattleSimulation {
       let baseMaxSpeed = wantSprint && stam > 0.15 ? def.sprintSpeed : def.speed;
       if (life === LifecycleState.ALIVE) {
         baseMaxSpeed *= tpl.speedMultiplier;
+        if (!engagedInMelee && this.targetId[i] < 0 && gDist > 3)
+          baseMaxSpeed *= 1 + Math.min(0.28, (gDist - 3) * 0.04 * cohesionPull);
       }
-      baseMaxSpeed *= stamSpeedMul * (this.scenario.formations[fIdx].tempo ?? 1);
+      baseMaxSpeed *= stamSpeedMul * (this.deployment.formations[fIdx].tempo ?? 1);
 
       let desVx = 0;
       let desVz = 0;
-      if (gDist > 0.25 && !engagedInMelee && def.role !== 'siege') {
+      if (gDist > 0.18 && !engagedInMelee && (def.role !== 'siege' || life === LifecycleState.ROUTING)) {
         const dirX = gdx / gDist;
         const dirZ = gdz / gDist;
 
@@ -1019,7 +1072,7 @@ export class BattleSimulation {
 
         // Scalar crowd-density yield prevents rear ranks crushing front ranks
         const crowdBrake = Math.max(0.22, 1 - scalarDensity * 0.24);
-        const speedMag = Math.min(baseMaxSpeed * terrainMul * crowdBrake, gDist / dt);
+        const speedMag = Math.min(baseMaxSpeed * terrainMul * crowdBrake, gDist * 4.8);
         desVx = dirX * speedMag;
         desVz = dirZ * speedMag;
 
@@ -1039,7 +1092,7 @@ export class BattleSimulation {
 
       const nextX = x + vx * dt + corrX * CORR_GAIN;
       const nextZ = z + vz * dt + corrZ * CORR_GAIN;
-      const resolved = this.terrain.resolveObstacles(nextX, nextZ, radius, z);
+      const resolved = this.terrain.resolveObstacles(nextX, nextZ, radius, z, x);
       const nextY = this.terrain.getHeight(resolved.x, resolved.z);
 
       kinA[i4] = resolved.x;
@@ -1082,11 +1135,15 @@ export class BattleSimulation {
         rate = Math.max(0.65, speedNow * 0.38);
       }
 
-      if (def.role !== 'cavalry' && def.role !== 'siege' &&
-        (clip === AnimClipId.MARCH || clip === AnimClipId.CHARGE || clip === AnimClipId.ROUT)) {
-        const dx = kinA[i4] - x, dz = kinA[i4 + 1] - z;
+      if (
+        def.role !== 'cavalry' &&
+        def.role !== 'siege' &&
+        (clip === AnimClipId.MARCH || clip === AnimClipId.CHARGE || clip === AnimClipId.ROUT)
+      ) {
+        const dx = kinA[i4] - x,
+          dz = kinA[i4 + 1] - z;
         const distance = Math.sqrt(dx * dx + dz * dz);
-        rate = dt > 0 ? distance * (2 * Math.PI / FOOT_STRIDE_METRES) / (dt * 5.2) : 0;
+        rate = dt > 0 ? (distance * ((2 * Math.PI) / FOOT_STRIDE_METRES)) / (dt * 5.2) : 0;
       }
       anim[i4] = clip;
       anim[i4 + 1] = (anim[i4 + 1] + dt * rate * 5.2) % (Math.PI * 200);
@@ -1112,10 +1169,11 @@ export class BattleSimulation {
   ): void {
     const vicId = this.identityPacked[victimIdx];
     const vicLife = unpackLifecycle(vicId);
-    if (vicLife === LifecycleState.DYING || vicLife === LifecycleState.DEAD) return;
+    if (vicLife > LifecycleState.ROUTING) return;
 
     const vicDef = UNIT_BY_NUMERIC_ID[unpackUnitNumericId(vicId)];
     const vicForm = this.formations[unpackFormationIdx(vicId)];
+    atkForm.movement.lastContact = vicForm.movement.lastContact = this.tick;
     const vicTpl = FORMATION_TEMPLATES[vicForm.shape];
 
     // Directional arc check: dot between victim facing and vector FROM victim TO attacker
@@ -1142,10 +1200,7 @@ export class BattleSimulation {
       const vicSpeed = Math.hypot(this.kinematicsA[victimIdx * 4 + 2], this.kinematicsA[victimIdx * 4 + 3]);
       if (vicSpeed < 1.8) {
         const impaleDmg =
-          vicDef.attack *
-          vicDef.antiCavalryBonus *
-          vicTpl.antiCavMultiplier *
-          (1 + atkCharge * 0.45);
+          vicDef.attack * vicDef.antiCavalryBonus * vicTpl.antiCavMultiplier * (1 + atkCharge * 0.45);
         this.applyDamage(attackerIdx, impaleDmg, victimIdx, vicForm);
       }
     }
@@ -1153,14 +1208,18 @@ export class BattleSimulation {
     // Front-arc shield block
     let blockChance = 0;
     if (isFront && vicLife === LifecycleState.ALIVE) {
-      blockChance = Math.min(0.75, (vicDef.shieldBlock + vicTpl.defenseBonus) * (0.65 + 0.35 * this.stamina[victimIdx]));
+      blockChance = Math.min(
+        0.75,
+        (vicDef.shieldBlock + vicTpl.defenseBonus) * (0.65 + 0.35 * this.stamina[victimIdx]),
+      );
     }
     const blocked = this.rng.next() < blockChance;
 
     // Elevation advantage
     const atkH = this.kinematicsB[attackerIdx * 4];
     const vicH = this.kinematicsB[victimIdx * 4];
-    const elevMul = 1 + Math.max(-0.2, Math.min(0.25, (atkH - vicH) * 0.06 * this.assumptions.terrainSlopeEffect));
+    const elevMul =
+      1 + Math.max(-0.2, Math.min(0.25, (atkH - vicH) * 0.06 * this.assumptions.terrainSlopeEffect));
 
     // Flank & rear multiplier
     let arcMul = 1.0;
@@ -1210,8 +1269,9 @@ export class BattleSimulation {
   ): void {
     const id = this.identityPacked[victimIdx];
     const life = unpackLifecycle(id);
-    if (life === LifecycleState.DYING || life === LifecycleState.DEAD) return;
+    if (life > LifecycleState.ROUTING) return;
 
+    this.formations[unpackFormationIdx(id)].movement.progressTick = this.tick;
     this.hp[victimIdx] -= damage;
     if (this.hp[victimIdx] <= 0) {
       this.hp[victimIdx] = 0;
@@ -1304,11 +1364,15 @@ export class BattleSimulation {
     // Priority 1: Bombard intact fortification gate / walls until at least 2 segments breached
     if (this.terrain.hasFortifications && armyId === 0) {
       const breachedCount = this.terrain.fortifications.filter((f) => f.breached).length;
+      if (this.terrain.enclosure && breachedCount >= 2) return false;
       if (breachedCount < 2) {
         const intact = this.terrain.getIntactFortifications();
         if (intact.length > 0) {
           const gate = intact.find((f) => f.isGate);
-          const pick = gate ?? intact[Math.floor(intact.length / 2)];
+          const pick =
+            gate ??
+            intact.find((w) => w.face === 'front' && w.id === 5) ??
+            intact[Math.floor(intact.length / 2)];
           tx = pick.centerX + this.rng.range(-4.5, 4.5);
           tz = pick.centerZ + this.rng.range(-2.0, 2.0);
           hasTarget = true;
@@ -1382,6 +1446,7 @@ export class BattleSimulation {
     formIdx: number,
     pierceFlag: number,
   ): void {
+    this.formations[formIdx].movement.progressTick = this.tick;
     const p = this.projCount++;
     const p3 = p * 3;
     const p4 = p * 4;
@@ -1458,7 +1523,11 @@ export class BattleSimulation {
       this.projPos[p3 + 1] = y1;
       this.projPos[p3 + 2] = z1;
 
-      if (age > this.projMeta[p4 + 1] || Math.abs(x1) > this.terrain.halfW || Math.abs(z1) > this.terrain.halfD) {
+      if (
+        age > this.projMeta[p4 + 1] ||
+        Math.abs(x1) > this.terrain.halfW ||
+        Math.abs(z1) > this.terrain.halfD
+      ) {
         this.removeProjectile(p);
         continue;
       }
@@ -1472,10 +1541,18 @@ export class BattleSimulation {
       const splash = this.projMeta[p4 + 3];
 
       // 1. Fortification hit check
-      const fortHit = this.terrain.findFortificationHit(x1, y1, z1, kind === ProjectileKind.BOULDER ? 1.5 : 0.4);
+      const fortHit = this.terrain.findFortificationHit(
+        x1,
+        y1,
+        z1,
+        kind === ProjectileKind.BOULDER ? 1.5 : 0.4,
+      );
       if (fortHit) {
-        if (wallDmg > 0) {
-          const breached = this.terrain.damageFortification(fortHit.id, wallDmg);
+        if (wallDmg > 0 && (!this.terrain.enclosure || (kind === ProjectileKind.BOULDER && armyId === 0))) {
+          // Give the garrison time to deploy. The enclosure uses a separate
+          // objective scale from optional single walls on other terrain.
+          const points = this.terrain.enclosure ? wallDmg * 0.08 : wallDmg;
+          const breached = this.terrain.damageFortification(fortHit.id, points);
           this.pushEvent(
             breached ? 'breach' : 'impact',
             x1,
@@ -1579,7 +1656,18 @@ export class BattleSimulation {
   private checkVictory(): void {
     let active0 = 0;
     let active1 = 0;
+    let latest = 0;
     for (const f of this.formations) {
+      const m = f.movement;
+      if (
+        f.aliveCount &&
+        (f.isRouting || Math.hypot(f.anchorX - m.progressX, f.anchorZ - m.progressZ) >= 2)
+      ) {
+        m.progressTick = this.tick;
+        m.progressX = f.anchorX;
+        m.progressZ = f.anchorZ;
+      }
+      latest = Math.max(latest, m.progressTick);
       if (f.aliveCount > 0 && !f.isRouting) {
         if (f.armyId === 0) active0 += f.aliveCount;
         else active1 += f.aliveCount;
@@ -1594,6 +1682,18 @@ export class BattleSimulation {
     } else if (active1 === 0) {
       this.winnerArmyId = 0;
       this.pushEvent('victory', 0, 0, 0, -1, `${this.scenario.armies[0].name} claims victory!`);
+    } else if (!this.projCount && (this.tick - latest) * FIXED_DT >= 90) {
+      // A pair of holds (or depleted stationary groups) can coexist
+      // indefinitely. No winner is inferred from numbers or elapsed time.
+      this.winnerArmyId = 2;
+      this.pushEvent(
+        'victory',
+        0,
+        0,
+        0,
+        -1,
+        'Stalemate. Neither side moved or exchanged attacks for 90 seconds.',
+      );
     }
   }
 
@@ -1636,8 +1736,32 @@ export class BattleSimulation {
 
   getArmySummaries(): [ArmySummary, ArmySummary] {
     const out: [ArmySummary, ArmySummary] = [
-      { armyId: 0, initial: 0, alive: 0, fighting: 0, routing: 0, casualties: 0, kills: 0, avgMorale: 0, avgCohesion: 0, avgStamina: 0 },
-      { armyId: 1, initial: 0, alive: 0, fighting: 0, routing: 0, casualties: 0, kills: 0, avgMorale: 0, avgCohesion: 0, avgStamina: 0 },
+      {
+        armyId: 0,
+        initial: 0,
+        alive: 0,
+        fighting: 0,
+        routing: 0,
+        withdrawn: 0,
+        casualties: 0,
+        kills: 0,
+        avgMorale: 0,
+        avgCohesion: 0,
+        avgStamina: 0,
+      },
+      {
+        armyId: 1,
+        initial: 0,
+        alive: 0,
+        fighting: 0,
+        routing: 0,
+        withdrawn: 0,
+        casualties: 0,
+        kills: 0,
+        avgMorale: 0,
+        avgCohesion: 0,
+        avgStamina: 0,
+      },
     ];
     const weight = [0, 0];
 
@@ -1645,16 +1769,20 @@ export class BattleSimulation {
       const s = out[f.armyId];
       s.initial += f.initialCount;
       // Decision metrics are sampled at 4Hz. Count current lifecycle flags for reporting.
-      let alive = 0, routing = 0;
+      let alive = 0,
+        routing = 0,
+        withdrawn = 0;
       for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
         const life = unpackLifecycle(this.identityPacked[i]);
         if (life <= LifecycleState.ROUTING) alive++;
         if (life === LifecycleState.ROUTING) routing++;
+        if (life === LifecycleState.WITHDRAWN) withdrawn++;
       }
-      s.alive += alive;
+      s.alive += alive + withdrawn;
+      s.withdrawn += withdrawn;
       s.routing += routing;
       s.fighting += alive - routing;
-      s.casualties += f.initialCount - alive;
+      s.casualties += f.initialCount - alive - withdrawn;
       s.kills += f.kills;
       s.avgMorale += f.morale * alive;
       s.avgCohesion += f.cohesion * alive;
@@ -1676,12 +1804,16 @@ export class BattleSimulation {
     let alive = 0;
     let routing = 0;
     let dead = 0;
+    let withdrawn = 0;
     for (let i = 0; i < this.agentCount; i++) {
       const life = unpackLifecycle(this.identityPacked[i]);
       if (life === LifecycleState.ALIVE) alive++;
       else if (life === LifecycleState.ROUTING) {
         alive++;
         routing++;
+      } else if (life === LifecycleState.WITHDRAWN) {
+        withdrawn++;
+        alive++;
       } else {
         dead++;
       }
@@ -1692,6 +1824,7 @@ export class BattleSimulation {
       aggregateSimulated: 0,
       alive,
       routing,
+      withdrawn,
       dead,
       activeProjectiles: this.projCount,
     };
@@ -1701,6 +1834,7 @@ export class BattleSimulation {
     let best = -1;
     let bestD2 = maxDist * maxDist;
     this.grid.forEachInRadius(x, z, maxDist, 0x3, 32, (idx) => {
+      if (unpackLifecycle(this.identityPacked[idx]) > LifecycleState.ROUTING) return;
       const dx = this.kinematicsA[idx * 4] - x;
       const dz = this.kinematicsA[idx * 4 + 1] - z;
       const d2 = dx * dx + dz * dz;
@@ -1775,42 +1909,45 @@ export class BattleSimulation {
       assumptions: { ...this.assumptions },
       fortHp: this.terrain.cloneFortificationHp(),
       formations: this.captureFormations(),
+      ...(this.scenario.commanders ? { orders: copyOrders(this.orders) } : {}),
     };
   }
 
   captureFormations(): SimSnapshot['formations'] {
     return this.formations.map((f) => ({
-        stance: f.stance,
-        aliveCount: f.aliveCount,
-        routingCount: f.routingCount,
-        engagedCount: f.engagedCount,
-        kills: f.kills,
-        deaths: f.deaths,
-        anchorX: f.anchorX,
-        anchorZ: f.anchorZ,
-        centroidX: f.centroidX,
-        centroidZ: f.centroidZ,
-        facing: f.facing,
-        targetFacing: f.targetFacing,
-        colsEff: f.colsEff,
-        cohesion: f.cohesion,
-        avgStamina: f.avgStamina,
-        morale: f.morale,
-        moraleBand: f.moraleBand,
-        isRouting: f.isRouting,
-        isShattered: f.isShattered,
-        routLockTimer: f.routLockTimer,
-        flankedFactor: f.flankedFactor,
-        recentKillsEma: f.recentKillsEma,
-        recentDeathsEma: f.recentDeathsEma,
-        targetFormationIdx: f.targetFormationIdx,
-        flankPhase: f.flankPhase,
-        lastCloseRanksTick: f.lastCloseRanksTick,
-      }));
+      stance: f.stance,
+      movement: copyMovement(f.movement),
+      aliveCount: f.aliveCount,
+      routingCount: f.routingCount,
+      engagedCount: f.engagedCount,
+      kills: f.kills,
+      deaths: f.deaths,
+      anchorX: f.anchorX,
+      anchorZ: f.anchorZ,
+      centroidX: f.centroidX,
+      centroidZ: f.centroidZ,
+      facing: f.facing,
+      targetFacing: f.targetFacing,
+      colsEff: f.colsEff,
+      cohesion: f.cohesion,
+      avgStamina: f.avgStamina,
+      morale: f.morale,
+      moraleBand: f.moraleBand,
+      isRouting: f.isRouting,
+      isShattered: f.isShattered,
+      routLockTimer: f.routLockTimer,
+      flankedFactor: f.flankedFactor,
+      recentKillsEma: f.recentKillsEma,
+      recentDeathsEma: f.recentDeathsEma,
+      targetFormationIdx: f.targetFormationIdx,
+      flankPhase: f.flankPhase,
+      lastCloseRanksTick: f.lastCloseRanksTick,
+    }));
   }
 
   restoreSnapshot(snap: SimSnapshot): void {
     Object.assign(this.assumptions, snap.assumptions);
+    this.orders = snap.orders ? copyOrders(snap.orders) : [[], []];
     this.tick = snap.tick;
     this.time = snap.time;
     this.rng.setState(snap.rngState);
@@ -1840,17 +1977,22 @@ export class BattleSimulation {
     this.terrain.restoreFortificationHp(snap.fortHp);
 
     for (let i = 0; i < this.formations.length && i < snap.formations.length; i++) {
-      Object.assign(this.formations[i], snap.formations[i]);
+      Object.assign(this.formations[i], snap.formations[i], {
+        movement: copyMovement(snap.formations[i].movement),
+      });
     }
     this.recentEvents.length = 0;
     this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
-
   }
 
   /** Includes immutable world inputs plus all future-affecting state, excluding derived caches and UI events. */
   getStateDigest(): string {
-    return digestState({ scenario: this.scenario, maxHp: this.maxHp, snapshot: this.captureSnapshot(),
-      formations: this.formations });
+    return digestState({
+      scenario: this.scenario,
+      maxHp: this.maxHp,
+      snapshot: this.captureSnapshot(),
+      formations: this.formations,
+    });
   }
 
   /** Partial, quantized HUD fingerprint retained for comparison with V1 benchmarks. */

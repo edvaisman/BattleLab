@@ -1,298 +1,346 @@
 import * as THREE from 'three';
 import type { BattlefieldTerrain } from '@battlelab/terrain';
 import type { BattleSimulation } from '@battlelab/simulation-core';
+import { angleDelta, type DisplayMotion } from './DisplayMotion.js';
 
 export type CameraMode = 'free' | 'ground' | 'topdown' | 'follow' | 'orbit';
 
-export class CameraController {
-  readonly camera: THREE.PerspectiveCamera;
-  mode: CameraMode = 'free';
+const { clamp } = THREE.MathUtils;
+const damp = (a: number, b: number, weight: number) => (Math.abs(a - b) < 1e-6 ? b : a + (b - a) * weight);
 
+export class CameraController {
+  mode: CameraMode = 'free';
   readonly position = new THREE.Vector3(0, 72, 165);
-  yaw = Math.PI; // looking toward -Z (0,0,0)
+  yaw = Math.PI;
   pitch = -0.38;
   followFormationIdx = 0;
 
-  private readonly touches = new Map<number, { x: number; z: number }>();
+  private readonly goal = this.position.clone();
+  private goalYaw = this.yaw;
+  private goalPitch = this.pitch;
+  private readonly aim = new THREE.Vector3();
+  private readonly direction = new THREE.Vector3();
+  private tracked = -1;
+  private trackedTick = -1;
+  private adjustSeconds = 0;
+  private lastMotion?: DisplayMotion;
+  private cut = -1;
+  private distanceFactor = 1;
+  private offset = 0;
+  private elevation = 0;
+  private readonly keys = new Set<string>();
+  private drag: 'look' | 'pan' | null = null;
+  private lastX = 0;
+  private lastY = 0;
+  private readonly touches = new Map<number, { x: number; y: number }>();
+
+  constructor(
+    readonly camera: THREE.PerspectiveCamera,
+    private readonly domElement: HTMLElement,
+  ) {
+    window.addEventListener('keydown', this.keyDown);
+    window.addEventListener('keyup', this.keyUp);
+    window.addEventListener('blur', this.cancelInput);
+    window.addEventListener('mousemove', this.mouseMove);
+    window.addEventListener('mouseup', this.mouseUp);
+    domElement.addEventListener('mousedown', this.mouseDown);
+    domElement.addEventListener('wheel', this.wheel, { passive: false });
+    domElement.addEventListener('contextmenu', this.noMenu);
+    for (const type of [
+      'pointerdown',
+      'pointermove',
+      'pointerup',
+      'pointercancel',
+      'lostpointercapture',
+    ] as const)
+      domElement.addEventListener(type, this.touch);
+    this.snap();
+  }
+
+  get locked() {
+    return this.mode === 'follow' || this.mode === 'orbit';
+  }
+  private readonly keyDown = (e: KeyboardEvent) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName ?? '')) return;
+    this.keys.add(e.code);
+  };
+  private readonly keyUp = (e: KeyboardEvent) => {
+    this.keys.delete(e.code);
+  };
+  private readonly cancelInput = () => {
+    this.keys.clear();
+    this.touches.clear();
+    this.drag = null;
+    this.goal.copy(this.position);
+    this.goalPitch = this.pitch;
+    this.goalYaw = this.mode === 'orbit' ? this.yaw - this.offset : this.yaw;
+  };
+  private readonly noMenu = (e: MouseEvent) => e.preventDefault();
+  private readonly mouseDown = (e: MouseEvent) => {
+    if (e.button !== 1 && e.button !== 2) return;
+    e.preventDefault();
+    this.drag = e.button === 2 ? 'look' : 'pan';
+    this.lastX = e.clientX;
+    this.lastY = e.clientY;
+  };
+  private readonly mouseUp = () => {
+    this.drag = null;
+  };
+  private readonly mouseMove = (e: MouseEvent) => {
+    if (!this.drag) return;
+    const dx = e.clientX - this.lastX,
+      dy = e.clientY - this.lastY;
+    this.lastX = e.clientX;
+    this.lastY = e.clientY;
+    this.move(dx, dy, this.drag === 'look');
+  };
+
+  private move(dx: number, dy: number, rotate: boolean) {
+    if (this.locked) {
+      this.adjustSeconds = 1.8;
+      this.offset -= dx * 0.006;
+      this.elevation = clamp(this.elevation + dy * 0.004, -0.18, 1);
+    } else if (rotate) {
+      this.goalYaw -= dx * 0.0042;
+      this.goalPitch = clamp(this.goalPitch - dy * 0.0042, -1.5, 0.85);
+    } else {
+      const scale = Math.max(8, this.goal.y) / Math.max(1, this.domElement.clientHeight);
+      const c = Math.cos(this.yaw),
+        s = Math.sin(this.yaw);
+      this.goal.x += (dx * c + dy * s) * scale;
+      this.goal.z += (-dx * s + dy * c) * scale;
+    }
+  }
+
+  private zoom(factor: number) {
+    if (this.locked) {
+      this.adjustSeconds = 1.8;
+      this.distanceFactor = clamp(this.distanceFactor * factor, 0.35, 3);
+    } else if (this.mode === 'topdown') {
+      this.goal.y = clamp(this.goal.y * factor, 35, 480);
+    } else if (this.mode === 'free') {
+      this.camera.getWorldDirection(this.direction);
+      this.goal.addScaledVector(this.direction, Math.max(18, this.goal.y) * (1 - factor));
+    }
+  }
+  private readonly wheel = (e: WheelEvent) => {
+    e.preventDefault();
+    const pixels = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? this.domElement.clientHeight : 1);
+    this.zoom(Math.exp(clamp(pixels, -360, 360) * 0.0018));
+  };
   private readonly touch = (e: PointerEvent) => {
     if (e.pointerType !== 'touch') return;
-    if (e.type === 'pointerup' || e.type === 'pointercancel') {
+    if (e.type === 'pointerdown') {
+      if (this.touches.size >= 2) return;
+      this.domElement.setPointerCapture(e.pointerId);
+      this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      return;
+    }
+    if (e.type !== 'pointermove') {
       this.touches.delete(e.pointerId);
       return;
     }
-    const before = this.touches.get(e.pointerId);
-    const next = { x: e.clientX, z: e.clientY };
-    this.touches.set(e.pointerId, next);
-    if (!before) {
-      this.domElement.setPointerCapture(e.pointerId);
-      return;
-    }
-    const dx = next.x - before.x,
-      dz = next.z - before.z;
-    const other = [...this.touches.values()].find((p) => p !== next);
-    if (other && this.mode !== 'ground') {
-      const old = Math.hypot(other.x - before.x, other.z - before.z);
-      const ratio = old / Math.max(1, Math.hypot(other.x - next.x, other.z - next.z));
-      if (old > 5) this.position.y = THREE.MathUtils.clamp(this.position.y * ratio, 4, 480);
-    } else if (this.mode === 'ground') {
-      this.yaw -= dx * 0.007;
-      this.pitch = THREE.MathUtils.clamp(this.pitch - dz * 0.007, -1.35, 0.75);
-    } else {
-      const scale = Math.max(8, this.position.y) / this.domElement.clientHeight;
-      this.position.x += (dx * Math.cos(this.yaw) + dz * Math.sin(this.yaw)) * scale;
-      this.position.z += (-dx * Math.sin(this.yaw) + dz * Math.cos(this.yaw)) * scale;
-    }
+    const p = this.touches.get(e.pointerId);
+    if (!p) return;
+    const dx = e.clientX - p.x,
+      dy = e.clientY - p.y;
+    if (this.touches.size === 2) {
+      for (const other of this.touches.values())
+        if (other !== p) {
+          const before = Math.hypot(other.x - p.x, other.y - p.y);
+          const after = Math.hypot(other.x - e.clientX, other.y - e.clientY);
+          if (Math.min(before, after) > 5) this.zoom(before / after);
+        }
+    } else this.move(dx, dy, this.mode === 'ground');
+    p.x = e.clientX;
+    p.y = e.clientY;
   };
-  private readonly keys = new Set<string>();
-  private isDraggingLook = false;
-  private isDraggingPan = false;
-  private lastX = 0;
-  private lastY = 0;
-  private readonly domElement: HTMLElement;
 
-  private readonly onKeyDownBound: (e: KeyboardEvent) => void;
-  private readonly onKeyUpBound: (e: KeyboardEvent) => void;
-  private readonly onMouseDownBound: (e: MouseEvent) => void;
-  private readonly onMouseMoveBound: (e: MouseEvent) => void;
-  private readonly onMouseUpBound: () => void;
-  private readonly onWheelBound: (e: WheelEvent) => void;
-  private readonly onContextMenuBound: (e: MouseEvent) => void;
-
-  constructor(camera: THREE.PerspectiveCamera, domElement: HTMLElement) {
-    this.camera = camera;
-    this.domElement = domElement;
-
-    this.onKeyDownBound = (e) => {
-      if (isInputElement(e.target)) return;
-      this.keys.add(e.code);
-    };
-    this.onKeyUpBound = (e) => {
-      this.keys.delete(e.code);
-    };
-    this.onMouseDownBound = (e) => {
-      if (e.button === 2) {
-        this.isDraggingLook = true;
-        this.lastX = e.clientX;
-        this.lastY = e.clientY;
-      } else if (e.button === 1) {
-        this.isDraggingPan = true;
-        this.lastX = e.clientX;
-        this.lastY = e.clientY;
-      }
-    };
-    this.onMouseMoveBound = (e) => {
-      const dx = e.clientX - this.lastX;
-      const dy = e.clientY - this.lastY;
-      this.lastX = e.clientX;
-      this.lastY = e.clientY;
-
-      if (this.isDraggingLook) {
-        this.yaw -= dx * 0.0042;
-        this.pitch = Math.max(-1.45, Math.min(0.85, this.pitch - dy * 0.0042));
-      } else if (this.isDraggingPan) {
-        const panScale = Math.max(0.08, this.position.y * 0.0028);
-        const rightX = Math.cos(this.yaw);
-        const rightZ = -Math.sin(this.yaw);
-        const fwdX = Math.sin(this.yaw);
-        const fwdZ = Math.cos(this.yaw);
-        this.position.x -= (rightX * dx - fwdX * dy) * panScale;
-        this.position.z -= (rightZ * dx - fwdZ * dy) * panScale;
-      }
-    };
-    this.onMouseUpBound = () => {
-      this.isDraggingLook = false;
-      this.isDraggingPan = false;
-    };
-    this.onWheelBound = (e) => {
-      e.preventDefault();
-      if (this.mode === 'ground') return;
-      const zoomDir = Math.sign(e.deltaY);
-      const step = Math.max(4, this.position.y * 0.14) * zoomDir;
-      const fwd = new THREE.Vector3();
-      this.camera.getWorldDirection(fwd);
-      if (this.mode === 'topdown') {
-        this.position.y = Math.max(35, Math.min(480, this.position.y + step * 1.4));
-      } else {
-        this.position.addScaledVector(fwd, -step);
-      }
-    };
-    this.onContextMenuBound = (e) => e.preventDefault();
-
-    window.addEventListener('keydown', this.onKeyDownBound);
-    window.addEventListener('keyup', this.onKeyUpBound);
-    this.domElement.addEventListener('mousedown', this.onMouseDownBound);
-    window.addEventListener('mousemove', this.onMouseMoveBound);
-    window.addEventListener('mouseup', this.onMouseUpBound);
-    for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] as const)
-      this.domElement.addEventListener(type, this.touch);
-    this.domElement.addEventListener('wheel', this.onWheelBound, { passive: false });
-    this.domElement.addEventListener('contextmenu', this.onContextMenuBound);
-
-    this.applyCameraTransform();
-  }
-
-  setMode(mode: CameraMode, terrain: BattlefieldTerrain, sim?: BattleSimulation): void {
+  setMode(mode: CameraMode, terrain: BattlefieldTerrain, sim?: BattleSimulation) {
+    // Unlock the actual sight line. During a turn it can differ from the
+    // target bearing. Resetting either height or pitch here loses the subject.
+    if (mode === 'free' && this.locked) {
+      this.camera.getWorldDirection(this.direction);
+      this.yaw = Math.atan2(this.direction.x, this.direction.z);
+      this.pitch = Math.asin(clamp(this.direction.y, -1, 1));
+    }
     this.mode = mode;
+    this.tracked = -1;
+    this.offset = this.elevation = 0;
+    this.distanceFactor = 1;
     if (mode === 'topdown') {
       this.position.set(0, Math.min(340, terrain.width * 0.56), 28);
       this.yaw = Math.PI;
       this.pitch = -1.42;
     } else if (mode === 'ground') {
-      const gx = this.position.x * 0.35;
-      const gz = Math.max(-terrain.halfD * 0.45, Math.min(terrain.halfD * 0.45, this.position.z * 0.4));
-      this.position.set(gx, terrain.getHeight(gx, gz) + 1.85, gz);
+      const x = this.position.x * 0.35,
+        z = clamp(this.position.z * 0.4, -terrain.halfD * 0.45, terrain.halfD * 0.45);
+      this.position.set(x, terrain.getHeight(x, z) + 1.85, z);
       this.pitch = -0.04;
-    } else if (mode === 'free') {
-      if (this.position.y < 14) this.position.y = 48;
-      if (this.pitch < -1.1) this.pitch = -0.4;
-    } else if (mode === 'follow' && sim && sim.formations.length > 0) {
-      if (this.followFormationIdx < 0 || this.followFormationIdx >= sim.formations.length) {
-        this.followFormationIdx = 0;
-      }
+    } else if (this.locked && sim && !sim.formations[this.followFormationIdx]) {
+      this.followFormationIdx = 0;
     }
-    this.applyCameraTransform();
+    this.snap();
   }
 
-  frameScenario(terrain: BattlefieldTerrain): void {
+  frameScenario(terrain: BattlefieldTerrain) {
     const dist = Math.max(135, terrain.width * 0.32);
     this.mode = 'free';
     this.position.set(dist * 0.32, Math.max(62, terrain.width * 0.145), dist);
     this.yaw = Math.atan2(-this.position.x, -this.position.z);
     this.pitch = -0.4;
-    this.applyCameraTransform();
+    this.snap();
   }
 
-  focusPoint(x: number, z: number, terrain: BattlefieldTerrain): void {
+  focusPoint(x: number, z: number, terrain: BattlefieldTerrain) {
+    if (this.locked) return; // Target selection alone drives tracking modes.
     const h = terrain.getHeight(x, z);
     if (this.mode === 'ground') {
       this.position.set(x, h + 1.85, z);
-    } else if (this.mode === 'topdown') {
-      this.position.set(x, this.position.y, z + 15);
     } else {
-      const offsetDist = Math.max(38, Math.min(110, this.position.y * 1.4));
-      this.position.set(
-        x - Math.sin(this.yaw) * offsetDist,
-        Math.max(h + 24, this.position.y),
-        z - Math.cos(this.yaw) * offsetDist,
-      );
+      const top = this.mode === 'topdown';
+      const height = top ? this.position.y : Math.max(h + 24, this.position.y);
+      if (top) this.pitch = -1.42;
+      const dist = top ? (height - h) / Math.tan(-this.pitch) : clamp(height * 1.4, 38, 110);
+      this.position.set(x - Math.sin(this.yaw) * dist, height, z - Math.cos(this.yaw) * dist);
+      if (!top) this.pitch = -Math.atan2(height - h, dist);
     }
-    this.applyCameraTransform();
+    this.snap();
   }
 
-  update(dt: number, terrain: BattlefieldTerrain, sim: BattleSimulation): void {
-    const boost = this.keys.has('ShiftLeft') || this.keys.has('ShiftRight') ? 2.4 : 1.0;
-
-    if (this.mode === 'orbit') {
-      const f = sim.formations[this.followFormationIdx] ?? sim.formations[0];
-      this.yaw += dt * 0.14;
-      const radius = THREE.MathUtils.clamp(f.width * 0.7, 13, 52);
-      const x = f.centroidX - Math.sin(this.yaw) * radius,
-        z = f.centroidZ - Math.cos(this.yaw) * radius;
-      const h = terrain.getHeight(f.centroidX, f.centroidZ);
-      this.position.set(
-        x,
-        Math.max(terrain.getHeight(x, z) + 3, h + radius * 0.28 + Math.sin(this.yaw * 2) * 1.5),
-        z,
+  private updateTracking(
+    dt: number,
+    terrain: BattlefieldTerrain,
+    sim: BattleSimulation,
+    motion: DisplayMotion | undefined,
+    playing: boolean,
+  ) {
+    let form = sim.formations[this.followFormationIdx];
+    if (!form?.aliveCount) {
+      const replacement = sim.formations.reduce<typeof form | undefined>(
+        (best, f) => (f.aliveCount && (!best || f.engagedCount > best.engagedCount) ? f : best),
+        undefined,
       );
-      this.camera.position.copy(this.position);
-      this.camera.lookAt(f.centroidX, h + 1.4, f.centroidZ);
-      return;
+      if (!replacement) return;
+      form = replacement;
+      this.followFormationIdx = form.index;
     }
-    if (this.mode === 'follow') {
-      let form = sim.formations[this.followFormationIdx];
-      if (!form || form.aliveCount === 0) {
-        // Auto-select most intensely engaged living formation
-        form =
-          sim.formations.reduce<typeof form | undefined>((best, cur) => {
-            if (cur.aliveCount === 0) return best;
-            if (!best) return cur;
-            return cur.engagedCount > best.engagedCount ? cur : best;
-          }, undefined) ?? sim.formations[0];
-        if (form) this.followFormationIdx = form.index;
-      }
-      if (form) {
-        const y = terrain.getHeight(form.centroidX, form.centroidZ);
-        const backDist = Math.max(24, form.width * 0.65);
-        const sideAng = form.facing + Math.PI * 0.78;
-        const desiredX = form.centroidX + Math.sin(sideAng) * backDist;
-        const desiredZ = form.centroidZ + Math.cos(sideAng) * backDist;
-        const desiredY = Math.max(terrain.getHeight(desiredX, desiredZ) + 7.5, y + 14);
-        const lerpT = Math.min(1, dt * 3.5);
-        this.position.x += (desiredX - this.position.x) * lerpT;
-        this.position.y += (desiredY - this.position.y) * lerpT;
-        this.position.z += (desiredZ - this.position.z) * lerpT;
-        this.camera.position.copy(this.position);
-        this.camera.lookAt(form.centroidX, y + 2.2, form.centroidZ);
-        return;
-      }
-    }
-
-    // Keyboard movement (WASD + Arrows + Q/E vertical)
-    let moveFwd = 0;
-    let moveRight = 0;
-    let moveUp = 0;
-    if (this.keys.has('KeyW') || this.keys.has('ArrowUp')) moveFwd += 1;
-    if (this.keys.has('KeyS') || this.keys.has('ArrowDown')) moveFwd -= 1;
-    if (this.keys.has('KeyD') || this.keys.has('ArrowRight')) moveRight += 1;
-    if (this.keys.has('KeyA') || this.keys.has('ArrowLeft')) moveRight -= 1;
-    if (this.keys.has('KeyE')) moveUp += 1;
-    if (this.keys.has('KeyQ')) moveUp -= 1;
-
-    const baseSpeed = this.mode === 'ground' ? 12 : Math.max(28, this.position.y * 0.95);
-    const speed = baseSpeed * boost * dt;
-
-    if (moveFwd !== 0 || moveRight !== 0) {
-      const fwdX = Math.sin(this.yaw);
-      const fwdZ = Math.cos(this.yaw);
-      const rightX = -Math.cos(this.yaw);
-      const rightZ = Math.sin(this.yaw);
-      this.position.x += (fwdX * moveFwd + rightX * moveRight) * speed;
-      this.position.z += (fwdZ * moveFwd + rightZ * moveRight) * speed;
-    }
-
-    if (this.mode !== 'ground' && moveUp !== 0) {
-      this.position.y += moveUp * speed * 0.75;
-    }
-
-    // Clamp to playable horizon bounds and above ground surface
-    const maxBound = terrain.halfW * 1.18;
-    this.position.x = Math.max(-maxBound, Math.min(maxBound, this.position.x));
-    this.position.z = Math.max(-maxBound, Math.min(maxBound, this.position.z));
-
-    const groundY = terrain.getHeight(this.position.x, this.position.z);
-    if (this.mode === 'ground') {
-      const targetY = groundY + 1.85;
-      this.position.y += (targetY - this.position.y) * Math.min(1, dt * 12);
-    } else {
-      this.position.y = Math.max(groundY + 2.6, Math.min(480, this.position.y));
-    }
-
-    this.applyCameraTransform();
-  }
-
-  private applyCameraTransform(): void {
+    const rebase =
+      this.tracked !== form.index || this.lastMotion !== motion || this.cut !== (motion?.cut ?? 0);
+    if (!playing && !rebase && this.trackedTick === sim.tick && this.adjustSeconds <= 0) return;
+    const step = !playing && this.trackedTick !== sim.tick;
+    this.trackedTick = sim.tick;
+    this.adjustSeconds = Math.max(0, this.adjustSeconds - dt);
+    this.tracked = form.index;
+    this.lastMotion = motion;
+    this.cut = motion?.cut ?? 0;
+    const center = motion?.centers[form.index];
+    const x = center?.x ?? form.centroidX,
+      z = center?.z ?? form.centroidZ;
+    const orbit = this.mode === 'orbit';
+    const h = terrain.getHeight(x, z);
+    // Ease both ends of the sight line by elapsed time. No 4 Hz lookAt steps.
+    const weight = rebase || step ? 1 : 1 - Math.exp(-dt * 12);
+    this.aim.x = damp(this.aim.x, x, weight);
+    this.aim.y = damp(this.aim.y, h + (orbit ? 1.4 : 2.2), weight);
+    this.aim.z = damp(this.aim.z, z, weight);
+    if (orbit) {
+      if (playing) this.goalYaw += dt * 0.14;
+    } else this.goalYaw = (center?.yaw ?? form.facing) - Math.PI * 0.22;
+    const bearing = this.goalYaw + this.offset;
+    const turn = angleDelta(this.yaw, bearing);
+    this.yaw += Math.abs(turn) < 1e-6 ? turn : turn * (rebase || step ? 1 : 1 - Math.exp(-dt * 6));
+    const radius =
+      (orbit ? clamp(form.width * 0.7, 13, 52) : Math.max(24, form.width * 0.65)) * this.distanceFactor;
+    const px = x - Math.sin(this.yaw) * radius,
+      pz = z - Math.cos(this.yaw) * radius;
+    const py = Math.max(
+      terrain.getHeight(px, pz) + 3,
+      h + (orbit ? radius * 0.28 : 14 * this.distanceFactor) + this.elevation * radius,
+    );
+    this.position.x = damp(this.position.x, px, weight);
+    this.position.z = damp(this.position.z, pz, weight);
+    this.position.y = Math.max(
+      terrain.getHeight(this.position.x, this.position.z) + 2.6,
+      damp(this.position.y, py, weight),
+    );
     this.camera.position.copy(this.position);
-    const lookX = this.position.x + Math.sin(this.yaw) * Math.cos(this.pitch);
-    const lookY = this.position.y + Math.sin(this.pitch);
-    const lookZ = this.position.z + Math.cos(this.yaw) * Math.cos(this.pitch);
-    this.camera.lookAt(lookX, lookY, lookZ);
+    this.camera.lookAt(this.aim);
+    this.pitch = Math.atan2(
+      this.aim.y - this.position.y,
+      Math.hypot(this.aim.x - this.position.x, this.aim.z - this.position.z),
+    );
   }
 
-  dispose(): void {
-    window.removeEventListener('keydown', this.onKeyDownBound);
-    window.removeEventListener('keyup', this.onKeyUpBound);
-    this.domElement.removeEventListener('mousedown', this.onMouseDownBound);
-    window.removeEventListener('mousemove', this.onMouseMoveBound);
-    window.removeEventListener('mouseup', this.onMouseUpBound);
-    for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] as const)
+  update(
+    dt: number,
+    terrain: BattlefieldTerrain,
+    sim: BattleSimulation,
+    motion?: DisplayMotion,
+    playing = true,
+  ) {
+    if (this.locked) return this.updateTracking(dt, terrain, sim, motion, playing);
+    const axis = (forward: string, back: string) =>
+      Number(this.keys.has(forward)) - Number(this.keys.has(back));
+    const boost = this.keys.has('ShiftLeft') || this.keys.has('ShiftRight') ? 2.4 : 1;
+    const speed = (this.mode === 'ground' ? 12 : Math.max(28, this.goal.y * 0.95)) * boost * dt;
+    const f = clamp(axis('KeyW', 'KeyS') + axis('ArrowUp', 'ArrowDown'), -1, 1);
+    const r = clamp(axis('KeyD', 'KeyA') + axis('ArrowRight', 'ArrowLeft'), -1, 1);
+    const weight = 1 - Math.exp(-dt * 21);
+    this.yaw = damp(this.yaw, this.goalYaw, weight);
+    this.pitch = damp(this.pitch, this.goalPitch, weight);
+    this.goal.x = clamp(
+      this.goal.x + (Math.sin(this.yaw) * f - Math.cos(this.yaw) * r) * speed,
+      -terrain.halfW * 1.18,
+      terrain.halfW * 1.18,
+    );
+    this.goal.z = clamp(
+      this.goal.z + (Math.cos(this.yaw) * f + Math.sin(this.yaw) * r) * speed,
+      -terrain.halfD * 1.18,
+      terrain.halfD * 1.18,
+    );
+    this.position.x = damp(this.position.x, this.goal.x, weight);
+    this.position.z = damp(this.position.z, this.goal.z, weight);
+    const ground = terrain.getHeight(this.position.x, this.position.z);
+    if (this.mode === 'ground') {
+      this.position.y = Math.max(ground + 1, damp(this.position.y, ground + 1.85, 1 - Math.exp(-dt * 12)));
+    } else {
+      const floor = Math.max(ground + 1.85, this.mode === 'topdown' ? 35 : 0);
+      this.goal.y = clamp(this.goal.y + axis('KeyE', 'KeyQ') * speed * 0.75, floor, 480);
+      this.position.y = Math.max(floor, damp(this.position.y, this.goal.y, weight));
+    }
+    this.transform();
+  }
+
+  private snap() {
+    this.cancelInput();
+    this.transform();
+  }
+  private transform() {
+    this.camera.position.copy(this.position);
+    this.camera.lookAt(
+      this.position.x + Math.sin(this.yaw) * Math.cos(this.pitch),
+      this.position.y + Math.sin(this.pitch),
+      this.position.z + Math.cos(this.yaw) * Math.cos(this.pitch),
+    );
+  }
+  dispose() {
+    window.removeEventListener('keydown', this.keyDown);
+    window.removeEventListener('keyup', this.keyUp);
+    window.removeEventListener('blur', this.cancelInput);
+    window.removeEventListener('mousemove', this.mouseMove);
+    window.removeEventListener('mouseup', this.mouseUp);
+    this.domElement.removeEventListener('mousedown', this.mouseDown);
+    this.domElement.removeEventListener('wheel', this.wheel);
+    this.domElement.removeEventListener('contextmenu', this.noMenu);
+    for (const type of [
+      'pointerdown',
+      'pointermove',
+      'pointerup',
+      'pointercancel',
+      'lostpointercapture',
+    ] as const)
       this.domElement.removeEventListener(type, this.touch);
-    this.domElement.removeEventListener('wheel', this.onWheelBound);
-    this.domElement.removeEventListener('contextmenu', this.onContextMenuBound);
   }
-}
-
-function isInputElement(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  const tag = target.tagName;
-  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 }

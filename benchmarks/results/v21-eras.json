@@ -1,0 +1,35 @@
+[
+  {
+    "id": "bronze_encounter",
+    "total": 704,
+    "models": [
+      "egyptian",
+      "hittite"
+    ],
+    "art": 634,
+    "lod": "0 / 0 / 72 / 562",
+    "resources": "39 / 11"
+  },
+  {
+    "id": "han_exercise",
+    "total": 576,
+    "models": [
+      "han",
+      "han_archer"
+    ],
+    "art": 564,
+    "lod": "0 / 0 / 103 / 461",
+    "resources": "41 / 12"
+  },
+  {
+    "id": "modern_arena",
+    "total": 384,
+    "models": [
+      "modern_heavy",
+      "modern_light"
+    ],
+    "art": 337,
+    "lod": "0 / 0 / 109 / 228",
+    "resources": "39 / 12"
+  }
+]

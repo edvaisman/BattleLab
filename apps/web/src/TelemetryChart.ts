@@ -84,7 +84,7 @@ export class TelemetryChart {
     drawSeries((s) => s.army1Cohesion, 1, color1, true);
 
     // Alive population curves (solid)
-    drawSeries((s) => s.army0Alive, yMax, color0, false);
-    drawSeries((s) => s.army1Alive, yMax, color1, false);
+    drawSeries((s) => s.army0Alive - s.army0Withdrawn, yMax, color0, false);
+    drawSeries((s) => s.army1Alive - s.army1Withdrawn, yMax, color1, false);
   }
 }

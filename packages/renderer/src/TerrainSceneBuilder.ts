@@ -5,8 +5,6 @@ import { createTerrainDetailTexture } from './ProceduralTextures.js';
 
 export interface FortificationVisual {
   id: number;
-  intactGroup: THREE.Group;
-  rubbleGroup: THREE.Group;
   baseY: number;
   fullHeight: number;
   lastHpRatio: number;
@@ -119,8 +117,8 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
   if (detailTex) disposables.push(detailTex);
   const terrMat = new THREE.MeshStandardMaterial({
     vertexColors: true,
-    map: detailTex ?? undefined,
-    bumpMap: detailTex ?? undefined,
+    map: detailTex,
+    bumpMap: detailTex,
     bumpScale: 0.045,
     roughness: 0.94,
     metalness: 0.02,
@@ -344,78 +342,100 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
 
   // 6. Destructible Stone Fortifications (Walls, Towers, Gatehouse + Rubble Breaches)
   const fortificationVisuals: FortificationVisual[] = [];
+  // Batch the entire perimeter into one box mesh and one rubble mesh.
+  // The transform tables only change on damage, a breach or a seek.
+  let updateWalls: ((t: BattlefieldTerrain) => void) | undefined;
   if (terrain.fortifications.length > 0) {
-    const stoneMat = new THREE.MeshStandardMaterial({ color: '#9c9588', roughness: 0.92, flatShading: true });
-    const darkStoneMat = new THREE.MeshStandardMaterial({
-      color: '#767066',
-      roughness: 0.95,
-      flatShading: true,
-    });
-    const gateWoodMat = new THREE.MeshStandardMaterial({ color: '#5c3c22', roughness: 0.88 });
-    disposables.push(stoneMat, darkStoneMat, gateWoodMat);
-
-    for (const seg of terrain.fortifications) {
-      const intactGroup = new THREE.Group();
-      intactGroup.position.set(seg.centerX, seg.baseY, seg.centerZ);
-
-      const mainGeo = new THREE.BoxGeometry(seg.length - 0.2, seg.height, seg.thickness);
-      const mainMesh = new THREE.Mesh(mainGeo, seg.isGate ? gateWoodMat : stoneMat);
-      mainMesh.position.y = seg.height * 0.5 - 0.6;
-      mainMesh.castShadow = true;
-      mainMesh.receiveShadow = true;
-      intactGroup.add(mainMesh);
-      disposables.push(mainGeo);
-
-      // Crenelated merlons along top
-      const merlonCount = Math.max(3, Math.floor(seg.length / 4.2));
-      const merlonGeo = new THREE.BoxGeometry(1.7, 1.35, 1.1);
-      disposables.push(merlonGeo);
-      for (let m = 0; m < merlonCount; m++) {
-        const mx = -seg.length * 0.42 + (m / Math.max(1, merlonCount - 1)) * (seg.length * 0.84);
-        const merlon = new THREE.Mesh(merlonGeo, darkStoneMat);
-        merlon.position.set(mx, seg.height + 0.05, seg.thickness * 0.42);
-        merlon.castShadow = true;
-        intactGroup.add(merlon);
-      }
-
-      if (seg.isGate) {
-        // Stone lintel arch above wooden gate
-        const archGeo = new THREE.BoxGeometry(seg.length + 0.6, 2.2, seg.thickness + 0.8);
-        const arch = new THREE.Mesh(archGeo, stoneMat);
-        arch.position.y = seg.height - 0.6;
-        intactGroup.add(arch);
-        disposables.push(archGeo);
-      }
-
-      // Passable rubble pile shown once breached
-      const rubbleGroup = new THREE.Group();
-      rubbleGroup.position.set(seg.centerX, seg.baseY, seg.centerZ);
-      rubbleGroup.visible = seg.breached;
-      const rubGeo = new THREE.DodecahedronGeometry(1.7, 0);
-      disposables.push(rubGeo);
-      for (let k = 0; k < 7; k++) {
-        const rx = -seg.length * 0.38 + (k / 6) * seg.length * 0.76;
-        const rz = (((k * 37) % 10) - 5) * 0.35;
-        const chunk = new THREE.Mesh(rubGeo, darkStoneMat);
-        chunk.position.set(rx, 0.35, rz);
-        chunk.scale.set(1.3, 0.42 + (k % 3) * 0.14, 1.15);
-        chunk.rotation.set(k * 0.4, k * 1.1, k * 0.25);
-        chunk.receiveShadow = true;
-        rubbleGroup.add(chunk);
-      }
-
-      intactGroup.visible = !seg.breached;
-      group.add(intactGroup, rubbleGroup);
+    const count = terrain.fortifications.length;
+    const merlons = (length: number) => Math.max(3, Math.floor(length / 4.2));
+    const capacity = terrain.fortifications.reduce((n, w) => n + merlons(w.length) + 3, 0);
+    const masonry = new THREE.MeshStandardMaterial({ roughness: 0.92, flatShading: true });
+    const boxes = new THREE.InstancedMesh(new THREE.BoxGeometry(), masonry, capacity);
+    const rubble = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1.7, 0), masonry, 7 * count);
+    boxes.castShadow = true;
+    boxes.receiveShadow = rubble.receiveShadow = true;
+    group.add(boxes, rubble);
+    disposables.push(boxes, rubble, boxes.geometry, rubble.geometry, masonry);
+    const pose = new THREE.Object3D();
+    const stone = new THREE.Color('#a89f8e'),
+      dark = new THREE.Color('#736a5b'),
+      wood = new THREE.Color('#794328');
+    for (const w of terrain.fortifications) {
       fortificationVisuals.push({
-        id: seg.id,
-        intactGroup,
-        rubbleGroup,
-        baseY: seg.baseY,
-        fullHeight: seg.height,
-        lastHpRatio: 1,
-        wasBreached: seg.breached,
+        id: w.id,
+        baseY: w.baseY,
+        fullHeight: w.height,
+        lastHpRatio: -1,
+        wasBreached: false,
       });
     }
+    updateWalls = (t) => {
+      let dirty = false;
+      for (const v of fortificationVisuals) {
+        const w = t.fortifications[v.id];
+        const ratio = w.hp / w.maxHp;
+        if (w.breached !== v.wasBreached || Math.abs(v.lastHpRatio - ratio) > 0.01) {
+          v.wasBreached = w.breached;
+          v.lastHpRatio = ratio;
+          dirty = true;
+        }
+      }
+      if (!dirty) return;
+      boxes.count = rubble.count = 0;
+      for (const w of t.fortifications) {
+        const vertical = w.x0 === w.x1;
+        const normal = w.face === 'west' || w.face === 'back' ? -1 : 1;
+        const h = w.height * (0.48 + 0.52 * Math.max(0.35, w.hp / w.maxHp));
+        const place = (along: number, y: number, across: number) => {
+          pose.position.set(
+            w.centerX + (vertical ? across * normal : along),
+            w.baseY + y,
+            w.centerZ + (vertical ? along : across * normal),
+          );
+        };
+        if (w.breached) {
+          for (let j = 0; j < 7; j++) {
+            place((j / 6 - 0.5) * w.length * 0.76, 0.35, (((j * 37) % 10) - 5) * 0.35);
+            pose.scale.set(1.3, 0.42 + (j % 3) * 0.14, 1.15);
+            pose.rotation.set(j * 0.4, j * 1.1, j * 0.25);
+            pose.updateMatrix();
+            rubble.setColorAt(rubble.count, dark);
+            rubble.setMatrixAt(rubble.count++, pose.matrix);
+          }
+          continue;
+        }
+        const box = (
+          x: number,
+          y: number,
+          z: number,
+          l: number,
+          height: number,
+          d: number,
+          color: THREE.Color,
+        ) => {
+          place(x, y, z);
+          pose.rotation.set(0, 0, 0);
+          pose.scale.set(vertical ? d : l, height, vertical ? l : d);
+          pose.updateMatrix();
+          boxes.setColorAt(boxes.count, color);
+          boxes.setMatrixAt(boxes.count++, pose.matrix);
+        };
+        // Foundations extend below the slope to avoid daylight under a wall.
+        box(0, h / 2 - 1.5, 0, w.length + 0.04, h + 3, w.thickness, w.isGate ? wood : stone);
+        box(0, h - 0.35, 0, w.length, 0.8, w.thickness + 0.55, dark);
+        if (w.isGate) box(0, h - 0.35, 0, w.length + 0.6, 1.6, w.thickness + 1, stone);
+        const n = merlons(w.length);
+        for (let j = 0; j < n; j++)
+          box(((j + 0.5) / n - 0.5) * w.length, h + 0.62, w.thickness * 0.4, 1.8, 1.35, 1.1, stone);
+      }
+      for (const mesh of [boxes, rubble]) {
+        mesh.instanceMatrix.needsUpdate = true;
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+        mesh.visible = mesh.count > 0;
+        mesh.computeBoundingSphere();
+      }
+    };
+    updateWalls(terrain);
   }
 
   return {
@@ -429,23 +449,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
       if (waterMesh) {
         waterMesh.position.y = curTerrain.waterLevel + Math.sin(timeSec * 1.6) * 0.06;
       }
-      for (let i = 0; i < fortificationVisuals.length; i++) {
-        const fv = fortificationVisuals[i];
-        const seg = curTerrain.fortifications[i];
-        if (!seg) continue;
-        if (seg.breached !== fv.wasBreached) {
-          fv.wasBreached = seg.breached;
-          fv.intactGroup.visible = !seg.breached;
-          fv.rubbleGroup.visible = seg.breached;
-        }
-        if (!seg.breached) {
-          const ratio = Math.max(0.35, seg.hp / Math.max(1, seg.maxHp));
-          if (Math.abs(ratio - fv.lastHpRatio) > 0.01) {
-            fv.lastHpRatio = ratio;
-            fv.intactGroup.scale.y = 0.48 + 0.52 * ratio;
-          }
-        }
-      }
+      updateWalls?.(curTerrain);
     },
     dispose() {
       for (const d of disposables) d.dispose();

@@ -5,18 +5,17 @@ export type UnitTypeId =
   | 'sword_cohort'
   | 'archers'
   | 'cavalry'
-  | 'siege_onager';
+  | 'siege_onager'
+  | 'egyptian_infantry'
+  | 'hittite_infantry'
+  | 'han_infantry'
+  | 'han_archers'
+  | 'modern_light_infantry'
+  | 'modern_heavy_infantry';
 
 export type UnitRole = 'melee' | 'polearm' | 'ranged' | 'cavalry' | 'siege';
 
-export type FormationShape =
-  | 'line'
-  | 'shieldwall'
-  | 'phalanx'
-  | 'wedge'
-  | 'loose'
-  | 'square'
-  | 'column';
+export type FormationShape = 'line' | 'shieldwall' | 'phalanx' | 'wedge' | 'loose' | 'square' | 'column';
 
 export type TacticalStance =
   | 'advance'
@@ -36,17 +35,15 @@ export type TerrainPreset =
 
 export type BattlefieldSize = 'small' | 'medium' | 'large';
 
-export type EpistemicCategory =
-  | 'empirical'
-  | 'historical_interpretation'
-  | 'game_abstraction';
+export type EpistemicCategory = 'empirical' | 'historical_interpretation' | 'game_abstraction';
 
 export type ArmyId = 0 | 1;
 
 export interface UnitVisualStyle {
-  helmet: 'galea' | 'corinthian' | 'kettle' | 'conical' | 'hood' | 'plumed' | 'crew';
+  helmet: 'galea' | 'corinthian' | 'kettle' | 'conical' | 'hood' | 'plumed' | 'crew' | 'visor';
+  kit?: ModelKit;
   shield: 'none' | 'buckler' | 'hoplon' | 'scutum' | 'kite';
-  weapon: 'gladius' | 'spear' | 'sarissa' | 'bow' | 'lance' | 'axe' | 'onager';
+  weapon: 'gladius' | 'spear' | 'sarissa' | 'bow' | 'lance' | 'axe' | 'onager' | 'pulse';
   hasCape: boolean;
   isMounted: boolean;
   isSiegeEngine: boolean;
@@ -96,7 +93,18 @@ export interface FactionDefinition {
   primaryColor: string;
   secondaryColor: string;
   shieldColor: string;
-  bannerSymbol: 'eagle' | 'crescent' | 'lambda' | 'sun' | 'cross' | 'horse';
+  defaultUnit?: UnitTypeId;
+  bannerSymbol:
+    | 'eagle'
+    | 'crescent'
+    | 'lambda'
+    | 'sun'
+    | 'cross'
+    | 'horse'
+    | 'lotus'
+    | 'seal'
+    | 'bolt'
+    | 'chevrons';
   description: string;
 }
 
@@ -124,12 +132,36 @@ export interface ArmyConfig {
 }
 
 export const MODEL_NAMES = {
-  auto: 'Match faction', procedural: 'Original V1', rome: 'Roman cohort',
-  athens: 'Athenian hoplite', carthage: 'Carthaginian infantry', medieval: 'Norse infantry'
+  auto: 'Match unit or faction',
+  procedural: 'Built-in shapes',
+  rome: 'Roman cohort',
+  athens: 'Athenian hoplite',
+  carthage: 'Carthaginian infantry',
+  medieval: 'Norse infantry',
+  egyptian: 'New Kingdom infantry',
+  hittite: 'Hittite infantry',
+  han: 'Han infantry',
+  han_archer: 'Han archer',
+  modern_light: 'Light arena suit',
+  modern_heavy: 'Heavy arena suit',
 } as const;
 export type ModelId = keyof typeof MODEL_NAMES;
+export type ModelKit = Exclude<ModelId, 'auto' | 'procedural'>;
+
+export interface CommanderTraits {
+  aggression: number;
+  creativity: number;
+  discipline: number;
+}
+
+// Null keeps the scenario author's original orders on that side.
+export interface Commanders {
+  version: 1;
+  sides: [CommanderTraits | null, CommanderTraits | null];
+}
 
 export interface FormationPlacement {
+  pinned?: boolean;
   model?: ModelId;
   tempo?: number;
   spacing?: number;
@@ -197,6 +229,7 @@ export interface ScenarioV1 {
   formations: FormationPlacement[];
   assumptions: SimulationAssumptions;
   historicalNote?: HistoricalNote;
+  commanders?: Commanders;
 }
 
 export interface ValidationResult<T> {

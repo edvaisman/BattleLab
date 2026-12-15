@@ -1,17 +1,42 @@
+import eraUnits from '../../../content/units/v2-units.json' with { type: 'json' };
+import eraFactions from '../../../content/factions/v2-factions.json' with { type: 'json' };
 import units from '../../../content/units/v1-units.json' with { type: 'json' };
 import formations from '../../../content/formations/v1-formations.json' with { type: 'json' };
 import factions from '../../../content/factions/v1-factions.json' with { type: 'json' };
+import { MODEL_NAMES } from './types.js';
 import type {
   AssumptionMetadata,
   BattlefieldSize,
+  CommanderTraits,
   FactionDefinition,
   FormationShape,
   FormationTemplate,
+  ModelId,
   SimulationAssumptions,
   TerrainPreset,
   UnitDefinition,
   UnitTypeId,
 } from './types.js';
+
+export const COMMAND_STYLES = {
+  Daring: { aggression: 95, creativity: 90, discipline: 25 },
+  Inventive: { aggression: 60, creativity: 100, discipline: 45 },
+  Balanced: { aggression: 50, creativity: 50, discipline: 50 },
+  Disciplined: { aggression: 45, creativity: 25, discipline: 95 },
+  Cautious: { aggression: 15, creativity: 35, discipline: 85 },
+} as const satisfies Record<string, CommanderTraits>;
+
+export function commanderName(traits: CommanderTraits | null | undefined) {
+  if (!traits) return 'Original';
+  return (
+    Object.entries(COMMAND_STYLES).find(
+      ([, t]) =>
+        t.aggression === traits.aggression &&
+        t.creativity === traits.creativity &&
+        t.discipline === traits.discipline,
+    )?.[0] ?? 'Custom'
+  );
+}
 
 export const DEFAULT_ASSUMPTIONS: SimulationAssumptions = {
   moraleImpact: 1.0,
@@ -83,7 +108,7 @@ export const ASSUMPTION_METADATA: AssumptionMetadata[] = [
     step: 0.1,
     unit: '×',
     explanation:
-      'Abstract scalar on arrow and siege projectile damage, allowing experiments between low-lethality harassment and decisive missile volleys.',
+      'Abstract scalar on arrow, arena pulse and siege projectile damage, allowing experiments between low-lethality harassment and decisive missile volleys.',
   },
   {
     key: 'cohesionStrength',
@@ -143,7 +168,7 @@ export const TERRAIN_PRESET_LABELS: Record<TerrainPreset, { name: string; descri
   hilltop_fortress: {
     name: 'Hilltop Fortress',
     description:
-      'Elevated ridge crowned by a destructible stone curtain wall, central gatehouse, and flanking towers.',
+      'An enclosed courtyard with four destructible walls, a central gatehouse and towers.',
   },
 };
 
@@ -155,10 +180,26 @@ export const UNIT_TYPE_IDS: UnitTypeId[] = [
   'archers',
   'cavalry',
   'siege_onager',
+  'egyptian_infantry',
+  'hittite_infantry',
+  'han_infantry',
+  'han_archers',
+  'modern_light_infantry',
+  'modern_heavy_infantry',
 ];
 
 // Versioned JSON is the single source for packaged content.
-export const UNIT_CATALOG = units as Record<UnitTypeId, UnitDefinition>;
+export const UNIT_CATALOG = { ...units, ...eraUnits } as Record<UnitTypeId, UnitDefinition>;
 export const UNIT_BY_NUMERIC_ID: UnitDefinition[] = UNIT_TYPE_IDS.map((id) => UNIT_CATALOG[id]);
 export const FORMATION_TEMPLATES = formations as Record<FormationShape, FormationTemplate>;
-export const FACTION_CATALOG = factions as Record<string, FactionDefinition>;
+export const FACTION_CATALOG = { ...factions, ...eraFactions } as Record<string, FactionDefinition>;
+
+// Explicit art overrides must share the unit's animation family.
+export function supportsModel(unit: UnitTypeId, model: ModelId): boolean {
+  if (!Object.hasOwn(UNIT_CATALOG, unit) || !Object.hasOwn(MODEL_NAMES, model)) return false;
+  if (model === 'auto' || model === 'procedural') return true;
+  const def = UNIT_CATALOG[unit];
+  if (model === 'modern_light' || model === 'modern_heavy') return def.visual.weapon === 'pulse';
+  if (model === 'han_archer') return def.visual.weapon === 'bow';
+  return def.role === 'melee' || def.role === 'polearm';
+}

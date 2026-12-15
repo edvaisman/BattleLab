@@ -23,7 +23,7 @@
       <header id="top-bar" class="glass-panel">
         <div class="brand-group">
           <h1 class="brand-title">BATTLELAB</h1>
-          <span class="version-tag">V2</span>
+          <span class="version-tag">V2.1</span>
           <select id="preset-select" aria-label="Select Battle Scenario Preset" title="Load a built-in historical or benchmark scenario"></select>
           <div class="segmented" role="group" aria-label="Workspace mode">
             <button id="mode-edit-btn" class="seg-btn active" type="button" title="Position and rotate formations on the 3D battlefield">Edit</button>
@@ -31,7 +31,7 @@
           </div>
         </div>
 
-        <div class="battle-balance">
+        <div class="battle-balance" aria-label="Soldiers still on the field">
           <div class="army-readout left">
             <span id="army0-dot" class="color-dot"></span>
             <span id="army0-name" class="army-name">Army 1</span>
@@ -67,6 +67,33 @@
           <button id="help-btn"  class="ghost-btn" type="button" title="Camera & Keyboard Shortcuts">?</button>
         </div>
       </header>
+
+      <section id="briefing" class="glass-panel" aria-label="Battle briefing">
+        <button id="brief-toggle" type="button" aria-expanded="true" aria-controls="brief-content">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 18V2m0 1c5-4 9 4 14 0v9c-5 4-9-4-14 0"/>
+          </svg>
+          <strong>Battle briefing</strong>
+          <span id="brief-status"></span>
+          <svg class="brief-chevron" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <div id="brief-content">
+          <button type="button" id="brief-breakdown" aria-expanded="false" aria-controls="brief-details" title="Sum of unit counts multiplied by their base health. Open for unit mix and orders.">
+            <span id="share-0"></span><span class="strength-track"><i></i><i></i></span><span id="share-1"></span>
+            <span class="strength-label">Starting strength <span aria-hidden="true">ⓘ</span></span>
+          </button>
+          <div id="brief-details" hidden>
+            <p>Each side’s share of total starting health. Multiply the number of each unit by its base HP and add the results. This measure excludes terrain, commander choices and individual variation.</p>
+            <div class="brief-grid" id="brief-totals"></div>
+          </div>
+          <div class="brief-grid" id="brief-sides"></div>
+          <div class="brief-foot">
+            <button id="brief-compare" type="button" aria-controls="brief-details" aria-expanded="false">Plan &amp; unit mix</button>
+            <button id="brief-restore" type="button" hidden>Restore original</button>
+            <span id="brief-readonly" hidden>Reset to edit</span>
+          </div>
+        </div>
+      </section>
 
       <!-- Left Collapsible Drawer: Scenario & Formation Editor -->
       <aside id="left-drawer" class="drawer left-drawer glass-panel" aria-label="Scenario Editor">
@@ -105,7 +132,7 @@
             <span id="total-agents-badge" class="mono-num muted">0 agents</span>
           </div>
           <p class="helper-tip hidden" id="setup-lock">Reset to edit. Reviewing preserves history until you play or step from an earlier tick.</p>
-          <input type="search" id="filter-units" class="text-input" placeholder="Filter formations or factions" aria-label="Filter formations or factions">
+          <input type="search" id="filter-units" class="text-input" placeholder="Filter formations, factions or eras" aria-label="Filter formations, factions or eras">
           <div id="formation-list"  class="formation-list"></div>
 
           <div id="formation-inspector" class="sub-card">
@@ -121,10 +148,13 @@
                 Name
                 <input id="edit-form-name" class="text-input" type="text" maxlength="60" />
               </label>
+              <label class="brief-pin"><input type="checkbox" id="pin-formation"> Keep my layout and orders</label>
+              <p id="plan-override" class="helper-tip" hidden></p>
               <label class="field-label">
                 Unit Archetype
-                <select id="edit-form-unit" class="select-input"></select>
+                <select id="edit-form-unit" class="select-input" aria-describedby="unit-description"></select>
               </label>
+              <p class="helper-tip" id="unit-description"></p>
               <label class="field-label">
                 <span>Soldiers <strong id="edit-form-count-val" class="mono-num">100</strong></span>
                 <input id="edit-form-count" type="range" min="10" max="2500" step="10" />
@@ -175,6 +205,16 @@
               Battlefield Preset
               <select id="terrain-preset-select" class="select-input"></select>
             </label>
+            <div id="fortress-setup" class="hidden">
+              <label class="field-label">Fortress armies
+                <select id="fortress-roster" class="select-input">
+                  <option value="hilltop_siege">Siege &amp; garrison · 2,030</option>
+                  <option value="siege_10k">Grand Siege · 10,000 · Large</option>
+                  <option value="keep">Keep current armies</option>
+                </select>
+              </label>
+              <p class="helper-tip" id="fortress-hint"></p>
+            </div>
             <label class="field-label">
               Battlefield Dimensions
               <select id="terrain-size-select" class="select-input">
@@ -224,9 +264,9 @@
             <div id="io-status" class="status-note" role="status"></div>
           </div>
           <div class="divider-line"></div>
-          <p class="helper-tip">Millennium A.D. art © 2015 The Council of Modders, Fallen Empire Studio, Scion Development. 0 A.D. art © 2009 <a href="https://wildfiregames.com/" target="_blank" rel="noopener">Wildfire Games</a>, adapted by BattleLab under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.
+          <p class="helper-tip">Aristeia and Millennium A.D. art © 2015 The Council of Modders, Fallen Empire Studio, Scion Development. 0 A.D. art © 2009 <a href="https://wildfiregames.com/" target="_blank" rel="noopener">Wildfire Games</a>, adapted by BattleLab under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.
             <a href="https://github.com/edvaisman/BattleLab/blob/main/ATTRIBUTIONS.md" target="_blank" rel="noopener">All credits and changes</a></p>
-          <p class="helper-tip">Sound effects by <a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">Kenney</a> (CC0). Wind and horn tones are synthesized.</p>
+          <p class="helper-tip">Sound effects by <a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">Kenney</a> (CC0). Wind, horn and arena tones are synthesized.</p>
           <p class="helper-tip"><a href="https://github.com/edvaisman/BattleLab/blob/main/docs/historical/v1-scenarios-dossier.md#sources-and-scope-for-v2" target="_blank" rel="noopener">Historical sources and uncertainties</a>. Notes describe the original presets. Edited scenarios use uncalibrated game rules.</p>
           <div id="historical-dossier"   class="dossier-box"></div>
         </div>
@@ -242,21 +282,22 @@
 
         <div id="right-stats" class="tab-pane active">
           <div class="section-label">
-            <span>Population &amp; Morale Curves</span>
+            <span>On field &amp; cohesion</span>
             <div class="btn-row-tight">
               <button id="export-csv-btn" class="ghost-btn xs" type="button">CSV</button>
               <button id="export-json-btn" class="ghost-btn xs" type="button">JSON</button>
             </div>
           </div>
+          <div id="gate-status" class="acc-row hidden"><span>Fortress gate</span><strong id="gate-progress"></strong></div>
           <canvas id="telemetry-chart" class="chart-canvas" width="286" height="145"></canvas>
           <div class="chart-legend">
-            <span><i class="leg-swatch solid"></i> Population</span>
+            <span><i class="leg-swatch solid"></i> On field</span>
             <span><i class="leg-swatch dashed"></i> Cohesion</span>
           </div>
 
           <div class="section-label mt-8">
             <span>Formation States</span>
-            <span class="muted">Click to follow</span>
+            <span class="muted">Click to focus</span>
           </div>
           <div id="live-formations-table" class="live-form-list"></div>
         </div>
@@ -292,7 +333,7 @@
 
           <div class="section-label mt-10"><span>Population Accounting</span></div>
           <div class="accounting-list mono-num">
-            <div class="acc-row"><span>Historical instances</span><strong id="perf-art"></strong></div>
+            <div class="acc-row"><span>Animated kit instances</span><strong id="perf-art"></strong></div>
             <div class="acc-row"><span>Near / mid / far / tiny</span><strong id="perf-lod"></strong></div>
             <div class="acc-row"><span>Culled / fallen hidden</span><strong id="perf-culled"></strong></div>
             <div class="acc-row"><span>Triangles / unit upload</span><strong id="perf-geometry"></strong></div>
@@ -307,6 +348,7 @@
             <div class="acc-row"><span>Aggregate Simulated</span><strong id="acc-agg">0</strong></div>
             <div class="acc-row"><span>Submitted agents</span><strong id="acc-rendered">0</strong></div>
             <div class="acc-row"><span>Alive / Routing</span><strong id="acc-alive">0 / 0</strong></div>
+            <div class="acc-row"><span>Withdrew alive</span><strong id="acc-withdrawn">0</strong></div>
             <div class="acc-row"><span>Active Projectiles</span><strong id="acc-proj">0</strong></div>
             <div class="acc-row"><span>Partial fingerprint</span><strong id="acc-hash">00000000</strong></div>
           </div>
@@ -400,6 +442,7 @@
               <h4>Camera Navigation</h4>
               <ul>
                 <li><strong>Touch</strong> — Drag to pan, pinch to zoom. Ground view turns with a swipe.</li>
+                <li><strong>Follow and Orbit</strong> — Select a formation in either list. Drag to turn, pinch or scroll to zoom. Orbit pauses with playback.</li>
                 <li><strong>1–5</strong> — Free, Ground, Top-Down, Follow, Orbit</li>
                 <li><strong>H</strong> — Hide or restore controls</li>
                 <li><strong>WASD / Arrows</strong> — Move across battlefield</li>
@@ -413,6 +456,10 @@
             <div>
               <h4>Sandbox &amp; Shortcuts</h4>
               <ul>
+                <li><strong>Battle briefing</strong> — Choose a general for each side or keep the original setup. Tune their traits before starting. Opening strength uses base health.</li>
+                <li><strong>Formation states</strong> — Select a group in Stats to see its next move on the minimap. Groups share a route, give way at narrow passages and regroup if ranks fall behind.</li>
+                <li><strong>Retreats</strong> — Groups fall back together. They may rally twice. Those that withdraw leave the field alive. The top bar counts everyone still on the field.</li>
+                <li><strong>Pinning</strong> — Moving or rotating a formation pins its placement and orders. Uncheck “Keep my layout and orders” to let the general change them.</li>
                 <li><strong>Space</strong> — Start / Pause simulation</li>
                 <li><strong>R</strong> — Reset battle to t = 0</li>
                 <li><strong>. (Period)</strong> — Step 1 fixed simulation tick</li>

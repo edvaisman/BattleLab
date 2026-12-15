@@ -1,10 +1,15 @@
 import * as THREE from 'three';
 import type { ScenarioV1 } from '@battlelab/scenario-schema';
-import type { BattleSimulation } from '@battlelab/simulation-core';
+import { LifecycleState, unpackLifecycle, type BattleSimulation } from '@battlelab/simulation-core';
 import { Crowd, type Quality } from './Crowd.js';
+import type { DisplayMotion } from './DisplayMotion.js';
 import { CameraController, type CameraMode } from './CameraController.js';
 import { EffectsAndBanners } from './EffectsAndBanners.js';
 import { buildTerrainScene, type TerrainSceneHandle } from './TerrainSceneBuilder.js';
+
+export function overviewContrast(mode: CameraMode, height: number) {
+  return mode === 'topdown' ? THREE.MathUtils.smoothstep(height, 110, 330) : 0;
+}
 
 export interface RenderPickResult {
   kind: 'none' | 'gizmo_move' | 'gizmo_rotate' | 'terrain';
@@ -20,6 +25,7 @@ export class BattleRenderer {
   readonly cameraController: CameraController;
   readonly effects: EffectsAndBanners;
 
+  private readonly fog = new THREE.FogExp2('#cfd8dc', 0.00115);
   private readonly sunLight: THREE.DirectionalLight;
   private terrainHandle: TerrainSceneHandle | null = null;
   private readonly crowd = new Crowd();
@@ -59,7 +65,7 @@ export class BattleRenderer {
     container.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2('#cfd8dc', 0.00115);
+    this.scene.fog = this.fog;
 
     this.camera = new THREE.PerspectiveCamera(
       52,
@@ -110,10 +116,12 @@ export class BattleRenderer {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
+    this.lastRender = -Infinity;
   }
 
   setShadowsEnabled(enabled: boolean): void {
     this.shadowsEnabled = enabled;
+    this.lastRender = -Infinity;
     this.sunLight.castShadow = enabled;
     this.renderer.shadowMap.enabled = enabled;
   }
@@ -127,6 +135,7 @@ export class BattleRenderer {
 
   setCameraMode(mode: CameraMode, sim: BattleSimulation): void {
     this.cameraController.setMode(mode, sim.terrain, sim);
+    this.lastRender = -Infinity;
   }
 
   loadSimulation(sim: BattleSimulation, scenario: ScenarioV1, resetCamera = true): void {
@@ -157,16 +166,29 @@ export class BattleRenderer {
     this.syncAgents(sim, 1.0);
   }
 
-  syncAgents(sim: BattleSimulation, alpha: number, inspectedAgentId = -1): void {
+  syncAgents(
+    sim: BattleSimulation,
+    alpha: number,
+    inspectedAgentId = -1,
+    motion?: DisplayMotion,
+    overview = 0,
+  ): void {
     const kinA = sim.kinematicsA;
     const kinB = sim.kinematicsB;
-    this.crowd.sync(sim, this.camera, alpha, this.quality, this.shadowsEnabled);
+    this.crowd.sync(sim, this.camera, alpha, this.quality, this.shadowsEnabled, motion, overview);
 
     // Highlight inspected individual soldier if selected
-    if (inspectedAgentId >= 0 && inspectedAgentId < sim.agentCount) {
+    if (inspectedAgentId >= 0 && inspectedAgentId < sim.agentCount &&
+        unpackLifecycle(sim.identityPacked[inspectedAgentId]) !== LifecycleState.WITHDRAWN) {
       const i4 = inspectedAgentId * 4;
       this.selectionRing.visible = true;
-      this.selectionRing.position.set(kinA[i4], kinB[i4] + 0.25, kinA[i4 + 1]);
+      const prev = sim.prevPose;
+      const y = motion?.previousHeight[inspectedAgentId] ?? kinB[i4];
+      this.selectionRing.position.set(
+        prev[i4] + (kinA[i4] - prev[i4]) * alpha,
+        y + (kinB[i4] - y) * alpha + 0.25,
+        prev[i4 + 1] + (kinA[i4 + 1] - prev[i4 + 1]) * alpha,
+      );
     } else {
       this.selectionRing.visible = false;
     }
@@ -179,9 +201,11 @@ export class BattleRenderer {
     alpha: number,
     selectedFormationIndex: number,
     inspectedAgentId: number,
+    motion?: DisplayMotion,
+    playing = true,
   ): boolean {
     if (this.contextLost) return false;
-    this.cameraController.update(dt, sim.terrain, sim);
+    this.cameraController.update(dt, sim.terrain, sim, motion, playing);
     this.camera.updateMatrixWorld();
     // Keep the camera responsive while limiting idle wind and water redraws.
     const now = performance.now();
@@ -196,14 +220,15 @@ export class BattleRenderer {
     this.lastTick = sim.tick;
     this.lastRender = now;
     this.renderer.info.reset();
-    this.syncAgents(sim, alpha, inspectedAgentId);
+    const height =
+      this.camera.position.y - sim.terrain.getHeight(this.camera.position.x, this.camera.position.z);
+    const overview = overviewContrast(this.cameraController.mode, height);
+    this.fog.density = 0.00115 - 0.0008 * overview;
+    this.syncAgents(sim, alpha, inspectedAgentId, motion, overview);
     this.crowd.prepare(this.renderer);
-    this.terrainHandle?.update(
-      timeSec,
-      sim.terrain,
-      this.camera.position.y - sim.terrain.getHeight(this.camera.position.x, this.camera.position.z),
-    );
-    this.effects.update(dt, timeSec, sim, alpha, selectedFormationIndex);
+    const sceneTime = motion ? motion.fromTime + (sim.time - motion.fromTime) * alpha : timeSec;
+    this.terrainHandle?.update(sceneTime, sim.terrain, height);
+    this.effects.update(playing ? dt : 0, sceneTime, sim, alpha, selectedFormationIndex, motion, overview);
     this.renderer.render(this.scene, this.camera);
     return true;
   }

@@ -1,6 +1,6 @@
 {
   "name": "battlelab",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:formations": "node --import tsx tools/benchmarking/formation-check.ts --verify",
     "bench": "tsx tools/benchmarking/run-bench.ts",
     "validate:assets": "node tools/asset-import/validate-registry.mjs",
     "smoke": "node tools/smoke.mjs"

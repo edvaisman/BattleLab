@@ -1,12 +1,15 @@
 import {
   BattleSimulation,
+  copyOrders,
   FIXED_DT,
+  GRAVITY,
   MAX_PROJECTILES,
   LifecycleState,
   unpackLifecycle,
   type BattleEvent,
   type SimSnapshot,
 } from '@battlelab/simulation-core';
+import type { DisplayMotion } from '@battlelab/renderer';
 import type { ScenarioV1 } from '@battlelab/scenario-schema';
 import { BattleAnalytics, type TelemetrySample } from '@battlelab/analytics';
 
@@ -29,6 +32,7 @@ export interface Frame {
   projectiles: number;
   bytes: number;
   formation: SimSnapshot['formations'];
+  orders?: SimSnapshot['orders'];
   walls: Float64Array;
   stats: BattleSimulation['historyStats'];
   events: BattleEvent[];
@@ -82,7 +86,7 @@ export class FixedClock {
 // Per soldier: world pose, clip/phase/fall, HP, stamina, identity and two packed counters.
 // Only live projectile slots travel. Neither history nor solver buffers leave the owner.
 const STRIDE = 11;
-export function encode(sim: BattleSimulation, buffer: ArrayBuffer) {
+export function encode(sim: BattleSimulation, buffer: ArrayBuffer, elapsedTicks = 1) {
   const f = new Float32Array(buffer),
     u = new Uint32Array(buffer);
   for (let i = 0, k = 0; i < sim.agentCount; i++, k += STRIDE) {
@@ -104,19 +108,48 @@ export function encode(sim: BattleSimulation, buffer: ArrayBuffer) {
     f.set(data.subarray(0, sim.projCount * 3), offset);
     offset += sim.projCount * 3;
   }
+  // Projectiles occupy a compacted array. A slot may refer to a different
+  // effect at the next publication. Reconstruct the start of this display
+  // segment from the live effect's age and fixed-step history, never an old slot.
+  if (elapsedTicks > 1) {
+    const prev = sim.agentCount * STRIDE + sim.projCount * 3;
+    for (let p = 0; p < sim.projCount; p++) {
+      const ticks = Math.min(elapsedTicks, Math.round(sim.projMeta[4 * p] / FIXED_DT));
+      if (ticks <= 1) continue;
+      const k = p * 3;
+      for (let j = k; j < k + 3; j++) f[prev + j] = sim.projPos[j] - ticks * FIXED_DT * sim.projVel[j];
+      f[prev + k + 1] -= (GRAVITY * FIXED_DT * FIXED_DT * ticks * (ticks - 1)) / 2;
+    }
+  }
   u.set(sim.projFlags.subarray(0, sim.projCount), offset);
   return (offset + sim.projCount) * 4;
 }
 
-export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean) {
+export function applyFrame(
+  view: BattleSimulation,
+  frame: Frame,
+  snap: boolean,
+  motion?: DisplayMotion,
+  continuous = !snap,
+) {
   const f = new Float32Array(frame.buffer),
     u = new Uint32Array(frame.buffer);
   const dt = (frame.tick - view.tick) * FIXED_DT;
+  if (motion) motion.fromTime = snap ? frame.tick * FIXED_DT : view.time;
   for (let i = 0, k = 0; i < view.agentCount; i++, k += STRIDE) {
     const j = i * 4,
       a = view.kinematicsA,
       b = view.kinematicsB,
       p = view.prevPose;
+    if (motion) {
+      motion.previousHeight[i] = snap ? f[k + 1] : b[j];
+      motion.previousFall[i] = snap ? f[k + 6] : view.animLive[j + 3];
+      motion.previousBlend[i] = snap ? 0 : view.animLive[j + 2];
+      if (motion.gestureStart) {
+        if (!continuous) motion.gestureStart[i] = -Infinity;
+        else if (view.ammo[i] > u[k + 10] >>> 16) motion.gestureStart[i] = view.time;
+      }
+    }
     p[j] = snap ? f[k] : a[j];
     p[j + 1] = snap ? f[k + 2] : a[j + 1];
     p[j + 2] = snap ? f[k + 3] : b[j + 1];
@@ -153,12 +186,20 @@ export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean) 
   // Rendered counters follow the current tick even between 4 Hz decision updates.
   for (const form of view.formations) {
     const summary = frame.formation[form.index];
+    let x = 0,
+      z = 0;
     summary.aliveCount = summary.routingCount = 0;
     for (let i = form.startAgentIdx; i < form.startAgentIdx + form.initialCount; i++) {
       const state = unpackLifecycle(view.identityPacked[i]);
-      if (state <= LifecycleState.ROUTING) summary.aliveCount++;
+      if (state <= LifecycleState.ROUTING) {
+        summary.aliveCount++;
+        x += view.kinematicsA[i * 4];
+        z += view.kinematicsA[i * 4 + 1];
+      }
       if (state === LifecycleState.ROUTING) summary.routingCount++;
     }
+    if (summary.aliveCount)
+      motion?.record(form.index, x / summary.aliveCount, z / summary.aliveCount, summary.facing, snap);
   }
   view.projCount = frame.projectiles;
   let offset = view.agentCount * STRIDE;
@@ -170,6 +211,7 @@ export function applyFrame(view: BattleSimulation, frame: Frame, snap: boolean) 
   view.projFlags.set(u.subarray(offset, offset + view.projCount));
   view.terrain.restoreFortificationHp(frame.walls);
   frame.formation.forEach((state, i) => Object.assign(view.formations[i], state));
+  if (frame.orders) view.orders = copyOrders(frame.orders);
   view.tick = frame.tick;
   view.time = view.tick * FIXED_DT;
   view.winnerArmyId = frame.winner;
@@ -187,6 +229,7 @@ export class Playback {
   private dirty = false;
   private stepMs = 0;
   private lastSend = -Infinity;
+  private sentTick = 0;
   private readonly analytics = new BattleAnalytics();
   constructor(private send: (frame: Frame) => void) {}
   dispose() {
@@ -215,14 +258,14 @@ export class Playback {
       const { first, last } = sim.historyStats;
       sim.seek(Math.max(first, Math.min(last, cmd.tick)));
     }
-    if (cmd.type === 'step' || cmd.type === 'play') {
+    if ((cmd.type === 'step' || cmd.type === 'play') && sim.winnerArmyId < 0) {
       if (sim.tick < sim.historyStats.last) {
         sim.branchHere();
         this.analytics.truncateAfter(sim.time);
       }
       if (cmd.type === 'step') this.step();
     }
-    this.clock.set(performance.now(), cmd.type === 'play' ? cmd.speed : 0);
+    this.clock.set(performance.now(), cmd.type === 'play' && sim.winnerArmyId < 0 ? cmd.speed : 0);
     this.publish();
     if (this.clock.speed) this.schedule();
   }
@@ -254,7 +297,8 @@ export class Playback {
     }
     this.dirty = false;
     const sim = this.sim;
-    const bytes = encode(sim, buffer);
+    const bytes = encode(sim, buffer, sim.tick - this.sentTick);
+    this.sentTick = sim.tick;
     this.lastSend = performance.now();
     // Repeat a short tail so a pause or speed command cannot swallow a sample
     // from a superseded frame. The UI de-duplicates by authoritative tick.
@@ -272,6 +316,7 @@ export class Playback {
       projectiles: sim.projCount,
       stats: sim.historyStats,
       formation: sim.captureFormations(),
+      orders: sim.scenario.commanders ? copyOrders(sim.orders) : undefined,
       walls: sim.terrain.cloneFortificationHp(),
       events: sim.consumeEvents(),
       samples,

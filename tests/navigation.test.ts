@@ -23,7 +23,7 @@ it('invalidates cached paths on a dynamic breach and on restore', () => {
   const hp = t.cloneFortificationHp();
   const next = () => t.computeRouteWaypoint(0, t.fortLineZ + 16, 0, t.fortLineZ - 16);
   const before = next();
-  expect(before.x).not.toBe(0);
+  expect(before).toEqual({ x: 0, z: t.fortLineZ + 16, viaChokepoint: true, width: 0 });
   t.damageFortification(4, 1e6);
   expect(next().x).toBe(0);
   expect(next().z).toBeLessThan(t.fortLineZ);

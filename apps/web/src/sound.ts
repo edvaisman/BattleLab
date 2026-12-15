@@ -1,5 +1,6 @@
 import type { BattleEvent, BattleSimulation } from '@battlelab/simulation-core';
-import type { CameraController } from '@battlelab/renderer';
+import { UNIT_CATALOG } from '@battlelab/scenario-schema';
+import { isArenaPulse, type CameraController } from '@battlelab/renderer';
 
 const sounds = [
   'footstep_grass_000',
@@ -99,7 +100,16 @@ export class Sound {
     stereo.pan.value = pan;
     gain.gain.value = level;
     let source: AudioScheduledSourceNode;
-    if (id === 7) {
+    if (id === 8) {
+      const ping = ctx.createOscillator();
+      ping.type = 'sine';
+      ping.frequency.setValueAtTime(740, ctx.currentTime);
+      ping.frequency.exponentialRampToValueAtTime(310, ctx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(level, ctx.currentTime + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.14);
+      source = ping;
+    } else if (id === 7) {
       const horn = ctx.createOscillator();
       horn.type = 'triangle';
       horn.frequency.value = 147;
@@ -123,6 +133,7 @@ export class Sound {
     this.pool.add(source);
     source.start();
     if (id === 7) source.stop(ctx.currentTime + 1.4);
+    if (id === 8) source.stop(ctx.currentTime + 0.15);
   }
   update(sim: BattleSimulation, events: BattleEvent[], camera: CameraController) {
     if (!this.running || !this.enabled) return;
@@ -152,14 +163,17 @@ export class Sound {
       );
     for (const f of nearest.slice(0, 3)) {
       const clip = sim.animLive[f.startAgentIdx * 4];
-      if (f.engagedCount > 0)
+      if (f.engagedCount > 0 && UNIT_CATALOG[f.unitType].visual.weapon === 'pulse')
+        cue(8, f.centroidX, f.centroidZ, 0.23, 1);
+      else if (f.engagedCount > 0)
         cue(2 + ((beat + f.index) % 2), f.centroidX, f.centroidZ, 0.55, 0.8 + ((beat + f.index) % 5) * 0.09);
       else if (clip === 1 || clip === 2 || clip === 6)
         cue((beat + f.index) % 2, f.centroidX, f.centroidZ, 0.55, 0.83 + ((0.09 * f.index) % 0.32));
     }
     if (sim.projCount > this.lastVolley) {
       const i = (sim.projCount - 1) * 3;
-      cue(5, sim.projPos[i], sim.projPos[i + 2], 0.56, 1.7);
+      if (isArenaPulse(sim, sim.projCount - 1)) cue(8, sim.projPos[i], sim.projPos[i + 2], 0.36, 1);
+      else cue(5, sim.projPos[i], sim.projPos[i + 2], 0.56, 1.7);
     }
     this.lastVolley = sim.projCount;
   }

@@ -100,6 +100,7 @@ const viewVertex =
     bool walking = (aAnim.x > .5 && aAnim.x < 2.5) || aAnim.x > 5.5;
     float clip = falling ? 12. : (walking ? 4. : (aAnim.x > 2.5 ? 8. : 0.));
     float pose = falling ? clamp(aAnim.w,0.,1.) * 3. : fract(aAnim.y / 6.2831853) * 4.;
+    if (aAnim.w < 0.) pose = -aAnim.w * 4.;
     float next = falling ? min(floor(pose)+1.,3.) : mod(floor(pose)+1.,4.);
     blend = fract(pose);
     frameUV.xy = (uv + vec2(clip + floor(pose),row)) / tiles;
@@ -113,6 +114,7 @@ const viewVertex =
 const viewFragment = `
   #include <fog_pars_fragment>
   uniform sampler2D atlas;
+  uniform float overview;
   varying vec4 frameUV;
   varying vec3 tint;
   varying float blend;
@@ -123,7 +125,11 @@ const viewFragment = `
     vec4 sprite = mix(textureLod(atlas, frameUV.xy, lod), textureLod(atlas, frameUV.zw, lod), blend);
     if (sprite.a < .19) discard;
     vec3 color = vec3(sprite.r, mix(sprite.r,sprite.b,.46), sprite.b) + sprite.g * tint;
-    gl_FragColor = vec4(color / sprite.a, min(1., sprite.a*1.4));
+    // Make a mostly neutral helmet or shoulder retain some team pigment
+    // when the entire unit is only a couple of pixels high.
+    color /= sprite.a;
+    color = mix(color, tint * (0.84 + dot(color,vec3(.25,.5,.25))), .52 * overview);
+    gl_FragColor = vec4(color, min(1., sprite.a*(1.4+.35*overview)));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     #include <fog_fragment>
@@ -154,6 +160,7 @@ export class Impostor {
         ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
         ...this.dimensions,
         atlas: { value: this.target.texture },
+        overview: { value: 0 },
       },
     });
   }

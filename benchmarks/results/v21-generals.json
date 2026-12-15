@@ -1,0 +1,401 @@
+{
+  "commit": "3e72bf34375fe09da780b7135f26d4520fc6cfdf",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cores": 3,
+  "warmup": 10,
+  "history": true,
+  "commanders": [
+    "Daring",
+    "Disciplined"
+  ],
+  "repeats": 2,
+  "windows": [
+    {
+      "start": 11,
+      "end": 170
+    },
+    {
+      "start": 401,
+      "end": 600
+    },
+    {
+      "start": 901,
+      "end": 1100
+    }
+  ],
+  "rows": [
+    {
+      "fixture": "benchmark_10k",
+      "seed": 1000001,
+      "size": 10000,
+      "run": 1,
+      "setupMs": 92.206,
+      "constrained": [
+        "b0_sw1",
+        "b0_sw2",
+        "b0_sw3",
+        "b0_sw4"
+      ],
+      "recentOrders": [
+        [
+          100
+        ],
+        []
+      ],
+      "start": 11,
+      "end": 170,
+      "meanMs": 6.873,
+      "p50": 5.462,
+      "p95": 13.781,
+      "p99": 20.935,
+      "max": 46.171,
+      "realtimeFactor": 7.275,
+      "overBudget": 0,
+      "before": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 10000,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 0,
+        "activeProjectiles": 0
+      },
+      "after": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 10000,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 0,
+        "activeProjectiles": 0
+      },
+      "peakEngaged": 0,
+      "peakProjectiles": 0,
+      "saturatedTicks": 0,
+      "capacity": 8192,
+      "fingerprint": "32fecd40",
+      "maxRssKiB": 94168,
+      "history": {
+        "first": 0,
+        "last": 170,
+        "bytes": 5922046,
+        "checkpoints": 5,
+        "seconds": 8.5
+      }
+    },
+    {
+      "fixture": "benchmark_10k",
+      "seed": 1000001,
+      "size": 10000,
+      "run": 1,
+      "setupMs": 92.206,
+      "constrained": [
+        "b0_sw1",
+        "b0_sw2",
+        "b0_sw3",
+        "b0_sw4"
+      ],
+      "recentOrders": [
+        [
+          100
+        ],
+        []
+      ],
+      "start": 401,
+      "end": 600,
+      "meanMs": 7.706,
+      "p50": 5.578,
+      "p95": 10.673,
+      "p99": 23.768,
+      "max": 156.645,
+      "realtimeFactor": 6.489,
+      "overBudget": 2,
+      "before": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9947,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 53,
+        "activeProjectiles": 0
+      },
+      "after": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9748,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 252,
+        "activeProjectiles": 166
+      },
+      "peakEngaged": 581,
+      "peakProjectiles": 166,
+      "saturatedTicks": 0,
+      "capacity": 8192,
+      "fingerprint": "0f60216f",
+      "maxRssKiB": 119128,
+      "history": {
+        "first": 0,
+        "last": 600,
+        "bytes": 18977051,
+        "checkpoints": 16,
+        "seconds": 30
+      }
+    },
+    {
+      "fixture": "benchmark_10k",
+      "seed": 1000001,
+      "size": 10000,
+      "run": 1,
+      "setupMs": 92.206,
+      "constrained": [
+        "b0_sw1",
+        "b0_sw2",
+        "b0_sw3",
+        "b0_sw4"
+      ],
+      "recentOrders": [
+        [
+          100,
+          900,
+          1100
+        ],
+        []
+      ],
+      "start": 901,
+      "end": 1100,
+      "meanMs": 9.493,
+      "p50": 9.118,
+      "p95": 13.096,
+      "p99": 14.43,
+      "max": 14.758,
+      "realtimeFactor": 5.267,
+      "overBudget": 0,
+      "before": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 8710,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 1290,
+        "activeProjectiles": 1260
+      },
+      "after": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 7462,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 2538,
+        "activeProjectiles": 1397
+      },
+      "peakEngaged": 3053,
+      "peakProjectiles": 1438,
+      "saturatedTicks": 0,
+      "capacity": 8192,
+      "fingerprint": "2e1f2db8",
+      "maxRssKiB": 131680,
+      "history": {
+        "first": 40,
+        "last": 1100,
+        "bytes": 32802845,
+        "checkpoints": 27,
+        "seconds": 53
+      }
+    },
+    {
+      "fixture": "benchmark_10k",
+      "seed": 1000001,
+      "size": 10000,
+      "run": 2,
+      "setupMs": 53.869,
+      "constrained": [
+        "b0_sw1",
+        "b0_sw2",
+        "b0_sw3",
+        "b0_sw4"
+      ],
+      "recentOrders": [
+        [
+          100
+        ],
+        []
+      ],
+      "start": 11,
+      "end": 170,
+      "meanMs": 7.624,
+      "p50": 7.383,
+      "p95": 9.079,
+      "p99": 11.015,
+      "max": 12.568,
+      "realtimeFactor": 6.558,
+      "overBudget": 0,
+      "before": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 10000,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 0,
+        "activeProjectiles": 0
+      },
+      "after": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 10000,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 0,
+        "activeProjectiles": 0
+      },
+      "peakEngaged": 0,
+      "peakProjectiles": 0,
+      "saturatedTicks": 0,
+      "capacity": 8192,
+      "fingerprint": "32fecd40",
+      "maxRssKiB": 141092,
+      "history": {
+        "first": 0,
+        "last": 170,
+        "bytes": 5922046,
+        "checkpoints": 5,
+        "seconds": 8.5
+      }
+    },
+    {
+      "fixture": "benchmark_10k",
+      "seed": 1000001,
+      "size": 10000,
+      "run": 2,
+      "setupMs": 53.869,
+      "constrained": [
+        "b0_sw1",
+        "b0_sw2",
+        "b0_sw3",
+        "b0_sw4"
+      ],
+      "recentOrders": [
+        [
+          100
+        ],
+        []
+      ],
+      "start": 401,
+      "end": 600,
+      "meanMs": 8.388,
+      "p50": 7.808,
+      "p95": 11.306,
+      "p99": 17.481,
+      "max": 34.416,
+      "realtimeFactor": 5.961,
+      "overBudget": 0,
+      "before": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9947,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 53,
+        "activeProjectiles": 0
+      },
+      "after": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9748,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 252,
+        "activeProjectiles": 166
+      },
+      "peakEngaged": 581,
+      "peakProjectiles": 166,
+      "saturatedTicks": 0,
+      "capacity": 8192,
+      "fingerprint": "0f60216f",
+      "maxRssKiB": 146640,
+      "history": {
+        "first": 0,
+        "last": 600,
+        "bytes": 18977051,
+        "checkpoints": 16,
+        "seconds": 30
+      }
+    },
+    {
+      "fixture": "benchmark_10k",
+      "seed": 1000001,
+      "size": 10000,
+      "run": 2,
+      "setupMs": 53.869,
+      "constrained": [
+        "b0_sw1",
+        "b0_sw2",
+        "b0_sw3",
+        "b0_sw4"
+      ],
+      "recentOrders": [
+        [
+          100,
+          900,
+          1100
+        ],
+        []
+      ],
+      "start": 901,
+      "end": 1100,
+      "meanMs": 8.699,
+      "p50": 8.601,
+      "p95": 10.071,
+      "p99": 11.369,
+      "max": 11.632,
+      "realtimeFactor": 5.748,
+      "overBudget": 0,
+      "before": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 8710,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 1290,
+        "activeProjectiles": 1260
+      },
+      "after": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 7462,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 2538,
+        "activeProjectiles": 1397
+      },
+      "peakEngaged": 3053,
+      "peakProjectiles": 1438,
+      "saturatedTicks": 0,
+      "capacity": 8192,
+      "fingerprint": "2e1f2db8",
+      "maxRssKiB": 147152,
+      "history": {
+        "first": 40,
+        "last": 1100,
+        "bytes": 32802845,
+        "checkpoints": 27,
+        "seconds": 53
+      }
+    }
+  ]
+}

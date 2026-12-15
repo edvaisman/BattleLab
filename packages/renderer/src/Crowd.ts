@@ -1,7 +1,9 @@
 import * as THREE from 'three';
+import type { DisplayMotion } from './DisplayMotion.js';
 import { Impostor } from './Impostors.js';
 import { UNIT_CATALOG, type UnitTypeId } from '@battlelab/scenario-schema';
 import {
+  AnimClipId,
   unpackArmyId,
   unpackVariant,
   unpackLifecycle,
@@ -101,6 +103,7 @@ export class Crowd {
   private allowImpostors = false;
   private readonly requested = new Set<Kit>();
   private alive = true;
+  constructor(private readonly fetchKit: typeof loadKit = loadKit) {}
   private groups: Group[] = [];
   private previous = new Uint8Array(0);
   private tints = new Float32Array(0);
@@ -110,8 +113,10 @@ export class Crowd {
   private readonly projection = new THREE.Matrix4();
   private tick = -1;
   private alpha = -1;
+  private cut = -1;
   private quality: Quality = 'balanced';
   private shadows = false;
+  private overview = 0;
   submitted = 0;
   imported = 0;
   upload = 0;
@@ -175,18 +180,22 @@ export class Crowd {
         colors[unpackArmyId(id)].toArray(this.tints, i * 4);
         this.tints[i * 4 + 3] = 0.86 + ((unpackVariant(id) & 15) / 15) * 0.28;
       }
-      if (kit && !this.requested.has(kit)) {
+      if (kit && !this.models.has(kit) && !this.requested.has(kit)) {
         this.requested.add(kit);
-        void loadKit(kit)
+        void this.fetchKit(kit)
           .then((models) => {
-            if (!this.alive) {
+            if (!this.alive || !this.groups.some((current) => current.kit === kit)) {
               disposeKit(models);
               return;
             }
             this.models.set(kit, models);
             for (const current of this.groups) if (current.kit === kit) this.setup(current);
           })
-          .catch((error) => console.warn('Using built-in geometry', kit, error));
+          .catch((error) => {
+            if (this.alive && this.groups.some((current) => current.kit === kit))
+              console.warn('Using built-in geometry', kit, error);
+          })
+          .finally(() => this.requested.delete(kit));
       }
     }
     this.allowImpostors = canAnimate;
@@ -196,18 +205,36 @@ export class Crowd {
         this.impostors.delete(key);
       }
     }
+    // Retain shared kits across quick edits. Off-screen scenarios must not
+    // accumulate decoded textures or motion arrays on mobile devices.
+    for (const [kit, models] of this.models) {
+      if (!groups.has(kit)) {
+        disposeKit(models);
+        this.models.delete(kit);
+      }
+    }
     this.groups = [...groups.values()];
     for (const g of this.groups) this.setup(g);
   }
-  sync(sim: BattleSimulation, camera: THREE.Camera, alpha: number, quality: Quality, shadows: boolean) {
+  sync(
+    sim: BattleSimulation,
+    camera: THREE.Camera,
+    alpha: number,
+    quality: Quality,
+    shadows: boolean,
+    motion?: DisplayMotion,
+    overview = 0,
+  ) {
     camera.updateMatrixWorld();
     this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     this.upload = 0;
     if (
       sim.tick === this.tick &&
       this.alpha === alpha &&
+      this.cut === (motion?.cut ?? 0) &&
       this.quality === quality &&
       shadows === this.shadows &&
+      this.overview === overview &&
       this.matrix.equals(this.projection)
     )
       return;
@@ -216,10 +243,13 @@ export class Crowd {
     this.frustum.setFromProjectionMatrix(this.matrix);
     this.tick = sim.tick;
     this.alpha = alpha;
+    this.cut = motion?.cut ?? 0;
     this.shadows = shadows;
+    this.overview = overview;
     this.quality = quality;
     this.submitted = this.imported = this.frozen = this.hidden = 0;
     this.lodCounts.fill(0);
+    const time = motion ? motion.fromTime + alpha * (sim.time - motion.fromTime) : sim.time;
     const scale = qualityScale[quality],
       pos = this.sphere.center;
     const a = sim.kinematicsA,
@@ -227,8 +257,12 @@ export class Crowd {
       p = sim.prevPose,
       anim = sim.animLive;
     for (const g of this.groups) {
-      for (const d of g.draws) d.count = 0;
+      for (const d of g.draws) {
+        d.count = 0;
+        if (d.impostor) (d.mesh.material as THREE.ShaderMaterial).uniforms.overview.value = overview;
+      }
       const historical = g.draws.length === 4;
+      const gestures = UNIT_CATALOG[g.unit].role === 'ranged' ? motion?.gestureStart : undefined;
       for (let chunk = 0; chunk < g.bounds.length; chunk++) {
         const start = chunk * CHUNK,
           end = Math.min(g.indices.length, start + CHUNK),
@@ -238,7 +272,7 @@ export class Crowd {
           for (let k = start; k < end; k++) {
             const j = g.indices[k] * 4;
             box.expandByPoint(pos.set(a[j], b[j], a[j + 1]));
-            box.expandByPoint(pos.set(p[j], b[j], p[j + 1]));
+            box.expandByPoint(pos.set(p[j], motion?.previousHeight[g.indices[k]] ?? b[j], p[j + 1]));
           }
           box.expandByScalar(6);
         }
@@ -246,10 +280,14 @@ export class Crowd {
         for (let k = start; k < end; k++) {
           const i = g.indices[k],
             j = i * 4;
-          pos.set(p[j] + (a[j] - p[j]) * alpha, b[j] + 1, p[j + 1] + (a[j + 1] - p[j + 1]) * alpha);
+          const state = unpackLifecycle(sim.identityPacked[i]);
+          if (state === LifecycleState.WITHDRAWN) continue;
+          const fromY = motion?.previousHeight[i] ?? b[j];
+          const y = fromY + (b[j] - fromY) * alpha;
+          pos.set(p[j] + (a[j] - p[j]) * alpha, y + 1, p[j + 1] + (a[j + 1] - p[j + 1]) * alpha);
           if (!this.frustum.intersectsSphere(this.sphere)) continue;
           const distance = pos.distanceTo(camera.position);
-          const dead = unpackLifecycle(sim.identityPacked[i]) === LifecycleState.DEAD;
+          const dead = state === LifecycleState.DEAD;
           if (dead && distance > 95 * scale) {
             this.hidden++;
             continue;
@@ -267,14 +305,34 @@ export class Crowd {
           if (delta > Math.PI) delta -= 2 * Math.PI;
           if (delta < -Math.PI) delta += 2 * Math.PI;
           data[off] = pos.x;
-          data[off + 1] = b[j];
+          data[off + 1] = y;
           data[off + 2] = pos.z;
           data[off + 3] = p[j + 2] + delta * alpha;
           for (let c = 0; c < 4; c++) {
             data[off + 4 + c] = anim[j + c];
             data[off + 8 + c] = this.tints[j + c];
           }
-          if (alpha < 1 && !dead) data[off + 5] = p[j + 3] + (anim[j + 1] - p[j + 3]) * alpha;
+          if (alpha < 1 && !dead) {
+            data[off + 5] = p[j + 3] + (anim[j + 1] - p[j + 3]) * alpha;
+            if (motion) {
+              const from = motion.previousBlend[i],
+                to = anim[j + 2];
+              if (Math.floor(from) === Math.floor(to) && from >= to)
+                data[off + 6] = from + (to - from) * alpha;
+              data[off + 7] = motion.previousFall[i] + (anim[j + 3] - motion.previousFall[i]) * alpha;
+            }
+          }
+          if (gestures && state === LifecycleState.ALIVE) {
+            const phase = time - gestures[i];
+            if (phase >= 0 && phase < 1) {
+              // Keep the walking phase for both ends of the blend. Negative
+              // progress in the otherwise idle fall lane cues one gesture cycle.
+              const clip = anim[j] === AnimClipId.SHOOT ? Math.floor(anim[j + 2]) : anim[j];
+              data[off + 4] = AnimClipId.SHOOT;
+              data[off + 6] = clip + Math.max(0, 1 - Math.min(phase, 1 - phase) * 8) * 0.5;
+              data[off + 7] = -Math.max(0.0001, Math.min(0.9999, phase));
+            }
+          }
           this.lodCounts[d.lod]++;
           this.submitted++;
           if (historical) this.imported++;
@@ -290,5 +348,6 @@ export class Crowd {
     this.models.clear();
     for (const atlas of this.impostors.values()) atlas.dispose();
     this.impostors.clear();
+    this.groups = [];
   }
 }

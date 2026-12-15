@@ -1,6 +1,9 @@
+import { FormationRoster } from './FormationRoster';
 import { Sound } from './sound.js';
 import { Library } from './library.js';
 import './style.css';
+import { Briefing } from './Briefing.js';
+import { orderLabel } from './briefingData.js';
 import { Driver } from './driver.js';
 import {
   ASSUMPTION_METADATA,
@@ -49,6 +52,7 @@ const LIFECYCLE_LABELS: Record<LifecycleState, string> = {
   [LifecycleState.ROUTING]: 'ROUTING',
   [LifecycleState.DYING]: 'FALLING',
   [LifecycleState.DEAD]: 'DEFEATED',
+  [LifecycleState.WITHDRAWN]: 'WITHDREW',
 };
 
 function el<T extends HTMLElement>(id: string): T {
@@ -58,6 +62,15 @@ function el<T extends HTMLElement>(id: string): T {
 }
 
 class BattleLabApp {
+  private readonly briefing = new Briefing((side, traits) => {
+    if (this.isPlaying || this.driver.history.last) return;
+    if (side === null) delete this.scenario.commanders;
+    else {
+      const commanders = (this.scenario.commanders ??= { version: 1, sides: [null, null] });
+      commanders.sides[side] = traits;
+    }
+    this.rebuildSimulation(false);
+  });
   private readonly library = new Library(
     () => [this.scenario, this.selectedFormationIndex],
     (scenario) => {
@@ -73,6 +86,13 @@ class BattleLabApp {
   private readonly renderer: BattleRenderer;
   private readonly minimap: MinimapCanvas;
   private readonly chart: TelemetryChart;
+  private readonly roster = new FormationRoster(el('live-formations-table'), (index) => {
+    this.selectedFormationIndex = index;
+    this.syncFormationList();
+    this.syncSelectedFormationInspector();
+    this.focusFormation(index);
+    this.roster.render(this.sim, index);
+  });
 
   private isPlaying = false;
   private speed = 1;
@@ -87,6 +107,7 @@ class BattleLabApp {
       }
       this.sound.update(this.sim, frame.events, this.renderer.cameraController);
       this.handleEvents(frame.events);
+      this.briefing.history(this.sim);
       if (refresh) {
         this.syncPlayback();
         this.updateLiveHud(true);
@@ -165,6 +186,7 @@ class BattleLabApp {
     this.chart = new TelemetryChart(el<HTMLCanvasElement>('telemetry-chart'));
     this.minimap = new MinimapCanvas(el<HTMLCanvasElement>('minimap-canvas'), (nx, nz) => {
       if (!this.sim) return;
+      if (this.renderer.cameraController.locked) this.setCameraMode('free');
       this.renderer.cameraController.focusPoint(
         nx * this.sim.terrain.halfW,
         nz * this.sim.terrain.halfD,
@@ -212,12 +234,21 @@ class BattleLabApp {
     // Unit archetypes
     const unitSel = el<HTMLSelectElement>('edit-form-unit');
     unitSel.innerHTML = '';
+    const groups = new Map<string, HTMLOptGroupElement>();
     for (const ut of UNIT_TYPE_IDS) {
       const def = UNIT_CATALOG[ut];
       const opt = document.createElement('option');
       opt.value = def.id;
       opt.textContent = `${def.name} (${def.role})`;
-      unitSel.appendChild(opt);
+      const era = def.visual.kit ? def.era : 'Classic units';
+      let group = groups.get(era);
+      if (!group) {
+        group = document.createElement('optgroup');
+        group.label = era;
+        groups.set(era, group);
+        unitSel.appendChild(group);
+      }
+      group.appendChild(opt);
     }
 
     // Formation shapes
@@ -375,6 +406,13 @@ class BattleLabApp {
       });
     }
 
+    // Pinned groups stay in the author's layout and retain their own orders.
+    el<HTMLInputElement>('pin-formation').onchange = () => {
+      const f = this.scenario.formations[this.selectedFormationIndex];
+      if (el<HTMLInputElement>('pin-formation').checked) f.pinned = true;
+      else delete f.pinned;
+      this.rebuildSimulation(false);
+    };
     // Selected Formation Inspector edits
     el<HTMLInputElement>('edit-form-name').addEventListener('change', (e) => {
       const f = this.scenario.formations[this.selectedFormationIndex];
@@ -391,12 +429,12 @@ class BattleLabApp {
       const def = UNIT_CATALOG[ut];
       f.shape = def.defaultShape;
       f.stance = def.defaultStance;
-      if (ut === 'siege_onager' && f.count > 20) f.count = 8;
-      else if (ut !== 'siege_onager' && f.count < 20) f.count = 160;
+      if (ut === 'siege_onager') f.count = Math.min(40, f.count);
       this.rebuildSimulation(false);
     });
     for (const axis of ['x', 'z'] as const) {
       el<HTMLInputElement>('position-' + axis).onchange = (event) => {
+        this.scenario.formations[this.selectedFormationIndex].pinned = true;
         this.scenario.formations[this.selectedFormationIndex][axis] = (
           event.target as HTMLInputElement
         ).valueAsNumber;
@@ -417,12 +455,14 @@ class BattleLabApp {
       const f = this.scenario.formations[this.selectedFormationIndex];
       if (!f) return;
       f.shape = (e.target as HTMLSelectElement).value as FormationShape;
+      f.pinned = true;
       this.rebuildSimulation(false);
     });
     el<HTMLSelectElement>('edit-form-stance').addEventListener('change', (e) => {
       const f = this.scenario.formations[this.selectedFormationIndex];
       if (!f) return;
       f.stance = (e.target as HTMLSelectElement).value as TacticalStance;
+      f.pinned = true;
       this.rebuildSimulation(false);
     });
     el<HTMLInputElement>('edit-form-facing').addEventListener('input', (e) => {
@@ -431,6 +471,7 @@ class BattleLabApp {
       const f = this.scenario.formations[this.selectedFormationIndex];
       if (!f) return;
       f.facing = (deg * Math.PI) / 180;
+      f.pinned = true;
       const gizmo = this.renderer.effects.gizmos[this.selectedFormationIndex];
       if (gizmo) gizmo.group.rotation.y = f.facing;
     });
@@ -454,6 +495,7 @@ class BattleLabApp {
 
     el<HTMLSelectElement>('terrain-preset-select').addEventListener('change', (e) => {
       const preset = (e.target as HTMLSelectElement).value as TerrainPreset;
+      this.fortressRoster(preset, true);
       // Set sensible preset defaults on sliders for quick exploration
       const defaults: Record<TerrainPreset, [number, number, number, number]> = {
         open_plains: [0.25, 0.12, 0.0, 0.0],
@@ -477,12 +519,20 @@ class BattleLabApp {
       el<HTMLInputElement>('terrain-seed-input').value = String(Math.floor(Math.random() * 900_000) + 100);
     });
 
+    el<HTMLSelectElement>('fortress-roster').onchange = () => this.fortressRoster('hilltop_fortress', false);
+    el<HTMLSelectElement>('terrain-size-select').onchange = () => {
+      const roster = el<HTMLSelectElement>('fortress-roster');
+      if (roster.value === 'siege_10k' && el<HTMLSelectElement>('terrain-size-select').value !== 'large') {
+        roster.value = 'hilltop_siege';
+        this.fortressRoster('hilltop_fortress', false);
+      }
+    };
     el<HTMLButtonElement>('apply-terrain-btn').addEventListener('click', () => {
       const size = el<HTMLSelectElement>('terrain-size-select').value as BattlefieldSize;
       const dims = BATTLEFIELD_DIMENSIONS[size];
       const maxX = dims.width * 0.44;
       const maxZ = dims.depth * 0.44;
-      this.scenario.terrain = {
+      const terrain = {
         preset: el<HTMLSelectElement>('terrain-preset-select').value as TerrainPreset,
         size,
         seed: Math.max(1, Number(el<HTMLInputElement>('terrain-seed-input').value) || 1),
@@ -491,6 +541,18 @@ class BattleLabApp {
         riverWidth: Number(el<HTMLInputElement>('terrain-river-slider').value),
         fortificationStrength: Number(el<HTMLInputElement>('terrain-fort-slider').value),
       };
+      const roster = el<HTMLSelectElement>('fortress-roster').value;
+      if (terrain.preset === 'hilltop_fortress' && roster !== 'keep') {
+        const siege = getPresetById(roster)!;
+        siege.terrain = terrain;
+        siege.seed = this.scenario.seed;
+        siege.assumptions = this.scenario.assumptions;
+        if (this.scenario.commanders) siege.commanders = this.scenario.commanders;
+        this.loadScenario(siege, true);
+        this.showToast('Siege force and garrison deployed');
+        return;
+      }
+      this.scenario.terrain = terrain;
       // Clamp existing formations safely inside new battlefield bounds
       for (const f of this.scenario.formations) {
         f.x = Math.max(-maxX, Math.min(maxX, f.x));
@@ -641,7 +703,7 @@ class BattleLabApp {
         this.selectedFormationIndex = pick.formationIndex;
         this.dragAction = 'move';
         this.dragFormationIndex = pick.formationIndex;
-        const form = this.scenario.formations[pick.formationIndex];
+        const form = this.sim.deployment.formations[pick.formationIndex];
         this.dragOffsetX = form.x - pick.worldX;
         this.dragOffsetZ = form.z - pick.worldZ;
         this.syncSelectedFormationInspector();
@@ -673,6 +735,12 @@ class BattleLabApp {
       const gizmo = this.renderer.effects.gizmos[this.dragFormationIndex];
       if (!form || !runtimeForm || !gizmo) return;
 
+      if (!form.pinned) {
+        const actual = this.sim.deployment.formations[this.dragFormationIndex];
+        form.x = actual.x;
+        form.z = actual.z;
+        form.pinned = true;
+      }
       if (this.dragAction === 'move') {
         const maxX = this.sim.terrain.halfW - 14;
         const maxZ = this.sim.terrain.halfD - 14;
@@ -747,6 +815,7 @@ class BattleLabApp {
   }
 
   private loadScenario(scenario: ScenarioV1, resetCamera: boolean): void {
+    this.briefing.reset();
     this.scenario = structuredClone(scenario);
     el<HTMLInputElement>('filter-units').value = '';
     this.selectedFormationIndex = 0;
@@ -767,6 +836,7 @@ class BattleLabApp {
     const result = validateScenario(this.scenario);
     if (!result.ok || !result.value) {
       this.scenario = structuredClone(this.accepted);
+      this.briefing.update(this.scenario, this.sim);
       this.selectedFormationIndex = Math.min(
         this.scenario.formations.length - 1,
         this.selectedFormationIndex,
@@ -794,6 +864,7 @@ class BattleLabApp {
     }
 
     this.sim = new BattleSimulation(this.scenario, false);
+    this.briefing.update(this.scenario, this.sim);
     this.analytics.reset();
     this.analytics.record(this.sim, true);
 
@@ -827,6 +898,7 @@ class BattleLabApp {
   }
 
   private lockSetup(locked: boolean): void {
+    this.briefing.lock(locked);
     document
       .querySelectorAll<HTMLInputElement>(
         '#reroll-seed-btn, #mode-edit-btn, #scenario-name-input, :is(#left-formations, #left-terrain, #right-assumptions) :is(input, select, button)',
@@ -837,6 +909,7 @@ class BattleLabApp {
   }
 
   private setPlaying(playing: boolean): void {
+    if (playing) this.briefing.flush();
     this.isPlaying = playing;
     this.sound.play(playing);
     this.driver.action(playing ? { type: 'play', speed: this.speed } : { type: 'pause' });
@@ -847,16 +920,19 @@ class BattleLabApp {
     const playing = this.isPlaying;
     this.lockSetup(playing || !!this.driver.history.last);
     const btn = el<HTMLButtonElement>('play-pause-btn');
+    el<HTMLButtonElement>('step-btn').disabled = this.sim?.winnerArmyId >= 0;
     if (playing) {
       btn.textContent = '⏸ Pause';
       this.renderer.effects.setGizmosVisible(false, this.selectedFormationIndex);
     } else {
       btn.textContent =
-        this.sim && this.sim.tick < this.driver.history.last
-          ? '▶ Branch here'
-          : this.sim && this.sim.tick > 0
-            ? '▶ Resume'
-            : '▶ Start Battle';
+        this.sim?.winnerArmyId >= 0
+          ? '▶ Replay battle'
+          : this.sim && this.sim.tick < this.driver.history.last
+            ? '▶ Branch here'
+            : this.sim && this.sim.tick > 0
+              ? '▶ Resume'
+              : '▶ Start Battle';
       this.renderer.effects.setGizmosVisible(
         this.editMode && this.sim?.tick === 0 && !document.body.classList.contains('clean'),
         this.selectedFormationIndex,
@@ -874,10 +950,18 @@ class BattleLabApp {
   }
 
   private stepOnce(): void {
+    if (this.sim.winnerArmyId >= 0) return;
+    this.briefing.flush();
     this.isPlaying = false;
     this.sound.play(false);
     this.lockSetup(true);
     this.driver.action({ type: 'step' });
+  }
+
+  private focusFormation(index: number) {
+    const center = this.driver.motion.centers[index];
+    this.renderer.cameraController.followFormationIdx = index;
+    this.renderer.cameraController.focusPoint(center.x, center.z, this.sim.terrain);
   }
 
   private setCameraMode(mode: CameraMode): void {
@@ -891,7 +975,9 @@ class BattleLabApp {
   }
 
   private addFormation(armyId: ArmyId): void {
-    const unitType: UnitTypeId = armyId === 0 ? 'sword_cohort' : 'spear_phalanx';
+    const unitType: UnitTypeId =
+      FACTION_CATALOG[this.scenario.armies[armyId].factionId].defaultUnit ??
+      (armyId === 0 ? 'sword_cohort' : 'spear_phalanx');
     const def = UNIT_CATALOG[unitType];
     const zSign = armyId === 0 ? 1 : -1;
     const newForm: FormationPlacement = {
@@ -959,11 +1045,18 @@ class BattleLabApp {
     const list = el<HTMLDivElement>('formation-list');
     list.innerHTML = '';
     const query = el<HTMLInputElement>('filter-units').value.trim().toLowerCase();
-    this.scenario.formations.forEach((f, idx) => {
+    this.sim.deployment.formations.forEach((f, idx) => {
       const army = this.scenario.armies[f.armyId];
       if (
         query &&
-        ![f.name, army.name, FACTION_CATALOG[army.factionId].name, UNIT_CATALOG[f.unitType].name]
+        ![
+          f.name,
+          army.name,
+          FACTION_CATALOG[army.factionId].name,
+          FACTION_CATALOG[army.factionId].era,
+          UNIT_CATALOG[f.unitType].name,
+          UNIT_CATALOG[f.unitType].era,
+        ]
           .join(' ')
           .toLowerCase()
           .includes(query)
@@ -991,7 +1084,7 @@ class BattleLabApp {
           this.editMode && !this.isPlaying && !this.driver.history.last,
           idx,
         );
-        this.renderer.cameraController.focusPoint(f.x, f.z, this.sim.terrain);
+        this.focusFormation(idx);
       });
       list.appendChild(row);
     });
@@ -1006,8 +1099,22 @@ class BattleLabApp {
     }
     box.classList.remove('hidden');
     this.library.sync();
+    el<HTMLInputElement>('pin-formation').checked = !!f.pinned;
+    const note = el('plan-override'),
+      actual = this.sim.deployment.formations[this.selectedFormationIndex];
+    note.hidden = !!f.pinned || !this.scenario.commanders?.sides[f.armyId];
+    note.textContent =
+      'General’s opening · ' +
+      FORMATION_TEMPLATES[actual.shape].name +
+      ' · ' +
+      orderLabel[actual.stance] +
+      ' · ' +
+      (actual.tempo ?? 1).toFixed(2) +
+      '× pace. The fields below keep your original setup.';
     el<HTMLInputElement>('edit-form-name').value = f.name;
     el<HTMLSelectElement>('edit-form-unit').value = f.unitType;
+    const unit = UNIT_CATALOG[f.unitType];
+    el<HTMLElement>('unit-description').textContent = unit.era + ' · ' + unit.description;
     for (const axis of ['x', 'z'] as const) {
       const input = el<HTMLInputElement>('position-' + axis);
       const edge = (axis === 'x' ? this.sim.terrain.width : this.sim.terrain.depth) * 0.48;
@@ -1034,9 +1141,26 @@ class BattleLabApp {
     el<HTMLElement>('edit-form-facing-val').textContent = `${deg}°`;
   }
 
+  // Only an explicit terrain selection offers a new roster by default.
+  // Loading JSON, adjusting a slider or resetting never replaces an army.
+  private fortressRoster(preset: TerrainPreset, selecting: boolean) {
+    const field = el<HTMLSelectElement>('fortress-roster');
+    el('fortress-setup').classList.toggle('hidden', preset !== 'hilltop_fortress');
+    if (preset !== 'hilltop_fortress') return;
+    if (selecting)
+      field.value = countScenarioAgents(this.scenario).total === 10000 ? 'siege_10k' : 'hilltop_siege';
+    if (field.value === 'siege_10k') el<HTMLSelectElement>('terrain-size-select').value = 'large';
+    el('fortress-hint').textContent =
+      field.value === 'keep'
+        ? 'Keeps both armies. Without siege units, advancing groups can claim the gate.'
+        : 'Generate Battlefield replaces both armies with the siege force and garrison. General settings carry over.';
+  }
+
   private syncTerrainControls(): void {
     const t = this.scenario.terrain;
     el<HTMLSelectElement>('terrain-preset-select').value = t.preset;
+    el<HTMLSelectElement>('fortress-roster').value = 'keep';
+    this.fortressRoster(t.preset, false);
     el<HTMLSelectElement>('terrain-size-select').value = t.size;
     el<HTMLInputElement>('terrain-seed-input').value = String(t.seed);
     el<HTMLInputElement>('terrain-hill-slider').value = String(t.hillHeight);
@@ -1082,7 +1206,13 @@ class BattleLabApp {
     if (events.length === 0) return;
     this.renderer.effects.handleBattleEvents(events);
     for (const ev of events) {
-      if (ev.type === 'rout' || ev.type === 'rally' || ev.type === 'breach') {
+      if (
+        ev.type === 'command' ||
+        ev.type === 'rout' ||
+        ev.type === 'rally' ||
+        ev.type === 'withdrawal' ||
+        ev.type === 'breach'
+      ) {
         this.showToast(ev.message);
       } else if (ev.type === 'victory' && !this.victoryShown) {
         this.victoryShown = true;
@@ -1090,9 +1220,23 @@ class BattleLabApp {
         const [a0, a1] = this.sim.getArmySummaries();
         el<HTMLElement>('victory-title').textContent = ev.message;
         el<HTMLElement>('victory-summary').textContent =
-          `${this.scenario.armies[0].name}: ${a0.alive}/${a0.initial} remaining · ` +
-          `${this.scenario.armies[1].name}: ${a1.alive}/${a1.initial} remaining · ` +
-          `Elapsed: ${formatTime(this.sim.time)}`;
+          [a0, a1]
+            .map(
+              (army) =>
+                this.scenario.armies[army.armyId].name +
+                ' · ' +
+                army.fighting +
+                ' active, ' +
+                army.routing +
+                ' falling back, ' +
+                army.withdrawn +
+                ' withdrew, ' +
+                army.casualties +
+                ' lost',
+            )
+            .join('\n') +
+          '\nElapsed ' +
+          formatTime(this.sim.time);
         el<HTMLElement>('victory-banner').classList.remove('hidden');
       }
     }
@@ -1125,12 +1269,33 @@ class BattleLabApp {
 
   private updateLiveHud(_forceTable = false): void {
     const [a0, a1] = this.sim.getArmySummaries();
-    el<HTMLElement>('army0-count').textContent = a0.alive.toLocaleString();
-    el<HTMLElement>('army1-count').textContent = a1.alive.toLocaleString();
-    const totalAlive = Math.max(1, a0.alive + a1.alive);
-    el<HTMLElement>('balance-bar-0').style.width = `${(a0.alive / totalAlive) * 100}%`;
-    el<HTMLElement>('balance-bar-1').style.width = `${(a1.alive / totalAlive) * 100}%`;
+    const onField = Math.max(1, a0.alive + a1.alive - a0.withdrawn - a1.withdrawn);
+    for (const army of [a0, a1]) {
+      const here = army.alive - army.withdrawn;
+      const readout = el<HTMLElement>('army' + army.armyId + '-count');
+      readout.textContent = here.toLocaleString();
+      readout.title =
+        army.fighting +
+        ' active, ' +
+        army.routing +
+        ' falling back, ' +
+        army.withdrawn +
+        ' withdrew, ' +
+        army.casualties +
+        ' lost';
+      el<HTMLElement>('balance-bar-' + army.armyId).style.width = (here / onField) * 100 + '%';
+    }
     el<HTMLElement>('sim-clock').textContent = formatTime(this.sim.time);
+
+    const fort = this.sim.terrain;
+    el('gate-status').classList.toggle('hidden', !fort.enclosure);
+    if (fort.enclosure) {
+      const gate = fort.fortifications[4];
+      const gaps = fort.fortifications.filter((w) => w.breached).length;
+      el('gate-progress').textContent =
+        (gate.breached ? 'Open' : Math.ceil((100 * gate.hp) / gate.maxHp) + '% intact') +
+        (gaps ? ' · ' + gaps + (gaps === 1 ? ' breach' : ' breaches') : '');
+    }
 
     // Rewind slider bounds
     const slider = el<HTMLInputElement>('rewind-slider');
@@ -1157,35 +1322,7 @@ class BattleLabApp {
         Math.max(a0.initial, a1.initial),
       );
 
-      // Live formations status table
-      const liveTable = el<HTMLDivElement>('live-formations-table');
-      liveTable.innerHTML = '';
-      for (const f of this.sim.formations) {
-        const row = document.createElement('div');
-        row.className = 'live-form-row';
-        const col = this.scenario.armies[f.armyId].primaryColor;
-        row.innerHTML = `
-        <div class="row-between">
-          <div class="form-row-left">
-            <span class="color-dot" style="background:${col}"></span>
-            <span class="form-row-title">${escapeHtml(f.name)}</span>
-          </div>
-          <span class="morale-pill ${f.moraleBand}">${f.moraleBand}</span>
-        </div>
-        <div class="row-between mt-4 mono-num" style="font-size:10.5px;color:var(--text-muted)">
-          <span>${f.aliveCount}/${f.initialCount} alive</span>
-          <span>Coh ${Math.round(f.cohesion * 100)}%</span>
-          <span>Stam ${Math.round(f.avgStamina * 100)}%</span>
-          <span>Kills ${f.kills}</span>
-        </div>
-      `;
-        row.addEventListener('click', () => {
-          this.selectedFormationIndex = f.index;
-          this.renderer.cameraController.followFormationIdx = f.index;
-          this.renderer.cameraController.focusPoint(f.centroidX, f.centroidZ, this.sim.terrain);
-        });
-        liveTable.appendChild(row);
-      }
+      this.roster.render(this.sim, this.selectedFormationIndex);
     }
     // Engine & Transparent Accounting Telemetry
     const pop = this.sim.getPopulationCounts();
@@ -1193,7 +1330,7 @@ class BattleLabApp {
     el<HTMLElement>('perf-art').textContent = String(rStats.imported);
     el<HTMLElement>('perf-lod').textContent = rStats.lod.join(' / ');
     el<HTMLElement>('perf-culled').textContent =
-      `${pop.totalRepresented - rStats.renderedAgents - rStats.hidden} / ${rStats.hidden}`;
+      `${Math.max(0, pop.totalRepresented - pop.withdrawn - rStats.renderedAgents - rStats.hidden)} / ${rStats.hidden}`;
     el<HTMLElement>('perf-geometry').textContent =
       `${rStats.triangles.toLocaleString()} / ${Math.ceil(rStats.upload / 1024)} KiB`;
     el<HTMLElement>('perf-memory').textContent = `${rStats.memory.geometries} / ${rStats.memory.textures}`;
@@ -1215,6 +1352,7 @@ class BattleLabApp {
     el<HTMLElement>('acc-rendered').textContent = rStats.renderedAgents.toLocaleString();
     el<HTMLElement>('acc-alive').textContent =
       `${pop.alive.toLocaleString()} / ${pop.routing.toLocaleString()}`;
+    el<HTMLElement>('acc-withdrawn').textContent = pop.withdrawn.toLocaleString();
     el<HTMLElement>('acc-proj').textContent = pop.activeProjectiles.toLocaleString();
     el<HTMLElement>('acc-hash').textContent = this.sim.getStateHash();
 
@@ -1244,7 +1382,7 @@ class BattleLabApp {
       this.lowFpsTimer = 0;
     }
 
-    const alpha = this.driver.alpha;
+    const alpha = this.driver.sample();
     const drew = this.renderer.renderFrame(
       Math.min(rawDt, 0.1),
       now * 0.001,
@@ -1252,6 +1390,8 @@ class BattleLabApp {
       alpha,
       this.selectedFormationIndex,
       this.inspectedAgentId,
+      this.driver.motion,
+      this.isPlaying,
     );
 
     if (drew) {
@@ -1261,7 +1401,14 @@ class BattleLabApp {
     }
     if (now - this.lastMap >= 100 && !document.body.classList.contains('clean') && !this.compact.matches) {
       const cam = this.renderer.cameraController;
-      this.minimap.render(this.sim, this.scenario, cam.position.x, cam.position.z, cam.yaw);
+      this.minimap.render(
+        this.sim,
+        this.scenario,
+        cam.position.x,
+        cam.position.z,
+        cam.yaw,
+        this.selectedFormationIndex,
+      );
       this.lastMap = now;
     }
 

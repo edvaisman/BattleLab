@@ -1,0 +1,45 @@
+{
+  "browser": "156.0.8078.79",
+  "renderer": "SwiftShader",
+  "viewport": {
+    "width": 480,
+    "height": 640
+  },
+  "quality": "mobile",
+  "speed": 4,
+  "wallSeconds": 131.68,
+  "oldest": 6400,
+  "head": 6940,
+  "history": "27.0 s · 15.9 MiB",
+  "final": "1c758b6b",
+  "restored": "1c758b6b",
+  "winner": 1,
+  "survivors": [
+    {
+      "armyId": 0,
+      "initial": 5000,
+      "alive": 730,
+      "fighting": 0,
+      "routing": 290,
+      "withdrawn": 440,
+      "casualties": 4270,
+      "kills": 3751,
+      "avgMorale": -18.727906427094602,
+      "avgCohesion": 0.5398561772421067,
+      "avgStamina": 0.7330907472381207
+    },
+    {
+      "armyId": 1,
+      "initial": 5000,
+      "alive": 1305,
+      "fighting": 893,
+      "routing": 48,
+      "withdrawn": 364,
+      "casualties": 3695,
+      "kills": 4214,
+      "avgMorale": 12.432979591620741,
+      "avgCohesion": 0.7609111612614385,
+      "avgStamina": 0.8425718221603621
+    }
+  ]
+}

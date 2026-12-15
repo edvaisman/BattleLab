@@ -1,6 +1,9 @@
 import { Playback, applyFrame, type Action, type Frame, type Command } from './playback.js';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 
+import { DisplayMotion } from '@battlelab/renderer';
+import { PresentationClock } from './presentation.js';
+
 export class Driver {
   private worker?: Worker;
   private local?: Playback;
@@ -9,12 +12,14 @@ export class Driver {
   private generation = 0;
   private view!: BattleSimulation;
   private seek?: number;
+  private reviewSequence?: number;
   private consumed = false;
   private pendingSeek?: number;
   private playing = false;
-  private acceptedAt = 0;
-  private interval = 50;
-  private lastTick = 0;
+  private speed = 1;
+  readonly clock = new PresentationClock();
+  motion!: DisplayMotion;
+  private pending?: { frame: Frame; arrival: number };
   private frame?: Frame;
   lag = 0;
   get seeking() {
@@ -29,8 +34,11 @@ export class Driver {
   get mode() {
     return this.worker ? 'Worker' : 'Local';
   }
-  get alpha() {
-    return this.playing ? Math.min(1, (performance.now() - this.acceptedAt) / this.interval) : 1;
+  sample(now = performance.now()) {
+    if (this.pending && this.clock.at(now) >= this.view.tick) this.flush();
+    const alpha = this.playing ? this.clock.alpha(now) : 1;
+    this.motion.sample(alpha);
+    return alpha;
   }
   constructor(
     private changed: (frame: Frame, refresh: boolean) => void,
@@ -40,9 +48,11 @@ export class Driver {
     this.worker?.terminate();
     this.local?.dispose();
     this.worker = this.local = this.frame = undefined;
-    this.pendingSeek = this.seek = undefined;
+    this.pendingSeek = this.seek = this.reviewSequence = undefined;
     this.playing = this.consumed = false;
-    this.serial = this.sequence = this.lastTick = 0;
+    this.serial = this.sequence = 0;
+    this.pending = undefined;
+    this.motion = new DisplayMotion(view);
     this.view = view;
     const generation = ++this.generation;
     if (!fallback && typeof Worker !== 'undefined' && !new URLSearchParams(location.search).has('local')) {
@@ -68,6 +78,7 @@ export class Driver {
   }
   action(action: Action) {
     this.playing = action.type === 'play';
+    if (action.type === 'play') this.speed = action.speed;
     if (action.type === 'seek' && this.seek !== undefined) {
       this.pendingSeek = action.tick;
       return;
@@ -77,7 +88,14 @@ export class Driver {
       this.pendingSeek = undefined;
     }
     this.seek = action.type === 'seek' ? this.sequence + 1 : undefined;
-    this.post({ ...action, sequence: ++this.sequence });
+    const sequence = ++this.sequence;
+    if (action.type === 'seek') this.reviewSequence = sequence;
+    if (this.pending) {
+      const { frame } = this.pending;
+      this.pending = undefined;
+      this.post({ type: 'recycle', buffer: frame.buffer });
+    }
+    this.post({ ...action, sequence });
   }
   private post(cmd: Command) {
     if (this.worker) this.worker.postMessage(cmd, cmd.type === 'recycle' ? [cmd.buffer] : []);
@@ -97,15 +115,38 @@ export class Driver {
       const now = performance.now();
       const refresh = !this.playing || !this.consumed || this.frame?.sequence !== frame.sequence;
       this.lag = Math.max(0, performance.timeOrigin + now - frame.sentAt);
-      this.interval = Math.max(16, Math.min(200, now - this.acceptedAt));
-      this.acceptedAt = now;
       this.serial = frame.serial;
       this.consumed = true;
-      applyFrame(this.view, frame, refresh || frame.tick <= this.lastTick);
-      this.lastTick = frame.tick;
-      this.frame = frame;
-      this.changed(frame, refresh);
+      // Keep at most one future segment. Its original transferable is held
+      // until consumption, leaving the other one available to the worker.
+      if (this.pending) this.flush();
+      if (frame.sequence === this.sequence && frame.generation === this.generation) {
+        if (refresh || frame.tick <= this.view.tick || frame.winner >= 0) {
+          this.clock.reset(frame.tick, now, this.speed);
+          if (frame.sequence === this.reviewSequence) this.motion.cut++;
+          this.show(frame, true);
+        } else {
+          this.pending = { frame, arrival: now };
+          if (this.clock.at(now) >= this.view.tick) this.flush();
+          return;
+        }
+      }
     }
     if (frame.generation === this.generation) this.post({ type: 'recycle', buffer: frame.buffer });
+  }
+  private flush() {
+    const { frame, arrival } = this.pending!;
+    this.pending = undefined;
+    this.clock.advance(frame.tick, arrival);
+    this.show(frame, false);
+    if (frame.generation === this.generation) this.post({ type: 'recycle', buffer: frame.buffer });
+  }
+  private show(frame: Frame, snap: boolean) {
+    // A pause or speed change samples a precise tick, but doesn't end
+    // an in-progress gesture. Only a new world or a review cut does that.
+    const continuous = !!this.frame && frame.sequence !== this.reviewSequence && frame.tick >= this.view.tick;
+    applyFrame(this.view, frame, snap, this.motion, continuous);
+    this.frame = frame;
+    this.changed(frame, snap);
   }
 }

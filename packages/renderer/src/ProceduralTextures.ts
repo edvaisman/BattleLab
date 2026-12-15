@@ -106,6 +106,40 @@ export function createBannerTexture(
   } else if (symbol === 'cross') {
     ctx.fillRect(cx - 8, cy - 32, 16, 64);
     ctx.fillRect(cx - 28, cy - 10, 56, 16);
+  } else if (symbol === 'lotus') {
+    for (let i = -2; i <= 2; i++) {
+      const a = i * 0.55;
+      ctx.beginPath();
+      ctx.ellipse(cx + 17 * Math.sin(a), cy + 10 - 17 * Math.cos(a), 7, 19, a, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillRect(cx - 23, cy + 16, 46, 6);
+  } else if (symbol === 'seal') {
+    ctx.strokeRect(cx - 27, cy - 27, 54, 54);
+    ctx.fillRect(cx - 3, cy - 27, 6, 54);
+    for (const x of [cx - 18, cx + 12]) {
+      ctx.fillRect(x, cy - 16, 6, 32);
+      ctx.fillRect(x - 4, cy - 4, 14, 6);
+    }
+  } else if (symbol === 'bolt') {
+    ctx.beginPath();
+    ctx.moveTo(cx + 4, cy - 34);
+    ctx.lineTo(cx - 22, cy + 4);
+    ctx.lineTo(cx - 3, cy + 4);
+    ctx.lineTo(cx - 11, cy + 34);
+    ctx.lineTo(cx + 23, cy - 7);
+    ctx.lineTo(cx + 5, cy - 7);
+    ctx.lineTo(cx + 18, cy - 34);
+    ctx.fill();
+  } else if (symbol === 'chevrons') {
+    ctx.lineWidth = 10;
+    for (const y of [cy - 5, cy + 18]) {
+      ctx.beginPath();
+      ctx.moveTo(cx - 28, y);
+      ctx.lineTo(cx, y - 16);
+      ctx.lineTo(cx + 28, y);
+      ctx.stroke();
+    }
   } else if (symbol === 'sun') {
     ctx.beginPath();
     ctx.arc(cx, cy, 18, 0, Math.PI * 2);

@@ -43,6 +43,7 @@ export interface RockInstance {
 }
 
 export interface FortificationSegment {
+  face: 'front' | 'back' | 'west' | 'east';
   id: number;
   x0: number;
   z0: number;
@@ -88,6 +89,12 @@ export class BattlefieldTerrain {
   readonly rocks: RockInstance[] = [];
   readonly fortifications: FortificationSegment[] = [];
   readonly fortLineZ = -18;
+  readonly enclosure: { halfSpan: number; rearZ: number } | null;
+
+  insideFort(x: number, z: number) {
+    const box = this.enclosure;
+    return !!box && Math.abs(x) < box.halfSpan && z > box.rearZ && z < this.fortLineZ;
+  }
   readonly hasFortifications: boolean;
 
   private readonly forestGridCell = 4.0;
@@ -102,6 +109,14 @@ export class BattlefieldTerrain {
     const dims = BATTLEFIELD_DIMENSIONS[config.size];
     this.width = dims.width;
     this.depth = dims.depth;
+    // The large enclosure accommodates the complete 10k benchmark garrison.
+    this.enclosure =
+      config.preset === 'hilltop_fortress'
+        ? {
+            halfSpan: config.size === 'large' ? 266 : config.size === 'medium' ? 130 : 102,
+            rearZ: -Math.round(this.depth * 0.35),
+          }
+        : null;
     this.halfW = this.width * 0.5;
     this.halfD = this.depth * 0.5;
     this.cols = Math.floor(this.width / this.cellSize) + 1;
@@ -135,6 +150,7 @@ export class BattlefieldTerrain {
 
   getRiverCenterZ(x: number): number {
     return (
+      (this.enclosure ? this.riverHalfWidth + this.riverAmp * 1.25 + 4 : 0) +
       Math.sin((x / this.width) * Math.PI * 2.2 + this.riverPhase) * this.riverAmp +
       Math.cos((x / this.width) * Math.PI * 4.5 + this.riverPhase * 0.5) * (this.riverAmp * 0.25)
     );
@@ -194,11 +210,20 @@ export class BattlefieldTerrain {
       const ramp = 1 / (1 + Math.exp((z - (this.fortLineZ + 22)) / 24));
       h = h * 0.45 + ramp * 15.5 * Math.max(0.55, hillScale);
       // Flatten plateau right around the fortification curtain wall
-      if (Math.abs(z - this.fortLineZ) < 12 && Math.abs(x) < this.width * 0.27) {
+      if (Math.abs(z - this.fortLineZ) < 12 && Math.abs(x) < this.enclosure!.halfSpan + 6) {
         const targetPlateau = 11.2 * Math.max(0.55, hillScale);
         const blend = 1 - Math.abs(z - this.fortLineZ) / 12;
         h = h * (1 - blend * 0.75) + targetPlateau * (blend * 0.75);
         surface = SurfaceType.DIRT;
+      }
+      const box = this.enclosure!;
+      // Continuous foundations along the two side walls and across the rear.
+      const side = Math.abs(Math.abs(x) - box.halfSpan);
+      const rear = Math.abs(z - box.rearZ);
+      if (z < this.fortLineZ + 8 && z > box.rearZ - 8 && Math.abs(x) < box.halfSpan + 8) {
+        const blend = Math.max(0, 1 - Math.min(side, rear) / 8);
+        const level = 11.2 + 4.3 * Math.min(1, Math.max(0, (this.fortLineZ - z) / 50));
+        h += (level * Math.max(0.55, hillScale) - h) * blend;
       }
       // Approach road up to the central gate
       if (Math.abs(x) < 9 && z > this.fortLineZ - 26 && z < this.halfD * 0.75) {
@@ -274,48 +299,65 @@ export class BattlefieldTerrain {
 
   private buildFortifications(): void {
     const strength = Math.max(0.35, this.config.fortificationStrength);
-    const totalSpan = Math.min(260, this.width * 0.48);
-    const segCount = 9; // odd so center index 4 is gatehouse
-    const segLen = totalSpan / segCount;
-    const startX = -totalSpan * 0.5;
-    const z = this.fortLineZ;
-
-    for (let i = 0; i < segCount; i++) {
-      const x0 = startX + i * segLen;
-      const x1 = x0 + segLen;
-      const cx = (x0 + x1) * 0.5;
-      const isGate = i === Math.floor(segCount / 2);
-      const isTower =
-        i === 0 ||
-        i === segCount - 1 ||
-        i === Math.floor(segCount / 2) - 1 ||
-        i === Math.floor(segCount / 2) + 1;
-      const maxHp = isGate
-        ? Math.round(1450 * strength)
-        : isTower
-          ? Math.round(3200 * strength)
-          : Math.round(2300 * strength);
-      const height = isTower ? 10.5 : isGate ? 7.2 : 7.8;
-      const thickness = isTower ? 7.2 : 4.8;
+    const half = this.enclosure?.halfSpan ?? Math.min(130, this.width * 0.24);
+    const front = this.fortLineZ;
+    const add = (
+      face: FortificationSegment['face'],
+      x0: number,
+      z0: number,
+      x1: number,
+      z1: number,
+      isGate: boolean,
+      isTower: boolean,
+    ) => {
+      const centerX = (x0 + x1) / 2,
+        centerZ = (z0 + z1) / 2;
+      const maxHp = Math.round((isGate ? 1450 : isTower ? 3200 : 2300) * strength);
       this.fortifications.push({
-        id: i,
+        id: this.fortifications.length,
+        face,
         x0,
-        z0: z,
+        z0,
         x1,
-        z1: z,
-        centerX: cx,
-        centerZ: z,
-        baseY: this.getHeight(cx, z),
-        length: segLen,
-        thickness,
-        height,
+        z1,
+        centerX,
+        centerZ,
+        baseY: this.getHeight(centerX, centerZ),
+        length: Math.hypot(x1 - x0, z1 - z0),
+        thickness: isTower ? 7.2 : 4.8,
+        height: isTower ? 10.5 : isGate ? 7.2 : 7.8,
         hp: maxHp,
         maxHp,
         isGate,
         isTower,
         breached: false,
       });
+    };
+    // Preserve the original front segment IDs, including gate 4. The full
+    // perimeter fits the existing 32-bit breach mask used by grid routing.
+    const at = (i: number) => -half + (2 * half * i) / 9;
+    for (let i = 0; i < 9; i++)
+      add('front', at(i), front, at(i + 1), front, i === 4, [0, 3, 5, 8].includes(i));
+    if (!this.enclosure) return;
+    const { rearZ } = this.enclosure;
+    for (let i = 0; i < 9; i++) add('back', at(i), rearZ, at(i + 1), rearZ, false, i === 0 || i === 8);
+    const z = (i: number) => rearZ + ((front - rearZ) * i) / 6;
+    for (const x of [-half, half]) {
+      for (let i = 0; i < 6; i++) add(x < 0 ? 'west' : 'east', x, z(i), x, z(i + 1), false, i === 3);
     }
+  }
+
+  private nearWall(x: number, z: number, r: number) {
+    const box = this.enclosure;
+    if (Math.abs(z - this.fortLineZ) <= r) return true;
+    return !!box && (Math.abs(z - box.rearZ) <= r || Math.abs(Math.abs(x) - box.halfSpan) <= r);
+  }
+
+  private overlaps(seg: FortificationSegment, x: number, z: number, r: number) {
+    if (seg.breached) return false;
+    return seg.x0 === seg.x1
+      ? z >= seg.z0 - r && z <= seg.z1 + r && Math.abs(x - seg.centerX) <= seg.thickness / 2 + r
+      : x >= seg.x0 - r && x <= seg.x1 + r && Math.abs(z - seg.centerZ) <= seg.thickness / 2 + r;
   }
 
   private populateVegetationAndRocks(rng: TerrainRng): void {
@@ -348,7 +390,7 @@ export class BattlefieldTerrain {
       }
 
       // Keep clear of fortifications
-      if (this.hasFortifications && Math.abs(z - this.fortLineZ) < 18) continue;
+      if (this.hasFortifications && (this.insideFort(x, z) || this.nearWall(x, z, 18))) continue;
 
       const y = this.getHeight(x, z);
       const height = rng.range(6.0, 12.5);
@@ -402,6 +444,7 @@ export class BattlefieldTerrain {
       ) {
         continue;
       }
+      if (this.enclosure && (this.insideFort(x, z) || this.nearWall(x, z, 6))) continue;
       const slope = this.getSlopeMagnitude(x, z);
       if (slope < 0.08 && Math.hypot(x, z) < this.halfW * 0.55) continue;
       this.rocks.push({
@@ -474,16 +517,11 @@ export class BattlefieldTerrain {
   }
 
   findFortificationHit(x: number, y: number, z: number, radius = 0.6): FortificationSegment | null {
-    if (!this.hasFortifications) return null;
+    if (!this.hasFortifications || !this.nearWall(x, z, 4 + radius)) return null;
     for (let i = 0; i < this.fortifications.length; i++) {
       const seg = this.fortifications[i];
       if (seg.breached) continue;
-      if (
-        x >= seg.x0 - radius &&
-        x <= seg.x1 + radius &&
-        Math.abs(z - seg.centerZ) <= seg.thickness * 0.5 + radius &&
-        y <= seg.baseY + seg.height + radius
-      ) {
+      if (this.overlaps(seg, x, z, radius) && y <= seg.baseY + seg.height + radius) {
         return seg;
       }
     }
@@ -507,25 +545,36 @@ export class BattlefieldTerrain {
           this.surfaces[i] === SurfaceType.DEEP_WATER ||
           Math.abs(x) >= this.halfW - 8 ||
           Math.abs(z) >= this.halfD - 8 ||
-          this.fortifications.some(
-            (f) =>
-              !f.breached && x >= f.x0 - 1 && x <= f.x1 + 1 && Math.abs(z - f.centerZ) <= f.thickness / 2 + 1,
-          )
+          (this.nearWall(x, z, 5) && this.fortifications.some((f) => this.overlaps(f, x, z, 1)))
         )
           blocked[i] = 1;
       }
     return new NavigationGrid(this.cols, this.rows, blocked, 2);
   }
 
+  private cellIndex(x: number, z: number) {
+    return (
+      Math.max(0, Math.min(this.cols - 1, Math.round((x + this.halfW) / this.cellSize))) +
+      this.cols * Math.max(0, Math.min(this.rows - 1, Math.round((z + this.halfD) / this.cellSize)))
+    );
+  }
+
+  traceRoute(fromX: number, fromZ: number, toX: number, toZ: number) {
+    const grid = (this.navigation ??= this.buildNavigation());
+    return grid.trace(this.cellIndex(fromX, fromZ), this.cellIndex(toX, toZ));
+  }
+
+  routeClearance(cell: number) {
+    const grid = (this.navigation ??= this.buildNavigation());
+    return Math.max(0, (Math.sqrt(grid.distanceSquared[cell]) - 1) * this.cellSize);
+  }
+
   computeRouteWaypoint(fromX: number, fromZ: number, targetX: number, targetZ: number) {
     if (!this.hasRiver && !this.hasFortifications)
       return { x: targetX, z: targetZ, viaChokepoint: false, width: Infinity };
     const grid = (this.navigation ??= this.buildNavigation());
-    const index = (x: number, z: number) =>
-      Math.max(0, Math.min(this.rows - 1, Math.round((z + this.halfD) / this.cellSize))) * this.cols +
-      Math.max(0, Math.min(this.cols - 1, Math.round((x + this.halfW) / this.cellSize)));
-    const goal = index(targetX, targetZ);
-    const route = grid.route(index(fromX, fromZ), goal);
+    const goal = this.cellIndex(targetX, targetZ);
+    const route = grid.route(this.cellIndex(fromX, fromZ), goal);
     if (!route) return { x: fromX, z: fromZ, viaChokepoint: true, width: 0 };
     const width = Math.max(2, (route.clearance - 1) * 2 * this.cellSize);
     const direct = route.next === goal;
@@ -541,7 +590,7 @@ export class BattlefieldTerrain {
    * Clamps agent coordinates inside playable borders and pushes them smoothly out of
    * deep water and intact fortification walls.
    */
-  resolveObstacles(x: number, z: number, radius: number, prevZ: number): TerrainCollisionResult {
+  resolveObstacles(x: number, z: number, radius: number, prevZ: number, prevX = x): TerrainCollisionResult {
     const margin = 8 + radius;
     let nx = Math.max(-this.halfW + margin, Math.min(this.halfW - margin, x));
     let nz = Math.max(-this.halfD + margin, Math.min(this.halfD - margin, z));
@@ -558,17 +607,15 @@ export class BattlefieldTerrain {
       }
     }
 
-    // Intact fortifications
-    if (this.hasFortifications) {
-      for (let i = 0; i < this.fortifications.length; i++) {
-        const seg = this.fortifications[i];
-        if (seg.breached) continue;
+    // Resolve on the entry side of the wall. At a corner, pushing along
+    // one wall can move a point beyond the end of the perpendicular one.
+    if (this.hasFortifications && this.nearWall(nx, nz, radius + 4)) {
+      for (const seg of this.fortifications) {
+        if (!this.overlaps(seg, nx, nz, radius + 0.2499)) continue;
         const halfT = seg.thickness * 0.5 + radius + 0.25;
-        if (nx >= seg.x0 - radius && nx <= seg.x1 + radius && Math.abs(nz - seg.centerZ) < halfT) {
-          const side = prevZ >= seg.centerZ ? 1 : -1;
-          nz = seg.centerZ + side * halfT;
-          hitObstacle = true;
-        }
+        if (seg.x0 === seg.x1) nx = seg.centerX + (prevX >= seg.centerX ? halfT : -halfT);
+        else nz = seg.centerZ + (prevZ >= seg.centerZ ? halfT : -halfT);
+        hitObstacle = true;
       }
     }
 

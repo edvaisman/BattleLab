@@ -1,0 +1,36 @@
+{
+  "scenario": "han_exercise",
+  "order": "In contact · River Guard",
+  "finalTick": 960,
+  "withdrawn": 15,
+  "final": "a2fef9fc",
+  "restored": "a2fef9fc",
+  "survivors": [
+    {
+      "armyId": 0,
+      "initial": 288,
+      "alive": 33,
+      "fighting": 0,
+      "routing": 18,
+      "withdrawn": 15,
+      "casualties": 255,
+      "kills": 134,
+      "avgMorale": -15.12929190598041,
+      "avgCohesion": 0.8298667628595884,
+      "avgStamina": 0.942837675412496
+    },
+    {
+      "armyId": 1,
+      "initial": 288,
+      "alive": 165,
+      "fighting": 165,
+      "routing": 0,
+      "withdrawn": 0,
+      "casualties": 123,
+      "kills": 244,
+      "avgMorale": 15.016529490997042,
+      "avgCohesion": 0.9180410586106542,
+      "avgStamina": 0.8169847343907212
+    }
+  ]
+}

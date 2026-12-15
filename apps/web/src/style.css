@@ -622,6 +622,11 @@ input[type='range'] {
 }
 
 .live-form-row {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
   padding: 6px 8px;
   background: var(--surface-elevated);
   border: 1px solid var(--border-subtle);
@@ -629,7 +634,33 @@ input[type='range'] {
   cursor: pointer;
 }
 
-.live-form-row:hover {
+.live-form-row:disabled {
+  cursor: default;
+  opacity: .74;
+}
+
+.live-order {
+  display: block;
+  margin: 3px 0 5px;
+  color: var(--accent-brass);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 11.5px;
+}
+
+.live-counts {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+#victory-summary {
+  white-space: pre-line;
+}
+
+.live-form-row[aria-pressed="true"],
+.live-form-row:enabled:hover {
   border-color: var(--accent-brass);
 }
 

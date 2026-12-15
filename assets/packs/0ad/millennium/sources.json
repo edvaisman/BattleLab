@@ -4,6 +4,7 @@
   "root": "art/",
   "license": "license.txt",
   "sha256": {
+    "actors/units/norse/infantry_swordsman_e.xml": "a76c8ab61776706b84a3e579482baa6eb4238b3cf2f074fbebe0ca59f4f93f1f",
     "license.txt": "247ea9380781c56e71018bb3714faf557192f0c3ad6a3d7d231c6f20f325d0e4",
     "meshes/props/helmet/byza_coif_open_face.dae": "ffd65f3477e0b8cb171eeb1e7c73c3f7f0aeb86bf8c9413e46468f11f3d0e8df",
     "meshes/props/helmet/norse_helmet_a.dae": "0da43e16fbb04905868aa52eb7182d703e0bc23f82d9cf5359e7775e43f4e0d0",
