@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Escalated the owner's rules/AI concern to a P0 product blocker. The next checkpoint is a playable integrated rules and command loop using the same interfaces for mixed-force and fixed-40 configurations. Reclassified the detailed task list as supporting acceptance and restricted further courtyard tuning to defects that block that milestone. Development remains paused.
+
 - Recorded the owner's next-session priorities for movement, meaningful combat capabilities, distinct doctrine, reusable tactical interactions, coordinated command and cross-scenario qualification. Linked the plan from AGENTS, HANDOVER and ROADMAP.
 - Preserved the supplied Grand Siege setup and a qualified record of eight owner screenshots. The input revision does not identify the pictured executable. This documentation update changes no runtime rules and keeps development paused for today.
 

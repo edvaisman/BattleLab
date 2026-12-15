@@ -1,8 +1,8 @@
 # BattleLab handover
 
-## Next session: owner-approved behavior priorities
+## Next session: P0 rules and AI engine blocker
 
-Read the [ordered implementation plan and acceptance gates](docs/plans/v3-behavior-priorities.md) and [new Grand Siege feedback](docs/reviews/owner-playtest-2026-12-15.md) before resuming. The owner stopped development for today and requested this documentation update. Fix blocking movement failures alongside meaningful equipment effects, separate capabilities from doctrine, complete reusable tactical interactions, then develop coordinated command and prove transfer across the existing scenario suite. Preserve the useful V3 infrastructure; do not let courtyard tuning, generic markers, visual polish or headcount growth replace those goals. The attached setup is revision 7; the screenshots do not identify the executed build. These priorities supersede a next-session agenda limited to the spacing investigation below.
+The owner escalated the gap as a major blocker: repeated local repairs are displacing delivery of the rules and AI engines. Read the [blocking integrated-engine checkpoint](docs/plans/v3-behavior-priorities.md#blocking-checkpoint-deliver-the-integrated-rules-and-ai-engines). Deliver one working commander -> group -> individual -> capability-dependent rules -> revised-decision loop, demonstrated in the browser on an existing mixed-force case and the fixed-40 challenge using the same interfaces. Movement fixes must serve that milestone; the spacing notes below are historical evidence, not the next assignment. Keep the useful infrastructure and address a fundamentally blocking subsystem through a justified reusable adapter/redesign. The detailed checklist and [owner feedback](docs/reviews/owner-playtest-2026-12-15.md) support acceptance. Development remains paused for today.
 
 ## V3 integration playtest · 15 December 2026
 

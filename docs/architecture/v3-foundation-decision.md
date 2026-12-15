@@ -1,5 +1,7 @@
 # Browser foundation for BattleLab V3
 
+**Owner escalation, 15 December 2026:** this document selects supporting infrastructure; it does not establish that the required rules or AI engines are complete. The [integrated-engine checkpoint](../plans/v3-behavior-priorities.md#blocking-checkpoint-deliver-the-integrated-rules-and-ai-engines) now governs the next session. Preserve the component evidence below, but demonstrate meaningful capability-dependent combat and hierarchical decisions through one working loop. Generic marker games remain engineering controls. The owner identified further symptom-by-symptom tuning as a major product blocker.
+
 **Decision on 15 December 2026.** Retain BattleLab’s browser application, 20 Hz TypeScript world and dedicated Worker. Use Yuka for bounded utility selection. Keep movement, resources, scoring and replay authoritative in the local world. The product needs an explicit objective and one recoverable order per group. Changing an engine cannot decide what counts as a successful defense.
 
 [Owner’s launch and AI contract](https://github.com/edvaisman/BattleLab/blob/c6c76a2d9188042d693836294bd70a8aec138c07/docs/architecture/v3-browser-ai-direction.md) · [Acceptance suite](https://github.com/edvaisman/BattleLab/blob/c6c76a2d9188042d693836294bd70a8aec138c07/docs/research/v3-scenario-suite.md) · [Handoff](https://github.com/edvaisman/BattleLab/blob/c6c76a2d9188042d693836294bd70a8aec138c07/docs/prompts/v3-implementation.md)

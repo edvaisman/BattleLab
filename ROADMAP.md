@@ -44,7 +44,9 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 
 ## Version 3 — Local browser battles
 
-The [foundation decision and owner requirements](docs/architecture/v3-foundation-decision.md) supersede the earlier GPU-first ordering. The [owner-approved behavior plan](docs/plans/v3-behavior-priorities.md) sets the next-session order and acceptance gates. Development is paused for today. Earlier V1/V2 mechanic checkmarks do not establish that the active V3 mission uses those mechanics.
+The [foundation decision and owner requirements](docs/architecture/v3-foundation-decision.md) supersede the earlier GPU-first ordering. **P0 blocker:** the [integrated rules and AI engine checkpoint](docs/plans/v3-behavior-priorities.md#blocking-checkpoint-deliver-the-integrated-rules-and-ai-engines) is the next milestone. The detailed entries below are supporting acceptance and later qualification, not independent projects. Development is paused for today. Earlier V1/V2 mechanic checkmarks do not establish that the active V3 mission uses those mechanics.
+
+- [ ] **Blocking engine demonstration:** commander objectives -> group tactics -> individual execution -> meaningful capability-dependent combat -> revised decisions; same rules/interfaces for an existing mixed-force case and the fixed-40 challenge, in a reviewable browser build
 
 - [x] Compare the browser and Recoil on a shared game, check browser components and record reuse decisions
 - [x] Playable objective-based encounter with distinct group policies and explanations for orders, interruptions and outcomes

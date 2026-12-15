@@ -1,10 +1,34 @@
 # V3 priorities: meaningful rules, recognizable units and coordinated command
 
-**Owner-approved direction, 15 December 2026.** The owner reviewed the current behavior assessment, agreed that the playtest remains unsatisfactory, and requested these priorities in GitHub. This is the next-session implementation order. Development is paused for today; this documentation update does not start an implementation session or authorize a release.
+**P0 product blocker, escalated by the owner on 15 December 2026.** Development has drifted into repeated local repairs without delivering the reusable rules and AI engines. The engine checkpoint below is the next-session execution order. The longer checklist is reference acceptance material, not six independent implementation projects. Development remains paused for today.
+
+## Blocking checkpoint: deliver the integrated rules and AI engines
+
+The next milestone is a playable browser build that completes this causal loop:
+
+**Commander assigns objectives -> groups choose tactics using doctrine and allowed observations -> individuals execute legal actions -> shared rules resolve equipment, movement and combat -> consequences change the next decisions.**
+
+Implement three explicit responsibilities in one authoritative world:
+
+| Responsibility | Required contribution |
+| --- | --- |
+| Rules engine | Capability-dependent movement, weapons, protection, ammunition, fatigue, cohesion/morale and state transitions. Resolve the same legal action consistently regardless of which controller requested it. |
+| Individual and group AI | Execute orders, respond to immediate threats, and select persistent tactics from equipment, doctrine, current state and limited observations. Preserve recognizable role differences. |
+| Command AI | Coordinate multiple group assignments and a reserve; react to a reported setback by revising an assignment or plan. |
+
+The first review must include an end-to-end implementation, not only an architecture proposal, more utility labels, new art, a prettier inspector or another improved crowd statistic. Yuka arbitration is a useful component, not delivery of the full AI engine. Generic markers remain isolated engineering fixtures and cannot power the claimed military demonstration.
+
+**Concrete demonstration:** use a substantial mixed-force encounter from the existing suite, with several independent formations and a reserve, in which shield response, mounted harassment, committed charge/recovery and a command reaction to a setback have actual consequences. Use the agreed group-scale workload. Then configure the existing fixed-40 modern-versus-preindustrial challenge through the same rules, capability and doctrine interfaces, with explicit ammunition/support assumptions. Use the existing peer control to expose modern behavior that overwhelming firepower might conceal. These are configurations of one engine, not separately scripted demonstrations.
+
+**Exit evidence:** show the implemented loop and its source modules; trace at least one consequential chain from observation to order, individual execution, rule effect and changed decision; demonstrate an equipment-only and a doctrine-only variation without scenario-name branches; provide an ordinary-browser review build with its source/rules version. Preserve remaining failures and uncertainty. A particular winner, perfect formations or more tests passing is not the exit criterion.
+
+**Execution limits:** courtyard-specific repairs, new measurement panels, visual polish, extra scale and new hosting are off the critical path. A movement fix may enter this milestone when it directly blocks the demonstration; state that dependency. Keep the useful Worker, world, renderer, replay and scheduling infrastructure. Reuse the already researched open-source components where appropriate; if a subsystem fundamentally blocks the loop, demonstrate a replacement adapter or a narrowly scoped redesign instead of accumulating symptom fixes. No new engine catalogue or standalone architecture study is required.
+
+One integration owner is accountable for the complete loop; delegated work must fit its interfaces. Every progress report states which part now works, the observed consequence, and the remaining product blocker. The six sections below supply acceptance detail when needed and the later full-suite qualification. They do not postpone the integrated engine milestone.
 
 The product goal remains: ask what would happen if specified forces fought under specified terrain, objectives and constraints, then watch an understandable outcome. The foundation should support additional scenarios without repeated reconstruction of movement, command or combat. We need the differences in equipment, training and tactics that change the battle. Joint-level accuracy and AAA visuals are unnecessary.
 
-This plan supersedes a next-session agenda limited to the Grand Siege courtyard or higher headcounts. Preserve useful movement work and diagnostics. Run bounded fixes for blocking movement failures alongside the capability work below; do not wait for perfect formations before implementing meaningful combat. The [browser AI requirements](https://github.com/edvaisman/BattleLab/blob/714a2bd/docs/architecture/v3-browser-ai-direction.md), [six scenario families and eight mechanism fixtures](https://github.com/edvaisman/BattleLab/blob/714a2bd/docs/research/v3-scenario-suite.md), and [release policy](https://github.com/edvaisman/BattleLab/blob/714a2bd/docs/architecture/v3-cloud-assist-and-release-policy.md) remain in force.
+The blocking checkpoint supersedes the earlier movement-first reading of this plan and a next-session agenda limited to the Grand Siege courtyard or higher headcounts. The [browser AI requirements](https://github.com/edvaisman/BattleLab/blob/714a2bd/docs/architecture/v3-browser-ai-direction.md), [six scenario families and eight mechanism fixtures](https://github.com/edvaisman/BattleLab/blob/714a2bd/docs/research/v3-scenario-suite.md), and [release policy](https://github.com/edvaisman/BattleLab/blob/714a2bd/docs/architecture/v3-cloud-assist-and-release-policy.md) remain in force.
 
 ## Starting point and evidence
 
