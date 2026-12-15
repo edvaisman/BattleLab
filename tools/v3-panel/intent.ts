@@ -14,6 +14,7 @@ import {
   serializeScenario,
   validateScenario,
 } from '@battlelab/scenario-schema';
+import { allSpace } from './paired-space.js';
 import { spaceSample, type SpaceRow } from './space.js';
 import { Audit } from '../v3-lab/audit.js';
 
@@ -23,6 +24,7 @@ const { values: v } = parseArgs({
     html: { type: 'string' },
     positions: { type: 'string' },
     space: { type: 'string' },
+    places: { type: 'boolean' },
     reference: { type: 'string' },
     seed: { type: 'string' },
     commanders: { type: 'boolean' },
@@ -30,6 +32,7 @@ const { values: v } = parseArgs({
     verify: { type: 'boolean' },
   },
 });
+assert(!v.places || v.positions, '--places requires --positions');
 assert(v.out || v.verify, 'Supply --out file.json or --verify');
 assert(!v.verify || !v.commanders, 'The live behavior check is for the eight-minute public game.');
 const raw = v.commanders ? createMission('grand') : missionVariant(getPresetById('siege_10k')!);
@@ -96,6 +99,7 @@ const visited = new Uint8Array(w.agentCount),
 // coordinates and the public scoreboard, never restorable world state.
 const stills: unknown[] = [];
 const rows: SpaceRow[] = [];
+const measure = !!(v.space || v.verify);
 const marks = [8358, 9590],
   pictures: unknown[] = [];
 let saved: ReturnType<typeof w.captureSnapshot> | undefined;
@@ -119,7 +123,14 @@ while (w.tick < setup.mission.seconds * 20 && w.winnerArmyId < 0) {
   rec?.capture(w);
   const sample = !(w.tick % 20),
     save = !(w.tick % 1200) || marks.includes(w.tick) || w.winnerArmyId >= 0;
-  if (v.space && sample) rows.push(...spaceSample(w));
+  const still =
+    marks.includes(w.tick) ||
+    (v.places ? [1200, 2400, 3600, 4800, 6000, 7200] : [2400, 4800, 7200]).includes(w.tick);
+  const places = v.places && still ? w.formations.map(() => [] as number[]) : undefined;
+  if (places || (measure && sample)) {
+    const measurement = spaceSample(w, places);
+    if (measure && sample) rows.push(...measurement);
+  }
   const counts = [0, 0],
     inner = [0, 0],
     center = [0, 0],
@@ -202,7 +213,7 @@ while (w.tick < setup.mission.seconds * 20 && w.winnerArmyId < 0) {
       p.gateSeconds += onGate;
     }
   }
-  if (v.positions && (marks.includes(w.tick) || [2400, 4800, 7200].includes(w.tick))) {
+  if (v.positions && still) {
     const frame = new Recorder(w).export(w).frames[0];
     const bodies = w.formations.map((f) => {
       const p: number[] = [];
@@ -212,7 +223,8 @@ while (w.tick < setup.mission.seconds * 20 && w.winnerArmyId < 0) {
       }
       return p;
     });
-    stills.push({ frame: { ...frame, buffer: [...frame.buffer] }, bodies, inner, gate });
+    if (places) for (const [id, p] of places.entries()) assert.equal(2 * p.length, 3 * bodies[id].length);
+    stills.push({ frame: { ...frame, buffer: [...frame.buffer] }, bodies, places, inner, gate });
   }
   if (save) {
     const b = state.score;
@@ -314,6 +326,26 @@ if (v.verify) {
     totals.timeouts / Math.max(totals.orders, 1) < base.totals.timeouts / base.totals.orders,
     'Timeout rate regressed',
   );
+  // Run live, without an archived movement tape. Compare full-game
+  // member-weighted rates to full-game rates, never to the matched slice.
+  const control = JSON.parse(readFileSync('benchmarks/v3/diagnostics/space/1000001.json', 'utf8'));
+  assert.equal(summary.scenarioHash, control.scenarioHash);
+  const prior = control.runs[0];
+  assert.equal(prior.revision, 8);
+  const earlier = control.teams[0].all[0];
+  const sampled = allSpace(rows.filter(({ id }) => !people[id].specialist && people[id].side === 0));
+  assert(sampled.members > 0 && sampled.seconds === ordinary.samples, 'Missing visitor measurements');
+  for (const field of ['ally', 'shared', 'mixed', 'error'] as const) {
+    const value = sampled[field];
+    assert(value !== null && value < earlier[field], 'Visitor measure regressed: ' + field);
+  }
+  assert(ordinary.durable > prior.ordinary[0].durable, 'Visitors need more lasting regroups');
+  assert(ordinary.timeouts < prior.ordinary[0].timeouts, 'Visitors need fewer expired attempts');
+  assert(
+    totals.gateSeconds / summary.tick < prior.gateSeconds / prior.tick,
+    'A longer queue at the entrance',
+  );
+  console.log('Ordinary visitors, all active seconds', sampled);
   for (const p of people)
     if (p.specialist) {
       assert.equal(p.close, 0, p.name + ' used the generic close action');

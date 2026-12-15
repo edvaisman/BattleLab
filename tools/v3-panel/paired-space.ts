@@ -35,6 +35,11 @@ function summarize(items: Weight[]) {
   }
   return { seconds: items.length, members, stalled: items.filter((a) => a.sample.stuck).length, ...rates };
 }
+const byMembers = (sample: Reading) => ({ sample, weight: sample.n });
+export function allSpace(rows: Reading[]) {
+  index(rows);
+  return summarize(rows.map(byMembers));
+}
 export function matchedSpace(before: Reading[], after: Reading[]) {
   const left = index(before),
     right = index(after);
@@ -46,7 +51,7 @@ export function matchedSpace(before: Reading[], after: Reading[]) {
     pairs[0].push({ sample: a, weight });
     pairs[1].push({ sample: b, weight });
   }
-  const complete = [before, after].map((rows) => rows.map((sample) => ({ sample, weight: sample.n })));
+  const complete = [before, after].map((rows) => rows.map(byMembers));
   return {
     matched: pairs.map(summarize),
     approach: pairs.map((rows) => summarize(rows.filter((r) => r.sample.t <= 120))),

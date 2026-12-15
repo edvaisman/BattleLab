@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { createMission } from '@battlelab/scenario-schema';
-import { matchedSpace } from '../tools/v3-panel/paired-space.js';
+import { allSpace, matchedSpace } from '../tools/v3-panel/paired-space.js';
 import { spaceSample } from '../tools/v3-panel/space.js';
 
 describe('space observer', () => {
@@ -28,6 +28,8 @@ describe('space observer', () => {
     expect(report.matched.map((a) => a.members)).toEqual([20, 20]);
     expect(report.matched.map((a) => a.ally)).toEqual([0.3, 0.15]);
     expect(report.all.map((a) => a.members)).toEqual([130, 60]);
+    expect(allSpace([row(1, 1, 10, 2), row(2, 121, 10, 1), row(1, 2, 40, 40)])).toEqual(report.all[1]);
+    expect(allSpace([]).error).toBeNull();
     expect(report.reform.map((a) => a.ally)).toEqual([0.5, null]);
     expect(report.approach[0].ally).toBe(0.1);
     expect(report.later[0].ally).toBe(0.5);
@@ -63,6 +65,11 @@ describe('space observer', () => {
     expect(observed()).toMatchObject({ far: 1, ally: 0, other: 1, mixed: 0, shared: 1 });
     rival.seated = true;
     expect(observed()).toMatchObject({ far: 1, ally: 1, other: 0, mixed: 0, shared: 1 });
+    const places = w.formations.map(() => [] as number[]);
+    expect(spaceSample(w, places)).toEqual(spaceSample(w));
+    expect(places[a.index]).toEqual([-32, -32, 3]);
+    expect(places[b.index]).toEqual([-20, -32, 1]);
+    expect(places[c.index]).toEqual([]);
     friend.x = friend.targetX = -1;
     expect(observed()).toMatchObject({ ally: 0, shared: 0 });
     friend.x = -5.6;

@@ -9,7 +9,10 @@ function insert(index: Map<number, Slot[]>, k: number, c: Slot) {
   if (cell) cell.push(c);
   else index.set(k, [c]);
 }
-export function spaceSample(w: BattleSimulation) {
+/** Optional replay layer, in the same per-group member order as the bodies.
+ * Each triple is a destination in sixteenths and the flags computed at
+ * full precision. Bit 0 is a shared place, bit 1 a contested return. */
+export function spaceSample(w: BattleSimulation, places?: number[][]) {
   const bodies = new Map<number, Slot[]>(),
     targets = new Map<number, Slot[]>();
   const groups = w.mission!.current.groups;
@@ -102,6 +105,14 @@ export function spaceSample(w: BattleSimulation) {
               }
           }
         }
+      if (places) {
+        const contested = nearest >= 0 && nearest !== id && w.formations[nearest].armyId === side;
+        places[id].push(
+          Math.round(16 * c.targetX),
+          Math.round(16 * c.targetZ),
+          Number(over) | (Number(contested) << 1),
+        );
+      }
       if (near) mixed++;
       if (over) shared++;
       if (nearest === id) same++;

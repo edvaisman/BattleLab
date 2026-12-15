@@ -139,6 +139,14 @@
         padding: 8px 12px 0;
         font-size: 14px;
       }
+      .space-line {
+        color: var(--sand);
+        padding: 0 10px 9px;
+        font-size: 13px;
+      }
+      .space-line:empty {
+        display: none;
+      }
       .scores:empty {
         display: none;
       }
@@ -424,6 +432,7 @@
       <div class="tools">
         <select id="group" aria-label="Group in both games"></select
         ><button id="zoom" aria-pressed="false">Focus group</button>
+        <button id="places" hidden aria-pressed="false">Show places</button>
       </div>
       <div class="dual" id="boards"></div>
       <div class="controls">
@@ -464,6 +473,55 @@
           The dashed line marks four board units. A group also needs 65% cohesion to count as assembled. The
           last sample stays on screen when one game ends.
         </p>
+      </div>
+      <div class="card" id="room" hidden>
+        <h2>Space between friendly groups</h2>
+        <div class="tools">
+          <select id="side" aria-label="Team to compare">
+            <option value="0">Visitors</option>
+            <option value="1">Garrison</option>
+          </select>
+          <select id="slice" aria-label="Time to compare">
+            <option value="matched">Whole game</option>
+            <option value="approach">First two minutes</option>
+            <option value="later">After two minutes</option>
+          </select>
+        </div>
+        <p id="sample-note"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Matched measurements</th>
+              <th class="v6"></th>
+              <th class="v7"></th>
+            </tr>
+          </thead>
+          <tbody id="room-stats"></tbody>
+          <tbody>
+            <tr>
+              <th>Full game</th>
+              <th class="v6"></th>
+              <th class="v7"></th>
+            </tr>
+          </tbody>
+          <tbody id="room-totals"></tbody>
+        </table>
+        <details>
+          <summary>How to read the counts</summary>
+          <p>
+            A shared place lies within one board unit of another friendly group's assigned place. A contested
+            return means the assigned person is at least four units away and their closest neighbor at that
+            place is from another friendly group, less than one unit away. The two measures can overlap. A
+            person passing through can count.
+          </p>
+          <p>
+            Matched measurements use the same groups at the same seconds, with both sides of each comparison
+            weighted by the smaller active group size. A group is mixed wherever its members have someone from
+            another friendly group within 1.6 units. A large gap is four units or more. Distance is capped at
+            fifty units per person. Each lasting regroup stayed formed for at least five seconds. People can
+            leave play earlier in one game, so the full game counts also include unmatched observations.
+          </p>
+        </details>
       </div>
       <div class="card">
         <h2 id="window"></h2>
@@ -531,15 +589,29 @@
         parent.appendChild(node);
         return node;
       };
-      const { arms, report } = JSON.parse($('comparison').textContent);
+      const { arms, report, space } = JSON.parse($('comparison').textContent);
       const { groups, rate, groupStride: stride, interval } = arms[0].tape;
       const classic = !!arms[0].stills;
-      let stillTick = null;
+      let stillTick = null,
+        showPlaces = false;
       const legend = $('legend').textContent;
       if (classic) {
         $('intro').textContent =
           'Same 10,000 people and eight-minute clock. Tap a time for individual positions, or play to follow the groups.';
         document.querySelector('h1').textContent = 'Grand Siege · Inside the courtyard';
+      }
+      if (space) {
+        $('places').hidden = false;
+        $('room').hidden = false;
+        $('places').onclick = () => {
+          showPlaces = !showPlaces;
+          $('places').setAttribute('aria-pressed', String(showPlaces));
+          $('places').textContent = showPlaces ? 'Show people' : 'Show places';
+          draw();
+        };
+        document.querySelector('h1').textContent = 'Grand Siege · Making room';
+        $('intro').textContent =
+          'Pick a time to compare actual positions and assigned places. Play follows the groups through the same eight-minute scenario.';
       }
       for (const [index, arm] of arms.entries())
         for (const node of document.querySelectorAll('.v' + (6 + index)))
@@ -568,12 +640,79 @@
         const stats = el('div', item, undefined, 'readout');
         const fields = ['Distance', 'Cohesion', 'Present'].map((t) => el('b', el('span', stats, t)));
         const intent = el('div', item, undefined, 'intent');
-        return { canvas, state, fields, intent, scores, hits: [] };
+        const room = space ? el('div', item, undefined, 'space-line') : null;
+        return { canvas, state, fields, intent, scores, room, hits: [] };
       });
       const tableRow = (name, left, right) => {
         const tr = el('tr', $('stats'));
         [name, left, right].forEach((s) => el('td', tr, s));
       };
+      if (space) {
+        const updateRoom = () => {
+          const side = Number($('side').value);
+          const paired = space.teams[side][$('slice').value];
+          const full = arms.map((a) => a.summary.ordinary[side]);
+          $('sample-note').textContent =
+            number(paired[0].seconds) +
+            ' group observations · ' +
+            number(paired[0].members) +
+            ' person-seconds per game. Excludes relay and support groups.';
+          $('room-stats').replaceChildren();
+          $('room-totals').replaceChildren();
+          const line = (title, values, section = 'room-totals') => {
+            const tr = el('tr', $(section));
+            [title, ...values].forEach((v) => el('td', tr, v));
+          };
+          for (const [k, name] of [
+            ['shared', 'Shared places'],
+            ['ally', 'Contested returns'],
+            ['mixed', 'Mixed with another group'],
+            ['far', 'Large gaps'],
+          ])
+            line(
+              name,
+              paired.map((r) => pct(r[k], 1)),
+              'room-stats',
+            );
+          line(
+            'Mean distance',
+            paired.map((r) => r.error.toFixed(2)),
+            'room-stats',
+          );
+          line(
+            'Active person-seconds',
+            space.teams[side].all.map((r) => number(r.members)),
+          );
+          line(
+            'Reached objective',
+            full.map((a) => number(a.arrived)),
+          );
+          line(
+            'Reached inner half',
+            full.map((a) => number(a.inner)),
+          );
+          line(
+            'Lasting regroups',
+            full.map((a) => a.durable + ' of ' + a.orders),
+          );
+          line(
+            'Regroup timeouts',
+            full.map((a) => a.timeouts),
+          );
+          line(
+            'Gate person-seconds¹',
+            arms.map((a) => number(a.summary.gateSeconds)),
+          );
+        };
+        $('side').onchange = $('slice').onchange = updateRoom;
+        updateRoom();
+        el(
+          'p',
+          $('room'),
+          '¹ Includes all active groups from both sides within ten units of the wall and thirty of the gate center.',
+          'foot',
+        );
+      }
       const summary = [report.left, report.right];
       const ratio = (s, n) => pct(s.definite, n) + '–' + pct(s.possible, n);
       $('paired').textContent =
@@ -617,9 +756,11 @@
               ' regroups completed.',
           )
           .join(' ') +
-        (classic
-          ? ' The garrison held in both runs. Even with better overall recovery, the visiting groups still struggled to reform.'
-          : ' The visitors won both runs. Across their full durations, assembled observations fell from 60% to 57%. Rule 7 had 52 timed-out attempts.');
+        (space
+          ? ' The garrison held in both games. Compare gate time, arrivals and active numbers together. This single setup cannot establish balance.'
+          : classic
+            ? ' The garrison held in both runs. Even with better overall recovery, the visiting groups still struggled to reform.'
+            : ' The visitors won both runs. Across their full durations, assembled observations fell from 60% to 57%. Rule 7 had 52 timed-out attempts.');
       let id = 1,
         t = 0,
         playing = false,
@@ -689,7 +830,27 @@
         fields[1].textContent = active ? Math.round(f.buffer[k + 4] / 10) + '%' : '—';
         fields[2].textContent = number(active) + ' / ' + groups[id].initial;
         intent.textContent = active ? tape.intents[f.buffer[k + 7]] : 'Group out of play';
-        const { scores } = views[num];
+        const { scores, room } = views[num];
+        if (room) {
+          const slots = s.still?.places[id];
+          if (!slots) room.textContent = '';
+          else if (!slots.length) room.textContent = 'No active members';
+          else {
+            let shared = 0,
+              contested = 0;
+            for (let n = 2; n < slots.length; n += 3) {
+              if (slots[n] & 1) shared++;
+              if (slots[n] & 2) contested++;
+            }
+            room.textContent =
+              number(slots.length / 3) +
+              ' places · ' +
+              number(shared) +
+              ' shared · ' +
+              number(contested) +
+              ' contested';
+          }
+        }
         const scoreKey = f.tick + '-' + !!s.still;
         if (classic && scores.dataset.key !== scoreKey) {
           scores.dataset.key = scoreKey;
@@ -748,10 +909,26 @@
               hits.push({ x, y, i });
             }
           };
+          const overlay = showPlaces && s.still.places;
           s.still.bodies.forEach((p, i) => {
             if (i !== id) drawPeople(p, i);
           });
-          drawPeople(s.still.bodies[id], id);
+          if (overlay) {
+            const slots = overlay[id],
+              people = s.still.bodies[id];
+            for (let n = 0, j = 0; n < slots.length; n += 3, j += 2) {
+              if (slots[n + 2] & 2)
+                line(people[j] / 16, people[j + 1] / 16, slots[n] / 16, slots[n + 1] / 16, '#ffcd6d66', 0.75);
+            }
+            const size = Math.max(2, dot * 1.3);
+            for (let n = 0; n < slots.length; n += 3) {
+              const x = X(slots[n] / 16),
+                y = Z(slots[n + 1] / 16);
+              ctx.fillStyle = slots[n + 2] & 2 ? '#ffcb59' : '#ffffff';
+              ctx.fillRect(x - size / 2, y - size / 2, size, size);
+              hits.push({ x, y, i: id });
+            }
+          } else drawPeople(s.still.bodies[id], id);
           return;
         }
         if (active) {
@@ -854,13 +1031,16 @@
               height: Math.max(128, Math.abs(z - v) + 85),
             }
           : pair[0].still
-            ? { x: 0, z: -71, width: 218, height: 211 }
+            ? { x: 0, z: space && t <= 2400 ? -8 : -71, width: 218, height: 211 }
             : { x: 0, z: -28, width: 580, height: 490 };
         if (classic) {
+          $('places').disabled = !pair[0].still;
           const text = pair[0].still
-            ? 'Individual positions at ' +
-              clock(t) +
-              '. White marks the selected group, coral the other visitors and blue the garrison. Tap a dot to select its group. The gate count includes active people within 10 units of the wall and 30 of its center.'
+            ? showPlaces
+              ? 'White squares show assigned places for the selected group. Gold lines connect contested places to their assigned people. Other groups stay at their actual positions.'
+              : 'Individual positions at ' +
+                clock(t) +
+                '. White marks the selected group, coral the other visitors and blue the garrison. Tap a dot to select its group. The gate count includes active people within 10 units of the wall and 30 of its center.'
             : legend;
           if ($('legend').textContent !== text) $('legend').textContent = text;
           for (const button of $('stills').children)
@@ -1031,7 +1211,7 @@
         const motion = el('button', $('stills'), 'Groups');
         motion.dataset.tick = 'groups';
         motion.onclick = () => jump(t);
-        jump(8358, true);
+        jump(space ? 1200 : 8358, true);
       } else if (moments.length) show();
     </script>
   </body>

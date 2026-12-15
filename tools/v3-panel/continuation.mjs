@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { chromium, webkit } from 'playwright';
 import { preview, build, loadConfigFromFile } from 'vite';
 import { missionVariant, getPresetById, validateScenario } from '@battlelab/scenario-schema';
-const fixture = JSON.parse(await readFile('benchmarks/v3/diagnostics/intent/classic8.json', 'utf8'));
+const fixture = JSON.parse(await readFile('benchmarks/v3/diagnostics/space/classic9.json', 'utf8'));
 const expected = fixture.summary,
   final = fixture.pictures.at(-1);
 const loaded = await loadConfigFromFile({ command: 'build', mode: 'candidate' }, 'apps/web/vite.config.ts');
