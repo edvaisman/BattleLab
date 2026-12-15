@@ -34,7 +34,9 @@ const input = opt.load
   ? readRecipe(JSON.parse(readFileSync(opt.load, 'utf8')))
   : recipe(Number(opt.seed), opt.mode as Mode);
 if (opt.save) writeFileSync(opt.save, JSON.stringify(input, null, 2) + '\n', { flag: 'wx' });
-const native = opt.engine ? nativeSession(opt.engine, !!show, opt['render-check'], opt.capture) : undefined;
+const native = opt.engine
+  ? nativeSession(opt.engine, { interactive: !!show, renderCheck: opt['render-check'], capture: opt.capture })
+  : undefined;
 
 function runOnce(job: Run, stash?: string) {
   const { engine, delay, repeat, input } = job;

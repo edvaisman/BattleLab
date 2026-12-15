@@ -208,7 +208,7 @@ def curtain(width, depth):
     return slab
 
 
-def write_models(game: Path):
+def write_models(game: Path, wide=False):
     textures = game / 'unittextures'
     meshes = game / 'objects3d'
     for folder in (textures,meshes):
@@ -217,11 +217,15 @@ def write_models(game: Path):
     texture(textures,'silk.tga',[(0,20,0,255)]*16)
     for name,mount in [('foot',False),('rider',True)]:
         figure(mount).save(meshes/(name+'.s3o'),9 if mount else 5,22 if mount else 15)
-    for width, depth in [(22,4),(24,4),(4,16)]:
+    segments = [(58,4),(60,4),(4,40)] if wide else [(22,4),(24,4),(4,16)]
+    for width, depth in segments:
         curtain(width*8,depth*8).save(meshes/f'wall{width}.s3o',width*4+depth*4,19)
 
 if __name__ == "__main__":
     import sys
     out = Path(sys.argv[1])
+    wide = '--wide' in sys.argv[2:]
+    if wide:
+        SIZE = 768
     write_map(out/'maps/lantern.sdd')
-    write_models(out/'games/court.sdd')
+    write_models(out/'games/court.sdd', wide)

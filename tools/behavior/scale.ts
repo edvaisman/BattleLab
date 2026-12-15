@@ -13,6 +13,7 @@ const { values } = parseArgs({
     engine: { type: 'string' },
     dir: { type: 'string', default: 'test-results/translation' },
     pilot: { type: 'boolean' },
+    'fixed-pose': { type: 'boolean' },
     count: { type: 'string' },
   },
 });
@@ -24,6 +25,7 @@ const repeats = values.pilot ? 1 : 3;
 const jobs = scaleDesign(chosen, repeats);
 const meta = {
   series: values.pilot ? 'translation/pilot' : 'translation/v1',
+  fixedPose: !!values['fixed-pose'],
   node: process.version,
   cpu: cpus()[0].model,
   hash: studyHash(),
@@ -34,9 +36,9 @@ const meta = {
   repeats,
 };
 mkdirSync(values.dir, { recursive: true });
-const file = join(values.dir, 'scale.ndjson');
+const file = join(values.dir, meta.fixedPose ? 'fixed.ndjson' : 'scale.ndjson');
 appendFileSync(file, JSON.stringify(meta) + '\n', { flag: 'wx' });
-const native = nativeSession(values.engine);
+const native = nativeSession(values.engine, { fixedPose: meta.fixedPose });
 const rows: MotionRow[] = [];
 try {
   for (const job of jobs) {
@@ -44,7 +46,11 @@ try {
     let row: MotionRow;
     try {
       const raw = engine === 'recoil' ? native.run(recipe(paradeSeed), 1, count) : null;
-      if (raw) writeFileSync(join(values.dir, 'native-' + count + '-' + job.repeat + '.log'), raw.log);
+      if (raw)
+        writeFileSync(
+          join(values.dir, (meta.fixedPose ? 'fixed-' : 'native-') + count + '-' + job.repeat + '.log'),
+          raw.log,
+        );
       const result = raw ? nativeParade(raw.log, count) : runBrowserParade(count);
       const motion = evaluate(count, result);
       const endpoints = compressPoints(count, result.final);

@@ -249,6 +249,23 @@ export function courtReport(rows: Execution[], n = 32) {
     ),
   }));
   const native = all.filter((r) => r.engine === 'recoil');
+  const between = ['intact', 'gate', 'open', 'sealed'].map((mode) => {
+    const sub = trials.filter(
+      (r) =>
+        r.mode === mode &&
+        r.protection &&
+        r.interrupt &&
+        !r.mirror &&
+        r.delay === (r.engine === 'recoil' ? 1 : 0),
+    );
+    const a = sub.filter((r) => r.engine === 'battlelab');
+    const b = sub.filter((r) => r.engine === 'recoil');
+    return {
+      mode,
+      sameWinner: a.filter((r) => b.find((x) => x.seed === r.seed)?.winner === r.winner).length,
+      battlelabVsRecoil: paired(a, b),
+    };
+  });
   return {
     trials: trials.length,
     repeats: all.length - trials.length,
@@ -257,5 +274,6 @@ export function courtReport(rows: Execution[], n = 32) {
     battlelab: byEngine('battlelab'),
     recoil: byEngine('recoil'),
     variants,
+    between,
   };
 }

@@ -13,12 +13,15 @@ import { orderReport, symmetricSeries, type OrderResult } from './symmetry.js';
 import { checkReruns, occupancyReport } from './observation-report.js';
 import { scaleReport, type MotionRow } from './scale-report.js';
 import { paradeSeed } from './parade.js';
+import { passageReport } from './passage-evidence.js';
+import { passageDesign, type PassageResult } from './measure-passage.js';
 
 const { values } = parseArgs({
   options: {
     release: { type: 'string' },
     observer: { type: 'string' },
     scale: { type: 'string' },
+    passage: { type: 'string' },
     court: { type: 'string' },
     out: { type: 'string', default: 'test-results/reports' },
     verify: { type: 'boolean' },
@@ -96,18 +99,33 @@ if (values.observer || values.verify) {
   }
 }
 if (values.scale || values.verify) {
-  const { meta, rows } = read<MotionRow>(join(values.verify ? root : values.scale!, 'scale.ndjson'));
+  for (const fixture of ['scale', 'fixed']) {
+    const { meta, rows } = read<MotionRow>(join(values.verify ? root : values.scale!, fixture + '.ndjson'));
+    if (
+      meta.fixedPose !== (fixture === 'fixed') ||
+      meta.series !== 'translation/v1' ||
+      meta.hash !== studyHash() ||
+      meta.recoil !== version ||
+      meta.seed !== paradeSeed ||
+      meta.repeats !== 3 ||
+      meta.seconds !== 12 ||
+      meta.cap !== 100
+    )
+      throw Error('Wrong scale protocol');
+    write(fixture, meta, rows, scaleReport(rows));
+  }
+}
+if (values.passage || values.verify) {
+  const { meta, rows } = read<PassageResult>(join(values.verify ? root : values.passage!, 'passage.ndjson'));
   if (
-    meta.series !== 'translation/v1' ||
+    meta.series !== 'passage/v1' ||
     meta.hash !== studyHash() ||
     meta.recoil !== version ||
     meta.seed !== paradeSeed ||
-    meta.repeats !== 3 ||
-    meta.seconds !== 12 ||
-    meta.cap !== 100
+    meta.protocol !== hash(JSON.stringify(passageDesign()))
   )
-    throw Error('Wrong scale protocol');
-  write('scale', meta, rows, scaleReport(rows));
+    throw Error('Wrong passage protocol');
+  write('passage', meta, rows, passageReport(rows));
 }
-if (!(values.release || values.court || values.observer || values.scale || values.verify))
-  throw Error('Choose --release, --court, --observer, --scale or --verify');
+if (!(values.release || values.court || values.observer || values.scale || values.passage || values.verify))
+  throw Error('Choose --release, --court, --observer, --scale, --passage or --verify');

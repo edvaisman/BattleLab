@@ -705,6 +705,60 @@
         "rawVisibility": 205978,
         "allJoints": 32
       }
+    ],
+    "between": [
+      {
+        "mode": "intact",
+        "sameWinner": 12,
+        "battlelabVsRecoil": {
+          "n": 32,
+          "both": 10,
+          "neither": 2,
+          "gains": 16,
+          "losses": 4,
+          "delta": 0.375,
+          "p": 0.011817932128906233
+        }
+      },
+      {
+        "mode": "gate",
+        "sameWinner": 14,
+        "battlelabVsRecoil": {
+          "n": 32,
+          "both": 7,
+          "neither": 7,
+          "gains": 9,
+          "losses": 9,
+          "delta": 0,
+          "p": 1
+        }
+      },
+      {
+        "mode": "open",
+        "sameWinner": 11,
+        "battlelabVsRecoil": {
+          "n": 32,
+          "both": 10,
+          "neither": 1,
+          "gains": 13,
+          "losses": 8,
+          "delta": 0.15625,
+          "p": 0.3833103179931636
+        }
+      },
+      {
+        "mode": "sealed",
+        "sameWinner": 32,
+        "battlelabVsRecoil": {
+          "n": 32,
+          "both": 32,
+          "neither": 0,
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "p": 1
+        }
+      }
     ]
   }
 }

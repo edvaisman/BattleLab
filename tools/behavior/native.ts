@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { arena, type Recipe } from './arena.js';
 import { layout, paradeSeed } from './parade.js';
+import { passageLayout } from './passage.js';
 
 const root = fileURLToPath(new URL('./recoil/', import.meta.url));
 export const version = '2026.09.03';
@@ -57,7 +58,17 @@ function literal(data: unknown): string {
 
 // One isolated data root and private write directory per session. Reuse only
 // navigation cache between runs. Game state starts in a fresh engine process.
-export function nativeSession(engine: string, interactive = false, renderCheck = false, capture?: string) {
+interface Options {
+  interactive?: boolean;
+  renderCheck?: boolean;
+  capture?: string;
+  wide?: boolean;
+  fixedPose?: boolean;
+}
+export function nativeSession(engine: string, options: Options = {}) {
+  const { interactive = false, renderCheck = false, capture, wide = false, fixedPose = false } = options;
+  if ((wide && fixedPose) || ((wide || fixedPose) && interactive))
+    throw Error('Use one headless scale fixture');
   if (renderCheck && !interactive) throw Error('Rendering requires the graphical build');
   if (capture !== undefined && (!renderCheck || !capture))
     throw Error('Use --capture <dir> with --render-check');
@@ -82,7 +93,9 @@ export function nativeSession(engine: string, interactive = false, renderCheck =
     cpSync(join(compiler, 'node_modules/typescript-to-lua/LICENSE'), join(game, 'LICENSE.tstl'));
     cpSync(join(root, '../../../LICENSE'), join(game, 'LICENSE'));
     checked(process.execPath, [tstl, '--project', 'tsconfig.json', '--outDir', game], compiler);
-    checked('python3', [join(root, 'art.py'), dir], dir);
+    if (fixedPose) writeFileSync(join(game, 'fixed-pose.lua'), 'return true\n');
+    if (wide) writeFileSync(join(game, 'wide.lua'), 'return true\n');
+    checked('python3', [join(root, 'art.py'), dir, ...(wide ? ['--wide'] : [])], dir);
   } catch (e) {
     close();
     throw e;
@@ -93,6 +106,8 @@ export function nativeSession(engine: string, interactive = false, renderCheck =
     run(input: Recipe, delay = 1, translation?: number) {
       if (!Number.isInteger(delay) || delay < 0 || delay > 6) throw Error('Unsupported gate delay');
       const spec = arena(input);
+      if ((wide || fixedPose) && translation === undefined) throw Error('Choose a scale');
+      if (wide && (spec.mode === 'gate' || delay !== 1)) throw Error('Unsupported passage setup');
       if (translation !== undefined && (interactive || spec.seed !== paradeSeed))
         throw Error('The scale fixture uses a fixed seed and the headless runtime');
       // Recoil stores Lua numbers at single precision. Preserve the exact ID
@@ -106,7 +121,16 @@ export function nativeSession(engine: string, interactive = false, renderCheck =
           delay,
           renderCheck,
           capture: capture !== undefined,
-          ...(translation === undefined ? {} : { parade: layout(translation) }),
+          ...(translation === undefined
+            ? {}
+            : wide
+              ? {
+                  passage: passageLayout(
+                    translation,
+                    spec.mode === 'open' || spec.mode === 'sealed' ? spec.mode : 'timed',
+                  ),
+                }
+              : { parade: layout(translation) }),
         });
       writeFileSync(join(game, 'courtdata.lua'), data);
       let script = template.replace('FixedRNGSeed=7', 'FixedRNGSeed=' + spec.seed);
@@ -144,7 +168,7 @@ export function nativeSession(engine: string, interactive = false, renderCheck =
           launch,
         ],
         base,
-        translation !== undefined ? 300000 : renderCheck ? 120000 : interactive ? 0 : 60000,
+        wide ? 2400000 : translation !== undefined ? 300000 : renderCheck ? 120000 : interactive ? 0 : 60000,
       );
       const ms = Math.round(performance.now() - start);
       const lines = log.split('\n');
