@@ -1,0 +1,1181 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "battlelab.scenario-compat.v1",
+  "description": "Portable offline save-compatibility corpus spanning all 21 public release scenarios across v1.0.0, v2.0.0, and v2.1.0 plus focused original valid and invalid edge fixtures.",
+  "epistemicNote": "A passing file round trip proves preservation of authored scenario inputs, optional overrides, and documented defaults; it cannot establish identical battle simulation outcomes across engine versions.",
+  "pinnedReleases": [
+    {
+      "tag": "v1.0.0",
+      "commit": "d021ad64d78ae62aea79b6cac48971a7d0c178a1",
+      "expectedFileCount": 5
+    },
+    {
+      "tag": "v2.0.0",
+      "commit": "d46f6b1408df8c5b1cec2e87c3ecb55e242c01a2",
+      "expectedFileCount": 6
+    },
+    {
+      "tag": "v2.1.0",
+      "commit": "99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d",
+      "expectedFileCount": 10
+    }
+  ],
+  "publicReleaseCount": 21,
+  "uniquePublicBlobCount": 11,
+  "publicEntries": [
+    {
+      "caseId": "v1.0.0/benchmark_10k",
+      "releaseTag": "v1.0.0",
+      "commit": "d021ad64d78ae62aea79b6cac48971a7d0c178a1",
+      "sourcePath": "content/scenarios/benchmark_10k.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/f767c75f4617-benchmark_10k.battlelab.json",
+      "sha256": "f767c75f461780217d8bfa96f4d560ff43facb9e9c90035743365117650119bd",
+      "byteLength": 6135,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v1.0.0__benchmark_10k.expected.json",
+      "summary": {
+        "army0Agents": 5000,
+        "army1Agents": 5000,
+        "totalAgents": 10000,
+        "formationCount": 20,
+        "formationIds": [
+          "b0_sw1",
+          "b0_sw2",
+          "b0_sw3",
+          "b0_sw4",
+          "b0_hv1",
+          "b0_hv2",
+          "b0_ar1",
+          "b0_ar2",
+          "b0_cv1",
+          "b0_cv2",
+          "b1_sp1",
+          "b1_sp2",
+          "b1_sp3",
+          "b1_sp4",
+          "b1_li1",
+          "b1_li2",
+          "b1_ar1",
+          "b1_ar2",
+          "b1_cv1",
+          "b1_cv2"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "cavalry",
+          "heavy_infantry",
+          "light_infantry",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "classical_greece"
+        ],
+        "hasHistoricalNote": false,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v1.0.0/cannae_inspired",
+      "releaseTag": "v1.0.0",
+      "commit": "d021ad64d78ae62aea79b6cac48971a7d0c178a1",
+      "sourcePath": "content/scenarios/cannae_inspired.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/31167e2318e2-cannae_inspired.battlelab.json",
+      "sha256": "31167e2318e2a9298bbead8efa8201710bbae81f297a854c519c854974e39b72",
+      "byteLength": 5244,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v1.0.0__cannae_inspired.expected.json",
+      "summary": {
+        "army0Agents": 1220,
+        "army1Agents": 1180,
+        "totalAgents": 2400,
+        "formationCount": 12,
+        "formationIds": [
+          "rom_center_1",
+          "rom_center_2",
+          "rom_triarii",
+          "rom_velites",
+          "rom_cav_l",
+          "rom_cav_r",
+          "car_center_light",
+          "car_libyan_l",
+          "car_libyan_r",
+          "car_skirmish",
+          "car_cav_l",
+          "car_cav_r"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "cavalry",
+          "light_infantry",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "carthage"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v1.0.0/granicus_river",
+      "releaseTag": "v1.0.0",
+      "commit": "d021ad64d78ae62aea79b6cac48971a7d0c178a1",
+      "sourcePath": "content/scenarios/granicus_river.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/0d22286ac176-granicus_river.battlelab.json",
+      "sha256": "0d22286ac1768a32a9f5bc17202ded460b156f0a6d3787bd4fee6b91ac017516",
+      "byteLength": 3861,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v1.0.0__granicus_river.expected.json",
+      "summary": {
+        "army0Agents": 860,
+        "army1Agents": 920,
+        "totalAgents": 1780,
+        "formationCount": 8,
+        "formationIds": [
+          "grk_phalanx_c",
+          "grk_hypaspists",
+          "grk_archers",
+          "grk_companions",
+          "per_bridge_guard",
+          "per_sparabara_w",
+          "per_archers_c",
+          "per_cav_e"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "cavalry",
+          "heavy_infantry",
+          "spear_phalanx"
+        ],
+        "factionsUsed": [
+          "classical_greece",
+          "persia_achaemenid"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v1.0.0/hilltop_siege",
+      "releaseTag": "v1.0.0",
+      "commit": "d021ad64d78ae62aea79b6cac48971a7d0c178a1",
+      "sourcePath": "content/scenarios/hilltop_siege.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/9c1c5c3b7f0e-hilltop_siege.battlelab.json",
+      "sha256": "9c1c5c3b7f0e43e9648041cd9f053d5fad74912eb98a6be40ca191281d28c85e",
+      "byteLength": 4053,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v1.0.0__hilltop_siege.expected.json",
+      "summary": {
+        "army0Agents": 1130,
+        "army1Agents": 900,
+        "totalAgents": 2030,
+        "formationCount": 9,
+        "formationIds": [
+          "atk_onagers",
+          "atk_heavy_c",
+          "atk_swords_l",
+          "atk_swords_r",
+          "atk_archers",
+          "def_gate_spears",
+          "def_heavy_w",
+          "def_heavy_e",
+          "def_archers"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "heavy_infantry",
+          "siege_onager",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "high_medieval"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v1.0.0/teutoburg_ambush",
+      "releaseTag": "v1.0.0",
+      "commit": "d021ad64d78ae62aea79b6cac48971a7d0c178a1",
+      "sourcePath": "content/scenarios/teutoburg_ambush.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/b30a57474fdf-teutoburg_ambush.battlelab.json",
+      "sha256": "b30a57474fdf4a0e21be3bb057828ea9064038f41233e3b62a6da3d9ca8754b6",
+      "byteLength": 3537,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v1.0.0__teutoburg_ambush.expected.json",
+      "summary": {
+        "army0Agents": 800,
+        "army1Agents": 780,
+        "totalAgents": 1580,
+        "formationCount": 7,
+        "formationIds": [
+          "col_van",
+          "col_mid",
+          "col_rear",
+          "amb_w_1",
+          "amb_w_2",
+          "amb_e_1",
+          "amb_e_2"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "light_infantry",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "steppe_nomads"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.0.0/benchmark_10k",
+      "releaseTag": "v2.0.0",
+      "commit": "d46f6b1408df8c5b1cec2e87c3ecb55e242c01a2",
+      "sourcePath": "content/scenarios/benchmark_10k.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/f767c75f4617-benchmark_10k.battlelab.json",
+      "sha256": "f767c75f461780217d8bfa96f4d560ff43facb9e9c90035743365117650119bd",
+      "byteLength": 6135,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.0.0__benchmark_10k.expected.json",
+      "summary": {
+        "army0Agents": 5000,
+        "army1Agents": 5000,
+        "totalAgents": 10000,
+        "formationCount": 20,
+        "formationIds": [
+          "b0_sw1",
+          "b0_sw2",
+          "b0_sw3",
+          "b0_sw4",
+          "b0_hv1",
+          "b0_hv2",
+          "b0_ar1",
+          "b0_ar2",
+          "b0_cv1",
+          "b0_cv2",
+          "b1_sp1",
+          "b1_sp2",
+          "b1_sp3",
+          "b1_sp4",
+          "b1_li1",
+          "b1_li2",
+          "b1_ar1",
+          "b1_ar2",
+          "b1_cv1",
+          "b1_cv2"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "cavalry",
+          "heavy_infantry",
+          "light_infantry",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "classical_greece"
+        ],
+        "hasHistoricalNote": false,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.0.0/cannae_inspired",
+      "releaseTag": "v2.0.0",
+      "commit": "d46f6b1408df8c5b1cec2e87c3ecb55e242c01a2",
+      "sourcePath": "content/scenarios/cannae_inspired.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/31167e2318e2-cannae_inspired.battlelab.json",
+      "sha256": "31167e2318e2a9298bbead8efa8201710bbae81f297a854c519c854974e39b72",
+      "byteLength": 5244,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.0.0__cannae_inspired.expected.json",
+      "summary": {
+        "army0Agents": 1220,
+        "army1Agents": 1180,
+        "totalAgents": 2400,
+        "formationCount": 12,
+        "formationIds": [
+          "rom_center_1",
+          "rom_center_2",
+          "rom_triarii",
+          "rom_velites",
+          "rom_cav_l",
+          "rom_cav_r",
+          "car_center_light",
+          "car_libyan_l",
+          "car_libyan_r",
+          "car_skirmish",
+          "car_cav_l",
+          "car_cav_r"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "cavalry",
+          "light_infantry",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "carthage"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.0.0/era_encounter",
+      "releaseTag": "v2.0.0",
+      "commit": "d46f6b1408df8c5b1cec2e87c3ecb55e242c01a2",
+      "sourcePath": "content/scenarios/era_encounter.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/0a56cda6b4d2-era_encounter.battlelab.json",
+      "sha256": "0a56cda6b4d25a41bcd3c425431a22c7687da0082f47f168a99b4549dac2bc3d",
+      "byteLength": 1757,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.0.0__era_encounter.expected.json",
+      "summary": {
+        "army0Agents": 96,
+        "army1Agents": 96,
+        "totalAgents": 192,
+        "formationCount": 2,
+        "formationIds": [
+          "roman",
+          "norse"
+        ],
+        "unitTypesUsed": [
+          "heavy_infantry",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "early_norse"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.0.0/granicus_river",
+      "releaseTag": "v2.0.0",
+      "commit": "d46f6b1408df8c5b1cec2e87c3ecb55e242c01a2",
+      "sourcePath": "content/scenarios/granicus_river.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/0d22286ac176-granicus_river.battlelab.json",
+      "sha256": "0d22286ac1768a32a9f5bc17202ded460b156f0a6d3787bd4fee6b91ac017516",
+      "byteLength": 3861,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.0.0__granicus_river.expected.json",
+      "summary": {
+        "army0Agents": 860,
+        "army1Agents": 920,
+        "totalAgents": 1780,
+        "formationCount": 8,
+        "formationIds": [
+          "grk_phalanx_c",
+          "grk_hypaspists",
+          "grk_archers",
+          "grk_companions",
+          "per_bridge_guard",
+          "per_sparabara_w",
+          "per_archers_c",
+          "per_cav_e"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "cavalry",
+          "heavy_infantry",
+          "spear_phalanx"
+        ],
+        "factionsUsed": [
+          "classical_greece",
+          "persia_achaemenid"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.0.0/hilltop_siege",
+      "releaseTag": "v2.0.0",
+      "commit": "d46f6b1408df8c5b1cec2e87c3ecb55e242c01a2",
+      "sourcePath": "content/scenarios/hilltop_siege.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/9c1c5c3b7f0e-hilltop_siege.battlelab.json",
+      "sha256": "9c1c5c3b7f0e43e9648041cd9f053d5fad74912eb98a6be40ca191281d28c85e",
+      "byteLength": 4053,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.0.0__hilltop_siege.expected.json",
+      "summary": {
+        "army0Agents": 1130,
+        "army1Agents": 900,
+        "totalAgents": 2030,
+        "formationCount": 9,
+        "formationIds": [
+          "atk_onagers",
+          "atk_heavy_c",
+          "atk_swords_l",
+          "atk_swords_r",
+          "atk_archers",
+          "def_gate_spears",
+          "def_heavy_w",
+          "def_heavy_e",
+          "def_archers"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "heavy_infantry",
+          "siege_onager",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "high_medieval"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.0.0/teutoburg_ambush",
+      "releaseTag": "v2.0.0",
+      "commit": "d46f6b1408df8c5b1cec2e87c3ecb55e242c01a2",
+      "sourcePath": "content/scenarios/teutoburg_ambush.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/b30a57474fdf-teutoburg_ambush.battlelab.json",
+      "sha256": "b30a57474fdf4a0e21be3bb057828ea9064038f41233e3b62a6da3d9ca8754b6",
+      "byteLength": 3537,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.0.0__teutoburg_ambush.expected.json",
+      "summary": {
+        "army0Agents": 800,
+        "army1Agents": 780,
+        "totalAgents": 1580,
+        "formationCount": 7,
+        "formationIds": [
+          "col_van",
+          "col_mid",
+          "col_rear",
+          "amb_w_1",
+          "amb_w_2",
+          "amb_e_1",
+          "amb_e_2"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "light_infantry",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "steppe_nomads"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.1.0/benchmark_10k",
+      "releaseTag": "v2.1.0",
+      "commit": "99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d",
+      "sourcePath": "content/scenarios/benchmark_10k.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/f767c75f4617-benchmark_10k.battlelab.json",
+      "sha256": "f767c75f461780217d8bfa96f4d560ff43facb9e9c90035743365117650119bd",
+      "byteLength": 6135,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.1.0__benchmark_10k.expected.json",
+      "summary": {
+        "army0Agents": 5000,
+        "army1Agents": 5000,
+        "totalAgents": 10000,
+        "formationCount": 20,
+        "formationIds": [
+          "b0_sw1",
+          "b0_sw2",
+          "b0_sw3",
+          "b0_sw4",
+          "b0_hv1",
+          "b0_hv2",
+          "b0_ar1",
+          "b0_ar2",
+          "b0_cv1",
+          "b0_cv2",
+          "b1_sp1",
+          "b1_sp2",
+          "b1_sp3",
+          "b1_sp4",
+          "b1_li1",
+          "b1_li2",
+          "b1_ar1",
+          "b1_ar2",
+          "b1_cv1",
+          "b1_cv2"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "cavalry",
+          "heavy_infantry",
+          "light_infantry",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "classical_greece"
+        ],
+        "hasHistoricalNote": false,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.1.0/bronze_encounter",
+      "releaseTag": "v2.1.0",
+      "commit": "99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d",
+      "sourcePath": "content/scenarios/bronze_encounter.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/057a7fdde460-bronze_encounter.battlelab.json",
+      "sha256": "057a7fdde460ab5519975618f894b8bf8de26acb1ca3cfa67636943de661633d",
+      "byteLength": 3948,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.1.0__bronze_encounter.expected.json",
+      "summary": {
+        "army0Agents": 384,
+        "army1Agents": 320,
+        "totalAgents": 704,
+        "formationCount": 8,
+        "formationIds": [
+          "south_blue_lotus",
+          "south_sun_disk",
+          "south_reed",
+          "south_papyrus",
+          "north_red_sun",
+          "north_lion_gate",
+          "north_twin_peaks",
+          "north_high_city"
+        ],
+        "unitTypesUsed": [
+          "egyptian_infantry",
+          "hittite_infantry"
+        ],
+        "factionsUsed": [
+          "new_kingdom",
+          "hatti"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": true,
+        "hasActiveCommanders": true,
+        "commanderSidesPresent": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "caseId": "v2.1.0/cannae_inspired",
+      "releaseTag": "v2.1.0",
+      "commit": "99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d",
+      "sourcePath": "content/scenarios/cannae_inspired.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/31167e2318e2-cannae_inspired.battlelab.json",
+      "sha256": "31167e2318e2a9298bbead8efa8201710bbae81f297a854c519c854974e39b72",
+      "byteLength": 5244,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.1.0__cannae_inspired.expected.json",
+      "summary": {
+        "army0Agents": 1220,
+        "army1Agents": 1180,
+        "totalAgents": 2400,
+        "formationCount": 12,
+        "formationIds": [
+          "rom_center_1",
+          "rom_center_2",
+          "rom_triarii",
+          "rom_velites",
+          "rom_cav_l",
+          "rom_cav_r",
+          "car_center_light",
+          "car_libyan_l",
+          "car_libyan_r",
+          "car_skirmish",
+          "car_cav_l",
+          "car_cav_r"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "cavalry",
+          "light_infantry",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "carthage"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.1.0/era_encounter",
+      "releaseTag": "v2.1.0",
+      "commit": "99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d",
+      "sourcePath": "content/scenarios/era_encounter.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/0a56cda6b4d2-era_encounter.battlelab.json",
+      "sha256": "0a56cda6b4d25a41bcd3c425431a22c7687da0082f47f168a99b4549dac2bc3d",
+      "byteLength": 1757,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.1.0__era_encounter.expected.json",
+      "summary": {
+        "army0Agents": 96,
+        "army1Agents": 96,
+        "totalAgents": 192,
+        "formationCount": 2,
+        "formationIds": [
+          "roman",
+          "norse"
+        ],
+        "unitTypesUsed": [
+          "heavy_infantry",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "early_norse"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.1.0/granicus_river",
+      "releaseTag": "v2.1.0",
+      "commit": "99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d",
+      "sourcePath": "content/scenarios/granicus_river.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/0d22286ac176-granicus_river.battlelab.json",
+      "sha256": "0d22286ac1768a32a9f5bc17202ded460b156f0a6d3787bd4fee6b91ac017516",
+      "byteLength": 3861,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.1.0__granicus_river.expected.json",
+      "summary": {
+        "army0Agents": 860,
+        "army1Agents": 920,
+        "totalAgents": 1780,
+        "formationCount": 8,
+        "formationIds": [
+          "grk_phalanx_c",
+          "grk_hypaspists",
+          "grk_archers",
+          "grk_companions",
+          "per_bridge_guard",
+          "per_sparabara_w",
+          "per_archers_c",
+          "per_cav_e"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "cavalry",
+          "heavy_infantry",
+          "spear_phalanx"
+        ],
+        "factionsUsed": [
+          "classical_greece",
+          "persia_achaemenid"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.1.0/han_exercise",
+      "releaseTag": "v2.1.0",
+      "commit": "99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d",
+      "sourcePath": "content/scenarios/han_exercise.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/01b5bc04201c-han_exercise.battlelab.json",
+      "sha256": "01b5bc04201ca537220adec62580af4066f9938a0e98b70b96699166d9c10dbe",
+      "byteLength": 3880,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.1.0__han_exercise.expected.json",
+      "summary": {
+        "army0Agents": 288,
+        "army1Agents": 288,
+        "totalAgents": 576,
+        "formationCount": 8,
+        "formationIds": [
+          "south_gate_guard",
+          "south_river_guard",
+          "south_silk_banner",
+          "south_cloud_banner",
+          "north_gate_guard",
+          "north_river_guard",
+          "north_silk_banner",
+          "north_cloud_banner"
+        ],
+        "unitTypesUsed": [
+          "han_archers",
+          "han_infantry"
+        ],
+        "factionsUsed": [
+          "han_dynasty",
+          "han_dynasty"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": true,
+        "hasActiveCommanders": true,
+        "commanderSidesPresent": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "caseId": "v2.1.0/hilltop_siege",
+      "releaseTag": "v2.1.0",
+      "commit": "99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d",
+      "sourcePath": "content/scenarios/hilltop_siege.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/073ee8c58044-hilltop_siege.battlelab.json",
+      "sha256": "073ee8c58044d796094aadbb23d557f9615756b7fedaf7ef25d6dfe0818fa592",
+      "byteLength": 4035,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.1.0__hilltop_siege.expected.json",
+      "summary": {
+        "army0Agents": 1130,
+        "army1Agents": 900,
+        "totalAgents": 2030,
+        "formationCount": 9,
+        "formationIds": [
+          "atk_onagers",
+          "atk_heavy_c",
+          "atk_swords_l",
+          "atk_swords_r",
+          "atk_archers",
+          "def_gate_spears",
+          "def_heavy_w",
+          "def_heavy_e",
+          "def_archers"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "heavy_infantry",
+          "siege_onager",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "high_medieval"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.1.0/modern_arena",
+      "releaseTag": "v2.1.0",
+      "commit": "99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d",
+      "sourcePath": "content/scenarios/modern_arena.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/859f5ca02a17-modern_arena.battlelab.json",
+      "sha256": "859f5ca02a17447471488127721434224cc6d329a253aa793825061df7f43a85",
+      "byteLength": 3685,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.1.0__modern_arena.expected.json",
+      "summary": {
+        "army0Agents": 192,
+        "army1Agents": 192,
+        "totalAgents": 384,
+        "formationCount": 8,
+        "formationIds": [
+          "south_comets",
+          "south_orbits",
+          "south_stars",
+          "south_eclipse",
+          "north_comets",
+          "north_orbits",
+          "north_stars",
+          "north_eclipse"
+        ],
+        "unitTypesUsed": [
+          "modern_heavy_infantry",
+          "modern_light_infantry"
+        ],
+        "factionsUsed": [
+          "lumen_club",
+          "cobalt_club"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": true,
+        "hasActiveCommanders": true,
+        "commanderSidesPresent": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "caseId": "v2.1.0/siege_10k",
+      "releaseTag": "v2.1.0",
+      "commit": "99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d",
+      "sourcePath": "content/scenarios/siege_10k.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/f2949bd8c43c-siege_10k.battlelab.json",
+      "sha256": "f2949bd8c43c7b6003ef03271ef0d50250832e243d991cc43409abe93c0f25f8",
+      "byteLength": 6938,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.1.0__siege_10k.expected.json",
+      "summary": {
+        "army0Agents": 5000,
+        "army1Agents": 5000,
+        "totalAgents": 10000,
+        "formationCount": 21,
+        "formationIds": [
+          "grand_1",
+          "grand_2",
+          "grand_3",
+          "grand_4",
+          "grand_5",
+          "grand_6",
+          "grand_7",
+          "grand_8",
+          "grand_9",
+          "grand_10",
+          "grand_11",
+          "grand_12",
+          "grand_13",
+          "grand_14",
+          "grand_15",
+          "grand_16",
+          "grand_17",
+          "grand_18",
+          "grand_19",
+          "grand_20",
+          "grand_21"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "heavy_infantry",
+          "siege_onager",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "high_medieval"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "caseId": "v2.1.0/teutoburg_ambush",
+      "releaseTag": "v2.1.0",
+      "commit": "99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d",
+      "sourcePath": "content/scenarios/teutoburg_ambush.battlelab.json",
+      "blobPath": "tests/fixtures/scenario-compat/blobs/b30a57474fdf-teutoburg_ambush.battlelab.json",
+      "sha256": "b30a57474fdf4a0e21be3bb057828ea9064038f41233e3b62a6da3d9ca8754b6",
+      "byteLength": 3537,
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/public__v2.1.0__teutoburg_ambush.expected.json",
+      "summary": {
+        "army0Agents": 800,
+        "army1Agents": 780,
+        "totalAgents": 1580,
+        "formationCount": 7,
+        "formationIds": [
+          "col_van",
+          "col_mid",
+          "col_rear",
+          "amb_w_1",
+          "amb_w_2",
+          "amb_e_1",
+          "amb_e_2"
+        ],
+        "unitTypesUsed": [
+          "archers",
+          "light_infantry",
+          "spear_phalanx",
+          "sword_cohort"
+        ],
+        "factionsUsed": [
+          "roman_republic",
+          "steppe_nomads"
+        ],
+        "hasHistoricalNote": true,
+        "hasExplicitCommandersField": false,
+        "hasActiveCommanders": false,
+        "commanderSidesPresent": [
+          false,
+          false
+        ]
+      }
+    }
+  ],
+  "validFixtures": [
+    {
+      "caseId": "v21_full_options_edited_commanders",
+      "category": "v21_optional_fields_and_edited_commanders",
+      "description": "V2.1 fortress fixture with edited custom commanders (including 0 and 100), pinned true and explicit false, model/tempo/spacing overrides, explicit zero seeds/rates, friendlyFire true, and non-ASCII labels.",
+      "fixturePath": "tests/fixtures/scenario-compat/original-valid/v21_full_options_edited_commanders.battlelab.json",
+      "sha256": "30fc1345016306f471b9b7d70f4ec7b49ba62aac4d8406999383b7fe176c8759",
+      "byteLength": 3079,
+      "expectedOutcome": "accept",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-valid__v21_full_options_edited_commanders.expected.json"
+    },
+    {
+      "caseId": "v21_original_generals_null_normalization",
+      "category": "original_generals_normalization",
+      "description": "Scenario explicitly specifying Original generals ({ version: 1, sides: [null, null] }) and explicit empty description \"\" with pinned formation.",
+      "fixturePath": "tests/fixtures/scenario-compat/original-valid/v21_original_generals_null_normalization.battlelab.json",
+      "sha256": "712747f564501e7a049474c5a8a73d95f7e3e57170f092c122c9814cdb73cbc0",
+      "byteLength": 1566,
+      "expectedOutcome": "accept",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-valid__v21_original_generals_null_normalization.expected.json"
+    },
+    {
+      "caseId": "v21_mixed_commander_fortress_siege_cap",
+      "category": "mixed_commanders_and_fortress",
+      "description": "Small hilltop fortress with mixed commanders ([null, Cautious]), exact 40-onager siege cap, procedural model override on cavalry, and Bronze Age non-ASCII era label.",
+      "fixturePath": "tests/fixtures/scenario-compat/original-valid/v21_mixed_commander_fortress_siege_cap.battlelab.json",
+      "sha256": "7c0944237965d9865d060c0485bc968096cfbadc2ee0944527ce22bb7e8600ad",
+      "byteLength": 2128,
+      "expectedOutcome": "accept",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-valid__v21_mixed_commander_fortress_siege_cap.expected.json"
+    },
+    {
+      "caseId": "legacy_minimal_no_v21_fields",
+      "category": "legacy_defaults_separation",
+      "description": "Earlier-format save omitting schemaVersion, description, era, assumptions, historicalNote, commanders, and V2/V2.1 formation fields; verifies exact documented defaults without inventing formation fields.",
+      "fixturePath": "tests/fixtures/scenario-compat/original-valid/legacy_minimal_no_v21_fields.battlelab.json",
+      "sha256": "0a703c4d6f9b34494b8b42f60814c48287ef5c3f6e83ab811e79a990f749372f",
+      "byteLength": 1126,
+      "expectedOutcome": "accept",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-valid__legacy_minimal_no_v21_fields.expected.json"
+    },
+    {
+      "caseId": "valid_near_numeric_limits",
+      "category": "valid_near_limits",
+      "description": "Small-on-disk valid boundary fixture hitting published numeric limits (seed=2147483647, count=4000 & 40, x/z at ±0.48*size, tempo 0.75/1.25, spacing 0.9/1.5, assumptions min/max, 12-entry historicalNote).",
+      "fixturePath": "tests/fixtures/scenario-compat/original-valid/valid_near_numeric_limits.battlelab.json",
+      "sha256": "d4788c67c31bcc7d39e33f483f146e3c91cca8adf88fcc6fb65d99e600d8fcd1",
+      "byteLength": 3087,
+      "expectedOutcome": "accept",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-valid__valid_near_numeric_limits.expected.json"
+    }
+  ],
+  "invalidFixtures": [
+    {
+      "caseId": "invalid_duplicate_formation_id",
+      "category": "duplicate_ids",
+      "description": "Two formations share the same id (\"a0_line\").",
+      "fixturePath": "tests/fixtures/scenario-compat/original-invalid/invalid_duplicate_formation_id.battlelab.json",
+      "sha256": "502d3f9d5fc859f2eff0fa5d2e249f53b0343cc7e668fd1385d2a5eb838e4ba9",
+      "byteLength": 1419,
+      "expectedOutcome": "reject",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-invalid__invalid_duplicate_formation_id.expected.json"
+    },
+    {
+      "caseId": "invalid_team_reference",
+      "category": "invalid_team_ref",
+      "description": "Formation uses out-of-range armyId 2, leaving army 1 with no formations.",
+      "fixturePath": "tests/fixtures/scenario-compat/original-invalid/invalid_team_reference.battlelab.json",
+      "sha256": "1a67ae1878ef4b089a9c7f4fe3251ff90e66093981f59be76832858e0074a3bd",
+      "byteLength": 1419,
+      "expectedOutcome": "reject",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-invalid__invalid_team_reference.expected.json"
+    },
+    {
+      "caseId": "invalid_unit_and_faction_ref",
+      "category": "invalid_catalog_ref",
+      "description": "References unknown factionId and unknown unitType.",
+      "fixturePath": "tests/fixtures/scenario-compat/original-invalid/invalid_unit_and_faction_ref.battlelab.json",
+      "sha256": "03cf96c79d77019ccf4b9d3f81b29dcd767e149234a205de64391536d039f72d",
+      "byteLength": 1421,
+      "expectedOutcome": "reject",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-invalid__invalid_unit_and_faction_ref.expected.json"
+    },
+    {
+      "caseId": "invalid_unsupported_schema_version",
+      "category": "unsupported_schema_version",
+      "description": "Uses unsupported schemaVersion 2.",
+      "fixturePath": "tests/fixtures/scenario-compat/original-invalid/invalid_unsupported_schema_version.battlelab.json",
+      "sha256": "d54c94527663130a3f661b85648bf7e6832593d92aadbc79e08d111be5fb8033",
+      "byteLength": 1419,
+      "expectedOutcome": "reject",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-invalid__invalid_unsupported_schema_version.expected.json"
+    },
+    {
+      "caseId": "invalid_malformed_json_syntax",
+      "category": "malformed_json",
+      "description": "Truncated / syntactically broken JSON payload.",
+      "fixturePath": "tests/fixtures/scenario-compat/original-invalid/invalid_malformed_json_syntax.battlelab.json",
+      "sha256": "a9dca772cf9db8a38d347fd9032198e86bbe682036ba83702dc9c5ee27f338b6",
+      "byteLength": 56,
+      "expectedOutcome": "reject",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-invalid__invalid_malformed_json_syntax.expected.json"
+    },
+    {
+      "caseId": "invalid_nonfinite_and_out_of_range",
+      "category": "malformed_or_nonfinite_values",
+      "description": "Fractional count, out-of-bounds x, non-numeric facing, and string friendlyFire.",
+      "fixturePath": "tests/fixtures/scenario-compat/original-invalid/invalid_nonfinite_and_out_of_range.battlelab.json",
+      "sha256": "0dc19e9636f50b49fc2506885660778d5f19b1b425b521f67b77bf8ea6ee3ec1",
+      "byteLength": 1430,
+      "expectedOutcome": "reject",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-invalid__invalid_nonfinite_and_out_of_range.expected.json"
+    },
+    {
+      "caseId": "invalid_bad_commander_traits",
+      "category": "bad_commander_data",
+      "description": "Commander version 1 with out-of-range aggression (101), negative creativity (-1), and fractional discipline (50.5).",
+      "fixturePath": "tests/fixtures/scenario-compat/original-invalid/invalid_bad_commander_traits.battlelab.json",
+      "sha256": "c41c6f5c701a0b23c3403a9905d2a9f4c347ab9fcc98220470864b973c407b1d",
+      "byteLength": 1671,
+      "expectedOutcome": "reject",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-invalid__invalid_bad_commander_traits.expected.json"
+    },
+    {
+      "caseId": "invalid_bad_commander_version",
+      "category": "bad_commander_data",
+      "description": "Commanders object uses unsupported version 2.",
+      "fixturePath": "tests/fixtures/scenario-compat/original-invalid/invalid_bad_commander_version.battlelab.json",
+      "sha256": "e8c0c97d0469940cf669ef0ab12c92ddf8d2737add3c3cc21bc9ce9a2d3c3159",
+      "byteLength": 1504,
+      "expectedOutcome": "reject",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-invalid__invalid_bad_commander_version.expected.json"
+    },
+    {
+      "caseId": "invalid_siege_cap_model_and_unknown_key",
+      "category": "collection_and_allowlist_limits",
+      "description": "Siege formation exceeds 40 cap (41), cavalry requests incompatible infantry model, and root contains unknown key.",
+      "fixturePath": "tests/fixtures/scenario-compat/original-invalid/invalid_siege_cap_model_and_unknown_key.battlelab.json",
+      "sha256": "3bc1f70b62f0b9266237ac179330da2b68db8231a13b490c4b00d1857323ab83",
+      "byteLength": 1463,
+      "expectedOutcome": "reject",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-invalid__invalid_siege_cap_model_and_unknown_key.expected.json"
+    },
+    {
+      "caseId": "invalid_reserved_id_and_note_limit",
+      "category": "forbidden_keys_and_note_limits",
+      "description": "Reserved formation id (\"toString\") and historicalNote.facts with 13 entries (> 12 max).",
+      "fixturePath": "tests/fixtures/scenario-compat/original-invalid/invalid_reserved_id_and_note_limit.battlelab.json",
+      "sha256": "fbcdf9682c70d3ff3bacf71b20a4d00e64f538e819380caae554c82b8fd91b6d",
+      "byteLength": 1878,
+      "expectedOutcome": "reject",
+      "expectedResultPath": "tests/fixtures/scenario-compat/expected/original-invalid__invalid_reserved_id_and_note_limit.expected.json"
+    }
+  ],
+  "documentedDefaults": [
+    {
+      "fieldPath": "schemaVersion",
+      "condition": "Key omitted (undefined) in a legacy save",
+      "behavior": "migrateScenario sets schemaVersion = 1",
+      "category": "defaulted_missing_field",
+      "sourceReference": "packages/scenario-schema/src/validation.ts:migrateScenario"
+    },
+    {
+      "fieldPath": "assumptions",
+      "condition": "Key omitted (undefined) in a legacy save",
+      "behavior": "migrateScenario fills DEFAULT_ASSUMPTIONS (moraleImpact=1, fatigueRate=1, chargeMultiplier=2.5, flankingBonus=1.5, arrowLethality=1, cohesionStrength=1, terrainSlopeEffect=1, friendlyFire=false)",
+      "category": "defaulted_missing_field",
+      "sourceReference": "packages/scenario-schema/src/validation.ts:migrateScenario"
+    },
+    {
+      "fieldPath": "description",
+      "condition": "Key omitted (undefined) in a legacy save",
+      "behavior": "validateScenario sets description = \"\"",
+      "category": "defaulted_missing_field",
+      "sourceReference": "packages/scenario-schema/src/validation.ts:validateScenario"
+    },
+    {
+      "fieldPath": "era",
+      "condition": "Key omitted (undefined) in a legacy save",
+      "behavior": "validateScenario sets era = \"Custom\"",
+      "category": "defaulted_missing_field",
+      "sourceReference": "packages/scenario-schema/src/validation.ts:validateScenario"
+    },
+    {
+      "fieldPath": "commanders",
+      "condition": "Explicitly set to { version: 1, sides: [null, null] } (Original on both sides)",
+      "behavior": "validateScenario omits commanders from normalized output because neither side overrides Original behavior",
+      "category": "omitted_noop_commanders",
+      "sourceReference": "packages/scenario-schema/src/validation.ts:validateScenario"
+    },
+    {
+      "fieldPath": "$serialization",
+      "condition": "Pretty-printed JSON exceeds 262,144 UTF-8 bytes while compact JSON fits within 262,144 bytes",
+      "behavior": "serializeScenario switches from 2-space pretty JSON to compact single-line JSON",
+      "category": "compact_json_near_limit",
+      "sourceReference": "packages/scenario-schema/src/validation.ts:serializeScenario"
+    }
+  ],
+  "knownExceptions": []
+}

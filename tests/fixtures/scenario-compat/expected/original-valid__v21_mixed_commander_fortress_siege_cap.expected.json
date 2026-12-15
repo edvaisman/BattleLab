@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "caseId": "v21_mixed_commander_fortress_siege_cap",
+  "kind": "original_valid",
+  "sourceSha256": "7c0944237965d9865d060c0485bc968096cfbadc2ee0944527ce22bb7e8600ad",
+  "sourceByteLength": 2128,
+  "expectedOutcome": "accept",
+  "description": "Small hilltop fortress with mixed commanders ([null, Cautious]), exact 40-onager siege cap, procedural model override on cavalry, and Bronze Age non-ASCII era label.",
+  "explicitFields": {
+    "id": "v21_mixed_fortress",
+    "name": "Kadesh Ridge · Mixed Command",
+    "seed": 7701,
+    "terrain": {
+      "preset": "hilltop_fortress",
+      "size": "small",
+      "seed": 7702,
+      "hillHeight": 0.65,
+      "forestDensity": 0.2,
+      "riverWidth": 0,
+      "fortificationStrength": 0.85
+    },
+    "armies": [
+      {
+        "id": 0,
+        "name": "New Kingdom Expedition",
+        "factionId": "new_kingdom",
+        "primaryColor": "#c98a18",
+        "secondaryColor": "#2d6a9f"
+      },
+      {
+        "id": 1,
+        "name": "Hittite Citadel Guard",
+        "factionId": "hatti",
+        "primaryColor": "#7a2e2e",
+        "secondaryColor": "#d9c27a"
+      }
+    ],
+    "formations": [
+      {
+        "id": "egypt_onagers",
+        "name": "Heavy Siege Train",
+        "armyId": 0,
+        "unitType": "siege_onager",
+        "count": 40,
+        "x": 0,
+        "z": 105,
+        "facing": 3.141592653589793,
+        "shape": "line",
+        "stance": "bombard",
+        "model": "procedural"
+      },
+      {
+        "id": "egypt_scouts",
+        "name": "Flank Horse",
+        "armyId": 0,
+        "unitType": "cavalry",
+        "count": 60,
+        "x": 70,
+        "z": 80,
+        "facing": 3.141592653589793,
+        "shape": "wedge",
+        "stance": "flank_right",
+        "model": "procedural"
+      },
+      {
+        "id": "hittite_wall",
+        "name": "Citadel Spearmen",
+        "armyId": 1,
+        "unitType": "hittite_infantry",
+        "count": 180,
+        "x": 0,
+        "z": -60,
+        "facing": 0,
+        "shape": "shieldwall",
+        "stance": "hold",
+        "pinned": true,
+        "model": "hittite"
+      }
+    ],
+    "schemaVersion": 1,
+    "description": "Side 0 keeps Original orders (null) while Side 1 uses Cautious traits inside a small hilltop fortress.",
+    "era": "Late Bronze Age — Ḫatti & Kmt",
+    "assumptions": {
+      "moraleImpact": 1,
+      "fatigueRate": 1,
+      "chargeMultiplier": 2.5,
+      "flankingBonus": 1.5,
+      "arrowLethality": 1,
+      "cohesionStrength": 1,
+      "terrainSlopeEffect": 1,
+      "friendlyFire": false
+    },
+    "commanders": {
+      "version": 1,
+      "sides": [
+        null,
+        {
+          "aggression": 15,
+          "creativity": 35,
+          "discipline": 85
+        }
+      ]
+    }
+  },
+  "expectedNormalizations": [],
+  "summary": {
+    "army0Agents": 100,
+    "army1Agents": 180,
+    "totalAgents": 280,
+    "formationCount": 3,
+    "formationIds": [
+      "egypt_onagers",
+      "egypt_scouts",
+      "hittite_wall"
+    ],
+    "unitTypesUsed": [
+      "cavalry",
+      "hittite_infantry",
+      "siege_onager"
+    ],
+    "factionsUsed": [
+      "new_kingdom",
+      "hatti"
+    ],
+    "hasHistoricalNote": false,
+    "hasExplicitCommandersField": true,
+    "hasActiveCommanders": true,
+    "commanderSidesPresent": [
+      false,
+      true
+    ]
+  }
+}

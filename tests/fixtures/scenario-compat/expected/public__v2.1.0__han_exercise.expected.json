@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "caseId": "v2.1.0/han_exercise",
+  "kind": "public_release",
+  "sourceSha256": "01b5bc04201ca537220adec62580af4066f9938a0e98b70b96699166d9c10dbe",
+  "sourceByteLength": 3880,
+  "expectedOutcome": "accept",
+  "description": "Public release v2.1.0 (99b0f9d): content/scenarios/han_exercise.battlelab.json",
+  "explicitFields": {
+    "id": "han_exercise",
+    "name": "East Asia · Han exercise",
+    "seed": 208,
+    "terrain": {
+      "preset": "rolling_hills",
+      "size": "small",
+      "seed": 229,
+      "hillHeight": 0.19,
+      "forestDensity": 0,
+      "riverWidth": 0,
+      "fortificationStrength": 0
+    },
+    "armies": [
+      {
+        "id": 0,
+        "name": "Vermilion",
+        "factionId": "han_dynasty",
+        "primaryColor": "#ae282c",
+        "secondaryColor": "#f6c96d"
+      },
+      {
+        "id": 1,
+        "name": "Jade",
+        "factionId": "han_dynasty",
+        "primaryColor": "#03776c",
+        "secondaryColor": "#d8ffe0"
+      }
+    ],
+    "formations": [
+      {
+        "id": "south_gate_guard",
+        "name": "Gate Guard",
+        "armyId": 0,
+        "unitType": "han_infantry",
+        "count": 88,
+        "x": -24,
+        "z": 34,
+        "facing": 3.141592653589793,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "south_river_guard",
+        "name": "River Guard",
+        "armyId": 0,
+        "unitType": "han_infantry",
+        "count": 88,
+        "x": 24,
+        "z": 34,
+        "facing": 3.141592653589793,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "south_silk_banner",
+        "name": "Silk Banner",
+        "armyId": 0,
+        "unitType": "han_archers",
+        "count": 56,
+        "x": -31,
+        "z": 59,
+        "facing": 3.141592653589793,
+        "shape": "loose",
+        "stance": "skirmish"
+      },
+      {
+        "id": "south_cloud_banner",
+        "name": "Cloud Banner",
+        "armyId": 0,
+        "unitType": "han_archers",
+        "count": 56,
+        "x": 31,
+        "z": 59,
+        "facing": 3.141592653589793,
+        "shape": "loose",
+        "stance": "skirmish"
+      },
+      {
+        "id": "north_gate_guard",
+        "name": "Gate Guard",
+        "armyId": 1,
+        "unitType": "han_infantry",
+        "count": 88,
+        "x": -24,
+        "z": -34,
+        "facing": 0,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "north_river_guard",
+        "name": "River Guard",
+        "armyId": 1,
+        "unitType": "han_infantry",
+        "count": 88,
+        "x": 24,
+        "z": -34,
+        "facing": 0,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "north_silk_banner",
+        "name": "Silk Banner",
+        "armyId": 1,
+        "unitType": "han_archers",
+        "count": 56,
+        "x": -31,
+        "z": -59,
+        "facing": 0,
+        "shape": "loose",
+        "stance": "skirmish"
+      },
+      {
+        "id": "north_cloud_banner",
+        "name": "Cloud Banner",
+        "armyId": 1,
+        "unitType": "han_archers",
+        "count": 56,
+        "x": 31,
+        "z": -59,
+        "facing": 0,
+        "shape": "loose",
+        "stance": "skirmish"
+      }
+    ],
+    "schemaVersion": 1,
+    "description": "An imagined practice contest between two Han-inspired teams of infantry and archers on gently rolling ground.",
+    "era": "Han dynasty",
+    "assumptions": {
+      "moraleImpact": 1,
+      "fatigueRate": 1,
+      "chargeMultiplier": 2.5,
+      "flankingBonus": 1.5,
+      "arrowLethality": 1,
+      "cohesionStrength": 1,
+      "terrainSlopeEffect": 1,
+      "friendlyFire": false
+    },
+    "historicalNote": {
+      "facts": [
+        "The Han dynasty ruled China from 206 BCE to 220 CE, interrupted by the Xin dynasty."
+      ],
+      "disputed": [
+        "Surviving art and objects do not establish one uniform appearance for Han soldiers across all four centuries."
+      ],
+      "reconstruction": [
+        "Vermilion and Jade are fictional teams. Their banners, dress, numbers and field are illustrative."
+      ],
+      "abstractions": [
+        "The archers share the game’s existing ranged rules. Team colors distinguish two sides with the same equipment."
+      ]
+    },
+    "commanders": {
+      "version": 1,
+      "sides": [
+        {
+          "aggression": 60,
+          "creativity": 100,
+          "discipline": 45
+        },
+        {
+          "aggression": 50,
+          "creativity": 50,
+          "discipline": 50
+        }
+      ]
+    }
+  },
+  "expectedNormalizations": [],
+  "summary": {
+    "army0Agents": 288,
+    "army1Agents": 288,
+    "totalAgents": 576,
+    "formationCount": 8,
+    "formationIds": [
+      "south_gate_guard",
+      "south_river_guard",
+      "south_silk_banner",
+      "south_cloud_banner",
+      "north_gate_guard",
+      "north_river_guard",
+      "north_silk_banner",
+      "north_cloud_banner"
+    ],
+    "unitTypesUsed": [
+      "han_archers",
+      "han_infantry"
+    ],
+    "factionsUsed": [
+      "han_dynasty",
+      "han_dynasty"
+    ],
+    "hasHistoricalNote": true,
+    "hasExplicitCommandersField": true,
+    "hasActiveCommanders": true,
+    "commanderSidesPresent": [
+      true,
+      true
+    ]
+  }
+}

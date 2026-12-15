@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "caseId": "legacy_minimal_no_v21_fields",
+  "kind": "original_valid",
+  "sourceSha256": "0a703c4d6f9b34494b8b42f60814c48287ef5c3f6e83ab811e79a990f749372f",
+  "sourceByteLength": 1126,
+  "expectedOutcome": "accept",
+  "description": "Earlier-format save omitting schemaVersion, description, era, assumptions, historicalNote, commanders, and V2/V2.1 formation fields; verifies exact documented defaults without inventing formation fields.",
+  "explicitFields": {
+    "id": "legacy_minimal_v1",
+    "name": "Legacy Plains Clash",
+    "seed": 55,
+    "terrain": {
+      "preset": "river_crossing",
+      "size": "medium",
+      "seed": 56,
+      "hillHeight": 0.2,
+      "forestDensity": 0.1,
+      "riverWidth": 0.4,
+      "fortificationStrength": 0
+    },
+    "armies": [
+      {
+        "id": 0,
+        "name": "Roman Advance",
+        "factionId": "roman_republic",
+        "primaryColor": "#a62626",
+        "secondaryColor": "#d4af37"
+      },
+      {
+        "id": 1,
+        "name": "Persian Host",
+        "factionId": "persia_achaemenid",
+        "primaryColor": "#2d6a4f",
+        "secondaryColor": "#d9c589"
+      }
+    ],
+    "formations": [
+      {
+        "id": "leg_0",
+        "name": "First Maniple",
+        "armyId": 0,
+        "unitType": "sword_cohort",
+        "count": 120,
+        "x": -20,
+        "z": 70,
+        "facing": 3.141592653589793,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "leg_1",
+        "name": "Warband",
+        "armyId": 1,
+        "unitType": "light_infantry",
+        "count": 140,
+        "x": 20,
+        "z": -70,
+        "facing": 0,
+        "shape": "wedge",
+        "stance": "charge"
+      }
+    ]
+  },
+  "expectedNormalizations": [
+    {
+      "path": "schemaVersion",
+      "kind": "defaulted_missing_field",
+      "defaultValue": 1,
+      "reason": "migrateScenario defaults omitted schemaVersion to 1"
+    },
+    {
+      "path": "description",
+      "kind": "defaulted_missing_field",
+      "defaultValue": "",
+      "reason": "validateScenario defaults omitted description to \"\""
+    },
+    {
+      "path": "era",
+      "kind": "defaulted_missing_field",
+      "defaultValue": "Custom",
+      "reason": "validateScenario defaults omitted era to \"Custom\""
+    },
+    {
+      "path": "assumptions",
+      "kind": "defaulted_missing_field",
+      "defaultValue": {
+        "moraleImpact": 1,
+        "fatigueRate": 1,
+        "chargeMultiplier": 2.5,
+        "flankingBonus": 1.5,
+        "arrowLethality": 1,
+        "cohesionStrength": 1,
+        "terrainSlopeEffect": 1,
+        "friendlyFire": false
+      },
+      "reason": "migrateScenario populates DEFAULT_ASSUMPTIONS when omitted"
+    }
+  ],
+  "summary": {
+    "army0Agents": 120,
+    "army1Agents": 140,
+    "totalAgents": 260,
+    "formationCount": 2,
+    "formationIds": [
+      "leg_0",
+      "leg_1"
+    ],
+    "unitTypesUsed": [
+      "light_infantry",
+      "sword_cohort"
+    ],
+    "factionsUsed": [
+      "roman_republic",
+      "persia_achaemenid"
+    ],
+    "hasHistoricalNote": false,
+    "hasExplicitCommandersField": false,
+    "hasActiveCommanders": false,
+    "commanderSidesPresent": [
+      false,
+      false
+    ]
+  }
+}

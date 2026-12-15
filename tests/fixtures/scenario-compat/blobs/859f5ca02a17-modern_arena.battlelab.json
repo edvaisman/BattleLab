@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "modern_arena",
+  "name": "Modern · Pulse arena",
+  "description": "Two imaginary arena clubs compete in a light-pulse game. Test two general styles with the same total roster on each side.",
+  "era": "Fictional modern",
+  "seed": 9021,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "small",
+    "seed": 9042,
+    "hillHeight": 0.23,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Lumen",
+      "factionId": "lumen_club",
+      "primaryColor": "#d06811",
+      "secondaryColor": "#fff1a0"
+    },
+    {
+      "id": 1,
+      "name": "Cobalt",
+      "factionId": "cobalt_club",
+      "primaryColor": "#2368b0",
+      "secondaryColor": "#91fff4"
+    }
+  ],
+  "formations": [
+    {
+      "id": "south_comets",
+      "name": "Comets",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 48,
+      "x": -44,
+      "z": 45,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "skirmish"
+    },
+    {
+      "id": "south_orbits",
+      "name": "Orbits",
+      "armyId": 0,
+      "unitType": "modern_heavy_infantry",
+      "count": 64,
+      "x": 0,
+      "z": 41,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "id": "south_stars",
+      "name": "Stars",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 48,
+      "x": 44,
+      "z": 45,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "skirmish"
+    },
+    {
+      "id": "south_eclipse",
+      "name": "Eclipse",
+      "armyId": 0,
+      "unitType": "modern_heavy_infantry",
+      "count": 32,
+      "x": 0,
+      "z": 67,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "id": "north_comets",
+      "name": "Comets",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 48,
+      "x": -44,
+      "z": -45,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "skirmish"
+    },
+    {
+      "id": "north_orbits",
+      "name": "Orbits",
+      "armyId": 1,
+      "unitType": "modern_heavy_infantry",
+      "count": 64,
+      "x": 0,
+      "z": -41,
+      "facing": 0,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "id": "north_stars",
+      "name": "Stars",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 48,
+      "x": 44,
+      "z": -45,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "skirmish"
+    },
+    {
+      "id": "north_eclipse",
+      "name": "Eclipse",
+      "armyId": 1,
+      "unitType": "modern_heavy_infantry",
+      "count": 32,
+      "x": 0,
+      "z": -67,
+      "facing": 0,
+      "shape": "line",
+      "stance": "advance"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "historicalNote": {
+    "facts": [],
+    "disputed": [],
+    "reconstruction": [
+      "Lumen and Cobalt are fictional arena teams in original padded uniforms."
+    ],
+    "abstractions": [
+      "This is a light-pulse game. Movement, health and scoring follow the same invented rules as the historical sandbox. No real-world force or capability is represented."
+    ]
+  },
+  "commanders": {
+    "version": 1,
+    "sides": [
+      {
+        "aggression": 15,
+        "creativity": 35,
+        "discipline": 85
+      },
+      {
+        "aggression": 95,
+        "creativity": 90,
+        "discipline": 25
+      }
+    ]
+  }
+}
