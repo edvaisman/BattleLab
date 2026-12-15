@@ -215,6 +215,7 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
       add(a, 'han_archers', 6, 0, z + (a === 0 ? 18 : -17), { duty: 'reserve', name: 'Relay reserve' });
     }
   } else if (id === 'crossroads') {
+    Object.assign(m, { radius: 52, sustain: 50 });
     side(0, 'Republic', 'roman_republic');
     side(1, 'League', 'classical_greece');
     s.historicalNote!.facts.push(
@@ -239,7 +240,7 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
   } else if (id === 'ridge') {
     // The hill guard already occupies the crest at deployment. A symmetric
     // control timer would award the crest before the visitors can arrive.
-    m.kind = 'hold';
+    Object.assign(m, { kind: 'hold', z: -62, radius: 78, sustain: 42 });
     side(0, 'Ridge visitors', 'high_medieval');
     side(1, 'Hill guard', 'early_norse');
     s.historicalNote!.facts.push(

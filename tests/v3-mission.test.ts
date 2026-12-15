@@ -100,6 +100,26 @@ describe('opt-in versioned battle rules', () => {
 
 describe('the objective is independent of the controller', () => {
   const mission = { ...createMission('court').mission!, sustain: 1, seconds: 10 };
+  it('requires a real footprint for a timed lead on both sides and drops the clock below the threshold', () => {
+    for (const side of [0, 1]) {
+      const m = { ...mission, kind: 'control' as const },
+        s = newScore(m);
+      s.present = [2000, 2500];
+      s.inside[side] = 399;
+      s.zones[0].inside = s.inside;
+      for (let tick = 1; tick <= 25; tick++) scoreTick(s, m, s.present, tick);
+      expect([s.held, s.leader, s.zones[0].leader, s.winner]).toEqual([0, -1, -1, -1]);
+      s.inside[side]++;
+      scoreTick(s, m, s.present, 26);
+      expect(s.held).toBe(1);
+      s.inside[side]--;
+      scoreTick(s, m, s.present, 27);
+      expect(s.held).toBe(0);
+      s.present[0] = 1995;
+      for (let tick = 28; tick < 48; tick++) scoreTick(s, m, [2000, 2500], tick);
+      expect(s.winner).toBe(side);
+    }
+  });
   it('does not award the ridge for starting on the crest', () => {
     const ridge = createMission('ridge').mission!;
     const s = newScore();

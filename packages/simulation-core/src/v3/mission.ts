@@ -292,7 +292,7 @@ export class MissionRules {
       }
     }
     if (!advance) {
-      updateClaims(score);
+      updateClaims(score, m);
       return;
     }
     if (active && strip > 0) {

@@ -75,10 +75,18 @@ export function lead(a: number, b: number): Leader {
   return a * 10 > b * 11 ? 0 : b * 10 > a * 11 ? 1 : -1;
 }
 
-export function updateClaims(s: Score) {
+/** The same threshold applies to both sides. Recompute from present people
+ * so losses cannot make control impossible. */
+export function quorum(s: Score) {
+  return Math.max(1, Math.ceil(Math.min(...s.present) / 5));
+}
+export function updateClaims(s: Score, m?: Mission) {
   s.claims[0] = s.claims[1] = 0;
   for (const z of s.zones) {
-    const l = lead(...z.inside);
+    const l =
+      (m?.kind === 'hold' || m?.kind === 'control') && Math.max(...z.inside) < quorum(s)
+        ? -1
+        : lead(...z.inside);
     z.leader = l;
     if (l !== -1) s.claims[l]++;
   }
@@ -91,14 +99,14 @@ export function objectiveLeader(s: Score, m: Mission): Leader {
   if (m.kind === 'reinforce')
     return s.requiredCount > 0 && s.requiredInside >= s.requiredCount && a > s.requiredInside ? 0 : -1;
   if (m.kind === 'withdraw' || m.kind === 'passage') return -1;
-  return lead(a, b);
+  return Math.max(a, b) < quorum(s) ? -1 : lead(a, b);
 }
 /** Evaluate once, after all arrivals, marker contacts and withdrawals for the
  * same tick. A deadline has no implicit survivor tiebreak. */
 export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
   if (s.winner !== -1) return;
   const [a, b] = s.inside;
-  updateClaims(s);
+  updateClaims(s, m);
   const current = objectiveLeader(s, m);
   function finish(side: 0 | 1 | 2, reason: EndReason) {
     s.winner = side;

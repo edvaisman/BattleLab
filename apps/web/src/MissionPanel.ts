@@ -15,7 +15,13 @@ import {
   type ScenarioV1,
   type Opponent,
 } from '@battlelab/scenario-schema';
-import { labels, resultText, type BattleSimulation, type SimSnapshot } from '@battlelab/simulation-core';
+import {
+  labels,
+  quorum,
+  resultText,
+  type BattleSimulation,
+  type SimSnapshot,
+} from '@battlelab/simulation-core';
 import { Recovery, validCheckpoint } from './recovery.js';
 import { missionLink, opponents, presetId, presetOptions } from './missionLinks.js';
 import { reviewHTML, type Recording } from '@battlelab/analytics';
@@ -348,7 +354,13 @@ export class MissionPanel {
     say('kind', MISSION_NAMES[m.kind]);
     const key =
       s.requiredGroup < 0 ? '' : ' Required group · ' + this.setup.formations[s.requiredGroup].name + '.';
-    say('rule', s.reason ? compact + '. ' + resultText[s.reason] : explain(m, armies) + key);
+    const minimum =
+      m.kind === 'control' || m.kind === 'hold'
+        ? ' Control requires at least ' +
+          count(quorum(s)) +
+          ' inside, one fifth of the smaller remaining side.'
+        : '';
+    say('rule', s.reason ? compact + '. ' + resultText[s.reason] : explain(m, armies) + key + minimum);
     say('measure', plazas ? 'Squares' : exiting ? 'Exited' : 'Inside');
     const bars = node('score').querySelectorAll<HTMLElement>('i');
     for (const a of [0, 1] as const) {
@@ -370,7 +382,9 @@ export class MissionPanel {
               ? plazas
                 ? 'No squares held'
                 : 'Empty circle'
-              : progress,
+              : minimum && Math.max(...metric) < quorum(s)
+                ? 'Need ' + count(quorum(s)) + ' inside'
+                : progress,
     );
     say(
       'reached',
