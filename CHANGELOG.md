@@ -2,6 +2,11 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## [Unreleased] — Portable mounted art pack (V3 preparation)
+
+- Added a self-contained, rigged glTF 2.0 portable mounted pack (`assets/packs/mounted-v3/`: fictional unarmed `outrider.glb` and `warden.glb`, `manifest.json`, `sources.json`, and CC-BY-SA-3.0 `LICENSE.txt`; `2,194,755` bytes total; not registered in runtime rosters).
+- Added a deterministic, one-command Python converter and QEM simplifier (`tools/asset-import/mounted-v3/`), local double-build reproducibility check, optional WebGL2 contact-sheet script, and offline animated motion QA tests (`tests/mounted-pack.test.ts`).
+
 ## [2.1.0] - 2026-12-15
 
 - Enclosed Hilltop Fortress on all four sides. Added a 10,000-unit Grand Siege, automatic siege and garrison setup, a keep-armies option and an occupation objective for old armies without siege units. The minimap, Live Stats and replay track the gate and breaches.
