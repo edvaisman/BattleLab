@@ -1,4 +1,4 @@
-import { NavigationGrid } from './navigation.js';
+import { NavigationGrid, type SearchBudget } from './navigation.js';
 import { blockAt, districtBlocks, segmentBox, type Block } from './blocks.js';
 import { BATTLEFIELD_DIMENSIONS, type TerrainConfig } from '@battlelab/scenario-schema';
 import { fbm2D, TerrainRng } from './noise.js';
@@ -590,9 +590,9 @@ export class BattlefieldTerrain {
     );
   }
 
-  traceRoute(fromX: number, fromZ: number, toX: number, toZ: number) {
+  traceRoute(fromX: number, fromZ: number, toX: number, toZ: number, budget?: SearchBudget) {
     const grid = (this.navigation ??= this.buildNavigation());
-    return grid.trace(this.cellIndex(fromX, fromZ), this.cellIndex(toX, toZ));
+    return grid.trace(this.cellIndex(fromX, fromZ), this.cellIndex(toX, toZ), budget);
   }
 
   routeClearance(cell: number) {

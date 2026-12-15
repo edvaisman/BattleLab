@@ -25,6 +25,9 @@ export function request(q: Schedule, id: number, tick: number) {
 }
 export function review(q: Schedule, tick: number, run: (id: number) => void, quota = 8) {
   for (let id = (tick - 1) % 10; id < q.pending.length; id += 10) request(q, id, tick);
+  drain(q, tick, run, quota);
+}
+export function drain(q: Schedule, tick: number, run: (id: number) => void, quota: number) {
   q.served = 0;
   q.lastDelay = 0;
   for (let i = 0; i < quota && q.jobs.length; i++) {

@@ -11,6 +11,7 @@ import { stepAngleToward } from '../formationMath.js';
 import { inZone, scoreTick, resultText, type Pair } from './objective.js';
 import { MarkerGame, VISITED, IN_RANGE } from './markers.js';
 import { direct, guide } from './orders.js';
+import { findPaths } from './paths.js';
 import { Council, profile } from './policy.js';
 import { company, initialState, record, type MissionState } from './state.js';
 
@@ -110,12 +111,14 @@ export class MissionRules {
       if (
         w.tick === 1 ||
         w.tick % 5 === 0 ||
+        f.movement.traceTick === w.tick - 1 ||
         state.groups[f.index].since === w.tick ||
         state.gateChanged === w.tick - 1
       )
         guide(w, state, move, f);
       move.advance(f, 0.05);
     }
+    findPaths(w, state);
   }
 
   private summarize(w: BattleSimulation, f: Group, move: FormationMovement) {

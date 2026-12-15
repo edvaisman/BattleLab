@@ -8,19 +8,44 @@ const cellZ = (t: BattlefieldTerrain, cell: number) => Math.floor(cell / t.cols)
 // A river and a wall can intersect, leaving an S-bend between a ford
 // and a wall end. Picking the two passages independently can lead to
 // a dead end. Share one grid path and one cursor across the whole group.
-export function followCorridor(t: BattlefieldTerrain, f: Group, x: number, z: number, tick: number) {
-  const m = f.movement;
+export function passageMask(t: BattlefieldTerrain) {
   let mask = 0;
   for (const g of t.fortifications) if (g.breached) mask |= 1 << g.id;
+  return mask;
+}
+
+export function installTrace(f: Group, path: number[], x: number, z: number, tick: number, mask: number) {
+  const m = f.movement;
+  m.trace = path;
+  m.traceIndex = 0;
+  m.traceX = x;
+  m.traceZ = z;
+  m.traceTick = tick;
+  m.breaches = mask;
+}
+
+export function followCorridor(
+  t: BattlefieldTerrain,
+  f: Group,
+  x: number,
+  z: number,
+  tick: number,
+  enqueue?: () => void,
+) {
+  const m = f.movement;
+  const mask = passageMask(t);
   const fresh = m.traceTick < 0 || m.breaches !== mask;
   const shifted = Math.hypot(m.traceX - x, m.traceZ - z) > 15;
-  if (fresh || (shifted && tick - m.traceTick >= 80)) {
-    m.trace = t.traceRoute(f.anchorX, f.anchorZ, x, z);
-    m.traceIndex = 0;
-    m.traceX = x;
-    m.traceZ = z;
-    m.traceTick = tick;
-    m.breaches = mask;
+  if (fresh || ((shifted || (enqueue && !m.trace.length)) && tick - m.traceTick >= 80)) {
+    if (enqueue) {
+      enqueue();
+      m.trace = [];
+      m.nextX = f.anchorX;
+      m.nextZ = f.anchorZ;
+      if (!f.isRouting) m.phase = 'waiting';
+      return;
+    }
+    installTrace(f, t.traceRoute(f.anchorX, f.anchorZ, x, z), x, z, tick, mask);
   }
   const path = m.trace;
   if (!path.length) {
@@ -36,7 +61,13 @@ export function followCorridor(t: BattlefieldTerrain, f: Group, x: number, z: nu
   }
   if (m.traceIndex >= path.length) {
     m.trace = [];
-    m.traceTick = -1;
+    if (!enqueue || shifted) m.traceTick = -1;
+    else if (Math.hypot(x - f.anchorX, z - f.anchorZ) > 3) {
+      // A goal snapped from inside a solid block ends on its reachable side.
+      m.nextX = f.anchorX;
+      m.nextZ = f.anchorZ;
+      if (!f.isRouting) m.phase = 'blocked';
+    }
     return;
   }
   const next = path[m.traceIndex];

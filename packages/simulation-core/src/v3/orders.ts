@@ -284,7 +284,8 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   route.nextZ = z;
   if (!quiet || order === 'reform') {
     if (t.blocks.length || (t.hasRiver && t.hasFortifications)) {
-      if (distance(f, x, z) > 2 || route.trace.length) followCorridor(t, f, x, z, w.tick);
+      if (Math.hypot(f.anchorX - x, f.anchorZ - z) > 2 || route.trace.length)
+        followCorridor(t, f, x, z, w.tick, () => request(s.paths, f.index, w.tick));
     } else move.route(f, x, z, w.formations);
     if (route.gateSide && !atGate && order !== 'leave') route.phase = 'crossing';
   }
@@ -307,7 +308,10 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   const limit = order === 'rotate' ? 0.6 : order === 'prepare' ? 0.7 : 0.87;
   route.speed = d < 0.2 ? 0 : speed * tempo * leash * limit * (0.7 + 0.3 * f.avgStamina);
   if (w.tick - g.progressAt >= 120) {
-    const stalled = d > 2 && !quiet && Math.hypot(g.lastX - f.centroidX, g.lastZ - f.centroidZ) < 1.5;
+    const stalled =
+      (d > 2 || route.phase === 'blocked') &&
+      !quiet &&
+      Math.hypot(g.lastX - f.centroidX, g.lastZ - f.centroidZ) < 1.5;
     if (stalled) {
       g.waits++;
       if (!g.stuck)
