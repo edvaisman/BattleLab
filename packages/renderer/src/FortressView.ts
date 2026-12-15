@@ -106,8 +106,7 @@ export class FortressView {
     for (const o of this.group.children) (o as THREE.InstancedMesh).dispose();
     this.group.clear();
   }
-  private release() {
-    this.clear();
+  releaseDeviceResources() {
     const resources = new Set<{ dispose(): void }>();
     this.kit?.traverse((o) => {
       if (o instanceof THREE.Mesh) {
@@ -117,6 +116,10 @@ export class FortressView {
       }
     });
     for (const r of resources) r.dispose();
+  }
+  private release() {
+    this.clear();
+    this.releaseDeviceResources();
     this.kit = undefined;
   }
   dispose() {

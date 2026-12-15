@@ -195,7 +195,21 @@ async function test(name) {
     }
     console.log(name, 'recovered', restored);
     await p.goto(share);
+    // Exercise a reload of the actual shared world. The HTML load event is
+    // earlier than the async scenario decode and first presented frame.
+    await check(() => {
+      const art = document.querySelector('#perf-art').dataset;
+      return (
+        document.querySelector('#m-stock').value === '75' &&
+        Number(art.mounted) > 0 &&
+        art.fortress === 'true'
+      );
+    });
     await p.reload();
+    await check(() => {
+      const art = document.querySelector('#perf-art').dataset;
+      return Number(art.mounted) > 0 && art.fortress === 'true';
+    });
     await tap('#mission-open');
     await tab('replay');
     assert.match(await get('#m-tape'), /1 player orders/);

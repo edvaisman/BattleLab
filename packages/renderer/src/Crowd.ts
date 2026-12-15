@@ -125,6 +125,15 @@ export class Crowd {
   frozen = 0;
   hidden = 0;
   lodCounts = [0, 0, 0, 0];
+  releaseDeviceResources() {
+    for (const atlas of this.impostors.values()) atlas.dispose();
+    for (const models of this.models.values())
+      for (const m of models) {
+        m.motion.dispose();
+        m.atlas.dispose();
+        m.hair?.dispose();
+      }
+  }
   restore() {
     for (const atlas of this.impostors.values()) atlas.ready = false;
     this.tick = -1;

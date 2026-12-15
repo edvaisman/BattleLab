@@ -6,6 +6,7 @@ import type { DisplayMotion } from './DisplayMotion.js';
 import { CameraController, type CameraMode } from './CameraController.js';
 import { EffectsAndBanners } from './EffectsAndBanners.js';
 import { MissionView } from './MissionView.js';
+import { releaseDeviceResources } from './DeviceResources.js';
 import { buildTerrainScene, type TerrainSceneHandle } from './TerrainSceneBuilder.js';
 
 export function overviewContrast(mode: CameraMode, height: number) {
@@ -52,10 +53,15 @@ export class BattleRenderer {
       event.preventDefault();
       this.contextLost = true;
       container.dataset.graphics = 'lost';
+      releaseDeviceResources(this.scene);
+      this.terrainHandle?.releaseDeviceResources();
+      this.crowd.releaseDeviceResources();
     });
     this.renderer.domElement.addEventListener('webglcontextrestored', () => {
       this.contextLost = false;
       this.crowd.restore();
+      this.lastRender = -Infinity;
+      this.sunLight.shadow.needsUpdate = true;
       container.dataset.graphics = 'restored';
     });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
@@ -143,7 +149,7 @@ export class BattleRenderer {
   loadSimulation(sim: BattleSimulation, scenario: ScenarioV1, resetCamera = true): void {
     // The terrain's geometry and materials are immutable for the same configuration.
     const accent = sim.mission && sim.terrain.enclosure ? scenario.armies[1].primaryColor : undefined;
-    const key = JSON.stringify([scenario.terrain, accent]);
+    const key = JSON.stringify([scenario.terrain, accent, sim.terrain.blocks.length]);
     if (!this.terrainHandle || this.terrainKey !== key) {
       if (this.terrainHandle) {
         this.scene.remove(this.terrainHandle.group);

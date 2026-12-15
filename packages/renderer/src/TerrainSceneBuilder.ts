@@ -17,6 +17,7 @@ export interface TerrainSceneHandle {
   waterMesh: THREE.Mesh | null;
   fortificationVisuals: FortificationVisual[];
   fortress?: FortressView;
+  releaseDeviceResources(): void;
   update(timeSec: number, terrain: BattlefieldTerrain, cameraHeight?: number): void;
   dispose(): void;
 }
@@ -451,6 +452,12 @@ export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:str
     waterMesh,
     fortificationVisuals,
     fortress,
+    releaseDeviceResources() {
+      // Traversing the scene only visits the currently selected detail tiers.
+      terrGeo.dispose();
+      overview.dispose();
+      fortress?.releaseDeviceResources();
+    },
     update(timeSec: number, curTerrain: BattlefieldTerrain, cameraHeight = 0) {
       if (cameraHeight > 64) terrMesh.geometry = overview;
       else if (cameraHeight < 52) terrMesh.geometry = terrGeo;
