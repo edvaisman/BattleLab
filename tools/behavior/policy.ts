@@ -252,7 +252,7 @@ function act(s: Match, st: State, poses: Pose[]) {
       o = poses[i],
       role = s.groups[a.group].role;
     const live = p.dim <= st.tick;
-    const enemy = nearest(s, st, i, o, role === 'light' ? 260 : role === 'guard' ? 170 : 42);
+    const enemy = nearest(s, st, i, o, role === 'light' ? 260 : role === 'guard' ? 280 : 42);
     const ward = s.protection && live && role === 'guard' && enemy >= 0;
     if (ward && !p.ward) signal(st, 'ward', i, -1);
     p.ward = ward;
@@ -314,6 +314,7 @@ function orders(s: Match, st: State, poses: Pose[]) {
       setOrder(st, k, 'recall', g.homeX, g.homeZ);
     } else if (g.role === 'light' && (intent.kind === 'refill' || empty >= (g.size * 2) / 3)) {
       setOrder(st, k, 'refill', g.homeX, g.homeZ);
+      if (near < (g.size * 2) / 3) intent.until = 0;
       if (near >= (g.size * 2) / 3 && intent.until === 0) intent.until = t + 10;
       if (intent.until > 0 && t >= intent.until && near >= (g.size * 2) / 3) {
         for (let i = g.start; i < g.start + g.size; i++) st.players[i].charges = 2;
@@ -323,14 +324,18 @@ function orders(s: Match, st: State, poses: Pose[]) {
     } else if (g.role === 'relay' && (contact || (intent.kind === 'return' && t - intent.since < 24))) {
       setOrder(st, k, 'return', g.goalX * 2, g.goalZ + sign * 210);
     } else if (t < s.unlock && g.side === 0 && s.mode !== 'sealed') {
-      setOrder(st, k, 'wait', g.goalX, -100);
+      // Separate the two ranks so the initial queue requests no overlapping slots.
+      setOrder(st, k, 'wait', g.goalX, g.role === 'guard' ? -100 : -30);
     } else {
       let current = false,
         remembered = -1,
         latest = -1;
       for (let i = 0; i < st.players.length; i++) {
         const c = st.players[i];
-        if (s.actors[i].side !== g.side) {
+        // Relays mark the opposing lantern team. Its last reported location
+        // can remain useful briefly, even when a different group is visible.
+        if (s.actors[i].side !== g.side &&
+            (g.role !== 'relay' || s.groups[s.actors[i].group].role === 'light')) {
           if (c.known) current = true;
           if (!c.known && c.seenAt >= 0 && t - c.seenAt < 15 && c.seenAt > latest) {
             remembered = i;

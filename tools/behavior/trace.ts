@@ -181,11 +181,11 @@ export function measure(input: Recipe, frames: Frame[]) {
         if (pose & 2) shield++;
         if (pose & 4) glow++;
       }
-      if (before.z < -180 !== p.z < -180) {
+      if ((before.z < -180) !== (p.z < -180)) {
         const x = before.x + ((p.x - before.x) * (-180 - before.z)) / (p.z - before.z);
         if (f.tick <= game.unlock || (input.mode !== 'open' && Math.abs(x) > 120.5)) wall++;
       }
-      if (f.tick <= game.unlock && p.z < -180 !== (a.side === 1)) early++;
+      if (f.tick <= game.unlock && (p.z < -180) !== (a.side === 1)) early++;
       if (a.side !== 0) return;
       if (inside(p)) {
         if (first < 0) first = f.tick;
