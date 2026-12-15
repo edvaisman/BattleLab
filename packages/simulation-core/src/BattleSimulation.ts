@@ -1212,8 +1212,29 @@ export class BattleSimulation {
         rate = Math.max(0.65, speedNow * 0.38);
       }
 
-      if (
-        def.role !== 'cavalry' &&
+      let settle = 0;
+      if (company?.riding) {
+        // One person and one combined rig. Advance by actual travel so
+        // slowing down in a queue also slows the hoof motion.
+        const travel = Math.hypot(kinA[i4] - x, kinA[i4 + 1] - z);
+        const speed = travel / dt;
+        const old = anim[i4];
+        if (speed < (old === AnimClipId.IDLE ? 0.31 : 0.13)) {
+          clip = AnimClipId.IDLE;
+          rate = Math.PI / 5.2;
+          settle = old === AnimClipId.IDLE ? Math.max(0, anim[i4 + 3] - dt / 0.9) : 1;
+        } else {
+          clip =
+            speed > (old === AnimClipId.CHARGE ? 4.9 : 5.6)
+              ? AnimClipId.CHARGE
+              : speed > (old === AnimClipId.MARCH ? 2.1 : 1.7)
+                ? AnimClipId.TROT
+                : AnimClipId.MARCH;
+          const stride = clip === AnimClipId.CHARGE ? 3.902 : clip === AnimClipId.TROT ? 2.408 : 1.393;
+          rate = (speed * 2 * Math.PI) / (stride * 5.2);
+        }
+      } else if (
+        (def.role !== 'cavalry' || company?.profile.rider) &&
         def.role !== 'siege' &&
         (clip === AnimClipId.MARCH || clip === AnimClipId.CHARGE || clip === AnimClipId.ROUT)
       ) {
@@ -1225,7 +1246,7 @@ export class BattleSimulation {
       anim[i4] = clip;
       anim[i4 + 1] = (anim[i4 + 1] + dt * rate * 5.2) % (Math.PI * 200);
       anim[i4 + 2] = rate;
-      anim[i4 + 3] = 0;
+      anim[i4 + 3] = settle;
 
       // Store steering metadata for inspection & V3 alignment
       this.steeringMeta[i4] = goalX;

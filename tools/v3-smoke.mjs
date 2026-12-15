@@ -34,7 +34,12 @@ async function test(name) {
   });
   p.setDefaultTimeout(60000);
   p.on('console', (m) => {
-    if (m.type() === 'error' || /shader error/i.test(m.text())) {
+    if (
+      m.type() === 'error' ||
+      /shader error|Using built-in geometry|keeping procedural perimeter|Missing fortress node/i.test(
+        m.text(),
+      )
+    ) {
       console.error(m.text());
       errors.push(m.text());
     }
@@ -94,6 +99,12 @@ async function test(name) {
     await check(() => document.querySelector('#perf-backend').textContent.includes('Worker'));
     assert.equal(await get('#acc-total'), '48');
     assert.equal(await p.inputValue('#preset-select'), 'v3_court');
+    await check(() => {
+      const art = document.querySelector('#perf-art').dataset;
+      return Number(art.mounted) > 0 && art.fortress === 'true';
+    });
+    info.animatedRiders = Number(await p.getAttribute('#perf-art', 'data-mounted'));
+    info.fortress = true;
     await tap('#mission-open');
     await layout(390, 780, 'overview');
     await tab('settings');
@@ -207,6 +218,9 @@ async function test(name) {
     await check(() => document.querySelector('#acc-total').textContent === '80');
     await tap('#mission-close');
     console.log(name, 'rosters');
+    // Emulated high-DPI software GPUs share two host CPUs with the long runs.
+    // Exercise full population inside the small touch viewport too.
+    await p.setViewportSize({ width: 420, height: 810 });
     await select('#preset-select', 'siege_10k');
     await check(() => document.querySelector('#mission-open').hidden);
     if (
@@ -216,12 +230,14 @@ async function test(name) {
       await tap('#toggle-left-btn');
     await tap('[data-tab=left-io]');
     const legacy = await download('#export-scenario-btn');
+    console.log(name, 'legacy export');
     assert.equal(legacy.mission, undefined);
     await tap('#mission-clone');
     await tab('replay');
     const migrated = await download('#m-export');
     assert.deepEqual(migrated.formations, legacy.formations);
     assert.equal(migrated.mission.kind, 'hold');
+    console.log(name, 'converted all', migrated.formations.length, 'groups');
     await tap('#m-play');
     await waitTicks(3);
     await tap('#play-pause-btn');

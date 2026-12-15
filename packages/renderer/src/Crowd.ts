@@ -101,6 +101,7 @@ export class Crowd {
   private readonly models = new Map<Kit, Model[]>();
   private readonly impostors = new Map<Kit | UnitTypeId, Impostor>();
   private allowImpostors = false;
+  private mounted?: boolean[];
   private readonly requested = new Set<Kit>();
   private alive = true;
   constructor(private readonly fetchKit: typeof loadKit = loadKit) {}
@@ -119,6 +120,7 @@ export class Crowd {
   private overview = 0;
   submitted = 0;
   imported = 0;
+  riders = 0;
   upload = 0;
   frozen = 0;
   hidden = 0;
@@ -142,7 +144,7 @@ export class Crowd {
       const key = g.kit ?? g.unit;
       atlas = this.impostors.get(key);
       if (!atlas) {
-        atlas = new Impostor(g.unit, models?.[1]);
+        atlas = new Impostor(g.unit, models?.[models[1].hair ? 2 : 1]);
         this.impostors.set(key, atlas);
       }
     }
@@ -158,15 +160,23 @@ export class Crowd {
     this.previous = new Uint8Array(sim.agentCount).fill(3);
     this.tints = new Float32Array(sim.agentCount * 4);
     const colors = sim.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
+    this.mounted = sim.mission?.current.groups.map((g) => g.riding);
     for (const f of sim.formations) {
-      const unit = f.unitType;
+      const group = sim.mission?.current.groups[f.index];
+      const unit = group?.profile.rider && !group.riding ? 'light_infantry' : f.unitType;
       const choice = sim.scenario.formations[f.index].model ?? 'auto';
       const kit =
         !canAnimate || choice === 'procedural'
           ? undefined
-          : choice === 'auto'
-            ? kitFor(sim.scenario.armies[f.armyId].factionId, unit)
-            : choice;
+          : group?.riding
+            ? group.profile.role === 'outrider'
+              ? 'outrider'
+              : 'warden'
+            : group?.profile.rider
+              ? 'medieval'
+              : choice === 'auto'
+                ? kitFor(sim.scenario.armies[f.armyId].factionId, unit)
+                : choice;
       const key = kit ?? unit;
       let g = groups.get(key);
       if (!g) {
@@ -225,6 +235,12 @@ export class Crowd {
     motion?: DisplayMotion,
     overview = 0,
   ) {
+    if (
+      sim.mission &&
+      this.mounted &&
+      sim.mission.current.groups.some((g, i) => g.riding !== this.mounted![i])
+    )
+      this.load(sim, this.allowImpostors);
     camera.updateMatrixWorld();
     this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     this.upload = 0;
@@ -247,7 +263,7 @@ export class Crowd {
     this.shadows = shadows;
     this.overview = overview;
     this.quality = quality;
-    this.submitted = this.imported = this.frozen = this.hidden = 0;
+    this.submitted = this.imported = this.frozen = this.hidden = this.riders = 0;
     this.lodCounts.fill(0);
     const time = motion ? motion.fromTime + alpha * (sim.time - motion.fromTime) : sim.time;
     const scale = qualityScale[quality],
@@ -288,6 +304,10 @@ export class Crowd {
           if (!this.frustum.intersectsSphere(this.sphere)) continue;
           const distance = pos.distanceTo(camera.position);
           const dead = state === LifecycleState.DEAD;
+          if (dead && g.unit === 'cavalry' && sim.mission) {
+            this.hidden++;
+            continue;
+          }
           if (dead && distance > 95 * scale) {
             this.hidden++;
             continue;
@@ -322,7 +342,13 @@ export class Crowd {
               data[off + 7] = motion.previousFall[i] + (anim[j + 3] - motion.previousFall[i]) * alpha;
             }
           }
-          if (gestures && state === LifecycleState.ALIVE) {
+          if (g.unit === 'cavalry' && sim.mission) {
+            if (historical) this.riders++;
+            else {
+              if (data[off + 4] === AnimClipId.TROT) data[off + 4] = AnimClipId.MARCH;
+              if (state === LifecycleState.ALIVE) data[off + 7] = 0;
+            }
+          } else if (gestures && state === LifecycleState.ALIVE) {
             const phase = time - gestures[i];
             if (phase >= 0 && phase < 1) {
               // Keep the walking phase for both ends of the blend. Negative

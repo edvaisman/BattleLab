@@ -1426,6 +1426,8 @@ class BattleLabApp {
     const pop = this.sim.getPopulationCounts();
     const rStats = this.renderer.getRenderStats();
     el<HTMLElement>('perf-art').textContent = String(rStats.imported);
+    el<HTMLElement>('perf-art').dataset.mounted = String(rStats.animatedRiders ?? 0);
+    el<HTMLElement>('perf-art').dataset.fortress = String(rStats.fortressModules ?? false);
     el<HTMLElement>('perf-lod').textContent = rStats.lod.join(' / ');
     el<HTMLElement>('perf-culled').textContent =
       `${Math.max(0, pop.totalRepresented - pop.withdrawn - rStats.renderedAgents - rStats.hidden)} / ${rStats.hidden}`;

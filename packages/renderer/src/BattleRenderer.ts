@@ -314,6 +314,7 @@ export class BattleRenderer {
       ...(this.mission
         ? {
             platformInstances: this.mission.platforms,
+            animatedRiders: this.crowd.riders,
             guardPanels: this.mission.guards.count,
             fortressModules: this.terrainHandle?.fortress?.ready ?? false,
           }

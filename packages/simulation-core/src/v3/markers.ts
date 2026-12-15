@@ -154,7 +154,7 @@ export class MarkerGame {
             g.stats.spent++;
             markParticipation(g, i, flags);
             flags[i] |= PLAYED;
-            w.animLive[k] = AnimClipId.SHOOT;
+            if (!g.riding) w.animLive[k] = AnimClipId.SHOOT;
             w.attackCooldown[i] = p.interval / 20;
             continue;
           }
@@ -173,7 +173,7 @@ export class MarkerGame {
         markParticipation(g, i, flags);
         g.stats.close++;
         w.attackCooldown[i] = p.interval / 20;
-        w.animLive[k] = AnimClipId.ATTACK;
+        if (!g.riding) w.animLive[k] = AnimClipId.ATTACK;
       }
     }
   }

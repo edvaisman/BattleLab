@@ -8,7 +8,7 @@ export function packLoader() {
   return new GLTFLoader().register((parser) => ({
     name: 'BattleLab_embedded_PNG',
     loadTexture(index) {
-      if (typeof createImageBitmap !== 'function') return null;
+      if (typeof Image !== 'function') return null;
       const texture = parser.json.textures[index];
       const image = parser.json.images?.[texture.source];
       if (image?.mimeType !== 'image/png' || !Number.isInteger(image.bufferView)) return null;
@@ -22,11 +22,16 @@ export function packLoader() {
       )
         return null;
       return parser.getDependency('bufferView', image.bufferView).then(async (buffer: ArrayBuffer) => {
-        const blob = new Blob([buffer], { type: image.mimeType });
-        const bitmap = await createImageBitmap(blob, {
-          premultiplyAlpha: 'none',
-          colorSpaceConversion: 'none',
-        });
+        // Some WebKit builds implement createImageBitmap(Blob) through another
+        // document-scoped URL. A data URL stays self-contained during reload.
+        const encoded: string[] = [];
+        const bytes = new Uint8Array(buffer);
+        const step = 3 * 4096;
+        for (let i = 0; i < bytes.length; i += step)
+          encoded.push(btoa(String.fromCharCode(...bytes.subarray(i, i + step))));
+        const bitmap = new Image();
+        bitmap.src = 'data:image/png;base64,' + encoded.join('');
+        await bitmap.decode();
         const map = new THREE.Texture(bitmap);
         map.name = texture.name ?? '';
         map.flipY = false;

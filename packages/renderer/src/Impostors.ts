@@ -40,6 +40,9 @@ const bakeVertex =
     float fall = float(pose) / 3.;
     #ifdef IMPORTED
       int frame = clip * 8 + (clip == 3 ? int(7. * fall + .5) : 2 * pose);
+      #ifdef RIDING
+        frame=clip==0?2*pose:clip==1?8+4*pose:clip==2?24+4*pose:40+int(7.*fall+.5);
+      #endif
       vec3 p = texelFetch(motion, ivec2(gl_VertexID, frame), 0).xyz;
       surface = uv;
     #else
@@ -60,6 +63,9 @@ const bakeVertex =
 `;
 const bakeFragment = `
   uniform sampler2D cloth;
+  #ifdef RIDING
+  uniform sampler2D mane;
+  #endif
   varying vec2 surface;
   varying vec4 paint;
   varying vec2 local;
@@ -68,6 +74,13 @@ const bakeFragment = `
     if (max(abs(local.x),abs(local.y)) > .475) discard;
     #ifdef IMPORTED
       vec4 base = texture2D(cloth, surface);
+      #ifdef RIDING
+      if(surface.x<0.){
+        base=texture2D(mane,surface+vec2(2.,0.));
+        if(base.a<.45)discard;
+        base.a=1.;
+      }
+      #endif
       float mask = dot(base.rgb, vec3(.3,.55,.15));
     #else
       vec4 base = paint;
@@ -96,9 +109,12 @@ const viewVertex =
     vec3 up = cross(eye,right);
     float yaw = atan(-right.z,right.x) - aPose.w;
     float row = mod(floor(yaw / yawStep + .5),8.) + 8. * clamp(floor(asin(clamp(eye.y,-1.,1.)) / pitchStep + .5),0.,3.);
-    bool falling = aAnim.x > 6.5;
+    bool falling = aAnim.x == 7.;
     bool walking = (aAnim.x > .5 && aAnim.x < 2.5) || aAnim.x > 5.5;
     float clip = falling ? 12. : (walking ? 4. : (aAnim.x > 2.5 ? 8. : 0.));
+    #ifdef RIDING
+      if(aAnim.x==2.||aAnim.x==6.)clip=8.;
+    #endif
     float pose = falling ? clamp(aAnim.w,0.,1.) * 3. : fract(aAnim.y / 6.2831853) * 4.;
     if (aAnim.w < 0.) pose = -aAnim.w * 4.;
     float next = falling ? min(floor(pose)+1.,3.) : mod(floor(pose)+1.,4.);
@@ -153,6 +169,7 @@ export class Impostor {
   material() {
     return new THREE.ShaderMaterial({
       vertexShader: viewVertex,
+      defines: this.model?.hair ? { RIDING: 1 } : {},
       fragmentShader: viewFragment,
       fog: true,
       alphaToCoverage: true,
@@ -173,11 +190,12 @@ export class Impostor {
     geometry.instanceCount = 16 * 32;
     const material = new THREE.ShaderMaterial({
       side: THREE.DoubleSide,
-      defines: this.model ? { IMPORTED: 1 } : {},
+      defines: this.model?.hair ? { IMPORTED: 1, RIDING: 1 } : this.model ? { IMPORTED: 1 } : {},
       uniforms: {
         ...this.dimensions,
         motion: { value: this.model?.motion },
         cloth: { value: this.model?.atlas },
+        mane: { value: this.model?.hair },
         uIsMounted: { value: this.unit === 'cavalry' ? 1 : 0 },
       },
       vertexShader: bakeVertex,

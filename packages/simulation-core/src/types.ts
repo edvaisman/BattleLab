@@ -20,6 +20,7 @@ export const enum AnimClipId {
   SHOOT = 5,
   ROUT = 6,
   FALL = 7,
+  TROT = 8,
 }
 
 export const enum ProjectileKind {
