@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { LifecycleState, unpackLifecycle, type BattleSimulation } from '@battlelab/simulation-core';
 import type { DisplayMotion } from './DisplayMotion.js';
+import { MarketBuildings } from './MarketBuildings.js';
 
 // Dedicated world-space marks, with no reads back from the renderer into rules.
 const TAU = 2 * Math.PI;
@@ -68,7 +69,7 @@ function ring(sim: BattleSimulation) {
 export class MissionView {
   readonly group = new THREE.Group();
   readonly circle;
-  readonly buildings: Batch;
+  readonly buildings: MarketBuildings;
   readonly guards: Batch;
   readonly transports: Batch;
   readonly flag = boxes(12, 'Claim pennant', true);
@@ -88,15 +89,14 @@ export class MissionView {
     this.platforms = groups.reduce((n, g) => n + g.crews.length, 0);
     this.circle = ring(w);
     this.colors = w.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
-    this.buildings = boxes(12 * w.terrain.blocks.length, 'Market blocks');
+    this.buildings = new MarketBuildings(w.terrain.blocks, (x, z) => w.terrain.getHeight(x, z));
     this.transports = boxes(this.platforms * 10, 'Crewed platforms');
     this.guards = boxes(
       groups.reduce((n, g) => n + (g.profile.panel ? g.active : 0), 0),
       'Guard panels',
     );
-    this.group.add(this.circle, this.buildings, this.guards, this.transports, this.flag, this.strip);
+    this.group.add(this.circle, this.buildings.group, this.guards, this.transports, this.flag, this.strip);
     this.group.name = 'Mission';
-    this.blocks(w);
     this.update(w, 1, 20);
   }
   private add(
@@ -117,28 +117,6 @@ export class MissionView {
     transform.updateMatrix();
     batch.setMatrixAt(batch.count, transform.matrix);
     batch.setColorAt(batch.count++, typeof tint === 'number' ? this.color.set(tint) : tint);
-  }
-  private blocks(w: BattleSimulation) {
-    const blocks = w.terrain.blocks;
-    for (const [i, b] of blocks.entries()) {
-      const y = w.terrain.getHeight(b.x, b.z),
-        front = i % 2 ? 1 : -1;
-      const paint = [0xac9176, 0xc4ae95, 0x927969, 0xd6c3a1, 0xacaca0][(i * 7) % 5];
-      const roof = [0x825045, 0x514c4d, 0x9e7053, 0x626665][i % 4];
-      const { x, z, halfX, halfZ, height: h } = b;
-      this.add(this.buildings, x, y + h * 0.5 - 1, z, halfX * 2, h + 2, halfZ * 2, 0, paint);
-      this.add(this.buildings, x, y + h, z, halfX * 2, 0.9, halfZ * 2, 0, roof);
-      this.add(this.buildings, x + 5, y + h + 1, z - 3, 6, 2, 7, 0, paint);
-      this.add(this.buildings, x + 5, y + h + 2, z - 3, 6.6, 0.5, 7.6, 0, 0x555358);
-      this.add(this.buildings, x - 7, y + h + 1.3, z + 6, 3, 2.6, 4, 0, 0x83867d);
-      for (const sign of [-1, 1]) {
-        this.add(this.buildings, x + sign * (halfX - 0.45), y + h + 0.65, z, 0.9, 1.1, halfZ * 2, 0, paint);
-        this.add(this.buildings, x, y + h * 0.67, z + sign * halfZ, 24, 1.6, 0.1, 0, 0x424b4e);
-        this.add(this.buildings, x + sign * halfX, y + h * 0.67, z, 0.1, 1.6, 24, 0, 0x454647);
-      }
-      this.add(this.buildings, x - 4, y + 1.45, z + front * halfZ, 4, 3, 0.2, 0, 0x48413e);
-    }
-    flush(this.buildings);
   }
   private goal(w: BattleSimulation) {
     const t = w.terrain,
@@ -271,7 +249,8 @@ export class MissionView {
   }
   dispose() {
     this.group.removeFromParent();
-    for (const mesh of [this.transports, this.guards, this.buildings, this.flag, this.strip]) {
+    this.buildings.dispose();
+    for (const mesh of [this.transports, this.guards, this.flag, this.strip]) {
       mesh.dispose();
       mesh.geometry.dispose();
       mesh.material.dispose();

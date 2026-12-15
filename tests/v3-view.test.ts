@@ -37,7 +37,7 @@ it('batches all actual block and vehicle visuals and preserves the roster in bot
     const w = new BattleSimulation(createMission('district', { large }));
     const layer = new MissionView(w);
     expect(layer.platforms).toBe(large ? 120 : 60);
-    expect(layer.buildings.count).toBe(w.terrain.blocks.length * 12);
+    expect(layer.buildings.count).toBe(w.terrain.blocks.length);
     expect(layer.transports.count).toBe(8 * layer.platforms);
     expect(layer.people).toBe(large ? 4000 : 2000);
     const pose = layer.transports.matrix.clone();

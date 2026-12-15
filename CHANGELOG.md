@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Integrated Gemini Neon’s procedural market halls and tiled workshops into Market district, Village relay and Expanded district. Building silhouettes follow the occupied rectangles and require no external downloads.
+
 - Added an opt-in command trial for the browser Worker. Groups react to local fronts, delayed reports, supply, formation readiness and linked assignments. Individuals share eligibility and equipment rules across AI and player control. Distant reserves stage before commitment.
 - Added protection and drill comparisons to the existing group editor, saved the engine choice in setups and links, and retained the marker fixture. The browser identifies rules 3.10 and the candidate source when supplied at build time.
 - Recorded the [first integrated review](benchmarks/v3/diagnostics/command/README.md), including the mixed ridge, fixed forty, peer control and the owner's Siege roster. Ridge losses remain highly asymmetric. Device recognition and wider qualification are still open.

@@ -86,3 +86,7 @@ Branch `feat/antigravity-fortress-art` (Refs #14) delivers a standalone MIT-lice
 ## Public scenario compatibility corpus (V3 preparation)
 
 Branch `feat/antigravity-save-corpus` (Refs #15) adds a permanent offline save-compatibility corpus under [`tests/fixtures/scenario-compat/`](tests/fixtures/scenario-compat/manifest.json) preserving all 21 public release identities across `v1.0.0`, `v2.0.0`, and `v2.1.0` (`11` unique byte blobs) plus `5` original valid fixtures, `10` focused invalid fixtures, and `6` in-memory limit cases. Engine-agnostic comparison tools, a clean git-tag collector, and an optional standalone Playwright subpath re-export check live under [`tools/scenario-compat/`](tools/scenario-compat/README.md), with offline regression checks in [`tests/scenario-compat.test.ts`](tests/scenario-compat.test.ts). File round trips verify preservation of authored choices and documented defaults only; they do not establish identical gameplay across engine versions.
+
+## District buildings · #27
+
+Gemini Neon’s market kit is integrated in MissionView. The two instanced variants share a material. Empty maps allocate no building geometry or textures. Check geometry, deterministic placement, fallback and disposal with `pnpm exec vitest run tests/neon-market-buildings.test.ts tests/v3-view.test.ts`. Ground art proceeds separately in #29. Physical device review remains with the owner.
