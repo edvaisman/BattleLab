@@ -47,7 +47,7 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 The [foundation decision and owner requirements](docs/architecture/v3-foundation-decision.md) supersede the earlier GPU-first ordering.
 
 - [x] Compare the browser and Recoil on a shared game, check browser components and record reuse decisions
-- [ ] Playable objective-based encounter with distinct group policies and explanations for orders, interruptions and outcomes
+- [x] Playable objective-based encounter with distinct group policies and explanations for orders, interruptions and outcomes\n- [x] Touch inspection of actual slot ownership through review, clipboard and file transfer of saved scenarios\n- [ ] Improve recovery under congestion and isolate an entrance effect on a board without saturated garrison wins
 - [ ] Versioned manifests, inspectable events, reliable replay, saved games and safe return after suspension
 - [ ] Six scenario families, eight mechanism fixtures, an independent content holdout and a continuous 20-minute district exercise
 - [ ] Interacting 2k and 4k district groups and selected 4k–10k field and passage workloads with explicit resource and throughput limits

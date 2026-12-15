@@ -4,6 +4,16 @@
 
 BattleLab is a browser-based historical sandbox. Build two armies on a 3D map, follow a formation at ground level, and review the same run from any retained tick. The rules are uncalibrated game abstractions. Open **Files & Notes** for each scenario's historical context and uncertainties.
 
+## V3 browser playtest on this branch
+
+Run `pnpm install --frozen-lockfile`, then `pnpm dev` and append `?mission=court` to the local address. For the dedicated build use `pnpm v3:build` and `pnpm preview`. The ordinary build still opens V2.1. This work is separate from the published game.
+
+- **Mission → Setup** selects a scenario, a comparison and a seed. Try `?mission=grand#styles=Daring.Cautious.4` for the earlier 10,000-person setup with those two styles. The setup retains its revision. Play uses the current rules.
+- Tap a group in **Mission**. Expand **Formation positions** to see actual people and assigned slots. Tap one to follow it as you review the previous second. Return to **Latest** to avoid branching the game.
+- **Mission → Save** gives you the order tape, a local checkpoint, an inspection report and an offline movement recording. Use **Copy text** and **Paste JSON** to transfer the setup if an in-app download fails. The local checkpoint stays in its original browser.
+
+Read the [foundation decision](docs/architecture/v3-foundation-decision.md), [formation experiments](benchmarks/v3/diagnostics/assembly/README.md), [paired courtyard results](benchmarks/v3/court/README.md) and [engineering criteria](benchmarks/v3/protocol.md) for measured limits. V3 remains a playtest.
+
 ## Try a battle
 
 1. Try **Bronze Age · Two kingdoms** for Egyptian and Hittite infantry, **East Asia · Han exercise** for infantry and archers or **Modern · Pulse arena** for two fictional teams. The default **Cannae** and all five other V2.0 presets keep their authored openings. **Clash of Empires** has 10,000 agents.
