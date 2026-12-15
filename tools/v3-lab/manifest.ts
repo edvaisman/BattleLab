@@ -10,7 +10,16 @@ import {
 
 export interface Fixture {
   id: string;
-  series: 'court' | 'family' | 'stress' | 'ladder' | 'controls' | 'grand' | 'screen' | 'context';
+  series:
+    | 'development'
+    | 'court'
+    | 'family'
+    | 'stress'
+    | 'ladder'
+    | 'controls'
+    | 'grand'
+    | 'screen'
+    | 'context';
   scene: ScenarioV1;
 }
 
@@ -21,16 +30,17 @@ export function fixtures() {
     list.push({ series, id, scene });
     return scene;
   };
-  for (let i = 0; i < 32; i++) {
-    for (const opening of ['contest', 'open', 'sealed'] as const) {
-      if (i >= 4 && opening === 'sealed') continue;
-      const seed = 320901 + i;
-      const s = add('court', 'court-' + seed + '-' + opening, 'court');
-      s.seed = seed;
-      // Keep the number of available routes equal once the gate opens.
-      s.mission!.opening = opening === 'open' ? 'single' : opening;
+  for (const base of [320901, 330901])
+    for (let i = 0; i < 32; i++) {
+      for (const opening of ['contest', 'open', 'sealed'] as const) {
+        if (i >= 4 && opening === 'sealed') continue;
+        const seed = base + i;
+        const s = add(base === 320901 ? 'development' : 'court', 'court-' + seed + '-' + opening, 'court');
+        s.seed = seed;
+        // Keep the number of available routes equal once the gate opens.
+        s.mission!.opening = opening === 'open' ? 'single' : opening;
+      }
     }
-  }
   // Named headcounts are preserved. The directly comparable variations change
   // only the posted admission policy or commander fields.
   for (const edited of [false, true])

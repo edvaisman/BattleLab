@@ -194,7 +194,11 @@ const candidates: readonly Candidate[] = [
   {
     order: 'reform',
     reason: 'Recover energy and settle',
-    rate: (o) => (!o.deferReform && (o.energy < 0.23 || o.strain > 0.74) ? 0.85 : 0),
+    // The old common threshold sent a tired group back to rest after
+    // about eight seconds of walking. Leave some energy for its next leg.
+    // A pause is still bounded by the review deadline in deferReform.
+    rate: (o) =>
+      !o.deferReform && (o.energy < (o.current === 'reform' ? 0.38 : 0.23) || o.strain > 0.74) ? 0.85 : 0,
   },
   { order: 'wait', reason: 'Await a new route', rate: (o) => (o.blocked ? 0.88 : 0) },
   { order: 'wait', reason: 'Await release by the general', rate: (o) => (o.reserve ? 0.92 : 0) },

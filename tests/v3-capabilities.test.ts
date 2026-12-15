@@ -39,10 +39,12 @@ it('validates an authored capability list before accepting the setup', () => {
     expect(validateScenario({ ...s, mission: { ...m, requires: [], ...value } }).ok).toBe(false);
   }
   delete m.requires;
-  m.revision = 4;
-  const prior = validateScenario(s).value!;
-  expect(prior.mission!.revision).toBe(4);
-  expect(missionCard(new BattleSimulation(prior, false)).limits[0]).toMatch(/earlier playtest/);
+  for (const revision of [4, 5]) {
+    m.revision = revision;
+    const prior = validateScenario(s).value!;
+    expect(prior.mission!.revision).toBe(revision);
+    expect(missionCard(new BattleSimulation(prior, false)).limits[0]).toMatch(/earlier playtest/);
+  }
   delete m.revision;
   delete m.authored;
   expect(validateScenario(s).ok).toBe(true);

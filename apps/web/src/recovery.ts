@@ -3,7 +3,7 @@ import { validateScenario, type ScenarioV1 } from '@battlelab/scenario-schema';
 
 // Local checkpoints retain the typed representation. Only scenario JSON with
 // validated, dated orders is portable across builds. Never import a snapshot.
-const FORMAT = 'battlelab-v3.0-candidate.5';
+const FORMAT = 'battlelab-v3.0-candidate.6';
 export interface Checkpoint {
   format: string;
   written: number;
@@ -48,7 +48,8 @@ export function validCheckpoint(entry: Checkpoint): boolean {
  * old local snapshot remains in its original key and cannot be resumed
  * by the new rules, even when the entire entry passes its checksum. */
 export function earlierSetup(entry?: Checkpoint): ScenarioV1 | undefined {
-  if (entry?.format !== 'battlelab-v3.0-candidate.4') return;
+  if (entry?.format !== 'battlelab-v3.0-candidate.4' && entry?.format !== 'battlelab-v3.0-candidate.5')
+    return;
   try {
     const { fingerprint, ...data } = entry;
     if (fingerprint !== digestState(data)) return;
@@ -89,8 +90,12 @@ export class Recovery {
             read.onsuccess = () => resolve(read.result);
             read.onerror = () => reject(read.error);
           });
-        const [data, prior] = await Promise.all([get('current-v3'), get('latest')]);
-        this.earlier = earlierSetup(prior);
+        const [data, recent, prior] = await Promise.all([
+          get('current-v3-r6'),
+          get('current-v3'),
+          get('latest'),
+        ]);
+        this.earlier = earlierSetup(recent) ?? earlierSetup(prior);
         if (data && !validCheckpoint(data)) this.error = 'Previous checkpoint is incompatible or damaged.';
         else if (data && (!this.available || data.written > this.available.written)) this.available = data;
       } finally {
@@ -117,7 +122,7 @@ export class Recovery {
             const tx = db.transaction('sessions', 'readwrite');
             tx.oncomplete = () => resolve();
             tx.onabort = () => reject(tx.error);
-            tx.objectStore('sessions').put(data, 'current-v3');
+            tx.objectStore('sessions').put(data, 'current-v3-r6');
           });
           this.error = '';
           this.available = data;

@@ -551,7 +551,11 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     dz = route.nextZ - f.anchorZ,
     d = distance2(dx, dz);
   const near = contact?.seen && distance(f, contact.x, contact.z) < 50;
-  if (
+  // Moving the guide back over its members during a pause is a translation.
+  // Turning the slots to face that small correction forces the entire group
+  // to exchange places, losing energy before it can resume the assignment.
+  if (order === 'reform' && !onStrip) f.targetFacing = f.facing;
+  else if (
     near &&
     contact &&
     (order === 'guard' || order === 'relay' || order === 'hold' || order === 'rotate' || order === 'prepare')
