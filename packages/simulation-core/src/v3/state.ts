@@ -47,6 +47,8 @@ export interface Company {
   riding: boolean;
   contact: Contact | null;
   pressureUntil: number;
+  pressureSince: number;
+  panelReady: number;
   strain: number;
   readyAt: number;
   tokens: number;
@@ -75,6 +77,10 @@ export interface Company {
     spent: number;
     marked: number;
     blocks: number;
+    guarded: number;
+    guardTravel: number;
+    exposed: number;
+    warned: number;
     close: number;
     interrupts: number;
     rejoined: number;
@@ -121,6 +127,8 @@ export function company(
     riding: capability.rider,
     contact: null,
     pressureUntil: 0,
+    pressureSince: -1,
+    panelReady: 0,
     strain: 0,
     readyAt: 0,
     tokens: stock * f.count,
@@ -164,6 +172,10 @@ export function company(
       spent: 0,
       marked: 0,
       blocks: 0,
+      guarded: 0,
+      guardTravel: 0,
+      exposed: 0,
+      warned: 0,
       close: 0,
       interrupts: 0,
       rejoined: 0,
@@ -226,6 +238,8 @@ export function initialState(groups: Company[], initial: Pair, spec: Mission) {
     delivered: 0,
     gateTicks: 0,
     gateCount: 0,
+    stripNeeded: 0,
+    stripGroup: -1,
     gateChanged: -1,
     routeVersion: 0,
     activated: [0, 0] as Pair,

@@ -540,7 +540,7 @@ export class FormationMovement {
     if (lag > 7.5 && !pulling && phase !== 'contact') m.phase = 'regroup';
     m.speed = length > 0.5 ? speed : 0;
   }
-  route(f: Group, x: number, z: number, groups: Group[]) {
+  route(f: Group, x: number, z: number, groups: Group[], avoid = -1) {
     const m = f.movement,
       t = this.terrain;
     m.nextX = x;
@@ -581,6 +581,7 @@ export class FormationMovement {
       if (
         t.enclosure &&
         open &&
+        avoid === -1 &&
         !f.isRouting &&
         !groups.some(
           (g) =>
@@ -633,7 +634,7 @@ export class FormationMovement {
         let start = -1;
         const walls = t.enclosure ? t.fortifications.filter((w) => w.face === 'front') : t.fortifications;
         for (let j = 0; j <= walls.length; j++) {
-          if (j < walls.length && walls[j].breached) {
+          if (j < walls.length && walls[j].breached && walls[j].id !== avoid) {
             if (start < 0) start = j;
             continue;
           }

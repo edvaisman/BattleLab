@@ -52,6 +52,7 @@ describe('playable objective encounter', () => {
         let covered = 0;
         for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
           if (unpackLifecycle(w.identityPacked[i]) !== LifecycleState.ALIVE) continue;
+          if (Math.hypot(w.kinematicsA[4 * i + 2], w.kinematicsA[4 * i + 3]) > 0.8) continue;
           if (w.animLive[4 * i] !== 4) throw Error('Missing guard pose on an active member');
           covered++;
         }

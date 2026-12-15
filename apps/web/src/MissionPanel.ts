@@ -53,6 +53,7 @@ const clock = (ticks: number) =>
   Math.floor(ticks / 1200) + ':' + String(Math.floor(ticks / 20) % 60).padStart(2, '0');
 const entrances: Record<Mission['opening'], string> = {
   contest: 'Closed at first',
+  single: 'One open',
   open: 'One, then two',
   double: 'Two open',
   sealed: 'Sealed',
@@ -406,7 +407,9 @@ export class MissionPanel {
         : m.opening === 'sealed'
           ? 'Sealed fortress'
           : (n ? n + ' open' + (n === 1 ? 'ing' : 'ings') : 'Gate closed') +
-            (state.gateCount ? ' · ' + state.gateCount + ' on the strip' : ''),
+            (state.stripNeeded
+              ? ' · ' + state.gateCount + ' / ' + state.stripNeeded + ' needed on the entry strip'
+              : ''),
     );
     say('inspect', 'Inspect ' + w.formations[this.selected].name + '  ›');
     const list = node('events');
@@ -432,7 +435,18 @@ export class MissionPanel {
     const pending = m.spec.orders.slice(state.delivered).filter((o) => o.group === f.id);
     say('role', w.scenario.armies[f.armyId].name + ' / ' + g.profile.role + ' / ' + DRILLS[g.profile.drill]);
     say('order', !f.aliveCount ? (f.movement.withdrawn ? 'Withdrew' : 'Out of play') : labels[g.intent]);
-    say('why', g.reason + ' · ' + seconds(w.tick - g.since) + ' in this state');
+    say(
+      'why',
+      state.stripGroup === this.selected
+        ? 'Opening the second entrance · ' +
+            state.gateCount +
+            ' / ' +
+            state.stripNeeded +
+            ' on the strip · ' +
+            seconds(state.gateTicks) +
+            ' of progress'
+        : g.reason + ' · ' + seconds(w.tick - g.since) + ' in this state',
+    );
     const stats: Record<string, string> = {
       Present: count(f.aliveCount) + ' / ' + count(f.initialCount),
       Cohesion: percent(f.cohesion),
@@ -450,6 +464,10 @@ export class MissionPanel {
     if (f.alternate) {
       stats['Square slots'] = percent(squareAmount(f));
       stats['Shape changes'] = g.stats.shapesFinished + ' / ' + g.stats.reshapes;
+    }
+    if (g.profile.panel) {
+      stats['Guard periods'] = count(g.stats.guarded);
+      stats['Outside cover'] = count(g.stats.exposed);
     }
     const list = node('stats');
     list.replaceChildren();

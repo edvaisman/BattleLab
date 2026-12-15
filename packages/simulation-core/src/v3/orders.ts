@@ -21,6 +21,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
   const traits = w.scenario.commanders?.sides[f.armyId];
   const c = g.contact;
   const zone = w.mission!.current.score.zones[g.post];
+  const reaction = 8 + Math.round((100 - (traits?.discipline ?? 50)) / 8);
   const gate =
     w.terrain.enclosure &&
     f.armyId === 0 &&
@@ -42,7 +43,16 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     gap: c?.seen ? distance(f, c.x, c.z) : null,
     hasTokens: g.tokens > 0,
     blocked: !!gate && m.opening === 'sealed' && distance(f, 0, w.terrain.fortLineZ + 10) < 16,
-    pressured: g.pressureUntil > w.tick,
+    pressured: g.pressureUntil > w.tick && w.tick - g.pressureSince >= reaction,
+    warned: !!(
+      c?.seen &&
+      c.signal &&
+      w.tick - (c.firstSeen ?? c.tick) >= reaction &&
+      distance(f, c.x, c.z) < 40
+    ),
+    panelRest:
+      w.tick < g.panelReady ||
+      (g.intent === 'guard' && w.tick - g.since >= 48 + Math.round(20 * f.avgStamina)),
     defending: m.kind === 'hold' && f.armyId === 1,
     canRide: g.riding,
     aggression: traits?.aggression ?? 50,
@@ -75,6 +85,11 @@ function issue(
   }
   if (w.tick < g.until) g.stats.interrupts++;
   const old = g.intent;
+  if (old === 'guard' && p.order !== 'guard') g.panelReady = w.tick + 30;
+  if (p.order === 'guard') {
+    g.stats.guarded++;
+    if (o.warned && !o.pressured) g.stats.warned++;
+  }
   if (old === 'reform' && p.order !== 'reform') g.reformAfter = w.tick + 160;
   if (old === 'reform' && p.order !== 'leave' && f.cohesion >= 0.65 && m.mismatch < 4) {
     g.stats.rejoined++;
@@ -208,6 +223,7 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
       request(s.queue, f.index, w.tick);
     }
   }
+  if (m.opening === 'open' && s.stripNeeded) staffStrip(w, s);
   review(s.queue, w.tick, (i) => {
     const f = w.formations[i],
       g = s.groups[i];
@@ -222,6 +238,45 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
         : council.propose(o);
     if (p) issue(w, s, f, o, p, 'policy');
   });
+}
+
+// Only the posted "one, then two" game needs someone to leave the main
+// queue. Pick once, from eligible friendly groups, and yield to the player.
+function staffStrip(w: BattleSimulation, s: MissionState) {
+  const t = w.terrain,
+    claim = t.fortifications[5];
+  const eligible = (f: Group) => {
+    const g = s.groups[f.index];
+    return (
+      f.armyId === 0 &&
+      !g.lock &&
+      !f.isRouting &&
+      f.aliveCount >= s.stripNeeded &&
+      g.released &&
+      f.centroidZ > t.fortLineZ &&
+      f.anchorZ > t.fortLineZ
+    );
+  };
+  if (s.stripGroup >= 0 && eligible(w.formations[s.stripGroup])) return;
+  let best = Infinity,
+    index = -1;
+  for (const f of w.formations) {
+    if (!eligible(f)) continue;
+    const cost = distance(f, claim.centerX, t.fortLineZ + 9);
+    if (cost < best) {
+      best = cost;
+      index = f.index;
+    }
+  }
+  if (index !== s.stripGroup) {
+    if (index >= 0) {
+      const r = w.formations[index].movement;
+      r.gateSide = r.gateHalf = 0;
+      r.traceTick = -1;
+      record(s, w.tick, index, 'gate', 'Assigned to open the second entrance');
+    }
+    s.stripGroup = index;
+  }
 }
 
 // Join a queue on our own side of a narrow opening. Rank is a strict total
@@ -250,6 +305,7 @@ function preceding(w: BattleSimulation, s: MissionState, f: Group) {
   for (const other of w.formations) {
     if (
       other === f ||
+      other.index === s.stripGroup ||
       other.armyId !== f.armyId ||
       !other.aliveCount ||
       other.isRouting ||
@@ -299,7 +355,8 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   const close = !!contact?.seen && distance(f, contact.x, contact.z) < Math.max(f.depth + 6, 13);
   const atGate = approach && Math.abs(f.anchorZ - t.fortLineZ) < 18;
   const quiet = order === 'hold' || order === 'wait' || order === 'reform';
-  const front = order === 'join' || order === 'contest' ? preceding(w, s, f) : undefined;
+  const onStrip = f.index === s.stripGroup && !g.lock && !f.isRouting;
+  const front = !onStrip && (order === 'join' || order === 'contest') ? preceding(w, s, f) : undefined;
   const before = g.preceding;
   g.preceding = front?.index ?? -1;
   if (before !== g.preceding && (front || order === 'join'))
@@ -312,7 +369,11 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     );
   route.phase = 'advance';
   route.desiredBreadth = 1;
-  if (quiet) {
+  if (onStrip) {
+    x = t.fortifications[5].centerX;
+    z = t.fortLineZ + 9;
+    route.phase = 'gate';
+  } else if (quiet) {
     x = f.anchorX;
     z = f.anchorZ;
     route.phase = order === 'hold' ? 'hold' : order === 'wait' ? 'waiting' : 'regroup';
@@ -356,8 +417,11 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     }
     route.phase = order === 'rotate' ? 'skirmish' : 'contact';
   } else if (order === 'guard') {
-    x = f.anchorX;
-    z = f.anchorZ;
+    const zone = s.score.zones[g.post];
+    if (inZone(zone, f.centroidX, f.centroidZ) || g.pressureUntil > w.tick || close) {
+      x = f.anchorX;
+      z = f.anchorZ;
+    }
     route.phase = 'guard';
   } else if ((order === 'prepare' || order === 'commit' || order === 'contest') && contact?.seen) {
     x = contact.x;
@@ -369,7 +433,7 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     z += clamp(contact.z - z, -4, 4);
     route.phase = 'contact';
   }
-  if (g.stuck && !quiet && !f.isRouting && !front) {
+  if (g.stuck && !quiet && !f.isRouting && !front && !onStrip) {
     x += ((f.index + g.waits) % 2 === 0 ? 1 : -1) * 8;
     route.phase = 'regroup';
   }
@@ -402,11 +466,28 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   route.goalZ = z;
   route.nextX = x;
   route.nextZ = z;
-  if (!quiet || order === 'reform') {
+  if (onStrip || !quiet || order === 'reform') {
     if (t.blocks.length || (t.hasRiver && t.hasFortifications)) {
       if (distance2(f.anchorX - x, f.anchorZ - z) > 2 || route.trace.length)
         followCorridor(t, f, x, z, w.tick, () => request(s.paths, f.index, w.tick));
-    } else move.route(f, x, z, w.formations);
+    } else {
+      const retiring =
+        mission.opening === 'switch' &&
+        w.tick >= 800 &&
+        t.fortifications[5]?.breached &&
+        t.fortifications[4].breached;
+      if (
+        retiring &&
+        route.gateSide &&
+        Math.abs(f.anchorZ - t.fortLineZ) > Math.max(15, f.depth * 0.6 + 5) &&
+        route.gateSide * (f.anchorZ - t.fortLineZ) > 0 &&
+        route.gateX < t.fortifications[4].x1
+      ) {
+        route.gateSide = 0;
+        record(s, w.tick, f.index, 'gate', 'Following the new route. The old one is closing.');
+      }
+      move.route(f, x, z, w.formations, retiring ? 4 : -1);
+    }
     if (route.gateSide && !atGate && order !== 'leave') route.phase = 'crossing';
   }
   const dx = route.nextX - f.anchorX,
@@ -436,7 +517,8 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
           : base.speed;
   const leash = clamp(1 - route.mismatch / Math.max(10, Math.min(f.depth + 6, 25)), 0.22, 1);
   const shifting = !!route.blend && route.blend < 1;
-  const limit = shifting ? 0.35 : order === 'rotate' ? 0.6 : order === 'prepare' ? 0.7 : 0.87;
+  const limit =
+    order === 'guard' ? 0.31 : shifting ? 0.35 : order === 'rotate' ? 0.6 : order === 'prepare' ? 0.7 : 0.87;
   route.speed = d < 0.2 ? 0 : speed * tempo * leash * limit * (0.7 + 0.3 * f.avgStamina);
   if (w.tick - g.progressAt >= 120) {
     const stalled =

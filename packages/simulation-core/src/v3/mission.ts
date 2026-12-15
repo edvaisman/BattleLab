@@ -18,6 +18,12 @@ import { adaptShape } from './shape.js';
 import { Council, profile } from './policy.js';
 import { company, initialState, record, type MissionState } from './state.js';
 
+/** A lone runner cannot operate a whole entrance in a large game. The
+ * threshold never exceeds the number of people who could still arrive. */
+export function stripMinimum(remaining: number, width: number) {
+  return Math.max(1, Math.min(Math.ceil(remaining / 16), Math.floor(width / 2)));
+}
+
 function gateOpen(w: BattleSimulation, s: MissionState, id: number) {
   const t = w.terrain,
     g = t.fortifications[id];
@@ -78,7 +84,8 @@ function start(w: BattleSimulation, m: Mission) {
     s.score.requiredGroup = index;
     s.score.requiredCount = m.kind === 'escort' ? 5 : Math.ceil(w.formations[index].initialCount / 2);
   }
-  if (m.opening === 'open' || m.opening === 'double' || m.opening === 'switch') gateOpen(w, s, 4);
+  if (m.opening === 'single' || m.opening === 'open' || m.opening === 'double' || m.opening === 'switch')
+    gateOpen(w, s, 4);
   if (m.opening === 'double') gateOpen(w, s, 5);
   return s;
 }
@@ -197,6 +204,7 @@ export class MissionRules {
     f.centroidX = x / n;
     f.centroidZ = z / n;
     g.drift = drift / n;
+    if (g.intent === 'guard' && g.drift > 0.5) g.stats.guardTravel++;
     f.avgStamina = energy / n;
     f.movement.mismatch = error / n;
     g.stats.peakError = Math.max(error / n, g.stats.peakError);
@@ -236,6 +244,7 @@ export class MissionRules {
     const cart = m.kind === 'escort' ? s.groups[score.requiredGroup].crews[0] : null;
     score.cartInside = !!cart && cart.active >= 2 && inZone(m, cart.x, cart.z);
     let strip = 0,
+      mobile = 0,
       busy = false;
     for (const f of w.formations) {
       const g = s.groups[f.index],
@@ -273,6 +282,7 @@ export class MissionRules {
           continue;
         }
         score.present[side]++;
+        if (!side) mobile++;
         if (
           active &&
           !side &&
@@ -293,11 +303,13 @@ export class MissionRules {
         }
       }
     }
+    s.stripNeeded = active ? stripMinimum(mobile, claim.length) : 0;
+    s.gateCount = strip;
     if (!advance) {
       updateClaims(score, m);
       return;
     }
-    if (active && strip > 0) {
+    if (active && strip >= s.stripNeeded) {
       const need = Math.round(
         (second ? 26 : 12) * 20 * (0.7 + 0.3 * w.scenario.terrain.fortificationStrength),
       );
@@ -305,6 +317,8 @@ export class MissionRules {
       if (s.gateTicks >= need) {
         gateOpen(w, s, claim.id);
         s.gateTicks = 0;
+        s.gateCount = s.stripNeeded = 0;
+        s.stripGroup = -1;
       } else claim.hp = claim.maxHp * (1 - s.gateTicks / need);
     }
     if (m.opening === 'switch' && w.tick >= 800 && gate?.breached) {
@@ -324,7 +338,6 @@ export class MissionRules {
         record(s, w.tick, -1, 'gate', 'Timed route test. The clear gate closed.');
       }
     }
-    s.gateCount = strip;
     const old = score.leader;
     scoreTick(score, m, s.initial, w.tick);
     if (score.leader !== old)

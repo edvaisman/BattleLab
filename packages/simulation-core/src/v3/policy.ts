@@ -87,6 +87,8 @@ export interface Observation {
   hasTokens: boolean;
   blocked: boolean;
   pressured: boolean;
+  warned?: boolean;
+  panelRest?: boolean;
   defending: boolean;
   canRide: boolean;
   aggression: number;
@@ -119,7 +121,7 @@ export const labels: Record<Intent, string> = {
 };
 export function legal(o: Observation, order: Intent) {
   if (!o.people) return false;
-  if (order === 'guard') return o.profile.panel;
+  if (order === 'guard') return o.profile.panel && !o.panelRest;
   if (order === 'prepare' || order === 'commit')
     return (
       o.profile.role === 'warden' &&
@@ -195,6 +197,11 @@ const candidates: readonly Candidate[] = [
       o.tick < o.readyAt
         ? 0.83
         : 0,
+  },
+  {
+    order: 'guard',
+    reason: 'Visible signal held in view long enough to respond',
+    rate: (o) => (o.warned && o.profile.drill !== 'bold' && o.cohesion > 0.45 ? 0.71 : 0),
   },
   {
     order: 'guard',

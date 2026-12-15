@@ -70,7 +70,8 @@ export function fixtures() {
       const seed = 320901 + i;
       const s = add('court', 'court-' + seed + '-' + opening, 'court');
       s.seed = seed;
-      s.mission!.opening = opening;
+      // Keep the number of available routes equal once the gate opens.
+      s.mission!.opening = opening === 'open' ? 'single' : opening;
     }
   }
   // Named headcounts are preserved. The directly comparable variations change
@@ -96,7 +97,7 @@ export function fixtures() {
   add('family', 'village', 'district', { district: 'village' });
   const onFoot = add('controls', 'district-foot', 'district');
   for (const f of onFoot.formations) delete f.platforms;
-  for (const opening of ['sealed', 'switch', 'double', 'contest'] as const)
+  for (const opening of ['sealed', 'single', 'switch', 'double', 'contest'] as const)
     add('controls', 'gate-' + opening, 'gate').mission!.opening = opening;
   const empty = add('controls', 'ridge-empty', 'ridge');
   empty.mission!.stock = 0;

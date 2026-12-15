@@ -84,14 +84,17 @@ export class MarkerGame {
       g = s.groups[group];
     const from = s.groups[unpackFormationIdx(w.identityPacked[source])];
     markParticipation(g, i, flags);
+    if (g.pressureUntil <= w.tick) g.pressureSince = w.tick;
     g.pressureUntil = w.tick + 52;
     const share = 1 / Math.max(4, g.active);
-    g.strain = Math.min(1, g.strain + 0.31 * share);
     if (g.intent === 'guard' && g.profile.panel && panelCovers(w.kinematicsB[i * 4 + 1], dx, dz)) {
+      g.strain = Math.min(1, g.strain + 0.08 * share);
       g.stats.blocks++;
       if (g.stats.blocks === 1) record(s, w.tick, group, 'tag', 'Guard panel stopped a marker');
-      if (pulse || g.stats.blocks % 3 !== 0) return;
+      return;
     }
+    if (g.intent === 'guard' && g.profile.panel) g.stats.exposed++;
+    g.strain = Math.min(1, g.strain + 0.31 * share);
     // Each member has a small number of abstract game lives.
     const loss = pulse ? 0.32 : from.intent === 'commit' ? 0.54 : 0.24;
     if (!this.changes[i]) {

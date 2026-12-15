@@ -590,7 +590,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       stock: asInteger(m.stock, 0, 200, 'mission.stock', errors),
       opening: option(
         m.opening,
-        ['contest', 'open', 'double', 'sealed', 'switch'],
+        ['contest', 'single', 'open', 'double', 'sealed', 'switch'],
         'mission.opening',
         errors,
       ),

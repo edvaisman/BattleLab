@@ -244,7 +244,7 @@ export interface Mission {
   z: number;
   radius: number;
   stock: number;
-  opening: 'contest' | 'open' | 'double' | 'sealed' | 'switch';
+  opening: 'contest' | 'single' | 'open' | 'double' | 'sealed' | 'switch';
   district: boolean;
   /** Optional second connected grid at twice the number of blocks. */
   expanded?: boolean;

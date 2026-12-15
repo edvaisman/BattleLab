@@ -1172,7 +1172,8 @@ export class BattleSimulation {
         desVx = dirX * speedMag;
         desVz = dirZ * speedMag;
 
-        const moveYaw = company ? heading(dirX, dirZ) : Math.atan2(dirX, dirZ);
+        const moveYaw =
+          company?.intent === 'guard' ? form.facing : company ? heading(dirX, dirZ) : Math.atan2(dirX, dirZ);
         const turnRate = def.role === 'cavalry' ? CAVALRY_TURN_RATE : INFANTRY_TURN_RATE;
         yaw = stepAngleToward(yaw, moveYaw, turnRate * dt);
       } else if (!engagedInMelee && !firingMissile && (company || def.role !== 'siege')) {
@@ -1237,7 +1238,7 @@ export class BattleSimulation {
       if (life === LifecycleState.ROUTING) {
         clip = AnimClipId.ROUT;
         rate = Math.max(1.2, speedNow * 0.45);
-      } else if (company?.intent === 'guard') {
+      } else if (company?.intent === 'guard' && speedNow <= 0.8) {
         clip = AnimClipId.BLOCK;
       } else if (firingMissile) {
         clip = AnimClipId.SHOOT;
