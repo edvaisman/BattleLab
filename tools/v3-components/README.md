@@ -9,7 +9,7 @@ mkdir -p test-results
 node --import tsx tools/v3-components/check.mjs test-results/components.json
 ```
 
-Use Playwright’s Chromium and WebKit builds or point CHROMIUM_PATH and WEBKIT_PATH at installed executables. The command builds a local Vite page, checks dedicated module Workers in Chromium and WebKit against Node and closes the temporary loopback server. It rejects unexpected browser requests. To reproduce the [recorded run](../../benchmarks/v3/components.json) use the files listed by SHA-256 there. Chromium 156.0.8078.79, Playwright WebKit 26.0 and Node 24.22.3 ran in a shared Linux x86-64 environment with a two-CPU quota. Timings are single observations under other CPU load. Interpret the results as implementation checks. Use the application itself to measure frame pacing and memory.
+Use Playwright’s Chromium and WebKit builds or point CHROMIUM_PATH and WEBKIT_PATH at installed executables. The command builds a local Vite page, checks dedicated module Workers in Chromium and WebKit against Node and closes the temporary loopback server. It rejects unexpected browser requests. For the original grid before the optional search allowance use commit `cc41ae6`. To reproduce the [recorded run](../../benchmarks/v3/components.json) use the files listed by SHA-256 there. Chromium 156.0.8078.79, Playwright WebKit 26.0 and Node 24.22.3 ran in a shared Linux x86-64 environment with a two-CPU quota. Timings are single observations under other CPU load. Interpret the results as implementation checks. Use the application itself to measure frame pacing and memory.
 
 ## Observations and scheduling
 

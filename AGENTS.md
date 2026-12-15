@@ -6,6 +6,8 @@ Welcome to **BattleLab**. Read this file and [`HANDOVER.md`](./HANDOVER.md) comp
 
 **Current execution authority for V2:** [`docs/reviews/v1-audit-v2-plan.md`](./docs/reviews/v1-audit-v2-plan.md). Follow its prioritized gates and acceptance criteria; it supersedes older V2 ordering. Start with stabilization and the imported-asset vertical slice in parallel. Do not advance to V3 before V2 is genuinely usable. Automated browser smoke only; the owner performs hands-on visual testing.
 
+**V3 delivery.** Follow the [owner's release policy](https://github.com/edvaisman/BattleLab/blob/c6c76a2d9188042d693836294bd70a8aec138c07/docs/architecture/v3-cloud-assist-and-release-policy.md). GitHub is authoritative. Keep ordinary releases on GitHub Releases and Pages. The separate private capability probe has already run. Reserve Sites publication for a qualified assisted release under that policy. Use private workspace previews for owner development checks.
+
 ## Mandatory Pre-Work Checklist
 
 1. Inspect `git status`, `git log -n 10 --oneline`, open GitHub Issues (`gh issue list`), and the latest GitHub Release (`gh release list`).
