@@ -149,6 +149,7 @@ const ARMY_KEYS = new Set(['id', 'name', 'factionId', 'primaryColor', 'secondary
 
 const FORMATION_KEYS = new Set([
   'drill',
+  'protection',
   'duty',
   'rider',
   'platforms',
@@ -362,6 +363,11 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       const variant: Partial<FormationPlacement> = {};
       if ([f.drill, f.duty, f.rider, f.platforms].some((v) => v !== undefined) && !input.mission)
         errors.push('Group options require V3 mission rules');
+      if (f.protection !== undefined) {
+        if (!isPlainObject(input.mission) || input.mission.engine !== 'command-v1')
+          errors.push('Protection requires the command rules');
+        variant.protection = option(f.protection, ['light', 'reinforced'], 'protection', errors);
+      }
       if (f.drill !== undefined)
         variant.drill = option(
           f.drill,
@@ -513,6 +519,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       new Set([
         'version',
         'policy',
+        'engine',
         'revision',
         'authored',
         'requires',
@@ -531,6 +538,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       'mission',
       errors,
     );
+    if (m.engine !== undefined && m.engine !== 'command-v1') errors.push('Unknown mission engine');
     if (m.revision !== undefined && !compatibleRevision(m.revision))
       errors.push('Unsupported mission rules revision');
     if (
@@ -606,6 +614,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     const mission: Mission = {
       version: 3,
       policy: 1,
+      ...(m.engine === 'command-v1' ? { engine: m.engine } : {}),
       ...(compatibleRevision(m.revision) ? { revision: m.revision } : {}),
       ...(typeof m.authored === 'string' ? { authored: m.authored } : {}),
       ...(m.requires === undefined ? {} : { requires: requested }),

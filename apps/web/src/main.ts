@@ -401,6 +401,8 @@ class BattleLabApp {
       const key = id.slice(3);
       const preset = id.startsWith('v3_') && isMissionId(key) ? createMission(key) : getPresetById(id);
       if (preset) {
+        if (preset.mission && this.scenario.mission?.engine)
+          preset.mission.engine = this.scenario.mission.engine;
         this.loadScenario(preset, true);
         this.showToast(`Loaded preset: ${preset.name}`);
       }
@@ -617,7 +619,9 @@ class BattleLabApp {
         siege.seed = this.scenario.seed;
         siege.assumptions = this.scenario.assumptions;
         if (this.scenario.commanders) siege.commanders = this.scenario.commanders;
-        this.loadScenario(this.scenario.mission ? missionVariant(siege) : siege, true);
+        const next = this.scenario.mission ? missionVariant(siege) : siege;
+        if (next.mission && this.scenario.mission?.engine) next.mission.engine = this.scenario.mission.engine;
+        this.loadScenario(next, true);
         this.showToast('Siege force and garrison deployed');
         return;
       }
@@ -1362,8 +1366,10 @@ class BattleLabApp {
     const info = this.sim.inspectAgent(this.inspectedAgentId);
     if (!info) return;
     el<HTMLElement>('insp-title').textContent = `${info.unitName} #${info.id}`;
+    const group = this.sim.mission?.current.groups[info.formationIndex];
+    const supply = group?.field?.gear.stock ? ' · ' + info.ammo + ' shots left' : '';
     el<HTMLElement>('insp-subtitle').textContent =
-      `${info.formationName} · ${this.scenario.armies[info.armyId].name}`;
+      `${info.formationName} · ${this.scenario.armies[info.armyId].name}${supply}`;
     const hpPct = Math.max(0, Math.min(100, (info.hp / Math.max(1, info.maxHp)) * 100));
     el<HTMLElement>('insp-hp-bar').style.width = `${hpPct.toFixed(0)}%`;
     el<HTMLElement>('insp-hp-val').textContent = `${Math.ceil(info.hp)}/${Math.ceil(info.maxHp)}`;

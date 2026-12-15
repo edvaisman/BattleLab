@@ -1,6 +1,7 @@
 import { sine, cosine, distance2, heading } from './v3/numeric.js';
 import { alternateSlots, squareAmount } from './v3/shape.js';
 import { FormationMovement, movementState, copyMovement } from './maneuver.js';
+import { partnerReady } from './v3/combat.js';
 import { MissionRules } from './v3/mission.js';
 import { resultText } from './v3/objective.js';
 import { digestState } from './digest.js';
@@ -919,7 +920,7 @@ export class BattleSimulation {
         cosF = company ? cosine(form.facing) : Math.cos(form.facing);
       }
       const m = form.movement;
-      const slot = this.movement.slot(form, s, x, z, cosF, sinF);
+      const slot = this.movement.slot(form, s, x, z, cosF, sinF, company?.field?.sections);
       const slotX = slot.x,
         slotZ = slot.z;
       const edgeX = this.terrain.halfW - 11,
@@ -967,12 +968,51 @@ export class BattleSimulation {
         // V3 decisions have one owner. Local steering may correct the assigned
         // slot but never picks a new objective using the full-information grid.
         wantSprint = company.intent === 'commit';
+        const field = company.field;
         if (
           company.intent === 'rotate' &&
-          ((i - form.startAgentIdx) & 1) === (Math.floor(this.tick / 30) & 1)
+          (field
+            ? ((i - form.startAgentIdx) & 1) !== field.movingPair &&
+              partnerReady(this, form, i, neighborPosition)
+            : ((i - form.startAgentIdx) & 1) === (Math.floor(this.tick / 30) & 1))
         ) {
           goalX = x;
           goalZ = z;
+        }
+        if (field?.front && !engagedInMelee && !company.riding) {
+          const front = field.front;
+          if (
+            company.tokens &&
+            front.distance < field.gear.reach + 5 &&
+            company.intent !== 'return' &&
+            company.intent !== 'recover' &&
+            company.intent !== 'wait'
+          ) {
+            faceLocal = heading(front.x - x, front.z - z);
+          } else if (
+            !field.gear.stock &&
+            company.intent === 'contest' &&
+            front.distance < form.depth + 7 &&
+            (slotX - x) ** 2 + (slotZ - z) ** 2 < 9
+          ) {
+            // Individuals close small gaps on the assigned front. They can
+            // use only a nearby living neighbor visible from the shared pose.
+            const j = this.grid.findNearestEnemy(x, z, 4.5, armyId ^ 1, neighborPosition, idArr);
+            if (j >= 0 && !this.mission!.carried[j]) {
+              const u = neighborPosition[j * 4],
+                b = neighborPosition[j * 4 + 1];
+              if (
+                (u - slotX) ** 2 + (b - slotZ) ** 2 < 19 &&
+                this.terrain.barrierTime(x, z, u, b) === Infinity
+              ) {
+                const gap = distance2(u - x, b - z);
+                const portion = Math.max(0, 1 - (0.8 * field.gear.close) / Math.max(0.1, gap));
+                goalX = x + (u - x) * portion;
+                goalZ = z + (b - z) * portion;
+                faceLocal = heading(u - x, b - z);
+              }
+            }
+          }
         }
       } else if (def.role === 'siege') {
         // Siege onager stays anchored and fires boulders
@@ -1180,6 +1220,7 @@ export class BattleSimulation {
           baseMaxSpeed *= 1 + Math.min(0.28, (gDist - 3) * 0.04 * cohesionPull);
       }
       baseMaxSpeed *= stamSpeedMul * (this.deployment.formations[fIdx].tempo ?? 1);
+      if (company?.field) baseMaxSpeed *= company.field.gear.pace * (1 - 0.38 * company.field.stress);
       if (company?.profile.rider && !company.riding) baseMaxSpeed = Math.min(3.8, baseMaxSpeed);
 
       let desVx = 0;
@@ -1213,9 +1254,13 @@ export class BattleSimulation {
         desVz = dirZ * speedMag;
 
         const moveYaw =
-          company?.intent === 'guard' ? form.facing : company ? heading(dirX, dirZ) : Math.atan2(dirX, dirZ);
+          company?.intent === 'guard'
+            ? form.facing
+            : company
+              ? (faceLocal ?? heading(dirX, dirZ))
+              : Math.atan2(dirX, dirZ);
         const turnRate = def.role === 'cavalry' ? CAVALRY_TURN_RATE : INFANTRY_TURN_RATE;
-        yaw = stepAngleToward(yaw, moveYaw, turnRate * dt);
+        if (!company?.field || faceLocal === undefined) yaw = stepAngleToward(yaw, moveYaw, turnRate * dt);
       } else if (!engagedInMelee && !firingMissile && (company || def.role !== 'siege')) {
         // Align facing smoothly to formation facing when holding slot
         const turnRate = def.role === 'cavalry' ? CAVALRY_TURN_RATE : INFANTRY_TURN_RATE;
@@ -1223,7 +1268,7 @@ export class BattleSimulation {
           company && squareAmount(form) > 0.9 && (x - form.anchorX) ** 2 + (z - form.anchorZ) ** 2 > 1
             ? heading(x - form.anchorX, z - form.anchorZ)
             : form.facing;
-        yaw = stepAngleToward(yaw, face, turnRate * dt);
+        if (!company?.field || faceLocal === undefined) yaw = stepAngleToward(yaw, face, turnRate * dt);
       }
 
       if (faceLocal !== undefined) yaw = stepAngleToward(yaw, faceLocal, INFANTRY_TURN_RATE * dt);
@@ -2068,7 +2113,15 @@ export class BattleSimulation {
       const x = this.kinematicsA[4 * i],
         z = this.kinematicsA[4 * i + 1],
         slot = this.slotIndex[i];
-      const goal = this.movement.slot(f, slot, x, z, c, s);
+      const goal = this.movement.slot(
+        f,
+        slot,
+        x,
+        z,
+        c,
+        s,
+        this.mission.current.groups[group].field?.sections,
+      );
       points.push({
         member: i,
         slot,

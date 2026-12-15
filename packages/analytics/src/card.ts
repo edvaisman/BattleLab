@@ -5,6 +5,7 @@ import {
   isCapability,
   capabilityCheck,
   profile,
+  fieldProfile,
   MISSION_NAMES,
 } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '@battlelab/simulation-core';
@@ -24,7 +25,12 @@ export function missionCard(w: BattleSimulation) {
   const limits: string[] = [];
   if (m.revision !== RULES_REVISION)
     limits.push('An earlier playtest setup is running with the current rules. Results can change.');
-  if (m.stock === 0) limits.push('The starting marker supply is empty.');
+  if (m.stock === 0)
+    limits.push(m.engine ? 'The starting supply is empty.' : 'The starting marker supply is empty.');
+  if (m.engine)
+    limits.push(
+      'Game values only. Load affects pace. Direction, cover and current readiness affect damage. Reports arrive after one second.',
+    );
   if (m.opening === 'sealed') limits.push('The enclosure is intentionally unreachable from outside.');
   if (m.opening === 'switch')
     limits.push('The alternate entrance opens on a timer. The old opening closes when clear.');
@@ -43,7 +49,7 @@ export function missionCard(w: BattleSimulation) {
   if (!s.historicalNote?.facts.length)
     limits.push('No historical strength evidence is attached to this setup.');
   const roster = w.deployment.formations.map((f, i) => {
-    const p = profile(f),
+    const p = m.engine ? fieldProfile(f) : profile(f),
       first = w.formations[i].startAgentIdx;
     return {
       id: f.id,
@@ -65,6 +71,7 @@ export function missionCard(w: BattleSimulation) {
       },
       style: p.drill,
       role: p.role,
+      ...(m.engine ? { protection: f.protection ?? 'standard' } : {}),
       guard: p.panel,
       riders: p.rider ? f.count : 0,
       tokensPerPerson: Math.round((p.stock * m.stock) / 100),
@@ -124,14 +131,16 @@ export function missionCard(w: BattleSimulation) {
       groupReviewPeriod: 10,
       reviewBudget: 8,
       routeBudget: 2,
-      reportPeriod: 40,
+      reportPeriod: m.engine ? 20 : 40,
       memory: 120,
       initial: 'Seeded energy between 92% and 100%. No observed banners at tick zero.',
       priority:
         'Resolve all movement, contacts and exits for a tick together. Check the objective before absence and deadline conditions.',
     },
     support:
-      'Reserves are already in the roster. District relief transfers two existing tokens to a nearby eligible teammate at most once per group per second.',
+      m.engine && !m.district
+        ? 'No external support or replenishment. Supplies are finite per member. Only nearby active teammates with stock can cover a partner.'
+        : 'Reserves are already in the roster. District relief transfers two existing tokens to a nearby eligible teammate at most once per group per second.',
     evidence: s.historicalNote ? structuredClone(s.historicalNote) : null,
     scope: 'A fictional board game. These outcomes cannot predict historical odds.',
     requirements: m.requires?.slice() ?? [],

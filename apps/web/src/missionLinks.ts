@@ -93,6 +93,10 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
             opponent: opponent as Opponent,
             opponents: n,
           });
+  if (q.has('engine')) {
+    if (q.get('engine') !== 'command') throw new Error('Unknown mission engine');
+    s.mission!.engine = 'command-v1';
+  }
   if (q.has('seed')) {
     const seed = Number(q.get('seed'));
     if (!Number.isSafeInteger(seed) || seed < 0 || seed > 2147483647) throw new Error('Invalid seed');
@@ -153,6 +157,7 @@ export function presetLink(base: string, s: ScenarioV1) {
   const id = s.mission && s.id === 'siege_10k' ? 'siege_10k' : presetId(s);
   if (!id) return null;
   root.searchParams.set('mission', id);
+  if (s.mission?.engine) root.searchParams.set('engine', 'command');
   const custom = comparisonId(s);
   if (custom) root.searchParams.set('case', custom);
   const { large, opponent, opponents, district, bridge, outriders } = custom

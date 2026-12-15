@@ -4,7 +4,7 @@ import type { ScenarioV1, FormationPlacement, Mission, TerrainConfig } from './t
 /** A rules revision changes whenever the meaning of a saved game changes.
  * Older unversioned playtests can still import their roster and order tape.
  * A declared, unknown revision must never be silently reinterpreted. */
-export const RULES_REVISION = 9;
+export const RULES_REVISION = 10;
 export const FIRST_RULES_REVISION = 4;
 export function compatibleRevision(value: unknown): value is number {
   return (
@@ -86,11 +86,15 @@ export function capabilityCheck(
       crews: 'Four people supply the crew. Turning and occupancy are approximate.',
       panels: 'One guard direction per member and a finite active interval.',
       riders: 'One mobility state per rider, with no independent mount simulation.',
-      memory: 'Visibility uses the group banner. Static terrain and opening changes are public.',
+      memory: s.mission?.engine
+        ? 'Groups sample visible positions. Static terrain and openings are public.'
+        : 'Visibility uses the group banner. Static terrain and opening changes are public.',
       relief: 'Transfers use only the starting token pool.',
       pairs: 'Pairs alternate activity in the game clock.',
       passengers: 'One seat per cart on district maps.',
-      outriders: 'A moving banner and colored markers stand in for the historical role.',
+      outriders: s.mission?.engine
+        ? 'Mounted groups can move and spend a finite supply while repositioning.'
+        : 'A moving banner and colored markers stand in for the historical role.',
     };
     if (limited[key]) return { key, level: 'approximate' as const, detail: limited[key]! };
     return { key, level: 'implemented' as const, detail: features[key] };

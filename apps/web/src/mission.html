@@ -1,6 +1,6 @@
 <header class="m-head">
   <div>
-    <span class="m-kicker">BattleLab &nbsp; / &nbsp; V3 playtest</span>
+    <span class="m-kicker" id="m-build">BattleLab &nbsp; / &nbsp; V3 playtest</span>
     <h2 id="mission-title"></h2>
   </div>
   <button id="mission-close" type="button" aria-label="Close mission panel">Close</button>
@@ -15,6 +15,7 @@
   <section id="mission-overview">
     <div class="m-row"><strong id="m-kind"></strong><time id="m-time"></time></div>
     <p id="m-rule"></p>
+    <p id="m-command" class="m-caption" hidden></p>
     <div class="m-map-wrap">
       <canvas
         id="m-map"
@@ -44,7 +45,7 @@
       <p id="m-card-info"></p>
       <ul id="m-card-limits"></ul>
       <p class="m-caption">
-        The playtest report includes group assignments, starting tokens and the full order history.
+        The playtest report includes group assignments, starting supplies and the full order history.
       </p>
     </details>
     <h3>Recent decisions</h3>
@@ -106,6 +107,11 @@
       <h3>Starting instructions</h3>
       <div class="m-fields">
         <label>Group drill<select id="m-drill"></select></label>
+        <label hidden>Protection<select id="m-armor">
+          <option value="standard">Standard</option>
+          <option value="light">Light · faster</option>
+          <option value="reinforced">Reinforced · slower</option>
+        </select></label>
         <label>Assignment<select id="m-duty"></select></label>
         <label>Mounted role<select id="m-rider"></select></label>
         <label
@@ -121,6 +127,10 @@
     <fieldset id="m-environment">
       <legend>Objective and time</legend>
       <div class="m-fields">
+        <label>Rules<select id="m-engine">
+          <option value="command-v1">Command trial</option>
+          <option value="fixture">Marker fixture</option>
+        </select></label>
         <label>Win condition<select id="m-goal"></select></label>
         <label
           >Time limit · s<input id="m-limit" type="number" step="1" min="10" max="1800" inputmode="numeric"
@@ -135,7 +145,7 @@
             inputmode="numeric"
         /></label>
         <label
-          >Marker supply · %<input id="m-stock" type="number" step="1" min="0" max="200" inputmode="numeric"
+          >Starting supply · %<input id="m-stock" type="number" step="1" min="0" max="200" inputmode="numeric"
         /></label>
         <label
           >Circle radius<input id="m-radius" type="number" min="3" max="110" step="any" inputmode="decimal"

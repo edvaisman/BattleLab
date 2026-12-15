@@ -736,7 +736,7 @@ export class FormationMovement {
   // A single scratch point per world keeps the 20 Hz path allocation-free.
   // Both steering and cohesion compare against the same reachable slot.
   private readonly point = { x: 0, z: 0 };
-  slot(f: Group, s: number, x: number, z: number, c: number, sn: number) {
+  slot(f: Group, s: number, x: number, z: number, c: number, sn: number, sections?: readonly number[]) {
     const m = f.movement;
     let lateral = f.slotLocalX[s],
       forward = f.slotLocalZ[s];
@@ -767,6 +767,19 @@ export class FormationMovement {
     }
     let px = f.anchorX + lx * c + lz * sn;
     let pz = f.anchorZ - lx * sn + lz * c;
+    // The line can follow an uneven front. Preserve rank spacing by moving
+    // whole adjacent files together. Hard corridors still own their slots.
+    if (sections && !m.gateSide && !m.gateHalf && !m.trace.length && !f.isRouting) {
+      const at = clamp(
+        (lateral / Math.max(1, f.width) + 0.5) * (sections.length - 1),
+        0,
+        sections.length - 1,
+      );
+      const lo = Math.min(sections.length - 2, Math.floor(at));
+      const advance = sections[lo] + (at - lo) * (sections[lo + 1] - sections[lo]);
+      px += advance * sn;
+      pz += advance * c;
+    }
     const t = this.terrain;
     if (m.trace.length) {
       this.point.x = px;

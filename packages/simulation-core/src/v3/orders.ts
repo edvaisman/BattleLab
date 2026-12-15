@@ -1,3 +1,7 @@
+import { dressFront } from './line.js';
+import { coordinate } from './commander.js';
+import { planTactic, adoptTactic } from './tactics.js';
+import { observeFront, hasFieldAction } from './sight.js';
 import { approachCost, needsRoom, stageEntrance } from './courtyard.js';
 import { assignedBridge, crowded, hasNearbyReturnee, riverFront } from './traffic.js';
 import { coverVacancy, specialist, seekSpace, reviewSpace } from './roles.js';
@@ -98,7 +102,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     gap: c?.seen ? distance(f, c.x, c.z) : null,
     receding: !!(c?.seen && (c.movingAwayUntil ?? 0) > w.tick),
     hasTokens: g.tokens > 0,
-    markerAvailable: available(w, f, g),
+    markerAvailable: g.field ? hasFieldAction(w, f) : available(w, f, g),
     exhaustedRole: g.profile.role === 'support' && !g.crews.length && !g.tokens && g.stats.spent > 0,
     blocked: !!gate && m.opening === 'sealed' && distance(f, 0, w.terrain.fortLineZ + 10) < 16,
     pressured: g.pressureUntil > w.tick && w.tick - g.pressureSince >= reaction,
@@ -194,6 +198,7 @@ function issue(
   if (source === 'player') {
     g.released = true;
     g.retry = null;
+    if (g.field) g.field.leg = null;
     g.lock = p.order as Directive;
     // Relinquish old routes only when the direction of travel changes.
     if (g.intent === 'return' || g.intent === 'leave' || g.intent === 'hold') {
@@ -226,6 +231,16 @@ function post(w: BattleSimulation, s: MissionState, f: Group, destination: numbe
   g.assignedAt = w.tick;
   g.reassignments++;
   g.goalX = plazaX[destination] + ((f.index % 3) - 1) * 6;
+  if (g.field) {
+    g.field.order = {
+      ...g.field.order,
+      x: g.goalX,
+      z: g.goalZ,
+      tick: w.tick,
+      reason: 'Player assigned square ' + 'ABCD'[destination],
+    };
+    g.field.leg = null;
+  }
   f.movement.traceTick = -1;
   f.movement.trace = [];
   f.movement.gateSide = 0;
@@ -296,7 +311,7 @@ function general(w: BattleSimulation, s: MissionState) {
 }
 
 export function direct(w: BattleSimulation, m: Mission, s: MissionState, council: Council) {
-  general(w, s);
+  if (!s.command) general(w, s);
   // External commands are never coalesced. Apply every command before ordinary reviews.
   while (s.delivered < m.orders.length && m.orders[s.delivered].tick <= w.tick) {
     const cmd = m.orders[s.delivered++],
@@ -315,26 +330,35 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
       request(s.queue, f.index, w.tick);
     }
   }
+  if (s.command) coordinate(w, s, m);
   if (m.opening === 'open' && s.stripNeeded) staffStrip(w, s);
   review(s.queue, w.tick, (i) => {
     const f = w.formations[i],
       g = s.groups[i];
     if (!f.aliveCount || f.isRouting) return;
-    observe(w, s, f);
-    reviewSpace(w, f, g);
+    if (g.field) {
+      observeFront(w, s, f);
+      dressFront(f, g);
+    } else {
+      observe(w, s, f);
+      reviewSpace(w, f, g);
+    }
     if (g.lock) return;
     const o = view(w, f, g, m);
     g.stats.decisions++;
-    const p =
-      m.kind === 'withdraw' && f.armyId === 0 && w.tick >= withdrawAt(m)
-        ? { order: 'leave' as const, reason: 'Scheduled exit window', tick: w.tick }
-        : council.propose(o);
+    const old = g.intent;
+    const scheduled = m.kind === 'withdraw' && f.armyId === 0 && w.tick >= withdrawAt(m);
+    const tactic = g.field && !scheduled ? planTactic(w, s, m, f, o) : null;
+    const p = scheduled
+      ? { order: 'leave' as const, reason: 'Scheduled exit window', tick: w.tick }
+      : (tactic ?? council.propose(o));
     if (p && g.intent === p.order && o.tick >= g.until && g.reason !== p.reason) {
       // A continuing activity can acquire a new reason without restarting
       // the clock or inventing an additional order.
       g.reason = p.reason;
     }
     if (p) issue(w, s, f, o, p, 'policy');
+    if (tactic) adoptTactic(w, s, f, tactic, old);
   });
 }
 
@@ -457,6 +481,7 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   const close = !!contact?.seen && distance(f, contact.x, contact.z) < Math.max(f.depth + 6, 13);
   const atGate = approach && Math.abs(f.anchorZ - t.fortLineZ) < 18;
   const quiet = order === 'hold' || order === 'wait' || order === 'reform';
+  const leg = !g.lock && !f.isRouting && g.field?.leg?.intent === order ? g.field.leg : null;
   const onStrip = f.index === s.stripGroup && !g.lock && !f.isRouting;
   const front = !onStrip && (order === 'join' || order === 'contest') ? preceding(w, s, f) : undefined;
   const before = g.preceding;
@@ -527,6 +552,10 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
       z = t.fortLineZ + 10 + queue * Math.min(16, f.depth);
     }
     route.phase = 'gate';
+  } else if (leg) {
+    x = leg.x;
+    z = leg.z;
+    if (order === 'recover') route.phase = 'regroup';
   } else if (order === 'join' && g.retry?.via && !g.lock) {
     x = g.retry.via.x;
     z = g.retry.via.z;
@@ -577,7 +606,7 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
       route.gateSide = route.gateHalf = 0;
     } else if (!front && !approach) z = Math.max(g.goalZ, z);
   }
-  if (g.stuck && !quiet && !f.isRouting && !front && !onStrip && !court) {
+  if (!g.field && g.stuck && !quiet && !f.isRouting && !front && !onStrip && !court) {
     x += ((f.index + g.waits) % 2 === 0 ? 1 : -1) * 8;
     route.phase = 'regroup';
   }
@@ -646,6 +675,8 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   // to exchange places, losing energy before it can resume the assignment.
   if (order === 'reform' && !onStrip) {
     if (w.tick === g.since) f.targetFacing = recoveryHeading(w, f);
+  } else if (leg && !onStrip && !front && !approach && !route.gateSide && !route.trace.length) {
+    f.targetFacing = leg.facing;
   } else if (court && !p.rider && !f.isRouting && order !== 'return' && !route.trace.length && !onStrip) {
     // Translate across the post. Turning all the files to point at each
     // correction exchanges hundreds of places while barely moving a guide.
@@ -719,6 +750,7 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
               ? 0.65
               : 0.87;
   route.speed = d < 0.2 ? 0 : speed * tempo * leash * limit * (0.7 + 0.3 * f.avgStamina);
+  if (g.field) route.speed *= g.field.gear.pace * (1 - 0.35 * g.field.stress);
   if (w.tick - g.progressAt >= 120) {
     const stalled =
       (d > 2 || route.phase === 'blocked' || f.isRouting) &&

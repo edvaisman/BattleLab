@@ -23,6 +23,7 @@ import {
 } from '@battlelab/scenario-schema';
 import {
   labels,
+  taskNames,
   inZone,
   LifecycleState,
   unpackLifecycle,
@@ -80,6 +81,25 @@ const drills: Record<Drill, string> = {
   pairs: 'Rotate a team’s active pairs when in range.',
   variable:
     'Move between line and square as a mobile banner appears or leaves view. Requires a line or square with 16 or more foot members and no platforms.',
+};
+const fieldDrills: Record<Drill, string> = {
+  close: 'Favor a steady protected line. Give ground only under sustained pressure.',
+  follow: 'Move forward early and take an exposed edge when space opens.',
+  flexible: 'Balance forward movement with protection and spacing.',
+  patient: 'Protect early, keep more distance and recover sooner.',
+  bold: 'Press forward longer and delay protection.',
+  pairs: 'Team members take turns moving while a nearby partner covers.',
+  variable: 'Change between line and square when a mounted group enters view.',
+};
+const activity: Partial<Record<keyof typeof labels, string>> = {
+  relay: 'Ranged support',
+  circle: 'Mounted harassment',
+  guard: 'Protected advance',
+  prepare: 'Forming up',
+  commit: 'Committed run',
+  recover: 'Recovering',
+  contest: 'Engaging',
+  rotate: 'Alternating pairs',
 };
 const assignments: Record<Duty, string> = {
   line: 'Main group',
@@ -223,6 +243,7 @@ export class MissionPanel {
     pick('goal').onchange = () => this.setupDescription();
     input('sustain').oninput = () => this.setupDescription();
     pick('drill').onchange = () => this.drillInfo();
+    pick('engine').onchange = () => this.scenarioInfo();
     node('apply-group').onclick = () => this.edit(true);
     node('apply').onclick = () => this.edit(false);
     node('load').onclick = () => {
@@ -300,6 +321,15 @@ export class MissionPanel {
       return;
     }
     el('mission-title').textContent = s.name;
+    const trial = !!s.mission?.engine;
+    say(
+      'build',
+      trial
+        ? 'Command trial · 3.' + RULES_REVISION + ' · ' + (import.meta.env.VITE_BUILD_REVISION || 'local')
+        : 'BattleLab  /  V3 playtest',
+    );
+    node('command').hidden = !trial;
+    pick('engine').value = s.mission?.engine ?? 'fixture';
     const card = missionCard(sim);
     say(
       'card-info',
@@ -311,7 +341,15 @@ export class MissionPanel {
         card.seed +
         '. ' +
         card.teams
-          .map((a) => a.name + ' has ' + a.groups + ' groups and ' + count(a.tokens) + ' starting markers')
+          .map(
+            (a) =>
+              a.name +
+              ' has ' +
+              a.groups +
+              ' groups and ' +
+              count(a.tokens) +
+              (trial ? ' starting shots' : ' starting markers'),
+          )
           .join('. ') +
         '.',
     );
@@ -422,6 +460,24 @@ export class MissionPanel {
           ' inside, one fifth of the smaller remaining side.'
         : '';
     say('rule', s.reason ? compact + '. ' + resultText[s.reason] : explain(m, armies) + key + minimum);
+    if (state.command) {
+      const h = state.command;
+      const revision = h.history
+        .slice()
+        .reverse()
+        .find((x) => x.kind === 'revision');
+      const reserves = state.groups.filter((g) => !g.released && g.active > 0).length;
+      say(
+        'command',
+        reserves +
+          ' in reserve · ' +
+          (h.changes[0] + h.changes[1]) +
+          ' command changes. ' +
+          (revision
+            ? clock(revision.tick) + ' · ' + w.formations[revision.group].name + ' · ' + revision.text
+            : 'Each group acts on local sightings. Command waits for delayed reports.'),
+      );
+    }
     say('measure', plazas ? 'Squares' : exiting ? 'Exited' : 'Inside');
     const bars = node('score').querySelectorAll<HTMLElement>('i');
     for (const a of [0, 1] as const) {
@@ -471,7 +527,8 @@ export class MissionPanel {
     say('inspect', 'Inspect ' + w.formations[this.selected].name + '  ›');
     const list = node('events');
     list.replaceChildren();
-    for (const e of state.entries.slice(-10).reverse()) {
+    const recent = state.command?.history ?? state.entries;
+    for (const e of recent.slice(-10).reverse()) {
       const row = document.createElement('li'),
         time = document.createElement('time'),
         note = document.createElement('span');
@@ -492,7 +549,16 @@ export class MissionPanel {
     this.chart.refresh(w, this.selected, this.driver.history);
     const pending = m.spec.orders.slice(state.delivered).filter((o) => o.group === f.id);
     say('role', w.scenario.armies[f.armyId].name + ' / ' + g.profile.role + ' / ' + DRILLS[g.profile.drill]);
-    say('order', !f.aliveCount ? (f.movement.withdrawn ? 'Withdrew' : 'Out of play') : labels[g.intent]);
+    say(
+      'order',
+      !f.aliveCount
+        ? f.movement.withdrawn
+          ? 'Withdrew'
+          : 'Out of play'
+        : g.field
+          ? (activity[g.intent] ?? labels[g.intent])
+          : labels[g.intent],
+    );
     say(
       'why',
       state.stripGroup === this.selected
@@ -522,8 +588,8 @@ export class MissionPanel {
       Morale: f.moraleBand,
       Pressure: percent(g.strain),
       'Slot error': f.movement.mismatch.toFixed(1),
-      Markers: count(g.tokens),
-      Played: count(g.stats.spent),
+      [g.field ? 'Shots left' : 'Markers']: count(g.tokens),
+      [g.field ? 'Expended' : 'Played']: count(g.stats.spent),
       'Close actions': count(g.stats.close),
       'Review count': count(g.stats.decisions),
       Blocks: count(g.stats.blocks),
@@ -558,6 +624,24 @@ export class MissionPanel {
       stats['Facing away'] = count(g.stats.turnedAway);
       stats['Square slots'] = percent(squareAmount(f));
       stats['Shape changes'] = g.stats.shapesFinished + ' / ' + g.stats.reshapes;
+    }
+    if (g.field) {
+      const v = g.field,
+        t = v.stats;
+      stats['Assignment'] = taskNames[v.order.task];
+      if (v.order.partner >= 0) stats['Partner'] = w.formations[v.order.partner].name;
+      stats['Protection'] = v.gear.protection;
+      if (v.stats.supported) stats['Supporting shots'] = count(v.stats.supported);
+      if (v.reliefArrived >= 0) stats['Handed over'] = clock(v.reliefArrived);
+      stats['Stress'] = percent(v.stress);
+      stats['Damage received'] = count(Math.round(t.taken));
+      if (g.profile.panel) stats['Guard saved'] = count(Math.round(t.deflected)) + ' HP';
+      if (g.profile.role === 'warden') {
+        stats['Runs / recoveries'] = t.charges + ' / ' + t.recoveries;
+        stats['Momentum hits'] = count(t.shocks);
+      }
+      if (g.profile.role === 'outrider') stats['Moving shots'] = count(t.harrying);
+      if (g.profile.role === 'team') stats['Paired shots'] = count(t.paired);
     }
     if (g.profile.role === 'block') {
       stats['Linked tags'] = count(g.stats.linked);
@@ -598,6 +682,7 @@ export class MissionPanel {
     );
     const dispatch = g.release;
     const detail = [
+      g.field ? g.field.order.reason + '.' : '',
       dispatch
         ? 'Released at ' +
           seconds(dispatch.tick) +
@@ -670,6 +755,8 @@ export class MissionPanel {
     const g = this.sim.mission!.current.groups[this.selected];
     pick('group').value = String(this.selected);
     pick('drill').value = g.profile.drill;
+    visible('armor', !!g.field);
+    pick('armor').value = f.protection ?? 'standard';
     pick('duty').value = f.duty ?? 'line';
     pick('rider').value = f.rider ?? 'warden';
     visible('rider', f.unitType === 'cavalry');
@@ -681,13 +768,14 @@ export class MissionPanel {
   private drillInfo() {
     say(
       'drill-note',
-      drills[pick('drill').value as Drill] +
+      (this.setup.mission?.engine ? fieldDrills : drills)[pick('drill').value as Drill] +
         ' Reserve and relief groups wait for release. Platforms use four members each.',
     );
   }
   private configure() {
     const m = this.setup.mission!;
     pick('goal').value = m.kind;
+    pick('engine').value = m.engine ?? 'fixture';
     input('seed').value = String(this.setup.seed);
     input('limit').value = String(m.seconds);
     for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) input(key).value = String(m[key]);
@@ -767,20 +855,23 @@ export class MissionPanel {
   private fresh() {
     const card = pick('preset').value as MissionId,
       key = pick('size').value;
-    if (hasComparison(card, key)) return createComparison(card, key);
-    return createMission(card, {
-      large: pick('size').value.endsWith('large'),
-      bridge: pick('size').value.startsWith('bridge'),
-      outriders: pick('size').value.startsWith('outriders'),
-      district:
-        pick('size').value === 'village'
-          ? 'village'
-          : pick('size').value === 'expanded'
-            ? 'expanded'
-            : undefined,
-      opponent: pick('opponent').value as Opponent,
-      opponents: Number(pick('count').value),
-    });
+    const scenario = hasComparison(card, key)
+      ? createComparison(card, key)
+      : createMission(card, {
+          large: pick('size').value.endsWith('large'),
+          bridge: pick('size').value.startsWith('bridge'),
+          outriders: pick('size').value.startsWith('outriders'),
+          district:
+            pick('size').value === 'village'
+              ? 'village'
+              : pick('size').value === 'expanded'
+                ? 'expanded'
+                : undefined,
+          opponent: pick('opponent').value as Opponent,
+          opponents: Number(pick('count').value),
+        });
+    if (pick('engine').value === 'command-v1') scenario.mission!.engine = 'command-v1';
+    return scenario;
   }
   private scenarioInfo() {
     const id = pick('preset').value;
@@ -792,7 +883,12 @@ export class MissionPanel {
         ' people in ' +
         s.formations.length +
         ' groups. ' +
-        s.description,
+        (s.mission?.engine
+          ? 'Command trial. ' +
+            (id === 'relay'
+              ? 'Each modern member starts with 24 shots at full supply. No external support.'
+              : 'Groups coordinate using local sightings and delayed reports.')
+          : s.description),
     );
   }
   private edit(group: boolean) {
@@ -801,6 +897,11 @@ export class MissionPanel {
       m = s.mission!;
     if (group) {
       const f = s.formations[this.selected];
+      if (m.engine) {
+        const value = pick('armor').value;
+        if (value === 'light' || value === 'reinforced') f.protection = value;
+        else delete f.protection;
+      }
       f.drill = pick('drill').value as Drill;
       f.duty = pick('duty').value as Duty;
       if (f.unitType === 'cavalry') f.rider = pick('rider').value as Rider;
@@ -808,6 +909,11 @@ export class MissionPanel {
       if (crews) f.platforms = crews;
       else delete f.platforms;
     } else {
+      if (pick('engine').value === 'command-v1') m.engine = 'command-v1';
+      else {
+        delete m.engine;
+        for (const f of s.formations) delete f.protection;
+      }
       m.kind = pick('goal').value as Mission['kind'];
       m.opening = pick('opening').value as Mission['opening'];
       m.seconds = input('limit').valueAsNumber;

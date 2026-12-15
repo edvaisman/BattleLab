@@ -7,3 +7,4 @@ export * from './missions.js';
 export * from './comparisons.js';
 export * from './capabilities.js';
 export * from './profiles.js';
+export * from './equipment.js';

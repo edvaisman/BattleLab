@@ -163,6 +163,8 @@ export interface Commanders {
 export interface FormationPlacement {
   /** Optional mission rules, independent of the cosmetic model. */
   drill?: Drill;
+  /** Optional game equipment variant, independent of drill or visual model. */
+  protection?: 'light' | 'reinforced';
   duty?: Duty;
   rider?: Rider;
   platforms?: number;
@@ -240,6 +242,8 @@ export interface Mission {
   authored?: string;
   requires?: import('./capabilities.js').Capability[];
   policy: 1;
+  /** Omitted for the original engineering fixture. */
+  engine?: 'command-v1';
   kind: 'control' | 'hold' | 'passage' | 'plazas' | 'withdraw' | 'escort' | 'reinforce';
   seconds: number;
   sustain: number;

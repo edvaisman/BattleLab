@@ -1,5 +1,11 @@
 import { sine, cosine } from './numeric.js';
-import { DIRECTIVES, MAX_JSON_BYTES, type Directive, type Mission } from '@battlelab/scenario-schema';
+import {
+  fieldProfile,
+  DIRECTIVES,
+  MAX_JSON_BYTES,
+  type Directive,
+  type Mission,
+} from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationMovement } from '../maneuver.js';
 import {
@@ -10,6 +16,9 @@ import {
 } from '../types.js';
 import { updateCrews, shareTokens } from './platforms.js';
 import { inZone, plazaX, updateClaims, scoreTick, resultText, type Pair } from './objective.js';
+import { headquarters, createFieldGroup } from './fieldState.js';
+import { CommandCombat } from './combat.js';
+import { initializeCommand } from './commander.js';
 import { MarkerGame, VISITED, IN_RANGE } from './markers.js';
 import { direct, guide } from './orders.js';
 import { findPaths } from './paths.js';
@@ -59,8 +68,13 @@ function start(w: BattleSimulation, m: Mission) {
       x = place.x;
       z = place.z;
     }
-    const count = Math.round((profile(place).stock * m.stock) / 100);
+    const p = m.engine ? fieldProfile(place) : profile(place);
+    const count = Math.round((p.stock * m.stock) / 100);
     const g = company(place, f.startAgentIdx, count, x, z, lane);
+    if (m.engine) {
+      g.profile = p;
+      g.field = createFieldGroup(place, g);
+    }
     g.post = post;
     for (let j = 0; j < f.initialCount; j++) {
       const id = f.startAgentIdx + j;
@@ -74,7 +88,7 @@ function start(w: BattleSimulation, m: Mission) {
     return g;
   });
   reserveGround(w, m, groups);
-  const s = initialState(groups, initial, m);
+  const s: MissionState = initialState(groups, initial, m);
   if (m.kind === 'reinforce' || m.kind === 'escort') {
     const index = w.formations.findIndex(
       (f) =>
@@ -88,6 +102,10 @@ function start(w: BattleSimulation, m: Mission) {
   if (m.opening === 'single' || m.opening === 'open' || m.opening === 'double' || m.opening === 'switch')
     gateOpen(w, s, 4);
   if (m.opening === 'double') gateOpen(w, s, 5);
+  if (m.engine) {
+    s.command = headquarters();
+    initializeCommand(w, s, m);
+  }
   return s;
 }
 export class MissionRules {
@@ -95,7 +113,7 @@ export class MissionRules {
   readonly flags: Uint8Array;
   readonly passing: Passing;
   readonly carried: Uint8Array;
-  private readonly game: MarkerGame;
+  private readonly game: MarkerGame | CommandCombat;
   private readonly council = new Council();
   constructor(
     w: BattleSimulation,
@@ -104,7 +122,7 @@ export class MissionRules {
     this.passing = new Passing(w.agentCount);
     this.flags = new Uint8Array(w.agentCount);
     this.carried = new Uint8Array(w.agentCount);
-    this.game = new MarkerGame(w.agentCount);
+    this.game = spec.engine ? new CommandCombat(w.agentCount) : new MarkerGame(w.agentCount);
     this.current = start(w, spec);
     this.count(w, false);
   }
@@ -193,7 +211,7 @@ export class MissionRules {
       z += a[j + 1];
       energy += w.stamina[i];
       stock += w.ammo[i];
-      const point = move.slot(f, w.slotIndex[i], a[j], a[j + 1], cos, sin);
+      const point = move.slot(f, w.slotIndex[i], a[j], a[j + 1], cos, sin, g.field?.sections);
       const dx = point.x - a[j],
         dz = point.z - a[j + 1];
       error += Math.min(50, Math.sqrt(dx * dx + dz * dz));
@@ -220,6 +238,12 @@ export class MissionRules {
       Math.min(1, 1 - error / n / Math.max(12, Math.min(29, f.depth + 10)) - 0.2 * g.strain),
     );
     f.morale = 20 * (n / f.initialCount) - g.strain * 18 - 12 * (1 - f.cohesion);
+    if (g.field) {
+      const status = g.field;
+      status.stress = Math.max(0, status.stress - (g.pressureUntil > w.tick ? 0.008 : 0.035));
+      f.morale -= 9 * status.stress + 5 * (1 - f.avgStamina);
+      if (status.stress >= 0.42) status.stats.suppressed++;
+    }
     f.moraleBand = f.isRouting ? 'routing' : f.morale < 0 ? 'wavering' : f.morale < 8 ? 'shaken' : 'steady';
     if (g.riding && f.avgStamina < 0.16) {
       g.riding = false;
@@ -255,6 +279,7 @@ export class MissionRules {
     for (const f of w.formations) {
       const g = s.groups[f.index],
         side = f.armyId;
+      if (g.field) g.field.inside = 0;
       const exit =
         f.isRouting && t.enclosure && t.insideFort(g.homeX, g.homeZ)
           ? t.enclosure.rearZ + 12
@@ -300,6 +325,7 @@ export class MissionRules {
         const zone = score.zones[score.zones.length === 1 ? 0 : x < -90 ? 0 : x < 0 ? 1 : x < 90 ? 2 : 3];
         if ((x - zone.x) ** 2 + (z - zone.z) ** 2 <= (zone.radius + 20) ** 2) this.flags[i] |= IN_RANGE;
         if (!inZone(zone, x, z)) continue;
+        if (g.field && !this.carried[i] && zone === score.zones[g.post]) g.field.inside++;
         zone.inside[side]++;
         if (f.index === score.requiredGroup) score.requiredInside++;
         score.inside[side]++;

@@ -34,6 +34,7 @@ export interface Crew {
   uses: number;
 }
 export interface Company {
+  field?: import('./fieldState.js').FieldGroup;
   profile: Profile;
   homeX: number;
   homeZ: number;
@@ -297,7 +298,9 @@ export interface Report {
   x: number;
   z: number;
 }
-export type MissionState = ReturnType<typeof initialState>;
+export type MissionState = ReturnType<typeof initialState> & {
+  command?: import('./fieldState.js').Headquarters;
+};
 
 export function record(s: MissionState, tick: number, group: number, kind: Entry['kind'], text: string) {
   if (s.entries.length >= 80) s.entries.shift();
