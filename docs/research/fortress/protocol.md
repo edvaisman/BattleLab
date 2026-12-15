@@ -1,0 +1,26 @@
+# Fortress balance and engine comparison protocol
+
+This is a game design experiment. All quantities are fictional. The decision is whether to keep the browser simulation or move to a native foundation. No production change or migration is part of the experiment.
+
+## A. Does the released game reward defending the fortress?
+
+Freeze the browser reference at V2.1.0 (`99b0f9d`). Run the unmodified TypeScript simulation without rendering or history, 20 Hz, until its own decision or 1,200 simulated seconds. Retain failures, stalemates and timeouts separately. Do not resolve a timeout by comparing remaining counts.
+
+Primary comparison, specified before the sweep:
+
+- Use Grand Siege (5,000 vs 5,000) with both original commanders. Vary only the world seed. Leave terrain seed and condition-independent deployment fixed within each comparison.
+- Compare the intact fortress with the same hilltop and all nine front segments already open at tick zero. Keep side and rear walls and the enclosure flag. This estimates the effect of the **front barrier and its game rules**. The result includes the way orders respond to openings. It does not isolate elevation or the value of a fortress on another map.
+- Also start with only front segments 4 and 5 open, the usual openings in the shipped scenario. Compare the initial delay separately from the remaining geometry. The siege role stands by after two openings in all three conditions. No time, hit point, ability or winner overrides.
+- Use 64 distinct positive seeds from the V2.1 random generator initialized with the string `fortress/v1/confirm`, sampled in [1, 2147483648). Exclude the two published seeds and any duplicates. Run all three conditions for each seed. Keep the known preset seed as a separate reproduction, never as a statistical replicate. Pair by actual seed, regardless of job order. Paths consume different random draws after diverging.
+- The primary measure is the fraction of all runs won by the garrison. A provisional **substantial** advantage requires a garrison win rate of at least 65% under intact conditions and a paired improvement of at least 15 percentage points over the open front. Also require a 95% Wilson lower bound above 50% for the intact rate and evidence of a positive change by a two-sided exact paired sign test at 5%. These are proposed product thresholds, not historical facts. Treat a material share of unresolved runs (>5%) as an inconclusive balance result.
+- Secondary analyses are descriptive. Cross the custom attacking general (100 aggression, 100 creativity, 50 discipline) with the Disciplined defending general (45, 25, 95) in a 2 × 2 design including both original controls. Repeat the three wall states. These profiles change both deployment and decisions. A comparison between the two saves alone changes **both** generals. Repeat the original controls on the smaller 1,130 vs 900 preset as a separate test of applicability. Do not pool scenarios, commander cells or within-seed wall states as independent observations.
+- Record opening, first entry, first loss, duration, losses, withdrawals, routing, intact-wall violations, separation, edge occupancy and completion. Use authoritative ending digests for same-build reruns. Report sampling resolution, CPU conditions and any differences in initial conditions. Timings here schedule the workload, they do not measure rendered performance.
+- Keep army order and authored compositions fixed. Matched seeds control the input, not all later draws. Distinct force compositions, initial health and order effects remain potential explanations for an absolute win rate. Check symmetry separately. Extend the experiment with a fresh, named seed set if a finding needs further testing. Never append draws just until a significance threshold is met.
+
+## B. Which foundation makes credible behavior easier?
+
+Run a smaller fictional objective on both engines with a shared manifest, placements, units, obstacle dimensions, observation cadence, decision rules and end condition. Record differences in native movement, collision and time integration. Include open and obstructed controls, order interruption and recovery, hidden or lost contacts, limited energy, distinct foot and mounted behavior, contextual protection and a time limit. Measure the actual passage and decisions. A scripted order is evidence of an interface only. Replay the same seeds independently. Include a swapped or reflected control and test whether the claimed mechanism disappears when disabled.
+
+Use the official unmodified Recoil 2026.09.03 binary, normal game extensions and original or verifiably licensed content. Measure native contributions separately from custom code. Use the existing BattleLab headless core or its directly reused components, recording any bypasses. Distinguish the released model in A from research extensions in B. Do not rank engines by comparing unlike rosters, different win conditions, requested speed caps or startup time.
+
+Prefer a switch only if the complete native test demonstrates substantial savings in foundational work, credible behavior, an affordable content path, reproducibility and an acceptable path to inspection and delivery. Report failures and partial gates. Preserve the live browser build and wait for the owner's platform decision before starting V3.
