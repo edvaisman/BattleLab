@@ -2,9 +2,11 @@
 
 ## Reusable foundation acceptance design — 15 December 2026
 
-The owner-requested [scenario and capability specification](docs/research/v3-scenario-suite.md) defines six complementary scenario families, eight small mechanism fixtures, controlled variants, fidelity priorities, scale qualification and a new-scenario extension test after core freeze. It is a proposed design, not implemented scenarios or measured results. The initial infantry/mounted playable slice remains small; the complete reusable land foundation also needs a narrow crew/platform proof before its capabilities are claimed broadly.
+The owner-requested [scenario and capability specification](docs/research/v3-scenario-suite.md) now makes main field/fortress battles approximately 4,000–8,000 people total, with selected 8,000–10,000 checks. Small scenes are diagnostics, not completion evidence for group dynamics. S5 requires a connected 2,000-person/60-vehicle district and 4,000-person/120-vehicle check beyond its local platform fixture. S6 fixes a synthetic 40-person Marine roster and sweeps 100–8,000 opponents from existing eras, with conditional hold outcomes and assigned-versus-engaged counts.
 
-Use this document when reconciling the next implementation handoff after the independent foundation investigation finishes. It does not replace or interrupt that investigation. Production has now released V2.1.0 at main commit 99b0f9d; the older checkpoint notes on this research branch are historical. The unchanged research source at 685305b passed frozen install, typecheck, 108 tests and build before this documentation update. No runtime or asset changes were made and no proposed scenario was executed.
+The six families, eight mechanism fixtures and post-freeze group-scale extension test remain the compact structure. These are proposed workloads, not implemented scenarios or measured capacities. A small initial engine/infantry/mounted proof remains staging; it does not qualify the completed foundation. The prompt and roadmap point to the updated acceptance sizes.
+
+Use this document when reconciling the next implementation handoff after the independent foundation investigation finishes. It does not replace or interrupt that investigation. Production has now released V2.1.0 at main commit 99b0f9d; the older checkpoint notes on this research branch are historical. The unchanged research sources at 685305b and then 9de1b09 passed frozen install, typecheck, 108 tests and build before their respective documentation updates. No runtime or asset changes were made and no proposed scenario was executed.
 
 ## V3 implementation prompt — 15 December 2026
 

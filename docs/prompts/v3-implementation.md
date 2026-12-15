@@ -1,8 +1,10 @@
 # BattleLab V3 — credible tactical behavior on an open foundation
 
-Continue BattleLab in https://github.com/edvaisman/BattleLab. Implement the next major version, starting with a bounded engine proof and then proceeding on the selected foundation. Work autonomously through implementation and verification; produce a playable V3 candidate and a complete GitHub handoff.
+Continue BattleLab in https://github.com/edvaisman/BattleLab. Reconcile the investigations and current repository state first, resolve any remaining bounded engine proof, then implement the next major version on the selected foundation. Work autonomously through implementation and verification; produce a playable V3 candidate and a complete GitHub handoff.
 
-The first candidate has a small reference roster: two distinct historical infantry profiles, mounted missile troops, mounted shock troops and a modern dismounted team. Deliver one Mongols-versus-Marines preset, two comparable-period or role-contrast scenarios, and small regression maps. Finish this coherent scope before adding more factions, vehicles, campaign systems or a new freeform terrain editor.
+**Latest owner acceptance refinement:** Read [the scenario and capability suite](../research/v3-scenario-suite.md). Its group-scale workloads supersede earlier small main-battle counts. Small scenes remain necessary engine/mechanism diagnostics, not the finished product.
+
+Start with two historical infantry profiles, mounted missile troops, mounted shock troops and a modern dismounted team. Then qualify the six reusable families: field/fortress battles of roughly 4,000–8,000 people total with selected 8,000–10,000 checks; connected urban district tests at 2,000 people/60 vehicles and 4,000/120; and a fixed synthetic 40-person Marine roster versus growing forces from existing eras. Add the crewed-gun and narrow ground-platform capabilities needed for this suite before expanding content breadth. Campaign systems, complex interiors, extreme scale and a freeform terrain editor remain later work.
 
 ## 1. Product goal and authority
 
@@ -21,9 +23,11 @@ This instruction supersedes the old V3 priority of 100,000-agent GPU compute and
 
 V3 development may proceed in isolation while V2.1 owner/release checks remain open. Preserve those release gates; do not present pending checks as passed. Do not stop implementation merely to wait for a manual playtest.
 
-## 2. Start from the completed investigation
+## 2. Reconcile the investigations and current repository state
 
-Fetch the repository and inspect current state rather than assuming main contains the latest work. At this handoff, main is V2.0; `feat/astra-v2.1` contains the movement repairs. Research is on `research/v3-open-engine-evaluation`, with evidence pinned at commit `57b10ea47bf7810ea1d4722e1eb690e4f1fea909`.
+Fetch the repository and inspect current branches, releases and work ownership. At the 15 December 2026 documentation update, production has released V2.1.0 at main commit `99b0f9d17e44adf0d2c02b5f0ab7e492c1f0541d`. The earlier engine investigation is on `research/v3-open-engine-evaluation`, with historical evidence pinned at `57b10ea47bf7810ea1d4722e1eb690e4f1fea909`; that is not the current production baseline.
+
+Before executing this handoff, finish and inspect the independent investigation on `feat/astra-foundation-benchmarks`, then reconcile its findings with the earlier research and the scenario suite. Reuse applicable completed probes and results. Do not duplicate that investigation or treat the older candidate recommendation as a decision that overrides newer evidence.
 
 Read AGENTS.md, HANDOVER.md, ROADMAP.md, the architecture documentation, and these files from the research branch:
 
@@ -35,16 +39,16 @@ Read AGENTS.md, HANDOVER.md, ROADMAP.md, the architecture documentation, and the
 
 If the research directory is absent from your checkout, retrieve that branch/commit. Recover repository work from GitHub if temporary workspace files are missing. Run the applicable existing baseline before implementation and record which source revision it tested.
 
-Do not repeat the engine catalogue or replace executed evidence with README claims. Relevant findings:
+Do not repeat the engine catalogue or replace executed evidence with README claims. The following are earlier observed findings, tied to their recorded revisions. Check the current source and independent results before carrying an old defect or limitation forward as a current fact:
 
 - V2.1 has substantial formation/retreat repairs and a passing 108-test baseline. Its current projectile resolver nevertheless exhibits endpoint tunneling and descending-only body collision; its capability model lacks important cross-era semantics.
 - Legiomachia has working mounted controllers, but stock Mongol definitions fail to activate archery; group retreat and phalanx-specific wiring have separate defects. Treat it as a selective donor, not an automatically reliable replacement.
 - FLANKS builds, passes six headless integration tests and completed a 4,000-soldier, 90-second observation. Its implemented repertoire is four foot roles. Those results do not establish cavalry, modern combat, or its advertised maximum scale.
 - Recoil executed a repeatable native movement/order/visibility fixture. Historical combat, human/horse animation and BattleLab integration remain unproved. Its existing robot probe is not the V3 acceptance test.
 
-## 3. First milestone: a bounded Recoil proof and a foundation decision
+## 3. First milestone: resolve remaining proof and make the foundation decision
 
-Give Recoil the first native proof. Use a pinned version, a small map with known traversable areas and occluders, simple licensed assets, and ordinary game-level extensions. Use its native facilities wherever suitable. Do not start by forking engine internals or building another navigation/collision engine inside it.
+Use the reconciled investigation evidence from section 2. If the following native extension questions remain open, give Recoil the first bounded proof; reuse any equivalent completed proof instead of rebuilding it. Use a pinned version, a small map with known traversable areas and occluders, simple licensed assets, and ordinary game-level extensions. Use its native facilities wherever suitable. Do not start by forking engine internals or building another navigation/collision engine inside it.
 
 Use dozens of agents and minimal, inspectable policies to prove the extension paths. A scripted state transition can establish feasibility here; it does not satisfy the later autonomous behavior tests. Full doctrine tuning and information/command depth follow foundation selection. Build one small connected scenario demonstrating:
 
@@ -97,13 +101,13 @@ Start with a small reference roster that proves these behaviors:
 
 Share physical rules where appropriate. Distinct equipment, training and policies should create the differences. Do not invent ethnicity-based combat bonuses or portray doctrine as flawlessly executed in every circumstance. Tie consequential rules to sources, reconstruction notes or explicit abstractions.
 
-## 6. Stage Mongols versus Marines after the mechanisms work
+## 6. Stage the Marine-versus-era size sweep after the mechanisms work
 
-Use this as an integration stress case after small mechanism tests and a few comparable-period encounters. Do not tune the model to produce a predetermined winner or an equal win rate.
+Use this after mechanism tests, the exact Marine-profile peer control and the reused opponents qualify. Keep Mongols as a leading example, and reuse classical, medieval, Napoleonic and WWII profiles from the suite. Freeze a synthetic 40-person Marine roster; vary opponents through the declared 100, 250, 500, 1,000, 2,000, 4,000 and 8,000-person ladder where runtime capacity qualifies. Do not tune the model to produce a chosen winner or equal win rate.
 
-Create a versioned baseline manifest: a researched thirteenth-century Mongol force profile with explicitly selected mounted roles, against a dated, documented modern dismounted Marine element. State counts, equipment, group structure, mission, map scale, starting awareness/readiness, carried resources and duration. Start with fixed daylight, finite ammunition, no automatic resupply and no off-map support. Air, artillery, vehicles or other assistance require explicit later attachments.
+Create a versioned baseline manifest: a researched thirteenth-century Mongol force profile with explicitly selected mounted roles, against a dated, documented modern dismounted Marine element. State counts, equipment, group structure, mission, map scale, starting awareness/readiness, carried resources and duration. Start with fixed daylight, finite ammunition, no automatic resupply and no off-map support. Keep the Marine roster and its permitted support fixed. Added Marine aircraft, artillery, vehicles or other assistance require explicitly named variants. Preserve any guns or vehicles already declared in the selected opponent era's qualified roster and composition rule.
 
-Use terrain with room to maneuver and leave. Begin with one bounded objective and a few parameter variants that reveal the model's important mechanisms. Additional mission families follow the first candidate. Do not silently equate an isolated Marine element with all supporting capabilities of a modern military.
+Use terrain with room to maneuver and leave. The primary comparison is a declared hold mission, initially proposed at 20 simulated minutes, with fixed supplies, knowledge, terrain and opponent composition/deployment rules. Report outcomes versus opponent size, alongside assigned, arrived, engaged and withdrawn counts. Holding against an assigned force is not defeating every member. Unsupported larger sizes are untested workloads, not military conclusions. Keep selected terrain, ammunition and passage variants separate; follow the suite for compact sampling and nonmonotonic outcomes. Do not give an isolated Marine element the undeclared support of a modern military.
 
 Clearly label documented facts, disputed evidence, reconstruction and game abstractions. Use a verified equipment snapshot rather than calling an old roster current. Treat unfamiliar-threat and mount responses as uncertain assumptions. Repeated random seeds measure stochastic variation within a model; separately vary a few consequential assumptions.
 
@@ -129,7 +133,7 @@ Define observable pass/fail expectations before tuning each behavior. Extend the
 - Complete encounters and a continuous stress fixture of at least 20 simulated minutes with scripted order changes and no world resets. Test repeated reset/load cycles separately for leaks; ordinary encounters may terminate earlier. Check resource/memory growth and late movement behavior, not merely startup.
 - The actual launch/save/load/replay flow through automated checks, with scripted captures for owner review. Log failed and blocked checks honestly.
 
-Start with small inspectable scenes. After they pass, benchmark complete representative scenarios around 1,000 and 4,000 individually simulated combatants, with declared hardware, build settings and fidelity. These are measurement targets, not permission to claim unsupported real-time capacity. Retain the largest demonstrated usable scale, identify bottlenecks and optimize while preserving behavior. Defer 100k GPU and million-agent aggregation work.
+Start with small diagnostics, then qualify the suite's main group-battle sizes. Increase independently tasked formations, fronts/objectives and command/traffic interactions, not only headcount. Verify the 2,000-person urban district and 4,000-person repeat with vehicles, and selected 8,000–10,000-person field/passage workloads. Declare hardware, build and fidelity, and report watchability as well as headless completion. These are targets, not existing performance claims; an unmet target stays open and cannot be replaced silently by a small successful extract. Run continuous 20-minute stress at representative group scale without resets. Defer 100k GPU and million-agent aggregation.
 
 Initially keep one simulated person equal to one person; declare mounted representation. Report represented, individually simulated, present, living, incapacitated, withdrawn and rendered counts with consistent meanings. Never infer survivor counts from allocated records or compare unlike workloads as engine benchmarks.
 

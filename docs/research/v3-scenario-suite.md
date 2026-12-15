@@ -4,6 +4,8 @@
 
 **Purpose:** Make it straightforward to ask, “What if these forces fought in this situation, with these constraints?” and watch a coherent, inspectable encounter. Qualify the shared foundation across a useful range of land battles; avoid building six unrelated demonstrations.
 
+**Owner scale refinement, 15 December 2026:** Main acceptance battles now use thousands of people and multiple independently controlled formations. Tiny scenes remain diagnostics, not proof of the desired group dynamics. S5 requires connected-district qualification beyond a small armored-column fixture. S6 fixes a platoon-sized Marine force of 40 people and varies opponents from hundreds into thousands across the existing eras. These requirements supersede the earlier small main-scenario counts.
+
 This supplements the [V3 implementation prompt](../prompts/v3-implementation.md) for the next handoff. It does not interrupt or replace the independent foundation investigation on the separate foundation-benchmarks branch. Complete and inspect that investigation before reconciling the implementation handoff. The initial playable slice can remain the small infantry/mounted roster already proposed. The broader suite below defines when we may call the land-battle foundation reusable.
 
 ## 1. Recommended scope and definition of completion
@@ -37,24 +39,26 @@ Passing software tests cannot by itself validate a counterfactual casualty ratio
 
 ## 2. The six families
 
-Use one compact base scene per family. Counts include every person once, including platform crews. Mounts, guns and vehicles are reported separately. The same person must not be counted again on dismounting or leaving a vehicle.
+Use one reusable battlefield design per family, with a main group-scale acceptance scene and smaller diagnostic extracts where useful. Counts include every person once, including platform crews. Mounts, guns and vehicles are reported separately. The same person must not be counted again on dismounting or leaving a vehicle.
 
-| ID  | Family                                                   |                                                        Proposed base size | Primary question                                                                                      |
-| --- | -------------------------------------------------------- | ------------------------------------------------------------------------: | ----------------------------------------------------------------------------------------------------- |
-| S1  | Pikes versus maniples, around the second century BCE     |                                                     256 versus 256 people | Do different infantry systems behave differently through formation, reach, facing and local maneuver? |
-| S2  | Shield wall on a ridge, inspired by 11th-century warfare |                                  300 defenders versus 300 mixed attackers | Do protection, combined pressure, shock cavalry, cohesion and pursuit discipline interact?            |
-| S3  | Line, square and guns, around 1809–1815                  |                 Approximately 600 people per side, plus a few crewed guns | Can units face a real tradeoff among formation, firepower, protection and mobility?                   |
-| S4  | Gate, bridge and changing routes                         |     Approximately 160 attackers versus 80 defenders; reuse S2 or S3 units | Can contested movement survive bottlenecks, topology changes, reinforcements and withdrawal?          |
-| S5  | A road through a village, WWII-inspired                  | Approximately 48 versus 64 people, one transport and one armored platform | Do peer firearms, information, cover, small teams and crew/platform dependencies work together?       |
-| S6  | Mongols versus Marines                                   |        Synthetic 40-person Marine detachment versus 400 mounted opponents | Does the same model remain coherent under severe technological and doctrinal asymmetry?               |
+| ID  | Family                                                          |                                                                                            Main acceptance workload | Primary question                                                                                |
+| --- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------: | ----------------------------------------------------------------------------------------------- |
+| S1  | Pikes versus maniples, around the second century BCE            |                                                                                     About 2,000 versus 2,000 people | Do distinct infantry systems coordinate fronts, wings, gaps and reserves?                       |
+| S2  | Shield wall on a ridge, inspired by 11th-century warfare        |                                                                  About 2,000 defenders versus 3,000 mixed attackers | Do protection, several attack groups, cavalry recovery and pursuit interact at formation scale? |
+| S3  | Line, square and guns, around 1809–1815                         |                                          About 4,000 people per side, including crews; initially 8–12 guns per side | Can several infantry/cavalry formations and batteries coordinate competing threats?             |
+| S4  | Gate, bridge and changing routes                                |                                                   About 3,000 attackers versus 1,500 defenders, reusing S2/S3 units | Do several formations survive simultaneous contested passage, reinforcement and withdrawal?     |
+| S5  | Village fixture and connected urban district                    | Main district: 1,200 versus 800 people, plus 60 vehicles total; larger check: 2,400 versus 1,600, plus 120 vehicles | Do local platform mechanics compose into concurrent urban group operations?                     |
+| S6  | A Marine platoon-sized detachment versus forces from other eras |               Fixed synthetic 40-person Marine roster versus 100, 250, 500, 1,000, 2,000, 4,000 and 8,000 opponents | Under fixed conditions, how does hold success change with opponent era and force size?          |
 
-The numbers are deliberately synthetic. A 256-person Roman contingent is not presented as a full legion, and a 40-person Marine fixture is not asserted to be an official platoon table. Each implemented manifest must state its exact roster, date and departures from a documented organization.
+The numbers are synthetic workload targets, not historical establishments, balance claims or measured capacity. A roughly 2,000-person Roman force is not labeled a full legion, and a 40-person Marine fixture is not asserted to be an official platoon table. Except for the fixed 40-person Marine roster, exact manifests may use nearby counts to preserve complete, appropriately organized groups; report actual counts and departures from documented organization.
 
-Compact fixtures must preserve enough rank depth, frontage and command structure to exercise the claimed behavior. Reducing a historical formation to a handful of people does not preserve every property of the full formation.
+Preserve enough rank depth, frontage, subordinate commands and reserves to exercise the claimed behavior. Reducing a historical formation to a handful of people does not preserve every property of the full formation. Equally, increasing two blobs from 200 to 2,000 people does not establish army-level coordination.
+
+For S1–S4, use at least eight independently orderable maneuver formations per side in the main workload, with appropriate subordinate groups and support elements. Keep the selected organization plausible for its profiles. Record parent commands, independent maneuver groups and constituent teams separately. Require concurrent tasks across a front or several approaches, a separately controlled reserve and a local setback that can affect another group. S5 has its own district criteria; S6 deliberately keeps the Marine side small.
 
 ### S1 — Pikes versus maniples
 
-**Scene.** A coherent Macedonian-style pike formation and several Roman Republican-style sword-and-shield subunits contest a shallow ridge or passage. Start with the same total headcount so that the organization contrast is easy to inspect, without implying equal combat value.
+**Scene.** Approximately 2,000 people per side: several Macedonian-style pike blocks face Roman Republican-style sword-and-shield formations across a ridge or passage. Include distinct center and wing tasks, adjacent groups and a separately controlled reserve. Similar headcount makes the organization contrast inspectable without implying equal combat value. A selected 4,000-versus-4,000 repeat checks these contracts across a broader front; the old 256-versus-256 scene can remain a diagnostic extract.
 
 **Required behavior.**
 
@@ -70,7 +74,7 @@ Compact fixtures must preserve enough rank depth, frontage and command structure
 2. The same approach with a shallow depression or obstruction that breaks alignment.
 3. The same forces with a lateral threat and an available reserve.
 
-**Observe.** Frontage, formation-slot error, engagement by rank, facing at contact, reserve decisions, unsupported sections, time to reform and reason for withdrawal.
+**Observe.** Frontage, formation-slot error, engagement by rank, facing at contact, reserve decisions, unsupported sections, time to reform and reason for withdrawal. Also record whether a local breakthrough, retreat or blocked wing changes neighboring orders and reserve allocation through observations or reports. A large headcount with only one active command per army does not satisfy the group gate.
 
 **Acceptance.** The model must expose the claimed mechanism: disrupted alignment changes usable frontage/support; doctrine changes decisions when physical capabilities are held fixed in a diagnostic control. Do not require Romans to win every rough-ground run or pikes to win every level-ground run.
 
@@ -78,7 +82,7 @@ Compact fixtures must preserve enough rank depth, frontage and command structure
 
 ### S2 — Shield wall on a ridge
 
-**Scene.** Approximately 300 shield-bearing defenders hold a slope against an illustrative mix of 120 archers, 120 foot troops and 60 shock cavalry. Use a sourced 11th-century equipment and organization profile. This is a mechanism test inspired by Hastings, not a reconstruction of its strengths, exact tactics or result.
+**Scene.** Approximately 2,000 shield-bearing defenders hold a broad slope against an illustrative 3,000-person force: 1,200 archers, 1,200 foot troops and 600 shock cavalry. Divide these into several attack/defense groups, wings and reserves, with room to recover and redeploy. Use sourced 11th-century profiles. This is inspired by the mechanisms of Hastings, not a reconstruction of its strengths, exact tactics or result. A selected 4,000-versus-6,000 repeat is the 10,000-person formation/congestion check; the old 300-versus-300 version is only an optional diagnostic.
 
 **Required behavior.**
 
@@ -105,7 +109,7 @@ Compact fixtures must preserve enough rank depth, frontage and command structure
 
 ### S3 — Line, square and guns
 
-**Scene.** Two Napoleonic-style detachments contest a road junction with a low ridge, a few obstacles and room to maneuver. Each has line infantry, a smaller light-infantry element, cavalry and a few guns. Approximately 600 people per side is a workload proposal; crews count within those totals.
+**Scene.** Approximately 4,000 people per side contest a road junction and adjacent terrain. Each force contains several line-infantry formations, light infantry, cavalry, reserves and initially 8–12 crewed guns. Crews count within the people total. Provide simultaneous local engagements and enough frontage for one formation's choice to affect its neighbors. One square facing one cavalry unit is only a diagnostic. The exact roster is a synthetic workload, not a historical establishment.
 
 **Required behavior.**
 
@@ -133,7 +137,7 @@ Keep a representative combined-arms base run, then use these controls to establi
 
 ### S4 — Gate, bridge and changing routes
 
-**Scene.** Reuse existing fortress assets and S2/S3 units. An illustrative 160-person attacking force attempts to enter and hold an objective against 80 defenders. Use one narrow entrance, a second potential route and a valid withdrawal exit.
+**Scene.** Reuse existing fortress assets and S2/S3 units. Approximately 3,000 attackers attempt to enter and hold objectives against 1,500 defenders. Several formations use a narrow entrance and a second potential route while reserves, defenders and withdrawal traffic have their own tasks. A selected 6,000-versus-3,000 run checks heavier contested traffic. Preserve the 160-versus-80 extract only for diagnosing local navigation or combat defects.
 
 **Required behavior.**
 
@@ -159,11 +163,15 @@ For pure infrastructure fixtures, an externally timed gate event is legitimate a
 
 **Acceptance.** Check all relevant barrier faces, not only the front plane. In an unopposed positive control with a verified traversable route, arrival within the declared fixture-specific time/tolerance is mandatory. An intelligible blocked-state response passes only the deliberately unreachable negative control, or a battle condition with a verified obstruction/opposing pressure. A defensive victory caused by a navigation defect fails this test regardless of the final score.
 
-### S5 — A road through a village
+### S5 — A village fixture and a connected urban district
 
-**Scene.** A small WWII-inspired encounter between approximately 48 and 64 people. One side escorts a transport through an exterior village corridor; the other contests passage. Include one armored platform and a crewed weapon using explicitly dated profiles. Start with streets, low walls, vegetation, a ridge and opaque building footprints. Room-clearing, stairways and multilevel interiors are deferred.
+**Local fixture.** Retain the WWII-inspired encounter between approximately 48 and 64 people, with a transport, an armored platform and a crewed weapon. It isolates local movement, cover, observation and crew mechanics. It does not qualify mechanized operations across a city.
 
-**Why this is necessary.** An ancient-versus-modern encounter may end before modern team behavior has been exercised. A peer firearm encounter gives observation, suppression, cover, reload and coordinated movement repeated opportunities to matter. The small platform addition tests an architectural boundary that a future “knights versus a tank” request would otherwise expose late.
+**Main acceptance scene.** Use a connected exterior district with approximately **1,200 versus 800 people and 36 versus 24 vehicles**: **2,000 people and 60 vehicles total**. Every crew member/passenger is counted once within the people total. Include approximately **40–60 independently tasked maneuver and support groups**, reporting parent commands and constituent teams separately. These are synthetic engineering workloads, not historical force ratios.
+
+Use streets, exterior cover, vegetation, ridges and opaque building footprints. Room-clearing, stairways and multilevel interiors remain deferred. The supported claim is exterior district maneuver at the tested scale, not a complete model of conquering an inhabited city.
+
+**Why this is necessary.** A peer firearm encounter gives observation, suppression, cover, reload and coordination repeated opportunities to matter. The small platform test establishes local interfaces; the district establishes whether they compose under concurrent demand. Repeating the same column on independent roads would miss competing routes, objectives, reserves and supply movements.
 
 **Required behavior.**
 
@@ -184,17 +192,44 @@ For pure infrastructure fixtures, an externally timed gate event is legitimate a
 
 The fourth is a tiny scripted setup for a dependency contract, not an additional large battle.
 
-**Modern-profile control.** Before S6, substitute the exact Marine profile selected for that encounter into this map against a compatible peer firearm profile. Reuse the same objectives and observation/cover checks. WWII units alone do not validate a later Marine organization, weapon package or doctrine. This is a roster variant, not a seventh map or scenario family.
+**Required district qualification.**
+
+- At least three usable avenues linked by lateral routes, four separated objectives and a constrained shared passage with a usable alternative.
+- Concurrent activity on at least two avenues, independent reserves and several contested local situations.
+- A route or objective change after groups are moving or queued. Waiting, rerouting and reassignment preserve coherent order ownership.
+- A reserve movement and finite supply delivery that overlap other friendly traffic, with explicit stock and transfer actions.
+- Local knowledge and reports across parent commands and subordinates. One group's contact does not reveal every opponent to the whole force.
+- A later withdrawal, regroup or reassignment that tests stale orders and accumulated congestion.
+
+A required larger check uses approximately **2,400 versus 1,600 people and 72 versus 48 vehicles**: **4,000 people and 120 vehicles**, with more independently tasked groups as well. Run separate variants for more usable district at comparable local density and more demand on the same district. Do not multiply every local diagnostic by every size.
+
+Record independent/concurrent groups, order revisions, report age, route/queue progress, reserve allocation, supplies and withdrawal, alongside vehicle/people counts. Also record usable road length, passage widths and local traffic density; average population per map area is insufficient.
+
+The verified unopposed positive control must complete within predeclared bounds. Queues with available downstream capacity must progress; justified waiting exposes a cause and recovery condition. Under deliberately excessive demand, mission failure can be legitimate. Clipping, teleportation, hidden-information targeting and endless stale-order cycles are failures.
+
+Use the continuous 20-minute simulation-time stress contract on a representative district variant, without resets, including concurrent routes, supply/reserve traffic and late reassignment. Normal battles may terminate earlier.
+
+Passing this district does not automatically qualify an army taking an entire city. That claim needs a connected larger workload, the associated command/sustainment scope and any additional building/civilian/campaign mechanisms admitted into the model. Urban command challenges across echelons are discussed in MCTP 12-10B; the workload counts above are engineering choices, not doctrinal requirements.
+
+**Modern-profile control.** Before S6, substitute the exact Marine profile selected for that encounter into a diagnostic extract against a compatible peer firearm profile. WWII units alone do not validate a later Marine organization, weapon package or doctrine. This is a roster variant, not a seventh family.
 
 **Observe.** Exposure while moving, which contacts are actually known, age of reports, suppression without casualties, group order execution, vehicle/weapon headings, crew dependencies, passenger transitions, objective arrival and withdrawal.
 
 **Acceptance.** Hidden enemies cannot steer AI by their true live position. The vehicle has a distinct physical footprint and capability state. A supply vehicle does not generate ammunition by proximity unless a declared transfer action and stock exist.
 
-### S6 — Mongols versus Marines
+### S6 — A fixed Marine detachment versus forces from other eras
 
-**Scene.** A synthetic 40-person Marine detachment against 400 mounted opponents, as an initial integration workload rather than a balanced match. Select one documented Marine period, such as a 2010-era package, and state the exact chosen personnel, equipment and support. Select a thirteenth-century Mongol profile with a declared mix of mounted missile and other mounted roles. Do not claim either synthetic count is a complete historical establishment.
+**Question.** Under this saved terrain, mission, supply and arrival schedule, how does a fixed platoon-sized Marine force's ability to hold its objective change as the opposing force grows from hundreds into thousands?
 
-Use the existing Mongol and Marine definitions already validated in smaller or peer-control scenes. The counterfactual itself should mostly require scenario composition.
+**Fixed force.** Freeze a synthetic **40-person Marine roster**, based on a documented period such as a 2010-era package. Specify every person's role, organization, equipment, carried stocks, readiness and permitted support. This is a test fixture, not a claim that every actual Marine platoon has exactly 40 members. The exact profile first passes S5's peer control.
+
+**Opponent eras.** Reuse one preselected qualified roster from each of: classical infantry (S1), medieval mixed forces (S2), the thirteenth-century Mongol mounted profile (S2 control), Napoleonic combined arms (S3), and WWII forces (S5). Declare the selections before examining outcomes. Mongols remain a leading example; extra eras are content selections in the same experiment family.
+
+**Opponent-size ladder.** Proposed targets are **100, 250, 500, 1,000, 2,000, 4,000 and 8,000 people**. Larger rungs require qualified runtime capacity and a declared extension rule. Smaller rungs may be added for peer profiles whose transition occurs below 100.
+
+Use a saved composition/rounding rule that adds complete groups and preserves intended organization, role proportions, doctrine and support entitlements. Report actual manifested headcounts and separately report mounts, guns, vehicles and simulated entity records. Adding more platforms must be visible in the comparison.
+
+Use the existing Marine and opponent definitions already qualified in the other families and peer controls. The counterfactual should mostly require composition. Do not rebalance these profiles to manufacture an appealing mismatch.
 
 **Baseline manifest.**
 
@@ -208,7 +243,13 @@ Use the existing Mongol and Marine definitions already validated in smaller or p
 - Initial knowledge of the opponent and assumptions about unfamiliar threats.
 - No off-map support or automatic resupply unless explicitly included. Radios do not conjure supporting forces.
 
-**Three principal variants.**
+**Primary hold mission and size controls.** Begin with one objective and a proposed **20-simulated-minute** deadline. Define the capture/breach predicate, any dwell time, required defending presence, withdrawal consequences, any separate casualty condition and priority of simultaneous terminal events. A deadline can produce a hold success because that is the declared mission; a generic timeout cannot become a victory by comparing survivors. Intentional defensive waiting is not automatically a stalemate.
+
+Across a size sweep, freeze Marine roster/stocks/readiness, mission, terrain/cover/exits, defender placement, opponent leading-edge separation and initial frontage/spacing, warning/knowledge, support permissions, uncertain-response assumptions and the opponent expansion rule.
+
+Deploy the assigned opponent force at time zero using reserved rear/depth slots on a map prepared for the largest rung. Do not change world dimensions or individual footprints. More distant groups take real time to reach contact; report that. Widening the deployment front or delivering waves is a separately named variant with explicit entry locations, release times, batch sizes and restrictions. Never turn thousands of opponents into a series of small battles with resets.
+
+**Selected situational variants.** Keep these alongside, rather than multiplying all of them across every era and size:
 
 1. **Hold:** open rolling ground, stated carried stocks, a fixed objective and a declared time limit.
 2. **Terrain:** the same forces, mission and resources with meaningful broken ground/occlusion.
@@ -225,7 +266,17 @@ Add an ammunition-only sensitivity comparison to one of these. Do not change ter
 - Mount loss, dismounting, fatigue and exits work with person accounting intact.
 - Both sides can abandon an unfavorable fight within their mission/command constraints. A force is not compelled to charge to extinction for spectacle.
 
-**Observe.** Detection and contact timeline, orders and reasons, movement paths, engagement distances, firing opportunities, protection/exposure, resources, mount state, cohort withdrawals, objective success and the assumptions that change the outcome.
+**Observe.** Detection/contact, orders and reasons, movement paths, engagement opportunities, resources, mount/platform state, withdrawal and objective progress.
+
+**Report a response curve, not a universal maximum.** For each tested era/size/condition show hold successes, failures, invalid/unresolved runs, sample size and uncertainty; time to breach/withdrawal; Marine condition and remaining ammunition; and opponent counts assigned, arrived, committed/engaged, incapacitated, dead, withdrawn and never committed. Define those metrics, including arrival at a declared operational/contact area rather than mere presence somewhere on the map. A hold at the deadline is not an observed failure time.
+
+“Held against an assigned force of 4,000 for 20 minutes” does not mean “killed or defeated 4,000.” An opponent that declined contact or had not reached the field must be visible. A verified navigation implementation defect invalidates the trial; legitimate congestion, a real obstruction or opposing pressure can affect a valid outcome. An unrun/unsupported larger rung is not evidence of a military limit.
+
+Preserve nonmonotonic results. More troops can change congestion, command load and the share reaching contact. Do not assume binary search finds one true maximum. Any later summary must say largest **tested** size meeting an explicit criterion, show the underlying curve/gaps, and retain the model's conditional uncertainty.
+
+**Compact run budget.** Start with one hold map and a small frozen seed set, such as four seeds, across the era/size grid. Use fresh predeclared larger samples for cells used to report probabilities or a claimed transition; the suite's 32-seed starting guidance applies there. Label screening-only and untested cells. This full study is not a required regression on every code change.
+
+Apply terrain, ammunition, warning or arrival-schedule comparisons to selected, predeclared cells, changing one relevant input at a time. Passage results stay separate from the hold curve. Identical seed labels alone do not guarantee paired randomness when population changes; use stable local streams where needed and state the comparison method.
 
 **Acceptance.** No chosen winner or 50/50 balancing target. An uneven encounter can be an informative result. Unfamiliar-weapon response, horse behavior and adaptation must be named uncertain assumptions; no automatic “ancients panic at the first shot” or “horses ignore everything” rule.
 
@@ -250,7 +301,7 @@ P = a primary acceptance opportunity; R = exercised through reuse. The matrix do
 
 Global checks for replay, accounting, hidden-state leakage, long-run movement and rendering independence apply across the suite.
 
-A seventh historical showcase adds little if it repeats the same interactions. Spend the effort on a boundary condition, causal control or unsupported capability instead.
+A seventh historical showcase adds little if it repeats the same interactions. Spend the effort on a boundary condition, causal control or unsupported capability instead. Required scale comparisons remain variants of these six families and must add concurrent group decisions and shared constraints, not merely rendered bodies.
 
 ## 4. Eight tiny mechanism fixtures
 
@@ -326,6 +377,8 @@ Separate physical capability, training/doctrine, mission/orders and perceived si
 
 Give orders a clear owner. A group or subgroup chooses a plan; local movement executes it with footprint, terrain and collision constraints. Interruption, cancellation, recovery and obsolete-order invalidation are first-class behavior.
 
+Above local movement, support enough force-level coordination to assign fronts/sectors/objectives, preserve a reserve, respond to a reported local setback and resolve shared-route demand. Simple, inspectable policies suffice. Thousands of individuals following one nearest-enemy rule do not. Growing a force must grow its organization and decision workload as well as its population.
+
 Support organization levels sufficient for formation, subgroup and individual roles. Named groups can differ in autonomy and communication. A leader's loss changes coordination through explicit rules, not automatic universal annihilation.
 
 Travel direction, body/mount facing and weapon orientation must be separable where capabilities permit. This enables moving archery, withdrawal while watching a threat, turret movement and directional protection without joint-level physics.
@@ -389,30 +442,46 @@ Simple horses with readable gait, turn and mounted-fire states can qualify. Stat
 
 ## 8. Scale and long-play stability
 
-| Tier                   |                                 Proposed workload | Purpose                                                   |
-| ---------------------- | ------------------------------------------------: | --------------------------------------------------------- |
-| Mechanism fixtures     |         Usually 2–32 people plus relevant objects | Isolate interactions and boundary conditions              |
-| Inspectable encounters |                             Roughly 48–256 people | Understand group behavior and decision traces             |
-| Main scenario suite    |                          Roughly 100–1,500 people | Complete missions with multiple roles and groups          |
-| Representative load    | Approximately 4,000 individually simulated people | Test sustained contact, group coordination and congestion |
-| Optional later stress  |                    Approximately 10,000 and above | Establish practical capacity after behavior passes        |
+The product is a group-battle laboratory. Small tests establish mechanics; neither polished duels nor a few dozen attractive actors establish the intended experience. Coarse individual interactions are acceptable when their group consequences remain credible, observable and stable.
 
-Counts are workload proposals, not demonstrated performance. The earlier 100,000/million-agent ambitions are deferred.
+| Tier                                 |                                                      Proposed workload | Qualification purpose                                                         |
+| ------------------------------------ | ---------------------------------------------------------------------: | ----------------------------------------------------------------------------- |
+| Mechanism fixtures                   |                              Usually 2–32 people plus relevant objects | Diagnose interactions; never substitute for group-battle acceptance           |
+| Engine and local platform proofs     |                                                  Roughly 48–256 people | Bounded integration and crew/observation controls                             |
+| Main field/fortress battles, S1–S4   |          About 4,000, 5,000, 8,000 and 4,500 people total respectively | Required formation, reserve and multi-group behavior                          |
+| Selected larger field/passage checks |                          S1: 8,000; S2: 10,000; S4: 9,000 people total | Broader-front and heavier-traffic qualification, using risk-relevant variants |
+| Urban district, S5                   | 2,000 people/60 vehicles, then 4,000/120, with more independent groups | Required connected-district coordination                                      |
+| Marine mismatch, S6                  |                  Fixed 40 plus the qualified 100–8,000 opponent ladder | Conditional force-size response across existing eras                          |
+| Deferred extreme scale               |                          100,000 people and million-person aggregation | Separate later work                                                           |
 
-Use two different scaling questions:
+These are owner-directed qualification targets, not measured performance or historical establishments. Except for the fixed 40-person Marine roster, exact manifests may use nearby counts to preserve whole formations and must report actual values. Selected larger checks qualify scale; visual polish can wait. A smaller prototype is useful progress but cannot silently redefine the main workloads as completed.
 
-1. **More battlefield:** repeat formations and expand usable frontage/area while preserving world units and local density.
-2. **More congestion:** hold the constrained area fixed and deliberately increase traffic.
+### Increase interacting groups as well as people
 
-They test different risks and need separate reports. Do not change weapon range, individual size, speed, ammunition meaning or one-person-per-agent semantics merely to make a larger scene fit.
+Report people, mounts/platforms, independent maneuver/support groups, parent commands, constituent teams, concurrent active groups and active weapons. Loaded records or distant visual copies are insufficient. Main scenes must exercise fronts/wings or multiple approaches, reserve decisions, cross-group congestion and recovery after a local setback.
 
-Report hardware, build, simulated time per wall-clock second, long-tail update time, memory growth and rendered frame pacing separately. An uncapped headless run, a software renderer and a user's GPU establish different things.
+Run two separate scaling questions:
 
-Retain a **continuous 20-minute simulation-time movement/order stress fixture with no resets**, including turns, changed goals, passages, contact, losses and recovery. Ordinary battles may end sooner. Repeated short runs or resets do not replace this long-session check; test reset/load leaks separately.
+1. **More battlefield:** increase complete formations, decision groups and usable frontage/area while preserving local dimensions and approximate density.
+2. **More congestion:** increase demand on the same constrained map and record where capacity saturates.
 
-### Foundation completion versus extra scale
+Do not require identical winners at different force sizes. Require the same mechanisms, correct accounting and intelligible behavior. Geometry, weapon ranges, speed, stock meaning and the meaning of one person cannot change to make a larger scene fit.
 
-Correct mechanisms and the six families at inspectable/representative small battle sizes are essential. Demonstrate the actual capacity around 4,000 as an engineering measurement, and state the supported envelope honestly. Failure to meet an extreme crowd target is not a reason to fake behavior or suspend the useful sandbox indefinitely.
+For urban/passage workloads, record road length, clear widths, local vehicle/foot traffic and queue throughput. A queue with available downstream capacity must advance; an oversubscribed route may cause legitimate mission failure. A blockage explanation cannot excuse failure of a verified unopposed positive control.
+
+### Playback and long sessions
+
+Measure hardware/build, simulation throughput, long-tail update time, memory growth and rendered frame pacing separately. Report whether each main scene is watchable at the claimed playback rate. Slow headless completion establishes some correctness evidence, not real-time usability.
+
+Run a **continuous 20-minute simulation-time stress variant without resets at a representative group workload**, including concurrent commands, route changes, contact, reserve/supply traffic and late withdrawal/reassignment. The required S5 district stress run can satisfy both this general gate and the urban gate. An S4 passage run supplies additional evidence but cannot replace the district run. Do not substitute a dozen actors or repeated short resets. Ordinary battles may end earlier; reset/load leak tests remain separate.
+
+### Completion and capacity limits
+
+Qualify the main sizes, selected larger variants and group-scale extension holdout before declaring the reusable foundation complete. If a required workload is too slow or fails, report the unmet target, cause and remaining work. A successful small extract cannot close that gate.
+
+For S6, mark larger rungs untested when runtime capacity is unqualified. That is a simulation limit, not a claim about how many opponents the Marine force could hold. Preserve represented, individually simulated, active, present and rendered counts, including the declared horse/rider representation.
+
+Extreme crowd counts, detailed duels and AAA presentation remain deferred. An army taking an entire city also needs a connected test at that claimed scale and whatever additional domain mechanics it requires; S5 is not proof by extrapolation.
 
 ## 9. Minimum scenario card and capability check
 
@@ -446,7 +515,7 @@ Examples such as night, rain or a damaged bridge must affect declared systems wh
 
 After the core mechanisms and six families pass, freeze the core/interfaces. Have a separate author select and build a previously undeveloped combination within the supported capability vocabulary.
 
-The exact holdout must be chosen after the development set is fixed. An illustrative category is a new pike-and-shot force conducting a timed withdrawal through a wooded crossing while a mounted opponent pursues. This example is not itself a secret holdout.
+The exact holdout must be chosen after the development set is fixed. An illustrative category is a new pike-and-shot force conducting a timed withdrawal through a wooded crossing while a mounted opponent pursues. Use several thousand people and multiple interacting groups within the qualified envelope; a tiny skirmish cannot substitute. This example is not itself a secret holdout.
 
 **Pass conditions:**
 
@@ -464,11 +533,11 @@ Record the files touched, missing data, implementation effort and any core chang
 1. Finish the current bounded engine comparison, including corrected results and source/runtime provenance.
 2. Select the foundation using real reuse, behavior, content and delivery evidence.
 3. Implement F1–F8 as needed alongside the first small infantry/mounted playable slice.
-4. Qualify S1/S2 and the peer mounted control before treating S6 as meaningful.
+4. Qualify S1/S2 at their main group sizes and the peer mounted control before treating S6 as meaningful.
 5. Add S3 and S4 through shared actions, equipment dependencies and mission/navigation interfaces.
-6. Add S5's small team and narrow platform proof, including the exact Marine-profile substitution, before claiming the broader land domain complete.
-7. Run S6 using existing profiles, then the independent extension test.
-8. Measure representative load and long sessions; increase scale or presentation detail only after a concrete behavior or usability gate passes.
+6. Qualify S5's local platform/Marine-profile controls, connected 2,000-person district and 4,000-person check before claiming the broader land domain complete.
+7. Run S6 with the fixed Marine roster and opponent era/size ladder, then the independent group-scale extension test.
+8. Complete the selected 8,000–10,000-person field/passage checks and representative continuous long-session tests. Extreme scale and presentation polish follow the group-battle gates.
 
 This is not a requirement to build all six families twice on competing engines. The engine proof remains bounded; most portfolio work follows foundation selection.
 
@@ -482,7 +551,7 @@ Agents use headless tests and scripted graphics/browser checks. The owner perfor
 2. Receive a short scenario card with sensible, visible defaults and material assumptions.
 3. Resolve any missing capability; ordinary supported requests proceed directly.
 4. Watch, pause, inspect and replay the battle.
-5. See mission success, casualties, incapacitated/withdrawn/present survivors, duration and material events.
+5. See mission success, casualties, incapacitated/withdrawn/present survivors, duration and material events. For S6, also show era, actual opponent size, deadline, supplies, arrival mode and assigned-versus-engaged counts.
 6. Ask for one change and replay a versioned variant with the other inputs preserved.
 7. Optionally compare repeated runs and a few uncertain assumptions.
 
@@ -500,10 +569,11 @@ These sources inform the mechanism choices and validation approach. They do not 
 - [National Army Museum, Attack on the British Squares by French Cavalry](https://collection.nam.ac.uk/detail.php?acc=1975-05-7-2): qualitative combined-arms and gun-crew context.
 - [John of Plano Carpini, translated excerpts on Mongol warfare](https://www.deremilitari.org/RESOURCES/SOURCES/carpini.htm): contemporary observations about organization and mounted behavior, filtered through a hostile account and translation.
 - [USMC, MCDP 1, Warfighting](https://www.marines.mil/Portals/1/Publications/MCDP%201%20Warfighting.pdf): doctrine emphasizing uncertainty, judgment and unit-level organization. It is not an equipment roster or a quantitative combat-effects model.
+- [USMC/Army, MCTP 12-10B / ATP 3-06, Urban Operations (July 2022)](https://www.marines.mil/Portals/1/Publications/MCTP%2012-10B%20%28SECURED%29.pdf): context for urban command, terrain and coordination across echelons. S5 counts and pass conditions are engineering proposals, not force requirements from this publication.
 - [Farhan et al., Metamorphic Testing for Hybrid Simulation Validation, NIST publication page (2021)](https://www.nist.gov/publications/metamorphic-testing-hybrid-simulation-validation): methodological support for controlled relational tests when direct ground-truth outcomes are unavailable. Its example domain is not warfare.
 
 ## 14. Documentation verification record
 
-The unchanged research-branch source at 685305b was checked before this specification was added: frozen-lockfile install, typecheck, 108 Vitest tests and production build passed. This checks the existing branch baseline only. It does not mean any proposed scenario, mechanism fixture, engine migration or historical behavior in this document has passed.
+The unchanged research-branch source at 685305b passed frozen install, typecheck, 108 Vitest tests and build before the first specification. The same baseline checks passed at 9de1b09 before the owner-requested scale refinement. These checks cover the existing runtime only. They do not mean any proposed scenario, mechanism fixture, scale target, engine migration or historical behavior has passed.
 
 The research branch retains an earlier V2.1 checkpoint. Production has subsequently released V2.1.0 at main commit 99b0f9d. Fetch current main and the independent foundation branch before implementation; do not use the older checkpoint notes below the new handover entry as current release status.

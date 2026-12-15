@@ -2,6 +2,13 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## Unreleased scenario scale refinement — 2026-12-15
+
+- Raised main field/fortress acceptance to several thousand people with independently tasked formations, reserves and interacting routes; tiny scenes remain diagnostics.
+- Added connected urban district qualification at 2,000 people/60 vehicles and 4,000/120 instead of inferring city-scale behavior from a small armored column.
+- Generalized the Marine matchup to a fixed synthetic 40-person roster versus existing-era forces at 100–8,000 people, with mission-defined hold outcomes, declared deployment/composition and explicit capacity limits.
+- Aligned the implementation prompt, handover and roadmap, including current release status and reuse of the independent investigation. No runtime, asset or scenario implementation changed.
+
 ## Unreleased scenario design — 2026-12-15
 
 - Added a compact acceptance portfolio for the reusable land-battle foundation: six scenario families, eight mechanism fixtures, controlled variants, an extensibility holdout, and clear behavioral/readability requirements versus deferred polish and scale.

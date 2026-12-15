@@ -44,6 +44,8 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 
 ## Version 3 — GPU-Accelerated Extreme-Scale Simulation (Target: 100,000+ Agents)
 
+**Owner scale refinement, 15 December 2026:** The [scenario suite](docs/research/v3-scenario-suite.md) requires several-thousand-person main battles, coordinated formations/reserves, connected urban district qualification at 2,000 people/60 vehicles then 4,000/120, and a fixed 40-person Marine roster versus increasing forces from existing eras. Tiny scenes are diagnostics. Selected 8,000–10,000-person field/passage checks qualify useful group scale; 100k/million-person work below remains deferred. These are acceptance targets, not implemented results.
+
 **Research proposal, not an implemented migration:** the owner's revised priorities and [executed engine investigation](docs/research/v3-open-engine-evaluation/README.md) favor a behavior-first V3 and free/open-source foundations. The proposed first work item is a bounded Recoil proof slice evaluated against the browser behavior contract, followed by an explicit foundation decision. [Next-session requirements](docs/research/v3-open-engine-evaluation/next-session-brief.md) move contextual group behavior, knowledge, protection, resources and whole-encounter correctness ahead of the older scale targets listed below. These older items remain recorded for a later roadmap revision; do not start a 100k port merely because they were the original V3 checklist.
 
 - [ ] WebGPU WGSL compute simulation backend (`@battlelab/gpu-simulation`) reusing V1's `vec4f`/`u32` SoA buffer contract
