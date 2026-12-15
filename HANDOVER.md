@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## Reusable foundation acceptance design — 15 December 2026
+
+The owner-requested [scenario and capability specification](docs/research/v3-scenario-suite.md) defines six complementary scenario families, eight small mechanism fixtures, controlled variants, fidelity priorities, scale qualification and a new-scenario extension test after core freeze. It is a proposed design, not implemented scenarios or measured results. The initial infantry/mounted playable slice remains small; the complete reusable land foundation also needs a narrow crew/platform proof before its capabilities are claimed broadly.
+
+Use this document when reconciling the next implementation handoff after the independent foundation investigation finishes. It does not replace or interrupt that investigation. Production has now released V2.1.0 at main commit 99b0f9d; the older checkpoint notes on this research branch are historical. The unchanged research source at 685305b passed frozen install, typecheck, 108 tests and build before this documentation update. No runtime or asset changes were made and no proposed scenario was executed.
+
 ## V3 implementation prompt — 15 December 2026
 
 The owner-requested [copy-ready V3 prompt](docs/prompts/v3-implementation.md) turns the completed investigation into a bounded Recoil proof, an autonomous foundation decision and implementation of a small playable candidate. It specifies the open-source requirement, reference roster, Mongols-versus-Marines assumptions, behavioral/long-session tests, delivery workflow and owner release gates. This commit adds the prompt and documentation only; it does not start or claim completion of V3 implementation. The unchanged browser baseline was rerun successfully before this documentation update: frozen install, typecheck, 108 tests and build.

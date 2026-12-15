@@ -2,6 +2,11 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## Unreleased scenario design — 2026-12-15
+
+- Added a compact acceptance portfolio for the reusable land-battle foundation: six scenario families, eight mechanism fixtures, controlled variants, an extensibility holdout, and clear behavioral/readability requirements versus deferred polish and scale.
+- Defined synthetic roster sizes, historical evidence limits, capability validation, platform/crew accounting and conditional outcome reporting. This is design documentation only; no new battle or test result is claimed.
+
 ## Unreleased handoff — 2026-12-15
 
 - Added the owner-requested V3 implementation prompt: a bounded Recoil proof, evidence-based foundation selection, then a small playable candidate with contextual historical/modern behaviors and automated verification.
