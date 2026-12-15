@@ -126,3 +126,13 @@ pnpm behavior:smoke --file test-results/complete.html --pictures --queue
 ```
 
 The smoke test loads the local HTML bytes without a server at 1280, 390 and 320 pixels. It checks the five public playback endpoints, profile changes, paired arena recordings, playback and scrubbing, optional queue route switches and optional PNG decoding. It rejects external network requests and page errors. Visual quality, mobile runtime and hardware frame rates remain owner checks.
+
+## Inspect the full recordings
+
+The optional data ZIP supplies observations beyond the compact GitHub results. Extract it into `test-results/records` and check out its source revision. Run `node --import tsx tools/behavior/review-records.ts --root test-results/records` to check the public tracks, both movement routes, native observations, spacing and translation clocks. Use the commands in the archive’s `README.txt` to check every individual court frame and regenerate the viewer. The review needs the ordinary Node workspace dependencies only.
+
+To produce another archive from a completed reproduction, provide the original run directories from the commands above and a matching report directory with its own `decision.json`. The exporter keeps only numeric study records from full runtime logs. It writes and rereads each member and includes SHA-256 checksums. Use a new file for the output.
+
+```sh
+python3 tools/behavior/export-records.py --reports test-results/reports --out test-results/records.zip
+```

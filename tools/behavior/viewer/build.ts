@@ -45,8 +45,11 @@ export function verifyTrack(info: Track, packed: Buffer, summary: Occupancy) {
   const n = info.agents;
   if (
     n !== 10000 ||
+    info.size.length !== 2 ||
+    info.size.some((side) => side !== 760) ||
     info.groups.length !== 21 ||
     info.walls.length !== 30 ||
+    info.walls.some((w) => w.length !== 4 || !w.every(Number.isFinite)) ||
     info.samples.length !== 1 + Math.ceil(summary.ticks / 40) ||
     info.samples.at(-1)?.tick !== summary.ticks
   )
@@ -64,8 +67,17 @@ export function verifyTrack(info: Track, packed: Buffer, summary: Occupancy) {
   const xy = new Int16Array(n * 2);
   const absent = new Uint8Array(n);
   for (const [j, sample] of info.samples.entries()) {
-    const active = [0, 0];
+    const active = [0, 0],
+      minimum = [0, 0],
+      maximum = [0, 0];
     if (sample.tick !== Math.min(j * 40, summary.ticks)) throw Error('Changed track clock');
+    if (
+      sample.active.length !== 2 ||
+      sample.inside.length !== 2 ||
+      sample.gaps.some((k, i) => !Number.isInteger(k) || k < 0 || k >= 30 || k <= sample.gaps[i - 1]) ||
+      (j > 0 && info.samples[j - 1].gaps.some((k) => !sample.gaps.includes(k)))
+    )
+      throw Error('Invalid track sample');
     for (const group of info.groups)
       for (let i = group.first; i < group.first + group.count; i++) {
         const off = (j * n + i) * 4,
@@ -82,10 +94,18 @@ export function verifyTrack(info: Track, packed: Buffer, summary: Occupancy) {
         if (Math.max(Math.abs(x), Math.abs(z)) > 760) throw Error('Off-map track point');
         xy[2 * i] = x;
         xy[2 * i + 1] = z;
-        if (!routing) active[group.side]++;
+        if (!routing) {
+          active[group.side]++;
+          // A half-unit point rounded exactly onto an edge can be on
+          // either side of it in the full-precision observer.
+          if (Math.abs(x) < 532 && z > -532 && z < -36) minimum[group.side]++;
+          if (Math.abs(x) <= 532 && z >= -532 && z <= -36) maximum[group.side]++;
+        }
       }
     if (active.some((v, i) => v !== sample.active[i]))
       throw Error('Wrong active population at ' + sample.tick);
+    if (sample.inside.some((v, i) => !Number.isInteger(v) || v < minimum[i] || v > maximum[i]))
+      throw Error('Wrong courtyard population at ' + sample.tick);
   }
   if (
     summary.sides.some((s, i) => s[0] !== info.samples.at(-1)!.active[i]) ||
