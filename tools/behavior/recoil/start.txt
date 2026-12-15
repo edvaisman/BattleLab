@@ -1,0 +1,33 @@
+[GAME]
+{
+ MapName=Lantern Court;
+ GameType=BattleLab Court 1;
+ GameStartDelay=0;
+ StartPosType=0;
+ IsHost=1;
+ HostIP=127.0.0.1;
+ MyPlayerName=Research;
+ FixedRNGSeed=7;
+ RecordDemo=0;
+ [PLAYER0]
+ {
+  Name=Research;
+  Team=0;
+  Spectator=0;
+ }
+ [TEAM0]
+ {
+  TeamLeader=0;
+  AllyTeam=0;
+  RgbColor=0.2 0.6 1;
+ }
+ [TEAM1]
+ {
+  TeamLeader=0;
+  AllyTeam=1;
+  LuaAI=Court idle;
+  RgbColor=1 0.3 0.2;
+ }
+ [ALLYTEAM0] {NumAllies=0;}
+ [ALLYTEAM1] {NumAllies=0;}
+}

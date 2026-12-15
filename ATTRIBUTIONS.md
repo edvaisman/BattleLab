@@ -50,3 +50,9 @@ The [light](assets/packs/0ad/modern_light.glb) and [heavy](assets/packs/0ad/mode
 ## Spatial audio
 
 Six clips from [Impact Sounds 1.0 by Kenney](https://kenney.nl/assets/impact-sounds) (2019) are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The [pack notice](assets/audio/License.txt) accompanies the samples. See [registry](assets/registry.json) for the exact mirror revision and source and output digests. FFmpeg converted the clips to mono 24 kHz MP3 for browser playback. Wind and horn tones are synthesized locally.
+
+## Lantern Court research prototype
+
+The [generator](tools/behavior/recoil/art.py) creates original BattleLab foot and rider pieces, wall modules, palette, surface and minimap under the repository MIT license. No external map or example game is used. The native game is isolated from the web build.
+
+The prototype runs against a separately installed [Recoil 2026.09.03](https://github.com/beyond-all-reason/RecoilEngine/releases/tag/2026.09.03) and its standard runtime content. See the distribution's `doc/LICENSE` and per-file notices. The engine is GPL-2.0-or-later and is not redistributed. The original game code uses MIT, which is GPL-compatible. The generated helper code uses [TypeScriptToLua](https://github.com/TypeScriptToLua/TypeScriptToLua) 1.34.0 (MIT). The runner preserves its license in the temporary game. If distributing a combined build, keep all required notices and comply with applicable GPL source obligations.

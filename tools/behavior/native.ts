@@ -1,0 +1,143 @@
+import { spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { arena, type Recipe } from './arena.js';
+
+const root = fileURLToPath(new URL('./recoil/', import.meta.url));
+export const version = '2026.09.03';
+
+function checked(cmd: string, args: string[], cwd: string, timeout = 90000) {
+  const result = spawnSync(cmd, args, {
+    cwd,
+    timeout,
+    encoding: 'utf8',
+    maxBuffer: 32 * 1024 * 1024,
+    killSignal: 'SIGKILL',
+  });
+  const log = [result.stdout, result.stderr].filter(Boolean).join('\n');
+  if (result.error || result.status !== 0)
+    throw Error(
+      [
+        result.error?.message,
+        cmd + ' returned ' + result.status,
+        ...log
+          .split('\n')
+          .filter((l) => /error:|fatal:|stack traceback|\.lua:\d+/i.test(l))
+          .filter((l) => !l.includes('IsPathOnSpinningDisk'))
+          .slice(0, 12),
+        log.slice(-350),
+      ].join('\n'),
+    );
+  return log;
+}
+
+// Only used on the typed, regenerated arena. No user-provided Lua or strings.
+function literal(data: unknown): string {
+  if (Array.isArray(data)) return '{' + data.map(literal).join(',') + '}';
+  if (data && typeof data === 'object') {
+    return (
+      '{' +
+      Object.entries(data)
+        .map(([key, value]) => '[' + literal(key) + ']=' + literal(value))
+        .join(',') +
+      '}'
+    );
+  }
+  if (
+    typeof data === 'boolean' ||
+    Number.isSafeInteger(data) ||
+    (typeof data === 'string' && /^[a-zA-Z]+$/.test(data))
+  )
+    return JSON.stringify(data);
+  throw Error('Unknown value in generated court');
+}
+
+// One isolated data root and private write directory per session. Reuse only
+// navigation cache between runs. Game state starts in a fresh engine process.
+export function nativeSession(engine: string, interactive = false) {
+  const base = resolve(engine);
+  const binary = join(base, interactive ? 'spring' : 'spring-headless');
+  const banner = checked(join(base, 'spring-headless'), ['--version'], base);
+  if (!banner.includes('spring-headless version ' + version + ' '))
+    throw Error('Expected Recoil ' + version + ', got ' + banner);
+  const compiler = join(root, 'compiler');
+  const tstl = join(compiler, 'node_modules/typescript-to-lua/dist/tstl.js');
+  if (!existsSync(tstl)) throw Error('Run npm ci --ignore-scripts in ' + compiler);
+  const dir = mkdtempSync(join(tmpdir(), 'battlelab-court-'));
+  const close = () => rmSync(dir, { recursive: true, force: true });
+  const writable = join(dir, 'run'),
+    game = join(dir, 'games/court.sdd');
+  const launch = join(writable, 'start.txt'),
+    config = join(writable, 'court.cfg');
+  try {
+    mkdirSync(writable);
+    for (const path of ['base', 'fonts']) cpSync(join(base, path), join(dir, path), { recursive: true });
+    cpSync(join(root, 'game'), game, { recursive: true });
+    cpSync(join(compiler, 'node_modules/typescript-to-lua/LICENSE'), join(game, 'LICENSE.tstl'));
+    cpSync(join(root, '../../../LICENSE'), join(game, 'LICENSE'));
+    checked(process.execPath, [tstl, '--project', 'tsconfig.json', '--outDir', game], compiler);
+    checked('python3', [join(root, 'art.py'), dir], dir);
+  } catch (e) {
+    close();
+    throw e;
+  }
+  const template = readFileSync(join(root, 'start.txt'), 'utf8');
+  return {
+    close,
+    run(input: Recipe, delay = 1) {
+      if (!Number.isInteger(delay) || delay < 0 || delay > 6) throw Error('Unsupported gate delay');
+      const spec = arena(input);
+      const data = 'return ' + literal({ game: spec, trace: !interactive, delay });
+      writeFileSync(join(game, 'courtdata.lua'), data);
+      writeFileSync(launch, template.replace('FixedRNGSeed=7', 'FixedRNGSeed=' + spec.seed));
+      writeFileSync(
+        config,
+        [
+          'Sound = 0',
+          'LuaUI = 1',
+          'LuaSocketEnabled = 0',
+          'WorkerThreadCount = 1',
+          ...(interactive
+            ? ['Fullscreen = 0', 'XResolutionWindowed = 1120', 'YResolutionWindowed = 720']
+            : ['Headless = 1']),
+          '',
+        ].join('\n'),
+      );
+      const start = performance.now();
+      const log = checked(
+        binary,
+        [
+          '--isolation',
+          '--isolation-dir',
+          dir,
+          '--write-dir',
+          writable,
+          '--config',
+          config,
+          '--only-local',
+          launch,
+        ],
+        base,
+        interactive ? 0 : 60000,
+      );
+      const ms = Math.round(performance.now() - start);
+      const lines = log.split('\n');
+      const issues = lines.filter((l) => /Error:|Fatal:|Warning:/.test(l));
+      const unexpected = issues.filter(
+        (l) =>
+          !l.includes('[IsPathOnSpinningDisk]') &&
+          !(!interactive && l.includes('Could not finalize groundFX texture atlas.')),
+      );
+      if (unexpected.length) throw Error(unexpected.slice(0, 10).join('\n'));
+      return {
+        ms,
+        trace: lines.filter((l) => l.includes('] BLAB ')).map((l) => l.slice(l.indexOf('] BLAB ') + 7)),
+        warningCount: issues.length,
+        atlas: issues.some((l) => l.includes('groundFX')),
+        log,
+      };
+    },
+  };
+}

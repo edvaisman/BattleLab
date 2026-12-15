@@ -26,6 +26,33 @@
   },
   "assets": [
     {
+      "id": "proc.court.players",
+      "category": "animated-character",
+      "author": "BattleLab Contributors",
+      "source": "internal:tools/behavior/recoil/art.py",
+      "license": "MIT",
+      "modifications": "Articulated foot and mounted figures with a generated palette and movement, ward and tag poses.",
+      "intendedUse": "Local native research game only"
+    },
+    {
+      "id": "proc.court.walls",
+      "category": "environment",
+      "author": "BattleLab Contributors",
+      "source": "internal:tools/behavior/recoil/art.py",
+      "license": "MIT",
+      "modifications": "Segmented curtain walls for the local arena.",
+      "intendedUse": "Local native research game only"
+    },
+    {
+      "id": "proc.court.field",
+      "category": "terrain",
+      "author": "BattleLab Contributors",
+      "source": "internal:tools/behavior/recoil/art.py",
+      "license": "MIT",
+      "modifications": "A flat tournament map with generated surface tiles, minimap and scoring circle.",
+      "intendedUse": "Local native research game only"
+    },
+    {
       "id": "proc.unit.articulated-rig-v1",
       "category": "character-mesh",
       "source": "internal:packages/renderer/src/ProceduralUnitGeometry.ts",

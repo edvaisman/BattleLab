@@ -1,0 +1,174 @@
+{
+  "pilots": [
+    207,
+    901,
+    2025
+  ],
+  "engine": "2026.09.03",
+  "rulesHz": 5,
+  "nativeHz": 30,
+  "mode": {
+    "first": "Issue order during gate removal",
+    "retry": "Issue during removal and again six frames later",
+    "frame": "Defer by one frame",
+    "defer": "Defer by six frames"
+  },
+  "results": [
+    {
+      "mode": "first",
+      "seed": 207,
+      "ticks": 160,
+      "score": [
+        0,
+        60
+      ],
+      "entered": 12,
+      "stalled": 2,
+      "split": 35,
+      "wall": 0
+    },
+    {
+      "mode": "first",
+      "seed": 901,
+      "ticks": 160,
+      "score": [
+        0,
+        60
+      ],
+      "entered": 12,
+      "stalled": 1,
+      "split": 31,
+      "wall": 0
+    },
+    {
+      "mode": "first",
+      "seed": 2025,
+      "ticks": 160,
+      "score": [
+        0,
+        60
+      ],
+      "entered": 12,
+      "stalled": 8,
+      "split": 31,
+      "wall": 0
+    },
+    {
+      "mode": "retry",
+      "seed": 207,
+      "ticks": 160,
+      "score": [
+        0,
+        60
+      ],
+      "entered": 12,
+      "stalled": 2,
+      "split": 35,
+      "wall": 0
+    },
+    {
+      "mode": "retry",
+      "seed": 901,
+      "ticks": 160,
+      "score": [
+        0,
+        60
+      ],
+      "entered": 12,
+      "stalled": 1,
+      "split": 31,
+      "wall": 0
+    },
+    {
+      "mode": "retry",
+      "seed": 2025,
+      "ticks": 160,
+      "score": [
+        0,
+        60
+      ],
+      "entered": 12,
+      "stalled": 8,
+      "split": 31,
+      "wall": 0
+    },
+    {
+      "mode": "frame",
+      "seed": 207,
+      "ticks": 205,
+      "score": [
+        34,
+        60
+      ],
+      "entered": 24,
+      "stalled": 0,
+      "split": 37,
+      "wall": 0
+    },
+    {
+      "mode": "frame",
+      "seed": 901,
+      "ticks": 221,
+      "score": [
+        46,
+        60
+      ],
+      "entered": 24,
+      "stalled": 0,
+      "split": 8,
+      "wall": 0
+    },
+    {
+      "mode": "frame",
+      "seed": 2025,
+      "ticks": 203,
+      "score": [
+        35,
+        60
+      ],
+      "entered": 24,
+      "stalled": 0,
+      "split": 6,
+      "wall": 0
+    },
+    {
+      "mode": "defer",
+      "seed": 207,
+      "ticks": 210,
+      "score": [
+        36,
+        60
+      ],
+      "entered": 24,
+      "stalled": 0,
+      "split": 0,
+      "wall": 0
+    },
+    {
+      "mode": "defer",
+      "seed": 901,
+      "ticks": 221,
+      "score": [
+        34,
+        60
+      ],
+      "entered": 24,
+      "stalled": 0,
+      "split": 0,
+      "wall": 0
+    },
+    {
+      "mode": "defer",
+      "seed": 2025,
+      "ticks": 222,
+      "score": [
+        43,
+        60
+      ],
+      "entered": 24,
+      "stalled": 0,
+      "split": 0,
+      "wall": 0
+    }
+  ]
+}
