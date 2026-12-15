@@ -45,7 +45,18 @@ describe('playable objective encounter', () => {
       committed ||= state.includes('commit');
       recovered ||= state.includes('recover');
       shifted ||= state.includes('circle');
-      if (state[0] === 'guard') guard ||= w.animLive[0] === 4;
+      if (state[0] === 'guard') {
+        // The first person may already be out. Check every surviving member
+        // of the named group, and require at least one to show the pose.
+        const f = w.formations[0];
+        let covered = 0;
+        for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+          if (unpackLifecycle(w.identityPacked[i]) !== LifecycleState.ALIVE) continue;
+          if (w.animLive[4 * i] !== 4) throw Error('Missing guard pose on an active member');
+          covered++;
+        }
+        guard ||= covered > 0;
+      }
       if (s.score.inside[0] > 0) {
         if (!w.terrain.fortifications[4].breached) throw Error('premature entry');
         entered = true;
@@ -53,7 +64,7 @@ describe('playable objective encounter', () => {
       if (w.tick % 400 === 0) accounting(w);
     }
     expect([entered, guard, prepared, committed, recovered, shifted]).toEqual(Array(6).fill(true));
-    expect(s.groups.some((g) => g.stats.blocks)).toBe(true);
+    expect(s.groups[0].stats.blocks).toBeGreaterThan(0);
     expect(s.activated).toEqual([1, 1]);
     expect(s.groups[1].stats.spent).toBeGreaterThan(0);
     expect(s.gateChanged).toBeGreaterThan(200);

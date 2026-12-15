@@ -60,6 +60,9 @@ export interface Company {
   lastZ: number;
   progressAt: number;
   stuck: boolean;
+  /** Friendly group pacing our approach, or -1 if this group may enter. */
+  preceding: number;
+  reformAfter: number;
   waits: number;
   turn: number;
   crews: Crew[];
@@ -125,6 +128,8 @@ export function company(
     lastZ: f.z,
     progressAt: 0,
     stuck: false,
+    preceding: -1,
+    reformAfter: 0,
     waits: 0,
     turn: 0,
     crews: Array.from({ length: f.platforms ?? 0 }, (_, k) => ({

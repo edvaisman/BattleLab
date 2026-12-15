@@ -47,6 +47,15 @@ it('chooses distinct roles through the real roster and reveals neither colors no
     random.mockRestore();
   }
 });
+it('keeps the column moving through the passage, then restores ordinary reviews', () => {
+  const council = new Council();
+  const v = { ...view(), cohesion: 0.15 };
+  expect(council.propose(v)?.order).toBe('reform');
+  expect(council.propose({ ...v, passage: true })?.order).toBe('join');
+  expect(council.propose({ ...v, deferReform: true })?.order).toBe('join');
+  expect(council.propose({ ...v, passage: true, reserve: true })?.order).toBe('wait');
+  expect(council.propose({ ...v, passage: true, fraction: 0.01 })?.order).toBe('leave');
+});
 it('drill and actual pressure change the same profile', () => {
   const w = new Council(),
     o = view();

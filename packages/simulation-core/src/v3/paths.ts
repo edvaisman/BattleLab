@@ -1,3 +1,4 @@
+import { distance2 } from './numeric.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import { installTrace, passageMask } from '../corridor.js';
 import { drain } from './schedule.js';
@@ -24,7 +25,7 @@ export function findPaths(w: BattleSimulation, s: MissionState) {
         !f.aliveCount ||
         g.intent === 'hold' ||
         g.intent === 'wait' ||
-        Math.hypot(x - f.anchorX, z - f.anchorZ) <= 2
+        distance2(x - f.anchorX, z - f.anchorZ) <= 2
       ) {
         q.cancelled++;
         return;

@@ -1,3 +1,4 @@
+import { distance2, sine, cosine, heading } from './numeric.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import { stepAngleToward } from '../formationMath.js';
 import {
@@ -31,7 +32,7 @@ function seat(w: BattleSimulation, g: Company, c: Crew, carried: Uint8Array) {
       w.tick < c.boardAfter ||
       !alive(w, id) ||
       c.operator === 3 ||
-      Math.hypot(a[k] - c.x, a[k + 1] - c.z) > 0.7
+      distance2(a[k] - c.x, a[k + 1] - c.z) > 0.7
     )
       return;
     c.passenger = id;
@@ -40,8 +41,8 @@ function seat(w: BattleSimulation, g: Company, c: Crew, carried: Uint8Array) {
   }
   a[k] = c.x;
   a[k + 1] = c.z;
-  a[k + 2] = c.speed * Math.sin(c.angle);
-  a[k + 3] = c.speed * Math.cos(c.angle);
+  a[k + 2] = c.speed * sine(c.angle);
+  a[k + 3] = c.speed * cosine(c.angle);
   w.kinematicsB[k] = w.terrain.getHeight(c.x, c.z);
   w.kinematicsB[k + 1] = c.angle;
   w.animLive[k] = AnimClipId.IDLE;
@@ -119,10 +120,10 @@ export function updateCrews(w: BattleSimulation, s: MissionState, f: Group, carr
     }
     const dx = x / n - c.x,
       dz = z / n - c.z,
-      d = Math.hypot(dx, dz);
-    if (!c.stopped && d > 0.24) c.angle = stepAngleToward(c.angle, Math.atan2(dx, dz), 0.09);
-    const sin = Math.sin(c.angle),
-      cos = Math.cos(c.angle);
+      d = distance2(dx, dz);
+    if (!c.stopped && d > 0.24) c.angle = stepAngleToward(c.angle, heading(dx, dz), 0.09);
+    const sin = sine(c.angle),
+      cos = cosine(c.angle);
     const pace = Math.min(4.6, Math.max(0, (dx * sin + dz * cos) * 3.5));
     c.speed = c.stopped ? 0 : Math.min(c.speed + 0.24, Math.max(c.speed - 0.44, pace));
     if (c.speed > 0) {
@@ -134,7 +135,7 @@ export function updateCrews(w: BattleSimulation, s: MissionState, f: Group, carr
         c.x,
         true,
       );
-      if (Math.hypot(dest.x - c.x, dest.z - c.z) <= 0.3) {
+      if (distance2(dest.x - c.x, dest.z - c.z) <= 0.3) {
         c.x = dest.x;
         c.z = dest.z;
       }

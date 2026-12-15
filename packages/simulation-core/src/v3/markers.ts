@@ -1,3 +1,4 @@
+import { distance2, sine, cosine } from './numeric.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import {
   LifecycleState,
@@ -47,7 +48,7 @@ export function canPlay(g: Company, participant: number, remaining: number, cool
   return true;
 }
 export function panelCovers(angle: number, dx: number, dz: number) {
-  return Math.sin(angle) * dx + Math.cos(angle) * dz > Math.sqrt(dx * dx + dz * dz) * 0.45;
+  return sine(angle) * dx + cosine(angle) * dz > Math.sqrt(dx * dx + dz * dz) * 0.45;
 }
 function markParticipation(g: Company, i: number, flags: Uint8Array) {
   if (!(flags[i] & PARTICIPATED)) {
@@ -123,7 +124,7 @@ export class MarkerGame {
         if (c && canPlay(g, j, w.ammo[i], w.attackCooldown[i], w.tick)) {
           const dx = c.x - x,
             dz = c.z - z,
-            d = Math.hypot(dx, dz);
+            d = distance2(dx, dz);
           if (d > 2 && d <= p.reach && w.terrain.barrierTime(x, z, c.x, c.z) === Infinity) {
             if (w.projCount >= MAX_PROJECTILES) {
               s.unserved++;
@@ -168,7 +169,7 @@ export class MarkerGame {
           dz = a[other * 4 + 1] - z;
         if (dx * dx + dz * dz > reach * reach || w.terrain.barrierTime(x, z, x + dx, z + dz) < Infinity)
           continue;
-        if (p.role === 'block' && Math.sin(f.facing) * dx + Math.cos(f.facing) * dz < 0) continue;
+        if (p.role === 'block' && sine(f.facing) * dx + cosine(f.facing) * dz < 0) continue;
         this.touch(w, s, flags, other, i, -dx, -dz, false);
         markParticipation(g, i, flags);
         g.stats.close++;
@@ -197,7 +198,7 @@ export class MarkerGame {
         dz = vel[q + 2] * dt;
       let time = w.terrain.barrierTime(x, z, x + dx, z + dz, 0.12),
         other = -1;
-      const span = Math.hypot(dx, dz);
+      const span = distance2(dx, dz);
       // Grid buckets are those from the start of the tick. Cover the entire step,
       // including length beyond the first bucket. No candidate cap for contact.
       w.grid.forEachInRadius(x + dx * 0.5, z + dz * 0.5, span * 0.5 + 4, 3, Infinity, (i) => {

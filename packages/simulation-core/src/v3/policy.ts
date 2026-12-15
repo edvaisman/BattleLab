@@ -92,6 +92,9 @@ export interface Observation {
   aggression: number;
   discipline: number;
   drift: number;
+  /** A column cannot regain its full frontage until the tail clears. */
+  passage?: boolean;
+  deferReform?: boolean;
 }
 export interface Proposal {
   order: Intent;
@@ -146,6 +149,7 @@ interface Candidate {
 }
 const candidates: readonly Candidate[] = [
   { order: 'join', reason: 'Move to assigned ground', rate: () => 0.12 },
+  { order: 'join', reason: 'Clear the passage before reforming', rate: (o) => (o.passage ? 0.87 : 0) },
   { order: 'hold', reason: 'Assigned ground reached', rate: (o) => (o.atGoal ? 0.46 : 0) },
   {
     order: 'contest',
@@ -206,15 +210,17 @@ const candidates: readonly Candidate[] = [
     order: 'reform',
     reason: 'Close the gaps between members',
     rate: (o) =>
+      !o.deferReform &&
       o.cohesion <
-      (o.profile.drill === 'close' ? 0.66 : o.profile.drill === 'bold' ? 0.23 : 0.38) + o.discipline * 0.0006
+        (o.profile.drill === 'close' ? 0.66 : o.profile.drill === 'bold' ? 0.23 : 0.38) +
+          o.discipline * 0.0006
         ? 0.78
         : 0,
   },
   {
     order: 'reform',
     reason: 'Recover energy and settle',
-    rate: (o) => (o.energy < 0.23 || o.strain > 0.74 ? 0.85 : 0),
+    rate: (o) => (!o.deferReform && (o.energy < 0.23 || o.strain > 0.74) ? 0.85 : 0),
   },
   { order: 'wait', reason: 'Await a new route', rate: (o) => (o.blocked ? 0.88 : 0) },
   { order: 'wait', reason: 'Await release by the general', rate: (o) => (o.reserve ? 0.92 : 0) },

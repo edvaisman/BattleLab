@@ -1,3 +1,4 @@
+import { distance2, heading } from './numeric.js';
 import { PLAZA_ORDERS, UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import {
@@ -15,7 +16,7 @@ import { request, review } from './schedule.js';
 import { inZone, plazaX, withdrawAt } from './objective.js';
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
-const distance = (f: Group, x: number, z: number) => Math.hypot(x - f.centroidX, z - f.centroidZ);
+const distance = (f: Group, x: number, z: number) => distance2(x - f.centroidX, z - f.centroidZ);
 function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observation {
   const traits = w.scenario.commanders?.sides[f.armyId];
   const c = g.contact;
@@ -47,6 +48,15 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     aggression: traits?.aggression ?? 50,
     discipline: traits?.discipline ?? 50,
     drift: g.drift,
+    deferReform: w.tick < g.reformAfter || (g.intent === 'reform' && w.tick - g.since > 150),
+    passage: !!(
+      w.terrain.enclosure &&
+      !gate &&
+      g.homeZ > w.terrain.fortLineZ &&
+      g.goalZ < w.terrain.fortLineZ &&
+      f.centroidZ > w.terrain.fortLineZ - Math.min(28, f.depth * 0.6 + 3) &&
+      Math.max(f.width, f.depth) > Math.max(10, (w.terrain.fortifications[4]?.length ?? 0) * 0.3)
+    ),
   };
 }
 function issue(
@@ -65,6 +75,7 @@ function issue(
   }
   if (w.tick < g.until) g.stats.interrupts++;
   const old = g.intent;
+  if (old === 'reform' && p.order !== 'reform') g.reformAfter = w.tick + 160;
   if (old === 'reform' && p.order !== 'leave' && f.cohesion >= 0.65 && m.mismatch < 4) {
     g.stats.rejoined++;
     record(s, w.tick, f.index, 'recovered', 'Back in formation. Mean slot error below four.');
@@ -213,6 +224,58 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
   });
 }
 
+// Join a queue on our own side of a narrow opening. Rank is a strict total
+// order from deployment, so no two groups can both yield to each other.
+// Follow the measured center of the preceding group, never its virtual guide.
+function preceding(w: BattleSimulation, s: MissionState, f: Group) {
+  const g = s.groups[f.index],
+    t = w.terrain;
+  const gate = t.fortifications[4];
+  if (
+    !t.enclosure ||
+    t.hasRiver ||
+    !gate ||
+    g.homeZ <= t.fortLineZ ||
+    g.goalZ >= t.fortLineZ ||
+    f.centroidZ < t.fortLineZ + 8 ||
+    f.anchorZ < t.fortLineZ + 6 ||
+    Math.max(f.width, f.depth) < gate.length * 0.3
+  )
+    return;
+  const wing = g.homeX < 0;
+  const rank = (c: Company) => distance2(c.homeZ - t.fortLineZ, c.homeX);
+  const own = rank(g);
+  let first: Group | undefined,
+    best = -Infinity;
+  for (const other of w.formations) {
+    if (
+      other === f ||
+      other.armyId !== f.armyId ||
+      !other.aliveCount ||
+      other.isRouting ||
+      other.centroidZ < t.fortLineZ - 5
+    )
+      continue;
+    const c = s.groups[other.index];
+    if (
+      c.homeX < 0 !== wing ||
+      c.homeZ <= t.fortLineZ ||
+      !c.released ||
+      c.lock === 'hold' ||
+      c.lock === 'return' ||
+      (c.stuck && c.waits >= 2 && c.preceding === -1)
+    )
+      continue;
+    const key = rank(c);
+    if (key > own || (key === own && other.id >= f.id)) continue;
+    if (key > best || (key === best && first && other.id > first.id)) {
+      first = other;
+      best = key;
+    }
+  }
+  return first;
+}
+
 export function guide(w: BattleSimulation, s: MissionState, move: FormationMovement, f: Group) {
   const g = s.groups[f.index],
     route = f.movement,
@@ -236,6 +299,17 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   const close = !!contact?.seen && distance(f, contact.x, contact.z) < Math.max(f.depth + 6, 13);
   const atGate = approach && Math.abs(f.anchorZ - t.fortLineZ) < 18;
   const quiet = order === 'hold' || order === 'wait' || order === 'reform';
+  const front = order === 'join' || order === 'contest' ? preceding(w, s, f) : undefined;
+  const before = g.preceding;
+  g.preceding = front?.index ?? -1;
+  if (before !== g.preceding && (front || order === 'join'))
+    record(
+      s,
+      w.tick,
+      f.index,
+      front ? 'blocked' : 'recovered',
+      front ? 'Queue behind ' + front.name : 'Passage queue advanced',
+    );
   route.phase = 'advance';
   route.desiredBreadth = 1;
   if (quiet) {
@@ -252,6 +326,14 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     z = order === 'return' ? g.homeZ : Math.sign(g.homeZ || dir) * (t.halfD - 13);
     route.phase = 'fallback';
     if (t.enclosure && t.insideFort(g.homeX, g.homeZ) && order === 'leave') z = t.enclosure.rearZ + 12;
+  } else if (front) {
+    const gate = t.fortifications[4];
+    const clearance = 9 + 0.61 * (f.depth + front.depth);
+    z = Math.max(t.fortLineZ + 14, Math.min(g.homeZ, front.centroidZ + clearance));
+    const side = g.homeX < 0 ? -1 : 1;
+    const apron = Math.min(Math.abs(g.homeX), (z - t.fortLineZ) * 0.44 + gate.length * 0.18);
+    x = side * apron;
+    route.phase = 'waiting';
   } else if (approach) {
     const gate = t.fortifications.find((b) => b.isGate)!;
     const queue = Math.floor(Math.abs(g.lane) * 2.4);
@@ -287,14 +369,14 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     z += clamp(contact.z - z, -4, 4);
     route.phase = 'contact';
   }
-  if (g.stuck && !quiet && !f.isRouting) {
+  if (g.stuck && !quiet && !f.isRouting && !front) {
     x += ((f.index + g.waits) % 2 === 0 ? 1 : -1) * 8;
     route.phase = 'regroup';
   }
   const mission = w.scenario.mission!;
   if (f.armyId === 1 && mission.kind === 'hold' && order !== 'return' && order !== 'leave' && !quiet) {
     // A visiting group reversing course must not pull the whole garrison outside.
-    const range = Math.hypot(x - mission.x, z - mission.z);
+    const range = distance2(x - mission.x, z - mission.z);
     if (range > mission.radius * 0.91) {
       const scale = (mission.radius * 0.91) / range;
       x = mission.x + (x - mission.x) * scale;
@@ -308,12 +390,12 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     (order === 'contest' || order === 'circle' || order === 'commit' || order === 'prepare')
   ) {
     const zone = s.score.zones[g.post];
-    if (Math.hypot(x - zone.x, z - zone.z) > zone.radius + 12) {
+    if (distance2(x - zone.x, z - zone.z) > zone.radius + 12) {
       x = g.goalX;
       z = g.goalZ;
     }
   }
-  const margin = Math.min(t.halfW * 0.4, Math.max(14, Math.hypot(f.width, f.depth) * 0.48 + 8));
+  const margin = Math.min(t.halfW * 0.4, Math.max(14, distance2(f.width, f.depth) * 0.48 + 8));
   x = clamp(x, -t.halfW + margin, t.halfW - margin);
   z = clamp(z, -t.halfD + (f.isRouting ? 12 : margin), t.halfD - (f.isRouting ? 12 : margin));
   route.goalX = x;
@@ -322,34 +404,45 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   route.nextZ = z;
   if (!quiet || order === 'reform') {
     if (t.blocks.length || (t.hasRiver && t.hasFortifications)) {
-      if (Math.hypot(f.anchorX - x, f.anchorZ - z) > 2 || route.trace.length)
+      if (distance2(f.anchorX - x, f.anchorZ - z) > 2 || route.trace.length)
         followCorridor(t, f, x, z, w.tick, () => request(s.paths, f.index, w.tick));
     } else move.route(f, x, z, w.formations);
     if (route.gateSide && !atGate && order !== 'leave') route.phase = 'crossing';
   }
   const dx = route.nextX - f.anchorX,
     dz = route.nextZ - f.anchorZ,
-    d = Math.hypot(dx, dz);
+    d = distance2(dx, dz);
   const near = contact?.seen && distance(f, contact.x, contact.z) < 50;
   if (
     near &&
     contact &&
     (order === 'guard' || order === 'relay' || order === 'hold' || order === 'rotate' || order === 'prepare')
   ) {
-    f.targetFacing = Math.atan2(contact.x - f.centroidX, contact.z - f.centroidZ);
-  } else if (d > 2) f.targetFacing = Math.atan2(dx, dz);
+    f.targetFacing = heading(contact.x - f.centroidX, contact.z - f.centroidZ);
+  } else if (front && d < Math.max(9, f.depth * 0.6)) f.targetFacing = Math.PI;
+  else if (d > 2) f.targetFacing = heading(dx, dz);
   f.targetFormationIdx = contact?.seen ? contact.group : -1;
   const base = UNIT_CATALOG[f.unitType],
     tempo = w.deployment.formations[f.index].tempo ?? 1;
-  const speed = p.rider && !g.riding ? 3 : order === 'commit' ? base.sprintSpeed : base.speed;
+  // A withdrawal already asks every member to run. Let the guide use that
+  // pace while the group has energy instead of keeping it at a walk.
+  const speed =
+    p.rider && !g.riding
+      ? 3
+      : order === 'commit'
+        ? base.sprintSpeed
+        : order === 'leave' && f.avgStamina > 0.25
+          ? Math.min(base.sprintSpeed, base.speed * 1.22)
+          : base.speed;
   const leash = clamp(1 - route.mismatch / Math.max(10, Math.min(f.depth + 6, 25)), 0.22, 1);
   const limit = order === 'rotate' ? 0.6 : order === 'prepare' ? 0.7 : 0.87;
   route.speed = d < 0.2 ? 0 : speed * tempo * leash * limit * (0.7 + 0.3 * f.avgStamina);
   if (w.tick - g.progressAt >= 120) {
     const stalled =
       (d > 2 || route.phase === 'blocked') &&
+      !front &&
       !quiet &&
-      Math.hypot(g.lastX - f.centroidX, g.lastZ - f.centroidZ) < 1.5;
+      distance2(g.lastX - f.centroidX, g.lastZ - f.centroidZ) < 1.5;
     if (stalled) {
       g.waits++;
       if (!g.stuck)

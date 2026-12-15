@@ -1,3 +1,4 @@
+import { sine, cosine } from './numeric.js';
 import { DIRECTIVES, MAX_JSON_BYTES, type Directive, type Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationMovement } from '../maneuver.js';
@@ -12,6 +13,7 @@ import { inZone, plazaX, updateClaims, scoreTick, resultText, type Pair } from '
 import { MarkerGame, VISITED, IN_RANGE } from './markers.js';
 import { direct, guide } from './orders.js';
 import { findPaths } from './paths.js';
+import { reserveGround } from './layout.js';
 import { Council, profile } from './policy.js';
 import { company, initialState, record, type MissionState } from './state.js';
 
@@ -63,6 +65,7 @@ function start(w: BattleSimulation, m: Mission) {
     }
     return g;
   });
+  reserveGround(w, m, groups);
   const s = initialState(groups, initial, m);
   if (m.kind === 'reinforce' || m.kind === 'escort') {
     const index = w.formations.findIndex(
@@ -164,8 +167,8 @@ export class MissionRules {
       drift = 0,
       engaged = 0,
       stock = 0;
-    const sin = Math.sin(f.facing),
-      cos = Math.cos(f.facing);
+    const sin = sine(f.facing),
+      cos = cosine(f.facing);
     for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
       if (unpackLifecycle(w.identityPacked[i]) > LifecycleState.ROUTING) continue;
       const j = i * 4;

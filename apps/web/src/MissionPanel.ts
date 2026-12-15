@@ -444,6 +444,7 @@ export class MissionPanel {
         : 'No current contact recorded.',
     );
     const detail = [
+      g.preceding >= 0 ? 'Waiting for ' + w.formations[g.preceding].name + ' to clear the passage.' : '',
       m.spec.kind === 'plazas' ? 'Square ' + 'ABCD'[g.post] + ' · ' + g.reassignments + ' changes.' : '',
       state.paths.pending[f.index] >= 0
         ? 'Route queued for ' + seconds(w.tick - state.paths.pending[f.index]) + '.'

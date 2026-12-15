@@ -1,3 +1,4 @@
+import { distance2 } from './v3/numeric.js';
 import { FORMATION_TEMPLATES, UNIT_CATALOG, type FormationPlacement } from '@battlelab/scenario-schema';
 import { SurfaceType, type BattlefieldTerrain } from '@battlelab/terrain';
 import type { FormationRuntimeState as Group } from './types.js';
@@ -764,7 +765,7 @@ export class FormationMovement {
     const m = f.movement;
     if (!f.aliveCount) return;
     const def = UNIT_CATALOG[f.unitType];
-    const radius = Math.max(2, extent(f));
+    const radius = Math.max(2, continuous ? distance2(f.width, f.depth) * 0.5 * m.scale : extent(f));
     // Losses update the centre of the surviving files once per second.
     // Apply that correction at walking pace so the whole block never snaps.
     m.centerX += clamp(m.nextCenterX - m.centerX, -1.6 * dt, 1.6 * dt);
@@ -782,7 +783,7 @@ export class FormationMovement {
     if (m.speed <= 0) return;
     const x = m.nextX - f.anchorX,
       z = m.nextZ - f.anchorZ,
-      d = Math.hypot(x, z);
+      d = continuous ? distance2(x, z) : Math.hypot(x, z);
     if (d <= 0.1) return;
     const turning = f.isRouting ? 0.95 : clamp(1.1 - Math.abs(turn), 0.55, 1);
     const step = Math.min(1, (m.speed * turning * dt) / d);

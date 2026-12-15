@@ -1,3 +1,4 @@
+import { sine, cosine, distance2, heading } from './v3/numeric.js';
 import { FormationMovement, movementState, copyMovement } from './maneuver.js';
 import { MissionRules } from './v3/mission.js';
 import { resultText } from './v3/objective.js';
@@ -902,8 +903,8 @@ export class BattleSimulation {
       const s = this.slotIndex[i];
       if (lastFormation !== fIdx) {
         lastFormation = fIdx;
-        sinF = Math.sin(form.facing);
-        cosF = Math.cos(form.facing);
+        sinF = company ? sine(form.facing) : Math.sin(form.facing);
+        cosF = company ? cosine(form.facing) : Math.cos(form.facing);
       }
       const m = form.movement;
       const slot = this.movement.slot(form, s, x, z, cosF, sinF);
@@ -1061,6 +1062,10 @@ export class BattleSimulation {
       let corrX = 0;
       let corrZ = 0;
       let scalarDensity = 0;
+      const gdx = goalX - x;
+      const gdz = goalZ - z;
+      const gDist = company ? distance2(gdx, gdz) : Math.hypot(gdx, gdz);
+      let space = 1;
       const cx = Math.max(0, Math.min(gCols - 1, Math.floor((x + gHalfW) * invCell) + 1));
       const cz = Math.max(0, Math.min(gRows - 1, Math.floor((z + gHalfD) * invCell) + 1));
       const minR = cz > 0 ? cz - 1 : 0;
@@ -1075,7 +1080,7 @@ export class BattleSimulation {
           const cnt = cellCount[cell];
           if (cnt === 0) continue;
           const start = cellStart[cell];
-          const lim = cnt < 14 ? cnt : 14;
+          const lim = company ? Math.min(24, cnt) : cnt < 14 ? cnt : 14;
           for (let k = 0; k < lim; k++) {
             const j = sortedIdx[start + k];
             if (j === i) continue;
@@ -1087,6 +1092,12 @@ export class BattleSimulation {
             const brakeOuter = minSep + 0.45;
             if (d2 >= brakeOuter * brakeOuter) continue;
             const d = Math.sqrt(d2);
+            // Claim room in the requested direction from the common start
+            // pose. A blocked rank waits, lateral and departing neighbors can
+            // still pass. Separation can move someone even with no clearance.
+            if (company && dx * gdx + dz * gdz < -0.45 * d * gDist) {
+              space = Math.min(space, Math.max(0, (d - minSep * 0.6) / 0.33));
+            }
             if (d < brakeOuter) {
               scalarDensity += (brakeOuter - d) / brakeOuter;
             }
@@ -1108,10 +1119,6 @@ export class BattleSimulation {
       }
 
       // 6. Desired velocity, slope/forest/stamina speed scaling & scalar braking
-      const gdx = goalX - x;
-      const gdz = goalZ - z;
-      const gDist = Math.hypot(gdx, gdz);
-
       const stam = this.stamina[i];
       const stamSpeedMul = 0.7 + 0.3 * stam;
       let baseMaxSpeed = wantSprint && stam > 0.15 ? def.sprintSpeed : def.speed;
@@ -1149,11 +1156,11 @@ export class BattleSimulation {
 
         // Scalar crowd-density yield prevents rear ranks crushing front ranks
         const crowdBrake = Math.max(0.22, 1 - scalarDensity * 0.24);
-        const speedMag = Math.min(baseMaxSpeed * terrainMul * crowdBrake, gDist * 4.8);
+        const speedMag = Math.min(baseMaxSpeed * terrainMul * crowdBrake, gDist * 4.8) * space;
         desVx = dirX * speedMag;
         desVz = dirZ * speedMag;
 
-        const moveYaw = Math.atan2(dirX, dirZ);
+        const moveYaw = company ? heading(dirX, dirZ) : Math.atan2(dirX, dirZ);
         const turnRate = def.role === 'cavalry' ? CAVALRY_TURN_RATE : INFANTRY_TURN_RATE;
         yaw = stepAngleToward(yaw, moveYaw, turnRate * dt);
       } else if (!engagedInMelee && !firingMissile && (company || def.role !== 'siege')) {
@@ -1164,10 +1171,10 @@ export class BattleSimulation {
 
       // Smooth velocity integration + non-oscillating separation correction
       if (company?.profile.rider && company.riding && gDist > 0.18) {
-        const facing = Math.max(0, (Math.sin(yaw) * gdx + Math.cos(yaw) * gdz) / gDist);
-        const forward = Math.hypot(desVx, desVz) * facing;
-        desVx = Math.sin(yaw) * forward;
-        desVz = Math.cos(yaw) * forward;
+        const facing = Math.max(0, (sine(yaw) * gdx + cosine(yaw) * gdz) / gDist);
+        const forward = distance2(desVx, desVz) * facing;
+        desVx = sine(yaw) * forward;
+        desVz = cosine(yaw) * forward;
       }
       const accelBlend = Math.min(1, dt * 6.5);
       vx = vx + (desVx - vx) * accelBlend;
@@ -1196,7 +1203,7 @@ export class BattleSimulation {
       kinB[i4 + 1] = yaw;
 
       // 7. Stamina drain / recovery & charge momentum buildup
-      const speedNow = Math.hypot(vx, vz);
+      const speedNow = company ? distance2(vx, vz) : Math.hypot(vx, vz);
       if (speedNow > def.speed * 1.05) {
         this.stamina[i] = Math.max(0, stam - 0.032 * def.fatigueRate * fatigueMult * dt);
         this.chargeTimer[i] = Math.min(2.5, this.chargeTimer[i] + dt);
