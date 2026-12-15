@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { arena, type Recipe } from './arena.js';
 import { layout, paradeSeed } from './parade.js';
 import { passageLayout } from './passage.js';
+import { filesIn, fingerprints } from './fingerprints.js';
 
 const root = fileURLToPath(new URL('./recoil/', import.meta.url));
 export const version = '2026.09.03';
@@ -109,6 +110,10 @@ export function nativeSession(engine: string, options: Options = {}) {
   const template = readFileSync(join(root, 'start.txt'), 'utf8');
   return {
     close,
+    // Audit reproducible build outputs before the first trial adds its recipe.
+    stagedFiles() {
+      return fingerprints(dir, filesIn(dir, ['games', 'maps']));
+    },
     run(input: Recipe, delay = 1, translation?: number) {
       if (!Number.isInteger(delay) || delay < 0 || delay > 6) throw Error('Unsupported gate delay');
       const spec = arena(input);
