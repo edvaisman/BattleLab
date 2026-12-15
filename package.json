@@ -15,7 +15,13 @@
     "test:formations": "node --import tsx tools/benchmarking/formation-check.ts --verify",
     "bench": "tsx tools/benchmarking/run-bench.ts",
     "validate:assets": "node tools/asset-import/validate-registry.mjs",
-    "smoke": "node tools/smoke.mjs"
+    "smoke": "node tools/smoke.mjs",
+    "v3:build": "vite build apps/web --mode candidate",
+    "v3:smoke": "node tools/v3-smoke.mjs --root",
+    "v3:cases": "node --expose-gc --import tsx tools/v3-lab/run.ts",
+    "v3:inspect": "node --import tsx tools/v3-panel/reassembly.ts",
+    "v3:record": "node --import tsx tools/v3-record.ts",
+    "v3:verify": "node --import tsx tools/scenario-compat/cli.ts verify && node --import tsx tools/v3-panel/court.ts --revision 5 && node --import tsx tools/v3-panel/court.ts --revision 6"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

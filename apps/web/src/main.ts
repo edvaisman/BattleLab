@@ -1564,7 +1564,7 @@ function downloadTextFile(filename: string, content: string, mime: string): void
 }
 
 async function launch() {
-  const primary = import.meta.env.VITE_V3_DEFAULT === '1';
+  const primary = import.meta.env.MODE === 'candidate' || import.meta.env.VITE_V3_DEFAULT === '1';
   let start: ScenarioV1 | undefined,
     warning = '';
   try {

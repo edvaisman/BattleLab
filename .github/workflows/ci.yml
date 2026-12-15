@@ -12,6 +12,40 @@ permissions:
   contents: read
 
 jobs:
+  candidate:
+    # An isolated review build. The deploy job consumes only github-pages.
+    if: github.event_name == 'pull_request' && github.head_ref == 'feat/astra-v3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm v3:verify
+      - run: pnpm v3:build
+      - name: Install headless Chromium for the candidate
+        run: |
+          if ! timeout 90s pnpm exec playwright install --only-shell chromium; then
+            browser="$(command -v google-chrome)"
+            "$browser" --version
+            echo "CHROMIUM_PATH=$browser" >> "$GITHUB_ENV"
+          fi
+      - name: Exercise mobile controls, ownership, recovery and import
+        run: |
+          mkdir -p test-results
+          pnpm v3:smoke
+        env:
+          V3_SMOKE_RESULT: test-results/v3-browser.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: battlelab-v3-playtest
+          path: |
+            apps/web/dist/
+            !apps/web/dist/**/*.map
+            test-results/v3-browser.json
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
