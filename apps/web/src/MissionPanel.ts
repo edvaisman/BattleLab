@@ -629,7 +629,40 @@ export class MissionPanel {
       const v = g.field,
         t = v.stats;
       stats['Assignment'] = taskNames[v.order.task];
-      if (v.order.partner >= 0) stats['Partner'] = w.formations[v.order.partner].name;
+      const partner = v.maneuver?.partner ?? v.order.partner;
+      if (partner >= 0) stats['Partner'] = w.formations[partner].name;
+      if (!g.lock && !f.isRouting && f.aliveCount) {
+        const p = v.passage;
+        if (v.maneuver) stats['Maneuver'] = v.maneuver.stage === 'outside' ? 'Move to the side' : 'Turn in';
+        if (p && (p.job === 'seal' || p.job === 'shoulder')) {
+          stats['Entrance'] = p.job === 'seal' ? 'Hold the opening' : 'Cover the side';
+          stats['In assigned half'] = count(p.holding);
+          if (p.relief) stats['Relief coming'] = w.formations[p.relief.group].name;
+        } else if (p && p.job === 'cover') {
+          stats['Support position'] =
+            p.phase === 'moving'
+              ? 'Moving through'
+              : p.phase === 'inside'
+                ? 'Inside the wall'
+                : f.armyId
+                  ? 'Behind the watch'
+                  : 'Outside the wall';
+        } else if (p) {
+          stats['Through the entrance'] = count(p.through) + ' / ' + count(f.aliveCount);
+          stats['Route'] =
+            p.phase === 'spread'
+              ? 'Clear space to the side'
+              : p.phase === 'stand'
+                ? 'On station'
+                : p.phase === 'advance'
+                  ? 'Take ground'
+                  : p.phase === 'cross'
+                    ? 'Passing through'
+                    : 'Approach';
+        }
+      }
+      if (t.maneuvers) stats['Reached the side'] = count(t.reachedSide) + ' / ' + count(t.maneuvers);
+      if (t.stations) stats['Support moves'] = count(t.stations);
       stats['Protection'] = v.gear.protection;
       if (v.stats.supported) stats['Supporting shots'] = count(v.stats.supported);
       if (v.reliefArrived >= 0) stats['Handed over'] = clock(v.reliefArrived);

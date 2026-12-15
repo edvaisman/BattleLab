@@ -193,6 +193,8 @@ export class MissionRules {
   private summarize(w: BattleSimulation, f: Group, move: FormationMovement) {
     const g = this.current.groups[f.index];
     const a = w.kinematicsA;
+    const passage = g.field?.passage;
+    if (passage) passage.through = passage.holding = 0;
     let x = 0,
       z = 0,
       energy = 0,
@@ -211,6 +213,12 @@ export class MissionRules {
       z += a[j + 1];
       energy += w.stamina[i];
       stock += w.ammo[i];
+      if (passage && !f.isRouting && !this.carried[i]) {
+        const inward = passage.z - a[j + 1],
+          across = passage.wing * (a[j] - passage.x);
+        if (inward > 4) passage.through++;
+        if (inward >= 0 && inward <= 20 && across >= 0 && across < passage.width * 0.5) passage.holding++;
+      }
       const point = move.slot(f, w.slotIndex[i], a[j], a[j + 1], cos, sin, g.field?.sections);
       const dx = point.x - a[j],
         dz = point.z - a[j + 1];

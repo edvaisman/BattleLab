@@ -290,6 +290,7 @@ export function initialState(groups: Company[], initial: Pair, spec: Mission) {
   };
 }
 export interface Report {
+  front?: { x: number; z: number; span: number; facing: number; engaged: boolean };
   army: ArmyId;
   post: number;
   received: number;

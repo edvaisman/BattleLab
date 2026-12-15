@@ -116,6 +116,7 @@ type Aisle = {
   split: boolean;
   team: number;
   sign: number;
+  demand: number;
   access?: [Approach, Approach];
 };
 
@@ -157,6 +158,7 @@ export function counterflow(w: BattleSimulation, move: FormationMovement, out: P
     // A group that fits the return lane can enter it directly. Pulling
     // such a group sideways first would needlessly separate its guide.
     const priority = wall && !split && f.width > half * 2 && g.lock === 'leave';
+    let demand = 0;
     let back = Infinity,
       sum = 0,
       count = 0;
@@ -164,6 +166,7 @@ export function counterflow(w: BattleSimulation, move: FormationMovement, out: P
       if (unpackLifecycle(w.identityPacked[i]) !== LifecycleState.ROUTING) continue;
       const depth = sign * a[i * 4 + 1];
       back = Math.min(back, depth);
+      if (depth < z + 25) demand++;
       if (!priority || w.mission!.carried[i] || depth >= z - 4 || depth < z - 4 * reach) continue;
       const across = wing * (a[i * 4] - x);
       if (across <= reach - 3 || across > width / 2 + 14) continue;
@@ -177,9 +180,10 @@ export function counterflow(w: BattleSimulation, move: FormationMovement, out: P
     let lane = flows.get(key);
     if (lane) lane.back = Math.min(lane.back, back);
     else {
-      lane = { x, z, half, outer: width / 2 - 1.8, back, split, sign, team: f.armyId };
+      lane = { x, z, half, outer: width / 2 - 1.8, back, split, sign, team: f.armyId, demand: 0 };
       flows.set(key, lane);
     }
+    lane.demand += demand;
     if (count) {
       lane.access ??= [
         { sum: 0, count: 0 },
@@ -192,6 +196,12 @@ export function counterflow(w: BattleSimulation, move: FormationMovement, out: P
   }
   if (!flows) return;
   for (const lane of flows.values()) {
+    // A handful of stragglers must not reserve most of a wide public
+    // entrance for minutes. Keep a continuous return lane, sized by the
+    // actual people still approaching it. Explicit crossings retain their
+    // wider access aisle. Do not alter the marker regression controller.
+    if (state.command && t.enclosure && !lane.split && !lane.access)
+      lane.half = Math.min(lane.half, 1.4 + Math.sqrt(lane.demand) * 0.55);
     const reach = Math.ceil(lane.half);
     const west = accessDepth(lane.access?.[0], lane.z, reach);
     const east = accessDepth(lane.access?.[1], lane.z, reach);
@@ -211,7 +221,7 @@ export function counterflow(w: BattleSimulation, move: FormationMovement, out: P
         const x = a[4 * i] - lane.x,
           z = a[4 * i + 1] * sign;
         if (z < lane.back || z > edge + 12 || Math.abs(x) > lane.outer + 16) continue;
-        const p = move.slot(f, w.slotIndex[i], x + lane.x, z * sign, cx, sz),
+        const p = move.slot(f, w.slotIndex[i], x + lane.x, z * sign, cx, sz, group.field?.sections),
           offset = p.x - lane.x;
         const side = x < 0 ? -1 : 1;
         const access =

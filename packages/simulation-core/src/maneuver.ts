@@ -769,7 +769,7 @@ export class FormationMovement {
     let pz = f.anchorZ - lx * sn + lz * c;
     // The line can follow an uneven front. Preserve rank spacing by moving
     // whole adjacent files together. Hard corridors still own their slots.
-    if (sections && !m.gateSide && !m.gateHalf && !m.trace.length && !f.isRouting) {
+    if (sections && !m.gateSide && !m.trace.length && !f.isRouting) {
       const at = clamp(
         (lateral / Math.max(1, f.width) + 0.5) * (sections.length - 1),
         0,
@@ -810,12 +810,20 @@ export class FormationMovement {
       } else if (rear || entering || (m.gateSide && near)) {
         const half = m.gateHalf;
         const span = fold ? 0.98 : 0.86;
-        const offset = clamp(
-          (px - (fold ? f.anchorX : m.gateX)) *
-            Math.min(1, (half * 2) / Math.max(1, f.width * localScaleX(m))),
-          -half * span,
-          half * span,
-        );
+        // When the front has turned, projecting the whole destination
+        // onto a doorway collapses late files onto one jamb. Keep their
+        // local order across its full width until they cross. The normal
+        // slot remains authoritative for everyone already inside.
+        const trailing = sections && !m.gateSide && !f.isRouting && t.enclosure && side === 1 && rear;
+        const offset = trailing
+          ? -half * 0.94 * clamp(((lateral - m.centerX) * 2) / Math.max(1, f.width), -1, 1)
+          : clamp(
+              (px - (fold ? f.anchorX : m.gateX)) *
+                Math.min(1, (half * 2) / Math.max(1, f.width * localScaleX(m))),
+              -half * span,
+              half * span,
+            );
+        if (trailing) pz = Math.max(pz, m.gateZ - m.gateDepth - 3);
         if ((rear || entering) && Math.abs(x - m.gateX) > half + 0.4) {
           pz = m.gateZ + side * (m.gateDepth + 1);
         }

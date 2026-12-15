@@ -37,28 +37,62 @@ export function observeFront(w: BattleSimulation, s: MissionState, f: Group) {
   let nearest: Sample | undefined;
   v.aim.length = 0;
   v.front = null;
-  w.grid.forEachInRadius(x, z, 68, 1 << other, 6, (i) => {
-    const packed = w.identityPacked[i];
-    if (
-      unpackArmyId(packed) !== other ||
-      unpackLifecycle(packed) !== LifecycleState.ALIVE ||
-      w.mission!.carried[i]
-    )
-      return;
-    const u = a[i * 4],
-      p = a[i * 4 + 1],
-      dx = u - x,
-      dz = p - z;
-    const d = distance2(dx, dz);
-    if (d > 68 || d > 68 - 30 * Math.min(1, t.getForestCover(u, p))) return;
-    const index = (Math.floor((heading(dx, dz) / Math.PI + 1) * 12) + 24) % 24;
-    const group = unpackFormationIdx(packed),
-      rank = d * (old?.group === group ? 0.88 : 1);
-    if ((bins[index]?.rank ?? Infinity) <= rank || t.barrierTime(x, z, u, p) !== Infinity) return;
-    const point = { x: u, z: p, rank, group, d, firing: w.animLive[4 * i] === AnimClipId.SHOOT };
-    bins[index] = point;
-    if (!nearest || rank < nearest.rank) nearest = point;
-  });
+  const scan = (eyeX: number, eyeZ: number, reach: number) =>
+    w.grid.forEachInRadius(eyeX, eyeZ, reach, 1 << other, 6, (i) => {
+      const packed = w.identityPacked[i];
+      if (
+        unpackArmyId(packed) !== other ||
+        unpackLifecycle(packed) !== LifecycleState.ALIVE ||
+        w.mission!.carried[i]
+      )
+        return;
+      const u = a[i * 4],
+        p = a[i * 4 + 1],
+        dx = u - x,
+        dz = p - z;
+      const d = distance2(dx, dz);
+      const seenFrom = distance2(u - eyeX, p - eyeZ);
+      if (seenFrom > reach || seenFrom > 68 - 30 * Math.min(1, t.getForestCover(u, p))) return;
+      const index = (Math.floor((heading(dx, dz) / Math.PI + 1) * 12) + 24) % 24;
+      const group = unpackFormationIdx(packed),
+        rank = d * (old?.group === group ? 0.88 : 1);
+      if ((bins[index]?.rank ?? Infinity) <= rank || t.barrierTime(eyeX, eyeZ, u, p) !== Infinity) return;
+      const point = { x: u, z: p, rank, group, d, firing: w.animLive[4 * i] === AnimClipId.SHOOT };
+      bins[index] = point;
+      if (!nearest || rank < nearest.rank) nearest = point;
+    });
+  scan(x, z, 68);
+  // A long line can extend beyond the sight of its own center. Sample up
+  // to two real observers on opposite files. Positions never authorize an
+  // action on their own. Each participant still needs its own unobstructed
+  // action window and a current occupant.
+  if (g.tokens && !g.profile.rider && f.width > v.gear.reach * 0.75) {
+    const sn = sine(f.facing),
+      cs = cosine(f.facing);
+    let left = -1,
+      right = -1,
+      lo = 0,
+      hi = 0;
+    for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+      if (unpackLifecycle(w.identityPacked[i]) !== LifecycleState.ALIVE || w.mission!.carried[i]) continue;
+      const dx = a[i * 4] - x,
+        dz = a[i * 4 + 1] - z;
+      const along = dx * cs - dz * sn;
+      if (Math.abs(along) > f.width * 0.65) continue;
+      const forward = dx * sn + dz * cs;
+      if (forward < 0 || forward > f.depth * 0.7 + 3) continue;
+      if (along - forward * 0.4 < lo) {
+        lo = along - forward * 0.4;
+        left = i;
+      }
+      if (along + forward * 0.4 > hi) {
+        hi = along + forward * 0.4;
+        right = i;
+      }
+    }
+    if (left >= 0) scan(a[left * 4], a[left * 4 + 1], Math.min(68, v.gear.reach + 6));
+    if (right >= 0 && right !== left) scan(a[right * 4], a[right * 4 + 1], Math.min(68, v.gear.reach + 6));
+  }
   if (!nearest) {
     if (old?.seen) {
       old.seen = false;

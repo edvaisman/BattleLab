@@ -198,7 +198,11 @@ function issue(
   if (source === 'player') {
     g.released = true;
     g.retry = null;
-    if (g.field) g.field.leg = null;
+    if (g.field) {
+      g.field.leg = null;
+      g.field.maneuver = null;
+      g.field.station = null;
+    }
     g.lock = p.order as Directive;
     // Relinquish old routes only when the direction of travel changes.
     if (g.intent === 'return' || g.intent === 'leave' || g.intent === 'hold') {
@@ -438,6 +442,7 @@ function preceding(w: BattleSimulation, s: MissionState, f: Group) {
       continue;
     const c = s.groups[other.index];
     if (
+      c.field?.passage?.job === 'cover' ||
       c.homeX < 0 !== wing ||
       c.homeZ <= t.fortLineZ ||
       c.goalZ >= t.fortLineZ ||
@@ -616,7 +621,11 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     const range = distance2(x - mission.x, z - mission.z);
     const follow =
       p.drill === 'follow' && order === 'contest' && contact?.seen && (contact.movingAwayUntil ?? 0) > w.tick;
-    const bound = mission.radius * 0.91 + (follow && !t.enclosure ? 18 : 0);
+    const post = !g.lock && g.field?.passage;
+    const bound =
+      post && (post.job === 'seal' || post.job === 'shoulder')
+        ? distance2(g.goalX - mission.x, g.goalZ - mission.z)
+        : mission.radius * 0.91 + (follow && !t.enclosure ? 18 : 0);
     if (range > bound) {
       const scale = bound / range;
       x = mission.x + (x - mission.x) * scale;
@@ -663,6 +672,21 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
         record(s, w.tick, f.index, 'gate', 'Following the new route. The old one is closing.');
       }
       move.route(f, x, z, w.formations, retiring ? 4 : -1, assignedBridge(w, g)?.x);
+      const pass = g.field?.passage;
+      if (
+        leg &&
+        !onStrip &&
+        pass &&
+        (pass.phase === 'spread' || pass.phase === 'advance' || pass.phase === 'stand') &&
+        route.gateSide === 1 &&
+        f.anchorZ < pass.z - 4 &&
+        z < pass.z - 8
+      ) {
+        route.gateSide = 0;
+        route.nextX = x;
+        route.nextZ = z;
+        route.desiredBreadth = 1;
+      }
     }
     if (route.gateSide && !atGate && order !== 'leave') route.phase = 'crossing';
   }

@@ -138,7 +138,19 @@ export function report(w: BattleSimulation, s: MissionState) {
       const g = s.groups[f.index],
         c = g.contact;
       if (!c?.seen || w.tick - c.tick > 20) continue;
+      const front = g.field?.front;
       s.pendingReports[army] = {
+        ...(front
+          ? {
+              front: {
+                x: front.x,
+                z: front.z,
+                span: front.span,
+                facing: f.facing,
+                engaged: g.pressureUntil > w.tick || front.distance < 0.6 * f.depth + 5,
+              },
+            }
+          : {}),
         army,
         source: f.index,
         post: g.post,

@@ -23,7 +23,6 @@ export function dressFront(f: Group, g: Company) {
     f.width >= 0.8 * f.depth &&
     squareAmount(f) < 0.1 &&
     !f.movement.gateSide &&
-    !f.movement.gateHalf &&
     !f.movement.trace.length &&
     g.intent !== 'recover' &&
     g.intent !== 'return' &&

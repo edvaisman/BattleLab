@@ -983,7 +983,8 @@ export class BattleSimulation {
           const front = field.front;
           if (
             company.tokens &&
-            front.distance < field.gear.reach + 5 &&
+            (front.distance < field.gear.reach + 5 ||
+              (front.x - x) ** 2 + (front.z - z) ** 2 < (field.gear.reach + 5) ** 2) &&
             company.intent !== 'return' &&
             company.intent !== 'recover' &&
             company.intent !== 'wait'

@@ -1,42 +1,14 @@
+import { organizeTurn } from './turn.js';
 import { UNIT_CATALOG, type Mission, type ArmyId } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
-import type { Company, MissionState } from './state.js';
+import type { MissionState } from './state.js';
 import { record } from './state.js';
-import { note, taskNames, type Assignment, type Situation, type Task } from './fieldState.js';
+import { note, taskNames, type Situation, type Task } from './fieldState.js';
 import { distance2 } from './numeric.js';
 import { REPORT_DELAY, report } from './knowledge.js';
-import { request } from './schedule.js';
-
-function ready(f: Group, g: Company) {
-  return !!f.aliveCount && !f.isRouting && !g.lock;
-}
-const line = (g: Company) =>
-  !g.profile.rider && !g.crews.length && (g.profile.panel || g.profile.role === 'team');
-
-/** Commands allocate responsibility, not an individual's action. The same
- * order arbiter, legal actions and delays apply after a reassignment. */
-function assign(w: BattleSimulation, s: MissionState, f: Group, order: Assignment) {
-  const g = s.groups[f.index],
-    field = g.field!;
-  if (!ready(f, g)) return false;
-  field.order = order;
-  field.leg = null;
-  field.staging = null;
-  field.clearLeg = null;
-  field.handedOver = false;
-  g.goalX = order.x;
-  g.goalZ = order.z;
-  g.assignedAt = w.tick;
-  if (w.tick > 0) {
-    g.reassignments++;
-    field.stats.changes++;
-    f.movement.traceTick = -1;
-    f.movement.trace = [];
-    request(s.queue, f.index, w.tick);
-  }
-  return true;
-}
+import { planPassages, reviewPassages } from './passage.js';
+import { ready, line, assign } from './assignment.js';
 
 /** Initial contracts use deployment, friendly profiles and static ground only.
  * Keep space reserved even for an inactive group. Its turn comes on a report. */
@@ -99,10 +71,26 @@ export function initializeCommand(w: BattleSimulation, s: MissionState, m: Missi
         zone = s.score.zones[g.post];
       const home = Math.sign(g.homeZ - zone.z) || (side === 0 ? 1 : -1);
       const lane = ((index + 0.5) / held.length - 0.5) * 1.45;
-      const x = zone.x + lane * zone.radius;
+      let x = zone.x + lane * zone.radius;
       const back =
         m.kind === 'hold' && side === 1 ? zone.radius * 0.63 : zone.radius + Math.max(10, 0.65 * f.depth);
-      const z = zone.z + home * back;
+      let z = zone.z + home * back;
+      if (
+        m.kind === 'hold' &&
+        w.terrain.enclosure &&
+        w.terrain.insideFort(m.x, m.z) &&
+        g.homeZ > w.terrain.fortLineZ
+      ) {
+        const gate = w.terrain.fortifications.find((b) => b.isGate);
+        if (gate) {
+          // A reserve must not occupy the route while waiting to be sent.
+          z = Math.max(z, w.terrain.fortLineZ + f.depth + 17);
+          const wing = Math.sign(g.homeX - gate.centerX) || 1;
+          x =
+            gate.centerX +
+            wing * Math.max(Math.abs(x - gate.centerX), gate.length * 0.5 + f.width * 0.55 + 7);
+        }
+      }
       const margin = 0.5 * Math.max(f.depth, f.width) + 10;
       const from = distance2(g.homeX - zone.x, g.homeZ - zone.z);
       const to = distance2(x - zone.x, z - zone.z);
@@ -124,6 +112,7 @@ export function initializeCommand(w: BattleSimulation, s: MissionState, m: Missi
         own.length + ' groups · ' + linked + ' linked · ' + reserves + ' held back',
       );
   }
+  planPassages(w, s, m);
 }
 
 /** Sample friendly losses, local action costs and obstruction. Delayed
@@ -131,7 +120,7 @@ export function initializeCommand(w: BattleSimulation, s: MissionState, m: Missi
 function send(w: BattleSimulation, s: MissionState, f: Group) {
   const g = s.groups[f.index],
     v = g.field!;
-  if (!g.released || g.lock || w.tick < v.nextReport || v.order.task === 'rally') return;
+  if (!g.released || g.lock || v.order.task === 'rally') return;
   const previous = v.reported;
   const link = v.order.partner;
   const detached =
@@ -139,21 +128,28 @@ function send(w: BattleSimulation, s: MissionState, f: Group) {
     (!w.formations[link].aliveCount ||
       w.formations[link].isRouting ||
       s.groups[link].field!.order.task === 'rally');
+  const missing = detached && v.order.task === 'support' && g.tokens > 0;
+  if (w.tick < v.nextReport && (v.nextReport === 0x7fffffff || (!f.isRouting && f.aliveCount && !missing)))
+    return;
   const cause =
     f.isRouting || !f.aliveCount
       ? 'withdrawal'
-      : f.deaths - previous >= Math.max(1, Math.ceil(f.initialCount * 0.07))
-        ? 'losses'
-        : v.stress > 0.5
-          ? 'pressure'
-          : g.profile.stock && !g.tokens && g.stats.spent
-            ? 'empty'
-            : (v.order.task === 'support' || v.order.task === 'wing') && detached
-              ? 'partner'
-              : g.stuck && g.waits > 0 && g.intent === 'join' && !g.contact?.seen && g.preceding < 0
-                ? 'blocked'
-                : null;
+      : missing
+        ? 'partner'
+        : f.deaths - previous >= Math.max(1, Math.ceil(f.initialCount * 0.07))
+          ? 'losses'
+          : v.stress > 0.5
+            ? 'pressure'
+            : g.profile.stock && !g.tokens && g.stats.spent
+              ? 'empty'
+              : (v.order.task === 'support' || v.order.task === 'wing') && detached
+                ? 'partner'
+                : g.stuck && g.waits > 0 && g.intent === 'join' && !g.contact?.seen && g.preceding < 0
+                  ? 'blocked'
+                  : null;
   if (!cause) return;
+  if (cause === 'partner' && s.command!.dispatches.some((d) => d.source === f.index && d.cause === cause))
+    return;
   v.nextReport = cause === 'withdrawal' || cause === 'empty' ? 0x7fffffff : w.tick + 400;
   v.reported = f.deaths;
   const eventTick = cause === 'losses' ? v.lossTick : cause === 'pressure' ? v.lastImpact : w.tick;
@@ -180,6 +176,48 @@ function revise(w: BattleSimulation, s: MissionState, a: ArmyId, r: Situation, d
   const field = tired.field!;
   if (tired.lock || (!deadline && (field.order.task === 'rally' || field.order.tick > r.observed)))
     return false;
+  // Passage duties survive ordinary pressure reports. A lost partner or
+  // thinning watch still needs a response through the same delayed queue.
+  if (field.passage && !deadline) {
+    const p = field.passage;
+    if (p.job === 'cover' && r.cause !== 'partner' && r.cause !== 'empty') return false;
+    if (p.job === 'open' || p.job === 'follow') {
+      if (field.stats.redirected || (r.cause !== 'withdrawal' && r.strength > source.initialCount * 0.8))
+        return false;
+    } else if (p.job !== 'cover') {
+      if (p.job !== 'seal' || (r.cause !== 'withdrawal' && r.strength > source.initialCount * 0.55))
+        return false;
+      const neighbor = w.formations.find((f) => {
+        if (f.armyId !== a || f.index === r.source) return false;
+        const c = s.groups[f.index],
+          q = c.field!.passage;
+        return q?.job === 'shoulder' && q.wing === p.wing && c.released && ready(f, c);
+      });
+      if (!neighbor) return false;
+      const relief = s.groups[neighbor.index].field!;
+      const fallback = relief.order;
+      const reason = 'Replace the thinning line at ' + source.name + ' after ' + r.cause;
+      if (
+        !assign(w, s, neighbor, {
+          task: 'relieve',
+          x: r.x,
+          z: r.z - Math.max(3, (neighbor.depth - source.depth) * 0.5),
+          partner: r.source,
+          tick: w.tick,
+          reason,
+        })
+      )
+        return false;
+      relief.passage = { ...relief.passage!, job: 'seal', since: w.tick };
+      if (ready(source, tired)) p.relief = { group: neighbor.index, x: fallback.x, z: fallback.z };
+      h.latest[a] = r;
+      h.lastChange[a] = w.tick;
+      h.changes[a]++;
+      note(s, w.tick, neighbor.index, 'revision', reason, undefined, r.source);
+      record(s, w.tick, neighbor.index, 'order', reason);
+      return true;
+    }
+  }
   const defending = m.kind === 'hold' && a === 1;
   if (
     !deadline &&
@@ -203,7 +241,15 @@ function revise(w: BattleSimulation, s: MissionState, a: ArmyId, r: Situation, d
         other.field!.order.task === 'rally'
       )
         continue;
-      const cost = distance2(candidate.centroidX - source.centroidX, candidate.centroidZ - source.centroidZ);
+      const q = other.field!.passage;
+      const near = field.passage ? (field.front ?? field.passage) : null;
+      const cost =
+        distance2(
+          candidate.centroidX - (near?.x ?? source.centroidX),
+          candidate.centroidZ - (near?.z ?? source.centroidZ),
+        ) +
+        (field.passage && q?.wing !== field.passage.wing ? 45 : 0) +
+        (field.passage && q && q.job === 'shoulder' ? 28 : 0);
       if (cost < best) {
         best = cost;
         pick = candidate.index;
@@ -236,12 +282,20 @@ function revise(w: BattleSimulation, s: MissionState, a: ArmyId, r: Situation, d
     value = Infinity;
   for (const f of w.formations) {
     const g = s.groups[f.index];
-    if (f.armyId !== a || !ready(f, g) || f.index === r.source || g.field!.order.task === 'rally') continue;
+    if (
+      g.field!.passage ||
+      f.armyId !== a ||
+      !ready(f, g) ||
+      f.index === r.source ||
+      g.field!.order.task === 'rally'
+    )
+      continue;
     // A reserve is preferred. A committed partner can be redirected only
     // after a fresh report and a useful separation from its own position.
     if (
       g.released &&
       (deadline ||
+        !!field.passage ||
         !line(g) ||
         w.tick - g.field!.order.tick < 180 ||
         g.pressureUntil > w.tick ||
@@ -251,6 +305,7 @@ function revise(w: BattleSimulation, s: MissionState, a: ArmyId, r: Situation, d
     )
       continue;
     const cost =
+      (field.passage && Math.sign(g.homeX - field.passage.x) !== field.passage.wing ? 90 : 0) +
       (g.released ? 800 : 0) +
       distance2(f.centroidX - r.x, f.centroidZ - r.z) +
       (line(g) ? 0 : 35) +
@@ -267,6 +322,7 @@ function revise(w: BattleSimulation, s: MissionState, a: ArmyId, r: Situation, d
     // change its assignment within the same zone. No omniscient pursuit.
     if (
       deadline ||
+      !!field.passage ||
       !ready(source, tired) ||
       !line(tired) ||
       field.order.task === 'relieve' ||
@@ -314,6 +370,36 @@ function revise(w: BattleSimulation, s: MissionState, a: ArmyId, r: Situation, d
     g.post = r.post;
     g.released = true;
     if (reserve) {
+      if (
+        m.kind === 'hold' &&
+        w.terrain.enclosure &&
+        w.terrain.insideFort(m.x, m.z) &&
+        a === 0 &&
+        line(g) &&
+        g.homeZ > w.terrain.fortLineZ &&
+        z < w.terrain.fortLineZ
+      ) {
+        const gate = w.terrain.fortifications.find((b) => b.isGate);
+        if (gate) {
+          const wing = Math.sign(g.homeX - gate.centerX) || 1;
+          const rank = s.groups.filter(
+            (c) => c.field?.passage?.wing === wing && c.homeZ > w.terrain.fortLineZ && line(c),
+          ).length;
+          g.field!.passage = {
+            job: 'follow',
+            wing,
+            rank,
+            x: gate.centerX,
+            z: w.terrain.fortLineZ,
+            width: gate.length,
+            phase: 'approach',
+            through: 0,
+            holding: 0,
+            since: w.tick,
+          };
+          if (field.passage && !deadline) field.stats.redirected++;
+        }
+      }
       g.release = {
         tick: w.tick,
         cause: deadline ? 'scheduled' : 'relief',
@@ -348,10 +434,68 @@ function revise(w: BattleSimulation, s: MissionState, a: ArmyId, r: Situation, d
   return true;
 }
 
+// The map publishes route changes. Redirect a nearby free line without
+// disturbing groups already moving through a selected entrance.
+function updateEntrances(w: BattleSimulation, s: MissionState, m: Mission) {
+  const h = s.command!,
+    t = w.terrain;
+  if (h.mappedVersion === s.routeVersion) return;
+  h.mappedVersion = s.routeVersion;
+  if (m.kind !== 'hold' || !t.enclosure || t.hasRiver || t.blocks.length || !t.insideFort(m.x, m.z)) return;
+  const openings = t.fortifications.filter((b) => b.face === 'front' && b.breached);
+  for (const door of openings) {
+    if (door.isGate) continue;
+    const candidates = w.formations.filter((f) => {
+      if (f.armyId !== 1) return false;
+      const g = s.groups[f.index],
+        v = g.field!;
+      if (
+        !ready(f, g) ||
+        !g.released ||
+        !line(g) ||
+        g.profile.stock ||
+        g.pressureUntil > w.tick ||
+        v.order.task === 'rally' ||
+        v.order.task === 'relieve'
+      )
+        return false;
+      if (v.passage?.job === 'seal' && openings.some((b) => b.centerX === v.passage!.x)) return false;
+      return t.insideFort(g.homeX, g.homeZ);
+    });
+    const dist = (f: Group) => distance2(f.centroidX - door.centerX, f.centroidZ - t.fortLineZ);
+    const next = candidates.sort((a, b) => dist(a) - dist(b) || a.index - b.index)[0];
+    if (!next) continue;
+    const dx = door.centerX - m.x,
+      dz = t.fortLineZ - 5 - 0.5 * next.depth - m.z;
+    const scale = Math.min(1, (m.radius + 4) / Math.max(1, distance2(dx, dz)));
+    const x = m.x + dx * scale,
+      z = m.z + dz * scale;
+    const reason = 'Cover the changed entrance from the objective side';
+    if (!assign(w, s, next, { task: 'secure', partner: -1, tick: w.tick, x, z, reason })) continue;
+    const v = s.groups[next.index].field!;
+    v.passage = {
+      job: 'seal',
+      x: door.centerX,
+      z: t.fortLineZ,
+      wing: Math.sign(x - door.centerX) || 1,
+      width: door.length,
+      rank: 0,
+      through: 0,
+      holding: 0,
+      since: w.tick,
+      phase: 'stand',
+    };
+    note(s, w.tick, next.index, 'revision', reason);
+    record(s, w.tick, next.index, 'gate', reason);
+  }
+}
+
 export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
   report(w, s);
   if (w.tick % 20 !== 0) return;
   const h = s.command!;
+  updateEntrances(w, s, m);
+  reviewPassages(w, s);
   for (const f of w.formations) {
     const g = s.groups[f.index],
       v = g.field!;
@@ -377,6 +521,34 @@ export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
       g.released = false;
       note(s, w.tick, f.index, 'revision', 'Reformed and back in reserve');
     }
+    // A broad group can touch its partner while still outside the
+    // assigned sector. Wait for actual occupants in the designated half.
+    const pending = v.passage?.relief;
+    if (pending && ready(f, g)) {
+      const incoming = w.formations[pending.group],
+        q = s.groups[pending.group];
+      if (!ready(incoming, q) || q.field!.passage?.job !== 'seal') {
+        delete v.passage!.relief;
+      } else if (q.field!.passage.holding >= Math.max(1, Math.ceil(q.active * 0.12))) {
+        const reason = 'Replacement on the ground · hand over to ' + incoming.name;
+        if (
+          assign(w, s, f, {
+            task: 'rally',
+            x: pending.x,
+            z: pending.z,
+            partner: incoming.index,
+            tick: w.tick,
+            reason,
+          })
+        ) {
+          v.passage = null;
+          v.handedOver = true;
+          v.reliefArrived = w.tick;
+          record(s, w.tick, f.index, 'order', reason);
+          note(s, w.tick, f.index, 'revision', reason, undefined, incoming.index);
+        }
+      }
+    }
     send(w, s, f);
   }
   const waiting: Situation[] = [];
@@ -394,6 +566,7 @@ export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
     revise(w, s, side, r, false);
   }
   h.dispatches = waiting;
+  organizeTurn(w, s, m);
   // The public clock and own arrivals are known. Do not query hidden
   // opponents or the spectator's counts to decide urgency.
   for (const a of [0, 1] as const) {

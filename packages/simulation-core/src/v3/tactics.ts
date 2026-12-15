@@ -1,3 +1,6 @@
+import { screen } from './support.js';
+import { turnLeg } from './turn.js';
+import { passageLeg } from './passage.js';
 import { doctrine, UNIT_CATALOG, type Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
@@ -64,7 +67,7 @@ export function planTactic(
     return { order, reason, tick, leg: { intent: order, x: u, z: b, facing, expires: tick + duration } };
   };
   const persist = (): Tactic => ({ order: g.intent, reason: g.reason, tick, leg: v.leg! });
-  const ongoing = v.leg && v.leg.intent === g.intent && tick < v.leg.expires && legal(o, g.intent);
+  const ongoing = () => v.leg && v.leg.intent === g.intent && tick < v.leg.expires && legal(o, g.intent);
   const recentlyCovered = v.coveredAt >= 0 && tick - v.coveredAt <= 44;
   const distToPartner = linked ? distance2(x - partner.centroidX, z - partner.centroidZ) : Infinity;
 
@@ -87,9 +90,9 @@ export function planTactic(
   if (g.intent === 'commit') {
     // The decision is irreversible through contact. No chasing a new sight
     // sample mid-run. Momentum must still be earned by individual motion.
-    if (ongoing && v.stats.shocks === v.hitsAtCommit && o.energy > 0.24 && o.cohesion > 0.36)
+    if (ongoing() && v.stats.shocks === v.hitsAtCommit && o.energy > 0.24 && o.cohesion > 0.36)
       return persist();
-    if (v.stats.shocks > v.hitsAtCommit && tick - g.since < 34 && ongoing) return persist();
+    if (v.stats.shocks > v.hitsAtCommit && tick - g.since < 34 && ongoing()) return persist();
     return choose(
       'recover',
       v.stats.shocks > v.hitsAtCommit
@@ -101,7 +104,7 @@ export function planTactic(
       96,
     );
   }
-  if (g.intent === 'recover' && ongoing && !v.urgent) return persist();
+  if (g.intent === 'recover' && ongoing() && !v.urgent) return persist();
 
   // A relief is a handshake. Keep covering until someone actually arrives.
   if (a.task === 'rally' && linked && !v.urgent) {
@@ -122,6 +125,10 @@ export function planTactic(
     }
     if (!front) return choose('hold', 'Cover until relief arrives', x, z);
   }
+  const turn = turnLeg(w, s, f, o, choose);
+  if (turn) return turn;
+  const role = passageLeg(w, s, f, o, choose);
+  if (role) return role;
   const warned = o.pressured || o.warned || !!(front?.firing && range < 50);
   const mounted = !!g.contact?.seen && g.contact.mounted && range < Math.max(20, f.depth * 0.65 + 9);
   if (
@@ -156,8 +163,28 @@ export function planTactic(
       60,
     );
   }
+  if (
+    a.task === 'support' &&
+    linked &&
+    o.hasTokens &&
+    (p.role === 'relay' || p.role === 'support') &&
+    !v.urgent
+  ) {
+    const point = screen(w, s, f, partner, home);
+    if (point) {
+      const active = legal(o, 'relay') && distance2(point.x - f.anchorX, point.z - f.anchorZ) < 4;
+      return choose(
+        active ? 'relay' : 'join',
+        active ? 'Support the line beside ' + partner.name : 'Keep a working gap behind ' + partner.name,
+        point.x,
+        point.z,
+        heading(0, -home),
+        28,
+      );
+    }
+  }
   if (!front) {
-    if (ongoing && g.intent === 'join' && !v.urgent && !g.stuck) return persist();
+    if (ongoing() && g.intent === 'join' && !v.urgent && !g.stuck) return persist();
     if (g.stuck && !o.atGoal) {
       const alternative = course(w, s, f, a.x, a.z, 'clear');
       if (alternative)
@@ -232,7 +259,7 @@ export function planTactic(
   if (e.stock && o.hasTokens && (g.riding || !p.rider)) {
     const band = e.reach * (0.56 + 0.2 * (1 - initiative)) * behavior.spacing;
     if (p.role === 'outrider' && legal(o, 'circle') && !outside && range < e.reach * 1.45) {
-      if (ongoing && g.intent === 'circle' && range > 5) return persist();
+      if (ongoing() && g.intent === 'circle' && range > 5) return persist();
       const hand = (g.turn % 2 === 0 ? 1 : -1) * side;
       const lateral = clamp(f.width * 0.5, 9, 20);
       // A moving tangent with radial correction. Re-evaluate the free side
@@ -311,7 +338,7 @@ export function planTactic(
   }
   if (outside || !legal(o, 'contest'))
     return choose(o.atGoal ? 'hold' : 'join', 'Keep control of assigned ground');
-  if (ongoing && g.intent === 'contest' && !v.urgent && range > 4 && !g.stuck) return persist();
+  if (ongoing() && g.intent === 'contest' && !v.urgent && range > 4 && !g.stuck) return persist();
   const near = range < Math.max(4, f.depth * 0.42 + 2);
   const bound = contributing ? zone.radius * 0.83 : zone.radius + Math.min(18, zone.radius * 0.45);
   if (edge > bound - zone.radius && !near) return choose('join', 'Ignore a diversion outside the assignment');

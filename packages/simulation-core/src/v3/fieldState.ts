@@ -34,7 +34,38 @@ export interface Assignment {
   reason: string;
 }
 
+export interface Passage {
+  job: 'open' | 'follow' | 'seal' | 'shoulder' | 'cover';
+  rank: number;
+  wing: number;
+  x: number;
+  z: number;
+  width: number;
+  /** Living members physically clear of the near edge. */
+  through: number;
+  /** Active people physically occupying this half of the near bank. */
+  holding: number;
+  window?: number;
+  relief?: { group: number; x: number; z: number };
+  phase: 'approach' | 'cross' | 'spread' | 'advance' | 'stand' | 'support' | 'moving' | 'inside';
+  since: number;
+}
+
+export interface Maneuver {
+  partner: number;
+  observed: number;
+  expires: number;
+  stage: 'outside' | 'turn';
+  approach: { x: number; z: number };
+  edge: { x: number; z: number };
+  facing: number;
+  contact: { x: number; z: number };
+}
 export interface FieldGroup {
+  maneuver: Maneuver | null;
+  nextManeuver: number;
+  passage: Passage | null;
+  station: { x: number; z: number; until: number } | null;
   gear: Equipment;
   order: Assignment;
   staging: { x: number; z: number } | null;
@@ -76,10 +107,13 @@ export interface FieldGroup {
     turns: number;
     paired: number;
     supported: number;
+    stations: number;
     suppressed: number;
     changes: number;
     redirected: number;
     lastAction: number;
+    maneuvers: number;
+    reachedSide: number;
     edgeMoves: number;
     reshaped: number;
   };
@@ -93,6 +127,7 @@ export interface FieldEvent {
   counterpart?: number;
 }
 export interface Headquarters {
+  mappedVersion: number;
   dispatches: Situation[];
   lastChange: [number, number];
   changes: [number, number];
@@ -100,11 +135,22 @@ export interface Headquarters {
   history: FieldEvent[];
 }
 export function headquarters(): Headquarters {
-  return { dispatches: [], lastChange: [-1000, -1000], changes: [0, 0], latest: [null, null], history: [] };
+  return {
+    mappedVersion: -1,
+    dispatches: [],
+    lastChange: [-1000, -1000],
+    changes: [0, 0],
+    latest: [null, null],
+    history: [],
+  };
 }
 
 export function createFieldGroup(f: FormationPlacement, g: Company): FieldGroup {
   return {
+    maneuver: null,
+    nextManeuver: 0,
+    passage: null,
+    station: null,
     gear: equipment(f),
     order: { task: 'reserve', partner: -1, x: g.goalX, z: g.goalZ, tick: 0, reason: 'Waiting for command' },
     front: null,
@@ -143,10 +189,13 @@ export function createFieldGroup(f: FormationPlacement, g: Company): FieldGroup 
       turns: 0,
       paired: 0,
       supported: 0,
+      stations: 0,
       suppressed: 0,
       changes: 0,
       redirected: 0,
       lastAction: -1,
+      maneuvers: 0,
+      reachedSide: 0,
       edgeMoves: 0,
       reshaped: 0,
     },

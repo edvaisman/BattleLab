@@ -11,7 +11,8 @@ import type { Zone } from './objective.js';
  * Membership, congestion and current observations never reorder a queue. */
 export function approachCost(g: Company, line: number) {
   return (
-    distance2(g.homeZ - line, g.homeX) - (g.courtyard && g.profile.role === 'relay' ? g.profile.reach : 0)
+    distance2(g.homeZ - line, g.homeX) -
+    (!g.field && g.courtyard && g.profile.role === 'relay' ? g.profile.reach : 0)
   );
 }
 

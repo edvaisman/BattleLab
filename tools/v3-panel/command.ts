@@ -47,9 +47,11 @@ function scenario() {
             ? createMission('district')
             : which === 'junction'
               ? createMission('junction')
-              : undefined;
+              : which === 'crossroads'
+                ? createMission('crossroads')
+                : undefined;
   if (!raw?.mission)
-    throw Error('Choose mixed, challenge, peer, controls, owner, junction, crossing or district');
+    throw Error('Choose mixed, challenge, peer, controls, owner, junction, crossroads, crossing or district');
   raw.mission.engine = 'command-v1';
   if (values.seed !== undefined) raw.seed = Number(values.seed);
   return checked(raw);
@@ -139,6 +141,22 @@ function run() {
     peakInside = [0, 0];
   const peakDisplacement = w.formations.map(() => 0);
   const maxSupport = w.formations.map(() => 0);
+  // A change of plan, an actual arrival and subsequent contact are three
+  // separate observations. Contact alone says nothing about its outcome.
+  const turns: Array<{
+    group: number;
+    partner: number;
+    observed: number;
+    issued: number;
+    start: number[];
+    approach: number[];
+    arrived?: number;
+    actual?: number[];
+    closeAtArrival?: number;
+    subsequentContact?: number;
+  }> = [];
+  const lastTurn = new Map<number, (typeof turns)[number]>();
+  const reached = w.formations.map(() => 0);
   const registered = w.formations.map(() => false);
   const traces: {
     group: number;
@@ -211,6 +229,28 @@ function run() {
         Math.hypot(f.centroidX - startedAt[f.index][0], f.centroidZ - startedAt[f.index][1]),
       );
       maxSupport[f.index] = Math.max(maxSupport[f.index], v.stats.supported);
+      const move = v.maneuver;
+      if (move && lastTurn.get(f.index)?.observed !== move.observed) {
+        const row = {
+          group: f.index,
+          partner: move.partner,
+          observed: move.observed,
+          issued: w.tick,
+          start: [rounds(f.centroidX), rounds(f.centroidZ)],
+          approach: [rounds(move.approach.x), rounds(move.approach.z)],
+        };
+        turns.push(row);
+        lastTurn.set(f.index, row);
+      }
+      const turn = lastTurn.get(f.index);
+      if (turn && v.stats.reachedSide > reached[f.index]) {
+        reached[f.index] = v.stats.reachedSide;
+        turn.arrived = w.tick;
+        turn.actual = [rounds(f.centroidX), rounds(f.centroidZ)];
+        turn.closeAtArrival = g.stats.close;
+      }
+      if (turn?.arrived && w.tick - turn.arrived <= 400 && g.stats.close > turn.closeAtArrival!)
+        turn.subsequentContact ??= w.tick;
       if (v.stats.shocks > 0 && !registered[f.index]) {
         registered[f.index] = true;
         traces.push({
@@ -297,6 +337,9 @@ function run() {
       movingShots: a.harrying,
       paired: a.paired,
       supporting: maxSupport[i],
+      maneuvers: a.maneuvers,
+      reachedSide: a.reachedSide,
+      stations: a.stations,
       runs: a.charges,
       impacts: a.shocks,
       recovered: a.recoveries,
@@ -330,6 +373,9 @@ function run() {
       paired: add('paired'),
       movingShots: add('movingShots'),
       supporting: add('supporting'),
+      maneuvers: add('maneuvers'),
+      reachedSide: add('reachedSide'),
+      stations: add('stations'),
       runs: add('runs'),
       impacts: add('impacts'),
       braced: add('braced'),
@@ -403,6 +449,7 @@ function run() {
     capacityRefusals: s.unserved,
     unspentOnRemovedMembers: lostAmmo,
     sides,
+    turns,
     ...(which === 'mixed' ? { causal, responses, traces } : {}),
     ...(mode
       ? {
