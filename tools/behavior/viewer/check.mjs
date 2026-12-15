@@ -68,6 +68,7 @@ try {
       assert.equal(await page.locator('#scale-body tr').count(), 8);
       assert.equal(await page.locator('#walls-body tr').count(), 6);
       assert.equal(await page.locator('#alternative tr').count(), 3);
+      assert.equal(await page.locator('#refreshed tr').count(), 3);
       assert.equal(await page.locator('#spacing-body tr').count(), 9);
       assert.equal(await page.locator('#strength-body tr').count(), 10);
     }
@@ -155,6 +156,21 @@ try {
         if (opt === '1250-timed') assert.match(await text('queue-lab-result'), /1,250 in place/);
         await choose('approach', 'battlelab');
         await page.waitForFunction(() => !document.getElementById('queue-controls').inert);
+        if (!values.preview) {
+          assert.equal(await page.locator('#native-approach').isEnabled(), face === 'timed');
+          if (face === 'timed') {
+            const lab = await text('queue-lab-result');
+            await choose('native-approach', 'refresh');
+            await page.waitForFunction(() => !document.getElementById('queue-controls').inert);
+            assert.match(await text('queue-time'), /^3:20\.0/);
+            assert.equal(await text('queue-lab-result'), lab);
+            await button('queue', 'Halfway');
+            const atChange = await text('queue-native-result');
+            await choose('native-approach', 'recoil');
+            await page.waitForFunction(() => !document.getElementById('queue-controls').inert);
+            assert.equal(await text('queue-native-result'), atChange);
+          }
+        }
         await verify();
       }
       await page.click('#queue-play');

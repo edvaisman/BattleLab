@@ -870,7 +870,10 @@ async function loadQueue(initial = 54) {
   currentQueue = null;
   queueIndex = -1;
   const [n, face] = $('queue-option').value.split('-');
-  const records = [$('approach').value, 'recoil'].map((engine) =>
+  const hasRefresh = D.passages.some((r) => r.agents === +n && r.face === face && r.engine === 'refresh');
+  $('native-approach').disabled = !hasRefresh;
+  if (!hasRefresh) $('native-approach').value = 'recoil';
+  const records = [$('approach').value, $('native-approach').value].map((engine) =>
     D.passages.find((r) => r.agents === +n && r.face === face && r.engine === engine),
   );
   write('queue-caption', 'Reading positions…');
@@ -903,13 +906,14 @@ function queue() {
   const order = [5000, 1250, 200];
   for (const n of order)
     for (const face of Object.keys(modes)) {
-      const rows = D.passages.filter((r) => r.agents === n && r.face === face);
+      const rows = D.passages.filter((r) => r.agents === n && r.face === face && r.engine !== 'refresh');
       if (rows.length === 3) choice('queue-option', fmt(n * 2) + ' actors · ' + modes[face], n + '-' + face);
     }
   if ($('queue-option').options.length && window.DecompressionStream) {
     $('queue-pick').hidden = false;
     $('queue-option').onchange = () => loadQueue().catch(error);
     $('approach').onchange = () => loadQueue(+$('queue-position').value).catch(error);
+    $('native-approach').onchange = $('approach').onchange;
     loadQueue().catch(error);
   }
   for (const r of D.passage.filter((r) => r.face === 'timed')) {
@@ -923,6 +927,25 @@ function queue() {
     ]);
   }
   const same = D.passage.filter((r) => r.same).length;
+  for (const r of D.refresh) {
+    const a = D.passage.find(
+      (p) => p.face === 'timed' && p.engine === 'recoil' && p.count === r.count,
+    )?.primary;
+    const b = r.primary;
+    if (!a || a.error || b.error) {
+      table('refreshed', [fmt(r.count / 2), 'Incomplete', '—', '—', '—', '—']);
+    } else {
+      const change = b.three - a.three;
+      table('refreshed', [
+        fmt(r.count / 2),
+        fmt(b.refresh.sent),
+        fmt(a.three),
+        fmt(b.three),
+        (change > 0 ? '+' : '') + fmt(change),
+        r.same ? 'Yes' : 'No',
+      ]);
+    }
+  }
   const routes = { battlelab: 'BattleLab · corridor', front: 'BattleLab · front', recoil: 'Recoil' };
   for (const s of D.spacing.filter((r) => r.face === 'timed').sort((a, b) => a.count - b.count)) {
     $('spacing').hidden = false;

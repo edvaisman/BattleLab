@@ -7,10 +7,31 @@ import {
   type PassageFrame,
 } from '../tools/behavior/passage';
 import { measurePassage, passageDesign } from '../tools/behavior/measure-passage';
-import { passageReport, passageBytes, recordPassage, decodeMotion } from '../tools/behavior/passage-evidence';
+import {
+  passageReport,
+  passageBytes,
+  recordPassage,
+  decodeMotion,
+  passagePlan,
+  verifyRefresh,
+} from '../tools/behavior/passage-evidence';
 import type { Point } from '../tools/behavior/parade';
 
 describe('mass entry', () => {
+  it('verifies the single native order refresh at the boundary without changing earlier positions', () => {
+    const plan = passagePlan('refresh');
+    expect(plan).toHaveLength(6);
+    expect(plan.every((r) => r.face === 'timed' && r.engine === 'recoil')).toBe(true);
+    const ref = Buffer.alloc(passageBytes(400)),
+      repeat = Buffer.from(ref),
+      log = '[f=0003000] BLR 114';
+    repeat[2 * 400 * 102] = 1;
+    expect(verifyRefresh(log, 400, repeat, ref, 86).sent).toBe(114);
+    expect(() => verifyRefresh(log, 400, repeat, ref, 85)).toThrow(/number/);
+    expect(() => verifyRefresh(log.replace('3000', '2999'), 400, repeat, ref, 86)).toThrow(/timing/);
+    repeat[2 * 400 * 102 - 1] = 1;
+    expect(() => verifyRefresh(log, 400, repeat, ref, 86)).toThrow(/before/);
+  });
   it('keeps each of the stationary and moving actors on distinct, legal slots', () => {
     for (const count of [400, 2500, 10000]) {
       const { points, groups, delta } = passageLayout(count, 'timed');

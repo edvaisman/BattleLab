@@ -13,6 +13,7 @@ In the paired files, `.ndjson` starts with a metadata line followed by one JSON 
 | [court](court.json) | 520 | A 48-character contest in one engine with the stated recipe and native delay. Includes eight repeat launches. |
 | [passage](passage.json) | 28 | Movement through the enclosure in either runtime, ordered by pass, population, initial condition and engine. |
 | [front](front.json) | 14 | Additional BattleLab runs using the released front approach with the same exercise orders. |
+| [refresh](refresh.json) | 6 | Additional native timed runs with one repeated destination at second 100 for movers more than three units away. The prefix digest covers every original position up to that instant. |
 | [crossings](crossings.json) | 6 | An extra timed run sampled every simulation step. Each must match the reference at every whole second. |
 | [spacing](spacing.json) | 21 | A first-pass trajectory measured again for spacing. No new runs. |
 | [scale](scale.json) | 24 | A 12-second flat translation for each runtime, population and repetition. |

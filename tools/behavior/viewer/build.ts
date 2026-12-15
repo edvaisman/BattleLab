@@ -33,6 +33,7 @@ export interface Findings {
   fixed: ReturnType<typeof scaleReport>;
   passage: ReturnType<typeof passageReport>;
   front: ReturnType<typeof passageReport>;
+  refresh: ReturnType<typeof passageReport>;
   strength: ReturnType<typeof strengthReport>;
   crossings: ReturnType<typeof crossingReport>;
   spacing: ReturnType<typeof spacingReport>;
@@ -167,12 +168,10 @@ function compact(frames: Frame[]) {
 
 // Show only the moving team in the large exercise. The other team was
 // counted throughout, but only had its individual positions logged at spawn.
-function passageTracks(evidence: string, path?: string, alternative = false) {
+function passageTracks(evidence: string, path?: string, alternative?: 'front' | 'refresh') {
   if (!path) return [];
-  const [, ...rows] = readLines<PassageResult>(
-    join(evidence, alternative ? 'front.ndjson' : 'passage.ndjson'),
-  );
-  const base = alternative ? join(path, 'front') : path;
+  const [, ...rows] = readLines<PassageResult>(join(evidence, (alternative ?? 'passage') + '.ndjson'));
+  const base = alternative ? join(path, alternative) : path;
   return rows
     .filter((r) => r.repeat === 1 && r.ok)
     .map((row) => {
@@ -192,7 +191,7 @@ function passageTracks(evidence: string, path?: string, alternative = false) {
       return {
         agents: row.count / 2,
         face: row.face,
-        engine: alternative ? 'front' : row.engine,
+        engine: alternative ?? row.engine,
         samples: row.motion.timeline,
         poses: gzipSync(delta, { level: 9 }).toString('base64'),
       };
@@ -220,7 +219,11 @@ export function buildPage(
     decision,
     tracks: tracks(evidence, observer),
     frames,
-    passages: [...passageTracks(evidence, queueDir), ...passageTracks(evidence, queueDir, true)],
+    passages: [
+      ...passageTracks(evidence, queueDir),
+      ...passageTracks(evidence, queueDir, 'front'),
+      ...passageTracks(evidence, queueDir, 'refresh'),
+    ],
     segments: walls,
     shots,
     firstSeed: firstCourtSeed,

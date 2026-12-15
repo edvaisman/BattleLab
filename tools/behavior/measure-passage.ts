@@ -145,4 +145,12 @@ export function passageDesign(repeats = 2) {
   return plan;
 }
 export type PassageResult = ReturnType<typeof passageDesign>[number] &
-  ({ ok: true; motion: ReturnType<typeof measurePassage>; atlas: boolean } | { ok: false; error: string });
+  (
+    | {
+        ok: true;
+        motion: ReturnType<typeof measurePassage>;
+        atlas: boolean;
+        refresh?: { sent: number; prefix: string };
+      }
+    | { ok: false; error: string }
+  );

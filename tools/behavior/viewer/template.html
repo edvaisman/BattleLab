@@ -365,7 +365,10 @@
             <article>
               <div class="title">
                 <h3>Recoil</h3>
-                <span>Individual routes</span>
+                <select id="native-approach" aria-label="Recoil orders">
+                  <option value="recoil">One order</option>
+                  <option value="refresh">Repeat at 100 s</option>
+                </select>
               </div>
               <canvas
                 id="queue-native"
@@ -456,6 +459,32 @@
             This exercise isolates the movement layer. Grand Siege adds its own order choices, terrain and
             combat. The alternative route uses the same per-tick instructions as the corridor test.
           </p>
+        </details>
+        <details>
+          <summary>Can Recoil recover more movers with a second order?</summary>
+          <p>
+            In a separate run we repeated the original destination once at 100 seconds for every mover still
+            more than three units from its slot. Each recorded position through that instant had to match the
+            original run. No actor received a new waypoint.
+          </p>
+          <div class="scroll">
+            <table>
+              <caption>
+                Recoil only · timed openings · final positions within three units
+              </caption>
+              <thead>
+                <tr>
+                  <th>Movers</th>
+                  <th>Repeat orders</th>
+                  <th>Original</th>
+                  <th>With repeat order</th>
+                  <th>Change</th>
+                  <th>Exact rerun</th>
+                </tr>
+              </thead>
+              <tbody id="refreshed"></tbody>
+            </table>
+          </div>
         </details>
         <details id="spacing" hidden>
           <summary>How tightly did the actors crowd together?</summary>

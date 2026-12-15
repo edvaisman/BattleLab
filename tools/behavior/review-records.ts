@@ -4,7 +4,14 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { readLines } from './examples.js';
 import { measurePassage, type PassageResult } from './measure-passage.js';
-import { decodeMotion, readMotion, trackName, validateMotion, passageReport } from './passage-evidence.js';
+import {
+  decodeMotion,
+  readMotion,
+  trackName,
+  validateMotion,
+  passageReport,
+  verifyRefresh,
+} from './passage-evidence.js';
 import { passageNative } from './passage.js';
 import {
   auditPositions,
@@ -47,19 +54,26 @@ console.log('Verified seven public 10k tracks');
 
 const main = read<PassageResult>('passage');
 const front = read<PassageResult>('front');
-for (const [primary, rows, dir] of [
-  [true, main, passage],
-  [false, front, join(passage, 'front')],
+for (const [mode, rows, dir] of [
+  ['paired', main, passage],
+  ['front', front, join(passage, 'front')],
+  ['refresh', read<PassageResult>('refresh'), join(passage, 'refresh')],
 ] as const) {
-  passageReport(rows, !primary);
+  passageReport(rows, mode);
   for (const r of rows) {
     if (!r.ok) continue;
     const tag = trackName(r);
     validateMotion(r, readMotion(dir, r));
     if (r.engine === 'recoil') {
-      const log = logs(tag + '.native.gz');
+      const log = logs((mode === 'refresh' ? 'refresh/' : '') + tag + '.native.gz');
       const m = measurePassage(r.count, r.face, passageNative(r.count, r.face, log));
       match(m, r.motion, tag);
+      if (mode === 'refresh')
+        match(
+          verifyRefresh(log, r.count, readMotion(dir, r), readMotion(passage, r), m.timeline[100][2]),
+          r.refresh,
+          'order refresh',
+        );
     }
   }
   console.log('Verified movement records', rows.filter((r) => r.ok).length, 'of', rows.length);

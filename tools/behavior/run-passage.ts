@@ -7,7 +7,7 @@ import { recipe } from './arena.js';
 import { version, nativeSession } from './native.js';
 import { digest, paradeSeed } from './parade.js';
 import { passageBrowser, passageNative } from './passage.js';
-import { measurePassage, passageDesign, type PassageResult } from './measure-passage.js';
+import { measurePassage, type PassageResult } from './measure-passage.js';
 import {
   passageBytes,
   trackName,
@@ -15,6 +15,8 @@ import {
   validateMotion,
   recordPassage,
   passageReport,
+  passagePlan,
+  verifyRefresh,
 } from './passage-evidence.js';
 import { readLines } from './examples.js';
 import { studyHash } from './source.js';
@@ -23,14 +25,17 @@ const { values } = parseArgs({
   options: {
     engine: { type: 'string' },
     front: { type: 'boolean' },
+    refresh: { type: 'boolean' },
     dir: { type: 'string', default: 'test-results/passage' },
     verify: { type: 'boolean' },
   },
 });
-const plan = passageDesign().filter((job) => !values.front || job.engine === 'battlelab');
-const root = values.front ? join(values.dir, 'front') : values.dir;
+if (values.front && values.refresh) throw Error('Choose one diagnostic at a time');
+const check = values.front ? 'front' : values.refresh ? 'refresh' : 'paired';
+const plan = passagePlan(check);
+const root = check === 'paired' ? values.dir : join(values.dir, check);
 const meta = {
-  series: values.front ? 'passage/v1/front' : 'passage/v1',
+  series: check === 'paired' ? 'passage/v1' : 'passage/v1/' + check,
   node: process.version,
   cpu: cpus()[0].model,
   hash: studyHash(),
@@ -39,7 +44,7 @@ const meta = {
   protocol: digest(plan),
 };
 mkdirSync(root, { recursive: true });
-const file = join(root, values.front ? 'front.ndjson' : 'passage.ndjson');
+const file = join(root, (check === 'paired' ? 'passage' : check) + '.ndjson');
 let rows: PassageResult[] = [];
 if (existsSync(file)) {
   const [header, ...completed] = readLines<PassageResult>(file);
@@ -52,7 +57,7 @@ if (values.verify) {
   for (const row of rows) if (row.ok) validateMotion(row, readMotion(root, row));
 } else {
   if (!values.engine && !values.front) throw Error('Use --engine, --front or --verify');
-  const native = values.front ? null : nativeSession(values.engine!, { wide: true });
+  const native = values.front ? null : nativeSession(values.engine!, { wide: true, refresh: values.refresh });
   try {
     for (const job of plan.slice(rows.length)) {
       const { count, face, engine } = job;
@@ -71,7 +76,10 @@ if (values.verify) {
           : passageBrowser(count, face, undefined, values.front ? 'front' : 'corridor');
         const motion = measurePassage(count, face, recordPassage(samples, bytes));
         writeFileSync(join(root, tag + '.bin.gz'), gzipSync(bytes));
-        row = { ...job, ok: true, motion, atlas: raw?.atlas ?? false };
+        const refresh = values.refresh
+          ? verifyRefresh(raw!.log, count, bytes, readMotion(values.dir, job), motion.timeline[100][2])
+          : undefined;
+        row = { ...job, ok: true, motion, atlas: raw?.atlas ?? false, refresh };
         validateMotion(row, readMotion(root, row));
         console.log(
           tag,
@@ -94,7 +102,7 @@ if (values.verify) {
     native?.close();
   }
 }
-const summary = passageReport(rows, values.front);
+const summary = passageReport(rows, check);
 console.log(
   'Checked',
   rows.length,

@@ -65,12 +65,14 @@ interface Options {
   wide?: boolean;
   fixedPose?: boolean;
   monitor?: boolean;
+  refresh?: boolean;
 }
 export function nativeSession(engine: string, options: Options = {}) {
   const { interactive = false, renderCheck = false, capture, wide = false, fixedPose = false } = options;
   if ((wide && fixedPose) || ((wide || fixedPose) && interactive))
     throw Error('Use one headless scale fixture');
   if (options.monitor && !wide) throw Error('Passage monitoring requires the large layout');
+  if (options.refresh && (!wide || options.monitor)) throw Error('Use a separate wide refresh trial');
   if (renderCheck && !interactive) throw Error('Rendering requires the graphical build');
   if (capture !== undefined && (!renderCheck || !capture))
     throw Error('Use --capture <dir> with --render-check');
@@ -98,6 +100,7 @@ export function nativeSession(engine: string, options: Options = {}) {
     if (fixedPose) writeFileSync(join(game, 'fixed-pose.lua'), 'return true\n');
     if (wide) writeFileSync(join(game, 'wide.lua'), 'return true\n');
     if (options.monitor) cpSync(join(root, 'monitor.lua'), join(game, 'monitor.lua'));
+    if (options.refresh) writeFileSync(join(game, 'refresh.lua'), 'return true\n');
     checked('python3', [join(root, 'art.py'), dir, ...(wide ? ['--wide'] : [])], dir);
   } catch (e) {
     close();

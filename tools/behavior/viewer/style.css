@@ -514,6 +514,7 @@ footer,
 }
 .side select,
 #approach,
+#native-approach,
 .controls select,
 .steps button {
   background: #203c47;
@@ -524,7 +525,8 @@ footer,
 .side select {
   width: 100%;
 }
-#approach {
+#approach,
+#native-approach {
   font-size: 13px;
   margin-top: 0;
   padding: 6px 5px;

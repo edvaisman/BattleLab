@@ -87,14 +87,16 @@ node --import tsx tools/behavior/recheck.ts --dir test-results/court-matrix --ou
 node --import tsx tools/behavior/run-passage.ts --engine "$ENGINE"
 node --import tsx tools/behavior/run-passage.ts --front
 node --import tsx tools/behavior/check-crossings.ts --engine "$ENGINE"
+node --import tsx tools/behavior/run-passage.ts --engine "$ENGINE" --refresh
 node --import tsx tools/behavior/run-passage.ts --verify
 node --import tsx tools/behavior/run-passage.ts --front --verify
+node --import tsx tools/behavior/run-passage.ts --refresh --verify
 node --import tsx tools/behavior/check-crossings.ts --verify
 node --import tsx tools/behavior/scale.ts --engine "$ENGINE"
 node --import tsx tools/behavior/scale.ts --engine "$ENGINE" --fixed-pose
 ```
 
-The paired court matrix has 512 trial configurations and eight separate repeat launches. A fresh full replay check reads every saved native observation and reconstructs the BattleLab trials. The 28 passage runs use a fixed seed and two passes. Another 14 runs check the existing front-specific approach. The six per-step repeats inspect the timed control in both engines. These are replay and mechanism checks. They do not supply more independent statistical draws.
+The paired court matrix has 512 trial configurations and eight separate repeat launches. A fresh full replay check reads every saved native observation and reconstructs the BattleLab trials. The 28 passage runs use a fixed seed and two passes. Another 14 runs check the existing front-specific approach. The six per-step repeats inspect the timed control in both engines. Six more runs test a repeated destination command at 100 seconds in Recoil. These are replay and mechanism checks. They do not supply more independent statistical draws.
 
 ```sh
 node --import tsx tools/behavior/report.ts --release test-results/balance \

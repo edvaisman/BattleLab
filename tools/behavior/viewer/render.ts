@@ -32,6 +32,7 @@ const html = buildPage(
     fixed: load('fixed'),
     passage: load('passage'),
     front: load('front'),
+    refresh: load('refresh'),
     strength: load('strength'),
     crossings: load('crossings'),
     spacing: load('spacing'),

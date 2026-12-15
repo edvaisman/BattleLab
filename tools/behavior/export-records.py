@@ -17,7 +17,7 @@ def packets(path, compressed):
         raw = gzip.decompress(raw)
     # Include the relative clock and numeric experiment packets only. Full
     # engine logs include machine details and temporary filesystem paths.
-    pattern = rb'\[t=[0-9:.]+\]\[f=[-0-9]+\] BL[CPX] [A-Za-z0-9 ,.-]+'
+    pattern = rb'\[t=[0-9:.]+\]\[f=[-0-9]+\] BL[CPXR] [A-Za-z0-9 ,.-]+'
     clean = b''.join(line + b'\n' for line in raw.splitlines() if re.fullmatch(pattern, line))
     if not clean:
         raise ValueError(f'No study packets in {path.name}')
@@ -107,8 +107,8 @@ protocol, findings and attribution notices before interpreting the measurements.
                 raise ValueError('Invalid observer ID')
             for suffix in ['.json', '.bin.gz']:
                 copy(args.tracks / (name + suffix), 'tracks/' + name + suffix)
-        for series in ['passage', 'front']:
-            prefix = 'front/' if series == 'front' else ''
+        for series in ['passage', 'front', 'refresh']:
+            prefix = '' if series == 'passage' else series + '/'
             for row in rows(series):
                 if not row['ok']:
                     continue
@@ -118,7 +118,7 @@ protocol, findings and attribution notices before interpreting the measurements.
                 stem = prefix + name
                 copy(args.passage / (stem + '.bin.gz'), 'passage/' + stem + '.bin.gz')
                 if row['engine'] == 'recoil':
-                    f = name + '.native.gz'
+                    f = stem + '.native.gz'
                     add('passage/' + f, packets(args.passage / f, True))
         for row in rows('crossings'):
             if row['engine'] == 'recoil':

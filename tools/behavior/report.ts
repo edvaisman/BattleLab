@@ -13,7 +13,7 @@ import { orderReport, symmetricSeries, type OrderResult } from './symmetry.js';
 import { checkReruns, occupancyReport } from './observation-report.js';
 import { scaleReport, type MotionRow } from './scale-report.js';
 import { paradeSeed } from './parade.js';
-import { passageReport } from './passage-evidence.js';
+import { passagePlan, passageReport } from './passage-evidence.js';
 import { passageDesign, type PassageResult } from './measure-passage.js';
 import { strengthReport, strengthSeries, type StrengthRow } from './strength.js';
 import { crossingReport, type CrossingRow } from './crossings.js';
@@ -133,7 +133,7 @@ if (values.passage || values.verify) {
   const front = read<PassageResult>(
     join(values.verify ? root : join(values.passage!, 'front'), 'front.ndjson'),
   );
-  const subset = passageDesign().filter((r) => r.engine === 'battlelab');
+  const subset = passagePlan('front');
   if (
     front.meta.series !== 'passage/v1/front' ||
     front.meta.hash !== studyHash() ||
@@ -142,7 +142,30 @@ if (values.passage || values.verify) {
     front.meta.recoil !== null
   )
     throw Error('Wrong front approach protocol');
-  write('front', front.meta, front.rows, passageReport(front.rows, true));
+  write('front', front.meta, front.rows, passageReport(front.rows, 'front'));
+  const refresh = read<PassageResult>(
+    join(values.verify ? root : join(values.passage!, 'refresh'), 'refresh.ndjson'),
+  );
+  if (
+    refresh.meta.series !== 'passage/v1/refresh' ||
+    refresh.meta.hash !== studyHash() ||
+    refresh.meta.seed !== paradeSeed ||
+    refresh.meta.protocol !== hash(JSON.stringify(passagePlan('refresh'))) ||
+    refresh.meta.recoil !== version
+  )
+    throw Error('Wrong refresh protocol');
+  for (const r of refresh.rows) {
+    const ref = rows.find(
+      (t) => t.count === r.count && t.engine === r.engine && t.face === r.face && t.repeat === r.repeat,
+    );
+    if (
+      r.ok &&
+      (!ref?.ok ||
+        JSON.stringify(ref.motion.timeline.slice(0, 101)) !== JSON.stringify(r.motion.timeline.slice(0, 101)))
+    )
+      throw Error('Diverged before the refresh');
+  }
+  write('refresh', refresh.meta, refresh.rows, passageReport(refresh.rows, 'refresh'));
   const samples = values.verify
     ? read<Spacing>(join(root, 'spacing.ndjson')).rows
     : [...measureSpacing(values.passage!, rows), ...measureSpacing(values.passage!, front.rows, true)];
