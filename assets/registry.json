@@ -282,6 +282,17 @@
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
       "modifications": "BattleLab converted the pinned 0 A.D. horse, full-back saddle cloth, chest band, rein, mane, tail, long-tunic biped, head and synchronized cavalry animations to Y-up/+Z-forward metres at 0.42 m/unit, preserved glTF 2.0 skeletal skinning with named hoof and saddle/seat sockets, added original fictional unarmed warden headwear, shoulder mantle, cloak, cantle bedroll and woven swatches, refined stance foot-lock and rein grip IK, synthesized a non-looped settle transition, and simplified three geometry tiers.",
       "intendedUse": "Portable rigged mounted character pack (V3 preparation, cloaked warden variant; not registered in runtime rosters)"
+    },
+    {
+      "id": "ext.battlelab.fortress-v3.kit",
+      "category": "environment-kit",
+      "source": "internal:tools/asset-import/fortress-v3/build.py",
+      "path": "assets/packs/fortress-v3/fortress_kit.glb",
+      "sha256": "64d492596b3fcc1f2ae2fac081e7d84b88d0e3c864801a2941dc0a2c83c73685",
+      "author": "BattleLab Contributors",
+      "license": "MIT",
+      "modifications": "Original deterministic modular stone fortress kit (10 modules across LOD0/LOD1/LOD2, shared 1024x512 RGBA masonry atlas with inverse-alpha team accent mask on intact pennants/crests) matching BattleLab's 30-segment hilltop enclosure and 9-segment wall envelopes.",
+      "intendedUse": "Portable modular fortress art kit for V3 preparation"
     }
   ],
   "plannedExternalPacks": [
