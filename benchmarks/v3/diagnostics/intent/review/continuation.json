@@ -1,0 +1,48 @@
+[
+  {
+    "name": "chromium",
+    "version": "156.0.8078.79",
+    "worker": "playback.worker-B6psyldr.js",
+    "tick": 9600,
+    "winner": 1,
+    "checkpoint": 647,
+    "restored": 647,
+    "count": 4950,
+    "savedAt": 9575,
+    "digest": "de110b6551e0ee47",
+    "replayTick": 9600,
+    "replayWinner": 1,
+    "present": [
+      1863,
+      2648
+    ],
+    "inside": [
+      1224,
+      2238
+    ],
+    "seconds": 265
+  },
+  {
+    "name": "webkit",
+    "version": "26.0",
+    "worker": "playback.worker-B6psyldr.js",
+    "tick": 9600,
+    "winner": 1,
+    "checkpoint": 647,
+    "restored": 647,
+    "count": 6641,
+    "savedAt": 9525,
+    "digest": "de110b6551e0ee47",
+    "replayTick": 9600,
+    "replayWinner": 1,
+    "present": [
+      1863,
+      2648
+    ],
+    "inside": [
+      1224,
+      2238
+    ],
+    "seconds": 389
+  }
+]

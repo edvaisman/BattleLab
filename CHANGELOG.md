@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added an offline viewer for individual assignments at 33 visiting regroup endings and four late observations. Preserved the three extra seed pairs, five controls and browser continuation results.
+
 - Rule 8 gives groups persistent courtyard posts, ordered passage and a temporary alternate waypoint after an unsuccessful regroup. Mission inspection reports how many members occupy the objective and which post the group owns.
 - Members turn toward a valid neighbor before a close action. Relay and support groups retain their own game roles. Guarding, resupply and stale observations no longer generate repeated action poses. Earlier setups remain exportable.
 - Added the eight-minute Grand Siege launch link, live 10,000-person behavior check, synchronized replay with five individual position samples and production Worker continuation test. The recorded scenarios leave visiting recovery and balance open.

@@ -22,6 +22,7 @@ const { values: v } = parseArgs({
     html: { type: 'string' },
     positions: { type: 'string' },
     reference: { type: 'string' },
+    seed: { type: 'string' },
     commanders: { type: 'boolean' },
     check: { type: 'boolean' },
     verify: { type: 'boolean' },
@@ -39,6 +40,14 @@ if (v.commanders)
       { aggression: 15, creativity: 35, discipline: 85 },
     ],
   };
+if (v.seed !== undefined) {
+  assert(!v.verify && !v.commanders, 'Use the baseline seed for verification and the commander control');
+  raw.seed = Number(v.seed);
+  assert(
+    Number.isSafeInteger(raw.seed) && String(raw.seed) === v.seed && raw.seed >= 0 && raw.seed <= 2147483647,
+    'Invalid seed',
+  );
+}
 const setup = validateScenario(raw).value;
 assert(setup?.mission);
 if (v.reference) assert.deepEqual(setup, parseScenarioJson(readFileSync(v.reference, 'utf8')).value);

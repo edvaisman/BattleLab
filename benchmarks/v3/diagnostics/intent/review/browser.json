@@ -1,0 +1,278 @@
+[
+  {
+    "name": "chromium",
+    "version": "156.0.8078.79",
+    "viewport": [
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "overview"
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "over": 0,
+        "bottom": 568,
+        "outside": [],
+        "section": "settings"
+      },
+      {
+        "width": 812,
+        "height": 375,
+        "over": 0,
+        "bottom": 375,
+        "outside": [],
+        "section": "groups"
+      },
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "groups"
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "over": 0,
+        "bottom": 568,
+        "outside": [],
+        "section": "formation"
+      },
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "replay"
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "over": 0,
+        "bottom": 568,
+        "outside": [],
+        "section": "export"
+      },
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "paste"
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "over": 0,
+        "bottom": 753,
+        "outside": [],
+        "section": "overview"
+      },
+      {
+        "width": 1320,
+        "height": 768,
+        "over": 0,
+        "bottom": 753,
+        "outside": [],
+        "section": "overview"
+      }
+    ],
+    "errors": [],
+    "animatedRiders": 24,
+    "fortress": true,
+    "slotReview": 145,
+    "savedTick": 145,
+    "recording": {
+      "start": 0,
+      "end": 145,
+      "result": "7.3 s held",
+      "checks": [
+        {
+          "width": 320,
+          "over": 0,
+          "colors": 164,
+          "short": []
+        },
+        {
+          "width": 390,
+          "over": 0,
+          "colors": 124,
+          "short": []
+        },
+        {
+          "width": 812,
+          "over": 0,
+          "colors": 172,
+          "short": []
+        },
+        {
+          "width": 1024,
+          "over": 0,
+          "colors": 146,
+          "short": []
+        },
+        {
+          "width": 1380,
+          "over": 0,
+          "colors": 170,
+          "short": []
+        }
+      ]
+    },
+    "shareBytes": 1436,
+    "blockedExport": true,
+    "previousSetup": true,
+    "context": true,
+    "pasteRoundTrip": true,
+    "redirect": true,
+    "largeTick": 196,
+    "classicSiege": true,
+    "contrast": true,
+    "local": true
+  },
+  {
+    "name": "webkit",
+    "version": "26.0",
+    "viewport": [
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "overview"
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "over": 0,
+        "bottom": 568,
+        "outside": [],
+        "section": "settings"
+      },
+      {
+        "width": 812,
+        "height": 375,
+        "over": 0,
+        "bottom": 375,
+        "outside": [],
+        "section": "groups"
+      },
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "groups"
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "over": 0,
+        "bottom": 568,
+        "outside": [],
+        "section": "formation"
+      },
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "replay"
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "over": 0,
+        "bottom": 568,
+        "outside": [],
+        "section": "export"
+      },
+      {
+        "width": 390,
+        "height": 780,
+        "over": 0,
+        "bottom": 780,
+        "outside": [],
+        "section": "paste"
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "over": 0,
+        "bottom": 753,
+        "outside": [],
+        "section": "overview"
+      },
+      {
+        "width": 1320,
+        "height": 768,
+        "over": 0,
+        "bottom": 753,
+        "outside": [],
+        "section": "overview"
+      }
+    ],
+    "errors": [],
+    "animatedRiders": 12,
+    "fortress": true,
+    "slotReview": 29,
+    "savedTick": 29,
+    "recording": {
+      "start": 0,
+      "end": 29,
+      "result": "1.4 s held",
+      "checks": [
+        {
+          "width": 320,
+          "over": 0,
+          "colors": 162,
+          "short": []
+        },
+        {
+          "width": 390,
+          "over": 0,
+          "colors": 123,
+          "short": []
+        },
+        {
+          "width": 812,
+          "over": 0,
+          "colors": 166,
+          "short": []
+        },
+        {
+          "width": 1024,
+          "over": 0,
+          "colors": 150,
+          "short": []
+        },
+        {
+          "width": 1380,
+          "over": 0,
+          "colors": 168,
+          "short": []
+        }
+      ]
+    },
+    "shareBytes": 1444,
+    "blockedExport": true,
+    "previousSetup": true,
+    "context": true,
+    "pasteRoundTrip": true,
+    "redirect": true,
+    "largeTick": 52,
+    "classicSiege": true,
+    "contrast": true,
+    "local": true
+  }
+]
