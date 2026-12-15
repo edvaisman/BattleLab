@@ -13,6 +13,10 @@ export const MISSION_NAMES: Record<Mission['kind'], string> = {
   hold: 'Defend the banner',
   control: 'Control the circle',
   passage: 'Reach the exit',
+  plazas: 'Control three squares',
+  escort: 'Escort the cart',
+  reinforce: 'Bring in reserves',
+  withdraw: 'Leave the field',
 };
 export function missionDefaults(s: ScenarioV1): Mission {
   const fort = s.terrain.preset === 'hilltop_fortress';
@@ -304,6 +308,7 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
     const village = options.district === 'village',
       expanded = options.district === 'expanded';
     if (expanded) m.expanded = true;
+    if (!village) Object.assign(m, { kind: 'plazas', radius: 20 });
     const scale = large || expanded ? 2 : 1;
     const lanes = expanded ? 9 : 7;
     if (village) {

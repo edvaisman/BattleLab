@@ -7,7 +7,7 @@ import {
   UNIT_CATALOG,
   supportsModel,
 } from './catalog.js';
-import { MODEL_NAMES, type ModelId } from './types.js';
+import { DIRECTIVES, MODEL_NAMES, type ModelId } from './types.js';
 import type {
   ArmyConfig,
   Commanders,
@@ -540,7 +540,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         orders.push({
           tick,
           group,
-          order: option(raw.order, ['hold', 'join', 'return', 'leave', 'release'], 'order', errors),
+          order: option(raw.order, DIRECTIVES, 'order', errors),
         });
       }
     if (typeof m.district !== 'boolean') errors.push('Expected a district switch');
@@ -560,7 +560,12 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     const mission: Mission = {
       version: 3,
       policy: 1,
-      kind: option(m.kind, ['control', 'hold', 'passage'], 'mission.kind', errors),
+      kind: option(
+        m.kind,
+        ['control', 'hold', 'passage', 'plazas', 'withdraw', 'escort', 'reinforce'],
+        'mission.kind',
+        errors,
+      ),
       seconds,
       sustain: asInteger(m.sustain, 1, seconds, 'mission.sustain', errors),
       x: asFiniteNumber(m.x, -halfW + radius, halfW - radius, 'mission.x', errors),
@@ -577,6 +582,21 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       ...(m.expanded === undefined ? {} : { expanded: m.expanded === true }),
       orders,
     };
+    if (
+      mission.kind === 'plazas' &&
+      (!mission.district || mission.x !== 0 || mission.z !== 0 || mission.radius > 24)
+    )
+      errors.push('Four squares require a district centered on 0, 0 and a radius up to 24');
+    if (mission.kind !== 'plazas' && orders.some((o) => o.order.startsWith('plaza-')))
+      errors.push('Square orders require the four-square mission');
+    const visitors = formations.filter((f) => f.armyId === 0);
+    if (
+      mission.kind === 'escort' &&
+      (!visitors.some((f) => f.platforms) || visitors.reduce((n, f) => n + f.count, 0) < 5)
+    )
+      errors.push('An escort needs a visiting cart and at least five visitors');
+    if (mission.kind === 'reinforce' && (!visitors.some((f) => f.duty === 'reserve') || visitors.length < 2))
+      errors.push('Reinforcement needs a visiting reserve and at least one other visiting group');
     if (mission.opening !== 'contest' && terrain.preset !== 'hilltop_fortress')
       errors.push('Gate options require the hilltop');
     if (errors.length) return { ok: false, errors };

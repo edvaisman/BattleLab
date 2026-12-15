@@ -83,6 +83,27 @@ type Hooks = {
 
 function explain(m: Mission, side: string[]) {
   const margin = 'A lead requires over 10% more people inside. A tie resets the timer.';
+  if (m.kind === 'plazas')
+    return 'Lead in three of four squares at once for ' + m.sustain + ' seconds. ' + margin;
+  if (m.kind === 'escort')
+    return (
+      side[0] +
+      ' must keep its first staffed cart and at least five visitors in the circle together for ' +
+      m.sustain +
+      ' seconds.'
+    );
+  if (m.kind === 'reinforce')
+    return (
+      'Bring half the first visiting reserve and a member of another visiting group together in the circle for ' +
+      m.sustain +
+      ' seconds.'
+    );
+  if (m.kind === 'withdraw')
+    return (
+      'Return 60% of the original ' +
+      side[0] +
+      ' roster to the exit. Local groups start leaving after a third of the clock. Only completed exits count.'
+    );
   if (m.kind === 'passage')
     return (
       side[0] +
@@ -274,10 +295,17 @@ export class MissionPanel {
       s = state.score;
     const armies = w.scenario.armies.map((a) => a.name);
     const lead = s.leader === -1 ? 'Contested' : armies[s.leader];
+    const plazas = m.kind === 'plazas',
+      exiting = m.kind === 'withdraw';
+    const metric = plazas ? s.claims : exiting ? s.withdrawn : s.inside;
     const summary =
       m.kind === 'passage'
         ? count(s.arrived[0]) + ' / ' + count(Math.ceil(state.initial[0] / 2)) + ' reached'
-        : s.inside.map(count).join(' · ') + ' inside';
+        : exiting
+          ? count(s.withdrawn[0]) + ' / ' + count(Math.ceil(state.initial[0] * 0.6)) + ' out'
+          : plazas
+            ? s.claims.join(' · ') + ' squares'
+            : s.inside.map(count).join(' · ') + ' inside';
     const remaining = Math.max(0, m.seconds * 20 - w.tick);
     const compact = s.reason
       ? s.winner === 2
@@ -305,25 +333,40 @@ export class MissionPanel {
     this.map.paint(w, this.selected);
     say('time', clock(remaining) + ' left');
     say('kind', MISSION_NAMES[m.kind]);
-    say('rule', s.reason ? compact + '. ' + resultText[s.reason] : explain(m, armies));
+    const key =
+      s.requiredGroup < 0 ? '' : ' Required group · ' + this.setup.formations[s.requiredGroup].name + '.';
+    say('rule', s.reason ? compact + '. ' + resultText[s.reason] : explain(m, armies) + key);
+    say('measure', plazas ? 'Squares' : exiting ? 'Exited' : 'Inside');
     const bars = node('score').querySelectorAll<HTMLElement>('i');
     for (const a of [0, 1] as const) {
       say('side' + a, armies[a]);
-      say('count' + a, count(s.inside[a]));
+      say('count' + a, count(metric[a]));
       bars[a].style.background = this.setup.armies[a].primaryColor;
-      bars[a].style.width = percent(s.inside[a] / Math.max(1, s.inside[0] + s.inside[1]));
+      bars[a].style.width = percent(metric[a] / Math.max(1, metric[0] + metric[1]));
     }
+    const progress = s.leader === -1 ? lead : lead + ' leads · ' + seconds(s.held);
     say(
       'lead',
-      !s.inside[0] && !s.inside[1]
-        ? 'Empty circle'
-        : m.kind === 'passage'
-          ? summary
-          : s.leader === -1
-            ? lead
-            : lead + ' leads · ' + seconds(s.held),
+      exiting || m.kind === 'passage'
+        ? summary
+        : m.kind === 'escort'
+          ? (s.cartInside ? 'Staffed cart inside' : 'Waiting for cart') + ' · ' + seconds(s.held)
+          : m.kind === 'reinforce'
+            ? s.requiredInside + ' / ' + s.requiredCount + ' reserves · ' + seconds(s.held)
+            : !metric[0] && !metric[1]
+              ? plazas
+                ? 'No squares held'
+                : 'Empty circle'
+              : progress,
     );
-    say('reached', 'Ever inside ' + s.arrived.map(count).join(' / '));
+    say(
+      'reached',
+      plazas
+        ? s.zones.map((p, i) => 'ABCD'[i] + ' ' + p.inside.join('/')).join(' · ')
+        : exiting
+          ? 'Still present ' + s.present.map(count).join(' / ')
+          : 'Ever inside ' + s.arrived.map(count).join(' / '),
+    );
     const walls = w.terrain.fortifications,
       n = walls.filter((b) => b.breached).length;
     say(
@@ -401,6 +444,10 @@ export class MissionPanel {
         : 'No current contact recorded.',
     );
     const detail = [
+      m.spec.kind === 'plazas' ? 'Square ' + 'ABCD'[g.post] + ' · ' + g.reassignments + ' changes.' : '',
+      state.paths.pending[f.index] >= 0
+        ? 'Route queued for ' + seconds(w.tick - state.paths.pending[f.index]) + '.'
+        : '',
       g.stuck ? 'Rechecking a blocked path.' : '',
       g.profile.rider ? (g.riding ? 'Mounted.' : 'Continuing on foot.') : '',
       g.crews.length
@@ -431,7 +478,10 @@ export class MissionPanel {
           : 'Under local control.',
     );
     const disable = !f.aliveCount || f.isRouting || w.winnerArmyId >= 0 || m.spec.orders.length >= 512;
-    this.dialog.querySelectorAll<HTMLButtonElement>('[data-order]').forEach((b) => (b.disabled = disable));
+    this.dialog.querySelectorAll<HTMLButtonElement>('[data-order]').forEach((b) => {
+      b.hidden = b.dataset.order!.startsWith('plaza-') && m.spec.kind !== 'plazas';
+      b.disabled = disable || pending.some((o) => o.tick === w.tick + 1 && o.order === 'leave');
+    });
   }
   private fillGroup() {
     const f = this.setup.formations[this.selected];
@@ -467,7 +517,14 @@ export class MissionPanel {
   }
   private setupDescription() {
     const kind = pick('goal').value as Mission['kind'];
-    visible('sustain', kind !== 'passage');
+    visible('sustain', kind !== 'passage' && kind !== 'withdraw');
+    const multi = kind === 'plazas';
+    visible('x', !multi);
+    visible('z', !multi);
+    input('radius').max = multi ? '24' : '110';
+    if (multi && input('radius').valueAsNumber > 24) input('radius').value = '20';
+    for (const o of pick('goal').options)
+      if (o.value === 'plazas') o.disabled = !this.setup.mission!.district;
     say(
       'setup-rule',
       explain(
@@ -543,7 +600,8 @@ export class MissionPanel {
       m.opening = pick('opening').value as Mission['opening'];
       m.seconds = input('limit').valueAsNumber;
       for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) m[key] = input(key).valueAsNumber;
-      if (m.kind === 'passage') m.sustain = Math.min(m.seconds, m.sustain);
+      if (m.kind === 'passage' || m.kind === 'withdraw') m.sustain = Math.min(m.seconds, m.sustain);
+      if (m.kind === 'plazas') m.x = m.z = 0;
       s.seed = input('seed').valueAsNumber;
     }
     const result = validateScenario(s);
@@ -612,6 +670,8 @@ export class MissionPanel {
         (frame?.stepMs ?? 0).toFixed(1) +
         ' ms · worst group review delay ' +
         s.queue.peakDelay +
+        ' · max route wait ' +
+        s.paths.peakDelay +
         ' ticks · ' +
         (this.driver.history.bytes / 1048576).toFixed(1) +
         ' MiB rewind data.',

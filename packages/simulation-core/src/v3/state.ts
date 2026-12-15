@@ -1,4 +1,4 @@
-import type { ArmyId, FormationPlacement, Directive } from '@battlelab/scenario-schema';
+import type { Mission, ArmyId, FormationPlacement, Directive } from '@battlelab/scenario-schema';
 import { profile, type Intent, type Profile } from './policy.js';
 import { newScore, type Pair } from './objective.js';
 import { schedule } from './schedule.js';
@@ -53,6 +53,9 @@ export interface Company {
   drift: number;
   stateChanges: number;
   orders: number;
+  post: number;
+  assignedAt: number;
+  reassignments: number;
   lastX: number;
   lastZ: number;
   progressAt: number;
@@ -115,6 +118,9 @@ export function company(
     drift: 0,
     stateChanges: 0,
     orders: 0,
+    post: 0,
+    assignedAt: 0,
+    reassignments: 0,
     lastX: f.x,
     lastZ: f.z,
     progressAt: 0,
@@ -183,11 +189,11 @@ export interface Entry {
     | 'recovered';
   text: string;
 }
-export function initialState(groups: Company[], initial: Pair) {
+export function initialState(groups: Company[], initial: Pair, spec: Mission) {
   return {
     groups,
     initial,
-    score: newScore(),
+    score: newScore(spec),
     queue: schedule(groups.length),
     paths: {
       ...schedule(groups.length),

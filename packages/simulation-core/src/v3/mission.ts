@@ -1,4 +1,4 @@
-import { type Directive, type Mission } from '@battlelab/scenario-schema';
+import { DIRECTIVES, MAX_JSON_BYTES, type Directive, type Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationMovement } from '../maneuver.js';
 import {
@@ -8,7 +8,7 @@ import {
   type FormationRuntimeState as Group,
 } from '../types.js';
 import { updateCrews, shareTokens } from './platforms.js';
-import { inZone, scoreTick, resultText, type Pair } from './objective.js';
+import { inZone, plazaX, updateClaims, scoreTick, resultText, type Pair } from './objective.js';
 import { MarkerGame, VISITED, IN_RANGE } from './markers.js';
 import { direct, guide } from './orders.js';
 import { findPaths } from './paths.js';
@@ -38,16 +38,20 @@ function start(w: BattleSimulation, m: Mission) {
     const lane = ((own.indexOf(place) + 0.5) / own.length - 0.5) * 2;
     let x = m.x + lane * m.radius * 0.87,
       z = m.z + (a === 0 ? 1 : -1) * m.radius * (0.08 + 0.19 * row);
-    if (m.district) {
-      x = m.x + Math.round(lane * 1.6) * 60;
-      z = m.z + (a === 0 ? 1 : -1) * (row - 1) * 13;
+    const post = m.kind === 'plazas' ? Math.floor((lane + 1) * 2) : 0;
+    if (m.kind === 'plazas') {
+      x = plazaX[post] + ((own.indexOf(place) % 3) - 1) * 6;
+      z = m.z + (a === 0 ? 1 : -1) * (row - 1) * 8;
+    } else if (m.district) {
+      x = m.x + lane * Math.min(m.radius * 0.65, 11);
     }
-    if (place.stance === 'hold' && inZone(m, place.x, place.z)) {
+    if (m.kind !== 'plazas' && place.stance === 'hold' && inZone(m, place.x, place.z)) {
       x = place.x;
       z = place.z;
     }
     const count = Math.round((profile(place).stock * m.stock) / 100);
     const g = company(place, f.startAgentIdx, count, x, z, lane);
+    g.post = post;
     for (let j = 0; j < f.initialCount; j++) {
       const id = f.startAgentIdx + j;
       w.ammo[id] = count;
@@ -59,7 +63,17 @@ function start(w: BattleSimulation, m: Mission) {
     }
     return g;
   });
-  const s = initialState(groups, initial);
+  const s = initialState(groups, initial, m);
+  if (m.kind === 'reinforce' || m.kind === 'escort') {
+    const index = w.formations.findIndex(
+      (f) =>
+        f.armyId === 0 &&
+        (m.kind === 'escort' ? groups[f.index].crews.length : places[f.index].duty === 'reserve'),
+    );
+    if (index < 0) throw Error('Mission requires an eligible visiting group');
+    s.score.requiredGroup = index;
+    s.score.requiredCount = m.kind === 'escort' ? 5 : Math.ceil(w.formations[index].initialCount / 2);
+  }
   if (m.opening === 'open' || m.opening === 'double' || m.opening === 'switch') gateOpen(w, s, 4);
   if (m.opening === 'double') gateOpen(w, s, 5);
   return s;
@@ -99,10 +113,20 @@ export class MissionRules {
       !f ||
       w.winnerArmyId >= 0 ||
       this.spec.orders.length >= 512 ||
-      !['hold', 'join', 'return', 'leave', 'release'].includes(order)
+      !f.aliveCount ||
+      f.isRouting ||
+      !DIRECTIVES.includes(order) ||
+      (order.startsWith('plaza-') && this.spec.kind !== 'plazas') ||
+      this.spec.orders.some((o) => o.tick === w.tick + 1 && o.group === f.id && o.order === 'leave')
     )
       return false;
     const item = { tick: w.tick + 1, group: f.id, order };
+    const bytes = new TextEncoder();
+    if (
+      bytes.encode(JSON.stringify(w.scenario)).length + bytes.encode(JSON.stringify(item)).length + 1 >
+      MAX_JSON_BYTES
+    )
+      return false;
     // Subsequent scenario instructions retain their place. Equal ticks are FIFO.
     const at = this.spec.orders.findIndex((event) => event.tick > item.tick);
     if (at < 0) this.spec.orders.push(item);
@@ -201,6 +225,10 @@ export class MissionRules {
     const active = claim && !claim.breached && m.opening !== 'sealed' && m.opening !== 'switch';
     const a = w.kinematicsA;
     score.present[0] = score.present[1] = score.inside[0] = score.inside[1] = 0;
+    score.requiredInside = 0;
+    for (const zone of score.zones) zone.inside[0] = zone.inside[1] = 0;
+    const cart = m.kind === 'escort' ? s.groups[score.requiredGroup].crews[0] : null;
+    score.cartInside = !!cart && cart.active >= 2 && inZone(m, cart.x, cart.z);
     let strip = 0,
       busy = false;
     for (const f of w.formations) {
@@ -230,6 +258,7 @@ export class MissionRules {
             f.aliveCount--;
             g.active--;
             f.movement.withdrawn++;
+            score.withdrawn[side]++;
             g.tokens -= w.ammo[i];
             f.routingCount = Math.max(0, f.routingCount - 1);
             continue;
@@ -246,8 +275,11 @@ export class MissionRules {
           Math.abs(x - claim.centerX) < claim.length * 0.5
         )
           strip++;
-        if ((x - m.x) ** 2 + (z - m.z) ** 2 <= (m.radius + 20) ** 2) this.flags[i] |= IN_RANGE;
-        if (!inZone(m, x, z)) continue;
+        const zone = score.zones[score.zones.length === 1 ? 0 : x < -90 ? 0 : x < 0 ? 1 : x < 90 ? 2 : 3];
+        if ((x - zone.x) ** 2 + (z - zone.z) ** 2 <= (zone.radius + 20) ** 2) this.flags[i] |= IN_RANGE;
+        if (!inZone(zone, x, z)) continue;
+        zone.inside[side]++;
+        if (f.index === score.requiredGroup) score.requiredInside++;
         score.inside[side]++;
         if (!(this.flags[i] & VISITED)) {
           score.arrived[side]++;
@@ -255,7 +287,10 @@ export class MissionRules {
         }
       }
     }
-    if (!advance) return;
+    if (!advance) {
+      updateClaims(score);
+      return;
+    }
     if (active && strip > 0) {
       const need = Math.round(
         (second ? 26 : 12) * 20 * (0.7 + 0.3 * w.scenario.terrain.fortificationStrength),

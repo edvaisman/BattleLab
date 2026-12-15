@@ -31,8 +31,9 @@ export class MissionMap {
     const { width, height } = canvas;
     // Fit the actual groups plus the goal at a common scale. A full-map
     // overview would hide most of the courtyard inside an empty margin.
-    let x0 = m.x - m.radius,
-      x1 = m.x + m.radius,
+    const zones = w.mission!.current.score.zones;
+    let x0 = zones[0].x - m.radius,
+      x1 = zones.at(-1)!.x + m.radius,
       z0 = m.z - m.radius,
       z1 = m.z + m.radius;
     for (const f of w.formations)
@@ -71,14 +72,26 @@ export class MissionMap {
     ctx.fillStyle = '#fed67823';
     ctx.strokeStyle = '#f5cd73';
     ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(X(m.x), Y(m.z), s * m.radius, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+    for (const [i, zone] of zones.entries()) {
+      ctx.beginPath();
+      ctx.arc(X(zone.x), Y(zone.z), s * zone.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = zone.leader === -1 ? '#f5cd73' : colors[zone.leader];
+      ctx.stroke();
+      if (zones.length > 1) {
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fff0cd';
+        ctx.font = 'bold 19px system-ui';
+        ctx.fillText('ABCD'[i], X(zone.x), Y(zone.z - zone.radius) - 5);
+        ctx.restore();
+      }
+    }
     for (const f of w.formations) {
       ctx.fillStyle = colors[f.armyId];
       for (let id = f.startAgentIdx; id < f.startAgentIdx + f.initialCount; id++) {
-        if (unpackLifecycle(w.identityPacked[id]) > LifecycleState.ROUTING) continue;
+        if (unpackLifecycle(w.identityPacked[id]) > LifecycleState.ROUTING || w.mission!.carried[id])
+          continue;
         const r = w.agentCount > 2000 ? 2 : 4;
         ctx.fillRect(X(w.kinematicsA[id * 4]) - r / 2, Y(w.kinematicsA[id * 4 + 1]) - r / 2, r, r);
       }

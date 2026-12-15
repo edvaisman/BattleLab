@@ -13,7 +13,14 @@ export function districtBlocks(expanded = false) {
     extentZ = expanded ? 150 : 90;
   for (let z = -extentZ; z <= extentZ; z += 60)
     for (let x = -extentX; x <= extentX; x += 60) {
-      blocks.push({ x, z, halfX: 15, halfZ: 15, height: 8 + (((x + z + 240) / 60) % 3) * 2 });
+      // A 16-unit pinch on the central avenue. Side streets remain 30 wide.
+      blocks.push({
+        x,
+        z,
+        halfX: Math.abs(x) === 30 && z === 30 ? 22 : 15,
+        halfZ: 15,
+        height: 8 + (((x + z + 240) / 60) % 3) * 2,
+      });
     }
   return blocks;
 }

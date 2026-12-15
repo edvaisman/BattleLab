@@ -1,4 +1,4 @@
-import { UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
+import { PLAZA_ORDERS, UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import {
   LifecycleState,
@@ -12,13 +12,14 @@ import { accept, labels, player, type Council, type Observation, type Proposal }
 import { record, type Company, type MissionState } from './state.js';
 import { observe, report } from './knowledge.js';
 import { request, review } from './schedule.js';
-import { inZone } from './objective.js';
+import { inZone, plazaX, withdrawAt } from './objective.js';
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 const distance = (f: Group, x: number, z: number) => Math.hypot(x - f.centroidX, z - f.centroidZ);
 function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observation {
   const traits = w.scenario.commanders?.sides[f.armyId];
   const c = g.contact;
+  const zone = w.mission!.current.score.zones[g.post];
   const gate =
     w.terrain.enclosure &&
     f.armyId === 0 &&
@@ -36,7 +37,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     strain: g.strain,
     reserve: !g.released,
     atGoal: distance(f, g.goalX, g.goalZ) < Math.max(2, Math.min(m.radius * 0.22, f.depth * 0.25)),
-    contestable: !!c?.seen && inZone(m, c.x, c.z) && distance(f, m.x, m.z) <= m.radius * 1.25,
+    contestable: !!c?.seen && inZone(zone, c.x, c.z) && distance(f, zone.x, zone.z) <= zone.radius * 1.25,
     gap: c?.seen ? distance(f, c.x, c.z) : null,
     hasTokens: g.tokens > 0,
     blocked: !!gate && m.opening === 'sealed' && distance(f, 0, w.terrain.fortLineZ + 10) < 16,
@@ -64,7 +65,10 @@ function issue(
   }
   if (w.tick < g.until) g.stats.interrupts++;
   const old = g.intent;
-  if (old === 'reform' && p.order !== 'leave') g.stats.rejoined++;
+  if (old === 'reform' && p.order !== 'leave' && f.cohesion >= 0.65 && m.mismatch < 4) {
+    g.stats.rejoined++;
+    record(s, w.tick, f.index, 'recovered', 'Back in formation. Mean slot error below four.');
+  }
   g.intent = p.order;
   g.since = w.tick;
   g.reason = p.reason;
@@ -110,6 +114,18 @@ function issue(
   m.targetSince = w.tick;
   record(s, w.tick, f.index, 'order', labels[g.intent] + ' · ' + g.reason);
 }
+function post(w: BattleSimulation, s: MissionState, f: Group, destination: number) {
+  const g = s.groups[f.index];
+  if (destination < 0 || destination === g.post) return;
+  g.post = destination;
+  g.assignedAt = w.tick;
+  g.reassignments++;
+  g.goalX = plazaX[destination] + ((f.index % 3) - 1) * 6;
+  f.movement.traceTick = -1;
+  f.movement.trace = [];
+  f.movement.gateSide = 0;
+  record(s, w.tick, f.index, 'order', 'Reassigned to square ' + 'ABCD'[destination]);
+}
 function general(w: BattleSimulation, s: MissionState) {
   report(w, s);
   if (w.tick % 100) return;
@@ -141,6 +157,10 @@ function general(w: BattleSimulation, s: MissionState) {
         f = r;
     const g = s.groups[f.index];
     g.released = true;
+    if (w.scenario.mission!.kind === 'plazas') {
+      const source = lead?.source ?? tired?.index;
+      if (source !== undefined) post(w, s, f, s.groups[source].post);
+    }
     const reason = tired
       ? 'A friendly group needs relief'
       : lead
@@ -166,8 +186,11 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     if (!f) throw new Error('Missing group in accepted mission order');
     const g = s.groups[f.index];
     const p = player(cmd.order, cmd.tick);
-    if (p) issue(w, s, f, view(w, f, g, m), p, 'player');
-    else if (g.intent !== 'leave') {
+    if (p) {
+      const destination = PLAZA_ORDERS.findIndex((o) => o === cmd.order);
+      if (f.aliveCount && !f.isRouting) post(w, s, f, destination);
+      issue(w, s, f, view(w, f, g, m), p, 'player');
+    } else if (g.intent !== 'leave') {
       g.lock = null;
       g.until = w.tick;
       record(s, w.tick, f.index, 'order', 'Local control restored');
@@ -182,7 +205,10 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     if (g.lock) return;
     const o = view(w, f, g, m);
     g.stats.decisions++;
-    const p = council.propose(o);
+    const p =
+      m.kind === 'withdraw' && f.armyId === 0 && w.tick >= withdrawAt(m)
+        ? { order: 'leave' as const, reason: 'Scheduled exit window', tick: w.tick }
+        : council.propose(o);
     if (p) issue(w, s, f, o, p, 'policy');
   });
 }
@@ -273,6 +299,18 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
       const scale = (mission.radius * 0.91) / range;
       x = mission.x + (x - mission.x) * scale;
       z = mission.z + (z - mission.z) * scale;
+    }
+  }
+  // A nearby flag can invite a local correction, never pull a group across
+  // the district into another command's square.
+  if (
+    mission.kind === 'plazas' &&
+    (order === 'contest' || order === 'circle' || order === 'commit' || order === 'prepare')
+  ) {
+    const zone = s.score.zones[g.post];
+    if (Math.hypot(x - zone.x, z - zone.z) > zone.radius + 12) {
+      x = g.goalX;
+      z = g.goalZ;
     }
   }
   const margin = Math.min(t.halfW * 0.4, Math.max(14, Math.hypot(f.width, f.depth) * 0.48 + 8));

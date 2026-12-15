@@ -24,7 +24,9 @@
       ></canvas>
       <div id="m-score">
         <div class="m-sides"><b id="m-side0"></b><b id="m-side1"></b></div>
-        <div class="m-tally"><span id="m-count0"></span><span>Inside</span><span id="m-count1"></span></div>
+        <div class="m-tally">
+          <span id="m-count0"></span><span id="m-measure">Inside</span><span id="m-count1"></span>
+        </div>
         <div class="m-track"><i></i><i></i></div>
         <strong id="m-lead"></strong>
         <p id="m-reached"></p>
@@ -33,8 +35,8 @@
     </div>
     <button id="m-inspect" class="m-wide" type="button"></button>
     <p class="m-caption">
-      Tap a group on the map to inspect it. The gold circle marks the objective. A dotted line shows the
-      selected group’s next move.
+      Tap a group on the map to inspect it. Rings mark the objectives. A dotted line shows the selected
+      group’s next move.
     </p>
     <div class="m-rule-line"></div>
     <h3>Recent decisions</h3>
@@ -64,6 +66,10 @@
       <button type="button" data-order="hold">Hold here</button>
       <button type="button" data-order="return">Return</button>
       <button type="button" data-order="release">Hand back</button>
+      <button type="button" data-order="plaza-a" hidden>Square A</button>
+      <button type="button" data-order="plaza-b" hidden>Square B</button>
+      <button type="button" data-order="plaza-c" hidden>Square C</button>
+      <button type="button" data-order="plaza-d" hidden>Square D</button>
       <button type="button" data-order="leave">Withdraw</button>
     </div>
     <p class="m-caption">

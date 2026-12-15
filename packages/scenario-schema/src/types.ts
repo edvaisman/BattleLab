@@ -225,7 +225,9 @@ export interface HistoricalNote {
 export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs';
 export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
 export type Rider = 'outrider' | 'warden';
-export type Directive = 'hold' | 'join' | 'return' | 'leave' | 'release';
+export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
+export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS] as const;
+export type Directive = (typeof DIRECTIVES)[number];
 export interface RecordedDirective {
   tick: number;
   group: string;
@@ -235,7 +237,7 @@ export interface RecordedDirective {
 export interface Mission {
   version: 3;
   policy: 1;
-  kind: 'control' | 'hold' | 'passage';
+  kind: 'control' | 'hold' | 'passage' | 'plazas' | 'withdraw' | 'escort' | 'reinforce';
   seconds: number;
   sustain: number;
   x: number;

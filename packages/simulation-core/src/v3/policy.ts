@@ -134,6 +134,8 @@ export function legal(o: Observation, order: Intent) {
 }
 export function player(order: Directive, tick: number): Proposal | null {
   if (order === 'release') return null;
+  if (order === 'plaza-a' || order === 'plaza-b' || order === 'plaza-c' || order === 'plaza-d')
+    return { order: 'join', reason: 'Player selected square ' + order.at(-1)!.toUpperCase(), tick };
   return { order, reason: 'Player order', tick };
 }
 type Rate = (o: Observation) => number;

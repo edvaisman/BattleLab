@@ -116,18 +116,19 @@ export class MinimapCanvas {
           (b.halfX * 2 * s) / t.width,
           (b.halfZ * 2 * s) / t.depth,
         );
-      const m = sim.mission.spec;
-      ctx.lineWidth = 1.8;
-      ctx.strokeStyle = '#ffdc75';
-      ctx.beginPath();
-      ctx.arc(
-        ((m.x + t.halfW) * s) / t.width,
-        ((m.z + t.halfD) * s) / t.depth,
-        (m.radius * s) / t.width,
-        0,
-        Math.PI * 2,
-      );
-      ctx.stroke();
+      for (const m of sim.mission.current.score.zones) {
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = '#ffdc75';
+        ctx.beginPath();
+        ctx.arc(
+          ((m.x + t.halfW) * s) / t.width,
+          ((m.z + t.halfD) * s) / t.depth,
+          (m.radius * s) / t.width,
+          0,
+          Math.PI * 2,
+        );
+        ctx.stroke();
+      }
     }
 
     // Fortifications overlay

@@ -31,18 +31,20 @@ function flush(mesh: Batch) {
 function ring(sim: BattleSimulation) {
   const n = 144,
     positions: number[] = [],
-    indices: number[] = [],
-    m = sim.mission!.spec;
-  for (let i = 0; i <= n; i++) {
-    const a = (i * TAU) / n;
-    for (const r of [m.radius - Math.max(0.59, m.radius * 0.023), m.radius]) {
-      const x = m.x + r * Math.cos(a),
-        z = m.z + r * Math.sin(a);
-      positions.push(x, sim.terrain.getHeight(x, z) + 0.35, z);
-    }
-    if (i) {
-      const j = 2 * i;
-      indices.push(j - 2, j - 1, j, j - 1, j + 1, j);
+    indices: number[] = [];
+  for (const m of sim.mission!.current.score.zones) {
+    const base = positions.length / 3;
+    for (let i = 0; i <= n; i++) {
+      const a = (i * TAU) / n;
+      for (const r of [m.radius - Math.max(0.59, m.radius * 0.023), m.radius]) {
+        const x = m.x + r * Math.cos(a),
+          z = m.z + r * Math.sin(a);
+        positions.push(x, sim.terrain.getHeight(x, z) + 0.35, z);
+      }
+      if (i) {
+        const j = base + 2 * i;
+        indices.push(j - 2, j - 1, j, j - 1, j + 1, j);
+      }
     }
   }
   const geometry = new THREE.BufferGeometry();
@@ -69,7 +71,7 @@ export class MissionView {
   readonly buildings: Batch;
   readonly guards: Batch;
   readonly transports: Batch;
-  readonly flag = boxes(5, 'Claim pennant', true);
+  readonly flag = boxes(12, 'Claim pennant', true);
   readonly strip = boxes(10, 'Entry marker', true);
   readonly people: number;
   readonly platforms: number;
@@ -142,24 +144,28 @@ export class MissionView {
     const t = w.terrain,
       m = w.mission!.spec,
       s = w.mission!.current,
-      leader = s.score.leader;
-    if (this.lastOwner !== leader) {
-      const y = t.getHeight(m.x, m.z);
-      this.lastOwner = leader;
+      zones = s.score.zones;
+    const key = zones.reduce((v, z) => v * 3 + z.leader + 1, 0);
+    if (this.lastOwner !== key) {
+      this.lastOwner = key;
       this.flag.count = 0;
-      this.add(this.flag, m.x, y + 3.3, m.z, 0.23, 6.6, 0.23, 0, 0xf9da92);
-      this.add(
-        this.flag,
-        m.x + 1.7,
-        y + 5.55,
-        m.z,
-        3.4,
-        2,
-        0.2,
-        0,
-        leader === -1 ? 0xffcf68 : this.colors[leader],
-      );
-      this.add(this.flag, m.x + 1.7, y + 6.55, m.z, 3.4, 0.14, 0.2, 0, 0xffde91);
+      for (const zone of zones) {
+        const { x, z, leader } = zone,
+          y = t.getHeight(x, z);
+        this.add(this.flag, x, y + 3.3, z, 0.23, 6.6, 0.23, 0, 0xf9da92);
+        this.add(
+          this.flag,
+          x + 1.7,
+          y + 5.55,
+          z,
+          3.4,
+          2,
+          0.2,
+          0,
+          leader === -1 ? 0xffcf68 : this.colors[leader],
+        );
+        this.add(this.flag, x + 1.7, y + 6.55, z, 3.4, 0.14, 0.2, 0, 0xffde91);
+      }
       flush(this.flag);
     }
     const gate = t.fortifications[4];
