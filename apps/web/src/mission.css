@@ -365,6 +365,36 @@
 #mission-panel #m-orders [data-order='leave'] {
   color: #ffafa2;
 }
+#mission-panel .m-transfer {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  background: #1a222c;
+  border-radius: 10px;
+  border: 1px solid #47525f;
+}
+#mission-panel .m-transfer > *, #mission-panel #m-text-options { min-width: 0; }
+#mission-panel .m-transfer textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: #10161c;
+  color: #dee7ef;
+  border: 1px solid #667886;
+  border-radius: 7px;
+  padding: 9px;
+  font: 16px/1.3 var(--font-mono);
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+  touch-action: auto;
+}
+#mission-panel #m-payload { margin-bottom: 8px; }
+#mission-panel #m-delivery, #mission-panel #m-checked { color: #f4d8a6; }
 #mission-panel .m-wide {
   color: #efd29f;
   background: #33312c;

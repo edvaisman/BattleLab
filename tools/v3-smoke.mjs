@@ -80,7 +80,7 @@ async function test(name) {
     const result = await p.evaluate(() => {
       const dialog = document.querySelector('#mission-panel');
       const outside = [];
-      for (const node of dialog.querySelectorAll('button,select,input')) {
+      for (const node of dialog.querySelectorAll('button,select,input,textarea')) {
         const b = node.getBoundingClientRect();
         if (b.width && (b.left < -1 || b.right > innerWidth + 1 || b.height < 38 || b.width < 32))
           outside.push([node.id, b.left, b.right, b.width, b.height]);
@@ -158,7 +158,9 @@ async function test(name) {
     assert.equal(saved.formations[1].drill, 'bold');
     assert.equal(saved.mission.orders[0].order, 'hold');
     assert.equal(saved.mission.stock, 75);
+    assert.deepEqual(JSON.parse(await p.inputValue('#m-payload')), saved);
     const report = await download('#m-report');
+    assert.deepEqual(JSON.parse(await p.inputValue('#m-payload')), report);
     assert.equal(report.decisions.groups[1].lock, 'hold');
     assert.equal(report.tick, at);
     await tap('#m-copy');
@@ -166,6 +168,69 @@ async function test(name) {
     const share = await p.inputValue('#m-url');
     assert.ok(share.startsWith(url + '#battle='));
     info.shareBytes = share.length;
+    // Simulate silent file refusal and blocked clipboard. Exercise selection
+    // from real touch controls inside the dialog, without reading app state.
+    await p.evaluate(() => {
+      HTMLAnchorElement.prototype.click = function () {
+        if (this.download.startsWith('battlelab-tick-')) throw new DOMException('Blocked', 'NotAllowedError');
+      };
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          writeText: async () => {
+            throw new DOMException('Denied', 'NotAllowedError');
+          },
+        },
+      });
+      Object.defineProperty(navigator, 'canShare', {
+        configurable: true,
+        value: ({ files }) => files.length === 1 && files[0].type === 'application/json',
+      });
+      Object.defineProperty(navigator, 'share', {
+        configurable: true,
+        value: async () => {
+          throw new DOMException('Cancelled', 'AbortError');
+        },
+      });
+    });
+    await tap('#m-report');
+    assert.match(await get('#m-delivery'), /blocked/);
+    await tap('#m-copy-text');
+    await check(() => document.querySelector('#m-delivery').textContent.includes('selection menu'));
+    assert.ok(
+      await p
+        .locator('#m-payload')
+        .evaluate((t) => t.selectionStart === 0 && t.selectionEnd === t.value.length),
+    );
+    assert.equal(JSON.parse(await p.inputValue('#m-payload')).tick, at);
+    await tap('#m-share-file');
+    await check(() => document.querySelector('#m-delivery').textContent.includes('cancelled'));
+    await tap('#m-export');
+    assert.match(await get('#m-delivery'), /requested/);
+    const pasteText = await p.inputValue('#m-payload');
+    assert.deepEqual(JSON.parse(pasteText), saved);
+    await p.evaluate(() =>
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          writeText: async (text) => {
+            window.testWritten = text;
+          },
+        },
+      }),
+    );
+    await tap('#m-copy-text');
+    assert.equal(await p.evaluate(() => window.testWritten), pasteText);
+    await tap('#m-paste');
+    await p.fill('#m-entry', '<bad>');
+    await tap('#m-check-text');
+    assert.ok(await p.locator('#m-load-text').isHidden());
+    assert.match(await get('#m-checked'), /Invalid/);
+    await layout(320, 568, 'export');
+    await layout(390, 780, 'paste');
+    assert.equal(await tick(), at);
+    info.blockedExport = true;
+    console.log(name, 'copied while blocked', at);
     // Fixture for the retired key. Its arbitrary payload must never be
     // installed as a live world. Only the validated order tape can travel.
     const earlier = structuredClone(saved);
@@ -266,6 +331,22 @@ async function test(name) {
     await tap('#mission-open');
     await tab('replay');
     assert.match(await get('#m-tape'), /1 player orders/);
+    // Use a different board name to detect a no-op. Edits invalidate a checked paste.
+    const outgoing = JSON.parse(pasteText);
+    outgoing.name = 'Copied on another device';
+    await tap('#m-paste');
+    await p.fill('#m-entry', pasteText);
+    await tap('#m-check-text');
+    assert.ok(await p.locator('#m-load-text').isVisible());
+    await p.fill('#m-entry', JSON.stringify(outgoing));
+    assert.ok(await p.locator('#m-load-text').isHidden());
+    await tap('#m-check-text');
+    await tap('#m-load-text');
+    await check(() => document.querySelector('#mission-title').textContent === 'Copied on another device');
+    assert.equal(await tick(), 0);
+    await tab('replay');
+    assert.deepEqual(await download('#m-export'), outgoing);
+    info.pasteRoundTrip = true;
     await tab('settings');
     assert.equal(await p.inputValue('#m-stock'), '75');
     await select('#m-preset', 'district');

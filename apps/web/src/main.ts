@@ -652,8 +652,9 @@ class BattleLabApp {
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/^-|-$/g, '') || 'scenario';
-      downloadTextFile(`${slug}.battlelab.json`, json, 'application/json');
-      el<HTMLElement>('io-status').textContent = `Saved ${slug}.battlelab.json`;
+      if (this.sim.mission) this.panel.offerSetup(`${slug}.battlelab.json`, json);
+      else downloadTextFile(`${slug}.battlelab.json`, json, 'application/json');
+      el<HTMLElement>('io-status').textContent = `Prepared ${slug}.battlelab.json`;
     });
     el<HTMLButtonElement>('import-scenario-btn').addEventListener('click', () => {
       el<HTMLInputElement>('import-file-input').click();

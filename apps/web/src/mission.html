@@ -172,10 +172,31 @@
     <div class="m-actions">
       <button id="m-export" type="button">Save JSON</button>
       <button id="m-import" type="button">Load JSON</button>
+      <button id="m-paste" type="button" aria-controls="m-receive" aria-expanded="false">Paste JSON</button>
       <button id="m-copy" type="button">Copy link</button>
       <button id="m-report" type="button">Export report</button>
     </div>
     <label id="m-share-text" hidden>Open in another browser<input type="text" id="m-url" readonly /></label>
+    <div id="m-receive" class="m-transfer" hidden>
+      <label for="m-entry">Paste a V3 setup with orders (up to 256 KiB)</label>
+      <textarea rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="m-entry"></textarea>
+      <button id="m-check-text" type="button">Check setup</button>
+      <p id="m-checked" role="status"></p>
+      <button type="button" id="m-load-text" hidden>Load this setup</button>
+    </div>
+    <div id="m-transfer" class="m-transfer" hidden>
+      <strong id="m-file-title"></strong>
+      <div id="m-text-options">
+        <textarea rows="4" spellcheck="false" aria-labelledby="m-file-title" readonly id="m-payload"></textarea>
+        <div class="m-actions">
+          <button type="button" id="m-copy-text">Copy text</button>
+          <button type="button" id="m-select-text">Select all</button>
+        </div>
+      </div>
+      <button type="button" id="m-share-file" hidden>Share file</button>
+      <p id="m-delivery" role="status"></p>
+      <p class="m-caption">Missing a file inside ChatGPT? Copy the text here before switching apps. Save a report as plain text. For setups, open the game in Chrome or Safari and use Mission → Save → Paste JSON. To record there, replay from the start. Local checkpoints stay in this browser.</p>
+    </div>
     <p class="m-caption">
       Links and JSON include the setup and recorded orders. They replay from the beginning. Anyone with the
       link can read the scenario. Save JSON for a durable copy.

@@ -29,6 +29,7 @@ import {
   type BattleSimulation,
   type SimSnapshot,
 } from '@battlelab/simulation-core';
+import { Transfer } from './transfer.js';
 import { Recovery, validCheckpoint } from './recovery.js';
 import { missionCard } from '@battlelab/analytics';
 import { missionLink, opponents, presetId, presetOptions } from './missionLinks.js';
@@ -156,6 +157,7 @@ export class MissionPanel {
   private section: Tab = 'overview';
   private locked = false;
   private confirmed = false;
+  private readonly transfer: Transfer;
   private prepared?: Promise<string>;
 
   constructor(
@@ -166,12 +168,18 @@ export class MissionPanel {
     this.dialog.setAttribute('aria-labelledby', 'mission-title');
     this.dialog.innerHTML = markup;
     document.body.appendChild(this.dialog);
+    this.transfer = new Transfer(hooks.download, (s) => {
+      this.hooks.load(s);
+      this.show('overview');
+      say('feedback', 'Setup and orders loaded.');
+    });
     this.tabs = this.dialog.querySelectorAll<HTMLButtonElement>('[data-page]');
     for (const tab of this.tabs) tab.onclick = () => this.show(tab.dataset.page as Tab);
     this.map = new MissionMap(node<HTMLCanvasElement>('map'), (i) => this.choose(i));
     this.launch.onclick = () => this.open();
     el('mission-close').onclick = () => this.dialog.close();
     this.dialog.onclose = () => {
+      if (!this.dialog.open) this.transfer.clear();
       this.confirmed = false;
     };
     node('play').onclick = () => {
@@ -225,10 +233,10 @@ export class MissionPanel {
     node('old-setup').onclick = () => {
       const previous = this.storage.earlier;
       if (previous)
-        this.hooks.download(
+        this.transfer.offer(
           'battlelab-previous-setup.battlelab.json',
+          'Earlier setup',
           serializeScenario(previous),
-          'application/json',
         );
     };
     node('import').onclick = () => {
@@ -268,6 +276,7 @@ export class MissionPanel {
     this.tick(true);
   }
   reset(s: ScenarioV1, sim: BattleSimulation, index: number) {
+    this.transfer.clear();
     this.sim = sim;
     this.selected = index;
     this.setup = s;
@@ -774,15 +783,20 @@ export class MissionPanel {
     say('feedback', group ? 'Group updated.' : 'Setup updated.');
   }
 
+  offerSetup(filename: string, text: string) {
+    if (!this.dialog.open || this.section !== 'replay') this.open('replay');
+    this.transfer.offer(filename, 'Setup and orders', text);
+  }
   offerRecording(data: Recording) {
     if (!this.dialog.open || this.section !== 'replay') return;
     try {
-      this.hooks.download(
+      this.transfer.offer(
         'battlelab-movement-' + data.seed + '-' + data.end + '.html',
+        'Movement recording',
         reviewHTML(reviewTemplate, data),
         'text/html;charset=utf-8',
       );
-      say('feedback', 'Recording prepared. Open the downloaded HTML to review this segment.');
+      say('feedback', 'Recording prepared. Open the HTML file offline.');
     } catch {
       say('feedback', 'Could not prepare the recording. Save JSON to keep the setup and orders.');
     }
@@ -874,7 +888,8 @@ export class MissionPanel {
     if (!this.prepared) this.prepareLink();
     const href = await this.prepared!;
     if (!href) {
-      say('feedback', 'This setup needs a JSON replay.');
+      this.offerSetup('battlelab-replay.battlelab.json', serializeScenario(this.sim.scenario));
+      say('feedback', 'Long setup. Use Copy text to take it with you.');
       return;
     }
     node('share-text').hidden = false;
@@ -911,11 +926,7 @@ export class MissionPanel {
       groups: w.captureFormations(),
       decisions: w.mission!.current,
     };
-    this.hooks.download(
-      'battlelab-tick-' + w.tick + '.json',
-      JSON.stringify(data, null, 2),
-      'application/json',
-    );
+    this.transfer.offer('battlelab-tick-' + w.tick + '.json', 'Report', JSON.stringify(data, null, 2));
     say('feedback', 'Report prepared.');
   }
 }
