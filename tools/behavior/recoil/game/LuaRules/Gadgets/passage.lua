@@ -6,6 +6,7 @@ function gadget:GetInfo()
 end
 if not gadgetHandler:IsSyncedCode() or not VFS.FileExists("wide.lua") then return false end
 local plan = VFS.Include("courtdata.lua").passage
+local monitor = VFS.FileExists("monitor.lua") and VFS.Include("monitor.lua")
 assert(plan,"Missing exercise")
 local actors,doors={},{}
 local function map(x) return 3072+x*.8 end
@@ -65,6 +66,7 @@ local function sample(t)
   end
 end
 function gadget:GameFrame(f)
+  if monitor then monitor(actors,plan,f) end
   if f%30==0 then
     sample(f/30)
     if plan.face=="timed" then

@@ -108,9 +108,14 @@ export interface PassageFrame {
   positions: Point[];
   idleDecision?: number;
 }
-export function* passageBrowser(count: number, face: Face): Generator<PassageFrame> {
+export function* passageBrowser(
+  count: number,
+  face: Face,
+  monitor?: (tick: number, positions: Float32Array) => void,
+): Generator<PassageFrame> {
   const { plan, sim } = passageGame(count, face);
   while (true) {
+    monitor?.(sim.tick, sim.kinematicsA);
     if (sim.tick % 20 === 0) {
       // The movement exercise always samples for 200 s. Once everyone stops,
       // the unmodified simulation may emit an idle draw. Keep the marker and

@@ -16,6 +16,7 @@ import { paradeSeed } from './parade.js';
 import { passageReport } from './passage-evidence.js';
 import { passageDesign, type PassageResult } from './measure-passage.js';
 import { strengthReport, strengthSeries, type StrengthRow } from './strength.js';
+import { crossingReport, type CrossingRow } from './crossings.js';
 
 const { values } = parseArgs({
   options: {
@@ -128,6 +129,14 @@ if (values.passage || values.verify) {
   )
     throw Error('Wrong passage protocol');
   write('passage', meta, rows, passageReport(rows));
+  const audit = read<CrossingRow>(join(values.verify ? root : values.passage!, 'crossings.ndjson'));
+  if (
+    audit.meta.series !== 'passage/v1/frames' ||
+    audit.meta.hash !== studyHash() ||
+    audit.meta.recoil !== version
+  )
+    throw Error('Wrong per-frame observation protocol');
+  write('crossings', audit.meta, audit.rows, crossingReport(audit.rows, rows));
 }
 if (values.strength || values.verify) {
   const { meta, rows } = read<StrengthRow>(join(values.verify ? root : values.strength!, 'strength.ndjson'));
