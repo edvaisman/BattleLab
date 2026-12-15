@@ -117,6 +117,10 @@ class BattleLabApp {
       this.briefing.history(this.sim);
       this.panel.tick(refresh);
       if (frame.orderAccepted !== undefined) this.panel.orderReceipt(frame.orderAccepted);
+      if (frame.recording) {
+        this.panel.offerRecording(frame.recording);
+        delete frame.recording;
+      }
       if (frame.saved) {
         void this.panel.storage.save(frame.saved).then(() => this.panel.acceptedSave());
         // The recovery store owns this data now. Release the frame reference.

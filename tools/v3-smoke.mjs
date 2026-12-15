@@ -3,6 +3,7 @@ import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { exercise } from './v3-review-smoke.mjs';
 
 const server = await preview({
   configFile: false,
@@ -143,6 +144,14 @@ async function test(name) {
     const at = await tick();
     info.savedTick = at;
     assert.ok(at >= 12);
+    const pendingMovie = p.waitForEvent('download');
+    await tap('#m-recording');
+    const movie = await pendingMovie;
+    assert.match(movie.suggestedFilename(), /\.html$/);
+    info.recording = await exercise(browser, await readFile(await movie.path(), 'utf8'));
+    assert.equal(info.recording.start, 0);
+    assert.equal(info.recording.end, at);
+    await p.bringToFront();
     const saved = await download('#m-export');
     assert.equal(saved.formations[1].drill, 'bold');
     assert.equal(saved.mission.orders[0].order, 'hold');

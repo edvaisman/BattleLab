@@ -18,6 +18,8 @@ import {
 import { labels, resultText, type BattleSimulation, type SimSnapshot } from '@battlelab/simulation-core';
 import { Recovery, validCheckpoint } from './recovery.js';
 import { missionLink, opponents, presetId, presetOptions } from './missionLinks.js';
+import { reviewHTML, type Recording } from '@battlelab/analytics';
+import reviewTemplate from './review.html?raw';
 import { MissionMap } from './missionMap.js';
 import type { Driver } from './driver.js';
 import markup from './mission.html?raw';
@@ -207,6 +209,10 @@ export class MissionPanel {
       el('import-scenario-btn').click();
     };
     node('report').onclick = () => this.report();
+    node('recording').onclick = () => {
+      say('feedback', 'Preparing the movement recording…');
+      this.driver.action({ type: 'recording' });
+    };
     node('copy').onclick = () => void this.copy();
     input('url').onclick = () => input('url').select();
     void this.storage.inspect().then(() => this.recoveryStatus());
@@ -627,6 +633,19 @@ export class MissionPanel {
     say('feedback', group ? 'Group updated.' : 'Setup updated.');
   }
 
+  offerRecording(data: Recording) {
+    if (!this.dialog.open || this.section !== 'replay') return;
+    try {
+      this.hooks.download(
+        'battlelab-movement-' + data.seed + '-' + data.end + '.html',
+        reviewHTML(reviewTemplate, data),
+        'text/html;charset=utf-8',
+      );
+      say('feedback', 'Recording prepared. Open the downloaded HTML to review this segment.');
+    } catch {
+      say('feedback', 'Could not prepare the recording. Save JSON to keep the setup and orders.');
+    }
+  }
   acceptedSave() {
     this.recoveryStatus();
     if (this.dialog.open && this.section === 'replay')

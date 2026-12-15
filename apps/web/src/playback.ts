@@ -12,11 +12,11 @@ import {
 import type { DisplayMotion } from '@battlelab/renderer';
 import type { Directive, Mission, ScenarioV1 } from '@battlelab/scenario-schema';
 import { checkpoint, type Checkpoint } from './recovery.js';
-import { BattleAnalytics, type TelemetrySample } from '@battlelab/analytics';
+import { BattleAnalytics, Recorder, type Recording, type TelemetrySample } from '@battlelab/analytics';
 
 export type Action =
   | { type: 'play'; speed: number }
-  | { type: 'pause' | 'step' }
+  | { type: 'pause' | 'step' | 'recording' }
   | { type: 'order'; index: number; order: Directive }
   | { type: 'seek'; tick: number };
 export type Command =
@@ -37,6 +37,7 @@ export interface Frame {
   mission?: SimSnapshot['mission'];
   tape?: Mission['orders'];
   orderAccepted?: boolean;
+  recording?: Recording;
   saved?: Checkpoint;
   orders?: SimSnapshot['orders'];
   walls: Float64Array;
@@ -254,6 +255,8 @@ export class Playback {
   private lastSave = -Infinity;
   private saveSoon = false;
   private orderAccepted?: boolean;
+  private recorder?: Recorder;
+  private exportRequested = false;
   private readonly analytics = new BattleAnalytics();
   constructor(private send: (frame: Frame) => void) {}
   dispose() {
@@ -269,10 +272,12 @@ export class Playback {
     if (cmd.type !== 'init' && cmd.sequence <= this.sequence) return;
     this.dispose();
     this.orderAccepted = undefined;
+    this.exportRequested = cmd.type === 'recording';
     if (cmd.type === 'init') {
       this.generation = cmd.generation;
       this.sim = new BattleSimulation(cmd.scenario, true, cmd.budget);
       if (cmd.resume) this.sim.resumeMission(cmd.resume);
+      this.recorder = this.sim.mission ? new Recorder(this.sim) : undefined;
       this.sequence = this.serial = this.sentTick = 0;
       this.lastSave = performance.now();
       this.saveSoon = false;
@@ -292,11 +297,15 @@ export class Playback {
     if (cmd.type === 'order') {
       const last = sim.historyStats.last;
       this.orderAccepted = sim.mission?.queue(sim, cmd.index, cmd.order) ?? false;
-      if (this.orderAccepted && sim.tick < last) this.analytics.truncateAfter(sim.time);
+      if (this.orderAccepted && sim.tick < last) {
+        this.recorder?.truncate(sim.tick);
+        this.analytics.truncateAfter(sim.time);
+      }
     }
     if ((cmd.type === 'step' || cmd.type === 'play') && sim.winnerArmyId < 0) {
       if (sim.tick < sim.historyStats.last) {
         sim.branchHere();
+        this.recorder?.truncate(sim.tick);
         this.analytics.truncateAfter(sim.time);
       }
       if (cmd.type === 'step') this.step();
@@ -309,6 +318,7 @@ export class Playback {
   private step() {
     const start = performance.now();
     this.sim.step();
+    this.recorder?.capture(this.sim);
     this.stepMs = performance.now() - start;
     if (this.sim.tick % 10 === 0) this.analytics.record(this.sim, true);
     if (this.sim.winnerArmyId >= 0) this.clock.speed = 0;
@@ -349,6 +359,8 @@ export class Playback {
       this.lastSave = this.lastSend;
     }
     this.saveSoon = false;
+    const recording = this.exportRequested ? this.recorder?.export(sim) : undefined;
+    this.exportRequested = false;
     // Repeat a short tail so a pause or speed command cannot swallow a sample
     // from a superseded frame. The UI de-duplicates by authoritative tick.
     const samples = this.analytics.samples.slice();
@@ -369,6 +381,7 @@ export class Playback {
       mission: sim.mission?.snapshot(),
       tape: sim.mission && structuredClone(sim.mission.spec.orders),
       orderAccepted: this.orderAccepted,
+      recording,
       saved,
       walls: sim.terrain.cloneFortificationHp(),
       events: sim.consumeEvents(),
