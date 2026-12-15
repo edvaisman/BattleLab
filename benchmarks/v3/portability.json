@@ -1,0 +1,657 @@
+{
+  "bundle": "0bfe890f2e5b3577641e7c9ecb91822bf553889442c67a3934bedda839d72ff6",
+  "full": true,
+  "tests": [
+    {
+      "id": "court",
+      "ticks": [
+        0,
+        1,
+        5,
+        20,
+        100,
+        612,
+        843,
+        1620
+      ],
+      "cut": 843,
+      "detail": false
+    },
+    {
+      "id": "ridge",
+      "ticks": [
+        0,
+        6,
+        600
+      ]
+    },
+    {
+      "id": "district",
+      "ticks": [
+        0,
+        1,
+        40,
+        800
+      ],
+      "cut": 40
+    },
+    {
+      "id": "grand",
+      "ticks": [
+        0,
+        10,
+        40,
+        1000
+      ],
+      "cut": 40
+    },
+    {
+      "id": "gate",
+      "ticks": [
+        0,
+        10,
+        400
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "name": "node",
+      "version": "v24.22.3",
+      "probes": {
+        "court": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "7577adc736bf8d6b",
+              "markerCount": 0
+            },
+            {
+              "tick": 1,
+              "digest": "627ee6323723830b",
+              "markerCount": 0
+            },
+            {
+              "tick": 5,
+              "digest": "e55c672bd14a2241",
+              "markerCount": 0
+            },
+            {
+              "tick": 20,
+              "digest": "5b89bbf74dc7a6da",
+              "markerCount": 0
+            },
+            {
+              "tick": 100,
+              "digest": "93a4121854df2c4f",
+              "markerCount": 0
+            },
+            {
+              "tick": 612,
+              "digest": "8f988a2a5f77c034",
+              "markerCount": 0
+            },
+            {
+              "tick": 843,
+              "digest": "2b613664d8c15361",
+              "markerCount": 13
+            },
+            {
+              "tick": 1620,
+              "digest": "fa6d4f8e72808626",
+              "markerCount": 0
+            }
+          ],
+          "fromNode": [
+            {
+              "tick": 843,
+              "digest": "2b613664d8c15361",
+              "markerCount": 13
+            },
+            {
+              "tick": 1620,
+              "digest": "fa6d4f8e72808626",
+              "markerCount": 0
+            }
+          ],
+          "packetSha256": "4a64515d53ac9ac74ec4b73790375996f0dd9b5cef84308be94cee85141f9b85"
+        },
+        "ridge": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "0e7e411623797226",
+              "markerCount": 0
+            },
+            {
+              "tick": 6,
+              "digest": "116fdad5e1fe750f",
+              "markerCount": 0
+            },
+            {
+              "tick": 600,
+              "digest": "df3f6fecaaa534fa",
+              "markerCount": 0
+            }
+          ]
+        },
+        "district": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "e91f0591dd066fbb",
+              "markerCount": 0
+            },
+            {
+              "tick": 1,
+              "digest": "4bf5812fed0abcac",
+              "markerCount": 0
+            },
+            {
+              "tick": 40,
+              "digest": "044eb9331bb0cdd9",
+              "markerCount": 0
+            },
+            {
+              "tick": 800,
+              "digest": "edb14f3ecdc78260",
+              "markerCount": 70
+            }
+          ],
+          "fromNode": [
+            {
+              "tick": 40,
+              "digest": "044eb9331bb0cdd9",
+              "markerCount": 0
+            },
+            {
+              "tick": 800,
+              "digest": "edb14f3ecdc78260",
+              "markerCount": 70
+            }
+          ],
+          "packetSha256": "25bc36c2647f96548bafff5ee91c99b7c26019fb5b479b9f51ef0a6a6b8074fd"
+        },
+        "grand": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "f03c4ab549d6c5b6",
+              "markerCount": 0
+            },
+            {
+              "tick": 10,
+              "digest": "7d0e7777898e9716",
+              "markerCount": 0
+            },
+            {
+              "tick": 40,
+              "digest": "2739b5ffd57d4e61",
+              "markerCount": 0
+            },
+            {
+              "tick": 1000,
+              "digest": "bdc68b4cc4014b59",
+              "markerCount": 0
+            }
+          ],
+          "fromNode": [
+            {
+              "tick": 40,
+              "digest": "2739b5ffd57d4e61",
+              "markerCount": 0
+            },
+            {
+              "tick": 1000,
+              "digest": "bdc68b4cc4014b59",
+              "markerCount": 0
+            }
+          ],
+          "packetSha256": "e81f33c13712eae9c3116cd5edc3e6053853587fa79dc68087ec165fafd21984"
+        },
+        "gate": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "9634985f2241630a",
+              "markerCount": 0
+            },
+            {
+              "tick": 10,
+              "digest": "d0e14c80f3053c59",
+              "markerCount": 0
+            },
+            {
+              "tick": 400,
+              "digest": "03a617e4d68a3d20",
+              "markerCount": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "chromium",
+      "version": "156.0.8078.79",
+      "probes": {
+        "court": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "7577adc736bf8d6b",
+              "markerCount": 0
+            },
+            {
+              "tick": 1,
+              "digest": "627ee6323723830b",
+              "markerCount": 0
+            },
+            {
+              "tick": 5,
+              "digest": "e55c672bd14a2241",
+              "markerCount": 0
+            },
+            {
+              "tick": 20,
+              "digest": "5b89bbf74dc7a6da",
+              "markerCount": 0
+            },
+            {
+              "tick": 100,
+              "digest": "93a4121854df2c4f",
+              "markerCount": 0
+            },
+            {
+              "tick": 612,
+              "digest": "8f988a2a5f77c034",
+              "markerCount": 0
+            },
+            {
+              "tick": 843,
+              "digest": "2b613664d8c15361",
+              "markerCount": 13
+            },
+            {
+              "tick": 1620,
+              "digest": "fa6d4f8e72808626",
+              "markerCount": 0
+            }
+          ],
+          "fromNode": [
+            {
+              "tick": 843,
+              "digest": "2b613664d8c15361",
+              "markerCount": 13
+            },
+            {
+              "tick": 1620,
+              "digest": "fa6d4f8e72808626",
+              "markerCount": 0
+            }
+          ],
+          "packetSha256": "4a64515d53ac9ac74ec4b73790375996f0dd9b5cef84308be94cee85141f9b85",
+          "toNode": [
+            {
+              "tick": 843,
+              "digest": "2b613664d8c15361",
+              "markerCount": 13
+            },
+            {
+              "tick": 1620,
+              "digest": "fa6d4f8e72808626",
+              "markerCount": 0
+            }
+          ]
+        },
+        "ridge": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "0e7e411623797226",
+              "markerCount": 0
+            },
+            {
+              "tick": 6,
+              "digest": "116fdad5e1fe750f",
+              "markerCount": 0
+            },
+            {
+              "tick": 600,
+              "digest": "df3f6fecaaa534fa",
+              "markerCount": 0
+            }
+          ]
+        },
+        "district": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "e91f0591dd066fbb",
+              "markerCount": 0
+            },
+            {
+              "tick": 1,
+              "digest": "4bf5812fed0abcac",
+              "markerCount": 0
+            },
+            {
+              "tick": 40,
+              "digest": "044eb9331bb0cdd9",
+              "markerCount": 0
+            },
+            {
+              "tick": 800,
+              "digest": "edb14f3ecdc78260",
+              "markerCount": 70
+            }
+          ],
+          "fromNode": [
+            {
+              "tick": 40,
+              "digest": "044eb9331bb0cdd9",
+              "markerCount": 0
+            },
+            {
+              "tick": 800,
+              "digest": "edb14f3ecdc78260",
+              "markerCount": 70
+            }
+          ],
+          "packetSha256": "25bc36c2647f96548bafff5ee91c99b7c26019fb5b479b9f51ef0a6a6b8074fd",
+          "toNode": [
+            {
+              "tick": 40,
+              "digest": "044eb9331bb0cdd9",
+              "markerCount": 0
+            },
+            {
+              "tick": 800,
+              "digest": "edb14f3ecdc78260",
+              "markerCount": 70
+            }
+          ]
+        },
+        "grand": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "f03c4ab549d6c5b6",
+              "markerCount": 0
+            },
+            {
+              "tick": 10,
+              "digest": "7d0e7777898e9716",
+              "markerCount": 0
+            },
+            {
+              "tick": 40,
+              "digest": "2739b5ffd57d4e61",
+              "markerCount": 0
+            },
+            {
+              "tick": 1000,
+              "digest": "bdc68b4cc4014b59",
+              "markerCount": 0
+            }
+          ],
+          "fromNode": [
+            {
+              "tick": 40,
+              "digest": "2739b5ffd57d4e61",
+              "markerCount": 0
+            },
+            {
+              "tick": 1000,
+              "digest": "bdc68b4cc4014b59",
+              "markerCount": 0
+            }
+          ],
+          "packetSha256": "e81f33c13712eae9c3116cd5edc3e6053853587fa79dc68087ec165fafd21984",
+          "toNode": [
+            {
+              "tick": 40,
+              "digest": "2739b5ffd57d4e61",
+              "markerCount": 0
+            },
+            {
+              "tick": 1000,
+              "digest": "bdc68b4cc4014b59",
+              "markerCount": 0
+            }
+          ]
+        },
+        "gate": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "9634985f2241630a",
+              "markerCount": 0
+            },
+            {
+              "tick": 10,
+              "digest": "d0e14c80f3053c59",
+              "markerCount": 0
+            },
+            {
+              "tick": 400,
+              "digest": "03a617e4d68a3d20",
+              "markerCount": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "webkit",
+      "version": "26.0",
+      "probes": {
+        "court": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "7577adc736bf8d6b",
+              "markerCount": 0
+            },
+            {
+              "tick": 1,
+              "digest": "627ee6323723830b",
+              "markerCount": 0
+            },
+            {
+              "tick": 5,
+              "digest": "e55c672bd14a2241",
+              "markerCount": 0
+            },
+            {
+              "tick": 20,
+              "digest": "5b89bbf74dc7a6da",
+              "markerCount": 0
+            },
+            {
+              "tick": 100,
+              "digest": "93a4121854df2c4f",
+              "markerCount": 0
+            },
+            {
+              "tick": 612,
+              "digest": "8f988a2a5f77c034",
+              "markerCount": 0
+            },
+            {
+              "tick": 843,
+              "digest": "2b613664d8c15361",
+              "markerCount": 13
+            },
+            {
+              "tick": 1620,
+              "digest": "fa6d4f8e72808626",
+              "markerCount": 0
+            }
+          ],
+          "fromNode": [
+            {
+              "tick": 843,
+              "digest": "2b613664d8c15361",
+              "markerCount": 13
+            },
+            {
+              "tick": 1620,
+              "digest": "fa6d4f8e72808626",
+              "markerCount": 0
+            }
+          ],
+          "packetSha256": "4a64515d53ac9ac74ec4b73790375996f0dd9b5cef84308be94cee85141f9b85",
+          "toNode": [
+            {
+              "tick": 843,
+              "digest": "2b613664d8c15361",
+              "markerCount": 13
+            },
+            {
+              "tick": 1620,
+              "digest": "fa6d4f8e72808626",
+              "markerCount": 0
+            }
+          ]
+        },
+        "ridge": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "0e7e411623797226",
+              "markerCount": 0
+            },
+            {
+              "tick": 6,
+              "digest": "116fdad5e1fe750f",
+              "markerCount": 0
+            },
+            {
+              "tick": 600,
+              "digest": "df3f6fecaaa534fa",
+              "markerCount": 0
+            }
+          ]
+        },
+        "district": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "e91f0591dd066fbb",
+              "markerCount": 0
+            },
+            {
+              "tick": 1,
+              "digest": "4bf5812fed0abcac",
+              "markerCount": 0
+            },
+            {
+              "tick": 40,
+              "digest": "044eb9331bb0cdd9",
+              "markerCount": 0
+            },
+            {
+              "tick": 800,
+              "digest": "edb14f3ecdc78260",
+              "markerCount": 70
+            }
+          ],
+          "fromNode": [
+            {
+              "tick": 40,
+              "digest": "044eb9331bb0cdd9",
+              "markerCount": 0
+            },
+            {
+              "tick": 800,
+              "digest": "edb14f3ecdc78260",
+              "markerCount": 70
+            }
+          ],
+          "packetSha256": "25bc36c2647f96548bafff5ee91c99b7c26019fb5b479b9f51ef0a6a6b8074fd",
+          "toNode": [
+            {
+              "tick": 40,
+              "digest": "044eb9331bb0cdd9",
+              "markerCount": 0
+            },
+            {
+              "tick": 800,
+              "digest": "edb14f3ecdc78260",
+              "markerCount": 70
+            }
+          ]
+        },
+        "grand": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "f03c4ab549d6c5b6",
+              "markerCount": 0
+            },
+            {
+              "tick": 10,
+              "digest": "7d0e7777898e9716",
+              "markerCount": 0
+            },
+            {
+              "tick": 40,
+              "digest": "2739b5ffd57d4e61",
+              "markerCount": 0
+            },
+            {
+              "tick": 1000,
+              "digest": "bdc68b4cc4014b59",
+              "markerCount": 0
+            }
+          ],
+          "fromNode": [
+            {
+              "tick": 40,
+              "digest": "2739b5ffd57d4e61",
+              "markerCount": 0
+            },
+            {
+              "tick": 1000,
+              "digest": "bdc68b4cc4014b59",
+              "markerCount": 0
+            }
+          ],
+          "packetSha256": "e81f33c13712eae9c3116cd5edc3e6053853587fa79dc68087ec165fafd21984",
+          "toNode": [
+            {
+              "tick": 40,
+              "digest": "2739b5ffd57d4e61",
+              "markerCount": 0
+            },
+            {
+              "tick": 1000,
+              "digest": "bdc68b4cc4014b59",
+              "markerCount": 0
+            }
+          ]
+        },
+        "gate": {
+          "direct": [
+            {
+              "tick": 0,
+              "digest": "9634985f2241630a",
+              "markerCount": 0
+            },
+            {
+              "tick": 10,
+              "digest": "d0e14c80f3053c59",
+              "markerCount": 0
+            },
+            {
+              "tick": 400,
+              "digest": "03a617e4d68a3d20",
+              "markerCount": 0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "failures": []
+}

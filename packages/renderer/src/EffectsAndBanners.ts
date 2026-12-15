@@ -14,6 +14,7 @@ const MAX_ARROW_INSTANCES = 4096;
 const MAX_BOULDER_INSTANCES = 256;
 
 export function isArenaPulse(sim: BattleSimulation, index: number): boolean {
+  if (sim.mission) return true;
   const source = sim.formations[(sim.projFlags[index] >>> 16) & 0xfff];
   return !!source && UNIT_CATALOG[source.unitType].visual.weapon === 'pulse';
 }
@@ -153,7 +154,7 @@ export class EffectsAndBanners {
   rebuildForScenario(sim: BattleSimulation, scenario: ScenarioV1): void {
     this.clearScenario();
 
-    if (sim.formations.some((f) => UNIT_CATALOG[f.unitType].visual.weapon === 'pulse')) {
+    if (sim.mission || sim.formations.some((f) => UNIT_CATALOG[f.unitType].visual.weapon === 'pulse')) {
       const shape = new THREE.OctahedronGeometry(0.35);
       const light = new THREE.MeshBasicMaterial({ fog: false, toneMapped: false });
       this.pulseMesh = new THREE.InstancedMesh(shape, light, MAX_ARROW_INSTANCES);

@@ -1,0 +1,11 @@
+{
+  "name": "battlelab-browser-probes",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "mistreevous": "4.3.1",
+    "recast-navigation": "0.44.0",
+    "yuka": "0.7.8"
+  }
+}

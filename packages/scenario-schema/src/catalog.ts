@@ -200,6 +200,6 @@ export function supportsModel(unit: UnitTypeId, model: ModelId): boolean {
   if (model === 'auto' || model === 'procedural') return true;
   const def = UNIT_CATALOG[unit];
   if (model === 'modern_light' || model === 'modern_heavy') return def.visual.weapon === 'pulse';
-  if (model === 'han_archer') return def.visual.weapon === 'bow';
+  if (model === 'han_archer' || model === 'medieval_archer') return def.visual.weapon === 'bow';
   return def.role === 'melee' || def.role === 'polearm';
 }

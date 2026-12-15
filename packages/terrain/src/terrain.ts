@@ -1,4 +1,5 @@
-import { NavigationGrid } from './navigation.js';
+import { NavigationGrid, type SearchBudget } from './navigation.js';
+import { blockAt, districtBlocks, segmentBox, type Block } from './blocks.js';
 import { BATTLEFIELD_DIMENSIONS, type TerrainConfig } from '@battlelab/scenario-schema';
 import { fbm2D, TerrainRng } from './noise.js';
 
@@ -104,7 +105,9 @@ export class BattlefieldTerrain {
   private readonly riverPhase: number;
   private readonly riverAmp: number;
 
-  constructor(config: TerrainConfig) {
+  readonly blocks: Block[];
+  constructor(config: TerrainConfig, district = false, expanded = false) {
+    this.blocks = district ? districtBlocks(expanded) : [];
     this.config = { ...config };
     const dims = BATTLEFIELD_DIMENSIONS[config.size];
     this.width = dims.width;
@@ -532,6 +535,33 @@ export class BattlefieldTerrain {
     return this.fortifications.filter((f) => !f.breached);
   }
 
+  /** The game map, collision solver and marker game share the same horizontal footprint. */
+  barrierTime(x: number, z: number, toX: number, toZ: number, r = 0) {
+    const dx = toX - x,
+      dz = toZ - z;
+    let first = Infinity;
+    for (const b of this.blocks)
+      first = Math.min(first, segmentBox(x, z, dx, dz, b.x, b.z, b.halfX + r, b.halfZ + r));
+    for (const w of this.fortifications) {
+      if (w.breached) continue;
+      const vertical = w.x0 === w.x1;
+      first = Math.min(
+        first,
+        segmentBox(
+          x,
+          z,
+          dx,
+          dz,
+          w.centerX,
+          w.centerZ,
+          (vertical ? w.thickness : w.length) / 2 + r,
+          (vertical ? w.length : w.thickness) / 2 + r,
+        ),
+      );
+    }
+    return first;
+  }
+
   private navigation?: NavigationGrid;
 
   private buildNavigation() {
@@ -543,6 +573,7 @@ export class BattlefieldTerrain {
           z = r * this.cellSize - this.halfD;
         if (
           this.surfaces[i] === SurfaceType.DEEP_WATER ||
+          blockAt(this.blocks, x, z, 1) ||
           Math.abs(x) >= this.halfW - 8 ||
           Math.abs(z) >= this.halfD - 8 ||
           (this.nearWall(x, z, 5) && this.fortifications.some((f) => this.overlaps(f, x, z, 1)))
@@ -559,9 +590,9 @@ export class BattlefieldTerrain {
     );
   }
 
-  traceRoute(fromX: number, fromZ: number, toX: number, toZ: number) {
+  traceRoute(fromX: number, fromZ: number, toX: number, toZ: number, budget?: SearchBudget) {
     const grid = (this.navigation ??= this.buildNavigation());
-    return grid.trace(this.cellIndex(fromX, fromZ), this.cellIndex(toX, toZ));
+    return grid.trace(this.cellIndex(fromX, fromZ), this.cellIndex(toX, toZ), budget);
   }
 
   routeClearance(cell: number) {
@@ -570,7 +601,7 @@ export class BattlefieldTerrain {
   }
 
   computeRouteWaypoint(fromX: number, fromZ: number, targetX: number, targetZ: number) {
-    if (!this.hasRiver && !this.hasFortifications)
+    if (!this.hasRiver && !this.hasFortifications && !this.blocks.length)
       return { x: targetX, z: targetZ, viaChokepoint: false, width: Infinity };
     const grid = (this.navigation ??= this.buildNavigation());
     const goal = this.cellIndex(targetX, targetZ);
@@ -590,19 +621,50 @@ export class BattlefieldTerrain {
    * Clamps agent coordinates inside playable borders and pushes them smoothly out of
    * deep water and intact fortification walls.
    */
-  resolveObstacles(x: number, z: number, radius: number, prevZ: number, prevX = x): TerrainCollisionResult {
+  resolveObstacles(
+    x: number,
+    z: number,
+    radius: number,
+    prevZ: number,
+    prevX = x,
+    continuous = false,
+  ): TerrainCollisionResult {
     const margin = 8 + radius;
     let nx = Math.max(-this.halfW + margin, Math.min(this.halfW - margin, x));
     let nz = Math.max(-this.halfD + margin, Math.min(this.halfD - margin, z));
     let hitObstacle = nx !== x || nz !== z;
 
+    if (this.blocks.length) {
+      const block = blockAt(this.blocks, nx, nz, radius);
+      if (block) {
+        const edgeX = block.halfX + radius,
+          edgeZ = block.halfZ + radius;
+        const px = prevX - block.x,
+          pz = prevZ - block.z;
+        if (Math.abs(px) - edgeX > Math.abs(pz) - edgeZ) nx = block.x + (px >= 0 ? 1 : -1) * (edgeX + 0.001);
+        else nz = block.z + (pz >= 0 ? 1 : -1) * (edgeZ + 0.001);
+        hitObstacle = true;
+      }
+    }
+
     // Deep water barrier
     if (this.hasRiver) {
       const surface = this.getSurfaceAt(nx, nz);
       if (surface === SurfaceType.DEEP_WATER) {
-        const rz = this.getRiverCenterZ(nx);
-        const side = prevZ >= rz ? 1 : -1;
-        nz = rz + side * (this.riverHalfWidth + radius + 0.4);
+        if (continuous) {
+          // Slide along the local grid boundary. Never snap across an entire
+          // shallow band on a curved bank just because a step touches water.
+          if (this.getSurfaceAt(nx, prevZ) !== SurfaceType.DEEP_WATER) nz = prevZ;
+          else if (this.getSurfaceAt(prevX, nz) !== SurfaceType.DEEP_WATER) nx = prevX;
+          else {
+            nx = prevX;
+            nz = prevZ;
+          }
+        } else {
+          const rz = this.getRiverCenterZ(nx);
+          const side = prevZ >= rz ? 1 : -1;
+          nz = rz + side * (this.riverHalfWidth + radius + 0.4);
+        }
         hitObstacle = true;
       }
     }
@@ -613,8 +675,26 @@ export class BattlefieldTerrain {
       for (const seg of this.fortifications) {
         if (!this.overlaps(seg, nx, nz, radius + 0.2499)) continue;
         const halfT = seg.thickness * 0.5 + radius + 0.25;
-        if (seg.x0 === seg.x1) nx = seg.centerX + (prevX >= seg.centerX ? halfT : -halfT);
-        else nz = seg.centerZ + (prevZ >= seg.centerZ ? halfT : -halfT);
+        const vertical = seg.x0 === seg.x1;
+        let endFace = false;
+        const extent = seg.length * 0.5 + radius + 0.25;
+        if (continuous) {
+          // The edge of an open segment is a short end face. Select the
+          // last slab entered in this step. Resolving only on the broad
+          // face used to snap people across up to half a wall's thickness.
+          const fromAlong = vertical ? prevZ - seg.centerZ : prevX - seg.centerX;
+          const alongGap = Math.abs(fromAlong) - extent;
+          if (alongGap >= -0.0001) {
+            const fromAcross = vertical ? prevX - seg.centerX : prevZ - seg.centerZ;
+            const acrossGap = Math.abs(fromAcross) - halfT;
+            const dalong = Math.abs(vertical ? nz - prevZ : nx - prevX);
+            const dacross = Math.abs(vertical ? nx - prevX : nz - prevZ);
+            endFace = acrossGap < -0.0001 || alongGap * dacross >= acrossGap * dalong;
+          }
+        }
+        const limit = endFace ? extent : halfT;
+        if (vertical !== endFace) nx = seg.centerX + (prevX >= seg.centerX ? limit : -limit);
+        else nz = seg.centerZ + (prevZ >= seg.centerZ ? limit : -limit);
         hitObstacle = true;
       }
     }

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "caseId": "invalid_malformed_json_syntax",
+  "kind": "original_invalid",
+  "sourceSha256": "a9dca772cf9db8a38d347fd9032198e86bbe682036ba83702dc9c5ee27f338b6",
+  "sourceByteLength": 56,
+  "expectedOutcome": "reject",
+  "description": "Truncated / syntactically broken JSON payload.",
+  "expectedNormalizations": [],
+  "expectedErrorPatterns": [
+    "Invalid JSON"
+  ]
+}

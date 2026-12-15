@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "caseId": "invalid_unit_and_faction_ref",
+  "kind": "original_invalid",
+  "sourceSha256": "03cf96c79d77019ccf4b9d3f81b29dcd767e149234a205de64391536d039f72d",
+  "sourceByteLength": 1421,
+  "expectedOutcome": "reject",
+  "description": "References unknown factionId and unknown unitType.",
+  "expectedNormalizations": [],
+  "expectedErrorPatterns": [
+    "Invalid factionId",
+    "Invalid unitType"
+  ]
+}

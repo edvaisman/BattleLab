@@ -2,6 +2,56 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V3 browser playtest · Unreleased
+
+- Published the private 3.11 command playtest. Groups now coordinate entrance coverage, handovers and outward turns using actual occupants and delayed reports. Support groups seek usable positions behind partners and stay out of the transit queue. Mission → Groups shows progress.
+- Added the [owner replay comparison and transfer checks](benchmarks/v3/diagnostics/coordination/README.md). Both visiting columns now contribute. The full garrison still denies entry to the inner half, and movement remains uneven across the two wings.
+
+- Integrated Antigravity’s medieval archer kit and reusable design, including automatic selection for High Medieval archers, three levels of detail, license records and a procedural fallback.
+
+- Integrated Gemini Neon’s procedural market halls and tiled workshops into Market district, Village relay and Expanded district. Building silhouettes follow the occupied rectangles and require no external downloads.
+
+- Added an opt-in command trial for the browser Worker. Groups react to local fronts, delayed reports, supply, formation readiness and linked assignments. Individuals share eligibility and equipment rules across AI and player control. Distant reserves stage before commitment.
+- Added protection and drill comparisons to the existing group editor, saved the engine choice in setups and links, and retained the marker fixture. The browser identifies rules 3.10 and the candidate source when supplied at build time.
+- Recorded the [first integrated review](benchmarks/v3/diagnostics/command/README.md), including the mixed ridge, fixed forty, peer control and the owner's Siege roster. Ridge losses remain highly asymmetric. Device recognition and wider qualification are still open.
+
+- Escalated the owner's rules/AI concern to a P0 product blocker. The next checkpoint is a playable integrated rules and command loop using the same interfaces for mixed-force and fixed-40 configurations. Reclassified the detailed task list as supporting acceptance and restricted further courtyard tuning to defects that block that milestone. Development remains paused.
+
+- Recorded the owner's next-session priorities for movement, meaningful combat capabilities, distinct doctrine, reusable tactical interactions, coordinated command and cross-scenario qualification. Linked the plan from AGENTS, HANDOVER and ROADMAP.
+- Preserved the supplied Grand Siege setup and a qualified record of eight owner screenshots. The input revision does not identify the pictured executable. This documentation update changes no runtime rules and keeps development paused for today.
+
+- Rule 9 gives each wing room to narrow on the approach to the courtyard. Following groups leave room for extra rows. Groups already inside can continue to their posts when another friendly group needs room. The inspector shows the queue point, entrance lane and changing width.
+- Compare assigned places with actual positions at eight times in the offline Grand Siege viewer. Filter the measurements by side and time. The live regression test checks visitor overlap, mixed groups and lasting recovery.
+
+- Wide groups ordered to leave can cross a friendly queue to reach the return lane. Corrected a cross-browser difference in passage waypoints during a withdrawal.
+- Added **Find crowding** and a close-up viewer for 34 regroup endings and four approach samples. Preserved four reserved comparisons, the unsuccessful early departure test and the corrected controls.
+
+- Added an offline viewer for individual assignments at 33 visiting regroup endings and four late observations. Preserved the three extra seed pairs, five controls and browser continuation results.
+
+- Rule 8 gives groups persistent courtyard posts, ordered passage and a temporary alternate waypoint after an unsuccessful regroup. Mission inspection reports how many members occupy the objective and which post the group owns.
+- Members turn toward a valid neighbor before a close action. Relay and support groups retain their own game roles. Guarding, resupply and stale observations no longer generate repeated action poses. Earlier setups remain exportable.
+- Added the eight-minute Grand Siege launch link, live 10,000-person behavior check, synchronized replay with five individual position samples and production Worker continuation test. The recorded scenarios leave visiting recovery and balance open.
+
+- Added optional objective games using ordinary Workers and WebGL2, bounded Yuka decisions, contact history, dated orders and explicit results. Historical titles describe the setting. Group tags, markers, lives and clocks are fictional game rules.
+- Added six scenario families with comparison cards, touch inspection, a local resume checkpoint, setup links, text transfer and offline movement recordings.
+- Integrated the mounted and fortress packs with the V3 renderer. Kept the public scenario compatibility corpus. V2.1 remains the production entry.
+- Added formation recovery tests and a paused view of current people, assignments, heading and displacement through rewind. Preserved the failed pilot observations and the inconclusive balance evidence.
+- Added a synchronized comparison of two recorded games with group selection and a shared clock, time-matched measurements and a separate check of occupied places during recovery. Archived 18 engineering cases, nine fresh repeats, the small court regression and browser results.
+
+## [Unreleased] — Portable mounted art pack (V3 preparation)
+
+- Added a self-contained, rigged glTF 2.0 portable mounted pack (`assets/packs/mounted-v3/`: fictional unarmed `outrider.glb` and `warden.glb`, `manifest.json`, `sources.json`, and CC-BY-SA-3.0 `LICENSE.txt`; `2,194,755` bytes total; not registered in runtime rosters).
+- Added a deterministic, one-command Python converter and QEM simplifier (`tools/asset-import/mounted-v3/`), local double-build reproducibility check, optional WebGL2 contact-sheet script, and offline animated motion QA tests (`tests/mounted-pack.test.ts`).
+
+## [Unreleased] — Portable fortress art kit (V3 preparation)
+
+- Added an original MIT-licensed modular stone fortress glTF 2.0 kit (`assets/packs/fortress-v3/fortress_kit.glb`, `manifest.json`, `LICENSE.txt`; `466,430` B total) with 10 reusable modules across 3 LOD tiers (`LOD0`/`LOD1`/`LOD2`), a shared `1024×512` RGBA procedural masonry atlas with inverse-alpha team accent mask, a deterministic generator (`tools/asset-import/fortress-v3/build.py`), a pure TypeScript segment assembler (`assemble.ts`), an offline comparison contact sheet, and offline Vitest geometry/opening regression tests (`tests/fortress-art.test.ts`).
+
+## [Unreleased] — Public scenario compatibility corpus (V3 preparation)
+
+- Added an offline save-compatibility corpus (`tests/fixtures/scenario-compat/`) archiving all 21 public release scenarios across `v1.0.0`, `v2.0.0`, and `v2.1.0` (11 deduplicated byte blobs with preserved release provenance), 5 original valid edge fixtures, 10 focused invalid fixtures, and 6 in-memory limit cases.
+- Added an engine-agnostic semantic comparator library and CLI (`tools/scenario-compat/{checker,cli,collect,in-memory-cases}.ts`), an optional standalone Playwright subpath re-export check (`tools/scenario-compat/browser-check.mjs`), and offline Vitest coverage (`tests/scenario-compat.test.ts`).
+
 ## [2.1.0] - 2026-12-15
 
 - Enclosed Hilltop Fortress on all four sides. Added a 10,000-unit Grand Siege, automatic siege and garrison setup, a keep-armies option and an occupation objective for old armies without siege units. The minimap, Live Stats and replay track the gate and breaches.

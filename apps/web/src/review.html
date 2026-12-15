@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>BattleLab · Movement review</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --paper: #f7f3df;
+        --dim: #b0beb9;
+        --ink: #101a20;
+        --edge: #37454a;
+        --accent: #f4cd83;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        background: #0c1418;
+        color: var(--paper);
+        font-variant-numeric: tabular-nums;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(100% 60% at 36% 0, #1b2b32, transparent);
+        min-height: 100vh;
+      }
+      main {
+        max-width: 1420px;
+        margin: auto;
+        padding: clamp(10px, 2vw, 28px);
+      }
+      header,
+      .row,
+      .tools,
+      .score,
+      .transport,
+      .key {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: space-between;
+      }
+      header {
+        align-items: flex-end;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      .brand,
+      small,
+      dt,
+      .meta {
+        font: 650 0.72rem/1.45 system-ui;
+        text-transform: uppercase;
+        letter-spacing: 0.115em;
+        color: var(--dim);
+      }
+      .brand {
+        color: var(--accent);
+      }
+      .brand b {
+        margin-right: 12px;
+        color: var(--paper);
+        font-weight: 850;
+      }
+      h1 {
+        font:
+          normal clamp(1.65rem, 3.3vw, 2.4rem) / 1.16 Georgia,
+          serif;
+        margin: 5px 0 0;
+        overflow-wrap: anywhere;
+      }
+      h2 {
+        font-size: 1.03rem;
+        line-height: 1.2;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+      }
+      #brief {
+        color: var(--dim);
+        font-size: 0.88rem;
+        text-align: right;
+      }
+      #content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(265px, 315px);
+        gap: 14px;
+      }
+      section,
+      aside,
+      .score {
+        min-width: 0;
+        border: 1px solid var(--edge);
+        border-radius: 14px;
+        background: var(--ink);
+      }
+      .score {
+        margin: 0 0 14px;
+        padding: 14px 18px;
+        display: grid;
+        grid-template-columns: 1fr minmax(24%, 1fr) 1fr;
+        gap: 12px;
+      }
+      .team {
+        min-width: 0;
+        display: grid;
+        gap: 3px;
+      }
+      .team:nth-child(3) {
+        text-align: right;
+      }
+      .team b {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .team strong {
+        font-size: 1.58rem;
+        line-height: 1.05;
+      }
+      small {
+        letter-spacing: 0.06em;
+      }
+      #control {
+        text-align: center;
+        font-weight: 700;
+      }
+      #balance {
+        height: 5px;
+        margin: 8px 0;
+        background: #435259;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      #adv {
+        display: block;
+        height: 100%;
+      }
+      #result {
+        color: var(--accent);
+        font-size: 0.85rem;
+      }
+      section {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      #pane {
+        position: relative;
+        flex: 1;
+        isolation: isolate;
+        min-height: clamp(380px, 55vh, 720px);
+        background: #253433;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: crosshair;
+        touch-action: none;
+      }
+      .tools {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        gap: 4px;
+        flex-wrap: wrap;
+        justify-content: end;
+      }
+      .tools button {
+        background: #101a20eb;
+        min-width: 44px;
+        font-weight: 650;
+      }
+      #legend {
+        position: absolute;
+        bottom: 8px;
+        left: 10px;
+        font-size: 0.77rem;
+        padding: 5px 9px;
+        border-radius: 6px;
+        color: #ecf0dd;
+        background: #0d171ada;
+        pointer-events: none;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        accent-color: var(--accent);
+      }
+      button,
+      select {
+        cursor: pointer;
+        border: 1px solid #47575e;
+        border-radius: 8px;
+        background: #233138;
+        min-height: 44px;
+        max-width: 100%;
+        padding: 7px 12px;
+      }
+      button:hover,
+      select:hover {
+        background: #344349;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button[aria-pressed='true'],
+      #play {
+        background: var(--accent);
+        color: #15202a;
+        font-weight: 750;
+        border-color: transparent;
+      }
+      #play {
+        min-width: 5.6em;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .timeline {
+        padding: 8px 14px 14px;
+        border-top: 1px solid var(--edge);
+      }
+      input[type='range'] {
+        width: 100%;
+        margin: 0;
+        display: block;
+        min-height: 38px;
+      }
+      .transport {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      time {
+        font:
+          600 0.98rem/1.2 ui-monospace,
+          monospace;
+        margin-left: auto;
+      }
+      aside {
+        padding: 16px;
+      }
+      #group {
+        width: 100%;
+        margin: 6px 0 12px;
+      }
+      #detail {
+        overflow-wrap: anywhere;
+      }
+      #intent {
+        font-size: 1.07rem;
+        font-weight: 680;
+        color: var(--accent);
+        margin-top: 6px;
+      }
+      #why,
+      #description,
+      footer {
+        font-size: 0.86rem;
+        color: var(--dim);
+        overflow-wrap: anywhere;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 14px;
+        padding: 14px 0;
+        border-block: 1px solid var(--edge);
+        margin: 14px 0;
+      }
+      dt {
+        font-size: 0.67rem;
+      }
+      dd {
+        margin: 0;
+        font-size: 1.08rem;
+      }
+      label {
+        font-size: 0.82rem;
+        color: var(--dim);
+      }
+      #list {
+        display: grid;
+        gap: 5px;
+        overflow: auto;
+        max-height: clamp(150px, 30vh, 360px);
+        margin-top: 10px;
+      }
+      #list button {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 49px 1fr;
+        gap: 5px;
+        text-align: left;
+        font-size: 0.82rem;
+        background: #18262b;
+        border-color: #2a383e;
+        padding: 9px;
+      }
+      #list button:hover {
+        border-color: var(--accent);
+      }
+      #list span {
+        overflow-wrap: anywhere;
+      }
+      #list b {
+        font:
+          550 0.78rem ui-monospace,
+          monospace;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+      footer {
+        padding: 12px 0 20px;
+      }
+      footer p {
+        margin-top: 5px;
+      }
+      @media (max-width: 850px) {
+        #content {
+          grid-template-columns: 1fr;
+        }
+        #pane {
+          min-height: clamp(310px, 49svh, 520px);
+        }
+        #brief {
+          text-align: left;
+        }
+        dl {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        #list {
+          max-height: 280px;
+        }
+      }
+      @media (max-width: 580px) {
+        :root {
+          font-size: 14px;
+        }
+        .score {
+          gap: 7px;
+          padding: 10px;
+        }
+        .team strong {
+          font-size: 1.26rem;
+        }
+        .team small {
+          font-size: 0.64rem;
+        }
+        #control {
+          font-size: 0.84rem;
+        }
+        #result {
+          font-size: 0.77rem;
+        }
+        .timeline {
+          padding: 5px 8px 10px;
+        }
+        .transport button,
+        .transport select {
+          padding: 6px 9px;
+        }
+        time {
+          font-size: 0.84rem;
+        }
+        dl {
+          grid-template-columns: 1fr 1fr;
+        }
+        header {
+          margin-bottom: 12px;
+        }
+        #legend {
+          font-size: 0.7rem;
+        }
+        .tools button {
+          padding: 5px 9px;
+        }
+        #pane {
+          min-height: clamp(290px, 47svh, 470px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="brand"><b>BattleLab</b> V3 &nbsp; / &nbsp; Movement review</div>
+          <h1 id="title"></h1>
+        </div>
+        <div id="brief"></div>
+      </header>
+      <div class="score">
+        <div class="team"><b id="army0"></b><strong id="inside0"></strong><small id="present0"></small></div>
+        <div id="control">
+          <div id="lead"></div>
+          <div id="balance"><span id="adv"></span></div>
+          <p id="result"></p>
+        </div>
+        <div class="team"><b id="army1"></b><strong id="inside1"></strong><small id="present1"></small></div>
+      </div>
+      <div id="content">
+        <section aria-label="Recorded motion">
+          <div id="pane">
+            <canvas
+              id="map"
+              aria-label="Recorded group positions. Select a group on the map or use the list below."
+            ></canvas>
+            <div class="tools">
+              <button id="paths" aria-pressed="true">Trails</button><button id="fit">Fit</button
+              ><button id="out" aria-label="Zoom out">−</button
+              ><button id="in" aria-label="Zoom in">+</button>
+            </div>
+            <div id="legend">Tap a group · Drag to pan</div>
+          </div>
+          <div class="timeline">
+            <input id="seek" type="range" aria-label="Replay time" min="0" max="1" step="1" />
+            <div class="transport">
+              <button id="play">Play</button><button id="back" aria-label="Back 10 seconds">−10s</button
+              ><button id="next" aria-label="Forward 10 seconds">+10s</button
+              ><select id="speed" aria-label="Replay speed">
+                <option value="0.5">½×</option>
+                <option value="1">1×</option>
+                <option value="4" selected>4×</option>
+                <option value="12">12×</option>
+                <option value="32">32×</option></select
+              ><time id="time"></time>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <div class="row">
+            <label for="group" class="meta">Inspect a group</label><button id="center">Center</button>
+          </div>
+          <select id="group"></select>
+          <div id="detail">
+            <div id="description"></div>
+            <div id="intent"></div>
+            <p id="why"></p>
+          </div>
+          <dl id="numbers"></dl>
+          <div class="row">
+            <h2>Event log</h2>
+            <label><input type="checkbox" id="all" checked /> All groups</label>
+          </div>
+          <div id="list"></div>
+        </aside>
+      </div>
+      <footer>
+        <p id="caption"></p>
+        <p>
+          Movement between samples is interpolated. The arrows show group centers and facing. The dotted line
+          points to the selected goal. Small squares mark transports. Select a log entry to jump to its time.
+          The log retains recent events. This file plays offline and cannot resume the simulation.
+        </p>
+      </footer>
+    </main>
+    <script type="application/json" id="record">
+      __BATTLELAB_OBSERVATION_V1__
+    </script>
+    <script>
+      'use strict';
+      (() => {
+        const $ = (id) => document.getElementById(id);
+        const text = (id, value) => {
+          $(id).textContent = String(value);
+        };
+        const data = JSON.parse($('record').textContent);
+        $('record').remove();
+        const {
+          frames: F,
+          groups: G,
+          start,
+          end,
+          rate,
+          groupStride: S,
+          crewStride: C,
+          armies: A,
+          events: E,
+        } = data;
+        const map = $('map'),
+          ctx = map.getContext('2d'),
+          seek = $('seek'),
+          group = $('group');
+        const colors = A.map((a, i) => {
+          const source = /^#[a-f0-9]{6}$/i.test(a.color) ? a.color : ['#49a6ff', '#f3746f'][i];
+          const rgb = source
+            .slice(1)
+            .match(/../g)
+            .map((h) => parseInt(h, 16));
+          const y = 0.21 * rgb[0] + 0.72 * rgb[1] + 0.07 * rgb[2];
+          const brighten = Math.max(0, (166 - y) / Math.max(1, 255 - y));
+          return (
+            '#' +
+            rgb
+              .map((c) =>
+                Math.round(c + (255 - c) * brighten)
+                  .toString(16)
+                  .padStart(2, '0'),
+              )
+              .join('')
+          );
+        });
+        const nf = new Intl.NumberFormat('en');
+        const clock = (t) => {
+          const u = Math.floor(t / rate);
+          return String(Math.floor(u / 60)).padStart(2, '0') + ':' + String(u % 60).padStart(2, '0');
+        };
+        const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+        text('title', data.name);
+        document.title = data.name + ' · BattleLab review';
+        text(
+          'brief',
+          data.objective + ' · ' + nf.format(data.roster[0] + data.roster[1]) + ' people · Seed ' + data.seed,
+        );
+        text(
+          'caption',
+          F.length +
+            ' observations, normally every ' +
+            data.interval / rate +
+            ' s. Segment ' +
+            clock(start) +
+            ' to ' +
+            clock(end) +
+            ' · ' +
+            E.length +
+            ' retained events · Game rules 3.' +
+            data.policy +
+            '.',
+        );
+        for (const [i, a] of A.entries()) {
+          text('army' + i, a.name);
+          $('army' + i).style.color = colors[i];
+        }
+        G.forEach((g, i) => group.add(new Option(A[g.side].name + ' · ' + g.name, i)));
+        let tick = start,
+          playing = false,
+          selected = 0,
+          trails = true,
+          lastKey = '',
+          lastList = '',
+          x = 0,
+          z = 0,
+          zoom = 1,
+          width = 1,
+          height = 1,
+          scale = 1,
+          dpr = 1,
+          prevTime = 0,
+          raf = 0;
+        const hits = [];
+        const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+        function extend(u, v, r) {
+          bounds[0] = Math.min(bounds[0], u - r);
+          bounds[1] = Math.min(bounds[1], v - r);
+          bounds[2] = Math.max(bounds[2], u + r);
+          bounds[3] = Math.max(bounds[3], v + r);
+        }
+        for (const zone of data.zones) extend(zone.x, zone.z, zone.radius);
+        for (const f of F)
+          for (let i = 0; i < G.length; i++)
+            if (f.buffer[i * S + 3]) extend(f.buffer[i * S] / 16, f.buffer[i * S + 1] / 16, 6);
+        const spanX = bounds[2] - bounds[0],
+          spanZ = bounds[3] - bounds[1];
+        function fit() {
+          zoom = 1;
+          x = (bounds[2] + bounds[0]) / 2;
+          z = (bounds[3] + bounds[1]) / 2;
+          draw();
+        }
+        function resize() {
+          width = map.clientWidth;
+          height = map.clientHeight;
+          dpr = Math.min(2, devicePixelRatio || 1);
+          map.width = Math.round(width * dpr);
+          map.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          draw();
+        }
+        const X = (u) => (u - x) * scale + width / 2,
+          Z = (v) => (v - z) * scale + height / 2;
+        function segment(a, b, c, d, col, line) {
+          ctx.beginPath();
+          ctx.moveTo(X(a), Z(b));
+          ctx.lineTo(X(c), Z(d));
+          ctx.strokeStyle = col;
+          ctx.lineWidth = line;
+          ctx.stroke();
+        }
+        function circle(a, b, r, fill, stroke, line = 1.5) {
+          ctx.beginPath();
+          ctx.arc(a, b, r, 0, Math.PI * 2);
+          if (fill) {
+            ctx.fillStyle = fill;
+            ctx.fill();
+          }
+          if (stroke) {
+            ctx.lineWidth = line;
+            ctx.strokeStyle = stroke;
+            ctx.stroke();
+          }
+        }
+        function bracket(t) {
+          let lo = 0,
+            hi = F.length;
+          while (lo < hi) {
+            const mid = (lo + hi) >> 1;
+            if (F[mid].tick > t) hi = mid;
+            else lo = mid + 1;
+          }
+          return Math.max(0, lo - 1);
+        }
+        function board(f) {
+          ctx.fillStyle = '#1a2929';
+          ctx.fillRect(0, 0, width, height);
+          ctx.fillStyle = '#31413a';
+          ctx.fillRect(X(-data.width / 2), Z(-data.depth / 2), data.width * scale, data.depth * scale);
+          for (let u = -data.width / 2; u < data.width / 2; u += 40)
+            segment(u, -data.depth / 2, u, data.depth / 2, '#dbe5ce14', 1);
+          for (let v = -data.depth / 2; v < data.depth / 2; v += 40)
+            segment(-data.width / 2, v, data.width / 2, v, '#dbe5ce14', 1);
+          if (data.river.length) {
+            ctx.beginPath();
+            data.river.forEach(([u, v], i) => (i ? ctx.lineTo(X(u), Z(v)) : ctx.moveTo(X(u), Z(v))));
+            ctx.strokeStyle = '#395e71';
+            ctx.lineWidth = scale * data.riverWidth;
+            ctx.stroke();
+            for (const g of data.crossings)
+              segment(
+                g.x,
+                g.z - data.riverWidth * 0.6,
+                g.x,
+                g.z + data.riverWidth * 0.6,
+                '#918268',
+                g.width * scale,
+              );
+          }
+          for (const b of data.blocks) {
+            ctx.fillStyle = '#1a2828';
+            ctx.strokeStyle = '#687167';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.rect(X(b.x - b.halfX), Z(b.z - b.halfZ), b.halfX * 2 * scale, b.halfZ * 2 * scale);
+            ctx.fill();
+            ctx.stroke();
+          }
+          for (const b of data.walls)
+            if (f.open.includes(b.id)) {
+              ctx.setLineDash([3, 4]);
+              segment(b.x0, b.z0, b.x1, b.z1, '#83f4bd', 2);
+              ctx.setLineDash([]);
+            } else {
+              segment(b.x0, b.z0, b.x1, b.z1, '#101b1b', Math.max(6, 5 * scale));
+              segment(b.x0, b.z0, b.x1, b.z1, '#b8b4a0', Math.max(3, 3 * scale));
+            }
+          for (const [i, b] of data.zones.entries()) {
+            const c = colors[f.zoneLead[i]] || '#f6ce80';
+            circle(X(b.x), Z(b.z), b.radius * scale, c + '1e', c, 2);
+            if (data.zones.length > 1) {
+              ctx.font = 'bold 14px system-ui';
+              ctx.fillStyle = '#fff9d9';
+              ctx.fillText('ABCD'[i], X(b.x) - 4, Z(b.z - b.radius) - 5);
+            }
+          }
+        }
+        function path(n, i, u, v, focus) {
+          const k = i * S,
+            horizon = focus ? 90 : 20;
+          const step = Math.max(1, Math.floor((0.9 * rate) / data.interval));
+          let j = Math.max(0, n - Math.ceil((horizon * rate) / data.interval));
+          ctx.beginPath();
+          ctx.moveTo(X(u), Z(v));
+          for (let m = n; m >= j; m -= step) {
+            const b = F[m].buffer;
+            if (!b[k + 3]) break;
+            ctx.lineTo(X(b[k] / 16), Z(b[k + 1] / 16));
+          }
+          ctx.strokeStyle = focus ? '#fff0c6' : colors[G[i].side] + '88';
+          ctx.lineWidth = focus ? 2.5 : 1.25;
+          ctx.stroke();
+        }
+        function draw() {
+          const n = bracket(tick),
+            f = F[n],
+            g = F[n + 1] || f,
+            blend = clamp((tick - f.tick) / Math.max(1, g.tick - f.tick), 0, 1);
+          const b = f.buffer,
+            c = g.buffer;
+          const mix = (k) => b[k] + (c[k] - b[k]) * blend;
+          scale =
+            Math.max(
+              0.001,
+              Math.min((width - 44) / Math.max(40, spanX), (height - 94) / Math.max(40, spanZ)),
+            ) * zoom;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          board(f);
+          hits.length = 0;
+          if (trails)
+            for (let i = 0; i < G.length; i++)
+              if (b[i * S + 3]) path(n, i, mix(i * S) / 16, mix(i * S + 1) / 16, i === selected);
+          const h = selected * S;
+          if (b[h + 3]) {
+            ctx.setLineDash([4, 5]);
+            segment(mix(h) / 16, mix(h + 1) / 16, b[h + 8] / 16, b[h + 9] / 16, '#f7e4ae', 1.5);
+            ctx.setLineDash([]);
+            circle(X(b[h + 8] / 16), Z(b[h + 9] / 16), 4, null, '#ffe5a0');
+          }
+          let crew = G.length * S;
+          for (const unit of G)
+            for (let i = 0; i < unit.crews; i++, crew += C) {
+              if (!(b[crew + 3] & 7)) continue;
+              const u = X(mix(crew) / 16),
+                v = Z(mix(crew + 1) / 16);
+              ctx.fillStyle = colors[unit.side];
+              ctx.strokeStyle = '#132027';
+              ctx.lineWidth = 1;
+              ctx.fillRect(u - 2, v - 2, 4, 4);
+              ctx.strokeRect(u - 2, v - 2, 4, 4);
+            }
+          for (let pass = 0; pass < 2; pass++)
+            for (let i = 0; i < G.length; i++) {
+              const k = i * S;
+              if (!b[k + 3] || (i === selected ? 1 : 0) !== pass) continue;
+              const u = X(mix(k) / 16),
+                v = Z(mix(k + 1) / 16),
+                side = G[i].side,
+                sz = clamp(Math.sqrt(b[k + 3]) * 0.36 + 4, 4, 11);
+              const raw = b[k + 2] / 10000,
+                delta = c[k + 2] / 10000 - raw;
+              const a = raw + Math.atan2(Math.sin(delta), Math.cos(delta)) * blend;
+              hits.push({ u, v, i });
+              ctx.save();
+              ctx.translate(u, v);
+              ctx.rotate(-a);
+              const w = clamp((mix(k + 16) * scale) / 32, sz, 1000);
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = colors[side] + 'bb';
+              ctx.beginPath();
+              ctx.moveTo(-w, 0);
+              ctx.lineTo(w, 0);
+              ctx.stroke();
+              if (i === selected) circle(0, 0, sz + 5, '#13222588', '#fff4bd', 2);
+              ctx.beginPath();
+              ctx.moveTo(0, sz * 1.4);
+              ctx.lineTo(-sz, -sz * 0.9);
+              ctx.lineTo(0, -sz * 0.52);
+              ctx.lineTo(sz, -sz * 0.9);
+              ctx.closePath();
+              ctx.fillStyle = colors[side];
+              ctx.fill();
+              ctx.strokeStyle = '#0c161b';
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+              ctx.restore();
+            }
+          seek.value = String(Math.round(tick));
+          text('time', clock(tick) + ' / ' + clock(end));
+          const key = n + '-' + selected;
+          if (key !== lastKey) {
+            lastKey = key;
+            for (const i of [0, 1]) {
+              text('inside' + i, nf.format(f.inside[i]) + ' inside');
+              text('present' + i, nf.format(f.present[i]) + ' present');
+            }
+            const total = f.inside[0] + f.inside[1];
+            $('balance').style.background = total ? colors[1] : '#475559';
+            $('adv').style.background = colors[0];
+            $('adv').style.width = (total ? (100 * f.inside[0]) / total : 0) + '%';
+            text(
+              'lead',
+              f.winner >= 0
+                ? f.winner === 2
+                  ? 'Draw'
+                  : A[f.winner].name + ' won'
+                : data.kind === 'plazas'
+                  ? f.claims.join(' – ') + ' squares'
+                  : data.kind === 'passage'
+                    ? nf.format(f.arrived[0]) + ' arrived'
+                    : data.kind === 'withdraw'
+                      ? 'Exit objective'
+                      : f.leader >= 0
+                        ? A[f.leader].name + ' ahead'
+                        : total
+                          ? 'Contested'
+                          : 'Unoccupied',
+            );
+            text(
+              'result',
+              f.result || (f.leader < 0 ? 'No control time' : (f.held / rate).toFixed(1) + ' s held'),
+            );
+            const unit = G[selected],
+              front = b[h + 11],
+              seen = b[h + 15];
+            text(
+              'description',
+              unit.role + ' · ' + A[unit.side].name + (unit.crews ? ' · ' + unit.crews + ' transports' : ''),
+            );
+            text('intent', b[h + 3] ? data.intents[b[h + 7]] : b[h + 14] ? 'Withdrew' : 'Out of play');
+            text(
+              'why',
+              front >= 0
+                ? 'Queued behind ' + G[front].name
+                : seen >= 0
+                  ? 'In view · ' + G[seen].name
+                  : 'No visible rival banner',
+            );
+            const stats = [
+              ['Present', b[h + 3] + ' / ' + unit.initial],
+              ['Cohesion', Math.round(b[h + 4] / 10) + '%'],
+              ['Energy', Math.round(b[h + 5] / 10) + '%'],
+              ['Slot error', (b[h + 10] / 16).toFixed(1)],
+              ['Tokens', b[h + 6]],
+              ['Withdrawn', b[h + 14]],
+            ];
+            const list = $('numbers');
+            list.replaceChildren();
+            for (const [name, value] of stats) {
+              const row = document.createElement('div'),
+                dt = document.createElement('dt'),
+                dd = document.createElement('dd');
+              dt.textContent = name;
+              dd.textContent = value;
+              row.append(dt, dd);
+              list.append(row);
+            }
+          }
+          const logkey =
+            selected + '-' + $('all').checked + '-' + Math.floor(tick / 5) + '-' + (tick === end);
+          if (logkey !== lastList) {
+            lastList = logkey;
+            let i = E.length - 1;
+            while (i >= 0 && E[i].tick > tick) i--;
+            const list = $('list'),
+              items = [];
+            for (; i >= 0 && items.length < 24; i--)
+              if ($('all').checked || E[i].group === selected || E[i].group < 0) items.push(i);
+            const stamp = items.join('-');
+            if (list.dataset.events !== stamp) {
+              list.dataset.events = stamp;
+              list.replaceChildren();
+              for (const index of items) {
+                const ev = E[index],
+                  btn = document.createElement('button'),
+                  t = document.createElement('b'),
+                  v = document.createElement('span');
+                t.textContent = clock(ev.tick);
+                v.textContent = (ev.group >= 0 ? G[ev.group].name + ' · ' : '') + ev.text;
+                btn.append(t, v);
+                btn.onclick = () => {
+                  if (ev.group >= 0) select(ev.group);
+                  jump(ev.tick);
+                };
+                list.append(btn);
+              }
+              if (!items.length) list.textContent = 'No retained events yet.';
+            }
+          }
+        }
+        function select(i) {
+          selected = i;
+          group.value = String(i);
+          draw();
+        }
+        function pause() {
+          cancelAnimationFrame(raf);
+          playing = false;
+          text('play', tick >= end ? 'Replay' : 'Play');
+        }
+        function jump(n) {
+          tick = clamp(n, start, end);
+          pause();
+          draw();
+        }
+        function animate(now) {
+          if (!playing) return;
+          tick = Math.min(end, tick + ((now - prevTime) * rate * Number($('speed').value)) / 1000);
+          prevTime = now;
+          draw();
+          if (tick >= end) pause();
+          else raf = requestAnimationFrame(animate);
+        }
+        $('play').disabled = start === end;
+        $('play').onclick = () => {
+          if (playing) {
+            pause();
+            return;
+          }
+          if (tick >= end) tick = start;
+          playing = true;
+          text('play', 'Pause');
+          prevTime = performance.now();
+          raf = requestAnimationFrame(animate);
+        };
+        $('back').onclick = () => jump(tick - 10 * rate);
+        $('next').onclick = () => jump(tick + 10 * rate);
+        $('fit').onclick = fit;
+        $('paths').onclick = () => {
+          trails = !trails;
+          $('paths').setAttribute('aria-pressed', String(trails));
+          draw();
+        };
+        $('center').onclick = () => {
+          const b = F[bracket(tick)].buffer;
+          x = b[selected * S] / 16;
+          z = b[selected * S + 1] / 16;
+          zoom = Math.max(zoom, 2);
+          draw();
+        };
+        $('in').onclick = () => {
+          zoom = Math.min(20, zoom * 1.5);
+          draw();
+        };
+        $('out').onclick = () => {
+          zoom = Math.max(0.5, zoom / 1.5);
+          draw();
+        };
+        $('all').onchange = draw;
+        group.onchange = () => select(Number(group.value));
+        seek.min = start;
+        seek.max = Math.max(start + 1, end);
+        seek.oninput = () => jump(Number(seek.value));
+        let drag = null;
+        map.onpointerdown = (e) => {
+          map.setPointerCapture(e.pointerId);
+          drag = { px: e.clientX, py: e.clientY, x, z, id: e.pointerId, d: 0 };
+        };
+        map.onpointermove = (e) => {
+          if (drag && drag.id === e.pointerId) {
+            const dx = e.clientX - drag.px,
+              dy = e.clientY - drag.py;
+            drag.d = Math.max(drag.d, Math.hypot(dx, dy));
+            if (drag.d > 4) {
+              x = drag.x - dx / scale;
+              z = drag.z - dy / scale;
+              draw();
+            }
+          }
+        };
+        map.onpointerup = (e) => {
+          if (drag && drag.id === e.pointerId && drag.d <= 4) {
+            const r = map.getBoundingClientRect();
+            let best = 28;
+            for (const h of hits) {
+              const d = Math.hypot(h.u - e.clientX + r.left, h.v - e.clientY + r.top);
+              if (d < best) {
+                best = d;
+                selected = h.i;
+              }
+            }
+            select(selected);
+          }
+          drag = null;
+        };
+        map.onpointercancel = () => (drag = null);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) pause();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (['INPUT', 'SELECT', 'BUTTON'].includes(e.target.tagName)) return;
+          if (e.code === 'Space') {
+            e.preventDefault();
+            $('play').click();
+          }
+          if (e.key === 'ArrowLeft') $('back').click();
+          if (e.key === 'ArrowRight') $('next').click();
+        });
+        new ResizeObserver(resize).observe(map);
+        fit();
+        resize();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,4 +1,9 @@
+import { sine, cosine, distance2, heading } from './v3/numeric.js';
+import { alternateSlots, squareAmount } from './v3/shape.js';
 import { FormationMovement, movementState, copyMovement } from './maneuver.js';
+import { partnerReady } from './v3/combat.js';
+import { MissionRules } from './v3/mission.js';
+import { resultText } from './v3/objective.js';
 import { digestState } from './digest.js';
 import {
   FORMATION_TEMPLATES,
@@ -48,6 +53,7 @@ const SNAPSHOT_INTERVAL_TICKS = 40; // every 2.0 seconds of sim time
 export const DEFAULT_HISTORY_BYTES = 32 * 1024 * 1024;
 
 export class BattleSimulation {
+  readonly mission?: MissionRules;
   readonly scenario: ScenarioV1;
   readonly terrain: BattlefieldTerrain;
   readonly deployment: Deployment;
@@ -119,10 +125,14 @@ export class BattleSimulation {
     if (!result.ok || !result.value) throw new RangeError(result.errors.join(', '));
     this.scenario = result.value;
     this.assumptions = { ...this.scenario.assumptions };
-    this.terrain = new BattlefieldTerrain(this.scenario.terrain);
+    this.terrain = new BattlefieldTerrain(
+      this.scenario.terrain,
+      this.scenario.mission?.district,
+      this.scenario.mission?.expanded,
+    );
     this.rng = new SeededRng(this.scenario.seed);
     this.deployment = resolveDeployment(this.scenario, this.terrain);
-    this.movement = new FormationMovement(this.deployment.formations, this.terrain);
+    this.movement = new FormationMovement(this.deployment.formations, this.terrain, !!this.scenario.mission);
 
     let total = 0;
     for (const f of this.scenario.formations) {
@@ -161,7 +171,8 @@ export class BattleSimulation {
     this.occupant = new Int32Array(Math.max(...this.deployment.formations.map((f) => f.count)));
 
     this.spawnFormations();
-    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
+    if (this.scenario.mission) this.mission = new MissionRules(this, this.scenario.mission);
+    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount, this.mission?.carried);
 
     if (recordHistory) this.checkpoint();
   }
@@ -220,6 +231,10 @@ export class BattleSimulation {
         slotLocalX: layout.localX,
         slotLocalZ: layout.localZ,
       };
+      if (this.scenario.mission && fp.drill === 'variable') {
+        form.alternate = alternateSlots(form, fp);
+        form.movement.blend = 0;
+      }
       this.formations.push(form);
 
       for (let s = 0; s < fp.count; s++) {
@@ -321,6 +336,8 @@ export class BattleSimulation {
   }
 
   branchHere(): void {
+    if (this.mission && this.tick < this.latestTick)
+      this.mission.spec.orders.splice(this.mission.current.delivered);
     while (this.snapshots.length && this.snapshots[this.snapshots.length - 1].tick > this.tick) {
       this.snapshots.pop();
       this.retainedBytes -= this.checkpointBytes.pop()!;
@@ -329,7 +346,31 @@ export class BattleSimulation {
     if (this.recordHistory && this.snapshots.at(-1)?.tick !== this.tick) this.checkpoint();
   }
 
+  /** A persisted mission is a new history window. Older checkpoints belong
+   * to a previous session and must never survive in this one. */
+  resumeMission(snap: SimSnapshot): void {
+    if (
+      !this.mission ||
+      !snap.mission ||
+      !snap.missionFlags ||
+      snap.missionFlags.length !== this.agentCount ||
+      snap.mission.groups.length !== this.formations.length ||
+      snap.formations.length !== this.formations.length ||
+      snap.tick <= 0 ||
+      snap.tick >= this.mission.spec.seconds * 20 ||
+      snap.winnerArmyId !== -1 ||
+      snap.mission.delivered > this.mission.spec.orders.length
+    )
+      throw new Error('Incompatible mission checkpoint');
+    this.restoreSnapshot(snap);
+    this.latestTick = snap.tick;
+    this.snapshots.length = this.checkpointBytes.length = this.retainedBytes = 0;
+    if (this.recordHistory) this.checkpoint();
+  }
+
   step(dt = FIXED_DT, recordSnapshots = true): void {
+    if (this.mission && dt !== FIXED_DT) throw new RangeError('V3 uses fixed ticks');
+    if (this.mission && this.winnerArmyId >= 0) return;
     if (recordSnapshots && this.recordHistory && this.tick < this.latestTick) {
       throw new Error('Reviewing history. Call branchHere before resuming.');
     }
@@ -345,7 +386,29 @@ export class BattleSimulation {
     }
 
     // 2. Rebuild O(N) sparse dirty-cell counting-sort spatial grid
-    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
+    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount, this.mission?.carried);
+
+    if (this.mission) {
+      const { spec, current } = this.mission;
+      if (this.tick % 20 === 0)
+        for (const f of this.formations) if (f.aliveCount) this.closeFormationRanks(f);
+      this.mission.prepare(this, this.movement);
+      this.updateAgents(dt);
+      this.mission.finish(this);
+      if (current.score.reason)
+        this.pushEvent(
+          'victory',
+          spec.x,
+          spec.z,
+          this.winnerArmyId === 1 ? 1 : 0,
+          -1,
+          resultText[current.score.reason],
+        );
+      this.latestTick = Math.max(this.latestTick, this.tick);
+      if (recordSnapshots && this.recordHistory && this.tick % SNAPSHOT_INTERVAL_TICKS === 0)
+        this.checkpoint();
+      return;
+    }
 
     // 3. Formation-level tactical AI, cohesion, 8-sector flank check, morale & rank-closing (4 Hz)
     if (this.tick === 1 || this.tick % 5 === 0) {
@@ -733,6 +796,7 @@ export class BattleSimulation {
       !form.isRouting &&
       form.aliveCount < form.initialCount &&
       form.shape !== 'square' &&
+      !form.movement.blend &&
       form.shape !== 'wedge' &&
       UNIT_CATALOG[form.unitType].role !== 'siege'
     ) {
@@ -759,8 +823,14 @@ export class BattleSimulation {
     for (let i = start; i < end; i++) {
       if (unpackLifecycle(this.identityPacked[i]) > LifecycleState.ROUTING) continue;
       const slot = this.slotIndex[i];
-      x += form.slotLocalX[slot];
-      z += form.slotLocalZ[slot];
+      const mix = form.movement.blend;
+      if (mix && form.alternate) {
+        x += form.slotLocalX[slot] + (form.alternate.x[slot] - form.slotLocalX[slot]) * mix;
+        z += form.slotLocalZ[slot] + (form.alternate.z[slot] - form.slotLocalZ[slot]) * mix;
+      } else {
+        x += form.slotLocalX[slot];
+        z += form.slotLocalZ[slot];
+      }
     }
     const m = form.movement;
     m.nextCenterX = x / form.aliveCount;
@@ -774,6 +844,9 @@ export class BattleSimulation {
     const idArr = this.identityPacked;
     const anim = this.animLive;
     const grid = this.grid;
+    // V3 separation is simultaneous. Earlier records cannot push later
+    // neighbors from a position they only occupy at the end of this tick.
+    const neighborPosition = this.mission ? this.prevPose : kinA;
     const cellCount = grid.cellCount;
     const cellStart = grid.cellStart;
     const sortedIdx = grid.sortedIdx;
@@ -825,6 +898,7 @@ export class BattleSimulation {
       const fIdx = unpackFormationIdx(id);
       const form = this.formations[fIdx];
       const tpl = FORMATION_TEMPLATES[form.shape];
+      const company = this.mission?.current.groups[fIdx];
 
       const x = kinA[i4];
       const z = kinA[i4 + 1];
@@ -836,16 +910,17 @@ export class BattleSimulation {
       if (this.attackCooldown[i] > 0) {
         this.attackCooldown[i] = Math.max(0, this.attackCooldown[i] - dt);
       }
+      if (this.mission?.carried[i]) continue;
 
       // Compute world slot position
       const s = this.slotIndex[i];
       if (lastFormation !== fIdx) {
         lastFormation = fIdx;
-        sinF = Math.sin(form.facing);
-        cosF = Math.cos(form.facing);
+        sinF = company ? sine(form.facing) : Math.sin(form.facing);
+        cosF = company ? cosine(form.facing) : Math.cos(form.facing);
       }
       const m = form.movement;
-      const slot = this.movement.slot(form, s, x, z, cosF, sinF);
+      const slot = this.movement.slot(form, s, x, z, cosF, sinF, company?.field?.sections);
       const slotX = slot.x,
         slotZ = slot.z;
       const edgeX = this.terrain.halfW - 11,
@@ -855,11 +930,91 @@ export class BattleSimulation {
       let wantSprint = false;
       let engagedInMelee = false;
       let firingMissile = false;
+      let faceLocal: number | undefined;
+      if (company && this.targetId[i] >= 0) {
+        // Face a real neighbor briefly without walking away from our slot.
+        // All coordinates here are the common start pose. Forget the cue
+        // immediately on separation, interruption or a change of state.
+        const j = this.targetId[i],
+          k = j * 4;
+        const dx = neighborPosition[k] - x,
+          dz = neighborPosition[k + 1] - z;
+        const r = company.profile.role === 'block' && form.cohesion > 0.55 ? company.profile.reach : 2.45;
+        if (
+          life !== LifecycleState.ALIVE ||
+          company.intent === 'leave' ||
+          company.intent === 'guard' ||
+          company.intent === 'wait' ||
+          company.intent === 'reform' ||
+          company.riding ||
+          unpackLifecycle(idArr[j]) !== LifecycleState.ALIVE ||
+          this.mission!.carried[j] ||
+          (this.attackCooldown[i] > 0 && this.attackCooldown[i] < company.profile.interval / 20 - 0.5) ||
+          dx * dx + dz * dz > r * r ||
+          this.terrain.barrierTime(x, z, x + dx, z + dz) !== Infinity
+        )
+          this.targetId[i] = -1;
+        else {
+          faceLocal = heading(dx, dz);
+          engagedInMelee = true;
+        }
+      }
 
       // Falling back is still group movement. Never send individuals
       // in divergent directions or along an infinite map-edge vector.
       if (life === LifecycleState.ROUTING) {
         wantSprint = true;
+      } else if (company) {
+        // V3 decisions have one owner. Local steering may correct the assigned
+        // slot but never picks a new objective using the full-information grid.
+        wantSprint = company.intent === 'commit';
+        const field = company.field;
+        if (
+          company.intent === 'rotate' &&
+          (field
+            ? ((i - form.startAgentIdx) & 1) !== field.movingPair &&
+              partnerReady(this, form, i, neighborPosition)
+            : ((i - form.startAgentIdx) & 1) === (Math.floor(this.tick / 30) & 1))
+        ) {
+          goalX = x;
+          goalZ = z;
+        }
+        if (field?.front && !engagedInMelee && !company.riding) {
+          const front = field.front;
+          if (
+            company.tokens &&
+            (front.distance < field.gear.reach + 5 ||
+              (front.x - x) ** 2 + (front.z - z) ** 2 < (field.gear.reach + 5) ** 2) &&
+            company.intent !== 'return' &&
+            company.intent !== 'recover' &&
+            company.intent !== 'wait'
+          ) {
+            faceLocal = heading(front.x - x, front.z - z);
+          } else if (
+            !field.gear.stock &&
+            company.intent === 'contest' &&
+            front.distance < form.depth + 7 &&
+            (slotX - x) ** 2 + (slotZ - z) ** 2 < 9
+          ) {
+            // Individuals close small gaps on the assigned front. They can
+            // use only a nearby living neighbor visible from the shared pose.
+            const j = this.grid.findNearestEnemy(x, z, 4.5, armyId ^ 1, neighborPosition, idArr);
+            if (j >= 0 && !this.mission!.carried[j]) {
+              const u = neighborPosition[j * 4],
+                b = neighborPosition[j * 4 + 1];
+              if (
+                (u - slotX) ** 2 + (b - slotZ) ** 2 < 19 &&
+                this.terrain.barrierTime(x, z, u, b) === Infinity
+              ) {
+                const gap = distance2(u - x, b - z);
+                const portion = Math.max(0, 1 - (0.8 * field.gear.close) / Math.max(0.1, gap));
+                goalX = x + (u - x) * portion;
+                goalZ = z + (b - z) * portion;
+                faceLocal = heading(u - x, b - z);
+              }
+            }
+          }
+        }
       } else if (def.role === 'siege') {
         // Siege onager stays anchored and fires boulders
         goalX = x;
@@ -981,6 +1136,11 @@ export class BattleSimulation {
         }
       }
 
+      const lane = this.mission?.passing;
+      if (lane?.gap[i]) {
+        goalX = lane.x[i];
+        goalZ = lane.z[i];
+      }
       // Leave a buffer for the crowd solver at the physical map clamp.
       goalX = Math.max(-edgeX, Math.min(edgeX, goalX));
       goalZ = Math.max(-edgeZ, Math.min(edgeZ, goalZ));
@@ -989,6 +1149,10 @@ export class BattleSimulation {
       let corrX = 0;
       let corrZ = 0;
       let scalarDensity = 0;
+      const gdx = goalX - x;
+      const gdz = goalZ - z;
+      const gDist = company ? distance2(gdx, gdz) : Math.hypot(gdx, gdz);
+      let space = 1;
       const cx = Math.max(0, Math.min(gCols - 1, Math.floor((x + gHalfW) * invCell) + 1));
       const cz = Math.max(0, Math.min(gRows - 1, Math.floor((z + gHalfD) * invCell) + 1));
       const minR = cz > 0 ? cz - 1 : 0;
@@ -1003,23 +1167,35 @@ export class BattleSimulation {
           const cnt = cellCount[cell];
           if (cnt === 0) continue;
           const start = cellStart[cell];
-          const lim = cnt < 14 ? cnt : 14;
+          const lim = company ? Math.min(24, cnt) : cnt < 14 ? cnt : 14;
           for (let k = 0; k < lim; k++) {
             const j = sortedIdx[start + k];
             if (j === i) continue;
             const j4 = j * 4;
-            const dx = x - kinA[j4];
-            const dz = z - kinA[j4 + 1];
+            const dx = x - neighborPosition[j4];
+            const dz = z - neighborPosition[j4 + 1];
             const d2 = dx * dx + dz * dz;
             const minSep = radius + kinB[j4 + 2];
             const brakeOuter = minSep + 0.45;
             if (d2 >= brakeOuter * brakeOuter) continue;
             const d = Math.sqrt(d2);
+            // Claim room in the requested direction from the common start
+            // pose. A blocked rank waits, lateral and departing neighbors can
+            // still pass. Separation can move someone even with no clearance.
+            if (company && dx * gdx + dz * gdz < -0.45 * d * gDist) {
+              space = Math.min(space, Math.max(0, (d - minSep * 0.6) / 0.33));
+            }
             if (d < brakeOuter) {
               scalarDensity += (brakeOuter - d) / brakeOuter;
             }
             if (d < minSep) {
-              const overlap = minSep - d;
+              // A crowd of small neighbors must walk around a large game
+              // piece instead of carrying it along with the queue.
+              const yieldRatio =
+                company && life === LifecycleState.ALIVE && radius > 1.25
+                  ? Math.min(1, kinB[j4 + 2] ** 2 / (radius * radius))
+                  : 1;
+              const overlap = (minSep - d) * yieldRatio;
               if (d > 1e-4) {
                 const invD = 1 / d;
                 corrX += dx * invD * overlap;
@@ -1036,10 +1212,6 @@ export class BattleSimulation {
       }
 
       // 6. Desired velocity, slope/forest/stamina speed scaling & scalar braking
-      const gdx = goalX - x;
-      const gdz = goalZ - z;
-      const gDist = Math.hypot(gdx, gdz);
-
       const stam = this.stamina[i];
       const stamSpeedMul = 0.7 + 0.3 * stam;
       let baseMaxSpeed = wantSprint && stam > 0.15 ? def.sprintSpeed : def.speed;
@@ -1049,10 +1221,16 @@ export class BattleSimulation {
           baseMaxSpeed *= 1 + Math.min(0.28, (gDist - 3) * 0.04 * cohesionPull);
       }
       baseMaxSpeed *= stamSpeedMul * (this.deployment.formations[fIdx].tempo ?? 1);
+      if (company?.field) baseMaxSpeed *= company.field.gear.pace * (1 - 0.38 * company.field.stress);
+      if (company?.profile.rider && !company.riding) baseMaxSpeed = Math.min(3.8, baseMaxSpeed);
 
       let desVx = 0;
       let desVz = 0;
-      if (gDist > 0.18 && !engagedInMelee && (def.role !== 'siege' || life === LifecycleState.ROUTING)) {
+      if (
+        gDist > 0.18 &&
+        !engagedInMelee &&
+        (company || def.role !== 'siege' || life === LifecycleState.ROUTING)
+      ) {
         const dirX = gdx / gDist;
         const dirZ = gdz / gDist;
 
@@ -1072,27 +1250,54 @@ export class BattleSimulation {
 
         // Scalar crowd-density yield prevents rear ranks crushing front ranks
         const crowdBrake = Math.max(0.22, 1 - scalarDensity * 0.24);
-        const speedMag = Math.min(baseMaxSpeed * terrainMul * crowdBrake, gDist * 4.8);
+        const speedMag = Math.min(baseMaxSpeed * terrainMul * crowdBrake, gDist * 4.8) * space;
         desVx = dirX * speedMag;
         desVz = dirZ * speedMag;
 
-        const moveYaw = Math.atan2(dirX, dirZ);
+        const moveYaw =
+          company?.intent === 'guard'
+            ? form.facing
+            : company
+              ? (faceLocal ?? heading(dirX, dirZ))
+              : Math.atan2(dirX, dirZ);
         const turnRate = def.role === 'cavalry' ? CAVALRY_TURN_RATE : INFANTRY_TURN_RATE;
-        yaw = stepAngleToward(yaw, moveYaw, turnRate * dt);
-      } else if (!engagedInMelee && !firingMissile && def.role !== 'siege') {
+        if (!company?.field || faceLocal === undefined) yaw = stepAngleToward(yaw, moveYaw, turnRate * dt);
+      } else if (!engagedInMelee && !firingMissile && (company || def.role !== 'siege')) {
         // Align facing smoothly to formation facing when holding slot
         const turnRate = def.role === 'cavalry' ? CAVALRY_TURN_RATE : INFANTRY_TURN_RATE;
-        yaw = stepAngleToward(yaw, form.facing, turnRate * dt);
+        const face =
+          company && squareAmount(form) > 0.9 && (x - form.anchorX) ** 2 + (z - form.anchorZ) ** 2 > 1
+            ? heading(x - form.anchorX, z - form.anchorZ)
+            : form.facing;
+        if (!company?.field || faceLocal === undefined) yaw = stepAngleToward(yaw, face, turnRate * dt);
       }
 
+      if (faceLocal !== undefined) yaw = stepAngleToward(yaw, faceLocal, INFANTRY_TURN_RATE * dt);
+
       // Smooth velocity integration + non-oscillating separation correction
+      if (company?.profile.rider && company.riding && gDist > 0.18) {
+        const facing = Math.max(0, (sine(yaw) * gdx + cosine(yaw) * gdz) / gDist);
+        const forward = distance2(desVx, desVz) * facing;
+        desVx = sine(yaw) * forward;
+        desVz = cosine(yaw) * forward;
+      }
       const accelBlend = Math.min(1, dt * 6.5);
       vx = vx + (desVx - vx) * accelBlend;
       vz = vz + (desVz - vz) * accelBlend;
 
-      const nextX = x + vx * dt + corrX * CORR_GAIN;
-      const nextZ = z + vz * dt + corrZ * CORR_GAIN;
-      const resolved = this.terrain.resolveObstacles(nextX, nextZ, radius, z, x);
+      let gain = CORR_GAIN;
+      let blend = dt;
+      if (company) {
+        // A dense cell can contain many pushing neighbors. Project their
+        // combined correction once and reserve a separate locomotion budget.
+        const magnitude = corrX * corrX + corrZ * corrZ;
+        if (magnitude > 0.64) gain = 0.12 / Math.sqrt(magnitude);
+        const speed2 = vx * vx + vz * vz;
+        if (speed2 > 16.5 * 16.5) blend = 0.825 / Math.sqrt(speed2);
+      }
+      const nextX = x + vx * blend + corrX * gain;
+      const nextZ = z + vz * blend + corrZ * gain;
+      const resolved = this.terrain.resolveObstacles(nextX, nextZ, radius, z, x, !!company);
       const nextY = this.terrain.getHeight(resolved.x, resolved.z);
 
       kinA[i4] = resolved.x;
@@ -1103,7 +1308,7 @@ export class BattleSimulation {
       kinB[i4 + 1] = yaw;
 
       // 7. Stamina drain / recovery & charge momentum buildup
-      const speedNow = Math.hypot(vx, vz);
+      const speedNow = company ? distance2(vx, vz) : Math.hypot(vx, vz);
       if (speedNow > def.speed * 1.05) {
         this.stamina[i] = Math.max(0, stam - 0.032 * def.fatigueRate * fatigueMult * dt);
         this.chargeTimer[i] = Math.min(2.5, this.chargeTimer[i] + dt);
@@ -1121,10 +1326,12 @@ export class BattleSimulation {
       if (life === LifecycleState.ROUTING) {
         clip = AnimClipId.ROUT;
         rate = Math.max(1.2, speedNow * 0.45);
+      } else if (company?.intent === 'guard' && speedNow <= 0.8) {
+        clip = AnimClipId.BLOCK;
       } else if (firingMissile) {
         clip = AnimClipId.SHOOT;
         rate = 1.6;
-      } else if (engagedInMelee) {
+      } else if (engagedInMelee && !company) {
         clip = AnimClipId.ATTACK;
         rate = 1.35;
       } else if (this.chargeTimer[i] > 0.7 && speedNow > def.speed * 0.95) {
@@ -1135,8 +1342,47 @@ export class BattleSimulation {
         rate = Math.max(0.65, speedNow * 0.38);
       }
 
+      let settle = 0;
       if (
-        def.role !== 'cavalry' &&
+        company &&
+        !company.riding &&
+        life === LifecycleState.ALIVE &&
+        anim[i4 + 3] < 0 &&
+        (anim[i4] === AnimClipId.SHOOT || (anim[i4] === AnimClipId.ATTACK && faceLocal !== undefined)) &&
+        company.intent !== 'guard' &&
+        company.intent !== 'wait' &&
+        company.intent !== 'reform'
+      ) {
+        // One bounded gesture per committed action. Publish its exact phase
+        // through the spare fall lane even across frame skips and seeking.
+        const progress = -anim[i4 + 3] + dt * (anim[i4] === AnimClipId.SHOOT ? 1 : 2);
+        if (progress < 1) {
+          clip = anim[i4];
+          settle = -progress;
+        }
+      }
+      if (company?.riding) {
+        // One person and one combined rig. Advance by actual travel so
+        // slowing down in a queue also slows the hoof motion.
+        const travel = Math.hypot(kinA[i4] - x, kinA[i4 + 1] - z);
+        const speed = travel / dt;
+        const old = anim[i4];
+        if (speed < (old === AnimClipId.IDLE ? 0.31 : 0.13)) {
+          clip = AnimClipId.IDLE;
+          rate = Math.PI / 5.2;
+          settle = old === AnimClipId.IDLE ? Math.max(0, anim[i4 + 3] - dt / 0.9) : 1;
+        } else {
+          clip =
+            speed > (old === AnimClipId.CHARGE ? 4.9 : 5.6)
+              ? AnimClipId.CHARGE
+              : speed > (old === AnimClipId.MARCH ? 2.1 : 1.7)
+                ? AnimClipId.TROT
+                : AnimClipId.MARCH;
+          const stride = clip === AnimClipId.CHARGE ? 3.902 : clip === AnimClipId.TROT ? 2.408 : 1.393;
+          rate = (speed * 2 * Math.PI) / (stride * 5.2);
+        }
+      } else if (
+        (def.role !== 'cavalry' || company?.profile.rider) &&
         def.role !== 'siege' &&
         (clip === AnimClipId.MARCH || clip === AnimClipId.CHARGE || clip === AnimClipId.ROUT)
       ) {
@@ -1148,7 +1394,7 @@ export class BattleSimulation {
       anim[i4] = clip;
       anim[i4 + 1] = (anim[i4 + 1] + dt * rate * 5.2) % (Math.PI * 200);
       anim[i4 + 2] = rate;
-      anim[i4 + 3] = 0;
+      anim[i4 + 3] = settle;
 
       // Store steering metadata for inspection & V3 alignment
       this.steeringMeta[i4] = goalX;
@@ -1846,6 +2092,51 @@ export class BattleSimulation {
     return best;
   }
 
+  /** Current positions and actual reachable slots for a paused, selected group.
+   * Return scalar copies. Both the command state and slot ownership stay private. */
+  inspectSlots(group: number) {
+    const points: {
+      member: number;
+      slot: number;
+      x: number;
+      z: number;
+      targetX: number;
+      targetZ: number;
+      distance: number;
+      seated: boolean;
+    }[] = [];
+    const f = this.formations[group];
+    if (!this.mission || !f) return points;
+    const c = cosine(f.facing),
+      s = sine(f.facing);
+    for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+      if (unpackLifecycle(this.identityPacked[i]) > LifecycleState.ROUTING) continue;
+      const x = this.kinematicsA[4 * i],
+        z = this.kinematicsA[4 * i + 1],
+        slot = this.slotIndex[i];
+      const goal = this.movement.slot(
+        f,
+        slot,
+        x,
+        z,
+        c,
+        s,
+        this.mission.current.groups[group].field?.sections,
+      );
+      points.push({
+        member: i,
+        slot,
+        x,
+        z,
+        targetX: goal.x,
+        targetZ: goal.z,
+        distance: distance2(goal.x - x, goal.z - z),
+        seated: !!this.mission.carried[i],
+      });
+    }
+    return points;
+  }
+
   inspectAgent(agentIdx: number): AgentInspection | null {
     if (agentIdx < 0 || agentIdx >= this.agentCount) return null;
     const id = this.identityPacked[agentIdx];
@@ -1881,6 +2172,7 @@ export class BattleSimulation {
     const p3 = this.projCount * 3;
     const p4 = this.projCount * 4;
     return {
+      ...(this.mission ? { mission: this.mission.snapshot(), missionFlags: this.mission.flags.slice() } : {}),
       tick: this.tick,
       time: this.time,
       rngState: this.rng.getState(),
@@ -1909,7 +2201,7 @@ export class BattleSimulation {
       assumptions: { ...this.assumptions },
       fortHp: this.terrain.cloneFortificationHp(),
       formations: this.captureFormations(),
-      ...(this.scenario.commanders ? { orders: copyOrders(this.orders) } : {}),
+      ...(this.scenario.commanders || this.mission ? { orders: copyOrders(this.orders) } : {}),
     };
   }
 
@@ -1946,6 +2238,11 @@ export class BattleSimulation {
   }
 
   restoreSnapshot(snap: SimSnapshot): void {
+    if (this.mission) {
+      if (!snap.mission || !snap.missionFlags || snap.missionFlags.length !== this.agentCount)
+        throw new Error('Missing mission state');
+      this.mission.restore(snap.mission, snap.missionFlags);
+    }
     Object.assign(this.assumptions, snap.assumptions);
     this.orders = snap.orders ? copyOrders(snap.orders) : [[], []];
     this.tick = snap.tick;
@@ -1982,7 +2279,7 @@ export class BattleSimulation {
       });
     }
     this.recentEvents.length = 0;
-    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
+    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount, this.mission?.carried);
   }
 
   /** Includes immutable world inputs plus all future-affecting state, excluding derived caches and UI events. */

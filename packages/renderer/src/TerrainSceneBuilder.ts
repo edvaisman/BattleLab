@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { overviewIndices } from './TerrainLod.js';
 import { BattlefieldTerrain, SurfaceType } from '@battlelab/terrain';
 import { createTerrainDetailTexture } from './ProceduralTextures.js';
+import { FortressView } from './FortressView.js';
 
 export interface FortificationVisual {
   id: number;
@@ -15,11 +16,13 @@ export interface TerrainSceneHandle {
   group: THREE.Group;
   waterMesh: THREE.Mesh | null;
   fortificationVisuals: FortificationVisual[];
+  fortress?: FortressView;
+  releaseDeviceResources(): void;
   update(timeSec: number, terrain: BattlefieldTerrain, cameraHeight?: number): void;
   dispose(): void;
 }
 
-export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHandle {
+export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:string): TerrainSceneHandle {
   const group = new THREE.Group();
   const disposables: Array<{ dispose(): void }> = [];
 
@@ -345,6 +348,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
   // Batch the entire perimeter into one box mesh and one rubble mesh.
   // The transform tables only change on damage, a breach or a seek.
   let updateWalls: ((t: BattlefieldTerrain) => void) | undefined;
+  let fortress: FortressView | undefined;
   if (terrain.fortifications.length > 0) {
     const count = terrain.fortifications.length;
     const merlons = (length: number) => Math.max(3, Math.floor(length / 4.2));
@@ -436,12 +440,24 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
       }
     };
     updateWalls(terrain);
+    if(fortressTint&&terrain.enclosure){
+      fortress=new FortressView(terrain,fortressTint,[boxes,rubble]);
+      group.add(fortress.group);
+      disposables.push(fortress);
+    }
   }
 
   return {
     group,
     waterMesh,
     fortificationVisuals,
+    fortress,
+    releaseDeviceResources() {
+      // Traversing the scene only visits the currently selected detail tiers.
+      terrGeo.dispose();
+      overview.dispose();
+      fortress?.releaseDeviceResources();
+    },
     update(timeSec: number, curTerrain: BattlefieldTerrain, cameraHeight = 0) {
       if (cameraHeight > 64) terrMesh.geometry = overview;
       else if (cameraHeight < 52) terrMesh.geometry = terrGeo;
@@ -450,6 +466,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain): TerrainSceneHand
         waterMesh.position.y = curTerrain.waterLevel + Math.sin(timeSec * 1.6) * 0.06;
       }
       updateWalls?.(curTerrain);
+      fortress?.update(curTerrain,cameraHeight);
     },
     dispose() {
       for (const d of disposables) d.dispose();

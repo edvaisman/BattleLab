@@ -5,6 +5,8 @@ import { Crowd, type Quality } from './Crowd.js';
 import type { DisplayMotion } from './DisplayMotion.js';
 import { CameraController, type CameraMode } from './CameraController.js';
 import { EffectsAndBanners } from './EffectsAndBanners.js';
+import { MissionView } from './MissionView.js';
+import { releaseDeviceResources } from './DeviceResources.js';
 import { buildTerrainScene, type TerrainSceneHandle } from './TerrainSceneBuilder.js';
 
 export function overviewContrast(mode: CameraMode, height: number) {
@@ -29,6 +31,7 @@ export class BattleRenderer {
   private readonly sunLight: THREE.DirectionalLight;
   private terrainHandle: TerrainSceneHandle | null = null;
   private readonly crowd = new Crowd();
+  private mission?: MissionView;
   private quality: Quality = 'balanced';
   private contextLost = false;
   private terrainKey = '';
@@ -50,10 +53,15 @@ export class BattleRenderer {
       event.preventDefault();
       this.contextLost = true;
       container.dataset.graphics = 'lost';
+      releaseDeviceResources(this.scene);
+      this.terrainHandle?.releaseDeviceResources();
+      this.crowd.releaseDeviceResources();
     });
     this.renderer.domElement.addEventListener('webglcontextrestored', () => {
       this.contextLost = false;
       this.crowd.restore();
+      this.lastRender = -Infinity;
+      this.sunLight.shadow.needsUpdate = true;
       container.dataset.graphics = 'restored';
     });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
@@ -140,18 +148,22 @@ export class BattleRenderer {
 
   loadSimulation(sim: BattleSimulation, scenario: ScenarioV1, resetCamera = true): void {
     // The terrain's geometry and materials are immutable for the same configuration.
-    const key = JSON.stringify(scenario.terrain);
+    const accent = sim.mission && sim.terrain.enclosure ? scenario.armies[1].primaryColor : undefined;
+    const key = JSON.stringify([scenario.terrain, accent, sim.terrain.blocks.length]);
     if (!this.terrainHandle || this.terrainKey !== key) {
       if (this.terrainHandle) {
         this.scene.remove(this.terrainHandle.group);
         this.terrainHandle.dispose();
       }
       this.terrainKey = key;
-      this.terrainHandle = buildTerrainScene(sim.terrain);
+      this.terrainHandle = buildTerrainScene(sim.terrain, accent);
       this.scene.add(this.terrainHandle.group);
     }
     this.lastRender = -Infinity;
 
+    this.mission?.dispose();
+    this.mission = sim.mission ? new MissionView(sim) : undefined;
+    if (this.mission) this.scene.add(this.mission.group);
     const caps = this.renderer.capabilities;
     this.crowd.load(sim, caps.maxVertexTextures > 0 && caps.maxTextureSize >= 2048);
 
@@ -178,8 +190,11 @@ export class BattleRenderer {
     this.crowd.sync(sim, this.camera, alpha, this.quality, this.shadowsEnabled, motion, overview);
 
     // Highlight inspected individual soldier if selected
-    if (inspectedAgentId >= 0 && inspectedAgentId < sim.agentCount &&
-        unpackLifecycle(sim.identityPacked[inspectedAgentId]) !== LifecycleState.WITHDRAWN) {
+    if (
+      inspectedAgentId >= 0 &&
+      inspectedAgentId < sim.agentCount &&
+      unpackLifecycle(sim.identityPacked[inspectedAgentId]) !== LifecycleState.WITHDRAWN
+    ) {
       const i4 = inspectedAgentId * 4;
       this.selectionRing.visible = true;
       const prev = sim.prevPose;
@@ -228,6 +243,7 @@ export class BattleRenderer {
     this.crowd.prepare(this.renderer);
     const sceneTime = motion ? motion.fromTime + (sim.time - motion.fromTime) * alpha : timeSec;
     this.terrainHandle?.update(sceneTime, sim.terrain, height);
+    this.mission?.update(sim, alpha, height, motion);
     this.effects.update(playing ? dt : 0, sceneTime, sim, alpha, selectedFormationIndex, motion, overview);
     this.renderer.render(this.scene, this.camera);
     return true;
@@ -301,6 +317,14 @@ export class BattleRenderer {
   getRenderStats() {
     return {
       renderedAgents: this.crowd.submitted,
+      ...(this.mission
+        ? {
+            platformInstances: this.mission.platforms,
+            animatedRiders: this.crowd.riders,
+            guardPanels: this.mission.guards.count,
+            fortressModules: this.terrainHandle?.fortress?.ready ?? false,
+          }
+        : {}),
       imported: this.crowd.imported,
       frozen: this.crowd.frozen,
       hidden: this.crowd.hidden,
@@ -313,6 +337,7 @@ export class BattleRenderer {
   }
 
   dispose(): void {
+    this.mission?.dispose();
     this.cameraController.dispose();
     this.terrainHandle?.dispose();
     this.effects.dispose();

@@ -702,7 +702,7 @@ export const articulation = `
               // Right arm + weapon: march swing, overhead/thrust attack, or siege snap
               float swing = -stride * 0.55;
               if (attacking > 0.5) {
-                swing = -0.95 + sin(ph * 1.8) * 1.05;
+                swing = deathP < 0.0 ? -1.9 * sin(-deathP * 3.14159) : -0.95 + sin(ph * 1.8) * 1.05;
               } else if (shooting > 0.5) {
                 swing = deathP < 0.0 ? -1.45 * sin(-deathP * 3.14159) : -0.55 + sin(ph * 1.4) * 0.65;
               }

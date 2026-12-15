@@ -10,15 +10,17 @@ import {
   type SimSnapshot,
 } from '@battlelab/simulation-core';
 import type { DisplayMotion } from '@battlelab/renderer';
-import type { ScenarioV1 } from '@battlelab/scenario-schema';
-import { BattleAnalytics, type TelemetrySample } from '@battlelab/analytics';
+import type { Directive, Mission, ScenarioV1 } from '@battlelab/scenario-schema';
+import { checkpoint, type Checkpoint } from './recovery.js';
+import { BattleAnalytics, Recorder, type Recording, type TelemetrySample } from '@battlelab/analytics';
 
 export type Action =
   | { type: 'play'; speed: number }
-  | { type: 'pause' | 'step' }
+  | { type: 'pause' | 'step' | 'recording' }
+  | { type: 'order'; index: number; order: Directive }
   | { type: 'seek'; tick: number };
 export type Command =
-  | { type: 'init'; scenario: ScenarioV1; generation: number; budget: number }
+  | { type: 'init'; scenario: ScenarioV1; generation: number; budget: number; resume?: SimSnapshot }
   | { type: 'recycle'; buffer: ArrayBuffer }
   | (Action & { sequence: number });
 export interface Frame {
@@ -32,6 +34,11 @@ export interface Frame {
   projectiles: number;
   bytes: number;
   formation: SimSnapshot['formations'];
+  mission?: SimSnapshot['mission'];
+  tape?: Mission['orders'];
+  orderAccepted?: boolean;
+  recording?: Recording;
+  saved?: Checkpoint;
   orders?: SimSnapshot['orders'];
   walls: Float64Array;
   stats: BattleSimulation['historyStats'];
@@ -95,7 +102,10 @@ export function encode(sim: BattleSimulation, buffer: ArrayBuffer, elapsedTicks 
     f[k + 1] = sim.kinematicsB[j];
     f[k + 2] = sim.kinematicsA[j + 1];
     f[k + 3] = sim.kinematicsB[j + 1];
-    f[k + 4] = sim.animLive[j];
+    // V3 uses one byte for the integer clip, leaving 24 bits for the
+    // current slot owner. No extra frame bytes or per-frame allocations.
+    if (sim.mission) u[k + 4] = (sim.slotIndex[i] << 8) | sim.animLive[j];
+    else f[k + 4] = sim.animLive[j];
     f[k + 5] = sim.animLive[j + 1];
     f[k + 6] = sim.animLive[j + 3];
     f[k + 7] = sim.hp[i];
@@ -118,7 +128,7 @@ export function encode(sim: BattleSimulation, buffer: ArrayBuffer, elapsedTicks 
       if (ticks <= 1) continue;
       const k = p * 3;
       for (let j = k; j < k + 3; j++) f[prev + j] = sim.projPos[j] - ticks * FIXED_DT * sim.projVel[j];
-      f[prev + k + 1] -= (GRAVITY * FIXED_DT * FIXED_DT * ticks * (ticks - 1)) / 2;
+      if (!sim.mission) f[prev + k + 1] -= (GRAVITY * FIXED_DT * FIXED_DT * ticks * (ticks - 1)) / 2;
     }
   }
   u.set(sim.projFlags.subarray(0, sim.projCount), offset);
@@ -145,7 +155,7 @@ export function applyFrame(
       motion.previousHeight[i] = snap ? f[k + 1] : b[j];
       motion.previousFall[i] = snap ? f[k + 6] : view.animLive[j + 3];
       motion.previousBlend[i] = snap ? 0 : view.animLive[j + 2];
-      if (motion.gestureStart) {
+      if (!view.mission && motion.gestureStart) {
         if (!continuous) motion.gestureStart[i] = -Infinity;
         else if (view.ammo[i] > u[k + 10] >>> 16) motion.gestureStart[i] = view.time;
       }
@@ -166,15 +176,17 @@ export function applyFrame(
     // The display copy has a spare rate lane. Use its integer part for the
     // preceding clip and half the remaining blend weight in its fraction.
     // Reset and seek always show the exact destination pose.
+    const clip = view.mission ? u[k + 4] & 255 : f[k + 4];
+    if (view.mission) view.slotIndex[i] = u[k + 4] >>> 8;
     const oldClip = view.animLive[j],
       blend = view.animLive[j + 2];
     const from = Math.floor(blend);
     view.animLive[j + 2] = snap
       ? 0
-      : oldClip !== f[k + 4]
+      : oldClip !== clip
         ? oldClip + 0.5
         : from + Math.max(0, blend - from - dt / 0.3);
-    view.animLive[j] = f[k + 4];
+    view.animLive[j] = clip;
     view.animLive[j + 1] = f[k + 5];
     view.animLive[j + 3] = f[k + 6];
     view.hp[i] = f[k + 7];
@@ -212,6 +224,21 @@ export function applyFrame(
   view.terrain.restoreFortificationHp(frame.walls);
   frame.formation.forEach((state, i) => Object.assign(view.formations[i], state));
   if (frame.orders) view.orders = copyOrders(frame.orders);
+  if (view.mission && frame.mission && frame.tape) {
+    if (motion?.crews?.length) {
+      let i = 0;
+      for (const g of (snap ? frame.mission : view.mission.current).groups)
+        for (const c of g.crews) {
+          const p = motion.crews[i++];
+          p.x = c.x;
+          p.z = c.z;
+          p.angle = c.angle;
+        }
+    }
+    view.mission.current = frame.mission;
+    view.mission.refreshSeats();
+    view.mission.spec.orders = frame.tape;
+  }
   view.tick = frame.tick;
   view.time = view.tick * FIXED_DT;
   view.winnerArmyId = frame.winner;
@@ -230,6 +257,11 @@ export class Playback {
   private stepMs = 0;
   private lastSend = -Infinity;
   private sentTick = 0;
+  private lastSave = -Infinity;
+  private saveSoon = false;
+  private orderAccepted?: boolean;
+  private recorder?: Recorder;
+  private exportRequested = false;
   private readonly analytics = new BattleAnalytics();
   constructor(private send: (frame: Frame) => void) {}
   dispose() {
@@ -242,10 +274,19 @@ export class Playback {
       if (this.dirty) this.publish();
       return;
     }
+    if (cmd.type !== 'init' && cmd.sequence <= this.sequence) return;
     this.dispose();
+    this.orderAccepted = undefined;
+    this.exportRequested = cmd.type === 'recording';
     if (cmd.type === 'init') {
       this.generation = cmd.generation;
       this.sim = new BattleSimulation(cmd.scenario, true, cmd.budget);
+      if (cmd.resume) this.sim.resumeMission(cmd.resume);
+      this.recorder = this.sim.mission ? new Recorder(this.sim) : undefined;
+      this.sequence = this.serial = this.sentTick = 0;
+      this.lastSave = performance.now();
+      this.saveSoon = false;
+      this.analytics.reset();
       const capacity = 4 * (this.sim.agentCount * STRIDE + MAX_PROJECTILES * 10);
       this.buffers = [new ArrayBuffer(capacity), new ArrayBuffer(capacity)];
       this.analytics.record(this.sim, true);
@@ -258,13 +299,23 @@ export class Playback {
       const { first, last } = sim.historyStats;
       sim.seek(Math.max(first, Math.min(last, cmd.tick)));
     }
+    if (cmd.type === 'order') {
+      const last = sim.historyStats.last;
+      this.orderAccepted = sim.mission?.queue(sim, cmd.index, cmd.order) ?? false;
+      if (this.orderAccepted && sim.tick < last) {
+        this.recorder?.truncate(sim.tick);
+        this.analytics.truncateAfter(sim.time);
+      }
+    }
     if ((cmd.type === 'step' || cmd.type === 'play') && sim.winnerArmyId < 0) {
       if (sim.tick < sim.historyStats.last) {
         sim.branchHere();
+        this.recorder?.truncate(sim.tick);
         this.analytics.truncateAfter(sim.time);
       }
       if (cmd.type === 'step') this.step();
     }
+    if (cmd.type === 'pause' || this.orderAccepted) this.saveSoon = true;
     this.clock.set(performance.now(), cmd.type === 'play' && sim.winnerArmyId < 0 ? cmd.speed : 0);
     this.publish();
     if (this.clock.speed) this.schedule();
@@ -272,6 +323,7 @@ export class Playback {
   private step() {
     const start = performance.now();
     this.sim.step();
+    this.recorder?.capture(this.sim);
     this.stepMs = performance.now() - start;
     if (this.sim.tick % 10 === 0) this.analytics.record(this.sim, true);
     if (this.sim.winnerArmyId >= 0) this.clock.speed = 0;
@@ -300,6 +352,20 @@ export class Playback {
     const bytes = encode(sim, buffer, sim.tick - this.sentTick);
     this.sentTick = sim.tick;
     this.lastSend = performance.now();
+    let saved: Checkpoint | undefined;
+    if (
+      sim.mission &&
+      sim.winnerArmyId < 0 &&
+      sim.tick > 0 &&
+      sim.tick === sim.historyStats.last &&
+      (this.saveSoon || this.lastSend - this.lastSave >= 6000)
+    ) {
+      saved = checkpoint(sim);
+      this.lastSave = this.lastSend;
+    }
+    this.saveSoon = false;
+    const recording = this.exportRequested ? this.recorder?.export(sim) : undefined;
+    this.exportRequested = false;
     // Repeat a short tail so a pause or speed command cannot swallow a sample
     // from a superseded frame. The UI de-duplicates by authoritative tick.
     const samples = this.analytics.samples.slice();
@@ -316,7 +382,12 @@ export class Playback {
       projectiles: sim.projCount,
       stats: sim.historyStats,
       formation: sim.captureFormations(),
-      orders: sim.scenario.commanders ? copyOrders(sim.orders) : undefined,
+      orders: sim.scenario.commanders || sim.mission ? copyOrders(sim.orders) : undefined,
+      mission: sim.mission?.snapshot(),
+      tape: sim.mission && structuredClone(sim.mission.spec.orders),
+      orderAccepted: this.orderAccepted,
+      recording,
+      saved,
       walls: sim.terrain.cloneFortificationHp(),
       events: sim.consumeEvents(),
       samples,

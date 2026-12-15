@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "hilltop_siege",
+  "name": "Siege of the Ridge Fortress",
+  "description": "Besieging siege onagers bombard a destructible stone curtain wall and gatehouse atop a commanding ridge while heavy infantry wait to storm the breach (~2,000 combatants).",
+  "era": "High Medieval / Classical Siege",
+  "seed": 118707,
+  "terrain": {
+    "preset": "hilltop_fortress",
+    "size": "medium",
+    "seed": 1187,
+    "hillHeight": 0.72,
+    "forestDensity": 0.18,
+    "riverWidth": 0,
+    "fortificationStrength": 1
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Besieging Host",
+      "factionId": "roman_republic",
+      "primaryColor": "#a62626",
+      "secondaryColor": "#d4af37"
+    },
+    {
+      "id": 1,
+      "name": "Fortress Garrison",
+      "factionId": "high_medieval",
+      "primaryColor": "#2f4f8f",
+      "secondaryColor": "#e3c46b"
+    }
+  ],
+  "formations": [
+    {
+      "id": "atk_onagers",
+      "name": "Siege Battery",
+      "armyId": 0,
+      "unitType": "siege_onager",
+      "count": 10,
+      "x": 0,
+      "z": 148,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "bombard"
+    },
+    {
+      "id": "atk_heavy_c",
+      "name": "Storming Heavy Infantry",
+      "armyId": 0,
+      "unitType": "heavy_infantry",
+      "count": 340,
+      "x": 0,
+      "z": 86,
+      "facing": 3.141592653589793,
+      "shape": "shieldwall",
+      "stance": "advance"
+    },
+    {
+      "id": "atk_swords_l",
+      "name": "West Assault Cohort",
+      "armyId": 0,
+      "unitType": "sword_cohort",
+      "count": 280,
+      "x": -64,
+      "z": 92,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance"
+    },
+    {
+      "id": "atk_swords_r",
+      "name": "East Assault Cohort",
+      "armyId": 0,
+      "unitType": "sword_cohort",
+      "count": 280,
+      "x": 64,
+      "z": 92,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance"
+    },
+    {
+      "id": "atk_archers",
+      "name": "Covering Archers",
+      "armyId": 0,
+      "unitType": "archers",
+      "count": 220,
+      "x": 0,
+      "z": 118,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "skirmish"
+    },
+    {
+      "id": "def_gate_spears",
+      "name": "Gatehouse Spear Guard",
+      "armyId": 1,
+      "unitType": "spear_phalanx",
+      "count": 280,
+      "x": 0,
+      "z": -42,
+      "facing": 0,
+      "shape": "phalanx",
+      "stance": "hold"
+    },
+    {
+      "id": "def_heavy_w",
+      "name": "West Wall Men-at-Arms",
+      "armyId": 1,
+      "unitType": "heavy_infantry",
+      "count": 200,
+      "x": -58,
+      "z": -46,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "hold"
+    },
+    {
+      "id": "def_heavy_e",
+      "name": "East Wall Men-at-Arms",
+      "armyId": 1,
+      "unitType": "heavy_infantry",
+      "count": 200,
+      "x": 58,
+      "z": -46,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "hold"
+    },
+    {
+      "id": "def_archers",
+      "name": "Ridge Longbowmen",
+      "armyId": 1,
+      "unitType": "archers",
+      "count": 220,
+      "x": 0,
+      "z": -68,
+      "facing": 0,
+      "shape": "line",
+      "stance": "skirmish"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "historicalNote": {
+    "facts": [
+      "Fortified ridges multiply defender endurance via slope fatigue, elevated missile reach, and channeled breaches."
+    ],
+    "disputed": [
+      "Torsion artillery accuracy against thick masonry varied heavily across historical sieges."
+    ],
+    "reconstruction": [
+      "Wall segments visually degrade under onager bombardment and collapse into passable rubble breaches."
+    ],
+    "abstractions": [
+      "Siege breaches occur in minutes rather than days so complete assaults can be observed in one sandbox session."
+    ]
+  }
+}

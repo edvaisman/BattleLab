@@ -107,6 +107,30 @@ export class MinimapCanvas {
 
     ctx.drawImage(this.bgCanvas, 0, 0);
 
+    if (sim.mission) {
+      ctx.fillStyle = '#7c776f';
+      for (const b of t.blocks)
+        ctx.fillRect(
+          ((b.x - b.halfX + t.halfW) * s) / t.width,
+          ((b.z - b.halfZ + t.halfD) * s) / t.depth,
+          (b.halfX * 2 * s) / t.width,
+          (b.halfZ * 2 * s) / t.depth,
+        );
+      for (const m of sim.mission.current.score.zones) {
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = '#ffdc75';
+        ctx.beginPath();
+        ctx.arc(
+          ((m.x + t.halfW) * s) / t.width,
+          ((m.z + t.halfD) * s) / t.depth,
+          (m.radius * s) / t.width,
+          0,
+          Math.PI * 2,
+        );
+        ctx.stroke();
+      }
+    }
+
     // Fortifications overlay
     if (t.fortifications.length > 0) {
       ctx.lineWidth = 3;
@@ -131,7 +155,7 @@ export class MinimapCanvas {
     for (let i = 0; i < sim.agentCount; i += step) {
       const id = sim.identityPacked[i];
       const life = unpackLifecycle(id);
-      if (life > LifecycleState.ROUTING) continue;
+      if (life > LifecycleState.ROUTING || sim.mission?.carried[i]) continue;
       const wx = sim.kinematicsA[i * 4];
       const wz = sim.kinematicsA[i * 4 + 1];
       const px = ((wx + t.halfW) / t.width) * s;

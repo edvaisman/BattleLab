@@ -1,9 +1,4 @@
-import type {
-  ArmyId,
-  FormationShape,
-  TacticalStance,
-  UnitTypeId,
-} from '@battlelab/scenario-schema';
+import type { ArmyId, FormationShape, TacticalStance, UnitTypeId } from '@battlelab/scenario-schema';
 
 export const FIXED_DT = 1 / 20; // 20 Hz fixed simulation timestep
 export const MAX_PROJECTILES = 8192;
@@ -25,6 +20,7 @@ export const enum AnimClipId {
   SHOOT = 5,
   ROUT = 6,
   FALL = 7,
+  TROT = 8,
 }
 
 export const enum ProjectileKind {
@@ -34,7 +30,15 @@ export const enum ProjectileKind {
 
 export type MoraleBand = 'eager' | 'steady' | 'shaken' | 'wavering' | 'routing' | 'shattered';
 
-export type BattleEventType = 'withdrawal' | 'command' | 'charge' | 'rout' | 'rally' | 'breach' | 'impact' | 'victory';
+export type BattleEventType =
+  | 'withdrawal'
+  | 'command'
+  | 'charge'
+  | 'rout'
+  | 'rally'
+  | 'breach'
+  | 'impact'
+  | 'victory';
 
 export interface BattleEvent {
   tick: number;
@@ -90,6 +94,8 @@ export interface FormationRuntimeState {
   movement: import('./maneuver.js').Movement;
   slotLocalX: Float32Array;
   slotLocalZ: Float32Array;
+  /** Immutable alternate footprint. Only the mix is authoritative mutable state. */
+  alternate?: ReturnType<typeof import('./v3/shape.js').alternateSlots>;
 }
 
 export interface AgentInspection {
@@ -140,6 +146,8 @@ export interface PopulationCounts {
 }
 
 export interface SimSnapshot {
+  mission?: import('./v3/state.js').MissionState;
+  missionFlags?: Uint8Array;
   orders?: import('./command.js').OrderHistory;
   tick: number;
   time: number;

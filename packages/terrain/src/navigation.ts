@@ -40,6 +40,21 @@ export interface Route {
   next: number;
   clearance: number;
 }
+/** A deterministic work allowance, independent of elapsed time. Projection
+ * probes inside solid cells and nodes removed from the heap both cost one. */
+export interface SearchBudget {
+  limit: number;
+  expanded: number;
+  exhausted: boolean;
+}
+function consume(budget: SearchBudget) {
+  if (budget.expanded >= budget.limit) {
+    budget.exhausted = true;
+    return false;
+  }
+  budget.expanded++;
+  return true;
+}
 
 export class NavigationGrid {
   readonly distanceSquared: Float32Array;
@@ -70,7 +85,8 @@ export class NavigationGrid {
   private open(cell: number) {
     return this.distanceSquared[cell] >= this.radius * this.radius;
   }
-  private nearest(cell: number) {
+  private nearest(cell: number, budget?: SearchBudget) {
+    if (!Number.isInteger(cell) || cell < 0 || cell >= this.cost.length) return -1;
     if (this.open(cell)) return cell;
     const cx = cell % this.width,
       cy = Math.floor(cell / this.width);
@@ -79,6 +95,7 @@ export class NavigationGrid {
     for (let r = 1; r < Math.max(this.width, this.height) && r * r <= d2; r++) {
       for (let j = -r; j <= r; j++) {
         for (let side = 0; side < 4; side++) {
+          if (budget && !consume(budget)) return -1;
           const x = cx + (side < 2 ? j : side === 2 ? r : -r),
             y = cy + (side >= 2 ? j : side === 0 ? r : -r);
           if (x < 0 || y < 0 || x >= this.width || y >= this.height) continue;
@@ -133,14 +150,14 @@ export class NavigationGrid {
   }
   /** One shared centreline for a group that must negotiate more than
    * one barrier. Keep ordinary cached next-step queries allocation-light. */
-  trace(from: number, to: number) {
-    const path: number[]=[];
-    this.search(from,to,path);
+  trace(from: number, to: number, budget?: SearchBudget) {
+    const path: number[] = [];
+    this.search(from, to, path, budget);
     return path;
   }
-  private search(from: number, to: number, trace?: number[]): Route | null {
-    const start = this.nearest(from),
-      goal = this.nearest(to);
+  private search(from: number, to: number, trace?: number[], budget?: SearchBudget): Route | null {
+    const start = this.nearest(from, budget),
+      goal = this.nearest(to, budget);
     if (start < 0 || goal < 0) return null;
     if ((!trace && start !== from) || start === goal) {
       trace?.push(start);
@@ -159,13 +176,14 @@ export class NavigationGrid {
     this.cost[start] = this.priority[start] = 0;
     this.push(start);
     while (this.size) {
+      if (budget && !consume(budget)) return null;
       const here = this.pop();
       if (here === goal) {
         const path: number[] = [];
         for (let i = goal; i !== start; i = this.parent[i]) path.push(i);
-        if(trace) {
+        if (trace) {
           trace.push(start);
-          for(let n=path.length-1;n>=0;n--)trace.push(path[n]);
+          for (let n = path.length - 1; n >= 0; n--) trace.push(path[n]);
         }
         // Walk straight runs without cutting corners. Look ahead 24 m for width changes.
         let next = path.at(-1)!,
@@ -194,6 +212,9 @@ export class NavigationGrid {
           const rx = Math.abs(gx - x - dx),
             ry = Math.abs(gy - y - dy);
           this.priority[id] = cost + Math.max(rx, ry) + (Math.SQRT2 - 1) * Math.min(rx, ry);
+          // Bounded group paths may trade path optimality for predictability.
+          // Legacy next-step queries keep their exact heuristic and addition order.
+          if (budget) this.priority[id] += 0.08 * Math.max(rx, ry);
           this.push(id);
         }
     }

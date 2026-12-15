@@ -1,0 +1,214 @@
+import {
+  createMission,
+  getPresetById,
+  missionVariant,
+  COMMAND_STYLES,
+  commanderName,
+  compatibleRevision,
+  comparisonId,
+  createComparison,
+  isMissionId,
+  ladderSizes,
+  parseScenarioJson,
+  serializeScenario,
+  validateScenario,
+  MAX_JSON_BYTES,
+  type ScenarioV1,
+  type MissionOptions,
+  type Opponent,
+  type MissionId,
+} from '@battlelab/scenario-schema';
+
+export const opponents = {
+  mounted: 'Riders',
+  classical: 'Classical',
+  medieval: 'Medieval',
+  line: 'Junction groups',
+  modern: 'District teams',
+  peer: 'Peer group of 40',
+} satisfies Record<Opponent, string>;
+
+export function presetOptions(s: ScenarioV1): MissionOptions {
+  const count = s.formations.reduce((n, f) => n + f.count, 0);
+  if (s.id === 'v3_district')
+    return {
+      large: count === 4000,
+      district: count === 112 ? 'village' : s.mission?.expanded ? 'expanded' : undefined,
+    };
+  if (s.id !== 'v3_relay')
+    return {
+      large: count > ({ v3_crossroads: 4000, v3_gate: 4500, v3_ridge: 5000 } as Record<string, number>)[s.id],
+      bridge: s.id === 'v3_gate' && s.terrain.preset === 'river_crossing',
+      outriders: s.id === 'v3_ridge' && s.formations.some((f) => f.rider === 'outrider'),
+    };
+  const others = s.formations.filter((f) => !f.armyId);
+  const size = others.reduce((n, f) => n + f.count, 0);
+  const opponent =
+    size === 40
+      ? 'peer'
+      : ((
+          {
+            cavalry: 'mounted',
+            spear_phalanx: 'classical',
+            heavy_infantry: 'medieval',
+            han_archers: 'line',
+            modern_light_infantry: 'modern',
+          } as Record<string, Opponent>
+        )[others[0]?.unitType] ?? 'mounted');
+  return { opponent, opponents: ladderSizes.find((n) => n === size) ?? 250 };
+}
+
+export function presetId(s: ScenarioV1): MissionId | null {
+  const id = comparisonId(s) ? s.id.split('_')[1] : s.id.slice(3);
+  return s.mission && s.id.startsWith('v3_') && isMissionId(id) ? id : null;
+}
+
+function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
+  const q = url.searchParams;
+  const id = q.get('mission') ?? (defaultMission ? 'court' : null);
+  if (!id || id === 'legacy') return undefined;
+  if (!isMissionId(id) && id !== 'siege_10k') throw new Error('Unrecognized mission link');
+  const opponent = q.get('opponent') ?? 'mounted';
+  const n = Number(q.get('size') ?? 250);
+  if (!Object.hasOwn(opponents, opponent) || !ladderSizes.some((k) => k === n))
+    throw new Error('Unknown ladder variant');
+  const custom = q.get('case');
+  // The public eight-minute roster converted via Scenario is distinct
+  // from the 12-minute courtyard card, even with the same commanders.
+  const s =
+    id === 'siege_10k'
+      ? missionVariant(getPresetById(id)!)
+      : custom !== null
+        ? createComparison(id, custom)
+        : createMission(id, {
+            large: q.get('large') === '1',
+            bridge: q.get('bridge') === '1',
+            outriders: q.get('outriders') === '1',
+            district:
+              q.get('district') === 'expanded'
+                ? 'expanded'
+                : q.get('district') === 'village'
+                  ? 'village'
+                  : undefined,
+            opponent: opponent as Opponent,
+            opponents: n,
+          });
+  if (q.has('engine')) {
+    if (q.get('engine') !== 'command') throw new Error('Unknown mission engine');
+    s.mission!.engine = 'command-v1';
+  }
+  if (q.has('seed')) {
+    const seed = Number(q.get('seed'));
+    if (!Number.isSafeInteger(seed) || seed < 0 || seed > 2147483647) throw new Error('Invalid seed');
+    s.seed = seed;
+  }
+  if (url.hash.startsWith('#setup=')) {
+    const source = url.hash.slice('#setup='.length);
+    if (!compatibleRevision(Number(source)) || String(Number(source)) !== source)
+      throw new Error('Unknown setup revision');
+    s.mission!.revision = Number(source);
+  }
+  if (url.hash.startsWith('#styles=')) {
+    const parts = url.hash.slice('#styles='.length).split('.');
+    const revision = Number(parts[2]);
+    if (parts.length !== 3 || !compatibleRevision(revision) || String(revision) !== parts[2])
+      throw new Error('Unknown setup revision');
+    const traits = (name: string) => {
+      if (name === 'Original') return null;
+      if (!Object.hasOwn(COMMAND_STYLES, name)) throw new Error('Unknown general style');
+      return { ...COMMAND_STYLES[name as keyof typeof COMMAND_STYLES] };
+    };
+    s.commanders = { version: 1, sides: [traits(parts[0]), traits(parts[1])] };
+    s.mission!.revision = revision;
+  }
+  return s;
+}
+
+// A custom game travels in a URL fragment only after an explicit copy action.
+// No scenario contents are sent to the static host or an external link service.
+const prefix = '#battle=';
+const maxLength = 12000;
+export async function readLaunch(url: URL, defaultMission = false) {
+  if (!url.hash.startsWith(prefix)) return readPreset(url, defaultMission);
+  if (url.hash.length > maxLength) throw new Error('Long link. Import the JSON file instead.');
+  const bin = atob(url.hash.slice(prefix.length).replaceAll('-', '+').replaceAll('_', '/'));
+  const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+  const out = new Uint8Array(MAX_JSON_BYTES);
+  let size = 0;
+  for (;;) {
+    const part = await reader.read();
+    if (part.done) break;
+    if (part.value.length > out.length - size) {
+      await reader.cancel();
+      throw new Error('Scenario too large');
+    }
+    out.set(part.value, size);
+    size += part.value.length;
+  }
+  const parsed = parseScenarioJson(new TextDecoder('utf-8', { fatal: true }).decode(out.subarray(0, size)));
+  if (!parsed.value?.mission || !parsed.ok) throw new Error('Invalid shared scenario');
+  return parsed.value;
+}
+
+export function presetLink(base: string, s: ScenarioV1) {
+  const root = new URL(base);
+  root.search = root.hash = '';
+  const id = s.mission && s.id === 'siege_10k' ? 'siege_10k' : presetId(s);
+  if (!id) return null;
+  root.searchParams.set('mission', id);
+  if (s.mission?.engine) root.searchParams.set('engine', 'command');
+  const custom = comparisonId(s);
+  if (custom) root.searchParams.set('case', custom);
+  const { large, opponent, opponents, district, bridge, outriders } = custom
+    ? ({} as MissionOptions)
+    : presetOptions(s);
+  if (bridge) root.searchParams.set('bridge', '1');
+  if (outriders) root.searchParams.set('outriders', '1');
+  if (district) root.searchParams.set('district', district);
+  if (large) root.searchParams.set('large', '1');
+  if (id === 'relay') {
+    if (opponent !== 'mounted' && opponent) root.searchParams.set('opponent', opponent);
+    if (opponents && opponents !== 250 && opponent !== 'peer')
+      root.searchParams.set('size', String(opponents));
+  }
+  if (s.seed !== 1000001) root.searchParams.set('seed', String(s.seed));
+  const normalized = validateScenario(s);
+  if (!normalized.ok || !normalized.value) return null;
+  const matches = () =>
+    JSON.stringify(validateScenario(readPreset(root, false)!).value) === JSON.stringify(normalized.value);
+  if (matches()) return root.href;
+  // A preset with just two named styles is common. Keep this link short
+  // and private to the fragment. Never drop edits, a revision or an order
+  // just to use a shorter URL. Compare the exact decoded scenario.
+  if (!s.commanders && compatibleRevision(s.mission?.revision)) {
+    root.hash = '#setup=' + s.mission.revision;
+    if (matches()) return root.href;
+  }
+  if (s.commanders && compatibleRevision(s.mission?.revision)) {
+    const names = s.commanders.sides.map(commanderName);
+    if (!names.includes('Custom')) {
+      root.hash = '#styles=' + names.join('.') + '.' + s.mission.revision;
+      if (matches()) return root.href;
+    }
+  }
+  return null;
+}
+
+export async function missionLink(base: string, s: ScenarioV1): Promise<string> {
+  const short = presetLink(base, s);
+  if (short) return short;
+  const root = new URL(base);
+  root.search = root.hash = '';
+  const json = JSON.stringify(JSON.parse(serializeScenario(s)));
+  const packed = new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'));
+  const data = new Uint8Array(await new Response(packed).arrayBuffer());
+  if (data.length > 9000) throw new Error('Use a JSON replay for this setup.');
+  root.hash =
+    prefix +
+    btoa(String.fromCharCode(...data))
+      .replaceAll('+', '-')
+      .replaceAll('/', '_');
+  if (root.href.length > maxLength) throw new Error('Use a JSON replay for this setup.');
+  return root.href;
+}

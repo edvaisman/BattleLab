@@ -142,6 +142,7 @@ export const MODEL_NAMES = {
   hittite: 'Hittite infantry',
   han: 'Han infantry',
   han_archer: 'Han archer',
+  medieval_archer: 'Medieval archer',
   modern_light: 'Light arena suit',
   modern_heavy: 'Heavy arena suit',
 } as const;
@@ -161,6 +162,13 @@ export interface Commanders {
 }
 
 export interface FormationPlacement {
+  /** Optional mission rules, independent of the cosmetic model. */
+  drill?: Drill;
+  /** Optional game equipment variant, independent of drill or visual model. */
+  protection?: 'light' | 'reinforced';
+  duty?: Duty;
+  rider?: Rider;
+  platforms?: number;
   pinned?: boolean;
   model?: ModelId;
   tempo?: number;
@@ -217,7 +225,42 @@ export interface HistoricalNote {
   abstractions: string[];
 }
 
+export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs' | 'variable' | 'follow';
+export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
+export type Rider = 'outrider' | 'warden';
+export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
+export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS] as const;
+export type Directive = (typeof DIRECTIVES)[number];
+export interface RecordedDirective {
+  tick: number;
+  group: string;
+  order: Directive;
+}
+/** Optional rules revision. Absence always means the released V2.1 game. */
+export interface Mission {
+  version: 3;
+  revision?: number;
+  authored?: string;
+  requires?: import('./capabilities.js').Capability[];
+  policy: 1;
+  /** Omitted for the original engineering fixture. */
+  engine?: 'command-v1';
+  kind: 'control' | 'hold' | 'passage' | 'plazas' | 'withdraw' | 'escort' | 'reinforce';
+  seconds: number;
+  sustain: number;
+  x: number;
+  z: number;
+  radius: number;
+  stock: number;
+  opening: 'contest' | 'single' | 'open' | 'double' | 'sealed' | 'switch';
+  district: boolean;
+  /** Optional second connected grid at twice the number of blocks. */
+  expanded?: boolean;
+  orders: RecordedDirective[];
+}
+
 export interface ScenarioV1 {
+  mission?: Mission;
   schemaVersion: 1;
   id: string;
   name: string;

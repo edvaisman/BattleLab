@@ -1,0 +1,47 @@
+// Package the owner-requested rule 9 playtest. No publishing credentials,
+// account metadata, autosaves, source maps or owner input files are needed.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+
+const [recordings, target] = process.argv.slice(2);
+assert(recordings && target, 'Supply a folder containing space.html and returns.html and a new output path');
+const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const source = 'apps/web/dist';
+const sha256 = {};
+mkdirSync(target);
+function copy(src, name) {
+  assert(lstatSync(src).isFile());
+  const data = readFileSync(src);
+  const path = join(target, name);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, data, { flag: 'wx' });
+  sha256[name] = createHash('sha256').update(data).digest('hex');
+}
+function walk(dir) {
+  for (const item of readdirSync(join(source, dir), { withFileTypes: true })) {
+    const name = join(dir, item.name);
+    assert(!item.isSymbolicLink() && !item.name.startsWith('.'));
+    if (item.isDirectory()) walk(name);
+    else if (!item.name.endsWith('.map')) copy(join(source, name), name);
+  }
+}
+walk('');
+for (const name of ['space.html', 'returns.html']) copy(join(recordings, name), name);
+copy('LICENSE', 'LICENSE.txt');
+copy('apps/web/node_modules/three/LICENSE', 'THREE-LICENSE.txt');
+copy('ATTRIBUTIONS.md', 'ATTRIBUTIONS.txt');
+for (const name of ['index.html', 'YUKA-LICENSE.txt', 'registry.json']) assert(sha256[name], name);
+const workers = Object.keys(sha256).filter((name) => /^assets\/playback\.worker-[\w-]+\.js$/.test(name));
+assert.equal(workers.length, 1);
+const index = readFileSync(join(target, 'index.html'), 'utf8');
+for (const match of index.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) assert(sha256[match[1]], match[1]);
+assert(readFileSync(join(target, 'space.html'), 'utf8').includes('id="crowd"'));
+const expected = JSON.parse(readFileSync('benchmarks/v3/diagnostics/space/classic9.json', 'utf8'));
+assert.equal(expected.summary.revision, 9);
+assert(readFileSync(join(target, 'returns.html'), 'utf8').includes(expected.summary.digest));
+const manifest = { revision, rules: 9, channel: 'V3 owner playtest', sha256 };
+writeFileSync(join(target, 'build.json'), JSON.stringify(manifest) + '\n', { flag: 'wx' });
+console.log(revision, Object.keys(sha256).length, 'files plus build.json', workers[0]);

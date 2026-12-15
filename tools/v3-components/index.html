@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>BattleLab component check</title>
+  <link rel="icon" href="data:," />
+  <script type="module">
+    window.result = new Promise((resolve, reject) => {
+      const worker = new Worker(new URL('./worker.mjs', import.meta.url), { type: 'module' });
+      worker.onmessage = ({ data }) => {
+        worker.terminate();
+        resolve(data);
+      };
+      worker.onerror = (event) => reject(Error(event.message));
+    });
+  </script>
+</html>

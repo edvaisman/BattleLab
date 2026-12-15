@@ -44,6 +44,15 @@
       "intendedUse": "V1 battlefield terrain surface shading"
     },
     {
+      "id": "proc.market.buildings-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/MarketBuildings.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original low-poly market hall and tiled workshop meshes, fallback roof and deterministic procedural masonry grain.",
+      "intendedUse": "Instanced V3 district buildings matching occupied rectangles"
+    },
+    {
       "id": "ext.0ad.antiquity.rome",
       "category": "animated-character",
       "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/romans/infantry_swordsman_e.xml",
@@ -151,6 +160,20 @@
       "intendedUse": "Han archers in BattleLab V2.1"
     },
     {
+      "id": "ext.0ad.medieval.archer",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/han/infantry_archer_a.xml",
+      "sourceManifest": "assets/packs/0ad/sources.json",
+      "baseSourceManifest": "assets/packs/0ad/millennium/sources.json",
+      "path": "assets/packs/0ad/medieval_archer.glb",
+      "sha256": "357fc2cd0d087d73a7f01b635ea39a108d81dcd0ead88996cbcac75699209d5c",
+      "author": "Wildfire Games (0 A.D.), Stanislas Daniel Claude Dolcini (quiver mesh), The Council of Modders, Fallen Empire Studio, Scion Development (Millennium A.D.), BattleLab Contributors (medieval helm and surcoat adaptation)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab adapted the 0 A.D. archer rig, bow/quiver props and 32-frame baked morph clips with a reshaped iron kettle hat (chapel-de-fer), Millennium A.D. face tile adaptation, high-medieval padded gambeson and front/back team-colored surcoat atlas, leather quiver and yew bow repaint, preserving all three measured LOD tiers and floor/stride calibration.",
+      "intendedUse": "High medieval archers in BattleLab V3"
+    },
+    {
       "id": "ext.0ad.fictional.modern_light",
       "category": "animated-character",
       "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/meshes/skeletal/new/m_pants.dae",
@@ -256,6 +279,43 @@
       "source": "internal:packages/renderer/src/TerrainSceneBuilder.ts",
       "modifications": "Original seeded grass patches, distance fade and terrain relief from V1 detail texture.",
       "intendedUse": "Ground camera and close views"
+    },
+    {
+      "id": "ext.0ad.mounted.outrider",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/meshes/skeletal/horse_lusitano.dae",
+      "sourceManifest": "assets/packs/mounted-v3/sources.json",
+      "path": "assets/packs/mounted-v3/outrider.glb",
+      "sha256": "aa39a7159bbf5de63b860fe18a0d9937dd6b135d432a9191bc84334eab301206",
+      "author": "Wildfire Games (0 A.D.), BattleLab Contributors (original fictional unarmed riding garments, textures, foot-lock IK and settle clip)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab converted the pinned 0 A.D. horse, short saddle cloth, rein, mane, tail, biped, head and synchronized cavalry animations to Y-up/+Z-forward metres at 0.42 m/unit, preserved glTF 2.0 skeletal skinning with named hoof and saddle/seat sockets, added original fictional unarmed outrider garments and woven swatches, refined stance foot-lock and rein grip IK, synthesized a non-looped settle transition, and simplified three geometry tiers.",
+      "intendedUse": "Portable rigged mounted character pack (V3 preparation, light outrider variant; not registered in runtime rosters)"
+    },
+    {
+      "id": "ext.0ad.mounted.warden",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/meshes/skeletal/new/m_tunic_long.dae",
+      "sourceManifest": "assets/packs/mounted-v3/sources.json",
+      "path": "assets/packs/mounted-v3/warden.glb",
+      "sha256": "c8d5c084019112afa144a933f36adfa009d516ab1394c5296e4a5dff0f84c468",
+      "author": "Wildfire Games (0 A.D.), BattleLab Contributors (original fictional unarmed riding garments, textures, foot-lock IK and settle clip)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab converted the pinned 0 A.D. horse, full-back saddle cloth, chest band, rein, mane, tail, long-tunic biped, head and synchronized cavalry animations to Y-up/+Z-forward metres at 0.42 m/unit, preserved glTF 2.0 skeletal skinning with named hoof and saddle/seat sockets, added original fictional unarmed warden headwear, shoulder mantle, cloak, cantle bedroll and woven swatches, refined stance foot-lock and rein grip IK, synthesized a non-looped settle transition, and simplified three geometry tiers.",
+      "intendedUse": "Portable rigged mounted character pack (V3 preparation, cloaked warden variant; not registered in runtime rosters)"
+    },
+    {
+      "id": "ext.battlelab.fortress-v3.kit",
+      "category": "environment-kit",
+      "source": "internal:tools/asset-import/fortress-v3/build.py",
+      "path": "assets/packs/fortress-v3/fortress_kit.glb",
+      "sha256": "64d492596b3fcc1f2ae2fac081e7d84b88d0e3c864801a2941dc0a2c83c73685",
+      "author": "BattleLab Contributors",
+      "license": "MIT",
+      "modifications": "Original deterministic modular stone fortress kit (10 modules across LOD0/LOD1/LOD2, shared 1024x512 RGBA masonry atlas with inverse-alpha team accent mask on intact pennants/crests) matching BattleLab's 30-segment hilltop enclosure and 9-segment wall envelopes.",
+      "intendedUse": "Portable modular fortress art kit for V3 preparation"
     }
   ],
   "plannedExternalPacks": [

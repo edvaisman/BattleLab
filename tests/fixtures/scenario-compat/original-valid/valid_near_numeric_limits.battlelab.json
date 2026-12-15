@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "valid_numeric_edges",
+  "name": "Numeric & Collection Bounds · Valid Edges",
+  "description": "Exercises exact published inclusive boundaries.",
+  "era": "Boundary Verification",
+  "seed": 2147483647,
+  "terrain": {
+    "preset": "forested_valley",
+    "size": "small",
+    "seed": 0,
+    "hillHeight": 1,
+    "forestDensity": 1,
+    "riverWidth": 1,
+    "fortificationStrength": 1
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Edge Army A",
+      "factionId": "roman_republic",
+      "primaryColor": "#000000",
+      "secondaryColor": "#ffffff"
+    },
+    {
+      "id": 1,
+      "name": "Edge Army B",
+      "factionId": "lumen_club",
+      "primaryColor": "#AaBbCc",
+      "secondaryColor": "#123456"
+    }
+  ],
+  "formations": [
+    {
+      "id": "max_infantry",
+      "name": "Max 4000 Infantry",
+      "armyId": 0,
+      "unitType": "heavy_infantry",
+      "count": 4000,
+      "x": -163.2,
+      "z": 163.2,
+      "facing": -12.566,
+      "shape": "square",
+      "stance": "hold",
+      "tempo": 0.75,
+      "spacing": 0.9,
+      "model": "rome"
+    },
+    {
+      "id": "max_siege",
+      "name": "Max 40 Siege",
+      "armyId": 0,
+      "unitType": "siege_onager",
+      "count": 40,
+      "x": 163.2,
+      "z": 163.2,
+      "facing": 12.566,
+      "shape": "column",
+      "stance": "bombard"
+    },
+    {
+      "id": "min_pulse",
+      "name": "Min 1 Pulse Unit",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 1,
+      "x": 0,
+      "z": -163.2,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "skirmish",
+      "tempo": 1.25,
+      "spacing": 1.5,
+      "model": "modern_light"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 0.2,
+    "fatigueRate": 0,
+    "chargeMultiplier": 0.5,
+    "flankingBonus": 2.5,
+    "arrowLethality": 2.5,
+    "cohesionStrength": 0.2,
+    "terrainSlopeEffect": 2.5,
+    "friendlyFire": true
+  },
+  "historicalNote": {
+    "facts": [
+      "Fact 1",
+      "Fact 2",
+      "Fact 3",
+      "Fact 4",
+      "Fact 5",
+      "Fact 6",
+      "Fact 7",
+      "Fact 8",
+      "Fact 9",
+      "Fact 10",
+      "Fact 11",
+      "Fact 12"
+    ],
+    "disputed": [
+      "Disputed 1",
+      "Disputed 2",
+      "Disputed 3",
+      "Disputed 4",
+      "Disputed 5",
+      "Disputed 6",
+      "Disputed 7",
+      "Disputed 8",
+      "Disputed 9",
+      "Disputed 10",
+      "Disputed 11",
+      "Disputed 12"
+    ],
+    "reconstruction": [
+      "Reconstruction 1",
+      "Reconstruction 2",
+      "Reconstruction 3",
+      "Reconstruction 4",
+      "Reconstruction 5",
+      "Reconstruction 6",
+      "Reconstruction 7",
+      "Reconstruction 8",
+      "Reconstruction 9",
+      "Reconstruction 10",
+      "Reconstruction 11",
+      "Reconstruction 12"
+    ],
+    "abstractions": [
+      "Abstraction 1",
+      "Abstraction 2",
+      "Abstraction 3",
+      "Abstraction 4",
+      "Abstraction 5",
+      "Abstraction 6",
+      "Abstraction 7",
+      "Abstraction 8",
+      "Abstraction 9",
+      "Abstraction 10",
+      "Abstraction 11",
+      "Abstraction 12"
+    ]
+  }
+}

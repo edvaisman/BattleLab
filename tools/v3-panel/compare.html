@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>BattleLab · Courtyard formation replay</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --edge: #314146;
+        --ink: #eef4ea;
+        --muted: #b2c2c4;
+        --sand: #ffcf81;
+        --new: #7fe1c5;
+        --base: #0d161b;
+        --slate: #14232a;
+        --red: #ff9178;
+        --blue: #7bc4ff;
+      }
+      body {
+        margin: 0;
+        background: var(--base);
+        color: var(--ink);
+        font:
+          15px/1.45 system-ui,
+          -apple-system,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1080px;
+        margin: auto;
+        padding: 22px max(16px, env(safe-area-inset-right)) 44px max(16px, env(safe-area-inset-left));
+      }
+      header,
+      section.line,
+      .meta,
+      .steps,
+      .tools {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header {
+        margin-bottom: 15px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+      header small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      h1 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        letter-spacing: -0.04em;
+        margin: 0;
+        line-height: 1.16;
+      }
+      p {
+        margin: 0.35em 0 0.8em;
+        color: var(--muted);
+      }
+      button,
+      select,
+      summary {
+        min-height: 44px;
+        font: inherit;
+        color: var(--ink);
+        background: #1c2f38;
+        border: 1px solid #3e535a;
+        border-radius: 9px;
+        padding: 7px 12px;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button:hover,
+      select:hover,
+      summary:hover {
+        border-color: var(--new);
+      }
+      :focus-visible {
+        outline: 3px solid white;
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      button[aria-pressed='true'] {
+        color: var(--new);
+        border-color: var(--new);
+      }
+      select {
+        min-width: 0;
+        max-width: 100%;
+        text-overflow: ellipsis;
+      }
+      #group {
+        flex: auto;
+        width: 238px;
+        max-width: 380px;
+      }
+      .tools {
+        margin-bottom: 10px;
+        gap: 7px;
+      }
+      #play {
+        background: var(--new);
+        color: #0d2123;
+        min-width: 82px;
+        font-weight: 750;
+        border: 0;
+      }
+      #stills:empty {
+        display: none;
+      }
+      #stills {
+        justify-content: flex-start;
+      }
+      #stills button {
+        font-size: 14px;
+        padding: 6px 9px;
+        flex: auto;
+      }
+      .scores {
+        padding: 8px 12px 0;
+        font-size: 14px;
+      }
+      .space-line {
+        color: var(--sand);
+        padding: 0 10px 9px;
+        font-size: 13px;
+      }
+      .space-line:empty {
+        display: none;
+      }
+      .scores:empty {
+        display: none;
+      }
+      .scores span {
+        white-space: nowrap;
+      }
+      .controls {
+        position: relative;
+        padding: 6px 0 8px;
+        margin-bottom: 4px;
+      }
+      input[type='range'] {
+        display: block;
+        margin: 0;
+        width: 100%;
+        cursor: pointer;
+        min-height: 36px;
+        accent-color: var(--new);
+      }
+      .steps {
+        gap: 6px;
+      }
+      #clock {
+        margin-left: auto;
+        font-size: 1.12em;
+        font-weight: 650;
+      }
+      .dual {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      article,
+      .card {
+        background: var(--slate);
+        border: 1px solid var(--edge);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      article {
+        --version: var(--sand);
+      }
+      article + article {
+        --version: var(--new);
+      }
+      h2 {
+        font-size: 1rem;
+        line-height: 1.25;
+        margin: 0;
+      }
+      article h2 {
+        color: var(--version);
+      }
+      .meta {
+        padding: 10px 13px;
+      }
+      .meta span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .map {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.18;
+        background: #0c191f;
+        cursor: crosshair;
+        touch-action: manipulation;
+      }
+      .readout {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 8px 12px;
+        gap: 5px;
+      }
+      .readout b {
+        display: block;
+        color: var(--ink);
+        font-size: 1.2rem;
+        line-height: 1.2;
+        font-weight: 650;
+      }
+      .readout span,
+      .intent {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .intent {
+        border-top: 1px solid var(--edge);
+        padding: 9px 12px;
+        min-height: 42px;
+      }
+      #plot {
+        display: block;
+        width: 100%;
+        height: 108px;
+        cursor: crosshair;
+        touch-action: manipulation;
+      }
+      .card {
+        margin-top: 12px;
+        padding: 14px;
+      }
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+      .foot {
+        font-size: 13px;
+        margin: 8px 0;
+      }
+      .v6 {
+        color: var(--sand);
+      }
+      .v7 {
+        color: var(--new);
+      }
+      .visitor {
+        color: var(--red);
+      }
+      .home {
+        color: var(--blue);
+      }
+      #moments {
+        flex: 1 1 220px;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 14px;
+        width: 100%;
+        margin: 6px 0 12px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--edge);
+        text-align: right;
+        padding: 7px 4px;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        padding-left: 0;
+      }
+      td button {
+        background: transparent;
+        border: none;
+        text-align: left;
+        line-height: 1.2;
+        padding: 8px 3px;
+        width: 100%;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      tr.active,
+      tr:has(button:hover) {
+        background: #213943;
+      }
+      details {
+        margin-top: 12px;
+      }
+      summary {
+        font-weight: 650;
+        margin-bottom: 6px;
+      }
+      #results td {
+        padding: 0 4px;
+      }
+      @media (max-width: 680px) {
+        main {
+          padding: 12px max(10px, env(safe-area-inset-left)) 32px;
+        }
+        header {
+          margin-bottom: 9px;
+        }
+        header small,
+        .foot {
+          font-size: 12px;
+        }
+        body {
+          font-size: 14px;
+        }
+        .dual {
+          gap: 6px;
+        }
+        .card {
+          padding: 10px;
+        }
+        .meta {
+          padding: 7px;
+          gap: 2px 6px;
+        }
+        .meta span {
+          font-size: 11px;
+        }
+        h2 {
+          font-size: 14px;
+        }
+        .intent {
+          font-size: 12px;
+          min-height: 52px;
+          padding: 7px;
+        }
+        .readout {
+          padding: 7px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 3px;
+        }
+        .readout span {
+          font-size: 11px;
+        }
+        .readout b {
+          font-size: 16px;
+        }
+        .readout span:last-child {
+          grid-column: 1/-1;
+        }
+        .readout span:last-child b {
+          display: inline;
+          font-size: 12px;
+          margin-left: 4px;
+        }
+        .steps {
+          gap: 4px;
+        }
+        #play {
+          min-width: 60px;
+        }
+        button,
+        select {
+          padding: 6px 8px;
+        }
+        #group {
+          width: 170px;
+        }
+        #clock {
+          font-size: 1em;
+        }
+        td,
+        th {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 375px) {
+        main {
+          padding-left: 8px;
+          padding-right: 8px;
+        }
+        #clock {
+          font-size: 13px;
+        }
+        #play {
+          min-width: 51px;
+        }
+        .steps button,
+        .steps select {
+          padding: 4px 6px;
+        }
+        #clock small {
+          display: none;
+        }
+        td button {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+            <path d="M2 3h8v8H2zM2 15h8v8H2zM14 3h10v8H14z" fill="#7fe1c5" />
+            <path d="M14 15l10 4-10 4z" fill="#ffcf81" />
+          </svg>
+          BATTLELAB
+        </div>
+        <small>V3 &nbsp; / &nbsp; 10,000 people &nbsp; / &nbsp; Offline replay</small>
+      </header>
+      <h1>Grand Siege · Courtyard</h1>
+      <p id="intro">
+        Compare the same group at the same game time. Both runs start with Daring against Cautious.
+      </p>
+      <div id="stills" class="tools" aria-label="Recorded individual positions"></div>
+      <div class="tools">
+        <select id="group" aria-label="Group in both games"></select
+        ><button id="zoom" aria-pressed="false">Focus group</button>
+        <button id="places" hidden aria-pressed="false">Show places</button>
+        <button
+          id="crowd"
+          hidden
+          aria-controls="group boards"
+          title="Find the group with the most contested places in rule 9"
+        >
+          Find crowding
+        </button>
+      </div>
+      <div class="dual" id="boards"></div>
+      <div class="controls">
+        <input id="seek" type="range" min="0" step="1" aria-label="Game time in ticks" />
+        <div class="steps">
+          <button id="play">Play</button><button id="prev" aria-label="Back one second">−1 s</button
+          ><button id="next" aria-label="Forward one second">+1 s</button>
+          <select id="speed" aria-label="Replay speed">
+            <option value=".5">½×</option>
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="4" selected>4×</option>
+            <option value="10">10×</option>
+          </select>
+          <output id="clock" aria-live="off"></output>
+        </div>
+      </div>
+      <p class="foot" id="legend">
+        <span class="visitor">Coral visitors</span> · <span class="home">Blue garrison</span> · White ring
+        marks the selected group. Arrows show facing and curves trace the last 12 seconds. Tap a group to
+        follow it.
+      </p>
+      <div class="card">
+        <section class="line">
+          <h2>Distance from assigned places</h2>
+          <span><b class="v6"></b> &nbsp; <b class="v7"></b></span>
+        </section>
+        <canvas
+          id="plot"
+          aria-label="Selected group’s mean distance from assigned places over time. Tap to seek."
+        ></canvas>
+        <div class="tools">
+          <select id="moments" aria-label="Jump to a regroup attempt"></select
+          ><button id="go">Show attempt</button>
+        </div>
+        <p id="event" aria-live="polite"></p>
+        <p class="foot">
+          The dashed line marks four board units. A group also needs 65% cohesion to count as assembled. The
+          last sample stays on screen when one game ends.
+        </p>
+      </div>
+      <div class="card" id="room" hidden>
+        <h2>Space between friendly groups</h2>
+        <div class="tools">
+          <select id="side" aria-label="Team to compare">
+            <option value="0">Visitors</option>
+            <option value="1">Garrison</option>
+          </select>
+          <select id="slice" aria-label="Time to compare">
+            <option value="matched">Whole game</option>
+            <option value="approach">First two minutes</option>
+            <option value="later">After two minutes</option>
+          </select>
+        </div>
+        <p id="sample-note"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Matched measurements</th>
+              <th class="v6"></th>
+              <th class="v7"></th>
+            </tr>
+          </thead>
+          <tbody id="room-stats"></tbody>
+          <tbody>
+            <tr>
+              <th>Full game</th>
+              <th class="v6"></th>
+              <th class="v7"></th>
+            </tr>
+          </tbody>
+          <tbody id="room-totals"></tbody>
+        </table>
+        <details>
+          <summary>How to read the counts</summary>
+          <p>
+            A shared place lies within one board unit of another friendly group's assigned place. A contested
+            return means the assigned person is at least four units away and their closest neighbor at that
+            place is from another friendly group, less than one unit away. The two measures can overlap. A
+            person passing through can count. For a large gap, the closest person within one unit can instead
+            belong to the same group or the other side. These rows use all matched members as the denominator.
+          </p>
+          <p>
+            Matched measurements use the same groups at the same seconds, with both sides of each comparison
+            weighted by the smaller active group size. A group is mixed wherever its members have someone from
+            another friendly group within 1.6 units. A large gap is four units or more. Distance is capped at
+            fifty units per person. Each lasting regroup stayed formed for at least five seconds. People can
+            leave play earlier in one game, so the full game counts also include unmatched observations.
+          </p>
+        </details>
+      </div>
+      <div class="card">
+        <h2 id="window"></h2>
+        <p id="paired"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Both teams</th>
+              <th class="v6"></th>
+              <th class="v7"></th>
+            </tr>
+          </thead>
+          <tbody id="stats"></tbody>
+        </table>
+        <p id="groupstats"></p>
+        <details>
+          <summary>Find a group by its average distance</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>Seconds</th>
+                <th class="v6"></th>
+                <th class="v7"></th>
+              </tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+        </details>
+      </div>
+      <div class="card">
+        <h2>Full runs</h2>
+        <p id="full"></p>
+        <details>
+          <summary>What the recording shows</summary>
+          <p>
+            These are two simulated games with the same starting positions and no player orders. Each arrow
+            stands for a group. Positions between half-second samples are interpolated. Counts, assigned place
+            error, cohesion and orders come from the latest available sample. Attempt boundaries come from the
+            simulation log.
+          </p>
+          <p>
+            Each pair compares the same group on the same whole second while people remain and neither group
+            has a withdrawal order. Each group counts once regardless of size. The timeline also shows
+            movement outside the matched window. Long and short games can have different averages.
+          </p>
+          <p>
+            Positions and distances are rounded to sixteenths of a board unit and cohesion to thousandths.
+            Assembly ranges allow for rounding on both thresholds. These are game observations from one setup.
+            They do not establish balance.
+          </p>
+        </details>
+      </div>
+    </main>
+    <script type="application/json" id="comparison">
+      __MATCHED_TAPES__
+    </script>
+    <script>
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const el = (name, parent, value, cls) => {
+        const node = document.createElement(name);
+        if (value !== undefined) node.textContent = value;
+        if (cls) node.className = cls;
+        parent.appendChild(node);
+        return node;
+      };
+      const { arms, report, space } = JSON.parse($('comparison').textContent);
+      const { groups, rate, groupStride: stride, interval } = arms[0].tape;
+      const classic = !!arms[0].stills;
+      let stillTick = null,
+        showPlaces = false;
+      const legend = $('legend').textContent;
+      if (classic) {
+        $('intro').textContent =
+          'Same 10,000 people and eight-minute clock. Tap a time for individual positions, or play to follow the groups.';
+        document.querySelector('h1').textContent = 'Grand Siege · Inside the courtyard';
+      }
+      if (space) {
+        $('places').hidden = false;
+        $('room').hidden = false;
+        $('places').onclick = () => {
+          showPlaces = !showPlaces;
+          $('places').setAttribute('aria-pressed', String(showPlaces));
+          $('places').textContent = showPlaces ? 'Show people' : 'Show places';
+          draw();
+        };
+        $('crowd').hidden = false;
+        $('crowd').onclick = () => {
+          const positions = sample(arms[1]).still?.places;
+          if (!positions) return;
+          let best = -1,
+            group = 0;
+          for (const [i, places] of positions.entries()) {
+            let n = 0;
+            for (let j = 2; j < places.length; j += 3) if (places[j] & 2) n++;
+            if (n > best) {
+              best = n;
+              group = i;
+            }
+          }
+          if (best <= 0) return;
+          if (!showPlaces) $('places').click();
+          if (!zoomed) $('zoom').click();
+          select(group);
+        };
+        document.querySelector('h1').textContent = 'Grand Siege · Making room';
+        $('intro').textContent =
+          'Pick a time to compare people and their assigned places. Find crowding selects the group with the most contested places in rule 9. Play follows both games on one clock.';
+      }
+      for (const [index, arm] of arms.entries())
+        for (const node of document.querySelectorAll('.v' + (6 + index)))
+          node.textContent = 'R' + arm.revision;
+      $('window').textContent = 'First ' + report.seconds + ' seconds in both games';
+      const maximum = Math.max(...arms.map((a) => a.tape.end));
+      const colors = ['#ff9178', '#7bc4ff'],
+        lines = ['#ffcf81', '#7fe1c5'];
+      const clock = (t) =>
+        Math.floor(t / (60 * rate)) +
+        ':' +
+        String(Math.floor(t / rate) % 60).padStart(2, '0') +
+        '.' +
+        String(Math.floor(t % rate) * 5).padStart(2, '0');
+      const number = (x) => x.toLocaleString('en-US');
+      const pct = (n, d) => ((100 * n) / d).toFixed(1) + '%';
+      const label = (i) => (groups[i].side ? 'Garrison' : 'Visitors') + ' · ' + groups[i].name;
+      const views = arms.map((a) => {
+        const item = el('article', $('boards'));
+        const header = el('div', item, undefined, 'meta');
+        el('h2', header, 'Rule ' + a.revision);
+        const state = el('span', header);
+        const canvas = el('canvas', item, undefined, 'map');
+        canvas.setAttribute('aria-label', 'Group positions for rule ' + a.revision);
+        const scores = el('div', item, undefined, 'scores');
+        const stats = el('div', item, undefined, 'readout');
+        const fields = ['Distance', 'Cohesion', 'Present'].map((t) => el('b', el('span', stats, t)));
+        const intent = el('div', item, undefined, 'intent');
+        const room = space ? el('div', item, undefined, 'space-line') : null;
+        return { canvas, state, fields, intent, scores, room, hits: [] };
+      });
+      const tableRow = (name, left, right) => {
+        const tr = el('tr', $('stats'));
+        [name, left, right].forEach((s) => el('td', tr, s));
+      };
+      if (space) {
+        const updateRoom = () => {
+          const side = Number($('side').value);
+          const paired = space.teams[side][$('slice').value];
+          const full = arms.map((a) => a.summary.ordinary[side]);
+          $('sample-note').textContent =
+            number(paired[0].seconds) +
+            ' group observations · ' +
+            number(paired[0].members) +
+            ' person-seconds per game. Excludes relay and support groups.';
+          $('room-stats').replaceChildren();
+          $('room-totals').replaceChildren();
+          const line = (title, values, section = 'room-totals') => {
+            const tr = el('tr', $(section));
+            [title, ...values].forEach((v) => el('td', tr, v));
+          };
+          for (const [k, name] of [
+            ['shared', 'Shared places'],
+            ['ally', 'Contested returns'],
+            ['mixed', 'Mixed with another group'],
+            ['far', 'Large gaps'],
+            ['same', 'Large gap · own group near place'],
+            ['other', 'Large gap · rival near place'],
+          ])
+            line(
+              name,
+              paired.map((r) => pct(r[k], 1)),
+              'room-stats',
+            );
+          line(
+            'Mean distance',
+            paired.map((r) => r.error.toFixed(2)),
+            'room-stats',
+          );
+          line(
+            'Active person-seconds',
+            space.teams[side].all.map((r) => number(r.members)),
+          );
+          line(
+            'Reached objective',
+            full.map((a) => number(a.arrived)),
+          );
+          line(
+            'Reached inner half',
+            full.map((a) => number(a.inner)),
+          );
+          line(
+            'Lasting regroups',
+            full.map((a) => a.durable + ' of ' + a.orders),
+          );
+          line(
+            'Regroup timeouts',
+            full.map((a) => a.timeouts),
+          );
+          line(
+            'Gate person-seconds¹',
+            arms.map((a) => number(a.summary.gateSeconds)),
+          );
+        };
+        $('side').onchange = $('slice').onchange = updateRoom;
+        updateRoom();
+        el(
+          'p',
+          $('room'),
+          '¹ Includes all active groups from both sides within ten units of the wall and thirty of the gate center.',
+          'foot',
+        );
+      }
+      const summary = [report.left, report.right];
+      const ratio = (s, n) => pct(s.definite, n) + '–' + pct(s.possible, n);
+      $('paired').textContent =
+        number(report.samples) +
+        ' matched group observations. Smaller distances mean people are closer to their assigned places.';
+      tableRow('Mean distance', ...summary.map((r) => r.meanError.toFixed(2)));
+      tableRow('Assembled', ...summary.map((r) => ratio(r, report.samples)));
+      tableRow('Regroups started', ...report.runs.map((r) => r.started));
+      tableRow(
+        'Reassembled by ' + clock(report.seconds * rate).slice(0, -3),
+        ...report.runs.map((r) => r.joined),
+      );
+      if (classic) {
+        tableRow('Still together 5 s later', ...arms.map((a) => a.summary.durable));
+        tableRow('Expired attempts', ...arms.map((a) => a.summary.timeouts));
+        tableRow('Visitors in inner half¹', ...arms.map((a) => number(a.summary.ordinary[0].inner)));
+        tableRow(
+          'Specialist close actions',
+          ...arms.map((a) => a.summary.specialists[0].close + a.summary.specialists[1].close),
+        );
+        tableRow('Garrison markers', ...arms.map((a) => number(a.summary.specialists[1].spent)));
+        el(
+          'p',
+          $('paired').parentNode,
+          '¹ Counts each ordinary visitor seen within half the objective radius once, sampling every game second. Specialist groups are excluded.',
+          'foot',
+        );
+      }
+      $('full').textContent =
+        arms
+          .map(
+            ({ revision, summary: s, tape: t }) =>
+              'Rule ' +
+              revision +
+              ' ended at ' +
+              clock(t.end) +
+              ' with ' +
+              s.joined +
+              ' of ' +
+              s.orders +
+              ' regroups completed.',
+          )
+          .join(' ') +
+        (space
+          ? ' The garrison held in both games. Compare gate time, arrivals and active numbers together. This single setup cannot establish balance.'
+          : classic
+            ? ' The garrison held in both runs. Even with better overall recovery, the visiting groups still struggled to reform.'
+            : ' The visitors won both runs. Across their full durations, assembled observations fell from 60% to 57%. Rule 7 had 52 timed-out attempts.');
+      let id = 1,
+        t = 0,
+        playing = false,
+        prior,
+        zoomed = false;
+      const rows = groups.map((g, i) => {
+        $('group').add(new Option(label(i) + ' · ' + g.initial, i));
+        const row = el('tr', $('results'));
+        const r = report.byGroup[i];
+        const link = el('button', el('td', row), label(i), g.side ? 'home' : 'visitor');
+        link.onclick = () => {
+          select(i);
+          $('group').scrollIntoView({ block: 'start' });
+          $('group').focus({ preventScroll: true });
+        };
+        el('td', row, r.samples);
+        for (const arm of [r.left, r.right]) el('td', row, arm.meanError?.toFixed(2) ?? '—');
+        return row;
+      });
+      const clamp = (v, l, r) => Math.max(l, Math.min(r, v));
+      function ctxFor(c) {
+        const w = c.clientWidth,
+          h = c.clientHeight,
+          d = Math.min(devicePixelRatio || 1, 2);
+        if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) {
+          c.width = Math.round(w * d);
+          c.height = Math.round(h * d);
+        }
+        const ctx = c.getContext('2d');
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        return { ctx, w, h };
+      }
+      function sample(a) {
+        const { frames, end } = a.tape,
+          tick = Math.min(t, end);
+        const index = tick === end ? frames.length - 1 : Math.floor(tick / interval);
+        const still = stillTick === tick ? a.stills?.find((s) => s.frame.tick === tick) : null;
+        if (still)
+          return {
+            frame: still.frame,
+            next: still.frame,
+            weight: 0,
+            index,
+            value: (k) => still.frame.buffer[k],
+            still,
+          };
+        const frame = frames[index],
+          next = frames[index + 1] || frame;
+        const weight = index === frames.length - 1 ? 0 : (tick - frame.tick) / (next.tick - frame.tick);
+        const value = (k) => frame.buffer[k] + (next.buffer[k] - frame.buffer[k]) * weight;
+        return { frame, next, weight, index, value };
+      }
+      function drawBoard(a, num, s, center) {
+        const { tape } = a,
+          { frame: f, next, value, index, weight } = s;
+        const { state, fields, canvas, intent, hits } = views[num],
+          k = id * stride;
+        state.textContent =
+          t >= tape.end
+            ? 'Final ' + clock(tape.end)
+            : f.leader < 0
+              ? 'No control'
+              : (f.leader ? 'Garrison' : 'Visitors') + ' · ' + (f.held / rate).toFixed(1) + ' s';
+        const active = f.buffer[k + 3];
+        fields[0].textContent = active ? (f.buffer[k + 10] / 16).toFixed(2) : '—';
+        fields[1].textContent = active ? Math.round(f.buffer[k + 4] / 10) + '%' : '—';
+        fields[2].textContent = number(active) + ' / ' + groups[id].initial;
+        intent.textContent = active ? tape.intents[f.buffer[k + 7]] : 'Group out of play';
+        const { scores, room } = views[num];
+        if (room) {
+          const slots = s.still?.places[id];
+          if (!slots) room.textContent = '';
+          else if (!slots.length) room.textContent = 'No active members';
+          else {
+            let shared = 0,
+              contested = 0;
+            for (let n = 2; n < slots.length; n += 3) {
+              if (slots[n] & 1) shared++;
+              if (slots[n] & 2) contested++;
+            }
+            room.textContent =
+              number(slots.length / 3) +
+              ' places · ' +
+              number(shared) +
+              ' shared · ' +
+              number(contested) +
+              ' contested';
+          }
+        }
+        const scoreKey = f.tick + '-' + !!s.still;
+        if (classic && scores.dataset.key !== scoreKey) {
+          scores.dataset.key = scoreKey;
+          const scoreLine = (title, data) => {
+            const row = el('div', scores, title + ' · ');
+            el('span', row, number(data[0]) + ' visitors', 'visitor');
+            row.append(' · ');
+            el('span', row, number(data[1]) + ' garrison', 'home');
+          };
+          scores.replaceChildren();
+          scoreLine('Inside', f.inside);
+          if (s.still) scoreLine('At gate', s.still.gate);
+        }
+        if (classic && (groups[id].role === 'relay' || groups[id].role === 'support'))
+          intent.textContent += ' · ' + number(f.buffer[k + 13]) + ' markers used';
+        const { ctx, w, h } = ctxFor(canvas);
+        const m = Math.min(w / center.width, h / center.height);
+        const X = (x) => w / 2 + (x - center.x) * m,
+          Z = (z) => h / 2 + (z - center.z) * m;
+        function line(x, z, u, v, c, l) {
+          ctx.beginPath();
+          ctx.moveTo(X(x), Z(z));
+          ctx.lineTo(X(u), Z(v));
+          ctx.lineWidth = l;
+          ctx.strokeStyle = c;
+          ctx.stroke();
+        }
+        for (let n = -360; n <= 360; n += 40) {
+          line(n, -360, n, 360, '#1a2c32', 0.8);
+          line(-360, n, 360, n, '#1a2c32', 0.8);
+        }
+        for (const z of tape.zones) {
+          ctx.beginPath();
+          ctx.arc(X(z.x), Z(z.z), m * z.radius, 0, 2 * Math.PI);
+          const c = colors[f.leader] || '#dabe89';
+          ctx.fillStyle = c + '14';
+          ctx.fill();
+          ctx.strokeStyle = c;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+        for (const b of tape.walls)
+          if (!f.open.includes(b.id)) line(b.x0, b.z0, b.x1, b.z1, '#8a9b9f', clamp(m * 4, 2, 6));
+        if (s.still) {
+          hits.length = 0;
+          const dot = clamp(m * 0.86, 1, 3.25);
+          const drawPeople = (p, i) => {
+            const selected = i === id;
+            ctx.fillStyle = selected ? '#ffffff' : colors[groups[i].side];
+            const size = selected ? dot * 1.24 : dot;
+            for (let j = 0; j < p.length; j += 2) {
+              const x = X(p[j] / 16),
+                y = Z(p[j + 1] / 16);
+              if (x < 0 || x > w || y < 0 || y > h) continue;
+              ctx.fillRect(x - size / 2, y - size / 2, size, size);
+              hits.push({ x, y, i });
+            }
+          };
+          const overlay = showPlaces && s.still.places;
+          s.still.bodies.forEach((p, i) => {
+            if (i !== id) drawPeople(p, i);
+          });
+          if (overlay) {
+            const slots = overlay[id],
+              people = s.still.bodies[id];
+            for (let n = 0, j = 0; n < slots.length; n += 3, j += 2) {
+              if (slots[n + 2] & 2)
+                line(people[j] / 16, people[j + 1] / 16, slots[n] / 16, slots[n + 1] / 16, '#ffcd6d66', 0.75);
+            }
+            const size = Math.max(2, dot * 1.3);
+            for (let n = 0; n < slots.length; n += 3) {
+              const x = X(slots[n] / 16),
+                y = Z(slots[n + 1] / 16);
+              ctx.fillStyle = slots[n + 2] & 2 ? '#ffcb59' : '#ffffff';
+              ctx.fillRect(x - size / 2, y - size / 2, size, size);
+              hits.push({ x, y, i: id });
+            }
+          } else drawPeople(s.still.bodies[id], id);
+          return;
+        }
+        if (active) {
+          ctx.beginPath();
+          for (let j = Math.max(0, index - Math.round((12 * rate) / interval)); j <= index; j++) {
+            const b = tape.frames[j].buffer;
+            ctx.lineTo(X(b[k] / 16), Z(b[k + 1] / 16));
+          }
+          ctx.lineTo(X(value(k) / 16), Z(value(k + 1) / 16));
+          ctx.strokeStyle = '#ffffffaa';
+          ctx.lineWidth = 2.1;
+          ctx.stroke();
+        }
+        hits.length = 0;
+        function marker(i) {
+          const q = i * stride;
+          if (!f.buffer[q + 3]) return;
+          const x = X(value(q) / 16),
+            y = Z(value(q + 1) / 16);
+          const r = clamp(w / 58, 3.3, 9) * (i === id ? 1.3 : 1);
+          const a = f.buffer[q + 2] / 10000,
+            d = next.buffer[q + 2] / 10000 - a;
+          const c = colors[groups[i].side];
+          hits.push({ x, y, i });
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(-a - Math.atan2(Math.sin(d), Math.cos(d)) * weight);
+          if (i === id) {
+            ctx.beginPath();
+            ctx.arc(0, 0, r + 4, 0, 2 * Math.PI);
+            ctx.fillStyle = '#12202f';
+            ctx.fill();
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = '#fff';
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.moveTo(0, 1.22 * r);
+          ctx.lineTo(-r, -r);
+          ctx.lineTo(0, -r * 0.6);
+          ctx.lineTo(r, -r);
+          ctx.closePath();
+          ctx.fillStyle = c;
+          ctx.fill();
+          ctx.strokeStyle = '#101b20';
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+          ctx.restore();
+        }
+        groups.forEach((g, i) => {
+          if (i !== id) marker(i);
+        });
+        marker(id);
+      }
+      let peak = 0,
+        moments = [];
+      function trace() {
+        const { ctx, w, h } = ctxFor($('plot'));
+        const X = (tick) => 6 + ((w - 12) * tick) / maximum,
+          Y = (e) => h - 18 - ((h - 32) * e) / peak;
+        ctx.fillStyle = '#0c191f';
+        ctx.fillRect(6, 6, w - 12, h - 24);
+        ctx.fillStyle = '#ffffff0a';
+        ctx.fillRect(X(arms[0].tape.end), 6, w - X(arms[0].tape.end) - 6, h - 24);
+        ctx.beginPath();
+        ctx.moveTo(6, Y(4));
+        ctx.lineTo(w - 6, Y(4));
+        ctx.setLineDash([3, 4]);
+        ctx.strokeStyle = '#869ca3';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        for (const [i, a] of arms.entries()) {
+          ctx.beginPath();
+          for (const f of a.tape.frames)
+            if (f.buffer[id * stride + 3]) ctx.lineTo(X(f.tick), Y(f.buffer[id * stride + 10] / 16));
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = lines[i];
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#a1b5bc';
+        ctx.font = '11px system-ui';
+        for (let s = 0; s <= maximum / rate; s += 120)
+          ctx.fillText(Math.floor(s / 60) + ':00', X(s * rate), h - 3);
+        ctx.fillStyle = '#ecf7ff';
+        ctx.fillRect(X(t) - 0.75, 3, 1.5, h - 17);
+        ctx.fillText(peak, 8, 13);
+      }
+      function draw() {
+        const pair = arms.map(sample),
+          k = id * stride;
+        const coords = pair.map((s) => [s.value(k) / 16, s.value(k + 1) / 16]);
+        const [[x, z], [u, v]] = coords;
+        // Both canvases have exactly the same camera, even when the two groups diverge.
+        const center = zoomed
+          ? {
+              x: (x + u) / 2,
+              z: (z + v) / 2,
+              width: Math.max(150, Math.abs(x - u) + 85),
+              height: Math.max(128, Math.abs(z - v) + 85),
+            }
+          : pair[0].still
+            ? { x: 0, z: space && t <= 2400 ? -8 : -71, width: 218, height: 211 }
+            : { x: 0, z: -28, width: 580, height: 490 };
+        if (classic) {
+          $('places').disabled = $('crowd').disabled = !pair[0].still;
+          const text = pair[0].still
+            ? showPlaces
+              ? 'White squares show assigned places for the selected group. Gold lines connect contested places to their assigned people. Other groups stay at their actual positions.'
+              : 'Individual positions at ' +
+                clock(t) +
+                '. White marks the selected group, coral the other visitors and blue the garrison. Tap a dot to select its group. The gate count includes active people within 10 units of the wall and 30 of its center.'
+            : legend;
+          if ($('legend').textContent !== text) $('legend').textContent = text;
+          for (const button of $('stills').children)
+            button.setAttribute(
+              'aria-pressed',
+              String(
+                button.dataset.tick === 'groups'
+                  ? stillTick === null
+                  : Number(button.dataset.tick) === stillTick,
+              ),
+            );
+        }
+        arms.forEach((a, i) => drawBoard(a, i, pair[i], center));
+        trace();
+        $('clock').textContent = clock(t);
+        $('seek').value = Math.floor(t);
+        $('seek').setAttribute('aria-valuetext', clock(t));
+        $('prev').disabled = t <= 0;
+        $('next').disabled = t >= maximum;
+      }
+      let pending;
+      function play(on) {
+        cancelAnimationFrame(pending);
+        playing = on;
+        $('play').textContent = on ? 'Pause' : t === maximum ? 'Replay' : 'Play';
+        if (on) {
+          stillTick = null;
+          prior = performance.now();
+          pending = requestAnimationFrame(advance);
+        }
+      }
+      function advance(now) {
+        if (!playing) return;
+        t = clamp(
+          t + (Math.max(0, Math.min(now - prior, 150)) * rate * Number($('speed').value)) / 1000,
+          0,
+          maximum,
+        );
+        prior = now;
+        draw();
+        if (t >= maximum) play(false);
+        else pending = requestAnimationFrame(advance);
+      }
+      function jump(tick, still = false) {
+        stillTick = still ? tick : null;
+        t = clamp(Math.round(tick), 0, maximum);
+        play(false);
+        draw();
+      }
+      function select(i) {
+        id = i;
+        $('group').value = i;
+        rows.forEach((r, j) => r.classList.toggle('active', i === j));
+        const r = report.byGroup[i];
+        $('groupstats').textContent =
+          label(i) +
+          ' met the formation target in about ' +
+          r.left.assembled +
+          ' of ' +
+          r.samples +
+          ' shared seconds under rule ' +
+          arms[0].revision +
+          ' and ' +
+          r.right.assembled +
+          ' under rule ' +
+          arms[1].revision +
+          '.';
+        peak = Math.ceil(
+          Math.max(6, ...arms.flatMap((a) => a.tape.frames.map((f) => f.buffer[i * stride + 10] / 16))),
+        );
+        moments = arms
+          .flatMap((a) =>
+            a.attempts.filter((o) => o.group === id).map((o) => ({ ...o, revision: a.revision })),
+          )
+          .sort((a, b) => a.start.tick - b.start.tick);
+        const list = $('moments');
+        list.replaceChildren();
+        for (const [index, o] of moments.entries())
+          list.add(
+            new Option(
+              'R' +
+                o.revision +
+                ' · ' +
+                clock(o.start.tick) +
+                (o.rejoined ? ' · Reassembled' : ' · Unresolved'),
+              index,
+            ),
+          );
+        list.disabled = $('go').disabled = !moments.length;
+        if (!moments.length) list.add(new Option('No regroups for this group'));
+        $('event').textContent = '';
+        jump(t, stillTick === t);
+      }
+      function show() {
+        const a = moments[Number($('moments').value)];
+        if (!a) return;
+        jump(a.start.tick);
+        const shift = (p) => Math.hypot(p.x - p.guideX, p.z - p.guideZ).toFixed(1);
+        $('event').textContent =
+          'Rule ' +
+          a.revision +
+          ' · ' +
+          clock(a.start.tick) +
+          ' to ' +
+          clock(a.end.tick) +
+          '. Mean distance changed from ' +
+          a.start.error.toFixed(2) +
+          ' to ' +
+          a.end.error.toFixed(2) +
+          '. The guide was ' +
+          shift(a.start) +
+          ' units from the group center at the start and ' +
+          shift(a.end) +
+          ' at the end. ' +
+          (a.rejoined
+            ? 'The group reassembled.'
+            : 'The game recorded no return to formation for this attempt.');
+      }
+      $('go').onclick = show;
+      $('moments').onchange = show;
+      $('group').onchange = (e) => select(Number(e.target.value));
+      $('zoom').onclick = () => {
+        zoomed = !zoomed;
+        $('zoom').setAttribute('aria-pressed', String(zoomed));
+        $('zoom').textContent = zoomed ? 'Full court' : 'Focus group';
+        draw();
+      };
+      $('seek').max = maximum;
+      $('seek').oninput = (e) => jump(Number(e.target.value));
+      $('plot').onclick = (e) => {
+        const box = e.currentTarget.getBoundingClientRect();
+        jump(((e.clientX - box.left - 6) / (box.width - 12)) * maximum);
+      };
+      $('prev').onclick = () => jump(t - rate);
+      $('next').onclick = () => jump(t + rate);
+      $('play').onclick = () => {
+        if (t === maximum) t = 0;
+        play(!playing);
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) play(false);
+      });
+      for (const view of views)
+        view.canvas.onclick = (e) => {
+          const r = view.canvas.getBoundingClientRect();
+          let best = 22 * 22,
+            pick = -1;
+          const u = e.clientX - r.left,
+            v = e.clientY - r.top;
+          for (const p of view.hits) {
+            const d = (p.x - u) ** 2 + (p.y - v) ** 2;
+            if (d < best) {
+              best = d;
+              pick = p.i;
+            }
+          }
+          if (pick >= 0) select(pick);
+        };
+      window.addEventListener('resize', draw);
+      select(id);
+      if (classic) {
+        for (const { frame } of arms[0].stills) {
+          const button = el('button', $('stills'), clock(frame.tick).replace(/\.00$/, ''));
+          button.dataset.tick = frame.tick;
+          button.setAttribute('aria-label', 'Show people at ' + clock(frame.tick));
+          button.onclick = () => jump(frame.tick, true);
+        }
+        const motion = el('button', $('stills'), 'Groups');
+        motion.dataset.tick = 'groups';
+        motion.onclick = () => jump(t);
+        jump(space ? 1200 : 8358, true);
+      } else if (moments.length) show();
+    </script>
+  </body>
+</html>

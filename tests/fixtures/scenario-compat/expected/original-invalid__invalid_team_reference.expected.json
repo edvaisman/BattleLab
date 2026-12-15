@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "caseId": "invalid_team_reference",
+  "kind": "original_invalid",
+  "sourceSha256": "1a67ae1878ef4b089a9c7f4fe3251ff90e66093981f59be76832858e0074a3bd",
+  "sourceByteLength": 1419,
+  "expectedOutcome": "reject",
+  "description": "Formation uses out-of-range armyId 2, leaving army 1 with no formations.",
+  "expectedNormalizations": [],
+  "expectedErrorPatterns": [
+    "armyId must be 0 or 1",
+    "Each army needs at least one formation"
+  ]
+}

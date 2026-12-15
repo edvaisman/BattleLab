@@ -1,4 +1,5 @@
 export * from './rng.js';
+export * from './digest.js';
 export * from './types.js';
 export * from './spatialGrid.js';
 export * from './formationMath.js';
@@ -6,3 +7,10 @@ export * from './BattleSimulation.js';
 export * from './deployment.js';
 export * from './command.js';
 export * from './maneuver.js';
+export * from './v3/objective.js';
+export * from './v3/policy.js';
+export * from './v3/state.js';
+export * from './v3/mission.js';
+export { shotWindow, partnerReady, resolveImpact } from './v3/combat.js';
+export { taskNames, type FieldEvent, type FieldGroup, type Situation } from './v3/fieldState.js';
+export { squareAmount, currentWidth } from './v3/shape.js';

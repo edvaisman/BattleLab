@@ -1,0 +1,356 @@
+{
+  "engine": "command-v1",
+  "source": "9385cc1",
+  "rules": 11,
+  "case": "mixed",
+  "seed": 1000001,
+  "setup": "v3_ridge",
+  "setupRevision": 11,
+  "sha256": "4a3515a94d7c0c98c73654320fc285bf025207a645710e7d9d741b2d0cb5212e",
+  "orders": 0,
+  "tick": 2071,
+  "reason": "capture",
+  "winner": 0,
+  "digest": "24d624f90d5d944a",
+  "individuallySimulated": 5000,
+  "groups": 28,
+  "peakFlights": 402,
+  "capacityRefusals": 0,
+  "unspentOnRemovedMembers": 0,
+  "sides": [
+    {
+      "starting": 3000,
+      "present": 2971,
+      "withdrawn": 0,
+      "lost": 29,
+      "inside": 2025,
+      "peakInside": 2035,
+      "changes": 0,
+      "budget": 17600,
+      "shots": 11555,
+      "remaining": 6045,
+      "close": 2038,
+      "paired": 0,
+      "movingShots": 3279,
+      "supporting": 6487,
+      "maneuvers": 1,
+      "reachedSide": 1,
+      "stations": 29,
+      "runs": 28,
+      "impacts": 67,
+      "braced": 0,
+      "recovered": 25,
+      "guarded": 561,
+      "guardSaved": 2029.52,
+      "suppressionSamples": 0,
+      "reshaped": 284
+    },
+    {
+      "starting": 2000,
+      "present": 1280,
+      "withdrawn": 0,
+      "lost": 720,
+      "inside": 875,
+      "peakInside": 1251,
+      "changes": 11,
+      "budget": 0,
+      "shots": 0,
+      "remaining": 0,
+      "close": 2202,
+      "paired": 0,
+      "movingShots": 0,
+      "supporting": 0,
+      "maneuvers": 0,
+      "reachedSide": 0,
+      "stations": 0,
+      "runs": 0,
+      "impacts": 0,
+      "braced": 37,
+      "recovered": 0,
+      "guarded": 5707,
+      "guardSaved": 50077.31,
+      "suppressionSamples": 1227,
+      "reshaped": 304
+    }
+  ],
+  "turns": [
+    {
+      "group": 3,
+      "partner": 6,
+      "observed": 1237,
+      "issued": 1260,
+      "start": [
+        -55.5,
+        -10.04
+      ],
+      "approach": [
+        -62.66,
+        -27.31
+      ],
+      "arrived": 1714,
+      "actual": [
+        -58.38,
+        -23.7
+      ],
+      "closeAtArrival": 0
+    }
+  ],
+  "causal": {
+    "source": "Hill guard 2",
+    "responder": "Hill guard 10",
+    "action": {
+      "launch": {
+        "tick": 695,
+        "group": 4,
+        "sighting": 695,
+        "intent": "relay",
+        "left": 11,
+        "x": -78.91,
+        "z": -18.4
+      },
+      "impact": {
+        "tick": 710,
+        "group": 19,
+        "kind": "effect",
+        "text": "Ranged contact · 7 HP · 8 prevented",
+        "member": 3221,
+        "counterpart": 703
+      }
+    },
+    "response": {
+      "tick": 960,
+      "from": 19,
+      "to": 27,
+      "losses": 1,
+      "observed": 940,
+      "delivery": 960,
+      "reason": "pressure",
+      "reportEffect": 938,
+      "initial": [
+        -57.21,
+        -103.96
+      ],
+      "oldGoal": [
+        -33.93,
+        -83.06
+      ],
+      "goal": [
+        -20.36,
+        -68.24
+      ],
+      "firstInside": 960,
+      "peakInside": 200,
+      "progress": 40.63,
+      "firstAct": 1903,
+      "handoverTick": 1450
+    },
+    "events": [
+      {
+        "tick": 8,
+        "group": 27,
+        "kind": "tactic",
+        "text": "join · Move into supporting distance while held in reserve"
+      },
+      {
+        "tick": 10,
+        "group": 19,
+        "kind": "tactic",
+        "text": "join · Retain control through the deadline"
+      },
+      {
+        "tick": 420,
+        "group": 19,
+        "kind": "observe",
+        "text": "First occupied front in view",
+        "counterpart": 4
+      },
+      {
+        "tick": 690,
+        "group": 19,
+        "kind": "tactic",
+        "text": "guard · Visible pressure · turn protected side forward"
+      },
+      {
+        "tick": 710,
+        "group": 19,
+        "kind": "effect",
+        "text": "Ranged contact · 7 HP · 8 prevented",
+        "member": 3221,
+        "counterpart": 703
+      },
+      {
+        "tick": 760,
+        "group": 19,
+        "kind": "tactic",
+        "text": "join · Keep control of assigned ground"
+      },
+      {
+        "tick": 885,
+        "group": 19,
+        "kind": "effect",
+        "text": "First loss after 114 contacts",
+        "member": 3201,
+        "counterpart": 720
+      },
+      {
+        "tick": 940,
+        "group": 19,
+        "kind": "setback",
+        "text": "pressure · 199 active, 1 lost"
+      },
+      {
+        "tick": 958,
+        "group": 27,
+        "kind": "observe",
+        "text": "First occupied front in view",
+        "counterpart": 8
+      },
+      {
+        "tick": 960,
+        "group": 27,
+        "kind": "tactic",
+        "text": "contest · Align with the occupied front"
+      },
+      {
+        "tick": 960,
+        "group": 27,
+        "kind": "revision",
+        "text": "Relieve · pressure reported by Hill guard 2 · 1.0 s old",
+        "counterpart": 19
+      },
+      {
+        "tick": 1198,
+        "group": 27,
+        "kind": "tactic",
+        "text": "join · Ignore a diversion outside the assignment"
+      },
+      {
+        "tick": 1450,
+        "group": 19,
+        "kind": "revision",
+        "text": "Relief reached the line · handing over",
+        "counterpart": 27
+      }
+    ]
+  },
+  "responses": [
+    {
+      "tick": 960,
+      "from": 19,
+      "to": 27,
+      "losses": 1,
+      "observed": 940,
+      "delivery": 960,
+      "reason": "pressure",
+      "reportEffect": 938,
+      "initial": [
+        -57.21,
+        -103.96
+      ],
+      "oldGoal": [
+        -33.93,
+        -83.06
+      ],
+      "goal": [
+        -20.36,
+        -68.24
+      ],
+      "firstInside": 960,
+      "peakInside": 200,
+      "progress": 40.63,
+      "firstAct": 1903,
+      "handoverTick": 1450
+    },
+    {
+      "tick": 1120,
+      "from": 22,
+      "to": 26,
+      "losses": 7,
+      "observed": 1100,
+      "delivery": 1120,
+      "reason": "pressure",
+      "reportEffect": 1098,
+      "initial": [
+        -100.51,
+        -105.05
+      ],
+      "oldGoal": [
+        -61.07,
+        -83.06
+      ],
+      "goal": [
+        28,
+        -42
+      ],
+      "firstInside": 1546,
+      "peakInside": 175,
+      "progress": 41.36,
+      "firstAct": null,
+      "handoverTick": null
+    },
+    {
+      "tick": 2020,
+      "from": 23,
+      "to": 19,
+      "losses": 86,
+      "observed": 1880,
+      "delivery": 1900,
+      "reason": "losses",
+      "reportEffect": 1877,
+      "initial": [
+        -43.97,
+        -76.99
+      ],
+      "oldGoal": [
+        -33.93,
+        -83.06
+      ],
+      "goal": [
+        13.83,
+        -71.36
+      ],
+      "firstInside": 2020,
+      "peakInside": 169,
+      "progress": 0.39,
+      "firstAct": null,
+      "handoverTick": null
+    }
+  ],
+  "traces": [
+    {
+      "group": 8,
+      "firstContact": 946,
+      "committedAt": 929,
+      "cohesion": 0.72,
+      "energy": 0.54
+    },
+    {
+      "group": 11,
+      "firstContact": 953,
+      "committedAt": 922,
+      "cohesion": 0.68,
+      "energy": 0.53
+    },
+    {
+      "group": 17,
+      "firstContact": 1258,
+      "committedAt": 1208,
+      "cohesion": 0.67,
+      "energy": 0.37
+    },
+    {
+      "group": 2,
+      "firstContact": 1302,
+      "committedAt": 1283,
+      "cohesion": 0.78,
+      "energy": 0.36
+    },
+    {
+      "group": 5,
+      "firstContact": 1502,
+      "committedAt": 1476,
+      "cohesion": 0.54,
+      "energy": 0.59
+    }
+  ]
+}

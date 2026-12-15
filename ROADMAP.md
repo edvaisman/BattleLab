@@ -42,7 +42,28 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 
 ---
 
-## Version 3 — GPU-Accelerated Extreme-Scale Simulation (Target: 100,000+ Agents)
+## Version 3 — Local browser battles
+
+The [foundation decision and owner requirements](docs/architecture/v3-foundation-decision.md) supersede the earlier GPU-first ordering. **P0 blocker:** the [integrated rules and AI engine checkpoint](docs/plans/v3-behavior-priorities.md#blocking-checkpoint-deliver-the-integrated-rules-and-ai-engines) is the next milestone. The detailed entries below are supporting acceptance and later qualification, not independent projects. Development is paused for today. Earlier V1/V2 mechanic checkmarks do not establish that the active V3 mission uses those mechanics.
+
+- [ ] **Blocking engine demonstration:** commander objectives -> group tactics -> individual execution -> meaningful capability-dependent combat -> revised decisions; same rules/interfaces for an existing mixed-force case and the fixed-40 challenge, in a reviewable browser build
+
+- [x] Compare the browser and Recoil on a shared game, check browser components and record reuse decisions
+- [x] Playable objective-based encounter with distinct group policies and explanations for orders, interruptions and outcomes
+- [x] Touch inspection of actual slot ownership through review, clipboard and file transfer of saved scenarios
+- [ ] Dependable movement and participation: sustained recovery while moving, congested traffic, withdrawal and specialist action evidence across layouts
+- [ ] Meaningful equipment and combat effects in the active V3 resolver, including protection, ammunition, fatigue, suppression and morale; retain generic markers as an engineering fixture
+- [ ] Separate versioned capabilities from doctrine/training, mission and observations; prove equipment-only and doctrine-only controls
+- [ ] Complete reusable shield/missile, mounted harassment, shock-cavalry and modern mutual-support interactions within the existing suite
+- [ ] Coordinated group tasks, justified reserve commitment and plan revision through the same constrained command interface
+- [ ] Reproduce the [new owner feedback](docs/reviews/owner-playtest-2026-12-15.md) with a pinned executable; preserve the input/runtime revision distinction
+- [ ] Isolate an entrance effect on a board without saturated garrison wins as one diagnostic, not the primary definition of V3 success
+- [ ] Versioned manifests, inspectable events, reliable replay, saved games and safe return after suspension
+- [ ] Six scenario families, eight mechanism fixtures, an independent content holdout and a continuous 20-minute district exercise
+- [ ] Interacting 2k and 4k district groups and selected 4k–10k field and passage workloads with explicit resource and throughput limits
+- [ ] Automated Chromium and WebKit checks, hosted HTTPS playtest, owner review on desktop, Android and iPad, followed by release review
+
+### Deferred scaling experiments
 - [ ] WebGPU WGSL compute simulation backend (`@battlelab/gpu-simulation`) reusing V1's `vec4f`/`u32` SoA buffer contract
 - [ ] O(N) GPU counting-sort spatial grid (2-level prefix sum, based on MIT `webgpu-crowd`)
 - [ ] GPU PBD short-range contact friction + TTC tangential avoidance + XSPH squad cohesion (math from BSD-3 `webgpu-crowd-simulation`)
@@ -50,7 +71,7 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 - [ ] Ultra-far LOD3/4 animated octahedral impostors with palette-row faction LUTs (inspired by MIT `Horde`)
 - [ ] Performance modes: `Cinematic`, `Balanced`, `Extreme Scale`, and `Headless`
 - [ ] Graceful WebGL2 fallback and evaluation of a secondary native Rust/Bevy target (`flanks`-inspired)
-- [ ] Benchmarks at 10k, 50k, and 100k agents + `v3.0.0` release
+- [ ] Separate headless and rendering benchmarks at 10k, 50k, and 100k agents
 
 ---
 

@@ -1,3 +1,4 @@
+import { distance2, passageDistance } from './v3/numeric.js';
 import { FORMATION_TEMPLATES, UNIT_CATALOG, type FormationPlacement } from '@battlelab/scenario-schema';
 import { SurfaceType, type BattlefieldTerrain } from '@battlelab/terrain';
 import type { FormationRuntimeState as Group } from './types.js';
@@ -66,12 +67,20 @@ export function movementState(f: FormationPlacement) {
     ammo: 0,
   };
 }
-export type Movement = ReturnType<typeof movementState>;
+export type Movement = ReturnType<typeof movementState> & { blend?: number };
 export const copyMovement = (m: Movement): Movement => ({ ...m, trace: m.trace.slice() });
 const clamp = (x: number, low: number, high: number) => Math.max(low, Math.min(high, x));
 const gap = (a: Group, b: Group) => Math.hypot(a.centroidX - b.centroidX, a.centroidZ - b.centroidZ);
 const standing = (f: Group | undefined) => !!f && f.aliveCount > 0 && !f.isRouting && !f.isShattered;
 const extent = (f: Group) => Math.hypot(f.width, f.depth) * 0.5 * f.movement.scale;
+
+// The closed-gate approach and open passage use the same lane geometry.
+export const SPLIT_HALF = 25;
+export const GATE_DEPTH = 7;
+export function entryBreadth(f: Group) {
+  const m = f.movement;
+  return clamp((m.gateHalf * 2) / Math.max(1, f.width * m.scale), 0.5, 1);
+}
 
 // Preserve files through a bend. Squeezing the whole footprint continuously
 // avoids changing the row of every soldier whenever the path width changes.
@@ -122,6 +131,7 @@ export class FormationMovement {
   constructor(
     private readonly places: FormationPlacement[],
     private readonly terrain: BattlefieldTerrain,
+    private readonly mission = false,
   ) {
     this.sides = sidePlans(places);
     this.assigned = new Int32Array(places.length);
@@ -539,7 +549,7 @@ export class FormationMovement {
     if (lag > 7.5 && !pulling && phase !== 'contact') m.phase = 'regroup';
     m.speed = length > 0.5 ? speed : 0;
   }
-  private route(f: Group, x: number, z: number, groups: Group[]) {
+  route(f: Group, x: number, z: number, groups: Group[], avoid = -1, assignedCrossing?: number) {
     const m = f.movement,
       t = this.terrain;
     m.nextX = x;
@@ -562,13 +572,20 @@ export class FormationMovement {
     const from = b - this.bank(a),
       to = z - this.bank(x);
     const side = from >= 0 ? 1 : -1;
-    const halfDepth = t.hasRiver ? t.riverHalfWidth + 6 : 7;
-    const radius = extent(f);
+    const halfDepth = t.hasRiver ? t.riverHalfWidth + 6 : GATE_DEPTH;
+    const measure = this.mission ? passageDistance : Math.hypot;
+    const radius = measure(f.width, f.depth) * 0.5 * m.scale;
     const leave = halfDepth + Math.min(radius + 4, 36);
     // Once committed, clear the same passage before turning. A moving
     // target or a newly opened passage must not split the group in two.
     // Arrival uses a tolerance larger than the guide’s stopping distance.
-    if (m.gateSide && from * m.gateSide <= 1 - leave) m.gateSide = 0;
+    // A post just beyond the wall can be closer than the exit waypoint.
+    // Release its guide on arrival. The rear files retain their passage.
+    const release =
+      this.mission && t.enclosure && m.gateSide
+        ? Math.min(leave, Math.max(halfDepth + 4, -to * m.gateSide))
+        : leave;
+    if (m.gateSide && from * m.gateSide <= 1 - release) m.gateSide = 0;
     if (t.hasFortifications) {
       let open = 0;
       for (const wall of t.fortifications) if (wall.breached) open++;
@@ -580,6 +597,7 @@ export class FormationMovement {
       if (
         t.enclosure &&
         open &&
+        avoid === -1 &&
         !f.isRouting &&
         !groups.some(
           (g) =>
@@ -615,8 +633,7 @@ export class FormationMovement {
         pz = 0,
         half = 0;
       const consider = (gx: number, gz: number, h: number) => {
-        const score =
-          Math.hypot(a - gx, b - gz) + Math.hypot(x - gx, z - gz) + Math.max(0, radius - h) * 0.42;
+        const score = measure(a - gx, b - gz) + measure(x - gx, z - gz) + Math.max(0, radius - h) * 0.42;
         if (score < cost) {
           cost = score;
           px = gx;
@@ -625,14 +642,16 @@ export class FormationMovement {
         }
       };
       if (t.hasRiver) {
-        for (const c of t.crossings) consider(c.x, c.z, c.width / 2 - 1.8);
+        for (const c of t.crossings)
+          if (assignedCrossing === undefined || assignedCrossing === c.x)
+            consider(c.x, c.z, c.width / 2 - 1.8);
       } else {
         // Include the complete footprint when going around a wall end.
         // A shortest path for a point can scrape the whole inner half along the wall.
         let start = -1;
         const walls = t.enclosure ? t.fortifications.filter((w) => w.face === 'front') : t.fortifications;
         for (let j = 0; j <= walls.length; j++) {
-          if (j < walls.length && walls[j].breached) {
+          if (j < walls.length && walls[j].breached && walls[j].id !== avoid) {
             if (start < 0) start = j;
             continue;
           }
@@ -660,7 +679,7 @@ export class FormationMovement {
       if (half > 0) {
         // Separate queues on a wide opening. Pick a lane once from the
         // deployed wing, keeping the same crossing for the rear files.
-        if (t.enclosure && half >= 25) {
+        if (t.enclosure && half >= SPLIT_HALF) {
           half /= 2;
           px += this.places[f.index].x < 0 ? -half : half;
         }
@@ -673,7 +692,7 @@ export class FormationMovement {
     }
     if (!m.gateSide) return;
     const ahead = from * m.gateSide;
-    const squeeze = clamp((m.gateHalf * 2) / Math.max(1, f.width * m.scale), 0.5, 1);
+    const squeeze = entryBreadth(f);
     if (ahead < leave + 28) m.desiredBreadth = squeeze;
     const align = Math.abs(a - m.gateX);
     // Measure the bank under the guide, not at a distant crossing.
@@ -682,9 +701,19 @@ export class FormationMovement {
       m.nextX = m.gateX;
       m.nextZ = m.gateZ + m.gateSide * (halfDepth + Math.min(28, radius + 3));
       if (t.hasRiver) {
-        // Use the clearance-aware grid for bends along an uneven bank.
+        // A single crossing constrains the bank on which to approach.
         const near = t.resolveObstacles(a + (m.nextX - a) * 0.35, b + (m.nextZ - b) * 0.35, 2, b);
-        if (near.hitObstacle) {
+        if (near.hitObstacle && assignedCrossing !== undefined) {
+          // A V3 river board without other obstacles needs no path search.
+          // Stay on the same bank, allowing for its slope over the next
+          // twelve units. Individual steps still test every baked cell.
+          const step = clamp(m.nextX - a, -12, 12);
+          let far = m.gateSide * t.getRiverCenterZ(a);
+          for (let i = 1; i <= 4; i++)
+            far = Math.max(far, m.gateSide * t.getRiverCenterZ(a + step * (i / 4)));
+          m.nextX = a + step;
+          m.nextZ = m.gateSide * (far + halfDepth + 2);
+        } else if (near.hitObstacle) {
           const wp = t.computeRouteWaypoint(a, b, m.nextX, m.nextZ);
           if (wp.width > 0) {
             m.nextX = wp.x;
@@ -707,12 +736,50 @@ export class FormationMovement {
   // A single scratch point per world keeps the 20 Hz path allocation-free.
   // Both steering and cohesion compare against the same reachable slot.
   private readonly point = { x: 0, z: 0 };
-  slot(f: Group, s: number, x: number, z: number, c: number, sn: number) {
+  slot(f: Group, s: number, x: number, z: number, c: number, sn: number, sections?: readonly number[]) {
     const m = f.movement;
-    const lx = (f.slotLocalX[s] - m.centerX) * localScaleX(m);
-    const lz = (f.slotLocalZ[s] - m.centerZ) * localScaleZ(m);
+    let lateral = f.slotLocalX[s],
+      forward = f.slotLocalZ[s];
+    if (f.alternate && m.blend) {
+      lateral += (f.alternate.x[s] - lateral) * m.blend;
+      forward += (f.alternate.z[s] - forward) * m.blend;
+    }
+    const lx = (lateral - m.centerX) * localScaleX(m);
+    let lz = (forward - m.centerZ) * localScaleZ(m);
+    // A broad close formation cannot simply halve the spacing between
+    // neighbors. Interleave alternate files into successive rows as the
+    // guide narrows. A continuous blend preserves both poses and owners.
+    const fold =
+      this.mission &&
+      this.terrain.enclosure &&
+      m.gateHalf > 0 &&
+      !f.isRouting &&
+      !f.alternate &&
+      f.cols > 1 &&
+      f.depth > 0 &&
+      f.initialCount >= f.cols * 2 &&
+      m.breadth < 1;
+    if (fold) {
+      const amount = Math.min(1, 2 * (1 - m.breadth));
+      const step = f.depth / (Math.ceil(f.initialCount / f.cols) - 1);
+      const parity = s % f.cols & 1;
+      lz = m.scale * ((forward - m.centerZ) * (1 + amount) + (parity ? -0.5 : 0.5) * step * amount);
+    }
     let px = f.anchorX + lx * c + lz * sn;
     let pz = f.anchorZ - lx * sn + lz * c;
+    // The line can follow an uneven front. Preserve rank spacing by moving
+    // whole adjacent files together. Hard corridors still own their slots.
+    if (sections && !m.gateSide && !m.trace.length && !f.isRouting) {
+      const at = clamp(
+        (lateral / Math.max(1, f.width) + 0.5) * (sections.length - 1),
+        0,
+        sections.length - 1,
+      );
+      const lo = Math.min(sections.length - 2, Math.floor(at));
+      const advance = sections[lo] + (at - lo) * (sections[lo + 1] - sections[lo]);
+      px += advance * sn;
+      pz += advance * c;
+    }
     const t = this.terrain;
     if (m.trace.length) {
       this.point.x = px;
@@ -742,11 +809,21 @@ export class FormationMovement {
         if ((pz - destination) * side < buffer) pz = destination + side * buffer;
       } else if (rear || entering || (m.gateSide && near)) {
         const half = m.gateHalf;
-        const offset = clamp(
-          (px - m.gateX) * Math.min(1, (half * 2) / Math.max(1, f.width * localScaleX(m))),
-          -half * 0.86,
-          half * 0.86,
-        );
+        const span = fold ? 0.98 : 0.86;
+        // When the front has turned, projecting the whole destination
+        // onto a doorway collapses late files onto one jamb. Keep their
+        // local order across its full width until they cross. The normal
+        // slot remains authoritative for everyone already inside.
+        const trailing = sections && !m.gateSide && !f.isRouting && t.enclosure && side === 1 && rear;
+        const offset = trailing
+          ? -half * 0.94 * clamp(((lateral - m.centerX) * 2) / Math.max(1, f.width), -1, 1)
+          : clamp(
+              (px - (fold ? f.anchorX : m.gateX)) *
+                Math.min(1, (half * 2) / Math.max(1, f.width * localScaleX(m))),
+              -half * span,
+              half * span,
+            );
+        if (trailing) pz = Math.max(pz, m.gateZ - m.gateDepth - 3);
         if ((rear || entering) && Math.abs(x - m.gateX) > half + 0.4) {
           pz = m.gateZ + side * (m.gateDepth + 1);
         }
@@ -760,20 +837,32 @@ export class FormationMovement {
     return this.point;
   }
 
-  advance(f: Group, dt: number) {
+  advance(f: Group, dt: number, continuous = false) {
     const m = f.movement;
     if (!f.aliveCount) return;
     const def = UNIT_CATALOG[f.unitType];
-    const radius = Math.max(2, extent(f));
+    const radius = Math.max(2, continuous ? distance2(f.width, f.depth) * 0.5 * m.scale : extent(f));
     // Losses update the centre of the surviving files once per second.
     // Apply that correction at walking pace so the whole block never snaps.
     m.centerX += clamp(m.nextCenterX - m.centerX, -1.6 * dt, 1.6 * dt);
     m.centerZ += clamp(m.nextCenterZ - m.centerZ, -1.6 * dt, 1.6 * dt);
-    const change = clamp(Math.sqrt(f.aliveCount / f.initialCount), 0.28, 1) - m.scale;
+    // Rank closure already consumes the empty rows. Shrinking the space
+    // between surviving neighbors a second time can make the requested
+    // slots physically impossible to occupy.
+    const files =
+      this.mission &&
+      this.terrain.enclosure &&
+      !f.isRouting &&
+      f.shape !== 'wedge' &&
+      f.shape !== 'square' &&
+      !f.alternate &&
+      def.role !== 'siege';
+    const change = (files ? 1 : clamp(Math.sqrt(f.aliveCount / f.initialCount), 0.28, 1)) - m.scale;
     m.scale += clamp(change, (-1.8 * dt) / radius, (1.8 * dt) / radius);
     const breadthRate = dt * Math.max(0.06, def.speed / radius);
     m.breadth += clamp(m.desiredBreadth - m.breadth, -breadthRate, breadthRate);
-    f.colsEff = Math.max(1, Math.round(f.cols * m.breadth));
+    const cols = f.cols + ((f.alternate?.cols ?? f.cols) - f.cols) * (m.blend ?? 0);
+    f.colsEff = Math.max(1, Math.round(cols * m.breadth));
     const turn = normalizeAngle(f.targetFacing - f.facing);
     // Turning speed depends on how far the outer files have to walk.
     // Integrating at the solver rate avoids quarter-second goal jumps.
@@ -782,7 +871,7 @@ export class FormationMovement {
     if (m.speed <= 0) return;
     const x = m.nextX - f.anchorX,
       z = m.nextZ - f.anchorZ,
-      d = Math.hypot(x, z);
+      d = continuous ? distance2(x, z) : Math.hypot(x, z);
     if (d <= 0.1) return;
     const turning = f.isRouting ? 0.95 : clamp(1.1 - Math.abs(turn), 0.55, 1);
     const step = Math.min(1, (m.speed * turning * dt) / d);
@@ -792,6 +881,7 @@ export class FormationMovement {
       2,
       f.anchorZ,
       f.anchorX,
+      continuous,
     );
     f.anchorX = pt.x;
     f.anchorZ = pt.z;

@@ -1,0 +1,403 @@
+import { screen } from './support.js';
+import { turnLeg } from './turn.js';
+import { passageLeg } from './passage.js';
+import { doctrine, UNIT_CATALOG, type Mission } from '@battlelab/scenario-schema';
+import type { BattleSimulation } from '../BattleSimulation.js';
+import type { FormationRuntimeState as Group } from '../types.js';
+import { note, type FieldGroup } from './fieldState.js';
+import { distance2, heading, cosine, sine } from './numeric.js';
+import { course } from './course.js';
+import { facingContact } from './line.js';
+import { legal, type Proposal, type Observation, type Intent } from './policy.js';
+import type { MissionState } from './state.js';
+
+type Leg = NonNullable<FieldGroup['leg']>;
+type Tactic = Proposal & { leg: Leg };
+const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+
+/**
+ * One review chooses a feasible, dated movement leg. Inputs are the assignment,
+ * own roster, friendly partner, public terrain/clock and the local sight sample.
+ * No opponent formation objects, scenario identifiers or spectator totals.
+ */
+export function planTactic(
+  w: BattleSimulation,
+  s: MissionState,
+  m: Mission,
+  f: Group,
+  o: Observation,
+): Tactic {
+  const g = s.groups[f.index],
+    v = g.field!,
+    a = v.order,
+    e = v.gear,
+    p = g.profile;
+  const x = f.centroidX,
+    z = f.centroidZ,
+    tick = w.tick;
+  const partner = a.partner >= 0 ? w.formations[a.partner] : undefined;
+  const linked = partner && partner.aliveCount && !partner.isRouting;
+  const behavior = doctrine[p.drill];
+  const initiative = clamp(behavior.initiative * 0.8 + o.aggression * 0.002, 0, 1);
+  const zone = s.score.zones[g.post];
+  const home = Math.sign(g.homeZ - zone.z) || (f.armyId === 0 ? 1 : -1);
+  const side = Math.sign(g.homeX - zone.x) || Math.sign(g.lane) || 1;
+  const front = v.front;
+  const range = front?.distance ?? Infinity;
+  const normal = front
+    ? facingContact(g, f)
+    : distance2(a.x - x, a.z - z) > 8
+      ? heading(a.x - x, a.z - z)
+      : f.facing;
+  const nx = sine(normal),
+    nz = cosine(normal);
+  const travel = Math.max(0, distance2(x - zone.x, z - zone.z) - zone.radius + f.depth * 0.4);
+  const pace = UNIT_CATALOG[f.unitType].speed * e.pace * clamp(0.78 - v.stress * 0.32, 0.4, 0.85);
+  const contributing = v.inside >= Math.max(1, 0.62 * g.active);
+  v.urgent = !contributing && m.kind !== 'withdraw' && m.seconds - tick / 20 <= m.sustain + travel / pace + 7;
+  const choose = (
+    order: Intent,
+    reason: string,
+    u = a.x,
+    b = a.z,
+    facing = normal,
+    duration = 30,
+  ): Tactic => {
+    if (!legal(o, order)) throw Error('Invalid field proposal ' + order);
+    return { order, reason, tick, leg: { intent: order, x: u, z: b, facing, expires: tick + duration } };
+  };
+  const persist = (): Tactic => ({ order: g.intent, reason: g.reason, tick, leg: v.leg! });
+  const ongoing = () => v.leg && v.leg.intent === g.intent && tick < v.leg.expires && legal(o, g.intent);
+  const recentlyCovered = v.coveredAt >= 0 && tick - v.coveredAt <= 44;
+  const distToPartner = linked ? distance2(x - partner.centroidX, z - partner.centroidZ) : Infinity;
+
+  if (!g.released && range > Math.max(10, f.depth * 0.55 + 4) && !o.pressured) {
+    const post = v.staging;
+    if (post && distance2(x - post.x, z - post.z) > 4) {
+      return choose(
+        'join',
+        'Move into supporting distance while held in reserve',
+        post.x,
+        post.z,
+        heading(post.x - x, post.z - z),
+        40,
+      );
+    }
+    return choose('wait', 'Held in reserve pending a report', x, z);
+  }
+  if (o.fraction < 0.18 && (v.stress > 0.48 || f.morale < -3) && !v.urgent)
+    return choose('leave', 'Remaining members cannot sustain the assignment');
+  if (g.intent === 'commit') {
+    // The decision is irreversible through contact. No chasing a new sight
+    // sample mid-run. Momentum must still be earned by individual motion.
+    if (ongoing() && v.stats.shocks === v.hitsAtCommit && o.energy > 0.24 && o.cohesion > 0.36)
+      return persist();
+    if (v.stats.shocks > v.hitsAtCommit && tick - g.since < 34 && ongoing()) return persist();
+    return choose(
+      'recover',
+      v.stats.shocks > v.hitsAtCommit
+        ? 'Contact made · break clear and recover'
+        : 'Run ended · regroup before retrying',
+      x + side * 14,
+      z + home * 19,
+      heading(side * 14, home * 19),
+      96,
+    );
+  }
+  if (g.intent === 'recover' && ongoing() && !v.urgent) return persist();
+
+  // A relief is a handshake. Keep covering until someone actually arrives.
+  if (a.task === 'rally' && linked && !v.urgent) {
+    const arrived =
+      distToPartner < Math.max(12, (f.width + partner.width) * 0.54) ||
+      distance2(
+        partner.centroidX - s.groups[a.partner].goalX,
+        partner.centroidZ - s.groups[a.partner].goalZ,
+      ) < 8;
+    if (arrived || v.handedOver) {
+      if (!v.handedOver) {
+        v.handedOver = true;
+        v.reliefArrived = tick;
+        note(s, tick, f.index, 'revision', 'Relief reached the line · handing over', undefined, a.partner);
+      }
+      if (distance2(x - a.x, z - a.z) < 6 && !front) return choose('hold', 'Relieved · rebuilding readiness');
+      return choose('join', 'Relief in position · fall back to assigned post');
+    }
+    if (!front) return choose('hold', 'Cover until relief arrives', x, z);
+  }
+  const turn = turnLeg(w, s, f, o, choose);
+  if (turn) return turn;
+  const role = passageLeg(w, s, f, o, choose);
+  if (role) return role;
+  const warned = o.pressured || o.warned || !!(front?.firing && range < 50);
+  const mounted = !!g.contact?.seen && g.contact.mounted && range < Math.max(20, f.depth * 0.65 + 9);
+  if (
+    legal(o, 'guard') &&
+    (warned || mounted) &&
+    (behavior.protect + v.stress * 0.65 > (v.urgent ? 0.88 : 0.48) || (mounted && p.role === 'block'))
+  ) {
+    const step = !g.released || (contributing && o.defending) ? 0 : Math.min(5, Math.max(0, range - 1));
+    return choose(
+      'guard',
+      mounted ? 'Brace toward approaching riders' : 'Visible pressure · turn protected side forward',
+      front ? x + nx * step : a.x,
+      front ? z + nz * step : a.z,
+      normal,
+      42,
+    );
+  }
+  if (!g.released) return choose('hold', 'Respond in place while held in reserve', x, z);
+  if (
+    !v.urgent &&
+    (v.stress > behavior.resolve + (recentlyCovered ? 0.29 : 0.18) ||
+      o.energy < 0.17 ||
+      (f.morale < -3 && v.stress > 0.2))
+  ) {
+    const away = front ? normal : heading(0, -home);
+    return choose(
+      'recover',
+      o.energy < 0.17 ? 'Fatigued · regain energy' : 'Pressure exceeds resolve · yield space',
+      x - 8 * sine(away),
+      z - 8 * cosine(away),
+      away,
+      60,
+    );
+  }
+  if (
+    a.task === 'support' &&
+    linked &&
+    o.hasTokens &&
+    (p.role === 'relay' || p.role === 'support') &&
+    !v.urgent
+  ) {
+    const point = screen(w, s, f, partner, home);
+    if (point) {
+      const active = legal(o, 'relay') && distance2(point.x - f.anchorX, point.z - f.anchorZ) < 4;
+      return choose(
+        active ? 'relay' : 'join',
+        active ? 'Support the line beside ' + partner.name : 'Keep a working gap behind ' + partner.name,
+        point.x,
+        point.z,
+        heading(0, -home),
+        28,
+      );
+    }
+  }
+  if (!front) {
+    if (ongoing() && g.intent === 'join' && !v.urgent && !g.stuck) return persist();
+    if (g.stuck && !o.atGoal) {
+      const alternative = course(w, s, f, a.x, a.z, 'clear');
+      if (alternative)
+        return choose(
+          'join',
+          'Blocked · take reachable space beside the queue',
+          alternative.x,
+          alternative.z,
+          normal,
+          46,
+        );
+    }
+    if (o.atGoal && (contributing || !v.urgent)) return choose('hold', 'Watch assigned ground');
+    // Support follows a real partner only until reaching its own assigned
+    // sector. It must neither pass that partner nor follow a retreat home.
+    if (
+      a.task === 'support' &&
+      linked &&
+      !contributing &&
+      !v.urgent &&
+      !g.courtyard &&
+      !g.stuck &&
+      travel > 10 &&
+      s.groups[a.partner].released &&
+      s.groups[a.partner].field!.order.task !== 'rally'
+    ) {
+      const dir = Math.sign(g.homeZ - zone.z) || home;
+      const setback = Math.min(e.reach * 0.66, (partner.depth + f.depth) * 0.48 + 5);
+      const pz = partner.centroidZ + dir * setback;
+      const px = partner.centroidX + clamp(a.x - partner.centroidX, -12, 12);
+      if ((pz - a.z) * dir > 0 && (pz - g.homeZ) * dir < 4) {
+        return choose('join', 'Keep a working gap behind ' + partner.name, px, pz, heading(0, -dir), 28);
+      }
+    }
+    if (a.task === 'wing' && linked && travel > zone.radius * 0.4 && !v.urgent) {
+      const lateral = side * Math.min(0.35 * zone.radius, Math.max(10, f.width * 0.55));
+      const u = clamp(a.x + lateral, zone.x - zone.radius * 0.97, zone.x + zone.radius * 0.97);
+      return choose(
+        'join',
+        'Approach the open side of the linked group',
+        u,
+        a.z,
+        heading(u - x, a.z - z),
+        50,
+      );
+    }
+    return choose('join', v.urgent ? 'Arrival window closing · make a contribution' : a.reason);
+  }
+  // Prioritize reachable ground. A sighting outside a held area must not
+  // pull the whole line away. Use the visible width to occupy distinct edges.
+  const edge = distance2(front.x - zone.x, front.z - zone.z) - zone.radius;
+  const outside = o.defending && edge > Math.min(8, zone.radius * 0.15) && range > f.depth * 0.5 + 4;
+  if (v.urgent && range > Math.max(5, f.depth * 0.5) && a.task !== 'support')
+    return choose('join', 'Use remaining time to reach the objective');
+  if (p.role === 'warden' && g.riding && !outside) {
+    if (o.tick < g.readyAt && !v.urgent) return choose('join', 'Recover spacing before the next run');
+    if (legal(o, 'prepare') && range < 35 + 10 * initiative) {
+      if (legal(o, 'commit') && tick - g.since >= 25 && range < 27 + 6 * initiative) {
+        const depth = Math.min(15, f.depth * 0.5 + 4);
+        return choose(
+          'commit',
+          'Clear run at occupied ground · commit to this line',
+          front.x + nx * depth,
+          front.z + nz * depth,
+          normal,
+          80,
+        );
+      }
+      return choose('prepare', 'Align and gather pace before commitment', front.x, front.z);
+    }
+  }
+  if (e.stock && o.hasTokens && (g.riding || !p.rider)) {
+    const band = e.reach * (0.56 + 0.2 * (1 - initiative)) * behavior.spacing;
+    if (p.role === 'outrider' && legal(o, 'circle') && !outside && range < e.reach * 1.45) {
+      if (ongoing() && g.intent === 'circle' && range > 5) return persist();
+      const hand = (g.turn % 2 === 0 ? 1 : -1) * side;
+      const lateral = clamp(f.width * 0.5, 9, 20);
+      // A moving tangent with radial correction. Re-evaluate the free side
+      // from known board limits at the end of each leg.
+      const r = clamp(range - band, -14, 13);
+      let u = x + nx * r + nz * hand * lateral,
+        b = z + nz * r - nx * hand * lateral;
+      if (
+        Math.abs(u) > w.terrain.halfW - f.width ||
+        Math.abs(b) > w.terrain.halfD - f.depth ||
+        w.terrain.barrierTime(x, z, u, b) !== Infinity
+      ) {
+        u = x + nx * r - nz * hand * lateral;
+        b = z + nz * r + nx * hand * lateral;
+      }
+      return choose(
+        'circle',
+        'Move across the visible front while spending limited stock',
+        u,
+        b,
+        heading(u - x, b - z),
+        58,
+      );
+    }
+    if (p.role === 'team' && legal(o, 'rotate') && range < e.reach * 1.1 && p.drill === 'pairs') {
+      const cycle = Math.floor(tick / 34);
+      if (v.lastCycle !== cycle) {
+        if (v.lastCycle >= 0) v.stats.turns++;
+        v.lastCycle = cycle;
+        v.movingPair = cycle & 1;
+      }
+      const go = o.defending && contributing;
+      const step = range < band * 0.52 ? -5 : go ? 0 : clamp(range - band * 0.6, 0, 9);
+      const alt = step && o.pressured ? course(w, s, f, x + nx * step, z + nz * step, 'cover') : null;
+      return choose(
+        'rotate',
+        alt ? 'Pairs move toward cover and open space' : 'Alternate movement with a ready partner',
+        alt?.x ?? x + nx * step,
+        alt?.z ?? z + nz * step,
+      );
+    }
+    if (legal(o, 'relay')) {
+      // A useful line of sight is more valuable than shuffling constantly
+      // inside the band. A blocked group can try a clear neighboring lane.
+      const starved = g.intent === 'relay' && tick - Math.max(v.shotsAt, g.since) > e.interval + 26;
+      if (starved) {
+        const alt = course(w, s, f, front.x, front.z, 'clear');
+        if (alt) return choose('join', 'No clear action · take an open position', alt.x, alt.z, normal, 46);
+      }
+      const step =
+        outside || (o.defending && contributing) || Math.abs(range - band) < e.reach * 0.2
+          ? 0
+          : clamp(range - band, -8, 5);
+      return choose(
+        'relay',
+        step < -2 ? 'Restore distance while in reach' : 'Use a clear line to an observed position',
+        x + nx * step,
+        z + nz * step,
+      );
+    }
+    if (!outside && range > band && !v.urgent)
+      return choose('join', 'Move into a usable band', front.x - nx * band, front.z - nz * band);
+    if (range < band * 0.6 && !v.urgent)
+      return choose('join', 'No clear action · regain working space', x - nx * 8, z - nz * 8);
+    return choose('join', a.reason);
+  }
+  if ((p.role === 'support' || p.role === 'relay') && !o.hasTokens && !v.urgent) {
+    if (p.role === 'support' || initiative < 0.68)
+      return choose(
+        'join',
+        'Stock exhausted · clear space for the active group',
+        a.x,
+        a.z + home * Math.min(12, zone.radius * 0.25),
+      );
+    return choose('join', 'Stock exhausted · remain on assigned ground');
+  }
+  if (outside || !legal(o, 'contest'))
+    return choose(o.atGoal ? 'hold' : 'join', 'Keep control of assigned ground');
+  if (ongoing() && g.intent === 'contest' && !v.urgent && range > 4 && !g.stuck) return persist();
+  const near = range < Math.max(4, f.depth * 0.42 + 2);
+  const bound = contributing ? zone.radius * 0.83 : zone.radius + Math.min(18, zone.radius * 0.45);
+  if (edge > bound - zone.radius && !near) return choose('join', 'Ignore a diversion outside the assignment');
+  const advance = near ? clamp(range - f.depth * 0.28, -1.5, 2.5) : Math.max(2, range - f.depth * 0.26);
+  let along = 0;
+  if (!near && front.span > 2) {
+    const offset = (a.x - front.x) * nz - (a.z - front.z) * nx;
+    const wing = a.task === 'wing' || (initiative > 0.55 && Math.abs(offset) > front.span * 0.4);
+    along = clamp(offset, -front.span * 0.55, front.span * 0.55);
+    if (wing) along += (Math.sign(offset) || side) * Math.min(f.width * 0.3, 8);
+  }
+  const u = x + nx * advance + nz * along,
+    b = z + nz * advance - nx * along;
+  if (!near && (g.stuck || Math.abs(along) > 2 || a.task === 'wing')) {
+    const free = course(w, s, f, u, b, 'edge');
+    if (free) {
+      v.stats.edgeMoves++;
+      return choose('contest', 'Use the open side of the friendly line', free.x, free.z, normal, 40);
+    }
+  }
+  const facing = near || !along || v.normal !== null ? normal : heading(front.x - u, front.z - b);
+  if (Math.abs(along) > 3) v.stats.edgeMoves++;
+  return choose(
+    'contest',
+    near
+      ? 'Maintain contact across the occupied front'
+      : Math.abs(along) > 3
+        ? 'Take the free edge of the visible front'
+        : 'Align with the occupied front',
+    u,
+    b,
+    facing,
+    near ? 15 : 35,
+  );
+}
+
+/** Only an accepted intent can own a leg. Repeated reviews can refine the
+ * destination without restarting a commitment, recovery or animation. */
+export function adoptTactic(w: BattleSimulation, s: MissionState, f: Group, p: Tactic, old: Intent) {
+  const g = s.groups[f.index],
+    v = g.field!;
+  if (g.intent !== p.order || g.lock) return;
+  const previous = v.leg;
+  v.leg = p.leg;
+  if (g.intent === 'circle' && previous !== p.leg && old === 'circle') g.turn++;
+  if (old === p.order) return;
+  if (g.intent === 'commit') {
+    v.chargeStart = w.tick;
+    v.hitsAtCommit = v.stats.shocks;
+    v.stats.charges++;
+  }
+  if (g.intent === 'recover' && old === 'commit') v.stats.recoveries++;
+  if (
+    g.stateChanges < 4 ||
+    (g.intent === 'guard' && g.stats.guarded === 1) ||
+    (g.intent === 'commit' && v.stats.charges === 1) ||
+    (g.intent === 'recover' && v.stats.recoveries === 1) ||
+    (g.intent === 'rotate' && !v.stats.turns) ||
+    (g.intent === 'circle' && g.turn === 1)
+  )
+    note(s, w.tick, f.index, 'tactic', p.order + ' · ' + p.reason);
+}
