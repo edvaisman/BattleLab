@@ -71,17 +71,41 @@ export function observe(w: BattleSimulation, s: MissionState, f: Group) {
   }
 }
 
-/** Share only an already observed marker. Local updates never refresh its date. */
+export const REPORT_DELAY = 20;
+/** Capture a single observed banner every two seconds per team. The
+ * general receives this copy one second later even if the observer moves,
+ * loses contact or changes assignment. Its original observation time
+ * determines expiry. Rotate through senders to avoid first-index priority. */
 export function report(w: BattleSimulation, s: MissionState) {
   for (const army of [0, 1] as const) {
     const previous = s.reports[army];
     if (previous && w.tick - previous.tick >= MEMORY_TICKS) s.reports[army] = null;
+    const pending = s.pendingReports[army];
+    if (pending && w.tick >= pending.received) {
+      s.pendingReports[army] = null;
+      if (w.tick - pending.tick < MEMORY_TICKS) {
+        s.reports[army] = pending;
+        s.messages[army]++;
+      }
+    }
     if (w.tick % 40 !== 0) continue;
-    for (const f of w.formations) {
+    const n = w.formations.length;
+    for (let i = 0; i < n; i++) {
+      const f = w.formations[(s.nextSource[army] + i) % n];
       if (f.armyId !== army || !f.aliveCount || f.isRouting) continue;
-      const c = s.groups[f.index].contact;
+      const g = s.groups[f.index],
+        c = g.contact;
       if (!c?.seen || w.tick - c.tick > 20) continue;
-      s.reports[army] = { army, source: f.index, tick: c.tick, x: c.x, z: c.z };
+      s.pendingReports[army] = {
+        army,
+        source: f.index,
+        post: g.post,
+        tick: c.tick,
+        received: w.tick + REPORT_DELAY,
+        x: c.x,
+        z: c.z,
+      };
+      s.nextSource[army] = (f.index + 1) % n;
       break;
     }
   }

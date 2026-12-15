@@ -534,7 +534,24 @@ export class MissionPanel {
             ' ago'
         : 'No current contact recorded.',
     );
+    const dispatch = g.release;
     const detail = [
+      dispatch
+        ? 'Released at ' +
+          seconds(dispatch.tick) +
+          ' · ' +
+          (dispatch.cause === 'scheduled'
+            ? 'scheduled relief.'
+            : dispatch.cause === 'report'
+              ? 'report from ' +
+                w.formations[dispatch.source].name +
+                ', seen at ' +
+                seconds(dispatch.observed) +
+                ', received at ' +
+                seconds(dispatch.received) +
+                '.'
+              : 'relief for ' + w.formations[dispatch.source].name + '.')
+        : '',
       g.preceding >= 0 ? 'Waiting for ' + w.formations[g.preceding].name + ' to clear the passage.' : '',
       m.spec.kind === 'plazas' ? 'Square ' + 'ABCD'[g.post] + ' · ' + g.reassignments + ' changes.' : '',
       state.paths.pending[f.index] >= 0

@@ -196,6 +196,8 @@ function general(w: BattleSimulation, s: MissionState) {
       (f) =>
         f.armyId === a &&
         s.groups[f.index].released &&
+        f.aliveCount > 0 &&
+        !f.isRouting &&
         (f.aliveCount < f.initialCount * 0.68 || f.avgStamina < 0.4 || s.groups[f.index].stuck),
     );
     const delay = 100 + Math.round((100 - (traits?.aggression ?? 50)) * 2);
@@ -213,14 +215,24 @@ function general(w: BattleSimulation, s: MissionState) {
         f = r;
     const g = s.groups[f.index];
     g.released = true;
-    if (w.scenario.mission!.kind === 'plazas') {
-      const source = lead?.source ?? tired?.index;
-      if (source !== undefined) post(w, s, f, s.groups[source].post);
-    }
-    const reason = tired
-      ? 'A friendly group needs relief'
-      : lead
-        ? 'A banner was reported'
+    const source = lead?.source ?? tired?.index ?? -1;
+    g.release = {
+      tick: w.tick,
+      cause: lead ? 'report' : tired ? 'relief' : 'scheduled',
+      source,
+      observed: lead?.tick ?? -1,
+      received: lead?.received ?? -1,
+    };
+    if (w.scenario.mission!.kind === 'plazas' && source >= 0)
+      post(w, s, f, lead?.post ?? s.groups[source].post);
+    const reason = lead
+      ? 'Banner reported by ' +
+        w.formations[source].name +
+        ' · ' +
+        ((w.tick - lead.tick) / 20).toFixed(1) +
+        ' s old'
+      : tired
+        ? 'Relieve ' + tired.name
         : 'Scheduled relief';
     record(s, w.tick, f.index, 'reserve', reason);
     s.activated[a]++;

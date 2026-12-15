@@ -45,6 +45,13 @@ export interface Company {
   until: number;
   lock: Directive | null;
   released: boolean;
+  release: {
+    tick: number;
+    cause: 'scheduled' | 'report' | 'relief';
+    source: number;
+    observed: number;
+    received: number;
+  } | null;
   riding: boolean;
   contact: Contact | null;
   pressureUntil: number;
@@ -132,6 +139,7 @@ export function company(
     until: 0,
     lock: null,
     released: f.duty !== 'reserve' && f.duty !== 'relief',
+    release: null,
     riding: capability.rider,
     contact: null,
     pressureUntil: 0,
@@ -258,7 +266,9 @@ export function initialState(groups: Company[], initial: Pair, spec: Mission) {
     gateChanged: -1,
     routeVersion: 0,
     activated: [0, 0] as Pair,
-    delayed: [-1, -1] as Pair,
+    pendingReports: [null, null] as [Report | null, Report | null],
+    messages: [0, 0] as Pair,
+    nextSource: [0, 0] as Pair,
     changed: [-1, -1] as Pair,
     released: [-1, -1] as Pair,
     reports: [null, null] as [Report | null, Report | null],
@@ -268,6 +278,8 @@ export function initialState(groups: Company[], initial: Pair, spec: Mission) {
 }
 export interface Report {
   army: ArmyId;
+  post: number;
+  received: number;
   source: number;
   tick: number;
   x: number;

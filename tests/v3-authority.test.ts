@@ -178,12 +178,17 @@ describe('local information contract', () => {
     observe(w, s, f);
     report(w, s);
     const before = g.contact!;
-    expect(s.reports[0]?.tick).toBe(40);
+    expect(s.reports[0]).toBeNull();
+    expect(s.pendingReports[0]?.tick).toBe(40);
     other.centroidZ = -41;
     w.tick = 50;
     observe(w, s, f);
     expect(g.contact).toMatchObject({ seen: false, x: before.x, z: 1, tick: 40 });
     other.centroidX = 40;
+    w.tick = 60;
+    report(w, s);
+    expect(s.pendingReports[0]).toBeNull();
+    expect(s.reports[0]).toMatchObject({ tick: 40, received: 60, z: 1 });
     w.tick += MEMORY_TICKS;
     observe(w, s, f);
     report(w, s);
@@ -222,4 +227,58 @@ describe('board geometry and token integrity', () => {
     g.crews[0].active = 1;
     expect(canPlay(g, 0, 5, 0, 6)).toBe(false);
   });
+});
+
+it('preserves both messages in transit, uses only received observations and rotates sources', () => {
+  const w = new BattleSimulation(createMission('court'));
+  advance(w, 480);
+  const a = w.mission!.current;
+  const pending = structuredClone(a.pendingReports);
+  expect(pending.every((p) => p?.received === 500)).toBe(true);
+  expect(a.activated).toEqual([0, 0]);
+  const snap = w.captureSnapshot();
+  advance(w, 499);
+  expect(a.activated).toEqual([0, 0]);
+  advance(w, 500);
+  expect(a.activated).toEqual([1, 1]);
+  for (const f of w.formations) {
+    const g = a.groups[f.index];
+    if (!g.release) continue;
+    const p = pending[f.armyId]!;
+    expect(p.tick).toBeLessThanOrEqual(480);
+    expect(g.release).toEqual({
+      tick: 500,
+      cause: 'report',
+      source: p.source,
+      observed: p.tick,
+      received: 500,
+    });
+    expect(w.formations[p.source].armyId).toBe(f.armyId);
+    expect(
+      a.entries.some(
+        (e) => e.kind === 'reserve' && e.group === f.index && e.text.includes(w.formations[p.source].name),
+      ),
+    ).toBe(true);
+  }
+  advance(w, 540);
+  expect(a.messages.every((n) => n >= 2)).toBe(true);
+  expect(a.reports[0]?.source).not.toBe(pending[0]?.source);
+  const hash = w.getStateDigest();
+  w.resumeMission(snap);
+  expect(w.mission!.current.pendingReports).toEqual(pending);
+  advance(w, 540);
+  expect(w.getStateDigest()).toBe(hash);
+});
+
+it('can release by schedule behind a sealed wall without inventing a source', () => {
+  const s = createMission('court');
+  s.mission!.opening = 'sealed';
+  const w = new BattleSimulation(s, false);
+  advance(w, 680);
+  const a = w.mission!.current;
+  expect(a.activated).toEqual([1, 1]);
+  expect(a.messages).toEqual([0, 0]);
+  for (const g of a.groups)
+    if (g.release)
+      expect(g.release).toMatchObject({ source: -1, observed: -1, received: -1, cause: 'scheduled' });
 });

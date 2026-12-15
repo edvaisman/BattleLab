@@ -505,6 +505,30 @@ export class Audit {
       departing: 0,
       surrounded: f.aliveCount ? s.groups[f.index].crowded : 0,
     }));
+    const releases = s.groups.flatMap((g, i) =>
+      g.release ? [{ ...g.release, group: i, team: w.formations[i].armyId }] : [],
+    );
+    for (const a of [0, 1] as const) {
+      const own = releases.filter((d) => d.team === a);
+      if (own.length !== s.activated[a]) this.fail('release ledger', a);
+      for (const d of own) {
+        if (d.source >= 0 && w.formations[d.source]?.armyId !== a) this.fail('source team', d.group);
+        if (
+          d.cause === 'report' &&
+          (d.observed < 0 ||
+            d.received - d.observed < 20 ||
+            d.received > d.tick ||
+            d.tick - d.observed >= 120 ||
+            !s.messages[a])
+        )
+          this.fail('undelivered report', d.group);
+      }
+    }
+    const heldTokens = pair(),
+      leavingTokens = pair(),
+      removedTokens = pair(),
+      startTokens = pair(),
+      tokenUsers = pair();
     const assigned = pair(),
       participants = pair(),
       groupsInPlay = pair(),
@@ -519,6 +543,10 @@ export class Audit {
     for (let i = 0; i < this.n; i++) {
       const a = unpackArmyId(this.ids[i]);
       assigned[a]++;
+      if (r.flags[i] & PLAYED) tokenUsers[a]++;
+      if (this.life[i] === Life.ALIVE) heldTokens[a] += w.ammo[i];
+      else if (this.life[i] === Life.ROUTING) leavingTokens[a] += w.ammo[i];
+      else removedTokens[a] += w.ammo[i];
       const row = transit[unpackFormationIdx(this.ids[i])];
       if (this.life[i] === Life.ROUTING) row.departing++;
       if (this.crossingsByPerson[i] & 1) row.insideOnce++;
@@ -536,6 +564,7 @@ export class Audit {
     }
     for (const f of w.formations) {
       independent[f.armyId]++;
+      startTokens[f.armyId] += this.stock[f.index];
       if (memberTotals[f.index]) groupsInPlay[f.armyId]++;
       if (this.perGroup[f.index].firstArrival >= 0) arrivalsByGroup[f.armyId]++;
       const g = s.groups[f.index];
@@ -585,6 +614,13 @@ export class Audit {
       roll: {
         assigned,
         independent,
+        tokens: {
+          initial: startTokens,
+          playing: heldTokens,
+          leaving: leavingTokens,
+          removed: removedTokens,
+          users: tokenUsers,
+        },
         transports,
         riders,
         participants,
@@ -604,6 +640,8 @@ export class Audit {
         entries: this.observedRecords,
         delivered: s.delivered,
         reserves: s.activated,
+        messagesReceived: s.messages,
+        releases,
         observed: this.observations.size,
         maxReportAge: this.maxReportAge,
         pressureWithoutGroupExit: this.pressure,
