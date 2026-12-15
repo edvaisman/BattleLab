@@ -11,6 +11,7 @@ import {
   missionCards,
   missionVariant,
   validateScenario,
+  serializeScenario,
   type Directive,
   type Drill,
   type Duty,
@@ -221,6 +222,15 @@ export class MissionPanel {
     };
     node('resume').onclick = () => this.restore();
     node('export').onclick = () => el('export-scenario-btn').click();
+    node('old-setup').onclick = () => {
+      const previous = this.storage.earlier;
+      if (previous)
+        this.hooks.download(
+          'battlelab-previous-setup.battlelab.json',
+          serializeScenario(previous),
+          'application/json',
+        );
+    };
     node('import').onclick = () => {
       this.dialog.close();
       el('import-scenario-btn').click();
@@ -785,6 +795,8 @@ export class MissionPanel {
   private recoveryStatus() {
     const last = this.storage.available;
     el('restore-mission').hidden = !last;
+    node('older').hidden = !this.storage.earlier;
+    say('old-name', this.storage.earlier?.name ?? '');
     if (!this.dialog.open || this.section !== 'replay') return;
     const w = this.sim,
       s = w.mission!.current;

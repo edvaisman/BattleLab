@@ -1,8 +1,8 @@
 import { it, expect } from 'vitest';
-import { BattleSimulation } from '@battlelab/simulation-core';
+import { BattleSimulation, digestState } from '@battlelab/simulation-core';
 import { createMission, missionCards, validateScenario, MAX_JSON_BYTES } from '@battlelab/scenario-schema';
 import { Playback, applyFrame, type Frame } from '../apps/web/src/playback.js';
-import { validCheckpoint, checkpoint, Recovery } from '../apps/web/src/recovery.js';
+import { validCheckpoint, checkpoint, Recovery, earlierSetup } from '../apps/web/src/recovery.js';
 import { readLaunch, missionLink } from '../apps/web/src/missionLinks.js';
 
 it('publishes dated orders and the observed mission on the same transferable, including a rewind branch', () => {
@@ -82,6 +82,24 @@ it('restores the true simulation after a gate change and detects a corrupt local
   saved.snapshot.kinematicsA[0]++;
   expect(validCheckpoint(saved)).toBe(false);
   expect(validCheckpoint({ ...saved, format: 'old' })).toBe(false);
+});
+
+it('retains earlier orders while refusing cross-build resume or corrupt data', () => {
+  const s = createMission('court');
+  s.mission!.revision = 4;
+  const w = new BattleSimulation(s, false);
+  w.step();
+  w.mission!.queue(w, 1, 'hold');
+  const entry = checkpoint(w);
+  const { fingerprint, ...rest } = entry;
+  const data = { ...rest, format: 'battlelab-v3.0-candidate.4' };
+  const prior = { ...data, fingerprint: digestState(data) };
+  expect(earlierSetup(entry)).toBeUndefined();
+  expect(validCheckpoint(prior)).toBe(false);
+  expect(earlierSetup(prior)).toEqual(w.scenario);
+  expect(earlierSetup(prior)?.mission?.orders[0].tick).toBe(2);
+  prior.scenario.seed++;
+  expect(earlierSetup(prior)).toBeUndefined();
 });
 
 it('reports denied storage without making play depend on it', async () => {

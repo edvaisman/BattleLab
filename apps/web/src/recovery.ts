@@ -44,6 +44,20 @@ export function validCheckpoint(entry: Checkpoint): boolean {
   }
 }
 
+/** Recover only validated scenario data from the previous preview. The
+ * old local snapshot remains in its original key and cannot be resumed
+ * by the new rules, even when the entire entry passes its checksum. */
+export function earlierSetup(entry?: Checkpoint): ScenarioV1 | undefined {
+  if (entry?.format !== 'battlelab-v3.0-candidate.4') return;
+  try {
+    const { fingerprint, ...data } = entry;
+    if (fingerprint !== digestState(data)) return;
+    const checked = validateScenario(data.scenario);
+    if (checked.ok && checked.value?.mission) return checked.value;
+  } catch {
+    return;
+  }
+}
 function storage(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const open = indexedDB.open('battlelab-recovery', 1);
@@ -59,6 +73,7 @@ function storage(): Promise<IDBDatabase> {
  * the newest pending checkpoint if storage takes longer than the cadence. */
 export class Recovery {
   available?: Checkpoint;
+  earlier?: ScenarioV1;
   error = '';
   private pending?: Checkpoint;
   private writing?: Promise<void>;
@@ -67,12 +82,15 @@ export class Recovery {
     try {
       const db = await storage();
       try {
-        const data: Checkpoint | undefined = await new Promise((resolve, reject) => {
-          const tx = db.transaction('sessions', 'readonly');
-          const read = tx.objectStore('sessions').get('latest');
-          read.onsuccess = () => resolve(read.result);
-          read.onerror = () => reject(read.error);
-        });
+        const store = db.transaction('sessions', 'readonly').objectStore('sessions');
+        const get = (key: string) =>
+          new Promise<Checkpoint | undefined>((resolve, reject) => {
+            const read = store.get(key);
+            read.onsuccess = () => resolve(read.result);
+            read.onerror = () => reject(read.error);
+          });
+        const [data, prior] = await Promise.all([get('current-v3'), get('latest')]);
+        this.earlier = earlierSetup(prior);
         if (data && !validCheckpoint(data)) this.error = 'Previous checkpoint is incompatible or damaged.';
         else if (data && (!this.available || data.written > this.available.written)) this.available = data;
       } finally {
@@ -99,7 +117,7 @@ export class Recovery {
             const tx = db.transaction('sessions', 'readwrite');
             tx.oncomplete = () => resolve();
             tx.onabort = () => reject(tx.error);
-            tx.objectStore('sessions').put(data, 'latest');
+            tx.objectStore('sessions').put(data, 'current-v3');
           });
           this.error = '';
           this.available = data;

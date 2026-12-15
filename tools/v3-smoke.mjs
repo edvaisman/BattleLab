@@ -1,9 +1,11 @@
 // Production bundle only. No app debug state or screenshot interpretation.
 import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
+import { tsImport } from 'tsx/esm/api';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { exercise } from './v3-review-smoke.mjs';
+const { digestState } = await tsImport('../packages/simulation-core/src/digest.ts', import.meta.url);
 
 const server = await preview({
   configFile: false,
@@ -164,11 +166,45 @@ async function test(name) {
     const share = await p.inputValue('#m-url');
     assert.ok(share.startsWith(url + '#battle='));
     info.shareBytes = share.length;
+    // Fixture for the retired key. Its arbitrary payload must never be
+    // installed as a live world. Only the validated order tape can travel.
+    const earlier = structuredClone(saved);
+    earlier.mission.revision = 4;
+    earlier.name = 'Earlier preview fixture';
+    const data = {
+      format: 'battlelab-v3.0-candidate.4',
+      scenario: earlier,
+      written: 1,
+      snapshot: { tick: 3 },
+    };
+    await p.evaluate(
+      (entry) =>
+        new Promise((resolve, reject) => {
+          const open = indexedDB.open('battlelab-recovery', 1);
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const db = open.result,
+              tx = db.transaction('sessions', 'readwrite');
+            tx.oncomplete = () => {
+              db.close();
+              resolve();
+            };
+            tx.onabort = () => reject(tx.error);
+            tx.objectStore('sessions').put(entry, 'latest');
+          };
+        }),
+      { ...data, fingerprint: digestState(data) },
+    );
     console.log(name, 'checkpoint', at);
     await p.reload();
     await tap('#mission-open');
     await tab('replay');
     await check(() => !document.querySelector('#m-resume').disabled);
+    await check(() => !document.querySelector('#m-older').hidden);
+    const recovered = await download('#m-old-setup');
+    assert.equal(recovered.name, earlier.name);
+    assert.deepEqual(recovered.mission.orders, saved.mission.orders);
+    info.previousSetup = true;
     await tap('#m-resume');
     await waitTicks(at);
     assert.equal(await tick(), at);
