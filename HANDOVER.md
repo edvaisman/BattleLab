@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## V3 implementation prompt — 15 December 2026
+
+The owner-requested [copy-ready V3 prompt](docs/prompts/v3-implementation.md) turns the completed investigation into a bounded Recoil proof, an autonomous foundation decision and implementation of a small playable candidate. It specifies the open-source requirement, reference roster, Mongols-versus-Marines assumptions, behavioral/long-session tests, delivery workflow and owner release gates. This commit adds the prompt and documentation only; it does not start or claim completion of V3 implementation. The unchanged browser baseline was rerun successfully before this documentation update: frozen install, typecheck, 108 tests and build.
+
 ## V3 research checkpoint — 14 December 2026
 
 On the research branch only, [the open-engine investigation](docs/research/v3-open-engine-evaluation/README.md) records an unchanged V2.1 baseline (108 tests/typecheck/build), a controlled projectile defect, executed Legiomachia behavior probes, six passing FLANKS headless tests plus a 4,000-soldier 90-second observation, and two Recoil native movement/LOS runs. It includes primary-source model requirements for a future Mongols-versus-Marines scenario, a skeptical review, and a [next-session brief](docs/research/v3-open-engine-evaluation/next-session-brief.md).

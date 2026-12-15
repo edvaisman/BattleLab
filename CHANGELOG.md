@@ -2,6 +2,11 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## Unreleased handoff — 2026-12-15
+
+- Added the owner-requested V3 implementation prompt: a bounded Recoil proof, evidence-based foundation selection, then a small playable candidate with contextual historical/modern behaviors and automated verification.
+- Explicitly scoped the initial roster, scenarios, coarse model fidelity, native/browser delivery and release gates. Production runtime and assets are unchanged.
+
 ## Unreleased research — 2026-12-14
 
 - Added an open-source V3 foundation investigation with pinned inputs, executable probes, measured results and source-qualified limitations. Research only; production simulation and assets are unchanged.
