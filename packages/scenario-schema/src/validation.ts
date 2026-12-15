@@ -362,7 +362,23 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       if ([f.drill, f.duty, f.rider, f.platforms].some((v) => v !== undefined) && !input.mission)
         errors.push('Group options require V3 mission rules');
       if (f.drill !== undefined)
-        variant.drill = option(f.drill, ['close', 'flexible', 'patient', 'bold', 'pairs'], 'drill', errors);
+        variant.drill = option(
+          f.drill,
+          ['close', 'flexible', 'patient', 'bold', 'pairs', 'variable'],
+          'drill',
+          errors,
+        );
+      if (
+        f.drill === 'variable' &&
+        ((shape !== 'line' && shape !== 'square') ||
+          unitType === 'cavalry' ||
+          unitType === 'siege_onager' ||
+          f.platforms ||
+          count < 16)
+      )
+        errors.push(
+          'Line and square requires at least 16 foot members in a line or square without platforms.',
+        );
       if (f.duty !== undefined)
         variant.duty = option(f.duty, ['line', 'wing', 'reserve', 'relief'], 'duty', errors);
       if (f.rider !== undefined) {

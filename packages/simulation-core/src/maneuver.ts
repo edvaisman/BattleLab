@@ -67,7 +67,7 @@ export function movementState(f: FormationPlacement) {
     ammo: 0,
   };
 }
-export type Movement = ReturnType<typeof movementState>;
+export type Movement = ReturnType<typeof movementState> & { blend?: number };
 export const copyMovement = (m: Movement): Movement => ({ ...m, trace: m.trace.slice() });
 const clamp = (x: number, low: number, high: number) => Math.max(low, Math.min(high, x));
 const gap = (a: Group, b: Group) => Math.hypot(a.centroidX - b.centroidX, a.centroidZ - b.centroidZ);
@@ -710,8 +710,14 @@ export class FormationMovement {
   private readonly point = { x: 0, z: 0 };
   slot(f: Group, s: number, x: number, z: number, c: number, sn: number) {
     const m = f.movement;
-    const lx = (f.slotLocalX[s] - m.centerX) * localScaleX(m);
-    const lz = (f.slotLocalZ[s] - m.centerZ) * localScaleZ(m);
+    let lateral = f.slotLocalX[s],
+      forward = f.slotLocalZ[s];
+    if (f.alternate && m.blend) {
+      lateral += (f.alternate.x[s] - lateral) * m.blend;
+      forward += (f.alternate.z[s] - forward) * m.blend;
+    }
+    const lx = (lateral - m.centerX) * localScaleX(m);
+    const lz = (forward - m.centerZ) * localScaleZ(m);
     let px = f.anchorX + lx * c + lz * sn;
     let pz = f.anchorZ - lx * sn + lz * c;
     const t = this.terrain;
@@ -774,7 +780,8 @@ export class FormationMovement {
     m.scale += clamp(change, (-1.8 * dt) / radius, (1.8 * dt) / radius);
     const breadthRate = dt * Math.max(0.06, def.speed / radius);
     m.breadth += clamp(m.desiredBreadth - m.breadth, -breadthRate, breadthRate);
-    f.colsEff = Math.max(1, Math.round(f.cols * m.breadth));
+    const cols = f.cols + ((f.alternate?.cols ?? f.cols) - f.cols) * (m.blend ?? 0);
+    f.colsEff = Math.max(1, Math.round(cols * m.breadth));
     const turn = normalizeAngle(f.targetFacing - f.facing);
     // Turning speed depends on how far the outer files have to walk.
     // Integrating at the solver rate avoids quarter-second goal jumps.

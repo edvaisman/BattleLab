@@ -14,6 +14,7 @@ import { MarkerGame, VISITED, IN_RANGE } from './markers.js';
 import { direct, guide } from './orders.js';
 import { findPaths } from './paths.js';
 import { reserveGround } from './layout.js';
+import { adaptShape } from './shape.js';
 import { Council, profile } from './policy.js';
 import { company, initialState, record, type MissionState } from './state.js';
 
@@ -144,6 +145,7 @@ export class MissionRules {
     }
     direct(w, this.spec, state, this.council);
     for (const f of w.formations) {
+      adaptShape(state, f, w.tick);
       if (
         w.tick === 1 ||
         w.tick % 5 === 0 ||

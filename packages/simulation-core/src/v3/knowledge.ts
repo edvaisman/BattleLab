@@ -33,7 +33,17 @@ export function observe(w: BattleSimulation, s: MissionState, f: Group) {
       record(s, w.tick, f.index, 'contact', 'Opposing banner in view');
     }
     const signal = s.groups[best.index].profile.stock > 0;
-    g.contact = { group: best.index, tick: w.tick, x: best.centroidX, z: best.centroidZ, seen: true, signal };
+    const firstSeen = old?.seen && old.group === best.index ? (old.firstSeen ?? old.tick) : w.tick;
+    g.contact = {
+      group: best.index,
+      tick: w.tick,
+      x: best.centroidX,
+      z: best.centroidZ,
+      seen: true,
+      signal,
+      mounted: s.groups[best.index].riding,
+      firstSeen,
+    };
     return;
   }
   if (!old) return;

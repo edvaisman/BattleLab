@@ -10,6 +10,8 @@ export interface Contact {
   z: number;
   seen: boolean;
   signal: boolean;
+  mounted?: boolean;
+  firstSeen?: number;
 }
 export interface Crew {
   first: number; // four existing members, including a driver and a reserve
@@ -63,6 +65,9 @@ export interface Company {
   /** Friendly group pacing our approach, or -1 if this group may enter. */
   preceding: number;
   reformAfter: number;
+  compactUntil: number;
+  shapeTarget: number;
+  shapeReady: number;
   waits: number;
   turn: number;
   crews: Crew[];
@@ -73,6 +78,8 @@ export interface Company {
     close: number;
     interrupts: number;
     rejoined: number;
+    reshapes: number;
+    shapesFinished: number;
     expired: number;
     observed: number;
     lost: number;
@@ -130,6 +137,9 @@ export function company(
     stuck: false,
     preceding: -1,
     reformAfter: 0,
+    compactUntil: 0,
+    shapeTarget: 0,
+    shapeReady: 0,
     waits: 0,
     turn: 0,
     crews: Array.from({ length: f.platforms ?? 0 }, (_, k) => ({
@@ -157,6 +167,8 @@ export function company(
       close: 0,
       interrupts: 0,
       rejoined: 0,
+      reshapes: 0,
+      shapesFinished: 0,
       expired: 0,
       observed: 0,
       lost: 0,
@@ -178,6 +190,7 @@ export interface Entry {
   group: number;
   kind:
     | 'order'
+    | 'shape'
     | 'gate'
     | 'contact'
     | 'lost'

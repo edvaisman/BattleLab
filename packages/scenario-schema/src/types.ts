@@ -222,7 +222,7 @@ export interface HistoricalNote {
   abstractions: string[];
 }
 
-export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs';
+export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs' | 'variable';
 export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
 export type Rider = 'outrider' | 'warden';
 export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;

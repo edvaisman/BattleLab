@@ -8,6 +8,7 @@ export const DRILLS: Record<Drill, string> = {
   patient: 'Wait for support',
   bold: 'Press on',
   pairs: 'Work in pairs',
+  variable: 'Line and square',
 };
 export const MISSION_NAMES: Record<Mission['kind'], string> = {
   hold: 'Defend the banner',
@@ -270,6 +271,7 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
         const x = spread(i % 8, 8, 67);
         add(a, i % 4 === 0 ? 'archers' : 'sword_cohort', 210, x, sign * (94 + Math.floor(i / 8) * 48), {
           shape: i % 5 === 0 ? 'square' : 'line',
+          ...(i % 4 ? { drill: 'variable' as const } : {}),
           duty: i >= 14 ? 'reserve' : 'line',
         });
       }

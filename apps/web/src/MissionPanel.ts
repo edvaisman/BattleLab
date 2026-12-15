@@ -18,6 +18,7 @@ import {
 import {
   labels,
   quorum,
+  squareAmount,
   resultText,
   type BattleSimulation,
   type SimSnapshot,
@@ -63,6 +64,8 @@ const drills: Record<Drill, string> = {
   patient: 'Favor holding the objective when approached.',
   bold: 'Accept broken spacing and keep moving.',
   pairs: 'Rotate a team’s active pairs when in range.',
+  variable:
+    'Move between line and square as a mobile banner appears or leaves view. Requires a line or square with 16 or more foot members and no platforms.',
 };
 const assignments: Record<Duty, string> = {
   line: 'Main group',
@@ -444,6 +447,10 @@ export class MissionPanel {
       Reforms: count(g.stats.rejoined),
       Delays: count(g.waits),
     };
+    if (f.alternate) {
+      stats['Square slots'] = percent(squareAmount(f));
+      stats['Shape changes'] = g.stats.shapesFinished + ' / ' + g.stats.reshapes;
+    }
     const list = node('stats');
     list.replaceChildren();
     for (const [label, value] of Object.entries(stats)) {

@@ -435,7 +435,8 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
           ? Math.min(base.sprintSpeed, base.speed * 1.22)
           : base.speed;
   const leash = clamp(1 - route.mismatch / Math.max(10, Math.min(f.depth + 6, 25)), 0.22, 1);
-  const limit = order === 'rotate' ? 0.6 : order === 'prepare' ? 0.7 : 0.87;
+  const shifting = !!route.blend && route.blend < 1;
+  const limit = shifting ? 0.35 : order === 'rotate' ? 0.6 : order === 'prepare' ? 0.7 : 0.87;
   route.speed = d < 0.2 ? 0 : speed * tempo * leash * limit * (0.7 + 0.3 * f.avgStamina);
   if (w.tick - g.progressAt >= 120) {
     const stalled =

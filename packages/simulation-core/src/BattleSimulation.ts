@@ -1,4 +1,5 @@
 import { sine, cosine, distance2, heading } from './v3/numeric.js';
+import { alternateSlots, squareAmount } from './v3/shape.js';
 import { FormationMovement, movementState, copyMovement } from './maneuver.js';
 import { MissionRules } from './v3/mission.js';
 import { resultText } from './v3/objective.js';
@@ -229,6 +230,10 @@ export class BattleSimulation {
         slotLocalX: layout.localX,
         slotLocalZ: layout.localZ,
       };
+      if (this.scenario.mission && fp.drill === 'variable') {
+        form.alternate = alternateSlots(form, fp);
+        form.movement.blend = 0;
+      }
       this.formations.push(form);
 
       for (let s = 0; s < fp.count; s++) {
@@ -790,6 +795,7 @@ export class BattleSimulation {
       !form.isRouting &&
       form.aliveCount < form.initialCount &&
       form.shape !== 'square' &&
+      !form.movement.blend &&
       form.shape !== 'wedge' &&
       UNIT_CATALOG[form.unitType].role !== 'siege'
     ) {
@@ -816,8 +822,14 @@ export class BattleSimulation {
     for (let i = start; i < end; i++) {
       if (unpackLifecycle(this.identityPacked[i]) > LifecycleState.ROUTING) continue;
       const slot = this.slotIndex[i];
-      x += form.slotLocalX[slot];
-      z += form.slotLocalZ[slot];
+      const mix = form.movement.blend;
+      if (mix && form.alternate) {
+        x += form.slotLocalX[slot] + (form.alternate.x[slot] - form.slotLocalX[slot]) * mix;
+        z += form.slotLocalZ[slot] + (form.alternate.z[slot] - form.slotLocalZ[slot]) * mix;
+      } else {
+        x += form.slotLocalX[slot];
+        z += form.slotLocalZ[slot];
+      }
     }
     const m = form.movement;
     m.nextCenterX = x / form.aliveCount;
@@ -1166,7 +1178,11 @@ export class BattleSimulation {
       } else if (!engagedInMelee && !firingMissile && (company || def.role !== 'siege')) {
         // Align facing smoothly to formation facing when holding slot
         const turnRate = def.role === 'cavalry' ? CAVALRY_TURN_RATE : INFANTRY_TURN_RATE;
-        yaw = stepAngleToward(yaw, form.facing, turnRate * dt);
+        const face =
+          company && squareAmount(form) > 0.9 && (x - form.anchorX) ** 2 + (z - form.anchorZ) ** 2 > 1
+            ? heading(x - form.anchorX, z - form.anchorZ)
+            : form.facing;
+        yaw = stepAngleToward(yaw, face, turnRate * dt);
       }
 
       // Smooth velocity integration + non-oscillating separation correction

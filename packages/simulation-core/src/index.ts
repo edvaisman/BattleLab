@@ -11,3 +11,4 @@ export * from './v3/objective.js';
 export * from './v3/policy.js';
 export * from './v3/state.js';
 export * from './v3/mission.js';
+export { squareAmount, currentWidth } from './v3/shape.js';

@@ -1,5 +1,6 @@
 import {
   labels,
+  currentWidth,
   resultText,
   type BattleSimulation,
   type Entry,
@@ -50,7 +51,7 @@ function observe(w: BattleSimulation) {
         g.stats.spent,
         r.withdrawn,
         g.contact?.seen ? g.contact.group : -1,
-        Math.round(f.width * r.breadth * r.scale * 16),
+        Math.round(currentWidth(f) * r.breadth * r.scale * 16),
         Number(g.riding),
       ],
       f.index * GROUP_FIELDS,

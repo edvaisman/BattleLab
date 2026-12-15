@@ -94,6 +94,8 @@ export interface FormationRuntimeState {
   movement: import('./maneuver.js').Movement;
   slotLocalX: Float32Array;
   slotLocalZ: Float32Array;
+  /** Immutable alternate footprint. Only the mix is authoritative mutable state. */
+  alternate?: ReturnType<typeof import('./v3/shape.js').alternateSlots>;
 }
 
 export interface AgentInspection {
