@@ -1,5 +1,18 @@
 # BattleLab handover
 
+## V3 integration playtest · 15 December 2026
+
+Work is isolated on `feat/astra-v3`. Read the [browser decision](docs/architecture/v3-foundation-decision.md), [owner export finding](https://github.com/edvaisman/BattleLab/blob/714a2bd/docs/architecture/v3-browser-ai-direction.md), [engine comparison](https://github.com/edvaisman/BattleLab/pull/20), [measurement protocol](benchmarks/v3/protocol.md) and [diagnostics](benchmarks/v3/diagnostics/assembly/README.md). Preserve the release handover and unresolved V2.1 owner gates below.
+
+- `pnpm v3:build` and `pnpm preview` open the playtest. `pnpm v3:smoke` checks that build. The standard build defaults to V2.1. Test the candidate only with scripts. Use the temporary private HTTPS preview for hands-on owner testing. Hold releases, main merges and Sites publication.
+- The local CPU Worker uses 20 Hz game time, Yuka, a group observation and order validator, shared movement, bounded route work, explicit objectives and ordinary WebGL2. Antigravity's #17, #18 and #19 were integrated into this branch. Check #16 for further independent work. Preserve asset provenance. No trained network, hosted decision service or remote authority is required.
+- Use `?mission=grand#styles=Daring.Cautious.4` for the 10k comparison. Choose Mission, select a group and expand Formation positions. Return to Latest before resuming to keep future orders. Mission → Save offers setup and order text, an inspection report, a local resume checkpoint, and a standalone recorded viewer. Earlier setup exports remain available without installing an incompatible checkpoint.
+- `pnpm v3:verify` rechecks the public save corpus and [paired controls](benchmarks/v3/court/README.md). `pnpm v3:inspect --out test-results/contrasts.json --check --html test-results/contrasts.html` runs the audited 10k diagnostic and repeats from a live regroup. Create the output parent directory first. `pnpm v3:cases --series family --out test-results/family` records the deployment families. Use a clean, pinned checkout for each suite and preserve old observations.
+- Core rule 7 uses the closed-loop measurement on actual occupied places. The alternative offset of the destination at a banner was rejected on the stated criterion. Retain the saturated court result and investigate crowded, unresolved recovery. Draws at a horizon, missing triggers, occupied routes and untested cells must stay visible. Keep V2.1 and native benchmark sampling separate.
+- Device performance and visuals, full trial panels, external composition holdout and release review remain open. Read the [scenario suite](https://github.com/edvaisman/BattleLab/blob/714a2bd/docs/research/v3-scenario-suite.md) before claiming a family is qualified. Game markers, movement state and transport roles are abstractions. No historical outcome calibration or hardware throughput is implied by the fixture counts.
+
+## Production baseline
+
 Updated 2026-12-15 for Astra V2.1, built on [V2.0 PR #11](https://github.com/edvaisman/BattleLab/pull/11). Read the [independent audit](docs/reviews/v1-audit-v2-plan.md) and [gate issue #10](https://github.com/edvaisman/BattleLab/issues/10). The [V1 tag](https://github.com/edvaisman/BattleLab/releases/tag/v1.0.0) and its [original handover](https://github.com/edvaisman/BattleLab/blob/v1.0.0/HANDOVER.md) remain available. Verify the current [Pages deployment](https://edvaisman.github.io/BattleLab/) against the [workflow](https://github.com/edvaisman/BattleLab/actions/workflows/ci.yml) before reporting release status.
 
 ## V2.1 gameplay and review
