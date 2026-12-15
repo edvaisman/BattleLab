@@ -17,6 +17,7 @@ const { values: opt } = parseArgs({
     matrix: { type: 'boolean' },
     samples: { type: 'string', default: '32' },
     play: { type: 'boolean' },
+    'render-check': { type: 'boolean' },
     seed: { type: 'string', default: '207' },
     mode: { type: 'string', default: 'intact' },
     load: { type: 'string' },
@@ -24,13 +25,14 @@ const { values: opt } = parseArgs({
     delay: { type: 'string', default: '1' },
   },
 });
-if (opt.play && (opt.matrix || !opt.engine)) throw Error('--play requires --engine and one arena');
+const show = opt.play || opt['render-check'];
+if (show && (opt.matrix || !opt.engine)) throw Error('Graphical mode requires --engine and one arena');
 if (opt.matrix && (opt.load || opt.save)) throw Error('Load or save a single match');
 const input = opt.load
   ? readRecipe(JSON.parse(readFileSync(opt.load, 'utf8')))
   : recipe(Number(opt.seed), opt.mode as Mode);
 if (opt.save) writeFileSync(opt.save, JSON.stringify(input, null, 2) + '\n', { flag: 'wx' });
-const native = opt.engine ? nativeSession(opt.engine, opt.play === true) : undefined;
+const native = opt.engine ? nativeSession(opt.engine, !!show, opt['render-check']) : undefined;
 
 function runOnce(job: Run, stash?: string) {
   const { engine, delay, repeat, input } = job;
@@ -81,7 +83,7 @@ function matrix() {
 }
 
 try {
-  if (opt.play) native!.run(input, Number(opt.delay));
+  if (show) native!.run(input, Number(opt.delay));
   else if (opt.matrix) matrix();
   else {
     mkdirSync(opt.dir, { recursive: true });

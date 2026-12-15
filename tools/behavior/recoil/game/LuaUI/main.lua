@@ -3,6 +3,8 @@ local cfg = VFS.Include("courtdata.lua")
 local match = cfg.game
 if cfg.trace then
   Spring.SendCommands("setmaxspeed 100","setminspeed 100")
+elseif cfg.renderCheck then
+  Spring.SendCommands("setmaxspeed 12","setminspeed 12")
 end
 function GameSetup() return true,true end
 function GameOver() if cfg.trace then Spring.SendCommands("quitforce") end end
@@ -20,6 +22,7 @@ function KeyPress(key)
 end
 local result={"Visitors take the court","Garrison holds","Draw"}
 local function score(key) return string.format("%.1f s",(Spring.GetGameRulesParam(key) or 0)/5) end
+local renders, maxFoot, maxRide, maxWall = 0,0,0,0
 function DrawScreen()
   local w,h=Spring.GetViewGeometry()
   local winner=Spring.GetGameRulesParam("decision") or -1
@@ -37,4 +40,24 @@ function DrawScreen()
   gl.Color(1,1,1,1)
   gl.Text("Gate  "..status,w*.5,h-65,14,"oc")
   gl.Text("Space  Pause      R  Center view      Wheel  Zoom      Q  Exit",w*.5,20,15,"oc")
+  if cfg.renderCheck then
+    local foot,ride,wall=0,0,0
+    for _,id in ipairs(Spring.GetVisibleUnits(-1,nil,false)) do
+      local name=UnitDefs[Spring.GetUnitDefID(id)].name
+      if name=="foot" then foot=foot+1
+      elseif name=="rider" then ride=ride+1
+      else wall=wall+1 end
+    end
+    renders=renders+1
+    maxFoot=math.max(maxFoot,foot)
+    maxRide=math.max(maxRide,ride)
+    maxWall=math.max(maxWall,wall)
+    if winner>=0 then
+      local spec,full=Spring.GetSpectatingState()
+      local ok=spec and full and renders>2 and maxRide==24 and maxFoot==24 and maxWall>=21
+      Spring.Echo(table.concat({"BLVIEW",ok and "DRAWN" or "INCOMPLETE",w,h,renders,
+                  maxFoot,maxRide,maxWall,tostring(spec),tostring(full),winner}," "))
+      Spring.SendCommands("quitforce")
+    end
+  end
 end

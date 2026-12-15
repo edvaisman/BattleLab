@@ -139,7 +139,11 @@ describe('portable native fixture', () => {
     expect(crossing(-100, 0, 60 - -60, 0, 10)).toBe(0.75);
   });
   it('resolves the first piece crossed regardless of array order, direction or map origin', () => {
-    for (const [ox, oz, direction] of [[0, 0, 1], [-480, -700, 1], [300, -250, -1]]) {
+    for (const [ox, oz, direction] of [
+      [0, 0, 1],
+      [-480, -700, 1],
+      [300, -250, -1],
+    ]) {
       const g = arena(recipe(207, 'open', { protection: false })),
         s = start(g);
       s.previous[24] = { x: ox, z: oz + 140 * direction, fx: 0, fz: 100, seen: true };

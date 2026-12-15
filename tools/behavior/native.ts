@@ -56,7 +56,8 @@ function literal(data: unknown): string {
 
 // One isolated data root and private write directory per session. Reuse only
 // navigation cache between runs. Game state starts in a fresh engine process.
-export function nativeSession(engine: string, interactive = false) {
+export function nativeSession(engine: string, interactive = false, renderCheck = false) {
+  if (renderCheck && !interactive) throw Error('Rendering requires the graphical build');
   const base = resolve(engine);
   const binary = join(base, interactive ? 'spring' : 'spring-headless');
   const banner = checked(join(base, 'spring-headless'), ['--version'], base);
@@ -92,9 +93,21 @@ export function nativeSession(engine: string, interactive = false) {
       // Recoil stores Lua numbers at single precision. Preserve the exact ID
       // as text. The native start script gets the integer, and the TypeScript
       // manifest has already used its full 31 bits to place each group.
-      const data = 'return ' + literal({ game: { ...spec, seed: String(spec.seed) }, trace: !interactive, delay });
+      const data =
+        'return ' +
+        literal({
+          game: { ...spec, seed: String(spec.seed) },
+          trace: !interactive,
+          delay,
+          renderCheck,
+        });
       writeFileSync(join(game, 'courtdata.lua'), data);
-      writeFileSync(launch, template.replace('FixedRNGSeed=7', 'FixedRNGSeed=' + spec.seed));
+      let script = template.replace('FixedRNGSeed=7', 'FixedRNGSeed=' + spec.seed);
+      if (interactive)
+        script = script
+          .replace('Spectator=0', 'Spectator=1')
+          .replace('AllyTeam=0;', 'AllyTeam=0;\n  LuaAI=Court idle;');
+      writeFileSync(launch, script);
       writeFileSync(
         config,
         [
@@ -123,7 +136,7 @@ export function nativeSession(engine: string, interactive = false) {
           launch,
         ],
         base,
-        interactive ? 0 : 60000,
+        renderCheck ? 120000 : interactive ? 0 : 60000,
       );
       const ms = Math.round(performance.now() - start);
       const lines = log.split('\n');
@@ -134,6 +147,11 @@ export function nativeSession(engine: string, interactive = false) {
           !(!interactive && l.includes('Could not finalize groundFX texture atlas.')),
       );
       if (unexpected.length) throw Error(unexpected.slice(0, 10).join('\n'));
+      if (renderCheck) {
+        const marker = lines.find((l) => l.includes('BLVIEW DRAWN'));
+        if (!marker) throw Error('Missing graphical result. ' + log.slice(-800));
+        console.log(marker);
+      }
       return {
         ms,
         trace: lines.filter((l) => l.includes('] BLAB ')).map((l) => l.slice(l.indexOf('] BLAB ') + 7)),
