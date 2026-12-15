@@ -44,12 +44,18 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 
 ## Version 3 — Local browser battles
 
-The [foundation decision and owner requirements](docs/architecture/v3-foundation-decision.md) supersede the earlier GPU-first ordering.
+The [foundation decision and owner requirements](docs/architecture/v3-foundation-decision.md) supersede the earlier GPU-first ordering. The [owner-approved behavior plan](docs/plans/v3-behavior-priorities.md) sets the next-session order and acceptance gates. Development is paused for today. Earlier V1/V2 mechanic checkmarks do not establish that the active V3 mission uses those mechanics.
 
 - [x] Compare the browser and Recoil on a shared game, check browser components and record reuse decisions
 - [x] Playable objective-based encounter with distinct group policies and explanations for orders, interruptions and outcomes
 - [x] Touch inspection of actual slot ownership through review, clipboard and file transfer of saved scenarios
-- [ ] Improve recovery under congestion and isolate an entrance effect on a board without saturated garrison wins
+- [ ] Dependable movement and participation: sustained recovery while moving, congested traffic, withdrawal and specialist action evidence across layouts
+- [ ] Meaningful equipment and combat effects in the active V3 resolver, including protection, ammunition, fatigue, suppression and morale; retain generic markers as an engineering fixture
+- [ ] Separate versioned capabilities from doctrine/training, mission and observations; prove equipment-only and doctrine-only controls
+- [ ] Complete reusable shield/missile, mounted harassment, shock-cavalry and modern mutual-support interactions within the existing suite
+- [ ] Coordinated group tasks, justified reserve commitment and plan revision through the same constrained command interface
+- [ ] Reproduce the [new owner feedback](docs/reviews/owner-playtest-2026-12-15.md) with a pinned executable; preserve the input/runtime revision distinction
+- [ ] Isolate an entrance effect on a board without saturated garrison wins as one diagnostic, not the primary definition of V3 success
 - [ ] Versioned manifests, inspectable events, reliable replay, saved games and safe return after suspension
 - [ ] Six scenario families, eight mechanism fixtures, an independent content holdout and a continuous 20-minute district exercise
 - [ ] Interacting 2k and 4k district groups and selected 4k–10k field and passage workloads with explicit resource and throughput limits

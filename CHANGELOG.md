@@ -4,6 +4,9 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Recorded the owner's next-session priorities for movement, meaningful combat capabilities, distinct doctrine, reusable tactical interactions, coordinated command and cross-scenario qualification. Linked the plan from AGENTS, HANDOVER and ROADMAP.
+- Preserved the supplied Grand Siege setup and a qualified record of eight owner screenshots. The input revision does not identify the pictured executable. This documentation update changes no runtime rules and keeps development paused for today.
+
 - Rule 9 gives each wing room to narrow on the approach to the courtyard. Following groups leave room for extra rows. Groups already inside can continue to their posts when another friendly group needs room. The inspector shows the queue point, entrance lane and changing width.
 - Compare assigned places with actual positions at eight times in the offline Grand Siege viewer. Filter the measurements by side and time. The live regression test checks visitor overlap, mixed groups and lasting recovery.
 

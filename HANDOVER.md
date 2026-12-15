@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Next session: owner-approved behavior priorities
+
+Read the [ordered implementation plan and acceptance gates](docs/plans/v3-behavior-priorities.md) and [new Grand Siege feedback](docs/reviews/owner-playtest-2026-12-15.md) before resuming. The owner stopped development for today and requested this documentation update. Fix blocking movement failures alongside meaningful equipment effects, separate capabilities from doctrine, complete reusable tactical interactions, then develop coordinated command and prove transfer across the existing scenario suite. Preserve the useful V3 infrastructure; do not let courtyard tuning, generic markers, visual polish or headcount growth replace those goals. The attached setup is revision 7; the screenshots do not identify the executed build. These priorities supersede a next-session agenda limited to the spacing investigation below.
+
 ## V3 integration playtest · 15 December 2026
 
 Work is isolated on `feat/astra-v3`. Read the [browser decision](docs/architecture/v3-foundation-decision.md), [owner export finding](https://github.com/edvaisman/BattleLab/blob/714a2bd/docs/architecture/v3-browser-ai-direction.md), [engine comparison](https://github.com/edvaisman/BattleLab/pull/20), [measurement protocol](benchmarks/v3/protocol.md) and [diagnostics](benchmarks/v3/diagnostics/assembly/README.md). Preserve the release handover and unresolved V2.1 owner gates below.
