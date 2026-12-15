@@ -500,7 +500,7 @@ export class FormationMovement {
     } else {
       m.trace = [];
       m.traceTick = -1;
-      this.route(f, x, z);
+      this.route(f, x, z, groups);
     }
     // A ranged formation with a clear game-range advantage can follow
     // from the bank without parking in the middle of a bridge.
@@ -539,7 +539,7 @@ export class FormationMovement {
     if (lag > 7.5 && !pulling && phase !== 'contact') m.phase = 'regroup';
     m.speed = length > 0.5 ? speed : 0;
   }
-  private route(f: Group, x: number, z: number) {
+  private route(f: Group, x: number, z: number, groups: Group[]) {
     const m = f.movement,
       t = this.terrain;
     m.nextX = x;
@@ -574,6 +574,33 @@ export class FormationMovement {
       for (const wall of t.fortifications) if (wall.breached) open++;
       if (open !== m.breaches && from * m.gateSide > leave) m.gateSide = 0;
       m.breaches = open;
+      // Once a wing has no other mobile allies to queue behind, let it
+      // meet an opponent across the entire open span. Otherwise the last
+      // two groups can repeatedly pass one another in opposite lanes.
+      if (
+        t.enclosure &&
+        open &&
+        !f.isRouting &&
+        !groups.some(
+          (g) =>
+            g !== f &&
+            g.armyId === f.armyId &&
+            standing(g) &&
+            g.stance !== 'hold' &&
+            UNIT_CATALOG[g.unitType].role !== 'siege',
+        )
+      ) {
+        const min = Math.min(a, x) - 6,
+          max = Math.max(a, x) + 6;
+        const clear = t.fortifications.every(
+          (w) => w.face !== 'front' || w.breached || w.x1 < min || w.x0 > max,
+        );
+        if (clear) {
+          m.gateSide = 0;
+          m.gateHalf = 0;
+          return;
+        }
+      }
     }
     if (
       m.gateSide &&

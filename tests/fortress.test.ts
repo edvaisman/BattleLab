@@ -3,6 +3,8 @@ import { BattlefieldTerrain } from '@battlelab/terrain';
 import { BattleSimulation, FIXED_DT } from '@battlelab/simulation-core';
 import {
   getPresetById,
+  getDefaultScenario,
+  COMMAND_STYLES,
   countScenarioAgents,
   validateScenario,
   type BattlefieldSize,
@@ -190,3 +192,36 @@ it('gives the garrison a deployment interval and ends the siege role once the op
   expect(onlySupport.winnerArmyId).toBe(1);
   expect(onlySupport.getArmySummaries()[0].routing).toBe(s.formations[0].count);
 }, 25000);
+
+// Starting from Cannae, generate the standard hilltop with these two
+// personalities. Previously, the last mobile groups kept walking past
+// one another in adjacent lanes, even after 24,000 ticks.
+it.each(['medium', 'large'] as const)(
+  'releases independent queues at the end of a %s siege',
+  (size) => {
+    const base = getDefaultScenario(),
+      s = getPresetById('hilltop_siege')!;
+    s.seed = base.seed;
+    s.terrain.seed = base.terrain.seed;
+    s.terrain.size = size;
+    s.commanders = { version: 1, sides: [COMMAND_STYLES.Daring, COMMAND_STYLES.Cautious] };
+    const sim = new BattleSimulation(s, false);
+    let lastLoss = 0,
+      lost = 0,
+      opened = 0,
+      maxQuiet = 0;
+    while (sim.winnerArmyId < 0 && sim.tick < 12000) {
+      sim.step(FIXED_DT, false);
+      if (sim.tick % 20 !== 0) continue;
+      const casualties = sim.getPopulationCounts().dead;
+      if (casualties !== lost) lastLoss = sim.tick;
+      lost = casualties;
+      if (!opened && sim.terrain.fortifications[4].breached) opened = sim.tick;
+      if (opened) maxQuiet = Math.max(maxQuiet, sim.tick - Math.max(lastLoss, opened));
+    }
+    expect(opened).toBeGreaterThan(0);
+    expect([0, 1]).toContain(sim.winnerArmyId);
+    expect(maxQuiet * FIXED_DT).toBeLessThan(90);
+  },
+  60000,
+);
