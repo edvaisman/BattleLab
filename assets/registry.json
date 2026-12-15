@@ -53,6 +53,15 @@
       "intendedUse": "Instanced V3 district buildings matching occupied rectangles"
     },
     {
+      "id": "proc.terrain.ground-surface-kit-v3",
+      "category": "texture",
+      "source": "internal:packages/renderer/src/GroundSurfaceKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Deterministic tileable 256x256 RGBA procedural surface kit (worn courtyard stone paving, packed earth roads with worn edges, irregular multi-scale grassland) blended in a single shared terrain draw call for V3.",
+      "intendedUse": "V3 battlefield courtyard, road, and grassland surface rendering"
+    },
+    {
       "id": "ext.0ad.antiquity.rome",
       "category": "animated-character",
       "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/romans/infantry_swordsman_e.xml",
