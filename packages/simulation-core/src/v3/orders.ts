@@ -1,0 +1,322 @@
+import { UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
+import type { BattleSimulation } from '../BattleSimulation.js';
+import {
+  LifecycleState,
+  unpackLifecycle,
+  withLifecycle,
+  type FormationRuntimeState as Group,
+} from '../types.js';
+import { followCorridor } from '../corridor.js';
+import type { FormationMovement } from '../maneuver.js';
+import { accept, labels, player, type Council, type Observation, type Proposal } from './policy.js';
+import { record, type Company, type MissionState } from './state.js';
+import { observe, report } from './knowledge.js';
+import { request, review } from './schedule.js';
+import { inZone } from './objective.js';
+
+const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+const distance = (f: Group, x: number, z: number) => Math.hypot(x - f.centroidX, z - f.centroidZ);
+function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observation {
+  const traits = w.scenario.commanders?.sides[f.armyId];
+  const c = g.contact;
+  const gate =
+    w.terrain.enclosure &&
+    f.armyId === 0 &&
+    w.terrain.fortifications.every((w) => w.face !== 'front' || !w.breached);
+  return {
+    tick: w.tick,
+    profile: g.profile,
+    current: g.intent,
+    since: g.since,
+    readyAt: g.readyAt,
+    people: f.aliveCount,
+    fraction: f.aliveCount / f.initialCount,
+    cohesion: f.cohesion,
+    energy: f.avgStamina,
+    strain: g.strain,
+    reserve: !g.released,
+    atGoal: distance(f, g.goalX, g.goalZ) < Math.max(2, Math.min(m.radius * 0.22, f.depth * 0.25)),
+    contestable: !!c?.seen && inZone(m, c.x, c.z) && distance(f, m.x, m.z) <= m.radius * 1.25,
+    gap: c?.seen ? distance(f, c.x, c.z) : null,
+    hasTokens: g.tokens > 0,
+    blocked: !!gate && m.opening === 'sealed' && distance(f, 0, w.terrain.fortLineZ + 10) < 16,
+    pressured: g.pressureUntil > w.tick,
+    defending: m.kind === 'hold' && f.armyId === 1,
+    canRide: g.riding,
+    aggression: traits?.aggression ?? 50,
+    discipline: traits?.discipline ?? 50,
+    drift: g.drift,
+  };
+}
+function issue(
+  w: BattleSimulation,
+  s: MissionState,
+  f: Group,
+  o: Observation,
+  p: Proposal,
+  source: 'player' | 'policy',
+) {
+  const g = s.groups[f.index],
+    m = f.movement;
+  if (!accept(o, p, g.until, source)) {
+    if (source === 'player') record(s, w.tick, f.index, 'reject', 'Group unable to accept that order');
+    return;
+  }
+  if (w.tick < g.until) g.stats.interrupts++;
+  const old = g.intent;
+  if (old === 'reform' && p.order !== 'leave') g.stats.rejoined++;
+  g.intent = p.order;
+  g.since = w.tick;
+  g.reason = p.reason;
+  g.orders++;
+  if (old !== g.intent) g.stateChanges++;
+  g.until =
+    w.tick +
+    (p.order === 'wait'
+      ? 10
+      : p.order === 'commit' || p.order === 'prepare'
+        ? 26
+        : p.order === 'guard'
+          ? 28
+          : p.order === 'reform'
+            ? 55
+            : 38);
+  if (p.order === 'recover') g.readyAt = w.tick + 96;
+  if (p.order === 'circle') g.turn++;
+  if (source === 'player') {
+    g.released = true;
+    g.lock = p.order as Directive;
+    // Relinquish old routes only when the direction of travel changes.
+    if (g.intent === 'return' || g.intent === 'leave' || g.intent === 'hold') {
+      m.trace = [];
+      m.traceTick = -1;
+      m.gateSide = 0;
+    }
+  }
+  if (g.intent === 'leave') {
+    g.contact = null;
+    f.targetFormationIdx = -1;
+    f.isRouting = true;
+    f.moraleBand = 'routing';
+    m.routedAt = w.tick;
+    m.trace = [];
+    m.traceTick = -1;
+    m.gateSide = 0;
+    for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+      if (unpackLifecycle(w.identityPacked[i]) === LifecycleState.ALIVE)
+        w.identityPacked[i] = withLifecycle(w.identityPacked[i], LifecycleState.ROUTING);
+    }
+  }
+  m.targetSince = w.tick;
+  record(s, w.tick, f.index, 'order', labels[g.intent] + ' · ' + g.reason);
+}
+function general(w: BattleSimulation, s: MissionState) {
+  report(w, s);
+  if (w.tick % 100) return;
+  for (const a of [0, 1] as const) {
+    const reserves = w.formations.filter(
+      (f) => f.armyId === a && f.aliveCount && !s.groups[f.index].released,
+    );
+    if (!reserves.length) continue;
+    const lead = s.reports[a],
+      traits = w.scenario.commanders?.sides[a];
+    const tired = w.formations.find(
+      (f) =>
+        f.armyId === a &&
+        s.groups[f.index].released &&
+        (f.aliveCount < f.initialCount * 0.68 || f.avgStamina < 0.4 || s.groups[f.index].stuck),
+    );
+    const delay = 100 + Math.round((100 - (traits?.aggression ?? 50)) * 2);
+    if (w.tick - s.changed[a] < delay && s.changed[a] >= 0) continue;
+    if (!lead && !tired && w.tick < delay * 3) continue;
+    const near = lead ?? tired?.movement;
+    const x = near ? ('x' in near ? near.x : near.goalX) : 0;
+    const compare = traits?.creativity ?? 50;
+    let f = reserves[0];
+    for (const r of reserves)
+      if (
+        Math.abs(r.centroidX - x) * (compare > 75 ? -1 : 1) <
+        Math.abs(f.centroidX - x) * (compare > 75 ? -1 : 1)
+      )
+        f = r;
+    const g = s.groups[f.index];
+    g.released = true;
+    const reason = tired
+      ? 'A friendly group needs relief'
+      : lead
+        ? 'A banner was reported'
+        : 'Scheduled relief';
+    record(s, w.tick, f.index, 'reserve', reason);
+    s.activated[a]++;
+    s.changed[a] = w.tick;
+    s.released[a] = f.index;
+    const history = w.orders[a];
+    history.push({ tick: w.tick, formationIndex: f.index, stance: 'advance', reason });
+    if (history.length > 3) history.shift();
+    request(s.queue, f.index, w.tick);
+  }
+}
+
+export function direct(w: BattleSimulation, m: Mission, s: MissionState, council: Council) {
+  general(w, s);
+  // External commands are never coalesced. Apply every command before ordinary reviews.
+  while (s.delivered < m.orders.length && m.orders[s.delivered].tick <= w.tick) {
+    const cmd = m.orders[s.delivered++],
+      f = w.formations.find((f) => f.id === cmd.group);
+    if (!f) throw new Error('Missing group in accepted mission order');
+    const g = s.groups[f.index];
+    const p = player(cmd.order, cmd.tick);
+    if (p) issue(w, s, f, view(w, f, g, m), p, 'player');
+    else if (g.intent !== 'leave') {
+      g.lock = null;
+      g.until = w.tick;
+      record(s, w.tick, f.index, 'order', 'Local control restored');
+      request(s.queue, f.index, w.tick);
+    }
+  }
+  review(s.queue, w.tick, (i) => {
+    const f = w.formations[i],
+      g = s.groups[i];
+    if (!f.aliveCount || f.isRouting) return;
+    observe(w, s, f);
+    if (g.lock) return;
+    const o = view(w, f, g, m);
+    g.stats.decisions++;
+    const p = council.propose(o);
+    if (p) issue(w, s, f, o, p, 'policy');
+  });
+}
+
+export function guide(w: BattleSimulation, s: MissionState, move: FormationMovement, f: Group) {
+  const g = s.groups[f.index],
+    route = f.movement,
+    t = w.terrain;
+  if (!f.aliveCount) {
+    g.contact = null;
+    f.targetFormationIdx = -1;
+    route.phase = route.withdrawn ? 'withdrawn' : 'defeated';
+    route.speed = 0;
+    return;
+  }
+  const p = g.profile,
+    order = g.intent,
+    contact = g.contact;
+  const dir = f.armyId === 0 ? 1 : -1;
+  let x = g.goalX,
+    z = g.goalZ;
+  const outside = t.enclosure && f.centroidZ > t.fortLineZ;
+  const hasGate = t.enclosure && t.fortifications.some((b) => b.face === 'front' && b.breached);
+  const approach = outside && !hasGate && f.armyId === 0;
+  const close = !!contact?.seen && distance(f, contact.x, contact.z) < Math.max(f.depth + 6, 13);
+  const atGate = approach && Math.abs(f.anchorZ - t.fortLineZ) < 18;
+  const quiet = order === 'hold' || order === 'wait' || order === 'reform';
+  route.phase = 'advance';
+  route.desiredBreadth = 1;
+  if (quiet) {
+    x = f.anchorX;
+    z = f.anchorZ;
+    route.phase = order === 'hold' ? 'hold' : order === 'wait' ? 'waiting' : 'regroup';
+    if (order === 'reform') {
+      x = f.centroidX;
+      z = f.centroidZ;
+    }
+    if (order === 'wait' && g.released) route.phase = 'blocked';
+  } else if (order === 'leave' || order === 'return') {
+    x = g.homeX;
+    z = order === 'return' ? g.homeZ : Math.sign(g.homeZ || dir) * (t.halfD - 13);
+    route.phase = 'fallback';
+    if (t.enclosure && t.insideFort(g.homeX, g.homeZ) && order === 'leave') z = t.enclosure.rearZ + 12;
+  } else if (approach) {
+    const gate = t.fortifications.find((b) => b.isGate)!;
+    const queue = Math.floor(Math.abs(g.lane) * 2.4);
+    x = clamp(g.lane * (gate.length * 0.43 + queue * 7), -gate.length * 0.9, gate.length * 0.9);
+    z = t.fortLineZ + 10 + queue * Math.min(16, f.depth);
+    route.phase = 'gate';
+  } else if (order === 'recover') {
+    x = (g.homeX + f.centroidX) * 0.5;
+    z = f.centroidZ + dir * 17;
+    route.phase = 'regroup';
+  } else if (order === 'circle' && contact?.seen) {
+    const phase = Math.floor((w.tick - g.since) / 90) + g.turn;
+    x = contact.x + (phase % 2 ? 1 : -1) * 16;
+    z = contact.z + dir * 18;
+    route.phase = 'skirmish';
+  } else if (order === 'relay' || order === 'rotate') {
+    if (order === 'relay' || (Math.floor(w.tick / 40) + f.index) % 2 === 0) {
+      x = f.anchorX;
+      z = f.anchorZ;
+    }
+    route.phase = order === 'rotate' ? 'skirmish' : 'contact';
+  } else if (order === 'guard') {
+    x = f.anchorX;
+    z = f.anchorZ;
+    route.phase = 'guard';
+  } else if ((order === 'prepare' || order === 'commit' || order === 'contest') && contact?.seen) {
+    x = contact.x;
+    z = contact.z;
+    route.phase = 'contact';
+  } else if (close && contact && g.profile.drill === 'flexible' && distance(f, x, z) > 5) {
+    // Small corrections only. The mission retains ownership of the destination.
+    x += clamp(contact.x - x, -4, 4);
+    z += clamp(contact.z - z, -4, 4);
+    route.phase = 'contact';
+  }
+  if (g.stuck && !quiet && !f.isRouting) {
+    x += ((f.index + g.waits) % 2 === 0 ? 1 : -1) * 8;
+    route.phase = 'regroup';
+  }
+  const mission = w.scenario.mission!;
+  if (f.armyId === 1 && mission.kind === 'hold' && order !== 'return' && order !== 'leave' && !quiet) {
+    // A visiting group reversing course must not pull the whole garrison outside.
+    const range = Math.hypot(x - mission.x, z - mission.z);
+    if (range > mission.radius * 0.91) {
+      const scale = (mission.radius * 0.91) / range;
+      x = mission.x + (x - mission.x) * scale;
+      z = mission.z + (z - mission.z) * scale;
+    }
+  }
+  const margin = Math.min(t.halfW * 0.4, Math.max(14, Math.hypot(f.width, f.depth) * 0.48 + 8));
+  x = clamp(x, -t.halfW + margin, t.halfW - margin);
+  z = clamp(z, -t.halfD + (f.isRouting ? 12 : margin), t.halfD - (f.isRouting ? 12 : margin));
+  route.goalX = x;
+  route.goalZ = z;
+  route.nextX = x;
+  route.nextZ = z;
+  if (!quiet || order === 'reform') {
+    if (t.blocks.length || (t.hasRiver && t.hasFortifications)) {
+      if (distance(f, x, z) > 2 || route.trace.length) followCorridor(t, f, x, z, w.tick);
+    } else move.route(f, x, z, w.formations);
+    if (route.gateSide && !atGate && order !== 'leave') route.phase = 'crossing';
+  }
+  const dx = route.nextX - f.anchorX,
+    dz = route.nextZ - f.anchorZ,
+    d = Math.hypot(dx, dz);
+  const near = contact?.seen && distance(f, contact.x, contact.z) < 50;
+  if (
+    near &&
+    contact &&
+    (order === 'guard' || order === 'relay' || order === 'hold' || order === 'rotate' || order === 'prepare')
+  ) {
+    f.targetFacing = Math.atan2(contact.x - f.centroidX, contact.z - f.centroidZ);
+  } else if (d > 2) f.targetFacing = Math.atan2(dx, dz);
+  f.targetFormationIdx = contact?.seen ? contact.group : -1;
+  const base = UNIT_CATALOG[f.unitType],
+    tempo = w.deployment.formations[f.index].tempo ?? 1;
+  const speed = p.rider && !g.riding ? 3 : order === 'commit' ? base.sprintSpeed : base.speed;
+  const leash = clamp(1 - route.mismatch / Math.max(10, Math.min(f.depth + 6, 25)), 0.22, 1);
+  const limit = order === 'rotate' ? 0.6 : order === 'prepare' ? 0.7 : 0.87;
+  route.speed = d < 0.2 ? 0 : speed * tempo * leash * limit * (0.7 + 0.3 * f.avgStamina);
+  if (w.tick - g.progressAt >= 120) {
+    const stalled = d > 2 && !quiet && Math.hypot(g.lastX - f.centroidX, g.lastZ - f.centroidZ) < 1.5;
+    if (stalled) {
+      g.waits++;
+      if (!g.stuck)
+        record(s, w.tick, f.index, 'blocked', 'No progress for six seconds. Recheck the passage.');
+      route.traceTick = -1;
+    } else if (g.stuck) record(s, w.tick, f.index, 'recovered', 'Movement resumed');
+    g.stuck = stalled;
+    g.progressAt = w.tick;
+    g.lastX = f.centroidX;
+    g.lastZ = f.centroidZ;
+  }
+}

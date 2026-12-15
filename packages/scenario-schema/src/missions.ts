@@ -232,6 +232,9 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
         );
       }
   } else if (id === 'ridge') {
+    // The hill guard already occupies the crest at deployment. A symmetric
+    // control timer would award the crest before the visitors can arrive.
+    m.kind = 'hold';
     side(0, 'Ridge visitors', 'high_medieval');
     side(1, 'Hill guard', 'early_norse');
     s.historicalNote!.facts.push(

@@ -2,6 +2,8 @@
 
 BattleLab source code is licensed under the **MIT License** (see [LICENSE](./LICENSE)).
 
+V3 uses the unmodified [Yuka 0.7.8](https://github.com/Mugen87/yuka/tree/e6250dc7f5899fa9a752d817cfa4b0d37e7fd983) utility evaluator classes in the simulation. Copyright © 2022 Yuka authors. The [MIT notice](assets/YUKA-LICENSE.txt) is included in the browser build. The other libraries in the [component comparison](tools/v3-components/README.md) are development probes only.
+
 ## Algorithmic & Architectural Acknowledgements
 
 BattleLab V1 is an original TypeScript implementation informed by the following open-source projects audited during our research phase:

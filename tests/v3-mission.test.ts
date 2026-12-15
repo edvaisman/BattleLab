@@ -82,6 +82,16 @@ describe('opt-in versioned battle rules', () => {
 
 describe('the objective is independent of the controller', () => {
   const mission = { ...createMission('court').mission!, sustain: 1, seconds: 10 };
+  it('does not award the ridge for starting on the crest', () => {
+    const ridge = createMission('ridge').mission!;
+    const s = newScore();
+    s.present = [3000, 2000];
+    s.inside = [450, 800];
+    for (let tick = 1; tick <= ridge.sustain * 20 + 1; tick++) scoreTick(s, ridge, s.present, tick);
+    expect(s.winner).toBe(-1);
+    scoreTick(s, ridge, s.present, ridge.seconds * 20);
+    expect(s.reason).toBe('denied');
+  });
   it('resets capture on contest, then accepts a capture exactly at the deadline', () => {
     const s = newScore();
     s.present = [40, 200];

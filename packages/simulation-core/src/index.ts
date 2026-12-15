@@ -6,3 +6,7 @@ export * from './BattleSimulation.js';
 export * from './deployment.js';
 export * from './command.js';
 export * from './maneuver.js';
+export * from './v3/objective.js';
+export * from './v3/policy.js';
+export * from './v3/state.js';
+export * from './v3/mission.js';

@@ -1,4 +1,6 @@
 import { FormationMovement, movementState, copyMovement } from './maneuver.js';
+import { MissionRules } from './v3/mission.js';
+import { resultText } from './v3/objective.js';
 import { digestState } from './digest.js';
 import {
   FORMATION_TEMPLATES,
@@ -48,6 +50,7 @@ const SNAPSHOT_INTERVAL_TICKS = 40; // every 2.0 seconds of sim time
 export const DEFAULT_HISTORY_BYTES = 32 * 1024 * 1024;
 
 export class BattleSimulation {
+  readonly mission?: MissionRules;
   readonly scenario: ScenarioV1;
   readonly terrain: BattlefieldTerrain;
   readonly deployment: Deployment;
@@ -119,7 +122,7 @@ export class BattleSimulation {
     if (!result.ok || !result.value) throw new RangeError(result.errors.join(', '));
     this.scenario = result.value;
     this.assumptions = { ...this.scenario.assumptions };
-    this.terrain = new BattlefieldTerrain(this.scenario.terrain);
+    this.terrain = new BattlefieldTerrain(this.scenario.terrain, this.scenario.mission?.district);
     this.rng = new SeededRng(this.scenario.seed);
     this.deployment = resolveDeployment(this.scenario, this.terrain);
     this.movement = new FormationMovement(this.deployment.formations, this.terrain);
@@ -161,6 +164,7 @@ export class BattleSimulation {
     this.occupant = new Int32Array(Math.max(...this.deployment.formations.map((f) => f.count)));
 
     this.spawnFormations();
+    if (this.scenario.mission) this.mission = new MissionRules(this, this.scenario.mission);
     this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
 
     if (recordHistory) this.checkpoint();
@@ -321,6 +325,8 @@ export class BattleSimulation {
   }
 
   branchHere(): void {
+    if (this.mission && this.tick < this.latestTick)
+      this.mission.spec.orders.splice(this.mission.current.delivered);
     while (this.snapshots.length && this.snapshots[this.snapshots.length - 1].tick > this.tick) {
       this.snapshots.pop();
       this.retainedBytes -= this.checkpointBytes.pop()!;
@@ -330,6 +336,8 @@ export class BattleSimulation {
   }
 
   step(dt = FIXED_DT, recordSnapshots = true): void {
+    if (this.mission && dt !== FIXED_DT) throw new RangeError('V3 uses fixed ticks');
+    if (this.mission && this.winnerArmyId >= 0) return;
     if (recordSnapshots && this.recordHistory && this.tick < this.latestTick) {
       throw new Error('Reviewing history. Call branchHere before resuming.');
     }
@@ -346,6 +354,28 @@ export class BattleSimulation {
 
     // 2. Rebuild O(N) sparse dirty-cell counting-sort spatial grid
     this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
+
+    if (this.mission) {
+      const { spec, current } = this.mission;
+      if (this.tick % 20 === 0)
+        for (const f of this.formations) if (f.aliveCount) this.closeFormationRanks(f);
+      this.mission.prepare(this, this.movement);
+      this.updateAgents(dt);
+      this.mission.finish(this);
+      if (current.score.reason)
+        this.pushEvent(
+          'victory',
+          spec.x,
+          spec.z,
+          this.winnerArmyId === 1 ? 1 : 0,
+          -1,
+          resultText[current.score.reason],
+        );
+      this.latestTick = Math.max(this.latestTick, this.tick);
+      if (recordSnapshots && this.recordHistory && this.tick % SNAPSHOT_INTERVAL_TICKS === 0)
+        this.checkpoint();
+      return;
+    }
 
     // 3. Formation-level tactical AI, cohesion, 8-sector flank check, morale & rank-closing (4 Hz)
     if (this.tick === 1 || this.tick % 5 === 0) {
@@ -825,6 +855,7 @@ export class BattleSimulation {
       const fIdx = unpackFormationIdx(id);
       const form = this.formations[fIdx];
       const tpl = FORMATION_TEMPLATES[form.shape];
+      const company = this.mission?.current.groups[fIdx];
 
       const x = kinA[i4];
       const z = kinA[i4 + 1];
@@ -860,6 +891,17 @@ export class BattleSimulation {
       // in divergent directions or along an infinite map-edge vector.
       if (life === LifecycleState.ROUTING) {
         wantSprint = true;
+      } else if (company) {
+        // V3 decisions have one owner. Local steering may correct the assigned
+        // slot but never picks a new objective using the full-information grid.
+        wantSprint = company.intent === 'commit';
+        if (
+          company.intent === 'rotate' &&
+          ((i - form.startAgentIdx) & 1) === (Math.floor(this.tick / 30) & 1)
+        ) {
+          goalX = x;
+          goalZ = z;
+        }
       } else if (def.role === 'siege') {
         // Siege onager stays anchored and fires boulders
         goalX = x;
@@ -1049,10 +1091,15 @@ export class BattleSimulation {
           baseMaxSpeed *= 1 + Math.min(0.28, (gDist - 3) * 0.04 * cohesionPull);
       }
       baseMaxSpeed *= stamSpeedMul * (this.deployment.formations[fIdx].tempo ?? 1);
+      if (company?.profile.rider && !company.riding) baseMaxSpeed = Math.min(3.8, baseMaxSpeed);
 
       let desVx = 0;
       let desVz = 0;
-      if (gDist > 0.18 && !engagedInMelee && (def.role !== 'siege' || life === LifecycleState.ROUTING)) {
+      if (
+        gDist > 0.18 &&
+        !engagedInMelee &&
+        (company || def.role !== 'siege' || life === LifecycleState.ROUTING)
+      ) {
         const dirX = gdx / gDist;
         const dirZ = gdz / gDist;
 
@@ -1079,13 +1126,19 @@ export class BattleSimulation {
         const moveYaw = Math.atan2(dirX, dirZ);
         const turnRate = def.role === 'cavalry' ? CAVALRY_TURN_RATE : INFANTRY_TURN_RATE;
         yaw = stepAngleToward(yaw, moveYaw, turnRate * dt);
-      } else if (!engagedInMelee && !firingMissile && def.role !== 'siege') {
+      } else if (!engagedInMelee && !firingMissile && (company || def.role !== 'siege')) {
         // Align facing smoothly to formation facing when holding slot
         const turnRate = def.role === 'cavalry' ? CAVALRY_TURN_RATE : INFANTRY_TURN_RATE;
         yaw = stepAngleToward(yaw, form.facing, turnRate * dt);
       }
 
       // Smooth velocity integration + non-oscillating separation correction
+      if (company?.profile.rider && company.riding && gDist > 0.18) {
+        const facing = Math.max(0, (Math.sin(yaw) * gdx + Math.cos(yaw) * gdz) / gDist);
+        const forward = Math.hypot(desVx, desVz) * facing;
+        desVx = Math.sin(yaw) * forward;
+        desVz = Math.cos(yaw) * forward;
+      }
       const accelBlend = Math.min(1, dt * 6.5);
       vx = vx + (desVx - vx) * accelBlend;
       vz = vz + (desVz - vz) * accelBlend;
@@ -1121,6 +1174,8 @@ export class BattleSimulation {
       if (life === LifecycleState.ROUTING) {
         clip = AnimClipId.ROUT;
         rate = Math.max(1.2, speedNow * 0.45);
+      } else if (company?.intent === 'guard') {
+        clip = AnimClipId.BLOCK;
       } else if (firingMissile) {
         clip = AnimClipId.SHOOT;
         rate = 1.6;
@@ -1881,6 +1936,7 @@ export class BattleSimulation {
     const p3 = this.projCount * 3;
     const p4 = this.projCount * 4;
     return {
+      ...(this.mission ? { mission: this.mission.snapshot(), missionFlags: this.mission.flags.slice() } : {}),
       tick: this.tick,
       time: this.time,
       rngState: this.rng.getState(),
@@ -1909,7 +1965,7 @@ export class BattleSimulation {
       assumptions: { ...this.assumptions },
       fortHp: this.terrain.cloneFortificationHp(),
       formations: this.captureFormations(),
-      ...(this.scenario.commanders ? { orders: copyOrders(this.orders) } : {}),
+      ...(this.scenario.commanders || this.mission ? { orders: copyOrders(this.orders) } : {}),
     };
   }
 
@@ -1946,6 +2002,11 @@ export class BattleSimulation {
   }
 
   restoreSnapshot(snap: SimSnapshot): void {
+    if (this.mission) {
+      if (!snap.mission || !snap.missionFlags || snap.missionFlags.length !== this.agentCount)
+        throw new Error('Missing mission state');
+      this.mission.restore(snap.mission, snap.missionFlags);
+    }
     Object.assign(this.assumptions, snap.assumptions);
     this.orders = snap.orders ? copyOrders(snap.orders) : [[], []];
     this.tick = snap.tick;

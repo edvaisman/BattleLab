@@ -1,4 +1,5 @@
 import { NavigationGrid } from './navigation.js';
+import { blockAt, districtBlocks, segmentBox, type Block } from './blocks.js';
 import { BATTLEFIELD_DIMENSIONS, type TerrainConfig } from '@battlelab/scenario-schema';
 import { fbm2D, TerrainRng } from './noise.js';
 
@@ -104,7 +105,9 @@ export class BattlefieldTerrain {
   private readonly riverPhase: number;
   private readonly riverAmp: number;
 
-  constructor(config: TerrainConfig) {
+  readonly blocks: Block[];
+  constructor(config: TerrainConfig, district = false) {
+    this.blocks = district ? districtBlocks() : [];
     this.config = { ...config };
     const dims = BATTLEFIELD_DIMENSIONS[config.size];
     this.width = dims.width;
@@ -532,6 +535,33 @@ export class BattlefieldTerrain {
     return this.fortifications.filter((f) => !f.breached);
   }
 
+  /** The game map, collision solver and marker game share the same horizontal footprint. */
+  barrierTime(x: number, z: number, toX: number, toZ: number, r = 0) {
+    const dx = toX - x,
+      dz = toZ - z;
+    let first = Infinity;
+    for (const b of this.blocks)
+      first = Math.min(first, segmentBox(x, z, dx, dz, b.x, b.z, b.halfX + r, b.halfZ + r));
+    for (const w of this.fortifications) {
+      if (w.breached) continue;
+      const vertical = w.x0 === w.x1;
+      first = Math.min(
+        first,
+        segmentBox(
+          x,
+          z,
+          dx,
+          dz,
+          w.centerX,
+          w.centerZ,
+          (vertical ? w.thickness : w.length) / 2 + r,
+          (vertical ? w.length : w.thickness) / 2 + r,
+        ),
+      );
+    }
+    return first;
+  }
+
   private navigation?: NavigationGrid;
 
   private buildNavigation() {
@@ -543,6 +573,7 @@ export class BattlefieldTerrain {
           z = r * this.cellSize - this.halfD;
         if (
           this.surfaces[i] === SurfaceType.DEEP_WATER ||
+          blockAt(this.blocks, x, z, 1) ||
           Math.abs(x) >= this.halfW - 8 ||
           Math.abs(z) >= this.halfD - 8 ||
           (this.nearWall(x, z, 5) && this.fortifications.some((f) => this.overlaps(f, x, z, 1)))
@@ -570,7 +601,7 @@ export class BattlefieldTerrain {
   }
 
   computeRouteWaypoint(fromX: number, fromZ: number, targetX: number, targetZ: number) {
-    if (!this.hasRiver && !this.hasFortifications)
+    if (!this.hasRiver && !this.hasFortifications && !this.blocks.length)
       return { x: targetX, z: targetZ, viaChokepoint: false, width: Infinity };
     const grid = (this.navigation ??= this.buildNavigation());
     const goal = this.cellIndex(targetX, targetZ);
@@ -595,6 +626,19 @@ export class BattlefieldTerrain {
     let nx = Math.max(-this.halfW + margin, Math.min(this.halfW - margin, x));
     let nz = Math.max(-this.halfD + margin, Math.min(this.halfD - margin, z));
     let hitObstacle = nx !== x || nz !== z;
+
+    if (this.blocks.length) {
+      const block = blockAt(this.blocks, nx, nz, radius);
+      if (block) {
+        const edgeX = block.halfX + radius,
+          edgeZ = block.halfZ + radius;
+        const px = prevX - block.x,
+          pz = prevZ - block.z;
+        if (Math.abs(px) - edgeX > Math.abs(pz) - edgeZ) nx = block.x + (px >= 0 ? 1 : -1) * (edgeX + 0.001);
+        else nz = block.z + (pz >= 0 ? 1 : -1) * (edgeZ + 0.001);
+        hitObstacle = true;
+      }
+    }
 
     // Deep water barrier
     if (this.hasRiver) {

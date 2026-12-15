@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@battlelab/scenario-schema": "workspace:*",
-    "@battlelab/terrain": "workspace:*"
+    "@battlelab/terrain": "workspace:*",
+    "yuka": "0.7.8"
   }
 }

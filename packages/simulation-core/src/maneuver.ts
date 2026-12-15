@@ -539,7 +539,7 @@ export class FormationMovement {
     if (lag > 7.5 && !pulling && phase !== 'contact') m.phase = 'regroup';
     m.speed = length > 0.5 ? speed : 0;
   }
-  private route(f: Group, x: number, z: number, groups: Group[]) {
+  route(f: Group, x: number, z: number, groups: Group[]) {
     const m = f.movement,
       t = this.terrain;
     m.nextX = x;

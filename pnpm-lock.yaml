@@ -88,6 +88,9 @@ importers:
       '@battlelab/terrain':
         specifier: workspace:*
         version: link:../terrain
+      yuka:
+        specifier: 0.7.8
+        version: 0.7.8
 
   packages/terrain:
     dependencies:
@@ -872,6 +875,9 @@ packages:
     engines: {node: '>=8'}
     hasBin: true
 
+  yuka@0.7.8:
+    resolution: {integrity: sha512-G/pFcMZh2Azz7Yy500NSV1jQ0Ru7h9hTNyEW+HjRXcdzjJIyp/3mCGspnx7VJVP06zxORqK6mkl5TywLqVUnVg==}
+
 snapshots:
 
   '@dimforge/rapier3d-compat@0.12.0': {}
@@ -1468,3 +1474,5 @@ snapshots:
     dependencies:
       siginfo: 2.0.0
       stackback: 0.0.2
+
+  yuka@0.7.8: {}

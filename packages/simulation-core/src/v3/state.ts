@@ -1,0 +1,187 @@
+import type { ArmyId, FormationPlacement, Directive } from '@battlelab/scenario-schema';
+import { profile, type Intent, type Profile } from './policy.js';
+import { newScore, type Pair } from './objective.js';
+import { schedule } from './schedule.js';
+
+export interface Contact {
+  group: number;
+  tick: number;
+  x: number;
+  z: number;
+  seen: boolean;
+  signal: boolean;
+}
+export interface Crew {
+  first: number; // four existing members, including a driver and a reserve
+  active: number;
+  x: number;
+  z: number;
+  angle: number;
+  speed: number;
+  ready: number;
+  stalled: number;
+}
+export interface Company {
+  profile: Profile;
+  homeX: number;
+  homeZ: number;
+  goalX: number;
+  goalZ: number;
+  intent: Intent;
+  reason: string;
+  since: number;
+  until: number;
+  lock: Directive | null;
+  released: boolean;
+  riding: boolean;
+  contact: Contact | null;
+  pressureUntil: number;
+  strain: number;
+  readyAt: number;
+  tokens: number;
+  active: number;
+  lane: number;
+  drift: number;
+  stateChanges: number;
+  orders: number;
+  lastX: number;
+  lastZ: number;
+  progressAt: number;
+  stuck: boolean;
+  waits: number;
+  turn: number;
+  crews: Crew[];
+  stats: {
+    spent: number;
+    marked: number;
+    blocks: number;
+    close: number;
+    interrupts: number;
+    rejoined: number;
+    expired: number;
+    observed: number;
+    lost: number;
+    decisions: number;
+    engaged: number;
+    peakError: number;
+  };
+}
+
+export function company(
+  f: FormationPlacement,
+  start: number,
+  stock: number,
+  goalX: number,
+  goalZ: number,
+  lane: number,
+): Company {
+  const capability = profile(f);
+  return {
+    profile: capability,
+    homeX: f.x,
+    homeZ: f.z,
+    goalX,
+    goalZ,
+    lane,
+    intent: 'wait',
+    reason: 'Awaiting first review',
+    since: 0,
+    until: 0,
+    lock: null,
+    released: f.duty !== 'reserve' && f.duty !== 'relief',
+    riding: capability.rider,
+    contact: null,
+    pressureUntil: 0,
+    strain: 0,
+    readyAt: 0,
+    tokens: stock * f.count,
+    active: f.count,
+    drift: 0,
+    stateChanges: 0,
+    orders: 0,
+    lastX: f.x,
+    lastZ: f.z,
+    progressAt: 0,
+    stuck: false,
+    waits: 0,
+    turn: 0,
+    crews: Array.from({ length: f.platforms ?? 0 }, (_, k) => ({
+      first: start + 4 * k,
+      active: 4,
+      x: f.x,
+      z: f.z,
+      angle: f.facing,
+      speed: 0,
+      ready: 0,
+      stalled: 0,
+    })),
+    stats: {
+      spent: 0,
+      marked: 0,
+      blocks: 0,
+      close: 0,
+      interrupts: 0,
+      rejoined: 0,
+      expired: 0,
+      observed: 0,
+      lost: 0,
+      decisions: 0,
+      engaged: 0,
+      peakError: 0,
+    },
+  };
+}
+export interface Entry {
+  tick: number;
+  group: number;
+  kind:
+    | 'order'
+    | 'gate'
+    | 'contact'
+    | 'lost'
+    | 'expire'
+    | 'score'
+    | 'result'
+    | 'reserve'
+    | 'crew'
+    | 'mobility'
+    | 'blocked'
+    | 'reject'
+    | 'tag'
+    | 'recovered';
+  text: string;
+}
+export function initialState(groups: Company[], initial: Pair) {
+  return {
+    groups,
+    initial,
+    score: newScore(),
+    queue: schedule(groups.length),
+    entries: [] as Entry[],
+    delivered: 0,
+    gateTicks: 0,
+    gateCount: 0,
+    gateChanged: -1,
+    routeVersion: 0,
+    activated: [0, 0] as Pair,
+    delayed: [-1, -1] as Pair,
+    changed: [-1, -1] as Pair,
+    released: [-1, -1] as Pair,
+    reports: [null, null] as [Report | null, Report | null],
+    peakActiveMarkers: 0,
+    unserved: 0,
+  };
+}
+export interface Report {
+  army: ArmyId;
+  source: number;
+  tick: number;
+  x: number;
+  z: number;
+}
+export type MissionState = ReturnType<typeof initialState>;
+
+export function record(s: MissionState, tick: number, group: number, kind: Entry['kind'], text: string) {
+  if (s.entries.length >= 80) s.entries.shift();
+  s.entries.push({ tick, group, kind, text });
+}
