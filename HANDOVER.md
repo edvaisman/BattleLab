@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Phone, iPad and desktop delivery clarification — 15 December 2026
+
+The owner confirms browser delivery so a BattleLab link can be opened from the OpenAI/ChatGPT app on a phone, iPad or desktop. The [launch and device contract](docs/architecture/v3-browser-ai-direction.md#11-launch-and-device-contract) now specifies a hosted HTTPS link, a normal-browser fallback for insufficient embedded views, Android Chrome/iPad Safari and Chrome/desktop qualification, touch controls, safe pause/resume and measured capacity. Current Chrome on iPad uses WebKit; current iPad WebGPU support must not be confused with a passed BattleLab test.
+
+Keep WebGL2/ordinary-Worker compatibility while evaluating optional GPU/thread acceleration and its real hosting constraints. Lower visual cost or explicitly slow playback without changing mechanics, doctrine or scenario counts. The several-thousand-person acceptance targets remain in force; no promise of identical real-time capacity on every phone is made. Agents perform automated checks; actual device and in-app visual checks remain owner-led once there is a playable build.
+
+This is a documentation-only clarification. The unchanged source at d9f359d passed frozen install, typecheck, all 108 tests and build before editing. No physical device, in-app browser or newly proposed backend has been qualified by this update.
+
 ## Browser rules and AI development direction — 15 December 2026
 
 The owner requires [both the mechanics and AI decision layers](docs/architecture/v3-browser-ai-direction.md) to use established practices and appropriate open-source code, research and older-game implementations before equivalent custom infrastructure is written. The delivered battle runs locally in the browser. The baseline uses bounded, inspectable policies; no remote model or AlphaStar-scale training is required.

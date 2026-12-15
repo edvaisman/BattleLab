@@ -2,6 +2,12 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## Unreleased browser device clarification — 2026-12-15
+
+- Clarified the owner launch requirement: one hosted link opened from the OpenAI/ChatGPT app on phone, iPad or desktop, with a normal-browser fallback when needed.
+- Added sourced Android/iPad/desktop distinctions, touch and lifecycle requirements, hosting/thread constraints and a compatibility path with optional acceleration.
+- Preserved group-scale gates and consistent battle mechanics across device modes; distinguished measured capacity, automated browser evidence and pending physical-device/in-app qualification. Documentation only.
+
 ## Unreleased browser rules and AI direction — 2026-12-15
 
 - Added the owner requirement to develop mechanics and AI from established practices and suitable open-source code/research/demos before equivalent custom work.
