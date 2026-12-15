@@ -1,0 +1,178 @@
+{
+  "engine": "command-v1",
+  "source": "6657249b0a3f5eafd5b2279e38b16dc5f725572c",
+  "rules": 10,
+  "case": "controls",
+  "light": {
+    "sha256": "d2cd39a9f54a2280a31587a83a5e3aa58c266b0447013ca1cd6587ebb231eeb6",
+    "seed": 1000001,
+    "guard": null,
+    "samples": [
+      {
+        "tick": 20,
+        "order": "hold",
+        "z": 14.98,
+        "spent": 24,
+        "received": 202.11,
+        "protected": 0,
+        "lost": 0
+      },
+      {
+        "tick": 40,
+        "order": "hold",
+        "z": 14.98,
+        "spent": 24,
+        "received": 404.61,
+        "protected": 0,
+        "lost": 0
+      },
+      {
+        "tick": 80,
+        "order": "hold",
+        "z": 15.22,
+        "spent": 48,
+        "received": 812.94,
+        "protected": 0,
+        "lost": 4
+      },
+      {
+        "tick": 200,
+        "order": "hold",
+        "z": 15,
+        "spent": 113,
+        "received": 1597.41,
+        "protected": 0,
+        "lost": 10
+      }
+    ]
+  },
+  "reinforced": {
+    "sha256": "baead8049fd957804047cd9bfa95f4bc85c6cfce0dce90cfa245657ee4a948d7",
+    "seed": 1000001,
+    "guard": null,
+    "samples": [
+      {
+        "tick": 20,
+        "order": "hold",
+        "z": 14.98,
+        "spent": 24,
+        "received": 150.12,
+        "protected": 0,
+        "lost": 0
+      },
+      {
+        "tick": 40,
+        "order": "hold",
+        "z": 14.98,
+        "spent": 24,
+        "received": 300.45,
+        "protected": 0,
+        "lost": 0
+      },
+      {
+        "tick": 80,
+        "order": "hold",
+        "z": 15.12,
+        "spent": 48,
+        "received": 603.29,
+        "protected": 0,
+        "lost": 2
+      },
+      {
+        "tick": 200,
+        "order": "hold",
+        "z": 15.01,
+        "spent": 113,
+        "received": 1209.3,
+        "protected": 0,
+        "lost": 6
+      }
+    ]
+  },
+  "patient": {
+    "sha256": "6c8e914008179d50096e1905a93aeb38fca411d76eee04e2a575bf7202a753a1",
+    "seed": 1000001,
+    "guard": 31,
+    "samples": [
+      {
+        "tick": 20,
+        "order": "contest",
+        "z": 12.67,
+        "spent": 10,
+        "received": 57.71,
+        "protected": 0,
+        "lost": 0
+      },
+      {
+        "tick": 40,
+        "order": "guard",
+        "z": 10.44,
+        "spent": 10,
+        "received": 130.08,
+        "protected": 0,
+        "lost": 0
+      },
+      {
+        "tick": 80,
+        "order": "guard",
+        "z": 8.5,
+        "spent": 20,
+        "received": 182.34,
+        "protected": 137.88,
+        "lost": 0
+      },
+      {
+        "tick": 200,
+        "order": "guard",
+        "z": 1.26,
+        "spent": 47,
+        "received": 382.99,
+        "protected": 274,
+        "lost": 2
+      }
+    ]
+  },
+  "bold": {
+    "sha256": "b048ff6a9b82bd20d3b24cdba4736937d33649c258c0eccd4b413aa03fffddf6",
+    "seed": 1000001,
+    "guard": 71,
+    "samples": [
+      {
+        "tick": 20,
+        "order": "contest",
+        "z": 12.67,
+        "spent": 10,
+        "received": 57.71,
+        "protected": 0,
+        "lost": 0
+      },
+      {
+        "tick": 40,
+        "order": "contest",
+        "z": 9.94,
+        "spent": 10,
+        "received": 130.08,
+        "protected": 0,
+        "lost": 0
+      },
+      {
+        "tick": 80,
+        "order": "guard",
+        "z": 5.19,
+        "spent": 20,
+        "received": 267.11,
+        "protected": 13.6,
+        "lost": 0
+      },
+      {
+        "tick": 200,
+        "order": "guard",
+        "z": -1.75,
+        "spent": 47,
+        "received": 466.55,
+        "protected": 150.71,
+        "lost": 2
+      }
+    ]
+  }
+}

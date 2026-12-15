@@ -4,6 +4,10 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added an opt-in command trial for the browser Worker. Groups react to local fronts, delayed reports, supply, formation readiness and linked assignments. Individuals share eligibility and equipment rules across AI and player control. Distant reserves stage before commitment.
+- Added protection and drill comparisons to the existing group editor, saved the engine choice in setups and links, and retained the marker fixture. The browser identifies rules 3.10 and the candidate source when supplied at build time.
+- Recorded the [first integrated review](benchmarks/v3/diagnostics/command/README.md), including the mixed ridge, fixed forty, peer control and the owner's Siege roster. Ridge losses remain highly asymmetric. Device recognition and wider qualification are still open.
+
 - Escalated the owner's rules/AI concern to a P0 product blocker. The next checkpoint is a playable integrated rules and command loop using the same interfaces for mixed-force and fixed-40 configurations. Reclassified the detailed task list as supporting acceptance and restricted further courtyard tuning to defects that block that milestone. Development remains paused.
 
 - Recorded the owner's next-session priorities for movement, meaningful combat capabilities, distinct doctrine, reusable tactical interactions, coordinated command and cross-scenario qualification. Linked the plan from AGENTS, HANDOVER and ROADMAP.

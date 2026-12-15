@@ -1,0 +1,471 @@
+{
+  "engine": "command-v1",
+  "source": "6657249b0a3f5eafd5b2279e38b16dc5f725572c",
+  "rules": 10,
+  "case": "owner",
+  "seed": 1000001,
+  "setup": "siege_10k",
+  "setupRevision": 7,
+  "sha256": "3b0924383abf8e3602b52bc1198d6f52ad9d9cf202208e9bed56df08e52a421b",
+  "orders": 0,
+  "tick": 9600,
+  "reason": "denied",
+  "winner": 1,
+  "digest": "7a6017a2f32536a2",
+  "individuallySimulated": 10000,
+  "groups": 21,
+  "peakFlights": 166,
+  "capacityRefusals": 0,
+  "unspentOnRemovedMembers": 351,
+  "sides": [
+    {
+      "starting": 5000,
+      "present": 3383,
+      "withdrawn": 0,
+      "lost": 1617,
+      "inside": 679,
+      "peakInside": 1248,
+      "changes": 13,
+      "budget": 15880,
+      "shots": 8345,
+      "remaining": 7184,
+      "close": 9010,
+      "paired": 0,
+      "movingShots": 0,
+      "supporting": 0,
+      "runs": 0,
+      "impacts": 0,
+      "braced": 0,
+      "recovered": 0,
+      "guarded": 17457,
+      "guardSaved": 118259.85,
+      "suppressionSamples": 2879,
+      "reshaped": 0
+    },
+    {
+      "starting": 5000,
+      "present": 4040,
+      "withdrawn": 0,
+      "lost": 960,
+      "inside": 3647,
+      "peakInside": 4561,
+      "changes": 12,
+      "budget": 14400,
+      "shots": 13634,
+      "remaining": 766,
+      "close": 21057,
+      "paired": 0,
+      "movingShots": 0,
+      "supporting": 0,
+      "runs": 0,
+      "impacts": 0,
+      "braced": 0,
+      "recovered": 0,
+      "guarded": 9899,
+      "guardSaved": 77726.61,
+      "suppressionSamples": 1319,
+      "reshaped": 2038
+    }
+  ],
+  "originalSha256": "f7383651552ab160c0182fffd0505d429a21d1d073d082c4eb71492ca463792f",
+  "stills": [
+    {
+      "tick": 6264,
+      "present": [
+        4060,
+        4419
+      ],
+      "inside": [
+        945,
+        4315
+      ],
+      "specialist": {
+        "id": 4916,
+        "group": "East archers",
+        "hp": 70.68,
+        "x": 23.92,
+        "z": 9.6,
+        "kills": 1,
+        "ammo": 12,
+        "window": "settling",
+        "order": "relay",
+        "reason": "Use a clear line to an observed position",
+        "seen": true,
+        "groupDistance": 41.98,
+        "reach": 40,
+        "aim": null
+      }
+    },
+    {
+      "tick": 6370,
+      "present": [
+        4040,
+        4413
+      ],
+      "inside": [
+        939,
+        4322
+      ],
+      "specialist": {
+        "id": 4916,
+        "group": "East archers",
+        "hp": 70.68,
+        "x": 23.71,
+        "z": 13.5,
+        "kills": 1,
+        "ammo": 12,
+        "window": "range",
+        "order": "relay",
+        "reason": "Use a clear line to an observed position",
+        "seen": true,
+        "groupDistance": 45.47,
+        "reach": 40,
+        "aim": null
+      }
+    },
+    {
+      "tick": 6534,
+      "present": [
+        4019,
+        4409
+      ],
+      "inside": [
+        925,
+        4307
+      ],
+      "specialist": {
+        "id": 4916,
+        "group": "East archers",
+        "hp": 70.68,
+        "x": 29.31,
+        "z": 9.28,
+        "kills": 1,
+        "ammo": 12,
+        "window": "settling",
+        "order": "relay",
+        "reason": "Use a clear line to an observed position",
+        "seen": true,
+        "groupDistance": 45.71,
+        "reach": 40,
+        "aim": null
+      }
+    },
+    {
+      "tick": 6642,
+      "present": [
+        4006,
+        4404
+      ],
+      "inside": [
+        907,
+        4310
+      ],
+      "specialist": {
+        "id": 4916,
+        "group": "East archers",
+        "hp": 70.68,
+        "x": 31.88,
+        "z": 0.38,
+        "kills": 1,
+        "ammo": 12,
+        "window": "settling",
+        "order": "relay",
+        "reason": "Use a clear line to an observed position",
+        "seen": true,
+        "groupDistance": 44.25,
+        "reach": 40,
+        "aim": null
+      }
+    },
+    {
+      "tick": 6756,
+      "present": [
+        3995,
+        4399
+      ],
+      "inside": [
+        891,
+        4293
+      ],
+      "specialist": {
+        "id": 4916,
+        "group": "East archers",
+        "hp": 70.68,
+        "x": 26,
+        "z": -3.15,
+        "kills": 1,
+        "ammo": 12,
+        "window": "settling",
+        "order": "relay",
+        "reason": "Use a clear line to an observed position",
+        "seen": true,
+        "groupDistance": 43.12,
+        "reach": 40,
+        "aim": null
+      }
+    },
+    {
+      "tick": 7356,
+      "present": [
+        3919,
+        4354
+      ],
+      "inside": [
+        1030,
+        4107
+      ],
+      "specialist": {
+        "id": 4916,
+        "group": "East archers",
+        "hp": 70.68,
+        "x": 23.72,
+        "z": 13.94,
+        "kills": 1,
+        "ammo": 12,
+        "window": "range",
+        "order": "relay",
+        "reason": "Use a clear line to an observed position",
+        "seen": true,
+        "groupDistance": 48.18,
+        "reach": 40,
+        "aim": null
+      }
+    },
+    {
+      "tick": 9516,
+      "present": [
+        3398,
+        4049
+      ],
+      "inside": [
+        674,
+        3663
+      ],
+      "specialist": {
+        "id": 4916,
+        "group": "East archers",
+        "hp": 70.68,
+        "x": 26.21,
+        "z": 4.7,
+        "kills": 1,
+        "ammo": 12,
+        "window": "range",
+        "order": "relay",
+        "reason": "Use a clear line to an observed position",
+        "seen": true,
+        "groupDistance": 33.5,
+        "reach": 40,
+        "aim": null
+      }
+    },
+    {
+      "tick": 9600,
+      "present": [
+        3383,
+        4040
+      ],
+      "inside": [
+        679,
+        3647
+      ],
+      "specialist": {
+        "id": 4916,
+        "group": "East archers",
+        "hp": 70.68,
+        "x": 26.1,
+        "z": 3.23,
+        "kills": 1,
+        "ammo": 12,
+        "window": "obstruction",
+        "order": "relay",
+        "reason": "Use a clear line to an observed position",
+        "seen": true,
+        "groupDistance": 33.61,
+        "reach": 40,
+        "aim": null
+      }
+    }
+  ],
+  "afterTickStates": {
+    "cooldown": 224,
+    "no-sighting": 4039,
+    "settling": 2793,
+    "range": 2451,
+    "available": 6,
+    "obstruction": 87
+  },
+  "ammoTransitions": [
+    {
+      "tick": 1,
+      "remaining": 16
+    },
+    {
+      "tick": 4636,
+      "remaining": 15
+    },
+    {
+      "tick": 4688,
+      "remaining": 14
+    },
+    {
+      "tick": 6000,
+      "remaining": 13
+    },
+    {
+      "tick": 6088,
+      "remaining": 12
+    }
+  ],
+  "specialistGroups": [
+    {
+      "index": 0,
+      "name": "Siege train",
+      "role": "support",
+      "side": 0,
+      "starting": 20,
+      "present": 20,
+      "lost": 0,
+      "withdrawn": 0,
+      "inside": 0,
+      "shots": 200,
+      "budget": 200,
+      "remaining": 0,
+      "close": 0,
+      "movingShots": 0,
+      "paired": 0,
+      "supporting": 0,
+      "runs": 0,
+      "impacts": 0,
+      "recovered": 0,
+      "braced": 0,
+      "guarded": 0,
+      "guardSaved": 0,
+      "suppressionSamples": 0,
+      "exposure": 0,
+      "moved": 187.45,
+      "shaped": 0,
+      "firstSight": 3091,
+      "finalPartner": -1
+    },
+    {
+      "index": 5,
+      "name": "West archers",
+      "role": "relay",
+      "side": 0,
+      "starting": 490,
+      "present": 424,
+      "lost": 66,
+      "withdrawn": 0,
+      "inside": 8,
+      "shots": 3992,
+      "budget": 7840,
+      "remaining": 3574,
+      "close": 86,
+      "movingShots": 0,
+      "paired": 0,
+      "supporting": 0,
+      "runs": 0,
+      "impacts": 0,
+      "recovered": 0,
+      "braced": 0,
+      "guarded": 0,
+      "guardSaved": 0,
+      "suppressionSamples": 0,
+      "exposure": 5302.58,
+      "moved": 226.63,
+      "shaped": 0,
+      "firstSight": 3686,
+      "finalPartner": 4
+    },
+    {
+      "index": 10,
+      "name": "East archers",
+      "role": "relay",
+      "side": 0,
+      "starting": 490,
+      "present": 471,
+      "lost": 19,
+      "withdrawn": 0,
+      "inside": 58,
+      "shots": 4153,
+      "budget": 7840,
+      "remaining": 3610,
+      "close": 41,
+      "movingShots": 0,
+      "paired": 0,
+      "supporting": 0,
+      "runs": 0,
+      "impacts": 0,
+      "recovered": 0,
+      "braced": 0,
+      "guarded": 0,
+      "guardSaved": 0,
+      "suppressionSamples": 0,
+      "exposure": 1625.78,
+      "moved": 226.34,
+      "shaped": 0,
+      "firstSight": 4041,
+      "finalPartner": 8
+    },
+    {
+      "index": 15,
+      "name": "West archers",
+      "role": "relay",
+      "side": 1,
+      "starting": 450,
+      "present": 450,
+      "lost": 0,
+      "withdrawn": 0,
+      "inside": 450,
+      "shots": 7200,
+      "budget": 7200,
+      "remaining": 0,
+      "close": 0,
+      "movingShots": 0,
+      "paired": 0,
+      "supporting": 0,
+      "runs": 0,
+      "impacts": 0,
+      "recovered": 0,
+      "braced": 0,
+      "guarded": 0,
+      "guardSaved": 0,
+      "suppressionSamples": 0,
+      "exposure": 24.79,
+      "moved": 102.73,
+      "shaped": 0,
+      "firstSight": 1546,
+      "finalPartner": -1
+    },
+    {
+      "index": 20,
+      "name": "East archers",
+      "role": "relay",
+      "side": 1,
+      "starting": 450,
+      "present": 450,
+      "lost": 0,
+      "withdrawn": 0,
+      "inside": 450,
+      "shots": 6434,
+      "budget": 7200,
+      "remaining": 766,
+      "close": 0,
+      "movingShots": 0,
+      "paired": 0,
+      "supporting": 0,
+      "runs": 0,
+      "impacts": 0,
+      "recovered": 0,
+      "braced": 0,
+      "guarded": 0,
+      "guardSaved": 0,
+      "suppressionSamples": 0,
+      "exposure": 0,
+      "moved": 95.42,
+      "shaped": 0,
+      "firstSight": 1541,
+      "finalPartner": 18
+    }
+  ]
+}
