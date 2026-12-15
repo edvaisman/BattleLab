@@ -2,6 +2,13 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## Unreleased cloud assistance and release policy — 2026-12-15
+
+- Made GitHub the permanent development/collaboration source and retained GitHub Releases/Pages until a real released feature uses qualified OpenAI-hosted backend assistance.
+- Defined Sites as the later default application release destination for planned or owner-requested releases, with pinned GitHub provenance and no routine Sites development previews.
+- Preserved local browser execution while permitting optional cloud jobs, recorded-state replay and qualified live simulation through a shared model; kept full video streaming deferred.
+- Authorized a small private capability probe as an explicit early exception, with code and evidence in GitHub and separate local/deployed/owner-device observations.
+
 ## Unreleased browser device clarification — 2026-12-15
 
 - Clarified the owner launch requirement: one hosted link opened from the OpenAI/ChatGPT app on phone, iPad or desktop, with a normal-browser fallback when needed.

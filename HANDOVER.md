@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## GitHub development, optional cloud assistance and Sites releases — 15 December 2026
+
+The owner approved the [cloud-assist and release policy](docs/architecture/v3-cloud-assist-and-release-policy.md). All development/source/collaboration/evidence stay in GitHub. Current GitHub Releases/Pages continue until a released user feature actually uses qualified OpenAI-hosted backend assistance. Sites then becomes the default application destination for planned or owner-requested releases; its managed repository is only a deployment mirror. Keep GitHub tags, release notes and reproducible artifacts. Do not publish routine development previews to Sites.
+
+Preserve a functional local browser mode and a shared headless model with optional cloud-job, recorded-replay and remote-session adapters. Prefer cloud calculation plus local rendering before live state streaming; full video streaming remains unqualified. Earlier absolute exclusions of remote computation have been narrowed accordingly. The owner also authorized one small private Sites capability probe in parallel; see its [plan/evidence](docs/research/sites-capability-probe/README.md). That probe does not change the normal release destination or qualify the full V3 scenario suite.
+
+The unchanged baseline at 942958a passed frozen install, typecheck, all 108 tests and build before this work. Probe-specific and deployed evidence are recorded separately; owner phone/iPad/app checks remain distinct from automated checks.
+
 ## Phone, iPad and desktop delivery clarification — 15 December 2026
 
 The owner confirms browser delivery so a BattleLab link can be opened from the OpenAI/ChatGPT app on a phone, iPad or desktop. The [launch and device contract](docs/architecture/v3-browser-ai-direction.md#11-launch-and-device-contract) now specifies a hosted HTTPS link, a normal-browser fallback for insufficient embedded views, Android Chrome/iPad Safari and Chrome/desktop qualification, touch controls, safe pause/resume and measured capacity. Current Chrome on iPad uses WebKit; current iPad WebGPU support must not be confused with a passed BattleLab test.

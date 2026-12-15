@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>BattleLab · Sites capability check</title>
+    <style>
+      :root {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        color: #e7eefb;
+        background: #101826;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1080px;
+        margin: auto;
+        padding: clamp(16px, 4vw, 42px);
+      }
+      h1 {
+        font-size: clamp(1.75rem, 5vw, 2.6rem);
+        line-height: 1.15;
+        margin: 10px 0 20px;
+      }
+      h2 {
+        font-size: 1.2rem;
+        margin: 0 0 12px;
+      }
+      p {
+        max-width: 80ch;
+      }
+      .eyebrow {
+        color: #9bbcff;
+        font-size: 0.95rem;
+        font-weight: 650;
+        letter-spacing: 0.04em;
+      }
+      button,
+      select {
+        font: inherit;
+        border-radius: 8px;
+        padding: 12px 16px;
+        border: 1px solid #567095;
+        background: #17283f;
+        color: #edf3ff;
+        min-height: 48px;
+      }
+      select {
+        appearance: none;
+      }
+      button.primary {
+        background: #a9d977;
+        border-color: #a9d977;
+        color: #101c0b;
+        font-weight: 700;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+      }
+      .muted {
+        color: #afbdd1;
+      }
+      .panel {
+        padding: 20px;
+        border: 1px solid #33445f;
+        border-radius: 12px;
+        background: #152134;
+        margin-top: 18px;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .columns .panel {
+        margin-top: 0;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          16px/1.5 ui-monospace,
+          monospace;
+        background: #101826;
+        border-radius: 8px;
+        padding: 14px;
+        max-height: 360px;
+        overflow: auto;
+      }
+      canvas {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.5;
+        background: #0b1422;
+        border-radius: 8px;
+        border: 1px solid #33445f;
+      }
+      a {
+        color: #a9ceff;
+      }
+      #status {
+        font-weight: 600;
+        min-height: 24px;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      small {
+        font-size: 0.9rem;
+      }
+      .good {
+        color: #b5e78c;
+      }
+      .bad {
+        color: #ffb1aa;
+      }
+      @media (max-width: 700px) {
+        .columns {
+          grid-template-columns: 1fr;
+        }
+        .controls button,
+        .controls label {
+          flex: 1 1 100%;
+        }
+        select {
+          width: 100%;
+        }
+        .panel {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="eyebrow">BATTLELAB · PRIVATE INFRASTRUCTURE PROBE</div>
+      <h1>Can this device use a Sites backend?</h1>
+      <p>
+        This small check runs the existing BattleLab V2.1 simulation on the
+        server and returns its state. Your device draws a simple map. It checks
+        a possible backend path; it is not a BattleLab release or a large-battle
+        performance claim.
+      </p>
+      <div class="controls">
+        <label
+          >Diagnostic size<select id="agents">
+            <option value="256">256 units · default</option>
+            <option value="1024">1,024 units · short check</option>
+          </select></label
+        >
+        <button class="primary" id="run">Run small check</button>
+        <button id="resume" disabled>Resume saved checkpoint</button>
+        <button id="download" disabled>Download report</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">
+        Ready. No simulation starts until you press Run.
+      </p>
+      <div class="columns">
+        <section class="panel">
+          <h2>Server calculation</h2>
+          <p id="summary" class="muted">
+            Three bounded requests compare 12 + 12 ticks with one fresh 24-tick
+            run. The full-state digests must match.
+          </p>
+          <canvas
+            id="map"
+            width="720"
+            height="480"
+            aria-label="Diagnostic map of server-calculated unit positions"
+          ></canvas>
+          <p id="map-note" class="muted">
+            <small
+              >Map positions come from server output. No battle simulation is
+              bundled into this page.</small
+            >
+          </p>
+        </section>
+        <section class="panel">
+          <h2>What this establishes</h2>
+          <ul>
+            <li>Authenticated access to this page and its JSON backend.</li>
+            <li>A bounded execution of the existing headless simulation.</li>
+            <li>Checkpoint continuation through separate HTTP requests.</li>
+            <li>A single WebSocket echo, if the hosting path supports it.</li>
+            <li>Capabilities exposed by this actual browser context.</li>
+          </ul>
+          <p class="muted">
+            It does not establish continuous server uptime, durable server
+            storage, server GPU/video encoding, V3 battle capacity, or sustained
+            mobile performance.
+          </p>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>Observed results</h2>
+        <pre id="results">No results yet.</pre>
+      </section>
+      <section class="panel">
+        <h2>Device and launch check</h2>
+        <p>
+          Try the link from ChatGPT, then in your normal browser if needed.
+          After a successful run, switch apps and return or reload, then use
+          Resume. A checkpoint is kept in this browser only when storage is
+          available.
+        </p>
+        <p class="muted">
+          Round-trip time includes network, server execution and serialization.
+          The server clock sample may be coarse or frozen during CPU work, so it
+          is not a CPU-time measurement. Browser GPU support is not a server GPU
+          allocation.
+        </p>
+        <p>
+          <a
+            id="source"
+            href="https://github.com/edvaisman/BattleLab"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub source</a
+          >
+        </p>
+      </section>
+    </main>
+    <script type="module">
+      const PROTOCOL = "battlelab-sites-probe/v1";
+      const STORAGE = "battlelab-sites-probe-v1";
+      const $ = (id) => document.getElementById(id);
+      let report = null,
+        saved = null,
+        busy = false;
+      const clean = (result) => {
+        const { checkpoint, display, ...rest } = result;
+        return rest;
+      };
+      const nonce = () =>
+        Array.from(crypto.getRandomValues(new Uint32Array(3)), (n) =>
+          n.toString(16),
+        ).join("_");
+      const show = (text, good) => {
+        $("status").textContent = text;
+        $("status").className =
+          good === true ? "good" : good === false ? "bad" : "";
+      };
+      function buttons() {
+        $("run").disabled = busy;
+        $("agents").disabled = busy;
+        $("resume").disabled = busy || !saved || saved.endTick >= 120;
+        $("download").disabled = busy || !report;
+      }
+      function save(result) {
+        saved = {
+          protocol: PROTOCOL,
+          sourceCommit: result.sourceCommit,
+          agents: result.agents,
+          checkpoint: result.checkpoint,
+          endTick: result.endTick,
+        };
+        try {
+          localStorage.setItem(STORAGE, JSON.stringify(saved));
+          return "Saved in this browser";
+        } catch (error) {
+          return "Available in this page only: " + String(error);
+        }
+      }
+      try {
+        const value = JSON.parse(localStorage.getItem(STORAGE));
+        if (
+          value?.protocol === PROTOCOL &&
+          [256, 1024].includes(value.agents) &&
+          typeof value.checkpoint === "string" &&
+          value.checkpoint.length < 1048576
+        )
+          saved = value;
+      } catch {}
+      buttons();
+      async function call(path, body) {
+        const started = performance.now(),
+          controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        try {
+          const response = await fetch(path, {
+            method: body ? "POST" : "GET",
+            headers: body ? { "content-type": "application/json" } : {},
+            body: body ? JSON.stringify(body) : undefined,
+            cache: "no-store",
+            signal: controller.signal,
+          });
+          if (
+            !response.headers.get("content-type")?.includes("application/json")
+          )
+            throw new Error(
+              "Expected JSON but received a page. Sign-in or proxy redirects do not count as a passed backend check.",
+            );
+          const data = await response.json();
+          if (!response.ok)
+            throw new Error(data.error || "HTTP " + response.status);
+          if (data.protocol !== PROTOCOL)
+            throw new Error("Unexpected backend protocol");
+          if (body && (data.executed !== "server" || data.nonce !== body.nonce))
+            throw new Error(
+              "Server execution marker or request nonce did not match",
+            );
+          return {
+            ...data,
+            roundTripMs: Number((performance.now() - started).toFixed(2)),
+          };
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      async function step(agents, steps, checkpoint) {
+        return call("/api/simulate", {
+          protocol: PROTOCOL,
+          agents,
+          steps,
+          checkpoint,
+          nonce: nonce(),
+        });
+      }
+      async function capabilities() {
+        const result = {
+          userAgent: navigator.userAgent,
+          secureContext: isSecureContext,
+          crossOriginIsolated,
+          sharedArrayBuffer: typeof SharedArrayBuffer !== "undefined",
+          wasm: typeof WebAssembly !== "undefined",
+          worker: false,
+          webgl2: false,
+          webgpu: { api: !!navigator.gpu, adapter: false },
+          viewport: [innerWidth, innerHeight],
+          touchPoints: navigator.maxTouchPoints,
+        };
+        if (result.wasm)
+          result.wasm = WebAssembly.validate(
+            new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]),
+          );
+        try {
+          const canvas = document.createElement("canvas"),
+            gl = canvas.getContext("webgl2");
+          result.webgl2 = !!gl;
+          gl?.getExtension("WEBGL_lose_context")?.loseContext();
+        } catch (error) {
+          result.webgl2Error = String(error);
+        }
+        try {
+          result.worker = await new Promise((resolve) => {
+            const url = URL.createObjectURL(
+              new Blob(['postMessage("worker-ok")'], {
+                type: "text/javascript",
+              }),
+            );
+            let worker;
+            const finish = (value) => {
+              clearTimeout(timer);
+              worker?.terminate();
+              URL.revokeObjectURL(url);
+              resolve(value);
+            };
+            const timer = setTimeout(() => finish(false), 3000);
+            try {
+              worker = new Worker(url);
+              worker.onmessage = (event) => finish(event.data === "worker-ok");
+              worker.onerror = () => finish(false);
+            } catch {
+              finish(false);
+            }
+          });
+        } catch (error) {
+          result.workerError = String(error);
+        }
+        if (navigator.gpu) {
+          try {
+            const adapter = await Promise.race([
+              navigator.gpu.requestAdapter(),
+              new Promise((_, reject) =>
+                setTimeout(
+                  () => reject(new Error("adapter request timeout")),
+                  4000,
+                ),
+              ),
+            ]);
+            result.webgpu.adapter = !!adapter;
+            if (adapter)
+              result.webgpu.limits = {
+                maxBufferSize: adapter.limits.maxBufferSize,
+                maxStorageBufferBindingSize:
+                  adapter.limits.maxStorageBufferBindingSize,
+              };
+          } catch (error) {
+            result.webgpu.error = String(error);
+          }
+        }
+        return result;
+      }
+      function socketCheck() {
+        return new Promise((resolve) => {
+          const started = performance.now(),
+            value = "probe_" + nonce();
+          let socket,
+            finished = false;
+          const finish = (result) => {
+            if (finished) return;
+            finished = true;
+            clearTimeout(timer);
+            socket?.close();
+            resolve(result);
+          };
+          const timer = setTimeout(
+            () =>
+              finish({
+                passed: false,
+                reason: "No verified echo within 5 seconds",
+              }),
+            5000,
+          );
+          try {
+            const url = new URL("/api/socket", location.href);
+            url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+            socket = new WebSocket(url);
+            socket.onopen = () => socket.send(value);
+            socket.onmessage = (event) => {
+              try {
+                const data = JSON.parse(event.data);
+                finish({
+                  passed: data.protocol === PROTOCOL && data.echo === value,
+                  roundTripMs: Number((performance.now() - started).toFixed(2)),
+                  sourceCommit: data.sourceCommit,
+                });
+              } catch {
+                finish({ passed: false, reason: "Unexpected socket payload" });
+              }
+            };
+            socket.onerror = () =>
+              finish({
+                passed: false,
+                reason: "WebSocket failed in this launch/hosting context",
+              });
+            socket.onclose = () =>
+              finish({
+                passed: false,
+                reason: "Closed before a verified echo",
+              });
+          } catch (error) {
+            finish({ passed: false, reason: String(error) });
+          }
+        });
+      }
+      function draw(result) {
+        const canvas = $("map"),
+          ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0b1422";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (const [x, z, army] of result.display) {
+          ctx.fillStyle = army === 0 ? "#ecb464" : "#8baeff";
+          ctx.beginPath();
+          ctx.arc(
+            canvas.width / 2 + x * 1.4,
+            canvas.height / 2 + z * 0.9,
+            2,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fill();
+        }
+        $("map-note").textContent =
+          result.agents +
+          " individually simulated and displayed units; server tick " +
+          result.endTick +
+          ". This is a diagnostic snapshot, not a measured rendering benchmark.";
+      }
+      function present() {
+        $("results").textContent = JSON.stringify(report, null, 2);
+        buttons();
+      }
+      $("run").onclick = async () => {
+        busy = true;
+        report = {
+          protocol: PROTOCOL,
+          checkedAt: new Date().toISOString(),
+          launchContext: "Owner should note ChatGPT view or external browser",
+          checks: [],
+        };
+        buttons();
+        show("Checking this browser and the hosted endpoint…");
+        try {
+          report.client = await capabilities();
+          report.info = await call("/api/info");
+          $("source").href =
+            "https://github.com/edvaisman/BattleLab/tree/" +
+            report.info.sourceCommit +
+            "/tools/sites-capability-probe";
+          const agents = Number($("agents").value);
+          show("Running three small server calculations…");
+          const a = await step(agents, 12);
+          report.checks.push(clean(a));
+          const b = await step(agents, 12, a.checkpoint);
+          report.checks.push(clean(b));
+          const reference = await step(agents, 24);
+          report.checks.push(clean(reference));
+          report.checkpointContinuationPassed =
+            b.endTick === 24 && b.digest === reference.digest;
+          report.allSourceCommitsMatch = [a, b, reference].every(
+            (r) => r.sourceCommit === report.info.sourceCommit,
+          );
+          report.browserCheckpoint = save(b);
+          report.websocket = await socketCheck();
+          draw(b);
+          $("summary").textContent =
+            "Two requests resumed to tick " +
+            b.endTick +
+            "; a fresh run reached the same tick. Digests " +
+            (report.checkpointContinuationPassed ? "match." : "DO NOT MATCH.");
+          const ok =
+            report.checkpointContinuationPassed && report.allSourceCommitsMatch;
+          show(
+            ok
+              ? "HTTP simulation and checkpoint checks passed. Review the separate browser and WebSocket observations."
+              : "The checkpoint/source comparison failed. Keep the report for investigation.",
+            ok,
+          );
+        } catch (error) {
+          report.error = String(error);
+          show("Check stopped: " + String(error), false);
+        } finally {
+          busy = false;
+          present();
+        }
+      };
+      $("resume").onclick = async () => {
+        if (!saved) return;
+        busy = true;
+        buttons();
+        show("Resuming the browser-carried checkpoint…");
+        try {
+          const info = await call("/api/info");
+          if (info.sourceCommit !== saved.sourceCommit)
+            throw new Error(
+              "The hosted build changed. Run a fresh check before resuming.",
+            );
+          const result = await step(saved.agents, 12, saved.checkpoint);
+          report = report || { protocol: PROTOCOL, checks: [] };
+          (report.checks ??= []).push(clean(result));
+          report.browserCheckpoint = save(result);
+          draw(result);
+          show(
+            "Resumed to server tick " +
+              result.endTick +
+              ". No server memory or durable-storage claim is implied.",
+            true,
+          );
+        } catch (error) {
+          report = report || { protocol: PROTOCOL };
+          report.error = String(error);
+          show(String(error), false);
+        } finally {
+          busy = false;
+          present();
+        }
+      };
+      $("download").onclick = () => {
+        if (!report) return;
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify(report, null, 2)], {
+            type: "application/json",
+          }),
+        );
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "battlelab-sites-capability-report.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+    </script>
+  </body>
+</html>
