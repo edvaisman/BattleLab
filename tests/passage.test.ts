@@ -61,6 +61,15 @@ describe('mass entry', () => {
     const m = measurePassage(400, 'sealed', sample());
     expect(m).toMatchObject({ entered: 2, inside: 2, detours: 1, violations: 2, stalls: 198 });
   });
+  it('keeps the roster and initial slots fixed for a front-only approach', () => {
+    const a = passageBrowser(400, 'timed');
+    const b = passageBrowser(400, 'timed', undefined, 'front');
+    for (let t = 0; t <= 12; t++) expect(a.next().value).toEqual(b.next().value);
+    const front = b.next();
+    expect(front.done).toBe(false);
+    expect(front.value?.positions).toHaveLength(200);
+    expect(front).not.toEqual(a.next());
+  });
   it('requires a complete, ordered native stream and exercises unsuccessful motion', () => {
     expect(() => [...passageNative(400, 'sealed', '')]).toThrow(/Missing/);
     expect(() => [...passageNative(400, 'sealed', '[f=-000001] BLC START 400 timed 30')]).toThrow(/setup/);

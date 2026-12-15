@@ -129,6 +129,19 @@ if (values.passage || values.verify) {
   )
     throw Error('Wrong passage protocol');
   write('passage', meta, rows, passageReport(rows));
+  const front = read<PassageResult>(
+    join(values.verify ? root : join(values.passage!, 'front'), 'front.ndjson'),
+  );
+  const subset = passageDesign().filter((r) => r.engine === 'battlelab');
+  if (
+    front.meta.series !== 'passage/v1/front' ||
+    front.meta.hash !== studyHash() ||
+    front.meta.seed !== paradeSeed ||
+    front.meta.protocol !== hash(JSON.stringify(subset)) ||
+    front.meta.recoil !== null
+  )
+    throw Error('Wrong front approach protocol');
+  write('front', front.meta, front.rows, passageReport(front.rows, true));
   const audit = read<CrossingRow>(join(values.verify ? root : values.passage!, 'crossings.ndjson'));
   if (
     audit.meta.series !== 'passage/v1/frames' ||

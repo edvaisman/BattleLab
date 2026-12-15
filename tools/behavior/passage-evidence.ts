@@ -44,8 +44,8 @@ export function validateMotion(row: PassageResult, data: Buffer) {
   const m = measurePassage(row.count, row.face, decodeMotion(row.count, data, row.motion.idle));
   if (digest(m) !== digest(row.motion)) throw Error('Different trajectory ' + trackName(row));
 }
-export function passageReport(rows: PassageResult[]) {
-  const jobs = passageDesign();
+export function passageReport(rows: PassageResult[], frontOnly = false) {
+  const jobs = passageDesign().filter((job) => !frontOnly || job.engine === 'battlelab');
   if (jobs.length !== rows.length || jobs.some((j, i) => trackName(j) !== trackName(rows[i])))
     throw Error('Incorrect passage schedule');
   for (const row of rows) {
@@ -89,16 +89,18 @@ export function passageReport(rows: PassageResult[]) {
     const half = timeline.findIndex((x) => x[1] >= r.count / 4);
     return { ...rest, half: half === -1 ? null : half, spread: rest.split / rest.groupSamples };
   };
-  return passageDesign(1).map((j) => {
-    const pair = rows.filter((r) => r.count === j.count && r.engine === j.engine && r.face === j.face);
-    const same = pair[0].ok && pair[1].ok && digest(pair[0].motion) === digest(pair[1].motion);
-    return {
-      count: j.count,
-      engine: j.engine,
-      face: j.face,
-      same,
-      primary: compact(pair[0]),
-      repeat: compact(pair[1]),
-    };
-  });
+  return jobs
+    .filter((j) => j.repeat === 1)
+    .map((j) => {
+      const pair = rows.filter((r) => r.count === j.count && r.engine === j.engine && r.face === j.face);
+      const same = pair[0].ok && pair[1].ok && digest(pair[0].motion) === digest(pair[1].motion);
+      return {
+        count: j.count,
+        engine: j.engine,
+        face: j.face,
+        same,
+        primary: compact(pair[0]),
+        repeat: compact(pair[1]),
+      };
+    });
 }

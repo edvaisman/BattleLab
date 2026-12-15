@@ -22,34 +22,37 @@ import { studyHash } from './source.js';
 const { values } = parseArgs({
   options: {
     engine: { type: 'string' },
+    front: { type: 'boolean' },
     dir: { type: 'string', default: 'test-results/passage' },
     verify: { type: 'boolean' },
   },
 });
-const plan = passageDesign();
+const plan = passageDesign().filter((job) => !values.front || job.engine === 'battlelab');
+const root = values.front ? join(values.dir, 'front') : values.dir;
 const meta = {
-  series: 'passage/v1',
+  series: values.front ? 'passage/v1/front' : 'passage/v1',
   node: process.version,
   cpu: cpus()[0].model,
   hash: studyHash(),
-  recoil: version,
+  recoil: values.front ? null : version,
   seed: paradeSeed,
   protocol: digest(plan),
 };
-mkdirSync(values.dir, { recursive: true });
-const file = join(values.dir, 'passage.ndjson');
+mkdirSync(root, { recursive: true });
+const file = join(root, values.front ? 'front.ndjson' : 'passage.ndjson');
 let rows: PassageResult[] = [];
 if (existsSync(file)) {
   const [header, ...completed] = readLines<PassageResult>(file);
   if (digest(header) !== digest(meta) || completed.some((r, i) => trackName(r) !== trackName(plan[i])))
     throw Error('Restart requires identical exercise sequence and environment');
   rows = completed;
-} else if (!values.verify && values.engine) appendFileSync(file, JSON.stringify(meta) + '\n', { flag: 'wx' });
+} else if (!values.verify && (values.engine || values.front))
+  appendFileSync(file, JSON.stringify(meta) + '\n', { flag: 'wx' });
 if (values.verify) {
-  for (const row of rows) if (row.ok) validateMotion(row, readMotion(values.dir, row));
+  for (const row of rows) if (row.ok) validateMotion(row, readMotion(root, row));
 } else {
-  if (!values.engine) throw Error('Use --engine or --verify');
-  const native = nativeSession(values.engine, { wide: true });
+  if (!values.engine && !values.front) throw Error('Use --engine, --front or --verify');
+  const native = values.front ? null : nativeSession(values.engine!, { wide: true });
   try {
     for (const job of plan.slice(rows.length)) {
       const { count, face, engine } = job;
@@ -60,14 +63,16 @@ if (values.verify) {
         const bytes = Buffer.alloc(passageBytes(count));
         const raw =
           engine === 'recoil'
-            ? native.run(recipe(paradeSeed, face === 'timed' ? 'intact' : face), 1, count)
+            ? native!.run(recipe(paradeSeed, face === 'timed' ? 'intact' : face), 1, count)
             : null;
-        if (raw) writeFileSync(join(values.dir, tag + '.native.gz'), gzipSync(raw.log));
-        const samples = raw ? passageNative(count, face, raw.log) : passageBrowser(count, face);
+        if (raw) writeFileSync(join(root, tag + '.native.gz'), gzipSync(raw.log));
+        const samples = raw
+          ? passageNative(count, face, raw.log)
+          : passageBrowser(count, face, undefined, values.front ? 'front' : 'corridor');
         const motion = measurePassage(count, face, recordPassage(samples, bytes));
-        writeFileSync(join(values.dir, tag + '.bin.gz'), gzipSync(bytes));
+        writeFileSync(join(root, tag + '.bin.gz'), gzipSync(bytes));
         row = { ...job, ok: true, motion, atlas: raw?.atlas ?? false };
-        validateMotion(row, readMotion(values.dir, row));
+        validateMotion(row, readMotion(root, row));
         console.log(
           tag,
           motion.entered,
@@ -86,10 +91,10 @@ if (values.verify) {
       rows.push(row);
     }
   } finally {
-    native.close();
+    native?.close();
   }
 }
-const summary = passageReport(rows);
+const summary = passageReport(rows, values.front);
 console.log(
   'Checked',
   rows.length,

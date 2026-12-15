@@ -112,8 +112,12 @@ export function* passageBrowser(
   count: number,
   face: Face,
   monitor?: (tick: number, positions: Float32Array) => void,
+  route: 'corridor' | 'front' = 'corridor',
 ): Generator<PassageFrame> {
   const { plan, sim } = passageGame(count, face);
+  // The front router counts non-holding groups to decide whether the
+  // formation is alone. Keep the stationary half on its original order.
+  if (route === 'front') for (const f of sim.formations) if (f.armyId === 0) f.stance = 'advance';
   while (true) {
     monitor?.(sim.tick, sim.kinematicsA);
     if (sim.tick % 20 === 0) {
@@ -162,7 +166,11 @@ export function* passageBrowser(
           f.targetFacing = Math.PI;
         } else {
           m.phase = 'advance';
-          followCorridor(sim.terrain, f, x, z, sim.tick);
+          if (route === 'front') {
+            m.desiredBreadth = 1;
+            sim['movement']['route'](f, x, z, sim.formations);
+            if (m.gateSide) m.phase = 'crossing';
+          } else followCorridor(sim.terrain, f, x, z, sim.tick);
           const dx = m.nextX - f.anchorX,
             dz = m.nextZ - f.anchorZ;
           if (Math.hypot(dx, dz) > 0.1) f.targetFacing = Math.atan2(dx, dz);
