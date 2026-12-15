@@ -7,6 +7,7 @@ import {
   UNIT_CATALOG,
   supportsModel,
 } from './catalog.js';
+import { isCapability, capabilityCheck, RULES_REVISION, type Capability } from './capabilities.js';
 import { DIRECTIVES, MODEL_NAMES, type ModelId } from './types.js';
 import type {
   ArmyConfig,
@@ -512,6 +513,9 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       new Set([
         'version',
         'policy',
+        'revision',
+        'authored',
+        'requires',
         'kind',
         'seconds',
         'sustain',
@@ -527,6 +531,32 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       'mission',
       errors,
     );
+    if (m.revision !== undefined && m.revision !== RULES_REVISION)
+      errors.push('Unsupported mission rules revision');
+    if (
+      m.authored !== undefined &&
+      (typeof m.authored !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(m.authored) ||
+        !Number.isFinite(Date.parse(m.authored)) ||
+        new Date(m.authored).toISOString().slice(0, 10) !== m.authored)
+    )
+      errors.push('Expected an authored date in YYYY-MM-DD format');
+    const requested: Capability[] = [];
+    if (m.requires !== undefined) {
+      if (!Array.isArray(m.requires) || m.requires.length > 32)
+        errors.push('Expected a short capability list');
+      else
+        for (const key of m.requires) {
+          if (!isCapability(key)) {
+            errors.push(
+              'Unsupported mission capability ' + (typeof key === 'string' ? key.slice(0, 48) : ''),
+            );
+            continue;
+          }
+          if (requested.includes(key)) errors.push('Duplicate mission capability ' + key);
+          else requested.push(key);
+        }
+    }
     const seconds = asInteger(m.seconds, 10, 1800, 'mission.seconds', errors);
     const radius = asFiniteNumber(
       m.radius,
@@ -576,6 +606,9 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     const mission: Mission = {
       version: 3,
       policy: 1,
+      ...(m.revision === undefined ? {} : { revision: RULES_REVISION }),
+      ...(typeof m.authored === 'string' ? { authored: m.authored } : {}),
+      ...(m.requires === undefined ? {} : { requires: requested }),
       kind: option(
         m.kind,
         ['control', 'hold', 'passage', 'plazas', 'withdraw', 'escort', 'reinforce'],
@@ -615,6 +648,9 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       errors.push('Reinforcement needs a visiting reserve and at least one other visiting group');
     if (mission.opening !== 'contest' && terrain.preset !== 'hilltop_fortress')
       errors.push('Gate options require the hilltop');
+    if (errors.length) return { ok: false, errors };
+    for (const check of capabilityCheck({ terrain, formations, mission }, requested))
+      if (check.level === 'missing' || check.level === 'unsupported') errors.push(check.detail);
     if (errors.length) return { ok: false, errors };
     result.mission = mission;
   }

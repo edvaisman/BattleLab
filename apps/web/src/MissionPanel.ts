@@ -1,5 +1,6 @@
 import {
   DRILLS,
+  RULES_REVISION,
   MISSION_NAMES,
   createMission,
   comparisons,
@@ -28,6 +29,7 @@ import {
   type SimSnapshot,
 } from '@battlelab/simulation-core';
 import { Recovery, validCheckpoint } from './recovery.js';
+import { missionCard } from '@battlelab/analytics';
 import { missionLink, opponents, presetId, presetOptions } from './missionLinks.js';
 import { reviewHTML, type Recording } from '@battlelab/analytics';
 import reviewTemplate from './review.html?raw';
@@ -271,6 +273,29 @@ export class MissionPanel {
       return;
     }
     el('mission-title').textContent = s.name;
+    const card = missionCard(sim);
+    say(
+      'card-info',
+      'Rules 3.' +
+        card.rules +
+        ' · Policy ' +
+        card.policy +
+        ' · Seed ' +
+        card.seed +
+        '. ' +
+        card.teams
+          .map((a) => a.name + ' has ' + a.groups + ' groups and ' + count(a.tokens) + ' starting markers')
+          .join('. ') +
+        '.',
+    );
+    const limits = node('card-limits');
+    limits.replaceChildren(
+      ...[...card.limits, card.timing.initial, card.timing.priority, card.scope].map((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        return li;
+      }),
+    );
     options(
       'group',
       Object.fromEntries(sim.formations.map((f, i) => [i, s.armies[f.armyId].name + ' · ' + f.name])),
@@ -759,6 +784,8 @@ export class MissionPanel {
         ' · ' +
         w.mission!.spec.orders.length +
         ' player orders · rules 3.' +
+        RULES_REVISION +
+        ' · policy ' +
         w.mission!.spec.policy,
     );
     const frame = this.driver.metrics;
@@ -824,6 +851,7 @@ export class MissionPanel {
     const w = this.sim;
     const data = {
       title: 'BattleLab V3 playtest',
+      card: missionCard(w),
       setup: w.scenario,
       tick: w.tick,
       score: w.mission!.current.score,

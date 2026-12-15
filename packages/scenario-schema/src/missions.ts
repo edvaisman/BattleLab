@@ -1,3 +1,4 @@
+import { CARD_DATE, RULES_REVISION } from './capabilities.js';
 import { DEFAULT_ASSUMPTIONS } from './catalog.js';
 import { getPresetById } from './presets.js';
 import type { ArmyId, Drill, FormationPlacement, Mission, ScenarioV1, UnitTypeId } from './types.js';
@@ -25,6 +26,8 @@ export function missionDefaults(s: ScenarioV1): Mission {
   const large = s.terrain.size === 'large';
   return {
     version: 3,
+    revision: RULES_REVISION,
+    authored: CARD_DATE,
     policy: 1,
     kind: fort ? 'hold' : 'control',
     seconds: fort ? 480 : 300,
@@ -42,15 +45,6 @@ export function missionVariant(source: ScenarioV1): ScenarioV1 {
   const s = structuredClone(source);
   s.mission ??= missionDefaults(s);
   return s;
-}
-
-export function defaultDrill(f: FormationPlacement): Drill {
-  if (f.drill) return f.drill;
-  if (f.unitType === 'spear_phalanx' || f.shape === 'shieldwall') return 'close';
-  if (f.unitType === 'modern_light_infantry' || f.unitType === 'modern_heavy_infantry') return 'pairs';
-  if (f.stance === 'hold') return 'patient';
-  if (f.stance === 'charge') return 'bold';
-  return 'flexible';
 }
 
 export const missionCards = [

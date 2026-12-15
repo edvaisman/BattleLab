@@ -228,6 +228,28 @@
   font-size: 13px;
   color: #b5bec8;
 }
+#m-card {
+  border-block: 1px solid var(--border-subtle);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#m-card summary {
+  padding: 13px 0;
+  cursor: pointer;
+  color: #f6d59b;
+  font-weight: 600;
+}
+#m-card[open] {
+  padding-bottom: 12px;
+}
+#m-card-limits {
+  padding-left: 20px;
+  margin: 8px 0;
+  color: #c7cfd8;
+}
+#m-card-limits li + li {
+  margin-top: 4px;
+}
 #mission-panel .m-rule-line {
   height: 1px;
   background: var(--border-subtle);

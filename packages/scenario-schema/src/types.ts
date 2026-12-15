@@ -236,6 +236,9 @@ export interface RecordedDirective {
 /** Optional rules revision. Absence always means the released V2.1 game. */
 export interface Mission {
   version: 3;
+  revision?: number;
+  authored?: string;
+  requires?: import('./capabilities.js').Capability[];
   policy: 1;
   kind: 'control' | 'hold' | 'passage' | 'plazas' | 'withdraw' | 'escort' | 'reinforce';
   seconds: number;

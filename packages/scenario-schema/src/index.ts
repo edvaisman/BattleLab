@@ -5,3 +5,5 @@ export * from './validation.js';
 export * from './library.js';
 export * from './missions.js';
 export * from './comparisons.js';
+export * from './capabilities.js';
+export * from './profiles.js';
