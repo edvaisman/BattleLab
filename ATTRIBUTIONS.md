@@ -50,3 +50,8 @@ The [light](assets/packs/0ad/modern_light.glb) and [heavy](assets/packs/0ad/mode
 ## Spatial audio
 
 Six clips from [Impact Sounds 1.0 by Kenney](https://kenney.nl/assets/impact-sounds) (2019) are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The [pack notice](assets/audio/License.txt) accompanies the samples. See [registry](assets/registry.json) for the exact mirror revision and source and output digests. FFmpeg converted the clips to mono 24 kHz MP3 for browser playback. Wind and horn tones are synthesized locally.
+
+### Portable fortress art kit (V3 preparation)
+
+The modular stone fortress pack ([`fortress_kit.glb`](assets/packs/fortress-v3/fortress_kit.glb)), embedded procedural masonry atlas, versioned [manifest](assets/packs/fortress-v3/manifest.json), generator and pure assembly tools ([`tools/asset-import/fortress-v3/`](tools/asset-import/fortress-v3/README.md)) are original BattleLab work released under the **MIT License** (see the [pack license](assets/packs/fortress-v3/LICENSE.txt)). No third-party external wall geometry or share-alike assets are included in this pack.
+
