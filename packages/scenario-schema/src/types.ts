@@ -161,6 +161,11 @@ export interface Commanders {
 }
 
 export interface FormationPlacement {
+  /** Optional mission rules, independent of the cosmetic model. */
+  drill?: Drill;
+  duty?: Duty;
+  rider?: Rider;
+  platforms?: number;
   pinned?: boolean;
   model?: ModelId;
   tempo?: number;
@@ -217,7 +222,33 @@ export interface HistoricalNote {
   abstractions: string[];
 }
 
+export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs';
+export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
+export type Rider = 'outrider' | 'warden';
+export type Directive = 'hold' | 'join' | 'return' | 'leave' | 'release';
+export interface RecordedDirective {
+  tick: number;
+  group: string;
+  order: Directive;
+}
+/** Optional rules revision. Absence always means the released V2.1 game. */
+export interface Mission {
+  version: 3;
+  policy: 1;
+  kind: 'control' | 'hold' | 'passage';
+  seconds: number;
+  sustain: number;
+  x: number;
+  z: number;
+  radius: number;
+  stock: number;
+  opening: 'contest' | 'open' | 'double' | 'sealed' | 'switch';
+  district: boolean;
+  orders: RecordedDirective[];
+}
+
 export interface ScenarioV1 {
+  mission?: Mission;
   schemaVersion: 1;
   id: string;
   name: string;

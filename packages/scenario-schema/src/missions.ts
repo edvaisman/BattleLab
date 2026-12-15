@@ -1,0 +1,360 @@
+import { DEFAULT_ASSUMPTIONS } from './catalog.js';
+import { getPresetById } from './presets.js';
+import type { ArmyId, Drill, FormationPlacement, Mission, ScenarioV1, UnitTypeId } from './types.js';
+
+export const DRILLS: Record<Drill, string> = {
+  close: 'Keep ranks',
+  flexible: 'Adapt',
+  patient: 'Wait for support',
+  bold: 'Press on',
+  pairs: 'Work in pairs',
+};
+export const MISSION_NAMES: Record<Mission['kind'], string> = {
+  hold: 'Defend the banner',
+  control: 'Control the circle',
+  passage: 'Reach the exit',
+};
+export function missionDefaults(s: ScenarioV1): Mission {
+  const fort = s.terrain.preset === 'hilltop_fortress';
+  const large = s.terrain.size === 'large';
+  return {
+    version: 3,
+    policy: 1,
+    kind: fort ? 'hold' : 'control',
+    seconds: fort ? 480 : 300,
+    sustain: 20,
+    x: 0,
+    z: fort ? (large ? -92 : -56) : 0,
+    radius: fort ? (large ? 66 : 30) : large ? 70 : 40,
+    stock: 100,
+    opening: 'contest',
+    district: false,
+    orders: [],
+  };
+}
+export function missionVariant(source: ScenarioV1): ScenarioV1 {
+  const s = structuredClone(source);
+  s.mission ??= missionDefaults(s);
+  return s;
+}
+
+export function defaultDrill(f: FormationPlacement): Drill {
+  if (f.drill) return f.drill;
+  if (f.unitType === 'spear_phalanx' || f.shape === 'shieldwall') return 'close';
+  if (f.unitType === 'modern_light_infantry' || f.unitType === 'modern_heavy_infantry') return 'pairs';
+  if (f.stance === 'hold') return 'patient';
+  if (f.stance === 'charge') return 'bold';
+  return 'flexible';
+}
+
+export const missionCards = [
+  {
+    id: 'court',
+    name: 'The courtyard',
+    era: 'Mixed · 48 people',
+    text: 'Follow four small groups per side. The visitors need to open the gate, enter and hold the gold circle.',
+  },
+  {
+    id: 'grand',
+    name: 'Grand Siege',
+    era: 'Fortress · 10,000',
+    text: 'The original Grand Siege armies play for the courtyard. Watch the gate, the queues and the continuous capture clock.',
+  },
+  {
+    id: 'ridge',
+    name: 'The ridge',
+    era: '11th century · 5,000',
+    text: 'A compact line meets foot groups and mounted wardens. Compare recovery on the slope.',
+  },
+  {
+    id: 'crossroads',
+    name: 'Republic and league',
+    era: '2nd century BCE · 4,000',
+    text: 'Two different formation traditions contest the central marker. Compare their spacing and response to a split.',
+  },
+  {
+    id: 'junction',
+    name: 'The junction',
+    era: 'Early 1800s · 8,000',
+    text: 'Lines, squares, relay teams and riders share the approaches to a junction. The crewed relay is an abstract game piece.',
+  },
+  {
+    id: 'gate',
+    name: 'Two approaches',
+    era: 'Fortress · 4,500',
+    text: 'One entrance starts open. Pressure on the gate strip can open a second route for later groups.',
+  },
+  {
+    id: 'district',
+    name: 'Market district',
+    era: 'Fictional · 2,000',
+    text: 'Teams and 60 transports navigate a connected street grid. Crews are included in the headcount.',
+  },
+  {
+    id: 'relay',
+    name: 'Forty at the banner',
+    era: 'Cross-era · 290',
+    text: 'A fixed 40-person arena team faces 250 riders. The objective is a timed hold and both sides have finite tokens.',
+  },
+] as const;
+export type MissionId = (typeof missionCards)[number]['id'];
+export const isMissionId = (key: unknown): key is MissionId => missionCards.some((c) => c.id === key);
+export const ladderSizes = [100, 250, 500, 1000, 2000, 4000, 8000] as const;
+export type Opponent = 'mounted' | 'classical' | 'medieval' | 'line' | 'modern' | 'peer';
+export interface MissionOptions {
+  large?: boolean;
+  opponents?: number;
+  opponent?: Opponent;
+}
+
+function setup(id: MissionId): ScenarioV1 & { mission: Mission } {
+  const card = missionCards.find((c) => c.id === id)!;
+  const fort = id === 'gate' || id === 'court';
+  const s: ScenarioV1 = {
+    id: 'v3_' + id,
+    schemaVersion: 1,
+    name: card.name,
+    era: card.era,
+    description: card.text,
+    seed: 1000001,
+    armies: [
+      {
+        id: 0,
+        name: 'Vermilion',
+        factionId: 'roman_republic',
+        primaryColor: '#c44634',
+        secondaryColor: '#ffe2a8',
+      },
+      {
+        id: 1,
+        name: 'Indigo',
+        factionId: 'classical_greece',
+        primaryColor: '#2754a2',
+        secondaryColor: '#c2e8fd',
+      },
+    ],
+    terrain: {
+      preset: fort ? 'hilltop_fortress' : id === 'ridge' ? 'rolling_hills' : 'open_plains',
+      size: id === 'court' ? 'small' : 'large',
+      seed: 10000,
+      hillHeight: id === 'ridge' ? 0.65 : fort ? 0.43 : 0,
+      forestDensity: 0,
+      riverWidth: 0,
+      fortificationStrength: fort ? 1 : 0,
+    },
+    assumptions: { ...DEFAULT_ASSUMPTIONS },
+    formations: [],
+    historicalNote: {
+      facts: [],
+      disputed: ['The response to unfamiliar groups is uncertain.'],
+      reconstruction: ['The roster, spacing and starting positions are synthetic.'],
+      abstractions: [
+        'The uniforms illustrate roles. Tags, energy, recovery, vehicles and the objective clock are fictional game rules.',
+      ],
+    },
+  };
+  return { ...s, mission: missionDefaults(s) };
+}
+
+export function createMission(id: MissionId, options: MissionOptions = {}): ScenarioV1 {
+  if (id === 'grand') {
+    const original = missionVariant(getPresetById('siege_10k')!);
+    original.id = 'v3_grand';
+    original.name = 'Grand Siege · Courtyard';
+    original.description = missionCards.find((c) => c.id === id)!.text;
+    original.mission!.seconds = 720;
+    return original;
+  }
+  const s = setup(id),
+    m = s.mission,
+    large = !!options.large;
+  const side = (a: ArmyId, name: string, faction: string) =>
+    Object.assign(s.armies[a], { name, factionId: faction });
+  const counts = [0, 0];
+  function add(
+    a: ArmyId,
+    type: UnitTypeId,
+    count: number,
+    x: number,
+    z: number,
+    extra: Partial<FormationPlacement> = {},
+  ) {
+    const n = ++counts[a];
+    const f: FormationPlacement = {
+      id: 'side' + a + '_' + n,
+      name: s.armies[a].name + ' ' + n,
+      armyId: a,
+      unitType: type,
+      count,
+      x,
+      z,
+      facing: a === 0 ? Math.PI : 0,
+      shape: 'line',
+      stance: 'advance',
+      duty: 'line',
+      ...extra,
+    };
+    s.formations.push(f);
+    return f;
+  }
+  const spread = (index: number, n: number, pitch: number) => (index - (n - 1) / 2) * pitch;
+  if (id === 'court') {
+    side(0, 'Visitors', 'roman_republic');
+    side(1, 'Keepers', 'high_medieval');
+    Object.assign(m, { seconds: 180, sustain: 12, radius: 23 });
+    for (const a of [0, 1] as const) {
+      const z = a === 0 ? 39 : -56;
+      add(a, 'sword_cohort', 6, 0, z, { shape: 'shieldwall', drill: 'close', name: 'Banner guard' });
+      add(a, 'cavalry', 6, -17, z, { rider: 'outrider', duty: 'wing', name: 'Outriders' });
+      add(a, 'cavalry', 6, 17, z, { rider: 'warden', duty: 'wing', name: 'Wardens' });
+      add(a, 'han_archers', 6, 0, z + (a === 0 ? 18 : -17), { duty: 'reserve', name: 'Relay reserve' });
+    }
+  } else if (id === 'crossroads') {
+    side(0, 'Republic', 'roman_republic');
+    side(1, 'League', 'classical_greece');
+    s.historicalNote!.facts.push(
+      'Polybius, Histories 18.28–32, contrasts two ancient formation systems and their dependence on terrain.',
+    );
+    for (const a of [0, 1] as const)
+      for (let i = 0; i < (large ? 20 : 10); i++) {
+        const lane = i % 8;
+        add(
+          a,
+          a === 0 ? 'sword_cohort' : 'spear_phalanx',
+          200,
+          spread(lane, 8, 51),
+          (a === 0 ? 1 : -1) * (90 + Math.floor(i / 8) * 50),
+          {
+            shape: a === 0 ? 'line' : 'phalanx',
+            drill: a === 0 ? 'flexible' : 'close',
+            duty: i >= (large ? 16 : 8) ? 'reserve' : lane === 0 || lane === 7 ? 'wing' : 'line',
+          },
+        );
+      }
+  } else if (id === 'ridge') {
+    side(0, 'Ridge visitors', 'high_medieval');
+    side(1, 'Hill guard', 'early_norse');
+    s.historicalNote!.facts.push(
+      'English Heritage describes a formed line on high ground at Hastings in 1066.',
+    );
+    for (let row = 0; row < (large ? 2 : 1); row++) {
+      for (let i = 0; i < 6; i++) {
+        const x = spread(i, 6, 77),
+          z = row * 165;
+        add(0, 'heavy_infantry', 200, x, 88 + z, { shape: 'line', duty: i === 5 ? 'reserve' : 'line' });
+        add(0, 'archers', 200, x, 127 + z, { duty: i === 0 ? 'relief' : 'line' });
+        add(0, 'cavalry', 100, x, 166 + z, { rider: 'warden', shape: 'column', duty: 'wing' });
+      }
+      for (let i = 0; i < 10; i++)
+        add(1, 'heavy_infantry', 200, spread(i % 8, 8, 56), -42 - 55 * Math.floor(i / 8) - 110 * row, {
+          shape: 'shieldwall',
+          drill: 'close',
+          duty: i >= 8 ? 'reserve' : 'line',
+          stance: i < 8 ? 'hold' : 'advance',
+        });
+    }
+  } else if (id === 'junction') {
+    m.radius = 80;
+    for (const a of [0, 1] as const) {
+      const sign = a === 0 ? 1 : -1;
+      for (let i = 0; i < 16; i++) {
+        const x = spread(i % 8, 8, 67);
+        add(a, i % 4 === 0 ? 'archers' : 'sword_cohort', 210, x, sign * (94 + Math.floor(i / 8) * 48), {
+          shape: i % 5 === 0 ? 'square' : 'line',
+          duty: i >= 14 ? 'reserve' : 'line',
+        });
+      }
+      for (let i = 0; i < 6; i++)
+        add(a, 'cavalry', 100, spread(i, 6, 73), sign * 204, {
+          rider: 'warden',
+          duty: 'wing',
+          shape: 'column',
+        });
+      for (let i = 0; i < 2; i++)
+        add(a, 'han_archers', 20, spread(i, 2, 64), sign * 247, {
+          platforms: 5,
+          duty: 'relief',
+          name: 'Signal crews ' + (i + 1),
+        });
+    }
+  } else if (id === 'gate') {
+    side(0, 'Visitors', 'high_medieval');
+    side(1, 'Keepers', 'early_norse');
+    m.opening = 'open';
+    for (let i = 0; i < (large ? 24 : 12); i++) {
+      const lane = i % 6,
+        x = spread(lane, 6, 62);
+      add(0, i % 3 === 1 ? 'archers' : 'sword_cohort', 250, x, 68 + 50 * Math.floor(i / 6), {
+        duty: i % 6 === 5 ? 'reserve' : i % 6 === 0 ? 'relief' : 'line',
+      });
+      add(1, 'heavy_infantry', 125, x, -75 - 41 * Math.floor(i / 6), {
+        shape: 'shieldwall',
+        drill: 'close',
+        duty: i % 6 === 4 ? 'reserve' : 'line',
+      });
+    }
+  } else if (id === 'district') {
+    side(0, 'Lumen', 'lumen_club');
+    side(1, 'Cobalt', 'cobalt_club');
+    Object.assign(m, { district: true, radius: 47, seconds: 420 });
+    for (const a of [0, 1] as const) {
+      const n = (a === 0 ? 12 : 8) * (large ? 2 : 1);
+      for (let i = 0; i < n; i++)
+        add(
+          a,
+          i % 3 === 0 ? 'modern_heavy_infantry' : 'modern_light_infantry',
+          100,
+          spread(i % 7, 7, 60),
+          (a === 0 ? 1 : -1) * (152 + 42 * Math.floor(i / 7)),
+          {
+            shape: 'column',
+            drill: 'pairs',
+            platforms: 3,
+            duty: i >= n - 2 ? 'reserve' : i % 7 === 0 ? 'wing' : 'line',
+          },
+        );
+    }
+  } else {
+    side(0, 'Challengers', 'steppe_nomads');
+    side(1, 'Forty', 'cobalt_club');
+    Object.assign(m, { kind: 'hold', seconds: 1200, radius: 35, z: -80, sustain: 30 });
+    const peer = options.opponent === 'peer',
+      n = peer ? 40 : (options.opponents ?? 250);
+    if (!peer && !ladderSizes.some((v) => v === n)) throw new RangeError('Unsupported ladder count');
+    for (let i = 0; i < 4; i++)
+      add(1, 'modern_light_infantry', 10, spread(i, 4, 13), -80, { drill: 'pairs', stance: 'hold' });
+    const groups = peer ? 4 : Math.ceil(n / 125);
+    for (let i = 0; i < groups; i++) {
+      const type: UnitTypeId = (
+        {
+          mounted: 'cavalry',
+          classical: 'spear_phalanx',
+          medieval: i % 2 ? 'archers' : 'heavy_infantry',
+          line: 'han_archers',
+          modern: 'modern_light_infantry',
+          peer: 'modern_light_infantry',
+        } as const
+      )[options.opponent ?? 'mounted'];
+      const col = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5][i % 11];
+      add(
+        0,
+        type,
+        peer ? 10 : Math.min(n - i * 125, 125),
+        peer ? spread(i, 4, 13) : col * 61,
+        peer ? 80 : 12 + 49 * Math.floor(i / 11),
+        {
+          shape: peer ? 'line' : 'phalanx',
+          ...(type === 'cavalry' ? { rider: i % 3 === 1 ? 'warden' : 'outrider' } : {}),
+          duty: i > 10 && i % 6 === 0 ? 'reserve' : 'line',
+        },
+      );
+    }
+    s.name = 'Forty at the banner · ' + n;
+  }
+  s.era =
+    s.era.split(' · ')[0] +
+    ' · ' +
+    s.formations.reduce((sum, f) => sum + f.count, 0).toLocaleString('en-US') +
+    ' people';
+  return s;
+}

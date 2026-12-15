@@ -14,6 +14,8 @@ import type {
   BattlefieldSize,
   FormationPlacement,
   FormationShape,
+  Mission,
+  RecordedDirective,
   ScenarioV1,
   SimulationAssumptions,
   TacticalStance,
@@ -93,6 +95,17 @@ function asInteger(v: unknown, min: number, max: number, path: string, errors: s
   return asFiniteNumber(v, min, max, path, errors);
 }
 
+function option<const T extends string>(
+  value: unknown,
+  allowed: readonly T[],
+  path: string,
+  errors: string[],
+): T {
+  if (typeof value === 'string' && allowed.includes(value as T)) return value as T;
+  errors.push('Unknown ' + path);
+  return allowed[0];
+}
+
 function asString(v: unknown, maxLen: number, path: string, errors: string[]): string {
   if (typeof v !== 'string' || v.trim().length === 0) {
     errors.push(`"${path}" must be a non-empty string`);
@@ -106,6 +119,7 @@ function asString(v: unknown, maxLen: number, path: string, errors: string[]): s
 }
 
 const SCENARIO_KEYS = new Set([
+  'mission',
   'schemaVersion',
   'id',
   'name',
@@ -133,6 +147,10 @@ const TERRAIN_KEYS = new Set([
 const ARMY_KEYS = new Set(['id', 'name', 'factionId', 'primaryColor', 'secondaryColor']);
 
 const FORMATION_KEYS = new Set([
+  'drill',
+  'duty',
+  'rider',
+  'platforms',
   'id',
   'name',
   'armyId',
@@ -341,6 +359,27 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         errors.push(`Invalid tactical stance "${describe(stance)}" at formations[${i}]`);
       }
       const variant: Partial<FormationPlacement> = {};
+      if ([f.drill, f.duty, f.rider, f.platforms].some((v) => v !== undefined) && !input.mission)
+        errors.push('Group options require V3 mission rules');
+      if (f.drill !== undefined)
+        variant.drill = option(f.drill, ['close', 'flexible', 'patient', 'bold', 'pairs'], 'drill', errors);
+      if (f.duty !== undefined)
+        variant.duty = option(f.duty, ['line', 'wing', 'reserve', 'relief'], 'duty', errors);
+      if (f.rider !== undefined) {
+        if (unitType !== 'cavalry') errors.push('Rider options require a mounted unit');
+        variant.rider = option(f.rider, ['outrider', 'warden'], 'rider', errors);
+      }
+      if (f.platforms !== undefined) {
+        if (unitType === 'cavalry' || unitType === 'siege_onager' || count < 4)
+          errors.push('Platforms require groups of at least four foot members');
+        variant.platforms = asInteger(
+          f.platforms,
+          1,
+          Math.min(16, Math.floor(count / 4)),
+          'platforms',
+          errors,
+        );
+      }
       if (f.pinned !== undefined) {
         if (typeof f.pinned !== 'boolean') errors.push('Formation pin must be a boolean');
         else variant.pinned = f.pinned;
@@ -448,6 +487,94 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     formations,
     assumptions,
   };
+  if (input.mission !== undefined) {
+    const m = input.mission;
+    if (!isPlainObject(m) || m.version !== 3 || m.policy !== 1)
+      return { ok: false, errors: ['Unsupported mission or decision policy'] };
+    checkAllowedKeys(
+      m,
+      new Set([
+        'version',
+        'policy',
+        'kind',
+        'seconds',
+        'sustain',
+        'x',
+        'z',
+        'radius',
+        'stock',
+        'opening',
+        'district',
+        'orders',
+      ]),
+      'mission',
+      errors,
+    );
+    const seconds = asInteger(m.seconds, 10, 1800, 'mission.seconds', errors);
+    const radius = asFiniteNumber(
+      m.radius,
+      3,
+      Math.min(110, halfW - 24, halfD - 24),
+      'mission.radius',
+      errors,
+    );
+    const orders: RecordedDirective[] = [];
+    if (!Array.isArray(m.orders) || m.orders.length > 512) errors.push('Expected at most 512 dated orders');
+    else
+      for (const raw of m.orders) {
+        if (!isPlainObject(raw)) {
+          errors.push('Invalid mission order');
+          break;
+        }
+        checkAllowedKeys(raw, new Set(['tick', 'group', 'order']), 'mission.orders', errors);
+        const tick = asInteger(
+          raw.tick,
+          Math.max(1, orders.at(-1)?.tick ?? 1),
+          seconds * 20,
+          'order.tick',
+          errors,
+        );
+        const group = asString(raw.group, 64, 'order.group', errors);
+        if (!seenIds.has(group)) errors.push('Order must refer to an existing formation');
+        orders.push({
+          tick,
+          group,
+          order: option(raw.order, ['hold', 'join', 'return', 'leave', 'release'], 'order', errors),
+        });
+      }
+    if (typeof m.district !== 'boolean') errors.push('Expected a district switch');
+    if (
+      m.district &&
+      (terrain.preset !== 'open_plains' ||
+        terrain.fortificationStrength > 0.1 ||
+        terrain.riverWidth > 0.05 ||
+        terrain.size === 'small')
+    )
+      errors.push('Districts require a medium or large open plain without a wall or river');
+    const mission: Mission = {
+      version: 3,
+      policy: 1,
+      kind: option(m.kind, ['control', 'hold', 'passage'], 'mission.kind', errors),
+      seconds,
+      sustain: asInteger(m.sustain, 1, seconds, 'mission.sustain', errors),
+      x: asFiniteNumber(m.x, -halfW + radius, halfW - radius, 'mission.x', errors),
+      z: asFiniteNumber(m.z, -halfD + radius, halfD - radius, 'mission.z', errors),
+      radius,
+      stock: asInteger(m.stock, 0, 200, 'mission.stock', errors),
+      opening: option(
+        m.opening,
+        ['contest', 'open', 'double', 'sealed', 'switch'],
+        'mission.opening',
+        errors,
+      ),
+      district: m.district === true,
+      orders,
+    };
+    if (mission.opening !== 'contest' && terrain.preset !== 'hilltop_fortress')
+      errors.push('Gate options require the hilltop');
+    if (errors.length) return { ok: false, errors };
+    result.mission = mission;
+  }
 
   if (input.commanders !== undefined) {
     const source = input.commanders;
