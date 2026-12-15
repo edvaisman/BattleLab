@@ -95,6 +95,8 @@ export interface Company {
     interrupts: number;
     rejoined: number;
     reforms: number;
+    reformTimeouts: number;
+    reformInterrupted: number;
     linked: number;
     brokenLinks: number;
     turnedAway: number;
@@ -198,6 +200,8 @@ export function company(
       interrupts: 0,
       rejoined: 0,
       reforms: 0,
+      reformTimeouts: 0,
+      reformInterrupted: 0,
       linked: 0,
       brokenLinks: 0,
       turnedAway: 0,

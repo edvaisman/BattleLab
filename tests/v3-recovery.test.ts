@@ -4,7 +4,7 @@ import { createMission } from '@battlelab/scenario-schema';
 
 // Disturb only the initial pose. Hold the other group far outside contact.
 // These controls separate recovery in free space from recovery in traffic.
-it.each(['rest', 'offset', 'scatter', 'inertia'])(
+it.each(['rest', 'offset', 'scatter', 'inertia', 'split12', 'split15', 'split18'])(
   'recovers from %s and completes the original assignment without a new command',
   (type) => {
     const s = createMission('crossroads'),
@@ -23,6 +23,7 @@ it.each(['rest', 'offset', 'scatter', 'inertia'])(
       if (type === 'rest' || type === 'inertia') w.stamina[i] = 0.18;
       if (type === 'offset') a[i * 4] += 10;
       if (type === 'scatter') a[i * 4] += Math.sign(f.slotLocalX[i]) * 10;
+      if (type.startsWith('split')) a[i * 4] += Math.sign(f.slotLocalX[i]) * Number(type.slice(5));
       if (type === 'inertia') a[i * 4 + 3] = 2;
     }
     w.step();
@@ -61,3 +62,68 @@ it.each(['rest', 'offset', 'scatter', 'inertia'])(
     expect(run()).toBe(hash);
   },
 );
+
+function separatedGroup() {
+  const s = createMission('crossroads'),
+    front = s.formations[10],
+    other = s.formations[0];
+  Object.assign(front, { duty: 'line', x: 0, z: -130 });
+  Object.assign(other, { x: 150, z: 220, count: 8, duty: 'line' });
+  s.formations = [front, other];
+  s.mission!.orders = [{ tick: 1, group: other.id, order: 'hold' }];
+  return s;
+}
+
+it('times out a large split without reporting a completed reform or immediately retrying', () => {
+  const s = separatedGroup();
+  const w = new BattleSimulation(s, false),
+    f = w.formations[0],
+    g = w.mission!.current.groups[0];
+  for (let i = 0; i < f.initialCount; i++) w.kinematicsA[i * 4] += Math.sign(f.slotLocalX[i]) * 32;
+  w.step();
+  expect(g.intent).toBe('reform');
+  while (w.tick < 180 && g.intent === 'reform') w.step();
+  expect(f.movement.mismatch).toBeGreaterThan(4);
+  expect(g.stats).toMatchObject({ reforms: 1, reformTimeouts: 1, reformInterrupted: 0, rejoined: 0 });
+  expect(w.tick).toBeLessThanOrEqual(161);
+  expect(g.intent).toBe('join');
+  const next = w.tick + 150;
+  while (w.tick < next) w.step();
+  expect(g.stats.reforms).toBe(1);
+});
+
+it('lets a player interrupt without awarding recovery', () => {
+  const s = separatedGroup();
+  s.mission!.orders.push({ tick: 8, order: 'hold', group: s.formations[0].id });
+  const w = new BattleSimulation(s, false),
+    f = w.formations[0],
+    g = w.mission!.current.groups[0];
+  for (let i = 0; i < f.initialCount; i++) w.kinematicsA[i * 4] += Math.sign(f.slotLocalX[i]) * 18;
+  w.step();
+  expect(g.intent).toBe('reform');
+  while (w.tick < 8) w.step();
+  expect(g.intent).toBe('hold');
+  expect(g.stats).toMatchObject({ reforms: 1, reformTimeouts: 0, reformInterrupted: 1, rejoined: 0 });
+});
+
+it('halts an advancing guide ahead of its group while actual members can catch up', () => {
+  const s = separatedGroup();
+  s.mission!.orders.push({ tick: 1, order: 'join', group: s.formations[0].id });
+  const w = new BattleSimulation(s, false),
+    f = w.formations[0],
+    g = w.mission!.current.groups[0];
+  const original = f.anchorZ;
+  for (let i = 0; i < f.initialCount; i++) w.kinematicsA[i * 4 + 1] -= 20;
+  w.step();
+  expect(g.intent).toBe('join');
+  expect(f.centroidZ).toBeLessThan(original - 18);
+  expect(f.movement.speed).toBe(0);
+  const center = f.centroidZ;
+  while (w.tick < 30) w.step();
+  expect(f.anchorZ).toBe(original);
+  expect(f.centroidZ).toBeGreaterThan(center + 1);
+  while (w.tick < 320) w.step();
+  expect(f.anchorZ).toBeGreaterThan(original + 5);
+  expect(f.centroidZ).toBeGreaterThan(original);
+  expect(f.movement.mismatch).toBeLessThan(6);
+});

@@ -34,12 +34,15 @@ it('validates an authored capability list before accepting the setup', () => {
     { requires: ['__proto__'] },
     { requires: [null] },
     { revision: RULES_REVISION + 1 },
+    { revision: 5.5 },
+    { revision: 3 },
+    { revision: '6' },
     { authored: '2026-02-29' },
   ]) {
     expect(validateScenario({ ...s, mission: { ...m, requires: [], ...value } }).ok).toBe(false);
   }
   delete m.requires;
-  for (const revision of [4, 5]) {
+  for (const revision of [4, 5, 6]) {
     m.revision = revision;
     const prior = validateScenario(s).value!;
     expect(prior.mission!.revision).toBe(revision);

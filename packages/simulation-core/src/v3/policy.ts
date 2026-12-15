@@ -25,6 +25,8 @@ export interface Observation {
   people: number;
   fraction: number;
   cohesion: number;
+  /** Mean distance to the reachable slot owned by each current member. */
+  slotError: number;
   energy: number;
   strain: number;
   reserve: boolean;
@@ -69,6 +71,11 @@ export const labels: Record<Intent, string> = {
   relay: 'Send markers',
   wait: 'Wait for orders',
 };
+// Use the same physical criterion to decide when a pause may end and to
+// credit it afterwards. Cohesion alone can hide a gap across a deep group.
+export function assembled(o: Pick<Observation, 'cohesion' | 'slotError'>) {
+  return o.cohesion >= 0.65 && o.slotError < 4;
+}
 export function legal(o: Observation, order: Intent) {
   if (!o.people) return false;
   if (order === 'guard') return o.profile.panel && !o.panelRest;
@@ -175,6 +182,11 @@ const candidates: readonly Candidate[] = [
     order: 'hold',
     reason: 'Wait for nearby support',
     rate: (o) => (o.profile.drill === 'patient' && o.gap !== null && o.gap < 22 && o.defending ? 0.7 : 0),
+  },
+  {
+    order: 'reform',
+    reason: 'Members still returning to their places',
+    rate: (o) => (o.current === 'reform' && !o.deferReform && !assembled(o) ? 0.78 : 0),
   },
   {
     order: 'reform',

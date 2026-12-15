@@ -510,6 +510,14 @@ export class MissionPanel {
       'Reforms completed': count(g.stats.rejoined) + ' / ' + count(g.stats.reforms),
       Delays: count(g.waits),
     };
+    if (g.stats.reforms) {
+      stats['Regroup timeouts'] = count(g.stats.reformTimeouts);
+      stats['Regroups interrupted'] = count(g.stats.reformInterrupted);
+      const open = g.stats.reforms - g.stats.rejoined - g.stats.reformTimeouts - g.stats.reformInterrupted;
+      if (open)
+        stats['Current regroup'] =
+          !f.aliveCount || w.winnerArmyId >= 0 ? 'Unfinished' : 'Settling into place';
+    }
     if (f.alternate) {
       stats['Square touches'] = count(g.stats.squareTouches);
       stats['Facing away'] = count(g.stats.turnedAway);

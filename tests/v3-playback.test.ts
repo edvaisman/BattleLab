@@ -208,3 +208,36 @@ it('keeps the last legal order at the replay limit without reporting a phantom c
   expect(w.getStateDigest()).toBe(digest);
   expect(w.mission!.spec.orders.length).toBe(512);
 });
+
+it('round trips an edited Grand Siege in a short private fragment while preserving the original revision', async () => {
+  const root = 'https://example.test/BattleLab/?mission=court#ignore';
+  const s = createMission('grand');
+  s.mission!.revision = 4;
+  s.commanders = {
+    version: 1,
+    sides: [
+      { aggression: 95, creativity: 90, discipline: 25 },
+      { aggression: 15, creativity: 35, discipline: 85 },
+    ],
+  };
+  const short = new URL(await missionLink(root, s));
+  expect(short.search).toBe('?mission=grand');
+  expect(short.hash).toBe('#styles=Daring.Cautious.4');
+  expect(validateScenario(await readLaunch(short)).value).toEqual(s);
+  for (const hash of [
+    '#styles=constructor.Cautious.4',
+    '#styles=Original.Unknown.4',
+    '#styles=Daring.Cautious.3',
+    '#styles=Daring.Cautious.4.extra',
+  ]) {
+    short.hash = hash;
+    await expect(readLaunch(short)).rejects.toThrow();
+  }
+  s.mission!.orders.push({ group: s.formations[1].id, tick: 42, order: 'hold' });
+  const full = new URL(await missionLink(root, s));
+  expect(full.hash.startsWith('#battle=')).toBe(true);
+  expect((await readLaunch(full))?.mission?.orders).toEqual(s.mission!.orders);
+  s.mission!.orders = [];
+  s.commanders.sides[0]!.aggression = 94;
+  expect(new URL(await missionLink(root, s)).hash.startsWith('#battle=')).toBe(true);
+});

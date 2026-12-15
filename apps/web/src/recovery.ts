@@ -1,9 +1,17 @@
 import { digestState, type BattleSimulation, type SimSnapshot } from '@battlelab/simulation-core';
-import { validateScenario, type ScenarioV1 } from '@battlelab/scenario-schema';
+import {
+  validateScenario,
+  RULES_REVISION,
+  FIRST_RULES_REVISION,
+  type ScenarioV1,
+} from '@battlelab/scenario-schema';
 
 // Local checkpoints retain the typed representation. Only scenario JSON with
 // validated, dated orders is portable across builds. Never import a snapshot.
-const FORMAT = 'battlelab-v3.0-candidate.6';
+const PREFIX = 'battlelab-v3.0-candidate.';
+const FORMAT = PREFIX + RULES_REVISION;
+const slot = (version: number) =>
+  version === 4 ? 'latest' : version === 5 ? 'current-v3' : 'current-v3-r' + version;
 export interface Checkpoint {
   format: string;
   written: number;
@@ -48,7 +56,14 @@ export function validCheckpoint(entry: Checkpoint): boolean {
  * old local snapshot remains in its original key and cannot be resumed
  * by the new rules, even when the entire entry passes its checksum. */
 export function earlierSetup(entry?: Checkpoint): ScenarioV1 | undefined {
-  if (entry?.format !== 'battlelab-v3.0-candidate.4' && entry?.format !== 'battlelab-v3.0-candidate.5')
+  if (!entry || typeof entry.format !== 'string') return;
+  const revision = Number(entry.format.slice(PREFIX.length));
+  if (
+    !Number.isInteger(revision) ||
+    revision < FIRST_RULES_REVISION ||
+    revision >= RULES_REVISION ||
+    entry.format !== PREFIX + revision
+  )
     return;
   try {
     const { fingerprint, ...data } = entry;
@@ -83,19 +98,20 @@ export class Recovery {
     try {
       const db = await storage();
       try {
-        const store = db.transaction('sessions', 'readonly').objectStore('sessions');
         const get = (key: string) =>
           new Promise<Checkpoint | undefined>((resolve, reject) => {
-            const read = store.get(key);
+            const read = db.transaction('sessions', 'readonly').objectStore('sessions').get(key);
             read.onsuccess = () => resolve(read.result);
             read.onerror = () => reject(read.error);
           });
-        const [data, recent, prior] = await Promise.all([
-          get('current-v3-r6'),
-          get('current-v3'),
-          get('latest'),
-        ]);
-        this.earlier = earlierSetup(recent) ?? earlierSetup(prior);
+        const data = await get(slot(RULES_REVISION));
+        // Older snapshots may each contain 10,000 people. Examine at most
+        // one at a time. Only keep the newest usable setup and order tape.
+        this.earlier = undefined;
+        for (let v = RULES_REVISION - 1; v >= FIRST_RULES_REVISION; v--) {
+          this.earlier = earlierSetup(await get(slot(v)));
+          if (this.earlier) break;
+        }
         if (data && !validCheckpoint(data)) this.error = 'Previous checkpoint is incompatible or damaged.';
         else if (data && (!this.available || data.written > this.available.written)) this.available = data;
       } finally {
@@ -122,7 +138,7 @@ export class Recovery {
             const tx = db.transaction('sessions', 'readwrite');
             tx.oncomplete = () => resolve();
             tx.onabort = () => reject(tx.error);
-            tx.objectStore('sessions').put(data, 'current-v3-r6');
+            tx.objectStore('sessions').put(data, slot(RULES_REVISION));
           });
           this.error = '';
           this.available = data;

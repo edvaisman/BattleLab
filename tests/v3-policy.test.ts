@@ -12,6 +12,7 @@ function view(i = 0): Observation {
     people: 6,
     fraction: 1,
     cohesion: 1,
+    slotError: 0,
     energy: 0.9,
     strain: 0,
     reserve: false,
@@ -103,4 +104,15 @@ it('retains assigned and crewed roles when an independent support piece would be
   expect(council.propose({ ...o, defending: true })?.order).toBe('join');
   expect(council.propose({ ...o, exhaustedRole: false })?.order).toBe('join');
   expect(council.propose({ ...o, reserve: true })?.order).toBe('wait');
+});
+
+it('distinguishes high cohesion in a deep group from actually regaining assigned places', () => {
+  const c = new Council();
+  const o: Observation = { ...view(), current: 'reform', cohesion: 0.88, slotError: 5.3 };
+  expect(c.propose(o)?.order).toBe('reform');
+  expect(c.propose({ ...o, slotError: 3.9 })?.order).toBe('join');
+  expect(c.propose({ ...o, slotError: 4 })?.order).toBe('reform');
+  expect(c.propose({ ...o, deferReform: true })?.order).toBe('join');
+  expect(c.propose({ ...o, passage: true })?.order).toBe('join');
+  expect(c.propose({ ...o, fraction: 0.02 })?.order).toBe('leave');
 });

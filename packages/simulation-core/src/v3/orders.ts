@@ -11,7 +11,15 @@ import {
 } from '../types.js';
 import { followCorridor } from '../corridor.js';
 import type { FormationMovement } from '../maneuver.js';
-import { accept, labels, player, type Council, type Observation, type Proposal } from './policy.js';
+import {
+  accept,
+  assembled,
+  labels,
+  player,
+  type Council,
+  type Observation,
+  type Proposal,
+} from './policy.js';
 import { record, type Company, type MissionState } from './state.js';
 import { observe, report } from './knowledge.js';
 import { request, review } from './schedule.js';
@@ -57,6 +65,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     people: f.aliveCount,
     fraction: f.aliveCount / f.initialCount,
     cohesion: f.cohesion,
+    slotError: f.movement.mismatch,
     energy: f.avgStamina,
     strain: g.strain,
     reserve: !g.released,
@@ -119,10 +128,24 @@ function issue(
     g.stats.guarded++;
     if (o.warned && !o.pressured) g.stats.warned++;
   }
-  if (old === 'reform' && p.order !== 'reform') g.reformAfter = w.tick + 160;
-  if (old === 'reform' && p.order !== 'leave' && f.cohesion >= 0.65 && m.mismatch < 4) {
-    g.stats.rejoined++;
-    record(s, w.tick, f.index, 'recovered', 'Back in formation. Mean slot error below four.');
+  if (old === 'reform' && p.order !== 'reform') {
+    g.reformAfter = w.tick + 160;
+    if (p.order !== 'leave' && assembled(o)) {
+      g.stats.rejoined++;
+      record(s, w.tick, f.index, 'recovered', 'Back in formation. Mean slot error below four.');
+    } else if (source === 'policy' && p.order !== 'leave' && w.tick - g.since > 150) {
+      g.stats.reformTimeouts++;
+      record(
+        s,
+        w.tick,
+        f.index,
+        'blocked',
+        'Regroup time expired. Mean slot error ' + m.mismatch.toFixed(1) + '.',
+      );
+    } else {
+      g.stats.reformInterrupted++;
+      record(s, w.tick, f.index, 'blocked', 'Regroup interrupted by ' + labels[p.order].toLowerCase() + '.');
+    }
   }
   g.intent = p.order;
   g.since = w.tick;
@@ -584,6 +607,17 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     if (lag < 3) leash = 1;
     const reach = Math.max(10, f.depth * 0.7);
     if (lag > reach && !hasNearbyReturnee(w, f, reach)) leash = 0;
+  }
+  // A guide used to advance forever at 22% speed, even when its members
+  // were stationary behind a busy entrance. Brake only motion away from
+  // the measured group. A turn, a correction back to the group, and actors
+  // approaching their individual slots can continue. The independent path
+  // and river controllers already manage progress along bent passages.
+  if ((order === 'join' || order === 'contest') && !route.trace.length && !t.hasRiver && d > 0.2) {
+    const lx = f.anchorX - f.centroidX,
+      lz = f.anchorZ - f.centroidZ;
+    const limit = clamp(0.5 * f.depth * route.scale + 3, 8, 14);
+    if (lx * dx + lz * dz > 0) leash *= clamp((limit - distance2(lx, lz)) / 3, 0, 1);
   }
   const shifting = !!route.blend && route.blend < 1;
   const limit =

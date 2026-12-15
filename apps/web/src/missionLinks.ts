@@ -1,5 +1,8 @@
 import {
   createMission,
+  COMMAND_STYLES,
+  commanderName,
+  compatibleRevision,
   comparisonId,
   createComparison,
   isMissionId,
@@ -89,6 +92,19 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
     if (!Number.isSafeInteger(seed) || seed < 0 || seed > 2147483647) throw new Error('Invalid seed');
     s.seed = seed;
   }
+  if (url.hash.startsWith('#styles=')) {
+    const parts = url.hash.slice('#styles='.length).split('.');
+    const revision = Number(parts[2]);
+    if (parts.length !== 3 || !compatibleRevision(revision) || String(revision) !== parts[2])
+      throw new Error('Unknown setup revision');
+    const traits = (name: string) => {
+      if (name === 'Original') return null;
+      if (!Object.hasOwn(COMMAND_STYLES, name)) throw new Error('Unknown general style');
+      return { ...COMMAND_STYLES[name as keyof typeof COMMAND_STYLES] };
+    };
+    s.commanders = { version: 1, sides: [traits(parts[0]), traits(parts[1])] };
+    s.mission!.revision = revision;
+  }
   return s;
 }
 
@@ -140,10 +156,22 @@ export function presetLink(base: string, s: ScenarioV1) {
       root.searchParams.set('size', String(opponents));
   }
   if (s.seed !== 1000001) root.searchParams.set('seed', String(s.seed));
-  return JSON.stringify(validateScenario(readPreset(root, false)!).value) ===
-    JSON.stringify(validateScenario(s).value)
-    ? root.href
-    : null;
+  const normalized = validateScenario(s);
+  if (!normalized.ok || !normalized.value) return null;
+  const matches = () =>
+    JSON.stringify(validateScenario(readPreset(root, false)!).value) === JSON.stringify(normalized.value);
+  if (matches()) return root.href;
+  // A preset with just two named styles is common. Keep this link short
+  // and private to the fragment. Never drop edits, a revision or an order
+  // just to use a shorter URL. Compare the exact decoded scenario.
+  if (s.commanders && compatibleRevision(s.mission?.revision)) {
+    const names = s.commanders.sides.map(commanderName);
+    if (!names.includes('Custom')) {
+      root.hash = '#styles=' + names.join('.') + '.' + s.mission.revision;
+      if (matches()) return root.href;
+    }
+  }
+  return null;
 }
 
 export async function missionLink(base: string, s: ScenarioV1): Promise<string> {
