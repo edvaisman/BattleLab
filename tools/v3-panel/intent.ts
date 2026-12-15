@@ -14,6 +14,7 @@ import {
   serializeScenario,
   validateScenario,
 } from '@battlelab/scenario-schema';
+import { spaceSample, type SpaceRow } from './space.js';
 import { Audit } from '../v3-lab/audit.js';
 
 const { values: v } = parseArgs({
@@ -21,6 +22,7 @@ const { values: v } = parseArgs({
     out: { type: 'string' },
     html: { type: 'string' },
     positions: { type: 'string' },
+    space: { type: 'string' },
     reference: { type: 'string' },
     seed: { type: 'string' },
     commanders: { type: 'boolean' },
@@ -93,6 +95,7 @@ const visited = new Uint8Array(w.agentCount),
 // Optional exact stills for the offline comparison. These are display
 // coordinates and the public scoreboard, never restorable world state.
 const stills: unknown[] = [];
+const rows: SpaceRow[] = [];
 const marks = [8358, 9590],
   pictures: unknown[] = [];
 let saved: ReturnType<typeof w.captureSnapshot> | undefined;
@@ -116,6 +119,7 @@ while (w.tick < setup.mission.seconds * 20 && w.winnerArmyId < 0) {
   rec?.capture(w);
   const sample = !(w.tick % 20),
     save = !(w.tick % 1200) || marks.includes(w.tick) || w.winnerArmyId >= 0;
+  if (v.space && sample) rows.push(...spaceSample(w));
   const counts = [0, 0],
     inner = [0, 0],
     center = [0, 0],
@@ -333,6 +337,7 @@ if (v.check) {
   while (w.winnerArmyId < 0 && w.tick < summary.tick) w.step();
   assert.equal(w.getStateDigest(), digest);
 }
+if (v.space) writeFileSync(v.space, JSON.stringify({ summary, people, rows }) + '\n', { flag: 'wx' });
 if (v.out)
   writeFileSync(
     v.out,
