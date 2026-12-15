@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "caseId": "invalid_duplicate_formation_id",
+  "kind": "original_invalid",
+  "sourceSha256": "502d3f9d5fc859f2eff0fa5d2e249f53b0343cc7e668fd1385d2a5eb838e4ba9",
+  "sourceByteLength": 1419,
+  "expectedOutcome": "reject",
+  "description": "Two formations share the same id (\"a0_line\").",
+  "expectedNormalizations": [],
+  "expectedErrorPatterns": [
+    "Duplicate formation id"
+  ]
+}

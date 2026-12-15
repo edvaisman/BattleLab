@@ -2,6 +2,11 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## [Unreleased] — Public scenario compatibility corpus (V3 preparation)
+
+- Added an offline save-compatibility corpus (`tests/fixtures/scenario-compat/`) archiving all 21 public release scenarios across `v1.0.0`, `v2.0.0`, and `v2.1.0` (11 deduplicated byte blobs with preserved release provenance), 5 original valid edge fixtures, 10 focused invalid fixtures, and 6 in-memory limit cases.
+- Added an engine-agnostic semantic comparator library and CLI (`tools/scenario-compat/{checker,cli,collect,in-memory-cases}.ts`), an optional standalone Playwright subpath re-export check (`tools/scenario-compat/browser-check.mjs`), and offline Vitest coverage (`tests/scenario-compat.test.ts`).
+
 ## [2.1.0] - 2026-12-15
 
 - Enclosed Hilltop Fortress on all four sides. Added a 10,000-unit Grand Siege, automatic siege and garrison setup, a keep-armies option and an occupation objective for old armies without siege units. The minimap, Live Stats and replay track the gate and breaches.

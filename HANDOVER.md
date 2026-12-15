@@ -46,3 +46,8 @@ Use the [README commands](README.md#build-and-verify) with Node 24 and pnpm 11.2
 Owner visual and hardware GPU checks remain open. Inspect close motion, feet, accessories during falls, team tints, shadow and detail transitions, sound balance and phone layout. Normals at reduced detail use the base pose. The CPU target is 10k on the measured machine. The 30k runs include stalls. The renderer needs WebGL 2. Navigation currently uses generated terrain obstacles and synchronous cached searches. A freeform fortress editor and incremental time-sliced searches remain outside this implementation. Historical outcomes have no empirical calibration. Keep V3 compute and V4 aggregation separate.
 
 Coordinate with concurrent work by fetching main and checking branches and PRs before integration. Preserve the V1 tag. Archive the branch checks and deployed URL on #10.
+
+## Public scenario compatibility corpus (V3 preparation)
+
+Branch `feat/antigravity-save-corpus` (Refs #15) adds a permanent offline save-compatibility corpus under [`tests/fixtures/scenario-compat/`](tests/fixtures/scenario-compat/manifest.json) preserving all 21 public release identities across `v1.0.0`, `v2.0.0`, and `v2.1.0` (`11` unique byte blobs) plus `5` original valid fixtures, `10` focused invalid fixtures, and `6` in-memory limit cases. Engine-agnostic comparison tools, a clean git-tag collector, and an optional standalone Playwright subpath re-export check live under [`tools/scenario-compat/`](tools/scenario-compat/README.md), with offline regression checks in [`tests/scenario-compat.test.ts`](tests/scenario-compat.test.ts). File round trips verify preservation of authored choices and documented defaults only; they do not establish identical gameplay across engine versions.
+

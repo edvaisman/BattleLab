@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "caseId": "invalid_unsupported_schema_version",
+  "kind": "original_invalid",
+  "sourceSha256": "d54c94527663130a3f661b85648bf7e6832593d92aadbc79e08d111be5fb8033",
+  "sourceByteLength": 1419,
+  "expectedOutcome": "reject",
+  "description": "Uses unsupported schemaVersion 2.",
+  "expectedNormalizations": [],
+  "expectedErrorPatterns": [
+    "Unsupported schemaVersion"
+  ]
+}

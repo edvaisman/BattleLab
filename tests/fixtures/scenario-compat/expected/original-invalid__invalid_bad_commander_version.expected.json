@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "caseId": "invalid_bad_commander_version",
+  "kind": "original_invalid",
+  "sourceSha256": "e8c0c97d0469940cf669ef0ab12c92ddf8d2737add3c3cc21bc9ce9a2d3c3159",
+  "sourceByteLength": 1504,
+  "expectedOutcome": "reject",
+  "description": "Commanders object uses unsupported version 2.",
+  "expectedNormalizations": [],
+  "expectedErrorPatterns": [
+    "Expected version 1 commanders"
+  ]
+}

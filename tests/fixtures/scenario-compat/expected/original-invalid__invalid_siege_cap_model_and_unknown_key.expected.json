@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "caseId": "invalid_siege_cap_model_and_unknown_key",
+  "kind": "original_invalid",
+  "sourceSha256": "3bc1f70b62f0b9266237ac179330da2b68db8231a13b490c4b00d1857323ab83",
+  "sourceByteLength": 1463,
+  "expectedOutcome": "reject",
+  "description": "Siege formation exceeds 40 cap (41), cavalry requests incompatible infantry model, and root contains unknown key.",
+  "expectedNormalizations": [],
+  "expectedErrorPatterns": [
+    "Unknown or forbidden key",
+    "out of allowed range",
+    "Incompatible visual model"
+  ]
+}

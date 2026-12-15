@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "caseId": "v2.0.0/teutoburg_ambush",
+  "kind": "public_release",
+  "sourceSha256": "b30a57474fdf4a0e21be3bb057828ea9064038f41233e3b62a6da3d9ca8754b6",
+  "sourceByteLength": 3537,
+  "expectedOutcome": "accept",
+  "description": "Public release v2.0.0 (d46f6b1): content/scenarios/teutoburg_ambush.battlelab.json",
+  "explicitFields": {
+    "id": "teutoburg_ambush",
+    "name": "Ambush in the Wooded Valley",
+    "seed": 90909,
+    "terrain": {
+      "preset": "forested_valley",
+      "size": "medium",
+      "seed": 909,
+      "hillHeight": 0.55,
+      "forestDensity": 0.85,
+      "riverWidth": 0,
+      "fortificationStrength": 0
+    },
+    "armies": [
+      {
+        "id": 0,
+        "name": "Marching Legion Column",
+        "factionId": "roman_republic",
+        "primaryColor": "#a62626",
+        "secondaryColor": "#d4af37"
+      },
+      {
+        "id": 1,
+        "name": "Woodland Coalition",
+        "factionId": "steppe_nomads",
+        "primaryColor": "#3f6a3c",
+        "secondaryColor": "#d99a38"
+      }
+    ],
+    "formations": [
+      {
+        "id": "col_van",
+        "name": "Vanguard Cohort",
+        "armyId": 0,
+        "unitType": "sword_cohort",
+        "count": 260,
+        "x": 0,
+        "z": -48,
+        "facing": 3.141592653589793,
+        "shape": "column",
+        "stance": "advance"
+      },
+      {
+        "id": "col_mid",
+        "name": "Main Column Cohort",
+        "armyId": 0,
+        "unitType": "sword_cohort",
+        "count": 300,
+        "x": 0,
+        "z": 10,
+        "facing": 3.141592653589793,
+        "shape": "column",
+        "stance": "hold"
+      },
+      {
+        "id": "col_rear",
+        "name": "Rearguard Spears",
+        "armyId": 0,
+        "unitType": "spear_phalanx",
+        "count": 240,
+        "x": 0,
+        "z": 66,
+        "facing": 3.141592653589793,
+        "shape": "square",
+        "stance": "hold"
+      },
+      {
+        "id": "amb_w_1",
+        "name": "West Ridge Raiders",
+        "armyId": 1,
+        "unitType": "light_infantry",
+        "count": 240,
+        "x": -76,
+        "z": -16,
+        "facing": 1.5707963267948966,
+        "shape": "loose",
+        "stance": "charge"
+      },
+      {
+        "id": "amb_w_2",
+        "name": "West Forest Archers",
+        "armyId": 1,
+        "unitType": "archers",
+        "count": 140,
+        "x": -102,
+        "z": 36,
+        "facing": 1.5707963267948966,
+        "shape": "loose",
+        "stance": "skirmish"
+      },
+      {
+        "id": "amb_e_1",
+        "name": "East Slope Warriors",
+        "armyId": 1,
+        "unitType": "light_infantry",
+        "count": 240,
+        "x": 76,
+        "z": 24,
+        "facing": -1.5707963267948966,
+        "shape": "loose",
+        "stance": "charge"
+      },
+      {
+        "id": "amb_e_2",
+        "name": "East Forest Hunters",
+        "armyId": 1,
+        "unitType": "archers",
+        "count": 160,
+        "x": 102,
+        "z": -24,
+        "facing": -1.5707963267948966,
+        "shape": "loose",
+        "stance": "skirmish"
+      }
+    ],
+    "schemaVersion": 1,
+    "description": "A disciplined marching column stretched along a forested valley road is struck simultaneously from both wooded slopes by skirmishers and light infantry (~1,600 combatants).",
+    "era": "Early Imperial Antiquity (9 CE inspired)",
+    "assumptions": {
+      "moraleImpact": 1,
+      "fatigueRate": 1,
+      "chargeMultiplier": 2.5,
+      "flankingBonus": 1.5,
+      "arrowLethality": 1,
+      "cohesionStrength": 1,
+      "terrainSlopeEffect": 1,
+      "friendlyFire": false
+    },
+    "historicalNote": {
+      "facts": [
+        "Columns ambushed on constrained wooded terrain face severe flanking penalties and broken cohesion."
+      ],
+      "disputed": [
+        "Exact proportions of close-quarters versus missile engagements in wooded ambushes remain debated."
+      ],
+      "reconstruction": [
+        "Dense forest cover attenuates long-range volleys while elevating flanking morale shocks on the column."
+      ],
+      "abstractions": [
+        "Single engagement condensing multi-day running skirmishes into a focused tactical clash."
+      ]
+    }
+  },
+  "expectedNormalizations": [],
+  "summary": {
+    "army0Agents": 800,
+    "army1Agents": 780,
+    "totalAgents": 1580,
+    "formationCount": 7,
+    "formationIds": [
+      "col_van",
+      "col_mid",
+      "col_rear",
+      "amb_w_1",
+      "amb_w_2",
+      "amb_e_1",
+      "amb_e_2"
+    ],
+    "unitTypesUsed": [
+      "archers",
+      "light_infantry",
+      "spear_phalanx",
+      "sword_cohort"
+    ],
+    "factionsUsed": [
+      "roman_republic",
+      "steppe_nomads"
+    ],
+    "hasHistoricalNote": true,
+    "hasExplicitCommandersField": false,
+    "hasActiveCommanders": false,
+    "commanderSidesPresent": [
+      false,
+      false
+    ]
+  }
+}

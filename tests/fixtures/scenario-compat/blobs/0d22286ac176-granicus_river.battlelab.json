@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "granicus_river",
+  "name": "Battle at the River Crossings",
+  "description": "Hellenic phalanxes and companion cavalry force a contested crossing over a winding river defended by Achaemenid infantry and bowmen along wooded banks (~1,800 combatants).",
+  "era": "Classical Antiquity (334 BCE inspired)",
+  "seed": 3340501,
+  "terrain": {
+    "preset": "river_crossing",
+    "size": "medium",
+    "seed": 334,
+    "hillHeight": 0.4,
+    "forestDensity": 0.35,
+    "riverWidth": 0.65,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Hellenic Expeditionary Force",
+      "factionId": "classical_greece",
+      "primaryColor": "#255c8a",
+      "secondaryColor": "#c9a66b"
+    },
+    {
+      "id": 1,
+      "name": "Persian Satrapal Garrison",
+      "factionId": "persia_achaemenid",
+      "primaryColor": "#b36b1a",
+      "secondaryColor": "#2d7a78"
+    }
+  ],
+  "formations": [
+    {
+      "id": "grk_phalanx_c",
+      "name": "Macedonian Center Phalanx",
+      "armyId": 0,
+      "unitType": "spear_phalanx",
+      "count": 320,
+      "x": 0,
+      "z": 74,
+      "facing": 3.141592653589793,
+      "shape": "phalanx",
+      "stance": "advance"
+    },
+    {
+      "id": "grk_hypaspists",
+      "name": "Shield-Bearers (West Ford)",
+      "armyId": 0,
+      "unitType": "heavy_infantry",
+      "count": 220,
+      "x": -78,
+      "z": 70,
+      "facing": 3.141592653589793,
+      "shape": "shieldwall",
+      "stance": "advance"
+    },
+    {
+      "id": "grk_archers",
+      "name": "Cretan Archers",
+      "armyId": 0,
+      "unitType": "archers",
+      "count": 160,
+      "x": 34,
+      "z": 96,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "skirmish"
+    },
+    {
+      "id": "grk_companions",
+      "name": "Companion Cavalry (East Ford)",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 160,
+      "x": 84,
+      "z": 68,
+      "facing": 3.141592653589793,
+      "shape": "wedge",
+      "stance": "charge"
+    },
+    {
+      "id": "per_bridge_guard",
+      "name": "Immortals Bridge Guard",
+      "armyId": 1,
+      "unitType": "heavy_infantry",
+      "count": 260,
+      "x": 0,
+      "z": -56,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "hold"
+    },
+    {
+      "id": "per_sparabara_w",
+      "name": "Sparabara West Bank",
+      "armyId": 1,
+      "unitType": "spear_phalanx",
+      "count": 220,
+      "x": -78,
+      "z": -58,
+      "facing": 0,
+      "shape": "line",
+      "stance": "hold"
+    },
+    {
+      "id": "per_archers_c",
+      "name": "Imperial Bowmen",
+      "armyId": 1,
+      "unitType": "archers",
+      "count": 260,
+      "x": 12,
+      "z": -84,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "skirmish"
+    },
+    {
+      "id": "per_cav_e",
+      "name": "Satrapal Cavalry",
+      "armyId": 1,
+      "unitType": "cavalry",
+      "count": 180,
+      "x": 82,
+      "z": -58,
+      "facing": 0,
+      "shape": "wedge",
+      "stance": "charge"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "historicalNote": {
+    "facts": [
+      "Contested river crossings impose severe movement drag and funnel formations into narrow bridgeheads."
+    ],
+    "disputed": [
+      "Ancient accounts differ on whether the crossing occurred at dawn or afternoon and on the exact depth of the banks."
+    ],
+    "reconstruction": [
+      "Three crossings (one central bridge, two shallow fords) force dynamic column narrowing and localized bridgehead battles."
+    ],
+    "abstractions": [
+      "Deep river segments act as impassable barriers; crossing speed penalty is a uniform multiplier."
+    ]
+  }
+}
