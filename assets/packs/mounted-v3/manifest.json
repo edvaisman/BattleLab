@@ -1,0 +1,862 @@
+{
+  "schemaVersion": 1,
+  "packId": "battlelab.mounted-v3",
+  "description": "Portable glTF 2.0 rigged horse and unarmed fictional rider pack for V3 preparation (no runtime roster integration).",
+  "license": {
+    "packArtLicense": "CC-BY-SA-3.0",
+    "packLicenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "packLicenseFile": "LICENSE.txt",
+    "sourceManifest": "sources.json",
+    "converterCodeLicense": "MIT"
+  },
+  "conventions": {
+    "units": "metres",
+    "sourceScaleMetresPerUnit": 0.42,
+    "coordinateSystem": {
+      "handedness": "right-handed",
+      "upAxis": "+Y",
+      "forwardAxis": "+Z",
+      "leftAxis": "+X",
+      "localGroundY": 0.0,
+      "rootMotion": "in-place"
+    },
+    "lodNodeNames": [
+      "LOD0",
+      "LOD1",
+      "LOD2"
+    ],
+    "lodSelectionRule": "Render exactly one of LOD0 (close), LOD1 (medium) or LOD2 (distant); all three share the same skeleton, animations, materials and embedded textures.",
+    "teamColor": {
+      "materialName": "mounted_opaque",
+      "channel": "baseColorTexture.a (inverse mask)",
+      "encoding": "alpha=0 applies full team tint (rgb * teamColor); alpha=1 preserves original albedo; surface renders opaque (alphaMode: OPAQUE). Matches BattleLab V2.1 HistoricalModels.ts.",
+      "nonTintedMaterial": "mounted_hair_cutout (alphaMode: MASK, alphaCutoff: 0.45) uses alpha strictly for hair card cutout."
+    },
+    "referenceNodes": {
+      "saddleSeat": "saddle_seat",
+      "riderSeat": "rider_seat",
+      "riderRoot": "rider_root",
+      "hooves": {
+        "frontLeft": "hoof_fl",
+        "frontRight": "hoof_fr",
+        "backLeft": "hoof_bl",
+        "backRight": "hoof_br"
+      }
+    },
+    "saddleToRiderTransform": {
+      "horseAnchorBone": "Horse_Spine_1",
+      "horseAnchorToSaddleSeat": {
+        "translationMetres": [
+          4e-06,
+          -0.31113,
+          -0.158253
+        ],
+        "rotationQuatXYZW": [
+          1.0,
+          6e-06,
+          0.0,
+          0.00052
+        ]
+      },
+      "saddleSeatToRiderRoot": {
+        "translationMetres": [
+          0.0,
+          0.025,
+          0.0
+        ],
+        "rotationQuatXYZW": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "notes": "rider_root is parented directly under saddle_seat at +0.025 m Y (saddle cloth to rider pelvis center). rider_seat is parented under rider_hip at the inverse vertical contact point so rider_seat coincides with saddle_seat in neutral idle."
+      },
+      "riderHipToRiderSeat": {
+        "translationMetres": [
+          0.0,
+          -0.00448,
+          0.024595
+        ]
+      }
+    },
+    "skeleton": {
+      "horseRoot": "Horse_root",
+      "horseJointCount": 48,
+      "horseJoints": [
+        "Horse_root",
+        "Horse_Spine",
+        "Horse_Spine_1",
+        "Horse_Spine_2",
+        "Horse_Neck",
+        "Horse_Neck_1",
+        "Horse_Neck_2",
+        "Horse_Head",
+        "Horse_ear_R",
+        "Horse_ear_2_R",
+        "Horse_ear_L",
+        "Horse_ear_2_L",
+        "Horse_shoulder_R",
+        "Horse_upperarm_R",
+        "Horse_Arm_R",
+        "Horse_Forearm_R",
+        "Horse_Hand_R",
+        "Horse_Hoof_R",
+        "Horse_shoulder_L",
+        "Horse_upperarm_L",
+        "Horse_Arm_L",
+        "Horse_Forearm_L",
+        "Horse_Hand_L",
+        "Horse_Hoof_L",
+        "Horse_Belly",
+        "Horse_Femur_L",
+        "Horse_Thigh_L",
+        "Horse_Leg_L",
+        "Horse_Shin_L",
+        "Horse_Foot_L",
+        "Horse_Hoof_back_L",
+        "Horse_Femur_R",
+        "Horse_Thigh_R",
+        "Horse_Leg_R",
+        "Horse_Shin_R",
+        "Horse_Foot_R",
+        "Horse_Hoof_back_R",
+        "Horse_Tail_base",
+        "Horse_Tail",
+        "Horse_Tail_2",
+        "Horse_Tail_3",
+        "Horse_Tail_4",
+        "Horse_Tail_5",
+        "Horse_Tail_6",
+        "Horse_Tail_7",
+        "Horse_Tail_8",
+        "Horse_Tail_9",
+        "Horse_Tail_10"
+      ],
+      "riderRoot": "rider_root",
+      "riderJointCount": 24,
+      "riderJoints": [
+        "rider_hip",
+        "rider_spine",
+        "rider_spine1",
+        "rider_chest",
+        "rider_shoulder_L",
+        "rider_arm_L",
+        "rider_forearm_L",
+        "rider_hand_L",
+        "rider_finger_L",
+        "rider_fingertip_L",
+        "rider_neck",
+        "rider_head",
+        "rider_shoulder_R",
+        "rider_arm_R",
+        "rider_forearm_R",
+        "rider_hand_R",
+        "rider_finger_R",
+        "rider_fingertip_R",
+        "rider_thigh_L",
+        "rider_leg_L",
+        "rider_foot_L",
+        "rider_thigh_R",
+        "rider_leg_R",
+        "rider_foot_R"
+      ],
+      "maxInfluencesPerVertex": 4
+    }
+  },
+  "clips": {
+    "idle": {
+      "durationSec": 2.0,
+      "keyframeCount": 31,
+      "fps": 15.0,
+      "loop": true,
+      "seamJoinMethod": "Exact closed cycle: final keyframe duplicates keyframe 0 with canonical hemisphere-aligned quaternions.",
+      "strideMetres": 0.0,
+      "impliedSpeedMps": 0.0,
+      "strideMeasurementMethod": "Static standing pose (zero ground travel).",
+      "sourceHorseClip": "animation/quadraped/horse_idle_01.dae",
+      "sourceRiderClip": "animation/biped/rider/cavalry/generic/idle_relax_01.dae"
+    },
+    "walk": {
+      "durationSec": 1.6,
+      "keyframeCount": 33,
+      "fps": 20.0,
+      "loop": true,
+      "seamJoinMethod": "Exact closed cycle: final keyframe duplicates keyframe 0 with canonical hemisphere-aligned quaternions.",
+      "strideMetres": 1.393,
+      "impliedSpeedMps": 0.871,
+      "strideMeasurementMethod": "Median backward Z travel of planted hooves over cyclic stance phase divided by stance duration, multiplied by cycle duration; stance hooves then locked to constant -stride/duration via DLS leg IK.",
+      "sourceHorseClip": "animation/quadraped/horse_walk.dae",
+      "sourceRiderClip": "animation/biped/rider/cavalry/generic/walk_relax.dae"
+    },
+    "trot": {
+      "durationSec": 0.68,
+      "keyframeCount": 21,
+      "fps": 29.41,
+      "loop": true,
+      "seamJoinMethod": "Exact closed cycle: final keyframe duplicates keyframe 0 with canonical hemisphere-aligned quaternions.",
+      "strideMetres": 2.408,
+      "impliedSpeedMps": 3.541,
+      "strideMeasurementMethod": "Median backward Z travel of planted hooves over cyclic stance phase divided by stance duration, multiplied by cycle duration; stance hooves then locked to constant -stride/duration via DLS leg IK.",
+      "sourceHorseClip": "animation/quadraped/horse_trot.dae",
+      "sourceRiderClip": "animation/biped/rider/cavalry/generic/trot_relax.dae"
+    },
+    "gallop": {
+      "durationSec": 0.52,
+      "keyframeCount": 21,
+      "fps": 38.46,
+      "loop": true,
+      "seamJoinMethod": "Exact closed cycle: final keyframe duplicates keyframe 0 with canonical hemisphere-aligned quaternions.",
+      "strideMetres": 3.902,
+      "impliedSpeedMps": 7.504,
+      "strideMeasurementMethod": "Median backward Z travel of planted hooves over cyclic stance phase divided by stance duration, multiplied by cycle duration; stance hooves then locked to constant -stride/duration via DLS leg IK.",
+      "sourceHorseClip": "animation/quadraped/horse_gallop.dae",
+      "sourceRiderClip": "animation/biped/rider/cavalry/generic/gallop_relax.dae"
+    },
+    "settle": {
+      "durationSec": 0.9,
+      "keyframeCount": 19,
+      "fps": 20.0,
+      "loop": false,
+      "seamJoinMethod": "Non-looping transition: starts from walk keyframe 0 and ends on exact idle keyframe 0 pose.",
+      "strideMetres": 0.261,
+      "impliedSpeedMps": 0.29,
+      "strideMeasurementMethod": "Integral of quadratically decaying walk speed v(t)=v_walk*(1-t/T)^2 over 0.90 s deceleration into exact idle stance.",
+      "sourceHorseClip": "animation/quadraped/horse_walk.dae -> animation/quadraped/horse_idle_01.dae (synthesized blend)",
+      "sourceRiderClip": "animation/biped/rider/cavalry/generic/walk_relax.dae -> animation/biped/rider/cavalry/generic/idle_relax_01.dae (synthesized blend)"
+    }
+  },
+  "motionQaTolerances": {
+    "units": "metres",
+    "peakRiderToSeatDeviation": {
+      "idle": 0.015,
+      "walk": 0.025,
+      "trot": 0.045,
+      "gallop": 0.06,
+      "settle": 0.03,
+      "rationale": "Bounds vertical/fore-aft posting and gallop suspension around saddle_seat while rejecting detached or sliding riders."
+    },
+    "maxFloorPenetrationMetres": {
+      "allTiersAndClips": 0.01,
+      "rationale": "1 cm ceiling across all vertices, keyframes and interpolated midpoints for LOD0, LOD1 and LOD2."
+    },
+    "peakPlantedHoofDriftMetres": {
+      "idle": 0.005,
+      "walk": 0.045,
+      "trot": 0.055,
+      "gallop": 0.075,
+      "rationale": "Total horizontal drift of a planted hoof over its stance window after compensating for constant forward travel (stride / duration), accounting for linear/SLERP chord error between discrete keyframes."
+    },
+    "maxLoopSeamErrorMetres": {
+      "loopedClips": 0.002,
+      "rationale": "Exact periodic keyframe closure on idle, walk, trot and gallop."
+    },
+    "minHoofLiftMetres": {
+      "walk": 0.08,
+      "trot": 0.12,
+      "gallop": 0.35,
+      "rationale": "Every one of the four hooves must visibly lift and articulate during locomotion."
+    }
+  },
+  "buildTools": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "variants": {
+    "outrider": {
+      "displayName": "Fictional Light Outrider (Unarmed)",
+      "file": "outrider.glb",
+      "byteLength": 1041800,
+      "sha256": "aa39a7159bbf5de63b860fe18a0d9937dd6b135d432a9191bc84334eab301206",
+      "primarySource": "meshes/skeletal/horse_lusitano.dae",
+      "boundingBoxIdleMetres": {
+        "min": [
+          -0.4617,
+          -0.0,
+          -1.1749
+        ],
+        "max": [
+          0.48,
+          2.5816,
+          1.717
+        ],
+        "size": [
+          0.9417,
+          2.5816,
+          2.8919
+        ]
+      },
+      "textures": [
+        {
+          "name": "mounted_opaque_atlas",
+          "width": 768,
+          "height": 512,
+          "channels": 4,
+          "encodedPngBytes": 449301,
+          "estimatedDecodedRgba8Bytes": 1572864,
+          "estimatedDecodedWithMipmapsBytes": 2097152,
+          "purpose": "sRGB albedo (RGB) + BattleLab inverse team-color mask (Alpha: 0=full team tint, 255=untinted); surface is opaque.",
+          "teamMaskCoveragePct": 29.15
+        },
+        {
+          "name": "mounted_hair_cutout",
+          "width": 256,
+          "height": 128,
+          "channels": 4,
+          "encodedPngBytes": 60913,
+          "estimatedDecodedRgba8Bytes": 131072,
+          "estimatedDecodedWithMipmapsBytes": 174763,
+          "purpose": "sRGB horse mane and tail alpha-cutout cards (alphaMode: MASK, alphaCutoff: 0.45); not team-tinted."
+        }
+      ],
+      "textureMemorySummary": {
+        "assumptions": "Uncompressed RGBA8 GPU upload (4 bytes/texel); mipmap total uses standard 4/3 geometric series factor; shared across LOD0, LOD1 and LOD2 within the GLB.",
+        "totalTextureCount": 2,
+        "totalMaterialCount": 2,
+        "totalBaseRgba8Bytes": 1703936,
+        "totalWithMipmapsRgba8Bytes": 2271915
+      },
+      "lods": {
+        "LOD0": {
+          "vertices": 2626,
+          "triangles": 3810,
+          "drawPrimitives": 5,
+          "triangleReductionPctVsLOD0": 0.0,
+          "errorMetresP50P95Max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parts": [
+            "horse_body_LOD0",
+            "horse_tack_LOD0",
+            "horse_hair_LOD0",
+            "rider_body_LOD0",
+            "rider_gear_LOD0"
+          ],
+          "partBreakdown": {
+            "horse_body_LOD0": {
+              "vertices": 1013,
+              "triangles": 1682,
+              "skin": "horse",
+              "material": "mounted_opaque"
+            },
+            "horse_tack_LOD0": {
+              "vertices": 327,
+              "triangles": 354,
+              "skin": "horse",
+              "material": "mounted_opaque"
+            },
+            "horse_hair_LOD0": {
+              "vertices": 187,
+              "triangles": 228,
+              "skin": "horse",
+              "material": "mounted_hair_cutout"
+            },
+            "rider_body_LOD0": {
+              "vertices": 796,
+              "triangles": 1026,
+              "skin": "rider",
+              "material": "mounted_opaque"
+            },
+            "rider_gear_LOD0": {
+              "vertices": 303,
+              "triangles": 520,
+              "skin": "rider",
+              "material": "mounted_opaque"
+            }
+          }
+        },
+        "LOD1": {
+          "vertices": 1366,
+          "triangles": 1587,
+          "drawPrimitives": 4,
+          "triangleReductionPctVsLOD0": 58.35,
+          "errorMetresP50P95Max": [
+            0.00298,
+            0.03121,
+            0.25766
+          ],
+          "parts": [
+            "horse_body_LOD1",
+            "horse_tack_LOD1",
+            "horse_hair_LOD1",
+            "rider_body_LOD1"
+          ],
+          "partBreakdown": {
+            "horse_body_LOD1": {
+              "vertices": 519,
+              "triangles": 720,
+              "skin": "horse",
+              "material": "mounted_opaque"
+            },
+            "horse_tack_LOD1": {
+              "vertices": 175,
+              "triangles": 175,
+              "skin": "horse",
+              "material": "mounted_opaque"
+            },
+            "horse_hair_LOD1": {
+              "vertices": 115,
+              "triangles": 109,
+              "skin": "horse",
+              "material": "mounted_hair_cutout"
+            },
+            "rider_body_LOD1": {
+              "vertices": 557,
+              "triangles": 583,
+              "skin": "rider",
+              "material": "mounted_opaque"
+            }
+          }
+        },
+        "LOD2": {
+          "vertices": 777,
+          "triangles": 811,
+          "drawPrimitives": 3,
+          "triangleReductionPctVsLOD0": 78.71,
+          "errorMetresP50P95Max": [
+            0.01099,
+            0.06238,
+            0.24228
+          ],
+          "parts": [
+            "horse_body_LOD2",
+            "horse_hair_LOD2",
+            "rider_body_LOD2"
+          ],
+          "partBreakdown": {
+            "horse_body_LOD2": {
+              "vertices": 401,
+              "triangles": 475,
+              "skin": "horse",
+              "material": "mounted_opaque"
+            },
+            "horse_hair_LOD2": {
+              "vertices": 72,
+              "triangles": 56,
+              "skin": "horse",
+              "material": "mounted_hair_cutout"
+            },
+            "rider_body_LOD2": {
+              "vertices": 304,
+              "triangles": 280,
+              "skin": "rider",
+              "material": "mounted_opaque"
+            }
+          }
+        }
+      },
+      "motionQa": {
+        "idle": {
+          "peakRiderToSeatDeviationMetres": 0.0,
+          "peakPlantedHoofDriftMetres": 0.0,
+          "maxLoopSeamErrorMetres": 0.0,
+          "maxFloorPenetrationByTierMetres": {
+            "LOD0": 0.0,
+            "LOD1": 0.0,
+            "LOD2": 0.0
+          },
+          "hoofLiftMetres": {
+            "hoof_fl": 0.0,
+            "hoof_fr": 0.0,
+            "hoof_bl": 0.0,
+            "hoof_br": 0.0
+          },
+          "hoofStrideSwingZMetres": {
+            "hoof_fl": 0.0,
+            "hoof_fr": 0.0,
+            "hoof_bl": 0.0,
+            "hoof_br": 0.0
+          }
+        },
+        "walk": {
+          "peakRiderToSeatDeviationMetres": 0.00925,
+          "peakPlantedHoofDriftMetres": 0.03708,
+          "maxLoopSeamErrorMetres": 0.0,
+          "maxFloorPenetrationByTierMetres": {
+            "LOD0": 0.0,
+            "LOD1": 0.0,
+            "LOD2": 0.0
+          },
+          "hoofLiftMetres": {
+            "hoof_fl": 0.2552,
+            "hoof_fr": 0.2547,
+            "hoof_bl": 0.2404,
+            "hoof_br": 0.2259
+          },
+          "hoofStrideSwingZMetres": {
+            "hoof_fl": 0.9681,
+            "hoof_fr": 0.9702,
+            "hoof_bl": 1.086,
+            "hoof_br": 1.054
+          }
+        },
+        "trot": {
+          "peakRiderToSeatDeviationMetres": 0.01191,
+          "peakPlantedHoofDriftMetres": 0.00319,
+          "maxLoopSeamErrorMetres": 0.0,
+          "maxFloorPenetrationByTierMetres": {
+            "LOD0": 0.0,
+            "LOD1": 0.0,
+            "LOD2": 0.0
+          },
+          "hoofLiftMetres": {
+            "hoof_fl": 0.2605,
+            "hoof_fr": 0.2595,
+            "hoof_bl": 0.274,
+            "hoof_br": 0.2736
+          },
+          "hoofStrideSwingZMetres": {
+            "hoof_fl": 1.0604,
+            "hoof_fr": 1.1986,
+            "hoof_bl": 1.0491,
+            "hoof_br": 1.0485
+          }
+        },
+        "gallop": {
+          "peakRiderToSeatDeviationMetres": 0.03848,
+          "peakPlantedHoofDriftMetres": 0.02,
+          "maxLoopSeamErrorMetres": 0.0,
+          "maxFloorPenetrationByTierMetres": {
+            "LOD0": 0.0,
+            "LOD1": 0.0,
+            "LOD2": 0.0
+          },
+          "hoofLiftMetres": {
+            "hoof_fl": 0.8224,
+            "hoof_fr": 0.8223,
+            "hoof_bl": 0.679,
+            "hoof_br": 0.7213
+          },
+          "hoofStrideSwingZMetres": {
+            "hoof_fl": 1.5738,
+            "hoof_fr": 1.5777,
+            "hoof_bl": 1.7709,
+            "hoof_br": 2.0566
+          }
+        },
+        "settle": {
+          "peakRiderToSeatDeviationMetres": 0.00727,
+          "peakPlantedHoofDriftMetres": 0.0,
+          "maxLoopSeamErrorMetres": 0.0,
+          "maxFloorPenetrationByTierMetres": {
+            "LOD0": 0.00159,
+            "LOD1": 0.00159,
+            "LOD2": 0.00159
+          },
+          "hoofLiftMetres": {
+            "hoof_fl": 0.1115,
+            "hoof_fr": 0.079,
+            "hoof_bl": 0.0806,
+            "hoof_br": 0.1491
+          },
+          "hoofStrideSwingZMetres": {
+            "hoof_fl": 0.4213,
+            "hoof_fr": 0.4168,
+            "hoof_bl": 0.2184,
+            "hoof_br": 0.3937
+          }
+        }
+      }
+    },
+    "warden": {
+      "displayName": "Fictional Cloaked Warden (Unarmed)",
+      "file": "warden.glb",
+      "byteLength": 1094120,
+      "sha256": "c8d5c084019112afa144a933f36adfa009d516ab1394c5296e4a5dff0f84c468",
+      "primarySource": "meshes/skeletal/new/m_tunic_long.dae",
+      "boundingBoxIdleMetres": {
+        "min": [
+          -0.4539,
+          -0.0,
+          -1.1749
+        ],
+        "max": [
+          0.4548,
+          2.7584,
+          1.717
+        ],
+        "size": [
+          0.9087,
+          2.7584,
+          2.8919
+        ]
+      },
+      "textures": [
+        {
+          "name": "mounted_opaque_atlas",
+          "width": 768,
+          "height": 512,
+          "channels": 4,
+          "encodedPngBytes": 472211,
+          "estimatedDecodedRgba8Bytes": 1572864,
+          "estimatedDecodedWithMipmapsBytes": 2097152,
+          "purpose": "sRGB albedo (RGB) + BattleLab inverse team-color mask (Alpha: 0=full team tint, 255=untinted); surface is opaque.",
+          "teamMaskCoveragePct": 26.18
+        },
+        {
+          "name": "mounted_hair_cutout",
+          "width": 256,
+          "height": 128,
+          "channels": 4,
+          "encodedPngBytes": 49835,
+          "estimatedDecodedRgba8Bytes": 131072,
+          "estimatedDecodedWithMipmapsBytes": 174763,
+          "purpose": "sRGB horse mane and tail alpha-cutout cards (alphaMode: MASK, alphaCutoff: 0.45); not team-tinted."
+        }
+      ],
+      "textureMemorySummary": {
+        "assumptions": "Uncompressed RGBA8 GPU upload (4 bytes/texel); mipmap total uses standard 4/3 geometric series factor; shared across LOD0, LOD1 and LOD2 within the GLB.",
+        "totalTextureCount": 2,
+        "totalMaterialCount": 2,
+        "totalBaseRgba8Bytes": 1703936,
+        "totalWithMipmapsRgba8Bytes": 2271915
+      },
+      "lods": {
+        "LOD0": {
+          "vertices": 2965,
+          "triangles": 4352,
+          "drawPrimitives": 5,
+          "triangleReductionPctVsLOD0": 0.0,
+          "errorMetresP50P95Max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "parts": [
+            "horse_body_LOD0",
+            "horse_tack_LOD0",
+            "horse_hair_LOD0",
+            "rider_body_LOD0",
+            "rider_gear_LOD0"
+          ],
+          "partBreakdown": {
+            "horse_body_LOD0": {
+              "vertices": 1013,
+              "triangles": 1682,
+              "skin": "horse",
+              "material": "mounted_opaque"
+            },
+            "horse_tack_LOD0": {
+              "vertices": 532,
+              "triangles": 668,
+              "skin": "horse",
+              "material": "mounted_opaque"
+            },
+            "horse_hair_LOD0": {
+              "vertices": 187,
+              "triangles": 228,
+              "skin": "horse",
+              "material": "mounted_hair_cutout"
+            },
+            "rider_body_LOD0": {
+              "vertices": 879,
+              "triangles": 1146,
+              "skin": "rider",
+              "material": "mounted_opaque"
+            },
+            "rider_gear_LOD0": {
+              "vertices": 354,
+              "triangles": 628,
+              "skin": "rider",
+              "material": "mounted_opaque"
+            }
+          }
+        },
+        "LOD1": {
+          "vertices": 1545,
+          "triangles": 1893,
+          "drawPrimitives": 4,
+          "triangleReductionPctVsLOD0": 56.5,
+          "errorMetresP50P95Max": [
+            0.0028,
+            0.03295,
+            0.25766
+          ],
+          "parts": [
+            "horse_body_LOD1",
+            "horse_tack_LOD1",
+            "horse_hair_LOD1",
+            "rider_body_LOD1"
+          ],
+          "partBreakdown": {
+            "horse_body_LOD1": {
+              "vertices": 519,
+              "triangles": 720,
+              "skin": "horse",
+              "material": "mounted_opaque"
+            },
+            "horse_tack_LOD1": {
+              "vertices": 254,
+              "triangles": 295,
+              "skin": "horse",
+              "material": "mounted_opaque"
+            },
+            "horse_hair_LOD1": {
+              "vertices": 115,
+              "triangles": 109,
+              "skin": "horse",
+              "material": "mounted_hair_cutout"
+            },
+            "rider_body_LOD1": {
+              "vertices": 657,
+              "triangles": 769,
+              "skin": "rider",
+              "material": "mounted_opaque"
+            }
+          }
+        },
+        "LOD2": {
+          "vertices": 877,
+          "triangles": 944,
+          "drawPrimitives": 3,
+          "triangleReductionPctVsLOD0": 78.31,
+          "errorMetresP50P95Max": [
+            0.01002,
+            0.05593,
+            0.24228
+          ],
+          "parts": [
+            "horse_body_LOD2",
+            "horse_hair_LOD2",
+            "rider_body_LOD2"
+          ],
+          "partBreakdown": {
+            "horse_body_LOD2": {
+              "vertices": 445,
+              "triangles": 534,
+              "skin": "horse",
+              "material": "mounted_opaque"
+            },
+            "horse_hair_LOD2": {
+              "vertices": 72,
+              "triangles": 56,
+              "skin": "horse",
+              "material": "mounted_hair_cutout"
+            },
+            "rider_body_LOD2": {
+              "vertices": 360,
+              "triangles": 354,
+              "skin": "rider",
+              "material": "mounted_opaque"
+            }
+          }
+        }
+      },
+      "motionQa": {
+        "idle": {
+          "peakRiderToSeatDeviationMetres": 0.0,
+          "peakPlantedHoofDriftMetres": 0.0,
+          "maxLoopSeamErrorMetres": 0.0,
+          "maxFloorPenetrationByTierMetres": {
+            "LOD0": 0.0,
+            "LOD1": 0.0,
+            "LOD2": 0.0
+          },
+          "hoofLiftMetres": {
+            "hoof_fl": 0.0,
+            "hoof_fr": 0.0,
+            "hoof_bl": 0.0,
+            "hoof_br": 0.0
+          },
+          "hoofStrideSwingZMetres": {
+            "hoof_fl": 0.0,
+            "hoof_fr": 0.0,
+            "hoof_bl": 0.0,
+            "hoof_br": 0.0
+          }
+        },
+        "walk": {
+          "peakRiderToSeatDeviationMetres": 0.00925,
+          "peakPlantedHoofDriftMetres": 0.03708,
+          "maxLoopSeamErrorMetres": 0.0,
+          "maxFloorPenetrationByTierMetres": {
+            "LOD0": 0.0,
+            "LOD1": 0.0,
+            "LOD2": 0.0
+          },
+          "hoofLiftMetres": {
+            "hoof_fl": 0.2552,
+            "hoof_fr": 0.2547,
+            "hoof_bl": 0.2404,
+            "hoof_br": 0.2259
+          },
+          "hoofStrideSwingZMetres": {
+            "hoof_fl": 0.9681,
+            "hoof_fr": 0.9702,
+            "hoof_bl": 1.086,
+            "hoof_br": 1.054
+          }
+        },
+        "trot": {
+          "peakRiderToSeatDeviationMetres": 0.01191,
+          "peakPlantedHoofDriftMetres": 0.00319,
+          "maxLoopSeamErrorMetres": 0.0,
+          "maxFloorPenetrationByTierMetres": {
+            "LOD0": 0.0,
+            "LOD1": 0.0,
+            "LOD2": 0.0
+          },
+          "hoofLiftMetres": {
+            "hoof_fl": 0.2605,
+            "hoof_fr": 0.2595,
+            "hoof_bl": 0.274,
+            "hoof_br": 0.2736
+          },
+          "hoofStrideSwingZMetres": {
+            "hoof_fl": 1.0604,
+            "hoof_fr": 1.1986,
+            "hoof_bl": 1.0491,
+            "hoof_br": 1.0485
+          }
+        },
+        "gallop": {
+          "peakRiderToSeatDeviationMetres": 0.03848,
+          "peakPlantedHoofDriftMetres": 0.02,
+          "maxLoopSeamErrorMetres": 0.0,
+          "maxFloorPenetrationByTierMetres": {
+            "LOD0": 0.0,
+            "LOD1": 0.0,
+            "LOD2": 0.0
+          },
+          "hoofLiftMetres": {
+            "hoof_fl": 0.8224,
+            "hoof_fr": 0.8223,
+            "hoof_bl": 0.679,
+            "hoof_br": 0.7213
+          },
+          "hoofStrideSwingZMetres": {
+            "hoof_fl": 1.5738,
+            "hoof_fr": 1.5777,
+            "hoof_bl": 1.7709,
+            "hoof_br": 2.0566
+          }
+        },
+        "settle": {
+          "peakRiderToSeatDeviationMetres": 0.00727,
+          "peakPlantedHoofDriftMetres": 0.0,
+          "maxLoopSeamErrorMetres": 0.0,
+          "maxFloorPenetrationByTierMetres": {
+            "LOD0": 0.00159,
+            "LOD1": 0.00159,
+            "LOD2": 0.00159
+          },
+          "hoofLiftMetres": {
+            "hoof_fl": 0.1115,
+            "hoof_fr": 0.079,
+            "hoof_bl": 0.0806,
+            "hoof_br": 0.1491
+          },
+          "hoofStrideSwingZMetres": {
+            "hoof_fl": 0.4213,
+            "hoof_fr": 0.4168,
+            "hoof_bl": 0.2184,
+            "hoof_br": 0.3937
+          }
+        }
+      }
+    }
+  }
+}

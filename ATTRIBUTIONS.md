@@ -52,3 +52,10 @@ The [light](assets/packs/0ad/modern_light.glb) and [heavy](assets/packs/0ad/mode
 ## Spatial audio
 
 Six clips from [Impact Sounds 1.0 by Kenney](https://kenney.nl/assets/impact-sounds) (2019) are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The [pack notice](assets/audio/License.txt) accompanies the samples. See [registry](assets/registry.json) for the exact mirror revision and source and output digests. FFmpeg converted the clips to mono 24 kHz MP3 for browser playback. Wind and horn tones are synthesized locally.
+
+## Portable mounted pack (V3 preparation)
+
+The [outrider](assets/packs/mounted-v3/outrider.glb) and [warden](assets/packs/mounted-v3/warden.glb) rigged glTF 2.0 models in [assets/packs/mounted-v3](assets/packs/mounted-v3/) adapt 0 A.D. horse, tack, mane/tail, biped, head, texture and cavalry animation sources © 2009 [Wildfire Games](http://www.wildfiregames.com/) pinned to [revision 61a3b95](https://github.com/0ad/0ad/tree/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art). BattleLab contributors added original fictional unarmed headwear, neck scarf, shoulder mantle, cloak, cantle bedroll, boot cuffs, woven fabric swatches, stance foot-lock IK, unarmed rein grip IK, a synthesized stop/settle clip and deterministic three-tier LOD simplification.
+
+Both assembled models, embedded PNG textures and manifests in [assets/packs/mounted-v3](assets/packs/mounted-v3/) are distributed under [Creative Commons Attribution-ShareAlike 3.0](http://creativecommons.org/licenses/by-sa/3.0/) and segregated under `assets/packs/`. Retain the [pack license notice](assets/packs/mounted-v3/LICENSE.txt) (including its CGTextures derived-texture permission) and this attribution when redistributing the art or its adaptations. Every contributing source file, URL, revision, SHA-256 checksum, transformation and obligation is recorded in [sources.json](assets/packs/mounted-v3/sources.json). The conversion and QA scripts under [tools/asset-import/mounted-v3](tools/asset-import/mounted-v3/) remain licensed under the repository’s MIT License.
+
