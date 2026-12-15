@@ -2,9 +2,11 @@
 
 All notable changes to BattleLab will be documented in this file.
 
-## [2.1.0] - Preview checkpoint, 2026-12-14
+## [2.1.0] - 2026-12-15
 
-- Reworked formation movement across all scenarios. Groups share objectives, preserve their deployed wing, wait for allies at narrow crossings and slow down for lagging ranks. Groups at a map edge make room for their full footprint.
+- Enclosed Hilltop Fortress on all four sides. Added a 10,000-unit Grand Siege, automatic siege and garrison setup, a keep-armies option and an occupation objective for old armies without siege units. The minimap, Live Stats and replay track the gate and breaches.
+
+- Reworked formation movement across all scenarios. Groups share objectives, preserve their deployed wing, wait for allies at narrow crossings and slow down for lagging ranks. Groups near a map edge make room for their full footprint.
 - Replaced individual flight toward the border with group retreats, limited rallies and separate accounting for survivors who withdrew. Inactive positions can reach a stalemate. Live Stats shows the current action and the minimap marks the selected group’s next waypoint.
 - Added the opening briefing with headcounts, unit mix, explained health comparison, optional commander styles and adjustable aggression, creativity and discipline. The original opening and manually pinned orders remain available.
 - Smoothed motion between Worker frames, corrected camera transitions and strengthened contrast at high zoom levels in the top-down view.

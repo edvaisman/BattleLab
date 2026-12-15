@@ -1,0 +1,415 @@
+{
+  "commit": "b058be8f58792bbd566eab90b6582859a5bf9a4b",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cores": 3,
+  "warmup": 10,
+  "history": true,
+  "commanders": [
+    "Daring",
+    "Disciplined"
+  ],
+  "repeats": 4,
+  "windows": [
+    {
+      "start": 401,
+      "end": 600
+    }
+  ],
+  "rows": [
+    {
+      "fixture": "benchmark_10k",
+      "seed": 1000001,
+      "size": 10000,
+      "run": 1,
+      "setupMs": 129.889,
+      "constrained": [
+        "b0_sw1",
+        "b0_sw2",
+        "b0_sw3",
+        "b0_sw4"
+      ],
+      "recentOrders": [
+        [
+          100
+        ],
+        []
+      ],
+      "start": 401,
+      "end": 600,
+      "meanMs": 8.013,
+      "p50": 5.702,
+      "p95": 13.183,
+      "p99": 43.565,
+      "max": 126.523,
+      "realtimeFactor": 6.24,
+      "overBudget": 2,
+      "slowest": [
+        {
+          "tick": 490,
+          "wallMs": 126.523,
+          "processCpuMs": 144.969,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 570,
+          "wallMs": 114.61,
+          "processCpuMs": 138.262,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 571,
+          "wallMs": 43.565,
+          "processCpuMs": 62.991,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 495,
+          "wallMs": 20.717,
+          "processCpuMs": 36.804,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 573,
+          "wallMs": 18.814,
+          "processCpuMs": 39.046,
+          "checkpoint": false,
+          "order": false
+        }
+      ],
+      "before": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9947,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 53,
+        "activeProjectiles": 0
+      },
+      "after": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9748,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 252,
+        "activeProjectiles": 166
+      },
+      "peakEngaged": 581,
+      "peakProjectiles": 166,
+      "saturatedTicks": 0,
+      "capacity": 8192,
+      "fingerprint": "0f60216f",
+      "maxRssKiB": 136172,
+      "history": {
+        "first": 0,
+        "last": 600,
+        "bytes": 18977051,
+        "checkpoints": 16,
+        "seconds": 30
+      }
+    },
+    {
+      "fixture": "benchmark_10k",
+      "seed": 1000001,
+      "size": 10000,
+      "run": 2,
+      "setupMs": 51.262,
+      "constrained": [
+        "b0_sw1",
+        "b0_sw2",
+        "b0_sw3",
+        "b0_sw4"
+      ],
+      "recentOrders": [
+        [
+          100
+        ],
+        []
+      ],
+      "start": 401,
+      "end": 600,
+      "meanMs": 6.129,
+      "p50": 5.71,
+      "p95": 7.406,
+      "p99": 11.803,
+      "max": 20.273,
+      "realtimeFactor": 8.158,
+      "overBudget": 0,
+      "slowest": [
+        {
+          "tick": 534,
+          "wallMs": 20.273,
+          "processCpuMs": 20.289,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 533,
+          "wallMs": 15.234,
+          "processCpuMs": 12.289,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 600,
+          "wallMs": 11.803,
+          "processCpuMs": 11.844,
+          "checkpoint": true,
+          "order": false
+        },
+        {
+          "tick": 562,
+          "wallMs": 11.557,
+          "processCpuMs": 11.617,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 495,
+          "wallMs": 11.484,
+          "processCpuMs": 11.509,
+          "checkpoint": false,
+          "order": false
+        }
+      ],
+      "before": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9947,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 53,
+        "activeProjectiles": 0
+      },
+      "after": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9748,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 252,
+        "activeProjectiles": 166
+      },
+      "peakEngaged": 581,
+      "peakProjectiles": 166,
+      "saturatedTicks": 0,
+      "capacity": 8192,
+      "fingerprint": "0f60216f",
+      "maxRssKiB": 157896,
+      "history": {
+        "first": 0,
+        "last": 600,
+        "bytes": 18977051,
+        "checkpoints": 16,
+        "seconds": 30
+      }
+    },
+    {
+      "fixture": "benchmark_10k",
+      "seed": 1000001,
+      "size": 10000,
+      "run": 3,
+      "setupMs": 69.259,
+      "constrained": [
+        "b0_sw1",
+        "b0_sw2",
+        "b0_sw3",
+        "b0_sw4"
+      ],
+      "recentOrders": [
+        [
+          100
+        ],
+        []
+      ],
+      "start": 401,
+      "end": 600,
+      "meanMs": 6.218,
+      "p50": 5.721,
+      "p95": 9.791,
+      "p99": 11.798,
+      "max": 18.253,
+      "realtimeFactor": 8.041,
+      "overBudget": 0,
+      "slowest": [
+        {
+          "tick": 525,
+          "wallMs": 18.253,
+          "processCpuMs": 18.266,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 600,
+          "wallMs": 12.972,
+          "processCpuMs": 13.647,
+          "checkpoint": true,
+          "order": false
+        },
+        {
+          "tick": 440,
+          "wallMs": 11.798,
+          "processCpuMs": 11.805,
+          "checkpoint": true,
+          "order": false
+        },
+        {
+          "tick": 567,
+          "wallMs": 11.635,
+          "processCpuMs": 11.698,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 520,
+          "wallMs": 10.385,
+          "processCpuMs": 10.418,
+          "checkpoint": true,
+          "order": false
+        }
+      ],
+      "before": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9947,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 53,
+        "activeProjectiles": 0
+      },
+      "after": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9748,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 252,
+        "activeProjectiles": 166
+      },
+      "peakEngaged": 581,
+      "peakProjectiles": 166,
+      "saturatedTicks": 0,
+      "capacity": 8192,
+      "fingerprint": "0f60216f",
+      "maxRssKiB": 196976,
+      "history": {
+        "first": 0,
+        "last": 600,
+        "bytes": 18977051,
+        "checkpoints": 16,
+        "seconds": 30
+      }
+    },
+    {
+      "fixture": "benchmark_10k",
+      "seed": 1000001,
+      "size": 10000,
+      "run": 4,
+      "setupMs": 58.711,
+      "constrained": [
+        "b0_sw1",
+        "b0_sw2",
+        "b0_sw3",
+        "b0_sw4"
+      ],
+      "recentOrders": [
+        [
+          100
+        ],
+        []
+      ],
+      "start": 401,
+      "end": 600,
+      "meanMs": 5.921,
+      "p50": 5.787,
+      "p95": 7.068,
+      "p99": 7.635,
+      "max": 11.617,
+      "realtimeFactor": 8.444,
+      "overBudget": 0,
+      "slowest": [
+        {
+          "tick": 533,
+          "wallMs": 11.617,
+          "processCpuMs": 11.625,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 511,
+          "wallMs": 9.167,
+          "processCpuMs": 9.196,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 560,
+          "wallMs": 7.635,
+          "processCpuMs": 7.644,
+          "checkpoint": true,
+          "order": false
+        },
+        {
+          "tick": 575,
+          "wallMs": 7.541,
+          "processCpuMs": 7.603,
+          "checkpoint": false,
+          "order": false
+        },
+        {
+          "tick": 515,
+          "wallMs": 7.489,
+          "processCpuMs": 7.53,
+          "checkpoint": false,
+          "order": false
+        }
+      ],
+      "before": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9947,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 53,
+        "activeProjectiles": 0
+      },
+      "after": {
+        "totalRepresented": 10000,
+        "individuallySimulated": 10000,
+        "aggregateSimulated": 0,
+        "alive": 9748,
+        "routing": 0,
+        "withdrawn": 0,
+        "dead": 252,
+        "activeProjectiles": 166
+      },
+      "peakEngaged": 581,
+      "peakProjectiles": 166,
+      "saturatedTicks": 0,
+      "capacity": 8192,
+      "fingerprint": "0f60216f",
+      "maxRssKiB": 207332,
+      "history": {
+        "first": 0,
+        "last": 600,
+        "bytes": 18977051,
+        "checkpoints": 16,
+        "seconds": 30
+      }
+    }
+  ]
+}

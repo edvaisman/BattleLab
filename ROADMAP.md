@@ -37,7 +37,7 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 - [x] Stationary-camera checks, Worker frame interpolation and top-down contrast
 - [x] Bronze Age and Han models plus fictional modern uniforms and three new scenarios
 - [ ] Owner hardware measurements and visual review of lighting, animation, transitions, foot placement and mobile usability
-- [ ] Evaluate a fully enclosed hilltop map separately from the current curtain wall
+- [x] Enclosed hilltop with destructible perimeter, two siege rosters, gate progress, legacy roster support and breach replay
 - [ ] Optional follow-up art for more roles, plus further work on 30k tail latency and user-authored obstacles
 
 ---

@@ -32,16 +32,16 @@ BattleLab treats every historical scenario as a **transparent hypothesis space**
 
 ---
 
-## 3. Siege of the Ridge Fortress (`hilltop_siege`)
+## 3. Siege of the Ridge Fortress and Grand Siege (`hilltop_siege`, `siege_10k`)
 
 - **Documented Historical Facts**:
   - Elevated masonry fortifications confer substantial defensive leverage via slope exhaustion, elevated missile reach, and restricted assault approaches.
 - **Disputed Historical Claims**:
   - Historical torsion artillery (onagers, mangonels) effectiveness against thick curtain masonry versus wooden gates varied widely across regions and centuries.
 - **Reasonable Reconstruction Choices**:
-  - Siege onagers prioritize the central gatehouse and curtain wall until at least two rubble breaches open, after which assault cohorts funnel through the gaps while defenders brace spear phalanxes behind the breach.
+  - Both invented rosters start the garrison inside a four-sided enclosure. The game awards openings for damage to the gate and adjoining wall, then puts the siege group on standby. Groups share lanes through wide openings.
 - **Pure Game Abstractions**:
-  - Wall destruction occurs over minutes rather than days so an entire bombardment-and-assault arc can be studied in a single session.
+  - The game compresses time and assigns abstract health to walls. A force without siege units can claim the gate by occupying its approach. Grand Siege uses an invented 5,000 per side to stress the simulation.
 
 ---
 

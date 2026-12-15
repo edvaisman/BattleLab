@@ -15,12 +15,18 @@ BattleLab is a browser-based historical sandbox. Build two armies on a 3D map, f
 
 WebGL 2 is required. Mobile quality reduces pixel ratio, shadow work and mesh detail. Larger worlds up to 30,000 are experimental. CPU tests met the 10k contact target in this environment. Hardware GPU frame rate and visual quality await owner testing.
 
+## Play the fortress
+
+- Choose **Siege of the Ridge Fortress** for 2,030 units or **Grand Siege (10,000)** for two armies of 5,000. The courtyard is enclosed on all four sides. Use **Lab & Stats → Live Stats** to track the gate, openings and queued groups.
+- In **Scenario → Battlefield**, select **Hilltop Fortress**. The army selector defaults to the 2,030-unit setup or Grand Siege when the current total is 10,000. **Generate Battlefield** replaces the armies and retains the generals, simulation seed and game settings. Pick **Keep current armies** to keep the roster. Changing a terrain slider on an existing fortress keeps its armies by default.
+- To compare an older save, use **Scenario → Files & Notes → Load JSON**. Keep the generals on **Original**. The old positions and roster load on the new terrain. If there are no active siege units with ammunition, an advancing group can claim the gate by occupying the approach. Progress persists if the group leaves. A siege group stands by after two openings and falls back if its field force is gone.
+
 ## How it works
 
 - A dedicated Worker advances fixed 20 Hz ticks using a seeded, headless TypeScript engine. Two recyclable frame buffers carry poses and inspection data without cross-origin isolation. The same code runs locally if Workers are unavailable. Append `?local` to exercise that path.
 - A display clock smooths small timing variations in Worker delivery. Follow and Orbit track interpolated group centers. Orbit stops when paused. Top-down view reduces haze as you zoom out.
 - Groups choose a shared objective, keep their place on the line and give way at a narrow crossing. If a group’s center gets ahead of its members it slows down. Soldiers retain their places during a turn. Nearby contact can pull them a short distance from those places. An empty position can be filled from one row behind.
-- Map boundaries apply to the whole group. An opening that needs more space is moved inward for play and marked in the briefing. The file retains its authored coordinates. The existing hilltop scenario has a finite wall with open ends.
+- Map boundaries apply to the whole group. An opening that needs more space is moved inward for play and marked in the briefing. The file retains its authored coordinates. On the hilltop, groups wait for a breach and share access lanes. Optional walls on other maps retain their open ends.
 - A retreat leads to one rally area back toward the group’s starting side. A group can rally twice, after at least 12 seconds each time. A shattered group withdraws at the rally point after at least eight seconds of retreat, or after 36 seconds wherever it is. Its survivors count as alive and off the field. Both armies holding without movement or exchanges for 90 seconds yields a draw.
 - Generals use the seed and authored formations to derive their openings. Every five simulated seconds a general can reconsider one group's orders. Each change starts a ten-second cooldown for that side. Positions are checked against terrain and other groups. A constrained group can keep its original location. Decisions are part of history.
 - Sparse checkpoints retain a bounded replay window. The HUD fingerprint is partial. Tests compare full-state digests within the same engine and runtime. Navigation uses a 2 m grid, clearance-aware A* and invalidation when a wall opens or is restored.
@@ -43,6 +49,8 @@ pnpm validate:assets
 pnpm typecheck
 pnpm test
 pnpm test:formations
+pnpm test:formations --preset=hilltop_siege
+pnpm test:formations --preset=siege_10k
 pnpm test:formations --river
 pnpm test:formations --commanders
 VITE_BASE_PATH=/BattleLab/ pnpm build
@@ -52,7 +60,7 @@ pnpm bench --quick
 pnpm bench --history --commanders --sizes=10000
 ```
 
-The formation checks run the 10,000-person hilltop regression and its river and commander variants. Each allows up to 20 simulated minutes. To measure another file, run `node --import tsx tools/benchmarking/formation-check.ts --input=your-file.battlelab.json --out=report.json`. The hilltop checks impose thresholds specific to their fixtures.
+The formation checks run the two siege presets, the 10,000-person hilltop regression and its river and commander variants. Each allows up to 20 simulated minutes. To measure another file, run `node --import tsx tools/benchmarking/formation-check.ts --input=your-file.battlelab.json --out=report.json`. The hilltop checks impose thresholds specific to their fixtures.
 
 Set `BATTLELAB_BASELINE` to the absolute V2.0 production build directory for a matched contrast comparison. Set `BATTLELAB_SOAK=1` to include a 10k run through tick 1100, six resets and a complete hilltop battle with timeline recovery. Set `CHROMIUM_PATH` to use an installed Chromium. Set `BATTLELAB_URL` to test a deployed build. Playwright uses headless SwiftShader and produces screenshots and a runtime sample. GitHub Pages publishes the verified artifact from the same main commit.
 
