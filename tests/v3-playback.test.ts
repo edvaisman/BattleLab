@@ -1,0 +1,138 @@
+import { it, expect } from 'vitest';
+import { BattleSimulation } from '@battlelab/simulation-core';
+import { createMission, missionCards, validateScenario, MAX_JSON_BYTES } from '@battlelab/scenario-schema';
+import { Playback, applyFrame, type Frame } from '../apps/web/src/playback.js';
+import { validCheckpoint, checkpoint, Recovery } from '../apps/web/src/recovery.js';
+import { readLaunch, missionLink } from '../apps/web/src/missionLinks.js';
+
+it('publishes dated orders and the observed mission on the same transferable, including a rewind branch', () => {
+  const s = createMission('court'),
+    display = new BattleSimulation(s, false);
+  let frame!: Frame;
+  const engine = new Playback((f) => {
+    frame = structuredClone(f, { transfer: [f.buffer] });
+    applyFrame(display, frame, true);
+  });
+  engine.command({ type: 'init', scenario: s, generation: 1, budget: 16 << 20 });
+  const recycle = () => engine.command({ type: 'recycle', buffer: frame.buffer });
+  recycle();
+  engine.command({ type: 'order', order: 'hold', index: 1, sequence: 1 });
+  expect(display.scenario.mission!.orders).toEqual([{ tick: 1, group: s.formations[1].id, order: 'hold' }]);
+  for (let i = 2; i <= 23; i++) {
+    recycle();
+    engine.command({ type: 'step', sequence: i });
+  }
+  const before = frame.mission!;
+  expect(before.groups[1].lock).toBe('hold');
+  recycle();
+  engine.command({ type: 'order', order: 'release', index: 1, sequence: 24 });
+  const saved = frame.saved!;
+  expect(validCheckpoint(saved)).toBe(true);
+  expect(saved.snapshot.tick).toBe(22);
+  expect(saved.scenario.mission!.orders).toHaveLength(2);
+  recycle();
+  engine.command({ type: 'step', sequence: 25 });
+  expect(frame.mission!.groups[1].lock).toBeNull();
+  expect(before.groups[1].lock).toBe('hold');
+  recycle();
+  engine.command({ type: 'seek', tick: 12, sequence: 26 });
+  expect(frame.saved).toBeUndefined();
+  recycle();
+  engine.command({ type: 'order', order: 'join', index: 2, sequence: 27 });
+  expect(frame.tape?.map((o) => [o.tick, o.order])).toEqual([
+    [1, 'hold'],
+    [13, 'join'],
+  ]);
+  expect(frame.stats.last).toBe(12);
+  engine.command({
+    type: 'init',
+    scenario: saved.scenario,
+    generation: 2,
+    budget: 16 << 20,
+    resume: saved.snapshot,
+  });
+  expect(frame.stats.first).toBe(22);
+  expect(frame.stats.last).toBe(22);
+  expect(frame.mission).toEqual(before);
+  recycle();
+  engine.command({ type: 'step', sequence: 1 });
+  expect(frame.mission!.groups[1].lock).toBeNull();
+  expect(frame.tick).toBe(23);
+  engine.dispose();
+});
+
+it('restores the true simulation after a gate change and detects a corrupt local save', () => {
+  const w = new BattleSimulation(createMission('court'));
+  for (let i = 0; i < 633; i++) w.step();
+  w.mission!.queue(w, 1, 'return');
+  const saved = checkpoint(w);
+  expect(validCheckpoint(structuredClone(saved))).toBe(true);
+  const other = new BattleSimulation(saved.scenario);
+  other.resumeMission(saved.snapshot);
+  expect(other.getStateDigest()).toBe(w.getStateDigest());
+  for (let i = 0; i < 150; i++) {
+    w.step();
+    other.step();
+  }
+  expect(other.getStateDigest()).toBe(w.getStateDigest());
+  expect(() => other.seek(632)).toThrow();
+  other.seek(646);
+  w.seek(646);
+  expect(other.getStateDigest()).toBe(w.getStateDigest());
+  saved.snapshot.kinematicsA[0]++;
+  expect(validCheckpoint(saved)).toBe(false);
+  expect(validCheckpoint({ ...saved, format: 'old' })).toBe(false);
+});
+
+it('reports denied storage without making play depend on it', async () => {
+  const store = new Recovery();
+  await store.inspect();
+  expect(store.error).toMatch(/unavailable/);
+  const w = new BattleSimulation(createMission('court'));
+  w.step();
+  await store.save(checkpoint(w));
+  expect(store.error).toMatch(/export/i);
+});
+
+const root = 'https://play.example/BattleLab/?session=private#not-for-sharing';
+it('shares exact preset variants with short links and strips unrelated host parameters', async () => {
+  for (const { id } of missionCards)
+    for (const large of [false, true]) {
+      const setup = createMission(id, {
+        large,
+        opponents: large ? 4000 : 100,
+        opponent: large ? 'medieval' : 'peer',
+      });
+      setup.seed = 19;
+      const s = validateScenario(setup).value!;
+      const url = new URL(await missionLink(root, s));
+      expect(url.searchParams.get('mission')).toBe(id);
+      expect(url.searchParams.has('session')).toBe(false);
+      expect(url.hash).toBe('');
+      expect(validateScenario(await readLaunch(url)).value).toEqual(s);
+    }
+  expect(await readLaunch(new URL(root))).toBeUndefined();
+  expect((await readLaunch(new URL(root), true))?.id).toBe('v3_court');
+  await expect(readLaunch(new URL(root + '#other?mission=invalid'))).resolves.toBeUndefined();
+  await expect(readLaunch(new URL('https://play.example/?mission=relay&size=42'))).rejects.toThrow();
+  await expect(
+    readLaunch(new URL('https://play.example/?mission=relay&opponent=constructor')),
+  ).rejects.toThrow();
+});
+it('round trips edited games and orders through a bounded client-only fragment', async () => {
+  const s = createMission('grand');
+  s.mission!.stock = 70;
+  s.name = 'Δ <edited> & 🏁';
+  s.mission!.orders.push({ group: s.formations[1].id, tick: 2, order: 'join' });
+  const url = new URL(await missionLink(root, s));
+  expect(url.search).toBe('');
+  expect(url.hash.startsWith('#battle=')).toBe(true);
+  expect(await readLaunch(url)).toEqual(validateScenario(s).value);
+  const bytes = await new Response(
+    new Blob(['x'.repeat(MAX_JSON_BYTES + 1)]).stream().pipeThrough(new CompressionStream('gzip')),
+  ).arrayBuffer();
+  url.hash = '#battle=' + btoa(String.fromCharCode(...new Uint8Array(bytes)));
+  await expect(readLaunch(url)).rejects.toThrow('large');
+  url.hash = '#battle=' + 'A'.repeat(12000);
+  await expect(readLaunch(url)).rejects.toThrow('Long link');
+});

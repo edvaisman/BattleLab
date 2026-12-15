@@ -335,6 +335,28 @@ export class BattleSimulation {
     if (this.recordHistory && this.snapshots.at(-1)?.tick !== this.tick) this.checkpoint();
   }
 
+  /** A persisted mission is a new history window. Older checkpoints belong
+   * to a previous session and must never survive in this one. */
+  resumeMission(snap: SimSnapshot): void {
+    if (
+      !this.mission ||
+      !snap.mission ||
+      !snap.missionFlags ||
+      snap.missionFlags.length !== this.agentCount ||
+      snap.mission.groups.length !== this.formations.length ||
+      snap.formations.length !== this.formations.length ||
+      snap.tick <= 0 ||
+      snap.tick >= this.mission.spec.seconds * 20 ||
+      snap.winnerArmyId !== -1 ||
+      snap.mission.delivered > this.mission.spec.orders.length
+    )
+      throw new Error('Incompatible mission checkpoint');
+    this.restoreSnapshot(snap);
+    this.latestTick = snap.tick;
+    this.snapshots.length = this.checkpointBytes.length = this.retainedBytes = 0;
+    if (this.recordHistory) this.checkpoint();
+  }
+
   step(dt = FIXED_DT, recordSnapshots = true): void {
     if (this.mission && dt !== FIXED_DT) throw new RangeError('V3 uses fixed ticks');
     if (this.mission && this.winnerArmyId >= 0) return;

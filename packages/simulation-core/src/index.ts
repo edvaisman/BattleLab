@@ -1,4 +1,5 @@
 export * from './rng.js';
+export * from './digest.js';
 export * from './types.js';
 export * from './spatialGrid.js';
 export * from './formationMath.js';

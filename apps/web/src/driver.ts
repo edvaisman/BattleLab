@@ -1,5 +1,5 @@
 import { Playback, applyFrame, type Action, type Frame, type Command } from './playback.js';
-import type { BattleSimulation } from '@battlelab/simulation-core';
+import type { BattleSimulation, SimSnapshot } from '@battlelab/simulation-core';
 
 import { DisplayMotion } from '@battlelab/renderer';
 import { PresentationClock } from './presentation.js';
@@ -44,7 +44,7 @@ export class Driver {
     private changed: (frame: Frame, refresh: boolean) => void,
     private failed: () => void,
   ) {}
-  reset(view: BattleSimulation, fallback = false) {
+  reset(view: BattleSimulation, fallback = false, resume?: SimSnapshot) {
     this.worker?.terminate();
     this.local?.dispose();
     this.worker = this.local = this.frame = undefined;
@@ -72,6 +72,7 @@ export class Driver {
     this.post({
       type: 'init',
       scenario: view.scenario,
+      resume,
       generation,
       budget: (matchMedia('(max-width: 800px)').matches ? 16 : 32) * 1048576,
     });

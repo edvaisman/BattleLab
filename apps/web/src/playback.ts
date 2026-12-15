@@ -10,15 +10,17 @@ import {
   type SimSnapshot,
 } from '@battlelab/simulation-core';
 import type { DisplayMotion } from '@battlelab/renderer';
-import type { ScenarioV1 } from '@battlelab/scenario-schema';
+import type { Directive, Mission, ScenarioV1 } from '@battlelab/scenario-schema';
+import { checkpoint, type Checkpoint } from './recovery.js';
 import { BattleAnalytics, type TelemetrySample } from '@battlelab/analytics';
 
 export type Action =
   | { type: 'play'; speed: number }
   | { type: 'pause' | 'step' }
+  | { type: 'order'; index: number; order: Directive }
   | { type: 'seek'; tick: number };
 export type Command =
-  | { type: 'init'; scenario: ScenarioV1; generation: number; budget: number }
+  | { type: 'init'; scenario: ScenarioV1; generation: number; budget: number; resume?: SimSnapshot }
   | { type: 'recycle'; buffer: ArrayBuffer }
   | (Action & { sequence: number });
 export interface Frame {
@@ -32,6 +34,9 @@ export interface Frame {
   projectiles: number;
   bytes: number;
   formation: SimSnapshot['formations'];
+  mission?: SimSnapshot['mission'];
+  tape?: Mission['orders'];
+  saved?: Checkpoint;
   orders?: SimSnapshot['orders'];
   walls: Float64Array;
   stats: BattleSimulation['historyStats'];
@@ -118,7 +123,7 @@ export function encode(sim: BattleSimulation, buffer: ArrayBuffer, elapsedTicks 
       if (ticks <= 1) continue;
       const k = p * 3;
       for (let j = k; j < k + 3; j++) f[prev + j] = sim.projPos[j] - ticks * FIXED_DT * sim.projVel[j];
-      f[prev + k + 1] -= (GRAVITY * FIXED_DT * FIXED_DT * ticks * (ticks - 1)) / 2;
+      if (!sim.mission) f[prev + k + 1] -= (GRAVITY * FIXED_DT * FIXED_DT * ticks * (ticks - 1)) / 2;
     }
   }
   u.set(sim.projFlags.subarray(0, sim.projCount), offset);
@@ -212,6 +217,10 @@ export function applyFrame(
   view.terrain.restoreFortificationHp(frame.walls);
   frame.formation.forEach((state, i) => Object.assign(view.formations[i], state));
   if (frame.orders) view.orders = copyOrders(frame.orders);
+  if (view.mission && frame.mission && frame.tape) {
+    view.mission.current = frame.mission;
+    view.mission.spec.orders = frame.tape;
+  }
   view.tick = frame.tick;
   view.time = view.tick * FIXED_DT;
   view.winnerArmyId = frame.winner;
@@ -230,6 +239,8 @@ export class Playback {
   private stepMs = 0;
   private lastSend = -Infinity;
   private sentTick = 0;
+  private lastSave = -Infinity;
+  private saveSoon = false;
   private readonly analytics = new BattleAnalytics();
   constructor(private send: (frame: Frame) => void) {}
   dispose() {
@@ -246,6 +257,11 @@ export class Playback {
     if (cmd.type === 'init') {
       this.generation = cmd.generation;
       this.sim = new BattleSimulation(cmd.scenario, true, cmd.budget);
+      if (cmd.resume) this.sim.resumeMission(cmd.resume);
+      this.sequence = this.serial = this.sentTick = 0;
+      this.lastSave = performance.now();
+      this.saveSoon = false;
+      this.analytics.reset();
       const capacity = 4 * (this.sim.agentCount * STRIDE + MAX_PROJECTILES * 10);
       this.buffers = [new ArrayBuffer(capacity), new ArrayBuffer(capacity)];
       this.analytics.record(this.sim, true);
@@ -258,13 +274,15 @@ export class Playback {
       const { first, last } = sim.historyStats;
       sim.seek(Math.max(first, Math.min(last, cmd.tick)));
     }
-    if ((cmd.type === 'step' || cmd.type === 'play') && sim.winnerArmyId < 0) {
+    if ((cmd.type === 'step' || cmd.type === 'play' || cmd.type === 'order') && sim.winnerArmyId < 0) {
       if (sim.tick < sim.historyStats.last) {
         sim.branchHere();
         this.analytics.truncateAfter(sim.time);
       }
       if (cmd.type === 'step') this.step();
+      if (cmd.type === 'order') sim.mission?.queue(sim, cmd.index, cmd.order);
     }
+    if (cmd.type === 'pause' || cmd.type === 'order') this.saveSoon = true;
     this.clock.set(performance.now(), cmd.type === 'play' && sim.winnerArmyId < 0 ? cmd.speed : 0);
     this.publish();
     if (this.clock.speed) this.schedule();
@@ -300,6 +318,18 @@ export class Playback {
     const bytes = encode(sim, buffer, sim.tick - this.sentTick);
     this.sentTick = sim.tick;
     this.lastSend = performance.now();
+    let saved: Checkpoint | undefined;
+    if (
+      sim.mission &&
+      sim.winnerArmyId < 0 &&
+      sim.tick > 0 &&
+      sim.tick === sim.historyStats.last &&
+      (this.saveSoon || this.lastSend - this.lastSave >= 6000)
+    ) {
+      saved = checkpoint(sim);
+      this.lastSave = this.lastSend;
+    }
+    this.saveSoon = false;
     // Repeat a short tail so a pause or speed command cannot swallow a sample
     // from a superseded frame. The UI de-duplicates by authoritative tick.
     const samples = this.analytics.samples.slice();
@@ -316,7 +346,10 @@ export class Playback {
       projectiles: sim.projCount,
       stats: sim.historyStats,
       formation: sim.captureFormations(),
-      orders: sim.scenario.commanders ? copyOrders(sim.orders) : undefined,
+      orders: sim.scenario.commanders || sim.mission ? copyOrders(sim.orders) : undefined,
+      mission: sim.mission?.snapshot(),
+      tape: sim.mission && structuredClone(sim.mission.spec.orders),
+      saved,
       walls: sim.terrain.cloneFortificationHp(),
       events: sim.consumeEvents(),
       samples,
