@@ -1,4 +1,5 @@
 import { assignedBridge, crowded, hasNearbyReturnee, riverFront } from './traffic.js';
+import { recoveryHeading } from './alignment.js';
 import { squareAmount } from './shape.js';
 import { distance2, heading } from './numeric.js';
 import { PLAZA_ORDERS, UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
@@ -577,8 +578,9 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   // Moving the guide back over its members during a pause is a translation.
   // Turning the slots to face that small correction forces the entire group
   // to exchange places, losing energy before it can resume the assignment.
-  if (order === 'reform' && !onStrip) f.targetFacing = f.facing;
-  else if (
+  if (order === 'reform' && !onStrip) {
+    if (w.tick === g.since) f.targetFacing = recoveryHeading(w, f);
+  } else if (
     near &&
     contact &&
     (order === 'guard' || order === 'relay' || order === 'hold' || order === 'rotate' || order === 'prepare')
@@ -608,6 +610,10 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     const reach = Math.max(10, f.depth * 0.7);
     if (lag > reach && !hasNearbyReturnee(w, f, reach)) leash = 0;
   }
+  // While regrouping, the target is the members themselves. A large
+  // displacement is a reason to catch the guide up to them. Applying the
+  // outward pace penalty here can keep it far behind a moving crowd.
+  if (order === 'reform' && !onStrip && !route.gateSide && !route.trace.length) leash = 1;
   // A guide used to advance forever at 22% speed, even when its members
   // were stationary behind a busy entrance. Brake only motion away from
   // the measured group. A turn, a correction back to the group, and actors

@@ -127,3 +127,58 @@ it('halts an advancing guide ahead of its group while actual members can catch u
   expect(f.centroidZ).toBeGreaterThan(original);
   expect(f.movement.mismatch).toBeLessThan(6);
 });
+
+it.each([45, 60, 90, -90])(
+  'fits a %i degree stalled turn without swapping places or snapping to an angle',
+  (degrees) => {
+    const s = separatedGroup();
+    s.formations[0].count = 600;
+    const w = new BattleSimulation(s, false),
+      f = w.formations[0],
+      g = w.mission!.current.groups[0],
+      pos = w.kinematicsA;
+    const owners = w.slotIndex.slice();
+    const angle = (degrees * Math.PI) / 180;
+    for (let i = 0; i < f.initialCount; i++) {
+      const x = pos[i * 4] - f.anchorX,
+        z = pos[i * 4 + 1] - f.anchorZ;
+      pos[i * 4] = f.anchorX + x * Math.cos(angle) + z * Math.sin(angle);
+      pos[i * 4 + 1] = f.anchorZ - x * Math.sin(angle) + z * Math.cos(angle);
+    }
+    const positions = pos.slice();
+    w.step();
+    expect(g.intent).toBe('reform');
+    expect(f.targetFacing).toBeCloseTo(angle * 0.5, 2);
+    const mid = w.captureSnapshot();
+    let travel = 0,
+      maxTurn = 0,
+      maxStep = 0;
+    while (g.intent === 'reform' && w.tick < 180) {
+      const facing = f.facing;
+      w.step();
+      maxTurn = Math.max(maxTurn, Math.abs(f.facing - facing));
+      for (let i = 0; i < f.initialCount; i++) {
+        const j = i * 4,
+          dx = pos[j] - positions[j],
+          dz = pos[j + 1] - positions[j + 1];
+        const d = Math.hypot(dx, dz);
+        maxStep = Math.max(maxStep, d);
+        travel += d;
+        positions[j] = pos[j];
+        positions[j + 1] = pos[j + 1];
+      }
+    }
+    expect(g.stats.rejoined).toBe(1);
+    expect(f.movement.mismatch).toBeLessThan(4);
+    expect(g.stats.reformTimeouts).toBe(0);
+    expect(maxTurn).toBeLessThan(0.02);
+    expect(maxStep).toBeLessThan(0.55);
+    expect(travel / f.initialCount).toBeLessThan(degrees === 60 ? 9 : Math.abs(degrees) === 90 ? 12 : 7);
+    expect(w.slotIndex).toEqual(owners);
+    const last = w.tick,
+      hash = w.getStateDigest();
+    w.resumeMission(mid);
+    while (w.tick < last) w.step();
+    expect(w.getStateDigest()).toBe(hash);
+  },
+);
