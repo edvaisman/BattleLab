@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { overviewIndices } from './TerrainLod.js';
 import { BattlefieldTerrain, SurfaceType } from '@battlelab/terrain';
 import { createTerrainDetailTexture } from './ProceduralTextures.js';
+import { installGroundSurfaceKit, type GroundSurfaceHandle } from './GroundSurfaceKit.js';
 import { FortressView } from './FortressView.js';
 
 export interface FortificationVisual {
@@ -22,7 +23,7 @@ export interface TerrainSceneHandle {
   dispose(): void;
 }
 
-export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:string): TerrainSceneHandle {
+export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?: string, useGroundSurfaceKit = false): TerrainSceneHandle {
   const group = new THREE.Group();
   const disposables: Array<{ dispose(): void }> = [];
 
@@ -116,7 +117,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:str
   terrGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   terrGeo.computeVertexNormals();
 
-  const detailTex = createTerrainDetailTexture();
+  const detailTex = useGroundSurfaceKit ? null : createTerrainDetailTexture();
   if (detailTex) disposables.push(detailTex);
   const terrMat = new THREE.MeshStandardMaterial({
     vertexColors: true,
@@ -126,6 +127,11 @@ export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:str
     roughness: 0.94,
     metalness: 0.02,
   });
+  let groundKit: GroundSurfaceHandle | undefined;
+  if (useGroundSurfaceKit) {
+    groundKit = installGroundSurfaceKit(terrain, terrGeo, terrMat);
+    disposables.push(groundKit);
+  }
   // Share static position, color, normal and UV buffers. Switching cameras changes
   // just the index buffer. Physics and the close surface retain the full height map.
   const overview = new THREE.BufferGeometry();
@@ -456,6 +462,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:str
       // Traversing the scene only visits the currently selected detail tiers.
       terrGeo.dispose();
       overview.dispose();
+      groundKit?.releaseDeviceResources();
       fortress?.releaseDeviceResources();
     },
     update(timeSec: number, curTerrain: BattlefieldTerrain, cameraHeight = 0) {

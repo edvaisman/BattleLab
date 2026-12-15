@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Ground art review · #29 · 15 December 2026
+
+The isolated review branch adds [Gemini Neon’s V3 ground art](packages/renderer/src/GroundSurfaceKit.ts) over the published 3.11 source and handover. The three generated 256 × 256 textures use 786,432 bytes of base pixel data before mipmaps. The shader uses the existing terrain mesh. Check [surface tests](tests/neon-ground-art.test.ts), the standard and V3 builds, and the owner’s phone view before final acceptance. The shared engine, release and private deployment are unchanged. Keep #26, #27 and the earlier attribution records when integrating.
+
 ## Command playtest 3.11 · 15 December 2026 · paused for the night
 
 The owner requested publication of the checkpoint on the existing private Sites playtest. The service confirmed the update from 9385cc1 on PR #21. The public V2.1 release and Pages are unchanged. The root opens Ridge. Use `?mission=siege_10k&engine=command#setup=7` for the original 10,000-person Siege roster. Older setup imports may still select the marker fixture. Check Mission → Setup → Rules.
