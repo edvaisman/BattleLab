@@ -48,7 +48,7 @@ function literal(data: unknown): string {
   if (
     typeof data === 'boolean' ||
     Number.isSafeInteger(data) ||
-    (typeof data === 'string' && /^[a-zA-Z]+$/.test(data))
+    (typeof data === 'string' && /^[a-zA-Z0-9]+$/.test(data))
   )
     return JSON.stringify(data);
   throw Error('Unknown value in generated court');
@@ -89,7 +89,10 @@ export function nativeSession(engine: string, interactive = false) {
     run(input: Recipe, delay = 1) {
       if (!Number.isInteger(delay) || delay < 0 || delay > 6) throw Error('Unsupported gate delay');
       const spec = arena(input);
-      const data = 'return ' + literal({ game: spec, trace: !interactive, delay });
+      // Recoil stores Lua numbers at single precision. Preserve the exact ID
+      // as text. The native start script gets the integer, and the TypeScript
+      // manifest has already used its full 31 bits to place each group.
+      const data = 'return ' + literal({ game: { ...spec, seed: String(spec.seed) }, trace: !interactive, delay });
       writeFileSync(join(game, 'courtdata.lua'), data);
       writeFileSync(launch, template.replace('FixedRNGSeed=7', 'FixedRNGSeed=' + spec.seed));
       writeFileSync(

@@ -158,8 +158,12 @@ export function crossing(x: number, z: number, dx: number, dz: number, r: number
   if (c <= 0) return 0;
   const a = sq(dx, dz),
     b = x * dx + z * dz;
-  if (a === 0 || b >= 0 || b * b < a * c) return 2;
-  const first = (-b - Math.sqrt(b * b - a * c)) / a;
+  // Avoid subtracting two large squares near tangency. Native Lua float
+  // precision is sufficient for the reduced discriminant on this arena.
+  const cross = x * dz - z * dx;
+  const disc = a * r * r - cross * cross;
+  if (a === 0 || b >= 0 || disc < 0) return 2;
+  const first = (-b - Math.sqrt(disc)) / a;
   return first > 1 ? 2 : first;
 }
 
@@ -334,8 +338,10 @@ function orders(s: Match, st: State, poses: Pose[]) {
         const c = st.players[i];
         // Relays mark the opposing lantern team. Its last reported location
         // can remain useful briefly, even when a different group is visible.
-        if (s.actors[i].side !== g.side &&
-            (g.role !== 'relay' || s.groups[s.actors[i].group].role === 'light')) {
+        if (
+          s.actors[i].side !== g.side &&
+          (g.role !== 'relay' || s.groups[s.actors[i].group].role === 'light')
+        ) {
           if (c.known) current = true;
           if (!c.known && c.seenAt >= 0 && t - c.seenAt < 15 && c.seenAt > latest) {
             remembered = i;
