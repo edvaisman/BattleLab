@@ -1,0 +1,325 @@
+{
+  "meta": {
+    "series": "fortress/v1/occupancy",
+    "hash": "8ddfbc41fb493b5765b5cdaeac6c5d21223242230a01e445b19164d63ab07a28",
+    "node": "v24.22.3"
+  },
+  "sha256": "5529f7ccafab4e4ab0334e2f4590dbd7f8545a4c159672bb235c2847edb6ad18",
+  "data": {
+    "newRuns": 72,
+    "repeated": 10,
+    "comparisons": [
+      {
+        "preset": "siege_10k",
+        "front": "intact",
+        "original": {
+          "n": 8,
+          "visitors": 1,
+          "garrison": 7,
+          "draws": 0,
+          "timeouts": 0,
+          "rate": 0.875,
+          "interval": [
+            0.5291118177871464,
+            0.9775825085499433
+          ],
+          "heldByVisitors": 4,
+          "medianPeakOutside": 922,
+          "medianPeakVisitor": 692.5,
+          "medianEnd": [
+            0,
+            447.5
+          ],
+          "majorityOutside": 0,
+          "winningWithoutEntry": 0,
+          "winningWithoutMajority": 0,
+          "stopped": 0,
+          "stoppedWithVisitorsOutside": 0,
+          "terminalVisitorOrders": [],
+          "terminalGarrisonOrders": []
+        },
+        "hold": {
+          "n": 8,
+          "visitors": 0,
+          "garrison": 3,
+          "draws": 5,
+          "timeouts": 0,
+          "rate": 0.375,
+          "interval": [
+            0.13684428582359742,
+            0.6942576053973727
+          ],
+          "heldByVisitors": 8,
+          "medianPeakOutside": 0,
+          "medianPeakVisitor": 2630,
+          "medianEnd": [
+            489,
+            848
+          ],
+          "majorityOutside": 0,
+          "winningWithoutEntry": 0,
+          "winningWithoutMajority": 0,
+          "stopped": 5,
+          "stoppedWithVisitorsOutside": 0,
+          "terminalVisitorOrders": [
+            "hold",
+            "skirmish"
+          ],
+          "terminalGarrisonOrders": [
+            "hold"
+          ]
+        },
+        "holdVsOriginal": {
+          "n": 8,
+          "both": 2,
+          "neither": 0,
+          "gains": 1,
+          "losses": 5,
+          "delta": -0.5,
+          "p": 0.21875000000000006
+        }
+      },
+      {
+        "preset": "siege_10k",
+        "front": "gaps",
+        "original": {
+          "n": 8,
+          "visitors": 0,
+          "garrison": 0,
+          "draws": 8,
+          "timeouts": 0,
+          "rate": 0,
+          "interval": [
+            0,
+            0.32440756488388023
+          ],
+          "heldByVisitors": 0,
+          "medianPeakOutside": 540,
+          "medianPeakVisitor": 765,
+          "medianEnd": [
+            0,
+            632.5
+          ],
+          "majorityOutside": 0,
+          "winningWithoutEntry": 0,
+          "winningWithoutMajority": 0,
+          "stopped": 8,
+          "stoppedWithVisitorsOutside": 8,
+          "terminalVisitorOrders": [
+            "hold",
+            "skirmish"
+          ],
+          "terminalGarrisonOrders": [
+            "hold"
+          ]
+        },
+        "hold": {
+          "n": 8,
+          "visitors": 0,
+          "garrison": 5,
+          "draws": 3,
+          "timeouts": 0,
+          "rate": 0.625,
+          "interval": [
+            0.30574239460262737,
+            0.8631557141764026
+          ],
+          "heldByVisitors": 8,
+          "medianPeakOutside": 5.5,
+          "medianPeakVisitor": 2563.5,
+          "medianEnd": [
+            0,
+            876
+          ],
+          "majorityOutside": 0,
+          "winningWithoutEntry": 0,
+          "winningWithoutMajority": 0,
+          "stopped": 3,
+          "stoppedWithVisitorsOutside": 0,
+          "terminalVisitorOrders": [
+            "hold",
+            "skirmish"
+          ],
+          "terminalGarrisonOrders": [
+            "hold"
+          ]
+        },
+        "holdVsOriginal": {
+          "n": 8,
+          "both": 0,
+          "neither": 3,
+          "gains": 5,
+          "losses": 0,
+          "delta": 0.625,
+          "p": 0.0625
+        }
+      },
+      {
+        "preset": "siege_10k",
+        "front": "open",
+        "original": {
+          "n": 8,
+          "visitors": 0,
+          "garrison": 8,
+          "draws": 0,
+          "timeouts": 0,
+          "rate": 1,
+          "interval": [
+            0.6755924351161198,
+            1
+          ],
+          "heldByVisitors": 0,
+          "medianPeakOutside": 1383.5,
+          "medianPeakVisitor": 0,
+          "medianEnd": [
+            0,
+            1000
+          ],
+          "majorityOutside": 0,
+          "winningWithoutEntry": 0,
+          "winningWithoutMajority": 0,
+          "stopped": 0,
+          "stoppedWithVisitorsOutside": 0,
+          "terminalVisitorOrders": [],
+          "terminalGarrisonOrders": []
+        },
+        "hold": {
+          "n": 8,
+          "visitors": 0,
+          "garrison": 0,
+          "draws": 8,
+          "timeouts": 0,
+          "rate": 0,
+          "interval": [
+            0,
+            0.32440756488388023
+          ],
+          "heldByVisitors": 8,
+          "medianPeakOutside": 0,
+          "medianPeakVisitor": 2270.5,
+          "medianEnd": [
+            798,
+            1336.5
+          ],
+          "majorityOutside": 0,
+          "winningWithoutEntry": 0,
+          "winningWithoutMajority": 0,
+          "stopped": 8,
+          "stoppedWithVisitorsOutside": 0,
+          "terminalVisitorOrders": [
+            "crossing",
+            "hold"
+          ],
+          "terminalGarrisonOrders": [
+            "hold"
+          ]
+        },
+        "holdVsOriginal": {
+          "n": 8,
+          "both": 0,
+          "neither": 0,
+          "gains": 0,
+          "losses": 8,
+          "delta": -1,
+          "p": 0.007812500000000002
+        }
+      },
+      {
+        "preset": "hilltop_siege",
+        "front": "intact",
+        "original": {
+          "n": 8,
+          "visitors": 8,
+          "garrison": 0,
+          "draws": 0,
+          "timeouts": 0,
+          "rate": 0,
+          "interval": [
+            0,
+            0.32440756488388023
+          ],
+          "heldByVisitors": 8,
+          "medianPeakOutside": 0,
+          "medianPeakVisitor": 696,
+          "medianEnd": [
+            555,
+            0
+          ],
+          "majorityOutside": 0,
+          "winningWithoutEntry": 0,
+          "winningWithoutMajority": 0,
+          "stopped": 0,
+          "stoppedWithVisitorsOutside": 0,
+          "terminalVisitorOrders": [],
+          "terminalGarrisonOrders": []
+        },
+        "hold": null,
+        "holdVsOriginal": null
+      },
+      {
+        "preset": "hilltop_siege",
+        "front": "gaps",
+        "original": {
+          "n": 8,
+          "visitors": 5,
+          "garrison": 3,
+          "draws": 0,
+          "timeouts": 0,
+          "rate": 0.375,
+          "interval": [
+            0.13684428582359742,
+            0.6942576053973727
+          ],
+          "heldByVisitors": 8,
+          "medianPeakOutside": 45.5,
+          "medianPeakVisitor": 603.5,
+          "medianEnd": [
+            54,
+            0
+          ],
+          "majorityOutside": 0,
+          "winningWithoutEntry": 0,
+          "winningWithoutMajority": 0,
+          "stopped": 0,
+          "stoppedWithVisitorsOutside": 0,
+          "terminalVisitorOrders": [],
+          "terminalGarrisonOrders": []
+        },
+        "hold": null,
+        "holdVsOriginal": null
+      },
+      {
+        "preset": "hilltop_siege",
+        "front": "open",
+        "original": {
+          "n": 8,
+          "visitors": 0,
+          "garrison": 8,
+          "draws": 0,
+          "timeouts": 0,
+          "rate": 1,
+          "interval": [
+            0.6755924351161198,
+            1
+          ],
+          "heldByVisitors": 5,
+          "medianPeakOutside": 124,
+          "medianPeakVisitor": 462.5,
+          "medianEnd": [
+            0,
+            243.5
+          ],
+          "majorityOutside": 0,
+          "winningWithoutEntry": 0,
+          "winningWithoutMajority": 0,
+          "stopped": 0,
+          "stoppedWithVisitorsOutside": 0,
+          "terminalVisitorOrders": [],
+          "terminalGarrisonOrders": []
+        },
+        "hold": null,
+        "holdVsOriginal": null
+      }
+    ]
+  }
+}
