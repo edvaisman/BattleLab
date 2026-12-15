@@ -57,8 +57,10 @@ function literal(data: unknown): string {
 
 // One isolated data root and private write directory per session. Reuse only
 // navigation cache between runs. Game state starts in a fresh engine process.
-export function nativeSession(engine: string, interactive = false, renderCheck = false) {
+export function nativeSession(engine: string, interactive = false, renderCheck = false, capture?: string) {
   if (renderCheck && !interactive) throw Error('Rendering requires the graphical build');
+  if (capture !== undefined && (!renderCheck || !capture))
+    throw Error('Use --capture <dir> with --render-check');
   const base = resolve(engine);
   const binary = join(base, interactive ? 'spring' : 'spring-headless');
   const banner = checked(join(base, 'spring-headless'), ['--version'], base);
@@ -103,6 +105,7 @@ export function nativeSession(engine: string, interactive = false, renderCheck =
           trace: !interactive,
           delay,
           renderCheck,
+          capture: capture !== undefined,
           ...(translation === undefined ? {} : { parade: layout(translation) }),
         });
       writeFileSync(join(game, 'courtdata.lua'), data);
@@ -154,8 +157,22 @@ export function nativeSession(engine: string, interactive = false, renderCheck =
       if (unexpected.length) throw Error(unexpected.slice(0, 10).join('\n'));
       if (renderCheck) {
         const marker = lines.find((l) => l.includes('BLVIEW DRAWN'));
-        if (!marker) throw Error('Missing graphical result. ' + log.slice(-800));
+        if (!marker)
+          throw Error(
+            'Missing graphical result. ' +
+              (lines.find((l) => l.includes('BLVIEW INCOMPLETE')) ?? log.slice(-800)),
+          );
         console.log(marker);
+        if (capture) {
+          mkdirSync(capture, { recursive: true });
+          for (const name of ['overview', 'gate', 'court']) {
+            const shot = readFileSync(join(writable, name + '.png'));
+            if (shot.length < 10000 || shot.readUInt32BE(0) !== 0x89504e47)
+              throw Error('Empty capture ' + name);
+            writeFileSync(join(capture, name + '.png'), shot, { flag: 'wx' });
+            console.log(name, shot.readUInt32BE(16), shot.readUInt32BE(20), shot.length);
+          }
+        }
       }
       return {
         ms,

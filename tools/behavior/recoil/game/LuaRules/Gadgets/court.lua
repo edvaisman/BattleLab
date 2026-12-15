@@ -134,6 +134,11 @@ function gadget:GameFrame(frame)
   Spring.SetGameRulesParam("red",state.score[2])
   Spring.SetGameRulesParam("decision",state.victor)
   Spring.SetGameRulesParam("gate",gate and 1 or 0)
+  if not output then
+    Spring.SetGameRulesParam("insideBlue",state.presence[1])
+    Spring.SetGameRulesParam("insideRed",state.presence[2])
+    Spring.SetGameRulesParam("tick",t)
+  end
   if state.victor>=0 then
     emit("DONE "..t.." "..state.victor)
     if state.victor==2 then Spring.GameOver({}) else Spring.GameOver({state.victor}) end

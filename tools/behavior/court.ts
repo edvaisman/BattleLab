@@ -18,6 +18,7 @@ const { values: opt } = parseArgs({
     samples: { type: 'string', default: '32' },
     play: { type: 'boolean' },
     'render-check': { type: 'boolean' },
+    capture: { type: 'string' },
     seed: { type: 'string', default: '207' },
     mode: { type: 'string', default: 'intact' },
     load: { type: 'string' },
@@ -26,13 +27,14 @@ const { values: opt } = parseArgs({
   },
 });
 const show = opt.play || opt['render-check'];
+if (opt.capture !== undefined && !opt['render-check']) throw Error('--capture requires --render-check');
 if (show && (opt.matrix || !opt.engine)) throw Error('Graphical mode requires --engine and one arena');
 if (opt.matrix && (opt.load || opt.save)) throw Error('Load or save a single match');
 const input = opt.load
   ? readRecipe(JSON.parse(readFileSync(opt.load, 'utf8')))
   : recipe(Number(opt.seed), opt.mode as Mode);
 if (opt.save) writeFileSync(opt.save, JSON.stringify(input, null, 2) + '\n', { flag: 'wx' });
-const native = opt.engine ? nativeSession(opt.engine, !!show, opt['render-check']) : undefined;
+const native = opt.engine ? nativeSession(opt.engine, !!show, opt['render-check'], opt.capture) : undefined;
 
 function runOnce(job: Run, stash?: string) {
   const { engine, delay, repeat, input } = job;
