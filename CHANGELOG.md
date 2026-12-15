@@ -8,6 +8,7 @@ All notable changes to BattleLab will be documented in this file.
 - Added six scenario families with comparison cards, touch inspection, a local resume checkpoint, setup links, text transfer and offline movement recordings.
 - Integrated the mounted and fortress packs with the V3 renderer. Kept the public scenario compatibility corpus. V2.1 remains the production entry.
 - Added formation recovery tests and a paused view of current people, assignments, heading and displacement through rewind. Preserved the failed pilot observations and the inconclusive balance evidence.
+- Added a synchronized comparison of two recorded games with group selection and a shared clock, time-matched measurements and a separate check of occupied places during recovery. Archived 18 engineering cases, nine fresh repeats, the small court regression and browser results.
 
 ## [Unreleased] — Portable mounted art pack (V3 preparation)
 

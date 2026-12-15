@@ -1,0 +1,384 @@
+{
+  "revision": 7,
+  "source": "56be6d54bda397f5362bb6c3a1adc84767ad9ccb0ab5ffe0580360f539a08753",
+  "sha256": "e25328ee7ed90b2606fc77b59524885e6d469e337590e654591ec7e11950e741",
+  "repeated": [
+    "gate-switch",
+    "gate-traffic",
+    "gate-river",
+    "ridge-mounted",
+    "district-stress",
+    "peer",
+    "court-320901-contest",
+    "court-320901-open",
+    "court-320901-sealed"
+  ],
+  "overview": [
+    {
+      "id": "crossroads",
+      "seconds": 210.55,
+      "winner": 1,
+      "reason": "capture",
+      "digest": "2e167c26290c8867",
+      "participants": [
+        1850,
+        1976
+      ],
+      "groups": [
+        10,
+        10
+      ],
+      "reserves": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "ridge",
+      "seconds": 90.15,
+      "winner": 0,
+      "reason": "capture",
+      "digest": "f1e3d73101ef5b73",
+      "participants": [
+        1136,
+        830
+      ],
+      "groups": [
+        16,
+        8
+      ],
+      "reserves": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "junction",
+      "seconds": 190.15,
+      "winner": 1,
+      "reason": "capture",
+      "digest": "a4c247815edf016d",
+      "participants": [
+        2966,
+        2248
+      ],
+      "groups": [
+        24,
+        22
+      ],
+      "reserves": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "gate",
+      "seconds": 108.55,
+      "winner": 0,
+      "reason": "capture",
+      "digest": "ca098e8e7a9bda20",
+      "participants": [
+        1114,
+        1033
+      ],
+      "groups": [
+        6,
+        11
+      ],
+      "reserves": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "district",
+      "seconds": 76.7,
+      "winner": 0,
+      "reason": "plazas",
+      "digest": "eaf21c804a7cbeb5",
+      "participants": [
+        649,
+        577
+      ],
+      "groups": [
+        14,
+        12
+      ],
+      "reserves": [
+        5,
+        4
+      ]
+    },
+    {
+      "id": "crossroads-drills",
+      "seconds": 211.55,
+      "winner": 1,
+      "reason": "capture",
+      "digest": "0b7729c9dda7bf13",
+      "participants": [
+        1834,
+        1934
+      ],
+      "groups": [
+        10,
+        10
+      ],
+      "reserves": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "gate-sealed",
+      "seconds": 480,
+      "winner": 1,
+      "reason": "denied",
+      "digest": "32518cb092942e36",
+      "participants": [
+        0,
+        0
+      ],
+      "groups": [
+        0,
+        0
+      ],
+      "reserves": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "gate-traffic-extended",
+      "seconds": 520,
+      "winner": 2,
+      "reason": "expired",
+      "digest": "541ca8563d8a9589",
+      "participants": [
+        1801,
+        1426
+      ],
+      "groups": [
+        11,
+        12
+      ],
+      "reserves": [
+        4,
+        2
+      ],
+      "returns": {
+        "entered": 500,
+        "back": 466,
+        "exited": 466,
+        "pending": 0
+      }
+    },
+    {
+      "id": "gate-river-extended",
+      "seconds": 520,
+      "winner": 2,
+      "reason": "expired",
+      "digest": "5f68f70fd729889d",
+      "participants": [
+        1730,
+        1480
+      ],
+      "groups": [
+        10,
+        12
+      ],
+      "reserves": [
+        4,
+        2
+      ],
+      "returns": {
+        "entered": 250,
+        "back": 250,
+        "exited": 250,
+        "pending": 0
+      }
+    },
+    {
+      "id": "gate-switch",
+      "seconds": 148.95,
+      "winner": 0,
+      "reason": "capture",
+      "digest": "49ff6cba83ba3848",
+      "participants": [
+        942,
+        1070
+      ],
+      "groups": [
+        4,
+        10
+      ],
+      "reserves": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "gate-traffic",
+      "seconds": 268.25,
+      "winner": 0,
+      "reason": "capture",
+      "digest": "34625138aaf6aee9",
+      "participants": [
+        1770,
+        1398
+      ],
+      "groups": [
+        11,
+        12
+      ],
+      "reserves": [
+        4,
+        2
+      ],
+      "returns": {
+        "entered": 500,
+        "back": 466,
+        "exited": 0,
+        "pending": 466
+      }
+    },
+    {
+      "id": "gate-river",
+      "seconds": 360,
+      "winner": 2,
+      "reason": "expired",
+      "digest": "5b3440ce52241468",
+      "participants": [
+        1730,
+        1480
+      ],
+      "groups": [
+        10,
+        12
+      ],
+      "reserves": [
+        4,
+        2
+      ],
+      "returns": {
+        "entered": 250,
+        "back": 250,
+        "exited": 250,
+        "pending": 0
+      }
+    },
+    {
+      "id": "ridge-mounted",
+      "seconds": 90.05,
+      "winner": 0,
+      "reason": "capture",
+      "digest": "3ad4dd0bf372f37a",
+      "participants": [
+        1248,
+        972
+      ],
+      "groups": [
+        16,
+        9
+      ],
+      "reserves": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "district-stress",
+      "seconds": 1200,
+      "winner": 2,
+      "reason": "contested",
+      "digest": "555694b5d7a57e6a",
+      "participants": [
+        946,
+        690
+      ],
+      "groups": [
+        20,
+        14
+      ],
+      "reserves": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "peer",
+      "seconds": 231.15,
+      "winner": 1,
+      "reason": "alone",
+      "digest": "122e51b23ea7d478",
+      "participants": [
+        40,
+        40
+      ],
+      "groups": [
+        4,
+        4
+      ],
+      "reserves": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "court-320901-contest",
+      "seconds": 130.15,
+      "winner": 1,
+      "reason": "alone",
+      "digest": "f106f30f1fb12032",
+      "participants": [
+        24,
+        19
+      ],
+      "groups": [
+        4,
+        4
+      ],
+      "reserves": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "court-320901-open",
+      "seconds": 123.05,
+      "winner": 1,
+      "reason": "alone",
+      "digest": "1fab482720ae3c90",
+      "participants": [
+        24,
+        20
+      ],
+      "groups": [
+        4,
+        4
+      ],
+      "reserves": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "court-320901-sealed",
+      "seconds": 180,
+      "winner": 1,
+      "reason": "denied",
+      "digest": "ad27594ffa293d5f",
+      "participants": [
+        0,
+        0
+      ],
+      "groups": [
+        0,
+        0
+      ],
+      "reserves": [
+        1,
+        1
+      ]
+    }
+  ]
+}

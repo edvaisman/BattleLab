@@ -1,0 +1,76 @@
+[
+  {
+    "name": "chromium",
+    "version": "156.0.8078.79",
+    "worker": "playback.worker-DJzZP2Yl.js",
+    "runs": [
+      {
+        "speed": 1,
+        "recycleDelay": 0,
+        "frames": 839,
+        "largestGap": 4,
+        "late": 0,
+        "tick": 843,
+        "restored": 851,
+        "digest": "889b3bf9818f36e7",
+        "measuredSpeed": 1,
+        "elapsedMs": 42369,
+        "bytes": 2432,
+        "bufferAge": 847,
+        "routeRevision": 2
+      },
+      {
+        "speed": 4,
+        "recycleDelay": 110,
+        "frames": 190,
+        "largestGap": 11,
+        "late": 0,
+        "tick": 843,
+        "restored": 851,
+        "digest": "889b3bf9818f36e7",
+        "measuredSpeed": 4.045,
+        "elapsedMs": 10708,
+        "bytes": 2392,
+        "bufferAge": 849,
+        "routeRevision": 2
+      }
+    ]
+  },
+  {
+    "name": "webkit",
+    "version": "26.0",
+    "worker": "playback.worker-DJzZP2Yl.js",
+    "runs": [
+      {
+        "speed": 1,
+        "recycleDelay": 0,
+        "frames": 829,
+        "largestGap": 4,
+        "late": 0,
+        "tick": 843,
+        "restored": 851,
+        "digest": "889b3bf9818f36e7",
+        "measuredSpeed": 0.994,
+        "elapsedMs": 42559,
+        "bytes": 2432,
+        "bufferAge": 847,
+        "routeRevision": 2
+      },
+      {
+        "speed": 4,
+        "recycleDelay": 110,
+        "frames": 189,
+        "largestGap": 13,
+        "late": 0,
+        "tick": 843,
+        "restored": 851,
+        "digest": "889b3bf9818f36e7",
+        "measuredSpeed": 3.273,
+        "elapsedMs": 11630,
+        "bytes": 2152,
+        "bufferAge": 854,
+        "routeRevision": 2
+      }
+    ]
+  }
+]

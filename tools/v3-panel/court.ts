@@ -16,19 +16,25 @@ const { values: v } = parseArgs({
   },
 });
 const revision = Number(v.revision);
-assert(revision === 5 || revision === 6);
+assert(revision === 5 || revision === 6 || revision === 7);
 const [build, source, base] =
-  revision === 6
+  revision === 7
     ? ([
-        '96ed6214c25f46a70e0c17225fd6d35a46d8a9fc',
-        '9ba741d0f2ecd9cbdee6319426aaf1693b4a79cad92d0186222d871dd831705c',
+        'd888624a499b4c0746d6a14e01d438bb3ba6f91b',
+        '56be6d54bda397f5362bb6c3a1adc84767ad9ccb0ab5ffe0580360f539a08753',
         330901,
       ] as const)
-    : ([
-        'c72580c1bee2a4c36faa424d27ab927e1af93ac3',
-        '96d35a54ec7c71cec463912c7b2c8277af397c86936cf4525d2608b1d4c3fd8c',
-        320901,
-      ] as const);
+    : revision === 6
+      ? ([
+          '96ed6214c25f46a70e0c17225fd6d35a46d8a9fc',
+          '9ba741d0f2ecd9cbdee6319426aaf1693b4a79cad92d0186222d871dd831705c',
+          330901,
+        ] as const)
+      : ([
+          'c72580c1bee2a4c36faa424d27ab927e1af93ac3',
+          '96d35a54ec7c71cec463912c7b2c8277af397c86936cf4525d2608b1d4c3fd8c',
+          320901,
+        ] as const);
 const path = join(v.out, 'r' + revision);
 const manifest = new Map(fixtures().map(({ id, scene }) => [id, scene]));
 const records = v.dir

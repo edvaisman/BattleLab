@@ -21,7 +21,7 @@
     "v3:cases": "node --expose-gc --import tsx tools/v3-lab/run.ts",
     "v3:inspect": "node --import tsx tools/v3-panel/reassembly.ts",
     "v3:record": "node --import tsx tools/v3-record.ts",
-    "v3:verify": "node --import tsx tools/scenario-compat/cli.ts verify && node --import tsx tools/v3-panel/court.ts --revision 5 && node --import tsx tools/v3-panel/court.ts --revision 6"
+    "v3:verify": "node --import tsx tools/scenario-compat/cli.ts verify && node --import tsx tools/v3-panel/court.ts --revision 5 && node --import tsx tools/v3-panel/court.ts --revision 6 && node --import tsx tools/v3-panel/court.ts --revision 7 && node --import tsx tools/v3-panel/playtest.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
