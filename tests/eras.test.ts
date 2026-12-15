@@ -83,7 +83,7 @@ it('only permits compatible art overrides in imported scenarios and personal lib
 });
 
 it('keeps the original six presets and their authored general settings', () => {
-  expect(SCENARIO_PRESETS).toHaveLength(9);
+  expect(SCENARIO_PRESETS).toHaveLength(10);
   for (const p of SCENARIO_PRESETS.slice(0, 6)) expect(p.commanders).toBeUndefined();
 });
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "hilltop_siege",
   "name": "Siege of the Ridge Fortress",
-  "description": "Besieging siege onagers bombard a destructible stone curtain wall and gatehouse atop a commanding ridge while heavy infantry wait to storm the breach (~2,000 combatants).",
+  "description": "An attacking host faces a garrison inside an enclosed hilltop fortress. Watch the gate, breaches and courtyard as 2,030 figures contest the ridge.",
   "era": "High Medieval / Classical Siege",
   "seed": 118707,
   "terrain": {
@@ -152,16 +152,16 @@
   },
   "historicalNote": {
     "facts": [
-      "Fortified ridges multiply defender endurance via slope fatigue, elevated missile reach, and channeled breaches."
+      "Historic fortified settlements often enclosed a courtyard with walls and guarded entrances."
     ],
     "disputed": [
-      "Torsion artillery accuracy against thick masonry varied heavily across historical sieges."
+      "Wall layouts, garrison size and the duration of sieges varied across sites and periods."
     ],
     "reconstruction": [
-      "Wall segments visually degrade under onager bombardment and collapse into passable rubble breaches."
+      "The ridge and both armies are invented. The garrison deploys inside a rectangular stone perimeter."
     ],
     "abstractions": [
-      "Siege breaches occur in minutes rather than days so complete assaults can be observed in one sandbox session."
+      "The game compresses siege time. A breach creates a walkable gap. Armies without a siege unit can claim the gate by occupying its approach."
     ]
   }
 }

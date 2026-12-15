@@ -90,6 +90,19 @@ export function briefArmy(s: ScenarioV1, deployment: Deployment, side: ArmyId) {
       (shapes.get(shape) ?? 0) > total / 2 ? FORMATION_TEMPLATES[shape].name : 'Mixed formations';
     detail = phrase(total, main) + '. ' + layout + ' · ' + speed.toFixed(2) + '× pace.';
   }
+  if (s.terrain.preset === 'hilltop_fortress') {
+    if (side === 0) {
+      const siege = list.some(f => UNIT_CATALOG[f.unitType].role === 'siege');
+      const mobile = list.some(f => f.stance !== 'hold' && f.stance !== 'bombard');
+      if (siege || mobile) {
+        headline = siege ? 'Open a breach' : 'Claim the gate';
+        detail = (siege ? 'The siege group opens a passage. ' : 'Occupy the gate approach to open it. ') + detail;
+      }
+    } else if (list.some(f => f.z < -18)) {
+      headline = main === 'hold' ? 'Hold the courtyard' : 'Guard the gate';
+      detail = 'The walls block entry until a gap opens. ' + detail;
+    }
+  }
   return {
     total,
     strength,

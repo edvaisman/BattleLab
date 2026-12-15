@@ -144,7 +144,7 @@ export function resolveDeployment(s: ScenarioV1, terrain: BattlefieldTerrain): D
     for (let i = 0; i < f.count; i++) {
       const x = f.x + layout.localX[i] * c + layout.localZ[i] * sn + offsets[i * 2];
       const z = f.z - layout.localX[i] * sn + layout.localZ[i] * c + offsets[i * 2 + 1];
-      const p = terrain.resolveObstacles(x, z, radius, f.z);
+      const p = terrain.resolveObstacles(x, z, radius, f.z, f.x);
       const cell =
         Math.floor((p.x + terrain.halfW) / side) + stride * Math.floor((p.z + terrain.halfD) / side);
       if (mode !== 'check') {
@@ -195,7 +195,7 @@ export function resolveDeployment(s: ScenarioV1, terrain: BattlefieldTerrain): D
       for (let j = 1; j <= steps; j++) {
         const x = base.x + ((f.x - base.x) * j) / steps,
           z = base.z + ((f.z - base.z) * j) / steps;
-        if (terrain.resolveObstacles(x, z, UNIT_CATALOG[f.unitType].radius, base.z).hitObstacle) return false;
+        if (terrain.resolveObstacles(x, z, UNIT_CATALOG[f.unitType].radius, base.z, base.x).hitObstacle) return false;
       }
       return visit(f, i, 'check');
     });

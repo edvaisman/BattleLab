@@ -230,7 +230,7 @@ export class BattleSimulation {
         roll.next(this.rng, def.attackCooldown);
         const wx = fp.x + lx * cosF + lz * sinF + roll.dx;
         const wz = fp.z - lx * sinF + lz * cosF + roll.dz;
-        const resolved = this.terrain.resolveObstacles(wx, wz, def.radius, fp.z);
+        const resolved = this.terrain.resolveObstacles(wx, wz, def.radius, fp.z, fp.x);
         const wy = this.terrain.getHeight(resolved.x, resolved.z);
 
         const i4 = i * 4;
@@ -616,7 +616,73 @@ export class BattleSimulation {
       }
     }
 
+    // In the enclosure the siege role scores openings. It cannot keep a
+    // defeated side in play by standing idle after the field force routs.
+    if (
+      this.terrain.enclosure &&
+      !this.formations.some(
+        (f) => f.armyId === 0 && f.aliveCount && !f.isRouting && UNIT_CATALOG[f.unitType].role !== 'siege',
+      )
+    ) {
+      for (const f of this.formations) {
+        if (f.armyId !== 0 || !f.aliveCount || f.isRouting || UNIT_CATALOG[f.unitType].role !== 'siege')
+          continue;
+        f.isShattered = f.isRouting = true;
+        f.moraleBand = this.classifyMorale(f.morale, true, true);
+        this.movement.beginRout(f, this.tick);
+        this.setFormationRouting(f, true);
+        this.pushEvent(
+          'rout',
+          f.centroidX,
+          f.centroidZ,
+          f.armyId,
+          f.index,
+          f.name + ' fell back with the field force.',
+        );
+      }
+    }
     this.movement.plan(this.formations, this.tick);
+    if (this.terrain.enclosure) this.contestGate(stepDt);
+  }
+
+  // Old imported armies may have no siege role. An advancing formation
+  // can claim the gate objective by occupying its approach. Progress is
+  // stored in gate HP, so review and capture use the same checkpoint.
+  private contestGate(dt: number) {
+    const gate = this.terrain.fortifications[4];
+    if (
+      gate.breached ||
+      this.formations.some(
+        (f) =>
+          f.armyId === 0 &&
+          f.aliveCount &&
+          !f.isRouting &&
+          UNIT_CATALOG[f.unitType].role === 'siege' &&
+          f.movement.ammo > 0,
+      )
+    )
+      return;
+    const claimant = this.formations.find((f) => {
+      if (f.armyId !== 0 || !f.aliveCount || f.isRouting || f.movement.phase !== 'gate') return false;
+      const dz = f.centroidZ - gate.centerZ;
+      return (
+        dz > 0 &&
+        dz <= f.depth * 0.5 + 11 &&
+        Math.abs(f.centroidX) < gate.length * 0.5 + Math.min(14, f.width * 0.2 + 2)
+      );
+    });
+    if (!claimant) return;
+    claimant.movement.progressTick = this.tick;
+    if (this.terrain.damageFortification(gate.id, 100 * dt)) {
+      this.pushEvent(
+        'breach',
+        gate.centerX,
+        gate.centerZ,
+        0,
+        claimant.index,
+        claimant.name + ' claimed the gate. Passage open.',
+      );
+    }
   }
 
   private withdraw(form: FormationRuntimeState) {
@@ -1026,7 +1092,7 @@ export class BattleSimulation {
 
       const nextX = x + vx * dt + corrX * CORR_GAIN;
       const nextZ = z + vz * dt + corrZ * CORR_GAIN;
-      const resolved = this.terrain.resolveObstacles(nextX, nextZ, radius, z);
+      const resolved = this.terrain.resolveObstacles(nextX, nextZ, radius, z, x);
       const nextY = this.terrain.getHeight(resolved.x, resolved.z);
 
       kinA[i4] = resolved.x;
@@ -1298,11 +1364,15 @@ export class BattleSimulation {
     // Priority 1: Bombard intact fortification gate / walls until at least 2 segments breached
     if (this.terrain.hasFortifications && armyId === 0) {
       const breachedCount = this.terrain.fortifications.filter((f) => f.breached).length;
+      if (this.terrain.enclosure && breachedCount >= 2) return false;
       if (breachedCount < 2) {
         const intact = this.terrain.getIntactFortifications();
         if (intact.length > 0) {
           const gate = intact.find((f) => f.isGate);
-          const pick = gate ?? intact[Math.floor(intact.length / 2)];
+          const pick =
+            gate ??
+            intact.find((w) => w.face === 'front' && w.id === 5) ??
+            intact[Math.floor(intact.length / 2)];
           tx = pick.centerX + this.rng.range(-4.5, 4.5);
           tz = pick.centerZ + this.rng.range(-2.0, 2.0);
           hasTarget = true;
@@ -1478,8 +1548,11 @@ export class BattleSimulation {
         kind === ProjectileKind.BOULDER ? 1.5 : 0.4,
       );
       if (fortHit) {
-        if (wallDmg > 0) {
-          const breached = this.terrain.damageFortification(fortHit.id, wallDmg);
+        if (wallDmg > 0 && (!this.terrain.enclosure || (kind === ProjectileKind.BOULDER && armyId === 0))) {
+          // Give the garrison time to deploy. The enclosure uses a separate
+          // objective scale from optional single walls on other terrain.
+          const points = this.terrain.enclosure ? wallDmg * 0.08 : wallDmg;
+          const breached = this.terrain.damageFortification(fortHit.id, points);
           this.pushEvent(
             breached ? 'breach' : 'impact',
             x1,

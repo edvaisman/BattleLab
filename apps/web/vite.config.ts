@@ -17,6 +17,8 @@ export default defineConfig({
     target: 'es2022',
     outDir: 'dist',
     sourcemap: true,
+    // Reuse the graphics library across game updates on the Pages origin.
+    rollupOptions: { output: { manualChunks: { three: ['three'] } } },
     chunkSizeWarningLimit: 900,
   },
   server: {

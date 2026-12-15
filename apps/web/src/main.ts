@@ -495,6 +495,7 @@ class BattleLabApp {
 
     el<HTMLSelectElement>('terrain-preset-select').addEventListener('change', (e) => {
       const preset = (e.target as HTMLSelectElement).value as TerrainPreset;
+      this.fortressRoster(preset, true);
       // Set sensible preset defaults on sliders for quick exploration
       const defaults: Record<TerrainPreset, [number, number, number, number]> = {
         open_plains: [0.25, 0.12, 0.0, 0.0],
@@ -518,12 +519,20 @@ class BattleLabApp {
       el<HTMLInputElement>('terrain-seed-input').value = String(Math.floor(Math.random() * 900_000) + 100);
     });
 
+    el<HTMLSelectElement>('fortress-roster').onchange = () => this.fortressRoster('hilltop_fortress', false);
+    el<HTMLSelectElement>('terrain-size-select').onchange = () => {
+      const roster = el<HTMLSelectElement>('fortress-roster');
+      if (roster.value === 'siege_10k' && el<HTMLSelectElement>('terrain-size-select').value !== 'large') {
+        roster.value = 'hilltop_siege';
+        this.fortressRoster('hilltop_fortress', false);
+      }
+    };
     el<HTMLButtonElement>('apply-terrain-btn').addEventListener('click', () => {
       const size = el<HTMLSelectElement>('terrain-size-select').value as BattlefieldSize;
       const dims = BATTLEFIELD_DIMENSIONS[size];
       const maxX = dims.width * 0.44;
       const maxZ = dims.depth * 0.44;
-      this.scenario.terrain = {
+      const terrain = {
         preset: el<HTMLSelectElement>('terrain-preset-select').value as TerrainPreset,
         size,
         seed: Math.max(1, Number(el<HTMLInputElement>('terrain-seed-input').value) || 1),
@@ -532,6 +541,18 @@ class BattleLabApp {
         riverWidth: Number(el<HTMLInputElement>('terrain-river-slider').value),
         fortificationStrength: Number(el<HTMLInputElement>('terrain-fort-slider').value),
       };
+      const roster = el<HTMLSelectElement>('fortress-roster').value;
+      if (terrain.preset === 'hilltop_fortress' && roster !== 'keep') {
+        const siege = getPresetById(roster)!;
+        siege.terrain = terrain;
+        siege.seed = this.scenario.seed;
+        siege.assumptions = this.scenario.assumptions;
+        if (this.scenario.commanders) siege.commanders = this.scenario.commanders;
+        this.loadScenario(siege, true);
+        this.showToast('Siege force and garrison deployed');
+        return;
+      }
+      this.scenario.terrain = terrain;
       // Clamp existing formations safely inside new battlefield bounds
       for (const f of this.scenario.formations) {
         f.x = Math.max(-maxX, Math.min(maxX, f.x));
@@ -1120,9 +1141,26 @@ class BattleLabApp {
     el<HTMLElement>('edit-form-facing-val').textContent = `${deg}°`;
   }
 
+  // Only an explicit terrain selection offers a new roster by default.
+  // Loading JSON, adjusting a slider or resetting never replaces an army.
+  private fortressRoster(preset: TerrainPreset, selecting: boolean) {
+    const field = el<HTMLSelectElement>('fortress-roster');
+    el('fortress-setup').classList.toggle('hidden', preset !== 'hilltop_fortress');
+    if (preset !== 'hilltop_fortress') return;
+    if (selecting)
+      field.value = countScenarioAgents(this.scenario).total === 10000 ? 'siege_10k' : 'hilltop_siege';
+    if (field.value === 'siege_10k') el<HTMLSelectElement>('terrain-size-select').value = 'large';
+    el('fortress-hint').textContent =
+      field.value === 'keep'
+        ? 'Keeps both armies. Without siege units, advancing groups can claim the gate.'
+        : 'Generate Battlefield replaces both armies with the siege force and garrison. General settings carry over.';
+  }
+
   private syncTerrainControls(): void {
     const t = this.scenario.terrain;
     el<HTMLSelectElement>('terrain-preset-select').value = t.preset;
+    el<HTMLSelectElement>('fortress-roster').value = 'keep';
+    this.fortressRoster(t.preset, false);
     el<HTMLSelectElement>('terrain-size-select').value = t.size;
     el<HTMLInputElement>('terrain-seed-input').value = String(t.seed);
     el<HTMLInputElement>('terrain-hill-slider').value = String(t.hillHeight);
@@ -1248,6 +1286,16 @@ class BattleLabApp {
       el<HTMLElement>('balance-bar-' + army.armyId).style.width = (here / onField) * 100 + '%';
     }
     el<HTMLElement>('sim-clock').textContent = formatTime(this.sim.time);
+
+    const fort = this.sim.terrain;
+    el('gate-status').classList.toggle('hidden', !fort.enclosure);
+    if (fort.enclosure) {
+      const gate = fort.fortifications[4];
+      const gaps = fort.fortifications.filter((w) => w.breached).length;
+      el('gate-progress').textContent =
+        (gate.breached ? 'Open' : Math.ceil((100 * gate.hp) / gate.maxHp) + '% intact') +
+        (gaps ? ' · ' + gaps + (gaps === 1 ? ' breach' : ' breaches') : '');
+    }
 
     // Rewind slider bounds
     const slider = el<HTMLInputElement>('rewind-slider');

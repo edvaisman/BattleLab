@@ -168,7 +168,7 @@ export const TERRAIN_PRESET_LABELS: Record<TerrainPreset, { name: string; descri
   hilltop_fortress: {
     name: 'Hilltop Fortress',
     description:
-      'Elevated ridge crowned by a destructible stone curtain wall, central gatehouse, and flanking towers.',
+      'An enclosed courtyard with four destructible walls, a central gatehouse and towers.',
   },
 };
 

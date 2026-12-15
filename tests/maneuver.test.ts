@@ -281,7 +281,9 @@ it('stops target oscillation on the supplied 10k hilltop layout without needing 
   const sim = new BattleSimulation(s, false);
   sim.step();
   const [left, inner] = sim.formations;
-  expect(left.movement.gateX).toBeLessThan(inner.movement.gateX - 30);
+  expect(left.movement.phase).toBe('gate');
+  expect(left.movement.nextX).toBeLessThan(inner.movement.nextX - 30);
+  expect(sim.terrain.insideFort(inner.movement.nextX, inner.movement.nextZ)).toBe(false);
   const goals = sim.formations.map((f) => f.targetFormationIdx);
   const slots = sim.slotIndex.slice();
   stepUntil(sim, 200);

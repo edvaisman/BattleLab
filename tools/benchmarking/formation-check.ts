@@ -53,6 +53,15 @@ let longestQuiet = 0,
 const totals = () => sim.getPopulationCounts();
 const previous = sim.formations.map(() => -1);
 const events: Record<string, number> = {};
+const perimeter = sim.terrain.enclosure
+  ? {
+      segments: sim.terrain.fortifications.length,
+      firstOpeningSec: null as number | null,
+      firstEntrySec: null as number | null,
+      wrongSideBeforeOpening: 0,
+      peakAttackersInCourtyard: 0,
+    }
+  : undefined;
 const snapshots: Record<string, number>[] = [];
 const round = (v: number) => Math.round(v * 10) / 10;
 const percentile = (list: number[], p: number) =>
@@ -68,7 +77,8 @@ const sample = () => {
     separated = 0,
     collapsed = 0,
     split = 0;
-  let entirelyStuck = 0;
+  let entirelyStuck = 0,
+    inCourt = 0;
   const deviations: number[] = [],
     lags: number[] = [],
     cohesions: number[] = [];
@@ -89,6 +99,12 @@ const sample = () => {
       const state = unpackLifecycle(sim.identityPacked[i]);
       const margin = Math.min(sim.terrain.halfW - Math.abs(px), sim.terrain.halfD - Math.abs(pz));
       if (!Number.isFinite(margin)) throw Error('Non-finite position');
+      if (perimeter && (state === LifecycleState.ALIVE || state === LifecycleState.ROUTING)) {
+        const inside = sim.terrain.insideFort(px, pz);
+        if (inside && f.armyId === 0) inCourt++;
+        if (perimeter.firstOpeningSec === null && inside !== (f.armyId === 1))
+          perimeter.wrongSideBeforeOpening++;
+      }
       if (state === LifecycleState.ROUTING) {
         routing++;
         if (margin < 10) routingEdge++;
@@ -158,6 +174,10 @@ const sample = () => {
       target: f.targetFormationIdx,
     };
   });
+  if (perimeter) {
+    if (inCourt && perimeter.firstEntrySec === null) perimeter.firstEntrySec = sim.tick * FIXED_DT;
+    perimeter.peakAttackersInCourtyard = Math.max(inCourt, perimeter.peakAttackersInCourtyard);
+  }
   const pop = totals();
   if (
     active + routing + pop.withdrawn !== pop.alive ||
@@ -216,6 +236,8 @@ while (sim.tick < maxTicks && sim.winnerArmyId < 0) {
     }
     for (const e of sim.consumeEvents()) {
       events[e.type] = (events[e.type] ?? 0) + 1;
+      if (e.type === 'breach' && perimeter && perimeter.firstOpeningSec === null)
+        perimeter.firstOpeningSec = e.tick * FIXED_DT;
       if (e.type === 'rout') transitions.set(e.formationIndex, { x: e.x, z: e.z, tick: e.tick });
       else if (e.type === 'rally' || e.type === 'withdrawal') {
         const start = transitions.get(e.formationIndex);
@@ -241,6 +263,7 @@ const result = {
   wallSeconds: round((performance.now() - began) / 1e3),
   winner: sim.winnerArmyId,
   events,
+  perimeter,
   commanders: scenario.commanders ?? null,
   sampleSeconds: 1,
   peaks,
@@ -258,6 +281,14 @@ if (verify) {
   const issues = [];
   if (![0, 1].includes(result.winner) || !firstLoss || result.events.victory !== 1)
     issues.push('no decisive result');
+  if (
+    perimeter &&
+    (perimeter.firstOpeningSec === null ||
+      perimeter.firstEntrySec === null ||
+      perimeter.firstEntrySec < perimeter.firstOpeningSec ||
+      perimeter.wrongSideBeforeOpening)
+  )
+    issues.push('fortress bypassed or never entered');
   if (peaks.edge || peaks.routingEdge) issues.push('edge camping');
   if (peaks.separated > sim.agentCount * 0.005 || peaks.split > 0) issues.push('formations dispersed');
   if (peaks.lagP95 > 24) issues.push('guide left its ranks');

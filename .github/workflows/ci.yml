@@ -25,10 +25,12 @@ jobs:
       - run: pnpm validate:assets
       - run: pnpm typecheck
       - run: pnpm test
-      - name: Replay 10k formations across the wall and river fixtures
+      - name: Replay enclosed fortresses and the 10k river crossing
         run: |
           mkdir -p test-results
           pnpm test:formations --out=test-results/hilltop.json
+          pnpm test:formations --preset=hilltop_siege --out=test-results/siege.json
+          pnpm test:formations --preset=siege_10k --out=test-results/grand-siege.json
           pnpm test:formations --river --out=test-results/river.json
           pnpm test:formations --commanders --out=test-results/commanders.json
       - run: pnpm build

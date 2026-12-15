@@ -113,11 +113,12 @@ export class MinimapCanvas {
       for (const seg of t.fortifications) {
         const x0 = ((seg.x0 + t.halfW) / t.width) * s;
         const x1 = ((seg.x1 + t.halfW) / t.width) * s;
-        const z = ((seg.centerZ + t.halfD) / t.depth) * s;
-        ctx.strokeStyle = seg.breached ? 'rgba(190,150,90,0.45)' : '#d6cfc0';
+        const z0 = ((seg.z0 + t.halfD) / t.depth) * s;
+        const z1 = ((seg.z1 + t.halfD) / t.depth) * s;
+        ctx.strokeStyle = seg.breached ? 'rgba(190,150,90,0.45)' : seg.isGate ? '#ffd174' : '#d6cfc0';
         ctx.beginPath();
-        ctx.moveTo(x0, z);
-        ctx.lineTo(x1, z);
+        ctx.moveTo(x0, z0);
+        ctx.lineTo(x1, z1);
         ctx.stroke();
       }
     }

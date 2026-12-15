@@ -205,6 +205,16 @@
               Battlefield Preset
               <select id="terrain-preset-select" class="select-input"></select>
             </label>
+            <div id="fortress-setup" class="hidden">
+              <label class="field-label">Fortress armies
+                <select id="fortress-roster" class="select-input">
+                  <option value="hilltop_siege">Siege &amp; garrison · 2,030</option>
+                  <option value="siege_10k">Grand Siege · 10,000 · Large</option>
+                  <option value="keep">Keep current armies</option>
+                </select>
+              </label>
+              <p class="helper-tip" id="fortress-hint"></p>
+            </div>
             <label class="field-label">
               Battlefield Dimensions
               <select id="terrain-size-select" class="select-input">
@@ -278,6 +288,7 @@
               <button id="export-json-btn" class="ghost-btn xs" type="button">JSON</button>
             </div>
           </div>
+          <div id="gate-status" class="acc-row hidden"><span>Fortress gate</span><strong id="gate-progress"></strong></div>
           <canvas id="telemetry-chart" class="chart-canvas" width="286" height="145"></canvas>
           <div class="chart-legend">
             <span><i class="leg-swatch solid"></i> On field</span>
@@ -286,7 +297,7 @@
 
           <div class="section-label mt-8">
             <span>Formation States</span>
-            <span class="muted">Click to follow</span>
+            <span class="muted">Click to focus</span>
           </div>
           <div id="live-formations-table" class="live-form-list"></div>
         </div>

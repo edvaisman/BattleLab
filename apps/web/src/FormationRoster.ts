@@ -2,6 +2,8 @@ import type { BattleSimulation, FormationRuntimeState, MovementPhase } from '@ba
 
 const action: Record<MovementPhase, string> = {
   ready: 'Ready',
+  gate: 'Contesting the gate',
+  guard: 'Defending the courtyard',
   blocked: 'No open passage',
   advance: 'Advancing',
   wide: 'Moving wide',
@@ -21,6 +23,13 @@ export function movementLabel(f: FormationRuntimeState, sim: BattleSimulation) {
   if (m.withdrawn) return m.withdrawn.toLocaleString() + ' withdrew alive';
   if (!f.aliveCount) return action.defeated;
   if (m.phase === 'fallback') return f.isShattered ? 'Withdrawing' : 'Falling back to rally';
+  if (
+    sim.terrain.enclosure &&
+    f.armyId === 0 &&
+    f.stance === 'bombard' &&
+    sim.terrain.fortifications.filter((w) => w.breached).length >= 2
+  )
+    return 'Openings secured · standing by';
   const target = sim.formations[f.targetFormationIdx];
   const active = target && !target.isRouting && target.aliveCount;
   const verb =

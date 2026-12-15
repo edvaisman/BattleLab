@@ -17,6 +17,8 @@ export type MovementPhase =
   | 'fallback'
   | 'withdrawn'
   | 'defeated'
+  | 'gate'
+  | 'guard'
   | 'blocked';
 
 // Values, never references to groups. Snapshots and Worker messages get
@@ -158,7 +160,9 @@ export class FormationMovement {
         dz = other.centroidZ - f.centroidZ;
       const lateral = Math.abs(dx * side.dz - dz * side.dx);
       const load = Math.max(0, this.assigned[other.index] - (current === other ? 1 : 0));
-      const crowded = Math.min(42, load * 12);
+      // At a gate many groups have the same limited choices. A surge
+      // in queued allies shouldn't flip the whole line to another target.
+      const crowded = this.terrain.enclosure ? Math.min(18, load * 6) : Math.min(42, load * 12);
       const hold = current === other ? Math.min(42, 12 + d * 0.13) + (f.engagedCount > 0 ? 10 : 0) : 0;
       let score = d + Math.min(36, lateral * 0.32) + crowded - hold;
       if (role === 'siege') score -= Math.min(45, other.aliveCount * 0.08);
@@ -221,6 +225,11 @@ export class FormationMovement {
     for (const g of groups) {
       if (f === g || g.armyId !== f.armyId || !standing(g)) continue;
       const n = g.movement;
+      if (
+        (m.phase === 'gate' || m.phase === 'guard') &&
+        Math.abs(m.nextX - n.nextX) > (f.width + g.width) * 0.28
+      )
+        continue;
       const x = g.centroidX - f.centroidX,
         z = g.centroidZ - f.centroidZ;
       const along = x * ux + z * uz,
@@ -408,6 +417,47 @@ export class FormationMovement {
         }
       }
     }
+    const t = this.terrain;
+    const box = t.enclosure;
+    if (box && pace && target && !pulling && !t.fortifications.some((w) => w.breached)) {
+      const inside = t.insideFort(f.anchorX, f.anchorZ);
+      if (inside !== t.insideFort(target.centroidX, target.centroidZ)) {
+        // Assemble the first line at the gate in its deployed order. Leave
+        // space for its neighbours and keep reserve groups in the next row.
+        const start = this.places[f.index];
+        const gate = t.fortifications[4];
+        const distance = Math.abs(start.z - t.fortLineZ);
+        const offset = clamp(start.x, -box.halfSpan + 10, box.halfSpan - 10);
+        const back = clamp(distance - (inside ? 80 : 116), 0, 60);
+        const room = Math.max(11, f.depth * 0.5 + 6);
+        const first =
+          !inside &&
+          groups.every((g) => {
+            if (g.armyId !== f.armyId || !standing(g) || g.stance === 'hold' || g.index === f.index)
+              return true;
+            const role = UNIT_CATALOG[g.unitType].role;
+            if (role === 'siege' || role === 'ranged') return true;
+            const other = this.places[g.index];
+            return Math.abs(other.x) + Math.abs(other.z - t.fortLineZ) >= Math.abs(start.x) + distance;
+          });
+        // A wide pair already straddles the gate. Keep their centers
+        // apart so they don't both give way to one another on approach.
+        const opening = gate.length * 0.5 + Math.min(12, f.width * 0.2);
+        x = first ? clamp(offset, -opening, opening) : offset;
+        z = t.fortLineZ + (inside ? -1 : 1) * (room + (first ? 0 : back));
+        if (phase === 'skirmish') {
+          x = f.anchorX;
+          z = f.anchorZ + clamp(z - f.anchorZ, -12, 12);
+          if (gap(f, target) <= def.projectileRange * 0.8) z = f.anchorZ;
+        }
+        phase = inside ? 'guard' : 'gate';
+        if (inside) {
+          x = clamp(x, -box.halfSpan + 10, box.halfSpan - 10);
+          z = Math.max(z, box.rearZ + 12);
+        }
+        m.gateSide = m.gateHalf = 0;
+      }
+    }
     if (!fixed || pulling) {
       const pt = this.limit(f, x, z);
       x = pt.x;
@@ -432,7 +482,14 @@ export class FormationMovement {
     ) {
       m.gateSide = 0;
     }
-    if (this.terrain.hasRiver && this.terrain.hasFortifications) {
+    // Side and rear approaches use the complete obstacle grid. Front-only
+    // approaches can steer directly to the opening without grid searches.
+    const around =
+      box &&
+      (Math.max(Math.abs(f.anchorX), Math.abs(x)) >= box.halfSpan - 5 ||
+        Math.min(f.anchorZ, z) <= box.rearZ + 5 ||
+        t.fortifications.some((w) => w.breached && w.face !== 'front'));
+    if ((t.hasRiver && t.hasFortifications) || around) {
       m.nextX = x;
       m.nextZ = z;
       if (Math.hypot(x - f.anchorX, z - f.anchorZ) > 3) followCorridor(this.terrain, f, x, z, tick);
@@ -440,7 +497,11 @@ export class FormationMovement {
         m.trace = [];
         m.traceTick = -1;
       }
-    } else this.route(f, x, z);
+    } else {
+      m.trace = [];
+      m.traceTick = -1;
+      this.route(f, x, z);
+    }
     // A ranged formation with a clear game-range advantage can follow
     // from the bank without parking in the middle of a bridge.
     if (phase === 'skirmish' && target && m.gateSide) {
@@ -487,7 +548,7 @@ export class FormationMovement {
     // A wall end is a waypoint, not a one-way tunnel. Once both
     // destinations are beyond its span, release lateral steering even
     // if combat keeps the front level with the end of the wall.
-    if (!t.hasRiver) {
+    if (!t.hasRiver && !t.enclosure) {
       const end = t.fortifications.at(-1)!.x1;
       if (f.anchorX * x > 0 && Math.min(Math.abs(f.anchorX), Math.abs(x)) > end + 5) {
         // Release the guide only. The last files may still be behind the
@@ -542,7 +603,7 @@ export class FormationMovement {
         // Include the complete footprint when going around a wall end.
         // A shortest path for a point can scrape the whole inner half along the wall.
         let start = -1;
-        const walls = t.fortifications;
+        const walls = t.enclosure ? t.fortifications.filter((w) => w.face === 'front') : t.fortifications;
         for (let j = 0; j <= walls.length; j++) {
           if (j < walls.length && walls[j].breached) {
             if (start < 0) start = j;
@@ -556,13 +617,26 @@ export class FormationMovement {
           }
         }
         const end = walls.at(-1)!.x1;
-        for (const sign of [-1, 1]) {
-          const detour = Math.min(t.halfW - 16 - radius, end + radius + 6 + this.outer[f.index]);
-          const gx = sign * Math.max(end + 5, detour);
-          consider(gx, t.fortLineZ, Math.max(3, Math.abs(gx) - end - 2));
-        }
+        if (!t.enclosure)
+          for (const sign of [-1, 1]) {
+            const detour = Math.min(t.halfW - 16 - radius, end + radius + 6 + this.outer[f.index]);
+            const gx = sign * Math.max(end + 5, detour);
+            consider(gx, t.fortLineZ, Math.max(3, Math.abs(gx) - end - 2));
+          }
+      }
+      if (half <= 0 && t.enclosure) {
+        m.nextX = a;
+        m.nextZ = b;
+        if (!f.isRouting) m.phase = 'blocked';
+        return;
       }
       if (half > 0) {
+        // Separate queues on a wide opening. Pick a lane once from the
+        // deployed wing, keeping the same crossing for the rear files.
+        if (t.enclosure && half >= 25) {
+          half /= 2;
+          px += this.places[f.index].x < 0 ? -half : half;
+        }
         m.gateX = px;
         m.gateZ = pz;
         m.gateHalf = half;
@@ -685,7 +759,13 @@ export class FormationMovement {
     if (d <= 0.1) return;
     const turning = f.isRouting ? 0.95 : clamp(1.1 - Math.abs(turn), 0.55, 1);
     const step = Math.min(1, (m.speed * turning * dt) / d);
-    const pt = this.terrain.resolveObstacles(f.anchorX + x * step, f.anchorZ + z * step, 2, f.anchorZ);
+    const pt = this.terrain.resolveObstacles(
+      f.anchorX + x * step,
+      f.anchorZ + z * step,
+      2,
+      f.anchorZ,
+      f.anchorX,
+    );
     f.anchorX = pt.x;
     f.anchorZ = pt.z;
   }
