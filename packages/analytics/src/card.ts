@@ -22,7 +22,7 @@ export function missionCard(w: BattleSimulation) {
     .filter((k) => caps[k]);
   const checks = capabilityCheck(s, keys);
   const limits: string[] = [];
-  if (m.revision === undefined)
+  if (m.revision !== RULES_REVISION)
     limits.push('An earlier playtest setup is running with the current rules. Results can change.');
   if (m.stock === 0) limits.push('The starting marker supply is empty.');
   if (m.opening === 'sealed') limits.push('The enclosure is intentionally unreachable from outside.');

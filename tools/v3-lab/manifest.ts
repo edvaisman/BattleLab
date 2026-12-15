@@ -10,7 +10,7 @@ import {
 
 export interface Fixture {
   id: string;
-  series: 'court' | 'family' | 'stress' | 'ladder' | 'controls' | 'grand';
+  series: 'court' | 'family' | 'stress' | 'ladder' | 'controls' | 'grand' | 'screen' | 'context';
   scene: ScenarioV1;
 }
 
@@ -80,6 +80,16 @@ export function fixtures() {
   empty.mission!.stock = 0;
   add('ladder', 'peer', 'relay', { opponent: 'peer' });
   for (const opponent of ['mounted', 'classical', 'medieval', 'line', 'modern'] as const)
-    for (const n of ladderSizes) add('ladder', opponent + '-' + n, 'relay', { opponent, opponents: n });
+    for (const n of ladderSizes) {
+      const id = opponent + '-' + n;
+      add('ladder', id, 'relay', { opponent, opponents: n });
+      for (const seed of [363011, 363012, 363013])
+        add('screen', id + '-' + seed, 'relay', { opponent, opponents: n }).seed = seed;
+    }
+  const broken = add('context', 'mounted-250-hills', 'relay');
+  Object.assign(broken.terrain, { preset: 'rolling_hills', hillHeight: 0.5, forestDensity: 0.45 });
+  add('context', 'mounted-250-stock', 'relay').mission!.stock = 25;
+  const journey = add('context', 'mounted-250-passage', 'relay');
+  journey.mission!.kind = 'passage';
   return list;
 }

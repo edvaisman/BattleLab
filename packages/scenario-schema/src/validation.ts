@@ -531,7 +531,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       'mission',
       errors,
     );
-    if (m.revision !== undefined && m.revision !== RULES_REVISION)
+    if (m.revision !== undefined && m.revision !== 4 && m.revision !== RULES_REVISION)
       errors.push('Unsupported mission rules revision');
     if (
       m.authored !== undefined &&
@@ -606,7 +606,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     const mission: Mission = {
       version: 3,
       policy: 1,
-      ...(m.revision === undefined ? {} : { revision: RULES_REVISION }),
+      ...(m.revision === undefined ? {} : { revision: m.revision === 4 ? 4 : RULES_REVISION }),
       ...(typeof m.authored === 'string' ? { authored: m.authored } : {}),
       ...(m.requires === undefined ? {} : { requires: requested }),
       kind: option(

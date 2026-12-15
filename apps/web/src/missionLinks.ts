@@ -18,8 +18,8 @@ export const opponents = {
   mounted: 'Riders',
   classical: 'Classical',
   medieval: 'Medieval',
-  line: 'Lines',
-  modern: 'Arena teams',
+  line: 'Junction groups',
+  modern: 'District teams',
   peer: 'Peer group of 40',
 } satisfies Record<Opponent, string>;
 

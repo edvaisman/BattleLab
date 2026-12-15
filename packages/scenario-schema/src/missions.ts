@@ -1,3 +1,4 @@
+import { challengeRows } from './ladder.js';
 import { CARD_DATE, RULES_REVISION } from './capabilities.js';
 import { DEFAULT_ASSUMPTIONS } from './catalog.js';
 import { getPresetById } from './presets.js';
@@ -386,37 +387,45 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
     if (!peer && !ladderSizes.some((v) => v === n)) throw new RangeError('Unsupported ladder count');
     for (let i = 0; i < 4; i++)
       add(1, 'modern_light_infantry', 10, spread(i, 4, 13), -80, { drill: 'pairs', stance: 'hold' });
-    const groups = peer ? 4 : Math.ceil(n / 125);
-    for (let i = 0; i < groups; i++) {
-      const type: UnitTypeId = (
-        {
-          mounted: 'cavalry',
-          classical: 'spear_phalanx',
-          medieval: i % 2 ? 'archers' : 'heavy_infantry',
-          line: 'han_archers',
-          modern: 'modern_light_infantry',
-          peer: 'modern_light_infantry',
-        } as const
-      )[options.opponent ?? 'mounted'];
-      const col = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5][i % 11];
-      add(
-        0,
-        type,
-        peer ? 10 : Math.min(n - i * 125, 125),
-        peer ? spread(i, 4, 13) : col * 61,
-        peer ? 80 : 12 + 49 * Math.floor(i / 11),
-        {
-          shape: peer ? 'line' : 'phalanx',
-          ...(type === 'cavalry' ? { rider: i % 3 === 1 ? 'warden' : 'outrider' } : {}),
-          duty: i > 10 && i % 6 === 0 ? 'reserve' : 'line',
-        },
+    if (peer) {
+      for (let i = 0; i < 4; i++)
+        add(0, 'modern_light_infantry', 10, spread(i, 4, 13), 80, { drill: 'pairs' });
+    } else {
+      const style = options.opponent && options.opponent !== 'peer' ? options.opponent : 'mounted';
+      const rows = challengeRows(style, n);
+      const titles = {
+        classical: 'League blocks',
+        mounted: 'Mounted clubs',
+        medieval: 'Ridge groups',
+        line: 'Junction groups',
+        modern: 'District teams',
+      };
+      const factions = {
+        classical: 'classical_greece',
+        mounted: 'steppe_nomads',
+        medieval: 'high_medieval',
+        line: 'roman_republic',
+        modern: 'cobalt_club',
+      };
+      side(0, titles[style], factions[style]);
+      for (const [i, entry] of rows.entries()) {
+        const { unitType, count, ...extra } = entry;
+        const column = [0, -1, 1, -2, 2, -3, 3, 4][i % 8];
+        add(0, unitType, count, column * 68, 20 + 45 * Math.floor(i / 8), extra);
+      }
+      s.historicalNote!.reconstruction.push(
+        'Challengers use a stated mix of game roles. Counts over 1,000 append rows of eight groups to the same board.',
       );
     }
     s.name = 'Forty at the banner · ' + n;
     s.description =
       'A fixed 40-person arena team faces ' +
       n +
-      ' challengers. The hold lasts up to 20 simulated minutes with finite markers.';
+      ' challengers. The hold lasts up to 20 simulated minutes with finite markers. ' +
+      s.armies[0].name +
+      ' bring ' +
+      s.formations.reduce((count, f) => count + (f.platforms ?? 0), 0) +
+      ' staffed carts.';
   }
   s.era =
     s.era.split(' · ')[0] +
