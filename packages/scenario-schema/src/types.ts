@@ -244,6 +244,8 @@ export interface Mission {
   stock: number;
   opening: 'contest' | 'open' | 'double' | 'sealed' | 'switch';
   district: boolean;
+  /** Optional second connected grid at twice the number of blocks. */
+  expanded?: boolean;
   orders: RecordedDirective[];
 }
 

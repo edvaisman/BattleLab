@@ -106,8 +106,8 @@ export class BattlefieldTerrain {
   private readonly riverAmp: number;
 
   readonly blocks: Block[];
-  constructor(config: TerrainConfig, district = false) {
-    this.blocks = district ? districtBlocks() : [];
+  constructor(config: TerrainConfig, district = false, expanded = false) {
+    this.blocks = district ? districtBlocks(expanded) : [];
     this.config = { ...config };
     const dims = BATTLEFIELD_DIMENSIONS[config.size];
     this.width = dims.width;

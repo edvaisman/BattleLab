@@ -103,6 +103,7 @@ export const ladderSizes = [100, 250, 500, 1000, 2000, 4000, 8000] as const;
 export type Opponent = 'mounted' | 'classical' | 'medieval' | 'line' | 'modern' | 'peer';
 export interface MissionOptions {
   large?: boolean;
+  district?: 'village' | 'expanded';
   opponents?: number;
   opponent?: Opponent;
 }
@@ -300,20 +301,45 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
     side(0, 'Lumen', 'lumen_club');
     side(1, 'Cobalt', 'cobalt_club');
     Object.assign(m, { district: true, radius: 47, seconds: 420 });
+    const village = options.district === 'village',
+      expanded = options.district === 'expanded';
+    if (expanded) m.expanded = true;
+    const scale = large || expanded ? 2 : 1;
+    const lanes = expanded ? 9 : 7;
+    if (village) {
+      s.name = 'Village relay';
+      s.description = 'A local 48 versus 64 exercise with three crewed game pieces.';
+      m.radius = 29;
+    } else if (scale === 2) {
+      s.name += expanded ? ' · Wider streetscape' : ' · More traffic';
+      s.description =
+        'Eighty groups and 120 crewed transports share ' +
+        (expanded ? '48' : '24') +
+        ' blocks. All crews and passengers count in the roster.';
+    }
     for (const a of [0, 1] as const) {
-      const n = (a === 0 ? 12 : 8) * (large ? 2 : 1);
+      const n = village ? (a === 0 ? 3 : 4) : (a === 0 ? 24 : 16) * scale;
       for (let i = 0; i < n; i++)
         add(
           a,
           i % 3 === 0 ? 'modern_heavy_infantry' : 'modern_light_infantry',
-          100,
-          spread(i % 7, 7, 60),
-          (a === 0 ? 1 : -1) * (152 + 42 * Math.floor(i / 7)),
+          village ? 16 : 50,
+          [0, -60, 60, -120, 120, -180, 180, -240, 240][i % lanes],
+          (a === 0 ? 1 : -1) * ((expanded ? 204 : 144) + 29 * Math.floor(i / lanes)),
           {
             shape: 'column',
             drill: 'pairs',
-            platforms: 3,
-            duty: i >= n - 2 ? 'reserve' : i % 7 === 0 ? 'wing' : 'line',
+            ...(village ? (i < 1 + a ? { platforms: 1 } : {}) : { platforms: i % 2 === 0 ? 2 : 1 }),
+            duty:
+              i === n - 1
+                ? 'reserve'
+                : !village && i >= n - Math.ceil(n * 0.2)
+                  ? i % 2
+                    ? 'reserve'
+                    : 'relief'
+                  : i % lanes >= lanes - 2
+                    ? 'wing'
+                    : 'line',
           },
         );
     }
@@ -353,6 +379,10 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
       );
     }
     s.name = 'Forty at the banner · ' + n;
+    s.description =
+      'A fixed 40-person arena team faces ' +
+      n +
+      ' challengers. The hold lasts up to 20 simulated minutes with finite markers.';
   }
   s.era =
     s.era.split(' · ')[0] +

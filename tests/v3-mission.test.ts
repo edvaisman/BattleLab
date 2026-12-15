@@ -50,6 +50,24 @@ describe('opt-in versioned battle rules', () => {
       expect(s.formations.filter((f) => !f.armyId).reduce((n, f) => n + f.count, 0)).toBe(opponents);
     }
   });
+  it('changes independent workload and usable street area separately, counting every station inside the roster', () => {
+    for (const [opt, people, cars, groups] of [
+      [{ district: 'village' }, [48, 64], [1, 2], 7],
+      [{}, [1200, 800], [36, 24], 40],
+      [{ large: true }, [2400, 1600], [72, 48], 80],
+      [{ district: 'expanded' }, [2400, 1600], [72, 48], 80],
+    ] as const) {
+      const s = createMission('district', opt);
+      expect(validateScenario(s).value).toEqual(s);
+      expect(s.formations.length).toBe(groups);
+      for (const a of [0, 1] as const) {
+        const roster = s.formations.filter((f) => f.armyId === a);
+        expect(roster.reduce((n, f) => n + f.count, 0)).toBe(people[a]);
+        expect(roster.reduce((n, f) => n + (f.platforms ?? 0), 0)).toBe(cars[a]);
+        expect(roster.some((f) => f.duty === 'reserve')).toBe(true);
+      }
+    }
+  });
   it('rejects bad policies, mislabeled capabilities and illegal command tapes', () => {
     const s = createMission('court');
     for (const delta of [

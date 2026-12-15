@@ -473,8 +473,20 @@ export class MissionPanel {
     const card = pick('preset').value as MissionId;
     const extra = sizes[card];
     const opt = read ? presetOptions(this.setup) : {};
-    options('size', extra ? { standard: 'Standard', large: extra } : { standard: 'Standard' });
-    pick('size').value = extra && opt.large ? 'large' : 'standard';
+    options(
+      'size',
+      card === 'district'
+        ? {
+            standard: '2,000 + 60 vehicles',
+            village: 'Village · 112 + 3',
+            large: '4,000 · same area',
+            expanded: '4,000 · twice the blocks',
+          }
+        : extra
+          ? { standard: 'Standard', large: extra }
+          : { standard: 'Standard' },
+    );
+    pick('size').value = opt.district ?? (extra && opt.large ? 'large' : 'standard');
     pick('opponent').value = opt.opponent ?? 'mounted';
     pick('count').value = String(opt.opponents ?? 250);
     visible('size', !!extra);
@@ -484,6 +496,12 @@ export class MissionPanel {
   private fresh() {
     return createMission(pick('preset').value as MissionId, {
       large: pick('size').value === 'large',
+      district:
+        pick('size').value === 'village'
+          ? 'village'
+          : pick('size').value === 'expanded'
+            ? 'expanded'
+            : undefined,
       opponent: pick('opponent').value as Opponent,
       opponents: Number(pick('count').value),
     });

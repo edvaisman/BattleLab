@@ -122,7 +122,11 @@ export class BattleSimulation {
     if (!result.ok || !result.value) throw new RangeError(result.errors.join(', '));
     this.scenario = result.value;
     this.assumptions = { ...this.scenario.assumptions };
-    this.terrain = new BattlefieldTerrain(this.scenario.terrain, this.scenario.mission?.district);
+    this.terrain = new BattlefieldTerrain(
+      this.scenario.terrain,
+      this.scenario.mission?.district,
+      this.scenario.mission?.expanded,
+    );
     this.rng = new SeededRng(this.scenario.seed);
     this.deployment = resolveDeployment(this.scenario, this.terrain);
     this.movement = new FormationMovement(this.deployment.formations, this.terrain);

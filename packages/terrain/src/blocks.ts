@@ -7,10 +7,12 @@ export interface Block {
 }
 
 /** A fixed street lattice. The 30-unit clear lanes fit compact columns. */
-export function districtBlocks() {
+export function districtBlocks(expanded = false) {
   const blocks: Block[] = [];
-  for (let z = -90; z <= 90; z += 60)
-    for (let x = -150; x <= 150; x += 60) {
+  const extentX = expanded ? 210 : 150,
+    extentZ = expanded ? 150 : 90;
+  for (let z = -extentZ; z <= extentZ; z += 60)
+    for (let x = -extentX; x <= extentX; x += 60) {
       blocks.push({ x, z, halfX: 15, halfZ: 15, height: 8 + (((x + z + 240) / 60) % 3) * 2 });
     }
   return blocks;
@@ -18,10 +20,11 @@ export function districtBlocks() {
 
 export function blockAt(blocks: Block[], x: number, z: number, r: number) {
   if (!blocks.length) return;
-  const col = Math.round((x + 150) / 60),
-    row = Math.round((z + 90) / 60);
-  if (col < 0 || col >= 6 || row < 0 || row >= 4) return;
-  const b = blocks[row * 6 + col];
+  const cols = blocks.length === 48 ? 8 : 6;
+  const col = Math.round((x - blocks[0].x) / 60),
+    row = Math.round((z - blocks[0].z) / 60);
+  if (col < 0 || col >= cols || row < 0 || row >= blocks.length / cols) return;
+  const b = blocks[row * cols + col];
   return Math.abs(x - b.x) < b.halfX + r && Math.abs(z - b.z) < b.halfZ + r ? b : undefined;
 }
 

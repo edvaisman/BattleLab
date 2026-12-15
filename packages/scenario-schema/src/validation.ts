@@ -505,6 +505,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         'stock',
         'opening',
         'district',
+        'expanded',
         'orders',
       ]),
       'mission',
@@ -544,6 +545,11 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       }
     if (typeof m.district !== 'boolean') errors.push('Expected a district switch');
     if (
+      m.expanded !== undefined &&
+      (typeof m.expanded !== 'boolean' || !m.district || terrain.size !== 'large')
+    )
+      errors.push('Expanded streets require a large district');
+    if (
       m.district &&
       (terrain.preset !== 'open_plains' ||
         terrain.fortificationStrength > 0.1 ||
@@ -568,6 +574,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         errors,
       ),
       district: m.district === true,
+      ...(m.expanded === undefined ? {} : { expanded: m.expanded === true }),
       orders,
     };
     if (mission.opening !== 'contest' && terrain.preset !== 'hilltop_fortress')
