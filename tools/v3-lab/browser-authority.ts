@@ -27,7 +27,7 @@ function reference(tick: number) {
   };
 }
 async function check(url: string, speed: number, recycleDelay: number) {
-  const worker = new Worker(url, { type: 'module' });
+  let worker = new Worker(url, { type: 'module' });
   const budget = 16 * 1024 * 1024;
   let sequence = 0,
     generation = 1,
@@ -41,8 +41,18 @@ async function check(url: string, speed: number, recycleDelay: number) {
     match: (f: Frame) => boolean;
   function issue(cmd: Command, f: (f: Frame) => boolean) {
     return new Promise<Frame>((done, fail) => {
-      resolve = done;
-      reject = fail;
+      const stop = setTimeout(
+        () => fail(Error('No acknowledged ' + cmd.type + ' at ' + prev + ' from generation ' + generation)),
+        cmd.type === 'play' ? 110000 : 15000,
+      );
+      resolve = (frame) => {
+        clearTimeout(stop);
+        done(frame);
+      };
+      reject = (err) => {
+        clearTimeout(stop);
+        fail(err);
+      };
       match = f;
       worker.postMessage(cmd);
     });
@@ -54,27 +64,38 @@ async function check(url: string, speed: number, recycleDelay: number) {
       (f) => f.generation === generation && f.sequence === order && filter(f),
     );
   }
-  worker.onmessage = (event: MessageEvent<Frame>) => {
-    const frame = event.data;
-    if (frame.generation === generation) {
-      frames++;
-      if (frame.tick >= prev) largestGap = Math.max(largestGap, frame.tick - prev);
-      prev = frame.tick;
-      if (frame.serial <= last) late++;
-      last = frame.serial;
-      if (resolve && match(frame)) {
-        const done = resolve;
-        resolve = undefined;
-        done(frame);
+  // A transferable must go back to the exact Worker that supplied it.
+  // Never resolve a delayed return through a mutable active Worker.
+  function listen(source: Worker, expected: number) {
+    source.onmessage = (event: MessageEvent<Frame>) => {
+      const frame = event.data;
+      // Match the application. Paused commands return their transport in the
+      // same event. Throttle return during playback to exercise backpressure.
+      const release = () => {
+        if (frame.generation === expected)
+          source.postMessage({ type: 'recycle', buffer: frame.buffer }, [frame.buffer]);
+      };
+      if (recycleDelay && frame.generation === 1 && frame.sequence === 1) setTimeout(release, recycleDelay);
+      else release();
+
+      if (frame.generation === generation) {
+        frames++;
+        if (frame.tick >= prev) largestGap = Math.max(largestGap, frame.tick - prev);
+        prev = frame.tick;
+        if (frame.winner !== -1) reject?.(Error('Fixture reached an early result at ' + frame.tick));
+        if (frame.serial <= last) late++;
+        last = frame.serial;
+        if (resolve && match(frame)) {
+          const done = resolve;
+          resolve = undefined;
+          done(frame);
+        }
       }
-    }
-    // Return both buffers even when visual updates are deliberately slow.
-    setTimeout(() => {
-      if (frame.generation === generation)
-        worker.postMessage({ type: 'recycle', buffer: frame.buffer }, [frame.buffer]);
-    }, recycleDelay);
-  };
-  worker.onerror = (e) => reject?.(Error(e.message));
+    };
+    source.onerror = (e) => reject?.(Error(e.message));
+    source.onmessageerror = () => reject?.(Error('Undecodable frame'));
+  }
+  listen(worker, generation);
   try {
     await issue({ type: 'init', scenario: scene(), budget, generation }, (f) => f.tick === 0);
     const start = performance.now();
@@ -103,10 +124,22 @@ async function check(url: string, speed: number, recycleDelay: number) {
     view.resumeMission(branch.snapshot);
     assert(view.getStateDigest() === ref.digest, 'resume differs from a fresh run');
     assert(view.mission!.current.routeVersion >= 2, 'expected a topology change');
+    // The application replaces the dedicated Worker on restore. Also make
+    // the checkpoint cross an actual structured storage boundary.
+    const old = worker;
+    worker = new Worker(url, { type: 'module' });
+    old.terminate();
     generation++;
+    listen(worker, generation);
     last = sequence = 0;
     await issue(
-      { type: 'init', scenario: branch.scenario, budget, generation, resume: branch.snapshot },
+      structuredClone({
+        type: 'init' as const,
+        scenario: branch.scenario,
+        budget,
+        generation,
+        resume: branch.snapshot,
+      }),
       (f) => f.tick === target,
     );
     for (let i = 0; i < 8; i++) {

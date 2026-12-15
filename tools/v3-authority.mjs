@@ -20,12 +20,12 @@ const server = await preview({
   configFile: false,
   root: 'apps/web',
   base: '/BattleLab/',
-  preview: { host: '127.0.0.1', port: 4195, strictPort: true },
+  preview: { host: '127.0.0.1', port: 4196, strictPort: true },
 });
-const url = 'http://127.0.0.1:4195/BattleLab/',
+const url = 'http://127.0.0.1:4196/BattleLab/',
   results = [];
 try {
-  for (const name of ['chromium', 'webkit']) {
+  for (const name of process.argv.includes('--webkit-only') ? ['webkit'] : ['chromium', 'webkit']) {
     const b = await (name === 'webkit'
       ? webkit.launch({ executablePath: process.env.WEBKIT_PATH })
       : chromium.launch({ executablePath: process.env.CHROMIUM_PATH }));
@@ -35,8 +35,17 @@ try {
         r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Clock checks</title>' }),
       );
       const errors = [];
-      p.on('pageerror', (e) => errors.push(e.message));
+      p.on('pageerror', (e) => {
+        console.error(e);
+        errors.push(e.message);
+      });
+      p.on('console', (m) => console.log(name, m.text()));
+      p.on('requestfailed', (r) => console.log(name, r.url(), r.failure()));
       await p.goto(url + 'clock.html');
+      await p.bringToFront();
+      await p.evaluate(() => {
+        document.body.textContent = 'Clock checks in progress';
+      });
       await p.addScriptTag({ content: (Array.isArray(bundle) ? bundle[0] : bundle).output[0].code });
       const runs = await p.evaluate(
         async (worker) =>
