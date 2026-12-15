@@ -4,6 +4,7 @@ import type { ArmyId, Drill, FormationPlacement, Mission, ScenarioV1, UnitTypeId
 
 export const DRILLS: Record<Drill, string> = {
   close: 'Keep ranks',
+  follow: 'Follow a moving banner',
   flexible: 'Adapt',
   patient: 'Wait for support',
   bold: 'Press on',

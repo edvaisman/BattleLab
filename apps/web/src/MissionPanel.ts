@@ -2,6 +2,10 @@ import {
   DRILLS,
   MISSION_NAMES,
   createMission,
+  comparisons,
+  comparisonId,
+  createComparison,
+  hasComparison,
   ladderSizes,
   missionCards,
   missionVariant,
@@ -61,6 +65,7 @@ const entrances: Record<Mission['opening'], string> = {
 };
 const drills: Record<Drill, string> = {
   close: 'Regroup as soon as spacing breaks.',
+  follow: 'Keep ranks but follow a nearby banner moving away. Return on loss of contact.',
   flexible: 'Allow small course changes near contact.',
   patient: 'Favor holding the objective when approached.',
   bold: 'Accept broken spacing and keep moving.',
@@ -469,6 +474,9 @@ export class MissionPanel {
       stats['Guard periods'] = count(g.stats.guarded);
       stats['Outside cover'] = count(g.stats.exposed);
     }
+    if (g.profile.drill === 'follow') stats['Followed banner'] = count(g.stats.followed);
+    if (f.isRouting || f.movement.withdrawn) stats['Reached exit'] = count(f.movement.withdrawn);
+    if (g.preceding >= 0) stats['In queue behind'] = w.formations[g.preceding].name;
     const list = node('stats');
     list.replaceChildren();
     for (const [label, value] of Object.entries(stats)) {
@@ -595,6 +603,7 @@ export class MissionPanel {
     const card = pick('preset').value as MissionId;
     const extra = sizes[card];
     const opt = read ? presetOptions(this.setup) : {};
+    const variants = comparisons.filter(([c]) => c === card);
     options(
       'size',
       card === 'district'
@@ -622,18 +631,28 @@ export class MissionPanel {
               ? { standard: 'Standard', large: extra }
               : { standard: 'Standard' },
     );
+    for (const [, key, label] of variants) {
+      const option = document.createElement('option');
+      option.value = key;
+      option.textContent = label;
+      pick('size').appendChild(option);
+    }
     const overlay = opt.bridge ? 'bridge' : opt.outriders ? 'outriders' : '';
     pick('size').value =
+      (read ? comparisonId(this.setup) : undefined) ??
       opt.district ??
       (overlay ? overlay + (opt.large ? '-large' : '') : extra && opt.large ? 'large' : 'standard');
     pick('opponent').value = opt.opponent ?? 'mounted';
     pick('count').value = String(opt.opponents ?? 250);
-    visible('size', !!extra);
+    visible('size', !!extra || variants.length > 0);
     visible('opponent', card === 'relay');
     this.scenarioInfo();
   }
   private fresh() {
-    return createMission(pick('preset').value as MissionId, {
+    const card = pick('preset').value as MissionId,
+      key = pick('size').value;
+    if (hasComparison(card, key)) return createComparison(card, key);
+    return createMission(card, {
       large: pick('size').value.endsWith('large'),
       bridge: pick('size').value.startsWith('bridge'),
       outriders: pick('size').value.startsWith('outriders'),

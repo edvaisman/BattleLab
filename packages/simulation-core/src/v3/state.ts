@@ -12,6 +12,7 @@ export interface Contact {
   signal: boolean;
   mounted?: boolean;
   firstSeen?: number;
+  movingAwayUntil?: number;
 }
 export interface Crew {
   first: number; // four existing members, including a driver and a reserve
@@ -79,6 +80,7 @@ export interface Company {
     blocks: number;
     guarded: number;
     guardTravel: number;
+    followed: number;
     exposed: number;
     warned: number;
     close: number;
@@ -174,6 +176,7 @@ export function company(
       blocks: 0,
       guarded: 0,
       guardTravel: 0,
+      followed: 0,
       exposed: 0,
       warned: 0,
       close: 0,

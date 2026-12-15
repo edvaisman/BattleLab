@@ -33,7 +33,18 @@ export function observe(w: BattleSimulation, s: MissionState, f: Group) {
       record(s, w.tick, f.index, 'contact', 'Opposing banner in view');
     }
     const signal = s.groups[best.index].profile.stock > 0;
-    const firstSeen = old?.seen && old.group === best.index ? (old.firstSeen ?? old.tick) : w.tick;
+    const same = old?.seen && old.group === best.index;
+    const firstSeen = same ? (old.firstSeen ?? old.tick) : w.tick;
+    // Compare two observed locations of the same flag. A change of
+    // distance alone could reflect movement by the observer.
+    let movingAwayUntil = same ? (old.movingAwayUntil ?? 0) : 0;
+    if (same && w.tick > old.tick && w.tick - old.tick <= 24) {
+      const dx = old.x - x,
+        dz = old.z - z;
+      const away = dx * (best.centroidX - old.x) + dz * (best.centroidZ - old.z);
+      if (away > Math.sqrt(dx * dx + dz * dz) * 0.045 * (w.tick - old.tick)) movingAwayUntil = w.tick + 26;
+      else if (away < 0) movingAwayUntil = 0;
+    }
     g.contact = {
       group: best.index,
       tick: w.tick,
@@ -43,6 +54,7 @@ export function observe(w: BattleSimulation, s: MissionState, f: Group) {
       signal,
       mounted: s.groups[best.index].riding,
       firstSeen,
+      movingAwayUntil,
     };
     return;
   }

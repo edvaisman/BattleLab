@@ -96,6 +96,7 @@ export interface Observation {
   drift: number;
   /** A column cannot regain its full frontage until the tail clears. */
   passage?: boolean;
+  receding?: boolean;
   deferReform?: boolean;
 }
 export interface Proposal {
@@ -153,6 +154,19 @@ const candidates: readonly Candidate[] = [
   { order: 'join', reason: 'Move to assigned ground', rate: () => 0.12 },
   { order: 'join', reason: 'Clear the passage before reforming', rate: (o) => (o.passage ? 0.87 : 0) },
   { order: 'hold', reason: 'Assigned ground reached', rate: (o) => (o.atGoal ? 0.46 : 0) },
+  {
+    order: 'contest',
+    reason: 'Nearby banner moving away',
+    rate: (o) =>
+      o.profile.drill === 'follow' &&
+      o.defending &&
+      o.receding &&
+      o.gap !== null &&
+      o.gap < 38 &&
+      o.energy > 0.28
+        ? 0.62
+        : 0,
+  },
   {
     order: 'contest',
     reason: 'Visible rival inside our objective',
@@ -219,7 +233,11 @@ const candidates: readonly Candidate[] = [
     rate: (o) =>
       !o.deferReform &&
       o.cohesion <
-        (o.profile.drill === 'close' ? 0.66 : o.profile.drill === 'bold' ? 0.23 : 0.38) +
+        (o.profile.drill === 'close' || o.profile.drill === 'follow'
+          ? 0.66
+          : o.profile.drill === 'bold'
+            ? 0.23
+            : 0.38) +
           o.discipline * 0.0006
         ? 0.78
         : 0,

@@ -41,6 +41,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     atGoal: distance(f, g.goalX, g.goalZ) < Math.max(2, Math.min(m.radius * 0.22, f.depth * 0.25)),
     contestable: !!c?.seen && inZone(zone, c.x, c.z) && distance(f, zone.x, zone.z) <= zone.radius * 1.25,
     gap: c?.seen ? distance(f, c.x, c.z) : null,
+    receding: !!(c?.seen && (c.movingAwayUntil ?? 0) > w.tick),
     hasTokens: g.tokens > 0,
     blocked: !!gate && m.opening === 'sealed' && distance(f, 0, w.terrain.fortLineZ + 10) < 16,
     pressured: g.pressureUntil > w.tick && w.tick - g.pressureSince >= reaction,
@@ -85,6 +86,7 @@ function issue(
   }
   if (w.tick < g.until) g.stats.interrupts++;
   const old = g.intent;
+  if (p.order === 'contest' && o.receding && o.defending && g.profile.drill === 'follow') g.stats.followed++;
   if (old === 'guard' && p.order !== 'guard') g.panelReady = w.tick + 30;
   if (p.order === 'guard') {
     g.stats.guarded++;
@@ -441,8 +443,11 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   if (f.armyId === 1 && mission.kind === 'hold' && order !== 'return' && order !== 'leave' && !quiet) {
     // A visiting group reversing course must not pull the whole garrison outside.
     const range = distance2(x - mission.x, z - mission.z);
-    if (range > mission.radius * 0.91) {
-      const scale = (mission.radius * 0.91) / range;
+    const follow =
+      p.drill === 'follow' && order === 'contest' && contact?.seen && (contact.movingAwayUntil ?? 0) > w.tick;
+    const bound = mission.radius * 0.91 + (follow && !t.enclosure ? 18 : 0);
+    if (range > bound) {
+      const scale = bound / range;
       x = mission.x + (x - mission.x) * scale;
       z = mission.z + (z - mission.z) * scale;
     }

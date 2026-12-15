@@ -364,7 +364,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       if (f.drill !== undefined)
         variant.drill = option(
           f.drill,
-          ['close', 'flexible', 'patient', 'bold', 'pairs', 'variable'],
+          ['close', 'flexible', 'patient', 'bold', 'pairs', 'variable', 'follow'],
           'drill',
           errors,
         );

@@ -1,5 +1,7 @@
 import {
   createMission,
+  comparisonId,
+  createComparison,
   isMissionId,
   ladderSizes,
   parseScenarioJson,
@@ -52,7 +54,7 @@ export function presetOptions(s: ScenarioV1): MissionOptions {
 }
 
 export function presetId(s: ScenarioV1): MissionId | null {
-  const id = s.id.slice(3);
+  const id = comparisonId(s) ? s.id.split('_')[1] : s.id.slice(3);
   return s.mission && s.id.startsWith('v3_') && isMissionId(id) ? id : null;
 }
 
@@ -65,15 +67,23 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   const n = Number(q.get('size') ?? 250);
   if (!Object.hasOwn(opponents, opponent) || !ladderSizes.some((k) => k === n))
     throw new Error('Unknown ladder variant');
-  const s = createMission(id, {
-    large: q.get('large') === '1',
-    bridge: q.get('bridge') === '1',
-    outriders: q.get('outriders') === '1',
-    district:
-      q.get('district') === 'expanded' ? 'expanded' : q.get('district') === 'village' ? 'village' : undefined,
-    opponent: opponent as Opponent,
-    opponents: n,
-  });
+  const custom = q.get('case');
+  const s =
+    custom !== null
+      ? createComparison(id, custom)
+      : createMission(id, {
+          large: q.get('large') === '1',
+          bridge: q.get('bridge') === '1',
+          outriders: q.get('outriders') === '1',
+          district:
+            q.get('district') === 'expanded'
+              ? 'expanded'
+              : q.get('district') === 'village'
+                ? 'village'
+                : undefined,
+          opponent: opponent as Opponent,
+          opponents: n,
+        });
   if (q.has('seed')) {
     const seed = Number(q.get('seed'));
     if (!Number.isSafeInteger(seed) || seed < 0 || seed > 2147483647) throw new Error('Invalid seed');
@@ -115,7 +125,11 @@ export function presetLink(base: string, s: ScenarioV1) {
   const id = presetId(s);
   if (!id) return null;
   root.searchParams.set('mission', id);
-  const { large, opponent, opponents, district, bridge, outriders } = presetOptions(s);
+  const custom = comparisonId(s);
+  if (custom) root.searchParams.set('case', custom);
+  const { large, opponent, opponents, district, bridge, outriders } = custom
+    ? ({} as MissionOptions)
+    : presetOptions(s);
   if (bridge) root.searchParams.set('bridge', '1');
   if (outriders) root.searchParams.set('outriders', '1');
   if (district) root.searchParams.set('district', district);
