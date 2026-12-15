@@ -408,8 +408,15 @@ export class MissionPanel {
           ' / ' +
           g.crews.length +
           ' platforms staffed. ' +
-          g.crews.filter((a) => a.ready >= 20).length +
-          ' ready.'
+          g.crews.filter((a) => a.ready >= 20 && a.availableAt <= w.tick).length +
+          ' ready. ' +
+          g.crews.filter((c) => c.passenger >= 0).length +
+          ' aboard. ' +
+          g.crews.filter((c) => c.stopped).length +
+          ' parked.'
+        : '',
+      g.stats.donated || g.stats.received
+        ? 'Tokens sent ' + g.stats.donated + ' · received ' + g.stats.received + '.'
         : '',
       g.released ? '' : 'Waiting for the general.',
     ].filter(Boolean);

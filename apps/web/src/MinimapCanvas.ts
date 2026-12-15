@@ -154,7 +154,7 @@ export class MinimapCanvas {
     for (let i = 0; i < sim.agentCount; i += step) {
       const id = sim.identityPacked[i];
       const life = unpackLifecycle(id);
-      if (life > LifecycleState.ROUTING) continue;
+      if (life > LifecycleState.ROUTING || sim.mission?.carried[i]) continue;
       const wx = sim.kinematicsA[i * 4];
       const wz = sim.kinematicsA[i * 4 + 1];
       const px = ((wx + t.halfW) / t.width) * s;

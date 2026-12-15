@@ -7,7 +7,7 @@ import {
   withLifecycle,
   type FormationRuntimeState as Group,
 } from '../types.js';
-import { stepAngleToward } from '../formationMath.js';
+import { updateCrews, shareTokens } from './platforms.js';
 import { inZone, scoreTick, resultText, type Pair } from './objective.js';
 import { MarkerGame, VISITED, IN_RANGE } from './markers.js';
 import { direct, guide } from './orders.js';
@@ -54,8 +54,8 @@ function start(w: BattleSimulation, m: Mission) {
       w.attackCooldown[id] = (j % 9) / 20;
     }
     for (const crew of g.crews) {
-      crew.x = w.kinematicsA[crew.first * 4];
-      crew.z = w.kinematicsA[crew.first * 4 + 1];
+      crew.x = w.kinematicsA[(crew.first + 3) * 4];
+      crew.z = w.kinematicsA[(crew.first + 3) * 4 + 1];
     }
     return g;
   });
@@ -67,6 +67,7 @@ function start(w: BattleSimulation, m: Mission) {
 export class MissionRules {
   current: MissionState;
   readonly flags: Uint8Array;
+  readonly carried: Uint8Array;
   private readonly game: MarkerGame;
   private readonly council = new Council();
   constructor(
@@ -74,6 +75,7 @@ export class MissionRules {
     readonly spec: Mission,
   ) {
     this.flags = new Uint8Array(w.agentCount);
+    this.carried = new Uint8Array(w.agentCount);
     this.game = new MarkerGame(w.agentCount);
     this.current = start(w, spec);
     this.count(w, false);
@@ -84,6 +86,12 @@ export class MissionRules {
   restore(s: MissionState, flags: Uint8Array) {
     this.current = structuredClone(s);
     this.flags.set(flags);
+    this.refreshSeats();
+  }
+  refreshSeats() {
+    this.carried.fill(0);
+    for (const g of this.current.groups)
+      for (const c of g.crews) if (c.passenger >= 0) this.carried[c.passenger] = 1;
   }
   queue(w: BattleSimulation, index: number, order: Directive) {
     const f = w.formations[index];
@@ -176,6 +184,10 @@ export class MissionRules {
   }
   finish(w: BattleSimulation) {
     this.game.step(w, this.current, this.flags);
+    for (const f of w.formations) {
+      if (this.current.groups[f.index].crews.length) updateCrews(w, this.current, f, this.carried);
+      shareTokens(w, this.current, f, this.carried);
+    }
     this.count(w, true);
   }
   private count(w: BattleSimulation, advance: boolean) {
@@ -242,7 +254,6 @@ export class MissionRules {
           this.flags[i] |= VISITED;
         }
       }
-      if (advance && g.crews.length) this.updateCrews(w, f);
     }
     if (!advance) return;
     if (active && strip > 0) {
@@ -288,48 +299,6 @@ export class MissionRules {
     if (score.reason) {
       w.winnerArmyId = score.winner;
       record(s, w.tick, -1, 'result', resultText[score.reason]);
-    }
-  }
-  private updateCrews(w: BattleSimulation, f: Group) {
-    for (const c of this.current.groups[f.index].crews) {
-      let n = 0,
-        x = 0,
-        z = 0;
-      for (let i = c.first; i < c.first + 4; i++) {
-        const j = i * 4;
-        if (
-          unpackLifecycle(w.identityPacked[i]) !== LifecycleState.ALIVE ||
-          (w.kinematicsA[j] - c.x) ** 2 + (w.kinematicsA[j + 1] - c.z) ** 2 > 144
-        )
-          continue;
-        x += w.kinematicsA[j];
-        z += w.kinematicsA[j + 1];
-        n++;
-      }
-      if (c.active >= 2 && n < 2)
-        record(this.current, w.tick, f.index, 'crew', 'Platform stopped. Too few operators nearby.');
-      c.active = n;
-      if (n < 2) {
-        c.speed = c.ready = 0;
-        c.stalled++;
-        continue;
-      }
-      const dx = x / n - c.x,
-        dz = z / n - c.z,
-        d = Math.hypot(dx, dz);
-      if (d > 0.27) c.angle = stepAngleToward(c.angle, Math.atan2(dx, dz), 0.09);
-      c.speed = Math.min(5, c.speed + 0.4, 4 * d);
-      const dest = w.terrain.resolveObstacles(
-        c.x + Math.sin(c.angle) * c.speed * 0.05,
-        c.z + Math.cos(c.angle) * c.speed * 0.05,
-        1.65,
-        c.z,
-        c.x,
-      );
-      if (dest.hitObstacle) c.stalled++;
-      c.x = dest.x;
-      c.z = dest.z;
-      c.ready = c.speed < 0.9 ? Math.min(20, c.ready + 1) : 0;
     }
   }
 }

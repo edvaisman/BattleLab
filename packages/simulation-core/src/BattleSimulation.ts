@@ -169,7 +169,7 @@ export class BattleSimulation {
 
     this.spawnFormations();
     if (this.scenario.mission) this.mission = new MissionRules(this, this.scenario.mission);
-    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
+    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount, this.mission?.carried);
 
     if (recordHistory) this.checkpoint();
   }
@@ -379,7 +379,7 @@ export class BattleSimulation {
     }
 
     // 2. Rebuild O(N) sparse dirty-cell counting-sort spatial grid
-    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
+    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount, this.mission?.carried);
 
     if (this.mission) {
       const { spec, current } = this.mission;
@@ -893,6 +893,7 @@ export class BattleSimulation {
       if (this.attackCooldown[i] > 0) {
         this.attackCooldown[i] = Math.max(0, this.attackCooldown[i] - dt);
       }
+      if (this.mission?.carried[i]) continue;
 
       // Compute world slot position
       const s = this.slotIndex[i];
@@ -2090,7 +2091,7 @@ export class BattleSimulation {
       });
     }
     this.recentEvents.length = 0;
-    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount);
+    this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount, this.mission?.carried);
   }
 
   /** Includes immutable world inputs plus all future-affecting state, excluding derived caches and UI events. */

@@ -20,6 +20,15 @@ export interface Crew {
   speed: number;
   ready: number;
   stalled: number;
+  /** Station assignments are local offsets. The seat references a person ID. */
+  operator: number;
+  driver: number;
+  passenger: number;
+  boardAfter: number;
+  availableAt: number;
+  stopped: boolean;
+  assisted: boolean;
+  uses: number;
 }
 export interface Company {
   profile: Profile;
@@ -64,6 +73,13 @@ export interface Company {
     decisions: number;
     engaged: number;
     peakError: number;
+    loaded: number;
+    unloaded: number;
+    abandoned: number;
+    replacements: number;
+    donated: number;
+    received: number;
+    transferredAt: number;
   };
 }
 
@@ -114,6 +130,14 @@ export function company(
       speed: 0,
       ready: 0,
       stalled: 0,
+      operator: 0,
+      driver: 1,
+      passenger: -1,
+      boardAfter: 0,
+      availableAt: 0,
+      stopped: false,
+      assisted: false,
+      uses: 0,
     })),
     stats: {
       spent: 0,
@@ -128,6 +152,13 @@ export function company(
       decisions: 0,
       engaged: 0,
       peakError: 0,
+      loaded: 0,
+      unloaded: 0,
+      abandoned: 0,
+      replacements: 0,
+      donated: 0,
+      received: 0,
+      transferredAt: -1,
     },
   };
 }
@@ -144,6 +175,7 @@ export interface Entry {
     | 'result'
     | 'reserve'
     | 'crew'
+    | 'transfer'
     | 'mobility'
     | 'blocked'
     | 'reject'

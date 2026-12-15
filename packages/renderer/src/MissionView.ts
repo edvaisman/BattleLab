@@ -219,7 +219,19 @@ export class MissionView {
         box(0, 0.7, 0, 1.65, 0.65, 2.75, staffed ? paint : 0x635d56);
         box(0, 1.35, 0.55, 1.45, 0.7, 1.15, 0x526365);
         box(0, 1.77, 0.55, 1.65, 0.2, 1.35, staffed ? paint : 0x635d56);
-        box(0, 1.18, -0.62, 1.15, 0.3, 0.75, !staffed ? 0x453b38 : crew.ready >= 20 ? 0xd3e19c : 0xe4bf79);
+        box(
+          0,
+          1.18,
+          -0.62,
+          1.15,
+          0.3,
+          0.75,
+          !staffed ? 0x453b38 : crew.ready >= 20 && crew.availableAt <= w.tick ? 0xd3e19c : 0xe4bf79,
+        );
+        if (crew.passenger >= 0) {
+          box(0, 1.56, -0.62, 0.6, 0.57, 0.45, paint);
+          box(0, 2, -0.62, 0.41, 0.37, 0.4, 0xdcbd91);
+        }
         for (const side of [-1, 1]) {
           box(side * 0.87, 0.38, -0.82, 0.27, 0.76, 0.74, 0x20252a);
           box(side * 0.87, 0.38, 0.8, 0.27, 0.76, 0.74, 0x20252a);
@@ -227,7 +239,7 @@ export class MissionView {
       }
       if (!close || g.intent !== 'guard' || !g.profile.panel) continue;
       for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
-        if (unpackLifecycle(w.identityPacked[i]) !== LifecycleState.ALIVE) continue;
+        if (unpackLifecycle(w.identityPacked[i]) !== LifecycleState.ALIVE || w.mission!.carried[i]) continue;
         const k = i * 4,
           b = w.kinematicsB,
           p = w.prevPose,

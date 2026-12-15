@@ -15,7 +15,7 @@ export const VISITED = 1,
   PLAYED = 4,
   IN_RANGE = 8;
 const active = (w: BattleSimulation, i: number) =>
-  unpackLifecycle(w.identityPacked[i]) === LifecycleState.ALIVE;
+  unpackLifecycle(w.identityPacked[i]) === LifecycleState.ALIVE && !w.mission?.carried[i];
 
 /** The board uses moving color tokens. Solve relative motion over one
  * normalized step so passing through an avatar also counts as contact. */
@@ -40,15 +40,9 @@ export function canPlay(g: Company, participant: number, remaining: number, cool
     g.intent === 'reform'
   )
     return false;
+  const c = g.crews[participant >> 2];
+  if (c) return c.active >= 2 && c.operator === (participant & 3) && c.ready >= 20 && c.availableAt <= tick;
   if (g.profile.role === 'team' && g.active > 1 && (participant & 1) !== (Math.floor(tick / 30) & 1))
-    return false;
-  if (
-    g.crews.length &&
-    (participant >= g.crews.length * 4 ||
-      participant % 4 !== 0 ||
-      g.crews[participant / 4].active < 2 ||
-      g.crews[participant / 4].ready < 20)
-  )
     return false;
   return true;
 }
@@ -152,6 +146,12 @@ export class MarkerGame {
             w.ammo[i]--;
             g.tokens--;
             g.stats.spent++;
+            const crew = g.crews[j >> 2];
+            if (crew) {
+              crew.availableAt = w.tick + p.interval;
+              crew.uses++;
+              if (crew.stopped) crew.assisted = true;
+            }
             markParticipation(g, i, flags);
             flags[i] |= PLAYED;
             if (!g.riding) w.animLive[k] = AnimClipId.SHOOT;

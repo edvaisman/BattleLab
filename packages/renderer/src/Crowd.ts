@@ -313,7 +313,7 @@ export class Crowd {
           if (!this.frustum.intersectsSphere(this.sphere)) continue;
           const distance = pos.distanceTo(camera.position);
           const dead = state === LifecycleState.DEAD;
-          if (dead && g.unit === 'cavalry' && sim.mission) {
+          if (sim.mission?.carried[i] || (dead && g.unit === 'cavalry' && sim.mission)) {
             this.hidden++;
             continue;
           }

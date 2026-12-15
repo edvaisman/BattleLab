@@ -229,6 +229,7 @@ export function applyFrame(
         }
     }
     view.mission.current = frame.mission;
+    view.mission.refreshSeats();
     view.mission.spec.orders = frame.tape;
   }
   view.tick = frame.tick;

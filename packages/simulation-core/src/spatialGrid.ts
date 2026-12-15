@@ -50,7 +50,7 @@ export class SpatialGrid {
     return { cx, cz };
   }
 
-  rebuild(kinematicsA: Float32Array, identityPacked: Uint32Array, agentCount: number): void {
+  rebuild(kinematicsA: Float32Array, identityPacked: Uint32Array, agentCount: number, carried?: Uint8Array): void {
     // 1. Sparse clear previously occupied cells
     for (let u = 0; u < this.usedCount; u++) {
       const cell = this.usedCells[u];
@@ -71,7 +71,7 @@ export class SpatialGrid {
     for (let i = 0; i < agentCount; i++) {
       const id = identityPacked[i];
       const life = unpackLifecycle(id);
-      if (life > LifecycleState.ROUTING) {
+      if (life > LifecycleState.ROUTING || carried?.[i]) {
         this.agentCell[i] = -1;
         continue;
       }

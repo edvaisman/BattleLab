@@ -3,7 +3,7 @@ import { validateScenario, type ScenarioV1 } from '@battlelab/scenario-schema';
 
 // Local checkpoints retain the typed representation. Only scenario JSON with
 // validated, dated orders is portable across builds. Never import a snapshot.
-const FORMAT = 'battlelab-v3.0-candidate.1';
+const FORMAT = 'battlelab-v3.0-candidate.2';
 export interface Checkpoint {
   format: string;
   written: number;
