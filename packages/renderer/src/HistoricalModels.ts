@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { articulation } from './ProceduralUnitGeometry.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { packLoader } from './PackLoader.js';
 import { UNIT_CATALOG, FACTION_CATALOG, type ModelKit, type UnitTypeId } from '@battlelab/scenario-schema';
 
 export type Kit = ModelKit;
@@ -26,7 +26,7 @@ export function kitFor(faction: string, unit: UnitTypeId): Kit | undefined {
 
 export async function loadKit(kit: Kit) {
   const url = new URL('packs/0ad/' + kit + '.glb', document.baseURI);
-  const { scene } = await new GLTFLoader().loadAsync(url.href);
+  const { scene } = await packLoader().loadAsync(url.href);
   return [0, 1, 2].map((lod) => {
     const mesh = scene.getObjectByName('LOD' + lod) as THREE.Mesh<
       THREE.BufferGeometry,

@@ -8,6 +8,7 @@ export class DisplayMotion {
   readonly previousHeight: Float32Array;
   readonly previousFall: Float32Array;
   readonly previousBlend: Float32Array;
+  readonly crews?: Array<{ x: number; z: number; angle: number }>;
   // A one-tick action can occur between published frames. Retain it in
   // simulation seconds so a pause freezes the gesture along with the crowd.
   readonly gestureStart?: Float32Array;
@@ -17,7 +18,10 @@ export class DisplayMotion {
     this.previousHeight = new Float32Array(view.agentCount);
     this.previousFall = new Float32Array(view.agentCount);
     this.previousBlend = new Float32Array(view.agentCount);
-    if (view.formations.some((f) => UNIT_CATALOG[f.unitType].role === 'ranged'))
+    this.crews = view.mission?.current.groups.flatMap((g) =>
+      g.crews.map(({ x, z, angle }) => ({ x, z, angle })),
+    );
+    if (view.mission || view.formations.some((f) => UNIT_CATALOG[f.unitType].role === 'ranged'))
       this.gestureStart = new Float32Array(view.agentCount).fill(-Infinity);
     this.centers = view.formations.map((f) => ({
       fromX: f.centroidX,

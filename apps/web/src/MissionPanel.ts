@@ -1,0 +1,658 @@
+import {
+  DRILLS,
+  MISSION_NAMES,
+  createMission,
+  ladderSizes,
+  missionCards,
+  missionVariant,
+  validateScenario,
+  type Directive,
+  type Drill,
+  type Duty,
+  type Mission,
+  type MissionId,
+  type Rider,
+  type ScenarioV1,
+  type Opponent,
+} from '@battlelab/scenario-schema';
+import { labels, resultText, type BattleSimulation, type SimSnapshot } from '@battlelab/simulation-core';
+import { Recovery, validCheckpoint } from './recovery.js';
+import { missionLink, opponents, presetId, presetOptions } from './missionLinks.js';
+import { MissionMap } from './missionMap.js';
+import type { Driver } from './driver.js';
+import markup from './mission.html?raw';
+import './mission.css';
+
+const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const node = <T extends HTMLElement = HTMLElement>(name: string) => el<T>('m-' + name);
+const say = (key: string, text: string) => {
+  node(key).textContent = text;
+};
+const input = (key: string) => node<HTMLInputElement>(key);
+const pick = (key: string) => node<HTMLSelectElement>(key);
+function options(key: string, values: Record<string, string>) {
+  const select = pick(key);
+  select.replaceChildren(...Object.entries(values).map(([id, label]) => new Option(label, id)));
+}
+function visible(key: string, show: boolean) {
+  node(key).parentElement!.hidden = !show;
+}
+const count = (n: number) => n.toLocaleString('en-US');
+const percent = (n: number) => Math.round(100 * n) + '%';
+const seconds = (ticks: number) => (ticks / 20).toFixed(1) + 's';
+const clock = (ticks: number) =>
+  Math.floor(ticks / 1200) + ':' + String(Math.floor(ticks / 20) % 60).padStart(2, '0');
+const entrances: Record<Mission['opening'], string> = {
+  contest: 'Closed at first',
+  open: 'One, then two',
+  double: 'Two open',
+  sealed: 'Sealed',
+  switch: 'Timed switch',
+};
+const drills: Record<Drill, string> = {
+  close: 'Regroup as soon as spacing breaks.',
+  flexible: 'Allow small course changes near contact.',
+  patient: 'Favor holding the objective when approached.',
+  bold: 'Accept broken spacing and keep moving.',
+  pairs: 'Rotate a team’s active pairs when in range.',
+};
+const assignments: Record<Duty, string> = {
+  line: 'Main group',
+  wing: 'Wing',
+  reserve: 'Reserve',
+  relief: 'Relief',
+};
+const roles: Record<Rider, string> = { outrider: 'Outrider', warden: 'Warden' };
+const sizes: Partial<Record<MissionId, string>> = {
+  ridge: '10,000',
+  crossroads: '8,000',
+  gate: '9,000',
+  district: '4,000 + 120 vehicles',
+};
+type Tab = 'overview' | 'groups' | 'settings' | 'replay';
+type Hooks = {
+  select: (i: number) => void;
+  focus: (i: number) => void;
+  load: (s: ScenarioV1, resume?: SimSnapshot) => void;
+  edit: (s: ScenarioV1) => void;
+  pause: () => void;
+  play: () => void;
+  download: (filename: string, data: string, type: string) => void;
+  metrics: () => Record<string, unknown>;
+};
+
+function explain(m: Mission, side: string[]) {
+  const margin = 'A lead requires over 10% more people inside. A tie resets the timer.';
+  if (m.kind === 'passage')
+    return (
+      side[0] +
+      ' must bring half its starting roster into the circle before time runs out. Each arrival counts once.'
+    );
+  if (m.kind === 'control')
+    return (
+      'Either side can win by leading in the gold circle for ' + m.sustain + ' continuous seconds. ' + margin
+    );
+  return (
+    side[0] +
+    ' needs ' +
+    m.sustain +
+    ' continuous seconds in the lead. ' +
+    side[1] +
+    ' must lead at the deadline. ' +
+    margin
+  );
+}
+
+export class MissionPanel {
+  private readonly dialog = document.createElement('dialog');
+  readonly storage = new Recovery();
+  private sim!: BattleSimulation;
+  private selected = 0;
+  private setup!: ScenarioV1;
+  private readonly map: MissionMap;
+  private readonly launch = el<HTMLButtonElement>('mission-open');
+  private readonly tabs: NodeListOf<HTMLButtonElement>;
+  private section: Tab = 'overview';
+  private locked = false;
+  private confirmed = false;
+  private prepared?: Promise<string>;
+
+  constructor(
+    private readonly driver: Driver,
+    private hooks: Hooks,
+  ) {
+    this.dialog.id = 'mission-panel';
+    this.dialog.setAttribute('aria-labelledby', 'mission-title');
+    this.dialog.innerHTML = markup;
+    document.body.appendChild(this.dialog);
+    this.tabs = this.dialog.querySelectorAll<HTMLButtonElement>('[data-page]');
+    for (const tab of this.tabs) tab.onclick = () => this.show(tab.dataset.page as Tab);
+    this.map = new MissionMap(node<HTMLCanvasElement>('map'), (i) => this.choose(i));
+    this.launch.onclick = () => this.open();
+    el('mission-close').onclick = () => this.dialog.close();
+    this.dialog.onclose = () => {
+      this.confirmed = false;
+    };
+    node('play').onclick = () => {
+      this.dialog.close();
+      this.hooks.play();
+    };
+    el('mission-clone').onclick = () => {
+      const s = missionVariant(this.setup);
+      s.name = s.name.slice(0, 89) + ' · V3';
+      this.hooks.load(s);
+      this.open('settings');
+    };
+    el('restore-mission').onclick = () => this.restore();
+    pick('group').onchange = () => this.choose(Number(pick('group').value));
+    node('focus').onclick = () => {
+      this.hooks.focus(this.selected);
+      this.dialog.close();
+    };
+    node('inspect').onclick = () => this.choose(this.selected);
+    for (const b of this.dialog.querySelectorAll<HTMLButtonElement>('[data-order]'))
+      b.onclick = () => this.order(b.dataset.order as Directive);
+    options('goal', MISSION_NAMES);
+    options('opening', entrances);
+    options('drill', DRILLS);
+    options('duty', assignments);
+    options('rider', roles);
+    options('preset', Object.fromEntries(missionCards.map((c) => [c.id, c.name])));
+    options('opponent', opponents);
+    options('count', Object.fromEntries(ladderSizes.map((n) => [n, count(n)])));
+    pick('preset').onchange = () => this.loadOptions(false);
+    pick('opponent').onchange = () => this.scenarioInfo();
+    pick('count').onchange = () => this.scenarioInfo();
+    pick('size').onchange = () => this.scenarioInfo();
+    pick('goal').onchange = () => this.setupDescription();
+    input('sustain').oninput = () => this.setupDescription();
+    pick('drill').onchange = () => this.drillInfo();
+    node('apply-group').onclick = () => this.edit(true);
+    node('apply').onclick = () => this.edit(false);
+    node('load').onclick = () => {
+      const s = this.fresh();
+      this.hooks.load(s);
+      this.show('overview');
+      say('feedback', 'Loaded a fresh roster.');
+    };
+    node('save').onclick = () => {
+      this.hooks.pause();
+      say('feedback', 'Saving this tick…');
+    };
+    node('resume').onclick = () => this.restore();
+    node('export').onclick = () => el('export-scenario-btn').click();
+    node('import').onclick = () => {
+      this.dialog.close();
+      el('import-scenario-btn').click();
+    };
+    node('report').onclick = () => this.report();
+    node('copy').onclick = () => void this.copy();
+    input('url').onclick = () => input('url').select();
+    void this.storage.inspect().then(() => this.recoveryStatus());
+  }
+  get openNow() {
+    return this.dialog.open;
+  }
+  private open(page: Tab = 'overview') {
+    this.hooks.pause();
+    if (!this.dialog.open) this.dialog.showModal();
+    this.show(page);
+  }
+  private show(page: Tab) {
+    this.section = page;
+    this.confirmed = false;
+    for (const b of this.tabs) {
+      const active = b.dataset.page === page;
+      el('mission-' + b.dataset.page).hidden = !active;
+      b.setAttribute('aria-pressed', String(active));
+    }
+    this.dialog.querySelector<HTMLElement>('.m-scroll')!.scrollTop = 0;
+    say('feedback', this.sim.winnerArmyId >= 0 ? 'Result recorded' : 'Paused at ' + clock(this.sim.tick));
+    if (page === 'settings') this.configure();
+    if (page === 'replay') this.prepareLink();
+    if (page === 'groups') this.fillGroup();
+    this.tick(true);
+  }
+  reset(s: ScenarioV1, sim: BattleSimulation, index: number) {
+    this.sim = sim;
+    this.selected = index;
+    this.setup = s;
+    this.prepared = undefined;
+    const enabled = !!sim.mission;
+    el('briefing').classList.toggle('has-mission', enabled);
+    el('mission-clone').hidden = enabled;
+    this.launch.hidden = !enabled;
+    document.body.classList.toggle('v3', enabled);
+    document.querySelector('.version-tag')!.textContent = enabled ? 'V3' : 'V2.1';
+    if (!enabled) {
+      this.dialog.close();
+      return;
+    }
+    el('mission-title').textContent = s.name;
+    options(
+      'group',
+      Object.fromEntries(sim.formations.map((f, i) => [i, s.armies[f.armyId].name + ' · ' + f.name])),
+    );
+    this.configure();
+    this.fillGroup();
+    this.tick(true);
+  }
+  lock(on: boolean) {
+    this.locked = on;
+    node<HTMLFieldSetElement>('environment').disabled = on;
+    node('readonly').hidden = !on;
+    node('group-setup').hidden = on;
+    el<HTMLButtonElement>('mission-clone').disabled = on;
+  }
+  setSelection(index: number) {
+    if (index === this.selected) return;
+    this.selected = index;
+    this.confirmed = false;
+    if (this.sim?.mission) this.fillGroup();
+  }
+  private choose(i: number) {
+    this.setSelection(i);
+    this.hooks.select(i);
+    this.show('groups');
+  }
+  private order(order: Directive) {
+    if (order === 'leave' && !this.confirmed) {
+      say('feedback', 'Tap Withdraw again to leave permanently.');
+      this.confirmed = true;
+      return;
+    }
+    this.confirmed = false;
+    this.prepared = undefined;
+    this.driver.action({ type: 'order', order, index: this.selected });
+    say('feedback', 'Order queued for the next tick.');
+  }
+  tick(refresh = false) {
+    const w = this.sim;
+    if (!w?.mission) return;
+    const m = w.mission.spec,
+      state = w.mission.current,
+      s = state.score;
+    const armies = w.scenario.armies.map((a) => a.name);
+    const lead = s.leader === -1 ? 'Contested' : armies[s.leader];
+    const summary =
+      m.kind === 'passage'
+        ? count(s.arrived[0]) + ' / ' + count(Math.ceil(state.initial[0] / 2)) + ' reached'
+        : s.inside.map(count).join(' · ') + ' inside';
+    const remaining = Math.max(0, m.seconds * 20 - w.tick);
+    const compact = s.reason
+      ? s.winner === 2
+        ? 'Draw'
+        : armies[s.winner === 0 ? 0 : 1] + ' won'
+      : w.tick === 0
+        ? MISSION_NAMES[m.kind]
+        : summary + '   ' + clock(remaining);
+    const label = this.launch.querySelector('span')!;
+    if (label.textContent !== compact) label.textContent = compact;
+    if (!refresh || !this.dialog.open) return;
+    say(
+      'play',
+      w.winnerArmyId >= 0
+        ? 'Replay'
+        : w.tick < this.driver.history.last
+          ? 'Branch here'
+          : w.tick
+            ? 'Resume'
+            : 'Start',
+    );
+    if (this.section === 'groups') this.inspectGroup();
+    if (this.section === 'replay') this.recoveryStatus();
+    if (this.section !== 'overview') return;
+    this.map.paint(w, this.selected);
+    say('time', clock(remaining) + ' left');
+    say('kind', MISSION_NAMES[m.kind]);
+    say('rule', s.reason ? compact + '. ' + resultText[s.reason] : explain(m, armies));
+    const bars = node('score').querySelectorAll<HTMLElement>('i');
+    for (const a of [0, 1] as const) {
+      say('side' + a, armies[a]);
+      say('count' + a, count(s.inside[a]));
+      bars[a].style.background = this.setup.armies[a].primaryColor;
+      bars[a].style.width = percent(s.inside[a] / Math.max(1, s.inside[0] + s.inside[1]));
+    }
+    say(
+      'lead',
+      !s.inside[0] && !s.inside[1]
+        ? 'Empty circle'
+        : m.kind === 'passage'
+          ? summary
+          : s.leader === -1
+            ? lead
+            : lead + ' leads · ' + seconds(s.held),
+    );
+    say('reached', 'Ever inside ' + s.arrived.map(count).join(' / '));
+    const walls = w.terrain.fortifications,
+      n = walls.filter((b) => b.breached).length;
+    say(
+      'entrance',
+      !walls.length
+        ? ''
+        : m.opening === 'sealed'
+          ? 'Sealed fortress'
+          : (n ? n + ' open' + (n === 1 ? 'ing' : 'ings') : 'Gate closed') +
+            (state.gateCount ? ' · ' + state.gateCount + ' on the strip' : ''),
+    );
+    say('inspect', 'Inspect ' + w.formations[this.selected].name + '  ›');
+    const list = node('events');
+    list.replaceChildren();
+    for (const e of state.entries.slice(-10).reverse()) {
+      const row = document.createElement('li'),
+        time = document.createElement('time'),
+        note = document.createElement('span');
+      time.textContent = seconds(e.tick);
+      note.textContent = (e.group >= 0 ? w.formations[e.group].name + ' · ' : '') + e.text;
+      row.append(time, note);
+      list.appendChild(row);
+    }
+    if (!list.childElementCount) list.textContent = 'Start the game to see decisions here.';
+  }
+  private inspectGroup() {
+    const w = this.sim,
+      f = w.formations[this.selected],
+      m = w.mission!;
+    const state = m.current,
+      g = state.groups[this.selected],
+      c = g.contact;
+    const pending = m.spec.orders.slice(state.delivered).filter((o) => o.group === f.id);
+    say('role', w.scenario.armies[f.armyId].name + ' / ' + g.profile.role + ' / ' + DRILLS[g.profile.drill]);
+    say('order', !f.aliveCount ? (f.movement.withdrawn ? 'Withdrew' : 'Out of play') : labels[g.intent]);
+    say('why', g.reason + ' · ' + seconds(w.tick - g.since) + ' in this state');
+    const stats: Record<string, string> = {
+      Present: count(f.aliveCount) + ' / ' + count(f.initialCount),
+      Cohesion: percent(f.cohesion),
+      Energy: percent(f.avgStamina),
+      Morale: f.moraleBand,
+      Pressure: percent(g.strain),
+      'Slot error': f.movement.mismatch.toFixed(1),
+      Markers: count(g.tokens),
+      Played: count(g.stats.spent),
+      'Review count': count(g.stats.decisions),
+      Blocks: count(g.stats.blocks),
+      Reforms: count(g.stats.rejoined),
+      Delays: count(g.waits),
+    };
+    const list = node('stats');
+    list.replaceChildren();
+    for (const [label, value] of Object.entries(stats)) {
+      const entry = document.createElement('div'),
+        title = document.createElement('dt'),
+        v = document.createElement('dd');
+      title.textContent = label;
+      v.textContent = value;
+      entry.append(title, v);
+      list.appendChild(entry);
+    }
+    say(
+      'contact',
+      c
+        ? (c.seen ? 'Observed' : 'Last known') +
+            ' · ' +
+            w.formations[c.group].name +
+            ' at ' +
+            Math.round(c.x) +
+            ', ' +
+            Math.round(c.z) +
+            ' · ' +
+            seconds(w.tick - c.tick) +
+            ' ago'
+        : 'No current contact recorded.',
+    );
+    const detail = [
+      g.stuck ? 'Rechecking a blocked path.' : '',
+      g.profile.rider ? (g.riding ? 'Mounted.' : 'Continuing on foot.') : '',
+      g.crews.length
+        ? g.crews.filter((a) => a.active >= 2).length +
+          ' / ' +
+          g.crews.length +
+          ' platforms staffed. ' +
+          g.crews.filter((a) => a.ready >= 20).length +
+          ' ready.'
+        : '',
+      g.released ? '' : 'Waiting for the general.',
+    ].filter(Boolean);
+    say('extra', detail.join(' '));
+    node('extra').hidden = !detail.length;
+    say(
+      'lock',
+      pending.length
+        ? 'Next order · ' + pending[0].order + ' at tick ' + pending[0].tick
+        : g.lock
+          ? 'Manual control in effect.'
+          : 'Under local control.',
+    );
+    const disable = !f.aliveCount || f.isRouting || w.winnerArmyId >= 0 || m.spec.orders.length >= 512;
+    this.dialog.querySelectorAll<HTMLButtonElement>('[data-order]').forEach((b) => (b.disabled = disable));
+  }
+  private fillGroup() {
+    const f = this.setup.formations[this.selected];
+    const g = this.sim.mission!.current.groups[this.selected];
+    pick('group').value = String(this.selected);
+    pick('drill').value = g.profile.drill;
+    pick('duty').value = f.duty ?? 'line';
+    pick('rider').value = f.rider ?? 'warden';
+    visible('rider', f.unitType === 'cavalry');
+    input('crews').value = String(f.platforms ?? 0);
+    input('crews').max = String(Math.min(16, Math.floor(f.count / 4)));
+    visible('crews', !['cavalry', 'siege_onager'].includes(f.unitType) && f.count >= 4);
+    this.drillInfo();
+  }
+  private drillInfo() {
+    say(
+      'drill-note',
+      drills[pick('drill').value as Drill] +
+        ' Reserve and relief groups wait for release. Platforms use four members each.',
+    );
+  }
+  private configure() {
+    const m = this.setup.mission!;
+    pick('goal').value = m.kind;
+    input('seed').value = String(this.setup.seed);
+    input('limit').value = String(m.seconds);
+    for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) input(key).value = String(m[key]);
+    visible('opening', !!this.sim.terrain.enclosure);
+    pick('opening').value = m.opening;
+    pick('preset').value = presetId(this.setup) ?? 'court';
+    this.setupDescription();
+    this.loadOptions(true);
+  }
+  private setupDescription() {
+    const kind = pick('goal').value as Mission['kind'];
+    visible('sustain', kind !== 'passage');
+    say(
+      'setup-rule',
+      explain(
+        { ...this.setup.mission!, kind, sustain: input('sustain').valueAsNumber || 1 },
+        this.setup.armies.map((a) => a.name),
+      ),
+    );
+  }
+  private loadOptions(read: boolean) {
+    const card = pick('preset').value as MissionId;
+    const extra = sizes[card];
+    const opt = read ? presetOptions(this.setup) : {};
+    options('size', extra ? { standard: 'Standard', large: extra } : { standard: 'Standard' });
+    pick('size').value = extra && opt.large ? 'large' : 'standard';
+    pick('opponent').value = opt.opponent ?? 'mounted';
+    pick('count').value = String(opt.opponents ?? 250);
+    visible('size', !!extra);
+    visible('opponent', card === 'relay');
+    this.scenarioInfo();
+  }
+  private fresh() {
+    return createMission(pick('preset').value as MissionId, {
+      large: pick('size').value === 'large',
+      opponent: pick('opponent').value as Opponent,
+      opponents: Number(pick('count').value),
+    });
+  }
+  private scenarioInfo() {
+    const id = pick('preset').value;
+    visible('count', id === 'relay' && pick('opponent').value !== 'peer');
+    const s = this.fresh();
+    say(
+      'overview-text',
+      count(s.formations.reduce((n, f) => n + f.count, 0)) +
+        ' people in ' +
+        s.formations.length +
+        ' groups. ' +
+        s.description,
+    );
+  }
+  private edit(group: boolean) {
+    if (this.locked) return;
+    const s = structuredClone(this.setup),
+      m = s.mission!;
+    if (group) {
+      const f = s.formations[this.selected];
+      f.drill = pick('drill').value as Drill;
+      f.duty = pick('duty').value as Duty;
+      if (f.unitType === 'cavalry') f.rider = pick('rider').value as Rider;
+      const crews = input('crews').valueAsNumber;
+      if (crews) f.platforms = crews;
+      else delete f.platforms;
+    } else {
+      m.kind = pick('goal').value as Mission['kind'];
+      m.opening = pick('opening').value as Mission['opening'];
+      m.seconds = input('limit').valueAsNumber;
+      for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) m[key] = input(key).valueAsNumber;
+      if (m.kind === 'passage') m.sustain = Math.min(m.seconds, m.sustain);
+      s.seed = input('seed').valueAsNumber;
+    }
+    const result = validateScenario(s);
+    if (!result.ok || !result.value) {
+      say('feedback', result.errors[0]);
+      return;
+    }
+    this.hooks.edit(result.value);
+    this.show(group ? 'groups' : 'overview');
+    say('feedback', group ? 'Group updated.' : 'Setup updated.');
+  }
+
+  acceptedSave() {
+    this.recoveryStatus();
+    if (this.dialog.open && this.section === 'replay')
+      say('feedback', this.storage.error || 'Checkpoint saved.');
+  }
+  private recoveryStatus() {
+    const last = this.storage.available;
+    el('restore-mission').hidden = !last;
+    if (!this.dialog.open || this.section !== 'replay') return;
+    const w = this.sim,
+      s = w.mission!.current;
+    say(
+      'recovery',
+      [
+        this.storage.error,
+        last
+          ? last.scenario.name +
+            ' · ' +
+            seconds(last.snapshot.tick) +
+            ' · ' +
+            new Date(last.written).toLocaleString()
+          : 'No stored game yet.',
+      ]
+        .join(' ')
+        .trim(),
+    );
+    node<HTMLButtonElement>('resume').disabled = !last;
+    node<HTMLButtonElement>('save').disabled =
+      !w.tick || w.winnerArmyId >= 0 || w.tick < this.driver.history.last;
+    say(
+      'tape',
+      'Seed ' +
+        w.scenario.seed +
+        ' · ' +
+        w.mission!.spec.orders.length +
+        ' player orders · rules 3.' +
+        w.mission!.spec.policy,
+    );
+    const frame = this.driver.metrics;
+    say(
+      'device',
+      this.driver.mode +
+        ' · WebGL 2 · ' +
+        count(w.agentCount) +
+        ' people · ' +
+        w.formations.length +
+        ' groups · ' +
+        count(s.groups.reduce((n, g) => n + g.crews.length, 0)) +
+        ' platforms.',
+    );
+    say(
+      'telemetry',
+      'Latest step ' +
+        (frame?.stepMs ?? 0).toFixed(1) +
+        ' ms · worst group review delay ' +
+        s.queue.peakDelay +
+        ' ticks · ' +
+        (this.driver.history.bytes / 1048576).toFixed(1) +
+        ' MiB rewind data.',
+    );
+  }
+  private restore() {
+    const saved = this.storage.available;
+    if (!saved || !validCheckpoint(saved)) {
+      say('feedback', 'Could not validate the local checkpoint.');
+      return;
+    }
+    this.hooks.load(saved.scenario, saved.snapshot);
+    this.dialog.close();
+  }
+  private prepareLink() {
+    node('share-text').hidden = true;
+    // Prepare asynchronously before the tap to keep WebKit clipboard access
+    // within the user gesture. The full URL is always selectable as a fallback.
+    const source = structuredClone(this.sim.scenario);
+    this.prepared = missionLink(location.href, source).catch(() => '');
+  }
+  private async copy() {
+    if (!this.prepared) this.prepareLink();
+    const href = await this.prepared!;
+    if (!href) {
+      say('feedback', 'This setup needs a JSON replay.');
+      return;
+    }
+    node('share-text').hidden = false;
+    input('url').value = href;
+    try {
+      await navigator.clipboard.writeText(href);
+      say('feedback', 'Link copied.');
+    } catch {
+      input('url').focus();
+      input('url').select();
+      say('feedback', 'Copy the selected link.');
+    }
+  }
+  private report() {
+    const w = this.sim;
+    const data = {
+      title: 'BattleLab V3 playtest',
+      setup: w.scenario,
+      tick: w.tick,
+      score: w.mission!.current.score,
+      spectator: true,
+      device: {
+        width: innerWidth,
+        height: innerHeight,
+        pixels: devicePixelRatio,
+        worker: this.driver.mode,
+        isolation: crossOriginIsolated,
+        quality: el<HTMLSelectElement>('quality').value,
+        ...this.hooks.metrics(),
+      },
+      history: this.driver.history,
+      summary: w.getArmySummaries(),
+      groups: w.captureFormations(),
+      decisions: w.mission!.current,
+    };
+    this.hooks.download(
+      'battlelab-tick-' + w.tick + '.json',
+      JSON.stringify(data, null, 2),
+      'application/json',
+    );
+    say('feedback', 'Report prepared.');
+  }
+}

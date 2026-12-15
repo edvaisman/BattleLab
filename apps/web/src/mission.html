@@ -1,0 +1,174 @@
+<header class="m-head">
+  <div>
+    <span class="m-kicker">BattleLab &nbsp; / &nbsp; V3 playtest</span>
+    <h2 id="mission-title"></h2>
+  </div>
+  <button id="mission-close" type="button" aria-label="Close mission panel">Close</button>
+</header>
+<nav id="mission-sections" aria-label="Mission sections">
+  <button type="button" data-page="overview" aria-pressed="true">Mission</button>
+  <button type="button" data-page="groups" aria-pressed="false">Groups</button>
+  <button type="button" data-page="settings" aria-pressed="false">Setup</button>
+  <button type="button" data-page="replay" aria-pressed="false">Save</button>
+</nav>
+<div class="m-scroll">
+  <section id="mission-overview">
+    <div class="m-row"><strong id="m-kind"></strong><time id="m-time"></time></div>
+    <p id="m-rule"></p>
+    <div class="m-map-wrap">
+      <canvas
+        id="m-map"
+        width="640"
+        height="360"
+        aria-label="Current group positions, objective and selected group destination"
+      ></canvas>
+      <div id="m-score">
+        <div class="m-sides"><b id="m-side0"></b><b id="m-side1"></b></div>
+        <div class="m-tally"><span id="m-count0"></span><span>Inside</span><span id="m-count1"></span></div>
+        <div class="m-track"><i></i><i></i></div>
+        <strong id="m-lead"></strong>
+        <p id="m-reached"></p>
+        <p id="m-entrance"></p>
+      </div>
+    </div>
+    <button id="m-inspect" class="m-wide" type="button"></button>
+    <p class="m-caption">
+      Tap a group on the map to inspect it. The gold circle marks the objective. A dotted line shows the
+      selected group’s next move.
+    </p>
+    <div class="m-rule-line"></div>
+    <h3>Recent decisions</h3>
+    <ol id="m-events"></ol>
+    <p class="m-caption">
+      The spectator sees both sides. Groups act on their own observations and delayed reports. Scores describe
+      a fictional game.
+    </p>
+  </section>
+  <section id="mission-groups" hidden>
+    <div class="m-fields m-picker">
+      <label>Group<select id="m-group"></select></label>
+      <button type="button" id="m-focus">Show on field</button>
+    </div>
+    <div class="m-decision">
+      <span id="m-role"></span>
+      <h3 id="m-order"></h3>
+      <p id="m-why"></p>
+    </div>
+    <dl id="m-stats"></dl>
+    <p id="m-contact"></p>
+    <p id="m-extra"></p>
+    <h3>Give an order</h3>
+    <p id="m-lock"></p>
+    <div id="m-orders" class="m-actions">
+      <button type="button" data-order="join">Advance</button>
+      <button type="button" data-order="hold">Hold here</button>
+      <button type="button" data-order="return">Return</button>
+      <button type="button" data-order="release">Hand back</button>
+      <button type="button" data-order="leave">Withdraw</button>
+    </div>
+    <p class="m-caption">
+      Orders apply on the next tick. Hand back restores local decisions. A withdrawal is final. An order
+      during review replaces later commands.
+    </p>
+    <div id="m-group-setup">
+      <div class="m-rule-line"></div>
+      <h3>Starting instructions</h3>
+      <div class="m-fields">
+        <label>Group drill<select id="m-drill"></select></label>
+        <label>Assignment<select id="m-duty"></select></label>
+        <label>Mounted role<select id="m-rider"></select></label>
+        <label
+          >Platforms<input id="m-crews" type="number" min="0" max="16" step="1" inputmode="numeric"
+        /></label>
+      </div>
+      <p class="m-caption" id="m-drill-note"></p>
+      <button type="button" id="m-apply-group" class="m-wide">Apply to group</button>
+    </div>
+  </section>
+  <section id="mission-settings" hidden>
+    <p id="m-readonly" hidden>Reset to edit the current setup. Save the replay first to keep your orders.</p>
+    <fieldset id="m-environment">
+      <legend>Objective and time</legend>
+      <div class="m-fields">
+        <label>Win condition<select id="m-goal"></select></label>
+        <label
+          >Time limit · s<input id="m-limit" type="number" step="1" min="10" max="1800" inputmode="numeric"
+        /></label>
+        <label
+          >Continuous lead · s<input
+            id="m-sustain"
+            type="number"
+            step="1"
+            min="1"
+            max="1800"
+            inputmode="numeric"
+        /></label>
+        <label
+          >Marker supply · %<input id="m-stock" type="number" step="1" min="0" max="200" inputmode="numeric"
+        /></label>
+        <label
+          >Circle radius<input id="m-radius" type="number" min="3" max="110" step="any" inputmode="decimal"
+        /></label>
+        <label
+          >Seed<input id="m-seed" type="number" min="0" max="2147483647" step="1" inputmode="numeric"
+        /></label>
+        <label>Circle X<input id="m-x" type="number" step="any" inputmode="decimal" /></label>
+        <label>Circle Z<input id="m-z" type="number" step="any" inputmode="decimal" /></label>
+        <label>Entrance<select id="m-opening"></select></label>
+      </div>
+      <p class="m-caption" id="m-setup-rule"></p>
+      <button id="m-apply" class="m-wide" type="button">Apply setup</button>
+    </fieldset>
+    <div class="m-rule-line"></div>
+    <h3>Load a fresh scenario</h3>
+    <div class="m-fields">
+      <label>Scenario<select id="m-preset"></select></label>
+      <label>Scale<select id="m-size"></select></label>
+      <label>Opponents<select id="m-opponent"></select></label>
+      <label>Challengers<select id="m-count"></select></label>
+    </div>
+    <p id="m-overview-text"></p>
+    <button id="m-load" class="m-wide" type="button">Load scenario</button>
+    <p class="m-caption">
+      Loading replaces the current game. The roster stays the same across devices. Large games can play slower
+      than real time.
+    </p>
+  </section>
+  <section id="mission-replay" hidden>
+    <h3>Local checkpoint</h3>
+    <p id="m-recovery"></p>
+    <div class="m-actions">
+      <button id="m-save" type="button">Save now</button>
+      <button id="m-resume" type="button">Restore</button>
+    </div>
+    <p class="m-caption">
+      One slot in this browser. Playing saves about every six seconds and on pause. Restoring starts a new
+      review window from that tick.
+    </p>
+    <div class="m-rule-line"></div>
+    <h3>Take the replay with you</h3>
+    <p id="m-tape"></p>
+    <div class="m-actions">
+      <button id="m-export" type="button">Save JSON</button>
+      <button id="m-import" type="button">Load JSON</button>
+      <button id="m-copy" type="button">Copy link</button>
+      <button id="m-report" type="button">Export report</button>
+    </div>
+    <label id="m-share-text" hidden>Open in another browser<input type="text" id="m-url" readonly /></label>
+    <p class="m-caption">
+      Links and JSON include the setup and recorded orders. They replay from the beginning. Anyone with the
+      link can read the scenario. Save JSON for a durable copy.
+    </p>
+    <div class="m-rule-line"></div>
+    <h3>Device and simulation</h3>
+    <p id="m-device"></p>
+    <p id="m-telemetry"></p>
+    <p class="m-caption">
+      Use Mobile quality to lower graphics cost. If the in-app view struggles, copy the link into Safari or
+      Chrome. Settings and checkpoints stay in the original browser.
+    </p>
+  </section>
+</div>
+<footer class="m-foot">
+  <span role="status" id="m-feedback"></span><button type="button" id="m-play">Start</button>
+</footer>

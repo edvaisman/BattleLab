@@ -107,6 +107,29 @@ export class MinimapCanvas {
 
     ctx.drawImage(this.bgCanvas, 0, 0);
 
+    if (sim.mission) {
+      ctx.fillStyle = '#7c776f';
+      for (const b of t.blocks)
+        ctx.fillRect(
+          ((b.x - b.halfX + t.halfW) * s) / t.width,
+          ((b.z - b.halfZ + t.halfD) * s) / t.depth,
+          (b.halfX * 2 * s) / t.width,
+          (b.halfZ * 2 * s) / t.depth,
+        );
+      const m = sim.mission.spec;
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = '#ffdc75';
+      ctx.beginPath();
+      ctx.arc(
+        ((m.x + t.halfW) * s) / t.width,
+        ((m.z + t.halfD) * s) / t.depth,
+        (m.radius * s) / t.width,
+        0,
+        Math.PI * 2,
+      );
+      ctx.stroke();
+    }
+
     // Fortifications overlay
     if (t.fortifications.length > 0) {
       ctx.lineWidth = 3;

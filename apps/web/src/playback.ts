@@ -218,6 +218,16 @@ export function applyFrame(
   frame.formation.forEach((state, i) => Object.assign(view.formations[i], state));
   if (frame.orders) view.orders = copyOrders(frame.orders);
   if (view.mission && frame.mission && frame.tape) {
+    if (motion?.crews?.length) {
+      let i = 0;
+      for (const g of (snap ? frame.mission : view.mission.current).groups)
+        for (const c of g.crews) {
+          const p = motion.crews[i++];
+          p.x = c.x;
+          p.z = c.z;
+          p.angle = c.angle;
+        }
+    }
     view.mission.current = frame.mission;
     view.mission.spec.orders = frame.tape;
   }

@@ -1,0 +1,270 @@
+// Production bundle only. No app debug state or screenshot interpretation.
+import { chromium, webkit } from 'playwright';
+import { preview } from 'vite';
+import assert from 'node:assert/strict';
+import { readFile, writeFile } from 'node:fs/promises';
+
+const server = await preview({
+  configFile: false,
+  root: 'apps/web',
+  base: '/BattleLab/',
+  preview: { port: 4192, host: '127.0.0.1', strictPort: true },
+});
+const url = 'http://127.0.0.1:4192/BattleLab/';
+const reports = [];
+const has = (flag) => process.argv.includes('--' + flag);
+async function test(name) {
+  const engine = name === 'webkit' ? webkit : chromium;
+  const browser = await engine.launch(
+    name === 'webkit'
+      ? { executablePath: process.env.WEBKIT_PATH }
+      : {
+          executablePath: process.env.CHROMIUM_PATH,
+          args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+        },
+  );
+  const errors = [],
+    info = { name, version: browser.version(), viewport: [], errors };
+  reports.push(info);
+  const p = await browser.newPage({
+    viewport: { width: 390, height: 780 },
+    hasTouch: true,
+    isMobile: true,
+    deviceScaleFactor: 1,
+  });
+  p.setDefaultTimeout(60000);
+  p.on('console', (m) => {
+    if (m.type() === 'error' || /shader error/i.test(m.text())) {
+      console.error(m.text());
+      errors.push(m.text());
+    }
+  });
+  p.on('pageerror', (e) => {
+    console.error(e);
+    errors.push(e.message);
+  });
+  p.on('response', (r) => {
+    if (!r.ok() && r.status() !== 304) errors.push(r.url());
+  });
+  const check = (fn, arg) => p.waitForFunction(fn, arg, { timeout: 60000 });
+  const tap = async (s) => {
+    await p.locator(s).tap();
+  };
+  const tab = (a) => tap('[data-page="' + a + '"]');
+  const select = (s, v) => p.selectOption(s, String(v));
+  const get = (s) => p.textContent(s);
+  const tick = () => p.locator('#rewind-slider').evaluate((slider) => slider.valueAsNumber);
+  const waitTicks = (t) => check((n) => document.querySelector('#rewind-slider').valueAsNumber >= n, t);
+  const download = async (button) => {
+    const event = p.waitForEvent('download');
+    await tap(button);
+    return JSON.parse(await readFile(await (await event).path(), 'utf8'));
+  };
+  const layout = async (width, height, section) => {
+    await p.setViewportSize({ width, height });
+    await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const result = await p.evaluate(() => {
+      const dialog = document.querySelector('#mission-panel');
+      const outside = [];
+      for (const node of dialog.querySelectorAll('button,select,input')) {
+        const b = node.getBoundingClientRect();
+        if (b.width && (b.left < -1 || b.right > innerWidth + 1 || b.height < 38 || b.width < 32))
+          outside.push([node.id, b.left, b.right, b.width, b.height]);
+      }
+      const panel = dialog.getBoundingClientRect();
+      const scroll = dialog.querySelector('.m-scroll');
+      return {
+        width: innerWidth,
+        height: innerHeight,
+        over: Math.max(scroll.scrollWidth - scroll.clientWidth, dialog.scrollWidth - dialog.clientWidth),
+        bottom: panel.bottom,
+        outside,
+      };
+    });
+    info.viewport.push({ ...result, section });
+    assert.ok(
+      result.bottom <= height + 1 && result.over <= 2 && !result.outside.length,
+      JSON.stringify(result),
+    );
+  };
+  try {
+    console.log('Start', name, info.version);
+    await p.goto(url + (has('root') ? '' : '?mission=court'));
+    await p.waitForSelector('#mission-open:not([hidden])');
+    await check(() => document.querySelector('#perf-backend').textContent.includes('Worker'));
+    assert.equal(await get('#acc-total'), '48');
+    assert.equal(await p.inputValue('#preset-select'), 'v3_court');
+    await tap('#mission-open');
+    await layout(390, 780, 'overview');
+    await tab('settings');
+    await layout(320, 568, 'settings');
+    await p.fill('#m-limit', '160');
+    await p.fill('#m-stock', '75');
+    await tap('#m-apply');
+    assert.equal(await get('#m-time'), '2:40 left');
+    await tap('#m-map');
+    await select('#m-group', 1);
+    await layout(812, 375, 'groups');
+    await layout(390, 780, 'groups');
+    await select('#m-drill', 'bold');
+    await tap('#m-apply-group');
+    await tap('[data-order="hold"]');
+    await check(() => document.querySelector('#m-lock').textContent.includes('tick 1'));
+    console.log(name, 'mission and orders');
+    await tap('#m-play');
+    await waitTicks(12);
+    await tap('#mission-open');
+    await tab('groups');
+    await check(() => document.querySelector('#m-lock').textContent.includes('Manual control'));
+    assert.equal(await get('#m-order'), 'Hold position');
+    await tab('replay');
+    await layout(390, 780, 'replay');
+    await tap('#m-save');
+    await check(() => document.querySelector('#m-recovery').textContent.includes('courtyard'));
+    const at = await tick();
+    info.savedTick = at;
+    assert.ok(at >= 12);
+    const saved = await download('#m-export');
+    assert.equal(saved.formations[1].drill, 'bold');
+    assert.equal(saved.mission.orders[0].order, 'hold');
+    assert.equal(saved.mission.stock, 75);
+    const report = await download('#m-report');
+    assert.equal(report.decisions.groups[1].lock, 'hold');
+    assert.equal(report.tick, at);
+    await tap('#m-copy');
+    await p.waitForSelector('#m-url');
+    const share = await p.inputValue('#m-url');
+    assert.ok(share.startsWith(url + '#battle='));
+    info.shareBytes = share.length;
+    console.log(name, 'checkpoint', at);
+    await p.reload();
+    await tap('#mission-open');
+    await tab('replay');
+    await check(() => !document.querySelector('#m-resume').disabled);
+    await tap('#m-resume');
+    await waitTicks(at);
+    assert.equal(await tick(), at);
+    assert.equal(Number(await p.getAttribute('#rewind-slider', 'min')), at);
+    await tap('#step-btn');
+    await waitTicks(at + 1);
+    await tap('#mission-open');
+    await tab('groups');
+    await select('#m-group', 1);
+    await tap('[data-order="release"]');
+    await check(() => document.querySelector('#m-lock').textContent.includes('release'));
+    await tap('#m-focus');
+    await tap('#step-btn');
+    await waitTicks(at + 2);
+    await tap('#mission-open');
+    await tab('groups');
+    assert.equal(await get('#m-lock'), 'Under local control.');
+    await tap('#mission-close');
+    await tap('[data-cam=topdown]');
+    await tap('[data-speed="2"]');
+    await tap('#play-pause-btn');
+    await waitTicks(at + 7);
+    await p.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide')));
+    await check(() => document.querySelector('#play-pause-btn').textContent.includes('Resume'));
+    const restored = await p.evaluate(() => {
+      const gl = document.querySelector('#viewport canvas').getContext('webgl2');
+      const ext = gl.getExtension('WEBGL_lose_context');
+      if (!ext) return false;
+      gl.canvas.addEventListener('webglcontextlost', () => setTimeout(() => ext.restoreContext(), 200), {
+        once: true,
+      });
+      ext.loseContext();
+      return true;
+    });
+    info.context = restored;
+    if (restored) {
+      await check(() => document.querySelector('#viewport').dataset.graphics === 'restored');
+      const t = await tick();
+      await tap('#step-btn');
+      await waitTicks(t + 1);
+    }
+    console.log(name, 'recovered', restored);
+    await p.goto(share);
+    await p.reload();
+    await tap('#mission-open');
+    await tab('replay');
+    assert.match(await get('#m-tape'), /1 player orders/);
+    await tab('settings');
+    assert.equal(await p.inputValue('#m-stock'), '75');
+    await select('#m-preset', 'district');
+    await tap('#m-load');
+    await check(() => document.querySelector('#acc-total').textContent.replace(/\D/g, '') === '2000');
+    await tab('replay');
+    assert.match(await get('#m-device'), /60 platforms/);
+    await tap('#m-play');
+    await waitTicks(6);
+    await tap('#mission-open');
+    await layout(1024, 768, 'overview');
+    await layout(1320, 768, 'overview');
+    await tab('settings');
+    await select('#m-preset', 'relay');
+    await select('#m-opponent', 'peer');
+    await tap('#m-load');
+    await check(() => document.querySelector('#acc-total').textContent === '80');
+    await tap('#mission-close');
+    console.log(name, 'rosters');
+    await select('#preset-select', 'siege_10k');
+    await check(() => document.querySelector('#mission-open').hidden);
+    if (
+      !(await p.locator('#left-drawer').isVisible()) ||
+      (await p.locator('#left-drawer').evaluate((e) => e.classList.contains('collapsed')))
+    )
+      await tap('#toggle-left-btn');
+    await tap('[data-tab=left-io]');
+    const legacy = await download('#export-scenario-btn');
+    assert.equal(legacy.mission, undefined);
+    await tap('#mission-clone');
+    await tab('replay');
+    const migrated = await download('#m-export');
+    assert.deepEqual(migrated.formations, legacy.formations);
+    assert.equal(migrated.mission.kind, 'hold');
+    await tap('#m-play');
+    await waitTicks(3);
+    await tap('#play-pause-btn');
+    assert.equal((await get('#acc-total')).replace(/\D/g, ''), '10000');
+    info.largeTick = await tick();
+    await p.goto(url + '?mission=court&local');
+    await check(() => document.querySelector('#perf-backend').textContent.includes('Local'));
+    await tap('#step-btn');
+    await waitTicks(1);
+    info.local = true;
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify(info));
+  } catch (error) {
+    console.error(
+      name,
+      'failure',
+      await p
+        .evaluate(() =>
+          Object.fromEntries(
+            [
+              '#m-feedback',
+              '#m-order',
+              '#m-lock',
+              '#perf-backend',
+              '#m-recovery',
+              '#mission-open',
+              '#play-pause-btn',
+              '.graphics-help',
+            ].map((s) => [s, document.querySelector(s)?.textContent?.trim().slice(0, 110)]),
+          ),
+        )
+        .catch(() => null),
+    );
+    throw error;
+  } finally {
+    await browser.close();
+  }
+}
+try {
+  if (!has('webkit-only')) await test('chromium');
+  if (has('webkit') || has('webkit-only')) await test('webkit');
+} finally {
+  server.httpServer.close();
+  if (process.env.V3_SMOKE_RESULT)
+    await writeFile(process.env.V3_SMOKE_RESULT, JSON.stringify(reports, null, 2) + '\n');
+}

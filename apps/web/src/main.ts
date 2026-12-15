@@ -5,6 +5,8 @@ import './style.css';
 import { Briefing } from './Briefing.js';
 import { orderLabel } from './briefingData.js';
 import { Driver } from './driver.js';
+import { MissionPanel } from './MissionPanel.js';
+import { readLaunch, presetId } from './missionLinks.js';
 import {
   ASSUMPTION_METADATA,
   BATTLEFIELD_DIMENSIONS,
@@ -16,6 +18,11 @@ import {
   UNIT_CATALOG,
   UNIT_TYPE_IDS,
   countScenarioAgents,
+  createMission,
+  isMissionId,
+  missionCards,
+  missionDefaults,
+  missionVariant,
   getDefaultScenario,
   getPresetById,
   parseScenarioJson,
@@ -31,7 +38,7 @@ import {
   type TerrainPreset,
   type UnitTypeId,
 } from '@battlelab/scenario-schema';
-import { BattleSimulation, FIXED_DT, LifecycleState } from '@battlelab/simulation-core';
+import { BattleSimulation, FIXED_DT, LifecycleState, type SimSnapshot } from '@battlelab/simulation-core';
 import { BattleAnalytics } from '@battlelab/analytics';
 import { BattleRenderer, type CameraMode } from '@battlelab/renderer';
 import { MinimapCanvas } from './MinimapCanvas.js';
@@ -108,6 +115,12 @@ class BattleLabApp {
       this.sound.update(this.sim, frame.events, this.renderer.cameraController);
       this.handleEvents(frame.events);
       this.briefing.history(this.sim);
+      this.panel.tick(refresh);
+      if (frame.saved) {
+        void this.panel.storage.save(frame.saved).then(() => this.panel.acceptedSave());
+        // The recovery store owns this data now. Release the frame reference.
+        delete frame.saved;
+      }
       if (refresh) {
         this.syncPlayback();
         this.updateLiveHud(true);
@@ -116,10 +129,36 @@ class BattleLabApp {
     () => {
       this.forceLocal = true;
       this.rebuildSimulation(false);
-      this.showToast('Worker unavailable. Restarted in local mode.');
+      this.showToast(
+        this.sim.mission
+          ? 'Worker unavailable. Restarted locally. Check Mission → Save for recovery.'
+          : 'Worker unavailable. Restarted in local mode.',
+      );
     },
   );
+  private readonly panel = new MissionPanel(this.driver, {
+    select: (i) => {
+      this.selectedFormationIndex = i;
+      this.syncFormationList();
+      this.syncSelectedFormationInspector();
+    },
+    focus: (i) => this.focusFormation(i),
+    load: (s, resume) => this.loadScenario(s, true, resume),
+    edit: (s) => {
+      this.scenario = s;
+      this.rebuildSimulation(false);
+    },
+    pause: () => this.setPlaying(false),
+    play: () => this.togglePlay(),
+    download: downloadTextFile,
+    metrics: () => ({
+      fps: this.fpsSmoothed,
+      stepMs: this.simMsSmoothed,
+      render: this.renderer.getRenderStats(),
+    }),
+  });
   private editMode = true;
+  private graphicsLost = false;
   private selectedFormationIndex = 0;
   private inspectedAgentId = -1;
   private victoryShown = false;
@@ -144,7 +183,7 @@ class BattleLabApp {
   private hudRefreshTimer = 0;
   private toastTimer = 0;
 
-  constructor() {
+  constructor(start?: ScenarioV1, warning?: string) {
     const viewport = el<HTMLDivElement>('viewport');
     this.renderer = new BattleRenderer(viewport);
     const compact = this.compact;
@@ -166,13 +205,24 @@ class BattleLabApp {
       });
     }
     for (const id of ['hide-hud', 'restore-hud']) el(id).onclick = () => this.toggleHud();
-    this.renderer.renderer.domElement.addEventListener('webglcontextlost', () => {
-      if (this.isPlaying) this.setPlaying(false);
+    const suspend = () => {
+      if (this.isPlaying || this.sim?.mission) this.setPlaying(false);
+    };
+    this.renderer.renderer.domElement.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault();
+      this.graphicsLost = true;
+      suspend();
       this.showToast('Graphics interrupted. Playback paused.');
     });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && this.isPlaying) this.setPlaying(false);
+    this.renderer.renderer.domElement.addEventListener('webglcontextrestored', () => {
+      this.graphicsLost = false;
+      this.renderer.resize(innerWidth, innerHeight);
+      this.showToast('Graphics restored. Resume when ready.');
     });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) suspend();
+    });
+    window.addEventListener('pagehide', suspend);
     const quality = el<HTMLSelectElement>('quality');
     quality.value = matchMedia('(max-width: 800px)').matches ? 'mobile' : 'balanced';
     const applyQuality = () => {
@@ -203,7 +253,8 @@ class BattleLabApp {
       this.renderer.resize(window.innerWidth, window.innerHeight);
     });
 
-    this.loadScenario(this.scenario, true);
+    this.loadScenario(start ?? this.scenario, true);
+    if (warning) this.showToast(warning);
     requestAnimationFrame((ts) => this.loop(ts));
   }
 
@@ -218,6 +269,13 @@ class BattleLabApp {
       opt.textContent = `${p.name} (${counts.total.toLocaleString()})`;
       presetSel.appendChild(opt);
     }
+    const games = document.createElement('optgroup');
+    games.label = 'V3 · Missions';
+    for (const card of missionCards)
+      games.appendChild(
+        new Option('V3 · ' + card.name + ' (' + card.era.split(' · ').at(-1) + ')', 'v3_' + card.id),
+      );
+    presetSel.appendChild(games);
 
     // Faction selectors
     for (const selId of ['army0-faction-select', 'army1-faction-select']) {
@@ -334,7 +392,8 @@ class BattleLabApp {
     // Preset switch
     el<HTMLSelectElement>('preset-select').addEventListener('change', (e) => {
       const id = (e.target as HTMLSelectElement).value;
-      const preset = getPresetById(id);
+      const key = id.slice(3);
+      const preset = id.startsWith('v3_') && isMissionId(key) ? createMission(key) : getPresetById(id);
       if (preset) {
         this.loadScenario(preset, true);
         this.showToast(`Loaded preset: ${preset.name}`);
@@ -425,6 +484,8 @@ class BattleLabApp {
       if (!f) return;
       const ut = (e.target as HTMLSelectElement).value as UnitTypeId;
       f.unitType = ut;
+      if (ut !== 'cavalry') delete f.rider;
+      if (ut === 'cavalry' || ut === 'siege_onager') delete f.platforms;
       delete f.model;
       const def = UNIT_CATALOG[ut];
       f.shape = def.defaultShape;
@@ -449,6 +510,8 @@ class BattleLabApp {
       const f = this.scenario.formations[this.selectedFormationIndex];
       if (!f) return;
       f.count = Number((e.target as HTMLInputElement).value);
+      if (f.platforms && f.count < 4) delete f.platforms;
+      if (f.platforms) f.platforms = Math.min(f.platforms, Math.floor(f.count / 4));
       this.rebuildSimulation(false);
     });
     el<HTMLSelectElement>('edit-form-shape').addEventListener('change', (e) => {
@@ -548,11 +611,21 @@ class BattleLabApp {
         siege.seed = this.scenario.seed;
         siege.assumptions = this.scenario.assumptions;
         if (this.scenario.commanders) siege.commanders = this.scenario.commanders;
-        this.loadScenario(siege, true);
+        this.loadScenario(this.scenario.mission ? missionVariant(siege) : siege, true);
         this.showToast('Siege force and garrison deployed');
         return;
       }
+      const recenter =
+        terrain.size !== this.scenario.terrain.size || terrain.preset !== this.scenario.terrain.preset;
       this.scenario.terrain = terrain;
+      if (this.scenario.mission && recenter) {
+        const { stock, orders } = this.scenario.mission;
+        this.scenario.mission = { ...missionDefaults(this.scenario), stock, orders };
+        this.scenario.mission.seconds = Math.max(
+          this.scenario.mission.seconds,
+          Math.ceil((orders.at(-1)?.tick ?? 0) / 20),
+        );
+      }
       // Clamp existing formations safely inside new battlefield bounds
       for (const f of this.scenario.formations) {
         f.x = Math.max(-maxX, Math.min(maxX, f.x));
@@ -568,7 +641,7 @@ class BattleLabApp {
       this.rebuildSimulation(false);
     });
     el<HTMLButtonElement>('export-scenario-btn').addEventListener('click', () => {
-      const json = serializeScenario(this.scenario);
+      const json = serializeScenario(this.sim.mission ? this.sim.scenario : this.scenario);
       const slug =
         this.scenario.name
           .toLowerCase()
@@ -587,6 +660,7 @@ class BattleLabApp {
       input.value = '';
       const status = el<HTMLElement>('io-status');
       if (file.size > MAX_JSON_BYTES) {
+        this.showToast('Use a BattleLab file of at most 256 KiB.');
         status.textContent = 'Error: file exceeds 256 KiB';
         return;
       }
@@ -594,11 +668,13 @@ class BattleLabApp {
       try {
         text = await file.text();
       } catch {
+        this.showToast('Could not read that file.');
         status.textContent = 'Error: could not read file';
         return;
       }
       const res = parseScenarioJson(text);
       if (!res.ok || !res.value) {
+        this.showToast(res.errors[0] ?? 'Invalid scenario');
         el<HTMLElement>('io-status').textContent = `Error: ${res.errors[0] ?? 'Invalid scenario'}`;
       } else {
         this.loadScenario(res.value, true);
@@ -671,8 +747,7 @@ class BattleLabApp {
     });
     el<HTMLButtonElement>('victory-replay-btn').addEventListener('click', () => {
       el<HTMLElement>('victory-banner').classList.add('hidden');
-      this.rebuildSimulation(false);
-      this.setPlaying(true);
+      this.togglePlay();
     });
     el<HTMLButtonElement>('victory-dismiss-btn').addEventListener('click', () => {
       el<HTMLElement>('victory-banner').classList.add('hidden');
@@ -783,6 +858,7 @@ class BattleLabApp {
 
   private bindKeyboardShortcuts(): void {
     window.addEventListener('keydown', (e) => {
+      if (this.panel.openNow) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -814,7 +890,7 @@ class BattleLabApp {
     });
   }
 
-  private loadScenario(scenario: ScenarioV1, resetCamera: boolean): void {
+  private loadScenario(scenario: ScenarioV1, resetCamera: boolean, resume?: SimSnapshot): void {
     this.briefing.reset();
     this.scenario = structuredClone(scenario);
     el<HTMLInputElement>('filter-units').value = '';
@@ -823,16 +899,19 @@ class BattleLabApp {
     el<HTMLElement>('agent-inspector').classList.add('hidden');
     const preset = el<HTMLSelectElement>('preset-select');
     preset.querySelector('option[value=""]')?.remove();
-    if (!SCENARIO_PRESETS.some((p) => p.id === scenario.id && p.name === scenario.name)) {
+    if (
+      !presetId(scenario) &&
+      (scenario.mission || !SCENARIO_PRESETS.some((p) => p.id === scenario.id && p.name === scenario.name))
+    ) {
       preset.add(new Option('Custom · ' + scenario.name, '', true, true));
     } else preset.value = scenario.id;
-    this.rebuildSimulation(resetCamera);
+    this.rebuildSimulation(resetCamera, resume);
     this.syncTerrainControls();
     this.syncAssumptionsUi();
     this.renderHistoricalDossier();
   }
 
-  private rebuildSimulation(resetCamera: boolean): void {
+  private rebuildSimulation(resetCamera: boolean, resume?: SimSnapshot): void {
     const result = validateScenario(this.scenario);
     if (!result.ok || !result.value) {
       this.scenario = structuredClone(this.accepted);
@@ -864,6 +943,8 @@ class BattleLabApp {
     }
 
     this.sim = new BattleSimulation(this.scenario, false);
+    if (resume) this.sim.resumeMission(resume);
+    this.panel.reset(this.scenario, this.sim, this.selectedFormationIndex);
     this.briefing.update(this.scenario, this.sim);
     this.analytics.reset();
     this.analytics.record(this.sim, true);
@@ -876,8 +957,9 @@ class BattleLabApp {
     );
     this.lastMap = -Infinity;
     this.minimap.bakeTerrain(this.sim);
-    this.driver.reset(this.sim, this.forceLocal);
-    if (matchMedia('(max-width: 950px)').matches) this.setEditMode(true);
+    this.driver.reset(this.sim, this.forceLocal, resume);
+    if (resume) this.setEditMode(false);
+    else if (matchMedia('(max-width: 950px)').matches) this.setEditMode(true);
     this.syncPlayback();
 
     this.syncHeaderAndScenarioForms();
@@ -899,6 +981,7 @@ class BattleLabApp {
 
   private lockSetup(locked: boolean): void {
     this.briefing.lock(locked);
+    this.panel.lock(locked);
     document
       .querySelectorAll<HTMLInputElement>(
         '#reroll-seed-btn, #mode-edit-btn, #scenario-name-input, :is(#left-formations, #left-terrain, #right-assumptions) :is(input, select, button)',
@@ -909,6 +992,10 @@ class BattleLabApp {
   }
 
   private setPlaying(playing: boolean): void {
+    if (playing && this.graphicsLost) {
+      this.showToast('Waiting for graphics to recover.');
+      return;
+    }
     if (playing) this.briefing.flush();
     this.isPlaying = playing;
     this.sound.play(playing);
@@ -918,7 +1005,7 @@ class BattleLabApp {
 
   private syncPlayback(): void {
     const playing = this.isPlaying;
-    this.lockSetup(playing || !!this.driver.history.last);
+    this.lockSetup(playing || !!this.driver.history.last || !!this.sim.tick);
     const btn = el<HTMLButtonElement>('play-pause-btn');
     el<HTMLButtonElement>('step-btn').disabled = this.sim?.winnerArmyId >= 0;
     if (playing) {
@@ -942,6 +1029,7 @@ class BattleLabApp {
 
   private togglePlay(): void {
     if (this.sim.winnerArmyId >= 0) {
+      if (this.sim.mission) this.scenario = structuredClone(this.sim.scenario);
       this.rebuildSimulation(false);
       this.setPlaying(true);
       return;
@@ -950,6 +1038,7 @@ class BattleLabApp {
   }
 
   private stepOnce(): void {
+    if (this.graphicsLost) return;
     if (this.sim.winnerArmyId >= 0) return;
     this.briefing.flush();
     this.isPlaying = false;
@@ -1016,7 +1105,9 @@ class BattleLabApp {
       this.showToast('At least two formations are required for a battle');
       return;
     }
-    this.scenario.formations.splice(this.selectedFormationIndex, 1);
+    const [removed] = this.scenario.formations.splice(this.selectedFormationIndex, 1);
+    if (this.scenario.mission)
+      this.scenario.mission.orders = this.scenario.mission.orders.filter((o) => o.group !== removed.id);
     this.selectedFormationIndex = Math.max(0, this.selectedFormationIndex - 1);
     this.rebuildSimulation(false);
   }
@@ -1091,6 +1182,7 @@ class BattleLabApp {
   }
 
   private syncSelectedFormationInspector(): void {
+    this.panel.setSelection(this.selectedFormationIndex);
     const f = this.scenario.formations[this.selectedFormationIndex];
     const box = el<HTMLElement>('formation-inspector');
     if (!f) {
@@ -1218,8 +1310,14 @@ class BattleLabApp {
         this.victoryShown = true;
         this.setPlaying(false);
         const [a0, a1] = this.sim.getArmySummaries();
-        el<HTMLElement>('victory-title').textContent = ev.message;
+        const winner = this.sim.winnerArmyId;
+        el<HTMLElement>('victory-title').textContent = this.sim.mission
+          ? winner === 2
+            ? 'Draw'
+            : this.scenario.armies[winner === 0 ? 0 : 1].name + ' wins'
+          : ev.message;
         el<HTMLElement>('victory-summary').textContent =
+          (this.sim.mission ? ev.message + '\n' : '') +
           [a0, a1]
             .map(
               (army) =>
@@ -1364,6 +1462,10 @@ class BattleLabApp {
   private loop(now: number): void {
     const rawDt = Math.max(0.001, (now - this.lastFrameTs) / 1000);
     this.lastFrameTs = now;
+    if (this.graphicsLost) {
+      requestAnimationFrame((ts) => this.loop(ts));
+      return;
+    }
 
     if (
       this.isPlaying &&
@@ -1449,12 +1551,38 @@ function downloadTextFile(filename: string, content: string, mime: string): void
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-if (document.createElement('canvas').getContext('webgl2')) {
-  new BattleLabApp();
-} else {
-  const message = document.createElement('p');
-  message.className = 'graphics-help';
-  message.textContent =
-    'BattleLab requires WebGL 2. Enable hardware acceleration or try another browser. Your saved templates remain on this device.';
-  document.getElementById('app')!.replaceChildren(message);
+async function launch() {
+  const primary = import.meta.env.VITE_V3_DEFAULT === '1';
+  let start: ScenarioV1 | undefined,
+    warning = '';
+  try {
+    start = await readLaunch(new URL(location.href), primary);
+  } catch {
+    start = primary ? createMission('court') : undefined;
+    warning = 'The shared setup is invalid. Load a saved JSON file to recover it.';
+  }
+  try {
+    if (!document.createElement('canvas').getContext('webgl2')) throw new Error('Graphics unavailable');
+    new BattleLabApp(start, warning);
+  } catch (error) {
+    console.error('BattleLab initialization failed', error);
+    const message = document.createElement('section');
+    message.className = 'graphics-help';
+    const copy = document.createElement('input');
+    copy.setAttribute('aria-label', 'Game link');
+    copy.readOnly = true;
+    copy.value = location.href;
+    copy.onclick = () => copy.select();
+    message.textContent =
+      'BattleLab could not start. WebGL 2 and enough graphics memory are required. Copy this link into Safari or Chrome, or enable hardware acceleration. Local checkpoints and templates stay in this browser.';
+    const light = document.createElement('a');
+    const url = new URL(location.href);
+    url.hash = '';
+    url.search = '?mission=court';
+    light.href = url.href;
+    light.textContent = 'Try the 48-person courtyard';
+    message.append(document.createElement('br'), copy, document.createElement('br'), light);
+    document.getElementById('app')!.replaceChildren(message);
+  }
 }
+void launch();
