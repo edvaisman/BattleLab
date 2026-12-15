@@ -183,7 +183,7 @@ function resolve(s: Match, st: State, poses: Pose[]) {
       if (s.actors[j].side !== s.actors[l.source].side) {
         const p = st.previous[j],
           q = poses[j];
-        const t = crossing(l.x - p.x, l.z - p.z, l.toX - l.x - q.x + p.x, l.toZ - l.z - q.z, 12);
+        const t = crossing(l.x - p.x, l.z - p.z, l.toX - l.x - q.x + p.x, l.toZ - l.z - q.z + p.z, 12);
         if (t < at) {
           target = j;
           at = t;
