@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Integrated Antigravity’s medieval archer kit and reusable design, including automatic selection for High Medieval archers, three levels of detail, license records and a procedural fallback.
+
 - Integrated Gemini Neon’s procedural market halls and tiled workshops into Market district, Village relay and Expanded district. Building silhouettes follow the occupied rectangles and require no external downloads.
 
 - Added an opt-in command trial for the browser Worker. Groups react to local fronts, delayed reports, supply, formation readiness and linked assignments. Individuals share eligibility and equipment rules across AI and player control. Distant reserves stage before commitment.

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "designs": [
+    {
+      "army": {
+        "id": 0,
+        "name": "Shire Levy",
+        "factionId": "high_medieval",
+        "primaryColor": "#2d6a4f",
+        "secondaryColor": "#d8b467"
+      },
+      "formation": {
+        "id": "template",
+        "name": "Medieval Retinue Archers",
+        "armyId": 0,
+        "unitType": "archers",
+        "count": 120,
+        "shape": "line",
+        "stance": "hold",
+        "x": 0,
+        "z": 0,
+        "facing": 0,
+        "spacing": 1.15,
+        "tempo": 1,
+        "model": "medieval_archer"
+      }
+    }
+  ]
+}

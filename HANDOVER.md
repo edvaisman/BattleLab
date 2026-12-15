@@ -90,3 +90,7 @@ Branch `feat/antigravity-save-corpus` (Refs #15) adds a permanent offline save-c
 ## District buildings · #27
 
 Gemini Neon’s market kit is integrated in MissionView. The two instanced variants share a material. Empty maps allocate no building geometry or textures. Check geometry, deterministic placement, fallback and disposal with `pnpm exec vitest run tests/neon-market-buildings.test.ts tests/v3-view.test.ts`. Ground art proceeds separately in #29. Physical device review remains with the owner.
+
+## Medieval archer · #26
+
+The selectable CC BY-SA 3.0 kit and [version 1 design](content/designs/medieval-archer.battlelab-designs.json) are integrated. The High Medieval faction uses this appearance for standard archers. Explicit overrides, Han archers and the procedural fallback retain their own paths. The art uses the existing gameplay role. Rebuild from the two shipped inputs with `python tools/asset-import/0ad/medieval_archer.py`. The isolated offline rebuild matched all 1,376,716 bytes with NumPy 2.3.5 and Pillow 13.0.0.

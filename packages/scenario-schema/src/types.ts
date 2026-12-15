@@ -142,6 +142,7 @@ export const MODEL_NAMES = {
   hittite: 'Hittite infantry',
   han: 'Han infantry',
   han_archer: 'Han archer',
+  medieval_archer: 'Medieval archer',
   modern_light: 'Light arena suit',
   modern_heavy: 'Heavy arena suit',
 } as const;

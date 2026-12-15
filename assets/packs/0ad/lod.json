@@ -202,6 +202,35 @@
       ]
     }
   ],
+  "medieval_archer": [
+    {
+      "vertices": 1155,
+      "triangles": 1446,
+      "errorMetresP50P95Max": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "vertices": 453,
+      "triangles": 445,
+      "errorMetresP50P95Max": [
+        0.00775,
+        0.02269,
+        0.0374
+      ]
+    },
+    {
+      "vertices": 276,
+      "triangles": 264,
+      "errorMetresP50P95Max": [
+        0.01349,
+        0.03708,
+        0.12208
+      ]
+    }
+  ],
   "modern_heavy": [
     {
       "vertices": 1300,

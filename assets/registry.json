@@ -160,6 +160,20 @@
       "intendedUse": "Han archers in BattleLab V2.1"
     },
     {
+      "id": "ext.0ad.medieval.archer",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/han/infantry_archer_a.xml",
+      "sourceManifest": "assets/packs/0ad/sources.json",
+      "baseSourceManifest": "assets/packs/0ad/millennium/sources.json",
+      "path": "assets/packs/0ad/medieval_archer.glb",
+      "sha256": "357fc2cd0d087d73a7f01b635ea39a108d81dcd0ead88996cbcac75699209d5c",
+      "author": "Wildfire Games (0 A.D.), Stanislas Daniel Claude Dolcini (quiver mesh), The Council of Modders, Fallen Empire Studio, Scion Development (Millennium A.D.), BattleLab Contributors (medieval helm and surcoat adaptation)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab adapted the 0 A.D. archer rig, bow/quiver props and 32-frame baked morph clips with a reshaped iron kettle hat (chapel-de-fer), Millennium A.D. face tile adaptation, high-medieval padded gambeson and front/back team-colored surcoat atlas, leather quiver and yew bow repaint, preserving all three measured LOD tiers and floor/stride calibration.",
+      "intendedUse": "High medieval archers in BattleLab V3"
+    },
+    {
       "id": "ext.0ad.fictional.modern_light",
       "category": "animated-character",
       "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/meshes/skeletal/new/m_pants.dae",
