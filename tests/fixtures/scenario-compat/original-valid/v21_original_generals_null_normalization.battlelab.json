@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "v21_original_generals",
+  "name": "Original Generals · Explicit Null Pair",
+  "description": "",
+  "era": "Classical Antiquity",
+  "seed": 4242,
+  "terrain": {
+    "preset": "rolling_hills",
+    "size": "small",
+    "seed": 4243,
+    "hillHeight": 0.5,
+    "forestDensity": 0.1,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Rome",
+      "factionId": "roman_republic",
+      "primaryColor": "#a62626",
+      "secondaryColor": "#d4af37"
+    },
+    {
+      "id": 1,
+      "name": "Carthage",
+      "factionId": "carthage",
+      "primaryColor": "#5c2d91",
+      "secondaryColor": "#e0c068"
+    }
+  ],
+  "formations": [
+    {
+      "id": "r1",
+      "name": "Pinned Cohort",
+      "armyId": 0,
+      "unitType": "sword_cohort",
+      "count": 80,
+      "x": -10,
+      "z": 35,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "hold",
+      "pinned": true,
+      "model": "auto"
+    },
+    {
+      "id": "c1",
+      "name": "Punic Spearmen",
+      "armyId": 1,
+      "unitType": "heavy_infantry",
+      "count": 80,
+      "x": 10,
+      "z": -35,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "advance"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "commanders": {
+    "version": 1,
+    "sides": [
+      null,
+      null
+    ]
+  }
+}

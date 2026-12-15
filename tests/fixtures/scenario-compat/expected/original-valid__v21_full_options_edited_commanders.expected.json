@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "caseId": "v21_full_options_edited_commanders",
+  "kind": "original_valid",
+  "sourceSha256": "30fc1345016306f471b9b7d70f4ec7b49ba62aac4d8406999383b7fe176c8759",
+  "sourceByteLength": 3079,
+  "expectedOutcome": "accept",
+  "description": "V2.1 fortress fixture with edited custom commanders (including 0 and 100), pinned true and explicit false, model/tempo/spacing overrides, explicit zero seeds/rates, friendlyFire true, and non-ASCII labels.",
+  "explicitFields": {
+    "id": "v21_epidaure_fortress",
+    "name": "Siège d’Épidaure — 漢軍 & Σπάρτη",
+    "seed": 0,
+    "terrain": {
+      "preset": "hilltop_fortress",
+      "size": "medium",
+      "seed": 0,
+      "hillHeight": 0.72,
+      "forestDensity": 0.15,
+      "riverWidth": 0,
+      "fortificationStrength": 0.9
+    },
+    "armies": [
+      {
+        "id": 0,
+        "name": "Expedition 漢軍",
+        "factionId": "han_dynasty",
+        "primaryColor": "#a62626",
+        "secondaryColor": "#d4af37"
+      },
+      {
+        "id": 1,
+        "name": "Garrison Σπάρτη",
+        "factionId": "classical_greece",
+        "primaryColor": "#1f5e7a",
+        "secondaryColor": "#e8d9a8"
+      }
+    ],
+    "formations": [
+      {
+        "id": "siege_battery",
+        "name": "Batterie d’Onagres",
+        "armyId": 0,
+        "unitType": "siege_onager",
+        "count": 12,
+        "x": 0,
+        "z": 140,
+        "facing": 3.141592653589793,
+        "shape": "line",
+        "stance": "bombard",
+        "pinned": true,
+        "model": "auto",
+        "tempo": 0.85,
+        "spacing": 1.2
+      },
+      {
+        "id": "han_vanguard",
+        "name": "前鋒 · Vanguard",
+        "armyId": 0,
+        "unitType": "han_infantry",
+        "count": 240,
+        "x": -36,
+        "z": 96,
+        "facing": 3.141592653589793,
+        "shape": "shieldwall",
+        "stance": "advance",
+        "pinned": false,
+        "model": "han",
+        "tempo": 1.15,
+        "spacing": 0.95
+      },
+      {
+        "id": "han_archers_unit",
+        "name": "弓手 · Archers",
+        "armyId": 0,
+        "unitType": "han_archers",
+        "count": 120,
+        "x": 36,
+        "z": 108,
+        "facing": 3.141592653589793,
+        "shape": "loose",
+        "stance": "skirmish",
+        "model": "han_archer"
+      },
+      {
+        "id": "sparta_gate_guard",
+        "name": "Πύλη Φρουρά",
+        "armyId": 1,
+        "unitType": "spear_phalanx",
+        "count": 200,
+        "x": 0,
+        "z": -62,
+        "facing": 0,
+        "shape": "phalanx",
+        "stance": "hold",
+        "pinned": true,
+        "model": "athens",
+        "tempo": 1,
+        "spacing": 1
+      }
+    ],
+    "schemaVersion": 1,
+    "description": "Original V2.1 fixture exercising edited generals, pins, explicit zeros and non-ASCII text.",
+    "era": "Cross-Era · 漢 / Hellas",
+    "assumptions": {
+      "moraleImpact": 1.2,
+      "fatigueRate": 0,
+      "chargeMultiplier": 2.2,
+      "flankingBonus": 1.6,
+      "arrowLethality": 0.9,
+      "cohesionStrength": 1.1,
+      "terrainSlopeEffect": 0,
+      "friendlyFire": true
+    },
+    "historicalNote": {
+      "facts": [
+        "Non-ASCII UTF-8 note preserved verbatim: Καρχηδών / 長安 / Épidaure."
+      ],
+      "disputed": [],
+      "reconstruction": [
+        "Original compatibility fixture constructed specifically for save-preservation testing."
+      ],
+      "abstractions": [
+        "Fictional cross-era pairing with synthetic commander trait sliders."
+      ]
+    },
+    "commanders": {
+      "version": 1,
+      "sides": [
+        {
+          "aggression": 82,
+          "creativity": 64,
+          "discipline": 73
+        },
+        {
+          "aggression": 0,
+          "creativity": 100,
+          "discipline": 50
+        }
+      ]
+    }
+  },
+  "expectedNormalizations": [],
+  "summary": {
+    "army0Agents": 372,
+    "army1Agents": 200,
+    "totalAgents": 572,
+    "formationCount": 4,
+    "formationIds": [
+      "siege_battery",
+      "han_vanguard",
+      "han_archers_unit",
+      "sparta_gate_guard"
+    ],
+    "unitTypesUsed": [
+      "han_archers",
+      "han_infantry",
+      "siege_onager",
+      "spear_phalanx"
+    ],
+    "factionsUsed": [
+      "han_dynasty",
+      "classical_greece"
+    ],
+    "hasHistoricalNote": true,
+    "hasExplicitCommandersField": true,
+    "hasActiveCommanders": true,
+    "commanderSidesPresent": [
+      true,
+      true
+    ]
+  }
+}

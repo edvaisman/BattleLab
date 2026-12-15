@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "caseId": "invalid_reserved_id_and_note_limit",
+  "kind": "original_invalid",
+  "sourceSha256": "fbcdf9682c70d3ff3bacf71b20a4d00e64f538e819380caae554c82b8fd91b6d",
+  "sourceByteLength": 1878,
+  "expectedOutcome": "reject",
+  "description": "Reserved formation id (\"toString\") and historicalNote.facts with 13 entries (> 12 max).",
+  "expectedNormalizations": [],
+  "expectedErrorPatterns": [
+    "Reserved formation id",
+    "Invalid historical note"
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "id": "siege_10k",
+  "name": "Grand Siege (10,000)",
+  "description": "A 5,000-person siege force faces a 5,000-person garrison on the enclosed ridge. This is a fictional stress test.",
+  "era": "High Medieval / Classical Siege",
+  "seed": 1000001,
+  "terrain": {
+    "preset": "hilltop_fortress",
+    "size": "large",
+    "seed": 10000,
+    "hillHeight": 0.7,
+    "forestDensity": 0.2,
+    "riverWidth": 0,
+    "fortificationStrength": 1
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Besieging Host",
+      "factionId": "roman_republic",
+      "primaryColor": "#a62626",
+      "secondaryColor": "#d4af37"
+    },
+    {
+      "id": 1,
+      "name": "Fortress Garrison",
+      "factionId": "high_medieval",
+      "primaryColor": "#2f4f8f",
+      "secondaryColor": "#e3c46b"
+    }
+  ],
+  "formations": [
+    {
+      "id": "grand_1",
+      "name": "Siege train",
+      "armyId": 0,
+      "unitType": "siege_onager",
+      "count": 20,
+      "x": 0,
+      "z": 182,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "bombard"
+    },
+    {
+      "id": "grand_2",
+      "name": "West vanguard",
+      "armyId": 0,
+      "unitType": "heavy_infantry",
+      "count": 600,
+      "x": -34,
+      "z": 87,
+      "facing": 3.141592653589793,
+      "shape": "shieldwall",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_3",
+      "name": "West outer guard",
+      "armyId": 0,
+      "unitType": "heavy_infantry",
+      "count": 600,
+      "x": -110,
+      "z": 92,
+      "facing": 3.141592653589793,
+      "shape": "shieldwall",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_4",
+      "name": "West reserve",
+      "armyId": 0,
+      "unitType": "sword_cohort",
+      "count": 400,
+      "x": -50,
+      "z": 143,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_5",
+      "name": "West column",
+      "armyId": 0,
+      "unitType": "sword_cohort",
+      "count": 400,
+      "x": -145,
+      "z": 148,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_6",
+      "name": "West archers",
+      "armyId": 0,
+      "unitType": "archers",
+      "count": 490,
+      "x": -85,
+      "z": 202,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "skirmish"
+    },
+    {
+      "id": "grand_7",
+      "name": "East vanguard",
+      "armyId": 0,
+      "unitType": "heavy_infantry",
+      "count": 600,
+      "x": 34,
+      "z": 87,
+      "facing": 3.141592653589793,
+      "shape": "shieldwall",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_8",
+      "name": "East outer guard",
+      "armyId": 0,
+      "unitType": "heavy_infantry",
+      "count": 600,
+      "x": 110,
+      "z": 92,
+      "facing": 3.141592653589793,
+      "shape": "shieldwall",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_9",
+      "name": "East reserve",
+      "armyId": 0,
+      "unitType": "sword_cohort",
+      "count": 400,
+      "x": 50,
+      "z": 143,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_10",
+      "name": "East column",
+      "armyId": 0,
+      "unitType": "sword_cohort",
+      "count": 400,
+      "x": 145,
+      "z": 148,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_11",
+      "name": "East archers",
+      "armyId": 0,
+      "unitType": "archers",
+      "count": 490,
+      "x": 85,
+      "z": 202,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "skirmish"
+    },
+    {
+      "id": "grand_12",
+      "name": "West gate guard",
+      "armyId": 1,
+      "unitType": "spear_phalanx",
+      "count": 500,
+      "x": -26,
+      "z": -48,
+      "facing": 0,
+      "shape": "phalanx",
+      "stance": "hold"
+    },
+    {
+      "id": "grand_13",
+      "name": "West court guard",
+      "armyId": 1,
+      "unitType": "heavy_infantry",
+      "count": 550,
+      "x": -93,
+      "z": -73,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_14",
+      "name": "West reserve",
+      "armyId": 1,
+      "unitType": "heavy_infantry",
+      "count": 550,
+      "x": -46,
+      "z": -117,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_15",
+      "name": "West wing",
+      "armyId": 1,
+      "unitType": "spear_phalanx",
+      "count": 450,
+      "x": -155,
+      "z": -97,
+      "facing": 0,
+      "shape": "phalanx",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_16",
+      "name": "West archers",
+      "armyId": 1,
+      "unitType": "archers",
+      "count": 450,
+      "x": -60,
+      "z": -160,
+      "facing": 0,
+      "shape": "line",
+      "stance": "skirmish"
+    },
+    {
+      "id": "grand_17",
+      "name": "East gate guard",
+      "armyId": 1,
+      "unitType": "spear_phalanx",
+      "count": 500,
+      "x": 26,
+      "z": -48,
+      "facing": 0,
+      "shape": "phalanx",
+      "stance": "hold"
+    },
+    {
+      "id": "grand_18",
+      "name": "East court guard",
+      "armyId": 1,
+      "unitType": "heavy_infantry",
+      "count": 550,
+      "x": 93,
+      "z": -73,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_19",
+      "name": "East reserve",
+      "armyId": 1,
+      "unitType": "heavy_infantry",
+      "count": 550,
+      "x": 46,
+      "z": -117,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_20",
+      "name": "East wing",
+      "armyId": 1,
+      "unitType": "spear_phalanx",
+      "count": 450,
+      "x": 155,
+      "z": -97,
+      "facing": 0,
+      "shape": "phalanx",
+      "stance": "advance"
+    },
+    {
+      "id": "grand_21",
+      "name": "East archers",
+      "armyId": 1,
+      "unitType": "archers",
+      "count": 450,
+      "x": 60,
+      "z": -160,
+      "facing": 0,
+      "shape": "line",
+      "stance": "skirmish"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "historicalNote": {
+    "facts": [
+      "Historic fortified settlements often enclosed a courtyard with walls and guarded entrances."
+    ],
+    "disputed": [
+      "Wall layouts, garrison size and the duration of sieges varied across sites and periods."
+    ],
+    "reconstruction": [
+      "The ridge and both armies are invented. The garrison deploys inside a rectangular stone perimeter."
+    ],
+    "abstractions": [
+      "The game compresses siege time. A breach creates a walkable gap. Armies without a siege unit can claim the gate by occupying its approach."
+    ]
+  }
+}

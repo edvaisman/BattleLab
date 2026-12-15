@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "caseId": "invalid_nonfinite_and_out_of_range",
+  "kind": "original_invalid",
+  "sourceSha256": "0dc19e9636f50b49fc2506885660778d5f19b1b425b521f67b77bf8ea6ee3ec1",
+  "sourceByteLength": 1430,
+  "expectedOutcome": "reject",
+  "description": "Fractional count, out-of-bounds x, non-numeric facing, and string friendlyFire.",
+  "expectedNormalizations": [],
+  "expectedErrorPatterns": [
+    "must be an integer",
+    "out of allowed range",
+    "finite number",
+    "boolean"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "era_encounter",
+  "name": "Norse and Roman · Fictional encounter",
+  "description": "A small showcase of two art sets using uncalibrated game roles. No historical encounter is implied.",
+  "era": "Fictional cross-era",
+  "seed": 1795,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 216,
+    "hillHeight": 0.25,
+    "forestDensity": 0.12,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Roman Consular Legions",
+      "factionId": "roman_republic",
+      "primaryColor": "#a62626",
+      "secondaryColor": "#d4af37"
+    },
+    {
+      "id": 1,
+      "name": "Norse host",
+      "factionId": "early_norse",
+      "primaryColor": "#27685a",
+      "secondaryColor": "#d8c897"
+    }
+  ],
+  "formations": [
+    {
+      "id": "roman",
+      "name": "Roman cohort",
+      "armyId": 0,
+      "unitType": "sword_cohort",
+      "count": 96,
+      "x": 0,
+      "z": 24,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "id": "norse",
+      "name": "Norse shield wall",
+      "armyId": 1,
+      "unitType": "heavy_infantry",
+      "count": 96,
+      "x": 0,
+      "z": -24,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "advance"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "historicalNote": {
+    "facts": [],
+    "disputed": [],
+    "reconstruction": [],
+    "abstractions": [
+      "These groups are separated by centuries. All outcomes here are fictional."
+    ]
+  }
+}

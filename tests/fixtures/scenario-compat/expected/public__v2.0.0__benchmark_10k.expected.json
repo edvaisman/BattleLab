@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "caseId": "v2.0.0/benchmark_10k",
+  "kind": "public_release",
+  "sourceSha256": "f767c75f461780217d8bfa96f4d560ff43facb9e9c90035743365117650119bd",
+  "sourceByteLength": 6135,
+  "expectedOutcome": "accept",
+  "description": "Public release v2.0.0 (d46f6b1): content/scenarios/benchmark_10k.battlelab.json",
+  "explicitFields": {
+    "id": "benchmark_10k",
+    "name": "Clash of Empires (10,000-Agent Benchmark)",
+    "seed": 1000001,
+    "terrain": {
+      "preset": "rolling_hills",
+      "size": "large",
+      "seed": 10000,
+      "hillHeight": 0.45,
+      "forestDensity": 0.18,
+      "riverWidth": 0,
+      "fortificationStrength": 0
+    },
+    "armies": [
+      {
+        "id": 0,
+        "name": "Imperial Legions (5,000)",
+        "factionId": "roman_republic",
+        "primaryColor": "#a62626",
+        "secondaryColor": "#d4af37"
+      },
+      {
+        "id": 1,
+        "name": "Grand Coalition (5,000)",
+        "factionId": "classical_greece",
+        "primaryColor": "#255c8a",
+        "secondaryColor": "#c9a66b"
+      }
+    ],
+    "formations": [
+      {
+        "id": "b0_sw1",
+        "name": "Cohort I",
+        "armyId": 0,
+        "unitType": "sword_cohort",
+        "count": 650,
+        "x": -95,
+        "z": 95,
+        "facing": 3.141592653589793,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "b0_sw2",
+        "name": "Cohort II",
+        "armyId": 0,
+        "unitType": "sword_cohort",
+        "count": 650,
+        "x": -32,
+        "z": 95,
+        "facing": 3.141592653589793,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "b0_sw3",
+        "name": "Cohort III",
+        "armyId": 0,
+        "unitType": "sword_cohort",
+        "count": 650,
+        "x": 32,
+        "z": 95,
+        "facing": 3.141592653589793,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "b0_sw4",
+        "name": "Cohort IV",
+        "armyId": 0,
+        "unitType": "sword_cohort",
+        "count": 650,
+        "x": 95,
+        "z": 95,
+        "facing": 3.141592653589793,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "b0_hv1",
+        "name": "Heavy Reserve West",
+        "armyId": 0,
+        "unitType": "heavy_infantry",
+        "count": 500,
+        "x": -55,
+        "z": 145,
+        "facing": 3.141592653589793,
+        "shape": "shieldwall",
+        "stance": "advance"
+      },
+      {
+        "id": "b0_hv2",
+        "name": "Heavy Reserve East",
+        "armyId": 0,
+        "unitType": "heavy_infantry",
+        "count": 500,
+        "x": 55,
+        "z": 145,
+        "facing": 3.141592653589793,
+        "shape": "shieldwall",
+        "stance": "advance"
+      },
+      {
+        "id": "b0_ar1",
+        "name": "Bowmen West",
+        "armyId": 0,
+        "unitType": "archers",
+        "count": 400,
+        "x": -65,
+        "z": 195,
+        "facing": 3.141592653589793,
+        "shape": "loose",
+        "stance": "skirmish"
+      },
+      {
+        "id": "b0_ar2",
+        "name": "Bowmen East",
+        "armyId": 0,
+        "unitType": "archers",
+        "count": 400,
+        "x": 65,
+        "z": 195,
+        "facing": 3.141592653589793,
+        "shape": "loose",
+        "stance": "skirmish"
+      },
+      {
+        "id": "b0_cv1",
+        "name": "Cavalry Wing West",
+        "armyId": 0,
+        "unitType": "cavalry",
+        "count": 300,
+        "x": -175,
+        "z": 105,
+        "facing": 3.141592653589793,
+        "shape": "wedge",
+        "stance": "flank_left"
+      },
+      {
+        "id": "b0_cv2",
+        "name": "Cavalry Wing East",
+        "armyId": 0,
+        "unitType": "cavalry",
+        "count": 300,
+        "x": 175,
+        "z": 105,
+        "facing": 3.141592653589793,
+        "shape": "wedge",
+        "stance": "flank_right"
+      },
+      {
+        "id": "b1_sp1",
+        "name": "Phalanx I",
+        "armyId": 1,
+        "unitType": "spear_phalanx",
+        "count": 650,
+        "x": -95,
+        "z": -95,
+        "facing": 0,
+        "shape": "phalanx",
+        "stance": "advance"
+      },
+      {
+        "id": "b1_sp2",
+        "name": "Phalanx II",
+        "armyId": 1,
+        "unitType": "spear_phalanx",
+        "count": 650,
+        "x": -32,
+        "z": -95,
+        "facing": 0,
+        "shape": "phalanx",
+        "stance": "advance"
+      },
+      {
+        "id": "b1_sp3",
+        "name": "Phalanx III",
+        "armyId": 1,
+        "unitType": "spear_phalanx",
+        "count": 650,
+        "x": 32,
+        "z": -95,
+        "facing": 0,
+        "shape": "phalanx",
+        "stance": "advance"
+      },
+      {
+        "id": "b1_sp4",
+        "name": "Phalanx IV",
+        "armyId": 1,
+        "unitType": "spear_phalanx",
+        "count": 650,
+        "x": 95,
+        "z": -95,
+        "facing": 0,
+        "shape": "phalanx",
+        "stance": "advance"
+      },
+      {
+        "id": "b1_li1",
+        "name": "Light Flankers West",
+        "armyId": 1,
+        "unitType": "light_infantry",
+        "count": 500,
+        "x": -55,
+        "z": -145,
+        "facing": 0,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "b1_li2",
+        "name": "Light Flankers East",
+        "armyId": 1,
+        "unitType": "light_infantry",
+        "count": 500,
+        "x": 55,
+        "z": -145,
+        "facing": 0,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "b1_ar1",
+        "name": "Archers West",
+        "armyId": 1,
+        "unitType": "archers",
+        "count": 400,
+        "x": -65,
+        "z": -195,
+        "facing": 0,
+        "shape": "loose",
+        "stance": "skirmish"
+      },
+      {
+        "id": "b1_ar2",
+        "name": "Archers East",
+        "armyId": 1,
+        "unitType": "archers",
+        "count": 400,
+        "x": 65,
+        "z": -195,
+        "facing": 0,
+        "shape": "loose",
+        "stance": "skirmish"
+      },
+      {
+        "id": "b1_cv1",
+        "name": "Companions West",
+        "armyId": 1,
+        "unitType": "cavalry",
+        "count": 300,
+        "x": -175,
+        "z": -105,
+        "facing": 0,
+        "shape": "wedge",
+        "stance": "flank_left"
+      },
+      {
+        "id": "b1_cv2",
+        "name": "Companions East",
+        "armyId": 1,
+        "unitType": "cavalry",
+        "count": 300,
+        "x": 175,
+        "z": -105,
+        "facing": 0,
+        "shape": "wedge",
+        "stance": "flank_right"
+      }
+    ],
+    "schemaVersion": 1,
+    "description": "Consistent 10,000-agent combined-arms benchmark scenario (5,000 vs 5,000 individually simulated combatants across 20 formations) for objective performance tracking across releases.",
+    "era": "Cross-Era Grand Benchmark",
+    "assumptions": {
+      "moraleImpact": 1,
+      "fatigueRate": 1,
+      "chargeMultiplier": 2.5,
+      "flankingBonus": 1.5,
+      "arrowLethality": 1,
+      "cohesionStrength": 1,
+      "terrainSlopeEffect": 1,
+      "friendlyFire": false
+    }
+  },
+  "expectedNormalizations": [],
+  "summary": {
+    "army0Agents": 5000,
+    "army1Agents": 5000,
+    "totalAgents": 10000,
+    "formationCount": 20,
+    "formationIds": [
+      "b0_sw1",
+      "b0_sw2",
+      "b0_sw3",
+      "b0_sw4",
+      "b0_hv1",
+      "b0_hv2",
+      "b0_ar1",
+      "b0_ar2",
+      "b0_cv1",
+      "b0_cv2",
+      "b1_sp1",
+      "b1_sp2",
+      "b1_sp3",
+      "b1_sp4",
+      "b1_li1",
+      "b1_li2",
+      "b1_ar1",
+      "b1_ar2",
+      "b1_cv1",
+      "b1_cv2"
+    ],
+    "unitTypesUsed": [
+      "archers",
+      "cavalry",
+      "heavy_infantry",
+      "light_infantry",
+      "spear_phalanx",
+      "sword_cohort"
+    ],
+    "factionsUsed": [
+      "roman_republic",
+      "classical_greece"
+    ],
+    "hasHistoricalNote": false,
+    "hasExplicitCommandersField": false,
+    "hasActiveCommanders": false,
+    "commanderSidesPresent": [
+      false,
+      false
+    ]
+  }
+}

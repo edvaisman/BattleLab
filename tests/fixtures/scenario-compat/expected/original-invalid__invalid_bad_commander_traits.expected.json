@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "caseId": "invalid_bad_commander_traits",
+  "kind": "original_invalid",
+  "sourceSha256": "c41c6f5c701a0b23c3403a9905d2a9f4c347ab9fcc98220470864b973c407b1d",
+  "sourceByteLength": 1671,
+  "expectedOutcome": "reject",
+  "description": "Commander version 1 with out-of-range aggression (101), negative creativity (-1), and fractional discipline (50.5).",
+  "expectedNormalizations": [],
+  "expectedErrorPatterns": [
+    "out of allowed range",
+    "must be an integer"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "legacy_minimal_v1",
+  "name": "Legacy Plains Clash",
+  "seed": 55,
+  "terrain": {
+    "preset": "river_crossing",
+    "size": "medium",
+    "seed": 56,
+    "hillHeight": 0.2,
+    "forestDensity": 0.1,
+    "riverWidth": 0.4,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Roman Advance",
+      "factionId": "roman_republic",
+      "primaryColor": "#a62626",
+      "secondaryColor": "#d4af37"
+    },
+    {
+      "id": 1,
+      "name": "Persian Host",
+      "factionId": "persia_achaemenid",
+      "primaryColor": "#2d6a4f",
+      "secondaryColor": "#d9c589"
+    }
+  ],
+  "formations": [
+    {
+      "id": "leg_0",
+      "name": "First Maniple",
+      "armyId": 0,
+      "unitType": "sword_cohort",
+      "count": 120,
+      "x": -20,
+      "z": 70,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "id": "leg_1",
+      "name": "Warband",
+      "armyId": 1,
+      "unitType": "light_infantry",
+      "count": 140,
+      "x": 20,
+      "z": -70,
+      "facing": 0,
+      "shape": "wedge",
+      "stance": "charge"
+    }
+  ]
+}

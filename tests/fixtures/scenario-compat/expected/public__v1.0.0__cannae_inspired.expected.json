@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "caseId": "v1.0.0/cannae_inspired",
+  "kind": "public_release",
+  "sourceSha256": "31167e2318e2a9298bbead8efa8201710bbae81f297a854c519c854974e39b72",
+  "sourceByteLength": 5244,
+  "expectedOutcome": "accept",
+  "description": "Public release v1.0.0 (d021ad6): content/scenarios/cannae_inspired.battlelab.json",
+  "explicitFields": {
+    "id": "cannae_inspired",
+    "name": "Cannae-Inspired Envelopment",
+    "seed": 2160802,
+    "terrain": {
+      "preset": "open_plains",
+      "size": "medium",
+      "seed": 216,
+      "hillHeight": 0.25,
+      "forestDensity": 0.12,
+      "riverWidth": 0,
+      "fortificationStrength": 0
+    },
+    "armies": [
+      {
+        "id": 0,
+        "name": "Roman Consular Legions",
+        "factionId": "roman_republic",
+        "primaryColor": "#a62626",
+        "secondaryColor": "#d4af37"
+      },
+      {
+        "id": 1,
+        "name": "Carthaginian Coalition",
+        "factionId": "carthage",
+        "primaryColor": "#1f5e7a",
+        "secondaryColor": "#e0b341"
+      }
+    ],
+    "formations": [
+      {
+        "id": "rom_center_1",
+        "name": "Legio I — Center Vanguard",
+        "armyId": 0,
+        "unitType": "sword_cohort",
+        "count": 340,
+        "x": -28,
+        "z": 62,
+        "facing": 3.141592653589793,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "rom_center_2",
+        "name": "Legio II — Center Right",
+        "armyId": 0,
+        "unitType": "sword_cohort",
+        "count": 340,
+        "x": 28,
+        "z": 62,
+        "facing": 3.141592653589793,
+        "shape": "line",
+        "stance": "advance"
+      },
+      {
+        "id": "rom_triarii",
+        "name": "Triarii Reserve Spears",
+        "armyId": 0,
+        "unitType": "spear_phalanx",
+        "count": 220,
+        "x": 0,
+        "z": 92,
+        "facing": 3.141592653589793,
+        "shape": "phalanx",
+        "stance": "advance"
+      },
+      {
+        "id": "rom_velites",
+        "name": "Velites Archers",
+        "armyId": 0,
+        "unitType": "archers",
+        "count": 140,
+        "x": 0,
+        "z": 36,
+        "facing": 3.141592653589793,
+        "shape": "loose",
+        "stance": "skirmish"
+      },
+      {
+        "id": "rom_cav_l",
+        "name": "Equites Left Wing",
+        "armyId": 0,
+        "unitType": "cavalry",
+        "count": 90,
+        "x": -102,
+        "z": 66,
+        "facing": 3.141592653589793,
+        "shape": "wedge",
+        "stance": "charge"
+      },
+      {
+        "id": "rom_cav_r",
+        "name": "Allied Right Cavalry",
+        "armyId": 0,
+        "unitType": "cavalry",
+        "count": 90,
+        "x": 102,
+        "z": 66,
+        "facing": 3.141592653589793,
+        "shape": "wedge",
+        "stance": "charge"
+      },
+      {
+        "id": "car_center_light",
+        "name": "Gaul & Iberian Center",
+        "armyId": 1,
+        "unitType": "light_infantry",
+        "count": 300,
+        "x": 0,
+        "z": -48,
+        "facing": 0,
+        "shape": "line",
+        "stance": "hold"
+      },
+      {
+        "id": "car_libyan_l",
+        "name": "Libyan Heavy Phalanx (West)",
+        "armyId": 1,
+        "unitType": "spear_phalanx",
+        "count": 240,
+        "x": -58,
+        "z": -68,
+        "facing": 0.25,
+        "shape": "phalanx",
+        "stance": "flank_left"
+      },
+      {
+        "id": "car_libyan_r",
+        "name": "Libyan Heavy Phalanx (East)",
+        "armyId": 1,
+        "unitType": "spear_phalanx",
+        "count": 240,
+        "x": 58,
+        "z": -68,
+        "facing": -0.25,
+        "shape": "phalanx",
+        "stance": "flank_right"
+      },
+      {
+        "id": "car_skirmish",
+        "name": "Balearic Bowmen",
+        "armyId": 1,
+        "unitType": "archers",
+        "count": 140,
+        "x": 0,
+        "z": -86,
+        "facing": 0,
+        "shape": "loose",
+        "stance": "skirmish"
+      },
+      {
+        "id": "car_cav_l",
+        "name": "Hasdrubal Heavy Cavalry",
+        "armyId": 1,
+        "unitType": "cavalry",
+        "count": 140,
+        "x": -104,
+        "z": -62,
+        "facing": 0,
+        "shape": "wedge",
+        "stance": "flank_left"
+      },
+      {
+        "id": "car_cav_r",
+        "name": "Numidian Right Wing",
+        "armyId": 1,
+        "unitType": "cavalry",
+        "count": 120,
+        "x": 104,
+        "z": -62,
+        "facing": 0,
+        "shape": "wedge",
+        "stance": "flank_right"
+      }
+    ],
+    "schemaVersion": 1,
+    "description": "Disciplined crimson sword cohorts press forward into a bowed center while flanking spear blocks and cavalry wings attempt a classic double envelopment on open Mediterranean plains (~2,400 combatants).",
+    "era": "Classical Antiquity (216 BCE inspired)",
+    "assumptions": {
+      "moraleImpact": 1,
+      "fatigueRate": 1,
+      "chargeMultiplier": 2.5,
+      "flankingBonus": 1.5,
+      "arrowLethality": 1,
+      "cohesionStrength": 1,
+      "terrainSlopeEffect": 1,
+      "friendlyFire": false
+    },
+    "historicalNote": {
+      "facts": [
+        "At Cannae (216 BCE), Hannibal deployed an inverted crescent of infantry anchored by heavy Libyan troops on the flanks and superior cavalry on the wings.",
+        "Polybius and Livy both emphasize the decisive role of double envelopment and encirclement shock."
+      ],
+      "disputed": [
+        "Total troop figures vary across ancient sources (roughly 50,000 Carthaginian vs 80,000 Roman soldiers; scaled here to ~2,400 for real-time V1 observation).",
+        "Exact tactical choreography of the center withdrawal remains debated among historians."
+      ],
+      "reconstruction": [
+        "Formations are arranged with heavy flank spear columns and aggressive flanking cavalry wings to let users observe emergent encirclement."
+      ],
+      "abstractions": [
+        "Combat damage, morale recovery, and cohesion springs are simplified mathematical parameters editable in the Assumptions panel."
+      ]
+    }
+  },
+  "expectedNormalizations": [],
+  "summary": {
+    "army0Agents": 1220,
+    "army1Agents": 1180,
+    "totalAgents": 2400,
+    "formationCount": 12,
+    "formationIds": [
+      "rom_center_1",
+      "rom_center_2",
+      "rom_triarii",
+      "rom_velites",
+      "rom_cav_l",
+      "rom_cav_r",
+      "car_center_light",
+      "car_libyan_l",
+      "car_libyan_r",
+      "car_skirmish",
+      "car_cav_l",
+      "car_cav_r"
+    ],
+    "unitTypesUsed": [
+      "archers",
+      "cavalry",
+      "light_infantry",
+      "spear_phalanx",
+      "sword_cohort"
+    ],
+    "factionsUsed": [
+      "roman_republic",
+      "carthage"
+    ],
+    "hasHistoricalNote": true,
+    "hasExplicitCommandersField": false,
+    "hasActiveCommanders": false,
+    "commanderSidesPresent": [
+      false,
+      false
+    ]
+  }
+}

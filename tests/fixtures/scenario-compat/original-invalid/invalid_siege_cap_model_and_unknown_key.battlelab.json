@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "orig_base",
+  "name": "Base Fixture",
+  "description": "Minimal valid scenario.",
+  "era": "Classical Antiquity",
+  "seed": 1001,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 2002,
+    "hillHeight": 0.25,
+    "forestDensity": 0.15,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Army Zero",
+      "factionId": "roman_republic",
+      "primaryColor": "#a62626",
+      "secondaryColor": "#d4af37"
+    },
+    {
+      "id": 1,
+      "name": "Army One",
+      "factionId": "carthage",
+      "primaryColor": "#2f4f8f",
+      "secondaryColor": "#e3c46b"
+    }
+  ],
+  "formations": [
+    {
+      "id": "a0_line",
+      "name": "Zero Line",
+      "armyId": 0,
+      "unitType": "siege_onager",
+      "count": 41,
+      "x": 0,
+      "z": 40,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "id": "a1_line",
+      "name": "One Line",
+      "armyId": 1,
+      "unitType": "cavalry",
+      "count": 60,
+      "x": 0,
+      "z": -40,
+      "facing": 0,
+      "shape": "phalanx",
+      "stance": "hold",
+      "model": "rome"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "unexpectedExtra": true
+}
