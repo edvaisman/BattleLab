@@ -52,3 +52,9 @@ The first timed trials left 50 of 1,250 and 577 of 5,000 visitors outside with t
 ### Check spacing as well as arrival
 
 The first 10,000-actor front approach reached every slot but placed up to 146 movers in a 10 × 10 square. Check the already recorded positions of movers on the first pass of **every** layout for either engine and for the separate front approach. At each whole second from 13 through 200, count unique movers with any other mover at most 0.6 or 1.2 game units away, one quarter and one half of the original pitch. Count coincident centers separately. Record the peak, time and fraction of all mover samples. Quantization to tenths can change a near-threshold classification. These are descriptive spacing measures. The two engines use different body and collision representations. The counts cannot by themselves prove visual intersections.
+
+## Can a simple command refresh recover Recoil's last movers?
+
+On the native first pass, 4,915 of 5,000 entered the timed enclosure but 3,838 reached the three-unit tolerance. The first BattleLab comparison uses general navigation, and a second check above uses its existing front-specific routine. Give Recoil a bounded follow-up as well. Test whether one extra dispatch using stock move commands materially closes its arrival gap. Leave the engine and pathfinder untouched.
+
+Use the three timed layouts twice. Exactly halfway through the exercise, after recording second 100, reissue the identical destination once to each mover whose center is more than three units from its slot, measured at the same one-decimal resolution. No new coordinates, waypoints or further retries. Verify every sampled position up to and including second 100 against the original and match the recorded dispatch count. Report all results separately even if the extra orders make matters worse. Do not replace the one-order results.
