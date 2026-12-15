@@ -42,7 +42,18 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 
 ---
 
-## Version 3 — GPU-Accelerated Extreme-Scale Simulation (Target: 100,000+ Agents)
+## Version 3 — Local browser battles
+
+The [foundation decision and owner requirements](docs/architecture/v3-foundation-decision.md) supersede the earlier GPU-first ordering.
+
+- [x] Compare the browser and Recoil on a shared game, check browser components and record reuse decisions
+- [ ] Playable objective-based encounter with distinct group policies and explanations for orders, interruptions and outcomes
+- [ ] Versioned manifests, inspectable events, reliable replay, saved games and safe return after suspension
+- [ ] Six scenario families, eight mechanism fixtures, an independent content holdout and a continuous 20-minute district exercise
+- [ ] Interacting 2k and 4k district groups and selected 4k–10k field and passage workloads with explicit resource and throughput limits
+- [ ] Automated Chromium and WebKit checks, hosted HTTPS playtest, owner review on desktop, Android and iPad, followed by release review
+
+### Deferred scaling experiments
 - [ ] WebGPU WGSL compute simulation backend (`@battlelab/gpu-simulation`) reusing V1's `vec4f`/`u32` SoA buffer contract
 - [ ] O(N) GPU counting-sort spatial grid (2-level prefix sum, based on MIT `webgpu-crowd`)
 - [ ] GPU PBD short-range contact friction + TTC tangential avoidance + XSPH squad cohesion (math from BSD-3 `webgpu-crowd-simulation`)
@@ -50,7 +61,7 @@ V1.0.0 released; independent review found correctness and validation gaps. Compl
 - [ ] Ultra-far LOD3/4 animated octahedral impostors with palette-row faction LUTs (inspired by MIT `Horde`)
 - [ ] Performance modes: `Cinematic`, `Balanced`, `Extreme Scale`, and `Headless`
 - [ ] Graceful WebGL2 fallback and evaluation of a secondary native Rust/Bevy target (`flanks`-inspired)
-- [ ] Benchmarks at 10k, 50k, and 100k agents + `v3.0.0` release
+- [ ] Separate headless and rendering benchmarks at 10k, 50k, and 100k agents
 
 ---
 

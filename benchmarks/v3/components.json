@@ -1,0 +1,1006 @@
+{
+  "engine": "BattleLab V2.1.0 99b0f9d",
+  "nodeVersion": "v24.22.3",
+  "versions": {
+    "@recast-navigation/core": "0.44.0",
+    "@recast-navigation/generators": "0.44.0",
+    "@recast-navigation/wasm": "0.44.0",
+    "lotto-draw": "1.0.2",
+    "mistreevous": "4.3.1",
+    "recast-navigation": "0.44.0",
+    "yuka": "0.7.8"
+  },
+  "files": {
+    "check.mjs": "2b1ebdade665be91b4b45a97f0d9ebb800ba1639518b1b96d20988fc509a90a6",
+    "worker.mjs": "8a3d9d158db4c76331b8d17c91785f84b1c75e9896d1a43acadef3ee0ac117a8",
+    "index.html": "71cb2af1d6a53c6ff50f725f472c40be198cc88bdfb61f82595bb1a8c3b96e4b",
+    "decisions.mjs": "a96151be9c7513e5c28711b81914e74681d7a6156dba9e6d861c82730f53ff89",
+    "navigation.mjs": "66e636474b90a4a876f56cab9740089807177ac40adc94f0a5f774f980a7c894",
+    "package-lock.json": "1e098bc63aac4e1a18d666487791bdaf46e61869fadfd967208ff7c428e32379",
+    "../../packages/simulation-core/src/rng.ts": "39f795caac09a6ff53b634d5b366f7b0a41632f21f208504473570f1c562ef71",
+    "../../packages/terrain/src/navigation.ts": "b709706445886a47420ece15755049f70455842206e53cdccf60c5e07fe6ee19"
+  },
+  "sizes": {
+    "yuka": {
+      "bytes": 4309,
+      "gzip": 1413
+    },
+    "mistreevous": {
+      "bytes": 47985,
+      "gzip": 10326
+    },
+    "recast": {
+      "bytes": 762161,
+      "gzip": 227202
+    },
+    "grid": {
+      "bytes": 3404,
+      "gzip": 1412
+    }
+  },
+  "node": {
+    "decisions": [
+      {
+        "count": 40,
+        "coalesce": false,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 1616,
+          "updates": 609,
+          "maxDue": 4,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 40,
+          "merged": 0
+        },
+        "hash": "4a444a79",
+        "initMs": 0.0292330000002039,
+        "workMs": 3.604009999997743,
+        "p99Ms": 0.06869200000028286,
+        "maxMs": 0.5359650000000329
+      },
+      {
+        "count": 40,
+        "coalesce": false,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 1616,
+          "updates": 609,
+          "maxDue": 4,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 40,
+          "merged": 0
+        },
+        "hash": "4a444a79",
+        "initMs": 0.330489999999827,
+        "workMs": 2.8435970000014095,
+        "p99Ms": 0.0472700000000259,
+        "maxMs": 0.15371800000002622
+      },
+      {
+        "count": 40,
+        "coalesce": false,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 1920,
+          "changes": 15962,
+          "calls": 1616,
+          "updates": 609,
+          "maxDue": 4,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 40,
+          "merged": 0
+        },
+        "hash": "4a444a79",
+        "initMs": 11.409304000000247,
+        "workMs": 60.68099200000279,
+        "p99Ms": 0.6931070000000545,
+        "maxMs": 32.57544299999972
+      },
+      {
+        "count": 80,
+        "coalesce": false,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1250,
+          "maxDue": 8,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 80,
+          "merged": 0
+        },
+        "hash": "3accd9df",
+        "initMs": 0.02515800000037416,
+        "workMs": 3.7424860000023727,
+        "p99Ms": 0.03759600000012142,
+        "maxMs": 0.43550599999980477
+      },
+      {
+        "count": 80,
+        "coalesce": false,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1250,
+          "maxDue": 8,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 80,
+          "merged": 0
+        },
+        "hash": "3accd9df",
+        "initMs": 0.3473449999996774,
+        "workMs": 5.984104999999545,
+        "p99Ms": 0.0544409999997697,
+        "maxMs": 2.145150000000285
+      },
+      {
+        "count": 80,
+        "coalesce": false,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 3840,
+          "changes": 31822,
+          "calls": 3232,
+          "updates": 1250,
+          "maxDue": 8,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 80,
+          "merged": 0
+        },
+        "hash": "3accd9df",
+        "initMs": 16.588391999999658,
+        "workMs": 10.46166800000583,
+        "p99Ms": 0.0479019999997945,
+        "maxMs": 2.6967680000002474
+      },
+      {
+        "count": 96,
+        "coalesce": false,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1312,
+          "maxDue": 656,
+          "maxPending": 648,
+          "maxWait": 68,
+          "interruptions": 96,
+          "merged": 0
+        },
+        "hash": "1642de3b",
+        "initMs": 0.035482000000229164,
+        "workMs": 0.630797000002076,
+        "p99Ms": 0.003574999999727879,
+        "maxMs": 0.017004999999699066
+      },
+      {
+        "count": 96,
+        "coalesce": false,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1312,
+          "maxDue": 656,
+          "maxPending": 648,
+          "maxWait": 68,
+          "interruptions": 96,
+          "merged": 0
+        },
+        "hash": "1642de3b",
+        "initMs": 0.04983399999991889,
+        "workMs": 0.6218949999970391,
+        "p99Ms": 0.003054999999676511,
+        "maxMs": 0.021031000000220956
+      },
+      {
+        "count": 96,
+        "coalesce": false,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 4608,
+          "changes": 31736,
+          "calls": 3232,
+          "updates": 1312,
+          "maxDue": 656,
+          "maxPending": 648,
+          "maxWait": 68,
+          "interruptions": 96,
+          "merged": 0
+        },
+        "hash": "1642de3b",
+        "initMs": 4.1285509999997885,
+        "workMs": 5.780081000006248,
+        "p99Ms": 0.028581999999914842,
+        "maxMs": 1.5833370000000286
+      },
+      {
+        "count": 96,
+        "coalesce": true,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1316,
+          "maxDue": 96,
+          "maxPending": 88,
+          "maxWait": 11,
+          "interruptions": 96,
+          "merged": 572
+        },
+        "hash": "f17e76c1",
+        "initMs": 0.00665900000012698,
+        "workMs": 1.1407470000012836,
+        "p99Ms": 0.006568999999672087,
+        "maxMs": 0.06088999999974476
+      },
+      {
+        "count": 96,
+        "coalesce": true,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1316,
+          "maxDue": 96,
+          "maxPending": 88,
+          "maxWait": 11,
+          "interruptions": 96,
+          "merged": 572
+        },
+        "hash": "f17e76c1",
+        "initMs": 0.023735000000215223,
+        "workMs": 0.6224199999955999,
+        "p99Ms": 0.005398000000241154,
+        "maxMs": 0.06766000000015993
+      },
+      {
+        "count": 96,
+        "coalesce": true,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 4608,
+          "changes": 31736,
+          "calls": 3232,
+          "updates": 1316,
+          "maxDue": 96,
+          "maxPending": 88,
+          "maxWait": 11,
+          "interruptions": 96,
+          "merged": 572
+        },
+        "hash": "f17e76c1",
+        "initMs": 10.427247999999963,
+        "workMs": 51.700997000010375,
+        "p99Ms": 0.14527499999985594,
+        "maxMs": 32.37635900000032
+      }
+    ],
+    "navigation": {
+      "initMs": 104.511168,
+      "rows": [
+        {
+          "kind": "grid",
+          "gap": 0,
+          "n": 80,
+          "reported": 0,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 42.233592000000044,
+          "queriesMs": 19.247494000000188
+        },
+        {
+          "kind": "recast",
+          "gap": 0,
+          "n": 80,
+          "reported": 80,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 37.349870999999894,
+          "queriesMs": 9.153745000000072
+        },
+        {
+          "kind": "grid",
+          "gap": 5,
+          "n": 80,
+          "reported": 80,
+          "arrived": 80,
+          "solidCrossing": 0,
+          "buildMs": 36.44151499999998,
+          "queriesMs": 24.597835999999916
+        },
+        {
+          "kind": "recast",
+          "gap": 5,
+          "n": 80,
+          "reported": 80,
+          "arrived": 80,
+          "solidCrossing": 0,
+          "buildMs": 9.785315999999966,
+          "queriesMs": 10.162716000000273
+        },
+        {
+          "kind": "grid",
+          "gap": 0,
+          "n": 80,
+          "reported": 0,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 0.17147399999976187,
+          "queriesMs": 8.467763999999988
+        },
+        {
+          "kind": "recast",
+          "gap": 0,
+          "n": 80,
+          "reported": 80,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 5.021943999999621,
+          "queriesMs": 3.1834200000002966
+        }
+      ]
+    }
+  },
+  "worker": {
+    "browserVersion": "156.0.8078.79",
+    "decisions": [
+      {
+        "count": 40,
+        "coalesce": false,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 1616,
+          "updates": 609,
+          "maxDue": 4,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 40,
+          "merged": 0
+        },
+        "hash": "4a444a79",
+        "initMs": 0,
+        "workMs": 4.499999998137355,
+        "p99Ms": 0.10000000149011612,
+        "maxMs": 1.700000001117587
+      },
+      {
+        "count": 40,
+        "coalesce": false,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 1616,
+          "updates": 609,
+          "maxDue": 4,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 40,
+          "merged": 0
+        },
+        "hash": "4a444a79",
+        "initMs": 0.40000000037252903,
+        "workMs": 8.400000000372529,
+        "p99Ms": 0.10000000149011612,
+        "maxMs": 4.199999999254942
+      },
+      {
+        "count": 40,
+        "coalesce": false,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 1920,
+          "changes": 15962,
+          "calls": 1616,
+          "updates": 609,
+          "maxDue": 4,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 40,
+          "merged": 0
+        },
+        "hash": "4a444a79",
+        "initMs": 17.700000001117587,
+        "workMs": 18.799999998882413,
+        "p99Ms": 0.5,
+        "maxMs": 3.900000000372529
+      },
+      {
+        "count": 80,
+        "coalesce": false,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1250,
+          "maxDue": 8,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 80,
+          "merged": 0
+        },
+        "hash": "3accd9df",
+        "initMs": 0,
+        "workMs": 6.599999997764826,
+        "p99Ms": 0.09999999962747097,
+        "maxMs": 5
+      },
+      {
+        "count": 80,
+        "coalesce": false,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1250,
+          "maxDue": 8,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 80,
+          "merged": 0
+        },
+        "hash": "3accd9df",
+        "initMs": 5,
+        "workMs": 2.099999999627471,
+        "p99Ms": 0.09999999962747097,
+        "maxMs": 0.10000000149011612
+      },
+      {
+        "count": 80,
+        "coalesce": false,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 3840,
+          "changes": 31822,
+          "calls": 3232,
+          "updates": 1250,
+          "maxDue": 8,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 80,
+          "merged": 0
+        },
+        "hash": "3accd9df",
+        "initMs": 11.199999999254942,
+        "workMs": 59.30000000074506,
+        "p99Ms": 1.800000000745058,
+        "maxMs": 38.40000000037253
+      },
+      {
+        "count": 96,
+        "coalesce": false,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1312,
+          "maxDue": 656,
+          "maxPending": 648,
+          "maxWait": 68,
+          "interruptions": 96,
+          "merged": 0
+        },
+        "hash": "1642de3b",
+        "initMs": 2,
+        "workMs": 7.200000001117587,
+        "p99Ms": 0.09999999962747097,
+        "maxMs": 6.299999998882413
+      },
+      {
+        "count": 96,
+        "coalesce": false,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1312,
+          "maxDue": 656,
+          "maxPending": 648,
+          "maxWait": 68,
+          "interruptions": 96,
+          "merged": 0
+        },
+        "hash": "1642de3b",
+        "initMs": 0,
+        "workMs": 2.599999999627471,
+        "p99Ms": 0.10000000149011612,
+        "maxMs": 0.10000000149011612
+      },
+      {
+        "count": 96,
+        "coalesce": false,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 4608,
+          "changes": 31736,
+          "calls": 3232,
+          "updates": 1312,
+          "maxDue": 656,
+          "maxPending": 648,
+          "maxWait": 68,
+          "interruptions": 96,
+          "merged": 0
+        },
+        "hash": "1642de3b",
+        "initMs": 8.100000001490116,
+        "workMs": 4.400000000372529,
+        "p99Ms": 0.10000000149011612,
+        "maxMs": 0.40000000037252903
+      },
+      {
+        "count": 96,
+        "coalesce": true,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1316,
+          "maxDue": 96,
+          "maxPending": 88,
+          "maxWait": 11,
+          "interruptions": 96,
+          "merged": 572
+        },
+        "hash": "f17e76c1",
+        "initMs": 0,
+        "workMs": 1.900000000372529,
+        "p99Ms": 0.09999999962747097,
+        "maxMs": 0.30000000074505806
+      },
+      {
+        "count": 96,
+        "coalesce": true,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1316,
+          "maxDue": 96,
+          "maxPending": 88,
+          "maxWait": 11,
+          "interruptions": 96,
+          "merged": 572
+        },
+        "hash": "f17e76c1",
+        "initMs": 0,
+        "workMs": 8,
+        "p99Ms": 0.2000000011175871,
+        "maxMs": 1.8999999985098839
+      },
+      {
+        "count": 96,
+        "coalesce": true,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 4608,
+          "changes": 31736,
+          "calls": 3232,
+          "updates": 1316,
+          "maxDue": 96,
+          "maxPending": 88,
+          "maxWait": 11,
+          "interruptions": 96,
+          "merged": 572
+        },
+        "hash": "f17e76c1",
+        "initMs": 2.799999998882413,
+        "workMs": 6.700000001117587,
+        "p99Ms": 0.10000000149011612,
+        "maxMs": 3.099999999627471
+      }
+    ],
+    "navigation": {
+      "initMs": 198.7000000011176,
+      "rows": [
+        {
+          "kind": "grid",
+          "gap": 0,
+          "n": 80,
+          "reported": 0,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 1.099999999627471,
+          "queriesMs": 54.20000000111759
+        },
+        {
+          "kind": "recast",
+          "gap": 0,
+          "n": 80,
+          "reported": 80,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 89.69999999925494,
+          "queriesMs": 44
+        },
+        {
+          "kind": "grid",
+          "gap": 5,
+          "n": 80,
+          "reported": 80,
+          "arrived": 80,
+          "solidCrossing": 0,
+          "buildMs": 3.800000000745058,
+          "queriesMs": 97
+        },
+        {
+          "kind": "recast",
+          "gap": 5,
+          "n": 80,
+          "reported": 80,
+          "arrived": 80,
+          "solidCrossing": 0,
+          "buildMs": 56.19999999925494,
+          "queriesMs": 10.300000000745058
+        },
+        {
+          "kind": "grid",
+          "gap": 0,
+          "n": 80,
+          "reported": 0,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 0.5,
+          "queriesMs": 19.299999998882413
+        },
+        {
+          "kind": "recast",
+          "gap": 0,
+          "n": 80,
+          "reported": 80,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 19.700000001117587,
+          "queriesMs": 2.799999998882413
+        }
+      ]
+    }
+  },
+  "webkitWorker": {
+    "browserVersion": "26.0",
+    "decisions": [
+      {
+        "count": 40,
+        "coalesce": false,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 1616,
+          "updates": 609,
+          "maxDue": 4,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 40,
+          "merged": 0
+        },
+        "hash": "4a444a79",
+        "initMs": 0,
+        "workMs": 7,
+        "p99Ms": 1,
+        "maxMs": 3
+      },
+      {
+        "count": 40,
+        "coalesce": false,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 1616,
+          "updates": 609,
+          "maxDue": 4,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 40,
+          "merged": 0
+        },
+        "hash": "4a444a79",
+        "initMs": 0,
+        "workMs": 2.999999999999986,
+        "p99Ms": 0,
+        "maxMs": 1
+      },
+      {
+        "count": 40,
+        "coalesce": false,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 1920,
+          "changes": 15962,
+          "calls": 1616,
+          "updates": 609,
+          "maxDue": 4,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 40,
+          "merged": 0
+        },
+        "hash": "4a444a79",
+        "initMs": 26,
+        "workMs": 73.00000000000003,
+        "p99Ms": 1.0000000000000142,
+        "maxMs": 53
+      },
+      {
+        "count": 80,
+        "coalesce": false,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1250,
+          "maxDue": 8,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 80,
+          "merged": 0
+        },
+        "hash": "3accd9df",
+        "initMs": 0,
+        "workMs": 1,
+        "p99Ms": 0,
+        "maxMs": 1
+      },
+      {
+        "count": 80,
+        "coalesce": false,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1250,
+          "maxDue": 8,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 80,
+          "merged": 0
+        },
+        "hash": "3accd9df",
+        "initMs": 0,
+        "workMs": 2,
+        "p99Ms": 0,
+        "maxMs": 1
+      },
+      {
+        "count": 80,
+        "coalesce": false,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 3840,
+          "changes": 31822,
+          "calls": 3232,
+          "updates": 1250,
+          "maxDue": 8,
+          "maxPending": 0,
+          "maxWait": 0,
+          "interruptions": 80,
+          "merged": 0
+        },
+        "hash": "3accd9df",
+        "initMs": 22.000000000000057,
+        "workMs": 85.99999999999994,
+        "p99Ms": 1,
+        "maxMs": 66
+      },
+      {
+        "count": 96,
+        "coalesce": false,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1312,
+          "maxDue": 656,
+          "maxPending": 648,
+          "maxWait": 68,
+          "interruptions": 96,
+          "merged": 0
+        },
+        "hash": "1642de3b",
+        "initMs": 0,
+        "workMs": 1,
+        "p99Ms": 0,
+        "maxMs": 1
+      },
+      {
+        "count": 96,
+        "coalesce": false,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1312,
+          "maxDue": 656,
+          "maxPending": 648,
+          "maxWait": 68,
+          "interruptions": 96,
+          "merged": 0
+        },
+        "hash": "1642de3b",
+        "initMs": 0,
+        "workMs": 21,
+        "p99Ms": 1,
+        "maxMs": 11.000000000000057
+      },
+      {
+        "count": 96,
+        "coalesce": false,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 4608,
+          "changes": 31736,
+          "calls": 3232,
+          "updates": 1312,
+          "maxDue": 656,
+          "maxPending": 648,
+          "maxWait": 68,
+          "interruptions": 96,
+          "merged": 0
+        },
+        "hash": "1642de3b",
+        "initMs": 11,
+        "workMs": 18,
+        "p99Ms": 1,
+        "maxMs": 10
+      },
+      {
+        "count": 96,
+        "coalesce": true,
+        "name": "plain",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1316,
+          "maxDue": 96,
+          "maxPending": 88,
+          "maxWait": 11,
+          "interruptions": 96,
+          "merged": 572
+        },
+        "hash": "f17e76c1",
+        "initMs": 0,
+        "workMs": 1,
+        "p99Ms": 0,
+        "maxMs": 1
+      },
+      {
+        "count": 96,
+        "coalesce": true,
+        "name": "yuka",
+        "stats": {
+          "uidRandomCalls": 0,
+          "changes": 0,
+          "calls": 3232,
+          "updates": 1316,
+          "maxDue": 96,
+          "maxPending": 88,
+          "maxWait": 11,
+          "interruptions": 96,
+          "merged": 572
+        },
+        "hash": "f17e76c1",
+        "initMs": 0,
+        "workMs": 2,
+        "p99Ms": 0,
+        "maxMs": 1
+      },
+      {
+        "count": 96,
+        "coalesce": true,
+        "name": "mistreevous",
+        "stats": {
+          "uidRandomCalls": 4608,
+          "changes": 31736,
+          "calls": 3232,
+          "updates": 1316,
+          "maxDue": 96,
+          "maxPending": 88,
+          "maxWait": 11,
+          "interruptions": 96,
+          "merged": 572
+        },
+        "hash": "f17e76c1",
+        "initMs": 10,
+        "workMs": 11,
+        "p99Ms": 1,
+        "maxMs": 3
+      }
+    ],
+    "navigation": {
+      "initMs": 186,
+      "rows": [
+        {
+          "kind": "grid",
+          "gap": 0,
+          "n": 80,
+          "reported": 0,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 2,
+          "queriesMs": 27
+        },
+        {
+          "kind": "recast",
+          "gap": 0,
+          "n": 80,
+          "reported": 80,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 267,
+          "queriesMs": 20
+        },
+        {
+          "kind": "grid",
+          "gap": 5,
+          "n": 80,
+          "reported": 80,
+          "arrived": 80,
+          "solidCrossing": 0,
+          "buildMs": 4,
+          "queriesMs": 8
+        },
+        {
+          "kind": "recast",
+          "gap": 5,
+          "n": 80,
+          "reported": 80,
+          "arrived": 80,
+          "solidCrossing": 0,
+          "buildMs": 68,
+          "queriesMs": 10
+        },
+        {
+          "kind": "grid",
+          "gap": 0,
+          "n": 80,
+          "reported": 0,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 0,
+          "queriesMs": 28.999999999999773
+        },
+        {
+          "kind": "recast",
+          "gap": 0,
+          "n": 80,
+          "reported": 80,
+          "arrived": 0,
+          "solidCrossing": 0,
+          "buildMs": 24,
+          "queriesMs": 1
+        }
+      ]
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 Welcome to **BattleLab**. Read this file and [`HANDOVER.md`](./HANDOVER.md) completely before making any changes.
 
+**V3 work on isolated branches.** Read the [foundation decision](docs/architecture/v3-foundation-decision.md) and its pinned owner requirements first. Local browser play, explainable group decisions, objective correctness, ordinary Worker and WebGL2 operation, replay and touch recovery take priority over extreme scale. Retain the production V2.1 route and legacy saves. Report real-device and embedded-launch checks separately from automated WebKit or Chromium runs. Coordinate portable assets with Antigravity via issues #13–16. The V3 integration branch owns runtime changes.
+
 **Current execution authority for V2:** [`docs/reviews/v1-audit-v2-plan.md`](./docs/reviews/v1-audit-v2-plan.md). Follow its prioritized gates and acceptance criteria; it supersedes older V2 ordering. Start with stabilization and the imported-asset vertical slice in parallel. Do not advance to V3 before V2 is genuinely usable. Automated browser smoke only; the owner performs hands-on visual testing.
 
 ## Mandatory Pre-Work Checklist
