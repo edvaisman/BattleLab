@@ -256,6 +256,17 @@
       "source": "internal:packages/renderer/src/TerrainSceneBuilder.ts",
       "modifications": "Original seeded grass patches, distance fade and terrain relief from V1 detail texture.",
       "intendedUse": "Ground camera and close views"
+    },
+    {
+      "id": "ext.battlelab.fortress-v3.kit",
+      "category": "environment-kit",
+      "source": "internal:tools/asset-import/fortress-v3/build.py",
+      "path": "assets/packs/fortress-v3/fortress_kit.glb",
+      "sha256": "64d492596b3fcc1f2ae2fac081e7d84b88d0e3c864801a2941dc0a2c83c73685",
+      "author": "BattleLab Contributors",
+      "license": "MIT",
+      "modifications": "Original deterministic modular stone fortress kit (10 modules across LOD0/LOD1/LOD2, shared 1024x512 RGBA masonry atlas with inverse-alpha team accent mask on intact pennants/crests) matching BattleLab's 30-segment hilltop enclosure and 9-segment wall envelopes.",
+      "intendedUse": "Portable modular fortress art kit for V3 preparation"
     }
   ],
   "plannedExternalPacks": [

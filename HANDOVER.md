@@ -46,3 +46,8 @@ Use the [README commands](README.md#build-and-verify) with Node 24 and pnpm 11.2
 Owner visual and hardware GPU checks remain open. Inspect close motion, feet, accessories during falls, team tints, shadow and detail transitions, sound balance and phone layout. Normals at reduced detail use the base pose. The CPU target is 10k on the measured machine. The 30k runs include stalls. The renderer needs WebGL 2. Navigation currently uses generated terrain obstacles and synchronous cached searches. A freeform fortress editor and incremental time-sliced searches remain outside this implementation. Historical outcomes have no empirical calibration. Keep V3 compute and V4 aggregation separate.
 
 Coordinate with concurrent work by fetching main and checking branches and PRs before integration. Preserve the V1 tag. Archive the branch checks and deployed URL on #10.
+
+## Fortress art kit (V3 preparation)
+
+Branch `feat/antigravity-fortress-art` (Refs #14) delivers a standalone MIT-licensed modular stone fortress glTF 2.0 pack under [`assets/packs/fortress-v3/`](assets/packs/fortress-v3/manifest.json) (`466,430` B total: `fortress_kit.glb`, `manifest.json`, `LICENSE.txt`), deterministic generator and pure assembly helper under [`tools/asset-import/fortress-v3/`](tools/asset-import/fortress-v3/README.md), and offline geometry/state-transition regression checks in [`tests/fortress-art.test.ts`](tests/fortress-art.test.ts). Runtime integration into `packages/renderer` and V3 engine selection remain with Astra; hands-on visual sign-off against live terrain lighting and crowds remains with the owner.
+

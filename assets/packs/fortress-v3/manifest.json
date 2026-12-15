@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "packId": "battlelab.fortress-v3",
+  "description": "Portable glTF 2.0 modular stone fortress art kit for BattleLab V3 preparation (visual kit only; simulation remains authoritative).",
+  "kitFile": "fortress_kit.glb",
+  "kitByteLength": 447584,
+  "kitSha256": "64d492596b3fcc1f2ae2fac081e7d84b88d0e3c864801a2941dc0a2c83c73685",
+  "license": {
+    "artLicense": "MIT",
+    "codeLicense": "MIT",
+    "licenseFile": "LICENSE.txt",
+    "licenseSha256": "881274fbb6fa8650c6a69fc287c6cd0c0843d80231f770fc07881e3c707ed8b5",
+    "author": "BattleLab Contributors",
+    "generatorSource": "tools/asset-import/fortress-v3/build.py",
+    "rationale": "Original deterministic MIT masonry generator chosen over culture-specific external walls to match BattleLab's exact authored segment thicknesses (4.8 m / 7.2 m), multi-size spans (16.8 m to 59.1 m via 8.0 m tiled bays), 3.0 m hillside foundation skirts, intact/damaged-closed/breached-open visual separation, and clean MIT licensing without external downloads."
+  },
+  "conventions": {
+    "units": "metres",
+    "localAxes": {
+      "alongSpan": "+X (centered at 0)",
+      "up": "+Y (local ground at Y=0; foundations extend to Y=-3.0 m)",
+      "outwardNormal": "+Z (faces outward away from fortress interior)",
+      "handedness": "right-handed"
+    },
+    "faceYawRadians": {
+      "front": 0.0,
+      "back": 3.141593,
+      "east": 1.570796,
+      "west": -1.570796
+    },
+    "repeatUnitMetres": 8.0,
+    "allowedBayScaleX": [
+      0.75,
+      1.3
+    ],
+    "segmentParameterRanges": {
+      "lengthMetres": [
+        8.0,
+        80.0
+      ],
+      "thicknessMetres": [
+        3.5,
+        9.0
+      ],
+      "heightMetres": [
+        5.0,
+        14.0
+      ],
+      "damagedHpRatioThreshold": 0.72
+    },
+    "endJoins": {
+      "straightSpanJoin": "Adjacent intact wall bays butt cleanly at exact segment endpoints with zero overlap.",
+      "cornerJoin": "When an enclosing front/back corner tower segment (thickness 7.2 m) and its adjacent west/east side segment are both intact, the side segment trims 3.60 m (corner half-thickness) at that corner to meet the corner bastion flush without coplanar overlap. If the corner breaches, the side segment automatically extends cleanly to its full authored endpoint.",
+      "breachEdgeStub": "A 1.5 m tapered broken pier is anchored strictly inside an opened segment's end only where an adjacent segment on the same face remains intact; adjacent openings produce one continuous clear breach."
+    },
+    "teamAccent": {
+      "materialName": "fortress_masonry",
+      "channel": "baseColorTexture.a (inverse mask)",
+      "encoding": "alpha=0 applies full team accent tint; alpha=1 preserves untinted stone/timber/rubble; surface stays opaque (alphaMode: OPAQUE). Used only on understated intact tower pennants and gatehouse crests, which clear automatically upon breach."
+    },
+    "lodTiers": [
+      "LOD0",
+      "LOD1",
+      "LOD2"
+    ]
+  },
+  "textures": [
+    {
+      "name": "fortress_masonry_atlas",
+      "width": 1024,
+      "height": 512,
+      "channels": 4,
+      "encodedPngBytes": 191010,
+      "estimatedDecodedRgba8Bytes": 2097152,
+      "estimatedDecodedWithMipmapsBytes": 2796203,
+      "teamAccentMaskCoveragePct": 8.04,
+      "assumptions": "Uncompressed RGBA8 GPU upload (4 B/texel); mipmap estimate applies 4/3 geometric series factor; shared across all 10 modules and all 3 LOD tiers."
+    }
+  ],
+  "budgetSummary": {
+    "totalMaterials": 1,
+    "totalTextures": 1,
+    "uniqueModules": 10,
+    "maxEstimatedInstancedBatchesPerTier": 10,
+    "kitTotalsByTier": {
+      "LOD0": {
+        "vertices": 3324,
+        "triangles": 1518,
+        "primitives": 10
+      },
+      "LOD1": {
+        "vertices": 2004,
+        "triangles": 978,
+        "primitives": 10
+      },
+      "LOD2": {
+        "vertices": 1320,
+        "triangles": 660,
+        "primitives": 10
+      }
+    }
+  },
+  "buildTools": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "modules": {
+    "wall_bay_intact": {
+      "role": "wall",
+      "state": "intact",
+      "nominalSizeMetres": {
+        "lengthX": 8.0,
+        "heightY": 9.15,
+        "thicknessZ": 4.8
+      },
+      "pivot": "bottom-center (local ground at Y=0; foundation skirt extends below Y=0)",
+      "tiers": {
+        "LOD0": {
+          "nodeName": "wall_bay_intact_LOD0",
+          "vertices": 300,
+          "triangles": 150,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            4.0,
+            9.23,
+            2.424
+          ]
+        },
+        "LOD1": {
+          "nodeName": "wall_bay_intact_LOD1",
+          "vertices": 140,
+          "triangles": 70,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            4.0,
+            9.23,
+            2.4
+          ]
+        },
+        "LOD2": {
+          "nodeName": "wall_bay_intact_LOD2",
+          "vertices": 100,
+          "triangles": 50,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            4.0,
+            9.05,
+            2.4
+          ]
+        }
+      }
+    },
+    "wall_bay_damaged": {
+      "role": "wall",
+      "state": "damaged",
+      "nominalSizeMetres": {
+        "lengthX": 8.0,
+        "heightY": 8.1,
+        "thicknessZ": 4.8
+      },
+      "pivot": "bottom-center (local ground at Y=0; foundation skirt extends below Y=0)",
+      "tiers": {
+        "LOD0": {
+          "nodeName": "wall_bay_damaged_LOD0",
+          "vertices": 212,
+          "triangles": 94,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            4.0,
+            8.1,
+            2.4
+          ]
+        },
+        "LOD1": {
+          "nodeName": "wall_bay_damaged_LOD1",
+          "vertices": 140,
+          "triangles": 70,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            4.0,
+            8.1,
+            2.4
+          ]
+        },
+        "LOD2": {
+          "nodeName": "wall_bay_damaged_LOD2",
+          "vertices": 100,
+          "triangles": 50,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            4.0,
+            7.15,
+            2.4
+          ]
+        }
+      }
+    },
+    "tower_intact": {
+      "role": "tower",
+      "state": "intact",
+      "nominalSizeMetres": {
+        "lengthX": 9.0,
+        "heightY": 14.1,
+        "thicknessZ": 7.2
+      },
+      "pivot": "bottom-center (local ground at Y=0; foundation skirt extends below Y=0)",
+      "tiers": {
+        "LOD0": {
+          "nodeName": "tower_intact_LOD0",
+          "vertices": 440,
+          "triangles": 220,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.5,
+            -3.0,
+            -3.6
+          ],
+          "boundsMaxMetres": [
+            4.5,
+            14.1,
+            3.6
+          ]
+        },
+        "LOD1": {
+          "nodeName": "tower_intact_LOD1",
+          "vertices": 320,
+          "triangles": 160,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.5,
+            -3.0,
+            -3.6
+          ],
+          "boundsMaxMetres": [
+            4.5,
+            14.1,
+            3.6
+          ]
+        },
+        "LOD2": {
+          "nodeName": "tower_intact_LOD2",
+          "vertices": 200,
+          "triangles": 100,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.5,
+            -3.0,
+            -3.6
+          ],
+          "boundsMaxMetres": [
+            4.5,
+            14.1,
+            3.6
+          ]
+        }
+      }
+    },
+    "tower_damaged": {
+      "role": "tower",
+      "state": "damaged",
+      "nominalSizeMetres": {
+        "lengthX": 9.0,
+        "heightY": 10.1,
+        "thicknessZ": 7.2
+      },
+      "pivot": "bottom-center (local ground at Y=0; foundation skirt extends below Y=0)",
+      "tiers": {
+        "LOD0": {
+          "nodeName": "tower_damaged_LOD0",
+          "vertices": 212,
+          "triangles": 94,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.5,
+            -3.0,
+            -3.6
+          ],
+          "boundsMaxMetres": [
+            4.5,
+            10.1,
+            3.6
+          ]
+        },
+        "LOD1": {
+          "nodeName": "tower_damaged_LOD1",
+          "vertices": 140,
+          "triangles": 70,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.5,
+            -3.0,
+            -3.6
+          ],
+          "boundsMaxMetres": [
+            4.5,
+            10.1,
+            3.6
+          ]
+        },
+        "LOD2": {
+          "nodeName": "tower_damaged_LOD2",
+          "vertices": 100,
+          "triangles": 50,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.5,
+            -3.0,
+            -3.6
+          ],
+          "boundsMaxMetres": [
+            4.5,
+            10.1,
+            3.6
+          ]
+        }
+      }
+    },
+    "corner_bastion_intact": {
+      "role": "corner",
+      "state": "intact",
+      "nominalSizeMetres": {
+        "lengthX": 9.6,
+        "heightY": 14.8,
+        "thicknessZ": 7.2
+      },
+      "pivot": "bottom-center (local ground at Y=0; foundation skirt extends below Y=0)",
+      "tiers": {
+        "LOD0": {
+          "nodeName": "corner_bastion_intact_LOD0",
+          "vertices": 520,
+          "triangles": 260,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.8,
+            -3.0,
+            -3.6048
+          ],
+          "boundsMaxMetres": [
+            4.8,
+            14.8,
+            3.6048
+          ]
+        },
+        "LOD1": {
+          "nodeName": "corner_bastion_intact_LOD1",
+          "vertices": 320,
+          "triangles": 160,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.8,
+            -3.0,
+            -3.6
+          ],
+          "boundsMaxMetres": [
+            4.8,
+            14.8,
+            3.6
+          ]
+        },
+        "LOD2": {
+          "nodeName": "corner_bastion_intact_LOD2",
+          "vertices": 200,
+          "triangles": 100,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.8,
+            -3.0,
+            -3.6
+          ],
+          "boundsMaxMetres": [
+            4.8,
+            14.8,
+            3.6
+          ]
+        }
+      }
+    },
+    "corner_bastion_damaged": {
+      "role": "corner",
+      "state": "damaged",
+      "nominalSizeMetres": {
+        "lengthX": 9.6,
+        "heightY": 10.6,
+        "thicknessZ": 7.2
+      },
+      "pivot": "bottom-center (local ground at Y=0; foundation skirt extends below Y=0)",
+      "tiers": {
+        "LOD0": {
+          "nodeName": "corner_bastion_damaged_LOD0",
+          "vertices": 212,
+          "triangles": 94,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.8,
+            -3.0,
+            -3.6
+          ],
+          "boundsMaxMetres": [
+            4.8,
+            10.6,
+            3.6
+          ]
+        },
+        "LOD1": {
+          "nodeName": "corner_bastion_damaged_LOD1",
+          "vertices": 140,
+          "triangles": 70,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.8,
+            -3.0,
+            -3.6
+          ],
+          "boundsMaxMetres": [
+            4.8,
+            10.6,
+            3.6
+          ]
+        },
+        "LOD2": {
+          "nodeName": "corner_bastion_damaged_LOD2",
+          "vertices": 100,
+          "triangles": 50,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.8,
+            -3.0,
+            -3.6
+          ],
+          "boundsMaxMetres": [
+            4.8,
+            10.6,
+            3.6
+          ]
+        }
+      }
+    },
+    "gatehouse_closed": {
+      "role": "gate",
+      "state": "intact",
+      "nominalSizeMetres": {
+        "lengthX": 10.0,
+        "heightY": 10.38,
+        "thicknessZ": 4.8
+      },
+      "pivot": "bottom-center (local ground at Y=0; foundation skirt extends below Y=0)",
+      "tiers": {
+        "LOD0": {
+          "nodeName": "gatehouse_closed_LOD0",
+          "vertices": 400,
+          "triangles": 200,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -5.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            5.0,
+            10.38,
+            2.4
+          ]
+        },
+        "LOD1": {
+          "nodeName": "gatehouse_closed_LOD1",
+          "vertices": 320,
+          "triangles": 160,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -5.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            5.0,
+            10.38,
+            2.4
+          ]
+        },
+        "LOD2": {
+          "nodeName": "gatehouse_closed_LOD2",
+          "vertices": 180,
+          "triangles": 90,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -5.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            5.0,
+            10.2,
+            2.4
+          ]
+        }
+      }
+    },
+    "gatehouse_damaged": {
+      "role": "gate",
+      "state": "damaged",
+      "nominalSizeMetres": {
+        "lengthX": 10.0,
+        "heightY": 8.25,
+        "thicknessZ": 4.8
+      },
+      "pivot": "bottom-center (local ground at Y=0; foundation skirt extends below Y=0)",
+      "tiers": {
+        "LOD0": {
+          "nodeName": "gatehouse_damaged_LOD0",
+          "vertices": 308,
+          "triangles": 146,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -5.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            5.0,
+            8.25,
+            2.4
+          ]
+        },
+        "LOD1": {
+          "nodeName": "gatehouse_damaged_LOD1",
+          "vertices": 220,
+          "triangles": 110,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -5.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            5.0,
+            8.25,
+            2.4
+          ]
+        },
+        "LOD2": {
+          "nodeName": "gatehouse_damaged_LOD2",
+          "vertices": 180,
+          "triangles": 90,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -5.0,
+            -3.0,
+            -2.4
+          ],
+          "boundsMaxMetres": [
+            5.0,
+            8.25,
+            2.4
+          ]
+        }
+      }
+    },
+    "breach_rubble_open": {
+      "role": "breach",
+      "state": "breached",
+      "nominalSizeMetres": {
+        "lengthX": 8.0,
+        "heightY": 0.48,
+        "thicknessZ": 4.8
+      },
+      "pivot": "bottom-center (local ground at Y=0; foundation skirt extends below Y=0)",
+      "tiers": {
+        "LOD0": {
+          "nodeName": "breach_rubble_open_LOD0",
+          "vertices": 540,
+          "triangles": 190,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.0,
+            -1.2,
+            -2.33
+          ],
+          "boundsMaxMetres": [
+            4.0,
+            0.4392,
+            2.33
+          ]
+        },
+        "LOD1": {
+          "nodeName": "breach_rubble_open_LOD1",
+          "vertices": 156,
+          "triangles": 62,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.0,
+            -1.2,
+            -2.33
+          ],
+          "boundsMaxMetres": [
+            4.0,
+            0.4718,
+            2.4238
+          ]
+        },
+        "LOD2": {
+          "nodeName": "breach_rubble_open_LOD2",
+          "vertices": 100,
+          "triangles": 50,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -4.0,
+            -1.2,
+            -2.33
+          ],
+          "boundsMaxMetres": [
+            4.0,
+            0.42,
+            2.33
+          ]
+        }
+      }
+    },
+    "breach_edge_pier": {
+      "role": "breach_edge",
+      "state": "breached",
+      "nominalSizeMetres": {
+        "lengthX": 1.5,
+        "heightY": 3.8,
+        "thicknessZ": 4.6
+      },
+      "pivot": "bottom-center (local ground at Y=0; foundation skirt extends below Y=0)",
+      "tiers": {
+        "LOD0": {
+          "nodeName": "breach_edge_pier_LOD0",
+          "vertices": 180,
+          "triangles": 70,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -0.75,
+            -2.0,
+            -2.3
+          ],
+          "boundsMaxMetres": [
+            0.8684,
+            3.8,
+            2.3
+          ]
+        },
+        "LOD1": {
+          "nodeName": "breach_edge_pier_LOD1",
+          "vertices": 108,
+          "triangles": 46,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -0.75,
+            -2.0,
+            -2.3
+          ],
+          "boundsMaxMetres": [
+            0.8504,
+            3.8,
+            2.3
+          ]
+        },
+        "LOD2": {
+          "nodeName": "breach_edge_pier_LOD2",
+          "vertices": 60,
+          "triangles": 30,
+          "drawPrimitives": 1,
+          "boundsMinMetres": [
+            -0.75,
+            -2.0,
+            -2.3
+          ],
+          "boundsMaxMetres": [
+            0.75,
+            3.8,
+            2.3
+          ]
+        }
+      }
+    }
+  }
+}

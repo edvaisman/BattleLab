@@ -2,6 +2,10 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## [Unreleased] — Portable fortress art kit (V3 preparation)
+
+- Added an original MIT-licensed modular stone fortress glTF 2.0 kit (`assets/packs/fortress-v3/fortress_kit.glb`, `manifest.json`, `LICENSE.txt`; `466,430` B total) with 10 reusable modules across 3 LOD tiers (`LOD0`/`LOD1`/`LOD2`), a shared `1024×512` RGBA procedural masonry atlas with inverse-alpha team accent mask, a deterministic generator (`tools/asset-import/fortress-v3/build.py`), a pure TypeScript segment assembler (`assemble.ts`), an offline comparison contact sheet, and offline Vitest geometry/opening regression tests (`tests/fortress-art.test.ts`).
+
 ## [2.1.0] - 2026-12-15
 
 - Enclosed Hilltop Fortress on all four sides. Added a 10,000-unit Grand Siege, automatic siege and garrison setup, a keep-armies option and an occupation objective for old armies without siege units. The minimap, Live Stats and replay track the gate and breaches.
