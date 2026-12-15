@@ -1991,6 +1991,43 @@ export class BattleSimulation {
     return best;
   }
 
+  /** Current positions and actual reachable slots for a paused, selected group.
+   * Return scalar copies. Both the command state and slot ownership stay private. */
+  inspectSlots(group: number) {
+    const points: {
+      member: number;
+      slot: number;
+      x: number;
+      z: number;
+      targetX: number;
+      targetZ: number;
+      distance: number;
+      seated: boolean;
+    }[] = [];
+    const f = this.formations[group];
+    if (!this.mission || !f) return points;
+    const c = cosine(f.facing),
+      s = sine(f.facing);
+    for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+      if (unpackLifecycle(this.identityPacked[i]) > LifecycleState.ROUTING) continue;
+      const x = this.kinematicsA[4 * i],
+        z = this.kinematicsA[4 * i + 1],
+        slot = this.slotIndex[i];
+      const goal = this.movement.slot(f, slot, x, z, c, s);
+      points.push({
+        member: i,
+        slot,
+        x,
+        z,
+        targetX: goal.x,
+        targetZ: goal.z,
+        distance: distance2(goal.x - x, goal.z - z),
+        seated: !!this.mission.carried[i],
+      });
+    }
+    return points;
+  }
+
   inspectAgent(agentIdx: number): AgentInspection | null {
     if (agentIdx < 0 || agentIdx >= this.agentCount) return null;
     const id = this.identityPacked[agentIdx];

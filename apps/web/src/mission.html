@@ -64,6 +64,23 @@
       <h3 id="m-order"></h3>
       <p id="m-why"></p>
     </div>
+    <details id="m-chart-panel">
+      <summary>Formation positions</summary>
+      <div class="m-chart">
+        <div id="m-chart-time"></div>
+        <canvas id="m-chart-map" width="720" height="360" aria-label="Selected group positions"></canvas>
+        <div class="m-legend"><span>● People</span><span>□ Slots</span><span>━ Gaps of 4+</span><span>▲ Guide</span></div>
+        <strong id="m-chart-summary"></strong>
+        <p id="m-chart-picked" role="status"></p>
+        <p class="m-caption">Tap a person to follow their slot. Review the saved interval without changing orders. Resuming from an earlier tick starts a branch.</p>
+        <div class="m-actions">
+          <button type="button" id="m-chart-largest">Largest gap</button>
+          <button type="button" id="m-chart-back">−1 s</button>
+          <button type="button" id="m-chart-next">+1 s</button>
+          <button type="button" id="m-chart-last">Latest</button>
+        </div>
+      </div>
+    </details>
     <dl id="m-stats"></dl>
     <p id="m-contact"></p>
     <p id="m-extra"></p>

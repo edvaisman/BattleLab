@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { createMission, validateScenario } from '@battlelab/scenario-schema';
 import { BattleSimulation, unpackLifecycle } from '@battlelab/simulation-core';
+import { applyFrame, Playback, type Frame } from '../apps/web/src/playback.js';
 import { Audit } from '../tools/v3-lab/audit.js';
 
 function lineup() {
@@ -82,4 +83,43 @@ it('reports duplicate slot ownership even when every person and both totals are 
   expect(r.failures['slot owner']).toBeDefined();
   expect(r.failures['slot timing']).toBeDefined();
   expect(r.failures['identity/lifecycle']).toBeUndefined();
+});
+
+it('keeps inspected ownership and clip identity across Worker frames, actual rank changes and seeking', () => {
+  const reference = lineup(),
+    scenario = structuredClone(reference.scenario);
+  const display = new BattleSimulation(scenario, false);
+  const first = reference.slotIndex.slice();
+  let frame!: Frame;
+  const service = new Playback((message) => {
+    frame = structuredClone(message, { transfer: [message.buffer] });
+    applyFrame(display, frame, true);
+  });
+  service.command({ type: 'init', scenario, generation: 1, budget: 16 << 20 });
+  const check = () => {
+    const hash = display.getStateDigest();
+    expect(display.tick).toBe(reference.tick);
+    expect(display.slotIndex).toEqual(reference.slotIndex);
+    const seats = display.inspectSlots(0);
+    expect(seats).toEqual(reference.inspectSlots(0));
+    expect(new Set(seats.map((p) => p.slot)).size).toBe(display.formations[0].aliveCount);
+    for (let i = 0; i < display.agentCount; i++)
+      expect(display.animLive[i * 4]).toBe(reference.animLive[i * 4]);
+    expect(display.getStateDigest()).toBe(hash);
+  };
+  check();
+  for (let i = 1; i <= 320; i++) {
+    reference.step();
+    service.command({ type: 'recycle', buffer: frame.buffer });
+    service.command({ type: 'step', sequence: i });
+  }
+  expect(reference.slotIndex).not.toEqual(first);
+  check();
+  for (const tick of [97, 320]) {
+    service.command({ type: 'recycle', buffer: frame.buffer });
+    service.command({ type: 'seek', tick, sequence: tick === 97 ? 321 : 322 });
+    reference.seek(tick);
+    check();
+  }
+  service.dispose();
 });

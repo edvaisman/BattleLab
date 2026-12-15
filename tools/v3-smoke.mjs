@@ -139,6 +139,29 @@ async function test(name) {
     await tab('groups');
     await check(() => document.querySelector('#m-lock').textContent.includes('Manual control'));
     assert.equal(await get('#m-order'), 'Hold position');
+    await tap('#m-chart-panel summary');
+    await check(() => document.querySelector('#m-chart-summary').textContent.includes('within 4'));
+    await layout(320, 568, 'formation');
+    await tap('#m-chart-map');
+    await check(() => document.querySelector('#m-chart-picked').textContent.includes('Selected'));
+    const positionTick = await tick();
+    const owner = await get('#m-chart-picked');
+    await tap('#m-chart-back');
+    await check(
+      (t) =>
+        document.querySelector('#m-chart-time').textContent.startsWith('Tick ' + Math.max(0, t - 20) + ' '),
+      positionTick,
+    );
+    await tap('#m-chart-last');
+    await check(
+      (t) => document.querySelector('#m-chart-time').textContent.startsWith('Tick ' + t + ' '),
+      positionTick,
+    );
+    assert.equal(await get('#m-chart-picked'), owner);
+    await tap('#m-chart-largest');
+    assert.match(await get('#m-chart-picked'), /Largest gap/);
+    await tap('#m-chart-panel summary');
+    info.slotReview = positionTick;
     await tab('replay');
     await layout(390, 780, 'replay');
     await tap('#m-save');
@@ -407,6 +430,27 @@ async function test(name) {
     assert.equal((await get('#acc-total')).replace(/\D/g, ''), '10000');
     info.largeTick = await tick();
     await capture('grand');
+    await p.goto(url + '?mission=grand#styles=Daring.Cautious.4');
+    await check(() => document.querySelector('#acc-total').textContent.replace(/\D/g, '') === '10000');
+    await tap('#mission-open');
+    await tab('replay');
+    const contrast = await download('#m-export');
+    assert.equal(contrast.mission.revision, 4);
+    assert.equal(contrast.formations.length, 21);
+    assert.deepEqual(contrast.commanders.sides, [
+      { aggression: 95, creativity: 90, discipline: 25 },
+      { aggression: 15, creativity: 35, discipline: 85 },
+    ]);
+    await tap('#m-copy');
+    await check(() =>
+      document.querySelector('#m-url').value.endsWith('?mission=grand#styles=Daring.Cautious.4'),
+    );
+    await tab('groups');
+    await select('#m-group', '1');
+    await tap('#m-chart-panel summary');
+    await check(() => document.querySelector('#m-chart-summary').textContent.includes('of 600'));
+    info.contrast = true;
+    console.log(name, 'loaded 10k opposing styles and verified slot ownership controls');
     await p.goto(url + '?mission=court&local');
     await check(() => document.querySelector('#perf-backend').textContent.includes('Local'));
     await tap('#step-btn');

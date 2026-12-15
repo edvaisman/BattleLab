@@ -148,6 +148,7 @@ class BattleLabApp {
       this.syncSelectedFormationInspector();
     },
     focus: (i) => this.focusFormation(i),
+    seek:tick=>this.reviewTick(tick),
     load: (s, resume) => this.loadScenario(s, true, resume),
     edit: (s) => {
       this.scenario = s;
@@ -729,13 +730,7 @@ class BattleLabApp {
 
     // Rewind timeline scrubber
     el<HTMLInputElement>('rewind-slider').addEventListener('input', (e) => {
-      const tick = Number((e.target as HTMLInputElement).value);
-      this.isPlaying = false;
-      this.victoryShown = false;
-      el<HTMLElement>('victory-banner').classList.add('hidden');
-      this.sound.play(false);
-      this.renderer.effects.clearParticles();
-      this.driver.action({ type: 'seek', tick });
+      this.reviewTick(Number((e.target as HTMLInputElement).value));
     });
 
     // Camera mode switches
@@ -1041,6 +1036,15 @@ class BattleLabApp {
       return;
     }
     this.setPlaying(!this.isPlaying);
+  }
+
+  private reviewTick(tick:number){
+    this.isPlaying = false;
+    this.victoryShown = false;
+    el<HTMLElement>('victory-banner').classList.add('hidden');
+    this.sound.play(false);
+    this.renderer.effects.clearParticles();
+    this.driver.action({ type: 'seek', tick });
   }
 
   private stepOnce(): void {

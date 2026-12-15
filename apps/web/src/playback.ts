@@ -102,7 +102,10 @@ export function encode(sim: BattleSimulation, buffer: ArrayBuffer, elapsedTicks 
     f[k + 1] = sim.kinematicsB[j];
     f[k + 2] = sim.kinematicsA[j + 1];
     f[k + 3] = sim.kinematicsB[j + 1];
-    f[k + 4] = sim.animLive[j];
+    // V3 uses one byte for the integer clip, leaving 24 bits for the
+    // current slot owner. No extra frame bytes or per-frame allocations.
+    if (sim.mission) u[k + 4] = (sim.slotIndex[i] << 8) | sim.animLive[j];
+    else f[k + 4] = sim.animLive[j];
     f[k + 5] = sim.animLive[j + 1];
     f[k + 6] = sim.animLive[j + 3];
     f[k + 7] = sim.hp[i];
@@ -173,15 +176,17 @@ export function applyFrame(
     // The display copy has a spare rate lane. Use its integer part for the
     // preceding clip and half the remaining blend weight in its fraction.
     // Reset and seek always show the exact destination pose.
+    const clip = view.mission ? u[k + 4] & 255 : f[k + 4];
+    if (view.mission) view.slotIndex[i] = u[k + 4] >>> 8;
     const oldClip = view.animLive[j],
       blend = view.animLive[j + 2];
     const from = Math.floor(blend);
     view.animLive[j + 2] = snap
       ? 0
-      : oldClip !== f[k + 4]
+      : oldClip !== clip
         ? oldClip + 0.5
         : from + Math.max(0, blend - from - dt / 0.3);
-    view.animLive[j] = f[k + 4];
+    view.animLive[j] = clip;
     view.animLive[j + 1] = f[k + 5];
     view.animLive[j + 3] = f[k + 6];
     view.hp[i] = f[k + 7];

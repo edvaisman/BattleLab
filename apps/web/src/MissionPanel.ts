@@ -35,6 +35,7 @@ import { missionCard } from '@battlelab/analytics';
 import { missionLink, opponents, presetId, presetOptions } from './missionLinks.js';
 import { reviewHTML, type Recording } from '@battlelab/analytics';
 import reviewTemplate from './review.html?raw';
+import { FormationChart } from './FormationChart.js';
 import { MissionMap } from './missionMap.js';
 import type { Driver } from './driver.js';
 import markup from './mission.html?raw';
@@ -93,6 +94,7 @@ const sizes: Partial<Record<MissionId, string>> = {
 type Tab = 'overview' | 'groups' | 'settings' | 'replay';
 type Hooks = {
   select: (i: number) => void;
+  seek: (tick: number) => void;
   focus: (i: number) => void;
   load: (s: ScenarioV1, resume?: SimSnapshot) => void;
   edit: (s: ScenarioV1) => void;
@@ -152,6 +154,7 @@ export class MissionPanel {
   private selected = 0;
   private setup!: ScenarioV1;
   private readonly map: MissionMap;
+  private readonly chart: FormationChart;
   private readonly launch = el<HTMLButtonElement>('mission-open');
   private readonly tabs: NodeListOf<HTMLButtonElement>;
   private section: Tab = 'overview';
@@ -175,6 +178,7 @@ export class MissionPanel {
     });
     this.tabs = this.dialog.querySelectorAll<HTMLButtonElement>('[data-page]');
     for (const tab of this.tabs) tab.onclick = () => this.show(tab.dataset.page as Tab);
+    this.chart = new FormationChart(() => this.tick(true), hooks.seek);
     this.map = new MissionMap(node<HTMLCanvasElement>('map'), (i) => this.choose(i));
     this.launch.onclick = () => this.open();
     el('mission-close').onclick = () => this.dialog.close();
@@ -277,6 +281,7 @@ export class MissionPanel {
   }
   reset(s: ScenarioV1, sim: BattleSimulation, index: number) {
     this.transfer.clear();
+    this.chart.reset();
     this.sim = sim;
     this.selected = index;
     this.setup = s;
@@ -481,6 +486,7 @@ export class MissionPanel {
     const state = m.current,
       g = state.groups[this.selected],
       c = g.contact;
+    this.chart.refresh(w, this.selected, this.driver.history);
     const pending = m.spec.orders.slice(state.delivered).filter((o) => o.group === f.id);
     say('role', w.scenario.armies[f.armyId].name + ' / ' + g.profile.role + ' / ' + DRILLS[g.profile.drill]);
     say('order', !f.aliveCount ? (f.movement.withdrawn ? 'Withdrew' : 'Out of play') : labels[g.intent]);
