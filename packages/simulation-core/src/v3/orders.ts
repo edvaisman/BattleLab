@@ -1,3 +1,4 @@
+import { assignedBridge, riverFront } from './traffic.js';
 import { distance2, heading } from './numeric.js';
 import { PLAZA_ORDERS, UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
@@ -287,6 +288,7 @@ function staffStrip(w: BattleSimulation, s: MissionState) {
 function preceding(w: BattleSimulation, s: MissionState, f: Group) {
   const g = s.groups[f.index],
     t = w.terrain;
+  if (t.hasRiver) return riverFront(w, s, f);
   const gate = t.fortifications[4];
   if (
     !t.enclosure ||
@@ -389,6 +391,17 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     z = order === 'return' ? g.homeZ : Math.sign(g.homeZ || dir) * (t.halfD - 13);
     route.phase = 'fallback';
     if (t.enclosure && t.insideFort(g.homeX, g.homeZ) && order === 'leave') z = t.enclosure.rearZ + 12;
+  } else if (front && t.hasRiver) {
+    const c = assignedBridge(w, g)!;
+    const side = Math.sign(g.homeZ - t.getRiverCenterZ(g.homeX));
+    const landing = t.riverHalfWidth + Math.max(16, 0.6 * f.depth + 8);
+    const gap = (front.centroidZ - c.z) * side + 0.65 * (f.depth + front.depth) + 10;
+    const shift = Math.sign(g.homeX - c.x || 1);
+    x = front.isRouting
+      ? c.x + shift * Math.max(Math.abs(g.homeX - c.x), c.width + f.width * 0.6 + 6)
+      : g.homeX;
+    z = c.z + side * Math.max(landing, Math.min(side * (g.homeZ - c.z), gap));
+    route.phase = 'waiting';
   } else if (front) {
     const gate = t.fortifications[4];
     const clearance = 9 + 0.61 * (f.depth + front.depth);
@@ -491,7 +504,7 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
         route.gateSide = 0;
         record(s, w.tick, f.index, 'gate', 'Following the new route. The old one is closing.');
       }
-      move.route(f, x, z, w.formations, retiring ? 4 : -1);
+      move.route(f, x, z, w.formations, retiring ? 4 : -1, assignedBridge(w, g)?.x);
     }
     if (route.gateSide && !atGate && order !== 'leave') route.phase = 'crossing';
   }
@@ -520,7 +533,14 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
         : order === 'leave' && f.avgStamina > 0.25
           ? Math.min(base.sprintSpeed, base.speed * 1.22)
           : base.speed;
-  const leash = clamp(1 - route.mismatch / Math.max(10, Math.min(f.depth + 6, 25)), 0.22, 1);
+  let leash = clamp(1 - route.mismatch / Math.max(10, Math.min(f.depth + 6, 25)), 0.22, 1);
+  if (order === 'leave' && route.gateHalf && d > 0.2) {
+    const lag = ((f.anchorX - f.centroidX) * dx + (f.anchorZ - f.centroidZ) * dz) / d;
+    // Separation from the slots can mean the group has already advanced.
+    // Match the walking pace when the group is ahead. Limit forward lag.
+    if (lag < 3) leash = 1;
+    if (lag > Math.max(10, f.depth * 0.7)) leash = 0;
+  }
   const shifting = !!route.blend && route.blend < 1;
   const limit =
     order === 'guard' ? 0.31 : shifting ? 0.35 : order === 'rotate' ? 0.6 : order === 'prepare' ? 0.7 : 0.87;

@@ -540,7 +540,7 @@ export class FormationMovement {
     if (lag > 7.5 && !pulling && phase !== 'contact') m.phase = 'regroup';
     m.speed = length > 0.5 ? speed : 0;
   }
-  route(f: Group, x: number, z: number, groups: Group[], avoid = -1) {
+  route(f: Group, x: number, z: number, groups: Group[], avoid = -1, assignedCrossing?: number) {
     const m = f.movement,
       t = this.terrain;
     m.nextX = x;
@@ -627,7 +627,9 @@ export class FormationMovement {
         }
       };
       if (t.hasRiver) {
-        for (const c of t.crossings) consider(c.x, c.z, c.width / 2 - 1.8);
+        for (const c of t.crossings)
+          if (assignedCrossing === undefined || assignedCrossing === c.x)
+            consider(c.x, c.z, c.width / 2 - 1.8);
       } else {
         // Include the complete footprint when going around a wall end.
         // A shortest path for a point can scrape the whole inner half along the wall.

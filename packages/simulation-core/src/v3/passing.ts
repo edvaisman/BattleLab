@@ -1,3 +1,4 @@
+import { counterflow } from './traffic.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationMovement } from '../maneuver.js';
 import { LifecycleState, unpackArmyId, unpackLifecycle } from '../types.js';
@@ -18,6 +19,7 @@ export class Passing {
   }
   prepare(w: BattleSimulation, move: FormationMovement) {
     this.gap.fill(0);
+    counterflow(w, move, this);
     const a = w.kinematicsA,
       b = w.kinematicsB,
       ids = w.identityPacked;
