@@ -67,6 +67,13 @@ export function fixtures() {
   // Retain the 12-minute scored game and a separate longer diagnostic for
   // retiring heavy pieces that first leave near the original deadline.
   add('controls', 'grand-egress', 'grand').mission!.seconds = 1800;
+  // Preserve the scored 360 s cards. Also leave enough time for the
+  // returnees to walk the remaining length of the entire map.
+  for (const key of ['traffic', 'river'] as const) {
+    const scene = createComparison('gate', key);
+    Object.assign(scene.mission!, { seconds: 520, sustain: 440 });
+    list.push({ id: 'gate-' + key + '-extended', series: 'controls', scene });
+  }
   add('controls', 'gate-bridge', 'gate', { bridge: true });
   add('controls', 'ridge-mounted', 'ridge', { outriders: true });
   const empty = add('controls', 'ridge-empty', 'ridge');

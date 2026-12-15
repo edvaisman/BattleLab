@@ -67,11 +67,17 @@ export class Audit {
   private lastMoveTime = 0;
   private peakQueue = 0;
   private peakStrip = 0;
+  private readonly crossingsByPerson: Uint8Array;
   private pastGate = -1;
   private readonly gates: number[][] = [];
   private readonly travel: Record<string, { entries: Pair; returns: Pair; first: number; last: number }> = {};
   // Count centerline crossings in both directions. A return is not a new person.
-  private cross(lane: string, side: 0 | 1, entry: boolean) {
+  private cross(lane: string, side: 0 | 1, entry: boolean, person: number) {
+    if (person >= 0) {
+      const prior = this.crossingsByPerson[person];
+      if (entry) this.crossingsByPerson[person] = prior | 1;
+      else if (prior & 1 && !(prior & 2)) this.crossingsByPerson[person] = prior | 2;
+    }
     const row = (this.travel[lane] ??= {
       entries: pair(),
       returns: pair(),
@@ -93,12 +99,13 @@ export class Audit {
     const c = t.crossings.find((c) => Math.abs(x - c.x) <= c.width / 2 + 1.001);
     if (!c || surface !== (c.isBridge ? SurfaceType.BRIDGE : SurfaceType.SHALLOW_WATER))
       this.fail('unmarked crossing', id);
-    this.cross((cart ? 'cart ' : '') + (c?.id ?? 'unknown'), side, to < 0);
+    this.cross((cart ? 'cart ' : '') + (c?.id ?? 'unknown'), side, to < 0, cart ? -1 : id);
   }
   constructor(private w: BattleSimulation) {
     const n = (this.n = w.agentCount),
       state = w.mission!.current;
     this.ids = w.identityPacked.slice();
+    this.crossingsByPerson = new Uint8Array(n);
     this.life = Uint8Array.from(this.ids, unpackLifecycle);
     this.stock = state.groups.map((g) => g.tokens);
     this.base = state.initial;
@@ -195,10 +202,10 @@ export class Audit {
         this.pastGate = s.routeVersion;
       }
       this.peakStrip = Math.max(this.peakStrip, s.gateCount);
-      let waiting = 0;
-      for (const g of s.groups) if (g.active && g.preceding >= 0) waiting++;
-      this.peakQueue = Math.max(this.peakQueue, waiting);
     }
+    let waiting = 0;
+    for (const g of s.groups) if (g.active && g.preceding >= 0) waiting++;
+    this.peakQueue = Math.max(this.peakQueue, waiting);
     for (const pin of this.pins) pin[0] = pin[1] = 0;
     let donated = 0,
       received = 0;
@@ -256,7 +263,7 @@ export class Audit {
           const through = t.fortifications.find(
             (b) => b.breached && b.face === 'front' && x >= b.x0 - 0.05 && x <= b.x1 + 0.05,
           );
-          this.cross(through ? 'opening ' + through.id : 'other', side, t.insideFort(x, z));
+          this.cross(through ? 'opening ' + through.id : 'other', side, t.insideFort(x, z), i);
         }
         if (life > Life.ROUTING) continue;
         active += w.ammo[i];
@@ -465,6 +472,15 @@ export class Audit {
       r = w.mission!,
       s = r.current;
     const total = (metric: (g: Company) => number) => s.groups.reduce((n, g) => n + metric(g), 0);
+    const transit = w.formations.map((f) => ({
+      id: f.id,
+      team: f.armyId,
+      insideOnce: 0,
+      back: 0,
+      completed: 0,
+      left: f.movement.withdrawn,
+      departing: 0,
+    }));
     const assigned = pair(),
       participants = pair(),
       groupsInPlay = pair(),
@@ -479,6 +495,13 @@ export class Audit {
     for (let i = 0; i < this.n; i++) {
       const a = unpackArmyId(this.ids[i]);
       assigned[a]++;
+      const row = transit[unpackFormationIdx(this.ids[i])];
+      if (this.life[i] === Life.ROUTING) row.departing++;
+      if (this.crossingsByPerson[i] & 1) row.insideOnce++;
+      if (this.crossingsByPerson[i] & 2) {
+        row.back++;
+        if (this.life[i] === Life.WITHDRAWN) row.completed++;
+      }
       if (r.flags[i] & PARTICIPATED) {
         participants[a]++;
         memberTotals[unpackFormationIdx(this.ids[i])]++;
@@ -504,6 +527,10 @@ export class Audit {
       total((g) => g.stats.loaded - g.stats.unloaded) !== this.crews.filter((c) => c.passenger >= 0).length
     )
       this.fail('seat ledger');
+    if (
+      transit.some((row) => row.completed > row.left || row.completed > row.back || row.back > row.insideOnce)
+    )
+      this.fail('passage ledger');
     if (!s.score.reason || w.winnerArmyId !== s.score.winner || w.tick > r.spec.seconds * 20)
       this.fail('end condition');
     if (s.paths.exhausted) this.fail('route allowance');
@@ -558,6 +585,7 @@ export class Audit {
         maxCart: round(Math.sqrt(this.peakCart2)),
         gates: s.routeVersion,
         passages: this.travel,
+        transit: w.terrain.hasRiver || w.terrain.enclosure ? transit : [],
         topology: this.gates,
         peakQueued: this.peakQueue,
         peakStrip: this.peakStrip,
@@ -577,7 +605,7 @@ export class Audit {
         backups: this.congestion,
         longestWait: this.longest,
         nearby: [this.closeSamples, this.nearestSamples],
-        nearbyPeak: round(this.nearPairPeak),
+        nearbyPeak: this.nearestSamples ? round(this.nearPairPeak) : null,
       },
       tasks: {
         policy: state(queue),

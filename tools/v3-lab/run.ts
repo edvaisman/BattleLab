@@ -22,6 +22,8 @@ const { values: v } = parseArgs({
 });
 const sha = (text: string) => createHash('sha256').update(text).digest('hex');
 const code = ['pnpm-lock.yaml'];
+for (const dir of ['content/units', 'content/formations', 'content/factions'])
+  for (const file of readdirSync(dir).sort()) if (file.endsWith('.json')) code.push(join(dir, file));
 for (const d of [
   'packages/simulation-core/src',
   'packages/scenario-schema/src',
@@ -118,6 +120,21 @@ function measure({ scene, id, series }: Fixture) {
     if (!m.commandedLate || m.lateTravel < 5) issues.push('late movement');
   }
   if (scene.mission!.opening === 'sealed' && result.outcome.arrived[0]) issues.push('sealed entry');
+  if (/^gate-(traffic|river)(-extended)?$/.test(id)) {
+    const asked = scene.mission!.orders.filter((o) => o.order === 'leave').map((o) => o.group);
+    const selected = m.transit.filter((t) => asked.includes(t.id));
+    if (selected.length !== 2 || !selected.some((row) => row.insideOnce))
+      issues.push('absent return request');
+    const reverse = selected.reduce((count, r) => count + r.back, 0);
+    const entrants = selected.reduce((count, r) => count + r.insideOnce, 0);
+    if (reverse < 100 || reverse < 0.8 * entrants) issues.push('insufficient return across opening');
+    if (id.endsWith('-extended')) {
+      const completed = selected.reduce((count, r) => count + r.completed, 0);
+      if (!completed || completed < 0.9 * reverse) issues.push('insufficient physical exit after return');
+      if (selected.some((r) => r.departing > 0)) issues.push('return order unfinished');
+    }
+  }
+  if (m.nearbyPeak === null) issues.push('no spacing sample');
   const runtime = cast(steps.reduce((sum, x) => sum + x, 0));
   steps.sort((a, b) => a - b);
   const p = (q: number) => cast(steps[Math.min(steps.length - 1, Math.floor(q * steps.length))]);
