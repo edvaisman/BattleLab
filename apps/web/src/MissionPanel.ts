@@ -604,11 +604,28 @@ export class MissionPanel {
             large: '4,000 · same area',
             expanded: '4,000 · twice the blocks',
           }
-        : extra
-          ? { standard: 'Standard', large: extra }
-          : { standard: 'Standard' },
+        : card === 'gate'
+          ? {
+              standard: 'Fortress · 4,500',
+              large: 'Fortress · 9,000',
+              bridge: 'River · 4,500',
+              'bridge-large': 'River · 9,000',
+            }
+          : card === 'ridge'
+            ? {
+                standard: 'Ridge · 5,000',
+                large: 'Ridge · 10,000',
+                outriders: 'Outriders · 5,000',
+                'outriders-large': 'Outriders · 10,000',
+              }
+            : extra
+              ? { standard: 'Standard', large: extra }
+              : { standard: 'Standard' },
     );
-    pick('size').value = opt.district ?? (extra && opt.large ? 'large' : 'standard');
+    const overlay = opt.bridge ? 'bridge' : opt.outriders ? 'outriders' : '';
+    pick('size').value =
+      opt.district ??
+      (overlay ? overlay + (opt.large ? '-large' : '') : extra && opt.large ? 'large' : 'standard');
     pick('opponent').value = opt.opponent ?? 'mounted';
     pick('count').value = String(opt.opponents ?? 250);
     visible('size', !!extra);
@@ -617,7 +634,9 @@ export class MissionPanel {
   }
   private fresh() {
     return createMission(pick('preset').value as MissionId, {
-      large: pick('size').value === 'large',
+      large: pick('size').value.endsWith('large'),
+      bridge: pick('size').value.startsWith('bridge'),
+      outriders: pick('size').value.startsWith('outriders'),
       district:
         pick('size').value === 'village'
           ? 'village'

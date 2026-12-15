@@ -108,6 +108,8 @@ export const ladderSizes = [100, 250, 500, 1000, 2000, 4000, 8000] as const;
 export type Opponent = 'mounted' | 'classical' | 'medieval' | 'line' | 'modern' | 'peer';
 export interface MissionOptions {
   large?: boolean;
+  bridge?: boolean;
+  outriders?: boolean;
   district?: 'village' | 'expanded';
   opponents?: number;
   opponent?: Opponent;
@@ -242,6 +244,11 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
     // The hill guard already occupies the crest at deployment. A symmetric
     // control timer would award the crest before the visitors can arrive.
     Object.assign(m, { kind: 'hold', z: -62, radius: 78, sustain: 42 });
+    if (options.outriders) {
+      s.name += ' · Outriders';
+      s.description =
+        'Compare the same number of visitors with two groups of foot runners replaced by mounted couriers who circle and withdraw.';
+    }
     side(0, 'Ridge visitors', 'high_medieval');
     side(1, 'Hill guard', 'early_norse');
     s.historicalNote!.facts.push(
@@ -252,7 +259,9 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
         const x = spread(i, 6, 77),
           z = row * 165;
         add(0, 'heavy_infantry', 200, x, 88 + z, { shape: 'line', duty: i === 5 ? 'reserve' : 'line' });
-        add(0, 'archers', 200, x, 127 + z, { duty: i === 0 ? 'relief' : 'line' });
+        if (options.outriders && (i === 1 || i === 4))
+          add(0, 'cavalry', 200, x, 127 + z, { duty: 'wing', rider: 'outrider' });
+        else add(0, 'archers', 200, x, 127 + z, { duty: i === 0 ? 'relief' : 'line' });
         add(0, 'cavalry', 100, x, 166 + z, { rider: 'warden', shape: 'column', duty: 'wing' });
       }
       for (let i = 0; i < 10; i++)
@@ -292,12 +301,34 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
     side(0, 'Visitors', 'high_medieval');
     side(1, 'Keepers', 'early_norse');
     m.opening = 'open';
+    if (options.bridge) {
+      s.name = 'Three crossings';
+      s.description =
+        'Foot groups, riders and small carts can use the central bridge or the two shallow fords. Deep water blocks every group. Reach the banner on the far bank.';
+      Object.assign(s.terrain, {
+        preset: 'river_crossing',
+        hillHeight: 0,
+        riverWidth: 0.5,
+        fortificationStrength: 0,
+      });
+      Object.assign(m, { opening: 'contest', z: -112 });
+    }
     for (let i = 0; i < (large ? 24 : 12); i++) {
       const lane = i % 6,
         x = spread(lane, 6, 62);
-      add(0, i % 3 === 1 ? 'archers' : 'sword_cohort', 250, x, 68 + 50 * Math.floor(i / 6), {
-        duty: i % 6 === 5 ? 'reserve' : i % 6 === 0 ? 'relief' : 'line',
-      });
+      const rider = options.bridge && lane === 1;
+      const carts = options.bridge && lane === 3;
+      add(
+        0,
+        rider ? 'cavalry' : i % 3 === 1 ? 'archers' : 'sword_cohort',
+        250,
+        x,
+        68 + 50 * Math.floor(i / 6),
+        {
+          ...(rider ? { rider: 'warden' as const } : carts ? { platforms: 4 } : {}),
+          duty: i % 6 === 5 ? 'reserve' : i % 6 === 0 ? 'relief' : 'line',
+        },
+      );
       add(1, 'heavy_infantry', 125, x, -75 - 41 * Math.floor(i / 6), {
         shape: 'shieldwall',
         drill: 'close',

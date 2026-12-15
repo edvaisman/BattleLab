@@ -99,6 +99,8 @@ export function fixtures() {
   for (const f of onFoot.formations) delete f.platforms;
   for (const opening of ['sealed', 'single', 'switch', 'double', 'contest'] as const)
     add('controls', 'gate-' + opening, 'gate').mission!.opening = opening;
+  add('controls', 'gate-bridge', 'gate', { bridge: true });
+  add('controls', 'ridge-mounted', 'ridge', { outriders: true });
   const empty = add('controls', 'ridge-empty', 'ridge');
   empty.mission!.stock = 0;
   list.push({ id: 'district-stress', series: 'stress', scene: districtStress() });

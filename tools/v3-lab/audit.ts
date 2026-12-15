@@ -7,7 +7,7 @@ import {
   type Pair,
   type Company,
 } from '@battlelab/simulation-core';
-import { blockAt } from '@battlelab/terrain';
+import { blockAt, SurfaceType } from '@battlelab/terrain';
 import { PARTICIPATED, VISITED, PLAYED, IN_RANGE } from '../../packages/simulation-core/src/v3/markers.js';
 
 const round = (x: number) => Math.round(x * 1000) / 1000;
@@ -65,6 +65,36 @@ export class Audit {
   private observedRecords = 0;
   private vote = -1;
   private lastMoveTime = 0;
+  private peakQueue = 0;
+  private peakStrip = 0;
+  private pastGate = -1;
+  private readonly gates: number[][] = [];
+  private readonly travel: Record<string, { entries: Pair; returns: Pair; first: number; last: number }> = {};
+  // Count centerline crossings in both directions. A return is not a new person.
+  private cross(lane: string, side: 0 | 1, entry: boolean) {
+    const row = (this.travel[lane] ??= {
+      entries: pair(),
+      returns: pair(),
+      first: this.w.tick,
+      last: this.w.tick,
+    });
+    row[entry ? 'entries' : 'returns'][side]++;
+    row.last = this.w.tick;
+  }
+  private river(x: number, z: number, oldX: number, oldZ: number, id: number, side: 0 | 1, cart = false) {
+    const t = this.w.terrain;
+    const surface = t.getSurfaceAt(x, z);
+    if (surface === SurfaceType.DEEP_WATER) this.fail(cart ? 'cart water' : 'person water', id);
+    if (!t.enclosure && Math.abs(z) > 40) return;
+    const to = z - t.getRiverCenterZ(x);
+    if (Math.abs(to) > 2) return;
+    const from = oldZ - t.getRiverCenterZ(oldX);
+    if (from < 0 === to < 0) return;
+    const c = t.crossings.find((c) => Math.abs(x - c.x) <= c.width / 2 + 1.001);
+    if (!c || surface !== (c.isBridge ? SurfaceType.BRIDGE : SurfaceType.SHALLOW_WATER))
+      this.fail('unmarked crossing', id);
+    this.cross((cart ? 'cart ' : '') + (c?.id ?? 'unknown'), side, to < 0);
+  }
   constructor(private w: BattleSimulation) {
     const n = (this.n = w.agentCount),
       state = w.mission!.current;
@@ -110,6 +140,7 @@ export class Audit {
         p = this.previousCrew[j];
       const d2 = (c.x - p[0]) ** 2 + (c.z - p[1]) ** 2;
       this.peakCart2 = Math.max(this.peakCart2, d2);
+      if (t.hasRiver) this.river(c.x, c.z, p[0], p[1], j, unpackArmyId(this.ids[c.first]), true);
       if (
         !Number.isFinite(c.x + c.z + c.speed + c.angle) ||
         d2 > 0.301 ** 2 ||
@@ -155,6 +186,19 @@ export class Audit {
       withdrawn = pair(),
       arrived = pair();
     this.inspectCrew();
+    if (t.enclosure) {
+      if (this.pastGate !== s.routeVersion) {
+        this.gates.push([
+          w.tick === 1 ? 0 : w.tick,
+          ...t.fortifications.filter((b) => b.breached).map((b) => b.id),
+        ]);
+        this.pastGate = s.routeVersion;
+      }
+      this.peakStrip = Math.max(this.peakStrip, s.gateCount);
+      let waiting = 0;
+      for (const g of s.groups) if (g.active && g.preceding >= 0) waiting++;
+      this.peakQueue = Math.max(this.peakQueue, waiting);
+    }
     for (const pin of this.pins) pin[0] = pin[1] = 0;
     let donated = 0,
       received = 0;
@@ -206,12 +250,14 @@ export class Audit {
         if (d2 > this.peakStep2) this.peakStep2 = d2;
         if (d2 > 1.001 ** 2) this.fail('person step', i, Math.sqrt(d2));
         if (t.blocks.length && blockAt(t.blocks, x, z, -0.001)) this.fail('block', i);
-        if (
-          t.enclosure &&
-          t.insideFort(x, z) !== t.insideFort(p[j], p[j + 1]) &&
-          t.barrierTime(p[j], p[j + 1], x, z, -0.05) < Infinity
-        )
-          this.fail('wall', i);
+        if (t.hasRiver) this.river(x, z, p[j], p[j + 1], i, side);
+        if (t.enclosure && t.insideFort(x, z) !== t.insideFort(p[j], p[j + 1])) {
+          if (t.barrierTime(p[j], p[j + 1], x, z, -0.05) < Infinity) this.fail('wall', i);
+          const through = t.fortifications.find(
+            (b) => b.breached && b.face === 'front' && x >= b.x0 - 0.05 && x <= b.x1 + 0.05,
+          );
+          this.cross(through ? 'opening ' + through.id : 'other', side, t.insideFort(x, z));
+        }
         if (life > Life.ROUTING) continue;
         active += w.ammo[i];
         present[side]++;
@@ -421,6 +467,9 @@ export class Audit {
     const total = (metric: (g: Company) => number) => s.groups.reduce((n, g) => n + metric(g), 0);
     const assigned = pair(),
       participants = pair(),
+      groupsInPlay = pair(),
+      arrivalsByGroup = pair(),
+      memberTotals = s.groups.map(() => 0),
       inRange = pair(),
       out = pair(),
       leaving = pair(),
@@ -430,13 +479,18 @@ export class Audit {
     for (let i = 0; i < this.n; i++) {
       const a = unpackArmyId(this.ids[i]);
       assigned[a]++;
-      if (r.flags[i] & PARTICIPATED) participants[a]++;
+      if (r.flags[i] & PARTICIPATED) {
+        participants[a]++;
+        memberTotals[unpackFormationIdx(this.ids[i])]++;
+      }
       if (r.flags[i] & IN_RANGE) inRange[a]++;
       if (this.life[i] === Life.DEAD || this.life[i] === Life.DYING) out[a]++;
       if (this.life[i] === Life.ROUTING) leaving[a]++;
     }
     for (const f of w.formations) {
       independent[f.armyId]++;
+      if (memberTotals[f.index]) groupsInPlay[f.armyId]++;
+      if (this.perGroup[f.index].firstArrival >= 0) arrivalsByGroup[f.armyId]++;
       const g = s.groups[f.index];
       transports[f.armyId] += g.crews.length;
       if (g.profile.rider) riders[f.armyId] += f.initialCount;
@@ -476,6 +530,8 @@ export class Audit {
         transports,
         riders,
         participants,
+        groupsInPlay,
+        arrivalsByGroup,
         inRange,
         leaving,
         out,
@@ -501,6 +557,10 @@ export class Audit {
         maxStep: round(Math.sqrt(this.peakStep2)),
         maxCart: round(Math.sqrt(this.peakCart2)),
         gates: s.routeVersion,
+        passages: this.travel,
+        topology: this.gates,
+        peakQueued: this.peakQueue,
+        peakStrip: this.peakStrip,
         participating: this.visit.size,
         maxMoving: this.maxMoving,
         maxContested: this.maxContested,
@@ -548,6 +608,7 @@ export class Audit {
         s.groups[i].post,
         s.groups[i].reassignments,
         s.groups[i].stats.spent,
+        memberTotals[i],
       ]),
     };
   }

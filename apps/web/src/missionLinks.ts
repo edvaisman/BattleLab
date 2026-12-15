@@ -31,6 +31,8 @@ export function presetOptions(s: ScenarioV1): MissionOptions {
   if (s.id !== 'v3_relay')
     return {
       large: count > ({ v3_crossroads: 4000, v3_gate: 4500, v3_ridge: 5000 } as Record<string, number>)[s.id],
+      bridge: s.id === 'v3_gate' && s.terrain.preset === 'river_crossing',
+      outriders: s.id === 'v3_ridge' && s.formations.some((f) => f.rider === 'outrider'),
     };
   const others = s.formations.filter((f) => !f.armyId);
   const size = others.reduce((n, f) => n + f.count, 0);
@@ -65,6 +67,8 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
     throw new Error('Unknown ladder variant');
   const s = createMission(id, {
     large: q.get('large') === '1',
+    bridge: q.get('bridge') === '1',
+    outriders: q.get('outriders') === '1',
     district:
       q.get('district') === 'expanded' ? 'expanded' : q.get('district') === 'village' ? 'village' : undefined,
     opponent: opponent as Opponent,
@@ -111,7 +115,9 @@ export function presetLink(base: string, s: ScenarioV1) {
   const id = presetId(s);
   if (!id) return null;
   root.searchParams.set('mission', id);
-  const { large, opponent, opponents, district } = presetOptions(s);
+  const { large, opponent, opponents, district, bridge, outriders } = presetOptions(s);
+  if (bridge) root.searchParams.set('bridge', '1');
+  if (outriders) root.searchParams.set('outriders', '1');
   if (district) root.searchParams.set('district', district);
   if (large) root.searchParams.set('large', '1');
   if (id === 'relay') {
