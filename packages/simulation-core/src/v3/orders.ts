@@ -1,4 +1,5 @@
 import { assignedBridge, crowded, hasNearbyReturnee, riverFront } from './traffic.js';
+import { squareAmount } from './shape.js';
 import { distance2, heading } from './numeric.js';
 import { PLAZA_ORDERS, UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
@@ -139,6 +140,7 @@ function issue(
           : p.order === 'reform'
             ? 55
             : 38);
+  if (p.order === 'reform') g.stats.reforms++;
   if (p.order === 'recover') g.readyAt = w.tick + 96;
   if (p.order === 'circle') g.turn++;
   if (source === 'player') {
@@ -569,7 +571,17 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   }
   const shifting = !!route.blend && route.blend < 1;
   const limit =
-    order === 'guard' ? 0.31 : shifting ? 0.35 : order === 'rotate' ? 0.6 : order === 'prepare' ? 0.7 : 0.87;
+    order === 'guard'
+      ? 0.31
+      : shifting
+        ? 0.35
+        : order === 'rotate'
+          ? 0.6
+          : order === 'prepare'
+            ? 0.7
+            : f.alternate && squareAmount(f) === 1
+              ? 0.65
+              : 0.87;
   route.speed = d < 0.2 ? 0 : speed * tempo * leash * limit * (0.7 + 0.3 * f.avgStamina);
   if (w.tick - g.progressAt >= 120) {
     const stalled =

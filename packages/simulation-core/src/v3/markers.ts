@@ -1,3 +1,5 @@
+import { RowLinks } from './links.js';
+import { squareAmount } from './shape.js';
 import { distance2, sine, cosine } from './numeric.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import {
@@ -64,7 +66,9 @@ export class MarkerGame {
   private readonly source: Int32Array;
   private readonly touched: Int32Array;
   private count = 0;
+  private readonly links: RowLinks;
   constructor(n: number) {
+    this.links = new RowLinks(n);
     this.changes = new Float32Array(n);
     this.source = new Int32Array(n);
     this.touched = new Int32Array(n);
@@ -118,6 +122,7 @@ export class MarkerGame {
       )
         continue;
       const c = g.contact;
+      if (p.role === 'block') this.links.rebuild(w, f);
       for (let j = (w.tick + f.index) & 3; j < f.initialCount; j += 4) {
         const i = f.startAgentIdx + j;
         if (!active(w, i) || w.attackCooldown[i] > 0) continue;
@@ -173,6 +178,21 @@ export class MarkerGame {
         if (dx * dx + dz * dz > reach * reach || w.terrain.barrierTime(x, z, x + dx, z + dz) < Infinity)
           continue;
         if (p.role === 'block' && sine(f.facing) * dx + cosine(f.facing) * dz < 0) continue;
+        if (p.role === 'block' && dx * dx + dz * dz > 2.45 ** 2) {
+          if (!this.links.aligned(w, f, i)) {
+            g.stats.brokenLinks++;
+            continue;
+          }
+          g.stats.linked++;
+        }
+        if (f.alternate) {
+          const yaw = w.kinematicsB[k + 1];
+          if (sine(yaw) * dx + cosine(yaw) * dz < 0) {
+            g.stats.turnedAway++;
+            continue;
+          }
+          if (squareAmount(f) > 0.9) g.stats.squareTouches++;
+        }
         this.touch(w, s, flags, other, i, -dx, -dz, false);
         markParticipation(g, i, flags);
         g.stats.close++;

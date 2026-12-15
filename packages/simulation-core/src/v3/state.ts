@@ -87,6 +87,11 @@ export interface Company {
     close: number;
     interrupts: number;
     rejoined: number;
+    reforms: number;
+    linked: number;
+    brokenLinks: number;
+    turnedAway: number;
+    squareTouches: number;
     reshapes: number;
     shapesFinished: number;
     expired: number;
@@ -184,6 +189,11 @@ export function company(
       close: 0,
       interrupts: 0,
       rejoined: 0,
+      reforms: 0,
+      linked: 0,
+      brokenLinks: 0,
+      turnedAway: 0,
+      squareTouches: 0,
       reshapes: 0,
       shapesFinished: 0,
       expired: 0,

@@ -558,11 +558,18 @@ export class Audit {
     if (!s.score.reason || w.winnerArmyId !== s.score.winner || w.tick > r.spec.seconds * 20)
       this.fail('end condition');
     if (s.paths.exhausted) this.fail('route allowance');
-    const stats = Object.fromEntries(
-      (Object.keys(s.groups[0].stats) as (keyof Company['stats'])[])
-        .filter((k) => k !== 'transferredAt' && k !== 'peakError')
-        .map((k) => [k, total((g) => g.stats[k])]),
-    );
+    const activity = (army?: number) =>
+      Object.fromEntries(
+        (Object.keys(s.groups[0].stats) as (keyof Company['stats'])[])
+          .filter((k) => k !== 'transferredAt' && k !== 'peakError')
+          .map((k) => [
+            k,
+            s.groups.reduce(
+              (sum, g, i) => sum + (army === undefined || w.formations[i].armyId === army ? g.stats[k] : 0),
+              0,
+            ),
+          ]),
+      );
     const { queue, paths } = s;
     const state = (q: typeof queue) => ({
       reviews: q.reviews,
@@ -602,7 +609,8 @@ export class Audit {
         pressureWithoutGroupExit: this.pressure,
         peakActiveMarkers: s.peakActiveMarkers,
         unserved: s.unserved,
-        stats,
+        stats: activity(),
+        byTeam: [activity(0), activity(1)],
       },
       motion: {
         rankChanges: this.rankChanges,

@@ -488,12 +488,18 @@ export class MissionPanel {
       Played: count(g.stats.spent),
       'Review count': count(g.stats.decisions),
       Blocks: count(g.stats.blocks),
-      Reforms: count(g.stats.rejoined),
+      'Reforms completed': count(g.stats.rejoined) + ' / ' + count(g.stats.reforms),
       Delays: count(g.waits),
     };
     if (f.alternate) {
+      stats['Square touches'] = count(g.stats.squareTouches);
+      stats['Facing away'] = count(g.stats.turnedAway);
       stats['Square slots'] = percent(squareAmount(f));
       stats['Shape changes'] = g.stats.shapesFinished + ' / ' + g.stats.reshapes;
+    }
+    if (g.profile.role === 'block') {
+      stats['Linked tags'] = count(g.stats.linked);
+      stats['Broken links'] = count(g.stats.brokenLinks);
     }
     if (g.profile.panel) {
       stats['Guard periods'] = count(g.stats.guarded);

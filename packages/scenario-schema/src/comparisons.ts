@@ -5,6 +5,7 @@ import type { Directive, RecordedDirective, ScenarioV1 } from './types.js';
  * card key. Selecting a comparison resets the roster to the documented size. */
 export const comparisons = [
   ['grand', 'commanders', 'Edited generals'],
+  ['crossroads', 'drills', 'Swap formation drills'],
   ['crossroads', 'valley', 'Rolling terrain'],
   ['crossroads', 'side', 'One wing offset'],
   ['ridge', 'diagonal', 'Angled approach'],
@@ -43,6 +44,10 @@ export function createComparison(card: MissionId, key: string) {
     };
     s.description =
       'Grand Siege with the two edited commander styles. The armies and seeds match the original.';
+  } else if (key === 'drills') {
+    for (const f of s.formations) f.drill = f.armyId === 0 ? 'close' : 'flexible';
+    s.description =
+      'The same people, assignments and starting slots with the two drills exchanged. Compare how often each side tries to regroup.';
   } else if (key === 'valley') {
     Object.assign(s.terrain, { preset: 'rolling_hills', hillHeight: 0.32 });
     s.description = 'The same groups and objective on a shallow central valley with two low rises.';
