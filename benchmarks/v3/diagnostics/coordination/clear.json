@@ -1,0 +1,473 @@
+{
+  "source": "9385cc1",
+  "revision": 11,
+  "case": "clear",
+  "seed": 1000001,
+  "setup": "9eeff22b9e85f464059b4231e6680af1c3ed2ad342e4dd1a56c3c356728172bc",
+  "digest": "086e30044d0000ff",
+  "tick": 6212,
+  "winner": 0,
+  "reason": "capture",
+  "open": 1208,
+  "peak": 4177,
+  "peakSeal": 0,
+  "summary": [
+    {
+      "total": 5000,
+      "arrived": 4229,
+      "inside": 4051,
+      "losses": 0,
+      "queued": 833.8,
+      "behindSupport": 0,
+      "cleared": 4498,
+      "wide": 2182,
+      "deep": 1889,
+      "spent": 0,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0
+    },
+    {
+      "total": 40,
+      "arrived": 6,
+      "inside": 3,
+      "losses": 0,
+      "queued": 0,
+      "behindSupport": 0,
+      "cleared": 40,
+      "wide": 0,
+      "deep": 0,
+      "spent": 0,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0
+    }
+  ],
+  "marks": [
+    {
+      "tick": 1200,
+      "coverage": 0,
+      "occupants": 0,
+      "apron": 0,
+      "inside": [
+        0,
+        3
+      ],
+      "present": [
+        5000,
+        40
+      ]
+    },
+    {
+      "tick": 1208,
+      "coverage": 0,
+      "occupants": 0,
+      "apron": 0,
+      "inside": [
+        0,
+        3
+      ],
+      "present": [
+        5000,
+        40
+      ]
+    },
+    {
+      "tick": 2400,
+      "coverage": 0,
+      "occupants": 0,
+      "apron": 748,
+      "inside": [
+        723,
+        3
+      ],
+      "present": [
+        5000,
+        40
+      ]
+    },
+    {
+      "tick": 3600,
+      "coverage": 0,
+      "occupants": 0,
+      "apron": 1254,
+      "inside": [
+        2311,
+        3
+      ],
+      "present": [
+        5000,
+        40
+      ]
+    },
+    {
+      "tick": 4800,
+      "coverage": 0,
+      "occupants": 0,
+      "apron": 1805,
+      "inside": [
+        3287,
+        3
+      ],
+      "present": [
+        5000,
+        40
+      ]
+    },
+    {
+      "tick": 6000,
+      "coverage": 0,
+      "occupants": 0,
+      "apron": 2079,
+      "inside": [
+        4121,
+        3
+      ],
+      "present": [
+        5000,
+        40
+      ]
+    },
+    {
+      "tick": 6212,
+      "coverage": 0,
+      "occupants": 0,
+      "apron": 2165,
+      "inside": [
+        4051,
+        3
+      ],
+      "present": [
+        5000,
+        40
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": 0,
+      "name": "Siege train",
+      "side": 0,
+      "role": "support",
+      "count": 20,
+      "queueTicks": 0,
+      "behindSupportTicks": 0,
+      "entered": 5,
+      "cleared": 8,
+      "wide": 0,
+      "deep": 0,
+      "peakOutsideLane": 0,
+      "peakInside": 5,
+      "firstEntry": 5969,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 200,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        6
+      ]
+    },
+    {
+      "id": 1,
+      "name": "West vanguard",
+      "side": 0,
+      "role": "guard",
+      "count": 600,
+      "queueTicks": 0,
+      "behindSupportTicks": 0,
+      "entered": 494,
+      "cleared": 600,
+      "wide": 485,
+      "deep": 108,
+      "peakOutsideLane": 483,
+      "peakInside": 475,
+      "firstEntry": 1406,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 0,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        -1
+      ]
+    },
+    {
+      "id": 2,
+      "name": "West outer guard",
+      "side": 0,
+      "role": "guard",
+      "count": 600,
+      "queueTicks": 1827,
+      "behindSupportTicks": 0,
+      "entered": 600,
+      "cleared": 600,
+      "wide": 214,
+      "deep": 389,
+      "peakOutsideLane": 212,
+      "peakInside": 600,
+      "firstEntry": 2302,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 0,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        1
+      ]
+    },
+    {
+      "id": 3,
+      "name": "West reserve",
+      "side": 0,
+      "role": "cohort",
+      "count": 400,
+      "queueTicks": 2786,
+      "behindSupportTicks": 0,
+      "entered": 400,
+      "cleared": 400,
+      "wide": 254,
+      "deep": 53,
+      "peakOutsideLane": 248,
+      "peakInside": 400,
+      "firstEntry": 3070,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 0,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        2
+      ]
+    },
+    {
+      "id": 4,
+      "name": "West column",
+      "side": 0,
+      "role": "cohort",
+      "count": 400,
+      "queueTicks": 3700,
+      "behindSupportTicks": 0,
+      "entered": 400,
+      "cleared": 400,
+      "wide": 0,
+      "deep": 342,
+      "peakOutsideLane": 0,
+      "peakInside": 400,
+      "firstEntry": 4093,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 0,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        3
+      ]
+    },
+    {
+      "id": 5,
+      "name": "West archers",
+      "side": 0,
+      "role": "relay",
+      "count": 490,
+      "queueTicks": 0,
+      "behindSupportTicks": 0,
+      "entered": 432,
+      "cleared": 490,
+      "wide": 292,
+      "deep": 100,
+      "peakOutsideLane": 292,
+      "peakInside": 428,
+      "firstEntry": 5300,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 7840,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 6,
+      "name": "East vanguard",
+      "side": 0,
+      "role": "guard",
+      "count": 600,
+      "queueTicks": 0,
+      "behindSupportTicks": 0,
+      "entered": 494,
+      "cleared": 600,
+      "wide": 476,
+      "deep": 102,
+      "peakOutsideLane": 474,
+      "peakInside": 475,
+      "firstEntry": 1398,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 0,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        -1
+      ]
+    },
+    {
+      "id": 7,
+      "name": "East outer guard",
+      "side": 0,
+      "role": "guard",
+      "count": 600,
+      "queueTicks": 1817,
+      "behindSupportTicks": 0,
+      "entered": 600,
+      "cleared": 600,
+      "wide": 207,
+      "deep": 369,
+      "peakOutsideLane": 206,
+      "peakInside": 600,
+      "firstEntry": 2270,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 0,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        6
+      ]
+    },
+    {
+      "id": 8,
+      "name": "East reserve",
+      "side": 0,
+      "role": "cohort",
+      "count": 400,
+      "queueTicks": 2771,
+      "behindSupportTicks": 0,
+      "entered": 400,
+      "cleared": 400,
+      "wide": 254,
+      "deep": 52,
+      "peakOutsideLane": 253,
+      "peakInside": 400,
+      "firstEntry": 3073,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 0,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        7
+      ]
+    },
+    {
+      "id": 9,
+      "name": "East column",
+      "side": 0,
+      "role": "cohort",
+      "count": 400,
+      "queueTicks": 3775,
+      "behindSupportTicks": 0,
+      "entered": 400,
+      "cleared": 400,
+      "wide": 0,
+      "deep": 374,
+      "peakOutsideLane": 0,
+      "peakInside": 400,
+      "firstEntry": 4204,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 0,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        8
+      ]
+    },
+    {
+      "id": 10,
+      "name": "East archers",
+      "side": 0,
+      "role": "relay",
+      "count": 490,
+      "queueTicks": 0,
+      "behindSupportTicks": 0,
+      "entered": 0,
+      "cleared": 0,
+      "wide": 0,
+      "deep": 0,
+      "peakOutsideLane": 0,
+      "peakInside": 0,
+      "firstEntry": -1,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 7840,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        6
+      ]
+    },
+    {
+      "id": 11,
+      "name": "West reserve",
+      "side": 1,
+      "role": "guard",
+      "count": 40,
+      "queueTicks": 0,
+      "behindSupportTicks": 0,
+      "entered": 6,
+      "cleared": 40,
+      "wide": 0,
+      "deep": 0,
+      "peakOutsideLane": 0,
+      "peakInside": 6,
+      "firstEntry": 1,
+      "firstPlay": -1,
+      "firstShot": -1,
+      "spent": 0,
+      "capacity": 0,
+      "shotsBehind": 0,
+      "supported": 0,
+      "close": 0,
+      "losses": 0,
+      "partners": [
+        -1
+      ]
+    }
+  ]
+}

@@ -1,6 +1,14 @@
 # BattleLab handover
 
-## Command trial · private preview · 15 December 2026
+## Command playtest 3.11 · 15 December 2026 · paused for the night
+
+The owner requested publication of the checkpoint on the existing private Sites playtest. The service confirmed the update from 9385cc1 on PR #21. The public V2.1 release and Pages are unchanged. The root opens Ridge. Use `?mission=siege_10k&engine=command#setup=7` for the original 10,000-person Siege roster. Older setup imports may still select the marker fixture. Check Mission → Setup → Rules.
+
+- [Measured behavior and replay commands](benchmarks/v3/diagnostics/coordination/README.md) cover the original game, reduced and clear controls, Crossroads, Ridge and both fixed-forty cases. The entrance is occupied at opening, both visiting columns now participate and support groups no longer lead the waiting line. The occupied case still has zero inner visits. Follow up on the large west/east disparity, the reduced lateral spread and the mixed Ridge imbalance. Keep [#25](https://github.com/edvaisman/BattleLab/issues/25) open. Do not resume development until the owner asks.
+- Integrated the #27 market kit and #26 medieval archer. Gemini Neon has [a playable art queue](https://github.com/edvaisman/BattleLab/issues/30) starting with #29, plus [a read-only movement review](https://github.com/edvaisman/BattleLab/issues/31). Antigravity continues #26. Astra owns gameplay changes, review, integration and publication.
+- The local suite passed. The managed preview relay was unavailable. No physical-device or embedded-launch claim. Keep previous snapshots, V1 and the production release intact.
+
+## Earlier command trial · private preview · 15 December 2026
 
 The owner authorized one hour of development and a temporary preview only. Keep the existing release, Pages and Sites snapshot unchanged. Source `6657249` on `feat/astra-v3` runs the first end-to-end trial with rules 3.10. [Read the observed decisions, paired controls and limitations](benchmarks/v3/diagnostics/command/README.md) alongside the [owner checkpoint](docs/plans/v3-behavior-priorities.md). P0 remains open for review.
 
