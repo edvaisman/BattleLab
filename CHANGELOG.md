@@ -2,6 +2,11 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## [Unreleased] — Infantry gait calibration (V3 preparation)
+
+- Added offline infantry gait-calibration tooling (`tools/asset-import/gait-calibration/{types,glb,sampler,analyzer,compare,diagnostics,cli}.ts`), versioned measurement table (`gait-calibration.v1.json` covering all 30 kit × tier combinations), labeled SVG diagnostic generator (with CC BY-SA 3.0 attribution), and documentation (`README.md`).
+- Added offline Vitest suite (`tests/gait-calibration.test.ts`) verifying all 30 shipped kit × tier combinations against `assets/registry.json` digests, bit-exact half-float VAT reconstruction, 64 vs. 256 samples/cycle convergence, repeatable output, and synthetic QA fixtures (clean gait, frozen foot, wrong stride, missing clip, switched side, broken seam, changed input, ambiguous in-phase hop, and unit/axis errors).
+
 ## [2.1.0] - 2026-12-15
 
 - Enclosed Hilltop Fortress on all four sides. Added a 10,000-unit Grand Siege, automatic siege and garrison setup, a keep-armies option and an occupation objective for old armies without siege units. The minimap, Live Stats and replay track the gate and breaches.
