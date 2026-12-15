@@ -4,7 +4,7 @@ import type { ScenarioV1, FormationPlacement, Mission, TerrainConfig } from './t
 /** A rules revision changes whenever the meaning of a saved game changes.
  * Older unversioned playtests can still import their roster and order tape.
  * A declared, unknown revision must never be silently reinterpreted. */
-export const RULES_REVISION = 8;
+export const RULES_REVISION = 9;
 export const FIRST_RULES_REVISION = 4;
 export function compatibleRevision(value: unknown): value is number {
   return (

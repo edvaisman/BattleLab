@@ -164,8 +164,10 @@ export class MissionRules {
         state.gateChanged === w.tick - 1
       )
         guide(w, state, move, f);
-      move.advance(f, 0.05, true);
     }
+    // A queue takes its spacing from the actual breadth of the group
+    // ahead. Read the same start-of-tick shape on both wings.
+    for (const f of w.formations) move.advance(f, 0.05, true);
     findPaths(w, state);
     this.passing.prepare(w, move);
   }

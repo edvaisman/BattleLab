@@ -59,6 +59,19 @@ it('keeps the column moving through the passage, then restores ordinary reviews'
   expect(council.propose({ ...v, passage: true, reserve: true })?.order).toBe('wait');
   expect(council.propose({ ...v, passage: true, fraction: 0.01 })?.order).toBe('leave');
 });
+it('clears space before guarding but still respects recovery, reserve and exit rules', () => {
+  const c = new Council(),
+    o = { ...view(), pressured: true, clearing: true };
+  expect(c.propose(o)).toMatchObject({
+    order: 'join',
+    reason: 'Make room for the next group in the courtyard',
+  });
+  expect(c.propose({ ...o, clearing: false })?.order).toBe('guard');
+  expect(c.propose({ ...o, current: 'reform', slotError: 6 })?.order).toBe('reform');
+  expect(c.propose({ ...o, energy: 0.1 })?.order).toBe('reform');
+  expect(c.propose({ ...o, reserve: true })?.order).toBe('wait');
+  expect(c.propose({ ...o, fraction: 0.01 })?.order).toBe('leave');
+});
 it('drill and actual pressure change the same profile', () => {
   const w = new Council(),
     o = view();

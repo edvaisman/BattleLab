@@ -1,3 +1,4 @@
+import { approachCost, needsRoom, stageEntrance } from './courtyard.js';
 import { assignedBridge, crowded, hasNearbyReturnee, riverFront } from './traffic.js';
 import { coverVacancy, specialist, seekSpace, reviewSpace } from './roles.js';
 import { recoveryHeading } from './alignment.js';
@@ -74,6 +75,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     strain: g.strain,
     reserve: !g.released,
     atGoal: distance(f, g.goalX, g.goalZ) < Math.max(2, Math.min(m.radius * 0.22, f.depth * 0.25)),
+    clearing: needsRoom(w, f, g, zone),
     recoveringLine:
       g.courtyard &&
       !specialist(g.profile) &&
@@ -396,7 +398,7 @@ function preceding(w: BattleSimulation, s: MissionState, f: Group) {
   )
     return;
   const wing = g.homeX < 0;
-  const rank = (c: Company) => distance2(c.homeZ - t.fortLineZ, c.homeX);
+  const rank = (c: Company) => approachCost(c, t.fortLineZ);
   const own = rank(g);
   let first: Group | undefined,
     best = -Infinity;
@@ -505,12 +507,25 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     const side = g.homeX < 0 ? -1 : 1;
     const apron = Math.min(Math.abs(g.homeX), (z - t.fortLineZ) * 0.44 + gate.length * 0.18);
     x = side * apron;
+    if (g.courtyard && !g.lock) {
+      // Interleaving alternate files almost doubles the depth of the
+      // leading group. Leave space for its tail and our own opposite wing.
+      const tail = front.depth * (1 - front.movement.breadth);
+      z = Math.min(g.homeZ, Math.max(t.fortLineZ + f.depth * 0.5 + 9, z + tail));
+      x = side * Math.max(apron, f.width * 0.5 + 0.8);
+    }
     route.phase = 'waiting';
   } else if (approach) {
     const gate = t.fortifications.find((b) => b.isGate)!;
-    const queue = Math.floor(Math.abs(g.lane) * 2.4);
-    x = clamp(g.lane * (gate.length * 0.43 + queue * 7), -gate.length * 0.9, gate.length * 0.9);
-    z = t.fortLineZ + 10 + queue * Math.min(16, f.depth);
+    const stage = stageEntrance(w, f, g, gate);
+    if (stage) {
+      x = stage.x;
+      z = stage.z;
+    } else {
+      const queue = Math.floor(Math.abs(g.lane) * 2.4);
+      x = clamp(g.lane * (gate.length * 0.43 + queue * 7), -gate.length * 0.9, gate.length * 0.9);
+      z = t.fortLineZ + 10 + queue * Math.min(16, f.depth);
+    }
     route.phase = 'gate';
   } else if (order === 'join' && g.retry?.via && !g.lock) {
     x = g.retry.via.x;

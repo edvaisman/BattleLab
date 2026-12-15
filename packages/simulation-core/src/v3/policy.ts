@@ -52,6 +52,7 @@ export interface Observation {
   diverting?: boolean;
   recoveringLine?: boolean;
   covering?: boolean;
+  clearing?: boolean;
   stationed?: boolean;
   outerPost?: boolean;
   deferReform?: boolean;
@@ -119,6 +120,11 @@ const candidates: readonly Candidate[] = [
     order: 'join',
     reason: 'Try a different route around other groups',
     rate: (o) => (o.diverting ? 0.68 : 0),
+  },
+  {
+    order: 'join',
+    reason: 'Make room for the next group in the courtyard',
+    rate: (o) => (o.clearing ? 0.75 : 0),
   },
   { order: 'join', reason: 'Take over a vacant courtyard post', rate: (o) => (o.covering ? 0.32 : 0) },
   { order: 'join', reason: 'Take the support post by the entrance', rate: (o) => (o.outerPost ? 0.38 : 0) },

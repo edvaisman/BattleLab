@@ -531,7 +531,16 @@ export class MissionPanel {
       Delays: count(g.waits),
     };
     if (g.courtyard && !f.isRouting && f.aliveCount) {
+      const route = f.movement;
       stats['Assigned post'] = Math.round(g.goalX) + ', ' + Math.round(g.goalZ);
+      if (!f.alternate) {
+        stats['Formation width'] = percent(route.scale * route.breadth) + ' of normal';
+        if (Math.abs(route.breadth - route.desiredBreadth) > 0.01)
+          stats['Changing width'] = route.desiredBreadth < route.breadth ? 'Narrowing' : 'Spreading out';
+      }
+      if (g.preceding >= 0) stats['Queue point'] = Math.round(route.goalX) + ', ' + Math.round(route.goalZ);
+      if (route.gateHalf && (route.gateSide || route.phase === 'gate'))
+        stats['Entrance lane'] = Math.round(route.gateX) + ', ' + Math.round(route.gateZ);
       if (g.retry?.via && g.intent === 'join' && !g.lock)
         stats['Alternate waypoint'] = Math.round(g.retry.via.x) + ', ' + Math.round(g.retry.via.z);
       if (g.covering >= 0) stats['Taking over for'] = w.formations[g.covering].name;

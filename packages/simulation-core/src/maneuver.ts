@@ -74,6 +74,14 @@ const gap = (a: Group, b: Group) => Math.hypot(a.centroidX - b.centroidX, a.cent
 const standing = (f: Group | undefined) => !!f && f.aliveCount > 0 && !f.isRouting && !f.isShattered;
 const extent = (f: Group) => Math.hypot(f.width, f.depth) * 0.5 * f.movement.scale;
 
+// The closed-gate approach and open passage use the same lane geometry.
+export const SPLIT_HALF = 25;
+export const GATE_DEPTH = 7;
+export function entryBreadth(f: Group) {
+  const m = f.movement;
+  return clamp((m.gateHalf * 2) / Math.max(1, f.width * m.scale), 0.5, 1);
+}
+
 // Preserve files through a bend. Squeezing the whole footprint continuously
 // avoids changing the row of every soldier whenever the path width changes.
 export function localScaleX(m: Movement) {
@@ -564,7 +572,7 @@ export class FormationMovement {
     const from = b - this.bank(a),
       to = z - this.bank(x);
     const side = from >= 0 ? 1 : -1;
-    const halfDepth = t.hasRiver ? t.riverHalfWidth + 6 : 7;
+    const halfDepth = t.hasRiver ? t.riverHalfWidth + 6 : GATE_DEPTH;
     const radius = extent(f);
     const leave = halfDepth + Math.min(radius + 4, 36);
     // Once committed, clear the same passage before turning. A moving
@@ -671,7 +679,7 @@ export class FormationMovement {
       if (half > 0) {
         // Separate queues on a wide opening. Pick a lane once from the
         // deployed wing, keeping the same crossing for the rear files.
-        if (t.enclosure && half >= 25) {
+        if (t.enclosure && half >= SPLIT_HALF) {
           half /= 2;
           px += this.places[f.index].x < 0 ? -half : half;
         }
@@ -684,7 +692,7 @@ export class FormationMovement {
     }
     if (!m.gateSide) return;
     const ahead = from * m.gateSide;
-    const squeeze = clamp((m.gateHalf * 2) / Math.max(1, f.width * m.scale), 0.5, 1);
+    const squeeze = entryBreadth(f);
     if (ahead < leave + 28) m.desiredBreadth = squeeze;
     const align = Math.abs(a - m.gateX);
     // Measure the bank under the guide, not at a distant crossing.
