@@ -304,3 +304,24 @@ it('does not turn a crew shortage into ordinary close combat or replenish ammuni
   expect(g.stats.close).toBe(0);
   expect(w.ammo[i]).toBe(before);
 });
+
+it('stages a distant reserve by walking, without committing it or granting free actions', () => {
+  const s = contactSetup('patient', undefined, false, 10, true);
+  s.formations[2].x = 175;
+  s.formations[2].z = 100;
+  s.formations[1].z = -140;
+  const w = world(checked(s)),
+    g = w.mission!.current.groups[2],
+    f = w.formations[2],
+    post = g.field!.staging!;
+  expect(post).toBeTruthy();
+  const distance = () => Math.hypot(f.centroidX - post.x, f.centroidZ - post.z);
+  const initial = distance();
+  until(w, 80);
+  expect(initial - distance()).toBeGreaterThan(2);
+  expect(initial - distance()).toBeLessThan(25);
+  expect(g.released).toBe(false);
+  expect(g.stats.spent + g.stats.close).toBe(0);
+  expect(g.field!.order.task).toBe('reserve');
+  expect(w.mission!.current.command!.changes).toEqual([0, 0]);
+});

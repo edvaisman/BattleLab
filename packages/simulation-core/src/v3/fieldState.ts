@@ -37,6 +37,7 @@ export interface Assignment {
 export interface FieldGroup {
   gear: Equipment;
   order: Assignment;
+  staging: { x: number; z: number } | null;
   /** Observations are values only. No target IDs for the movement solver. */
   front: { x: number; z: number; span: number; count: number; firing: boolean; distance: number } | null;
   /** Current short movement leg, updated only on a scheduled group review. */
@@ -108,6 +109,7 @@ export function createFieldGroup(f: FormationPlacement, g: Company): FieldGroup 
     order: { task: 'reserve', partner: -1, x: g.goalX, z: g.goalZ, tick: 0, reason: 'Waiting for command' },
     front: null,
     leg: null,
+    staging: null,
     stress: 0,
     inside: 0,
     lastImpact: -1,

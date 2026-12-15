@@ -68,8 +68,20 @@ export function planTactic(
   const recentlyCovered = v.coveredAt >= 0 && tick - v.coveredAt <= 44;
   const distToPartner = linked ? distance2(x - partner.centroidX, z - partner.centroidZ) : Infinity;
 
-  if (!g.released && range > Math.max(10, f.depth * 0.55 + 4) && !o.pressured)
+  if (!g.released && range > Math.max(10, f.depth * 0.55 + 4) && !o.pressured) {
+    const post = v.staging;
+    if (post && distance2(x - post.x, z - post.z) > 4) {
+      return choose(
+        'join',
+        'Move into supporting distance while held in reserve',
+        post.x,
+        post.z,
+        heading(post.x - x, post.z - z),
+        40,
+      );
+    }
     return choose('wait', 'Held in reserve pending a report', x, z);
+  }
   if (o.fraction < 0.18 && (v.stress > 0.48 || f.morale < -3) && !v.urgent)
     return choose('leave', 'Remaining members cannot sustain the assignment');
   if (g.intent === 'commit') {

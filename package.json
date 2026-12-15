@@ -20,6 +20,8 @@
     "v3:smoke": "node tools/v3-smoke.mjs --root",
     "v3:cases": "node --expose-gc --import tsx tools/v3-lab/run.ts",
     "v3:behavior": "node --import tsx tools/v3-panel/intent.ts --verify",
+    "v3:command": "node --import tsx tools/v3-panel/command.ts",
+    "v3:command:smoke": "node tools/v3-command-smoke.mjs",
     "v3:inspect": "node --import tsx tools/v3-panel/reassembly.ts",
     "v3:record": "node --import tsx tools/v3-record.ts",
     "v3:verify": "node --import tsx tools/scenario-compat/cli.ts verify && node --import tsx tools/v3-panel/court.ts --revision 5 && node --import tsx tools/v3-panel/court.ts --revision 6 && node --import tsx tools/v3-panel/court.ts --revision 7 && node --import tsx tools/v3-panel/playtest.ts && pnpm v3:behavior"

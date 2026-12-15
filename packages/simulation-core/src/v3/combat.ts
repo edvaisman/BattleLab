@@ -416,6 +416,7 @@ export function shotWindow(w: BattleSimulation, f: Group, i: number) {
   if (!v || !g || j < 0 || j >= f.initialCount || !v.gear.stock) return 'unsupported';
   if (!active(w, i) || f.isRouting) return 'inactive';
   if (!w.ammo[i]) return 'empty';
+  if (!g.released && g.intent !== 'hold') return 'reserve';
   if (w.attackCooldown[i] > 0) return 'cooldown';
   if (
     g.intent === 'return' ||

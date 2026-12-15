@@ -22,6 +22,7 @@ function assign(w: BattleSimulation, s: MissionState, f: Group, order: Assignmen
   if (!ready(f, g)) return false;
   field.order = order;
   field.leg = null;
+  field.staging = null;
   field.clearLeg = null;
   field.handedOver = false;
   g.goalX = order.x;
@@ -85,6 +86,34 @@ export function initializeCommand(w: BattleSimulation, s: MissionState, m: Missi
                 ? 'Retain control through the deadline'
                 : 'Secure and keep the assigned ground';
       assign(w, s, f, { task, partner, x: g.goalX, z: g.goalZ, tick: 0, reason });
+    }
+    // "In reserve" limits commitment, not all movement. A distant reserve
+    // would receive a valid distress call too late to do anything useful.
+    // Stage several groups abreast behind their own posts. Do not cross an
+    // obstructed corridor or move closer if they are already in support range.
+    const held = own
+      .filter((f) => !s.groups[f.index].released)
+      .sort((a, b) => a.centroidX - b.centroidX || a.index - b.index);
+    for (const [index, f] of held.entries()) {
+      const g = s.groups[f.index],
+        zone = s.score.zones[g.post];
+      const home = Math.sign(g.homeZ - zone.z) || (side === 0 ? 1 : -1);
+      const lane = ((index + 0.5) / held.length - 0.5) * 1.45;
+      const x = zone.x + lane * zone.radius;
+      const back =
+        m.kind === 'hold' && side === 1 ? zone.radius * 0.63 : zone.radius + Math.max(10, 0.65 * f.depth);
+      const z = zone.z + home * back;
+      const margin = 0.5 * Math.max(f.depth, f.width) + 10;
+      const from = distance2(g.homeX - zone.x, g.homeZ - zone.z);
+      const to = distance2(x - zone.x, z - zone.z);
+      if (
+        from - to > Math.max(18, f.depth) &&
+        Math.abs(x) < w.terrain.halfW - margin &&
+        Math.abs(z) < w.terrain.halfD - margin &&
+        w.terrain.barrierTime(g.homeX, g.homeZ, x, z, Math.min(4, margin)) === Infinity
+      ) {
+        g.field!.staging = { x, z };
+      }
     }
     if (own.length)
       note(
