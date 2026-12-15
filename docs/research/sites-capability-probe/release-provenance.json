@@ -1,0 +1,29 @@
+{
+  "recorded_on": "2026-12-15",
+  "purpose": "One authorized owner-private infrastructure probe; not a BattleLab release",
+  "github_repository": "https://github.com/edvaisman/BattleLab",
+  "github_branch": "research/v3-open-engine-evaluation",
+  "github_source_commit": "e0bdcd9994b7a2aa9991787bf988ba4d95b3659b",
+  "source_path": "tools/sites-capability-probe",
+  "build_command": "node tools/sites-capability-probe/build.mjs --source-commit e0bdcd9994b7a2aa9991787bf988ba4d95b3659b",
+  "worker_bundle": {
+    "path": "dist/server/index.js",
+    "bytes": 235277,
+    "sha256": "6453dbb39585a2ae5b8d795f8c40da8749c827d5fba03ce88f1ba7ce1705e022"
+  },
+  "sites": {
+    "project_id": "appgprj_6b211b64c6f48191969fc1c9e6b9e733",
+    "source_commit": "9d1effadc5911b67c14852b7ee048779b5ad1e2f",
+    "version_id": "appgprj_6b211b64c6f48191969fc1c9e6b9e733~appgver_41e37f8d5b008191b7b77e809b2ba42f",
+    "deployment_id": "appgdep_6b211de241348191afda1fc0bf228f03",
+    "status": "succeeded",
+    "url": "https://battlelab-backend-capability-probe.edvaisman.chatgpt.site",
+    "hosting_provider": "cloudflare",
+    "access_scope": "owner-only",
+    "deployment_updated_at": "2026-12-15T11:01:04.968588+00:00"
+  },
+  "publication_attempts": 1,
+  "production_game_release_changed": false,
+  "secrets_included": false,
+  "note": "The evidence commit may be later than the deployed GitHub source revision. Evidence-only edits do not require republishing."
+}

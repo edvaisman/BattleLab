@@ -8,6 +8,7 @@ All notable changes to BattleLab will be documented in this file.
 - Defined Sites as the later default application release destination for planned or owner-requested releases, with pinned GitHub provenance and no routine Sites development previews.
 - Preserved local browser execution while permitting optional cloud jobs, recorded-state replay and qualified live simulation through a shared model; kept full video streaming deferred.
 - Authorized a small private capability probe as an explicit early exception, with code and evidence in GitHub and separate local/deployed/owner-device observations.
+- Published that single owner-private probe from pinned GitHub source and recorded seven passing local checks plus bounded hosted HTTP/core/checkpoint checks. Hosted continuation matched an independent hosted run; its full-state digest differed from local Node, so cross-runtime replay/takeover is not qualified. Recorded 3.09–6.31-second round trips on the automated connection without inferring CPU speed or owner-device latency. Physical-device and WebSocket echo checks remain pending; the normal game release destination is unchanged.
 
 ## Unreleased browser device clarification — 2026-12-15
 

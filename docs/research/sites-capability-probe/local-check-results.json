@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "checks": [
+    "JSON protocol and source metadata",
+    "256-unit real-core checkpoint continuation equals independent 24-tick run",
+    "1,024-unit bounded route",
+    "Count/step/checkpoint/schema/request-size bounds",
+    "WebSocket endpoint rejects non-upgrade HTTP",
+    "Embedded client script parses",
+    "Worker bundle has no external Node/rendering/package imports"
+  ],
+  "localWallMs": 273.4,
+  "sourceCommit": "e0bdcd9994b7a2aa9991787bf988ba4d95b3659b",
+  "digest256At24": "ab3b1779d4ca1c70",
+  "checkpointBytes256": 65744,
+  "bundleBytes": 235277,
+  "scope": "Local Node execution of built Worker module. Not a deployed Sites, WebSocket, browser or device pass."
+}

@@ -38,6 +38,24 @@ The default output is ignored `tools/sites-capability-probe/.build/server/index.
 
 The existing Vite build tool bundles the core and HTML into one ESM file with `default.fetch`. No new dependencies are required. Root `pnpm typecheck` also covers the Worker source.
 
+## Bounded hosted HTTP check
+
+`check-hosted.py` makes seven HTTPS requests against the exact private Sites origin: metadata, 256-unit 12+12 and independent 24 ticks, one 1,024-unit two-tick request, one invalid-count rejection and one non-upgrade WebSocket-route check. It follows no redirects and caps response sizes. It reads an **existing platform-provided runtime test credential** through a hidden terminal prompt, never from a command argument or committed file. Do not generate/rotate a credential or broaden Site access merely to run this check. The owner uses normal account access in the browser, not this diagnostic credential.
+
+Save the output of `check.mjs` for the pinned artifact first, then run from the repository root in a terminal:
+
+```bash
+python tools/sites-capability-probe/check-hosted.py \
+  --url EXACT_PRIVATE_SITE_HTTPS_ORIGIN \
+  --source-commit FULL_GITHUB_COMMIT \
+  --local-results LOCAL_CHECK_RESULTS_JSON \
+  --out SANITIZED_HOSTED_RESULTS_JSON
+```
+
+Where the environment requires its own trusted CA, supply `--ca-bundle PATH_TO_CA_BUNDLE`; never disable TLS verification. The script validates that local results identify the same source revision and records the local/hosted digest comparison separately from same-runtime hosted continuation. A scoped HTTP pass does not qualify cross-runtime replay, browser access, WebSocket echo, CPU capacity or uptime. Do not run repeated trials as a load test.
+
+The [15 December evidence](../../docs/research/sites-capability-probe/README.md) records a hosted continuation pass, a local/hosted full-state digest mismatch, and several-second round trips through the automated connection. The deployed source remains pinned to the recorded GitHub commit even when later documentation or verification tooling is added. No republication is required for evidence-only changes.
+
 ## Owner-private Sites release handoff
 
 1. Commit all probe source to GitHub. Record the pinned full commit.

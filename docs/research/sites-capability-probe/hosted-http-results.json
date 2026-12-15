@@ -1,0 +1,95 @@
+{
+  "checked_at_utc": "2026-12-15T11:03:36.772198+00:00",
+  "url": "https://battlelab-backend-capability-probe.edvaisman.chatgpt.site",
+  "github_source_commit": "e0bdcd9994b7a2aa9991787bf988ba4d95b3659b",
+  "surface": "Automated HTTPS requests using an existing platform-provided private runtime credential",
+  "owner_browser_session_tested": false,
+  "requests": [
+    {
+      "name": "info",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "round_trip_ms": 6310.85,
+      "response_bytes": 424
+    },
+    {
+      "name": "256 first 12 ticks",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "round_trip_ms": 5267.88,
+      "response_bytes": 79516,
+      "agents": 256,
+      "startTick": 0,
+      "endTick": 12,
+      "digest": "3f7468c7bf56a4ea",
+      "checkpointUtf8Bytes": 65435,
+      "serverClockDeltaMs": 0
+    },
+    {
+      "name": "256 resumed 12 ticks",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "round_trip_ms": 3822.78,
+      "response_bytes": 79844,
+      "agents": 256,
+      "startTick": 12,
+      "endTick": 24,
+      "digest": "10bd45e17d8b983d",
+      "checkpointUtf8Bytes": 65750,
+      "serverClockDeltaMs": 0
+    },
+    {
+      "name": "256 independent 24 ticks",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "round_trip_ms": 3587.42,
+      "response_bytes": 79843,
+      "agents": 256,
+      "startTick": 0,
+      "endTick": 24,
+      "digest": "10bd45e17d8b983d",
+      "checkpointUtf8Bytes": 65750,
+      "serverClockDeltaMs": 0
+    },
+    {
+      "name": "1024 short two-tick check",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "round_trip_ms": 3935.24,
+      "response_bytes": 229938,
+      "agents": 1024,
+      "startTick": 0,
+      "endTick": 2,
+      "digest": "b0f310d5c356ef11",
+      "checkpointUtf8Bytes": 184132,
+      "serverClockDeltaMs": 0
+    },
+    {
+      "name": "reject unsupported population",
+      "http_status": 400,
+      "content_type": "application/json; charset=utf-8",
+      "round_trip_ms": 3310.14,
+      "response_bytes": 71
+    },
+    {
+      "name": "WebSocket route requires upgrade",
+      "http_status": 426,
+      "content_type": "application/json; charset=utf-8",
+      "round_trip_ms": 3092.59,
+      "response_bytes": 38
+    }
+  ],
+  "status": "passed",
+  "unverified": [
+    "owner phone/iPad/ChatGPT launch",
+    "WebSocket echo",
+    "durable server storage",
+    "continuous server lifetime",
+    "server GPU/video encoding",
+    "V3 scale or sustained capacity"
+  ],
+  "checkpoint_continuation_passed": true,
+  "matches_recorded_local_digest": false,
+  "scope": "Bounded hosted HTTP/core/checkpoint checks only; no browser, WebSocket echo, load or uptime test",
+  "clock_warning": "Server clock deltas may be coarse/frozen; not CPU-time, core-count or capacity measurements"
+}
