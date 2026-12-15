@@ -621,7 +621,14 @@ export class BattlefieldTerrain {
    * Clamps agent coordinates inside playable borders and pushes them smoothly out of
    * deep water and intact fortification walls.
    */
-  resolveObstacles(x: number, z: number, radius: number, prevZ: number, prevX = x): TerrainCollisionResult {
+  resolveObstacles(
+    x: number,
+    z: number,
+    radius: number,
+    prevZ: number,
+    prevX = x,
+    continuous = false,
+  ): TerrainCollisionResult {
     const margin = 8 + radius;
     let nx = Math.max(-this.halfW + margin, Math.min(this.halfW - margin, x));
     let nz = Math.max(-this.halfD + margin, Math.min(this.halfD - margin, z));
@@ -644,9 +651,20 @@ export class BattlefieldTerrain {
     if (this.hasRiver) {
       const surface = this.getSurfaceAt(nx, nz);
       if (surface === SurfaceType.DEEP_WATER) {
-        const rz = this.getRiverCenterZ(nx);
-        const side = prevZ >= rz ? 1 : -1;
-        nz = rz + side * (this.riverHalfWidth + radius + 0.4);
+        if (continuous) {
+          // Slide along the local grid boundary. Never snap across an entire
+          // shallow band on a curved bank just because a step touches water.
+          if (this.getSurfaceAt(nx, prevZ) !== SurfaceType.DEEP_WATER) nz = prevZ;
+          else if (this.getSurfaceAt(prevX, nz) !== SurfaceType.DEEP_WATER) nx = prevX;
+          else {
+            nx = prevX;
+            nz = prevZ;
+          }
+        } else {
+          const rz = this.getRiverCenterZ(nx);
+          const side = prevZ >= rz ? 1 : -1;
+          nz = rz + side * (this.riverHalfWidth + radius + 0.4);
+        }
         hitObstacle = true;
       }
     }
@@ -657,8 +675,26 @@ export class BattlefieldTerrain {
       for (const seg of this.fortifications) {
         if (!this.overlaps(seg, nx, nz, radius + 0.2499)) continue;
         const halfT = seg.thickness * 0.5 + radius + 0.25;
-        if (seg.x0 === seg.x1) nx = seg.centerX + (prevX >= seg.centerX ? halfT : -halfT);
-        else nz = seg.centerZ + (prevZ >= seg.centerZ ? halfT : -halfT);
+        const vertical = seg.x0 === seg.x1;
+        let endFace = false;
+        const extent = seg.length * 0.5 + radius + 0.25;
+        if (continuous) {
+          // The edge of an open segment is a short end face. Select the
+          // last slab entered in this step. Resolving only on the broad
+          // face used to snap people across up to half a wall's thickness.
+          const fromAlong = vertical ? prevZ - seg.centerZ : prevX - seg.centerX;
+          const alongGap = Math.abs(fromAlong) - extent;
+          if (alongGap >= -0.0001) {
+            const fromAcross = vertical ? prevX - seg.centerX : prevZ - seg.centerZ;
+            const acrossGap = Math.abs(fromAcross) - halfT;
+            const dalong = Math.abs(vertical ? nz - prevZ : nx - prevX);
+            const dacross = Math.abs(vertical ? nx - prevX : nz - prevZ);
+            endFace = acrossGap < -0.0001 || alongGap * dacross >= acrossGap * dalong;
+          }
+        }
+        const limit = endFace ? extent : halfT;
+        if (vertical !== endFace) nx = seg.centerX + (prevX >= seg.centerX ? limit : -limit);
+        else nz = seg.centerZ + (prevZ >= seg.centerZ ? limit : -limit);
         hitObstacle = true;
       }
     }

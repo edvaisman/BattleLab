@@ -148,7 +148,7 @@ export class MissionRules {
         state.gateChanged === w.tick - 1
       )
         guide(w, state, move, f);
-      move.advance(f, 0.05);
+      move.advance(f, 0.05, true);
     }
     findPaths(w, state);
   }

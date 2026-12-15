@@ -830,6 +830,9 @@ export class BattleSimulation {
     const idArr = this.identityPacked;
     const anim = this.animLive;
     const grid = this.grid;
+    // V3 separation is simultaneous. Earlier records cannot push later
+    // neighbors from a position they only occupy at the end of this tick.
+    const neighborPosition = this.mission ? this.prevPose : kinA;
     const cellCount = grid.cellCount;
     const cellStart = grid.cellStart;
     const sortedIdx = grid.sortedIdx;
@@ -1077,8 +1080,8 @@ export class BattleSimulation {
             const j = sortedIdx[start + k];
             if (j === i) continue;
             const j4 = j * 4;
-            const dx = x - kinA[j4];
-            const dz = z - kinA[j4 + 1];
+            const dx = x - neighborPosition[j4];
+            const dz = z - neighborPosition[j4 + 1];
             const d2 = dx * dx + dz * dz;
             const minSep = radius + kinB[j4 + 2];
             const brakeOuter = minSep + 0.45;
@@ -1170,9 +1173,19 @@ export class BattleSimulation {
       vx = vx + (desVx - vx) * accelBlend;
       vz = vz + (desVz - vz) * accelBlend;
 
-      const nextX = x + vx * dt + corrX * CORR_GAIN;
-      const nextZ = z + vz * dt + corrZ * CORR_GAIN;
-      const resolved = this.terrain.resolveObstacles(nextX, nextZ, radius, z, x);
+      let gain = CORR_GAIN;
+      let blend = dt;
+      if (company) {
+        // A dense cell can contain many pushing neighbors. Project their
+        // combined correction once and reserve a separate locomotion budget.
+        const magnitude = corrX * corrX + corrZ * corrZ;
+        if (magnitude > 0.64) gain = 0.12 / Math.sqrt(magnitude);
+        const speed2 = vx * vx + vz * vz;
+        if (speed2 > 16.5 * 16.5) blend = 0.825 / Math.sqrt(speed2);
+      }
+      const nextX = x + vx * blend + corrX * gain;
+      const nextZ = z + vz * blend + corrZ * gain;
+      const resolved = this.terrain.resolveObstacles(nextX, nextZ, radius, z, x, !!company);
       const nextY = this.terrain.getHeight(resolved.x, resolved.z);
 
       kinA[i4] = resolved.x;

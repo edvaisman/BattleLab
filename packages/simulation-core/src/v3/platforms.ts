@@ -132,6 +132,7 @@ export function updateCrews(w: BattleSimulation, s: MissionState, f: Group, carr
         1.65,
         c.z,
         c.x,
+        true,
       );
       if (Math.hypot(dest.x - c.x, dest.z - c.z) <= 0.3) {
         c.x = dest.x;

@@ -760,7 +760,7 @@ export class FormationMovement {
     return this.point;
   }
 
-  advance(f: Group, dt: number) {
+  advance(f: Group, dt: number, continuous = false) {
     const m = f.movement;
     if (!f.aliveCount) return;
     const def = UNIT_CATALOG[f.unitType];
@@ -792,6 +792,7 @@ export class FormationMovement {
       2,
       f.anchorZ,
       f.anchorX,
+      continuous,
     );
     f.anchorX = pt.x;
     f.anchorZ = pt.z;
