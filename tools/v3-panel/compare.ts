@@ -6,38 +6,102 @@ import { matchTapes, readTape } from './matched.js';
 
 const { values: v } = parseArgs({
   options: {
+    classic: { type: 'boolean' },
+    before: { type: 'string' },
+    after: { type: 'string' },
     left: { type: 'string' },
     right: { type: 'string' },
     html: { type: 'string' },
     out: { type: 'string' },
   },
 });
-assert.ok(v.left && v.right, 'Supply --left rule6.html and --right rule7.html');
-const dir = 'benchmarks/v3/diagnostics/assembly/';
+assert.ok(v.left && v.right, 'Supply --left and --right recordings');
+const dir = 'benchmarks/v3/diagnostics/' + (v.classic ? 'intent/' : 'assembly/');
+assert(
+  v.classic ? v.before && v.after : !v.before && !v.after,
+  'Use --classic with --before and --after position files',
+);
 const json = (x: unknown) => JSON.stringify(x, (_, v) => (v instanceof Int32Array ? [...v] : v));
 type Point = { tick: number; error: number; x: number; z: number; guideX: number; guideZ: number };
 type Attempt = { group: number; start: Point; end: Point; next: string; rejoined: boolean };
-function paired(file: string, base: string, checksum: string) {
+function paired(file: string, base: string, checksum: string, positions?: string, positionHash?: string) {
   const tape = readTape(readFileSync(file, 'utf8'));
   const hash = createHash('sha256').update(json(tape)).digest('hex');
   // A recording alone cannot identify its simulation build. Bind it to the
   // independently archived audit, including the final tick and scores.
   assert.equal(hash, checksum, 'Unexpected motion stream for ' + base);
   const audit = JSON.parse(readFileSync(dir + base + '.json', 'utf8'));
-  const { summary, revision } = audit;
+  const revision = audit.revision ?? audit.summary.revision;
+  const summary = positions
+    ? { ...audit.summary, ...audit.summary.totals, time: audit.summary.tick / tape.rate }
+    : audit.summary;
+  let stills;
+  if (positions) {
+    const bytes = readFileSync(positions);
+    assert.equal(
+      createHash('sha256').update(bytes).digest('hex'),
+      positionHash,
+      'Unexpected positions for ' + base,
+    );
+    const snapshots = JSON.parse(bytes.toString('utf8'));
+    for (const key of ['revision', 'scenarioHash', 'digest']) assert.equal(snapshots[key], summary[key]);
+    stills = snapshots.stills;
+    assert.deepEqual(
+      stills.map((s: { frame: { tick: number } }) => s.frame.tick),
+      [2400, 4800, 7200, 8358, 9590],
+    );
+    for (const { frame, bodies, inner, gate } of stills) {
+      const picture = audit.pictures.find((p: { tick: number }) => p.tick === frame.tick);
+      assert.deepEqual(gate, picture.gate);
+      assert.deepEqual(inner, picture.inner);
+      assert.deepEqual(frame.present, picture.present);
+      assert.deepEqual(frame.inside, picture.inside);
+      assert.equal(bodies.length, tape.groups.length);
+      assert.equal(frame.buffer.length, tape.frames[0].buffer.length);
+      for (const [i, coordinates] of bodies.entries()) {
+        assert(coordinates.length % 2 === 0 && coordinates.length <= 2 * tape.groups[i].initial);
+        assert(coordinates.every(Number.isSafeInteger));
+      }
+      if (frame.tick % tape.interval === 0)
+        assert.equal(json(tape.frames[frame.tick / tape.interval]), json(frame));
+    }
+  }
   const attempts: Attempt[] = audit.attempts;
   const end = tape.frames.at(-1)!;
   assert.equal(summary.time * tape.rate, tape.end);
   assert.equal(summary.winner, end.winner);
-  assert.equal(summary.digest, audit.result.digest);
-  for (const key of ['present', 'inside', 'arrived'] as const)
-    assert.deepEqual(end[key], audit.result.outcome[key]);
+  if (positions) {
+    const final = audit.pictures.at(-1);
+    assert.equal(end.tick, final.tick);
+    for (const key of ['present', 'inside'] as const) assert.deepEqual(end[key], final[key]);
+  } else {
+    assert.equal(summary.digest, audit.result.digest);
+    for (const key of ['present', 'inside', 'arrived'] as const)
+      assert.deepEqual(end[key], audit.result.outcome[key]);
+  }
   assert.equal(attempts.length, summary.orders);
   assert.equal(attempts.filter((a) => a.rejoined).length, summary.joined);
-  return { hash, revision, tape, summary, attempts };
+  return { hash, revision, tape, summary, attempts, stills };
 }
-const left = paired(v.left, 'R6full', '471337c832abb03c5a007400e3640a9dd2fbbc1ea4e954c88d69387b1930f43b');
-const right = paired(v.right, 'R7fit', '6b5f66a2274d7fc881fda0574bc03cc7c953ac09ac1d27b3a7043ffaf263b088');
+const left = v.classic
+  ? paired(
+      v.left,
+      'classic7',
+      'c268926a8e5fa521989a9cda3b9c9ea3ca516f360c21c6cc5c3750a522a965d1',
+      v.before,
+      '976fade1ca631ea8d913b70c50bed9eebe449858ec83d06e9d726866e32e63ad',
+    )
+  : paired(v.left, 'R6full', '471337c832abb03c5a007400e3640a9dd2fbbc1ea4e954c88d69387b1930f43b');
+const right = v.classic
+  ? paired(
+      v.right,
+      'classic8',
+      '77707451e3d9ad794171a12d1986bb0937f306cc661ba020c6838cc16fe83a7e',
+      v.after,
+      '01d93e78e92dd55c41f38745bc5f0c6d46c06ec44d25dc7433acb7ea060df54c',
+    )
+  : paired(v.right, 'R7fit', '6b5f66a2274d7fc881fda0574bc03cc7c953ac09ac1d27b3a7043ffaf263b088');
+if (v.classic) assert.equal(left.summary.scenarioHash, right.summary.scenarioHash);
 const matched = matchTapes(left.tape, right.tape);
 const arms = [left, right];
 const runs = arms.map(({ hash, revision, tape, summary, attempts }) => {

@@ -4,6 +4,10 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Rule 8 gives groups persistent courtyard posts, ordered passage and a temporary alternate waypoint after an unsuccessful regroup. Mission inspection reports how many members occupy the objective and which post the group owns.
+- Members turn toward a valid neighbor before a close action. Relay and support groups retain their own game roles. Guarding, resupply and stale observations no longer generate repeated action poses. Earlier setups remain exportable.
+- Added the eight-minute Grand Siege launch link, live 10,000-person behavior check, synchronized replay with five individual position samples and production Worker continuation test. The recorded scenarios leave visiting recovery and balance open.
+
 - Added optional objective games using ordinary Workers and WebGL2, bounded Yuka decisions, contact history, dated orders and explicit results. Historical titles describe the setting. Group tags, markers, lives and clocks are fictional game rules.
 - Added six scenario families with comparison cards, touch inspection, a local resume checkpoint, setup links, text transfer and offline movement recordings.
 - Integrated the mounted and fortress packs with the V3 renderer. Kept the public scenario compatibility corpus. V2.1 remains the production entry.

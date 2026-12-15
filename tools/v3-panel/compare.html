@@ -124,6 +124,27 @@
         font-weight: 750;
         border: 0;
       }
+      #stills:empty {
+        display: none;
+      }
+      #stills {
+        justify-content: flex-start;
+      }
+      #stills button {
+        font-size: 14px;
+        padding: 6px 9px;
+        flex: auto;
+      }
+      .scores {
+        padding: 8px 12px 0;
+        font-size: 14px;
+      }
+      .scores:empty {
+        display: none;
+      }
+      .scores span {
+        white-space: nowrap;
+      }
       .controls {
         position: relative;
         padding: 6px 0 8px;
@@ -396,7 +417,10 @@
         <small>V3 &nbsp; / &nbsp; 10,000 people &nbsp; / &nbsp; Offline replay</small>
       </header>
       <h1>Grand Siege · Courtyard</h1>
-      <p>Compare the same group at the same game time. Both runs start with Daring against Cautious.</p>
+      <p id="intro">
+        Compare the same group at the same game time. Both runs start with Daring against Cautious.
+      </p>
+      <div id="stills" class="tools" aria-label="Recorded individual positions"></div>
       <div class="tools">
         <select id="group" aria-label="Group in both games"></select
         ><button id="zoom" aria-pressed="false">Focus group</button>
@@ -417,7 +441,7 @@
           <output id="clock" aria-live="off"></output>
         </div>
       </div>
-      <p class="foot">
+      <p class="foot" id="legend">
         <span class="visitor">Coral visitors</span> · <span class="home">Blue garrison</span> · White ring
         marks the selected group. Arrows show facing and curves trace the last 12 seconds. Tap a group to
         follow it.
@@ -425,7 +449,7 @@
       <div class="card">
         <section class="line">
           <h2>Distance from assigned places</h2>
-          <span><b class="v6">R6</b> &nbsp; <b class="v7">R7</b></span>
+          <span><b class="v6"></b> &nbsp; <b class="v7"></b></span>
         </section>
         <canvas
           id="plot"
@@ -442,14 +466,14 @@
         </p>
       </div>
       <div class="card">
-        <h2>Through the first 312 seconds</h2>
+        <h2 id="window"></h2>
         <p id="paired"></p>
         <table>
           <thead>
             <tr>
               <th>Both teams</th>
-              <th class="v6">Rule 6</th>
-              <th class="v7">Rule 7</th>
+              <th class="v6"></th>
+              <th class="v7"></th>
             </tr>
           </thead>
           <tbody id="stats"></tbody>
@@ -462,8 +486,8 @@
               <tr>
                 <th>Group</th>
                 <th>Seconds</th>
-                <th class="v6">R6</th>
-                <th class="v7">R7</th>
+                <th class="v6"></th>
+                <th class="v7"></th>
               </tr>
             </thead>
             <tbody id="results"></tbody>
@@ -509,6 +533,18 @@
       };
       const { arms, report } = JSON.parse($('comparison').textContent);
       const { groups, rate, groupStride: stride, interval } = arms[0].tape;
+      const classic = !!arms[0].stills;
+      let stillTick = null;
+      const legend = $('legend').textContent;
+      if (classic) {
+        $('intro').textContent =
+          'Same 10,000 people and eight-minute clock. Tap a time for individual positions, or play to follow the groups.';
+        document.querySelector('h1').textContent = 'Grand Siege · Inside the courtyard';
+      }
+      for (const [index, arm] of arms.entries())
+        for (const node of document.querySelectorAll('.v' + (6 + index)))
+          node.textContent = 'R' + arm.revision;
+      $('window').textContent = 'First ' + report.seconds + ' seconds in both games';
       const maximum = Math.max(...arms.map((a) => a.tape.end));
       const colors = ['#ff9178', '#7bc4ff'],
         lines = ['#ffcf81', '#7fe1c5'];
@@ -528,10 +564,11 @@
         const state = el('span', header);
         const canvas = el('canvas', item, undefined, 'map');
         canvas.setAttribute('aria-label', 'Group positions for rule ' + a.revision);
+        const scores = el('div', item, undefined, 'scores');
         const stats = el('div', item, undefined, 'readout');
         const fields = ['Distance', 'Cohesion', 'Present'].map((t) => el('b', el('span', stats, t)));
         const intent = el('div', item, undefined, 'intent');
-        return { canvas, state, fields, intent, hits: [] };
+        return { canvas, state, fields, intent, scores, hits: [] };
       });
       const tableRow = (name, left, right) => {
         const tr = el('tr', $('stats'));
@@ -545,7 +582,26 @@
       tableRow('Mean distance', ...summary.map((r) => r.meanError.toFixed(2)));
       tableRow('Assembled', ...summary.map((r) => ratio(r, report.samples)));
       tableRow('Regroups started', ...report.runs.map((r) => r.started));
-      tableRow('Reassembled by 5:12', ...report.runs.map((r) => r.joined));
+      tableRow(
+        'Reassembled by ' + clock(report.seconds * rate).slice(0, -3),
+        ...report.runs.map((r) => r.joined),
+      );
+      if (classic) {
+        tableRow('Still together 5 s later', ...arms.map((a) => a.summary.durable));
+        tableRow('Expired attempts', ...arms.map((a) => a.summary.timeouts));
+        tableRow('Visitors in inner half¹', ...arms.map((a) => number(a.summary.ordinary[0].inner)));
+        tableRow(
+          'Specialist close actions',
+          ...arms.map((a) => a.summary.specialists[0].close + a.summary.specialists[1].close),
+        );
+        tableRow('Garrison markers', ...arms.map((a) => number(a.summary.specialists[1].spent)));
+        el(
+          'p',
+          $('paired').parentNode,
+          '¹ Counts each ordinary visitor seen within half the objective radius once, sampling every game second. Specialist groups are excluded.',
+          'foot',
+        );
+      }
       $('full').textContent =
         arms
           .map(
@@ -561,7 +617,9 @@
               ' regroups completed.',
           )
           .join(' ') +
-        ' The visitors won both runs. Across their full durations, assembled observations fell from 60% to 57%. Rule 7 had 52 timed-out attempts.';
+        (classic
+          ? ' The garrison held in both runs. Even with better overall recovery, the visiting groups still struggled to reform.'
+          : ' The visitors won both runs. Across their full durations, assembled observations fell from 60% to 57%. Rule 7 had 52 timed-out attempts.');
       let id = 1,
         t = 0,
         playing = false,
@@ -599,6 +657,16 @@
         const { frames, end } = a.tape,
           tick = Math.min(t, end);
         const index = tick === end ? frames.length - 1 : Math.floor(tick / interval);
+        const still = stillTick === tick ? a.stills?.find((s) => s.frame.tick === tick) : null;
+        if (still)
+          return {
+            frame: still.frame,
+            next: still.frame,
+            weight: 0,
+            index,
+            value: (k) => still.frame.buffer[k],
+            still,
+          };
         const frame = frames[index],
           next = frames[index + 1] || frame;
         const weight = index === frames.length - 1 ? 0 : (tick - frame.tick) / (next.tick - frame.tick);
@@ -621,6 +689,22 @@
         fields[1].textContent = active ? Math.round(f.buffer[k + 4] / 10) + '%' : '—';
         fields[2].textContent = number(active) + ' / ' + groups[id].initial;
         intent.textContent = active ? tape.intents[f.buffer[k + 7]] : 'Group out of play';
+        const { scores } = views[num];
+        const scoreKey = f.tick + '-' + !!s.still;
+        if (classic && scores.dataset.key !== scoreKey) {
+          scores.dataset.key = scoreKey;
+          const scoreLine = (title, data) => {
+            const row = el('div', scores, title + ' · ');
+            el('span', row, number(data[0]) + ' visitors', 'visitor');
+            row.append(' · ');
+            el('span', row, number(data[1]) + ' garrison', 'home');
+          };
+          scores.replaceChildren();
+          scoreLine('Inside', f.inside);
+          if (s.still) scoreLine('At gate', s.still.gate);
+        }
+        if (classic && (groups[id].role === 'relay' || groups[id].role === 'support'))
+          intent.textContent += ' · ' + number(f.buffer[k + 13]) + ' markers used';
         const { ctx, w, h } = ctxFor(canvas);
         const m = Math.min(w / center.width, h / center.height);
         const X = (x) => w / 2 + (x - center.x) * m,
@@ -649,6 +733,27 @@
         }
         for (const b of tape.walls)
           if (!f.open.includes(b.id)) line(b.x0, b.z0, b.x1, b.z1, '#8a9b9f', clamp(m * 4, 2, 6));
+        if (s.still) {
+          hits.length = 0;
+          const dot = clamp(m * 0.86, 1, 3.25);
+          const drawPeople = (p, i) => {
+            const selected = i === id;
+            ctx.fillStyle = selected ? '#ffffff' : colors[groups[i].side];
+            const size = selected ? dot * 1.24 : dot;
+            for (let j = 0; j < p.length; j += 2) {
+              const x = X(p[j] / 16),
+                y = Z(p[j + 1] / 16);
+              if (x < 0 || x > w || y < 0 || y > h) continue;
+              ctx.fillRect(x - size / 2, y - size / 2, size, size);
+              hits.push({ x, y, i });
+            }
+          };
+          s.still.bodies.forEach((p, i) => {
+            if (i !== id) drawPeople(p, i);
+          });
+          drawPeople(s.still.bodies[id], id);
+          return;
+        }
         if (active) {
           ctx.beginPath();
           for (let j = Math.max(0, index - Math.round((12 * rate) / interval)); j <= index; j++) {
@@ -748,7 +853,26 @@
               width: Math.max(150, Math.abs(x - u) + 85),
               height: Math.max(128, Math.abs(z - v) + 85),
             }
-          : { x: 0, z: -28, width: 580, height: 490 };
+          : pair[0].still
+            ? { x: 0, z: -71, width: 218, height: 211 }
+            : { x: 0, z: -28, width: 580, height: 490 };
+        if (classic) {
+          const text = pair[0].still
+            ? 'Individual positions at ' +
+              clock(t) +
+              '. White marks the selected group, coral the other visitors and blue the garrison. Tap a dot to select its group. The gate count includes active people within 10 units of the wall and 30 of its center.'
+            : legend;
+          if ($('legend').textContent !== text) $('legend').textContent = text;
+          for (const button of $('stills').children)
+            button.setAttribute(
+              'aria-pressed',
+              String(
+                button.dataset.tick === 'groups'
+                  ? stillTick === null
+                  : Number(button.dataset.tick) === stillTick,
+              ),
+            );
+        }
         arms.forEach((a, i) => drawBoard(a, i, pair[i], center));
         trace();
         $('clock').textContent = clock(t);
@@ -763,6 +887,7 @@
         playing = on;
         $('play').textContent = on ? 'Pause' : t === maximum ? 'Replay' : 'Play';
         if (on) {
+          stillTick = null;
           prior = performance.now();
           pending = requestAnimationFrame(advance);
         }
@@ -779,7 +904,8 @@
         if (t >= maximum) play(false);
         else pending = requestAnimationFrame(advance);
       }
-      function jump(tick) {
+      function jump(tick, still = false) {
+        stillTick = still ? tick : null;
         t = clamp(Math.round(tick), 0, maximum);
         play(false);
         draw();
@@ -795,9 +921,13 @@
           r.left.assembled +
           ' of ' +
           r.samples +
-          ' shared seconds under rule 6 and ' +
+          ' shared seconds under rule ' +
+          arms[0].revision +
+          ' and ' +
           r.right.assembled +
-          ' under rule 7.';
+          ' under rule ' +
+          arms[1].revision +
+          '.';
         peak = Math.ceil(
           Math.max(6, ...arms.flatMap((a) => a.tape.frames.map((f) => f.buffer[i * stride + 10] / 16))),
         );
@@ -822,7 +952,7 @@
         list.disabled = $('go').disabled = !moments.length;
         if (!moments.length) list.add(new Option('No regroups for this group'));
         $('event').textContent = '';
-        jump(t);
+        jump(t, stillTick === t);
       }
       function show() {
         const a = moments[Number($('moments').value)];
@@ -876,14 +1006,33 @@
       for (const view of views)
         view.canvas.onclick = (e) => {
           const r = view.canvas.getBoundingClientRect();
-          const hits = view.hits
-            .map((p) => ({ i: p.i, d: Math.hypot(p.x + r.left - e.clientX, p.y + r.top - e.clientY) }))
-            .sort((a, b) => a.d - b.d);
-          if (hits[0]?.d < 22) select(hits[0].i);
+          let best = 22 * 22,
+            pick = -1;
+          const u = e.clientX - r.left,
+            v = e.clientY - r.top;
+          for (const p of view.hits) {
+            const d = (p.x - u) ** 2 + (p.y - v) ** 2;
+            if (d < best) {
+              best = d;
+              pick = p.i;
+            }
+          }
+          if (pick >= 0) select(pick);
         };
       window.addEventListener('resize', draw);
       select(id);
-      if (moments.length) show();
+      if (classic) {
+        for (const { frame } of arms[0].stills) {
+          const button = el('button', $('stills'), clock(frame.tick).replace(/\.00$/, ''));
+          button.dataset.tick = frame.tick;
+          button.setAttribute('aria-label', 'Show people at ' + clock(frame.tick));
+          button.onclick = () => jump(frame.tick, true);
+        }
+        const motion = el('button', $('stills'), 'Groups');
+        motion.dataset.tick = 'groups';
+        motion.onclick = () => jump(t);
+        jump(8358, true);
+      } else if (moments.length) show();
     </script>
   </body>
 </html>

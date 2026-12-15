@@ -24,9 +24,11 @@ const { values: v } = parseArgs({
     reference: { type: 'string' },
     commanders: { type: 'boolean' },
     check: { type: 'boolean' },
+    verify: { type: 'boolean' },
   },
 });
-assert(v.out, 'Supply --out file.json');
+assert(v.out || v.verify, 'Supply --out file.json or --verify');
+assert(!v.verify || !v.commanders, 'The live behavior check is for the eight-minute public game.');
 const raw = v.commanders ? createMission('grand') : missionVariant(getPresetById('siege_10k')!);
 raw.mission!.revision = v.commanders ? 4 : 7;
 if (v.commanders)
@@ -284,6 +286,28 @@ assert.equal(open.size, 0);
 assert.equal(digest, result.digest);
 assert.deepEqual(summary.failures, {});
 console.log(JSON.stringify(summary));
+// Compare behavior with the frozen Rule 7 setup. Deliberately do not
+// prescribe the winner, end tick, casualty count or exact platform digest.
+if (v.verify) {
+  const base = JSON.parse(readFileSync('benchmarks/v3/diagnostics/intent/classic7.json', 'utf8')).summary;
+  assert.equal(summary.scenarioHash, base.scenarioHash, 'Different setup');
+  const ordinary = summary.ordinary[0],
+    totals = summary.totals;
+  assert(ordinary.inner > base.ordinary[0].inner, 'Too few distinct visitors reached the inner half');
+  assert(totals.gateSeconds / summary.tick < base.totals.gateSeconds / base.tick, 'Gate occupancy regressed');
+  assert(totals.error < base.totals.error, 'Average assigned distance regressed');
+  assert(ordinary.durable > 0 && totals.durable > base.totals.durable, 'No lasting recovery');
+  assert(
+    totals.timeouts / Math.max(totals.orders, 1) < base.totals.timeouts / base.totals.orders,
+    'Timeout rate regressed',
+  );
+  for (const p of people)
+    if (p.specialist) {
+      assert.equal(p.close, 0, p.name + ' used the generic close action');
+      assert(p.spent > 0, p.name + ' did not play any markers');
+      if (p.role === 'support') assert.equal(p.arrived, 0, p.name + ' entered the court');
+    }
+}
 if (v.html && rec)
   writeFileSync(v.html, reviewHTML(readFileSync('apps/web/src/review.html', 'utf8'), rec.export(w)), {
     flag: 'wx',
@@ -300,10 +324,11 @@ if (v.check) {
   while (w.winnerArmyId < 0 && w.tick < summary.tick) w.step();
   assert.equal(w.getStateDigest(), digest);
 }
-writeFileSync(
-  v.out,
-  JSON.stringify({ summary, people, pictures, attempts, verifiedRestore: !!v.check }) + '\n',
-  {
-    flag: 'wx',
-  },
-);
+if (v.out)
+  writeFileSync(
+    v.out,
+    JSON.stringify({ summary, people, pictures, attempts, verifiedRestore: !!v.check }) + '\n',
+    {
+      flag: 'wx',
+    },
+  );
