@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Owner Sites probe result and export fallback — 15 December 2026
+
+The owner supplied a [device report](docs/research/sites-capability-probe/owner-device-report-2026-12-15.json) and reported that the private probe worked inside ChatGPT except for downloading; switching to Chrome enabled export. The report has a placeholder launch context, so preserve that owner observation separately from the instrumented data. Four 256-unit hosted requests passed, including 12+12 versus independent 24 ticks and a further resume to tick 36. Metadata took 58.1 ms, calculations 155.6–706.6 ms, and WebSocket connection plus first echo 142.4 ms. These update owner-path evidence without invalidating or explaining the slower automated connection.
+
+An ordinary Worker, empty-Wasm validation, WebGL2 context creation and WebGPU adapter acquisition passed. Cross-origin isolation and SharedArrayBuffer were unavailable. No GPU workload, game-scale performance, lifecycle restoration, iPad/desktop pass or server GPU was established. The original local Node/hosted fingerprint discrepancy remains open. See the [interpretation and limits](docs/research/sites-capability-probe/README.md#owner-device-report--15-december-2026).
+
+The [device contract](docs/architecture/v3-browser-ai-direction.md#11-launch-and-device-contract) now requires a copy/manual-copy or normal-browser export fallback while preserving state. Record the in-app download defect; do not claim its cause is known or its fix is implemented. This update changes evidence/requirements only and makes no Sites deployment or game release. The unchanged baseline at `c6c76a2` passed frozen install, typecheck, 108 tests and production build before editing.
+
 ## GitHub development, optional cloud assistance and Sites releases — 15 December 2026
 
 The owner approved the [cloud-assist and release policy](docs/architecture/v3-cloud-assist-and-release-policy.md). All development/source/collaboration/evidence stay in GitHub. Current GitHub Releases/Pages continue until a released user feature actually uses qualified OpenAI-hosted backend assistance. Sites then becomes the default application destination for planned or owner-requested releases; its managed repository is only a deployment mirror. Keep GitHub tags, release notes and reproducible artifacts. Do not publish routine development previews to Sites.

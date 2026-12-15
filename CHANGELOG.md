@@ -2,6 +2,12 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## Unreleased owner capability evidence — 2026-12-15
+
+- Archived the owner's original private Sites probe report and separated reported in-app behavior from the JSON's unspecified launch context.
+- Recorded successful 256-unit hosted continuation/resume, WebSocket connection and echo, basic browser features and substantially shorter owner-path timings than the initial automated connection. Kept full-game scale, cross-runtime parity, shared-memory support, lifecycle recovery and iPad/desktop qualification open.
+- Recorded report-download failure inside ChatGPT and successful Chrome export. Added a state-preserving copy/manual-copy or normal-browser export fallback requirement; no runtime fix or new Sites publication is claimed.
+
 ## Unreleased cloud assistance and release policy — 2026-12-15
 
 - Made GitHub the permanent development/collaboration source and retained GitHub Releases/Pages until a real released feature uses qualified OpenAI-hosted backend assistance.

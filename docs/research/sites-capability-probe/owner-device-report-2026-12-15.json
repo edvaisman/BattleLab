@@ -1,0 +1,122 @@
+{
+  "protocol": "battlelab-sites-probe/v1",
+  "checkedAt": "2026-12-15T13:29:52.459Z",
+  "launchContext": "Owner should note ChatGPT view or external browser",
+  "checks": [
+    {
+      "protocol": "battlelab-sites-probe/v1",
+      "sourceCommit": "e0bdcd9994b7a2aa9991787bf988ba4d95b3659b",
+      "executed": "server",
+      "nonce": "b1ad31c_ced2d8a2_f08c4283",
+      "agents": 256,
+      "startTick": 0,
+      "endTick": 12,
+      "simulatedSeconds": 0.6000000000000001,
+      "digest": "3f7468c7bf56a4ea",
+      "checkpointUtf8Bytes": 65435,
+      "serverClockDeltaMs": 0,
+      "clockWarning": "Runtime clock sample only; may be quantized or frozen during CPU work. Not a CPU-time or capacity measurement.",
+      "persistence": "client-carried checkpoint; no server persistence",
+      "roundTripMs": 155.6
+    },
+    {
+      "protocol": "battlelab-sites-probe/v1",
+      "sourceCommit": "e0bdcd9994b7a2aa9991787bf988ba4d95b3659b",
+      "executed": "server",
+      "nonce": "c66c1c5c_d3c46b96_757c1e96",
+      "agents": 256,
+      "startTick": 12,
+      "endTick": 24,
+      "simulatedSeconds": 0.6000000000000001,
+      "digest": "10bd45e17d8b983d",
+      "checkpointUtf8Bytes": 65750,
+      "serverClockDeltaMs": 0,
+      "clockWarning": "Runtime clock sample only; may be quantized or frozen during CPU work. Not a CPU-time or capacity measurement.",
+      "persistence": "client-carried checkpoint; no server persistence",
+      "roundTripMs": 339.7
+    },
+    {
+      "protocol": "battlelab-sites-probe/v1",
+      "sourceCommit": "e0bdcd9994b7a2aa9991787bf988ba4d95b3659b",
+      "executed": "server",
+      "nonce": "3e4d1afa_4f857d53_81a11f90",
+      "agents": 256,
+      "startTick": 0,
+      "endTick": 24,
+      "simulatedSeconds": 1.2000000000000002,
+      "digest": "10bd45e17d8b983d",
+      "checkpointUtf8Bytes": 65750,
+      "serverClockDeltaMs": 0,
+      "clockWarning": "Runtime clock sample only; may be quantized or frozen during CPU work. Not a CPU-time or capacity measurement.",
+      "persistence": "client-carried checkpoint; no server persistence",
+      "roundTripMs": 434.6
+    },
+    {
+      "protocol": "battlelab-sites-probe/v1",
+      "sourceCommit": "e0bdcd9994b7a2aa9991787bf988ba4d95b3659b",
+      "executed": "server",
+      "nonce": "cded9c94_3fe5f31f_ce562acf",
+      "agents": 256,
+      "startTick": 24,
+      "endTick": 36,
+      "simulatedSeconds": 0.6000000000000001,
+      "digest": "d3d3cc5b53a5f995",
+      "checkpointUtf8Bytes": 65904,
+      "serverClockDeltaMs": 0,
+      "clockWarning": "Runtime clock sample only; may be quantized or frozen during CPU work. Not a CPU-time or capacity measurement.",
+      "persistence": "client-carried checkpoint; no server persistence",
+      "roundTripMs": 706.6
+    }
+  ],
+  "client": {
+    "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+    "secureContext": true,
+    "crossOriginIsolated": false,
+    "sharedArrayBuffer": false,
+    "wasm": true,
+    "worker": true,
+    "webgl2": true,
+    "webgpu": {
+      "api": true,
+      "adapter": true,
+      "limits": {
+        "maxBufferSize": 4294967292,
+        "maxStorageBufferBindingSize": 2147483644
+      }
+    },
+    "viewport": [
+      411,
+      770
+    ],
+    "touchPoints": 5
+  },
+  "info": {
+    "protocol": "battlelab-sites-probe/v1",
+    "sourceCommit": "e0bdcd9994b7a2aa9991787bf988ba4d95b3659b",
+    "counts": [
+      256,
+      1024
+    ],
+    "maxStepsPerRequest": 24,
+    "maxTick": 120,
+    "maxBodyBytes": 1048576,
+    "core": "BattleLab V2.1 headless simulation",
+    "persistence": "None; checkpoints are carried by the browser",
+    "unverified": [
+      "continuous server lifetime",
+      "server GPU/video encoding",
+      "durable storage",
+      "V3 group-scale capacity",
+      "phone/iPad performance"
+    ],
+    "roundTripMs": 58.1
+  },
+  "checkpointContinuationPassed": true,
+  "allSourceCommitsMatch": true,
+  "browserCheckpoint": "Saved in this browser",
+  "websocket": {
+    "passed": true,
+    "roundTripMs": 142.4,
+    "sourceCommit": "e0bdcd9994b7a2aa9991787bf988ba4d95b3659b"
+  }
+}
