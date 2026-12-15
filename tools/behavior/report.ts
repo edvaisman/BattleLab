@@ -8,10 +8,14 @@ import { courtDesign } from './court-design.js';
 import { studyHash } from './source.js';
 import type { ReleaseResult } from './release.js';
 import { version } from './native.js';
+import { series, type Occupancy } from './occupancy.js';
+import { orderReport, symmetricSeries, type OrderResult } from './symmetry.js';
+import { checkReruns, occupancyReport } from './observation-report.js';
 
 const { values } = parseArgs({
   options: {
     release: { type: 'string' },
+    observer: { type: 'string' },
     court: { type: 'string' },
     out: { type: 'string', default: 'test-results/reports' },
     verify: { type: 'boolean' },
@@ -70,4 +74,23 @@ if (values.court || values.verify) {
   const ordered = courtRows(rows);
   write('court', meta, ordered, courtReport(ordered));
 }
-if (!(values.release || values.court || values.verify)) throw Error('Choose --release, --court or --verify');
+if (values.observer || values.verify) {
+  const dir = values.verify ? root : values.observer!;
+  const observed = read<Occupancy>(join(dir, 'occupancy.ndjson'));
+  const order = read<OrderResult>(join(dir, 'order.ndjson'));
+  if (
+    observed.meta.series !== series ||
+    order.meta.series !== symmetricSeries ||
+    observed.meta.hash !== studyHash() ||
+    order.meta.hash !== studyHash()
+  )
+    throw Error('Unexpected observer configuration');
+  write('occupancy', observed.meta, observed.rows, occupancyReport(observed.rows));
+  write('order', order.meta, order.rows, orderReport(order.rows));
+  if (values.verify || values.release) {
+    const release = read<ReleaseResult>(join(root, 'release.ndjson'));
+    console.log('Identical repeats', checkReruns(observed.rows, release.rows));
+  }
+}
+if (!(values.release || values.court || values.observer || values.verify))
+  throw Error('Choose --release, --court, --observer or --verify');
