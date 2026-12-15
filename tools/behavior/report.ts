@@ -11,11 +11,14 @@ import { version } from './native.js';
 import { series, type Occupancy } from './occupancy.js';
 import { orderReport, symmetricSeries, type OrderResult } from './symmetry.js';
 import { checkReruns, occupancyReport } from './observation-report.js';
+import { scaleReport, type MotionRow } from './scale-report.js';
+import { paradeSeed } from './parade.js';
 
 const { values } = parseArgs({
   options: {
     release: { type: 'string' },
     observer: { type: 'string' },
+    scale: { type: 'string' },
     court: { type: 'string' },
     out: { type: 'string', default: 'test-results/reports' },
     verify: { type: 'boolean' },
@@ -92,5 +95,19 @@ if (values.observer || values.verify) {
     console.log('Identical repeats', checkReruns(observed.rows, release.rows));
   }
 }
-if (!(values.release || values.court || values.observer || values.verify))
-  throw Error('Choose --release, --court, --observer or --verify');
+if (values.scale || values.verify) {
+  const { meta, rows } = read<MotionRow>(join(values.verify ? root : values.scale!, 'scale.ndjson'));
+  if (
+    meta.series !== 'translation/v1' ||
+    meta.hash !== studyHash() ||
+    meta.recoil !== version ||
+    meta.seed !== paradeSeed ||
+    meta.repeats !== 3 ||
+    meta.seconds !== 12 ||
+    meta.cap !== 100
+  )
+    throw Error('Wrong scale protocol');
+  write('scale', meta, rows, scaleReport(rows));
+}
+if (!(values.release || values.court || values.observer || values.scale || values.verify))
+  throw Error('Choose --release, --court, --observer, --scale or --verify');

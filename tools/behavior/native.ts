@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { arena, type Recipe } from './arena.js';
+import { layout, paradeSeed } from './parade.js';
 
 const root = fileURLToPath(new URL('./recoil/', import.meta.url));
 export const version = '2026.09.03';
@@ -87,9 +88,11 @@ export function nativeSession(engine: string, interactive = false, renderCheck =
   const template = readFileSync(join(root, 'start.txt'), 'utf8');
   return {
     close,
-    run(input: Recipe, delay = 1) {
+    run(input: Recipe, delay = 1, translation?: number) {
       if (!Number.isInteger(delay) || delay < 0 || delay > 6) throw Error('Unsupported gate delay');
       const spec = arena(input);
+      if (translation !== undefined && (interactive || spec.seed !== paradeSeed))
+        throw Error('The scale fixture uses a fixed seed and the headless runtime');
       // Recoil stores Lua numbers at single precision. Preserve the exact ID
       // as text. The native start script gets the integer, and the TypeScript
       // manifest has already used its full 31 bits to place each group.
@@ -100,9 +103,11 @@ export function nativeSession(engine: string, interactive = false, renderCheck =
           trace: !interactive,
           delay,
           renderCheck,
+          ...(translation === undefined ? {} : { parade: layout(translation) }),
         });
       writeFileSync(join(game, 'courtdata.lua'), data);
       let script = template.replace('FixedRNGSeed=7', 'FixedRNGSeed=' + spec.seed);
+      if (translation !== undefined) script = script.replace('IsHost=1;', 'IsHost=1;\n MaxUnits=6000;');
       if (interactive)
         script = script
           .replace('Spectator=0', 'Spectator=1')
@@ -136,7 +141,7 @@ export function nativeSession(engine: string, interactive = false, renderCheck =
           launch,
         ],
         base,
-        renderCheck ? 120000 : interactive ? 0 : 60000,
+        translation !== undefined ? 300000 : renderCheck ? 120000 : interactive ? 0 : 60000,
       );
       const ms = Math.round(performance.now() - start);
       const lines = log.split('\n');

@@ -6,6 +6,7 @@ function gadget:GetInfo()
 end
 if not gadgetHandler:IsSyncedCode() then return false end
 local cfg = VFS.Include("courtdata.lua")
+if cfg.parade then return false end
 local game = cfg.game
 local rules = VFS.Include("policy.lua")
 local state = rules.start(game)
