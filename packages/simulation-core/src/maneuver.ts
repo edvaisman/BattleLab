@@ -1,4 +1,4 @@
-import { distance2 } from './v3/numeric.js';
+import { distance2, passageDistance } from './v3/numeric.js';
 import { FORMATION_TEMPLATES, UNIT_CATALOG, type FormationPlacement } from '@battlelab/scenario-schema';
 import { SurfaceType, type BattlefieldTerrain } from '@battlelab/terrain';
 import type { FormationRuntimeState as Group } from './types.js';
@@ -573,7 +573,8 @@ export class FormationMovement {
       to = z - this.bank(x);
     const side = from >= 0 ? 1 : -1;
     const halfDepth = t.hasRiver ? t.riverHalfWidth + 6 : GATE_DEPTH;
-    const radius = extent(f);
+    const measure = this.mission ? passageDistance : Math.hypot;
+    const radius = measure(f.width, f.depth) * 0.5 * m.scale;
     const leave = halfDepth + Math.min(radius + 4, 36);
     // Once committed, clear the same passage before turning. A moving
     // target or a newly opened passage must not split the group in two.
@@ -632,8 +633,7 @@ export class FormationMovement {
         pz = 0,
         half = 0;
       const consider = (gx: number, gz: number, h: number) => {
-        const score =
-          Math.hypot(a - gx, b - gz) + Math.hypot(x - gx, z - gz) + Math.max(0, radius - h) * 0.42;
+        const score = measure(a - gx, b - gz) + measure(x - gx, z - gz) + Math.max(0, radius - h) * 0.42;
         if (score < cost) {
           cost = score;
           px = gx;

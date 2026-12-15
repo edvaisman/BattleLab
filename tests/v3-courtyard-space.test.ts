@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getPresetById, missionVariant } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { FormationMovement } from '../packages/simulation-core/src/maneuver.js';
+import { passageDistance } from '../packages/simulation-core/src/v3/numeric.js';
 import { guide } from '../packages/simulation-core/src/v3/orders.js';
 import { approachCost, needsRoom, stageEntrance } from '../packages/simulation-core/src/v3/courtyard.js';
 
@@ -9,6 +10,32 @@ function siege() {
   return new BattleSimulation(missionVariant(getPresetById('siege_10k')!), false);
 }
 describe('friendly courtyard traffic', () => {
+  it('keeps a returning group on the recorded exit waypoint across math libraries', () => {
+    const w = siege(),
+      f = w.formations[1],
+      m = f.movement;
+    const move = new FormationMovement(w.deployment.formations, w.terrain, true);
+    // Rule 9, group 1 at tick 3530. These inputs differ by one ulp
+    // between the native two-argument norms in V8 and JavaScriptCore.
+    expect(passageDistance(f.width, f.depth)).toBe(57.139281714624815);
+    expect(passageDistance(-f.depth, f.width)).toBe(57.139281714624815);
+    expect(passageDistance(0, -0)).toBe(0);
+    m.scale = 0.9416909504841393;
+    f.anchorX = -10.5;
+    f.anchorZ = -62;
+    f.isRouting = true;
+    w.terrain.fortifications[4].breached = true;
+    const spy = vi.spyOn(Math, 'hypot').mockImplementation(() => {
+      throw new Error('Native hypot on the mission route');
+    });
+    try {
+      move.route(f, -34, 367, w.formations);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(m.gateSide).toBe(-1);
+    expect(m.nextZ).toBe(19.90377225391302);
+  });
   it('reserves opposite approaches with room for each current frontage and no premature crossing', () => {
     const w = siege(),
       t = w.terrain,

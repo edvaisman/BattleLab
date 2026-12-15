@@ -25,8 +25,10 @@ const code = (Array.isArray(built) ? built[0] : built).output[0].code;
 const s = missionVariant(getPresetById('siege_10k'));
 s.mission.revision = 7;
 const scene = validateScenario(s).value;
-const worker = (await readdir('apps/web/dist/assets')).find((x) => /^playback.worker-.*\.js$/.test(x));
-assert(worker);
+const dist = resolve(process.env.V3_DIST ?? 'apps/web/dist');
+const workers = (await readdir(resolve(dist, 'assets'))).filter((x) => /^playback.worker-.*\.js$/.test(x));
+assert.equal(workers.length, 1, 'Need a single production Worker bundle');
+const [worker] = workers;
 // Serve the actual bundle locally so that both engines load the worker in
 // exactly the same way as in the application, including its subpath.
 const url = 'http://127.0.0.1:4199/BattleLab/';
@@ -187,6 +189,7 @@ async function test(engine) {
 const server = await preview({
   configFile: false,
   root: 'apps/web',
+  build: { outDir: dist },
   base: '/BattleLab/',
   preview: { host: '127.0.0.1', port: 4199, strictPort: true },
 });
