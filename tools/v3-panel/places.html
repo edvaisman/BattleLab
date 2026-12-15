@@ -255,7 +255,7 @@
   </head>
   <body>
     <main>
-      <header><b>◩ BATTLELAB</b><span>Grand Siege · Rule 8 · Offline</span></header>
+      <header><b>◩ BATTLELAB</b><span id="heading">Grand Siege · Rule 8 · Offline</span></header>
       <h1>Where did the formation break up?</h1>
       <p>Choose a group and a moment. Each line joins a person to their assigned place.</p>
       <div class="samples row" id="quick"></div>
@@ -304,7 +304,10 @@
       <details>
         <summary>How to read these observations</summary>
         <p>
-          The four shortcuts show both visitor vanguards at the original screenshot times. The other 33
+          <span id="shortcuts"
+            >The four shortcuts show both visitor vanguards at the original screenshot times.</span
+          >
+          The other <span id="attempt-count">33</span>
           samples show ordinary visiting groups one tick before a regroup ended. The result comes from the
           next tick. An unresolved attempt can expire, be interrupted or reach the end of the game.
         </p>
@@ -332,7 +335,12 @@
     <script>
       'use strict';
       const $ = (s) => document.getElementById(s),
-        samples = JSON.parse($('data').textContent).samples;
+        { revision = 8, names, samples } = JSON.parse($('data').textContent);
+      $('heading').textContent = 'Grand Siege · Rule ' + revision + ' · Offline';
+      $('attempt-count').textContent = samples.filter((s) => s.finished !== undefined).length;
+      if (revision === 9)
+        $('shortcuts').textContent =
+          'The shortcuts show the two visitor vanguards at one and two minutes. Both groups had left play by the original screenshot times.';
       const canvas = $('board'),
         select = $('choose');
       let active = 0,
@@ -394,8 +402,9 @@
         };
         hit = all.map(([, , x, z, u, v]) => [X(x), Z(z), X(u), Z(v)]);
         hit.forEach(([x, z, u, v], i) => {
-          if (i === picked || (!lines && gap(all[i]) < 4)) return;
-          line(x, z, u, v, gap(all[i]) >= 4 ? '#ffd38678' : '#8badb35f', 0.95);
+          const large = s.neighbor ? s.neighbor[i] !== -2 : gap(all[i]) >= 4;
+          if (i === picked || (!lines && !large)) return;
+          line(x, z, u, v, large ? '#ffd38678' : '#8badb35f', 0.95);
         });
         hit.forEach(([x, z, u, v]) => {
           point(u, v, '#7fe1c5', false, r);
@@ -409,6 +418,11 @@
           const q = all[picked];
           $('picked').textContent =
             'Member ' + q[0] + ' · Place ' + q[1] + ' · Gap ' + gap(q).toFixed(2) + ' units';
+          const near = s.neighbor?.[picked];
+          if (near >= 0)
+            $('picked').textContent +=
+              ' · Nearest at place · ' + (s.group === near ? 'Own group' : names[near]);
+          if (near === -1) $('picked').textContent += ' · No one within one unit of the place';
         } else $('picked').textContent = 'Tap a person to inspect their assignment.';
       }
       function go(i) {
@@ -424,7 +438,9 @@
         $('tail').textContent = s.p90.toFixed(2);
         $('result').textContent =
           s.finished === undefined
-            ? 'Screenshot time · recorded positions'
+            ? revision === 9
+              ? 'Approach · recorded positions'
+              : 'Screenshot time · recorded positions'
             : s.finished
               ? 'Reassembled on the next tick.'
               : 'Attempt ended without reassembly.';
@@ -493,7 +509,7 @@
         draw();
       };
       window.addEventListener('resize', draw);
-      go(samples.findIndex((s) => s.group === 1 && s.tick === 8358));
+      go(samples.findIndex((s) => s.group === 1 && s.finished === undefined));
     </script>
   </body>
 </html>

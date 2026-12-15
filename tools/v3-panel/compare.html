@@ -433,6 +433,14 @@
         <select id="group" aria-label="Group in both games"></select
         ><button id="zoom" aria-pressed="false">Focus group</button>
         <button id="places" hidden aria-pressed="false">Show places</button>
+        <button
+          id="crowd"
+          hidden
+          aria-controls="group boards"
+          title="Find the group with the most contested places in rule 9"
+        >
+          Find crowding
+        </button>
       </div>
       <div class="dual" id="boards"></div>
       <div class="controls">
@@ -512,7 +520,8 @@
             A shared place lies within one board unit of another friendly group's assigned place. A contested
             return means the assigned person is at least four units away and their closest neighbor at that
             place is from another friendly group, less than one unit away. The two measures can overlap. A
-            person passing through can count.
+            person passing through can count. For a large gap, the closest person within one unit can instead
+            belong to the same group or the other side. These rows use all matched members as the denominator.
           </p>
           <p>
             Matched measurements use the same groups at the same seconds, with both sides of each comparison
@@ -609,9 +618,28 @@
           $('places').textContent = showPlaces ? 'Show people' : 'Show places';
           draw();
         };
+        $('crowd').hidden = false;
+        $('crowd').onclick = () => {
+          const positions = sample(arms[1]).still?.places;
+          if (!positions) return;
+          let best = -1,
+            group = 0;
+          for (const [i, places] of positions.entries()) {
+            let n = 0;
+            for (let j = 2; j < places.length; j += 3) if (places[j] & 2) n++;
+            if (n > best) {
+              best = n;
+              group = i;
+            }
+          }
+          if (best <= 0) return;
+          if (!showPlaces) $('places').click();
+          if (!zoomed) $('zoom').click();
+          select(group);
+        };
         document.querySelector('h1').textContent = 'Grand Siege · Making room';
         $('intro').textContent =
-          'Pick a time to compare actual positions and assigned places. Play follows the groups through the same eight-minute scenario.';
+          'Pick a time to compare people and their assigned places. Find crowding selects the group with the most contested places in rule 9. Play follows both games on one clock.';
       }
       for (const [index, arm] of arms.entries())
         for (const node of document.querySelectorAll('.v' + (6 + index)))
@@ -668,6 +696,8 @@
             ['ally', 'Contested returns'],
             ['mixed', 'Mixed with another group'],
             ['far', 'Large gaps'],
+            ['same', 'Large gap · own group near place'],
+            ['other', 'Large gap · rival near place'],
           ])
             line(
               name,
@@ -1034,7 +1064,7 @@
             ? { x: 0, z: space && t <= 2400 ? -8 : -71, width: 218, height: 211 }
             : { x: 0, z: -28, width: 580, height: 490 };
         if (classic) {
-          $('places').disabled = !pair[0].still;
+          $('places').disabled = $('crowd').disabled = !pair[0].still;
           const text = pair[0].still
             ? showPlaces
               ? 'White squares show assigned places for the selected group. Gold lines connect contested places to their assigned people. Other groups stay at their actual positions.'

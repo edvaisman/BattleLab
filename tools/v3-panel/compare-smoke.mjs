@@ -48,6 +48,7 @@ for (const [engine, executablePath] of [
     ]);
     assert.equal(await p.isVisible('#room'), space);
     assert.equal(await p.isVisible('#places'), space);
+    assert.equal(await p.isVisible('#crowd'), space);
     if (space) {
       assert.equal(await p.textContent('#clock'), '1:00.00');
       assert.deepEqual(await p.locator('article h2').allTextContents(), ['Rule 8', 'Rule 9']);
@@ -100,8 +101,20 @@ for (const [engine, executablePath] of [
         restored.every((image, i) => image === bodies[i]),
         'the people layer must round trip',
       );
+      await p.tap('#crowd');
+      assert.equal(await p.inputValue('#group'), '2');
+      assert.equal(await p.getAttribute('#zoom', 'aria-pressed'), 'true');
+      assert.equal(await p.getAttribute('#places', 'aria-pressed'), 'true');
+      assert.match(await p.locator('.space-line').last().textContent(), /103 contested/);
+      await p.tap('[data-tick="9590"]');
+      await p.tap('#crowd');
+      assert.equal(await p.inputValue('#group'), '10');
+      assert.match(await p.locator('.space-line').last().textContent(), /2 contested/);
+      await p.tap('#zoom');
+      await p.tap('#places');
       await p.tap('[data-tick="groups"]');
       assert.equal(await p.isDisabled('#places'), true);
+      assert.equal(await p.isDisabled('#crowd'), true);
       assert.deepEqual(await p.locator('.space-line').allTextContents(), ['', '']);
     } else if (classic) {
       assert.equal(await p.textContent('#clock'), '6:57.90');

@@ -7,6 +7,9 @@ All notable changes to BattleLab will be documented in this file.
 - Rule 9 gives each wing room to narrow on the approach to the courtyard. Following groups leave room for extra rows. Groups already inside can continue to their posts when another friendly group needs room. The inspector shows the queue point, entrance lane and changing width.
 - Compare assigned places with actual positions at eight times in the offline Grand Siege viewer. Filter the measurements by side and time. The live regression test checks visitor overlap, mixed groups and lasting recovery.
 
+- Wide groups ordered to leave can cross a friendly queue to reach the return lane. Corrected a cross-browser difference in passage waypoints during a withdrawal.
+- Added **Find crowding** and a close-up viewer for 34 regroup endings and four approach samples. Preserved four reserved comparisons, the unsuccessful early departure test and the corrected controls.
+
 - Added an offline viewer for individual assignments at 33 visiting regroup endings and four late observations. Preserved the three extra seed pairs, five controls and browser continuation results.
 
 - Rule 8 gives groups persistent courtyard posts, ordered passage and a temporary alternate waypoint after an unsuccessful regroup. Mission inspection reports how many members occupy the objective and which post the group owns.

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { chromium, webkit } from 'playwright';
 const html = readFileSync(process.argv[2], 'utf8');
+const current = process.argv.includes('--rule9');
+const count = current ? 38 : 37;
 for (const engine of [chromium, webkit]) {
   const b = await engine.launch({
     executablePath: engine === chromium ? process.env.CHROMIUM_PATH : process.env.WEBKIT_PATH,
@@ -22,11 +24,12 @@ for (const engine of [chromium, webkit]) {
     });
     await p.setContent(html);
     assert.deepEqual(errors, []);
-    assert.equal(await p.locator('option').count(), 37);
-    assert.equal(await p.textContent('#clock'), '6:57.90');
+    assert.equal(await p.locator('option').count(), count);
+    assert.equal(await p.textContent('#clock'), current ? '1:00.00' : '6:57.90');
+    assert.match(await p.locator('header span').textContent(), current ? /Rule 9/ : /Rule 8/);
     assert.equal(await p.textContent('#group'), 'West vanguard');
-    assert.equal(await p.textContent('#count'), '151');
-    assert.equal(await p.textContent('#mean'), '8.75');
+    assert.equal(await p.textContent('#count'), current ? '600' : '151');
+    assert.equal(await p.textContent('#mean'), current ? '0.20' : '8.75');
     await p.tap('#largest');
     assert.match(await p.textContent('#picked'), /^Member /);
     await p.tap('#clear');
@@ -35,12 +38,17 @@ for (const engine of [chromium, webkit]) {
     assert.equal(await p.getAttribute('#lines', 'aria-pressed'), 'false');
     await p.tap('#next');
     assert.equal(await p.textContent('#group'), 'East vanguard');
-    assert.equal(await p.textContent('#mean'), '3.67');
+    assert.equal(await p.textContent('#mean'), current ? '0.14' : '3.67');
     await p.tap('#prev');
     assert.equal(await p.textContent('#group'), 'West vanguard');
     await p.tap('#quick button:last-child');
-    assert.equal(await p.textContent('#clock'), '7:59.50');
-    assert.equal(await p.textContent('#count'), '138');
+    assert.equal(await p.textContent('#clock'), current ? '2:00.00' : '7:59.50');
+    assert.equal(await p.textContent('#count'), current ? '390' : '138');
+    if (current) {
+      await p.tap('#largest');
+      assert.match(await p.textContent('#picked'), /Nearest at place|No one within one unit/);
+      await p.tap('#clear');
+    }
     const click = await p.evaluate(() => {
       const c = document.querySelector('canvas'),
         box = c.getBoundingClientRect();
@@ -74,7 +82,7 @@ for (const engine of [chromium, webkit]) {
       }
       return ids;
     });
-    assert.equal(new Set(results).size, 37);
+    assert.equal(new Set(results).size, count);
     await p.tap('summary');
     for (const [width, height] of [
       [320, 568],
@@ -102,7 +110,7 @@ for (const engine of [chromium, webkit]) {
       assert(size[2] >= 44);
     }
     assert.deepEqual(errors, []);
-    console.log(engine.name(), b.version(), '37 samples, 5 widths, canvas selection and controls OK');
+    console.log(engine.name(), b.version(), count, 'samples, 5 widths, canvas selection and controls OK');
   } finally {
     await b.close();
   }
