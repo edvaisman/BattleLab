@@ -256,6 +256,32 @@
       "source": "internal:packages/renderer/src/TerrainSceneBuilder.ts",
       "modifications": "Original seeded grass patches, distance fade and terrain relief from V1 detail texture.",
       "intendedUse": "Ground camera and close views"
+    },
+    {
+      "id": "ext.0ad.mounted.outrider",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/meshes/skeletal/horse_lusitano.dae",
+      "sourceManifest": "assets/packs/mounted-v3/sources.json",
+      "path": "assets/packs/mounted-v3/outrider.glb",
+      "sha256": "aa39a7159bbf5de63b860fe18a0d9937dd6b135d432a9191bc84334eab301206",
+      "author": "Wildfire Games (0 A.D.), BattleLab Contributors (original fictional unarmed riding garments, textures, foot-lock IK and settle clip)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab converted the pinned 0 A.D. horse, short saddle cloth, rein, mane, tail, biped, head and synchronized cavalry animations to Y-up/+Z-forward metres at 0.42 m/unit, preserved glTF 2.0 skeletal skinning with named hoof and saddle/seat sockets, added original fictional unarmed outrider garments and woven swatches, refined stance foot-lock and rein grip IK, synthesized a non-looped settle transition, and simplified three geometry tiers.",
+      "intendedUse": "Portable rigged mounted character pack (V3 preparation, light outrider variant; not registered in runtime rosters)"
+    },
+    {
+      "id": "ext.0ad.mounted.warden",
+      "category": "animated-character",
+      "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/meshes/skeletal/new/m_tunic_long.dae",
+      "sourceManifest": "assets/packs/mounted-v3/sources.json",
+      "path": "assets/packs/mounted-v3/warden.glb",
+      "sha256": "c8d5c084019112afa144a933f36adfa009d516ab1394c5296e4a5dff0f84c468",
+      "author": "Wildfire Games (0 A.D.), BattleLab Contributors (original fictional unarmed riding garments, textures, foot-lock IK and settle clip)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab converted the pinned 0 A.D. horse, full-back saddle cloth, chest band, rein, mane, tail, long-tunic biped, head and synchronized cavalry animations to Y-up/+Z-forward metres at 0.42 m/unit, preserved glTF 2.0 skeletal skinning with named hoof and saddle/seat sockets, added original fictional unarmed warden headwear, shoulder mantle, cloak, cantle bedroll and woven swatches, refined stance foot-lock and rein grip IK, synthesized a non-looped settle transition, and simplified three geometry tiers.",
+      "intendedUse": "Portable rigged mounted character pack (V3 preparation, cloaked warden variant; not registered in runtime rosters)"
     }
   ],
   "plannedExternalPacks": [
