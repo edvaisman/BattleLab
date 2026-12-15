@@ -103,6 +103,10 @@ export function riverFront(w: BattleSimulation, s: MissionState, f: Group) {
   return first;
 }
 
+type Approach = { sum: number; count: number };
+function accessDepth(row: Approach | undefined, z: number, reach: number) {
+  return row?.count ? Math.min(z - reach + 1, row.sum / row.count) : undefined;
+}
 type Aisle = {
   x: number;
   z: number;
@@ -112,6 +116,7 @@ type Aisle = {
   split: boolean;
   team: number;
   sign: number;
+  access?: [Approach, Approach];
 };
 
 /** Opposing streams on an opening. Actual people create the request, and
@@ -139,23 +144,57 @@ export function counterflow(w: BattleSimulation, move: FormationMovement, out: P
     const sign = Math.sign(r.goalZ - center);
     if (!sign || (wall && sign < 0) || sign * (state.groups[f.index].homeZ - center) <= 0) continue;
     const z = center * sign;
-    let back = Infinity;
-    for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++)
-      if (unpackLifecycle(w.identityPacked[i]) === LifecycleState.ROUTING)
-        back = Math.min(back, sign * a[i * 4 + 1]);
-    if (back > z + 25) continue;
     const width = wall?.length ?? bridge!.width;
     const split = width < 34;
     const half = split ? width / 4 - 0.95 : Math.min(11, width * 0.18);
+    // The middle can be clear while the people with a departure order
+    // cannot reach it through their own incoming files. Reserve access
+    // across each wing at the mean depth of the people still off to
+    // that side. No new guide, destination ownership or saved state.
+    const g = state.groups[f.index],
+      wing = g.homeX < 0 ? -1 : 1;
+    const reach = Math.ceil(half);
+    // A group that fits the return lane can enter it directly. Pulling
+    // such a group sideways first would needlessly separate its guide.
+    const priority = wall && !split && f.width > half * 2 && g.lock === 'leave';
+    let back = Infinity,
+      sum = 0,
+      count = 0;
+    for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+      if (unpackLifecycle(w.identityPacked[i]) !== LifecycleState.ROUTING) continue;
+      const depth = sign * a[i * 4 + 1];
+      back = Math.min(back, depth);
+      if (!priority || w.mission!.carried[i] || depth >= z - 4 || depth < z - 4 * reach) continue;
+      const across = wing * (a[i * 4] - x);
+      if (across <= reach - 3 || across > width / 2 + 14) continue;
+      sum += depth;
+      count++;
+    }
+    if (back > z + 25) continue;
     back = Math.min(back - 8, z - 18);
     flows ??= new Map();
     const key = x + f.armyId * t.width;
-    const old = flows.get(key);
-    if (old) old.back = Math.min(old.back, back);
-    else flows.set(key, { x, z, half, outer: width / 2 - 1.8, back, split, sign, team: f.armyId });
+    let lane = flows.get(key);
+    if (lane) lane.back = Math.min(lane.back, back);
+    else {
+      lane = { x, z, half, outer: width / 2 - 1.8, back, split, sign, team: f.armyId };
+      flows.set(key, lane);
+    }
+    if (count) {
+      lane.access ??= [
+        { sum: 0, count: 0 },
+        { sum: 0, count: 0 },
+      ];
+      const row = lane.access[wing < 0 ? 0 : 1];
+      row.sum += sum;
+      row.count += count;
+    }
   }
   if (!flows) return;
-  for (const lane of flows.values())
+  for (const lane of flows.values()) {
+    const reach = Math.ceil(lane.half);
+    const west = accessDepth(lane.access?.[0], lane.z, reach);
+    const east = accessDepth(lane.access?.[1], lane.z, reach);
     for (const f of w.formations) {
       if (f.armyId !== lane.team || !f.aliveCount) continue;
       const sign = lane.sign;
@@ -166,6 +205,7 @@ export function counterflow(w: BattleSimulation, move: FormationMovement, out: P
       const own = Math.abs(m.gateX - lane.x) <= lane.outer + 1;
       if (returning && !own) continue;
       const edge = lane.z + (lane.split ? 46 : 32);
+      const group = state.groups[f.index];
       for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
         if (unpackLifecycle(w.identityPacked[i]) > LifecycleState.ROUTING || w.mission!.carried[i]) continue;
         const x = a[4 * i] - lane.x,
@@ -173,12 +213,23 @@ export function counterflow(w: BattleSimulation, move: FormationMovement, out: P
         if (z < lane.back || z > edge + 12 || Math.abs(x) > lane.outer + 16) continue;
         const p = move.slot(f, w.slotIndex[i], x + lane.x, z * sign, cx, sz),
           offset = p.x - lane.x;
+        const side = x < 0 ? -1 : 1;
+        const access =
+          lane.access && z < lane.z - 2 && z >= lane.z - 4 * reach ? (side < 0 ? west : east) : undefined;
         if (returning) {
-          const side = state.groups[f.index].homeX < 0 ? -1 : 1;
+          const wing = group.homeX < 0 ? -1 : 1;
           const file = Math.max(-1, Math.min(1, (p.x - m.gateX) / Math.max(m.gateHalf, 1)));
-          const line = lane.split ? lane.half * (1.15 + file * 0.88) : lane.half * (side * 0.45 + file * 0.4);
+          const line = lane.split ? lane.half * (1.15 + file * 0.88) : lane.half * (wing * 0.45 + file * 0.4);
           out.x[i] = lane.x + line;
           out.z[i] = sign * Math.max(z + 3, p.z * sign);
+          if (
+            access !== undefined &&
+            wing === side &&
+            group.lock === 'leave' &&
+            f.width > lane.half * 2 &&
+            Math.abs(x) > reach - 3
+          )
+            out.z[i] = sign * Math.max(z - 2, Math.min(z + 1, access));
           if (z > edge) {
             const weight = (z - edge) / 12;
             out.x[i] += (p.x - out.x[i]) * weight;
@@ -188,7 +239,14 @@ export function counterflow(w: BattleSimulation, move: FormationMovement, out: P
           continue;
         }
         if (z > edge) continue;
-        const side = x < 0 ? -1 : 1;
+        // Open a short cross aisle, never push a waiting person into
+        // the entrance. Release it with the last actual user of the aisle.
+        if (access !== undefined && !group.lock && Math.abs(x) >= reach - 1 && Math.abs(z - access) < reach) {
+          out.x[i] = lane.x + side * Math.max(Math.abs(x), reach + 1);
+          out.z[i] = sign * (z >= access ? Math.min(lane.z - 1, access + reach) : access - reach);
+          out.gap[i] = 0.001;
+          continue;
+        }
         const half = lane.half + 1;
         const desired = Math.max(0, Math.min(1, (side * offset) / lane.outer));
         const newX = side * (half + desired * (lane.outer - half));
@@ -211,4 +269,5 @@ export function counterflow(w: BattleSimulation, move: FormationMovement, out: P
         out.gap[i] = 0.001;
       }
     }
+  }
 }

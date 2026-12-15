@@ -1,8 +1,10 @@
 import { it, expect } from 'vitest';
-import { createMission, validateScenario } from '@battlelab/scenario-schema';
+import { createMission, createComparison, validateScenario } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { SurfaceType } from '@battlelab/terrain';
-import { crowded } from '../packages/simulation-core/src/v3/traffic.js';
+import { FormationMovement } from '../packages/simulation-core/src/maneuver.js';
+import { Passing } from '../packages/simulation-core/src/v3/passing.js';
+import { counterflow, crowded } from '../packages/simulation-core/src/v3/traffic.js';
 for (const bridge of [false, true]) {
   it(
     'returns an entire front group through the ' +
@@ -175,4 +177,70 @@ it('requires all four sides, local opposing people and an unobstructed crowd bef
   place(5, 0, z - 1);
   expect(check()).toBe(1);
   expect(w.mission!.current.score.withdrawn[0]).toBe(0);
+});
+
+it('leaves a temporary path from the returning wing to the common exit, honoring manual holds', () => {
+  const s = createComparison('gate', 'traffic');
+  const selected = s.mission!.orders.find((o) => o.order === 'leave')!;
+  s.mission!.orders = [{ ...selected, tick: 1 }];
+  const w = new BattleSimulation(s, false);
+  w.step();
+  const f = w.formations.find((f) => f.id === selected.group)!;
+  const side = Math.sign(w.mission!.current.groups[f.index].homeX);
+  const neighbor = w.formations.find((g) => g.armyId === f.armyId && g !== f)!;
+  const wall = w.terrain.fortifications[4],
+    center = wall.centerX,
+    line = w.terrain.fortLineZ;
+  const state = w.mission!.current,
+    order = state.groups[f.index],
+    waiting = state.groups[neighbor.index];
+  expect(order.lock).toBe('leave');
+  expect(f.isRouting).toBe(true);
+  expect(wall.breached).toBe(true);
+  const move = new FormationMovement(w.deployment.formations, w.terrain, true);
+  const a = w.kinematicsA,
+    i = f.startAgentIdx,
+    j = neighbor.startAgentIdx;
+  Object.assign(f.movement, {
+    gateX: center + side * 14,
+    gateZ: line,
+    gateHalf: 14,
+    gateSide: -1,
+    goalZ: 360,
+  });
+  for (let m = i; m < i + f.initialCount; m++) {
+    a[m * 4] = center + side * 4;
+    a[m * 4 + 1] = line + 42;
+  }
+  a[i * 4] = center + side * 21;
+  a[i * 4 + 1] = line - 25;
+  for (const k of [j, j + 1, j + 2]) {
+    a[k * 4] = center + (k === j + 2 ? -side : side) * 20;
+    a[k * 4 + 1] = line - (k === j + 1 ? 26 : 24);
+  }
+  const read = () => {
+    const out = new Passing(w.agentCount);
+    counterflow(w, move, out);
+    return out;
+  };
+  const before = w.getStateDigest();
+  const priority = read();
+  expect(w.getStateDigest()).toBe(before);
+  expect(Math.abs(priority.x[i] - center)).toBeLessThan(10);
+  expect(priority.z[i]).toBeCloseTo(line - 25);
+  expect(priority.z[j]).toBeGreaterThan(line - 20);
+  expect(priority.z[j]).toBeLessThan(line);
+  expect(priority.z[j + 1]).toBeLessThan(line - 30);
+  order.lock = null;
+  const regular = read();
+  expect(regular.z[i]).toBeGreaterThan(priority.z[i]);
+  expect(regular.z[j + 2]).toEqual(priority.z[j + 2]);
+  order.lock = 'leave';
+  waiting.lock = 'hold';
+  expect(read().z[j]).toBe(regular.z[j]);
+  waiting.lock = null;
+  a[4 * i] = center + side * 4;
+  expect(read().z[j]).toBe(regular.z[j]);
+  wall.breached = false;
+  expect(read().gap[i]).toBe(0);
 });
