@@ -1,3 +1,5 @@
+import { occupant } from './knowledge.js';
+import { specialist } from './roles.js';
 import { RowLinks } from './links.js';
 import { squareAmount } from './shape.js';
 import { distance2, sine, cosine } from './numeric.js';
@@ -121,7 +123,7 @@ export class MarkerGame {
         g.intent === 'leave'
       )
         continue;
-      const c = g.contact;
+      const c = g.tokens && g.contact?.seen ? occupant(w, f, g.contact) : undefined;
       if (p.role === 'block') this.links.rebuild(w, f);
       for (let j = (w.tick + f.index) & 3; j < f.initialCount; j += 4) {
         const i = f.startAgentIdx + j;
@@ -163,16 +165,20 @@ export class MarkerGame {
             }
             markParticipation(g, i, flags);
             flags[i] |= PLAYED;
-            if (!g.riding) w.animLive[k] = AnimClipId.SHOOT;
+            if (!g.riding) {
+              w.animLive[k] = AnimClipId.SHOOT;
+              w.animLive[k + 3] = -0.0001;
+            }
             w.attackCooldown[i] = p.interval / 20;
             continue;
           }
         }
-        if (g.intent === 'guard' || g.intent === 'recover' || g.intent === 'prepare') continue;
+        if (specialist(p) || g.intent === 'guard' || g.intent === 'recover' || g.intent === 'prepare')
+          continue;
         // Physical contact is local even when flags are no longer visible.
         const reach = p.role === 'block' && f.cohesion > 0.55 ? p.reach : p.rider && g.riding ? 3.5 : 2.45;
         const other = w.grid.findNearestEnemy(x, z, reach + 1, f.armyId ^ 1, a, w.identityPacked);
-        if (other < 0) continue;
+        if (other < 0 || !active(w, other)) continue;
         const dx = a[other * 4] - x,
           dz = a[other * 4 + 1] - z;
         if (dx * dx + dz * dz > reach * reach || w.terrain.barrierTime(x, z, x + dx, z + dz) < Infinity)
@@ -183,7 +189,6 @@ export class MarkerGame {
             g.stats.brokenLinks++;
             continue;
           }
-          g.stats.linked++;
         }
         if (f.alternate) {
           const yaw = w.kinematicsB[k + 1];
@@ -191,13 +196,24 @@ export class MarkerGame {
             g.stats.turnedAway++;
             continue;
           }
-          if (squareAmount(f) > 0.9) g.stats.squareTouches++;
         }
+        // A foot member may turn to acknowledge a neighboring player.
+        // This local cue is not a destination, a remote target or an event.
+        if (!g.riding) {
+          w.targetId[i] = other;
+          const yaw = w.kinematicsB[k + 1];
+          if (sine(yaw) * dx + cosine(yaw) * dz < 0.4 * distance2(dx, dz)) continue;
+        }
+        if (p.role === 'block' && dx * dx + dz * dz > 2.45 ** 2) g.stats.linked++;
+        if (f.alternate && squareAmount(f) > 0.9) g.stats.squareTouches++;
         this.touch(w, s, flags, other, i, -dx, -dz, false);
         markParticipation(g, i, flags);
         g.stats.close++;
         w.attackCooldown[i] = p.interval / 20;
-        if (!g.riding) w.animLive[k] = AnimClipId.ATTACK;
+        if (!g.riding) {
+          w.animLive[k] = AnimClipId.ATTACK;
+          w.animLive[k + 3] = -0.0001;
+        }
       }
     }
   }

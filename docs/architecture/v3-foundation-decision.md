@@ -52,3 +52,27 @@ To continue in a normal browser, copy the scenario link into Chrome or Safari. F
 The scenario transports setup and dated orders and starts at tick zero. Checkpoints use private browser storage. Rule 6 keeps earlier local records in their existing slots, offers their validated setup for export, and refuses to restore an incompatible simulation snapshot. Changing rule versions can change results. To carry the exact observed positions into another player, keep the offline movement recording from that session.
 
 The scripted browser checks in `tools/v3-smoke.mjs` compare downloaded JSON with visible text, simulate blocked downloads and clipboard refusal, cancel a simulated share, test selection and restore a validated paste. They cannot certify a specific app's native file handling. On an owner device, check copying and pasting across apps with an edited group and an order. Verify a real downloaded file in the Files app and separately return to the original tab to test the local resume point.
+
+## Review of group and individual behavior, 15 December
+
+The eight-minute public siege on 0485c90 reproduces the owner's two count
+pairs at ticks 8358 and 9590. Both defending relays still hold all 12,600
+tokens combined. Visiting relay and support pieces have recorded 145 close
+actions. A guard pose selects the same historical clip as an action. A guide
+may abandon its own space for a banner centroid even though that centroid
+has no occupant. The longer commander game recorded zero of 32 returns
+remaining assembled through the next five seconds.
+
+Apply the [owner's updated research, sections 2–6](https://github.com/edvaisman/BattleLab/blob/714a2bd/docs/architecture/v3-browser-ai-direction.md#2-separate-mechanics-from-decisions)
+to these failures. Retain the pinned Yuka evaluators, existing terrain,
+tick scheduler, action validator, actor grid, and snapshots in the table
+above. We need stable assignments, roles, local evidence and a handoff
+from a pause to walking. A new path mesh, second world or remote planner
+cannot give a seated person, an empty banner or a formation a valid next
+action. The alternatives and their browser costs above still apply.
+Use the separation of responsibilities in the Killzone presentation,
+persistent goals from Halo 2, and F.E.A.R.'s principle that a reported
+action must have an implemented cause. Use the earlier FLANKS contact
+checks and Legiomachia role separation as test ideas. No external game code
+or assets imported. The [diagnostic](../../benchmarks/v3/diagnostics/intent/README.md)
+measures behavior separately from a victory or loss.

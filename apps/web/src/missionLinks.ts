@@ -1,5 +1,7 @@
 import {
   createMission,
+  getPresetById,
+  missionVariant,
   COMMAND_STYLES,
   commanderName,
   compatibleRevision,
@@ -65,32 +67,42 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   const q = url.searchParams;
   const id = q.get('mission') ?? (defaultMission ? 'court' : null);
   if (!id || id === 'legacy') return undefined;
-  if (!isMissionId(id)) throw new Error('Unrecognized mission link');
+  if (!isMissionId(id) && id !== 'siege_10k') throw new Error('Unrecognized mission link');
   const opponent = q.get('opponent') ?? 'mounted';
   const n = Number(q.get('size') ?? 250);
   if (!Object.hasOwn(opponents, opponent) || !ladderSizes.some((k) => k === n))
     throw new Error('Unknown ladder variant');
   const custom = q.get('case');
+  // The public eight-minute roster converted via Scenario is distinct
+  // from the 12-minute courtyard card, even with the same commanders.
   const s =
-    custom !== null
-      ? createComparison(id, custom)
-      : createMission(id, {
-          large: q.get('large') === '1',
-          bridge: q.get('bridge') === '1',
-          outriders: q.get('outriders') === '1',
-          district:
-            q.get('district') === 'expanded'
-              ? 'expanded'
-              : q.get('district') === 'village'
-                ? 'village'
-                : undefined,
-          opponent: opponent as Opponent,
-          opponents: n,
-        });
+    id === 'siege_10k'
+      ? missionVariant(getPresetById(id)!)
+      : custom !== null
+        ? createComparison(id, custom)
+        : createMission(id, {
+            large: q.get('large') === '1',
+            bridge: q.get('bridge') === '1',
+            outriders: q.get('outriders') === '1',
+            district:
+              q.get('district') === 'expanded'
+                ? 'expanded'
+                : q.get('district') === 'village'
+                  ? 'village'
+                  : undefined,
+            opponent: opponent as Opponent,
+            opponents: n,
+          });
   if (q.has('seed')) {
     const seed = Number(q.get('seed'));
     if (!Number.isSafeInteger(seed) || seed < 0 || seed > 2147483647) throw new Error('Invalid seed');
     s.seed = seed;
+  }
+  if (url.hash.startsWith('#setup=')) {
+    const source = url.hash.slice('#setup='.length);
+    if (!compatibleRevision(Number(source)) || String(Number(source)) !== source)
+      throw new Error('Unknown setup revision');
+    s.mission!.revision = Number(source);
   }
   if (url.hash.startsWith('#styles=')) {
     const parts = url.hash.slice('#styles='.length).split('.');
@@ -138,7 +150,7 @@ export async function readLaunch(url: URL, defaultMission = false) {
 export function presetLink(base: string, s: ScenarioV1) {
   const root = new URL(base);
   root.search = root.hash = '';
-  const id = presetId(s);
+  const id = s.mission && s.id === 'siege_10k' ? 'siege_10k' : presetId(s);
   if (!id) return null;
   root.searchParams.set('mission', id);
   const custom = comparisonId(s);
@@ -164,6 +176,10 @@ export function presetLink(base: string, s: ScenarioV1) {
   // A preset with just two named styles is common. Keep this link short
   // and private to the fragment. Never drop edits, a revision or an order
   // just to use a shorter URL. Compare the exact decoded scenario.
+  if (!s.commanders && compatibleRevision(s.mission?.revision)) {
+    root.hash = '#setup=' + s.mission.revision;
+    if (matches()) return root.href;
+  }
   if (s.commanders && compatibleRevision(s.mission?.revision)) {
     const names = s.commanders.sides.map(commanderName);
     if (!names.includes('Custom')) {

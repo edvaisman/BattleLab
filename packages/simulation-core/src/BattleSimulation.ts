@@ -131,7 +131,7 @@ export class BattleSimulation {
     );
     this.rng = new SeededRng(this.scenario.seed);
     this.deployment = resolveDeployment(this.scenario, this.terrain);
-    this.movement = new FormationMovement(this.deployment.formations, this.terrain);
+    this.movement = new FormationMovement(this.deployment.formations, this.terrain, !!this.scenario.mission);
 
     let total = 0;
     for (const f of this.scenario.formations) {
@@ -929,6 +929,35 @@ export class BattleSimulation {
       let wantSprint = false;
       let engagedInMelee = false;
       let firingMissile = false;
+      let faceLocal: number | undefined;
+      if (company && this.targetId[i] >= 0) {
+        // Face a real neighbor briefly without walking away from our slot.
+        // All coordinates here are the common start pose. Forget the cue
+        // immediately on separation, interruption or a change of state.
+        const j = this.targetId[i],
+          k = j * 4;
+        const dx = neighborPosition[k] - x,
+          dz = neighborPosition[k + 1] - z;
+        const r = company.profile.role === 'block' && form.cohesion > 0.55 ? company.profile.reach : 2.45;
+        if (
+          life !== LifecycleState.ALIVE ||
+          company.intent === 'leave' ||
+          company.intent === 'guard' ||
+          company.intent === 'wait' ||
+          company.intent === 'reform' ||
+          company.riding ||
+          unpackLifecycle(idArr[j]) !== LifecycleState.ALIVE ||
+          this.mission!.carried[j] ||
+          (this.attackCooldown[i] > 0 && this.attackCooldown[i] < company.profile.interval / 20 - 0.5) ||
+          dx * dx + dz * dz > r * r ||
+          this.terrain.barrierTime(x, z, x + dx, z + dz) !== Infinity
+        )
+          this.targetId[i] = -1;
+        else {
+          faceLocal = heading(dx, dz);
+          engagedInMelee = true;
+        }
+      }
 
       // Falling back is still group movement. Never send individuals
       // in divergent directions or along an infinite map-edge vector.
@@ -1119,7 +1148,13 @@ export class BattleSimulation {
               scalarDensity += (brakeOuter - d) / brakeOuter;
             }
             if (d < minSep) {
-              const overlap = minSep - d;
+              // A crowd of small neighbors must walk around a large game
+              // piece instead of carrying it along with the queue.
+              const yieldRatio =
+                company && life === LifecycleState.ALIVE && radius > 1.25
+                  ? Math.min(1, kinB[j4 + 2] ** 2 / (radius * radius))
+                  : 1;
+              const overlap = (minSep - d) * yieldRatio;
               if (d > 1e-4) {
                 const invD = 1 / d;
                 corrX += dx * invD * overlap;
@@ -1191,6 +1226,8 @@ export class BattleSimulation {
         yaw = stepAngleToward(yaw, face, turnRate * dt);
       }
 
+      if (faceLocal !== undefined) yaw = stepAngleToward(yaw, faceLocal, INFANTRY_TURN_RATE * dt);
+
       // Smooth velocity integration + non-oscillating separation correction
       if (company?.profile.rider && company.riding && gDist > 0.18) {
         const facing = Math.max(0, (sine(yaw) * gdx + cosine(yaw) * gdz) / gDist);
@@ -1248,7 +1285,7 @@ export class BattleSimulation {
       } else if (firingMissile) {
         clip = AnimClipId.SHOOT;
         rate = 1.6;
-      } else if (engagedInMelee) {
+      } else if (engagedInMelee && !company) {
         clip = AnimClipId.ATTACK;
         rate = 1.35;
       } else if (this.chargeTimer[i] > 0.7 && speedNow > def.speed * 0.95) {
@@ -1260,6 +1297,24 @@ export class BattleSimulation {
       }
 
       let settle = 0;
+      if (
+        company &&
+        !company.riding &&
+        life === LifecycleState.ALIVE &&
+        anim[i4 + 3] < 0 &&
+        (anim[i4] === AnimClipId.SHOOT || (anim[i4] === AnimClipId.ATTACK && faceLocal !== undefined)) &&
+        company.intent !== 'guard' &&
+        company.intent !== 'wait' &&
+        company.intent !== 'reform'
+      ) {
+        // One bounded gesture per committed action. Publish its exact phase
+        // through the spare fall lane even across frame skips and seeking.
+        const progress = -anim[i4 + 3] + dt * (anim[i4] === AnimClipId.SHOOT ? 1 : 2);
+        if (progress < 1) {
+          clip = anim[i4];
+          settle = -progress;
+        }
+      }
       if (company?.riding) {
         // One person and one combined rig. Advance by actual travel so
         // slowing down in a queue also slows the hoof motion.

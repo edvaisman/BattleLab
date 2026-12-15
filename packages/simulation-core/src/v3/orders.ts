@@ -1,4 +1,5 @@
 import { assignedBridge, crowded, hasNearbyReturnee, riverFront } from './traffic.js';
+import { coverVacancy, specialist, seekSpace, reviewSpace } from './roles.js';
 import { recoveryHeading } from './alignment.js';
 import { squareAmount } from './shape.js';
 import { distance2, heading } from './numeric.js';
@@ -22,7 +23,7 @@ import {
   type Proposal,
 } from './policy.js';
 import { record, type Company, type MissionState } from './state.js';
-import { observe, report } from './knowledge.js';
+import { observe, occupant, report } from './knowledge.js';
 import { request, review } from './schedule.js';
 import { inZone, plazaX, withdrawAt } from './objective.js';
 
@@ -32,8 +33,9 @@ const distance = (f: Group, x: number, z: number) => distance2(x - f.centroidX, 
  * token is in reach. Check only the observed flag and our own roster.
  * A short cooldown can expire in place, so it need not break the order. */
 function available(w: BattleSimulation, f: Group, g: Company) {
-  const c = g.contact;
-  if (!g.tokens || !c?.seen) return false;
+  if (!g.tokens || !g.contact?.seen) return false;
+  const c = occupant(w, f, g.contact);
+  if (!c) return false;
   const a = w.kinematicsA;
   for (let j = 0; j < f.initialCount; j++) {
     const i = f.startAgentIdx + j;
@@ -52,6 +54,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
   const traits = w.scenario.commanders?.sides[f.armyId];
   const c = g.contact;
   const zone = w.mission!.current.score.zones[g.post];
+  const station = m.kind === 'hold' && !!w.terrain.enclosure && specialist(g.profile);
   const reaction = 8 + Math.round((100 - (traits?.discipline ?? 50)) / 8);
   const gate =
     w.terrain.enclosure &&
@@ -71,7 +74,25 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     strain: g.strain,
     reserve: !g.released,
     atGoal: distance(f, g.goalX, g.goalZ) < Math.max(2, Math.min(m.radius * 0.22, f.depth * 0.25)),
-    contestable: !!c?.seen && inZone(zone, c.x, c.z) && distance(f, zone.x, zone.z) <= zone.radius * 1.25,
+    recoveringLine:
+      g.courtyard &&
+      !specialist(g.profile) &&
+      !g.profile.rider &&
+      !f.movement.gateSide &&
+      f.movement.mismatch >= 5 &&
+      g.pressureUntil <= w.tick &&
+      f.centroidZ < w.terrain.fortLineZ - Math.max(12, f.depth * 0.55),
+    covering: g.covering >= 0,
+    diverting: !!g.retry?.via,
+    stationed: station,
+    outerPost: station && g.goalZ > w.terrain.fortLineZ,
+    contestable:
+      !!c?.seen &&
+      inZone(zone, c.x, c.z) &&
+      distance(f, zone.x, zone.z) <= zone.radius * 1.25 &&
+      (!w.terrain.enclosure ||
+        m.kind !== 'hold' ||
+        distance(f, g.goalX, g.goalZ) < Math.max(5, f.depth * 0.36)),
     gap: c?.seen ? distance(f, c.x, c.z) : null,
     receding: !!(c?.seen && (c.movingAwayUntil ?? 0) > w.tick),
     hasTokens: g.tokens > 0,
@@ -96,7 +117,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     aggression: traits?.aggression ?? 50,
     discipline: traits?.discipline ?? 50,
     drift: g.drift,
-    deferReform: w.tick < g.reformAfter || (g.intent === 'reform' && w.tick - g.since > 150),
+    deferReform: !!g.retry || w.tick < g.reformAfter || (g.intent === 'reform' && w.tick - g.since > 150),
     passage: !!(
       w.terrain.enclosure &&
       !gate &&
@@ -136,6 +157,7 @@ function issue(
       record(s, w.tick, f.index, 'recovered', 'Back in formation. Mean slot error below four.');
     } else if (source === 'policy' && p.order !== 'leave' && w.tick - g.since > 150) {
       g.stats.reformTimeouts++;
+      g.retry = seekSpace(w, s, f);
       record(
         s,
         w.tick,
@@ -169,6 +191,7 @@ function issue(
   if (p.order === 'circle') g.turn++;
   if (source === 'player') {
     g.released = true;
+    g.retry = null;
     g.lock = p.order as Directive;
     // Relinquish old routes only when the direction of travel changes.
     if (g.intent === 'return' || g.intent === 'leave' || g.intent === 'hold') {
@@ -210,6 +233,7 @@ function general(w: BattleSimulation, s: MissionState) {
   report(w, s);
   if (w.tick % 100) return;
   for (const a of [0, 1] as const) {
+    coverVacancy(w, s, a);
     const reserves = w.formations.filter(
       (f) => f.armyId === a && f.aliveCount && !s.groups[f.index].released,
     );
@@ -295,6 +319,7 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
       g = s.groups[i];
     if (!f.aliveCount || f.isRouting) return;
     observe(w, s, f);
+    reviewSpace(w, f, g);
     if (g.lock) return;
     const o = view(w, f, g, m);
     g.stats.decisions++;
@@ -302,6 +327,11 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
       m.kind === 'withdraw' && f.armyId === 0 && w.tick >= withdrawAt(m)
         ? { order: 'leave' as const, reason: 'Scheduled exit window', tick: w.tick }
         : council.propose(o);
+    if (p && g.intent === p.order && o.tick >= g.until && g.reason !== p.reason) {
+      // A continuing activity can acquire a new reason without restarting
+      // the clock or inventing an additional order.
+      g.reason = p.reason;
+    }
     if (p) issue(w, s, f, o, p, 'policy');
   });
 }
@@ -316,6 +346,7 @@ function staffStrip(w: BattleSimulation, s: MissionState) {
     return (
       f.armyId === 0 &&
       !g.lock &&
+      !specialist(g.profile) &&
       !f.isRouting &&
       f.aliveCount >= s.stripNeeded &&
       g.released &&
@@ -383,6 +414,7 @@ function preceding(w: BattleSimulation, s: MissionState, f: Group) {
     if (
       c.homeX < 0 !== wing ||
       c.homeZ <= t.fortLineZ ||
+      c.goalZ >= t.fortLineZ ||
       !c.released ||
       c.lock === 'hold' ||
       c.lock === 'return' ||
@@ -418,7 +450,8 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     z = g.goalZ;
   const outside = t.enclosure && f.centroidZ > t.fortLineZ;
   const hasGate = t.enclosure && t.fortifications.some((b) => b.face === 'front' && b.breached);
-  const approach = outside && !hasGate && f.armyId === 0;
+  const court = !!t.enclosure && w.scenario.mission!.kind === 'hold';
+  const approach = outside && !hasGate && f.armyId === 0 && g.goalZ < t.fortLineZ;
   const close = !!contact?.seen && distance(f, contact.x, contact.z) < Math.max(f.depth + 6, 13);
   const atGate = approach && Math.abs(f.anchorZ - t.fortLineZ) < 18;
   const quiet = order === 'hold' || order === 'wait' || order === 'reform';
@@ -479,6 +512,10 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     x = clamp(g.lane * (gate.length * 0.43 + queue * 7), -gate.length * 0.9, gate.length * 0.9);
     z = t.fortLineZ + 10 + queue * Math.min(16, f.depth);
     route.phase = 'gate';
+  } else if (order === 'join' && g.retry?.via && !g.lock) {
+    x = g.retry.via.x;
+    z = g.retry.via.z;
+    route.phase = 'regroup';
   } else if (order === 'recover') {
     x = (g.homeX + f.centroidX) * 0.5;
     z = f.centroidZ + dir * 17;
@@ -502,16 +539,30 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     }
     route.phase = 'guard';
   } else if ((order === 'prepare' || order === 'commit' || order === 'contest') && contact?.seen) {
-    x = contact.x;
-    z = contact.z;
+    if (court && order === 'contest' && p.drill !== 'follow') {
+      x += clamp(contact.x - x, -4, 4);
+      z += clamp(contact.z - z, -4, 4);
+    } else {
+      x = contact.x;
+      z = contact.z;
+    }
     route.phase = 'contact';
-  } else if (close && contact && g.profile.drill === 'flexible' && distance(f, x, z) > 5) {
+  } else if (!specialist(p) && close && contact && g.profile.drill === 'flexible' && distance(f, x, z) > 5) {
     // Small corrections only. The mission retains ownership of the destination.
     x += clamp(contact.x - x, -4, 4);
     z += clamp(contact.z - z, -4, 4);
     route.phase = 'contact';
   }
-  if (g.stuck && !quiet && !f.isRouting && !front && !onStrip) {
+  if (court && g.homeZ > t.fortLineZ && specialist(p) && !g.lock && !f.isRouting && !onStrip) {
+    // Settling a group must not turn a temporary displacement into a new
+    // route. Keep the home-side post on its own side of the wall.
+    if (g.goalZ > t.fortLineZ) {
+      z = Math.max(g.goalZ, z);
+      if (order === 'reform') x = g.goalX;
+      route.gateSide = route.gateHalf = 0;
+    } else if (!front && !approach) z = Math.max(g.goalZ, z);
+  }
+  if (g.stuck && !quiet && !f.isRouting && !front && !onStrip && !court) {
     x += ((f.index + g.waits) % 2 === 0 ? 1 : -1) * 8;
     route.phase = 'regroup';
   }
@@ -580,6 +631,10 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   // to exchange places, losing energy before it can resume the assignment.
   if (order === 'reform' && !onStrip) {
     if (w.tick === g.since) f.targetFacing = recoveryHeading(w, f);
+  } else if (court && !p.rider && !f.isRouting && order !== 'return' && !route.trace.length && !onStrip) {
+    // Translate across the post. Turning all the files to point at each
+    // correction exchanges hundreds of places while barely moving a guide.
+    f.targetFacing = g.reformAfter > w.tick ? f.facing : f.armyId === 0 ? Math.PI : 0;
   } else if (
     near &&
     contact &&
@@ -623,7 +678,17 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     const lx = f.anchorX - f.centroidX,
       lz = f.anchorZ - f.centroidZ;
     const limit = clamp(0.5 * f.depth * route.scale + 3, 8, 14);
-    if (lx * dx + lz * dz > 0) leash *= clamp((limit - distance2(lx, lz)) / 3, 0, 1);
+    const lag = (lx * dx + lz * dz) / d;
+    if (lag > 0) {
+      leash *= clamp((limit - distance2(lx, lz)) / 3, 0, 1);
+      if (court && !route.gateSide && !front && !onStrip) {
+        // Use the slack in the group, including after a successful pause.
+        // A stationary line gets time to catch up while a moving one can
+        // make progress. Never penalize travel back toward the members.
+        const settling = g.reformAfter > w.tick && !g.retry && g.stats.rejoined > 0;
+        leash *= clamp((4 - route.mismatch) / 2, settling ? 0.05 : 0.7, 1);
+      }
+    }
   }
   const shifting = !!route.blend && route.blend < 1;
   const limit =

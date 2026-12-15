@@ -23,6 +23,9 @@ import {
 } from '@battlelab/scenario-schema';
 import {
   labels,
+  inZone,
+  LifecycleState,
+  unpackLifecycle,
   quorum,
   squareAmount,
   resultText,
@@ -502,7 +505,17 @@ export class MissionPanel {
             ' of progress'
         : g.reason + ' · ' + seconds(w.tick - g.since) + ' in this state',
     );
+    let inside = 0;
+    const assigned = state.score.zones[g.post];
+    for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+      if (
+        unpackLifecycle(w.identityPacked[i]) === LifecycleState.ALIVE &&
+        inZone(assigned, w.kinematicsA[i * 4], w.kinematicsA[i * 4 + 1])
+      )
+        inside++;
+    }
     const stats: Record<string, string> = {
+      'On objective': count(inside) + ' / ' + count(f.aliveCount),
       Present: count(f.aliveCount) + ' / ' + count(f.initialCount),
       Cohesion: percent(f.cohesion),
       Energy: percent(f.avgStamina),
@@ -511,11 +524,18 @@ export class MissionPanel {
       'Slot error': f.movement.mismatch.toFixed(1),
       Markers: count(g.tokens),
       Played: count(g.stats.spent),
+      'Close actions': count(g.stats.close),
       'Review count': count(g.stats.decisions),
       Blocks: count(g.stats.blocks),
       'Reforms completed': count(g.stats.rejoined) + ' / ' + count(g.stats.reforms),
       Delays: count(g.waits),
     };
+    if (g.courtyard && !f.isRouting && f.aliveCount) {
+      stats['Assigned post'] = Math.round(g.goalX) + ', ' + Math.round(g.goalZ);
+      if (g.retry?.via && g.intent === 'join' && !g.lock)
+        stats['Alternate waypoint'] = Math.round(g.retry.via.x) + ', ' + Math.round(g.retry.via.z);
+      if (g.covering >= 0) stats['Taking over for'] = w.formations[g.covering].name;
+    }
     if (g.stats.reforms) {
       stats['Regroup timeouts'] = count(g.stats.reformTimeouts);
       stats['Regroups interrupted'] = count(g.stats.reformInterrupted);

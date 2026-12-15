@@ -20,6 +20,7 @@ function board() {
   const other = w.formations[1].startAgentIdx;
   const game = new MarkerGame(w.agentCount);
   w.tick = 4;
+  w.formations[0].centroidX = w.formations[0].centroidZ = 0;
   w.attackCooldown.fill(10);
   for (let i = 0; i < w.agentCount; i++) {
     w.kinematicsA[4 * i] = w.prevPose[4 * i] = -100 + i * 3;
@@ -29,6 +30,9 @@ function board() {
   w.kinematicsA[0] = w.prevPose[0] = 0;
   g.intent = 'relay';
   g.contact = { group: 1, tick: 4, seen: true, x: 14, z: 0, signal: true };
+  // A real member occupies the reported banner. The nearer crossing
+  // participant below tests the order of first contact independently.
+  w.kinematicsA[4 * (other + 1)] = w.prevPose[4 * (other + 1)] = 14;
   const play = (from: number, to: number) => {
     w.prevPose[4 * other] = from;
     w.kinematicsA[4 * other] = to;

@@ -1,6 +1,12 @@
 import type { BattleSimulation } from '../BattleSimulation.js';
-import type { FormationRuntimeState as Group } from '../types.js';
-import { record, type MissionState } from './state.js';
+import {
+  LifecycleState,
+  unpackArmyId,
+  unpackFormationIdx,
+  unpackLifecycle,
+  type FormationRuntimeState as Group,
+} from '../types.js';
+import { record, type Contact, type MissionState } from './state.js';
 
 export const MEMORY_TICKS = 120;
 /** A formation has a public map and a visible flag at its actual group center.
@@ -69,6 +75,42 @@ export function observe(w: BattleSimulation, s: MissionState, f: Group) {
     g.contact = null;
     record(s, w.tick, f.index, 'expire', 'Last position expired');
   }
+}
+
+/** A report is a memory, and a banner is an average. Neither is an
+ * occupant. Sample only the public neighborhood of a currently seen flag.
+ * Return a value, never an identity for the council to follow. The same
+ * check is repeated from the end poses before any marker is committed. */
+export function occupant(w: BattleSimulation, f: Group, c: Contact) {
+  if (!c.seen || w.tick - c.tick > 12 || w.tick < c.tick) return;
+  const t = w.terrain,
+    a = w.kinematicsA;
+  if (t.barrierTime(f.centroidX, f.centroidZ, c.x, c.z) !== Infinity) return;
+  let nearest = 9 * 9,
+    result: { x: number; z: number } | undefined;
+  w.grid.forEachInRadius(c.x, c.z, 10, 1 << (f.armyId ^ 1), 24, (i) => {
+    const id = w.identityPacked[i];
+    if (
+      unpackFormationIdx(id) !== c.group ||
+      unpackArmyId(id) === f.armyId ||
+      unpackLifecycle(id) !== LifecycleState.ALIVE ||
+      w.mission!.carried[i]
+    )
+      return;
+    const x = a[4 * i],
+      z = a[4 * i + 1],
+      d2 = (x - c.x) ** 2 + (z - c.z) ** 2;
+    if (d2 >= nearest) return;
+    const max = 68 - 30 * Math.min(1, t.getForestCover(x, z));
+    if (
+      (x - f.centroidX) ** 2 + (z - f.centroidZ) ** 2 > max * max ||
+      t.barrierTime(f.centroidX, f.centroidZ, x, z) !== Infinity
+    )
+      return;
+    nearest = d2;
+    result = { x, z };
+  });
+  return result;
 }
 
 export const REPORT_DELAY = 20;

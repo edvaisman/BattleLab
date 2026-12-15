@@ -66,6 +66,11 @@ export interface Company {
   stateChanges: number;
   orders: number;
   post: number;
+  /** Dense courtyard assignment and a friendly post taken over, if any. */
+  courtyard: boolean;
+  covering: number;
+  /** A failed position and an optional short-lived route around other groups. */
+  retry: { x: number; z: number; n: number; via: { x: number; z: number } | null; until: number } | null;
   assignedAt: number;
   reassignments: number;
   lastX: number;
@@ -155,6 +160,9 @@ export function company(
     stateChanges: 0,
     orders: 0,
     post: 0,
+    courtyard: false,
+    covering: -1,
+    retry: null,
     assignedAt: 0,
     reassignments: 0,
     lastX: f.x,

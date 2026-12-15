@@ -96,6 +96,14 @@ interface Group {
   bounds: THREE.Box3[];
 }
 const CHUNK = 64;
+// Historical foot packs have idle, travel, action and fall rows. Map
+// guarding to the idle row, including the previous clip and blend fraction.
+// The group panel is still drawn separately. Procedural guards retain their
+// distinct pose, and earlier game modes retain their own mapping.
+export function historicalFootClip(value: number) {
+  return Math.floor(value) === AnimClipId.BLOCK ? value - AnimClipId.BLOCK : value;
+}
+
 export class Crowd {
   readonly group = new THREE.Group();
   private readonly models = new Map<Kit, Model[]>();
@@ -287,7 +295,8 @@ export class Crowd {
         if (d.impostor) (d.mesh.material as THREE.ShaderMaterial).uniforms.overview.value = overview;
       }
       const historical = g.draws.length === 4;
-      const gestures = UNIT_CATALOG[g.unit].role === 'ranged' ? motion?.gestureStart : undefined;
+      const gestures =
+        !sim.mission && UNIT_CATALOG[g.unit].role === 'ranged' ? motion?.gestureStart : undefined;
       for (let chunk = 0; chunk < g.bounds.length; chunk++) {
         const start = chunk * CHUNK,
           end = Math.min(g.indices.length, start + CHUNK),
@@ -350,6 +359,10 @@ export class Crowd {
                 data[off + 6] = from + (to - from) * alpha;
               data[off + 7] = motion.previousFall[i] + (anim[j + 3] - motion.previousFall[i]) * alpha;
             }
+          }
+          if (sim.mission && historical && g.unit !== 'cavalry') {
+            data[off + 4] = historicalFootClip(data[off + 4]);
+            data[off + 6] = historicalFootClip(data[off + 6]);
           }
           if (g.unit === 'cavalry' && sim.mission) {
             if (historical) this.riders++;

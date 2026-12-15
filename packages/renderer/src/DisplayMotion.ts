@@ -21,7 +21,7 @@ export class DisplayMotion {
     this.crews = view.mission?.current.groups.flatMap((g) =>
       g.crews.map(({ x, z, angle }) => ({ x, z, angle })),
     );
-    if (view.mission || view.formations.some((f) => UNIT_CATALOG[f.unitType].role === 'ranged'))
+    if (!view.mission && view.formations.some((f) => UNIT_CATALOG[f.unitType].role === 'ranged'))
       this.gestureStart = new Float32Array(view.agentCount).fill(-Infinity);
     this.centers = view.formations.map((f) => ({
       fromX: f.centroidX,

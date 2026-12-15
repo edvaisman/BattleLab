@@ -1,3 +1,4 @@
+import { specialist } from './roles.js';
 import { GoalEvaluator, Think } from 'yuka';
 import { type Directive, type Profile } from '@battlelab/scenario-schema';
 export { profile, type Profile } from '@battlelab/scenario-schema';
@@ -48,6 +49,11 @@ export interface Observation {
   /** A column cannot regain its full frontage until the tail clears. */
   passage?: boolean;
   receding?: boolean;
+  diverting?: boolean;
+  recoveringLine?: boolean;
+  covering?: boolean;
+  stationed?: boolean;
+  outerPost?: boolean;
   deferReform?: boolean;
 }
 export interface Proposal {
@@ -78,6 +84,7 @@ export function assembled(o: Pick<Observation, 'cohesion' | 'slotError'>) {
 }
 export function legal(o: Observation, order: Intent) {
   if (!o.people) return false;
+  if (order === 'contest') return !specialist(o.profile);
   if (order === 'guard') return o.profile.panel && !o.panelRest;
   if (order === 'prepare' || order === 'commit')
     return (
@@ -108,8 +115,26 @@ interface Candidate {
 }
 const candidates: readonly Candidate[] = [
   { order: 'join', reason: 'Move to assigned ground', rate: () => 0.12 },
+  {
+    order: 'join',
+    reason: 'Try a different route around other groups',
+    rate: (o) => (o.diverting ? 0.68 : 0),
+  },
+  { order: 'join', reason: 'Take over a vacant courtyard post', rate: (o) => (o.covering ? 0.32 : 0) },
+  { order: 'join', reason: 'Take the support post by the entrance', rate: (o) => (o.outerPost ? 0.38 : 0) },
+  { order: 'join', reason: 'Move to the assigned relay post', rate: (o) => (o.stationed ? 0.35 : 0) },
   { order: 'join', reason: 'Clear the passage before reforming', rate: (o) => (o.passage ? 0.87 : 0) },
   { order: 'hold', reason: 'Assigned ground reached', rate: (o) => (o.atGoal ? 0.46 : 0) },
+  {
+    order: 'hold',
+    reason: 'Hold the post with no markers left',
+    rate: (o) => (o.stationed && !o.hasTokens && o.atGoal ? 0.5 : 0),
+  },
+  {
+    order: 'relay',
+    reason: 'A token carrier can play from this post',
+    rate: (o) => (o.stationed && o.gap !== null && o.gap <= o.profile.reach ? 0.89 : 0),
+  },
   {
     order: 'contest',
     reason: 'Nearby banner moving away',
@@ -182,6 +207,11 @@ const candidates: readonly Candidate[] = [
     order: 'hold',
     reason: 'Wait for nearby support',
     rate: (o) => (o.profile.drill === 'patient' && o.gap !== null && o.gap < 22 && o.defending ? 0.7 : 0),
+  },
+  {
+    order: 'reform',
+    reason: 'Settle into the courtyard after losing formation',
+    rate: (o) => (o.recoveringLine && !o.deferReform ? 0.77 : 0),
   },
   {
     order: 'reform',

@@ -1,6 +1,13 @@
 import { it, expect } from 'vitest';
 import { BattleSimulation, digestState } from '@battlelab/simulation-core';
-import { createMission, missionCards, validateScenario, MAX_JSON_BYTES } from '@battlelab/scenario-schema';
+import {
+  createMission,
+  getPresetById,
+  missionVariant,
+  missionCards,
+  validateScenario,
+  MAX_JSON_BYTES,
+} from '@battlelab/scenario-schema';
 import { Playback, applyFrame, type Frame } from '../apps/web/src/playback.js';
 import { validCheckpoint, checkpoint, Recovery, earlierSetup } from '../apps/web/src/recovery.js';
 import { readLaunch, missionLink } from '../apps/web/src/missionLinks.js';
@@ -136,6 +143,20 @@ it('shares exact preset variants with short links and strips unrelated host para
   await expect(
     readLaunch(new URL('https://play.example/?mission=relay&opponent=constructor')),
   ).rejects.toThrow();
+});
+it('keeps the eight-minute siege distinct from the courtyard card, even for an earlier setup', async () => {
+  const original = missionVariant(getPresetById('siege_10k')!);
+  original.mission!.revision = 7;
+  const link = new URL(await missionLink(root, original));
+  expect(link.search + link.hash).toBe('?mission=siege_10k#setup=7');
+  const replay = await readLaunch(link);
+  expect(validateScenario(replay).value).toEqual(validateScenario(original).value);
+  expect(replay?.mission?.seconds).toBe(480);
+  expect(replay?.commanders).toBeUndefined();
+  expect((await readLaunch(new URL('https://play.example/?mission=grand')))?.mission?.seconds).toBe(720);
+  await expect(readLaunch(new URL('https://play.example/?mission=siege_10k#setup=70'))).rejects.toThrow();
+  original.mission!.sustain = 22;
+  expect(new URL(await missionLink(root, original)).hash.startsWith('#battle=')).toBe(true);
 });
 it('round trips edited games and orders through a bounded client-only fragment', async () => {
   const s = createMission('grand');

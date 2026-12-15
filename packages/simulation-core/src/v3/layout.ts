@@ -1,6 +1,7 @@
 import type { Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { Company } from './state.js';
+import { arrivalCost, courtyardPosts, specialist } from './roles.js';
 import { inZone } from './objective.js';
 
 type Box = { x: number; z: number; halfW: number; halfD: number };
@@ -23,23 +24,32 @@ export function reserveGround(w: BattleSimulation, m: Mission, groups: Company[]
     const people = w.formations.filter((f) => f.armyId === side);
     const area = people.reduce((sum, f) => sum + (f.width + 1) * (f.depth + 1), 0);
     if (people.length < 2 || area < Math.PI * m.radius * m.radius * 0.33) continue;
+    const posts = courtyardPosts(w, m, people, groups);
     const occupied: Box[] = [];
     const approach = people
       .map((f) => {
         const g = groups[f.index];
         const hold = f.stance === 'hold' && inZone(m, g.homeX, g.homeZ);
-        const distance = (g.homeX - m.x) ** 2 + (g.homeZ - m.z) ** 2;
-        return { f, g, hold, distance };
+        const distance = arrivalCost(g, m, t.fortLineZ, posts);
+        const apron = posts && g.goalZ > t.fortLineZ;
+        // The apron is separate from all the courtyard reservations.
+        const priority =
+          posts && g.homeZ < t.fortLineZ ? (specialist(g.profile) ? 1 : g.goalZ > m.z ? 0 : 2) : 0;
+        return { f, g, hold: hold || apron, priority, distance };
       })
       .sort(
         (a, b) =>
           Number(b.hold) - Number(a.hold) ||
+          a.priority - b.priority ||
           a.distance - b.distance ||
           (a.f.id === b.f.id ? 0 : a.f.id < b.f.id ? -1 : 1),
       );
     const step = m.radius / 10;
     const planned = new Set<number>();
     for (const { f, g, hold } of approach) {
+      // Approach posts for marker roles belong to the entry path. They
+      // are never overflow space at the opposite edge of the courtyard.
+      if (posts && g.homeZ > t.fortLineZ && specialist(g.profile)) continue;
       if (planned.has(f.index)) continue;
       planned.add(f.index);
       const halfW = f.width * 0.5 + 1,
@@ -55,6 +65,7 @@ export function reserveGround(w: BattleSimulation, m: Mission, groups: Company[]
             (other) =>
               !planned.has(other.f.index) &&
               other.hold === hold &&
+              groups[other.f.index].profile.role === g.profile.role &&
               Math.abs(other.g.homeX + g.homeX - 2 * m.x) < 0.001 &&
               Math.abs(other.g.homeZ - g.homeZ) < 0.001 &&
               other.f.width === f.width &&

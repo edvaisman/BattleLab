@@ -95,7 +95,7 @@ vec3 samplePose(float clipId) {
   bool walking=(clipId>0.5 && clipId<2.5) || (clipId>5.5 && !falling);
   int row=falling?24:(walking?8:(clipId>2.5?16:0));
   float f=falling?clamp(aAnim.w,0.,1.)*7.:fract(aAnim.y/6.2831853)*8.;
-  if (clipId==5. && aAnim.w<0.) f=-aAnim.w*8.;
+  if ((clipId==5. || clipId==3.) && aAnim.w<0.) f=-aAnim.w*8.;
   int a=int(f), b=falling?min(a+1,7):((a+1)%8);
   vec3 p=texelFetch(motion,ivec2(gl_VertexID,row+a),0).xyz;
   vec3 q=texelFetch(motion,ivec2(gl_VertexID,row+b),0).xyz;

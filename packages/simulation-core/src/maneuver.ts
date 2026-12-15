@@ -123,6 +123,7 @@ export class FormationMovement {
   constructor(
     private readonly places: FormationPlacement[],
     private readonly terrain: BattlefieldTerrain,
+    private readonly mission = false,
   ) {
     this.sides = sidePlans(places);
     this.assigned = new Int32Array(places.length);
@@ -569,7 +570,13 @@ export class FormationMovement {
     // Once committed, clear the same passage before turning. A moving
     // target or a newly opened passage must not split the group in two.
     // Arrival uses a tolerance larger than the guide’s stopping distance.
-    if (m.gateSide && from * m.gateSide <= 1 - leave) m.gateSide = 0;
+    // A post just beyond the wall can be closer than the exit waypoint.
+    // Release its guide on arrival. The rear files retain their passage.
+    const release =
+      this.mission && t.enclosure && m.gateSide
+        ? Math.min(leave, Math.max(halfDepth + 4, -to * m.gateSide))
+        : leave;
+    if (m.gateSide && from * m.gateSide <= 1 - release) m.gateSide = 0;
     if (t.hasFortifications) {
       let open = 0;
       for (const wall of t.fortifications) if (wall.breached) open++;
@@ -730,7 +737,26 @@ export class FormationMovement {
       forward += (f.alternate.z[s] - forward) * m.blend;
     }
     const lx = (lateral - m.centerX) * localScaleX(m);
-    const lz = (forward - m.centerZ) * localScaleZ(m);
+    let lz = (forward - m.centerZ) * localScaleZ(m);
+    // A broad close formation cannot simply halve the spacing between
+    // neighbors. Interleave alternate files into successive rows as the
+    // guide narrows. A continuous blend preserves both poses and owners.
+    const fold =
+      this.mission &&
+      this.terrain.enclosure &&
+      m.gateHalf > 0 &&
+      !f.isRouting &&
+      !f.alternate &&
+      f.cols > 1 &&
+      f.depth > 0 &&
+      f.initialCount >= f.cols * 2 &&
+      m.breadth < 1;
+    if (fold) {
+      const amount = Math.min(1, 2 * (1 - m.breadth));
+      const step = f.depth / (Math.ceil(f.initialCount / f.cols) - 1);
+      const parity = s % f.cols & 1;
+      lz = m.scale * ((forward - m.centerZ) * (1 + amount) + (parity ? -0.5 : 0.5) * step * amount);
+    }
     let px = f.anchorX + lx * c + lz * sn;
     let pz = f.anchorZ - lx * sn + lz * c;
     const t = this.terrain;
@@ -762,10 +788,12 @@ export class FormationMovement {
         if ((pz - destination) * side < buffer) pz = destination + side * buffer;
       } else if (rear || entering || (m.gateSide && near)) {
         const half = m.gateHalf;
+        const span = fold ? 0.98 : 0.86;
         const offset = clamp(
-          (px - m.gateX) * Math.min(1, (half * 2) / Math.max(1, f.width * localScaleX(m))),
-          -half * 0.86,
-          half * 0.86,
+          (px - (fold ? f.anchorX : m.gateX)) *
+            Math.min(1, (half * 2) / Math.max(1, f.width * localScaleX(m))),
+          -half * span,
+          half * span,
         );
         if ((rear || entering) && Math.abs(x - m.gateX) > half + 0.4) {
           pz = m.gateZ + side * (m.gateDepth + 1);
@@ -789,7 +817,18 @@ export class FormationMovement {
     // Apply that correction at walking pace so the whole block never snaps.
     m.centerX += clamp(m.nextCenterX - m.centerX, -1.6 * dt, 1.6 * dt);
     m.centerZ += clamp(m.nextCenterZ - m.centerZ, -1.6 * dt, 1.6 * dt);
-    const change = clamp(Math.sqrt(f.aliveCount / f.initialCount), 0.28, 1) - m.scale;
+    // Rank closure already consumes the empty rows. Shrinking the space
+    // between surviving neighbors a second time can make the requested
+    // slots physically impossible to occupy.
+    const files =
+      this.mission &&
+      this.terrain.enclosure &&
+      !f.isRouting &&
+      f.shape !== 'wedge' &&
+      f.shape !== 'square' &&
+      !f.alternate &&
+      def.role !== 'siege';
+    const change = (files ? 1 : clamp(Math.sqrt(f.aliveCount / f.initialCount), 0.28, 1)) - m.scale;
     m.scale += clamp(change, (-1.8 * dt) / radius, (1.8 * dt) / radius);
     const breadthRate = dt * Math.max(0.06, def.speed / radius);
     m.breadth += clamp(m.desiredBreadth - m.breadth, -breadthRate, breadthRate);

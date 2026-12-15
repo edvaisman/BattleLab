@@ -155,7 +155,7 @@ export function applyFrame(
       motion.previousHeight[i] = snap ? f[k + 1] : b[j];
       motion.previousFall[i] = snap ? f[k + 6] : view.animLive[j + 3];
       motion.previousBlend[i] = snap ? 0 : view.animLive[j + 2];
-      if (motion.gestureStart) {
+      if (!view.mission && motion.gestureStart) {
         if (!continuous) motion.gestureStart[i] = -Infinity;
         else if (view.ammo[i] > u[k + 10] >>> 16) motion.gestureStart[i] = view.time;
       }
