@@ -1,0 +1,59 @@
+{
+  "revision": 6,
+  "build": "96ed6214c25f46a70e0c17225fd6d35a46d8a9fc",
+  "source": "9ba741d0f2ecd9cbdee6319426aaf1693b4a79cad92d0186222d871dd831705c",
+  "firstSeed": 330901,
+  "lastSeed": 330932,
+  "records": 68,
+  "sha256": "a98bbe6ab87301bd202d7d38541bb10085b1ff9b95cb5d5c405dc013acc37f4f",
+  "comparison": {
+    "contest": {
+      "n": 32,
+      "holds": 32,
+      "visitors": 0,
+      "draws": 0,
+      "missing": 0,
+      "rate": 1,
+      "wilson95": [
+        0.892821,
+        1
+      ],
+      "unresolved": 0
+    },
+    "open": {
+      "n": 32,
+      "holds": 32,
+      "visitors": 0,
+      "draws": 0,
+      "missing": 0,
+      "rate": 1,
+      "wilson95": [
+        0.892821,
+        1
+      ],
+      "unresolved": 0
+    },
+    "contestOnly": 0,
+    "openOnly": 0,
+    "both": 32,
+    "neither": 0,
+    "difference": 0,
+    "exact": 1,
+    "determination": "misses"
+  },
+  "contest": {
+    "medianSeconds": 155.27499999999998,
+    "medianArrivals": 14,
+    "entries": 32
+  },
+  "single": {
+    "medianSeconds": 122.725,
+    "medianArrivals": 12.5,
+    "entries": 32
+  },
+  "sealed": {
+    "medianSeconds": 180,
+    "medianArrivals": 0,
+    "entries": 0
+  }
+}
