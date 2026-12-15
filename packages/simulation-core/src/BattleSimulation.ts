@@ -1066,6 +1066,11 @@ export class BattleSimulation {
         }
       }
 
+      const lane = this.mission?.passing;
+      if (lane?.gap[i]) {
+        goalX = lane.x[i];
+        goalZ = lane.z[i];
+      }
       // Leave a buffer for the crowd solver at the physical map clamp.
       goalX = Math.max(-edgeX, Math.min(edgeX, goalX));
       goalZ = Math.max(-edgeZ, Math.min(edgeZ, goalZ));

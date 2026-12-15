@@ -14,6 +14,7 @@ import { MarkerGame, VISITED, IN_RANGE } from './markers.js';
 import { direct, guide } from './orders.js';
 import { findPaths } from './paths.js';
 import { reserveGround } from './layout.js';
+import { Passing } from './passing.js';
 import { adaptShape } from './shape.js';
 import { Council, profile } from './policy.js';
 import { company, initialState, record, type MissionState } from './state.js';
@@ -92,6 +93,7 @@ function start(w: BattleSimulation, m: Mission) {
 export class MissionRules {
   current: MissionState;
   readonly flags: Uint8Array;
+  readonly passing: Passing;
   readonly carried: Uint8Array;
   private readonly game: MarkerGame;
   private readonly council = new Council();
@@ -99,6 +101,7 @@ export class MissionRules {
     w: BattleSimulation,
     readonly spec: Mission,
   ) {
+    this.passing = new Passing(w.agentCount);
     this.flags = new Uint8Array(w.agentCount);
     this.carried = new Uint8Array(w.agentCount);
     this.game = new MarkerGame(w.agentCount);
@@ -164,6 +167,7 @@ export class MissionRules {
       move.advance(f, 0.05, true);
     }
     findPaths(w, state);
+    this.passing.prepare(w, move);
   }
 
   private summarize(w: BattleSimulation, f: Group, move: FormationMovement) {
