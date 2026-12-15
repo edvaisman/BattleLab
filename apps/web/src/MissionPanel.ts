@@ -284,8 +284,15 @@ export class MissionPanel {
     }
     this.confirmed = false;
     this.prepared = undefined;
+    say('feedback', 'Sending order…');
     this.driver.action({ type: 'order', order, index: this.selected });
-    say('feedback', 'Order queued for the next tick.');
+  }
+  orderReceipt(ok: boolean) {
+    if (this.dialog.open)
+      say(
+        'feedback',
+        ok ? 'Order queued for the next tick.' : 'Order declined. Check the group and the replay limit.',
+      );
   }
   tick(refresh = false) {
     const w = this.sim;
@@ -478,10 +485,15 @@ export class MissionPanel {
           ? 'Manual control in effect.'
           : 'Under local control.',
     );
-    const disable = !f.aliveCount || f.isRouting || w.winnerArmyId >= 0 || m.spec.orders.length >= 512;
+    const review = w.tick < this.driver.history.last;
+    const disable =
+      !f.aliveCount ||
+      f.isRouting ||
+      w.winnerArmyId >= 0 ||
+      (review ? state.delivered : m.spec.orders.length) >= 512;
     this.dialog.querySelectorAll<HTMLButtonElement>('[data-order]').forEach((b) => {
       b.hidden = b.dataset.order!.startsWith('plaza-') && m.spec.kind !== 'plazas';
-      b.disabled = disable || pending.some((o) => o.tick === w.tick + 1 && o.order === 'leave');
+      b.disabled = disable || (!review && pending.some((o) => o.tick === w.tick + 1 && o.order === 'leave'));
     });
   }
   private fillGroup() {

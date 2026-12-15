@@ -112,24 +112,25 @@ export class MissionRules {
   }
   queue(w: BattleSimulation, index: number, order: Directive) {
     const f = w.formations[index];
+    const branch = w.tick < w.historyStats.last;
+    const orders = branch ? this.spec.orders.slice(0, this.current.delivered) : this.spec.orders;
     if (
       !f ||
       w.winnerArmyId >= 0 ||
-      this.spec.orders.length >= 512 ||
+      orders.length >= 512 ||
       !f.aliveCount ||
       f.isRouting ||
       !DIRECTIVES.includes(order) ||
       (order.startsWith('plaza-') && this.spec.kind !== 'plazas') ||
-      this.spec.orders.some((o) => o.tick === w.tick + 1 && o.group === f.id && o.order === 'leave')
+      orders.some((o) => o.tick === w.tick + 1 && o.group === f.id && o.order === 'leave')
     )
       return false;
     const item = { tick: w.tick + 1, group: f.id, order };
     const bytes = new TextEncoder();
-    if (
-      bytes.encode(JSON.stringify(w.scenario)).length + bytes.encode(JSON.stringify(item)).length + 1 >
-      MAX_JSON_BYTES
-    )
-      return false;
+    const next = { ...w.scenario, mission: { ...this.spec, orders: [...orders, item] } };
+    if (bytes.encode(JSON.stringify(next)).length > MAX_JSON_BYTES) return false;
+    // Only an accepted edit may destroy future history and scheduled orders.
+    if (branch) w.branchHere();
     // Subsequent scenario instructions retain their place. Equal ticks are FIFO.
     const at = this.spec.orders.findIndex((event) => event.tick > item.tick);
     if (at < 0) this.spec.orders.push(item);

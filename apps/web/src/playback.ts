@@ -36,6 +36,7 @@ export interface Frame {
   formation: SimSnapshot['formations'];
   mission?: SimSnapshot['mission'];
   tape?: Mission['orders'];
+  orderAccepted?: boolean;
   saved?: Checkpoint;
   orders?: SimSnapshot['orders'];
   walls: Float64Array;
@@ -252,6 +253,7 @@ export class Playback {
   private sentTick = 0;
   private lastSave = -Infinity;
   private saveSoon = false;
+  private orderAccepted?: boolean;
   private readonly analytics = new BattleAnalytics();
   constructor(private send: (frame: Frame) => void) {}
   dispose() {
@@ -264,7 +266,9 @@ export class Playback {
       if (this.dirty) this.publish();
       return;
     }
+    if (cmd.type !== 'init' && cmd.sequence <= this.sequence) return;
     this.dispose();
+    this.orderAccepted = undefined;
     if (cmd.type === 'init') {
       this.generation = cmd.generation;
       this.sim = new BattleSimulation(cmd.scenario, true, cmd.budget);
@@ -285,15 +289,19 @@ export class Playback {
       const { first, last } = sim.historyStats;
       sim.seek(Math.max(first, Math.min(last, cmd.tick)));
     }
-    if ((cmd.type === 'step' || cmd.type === 'play' || cmd.type === 'order') && sim.winnerArmyId < 0) {
+    if (cmd.type === 'order') {
+      const last = sim.historyStats.last;
+      this.orderAccepted = sim.mission?.queue(sim, cmd.index, cmd.order) ?? false;
+      if (this.orderAccepted && sim.tick < last) this.analytics.truncateAfter(sim.time);
+    }
+    if ((cmd.type === 'step' || cmd.type === 'play') && sim.winnerArmyId < 0) {
       if (sim.tick < sim.historyStats.last) {
         sim.branchHere();
         this.analytics.truncateAfter(sim.time);
       }
       if (cmd.type === 'step') this.step();
-      if (cmd.type === 'order') sim.mission?.queue(sim, cmd.index, cmd.order);
     }
-    if (cmd.type === 'pause' || cmd.type === 'order') this.saveSoon = true;
+    if (cmd.type === 'pause' || this.orderAccepted) this.saveSoon = true;
     this.clock.set(performance.now(), cmd.type === 'play' && sim.winnerArmyId < 0 ? cmd.speed : 0);
     this.publish();
     if (this.clock.speed) this.schedule();
@@ -360,6 +368,7 @@ export class Playback {
       orders: sim.scenario.commanders || sim.mission ? copyOrders(sim.orders) : undefined,
       mission: sim.mission?.snapshot(),
       tape: sim.mission && structuredClone(sim.mission.spec.orders),
+      orderAccepted: this.orderAccepted,
       saved,
       walls: sim.terrain.cloneFortificationHp(),
       events: sim.consumeEvents(),

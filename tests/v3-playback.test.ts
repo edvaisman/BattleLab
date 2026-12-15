@@ -136,3 +136,57 @@ it('round trips edited games and orders through a bounded client-only fragment',
   url.hash = '#battle=' + 'A'.repeat(12000);
   await expect(readLaunch(url)).rejects.toThrow('Long link');
 });
+
+it('acknowledges only accepted edits and preserves future history on a rejected order', () => {
+  const s = createMission('court');
+  s.mission!.orders = [{ group: s.formations[1].id, order: 'hold', tick: 5 }];
+  const frames: Frame[] = [];
+  const backend = new Playback((f) => frames.push(structuredClone(f, { transfer: [f.buffer] })));
+  backend.command({ type: 'init', scenario: s, budget: 16 << 20, generation: 1 });
+  const recycle = () => backend.command({ type: 'recycle', buffer: frames.shift()!.buffer });
+  // Both transports held at the display. Force the rejected response to wait.
+  for (let i = 1; i <= 12; i++) backend.command({ type: 'step', sequence: i });
+  backend.command({ type: 'seek', sequence: 13, tick: 3 });
+  backend.command({ type: 'order', sequence: 14, order: 'plaza-c', index: 1 });
+  expect(frames).toHaveLength(2);
+  recycle();
+  expect(frames.at(-1)).toMatchObject({
+    orderAccepted: false,
+    tick: 3,
+    sequence: 14,
+    stats: { last: 12 },
+    tape: s.mission!.orders,
+  });
+  recycle();
+  backend.command({ type: 'order', sequence: 15, order: 'join', index: 1 });
+  expect(frames.at(-1)).toMatchObject({
+    orderAccepted: true,
+    tick: 3,
+    sequence: 15,
+    stats: { last: 3 },
+    tape: [{ tick: 4, order: 'join' }],
+  });
+  recycle();
+  backend.command({ type: 'step', sequence: 15 });
+  backend.command({ type: 'step', sequence: 14 });
+  expect(frames).toHaveLength(1);
+  backend.command({ type: 'step', sequence: 16 });
+  expect(frames.at(-1)!.tick).toBe(4);
+  expect(frames.at(-1)!.orderAccepted).toBeUndefined();
+  backend.dispose();
+});
+
+it('keeps the last legal order at the replay limit without reporting a phantom command', () => {
+  const s = createMission('court');
+  s.mission!.orders = Array.from({ length: 511 }, (_, i) => ({
+    tick: i + 2,
+    group: s.formations[0].id,
+    order: 'join' as const,
+  }));
+  const w = new BattleSimulation(s);
+  expect(w.mission!.queue(w, 0, 'hold')).toBe(true);
+  const digest = w.getStateDigest();
+  expect(w.mission!.queue(w, 0, 'release')).toBe(false);
+  expect(w.getStateDigest()).toBe(digest);
+  expect(w.mission!.spec.orders.length).toBe(512);
+});
