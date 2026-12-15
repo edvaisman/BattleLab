@@ -457,6 +457,36 @@
             combat. The alternative route uses the same per-tick instructions as the corridor test.
           </p>
         </details>
+        <details id="spacing" hidden>
+          <summary>How tightly did the actors crowd together?</summary>
+          <p>
+            The starting grid spaces actors 2.4 units apart. Every second after the move order we counted
+            movers who came within a quarter of that spacing of another mover. Each mover counts at most once
+            per observation.
+          </p>
+          <div class="scroll">
+            <table>
+              <caption>
+                Timed openings · at most 0.6 units between centers
+              </caption>
+              <thead>
+                <tr>
+                  <th>Movers</th>
+                  <th>Engine and route</th>
+                  <th>Peak crowded</th>
+                  <th>At time</th>
+                  <th>Share of mover samples</th>
+                  <th>Peak identical positions</th>
+                </tr>
+              </thead>
+              <tbody id="spacing-body"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            The last column counts matching coordinates after rounding to tenths. These measures compare
+            spacing across the two movement systems. The actors have different physical shapes in each engine.
+          </p>
+        </details>
         <details id="walls" hidden>
           <summary>Did anyone cross a solid wall?</summary>
           <p>

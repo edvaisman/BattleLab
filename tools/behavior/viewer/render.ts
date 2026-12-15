@@ -34,6 +34,7 @@ const html = buildPage(
     front: load('front'),
     strength: load('strength'),
     crossings: load('crossings'),
+    spacing: load('spacing'),
   },
   decision,
   dir,

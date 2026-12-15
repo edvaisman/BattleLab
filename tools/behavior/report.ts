@@ -17,6 +17,7 @@ import { passageReport } from './passage-evidence.js';
 import { passageDesign, type PassageResult } from './measure-passage.js';
 import { strengthReport, strengthSeries, type StrengthRow } from './strength.js';
 import { crossingReport, type CrossingRow } from './crossings.js';
+import { measureSpacing, spacingReport, type Spacing } from './spacing.js';
 
 const { values } = parseArgs({
   options: {
@@ -142,6 +143,15 @@ if (values.passage || values.verify) {
   )
     throw Error('Wrong front approach protocol');
   write('front', front.meta, front.rows, passageReport(front.rows, true));
+  const samples = values.verify
+    ? read<Spacing>(join(root, 'spacing.ndjson')).rows
+    : [...measureSpacing(values.passage!, rows), ...measureSpacing(values.passage!, front.rows, true)];
+  write(
+    'spacing',
+    { series: 'passage/v1/spacing', hash: studyHash(), step: 1, after: 12 },
+    samples,
+    spacingReport(samples, rows, front.rows),
+  );
   const audit = read<CrossingRow>(join(values.verify ? root : values.passage!, 'crossings.ndjson'));
   if (
     audit.meta.series !== 'passage/v1/frames' ||

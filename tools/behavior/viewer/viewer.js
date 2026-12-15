@@ -923,6 +923,18 @@ function queue() {
     ]);
   }
   const same = D.passage.filter((r) => r.same).length;
+  const routes = { battlelab: 'BattleLab · corridor', front: 'BattleLab · front', recoil: 'Recoil' };
+  for (const s of D.spacing.filter((r) => r.face === 'timed').sort((a, b) => a.count - b.count)) {
+    $('spacing').hidden = false;
+    table('spacing-body', [
+      fmt(s.count / 2),
+      routes[s.engine],
+      fmt(s.quarter.peak),
+      s.quarter.second ? time(s.quarter.second) : '—',
+      num(100 * s.quarter.fraction, 3) + '%',
+      fmt(s.coincident.peak),
+    ]);
+  }
   for (const r of D.front.filter((r) => r.face === 'timed')) {
     const a = D.passage.find(
       (p) => p.face === 'timed' && p.engine === 'battlelab' && p.count === r.count,

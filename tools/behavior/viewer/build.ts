@@ -16,6 +16,7 @@ import { readMotion, validateMotion, type passageReport } from '../passage-evide
 import { duration, walls } from '../passage.js';
 import { type strengthReport } from '../strength.js';
 import { type crossingReport } from '../crossings.js';
+import { type spacingReport } from '../spacing.js';
 
 export interface Decision {
   headline: string;
@@ -34,6 +35,7 @@ export interface Findings {
   front: ReturnType<typeof passageReport>;
   strength: ReturnType<typeof strengthReport>;
   crossings: ReturnType<typeof crossingReport>;
+  spacing: ReturnType<typeof spacingReport>;
 }
 type Track = ReturnType<typeof trackRecorder>['info'];
 

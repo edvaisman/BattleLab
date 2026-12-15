@@ -68,6 +68,7 @@ try {
       assert.equal(await page.locator('#scale-body tr').count(), 8);
       assert.equal(await page.locator('#walls-body tr').count(), 6);
       assert.equal(await page.locator('#alternative tr').count(), 3);
+      assert.equal(await page.locator('#spacing-body tr').count(), 9);
       assert.equal(await page.locator('#strength-body tr').count(), 10);
     }
     for (let k = 0; k < 5; k++) {
