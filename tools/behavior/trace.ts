@@ -92,6 +92,7 @@ export function auditNative(input: Recipe, lines: string[]) {
       const prefix = 'P ' + t + ' ' + positions.length + ' ';
       if (!row.startsWith(prefix)) throw Error('Missing position at ' + t + ' ' + positions.length);
       for (const v of row.slice(prefix.length).split(' ')) {
+        if (!/^-?\d+(,-?\d+){8}$/.test(v)) throw Error('Malformed position packet');
         const split = v.split(',').map(Number);
         const [x, z, fx, fz, seen, pose] = split;
         if (
