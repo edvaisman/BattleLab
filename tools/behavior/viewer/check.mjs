@@ -8,14 +8,65 @@ const { values } = parseArgs({
     file: { type: 'string', default: 'test-results/fortress.html' },
     pictures: { type: 'boolean' },
     queue: { type: 'boolean' },
+    app: { type: 'boolean' },
     preview: { type: 'boolean' },
   },
 });
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
+  args: values.app
+    ? [
+        '--use-gl=angle',
+        '--use-angle=swiftshader',
+        '--enable-unsafe-swiftshader',
+        '--disable-accelerated-2d-canvas',
+      ]
+    : [],
 });
 const html = readFileSync(values.file, 'utf8');
 const failures = [];
+const downloads = [];
+
+// Exercise real file inputs and the built Worker using the bytes Chromium
+// downloaded from the offline document. No test API in the shipped app.
+async function importStarts() {
+  assert.equal(downloads.length, 5);
+  const { preview } = await import('vite');
+  const server = await preview({
+    configFile: false,
+    root: 'apps/web',
+    base: '/BattleLab/',
+    preview: { host: '127.0.0.1', port: 4181, strictPort: true },
+  });
+  try {
+    const game = await browser.newPage({ viewport: { width: 1152, height: 720 } });
+    game.setDefaultTimeout(60000);
+    game.on('pageerror', (e) => failures.push(e.message));
+    await game.goto('http://127.0.0.1:4181/BattleLab/');
+    await game.click('[data-tab=left-io]');
+    for (const input of downloads) {
+      const start = JSON.parse(input.buffer.toString('utf8'));
+      await game.locator('#io-status').evaluate((el) => (el.textContent = ''));
+      await game.setInputFiles('#import-file-input', input);
+      await game.waitForFunction(() => document.getElementById('io-status').textContent.length > 0);
+      assert.match(await game.textContent('#io-status'), /successfully/);
+      assert.equal(await game.textContent('#seed-display'), String(start.seed));
+      const pending = game.waitForEvent('download');
+      await game.click('#export-scenario-btn');
+      const saved = await pending;
+      assert.deepEqual(JSON.parse(readFileSync(await saved.path(), 'utf8')), start);
+      await saved.delete();
+      await game.click('#step-btn');
+      await game.waitForFunction(() => document.getElementById('rewind-slider').max === '1');
+      assert.equal(await game.textContent('#perf-backend'), 'Worker');
+      assert.deepEqual(failures, []);
+    }
+    await game.close();
+    console.log('Imported, re-exported and stepped all five setups on the production Worker');
+  } finally {
+    await server.close();
+  }
+}
 const sizes = [
   [1280, 850],
   [390, 820],
@@ -71,12 +122,57 @@ try {
       assert.equal(await page.locator('#refreshed tr').count(), 3);
       assert.equal(await page.locator('#spacing-body tr').count(), 9);
       assert.equal(await page.locator('#strength-body tr').count(), 10);
+      assert.equal(await page.locator('#trial-seed option').count(), 65);
     }
+    await page.click('#trials summary');
+    assert.match(await text('trial-description'), /Published seed/);
+    assert.deepEqual(await page.locator('#trial-body tr:first-child td').allInnerTexts(), [
+      'Attacker win',
+      'Draw',
+      'Garrison win',
+    ]);
+    assert.equal(await text('trial-body').then((s) => s.includes('f88fcdd6')), true);
+    await choose('trial-seed', 1);
+    const generals = [
+      [null, null],
+      [100, 45],
+      [100, null],
+      [null, 45],
+      [null, null],
+    ];
     for (let k = 0; k < 5; k++) {
       await choose('profile', k);
       assert.match(await text('timing'), k === 4 ? /1,130/ : /5,000/);
+      assert.equal(await page.inputValue('#trial-seed'), '1');
+      assert.match(await text('trial-description'), /Matched seed 1 of /);
+      const name = k === 4 ? 'hilltop_siege' : 'siege_10k';
+      if (width === 1280 || k === 1) {
+        const pending = page.waitForEvent('download');
+        await page.click('#trial-save');
+        const download = await pending;
+        assert.match(download.suggestedFilename(), /-887082524\.battlelab\.json$/);
+        const buffer = readFileSync(await download.path());
+        if (width === 1280)
+          downloads.push({ name: download.suggestedFilename(), mimeType: 'application/json', buffer });
+        const file = JSON.parse(buffer.toString('utf8'));
+        assert.equal(file.id, name);
+        assert.equal(file.seed, 887082524);
+        assert.equal(
+          file.formations.reduce((n, f) => n + f.count, 0),
+          k === 4 ? 2030 : 10000,
+        );
+        assert.deepEqual(
+          file.commanders?.sides.map((g) => g?.aggression ?? null) ?? [null, null],
+          generals[k],
+        );
+        await download.delete();
+      }
       await verify();
     }
+    await choose('trial-seed', 0);
+    assert.match(await text('trial-description'), /Published seed/);
+    assert.match(await page.locator('#trial-save').getAttribute('download'), /-118707\.battlelab\.json$/);
+    await page.click('#trials summary');
     await choose('formation', 4);
     assert.match(await text('unit-info'), /routing/);
     await page.click('#fort-play');
@@ -123,6 +219,16 @@ try {
         assert.equal(await page.locator('#queue-table tr').count(), 6);
       }
       assert.ok(opts.includes('200-sealed'));
+      await page.waitForFunction(() => !document.getElementById('queue-controls').inert);
+      for (const id of ['approach', 'native-approach']) {
+        const fit = await page.locator('#' + id).evaluate((field) => {
+          const ctx = document.createElement('canvas').getContext('2d');
+          ctx.font = getComputedStyle(field).font;
+          const width = Math.max(...Array.from(field.options, (o) => ctx.measureText(o.text).width));
+          return width + 32 <= field.clientWidth;
+        });
+        assert.ok(fit, 'Clipped labels in ' + id + ' at width ' + width);
+      }
       boards.push('queue-lab', 'queue-native');
       for (const opt of opts) {
         const [n, face] = opt.split('-');
@@ -211,6 +317,7 @@ try {
         (values.queue ? ' including mass movement playback' : ''),
     );
   }
+  if (values.app) await importStarts();
 } finally {
   await browser.close();
 }

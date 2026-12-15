@@ -18,6 +18,7 @@ import { passageDesign, type PassageResult } from './measure-passage.js';
 import { strengthReport, strengthSeries, type StrengthRow } from './strength.js';
 import { crossingReport, type CrossingRow } from './crossings.js';
 import { measureSpacing, spacingReport, type Spacing } from './spacing.js';
+import { inspectStarts } from './viewer/starts.js';
 
 const { values } = parseArgs({
   options: {
@@ -75,6 +76,11 @@ if (values.release || values.verify) {
   )
     throw Error('Wrong source or environment mix');
   const rows = releaseRows(runs.flatMap((r) => r.rows));
+  const starts = inspectStarts(rows);
+  console.log(
+    'Verified V2.1 starts',
+    starts.reduce((n, profile) => n + profile.trials.length, 0),
+  );
   write('release', meta, rows, releaseReport(rows));
 }
 if (values.court || values.verify) {

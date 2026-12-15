@@ -24,6 +24,8 @@ pnpm behavior:verify
 
 Verification reconstructs the tables from the trial rows. It checks the declared plans, source hash for the released model, matched initial states, repeated trajectories and selected state digests. It inflates every stored endpoint array from the translation study and reads the center-line crossing records. It also executes six BattleLab example runs and replays the corresponding six native traces through the TypeScript verifier. The checks do not launch Recoil. To rerun every simulation, use the longer procedure below.
 
+To replay an individual measured start in V2.1, choose the scenario and generals in the offline report, expand **Try one of these starts in V2.1** and pick a world seed. Download the intact start and open it via **Scenario → Files & Notes → Load JSON**. With unchanged settings, compare the end time, counts and HUD fingerprint on the same build. The 325 intact starts cover 64 new seeds plus the published seed in five configurations. The verifier passes each generated scenario through the actual scenario parser and matches the input fingerprint, including terrain heights and initial positions. The other two front conditions require the experimental runner because they alter the walls after deployment.
+
 The baseline hash includes source files for the simulation, terrain, scenario schema, game content, the release observer and the workspace lockfile. If a later version changes any of these, use a separate worktree at the study revision for historical verification. Use a fresh output directory when measuring a changed game.
 
 ## Run Lantern Court
@@ -127,7 +129,9 @@ pnpm behavior:render --pictures test-results/shots --queue test-results/passage 
 pnpm behavior:smoke --file test-results/complete.html --pictures --queue
 ```
 
-The smoke test loads the local HTML bytes without a server at 1280, 390 and 320 pixels. It checks the five public playback endpoints, profile changes, paired arena recordings, playback and scrubbing, optional queue route switches and optional PNG decoding. It rejects external network requests and page errors. Visual quality, mobile runtime and hardware frame rates remain owner checks.
+The smoke test loads the local HTML bytes without a server at 1280, 390 and 320 pixels. It checks scenario downloads, the five public playback endpoints, profile changes, paired arena recordings, playback and scrubbing, optional queue route switches and optional PNG decoding. It rejects external network requests and page errors. Visual quality, mobile runtime and hardware frame rates remain owner checks.
+
+For an end-to-end test of the intact scenario downloads, build with `VITE_BASE_PATH=/BattleLab/ pnpm build`. Add `--app` to the viewer smoke command. After checking the offline report it starts a temporary loopback preview on port 4181, imports all five downloaded configurations, compares the files exported by the game and advances each scenario on the production Worker.
 
 ## Inspect the full recordings
 

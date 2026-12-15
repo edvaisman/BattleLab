@@ -65,6 +65,36 @@
           </div>
         </div>
         <p class="note" id="method"></p>
+        <details id="trials">
+          <summary>Try one of these starts in V2.1</summary>
+          <div class="trial-picker">
+            <label>World seed and intact result<select id="trial-seed"></select></label>
+            <a id="trial-save" download>Download intact start</a>
+          </div>
+          <p id="trial-description" aria-live="polite"></p>
+          <div class="scroll">
+            <table>
+              <caption>
+                One seed with the same armies in three starting conditions
+              </caption>
+              <thead>
+                <tr>
+                  <th>Observation</th>
+                  <th>Intact</th>
+                  <th>Two gaps</th>
+                  <th>Open front</th>
+                </tr>
+              </thead>
+              <tbody id="trial-body"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            Use Scenario → Files &amp; Notes → Load JSON in BattleLab V2.1. The file contains the intact setup
+            and the generals selected above. Keep the original settings to compare the final HUD fingerprint
+            on the same build. The two open starts require the benchmark runner. The replay below always shows
+            the published Grand Siege seed.
+          </p>
+        </details>
         <details>
           <summary>What changes with each general?</summary>
           <p>
@@ -350,8 +380,8 @@
               <div class="title">
                 <h3>BattleLab</h3>
                 <select id="approach" aria-label="BattleLab route">
-                  <option value="battlelab">General corridor</option>
-                  <option value="front">Fortress front</option>
+                  <option value="battlelab">Corridor</option>
+                  <option value="front">Front route</option>
                 </select>
               </div>
               <canvas
@@ -367,7 +397,7 @@
                 <h3>Recoil</h3>
                 <select id="native-approach" aria-label="Recoil orders">
                   <option value="recoil">One order</option>
-                  <option value="refresh">Repeat at 100 s</option>
+                  <option value="refresh">Retry at 100 s</option>
                 </select>
               </div>
               <canvas

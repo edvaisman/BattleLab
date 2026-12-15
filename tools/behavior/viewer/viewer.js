@@ -6,7 +6,7 @@ const fmt = (n) => n.toLocaleString('en-US');
 const num = (n, digits = 1) => Number(n.toFixed(digits)).toLocaleString('en-US');
 const pct = (n) => num(100 * n) + '%';
 const pp = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + num(100 * Math.abs(n)) + ' pp';
-const pValue = (p) => (p < 0.001 ? 'below 0.001' : num(p, 3));
+const pValue = (p) => (p < 0.001 ? 'below 0.001' : '= ' + num(p, 3));
 const seconds = (n) => (n == null ? 'never' : num(n, 2) + ' s');
 const time = (n) => {
   const tenths = Math.round(n * 10);
@@ -66,8 +66,54 @@ const rateText = (c) => c.garrison + ' of ' + c.n;
 const onCourt = D.court.battlelab,
   inRecoil = D.court.recoil;
 const subject = D.court.variants;
+const nameOf = ['Attacker win', 'Garrison win', 'Draw'];
+const resultLabel = (r) => nameOf[r.winner] ?? 'Time limit';
+let startUrl;
+function selectSeed() {
+  const i = +$('profile').value;
+  const { scenario, trials, generals } = D.starts[i];
+  const j = +$('trial-seed').value;
+  const { seed, outcomes } = trials[j];
+  write(
+    'trial-description',
+    setup[i] +
+      ' · ' +
+      (j === 0
+        ? 'Published seed, excluded from the rates above.'
+        : 'Matched seed ' + j + ' of ' + (trials.length - 1) + '.'),
+  );
+  $('trial-body').replaceChildren();
+  const metrics = [
+    ['Result', resultLabel],
+    ['Game clock', (r) => time(r.ticks / 20)],
+    ['First attacker inside', (r) => (r.entry === null ? 'Never' : seconds(r.entry / 20))],
+    ['Peak attackers inside', (r) => fmt(r.peakInside)],
+    ['Active attackers at end', (r) => fmt(r.active[0])],
+    ['Active garrison at end', (r) => fmt(r.active[1])],
+    ['HUD fingerprint', (r) => r.hud],
+  ];
+  for (const [label, render] of metrics) table('trial-body', [label, ...outcomes.map(render)]);
+  if (startUrl) URL.revokeObjectURL(startUrl);
+  const json = JSON.stringify({ ...scenario, seed }, null, 2);
+  startUrl = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+  const link = $('trial-save');
+  link.download = [scenario.id, generals, seed].join('-') + '.battlelab.json';
+  link.href = startUrl;
+}
+function listSeeds(i) {
+  const field = $('trial-seed');
+  const selected = Math.max(0, field.selectedIndex);
+  field.replaceChildren();
+  D.starts[i].trials.forEach(({ seed, outcomes }, j) => {
+    choice('trial-seed', (j === 0 ? 'Preset · ' : j + ' · ') + seed + ' · ' + resultLabel(outcomes[0]), j);
+  });
+  field.selectedIndex = selected;
+  field.onchange = selectSeed;
+  selectSeed();
+}
 function releaseTable() {
   const i = Number($('profile').value);
+  listSeeds(i);
   const r = D.release.results[i],
     a = r.intact,
     b = r.open,
@@ -530,7 +576,6 @@ let track,
   decoded,
   loadId = 0,
   lastIndex = -1;
-const nameOf = ['Attacker win', 'Garrison win', 'Draw'];
 const field = $('field'),
   fc = field.getContext('2d');
 const map = document.createElement('canvas');

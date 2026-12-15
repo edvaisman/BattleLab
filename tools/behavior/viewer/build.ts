@@ -17,6 +17,7 @@ import { duration, walls } from '../passage.js';
 import { type strengthReport } from '../strength.js';
 import { type crossingReport } from '../crossings.js';
 import { type spacingReport } from '../spacing.js';
+import { inspectStarts } from './starts.js';
 
 export interface Decision {
   headline: string;
@@ -206,6 +207,8 @@ export function buildPage(
   pictures?: string,
   queueDir?: string,
 ) {
+  const [, ...release] = readLines<ReleaseResult>(join(evidence, 'release.ndjson'));
+  const starts = inspectStarts(release, findings.release.primary.intact.n);
   const frames = Object.fromEntries(
     Object.entries(exampleFrames(evidence)).map(([k, frames]) => [k, compact(frames)]),
   );
@@ -217,6 +220,7 @@ export function buildPage(
   const data = {
     ...findings,
     decision,
+    starts,
     tracks: tracks(evidence, observer),
     frames,
     passages: [
