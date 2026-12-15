@@ -686,9 +686,19 @@ export class FormationMovement {
       m.nextX = m.gateX;
       m.nextZ = m.gateZ + m.gateSide * (halfDepth + Math.min(28, radius + 3));
       if (t.hasRiver) {
-        // Use the clearance-aware grid for bends along an uneven bank.
+        // A single crossing constrains the bank on which to approach.
         const near = t.resolveObstacles(a + (m.nextX - a) * 0.35, b + (m.nextZ - b) * 0.35, 2, b);
-        if (near.hitObstacle) {
+        if (near.hitObstacle && assignedCrossing !== undefined) {
+          // A V3 river board without other obstacles needs no path search.
+          // Stay on the same bank, allowing for its slope over the next
+          // twelve units. Individual steps still test every baked cell.
+          const step = clamp(m.nextX - a, -12, 12);
+          let far = m.gateSide * t.getRiverCenterZ(a);
+          for (let i = 1; i <= 4; i++)
+            far = Math.max(far, m.gateSide * t.getRiverCenterZ(a + step * (i / 4)));
+          m.nextX = a + step;
+          m.nextZ = m.gateSide * (far + halfDepth + 2);
+        } else if (near.hitObstacle) {
           const wp = t.computeRouteWaypoint(a, b, m.nextX, m.nextZ);
           if (wp.width > 0) {
             m.nextX = wp.x;

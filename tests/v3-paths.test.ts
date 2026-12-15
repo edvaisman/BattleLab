@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createMission } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
+import { FormationMovement } from '../packages/simulation-core/src/maneuver.js';
 import { NavigationGrid, blockAt } from '@battlelab/terrain';
 import { PATHS_PER_TICK, SEARCH_LIMIT } from '../packages/simulation-core/src/v3/paths.js';
 import { drain, request, schedule } from '../packages/simulation-core/src/v3/schedule.js';
@@ -69,4 +70,41 @@ describe('bounded group path work', () => {
     w.restoreSnapshot(first);
     expect(run()).toBe(after);
   }, 30000);
+});
+
+it.each([
+  [1, 308],
+  [-1, 90],
+])('avoids an unscheduled grid search when bank %i bends across the approach', (side, x) => {
+  const w = new BattleSimulation(createMission('gate', { bridge: true }), false);
+  const f = w.formations[0],
+    t = w.terrain,
+    move = new FormationMovement(w.deployment.formations, t);
+  const z = t.getRiverCenterZ(x) + side * (t.riverHalfWidth + 2);
+  const c = t.crossings[0];
+  const route = (assigned?: number) => {
+    Object.assign(f, { anchorX: x, anchorZ: z });
+    f.movement.gateSide = 0;
+    move.route(f, 0, -side * 110, w.formations, -1, assigned);
+    return f.movement;
+  };
+  const probe = t.resolveObstacles.bind(t);
+  let obstructed = 0;
+  t.resolveObstacles = (...args) => {
+    const p = probe(...args);
+    if (p.hitObstacle) obstructed++;
+    return p;
+  };
+  t.computeRouteWaypoint = () => {
+    throw Error('unscheduled waypoint');
+  };
+  t.traceRoute = () => {
+    throw Error('unscheduled route');
+  };
+  const m = route(c.x);
+  expect(obstructed).toBe(1);
+  expect(m.gateX).toBe(c.x);
+  expect(m.nextX).toBe(x - 12);
+  expect((m.nextZ - t.getRiverCenterZ(m.nextX)) * side).toBeGreaterThan(t.riverHalfWidth);
+  expect(w.mission!.current.paths.expanded).toBe(0);
 });
