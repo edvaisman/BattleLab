@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_league_games",
+  "name": "Classical Mediterranean · Games of the League",
+  "description": "A fictional Classical Mediterranean hill contest between Athens and Carthage, paired with a Roman guest company in the design library.",
+  "era": "Classical Mediterranean · Fictional",
+  "seed": 3101,
+  "terrain": {
+    "preset": "rolling_hills",
+    "size": "small",
+    "seed": 3102,
+    "hillHeight": 0.42,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Athens",
+      "factionId": "classical_greece",
+      "primaryColor": "#2754a2",
+      "secondaryColor": "#e6d8a2"
+    },
+    {
+      "id": 1,
+      "name": "Carthage",
+      "factionId": "carthage",
+      "primaryColor": "#6d2e68",
+      "secondaryColor": "#f2cf7e"
+    }
+  ],
+  "formations": [
+    {
+      "id": "ath_center",
+      "name": "Attic Hoplite Phalanx",
+      "armyId": 0,
+      "unitType": "spear_phalanx",
+      "count": 80,
+      "x": 0,
+      "z": 48,
+      "facing": 3.141592653589793,
+      "shape": "phalanx",
+      "stance": "advance",
+      "spacing": 0.9,
+      "tempo": 0.94,
+      "model": "athens",
+      "drill": "close"
+    },
+    {
+      "id": "ath_left",
+      "name": "Piraeus Wing",
+      "armyId": 0,
+      "unitType": "spear_phalanx",
+      "count": 64,
+      "x": -38,
+      "z": 54,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "spacing": 0.98,
+      "tempo": 0.98,
+      "model": "athens",
+      "drill": "flexible"
+    },
+    {
+      "id": "ath_right",
+      "name": "Acropolis Reserve",
+      "armyId": 0,
+      "unitType": "light_infantry",
+      "count": 48,
+      "x": 38,
+      "z": 58,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "spacing": 1.2,
+      "tempo": 1.05,
+      "model": "athens",
+      "duty": "reserve"
+    },
+    {
+      "id": "car_center",
+      "name": "Punic Sacred Line",
+      "armyId": 0,
+      "unitType": "heavy_infantry",
+      "count": 72,
+      "x": 0,
+      "z": -48,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "advance",
+      "spacing": 0.96,
+      "tempo": 0.98,
+      "model": "carthage",
+      "drill": "close"
+    },
+    {
+      "id": "car_left",
+      "name": "Byrsa Spear Guard",
+      "armyId": 1,
+      "unitType": "spear_phalanx",
+      "count": 64,
+      "x": -38,
+      "z": -54,
+      "facing": 0,
+      "shape": "phalanx",
+      "stance": "advance",
+      "spacing": 0.94,
+      "tempo": 0.95,
+      "model": "carthage",
+      "drill": "patient"
+    },
+    {
+      "id": "car_right",
+      "name": "Libyan Skirmishers",
+      "armyId": 1,
+      "unitType": "light_infantry",
+      "count": 56,
+      "x": 38,
+      "z": -56,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "advance",
+      "spacing": 1.2,
+      "tempo": 1.05,
+      "model": "carthage",
+      "duty": "wing"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "mission": {
+    "version": 3,
+    "revision": 11,
+    "authored": "2026-12-15",
+    "policy": 1,
+    "engine": "command-v1",
+    "kind": "control",
+    "seconds": 150,
+    "sustain": 15,
+    "x": 0,
+    "z": 0,
+    "radius": 34,
+    "stock": 80,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Athenian hoplite phalanxes, Carthaginian citizen-and-ally lines, and Roman manipular cohorts represented distinct Mediterranean infantry traditions."
+    ],
+    "disputed": [
+      "Cross-tradition engagements varied widely by terrain, training, and allied composition."
+    ],
+    "reconstruction": [
+      "Games of the League is explicitly fictional: Athens and Carthage contest a rolling ridge while a Roman guest company is provided in the design library for player-driven swaps."
+    ],
+    "abstractions": [
+      "Shield geometry, stamina, and the objective capture clock are simplified V3 game rules."
+    ]
+  }
+}

@@ -2,7 +2,10 @@ import * as THREE from 'three';
 import { overviewIndices } from './TerrainLod.js';
 import { BattlefieldTerrain, SurfaceType } from '@battlelab/terrain';
 import { createTerrainDetailTexture } from './ProceduralTextures.js';
+import { installGroundSurfaceKit, type GroundSurfaceHandle } from './GroundSurfaceKit.js';
 import { FortressView } from './FortressView.js';
+import { buildRiverCrossings } from './RiverCrossingKit.js';
+import { buildWoodlandKit, type WoodlandBuildResult } from './WoodlandKit.js';
 
 export interface FortificationVisual {
   id: number;
@@ -22,7 +25,11 @@ export interface TerrainSceneHandle {
   dispose(): void;
 }
 
-export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:string): TerrainSceneHandle {
+export function buildTerrainScene(
+  terrain: BattlefieldTerrain,
+  fortressTint?: string,
+  useMissionArt = false,
+): TerrainSceneHandle {
   const group = new THREE.Group();
   const disposables: Array<{ dispose(): void }> = [];
 
@@ -116,7 +123,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:str
   terrGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   terrGeo.computeVertexNormals();
 
-  const detailTex = createTerrainDetailTexture();
+  const detailTex = useMissionArt ? null : createTerrainDetailTexture();
   if (detailTex) disposables.push(detailTex);
   const terrMat = new THREE.MeshStandardMaterial({
     vertexColors: true,
@@ -126,6 +133,11 @@ export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:str
     roughness: 0.94,
     metalness: 0.02,
   });
+  let groundKit: GroundSurfaceHandle | undefined;
+  if (useMissionArt) {
+    groundKit = installGroundSurfaceKit(terrain, terrGeo, terrMat);
+    disposables.push(groundKit);
+  }
   // Share static position, color, normal and UV buffers. Switching cameras changes
   // just the index buffer. Physics and the close surface retain the full height map.
   const overview = new THREE.BufferGeometry();
@@ -222,58 +234,72 @@ export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:str
     group.add(waterMesh);
     disposables.push(wGeo, wMat);
 
-    // Build visible timber/stone bridge arches & railings for bridge crossings
-    const deckMat = new THREE.MeshStandardMaterial({ color: '#7a5c3d', roughness: 0.88 });
-    const railMat = new THREE.MeshStandardMaterial({ color: '#59422b', roughness: 0.9 });
-    const stoneMat = new THREE.MeshStandardMaterial({ color: '#8a857b', roughness: 0.92 });
-    disposables.push(deckMat, railMat, stoneMat);
+    if (useMissionArt) {
+      const crossingsKit = buildRiverCrossings(terrain);
+      group.add(crossingsKit.group);
+      disposables.push(...crossingsKit.disposables);
+    } else {
+      // Production V2.1 fallback: simple timber/stone bridge arches & ford markers
+      const deckMat = new THREE.MeshStandardMaterial({ color: '#7a5c3d', roughness: 0.88 });
+      const railMat = new THREE.MeshStandardMaterial({ color: '#59422b', roughness: 0.9 });
+      const stoneMat = new THREE.MeshStandardMaterial({ color: '#8a857b', roughness: 0.92 });
+      disposables.push(deckMat, railMat, stoneMat);
 
-    for (const crossing of terrain.crossings) {
-      if (crossing.isBridge) {
-        const deckGeo = new THREE.BoxGeometry(crossing.width, 0.55, crossing.length);
-        const deck = new THREE.Mesh(deckGeo, deckMat);
-        deck.position.set(crossing.x, 0.45, crossing.z);
-        deck.receiveShadow = true;
-        deck.castShadow = true;
-        group.add(deck);
-        disposables.push(deckGeo);
+      for (const crossing of terrain.crossings) {
+        if (crossing.isBridge) {
+          const deckGeo = new THREE.BoxGeometry(crossing.width, 0.55, crossing.length);
+          const deck = new THREE.Mesh(deckGeo, deckMat);
+          deck.position.set(crossing.x, 0.45, crossing.z);
+          deck.receiveShadow = true;
+          deck.castShadow = true;
+          group.add(deck);
+          disposables.push(deckGeo);
 
-        // Side parapets & piers
-        const railGeo = new THREE.BoxGeometry(0.65, 1.05, crossing.length);
-        for (const side of [-1, 1]) {
-          const rail = new THREE.Mesh(railGeo, railMat);
-          rail.position.set(crossing.x + side * (crossing.width * 0.5 - 0.35), 1.15, crossing.z);
-          rail.castShadow = true;
-          group.add(rail);
-        }
-        const pierGeo = new THREE.BoxGeometry(crossing.width + 0.8, 3.2, 2.2);
-        for (const pz of [-crossing.length * 0.3, 0, crossing.length * 0.3]) {
-          const pier = new THREE.Mesh(pierGeo, stoneMat);
-          pier.position.set(crossing.x, -1.2, crossing.z + pz);
-          group.add(pier);
-        }
-        disposables.push(railGeo, pierGeo);
-      } else {
-        // Shallow ford stepping markers along flanks
-        const postGeo = new THREE.CylinderGeometry(0.18, 0.22, 2.2, 6);
-        for (const side of [-1, 1]) {
-          for (const pz of [-crossing.length * 0.4, crossing.length * 0.4]) {
-            const post = new THREE.Mesh(postGeo, railMat);
-            post.position.set(
-              crossing.x + side * (crossing.width * 0.5),
-              terrain.waterLevel + 0.9,
-              crossing.z + pz,
-            );
-            group.add(post);
+          // Side parapets & piers
+          const railGeo = new THREE.BoxGeometry(0.65, 1.05, crossing.length);
+          for (const side of [-1, 1]) {
+            const rail = new THREE.Mesh(railGeo, railMat);
+            rail.position.set(crossing.x + side * (crossing.width * 0.5 - 0.35), 1.15, crossing.z);
+            rail.castShadow = true;
+            group.add(rail);
           }
+          const pierGeo = new THREE.BoxGeometry(crossing.width + 0.8, 3.2, 2.2);
+          for (const pz of [-crossing.length * 0.3, 0, crossing.length * 0.3]) {
+            const pier = new THREE.Mesh(pierGeo, stoneMat);
+            pier.position.set(crossing.x, -1.2, crossing.z + pz);
+            group.add(pier);
+          }
+          disposables.push(railGeo, pierGeo);
+        } else {
+          // Shallow ford stepping markers along flanks
+          const postGeo = new THREE.CylinderGeometry(0.18, 0.22, 2.2, 6);
+          for (const side of [-1, 1]) {
+            for (const pz of [-crossing.length * 0.4, crossing.length * 0.4]) {
+              const post = new THREE.Mesh(postGeo, railMat);
+              post.position.set(
+                crossing.x + side * (crossing.width * 0.5),
+                terrain.waterLevel + 0.9,
+                crossing.z + pz,
+              );
+              group.add(post);
+            }
+          }
+          disposables.push(postGeo);
         }
-        disposables.push(postGeo);
       }
     }
   }
 
-  // 4. Instanced Trees (2 draw calls for entire forest!)
-  if (terrain.trees.length > 0) {
+  // 4 & 5. Woodland Silhouettes & Weathered Outcrops (V3) or V2.1 fallback
+  let woodland: WoodlandBuildResult | undefined;
+  if (useMissionArt) {
+    woodland = buildWoodlandKit(terrain);
+    group.add(woodland.group);
+    disposables.push(...woodland.disposables);
+  }
+
+  // 4. Instanced Trees (V2.1 fallback: 2 draw calls for entire forest)
+  if (!useMissionArt && terrain.trees.length > 0) {
     const trunkGeo = new THREE.CylinderGeometry(0.28, 0.45, 1.0, 6);
     trunkGeo.translate(0, 0.5, 0);
     const trunkMat = new THREE.MeshStandardMaterial({ color: '#5a3e28', roughness: 0.95 });
@@ -322,8 +348,8 @@ export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:str
     disposables.push(trunkGeo, trunkMat, canopyGeo, canopyMat);
   }
 
-  // 5. Instanced Boulders
-  if (terrain.rocks.length > 0) {
+  // 5. Instanced Boulders (V2.1 fallback)
+  if (!useMissionArt && terrain.rocks.length > 0) {
     const rockGeo = new THREE.DodecahedronGeometry(1.0, 0);
     const rockMat = new THREE.MeshStandardMaterial({ color: '#78756d', roughness: 0.94, flatShading: true });
     const rockMesh = new THREE.InstancedMesh(rockGeo, rockMat, terrain.rocks.length);
@@ -456,6 +482,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:str
       // Traversing the scene only visits the currently selected detail tiers.
       terrGeo.dispose();
       overview.dispose();
+      groundKit?.releaseDeviceResources();
       fortress?.releaseDeviceResources();
     },
     update(timeSec: number, curTerrain: BattlefieldTerrain, cameraHeight = 0) {
@@ -466,6 +493,7 @@ export function buildTerrainScene(terrain: BattlefieldTerrain, fortressTint?:str
         waterMesh.position.y = curTerrain.waterLevel + Math.sin(timeSec * 1.6) * 0.06;
       }
       updateWalls?.(curTerrain);
+      woodland?.update(cameraHeight);
       fortress?.update(curTerrain,cameraHeight);
     },
     dispose() {

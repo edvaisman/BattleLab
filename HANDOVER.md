@@ -6,6 +6,20 @@ The owner requested more Gemini work, including a Marine platoon, a Mongol mount
 
 Use `pnpm v3:bellstone --out /tmp/bellstone --study` to generate 21 imports and the 27-run comparison. The [study guide](content/scenarios/bellstone/README.md) covers the optional recorded map and local browser test. The new [content queue](https://github.com/edvaisman/BattleLab/issues/47) follows Bellstone. Keep the parallel #46 implementation on its dedicated branch. The V1, V2.1 and published V3 builds are unchanged.
 
+## Bellstone cast, towns and transport · 16 December 2026
+
+The district shuttle and wagon arrived as the complete ordered #32 pair. All three #34 branches and #39 are stacked on the #53 review. Use `?mission=relay&opponent=peer&engine=command&cast=marine_platoon` or Mission → Modern infantry appearance. The preference is local to the viewer. The saved [peer game](content/scenarios/neon/marine_platoon_peer.battlelab.json) also works with stock models. The render-only toggle, reset, import and ordinary Worker ran in headless Chromium and WebKit. Physical phone and GPU review remain open. Keep these patches separate from the AI assignment in #54.
+
+## Incoming art and era games · 16 December 2026 · review only
+
+This draft sits on the #37 ground-art review at e38daba. The #26 guard, #30 river, woodland and standard kits and #33 era packs are staged together. Keep the three-way terrain hook on a single mission-art switch. The V2 fallback must continue to use the old scene. The four [era games and company files](content/scenarios/neon/README.md) work independently on stock 3.11. Delivery 2 of #32 references a missing first patch and stays separate.
+
+Typecheck, both builds, 29 registry entries and 378 tests passed locally. After a candidate build run `node tools/v3-panel/neon-packs-smoke.mjs --webkit` for the two browser checks. Set `CHROMIUM_PATH` and `WEBKIT_PATH` if using installed binaries. Both engines loaded the foot guard, Ridge, Three Crossings and all four era games in an emulated phone viewport. No physical-device result or publication. Leave #31 and #46 on their separate workstreams.
+
+## Ground art review · #29 · 15 December 2026
+
+The isolated review branch adds [Gemini Neon’s V3 ground art](packages/renderer/src/GroundSurfaceKit.ts) over the published 3.11 source and handover. The three generated 256 × 256 textures use 786,432 bytes of base pixel data before mipmaps. The shader uses the existing terrain mesh. Check [surface tests](tests/neon-ground-art.test.ts), the standard and V3 builds, and the owner’s phone view before final acceptance. The shared engine, release and private deployment are unchanged. Keep #26, #27 and the earlier attribution records when integrating.
+
 ## Command playtest 3.11 · 15 December 2026 · paused for the night
 
 The owner requested publication of the checkpoint on the existing private Sites playtest. The service confirmed the update from 9385cc1 on PR #21. The public V2.1 release and Pages are unchanged. The root opens Ridge. Use `?mission=siege_10k&engine=command#setup=7` for the original 10,000-person Siege roster. Older setup imports may still select the marker fixture. Check Mission → Setup → Rules.
@@ -108,3 +122,7 @@ Gemini Neon’s market kit is integrated in MissionView. The two instanced varia
 ## Medieval archer · #26
 
 The selectable CC BY-SA 3.0 kit and [version 1 design](content/designs/medieval-archer.battlelab-designs.json) are integrated. The High Medieval faction uses this appearance for standard archers. Explicit overrides, Han archers and the procedural fallback retain their own paths. The art uses the existing gameplay role. Rebuild from the two shipped inputs with `python tools/asset-import/0ad/medieval_archer.py`. The isolated offline rebuild matched all 1,376,716 bytes with NumPy 2.3.5 and Pillow 13.0.0.
+
+## Medieval foot guard · #26
+
+The selectable CC BY-SA 3.0 kit and [version 1 design](content/designs/medieval-foot-guard.battlelab-designs.json) are integrated. The High Medieval faction uses `medieval_foot_guard` for melee and polearm infantry alongside `medieval_archer` for archers, while Early Norse retains the `medieval` shieldwall kit. Explicit overrides, prior saves, and the procedural fallback retain their own paths, with zero gameplay changes. Rebuild from the shipped `medieval.glb` input with `python3 tools/asset-import/0ad/medieval_foot_guard.py`; consecutive rebuilds match all 1,213,308 bytes (`sha256: 40b4a5aa96d849ba0da9beaf4d5ffdb7bd27f8638148cf3d2c8e9ba8ffd465a7`).

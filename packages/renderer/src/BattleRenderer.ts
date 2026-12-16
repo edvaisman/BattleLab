@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { ScenarioV1 } from '@battlelab/scenario-schema';
 import { LifecycleState, unpackLifecycle, type BattleSimulation } from '@battlelab/simulation-core';
-import { Crowd, type Quality } from './Crowd.js';
+import { Crowd, type AppearanceCast, type Quality } from './Crowd.js';
 import type { DisplayMotion } from './DisplayMotion.js';
 import { CameraController, type CameraMode } from './CameraController.js';
 import { EffectsAndBanners } from './EffectsAndBanners.js';
@@ -102,7 +102,7 @@ export class BattleRenderer {
     this.scene.add(this.sunLight);
 
     this.effects = new EffectsAndBanners();
-    this.scene.add(this.crowd.group, this.effects.group);
+    this.scene.add(this.crowd.group, this.crowd.squadMarkers.group, this.effects.group);
 
     // Individual soldier selection highlight ring
     const ringGeo = new THREE.RingGeometry(0.85, 1.25, 24);
@@ -149,14 +149,15 @@ export class BattleRenderer {
   loadSimulation(sim: BattleSimulation, scenario: ScenarioV1, resetCamera = true): void {
     // The terrain's geometry and materials are immutable for the same configuration.
     const accent = sim.mission && sim.terrain.enclosure ? scenario.armies[1].primaryColor : undefined;
-    const key = JSON.stringify([scenario.terrain, accent, sim.terrain.blocks.length]);
+    const useMissionArt = Boolean(sim.mission);
+    const key = JSON.stringify([scenario.terrain, accent, sim.terrain.blocks.length, useMissionArt]);
     if (!this.terrainHandle || this.terrainKey !== key) {
       if (this.terrainHandle) {
         this.scene.remove(this.terrainHandle.group);
         this.terrainHandle.dispose();
       }
       this.terrainKey = key;
-      this.terrainHandle = buildTerrainScene(sim.terrain, accent);
+      this.terrainHandle = buildTerrainScene(sim.terrain, accent, useMissionArt);
       this.scene.add(this.terrainHandle.group);
     }
     this.lastRender = -Infinity;
@@ -336,6 +337,18 @@ export class BattleRenderer {
     };
   }
 
+  setAppearanceCast(cast: AppearanceCast, sim?: BattleSimulation): void {
+    this.crowd.setAppearanceCast(cast, sim);
+    this.lastRender = -Infinity;
+  }
+  setBannersVisible(visible: boolean): void {
+    this.effects.setBannersVisible(visible);
+    this.crowd.setBadgesVisible(visible);
+    this.lastRender = -Infinity;
+  }
+  getAppearanceCast(): AppearanceCast {
+    return this.crowd.getAppearanceCast();
+  }
   dispose(): void {
     this.mission?.dispose();
     this.cameraController.dispose();

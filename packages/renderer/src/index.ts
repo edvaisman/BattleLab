@@ -6,3 +6,7 @@ export * from './DisplayMotion.js';
 export * from './CameraController.js';
 export * from './BattleRenderer.js';
 export * from './MarketBuildings.js';
+export * from './RiverCrossingKit.js';
+export * from './WoodlandKit.js';
+export * from './FieldStandardsKit.js';
+export * from './MarinePlatoonKit.js';

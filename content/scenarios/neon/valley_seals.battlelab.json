@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_valley_seals",
+  "name": "East Asia · Seals of the Valley",
+  "description": "A fictional Han-era valley exercise pitting Jade Seal and Cinnabar Seal infantry and bowmen across a wooded corridor.",
+  "era": "Han Era · Fictional",
+  "seed": 2021,
+  "terrain": {
+    "preset": "forested_valley",
+    "size": "small",
+    "seed": 2022,
+    "hillHeight": 0.25,
+    "forestDensity": 0.45,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Jade Seal",
+      "factionId": "han_dynasty",
+      "primaryColor": "#1f6f5b",
+      "secondaryColor": "#e8c468"
+    },
+    {
+      "id": 1,
+      "name": "Cinnabar Seal",
+      "factionId": "han_dynasty",
+      "primaryColor": "#9e2a2b",
+      "secondaryColor": "#f4e4c1"
+    }
+  ],
+  "formations": [
+    {
+      "id": "jade_center",
+      "name": "Jade Banner Halberdiers",
+      "armyId": 0,
+      "unitType": "han_infantry",
+      "count": 72,
+      "x": 0,
+      "z": 48,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "spacing": 1,
+      "tempo": 1,
+      "model": "han",
+      "drill": "flexible"
+    },
+    {
+      "id": "jade_flank",
+      "name": "Willow Line",
+      "armyId": 0,
+      "unitType": "han_infantry",
+      "count": 64,
+      "x": -36,
+      "z": 54,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "spacing": 1.05,
+      "tempo": 1.02,
+      "model": "han",
+      "drill": "bold"
+    },
+    {
+      "id": "jade_bows",
+      "name": "Riverbend Bowmen",
+      "armyId": 0,
+      "unitType": "han_archers",
+      "count": 48,
+      "x": 30,
+      "z": 62,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "skirmish",
+      "spacing": 1.25,
+      "tempo": 1,
+      "model": "han_archer",
+      "duty": "wing"
+    },
+    {
+      "id": "cin_center",
+      "name": "Cinnabar Guard",
+      "armyId": 0,
+      "unitType": "han_infantry",
+      "count": 72,
+      "x": 0,
+      "z": -48,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "hold",
+      "spacing": 0.94,
+      "tempo": 0.96,
+      "model": "han",
+      "drill": "close"
+    },
+    {
+      "id": "cin_flank",
+      "name": "Pine Pass Spearmen",
+      "armyId": 1,
+      "unitType": "han_infantry",
+      "count": 64,
+      "x": 36,
+      "z": -54,
+      "facing": 0,
+      "shape": "line",
+      "stance": "advance",
+      "spacing": 1,
+      "tempo": 1,
+      "model": "han",
+      "drill": "patient"
+    },
+    {
+      "id": "cin_bows",
+      "name": "Terrace Archers",
+      "armyId": 1,
+      "unitType": "han_archers",
+      "count": 48,
+      "x": -30,
+      "z": -62,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "skirmish",
+      "spacing": 1.25,
+      "tempo": 1,
+      "model": "han_archer",
+      "duty": "wing"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "mission": {
+    "version": 3,
+    "revision": 11,
+    "authored": "2026-12-15",
+    "policy": 1,
+    "engine": "command-v1",
+    "kind": "control",
+    "seconds": 150,
+    "sustain": 15,
+    "x": 0,
+    "z": 0,
+    "radius": 34,
+    "stock": 80,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Han-era garrisons combined polearm/sword infantry with disciplined bow and crossbow detachments."
+    ],
+    "disputed": [
+      "Regional banner colors and small-scale drill exercises varied across commanderies and periods."
+    ],
+    "reconstruction": [
+      "Seals of the Valley is a fictional maneuver game using distinct jade and cinnabar cloth palettes on the Han infantry and archer kits."
+    ],
+    "abstractions": [
+      "Missile range, objective control timers, and token budgets are simplified game abstractions."
+    ]
+  }
+}

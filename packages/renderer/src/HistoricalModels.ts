@@ -2,9 +2,10 @@ import * as THREE from 'three';
 import { articulation } from './ProceduralUnitGeometry.js';
 import { packLoader } from './PackLoader.js';
 import { loadRider, mountedPose } from './MountedModels.js';
+import { buildMarineKit } from './MarinePlatoonKit.js';
 import { UNIT_CATALOG, FACTION_CATALOG, type ModelKit, type UnitTypeId } from '@battlelab/scenario-schema';
 
-export type Kit = ModelKit | 'warden' | 'outrider';
+export type Kit = ModelKit | 'warden' | 'outrider' | 'marine_a' | 'marine_b';
 export interface Model {
   geometry: THREE.BufferGeometry;
   atlas: THREE.Texture;
@@ -17,6 +18,7 @@ export function kitFor(faction: string, unit: UnitTypeId): Kit | undefined {
   if (visual.kit) return visual.kit;
   if (faction === 'han_dynasty' && visual.weapon === 'bow') return 'han_archer';
   if (faction === 'high_medieval' && visual.weapon === 'bow') return 'medieval_archer';
+  if (faction === 'high_medieval' && (role === 'melee' || role === 'polearm')) return 'medieval_foot_guard';
   const base = FACTION_CATALOG[faction]?.defaultUnit;
   if (base && (role === 'melee' || role === 'polearm') && UNIT_CATALOG[base].role !== 'ranged')
     return UNIT_CATALOG[base].visual.kit;
@@ -29,6 +31,7 @@ export function kitFor(faction: string, unit: UnitTypeId): Kit | undefined {
 
 export async function loadKit(kit: Kit): Promise<Model[]> {
   if (kit === 'outrider' || kit === 'warden') return loadRider(kit);
+  if (kit === 'marine_a' || kit === 'marine_b') return Promise.resolve(buildMarineKit(kit));
   const url = new URL('packs/0ad/' + kit + '.glb', document.baseURI);
   const { scene } = await packLoader().loadAsync(url.href);
   return [0, 1, 2].map((lod) => {

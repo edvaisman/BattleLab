@@ -49,8 +49,80 @@
       "source": "internal:packages/renderer/src/MarketBuildings.ts",
       "author": "BattleLab Contributors (Gemini Neon)",
       "license": "MIT",
-      "modifications": "Original low-poly market hall and tiled workshop meshes, fallback roof and deterministic procedural masonry grain.",
+      "modifications": "Original market hall, workshop, dyer’s yard, granary, civic hall, loggia and recessed shop meshes. Two palettes, fallback roofs and deterministic masonry grain.",
       "intendedUse": "Instanced V3 district buildings matching occupied rectangles"
+    },
+    {
+      "id": "proc.unit.marine-platoon-v3",
+      "category": "character-mesh",
+      "source": "internal:packages/renderer/src/MarinePlatoonKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Two original coastal uniforms, three detail levels, motion textures and four geometric badges.",
+      "intendedUse": "Optional V3 modern infantry appearance"
+    },
+    {
+      "id": "proc.environment.district-shuttle-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/DistrictCartKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Batched shuttle, wheels, canopy, availability marker and passenger.",
+      "intendedUse": "V3 district transports"
+    },
+    {
+      "id": "proc.environment.period-wagon-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/PeriodCartKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Painted freight wagon, canvas cover and cargo with original procedural geometry.",
+      "intendedUse": "V3 period transports"
+    },
+    {
+      "id": "proc.environment.gatehouse-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/GatehouseArt.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Independent stone trim, gate crest and tower roofs for the existing enclosure.",
+      "intendedUse": "V3 gate and tower details that follow playback state"
+    },
+    {
+      "id": "proc.terrain.ground-surface-kit-v3",
+      "category": "texture",
+      "source": "internal:packages/renderer/src/GroundSurfaceKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Deterministic tileable 256x256 RGBA procedural surface kit (worn courtyard stone paving, packed earth roads with worn edges, irregular multi-scale grassland) blended in a single shared terrain draw call for V3.",
+      "intendedUse": "V3 battlefield courtyard, road, and grassland surface rendering"
+    },
+    {
+      "id": "proc.environment.crossings-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/RiverCrossingKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original modular timber geometry and generated wood, stone and shallow-water textures.",
+      "intendedUse": "V3 bridge decks and ford markers"
+    },
+    {
+      "id": "proc.environment.woodland-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/WoodlandKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original oak, pine and cypress silhouettes and rock variants at multiple distances.",
+      "intendedUse": "V3 instanced vegetation and rocks"
+    },
+    {
+      "id": "proc.environment.standards-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/FieldStandardsKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original cloth outlines, team markings and procedural heraldic designs.",
+      "intendedUse": "V3 team standards and objective pennants"
     },
     {
       "id": "ext.0ad.antiquity.rome",
@@ -172,6 +244,20 @@
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
       "modifications": "BattleLab adapted the 0 A.D. archer rig, bow/quiver props and 32-frame baked morph clips with a reshaped iron kettle hat (chapel-de-fer), Millennium A.D. face tile adaptation, high-medieval padded gambeson and front/back team-colored surcoat atlas, leather quiver and yew bow repaint, preserving all three measured LOD tiers and floor/stride calibration.",
       "intendedUse": "High medieval archers in BattleLab V3"
+    },
+    {
+      "id": "ext.0ad.medieval.foot_guard",
+      "category": "animated-character",
+      "source": "https://github.com/0ADMods/millenniumad/blob/91636b405ee8d0088ec3a34fba6074dbd5c9d0f3/art/actors/units/norse/infantry_swordsman_e.xml",
+      "sourceManifest": "assets/packs/0ad/millennium/sources.json",
+      "baseSourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/medieval_foot_guard.glb",
+      "sha256": "40b4a5aa96d849ba0da9beaf4d5ffdb7bd27f8638148cf3d2c8e9ba8ffd465a7",
+      "author": "The Council of Modders, Fallen Empire Studio, Scion Development (Millennium A.D.), Stanislas Daniel Claude Dolcini (base shield mesh), Wildfire Games (0 A.D.), BattleLab Contributors (high-medieval great helm, heater shield and surcoat adaptation)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab adapted the 0 A.D. / Millennium A.D. medieval infantry rig and 32-frame baked morph clips into a High Medieval foot guard by reshaping the helmet into a flat-topped cylindrical great helm, narrowing and pointing the round shield into a heater shield across all three LOD tiers, and repainting the embedded 768x512 RGBA atlas with mail hauberk, team-colored heraldic surcoat, leather sword belt with brass buckle, and heraldic heater-shield face while preserving floor/stride calibration and leaving the Norse medieval.glb variant intact.",
+      "intendedUse": "High medieval foot guard (heavy infantry) in BattleLab V3"
     },
     {
       "id": "ext.0ad.fictional.modern_light",
