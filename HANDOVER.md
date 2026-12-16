@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Full-board general · Gemini Neon · 16 December 2026
+
+The owner asked for a general that can see the entire game and make decisions for the whole side. Work on `feat/neon-army-general` against `feat/astra-v3`. The starter `generalView` gives the planner detached snapshots of all groups, visible terrain geometry, clock and objective state. It leaves the existing game unchanged. Run `pnpm exec vitest run tests/army-general-input.test.ts`. Neon owns the next implementation commit on this branch. Connect live planning to accepted orders, movement and feedback in the ordinary Worker. See #25 and the draft PR for the paired District test. Keep the current local commander available as the control.
+
 ## Command playtest 3.11 · 15 December 2026 · paused for the night
 
 The owner requested publication of the checkpoint on the existing private Sites playtest. The service confirmed the update from 9385cc1 on PR #21. The public V2.1 release and Pages are unchanged. The root opens Ridge. Use `?mission=siege_10k&engine=command#setup=7` for the original 10,000-person Siege roster. Older setup imports may still select the marker fixture. Check Mission → Setup → Rules.
