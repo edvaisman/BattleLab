@@ -17,6 +17,7 @@ import {
 import { updateCrews, shareTokens } from './platforms.js';
 import {
   inZone,
+  exitBounds,
   plazaX,
   updateClaims,
   scoreTick,
@@ -316,10 +317,7 @@ export class MissionRules {
       if (g.field) g.field.inside = 0;
       wards?.fill(0);
       let eligible = 0;
-      const exit =
-        f.isRouting && t.enclosure && t.insideFort(g.homeX, g.homeZ)
-          ? t.enclosure.rearZ + 12
-          : Math.sign(g.homeZ || (side === 0 ? 1 : -1)) * (t.halfD - 13);
+      const exit = exitBounds(t, f, g, f.isRouting);
       for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
         const life = unpackLifecycle(w.identityPacked[i]);
         if (life > LifecycleState.ROUTING) continue;
@@ -333,8 +331,8 @@ export class MissionRules {
           busy = true;
         if (life === LifecycleState.ROUTING) {
           if (
-            Math.abs(z - exit) < Math.max(8, f.depth * 0.7) &&
-            Math.abs(x - g.homeX) < Math.max(12, f.width)
+            Math.abs(z - exit.z) < exit.halfZ &&
+            Math.abs(x - exit.x) < exit.halfX
           ) {
             w.identityPacked[i] = withLifecycle(w.identityPacked[i], LifecycleState.WITHDRAWN);
             f.aliveCount--;

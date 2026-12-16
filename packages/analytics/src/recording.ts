@@ -2,6 +2,7 @@ import {
   labels,
   intentLabel,
   currentWidth,
+  withdrawalExits,
   resultText,
   type BattleSimulation,
   type Entry,
@@ -75,6 +76,7 @@ function observe(w: BattleSimulation) {
     present: [...b.present],
     inside: [...b.inside],
     arrived: [...b.arrived],
+    ...(w.mission!.spec.kind === 'withdraw' ? { withdrawn: [...b.withdrawn] } : {}),
     leader: b.leader,
     held: b.held,
     claims: [...b.claims],
@@ -121,8 +123,11 @@ export class Recorder {
     if ((w.tick - this.start) % this.interval !== 0) return;
     // No time limit in last-side-standing games. Keep the opening and a
     // uniform history inside the same motion budget, even after a long run.
-    if (w.mission!.spec.kind === 'deathmatch' && this.samples.length &&
-        (this.samples.length + 2) * this.samples[0].buffer.byteLength > MOTION_BYTES) {
+    if (
+      w.mission!.spec.kind === 'deathmatch' &&
+      this.samples.length &&
+      (this.samples.length + 2) * this.samples[0].buffer.byteLength > MOTION_BYTES
+    ) {
       this.interval *= 2;
       const count = Math.ceil(this.samples.length / 2);
       for (let j = 1; j < count; j++) this.samples[j] = this.samples[j * 2];
@@ -165,7 +170,8 @@ export class Recorder {
         crews: s.groups[f.index].crews.length,
         role: s.groups[f.index].profile.role,
       })),
-      zones: s.score.zones.map(({ x, z, radius }) => ({ x, z, radius })),
+      zones: m.spec.kind === 'withdraw' ? [] : s.score.zones.map(({ x, z, radius }) => ({ x, z, radius })),
+      ...(m.spec.kind === 'withdraw' ? { exits: withdrawalExits(w) } : {}),
       walls: t.fortifications.map(({ x0, x1, z0, z1, id }) => ({ x0, x1, z0, z1, id })),
       blocks: t.blocks.map(({ x, z, halfX, halfZ }) => ({ x, z, halfX, halfZ })),
       width: t.width,

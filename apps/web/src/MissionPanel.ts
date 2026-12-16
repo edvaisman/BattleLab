@@ -259,7 +259,15 @@ export class MissionPanel {
     pick('opponent').onchange = () => this.scenarioInfo();
     pick('count').onchange = () => this.scenarioInfo();
     pick('size').onchange = () => this.scenarioInfo();
-    pick('goal').onchange = () => this.setupDescription();
+    pick('goal').onchange = () => {
+      // A fresh untimed game has no previous duration or claim time to reuse.
+      if (this.setup.mission?.kind === 'deathmatch' && pick('goal').value !== 'deathmatch'
+        && input('limit').value === '1800' && input('sustain').value === '1') {
+        input('limit').value = '360';
+        input('sustain').value = pick('goal').value === 'occupation' ? '60' : '20';
+      }
+      this.setupDescription();
+    };
     input('sustain').oninput = () => this.setupDescription();
     pick('drill').onchange = () => this.drillInfo();
     pick('engine').onchange = () => this.scenarioInfo();
@@ -464,7 +472,7 @@ export class MissionPanel {
       plazas = m.kind === 'plazas',
       exiting = m.kind === 'withdraw';
     const standing = m.kind === 'deathmatch';
-    const metric = standing ? s.present : town || plazas ? s.claims : exiting ? s.withdrawn : s.inside;
+    const metric = standing ? s.present : town || plazas ? s.claims : exiting ? s.withdrawn : m.kind === 'passage' ? s.arrived : s.inside;
     const contested = town ? s.zones.filter((z) => z.ward!.groups.every(Boolean)).length : 0;
     const summary = standing ? s.present.map(count).join(' · ') + ' active' : town
       ? s.claims[0] + '/4 wards' + (s.held ? ' · ' + clock(s.held) : '')
@@ -531,10 +539,10 @@ export class MissionPanel {
               : 'Each group acts on local sightings. Command waits for delayed reports.'),
       );
     }
-    say('measure', standing ? 'Active' : town ? 'Wards' : plazas ? 'Squares' : exiting ? 'Exited' : 'Inside');
+    say('measure', standing ? 'Active' : town ? 'Wards' : plazas ? 'Squares' : exiting ? 'Exited' : m.kind === 'passage' ? 'Arrived' : 'Inside');
     say(
       'map-key',
-      standing ? 'Lines show the selected group’s route.' : town ? 'Gold marks a contested ward. Gray marks an unclaimed ward.' : 'Rings mark the objectives.',
+      standing ? 'Lines show the selected group’s route.' : exiting ? 'Gold boxes show home exits. Select a visiting group to highlight its exit.' : town ? 'Gold marks a contested ward. Gray marks an unclaimed ward.' : 'Rings mark the objectives.',
     );
     const wards = node('wards');
     wards.hidden = !town;
@@ -657,7 +665,7 @@ export class MissionPanel {
         : g.reason + ' · ' + seconds(w.tick - g.since) + ' in this state',
     );
     let inside = 0;
-    const assigned = state.score.zones[g.post];
+    const assigned = m.spec.kind === 'withdraw' ? undefined : state.score.zones[g.post];
     if (assigned) for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
       if (
         unpackLifecycle(w.identityPacked[i]) === LifecycleState.ALIVE &&
@@ -934,9 +942,10 @@ export class MissionPanel {
     visible('sustain', !standing && kind !== 'passage' && kind !== 'withdraw');
     const town = kind === 'occupation',
       multi = kind === 'plazas';
-    visible('x', !standing && !multi && !town);
-    visible('z', !standing && !multi && !town);
-    visible('radius', !standing && !town);
+    const exit = kind === 'withdraw';
+    visible('x', !standing && !multi && !town && !exit);
+    visible('z', !standing && !multi && !town && !exit);
+    visible('radius', !standing && !town && !exit);
     say('hold-label', town ? 'Hold three wards · s' : 'Continuous lead · s');
     if (town || standing) pick('engine').value = 'command-v1';
     pick('engine').disabled = town || standing;

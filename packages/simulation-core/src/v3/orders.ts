@@ -30,7 +30,7 @@ import {
 import { record, type Company, type MissionState } from './state.js';
 import { observe, occupant, report } from './knowledge.js';
 import { request, review } from './schedule.js';
-import { inZone, plazaX, withdrawAt, wardNames } from './objective.js';
+import { exitBounds, inZone, plazaX, withdrawAt, wardNames } from './objective.js';
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 const distance = (f: Group, x: number, z: number) => distance2(x - f.centroidX, z - f.centroidZ);
@@ -535,9 +535,8 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     if (order === 'wait' && g.released) route.phase = 'blocked';
   } else if (order === 'leave' || order === 'return') {
     x = g.homeX;
-    z = order === 'return' ? g.homeZ : Math.sign(g.homeZ || dir) * (t.halfD - 13);
+    z = order === 'return' ? g.homeZ : exitBounds(t, f, g).z;
     route.phase = 'fallback';
-    if (t.enclosure && t.insideFort(g.homeX, g.homeZ) && order === 'leave') z = t.enclosure.rearZ + 12;
   } else if (front && t.hasRiver) {
     const c = assignedBridge(w, g)!;
     const side = Math.sign(g.homeZ - t.getRiverCenterZ(g.homeX));

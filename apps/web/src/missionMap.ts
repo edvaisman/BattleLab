@@ -1,4 +1,9 @@
-import { type BattleSimulation, LifecycleState, unpackLifecycle } from '@battlelab/simulation-core';
+import {
+  type BattleSimulation,
+  LifecycleState,
+  unpackLifecycle,
+  withdrawalExits,
+} from '@battlelab/simulation-core';
 
 /** Spectator only. Map selection never writes to the rules engine. */
 export class MissionMap {
@@ -31,11 +36,18 @@ export class MissionMap {
     const { width, height } = canvas;
     // Fit the actual groups plus the goal at a common scale. A full-map
     // overview would hide most of the courtyard inside an empty margin.
-    const zones = w.mission!.current.score.zones;
+    const exits = withdrawalExits(w);
+    const zones = m.kind === 'withdraw' ? [] : w.mission!.current.score.zones;
     let x0 = zones.length ? zones[0].x - m.radius : 0,
       x1 = zones.length ? zones.at(-1)!.x + m.radius : 0,
       z0 = zones.length ? zones[0].z - m.radius : 0,
       z1 = zones.length ? zones[0].z + m.radius : 0;
+    for (const e of exits) {
+      x0 = Math.min(x0, e.x - e.halfX);
+      x1 = Math.max(x1, e.x + e.halfX);
+      z0 = Math.min(z0, e.z - e.halfZ);
+      z1 = Math.max(z1, e.z + e.halfZ);
+    }
     for (const f of w.formations)
       if (f.aliveCount) {
         x0 = Math.min(x0, f.centroidX - f.width * 0.4);
@@ -72,6 +84,11 @@ export class MissionMap {
     ctx.fillStyle = '#fed67823';
     ctx.strokeStyle = '#f5cd73';
     ctx.lineWidth = 3;
+    for (const e of exits) {
+      ctx.strokeStyle = selected === e.group ? '#fff3c9' : '#f5cd73';
+      ctx.lineWidth = selected === e.group ? 4 : 2;
+      ctx.strokeRect(X(e.x - e.halfX), Y(e.z - e.halfZ), 2 * e.halfX * s, 2 * e.halfZ * s);
+    }
     for (const [i, zone] of zones.entries()) {
       ctx.beginPath();
       const neutral = zone.ward && !zone.ward.groups.every(Boolean) ? '#879293' : '#f5cd73';

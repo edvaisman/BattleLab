@@ -1,4 +1,7 @@
 import type { Mission } from '@battlelab/scenario-schema';
+import type { BattlefieldTerrain } from '@battlelab/terrain';
+import type { BattleSimulation } from '../BattleSimulation.js';
+import type { FormationRuntimeState } from '../types.js';
 
 export type Pair = [number, number];
 export type EndReason =
@@ -145,6 +148,44 @@ export function updateClaims(s: Score, m?: Mission) {
     if (l !== -1) s.claims[l]++;
   }
 }
+/** Scoring, movement and presentation share the same home exits. The
+ * ordinary rendezvous used before departure never scores this objective. */
+export function exitBounds(
+  t: BattlefieldTerrain,
+  f: Pick<FormationRuntimeState, 'armyId' | 'width' | 'depth'>,
+  g: { homeX: number; homeZ: number },
+  leaving = true,
+) {
+  const z =
+    leaving && t.enclosure && t.insideFort(g.homeX, g.homeZ)
+      ? t.enclosure.rearZ + 12
+      : Math.sign(g.homeZ || (f.armyId === 0 ? 1 : -1)) * (t.halfD - 13);
+  return { x: g.homeX, z, halfX: Math.max(12, f.width), halfZ: Math.max(8, f.depth * 0.7) };
+}
+
+/** Clip the drawn portion of each exit to the board. */
+export function withdrawalExits(w: BattleSimulation) {
+  const t = w.terrain,
+    m = w.mission;
+  if (m?.spec.kind !== 'withdraw') return [];
+  return w.formations
+    .filter((f) => !f.armyId)
+    .map((f) => {
+      const b = exitBounds(t, f, m.current.groups[f.index]);
+      const left = Math.max(-t.halfW, b.x - b.halfX);
+      const right = Math.min(t.halfW, b.x + b.halfX);
+      const north = Math.max(-t.halfD, b.z - b.halfZ);
+      const south = Math.min(t.halfD, b.z + b.halfZ);
+      return {
+        group: f.index,
+        x: (left + right) / 2,
+        z: (north + south) / 2,
+        halfX: (right - left) / 2,
+        halfZ: (south - north) / 2,
+      };
+    });
+}
+
 export const withdrawAt = (m: Mission) => Math.round((m.seconds * 20) / 3);
 export function objectiveLeader(s: Score, m: Mission): Leader {
   const [a, b] = s.inside;
