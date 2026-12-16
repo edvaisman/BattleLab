@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_windmill_ridge_flat",
+  "name": "Windmill Ridge · Flat Control (40 vs 500)",
+  "description": "Flat open_plains control (hillHeight = 0) on the exact same seed, rosters, coordinates, and hold clock.",
+  "era": "Fictional crossover",
+  "seed": 480301,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 480302,
+    "hillHeight": 0,
+    "forestDensity": 0.06,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Mounted clubs",
+      "factionId": "steppe_nomads",
+      "primaryColor": "#c44634",
+      "secondaryColor": "#ffe2a8"
+    },
+    {
+      "id": 1,
+      "name": "Forty Marines",
+      "factionId": "cobalt_club",
+      "primaryColor": "#2754a2",
+      "secondaryColor": "#c2e8fd"
+    }
+  ],
+  "formations": [
+    {
+      "id": "wr_1",
+      "name": "Ridge Alpha",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -24,
+      "z": -82,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "wr_2",
+      "name": "Ridge Bravo",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -8,
+      "z": -82,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "wr_3",
+      "name": "Ridge Charlie",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 8,
+      "z": -82,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "wr_4",
+      "name": "Ridge Delta",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 24,
+      "z": -82,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "wr_c1",
+      "name": "Steppe 1",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 125,
+      "x": -90,
+      "z": 75,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "wr_c2",
+      "name": "Steppe 2",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 125,
+      "x": -30,
+      "z": 75,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "wr_c3",
+      "name": "Steppe 3",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 125,
+      "x": 30,
+      "z": 75,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "wr_c4",
+      "name": "Steppe 4",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 125,
+      "x": 90,
+      "z": 75,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "hold",
+    "seconds": 1200,
+    "sustain": 30,
+    "x": 0,
+    "z": -82,
+    "radius": 34,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Flat open_plains control for Windmill Ridge 40 vs 500 on identical seed 480301/480302."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Declared variable: open_plains (hillHeight=0) vs rolling_hills (hillHeight=0.68)."
+    ],
+    "abstractions": [
+      "Uses stock V3 hold rules with zero engine changes."
+    ]
+  }
+}
