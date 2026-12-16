@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_c1_glassworks",
+  "name": "C1 · Glassworks (District Control)",
+  "description": "District control battle around the Glassworks sawtooth workshop block with clear unobstructed worker-court streets.",
+  "era": "Fictional industrial",
+  "seed": 500101,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 500102,
+    "hillHeight": 0,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Kiln Crew",
+      "factionId": "lumen_club",
+      "primaryColor": "#c2410c",
+      "secondaryColor": "#ffedd5"
+    },
+    {
+      "id": 1,
+      "name": "Foundry Watch",
+      "factionId": "cobalt_club",
+      "primaryColor": "#1d4ed8",
+      "secondaryColor": "#dbeafe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "gw_1",
+      "name": "Kiln Squad 1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -60,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "gw_2",
+      "name": "Kiln Squad 2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 60,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "gw_f1",
+      "name": "Watch Squad 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -60,
+      "z": -120,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "gw_f2",
+      "name": "Watch Squad 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 60,
+      "z": -120,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "control",
+    "seconds": 420,
+    "sustain": 25,
+    "x": 0,
+    "z": 0,
+    "radius": 28,
+    "stock": 100,
+    "opening": "contest",
+    "district": true,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Glassworks sawtooth workshop and chimney stay strictly inside unit district block [-0.5, 0.5] bounds with zero false entrances."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Uses stock 24-block V3 district control rules."
+    ],
+    "abstractions": [
+      "Opt-in landmark module; never triggers by scenario name text."
+    ]
+  }
+}
