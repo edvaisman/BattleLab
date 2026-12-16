@@ -8,7 +8,7 @@ import {
   supportsModel,
 } from './catalog.js';
 import { isCapability, capabilityCheck, compatibleRevision, type Capability } from './capabilities.js';
-import { DIRECTIVES, MODEL_NAMES, type ModelId } from './types.js';
+import { DIRECTIVES, GENERAL_MODES, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
 import type {
   ArmyConfig,
   Commanders,
@@ -520,6 +520,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         'version',
         'policy',
         'engine',
+        'generals',
         'revision',
         'authored',
         'requires',
@@ -539,6 +540,16 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       errors,
     );
     if (m.engine !== undefined && m.engine !== 'command-v1') errors.push('Unknown mission engine');
+    if (m.generals !== undefined) {
+      if (
+        !Array.isArray(m.generals) ||
+        m.generals.length !== 2 ||
+        !GENERAL_MODES.includes(m.generals[0] as never) ||
+        !GENERAL_MODES.includes(m.generals[1] as never)
+      ) {
+        errors.push('Expected two valid mission general modes');
+      }
+    }
     if (m.revision !== undefined && !compatibleRevision(m.revision))
       errors.push('Unsupported mission rules revision');
     if (
@@ -615,6 +626,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       version: 3,
       policy: 1,
       ...(m.engine === 'command-v1' ? { engine: m.engine } : {}),
+      ...(Array.isArray(m.generals) && m.generals.length === 2 && GENERAL_MODES.includes(m.generals[0] as never) && GENERAL_MODES.includes(m.generals[1] as never) ? { generals: [m.generals[0] as GeneralMode, m.generals[1] as GeneralMode] as [GeneralMode, GeneralMode] } : {}),
       ...(compatibleRevision(m.revision) ? { revision: m.revision } : {}),
       ...(typeof m.authored === 'string' ? { authored: m.authored } : {}),
       ...(m.requires === undefined ? {} : { requires: requested }),

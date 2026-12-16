@@ -17,6 +17,7 @@
     <p id="m-rule"></p>
     <a id="m-pair" target="_blank" rel="noopener" hidden></a>
     <p id="m-command" class="m-caption" hidden></p>
+    <div id="m-general-decisions" class="m-caption" hidden></div>
     <label id="m-cast-field" hidden>
       Unit appearance
       <select id="m-cast">
@@ -164,6 +165,16 @@
         <label>Rules<select id="m-engine">
           <option value="command-v1">Command trial</option>
           <option value="fixture">Marker fixture</option>
+        </select></label>
+        <label>Side A general<select id="m-gen-0">
+          <option value="legacy">Current commander</option>
+          <option value="full-board">AI general · Full board</option>
+          <option value="fair">AI general · Fair (reports only)</option>
+        </select></label>
+        <label>Side B general<select id="m-gen-1">
+          <option value="legacy">Current commander</option>
+          <option value="full-board">AI general · Full board</option>
+          <option value="fair">AI general · Fair (reports only)</option>
         </select></label>
         <label>Win condition<select id="m-goal"></select></label>
         <label

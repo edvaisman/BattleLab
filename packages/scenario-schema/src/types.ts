@@ -230,6 +230,8 @@ export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs' | 'varia
 export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
 export type Rider = 'outrider' | 'warden';
 export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
+export const GENERAL_MODES = ['legacy', 'full-board', 'fair'] as const;
+export type GeneralMode = (typeof GENERAL_MODES)[number];
 export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS] as const;
 export type Directive = (typeof DIRECTIVES)[number];
 export interface RecordedDirective {
@@ -246,6 +248,8 @@ export interface Mission {
   policy: 1;
   /** Omitted for the original engineering fixture. */
   engine?: 'command-v1';
+  /** Optional per-side army general mode (defaults to legacy commander). */
+  generals?: [GeneralMode, GeneralMode];
   kind: 'control' | 'hold' | 'passage' | 'plazas' | 'withdraw' | 'escort' | 'reinforce' | 'occupation' | 'deathmatch';
   seconds: number;
   sustain: number;

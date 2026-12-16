@@ -386,6 +386,8 @@ export class MissionPanel {
     );
     node('command').hidden = !trial;
     pick('engine').value = s.mission?.engine ?? 'fixture';
+    pick('gen-0').value = s.mission?.generals?.[0] ?? 'legacy';
+    pick('gen-1').value = s.mission?.generals?.[1] ?? 'legacy';
     const card = missionCard(sim);
     say(
       'card-info',
@@ -522,6 +524,31 @@ export class MissionPanel {
     say('rule', s.reason ? compact + '. ' + resultText[s.reason] : explain(m, armies) + key + minimum);
     if (state.command) {
       const h = state.command;
+      const gd = state.generalDecision;
+      const gdEl = node('general-decisions');
+      if (gd && (gd.sides[0].mode !== 'legacy' || gd.sides[1].mode !== 'legacy')) {
+        const lines = gd.sides
+          .map((side, i) => {
+            if (side.mode === 'legacy') return '';
+            const label =
+              side.vision === 'full-board'
+                ? 'AI general · Full board (HQ)'
+                : 'AI general · Fair (reports only)';
+            const recs = side.recipients.length
+              ? ' · Orders: ' +
+                side.recipients
+                  .map((r) => `${r.name}→${r.task}${r.accepted ? '' : ' (declined)'}`)
+                  .join(', ')
+              : '';
+            return `${armies[i]} [${label}]: ${side.goal} (${side.reason}; runner-up: ${side.runnerUp} ${side.runnerUpScore.toFixed(1)})${recs}`;
+          })
+          .filter(Boolean);
+        gdEl.textContent = lines.join(' | ');
+        gdEl.hidden = false;
+      } else {
+        gdEl.textContent = '';
+        gdEl.hidden = true;
+      }
       const revision = h.history
         .slice()
         .reverse()
@@ -925,6 +952,8 @@ export class MissionPanel {
     const m = this.setup.mission!;
     pick('goal').value = m.kind;
     pick('engine').value = m.engine ?? 'fixture';
+    pick('gen-0').value = m.generals?.[0] ?? 'legacy';
+    pick('gen-1').value = m.generals?.[1] ?? 'legacy';
     input('seed').value = String(this.setup.seed);
     input('limit').value = String(m.seconds);
     for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) input(key).value = String(m[key]);
@@ -1039,6 +1068,9 @@ export class MissionPanel {
           townRiders: Number(pick('count').value),
         });
     if (pick('engine').value === 'command-v1') scenario.mission!.engine = 'command-v1';
+    const g0 = pick('gen-0').value as 'legacy' | 'full-board' | 'fair';
+    const g1 = pick('gen-1').value as 'legacy' | 'full-board' | 'fair';
+    if (g0 !== 'legacy' || g1 !== 'legacy') scenario.mission!.generals = [g0, g1];
     return scenario;
   }
   private scenarioInfo() {
@@ -1084,6 +1116,10 @@ export class MissionPanel {
         delete m.engine;
         for (const f of s.formations) delete f.protection;
       }
+      const g0 = pick('gen-0').value as 'legacy' | 'full-board' | 'fair';
+      const g1 = pick('gen-1').value as 'legacy' | 'full-board' | 'fair';
+      if (g0 !== 'legacy' || g1 !== 'legacy') m.generals = [g0, g1];
+      else delete m.generals;
       changeSetupGoal(s, pick('goal').value as Mission['kind']);
       m.opening = pick('opening').value as Mission['opening'];
       m.seconds = input('limit').valueAsNumber;

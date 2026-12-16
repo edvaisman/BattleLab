@@ -11,6 +11,7 @@ import { distance2 } from './numeric.js';
 import { REPORT_DELAY, report } from './knowledge.js';
 import { planPassages, reviewPassages } from './passage.js';
 import { ready, line, assign } from './assignment.js';
+import { isArmyGeneralActive, stepArmyGenerals } from './armyGeneral.js';
 
 /** Initial contracts use deployment, friendly profiles and static ground only.
  * Keep space reserved even for an inactive group. Its turn comes on a report. */
@@ -497,6 +498,7 @@ export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
   report(w, s);
   if (m.kind === 'occupation') return reviewTown(w, s);
   if (w.tick % 20 !== 0) return;
+  stepArmyGenerals(w, s, m);
   if (m.kind === 'deathmatch') {
     organizeTurn(w, s, m);
     return reviewEncounter(w, s);
@@ -571,14 +573,14 @@ export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
       waiting.push(r);
       continue;
     }
-    revise(w, s, side, r, false);
+    if (!isArmyGeneralActive(m, side)) revise(w, s, side, r, false);
   }
   h.dispatches = waiting;
   organizeTurn(w, s, m);
   // The public clock and own arrivals are known. Do not query hidden
   // opponents or the spectator's counts to decide urgency.
   for (const a of [0, 1] as const) {
-    if (m.kind === 'withdraw') continue;
+    if (m.kind === 'withdraw' || isArmyGeneralActive(m, a)) continue;
     const own = w.formations.filter((f) => f.armyId === a && f.aliveCount && !f.isRouting);
     const first = own.find((f) => s.groups[f.index].released && !s.groups[f.index].lock);
     if (!first) continue;

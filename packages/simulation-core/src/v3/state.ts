@@ -303,6 +303,7 @@ export interface Report {
 }
 export type MissionState = ReturnType<typeof initialState> & {
   command?: import('./fieldState.js').Headquarters;
+  generalDecision?: import('./armyGeneral.js').GeneralDecisionState;
 };
 
 export function record(s: MissionState, tick: number, group: number, kind: Entry['kind'], text: string) {
