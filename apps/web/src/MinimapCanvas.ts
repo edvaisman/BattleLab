@@ -6,6 +6,7 @@ import {
   type BattleSimulation,
 } from '@battlelab/simulation-core';
 import { SurfaceType } from '@battlelab/terrain';
+import { LiveMapController, type LiveMapHooks } from './livemap/index.js';
 
 export class MinimapCanvas {
   private readonly canvas: HTMLCanvasElement;
@@ -14,24 +15,54 @@ export class MinimapCanvas {
   private readonly bgCtx: CanvasRenderingContext2D;
   private readonly size = 184;
   private terrainKey = '';
+  readonly liveMap: LiveMapController;
+  private lastSim: BattleSimulation | null = null;
 
-  constructor(canvas: HTMLCanvasElement, onNavigate: (worldX: number, worldZ: number) => void) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    onNavigate: (worldX: number, worldZ: number) => void,
+    liveHooks: LiveMapHooks = {},
+  ) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d')!;
     this.bgCanvas = document.createElement('canvas');
     this.bgCanvas.width = this.size;
     this.bgCanvas.height = this.size;
     this.bgCtx = this.bgCanvas.getContext('2d')!;
+    this.liveMap = new LiveMapController({
+      ...liveHooks,
+      onJumpCamera: (wx, wz) => {
+        if (liveHooks.onJumpCamera) {
+          liveHooks.onJumpCamera(wx, wz);
+        } else if (this.lastSim) {
+          onNavigate(wx / Math.max(1, this.lastSim.terrain.halfW), wz / Math.max(1, this.lastSim.terrain.halfD));
+        }
+      },
+    });
 
     let dragging = false;
     const handlePointer = (e: MouseEvent): void => {
       const rect = this.canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
       const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       const nz = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
       onNavigate(nx * 2 - 1, nz * 2 - 1);
     };
 
     this.canvas.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      if (this.lastSim) {
+        const rect = this.canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const hit = this.liveMap.tapAtScreen(
+            this.lastSim,
+            { width: rect.width, height: rect.height, dpr: window.devicePixelRatio || 1, cameraYawRad: 0 },
+            e.clientX - rect.left,
+            e.clientY - rect.top,
+          );
+          if (hit.hit) return;
+        }
+      }
       dragging = true;
       handlePointer(e);
     });
@@ -101,6 +132,7 @@ export class MinimapCanvas {
     camYaw: number,
     selectedFormationIndex = -1,
   ): void {
+    this.lastSim = sim;
     const ctx = this.ctx;
     const s = this.size;
     const t = sim.terrain;

@@ -333,15 +333,25 @@ class BattleLabApp {
     quality.addEventListener('change', applyQuality);
     applyQuality();
     this.chart = new TelemetryChart(el<HTMLCanvasElement>('telemetry-chart'));
-    this.minimap = new MinimapCanvas(el<HTMLCanvasElement>('minimap-canvas'), (nx, nz) => {
-      if (!this.sim) return;
-      if (this.renderer.cameraController.locked) this.setCameraMode('free');
-      this.renderer.cameraController.focusPoint(
-        nx * this.sim.terrain.halfW,
-        nz * this.sim.terrain.halfD,
-        this.sim.terrain,
-      );
-    });
+    this.minimap = new MinimapCanvas(
+      el<HTMLCanvasElement>('minimap-canvas'),
+      (nx, nz) => {
+        if (!this.sim) return;
+        if (this.renderer.cameraController.locked) this.setCameraMode('free');
+        this.renderer.cameraController.focusPoint(
+          nx * this.sim.terrain.halfW,
+          nz * this.sim.terrain.halfD,
+          this.sim.terrain,
+        );
+      },
+      {
+        onSelectGroup: (index) => {
+          this.selectedFormationIndex = index;
+          this.syncFormationList();
+          this.syncSelectedFormationInspector();
+        },
+      },
+    );
 
     this.populateStaticControls();
     this.bindUiEvents();
