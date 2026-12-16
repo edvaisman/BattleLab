@@ -9,6 +9,7 @@ import {
   createComparison,
   isMissionId,
   ladderSizes,
+  townSizes,
   parseScenarioJson,
   serializeScenario,
   validateScenario,
@@ -30,6 +31,8 @@ export const opponents = {
 
 export function presetOptions(s: ScenarioV1): MissionOptions {
   const count = s.formations.reduce((n, f) => n + f.count, 0);
+  if (s.id === 'v3_bellstone')
+    return { townRiders: s.formations.reduce((n, f) => n + (f.armyId === 0 ? f.count : 0), 0) };
   if (s.id === 'v3_district')
     return {
       large: count === 4000,
@@ -92,6 +95,7 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
                   : undefined,
             opponent: opponent as Opponent,
             opponents: n,
+            townRiders: q.has('size') ? n : undefined,
           });
   if (q.has('engine')) {
     if (q.get('engine') !== 'command') throw new Error('Unknown mission engine');
@@ -160,13 +164,17 @@ export function presetLink(base: string, s: ScenarioV1) {
   if (s.mission?.engine) root.searchParams.set('engine', 'command');
   const custom = comparisonId(s);
   if (custom) root.searchParams.set('case', custom);
-  const { large, opponent, opponents, district, bridge, outriders } = custom
+  const { large, opponent, opponents, district, bridge, outriders, townRiders } = custom
     ? ({} as MissionOptions)
     : presetOptions(s);
   if (bridge) root.searchParams.set('bridge', '1');
   if (outriders) root.searchParams.set('outriders', '1');
   if (district) root.searchParams.set('district', district);
   if (large) root.searchParams.set('large', '1');
+  if (id === 'bellstone') {
+    if (!townRiders || !townSizes.some((n) => n === townRiders)) return null;
+    if (townRiders !== 1000) root.searchParams.set('size', String(townRiders));
+  }
   if (id === 'relay') {
     if (opponent !== 'mounted' && opponent) root.searchParams.set('opponent', opponent);
     if (opponents && opponents !== 250 && opponent !== 'peer')

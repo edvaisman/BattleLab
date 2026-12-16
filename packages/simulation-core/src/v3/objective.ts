@@ -11,6 +11,10 @@ export type EndReason =
   | 'alone'
   | 'disengaged'
   | 'plazas'
+  | 'occupation'
+  | 'protected'
+  | 'unopposed'
+  | 'insufficient'
   | 'withdraw'
   | 'escort'
   | 'reinforce';
@@ -21,6 +25,7 @@ export interface Zone {
   radius: number;
   inside: Pair;
   leader: Leader;
+  ward?: { groups: Pair; held: number };
 }
 export interface Score {
   leader: Leader;
@@ -28,6 +33,7 @@ export interface Score {
   inside: Pair;
   arrived: Pair;
   present: Pair;
+  eligibleGroups?: Pair;
   peak: Pair;
   withdrawn: Pair;
   zones: Zone[];
@@ -40,6 +46,30 @@ export interface Score {
   reason: EndReason | null;
 }
 export const plazaX = [-120, -60, 60, 120] as const;
+export const wardNames = ['Northwest', 'Northeast', 'Southwest', 'Southeast'] as const;
+export const wardIndex = (x: number, z: number) => (x >= 0 ? 1 : 0) + (z >= 0 ? 2 : 0);
+export const WARD_ENTRY_TICKS = 120;
+export const townQuorum = (initial: number) => Math.max(3, Math.ceil(initial * 0.4));
+
+/** Each group can contest one ward, on the strength of its members on the
+ * ground. A split group gets no vote until it has a unique main presence. */
+export function townPresence(counts: readonly number[], initial: number) {
+  const most = Math.max(...counts);
+  if (most < townQuorum(initial)) return -1;
+  const pick = counts.indexOf(most);
+  return counts.lastIndexOf(most) === pick ? pick : -1;
+}
+/** Movement through an intersection is not an established presence. Keep
+ * each group's uninterrupted dwell on its own snapshot, including on seek. */
+export function establishWard(g: { presence?: { ward: number; since: number } }, here: number, tick: number) {
+  if (here < 0) {
+    delete g.presence;
+    return false;
+  }
+  if (g.presence?.ward !== here) g.presence = { ward: here, since: tick };
+  return tick - g.presence.since >= WARD_ENTRY_TICKS;
+}
+
 export function newScore(m?: Mission): Score {
   return {
     leader: -1,
@@ -47,18 +77,29 @@ export function newScore(m?: Mission): Score {
     inside: [0, 0],
     arrived: [0, 0],
     present: [0, 0],
+    ...(m?.kind === 'occupation' ? { eligibleGroups: [0, 0] as Pair } : {}),
     peak: [0, 0],
     withdrawn: [0, 0],
     claims: [0, 0],
-    zones: m
-      ? (m.kind === 'plazas' ? plazaX : [m.x]).map((x) => ({
-          x,
-          z: m.z,
-          radius: m.radius,
-          inside: [0, 0],
-          leader: -1,
-        }))
-      : [],
+    zones:
+      m?.kind === 'occupation'
+        ? wardNames.map((_, i) => ({
+            x: (i % 2 ? 1 : -1) * m.radius,
+            z: (i < 2 ? -1 : 1) * m.radius,
+            radius: m.radius,
+            inside: [0, 0] as Pair,
+            leader: -1 as const,
+            ward: { groups: [0, 0] as Pair, held: 0 },
+          }))
+        : m
+          ? (m.kind === 'plazas' ? plazaX : [m.x]).map((x) => ({
+              x,
+              z: m.z,
+              radius: m.radius,
+              inside: [0, 0],
+              leader: -1,
+            }))
+          : [],
     requiredGroup: -1,
     requiredCount: 0,
     requiredInside: 0,
@@ -68,7 +109,13 @@ export function newScore(m?: Mission): Score {
   };
 }
 
-export function inZone(m: Pick<Mission, 'x' | 'z' | 'radius'>, x: number, z: number) {
+export function inZone(m: Pick<Mission, 'x' | 'z' | 'radius'> & Pick<Zone, 'ward'>, x: number, z: number) {
+  if (m.ward)
+    return (
+      Math.abs(x - m.x) <= m.radius &&
+      Math.abs(z - m.z) <= m.radius &&
+      wardIndex(x, z) === wardIndex(m.x, m.z)
+    );
   return (x - m.x) ** 2 + (z - m.z) ** 2 <= m.radius * m.radius;
 }
 export function lead(a: number, b: number): Leader {
@@ -83,6 +130,12 @@ export function quorum(s: Score) {
 export function updateClaims(s: Score, m?: Mission) {
   s.claims[0] = s.claims[1] = 0;
   for (const z of s.zones) {
+    if (z.ward) {
+      const [a, b] = z.ward.groups;
+      z.leader = a && !b ? 0 : b && !a ? 1 : -1;
+      if (z.leader !== -1) s.claims[z.leader]++;
+      continue;
+    }
     const l =
       (m?.kind === 'hold' || m?.kind === 'control') && Math.max(...z.inside) < quorum(s)
         ? -1
@@ -94,7 +147,7 @@ export function updateClaims(s: Score, m?: Mission) {
 export const withdrawAt = (m: Mission) => Math.round((m.seconds * 20) / 3);
 export function objectiveLeader(s: Score, m: Mission): Leader {
   const [a, b] = s.inside;
-  if (m.kind === 'plazas') return s.claims[0] >= 3 ? 0 : s.claims[1] >= 3 ? 1 : -1;
+  if (m.kind === 'plazas' || m.kind === 'occupation') return s.claims[0] >= 3 ? 0 : s.claims[1] >= 3 ? 1 : -1;
   if (m.kind === 'escort') return s.cartInside && a >= 5 ? 0 : -1;
   if (m.kind === 'reinforce')
     return s.requiredCount > 0 && s.requiredInside >= s.requiredCount && a > s.requiredInside ? 0 : -1;
@@ -114,6 +167,24 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
   }
   s.peak[0] = Math.max(a, s.peak[0]);
   s.peak[1] = Math.max(b, s.peak[1]);
+  if (m.kind === 'occupation') {
+    // The third longest ongoing claim. Substituting another neighborhood
+    // cannot transfer time already earned in a different part of town.
+    for (const z of s.zones) z.ward!.held = z.leader === 0 ? z.ward!.held + 1 : 0;
+    s.held = s.zones.map((z) => z.ward!.held).sort((a, b) => b - a)[2];
+    s.leader = current;
+    if (s.held >= m.sustain * 20) return finish(0, 'occupation');
+    const [visitors, home] = s.eligibleGroups!;
+    const defending = s.zones.some((z) => z.ward!.groups[1] > 0);
+    // A side must still occupy the town to win. End a resolved game when
+    // the other side can no longer field the groups needed to contest it.
+    if (!home && visitors < 3) return finish(2, 'insufficient');
+    if (!home && current === 0) return finish(0, 'unopposed');
+    if (visitors < 3 && defending) return finish(1, 'protected');
+    if (tick >= m.seconds * 20)
+      return defending ? finish(1, 'denied') : finish(2, a || b ? 'expired' : 'empty');
+    return;
+  }
   if (current < 0 || current !== s.leader) s.held = 0;
   s.leader = current;
   if (current !== -1) s.held++;
@@ -136,6 +207,10 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
   return finish(2, current === -1 ? 'contested' : 'expired');
 }
 export const resultText: Record<EndReason, string> = {
+  insufficient: 'Neither side has enough groups left to claim the town.',
+  unopposed: 'The visitors secured three wards and no defending squad could still contest them.',
+  protected: 'The garrison still occupies the town and too few visiting groups remain to hold three wards.',
+  occupation: 'The visitors held three town wards without opposition for the full interval.',
   capture: 'Continuous control reached the required time.',
   plazas: 'Three or more squares stayed under control for the full interval.',
   withdraw: 'At least 60% of the original visitors reached their exit.',

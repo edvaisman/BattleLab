@@ -620,7 +620,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       ...(m.requires === undefined ? {} : { requires: requested }),
       kind: option(
         m.kind,
-        ['control', 'hold', 'passage', 'plazas', 'withdraw', 'escort', 'reinforce'],
+        ['control', 'hold', 'passage', 'plazas', 'withdraw', 'escort', 'reinforce', 'occupation'],
         'mission.kind',
         errors,
       ),
@@ -645,8 +645,22 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       (!mission.district || mission.x !== 0 || mission.z !== 0 || mission.radius > 24)
     )
       errors.push('Four squares require a district centered on 0, 0 and a radius up to 24');
-    if (mission.kind !== 'plazas' && orders.some((o) => o.order.startsWith('plaza-')))
-      errors.push('Square orders require the four-square mission');
+    if (mission.kind === 'occupation') {
+      if (!mission.engine || !mission.district || mission.x || mission.z || mission.radius !== 60)
+        errors.push(
+          'Town occupation needs the command engine and the district grid centered at 0, 0 with 60-unit half wards',
+        );
+      if (formations.filter((f) => !f.armyId && f.count >= 3).length < 3)
+        errors.push('Provide three visiting groups of at least three people to occupy three wards');
+      if (!formations.some((f) => f.armyId === 1 && f.count >= 3))
+        errors.push('Provide a defending group of at least three people');
+    }
+    if (
+      mission.kind !== 'plazas' &&
+      mission.kind !== 'occupation' &&
+      orders.some((o) => o.order.startsWith('plaza-'))
+    )
+      errors.push('Area orders require a four-square or town mission');
     const visitors = formations.filter((f) => f.armyId === 0);
     if (
       mission.kind === 'escort' &&

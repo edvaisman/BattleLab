@@ -675,7 +675,20 @@
               segment(b.x0, b.z0, b.x1, b.z1, '#b8b4a0', Math.max(3, 3 * scale));
             }
           for (const [i, b] of data.zones.entries()) {
-            const c = colors[f.zoneLead[i]] || '#f6ce80';
+            const c = colors[f.zoneLead[i]] || (f.wards && !f.wards[i].contested ? '#879293' : '#f6ce80');
+            if (data.kind === 'occupation') {
+              ctx.beginPath();
+              ctx.rect(X(b.x-b.radius), Z(b.z-b.radius), 2*b.radius*scale, 2*b.radius*scale);
+              ctx.fillStyle=c+'24';
+              ctx.fill();
+              ctx.lineWidth=2;
+              ctx.strokeStyle=c;
+              ctx.stroke();
+              ctx.font='bold 14px system-ui';
+              ctx.fillStyle='#fff9d9';
+              ctx.fillText(['NW','NE','SW','SE'][i], X(b.x-b.radius)+6,Z(b.z-b.radius)+19);
+              continue;
+            }
             circle(X(b.x), Z(b.z), b.radius * scale, c + '1e', c, 2);
             if (data.zones.length > 1) {
               ctx.font = 'bold 14px system-ui';
@@ -779,20 +792,23 @@
           const key = n + '-' + selected;
           if (key !== lastKey) {
             lastKey = key;
+            const town = data.kind === 'occupation';
+            const measure = town ? f.claims : f.inside;
             for (const i of [0, 1]) {
-              text('inside' + i, nf.format(f.inside[i]) + ' inside');
+              text('inside' + i, nf.format(measure[i]) + (town ? ' wards' : ' inside'));
               text('present' + i, nf.format(f.present[i]) + ' present');
             }
-            const total = f.inside[0] + f.inside[1];
+            const total = measure[0] + measure[1];
             $('balance').style.background = total ? colors[1] : '#475559';
             $('adv').style.background = colors[0];
-            $('adv').style.width = (total ? (100 * f.inside[0]) / total : 0) + '%';
+            $('adv').style.width = (total ? (100 * measure[0]) / total : 0) + '%';
             text(
               'lead',
               f.winner >= 0
                 ? f.winner === 2
                   ? 'Draw'
                   : A[f.winner].name + ' won'
+                : town ? f.claims[0] + ' of 4 wards taken · ' + f.wards.filter(w => w.contested).length + ' contested'
                 : data.kind === 'plazas'
                   ? f.claims.join(' – ') + ' squares'
                   : data.kind === 'passage'
@@ -807,7 +823,7 @@
             );
             text(
               'result',
-              f.result || (f.leader < 0 ? 'No control time' : (f.held / rate).toFixed(1) + ' s held'),
+              f.result || (town ? 'Three-ward hold · '+(f.held / rate).toFixed(1)+' / '+data.sustain+'s' : f.leader < 0 ? 'No control time' : (f.held / rate).toFixed(1) + ' s held'),
             );
             const unit = G[selected],
               front = b[h + 11],

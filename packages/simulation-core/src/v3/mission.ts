@@ -15,7 +15,18 @@ import {
   type FormationRuntimeState as Group,
 } from '../types.js';
 import { updateCrews, shareTokens } from './platforms.js';
-import { inZone, plazaX, updateClaims, scoreTick, resultText, type Pair } from './objective.js';
+import {
+  inZone,
+  plazaX,
+  updateClaims,
+  scoreTick,
+  resultText,
+  wardIndex,
+  townPresence,
+  townQuorum,
+  establishWard,
+  type Pair,
+} from './objective.js';
 import { headquarters, createFieldGroup } from './fieldState.js';
 import { CommandCombat } from './combat.js';
 import { initializeCommand } from './commander.js';
@@ -150,7 +161,7 @@ export class MissionRules {
       !f.aliveCount ||
       f.isRouting ||
       !DIRECTIVES.includes(order) ||
-      (order.startsWith('plaza-') && this.spec.kind !== 'plazas') ||
+      (order.startsWith('plaza-') && this.spec.kind !== 'plazas' && this.spec.kind !== 'occupation') ||
       orders.some((o) => o.tick === w.tick + 1 && o.group === f.id && o.order === 'leave')
     )
       return false;
@@ -278,7 +289,12 @@ export class MissionRules {
     const a = w.kinematicsA;
     score.present[0] = score.present[1] = score.inside[0] = score.inside[1] = 0;
     score.requiredInside = 0;
-    for (const zone of score.zones) zone.inside[0] = zone.inside[1] = 0;
+    for (const zone of score.zones) {
+      zone.inside[0] = zone.inside[1] = 0;
+      if (zone.ward) zone.ward.groups[0] = zone.ward.groups[1] = 0;
+    }
+    if (score.eligibleGroups) score.eligibleGroups.fill(0);
+    const wards = m.kind === 'occupation' ? [0, 0, 0, 0] : null;
     const cart = m.kind === 'escort' ? s.groups[score.requiredGroup].crews[0] : null;
     score.cartInside = !!cart && cart.active >= 2 && inZone(m, cart.x, cart.z);
     let strip = 0,
@@ -288,6 +304,8 @@ export class MissionRules {
       const g = s.groups[f.index],
         side = f.armyId;
       if (g.field) g.field.inside = 0;
+      wards?.fill(0);
+      let eligible = 0;
       const exit =
         f.isRouting && t.enclosure && t.insideFort(g.homeX, g.homeZ)
           ? t.enclosure.rearZ + 12
@@ -330,9 +348,30 @@ export class MissionRules {
           Math.abs(x - claim.centerX) < claim.length * 0.5
         )
           strip++;
-        const zone = score.zones[score.zones.length === 1 ? 0 : x < -90 ? 0 : x < 0 ? 1 : x < 90 ? 2 : 3];
-        if ((x - zone.x) ** 2 + (z - zone.z) ** 2 <= (zone.radius + 20) ** 2) this.flags[i] |= IN_RANGE;
+        if (wards) {
+          if (this.carried[i] || f.isRouting) continue;
+          eligible++;
+        }
+        const zi = wards
+          ? wardIndex(x, z)
+          : score.zones.length === 1
+            ? 0
+            : x < -90
+              ? 0
+              : x < 0
+                ? 1
+                : x < 90
+                  ? 2
+                  : 3;
+        const zone = score.zones[zi];
+        if (
+          wards
+            ? Math.max(Math.abs(x - zone.x), Math.abs(z - zone.z)) <= zone.radius + 20
+            : (x - zone.x) ** 2 + (z - zone.z) ** 2 <= (zone.radius + 20) ** 2
+        )
+          this.flags[i] |= IN_RANGE;
         if (!inZone(zone, x, z)) continue;
+        if (wards) wards[zi]++;
         if (g.field && !this.carried[i] && zone === score.zones[g.post]) g.field.inside++;
         zone.inside[side]++;
         if (f.index === score.requiredGroup) score.requiredInside++;
@@ -341,6 +380,11 @@ export class MissionRules {
           score.arrived[side]++;
           this.flags[i] |= VISITED;
         }
+      }
+      if (wards) {
+        if (eligible >= townQuorum(f.initialCount)) score.eligibleGroups![side]++;
+        const here = townPresence(wards, f.initialCount);
+        if (establishWard(g, here, w.tick)) score.zones[here].ward!.groups[side]++;
       }
     }
     s.stripNeeded = active ? stripMinimum(mobile, claim.length) : 0;
@@ -388,7 +432,7 @@ export class MissionRules {
         'score',
         (score.leader < 0 ? 'No clear lead' : w.scenario.armies[score.leader === 0 ? 0 : 1].name + ' leads') +
           ' · ' +
-          score.inside.join(' / '),
+          (m.kind === 'occupation' ? score.claims : score.inside).join(' / '),
       );
     if (score.reason) {
       w.winnerArmyId = score.winner;

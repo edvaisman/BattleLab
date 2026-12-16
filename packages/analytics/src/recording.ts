@@ -78,6 +78,9 @@ function observe(w: BattleSimulation) {
     held: b.held,
     claims: [...b.claims],
     zoneLead: b.zones.map((z) => z.leader),
+    ...(b.eligibleGroups
+      ? { wards: b.zones.map((z) => ({ contested: z.ward!.groups.every(Boolean), held: z.ward!.held })) }
+      : {}),
     open: w.terrain.fortifications.filter((g) => g.breached).map((g) => g.id),
     winner: b.winner,
     result: b.reason ? resultText[b.reason] : '',

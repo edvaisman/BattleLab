@@ -34,8 +34,8 @@ export class MissionMap {
     const zones = w.mission!.current.score.zones;
     let x0 = zones[0].x - m.radius,
       x1 = zones.at(-1)!.x + m.radius,
-      z0 = m.z - m.radius,
-      z1 = m.z + m.radius;
+      z0 = zones[0].z - m.radius,
+      z1 = zones.at(-1)!.z + m.radius;
     for (const f of w.formations)
       if (f.aliveCount) {
         x0 = Math.min(x0, f.centroidX - f.width * 0.4);
@@ -74,16 +74,29 @@ export class MissionMap {
     ctx.lineWidth = 3;
     for (const [i, zone] of zones.entries()) {
       ctx.beginPath();
-      ctx.arc(X(zone.x), Y(zone.z), s * zone.radius, 0, Math.PI * 2);
+      const neutral = zone.ward && !zone.ward.groups.every(Boolean) ? '#879293' : '#f5cd73';
+      const edge = zone.leader === -1 ? neutral : colors[zone.leader];
+      if (zone.ward) {
+        ctx.rect(X(zone.x - zone.radius), Y(zone.z - zone.radius), 2 * s * zone.radius, 2 * s * zone.radius);
+        ctx.fillStyle = edge + '32';
+      } else ctx.arc(X(zone.x), Y(zone.z), s * zone.radius, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = zone.leader === -1 ? '#f5cd73' : colors[zone.leader];
+      ctx.strokeStyle = edge;
       ctx.stroke();
       if (zones.length > 1) {
         ctx.save();
         ctx.textAlign = 'center';
         ctx.fillStyle = '#fff0cd';
         ctx.font = 'bold 19px system-ui';
-        ctx.fillText('ABCD'[i], X(zone.x), Y(zone.z - zone.radius) - 5);
+        if (zone.ward) {
+          const left = zone.x < 0;
+          ctx.textAlign = left ? 'right' : 'left';
+          ctx.fillText(
+            ['NW', 'NE', 'SW', 'SE'][i],
+            X(zone.x + (left ? -1 : 1) * zone.radius) + (left ? -7 : 7),
+            Y(zone.z) + 6,
+          );
+        } else ctx.fillText('ABCD'[i], X(zone.x), Y(zone.z - zone.radius) - 5);
         ctx.restore();
       }
     }

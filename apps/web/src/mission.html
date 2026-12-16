@@ -30,14 +30,20 @@
         </div>
         <div class="m-track"><i></i><i></i></div>
         <strong id="m-lead"></strong>
+        <div id="m-wards" hidden aria-label="Town wards">
+          <div><b>Northwest</b><span></span></div>
+          <div><b>Northeast</b><span></span></div>
+          <div><b>Southwest</b><span></span></div>
+          <div><b>Southeast</b><span></span></div>
+        </div>
         <p id="m-reached"></p>
         <p id="m-entrance"></p>
       </div>
     </div>
     <button id="m-inspect" class="m-wide" type="button"></button>
     <p class="m-caption">
-      Tap a group on the map to inspect it. Rings mark the objectives. A dotted line shows the selected
-      group’s next move.
+      Tap a group on the map to inspect it. <span id="m-map-key">Rings mark the objectives.</span>
+      The dotted line shows the selected group’s next move.
     </p>
     <div class="m-rule-line"></div>
     <details id="m-card">
@@ -136,7 +142,7 @@
           >Time limit · s<input id="m-limit" type="number" step="1" min="10" max="1800" inputmode="numeric"
         /></label>
         <label
-          >Continuous lead · s<input
+          ><span id="m-hold-label">Continuous lead · s</span><input
             id="m-sustain"
             type="number"
             step="1"

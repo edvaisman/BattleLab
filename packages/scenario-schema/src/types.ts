@@ -245,7 +245,7 @@ export interface Mission {
   policy: 1;
   /** Omitted for the original engineering fixture. */
   engine?: 'command-v1';
-  kind: 'control' | 'hold' | 'passage' | 'plazas' | 'withdraw' | 'escort' | 'reinforce';
+  kind: 'control' | 'hold' | 'passage' | 'plazas' | 'withdraw' | 'escort' | 'reinforce' | 'occupation';
   seconds: number;
   sustain: number;
   x: number;

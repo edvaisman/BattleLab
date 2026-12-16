@@ -8,6 +8,7 @@ import {
   createComparison,
   hasComparison,
   ladderSizes,
+  townSizes,
   missionCards,
   missionVariant,
   validateScenario,
@@ -28,6 +29,9 @@ import {
   LifecycleState,
   unpackLifecycle,
   quorum,
+  WARD_ENTRY_TICKS,
+  wardNames,
+  townQuorum,
   squareAmount,
   resultText,
   type BattleSimulation,
@@ -129,6 +133,15 @@ type Hooks = {
 
 function explain(m: Mission, side: string[]) {
   const margin = 'A lead requires over 10% more people inside. A tie resets the timer.';
+  if (m.kind === 'occupation')
+    return (
+      side[0] +
+      ' must hold the same three wards for ' +
+      m.sustain +
+      ' seconds. A defending squad contests its ward even when outnumbered. ' +
+      side[1] +
+      ' wins by keeping a presence in town until time runs out.'
+    );
   if (m.kind === 'plazas')
     return 'Lead in three of four squares at once for ' + m.sustain + ' seconds. ' + margin;
   if (m.kind === 'escort')
@@ -235,7 +248,6 @@ export class MissionPanel {
     options('rider', roles);
     options('preset', Object.fromEntries(missionCards.map((c) => [c.id, c.name])));
     options('opponent', opponents);
-    options('count', Object.fromEntries(ladderSizes.map((n) => [n, count(n)])));
     pick('preset').onchange = () => this.loadOptions(false);
     pick('opponent').onchange = () => this.scenarioInfo();
     pick('count').onchange = () => this.scenarioInfo();
@@ -413,11 +425,14 @@ export class MissionPanel {
       s = state.score;
     const armies = w.scenario.armies.map((a) => a.name);
     const lead = s.leader === -1 ? 'Contested' : armies[s.leader];
-    const plazas = m.kind === 'plazas',
+    const town = m.kind === 'occupation',
+      plazas = m.kind === 'plazas',
       exiting = m.kind === 'withdraw';
-    const metric = plazas ? s.claims : exiting ? s.withdrawn : s.inside;
-    const summary =
-      m.kind === 'passage'
+    const metric = town || plazas ? s.claims : exiting ? s.withdrawn : s.inside;
+    const contested = town ? s.zones.filter((z) => z.ward!.groups.every(Boolean)).length : 0;
+    const summary = town
+      ? s.claims[0] + '/4 wards' + (s.held ? ' · ' + clock(s.held) : '')
+      : m.kind === 'passage'
         ? count(s.arrived[0]) + ' / ' + count(Math.ceil(state.initial[0] / 2)) + ' reached'
         : exiting
           ? count(s.withdrawn[0]) + ' / ' + count(Math.ceil(state.initial[0] * 0.6)) + ' out'
@@ -475,10 +490,36 @@ export class MissionPanel {
           ' command changes. ' +
           (revision
             ? clock(revision.tick) + ' · ' + w.formations[revision.group].name + ' · ' + revision.text
-            : 'Each group acts on local sightings. Command waits for delayed reports.'),
+            : town
+              ? 'Groups watch their streets. Command assigns reserves as control changes.'
+              : 'Each group acts on local sightings. Command waits for delayed reports.'),
       );
     }
-    say('measure', plazas ? 'Squares' : exiting ? 'Exited' : 'Inside');
+    say('measure', town ? 'Wards' : plazas ? 'Squares' : exiting ? 'Exited' : 'Inside');
+    say(
+      'map-key',
+      town ? 'Gold marks a contested ward. Gray marks an unclaimed ward.' : 'Rings mark the objectives.',
+    );
+    const wards = node('wards');
+    wards.hidden = !town;
+    if (town)
+      for (const [i, z] of s.zones.entries()) {
+        const block = wards.children[i] as HTMLElement;
+        const competing = z.ward!.groups.every(Boolean);
+        const color =
+          z.leader === -1 ? (competing ? '#f6c573' : '#879293') : this.setup.armies[z.leader].primaryColor;
+        block.style.setProperty('--ward-color', color);
+        block.querySelector('span')!.textContent =
+          z.leader === 0
+            ? 'Taken · ' + clock(z.ward!.held)
+            : z.leader === 1
+              ? 'Defended'
+              : competing
+                ? 'Contested'
+                : z.inside[0] + z.inside[1]
+                  ? 'Entering'
+                  : 'Vacant';
+      }
     const bars = node('score').querySelectorAll<HTMLElement>('i');
     for (const a of [0, 1] as const) {
       say('side' + a, armies[a]);
@@ -489,27 +530,35 @@ export class MissionPanel {
     const progress = s.leader === -1 ? lead : lead + ' leads · ' + seconds(s.held);
     say(
       'lead',
-      exiting || m.kind === 'passage'
-        ? summary
-        : m.kind === 'escort'
-          ? (s.cartInside ? 'Staffed cart inside' : 'Waiting for cart') + ' · ' + seconds(s.held)
-          : m.kind === 'reinforce'
-            ? s.requiredInside + ' / ' + s.requiredCount + ' reserves · ' + seconds(s.held)
-            : !metric[0] && !metric[1]
-              ? plazas
-                ? 'No squares held'
-                : 'Empty circle'
-              : minimum && Math.max(...metric) < quorum(s)
-                ? 'Need ' + count(quorum(s)) + ' inside'
-                : progress,
+      town
+        ? s.claims[0] >= 3
+          ? 'Occupation · ' + clock(s.held) + ' of ' + clock(m.sustain * 20)
+          : summary + ' taken · ' + contested + ' contested'
+        : exiting || m.kind === 'passage'
+          ? summary
+          : m.kind === 'escort'
+            ? (s.cartInside ? 'Staffed cart inside' : 'Waiting for cart') + ' · ' + seconds(s.held)
+            : m.kind === 'reinforce'
+              ? s.requiredInside + ' / ' + s.requiredCount + ' reserves · ' + seconds(s.held)
+              : !metric[0] && !metric[1]
+                ? plazas
+                  ? 'No squares held'
+                  : 'Empty circle'
+                : minimum && Math.max(...metric) < quorum(s)
+                  ? 'Need ' + count(quorum(s)) + ' inside'
+                  : progress,
     );
     say(
       'reached',
-      plazas
-        ? s.zones.map((p, i) => 'ABCD'[i] + ' ' + p.inside.join('/')).join(' · ')
-        : exiting
-          ? 'Still present ' + s.present.map(count).join(' / ')
-          : 'Ever inside ' + s.arrived.map(count).join(' / '),
+      town
+        ? 'To establish control, keep 40% of a group (at least three) in one ward for ' +
+            WARD_ENTRY_TICKS / 20 +
+            's. A group counts in one ward at a time.'
+        : plazas
+          ? s.zones.map((p, i) => 'ABCD'[i] + ' ' + p.inside.join('/')).join(' · ')
+          : exiting
+            ? 'Still present ' + s.present.map(count).join(' / ')
+            : 'Ever inside ' + s.arrived.map(count).join(' / '),
     );
     const walls = w.terrain.fortifications,
       n = walls.filter((b) => b.breached).length;
@@ -556,7 +605,9 @@ export class MissionPanel {
           ? 'Withdrew'
           : 'Out of play'
         : g.field
-          ? (activity[g.intent] ?? labels[g.intent])
+          ? m.spec.kind === 'occupation' && g.intent === 'contest'
+            ? 'Contest the ward'
+            : (activity[g.intent] ?? labels[g.intent])
           : labels[g.intent],
     );
     say(
@@ -576,6 +627,7 @@ export class MissionPanel {
     for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
       if (
         unpackLifecycle(w.identityPacked[i]) === LifecycleState.ALIVE &&
+        (!assigned.ward || (!m.carried[i] && !f.isRouting)) &&
         inZone(assigned, w.kinematicsA[i * 4], w.kinematicsA[i * 4 + 1])
       )
         inside++;
@@ -733,6 +785,22 @@ export class MissionPanel {
               : 'relief for ' + w.formations[dispatch.source].name + '.')
         : '',
       g.preceding >= 0 ? 'Waiting for ' + w.formations[g.preceding].name + ' to clear the passage.' : '',
+      assigned.ward
+        ? (g.released ? 'Assigned to ' + wardNames[g.post] : 'In reserve') +
+          ' · needs ' +
+          townQuorum(f.initialCount) +
+          ' together for ' +
+          WARD_ENTRY_TICKS / 20 +
+          's.' +
+          (g.presence
+            ? ' ' +
+              wardNames[g.presence.ward] +
+              ' · ' +
+              (w.tick - g.presence.since >= WARD_ENTRY_TICKS
+                ? 'established.'
+                : seconds(w.tick - g.presence.since) + ' in place.')
+            : '')
+        : '',
       m.spec.kind === 'plazas' ? 'Square ' + 'ABCD'[g.post] + ' · ' + g.reassignments + ' changes.' : '',
       state.paths.pending[f.index] >= 0
         ? 'Route queued for ' + seconds(w.tick - state.paths.pending[f.index]) + '.'
@@ -779,7 +847,12 @@ export class MissionPanel {
       w.winnerArmyId >= 0 ||
       (review ? state.delivered : m.spec.orders.length) >= 512;
     this.dialog.querySelectorAll<HTMLButtonElement>('[data-order]').forEach((b) => {
-      b.hidden = b.dataset.order!.startsWith('plaza-') && m.spec.kind !== 'plazas';
+      if (b.dataset.order!.startsWith('plaza-')) {
+        const ward = m.spec.kind === 'occupation',
+          code = b.dataset.order!.at(-1)!;
+        b.hidden = !ward && m.spec.kind !== 'plazas';
+        b.textContent = ward ? wardNames['abcd'.indexOf(code)] : 'Square ' + code.toUpperCase();
+      }
       b.disabled = disable || (!review && pending.some((o) => o.tick === w.tick + 1 && o.order === 'leave'));
     });
   }
@@ -821,13 +894,18 @@ export class MissionPanel {
   private setupDescription() {
     const kind = pick('goal').value as Mission['kind'];
     visible('sustain', kind !== 'passage' && kind !== 'withdraw');
-    const multi = kind === 'plazas';
-    visible('x', !multi);
-    visible('z', !multi);
+    const town = kind === 'occupation',
+      multi = kind === 'plazas';
+    visible('x', !multi && !town);
+    visible('z', !multi && !town);
+    visible('radius', !town);
+    say('hold-label', town ? 'Hold three wards · s' : 'Continuous lead · s');
+    if (town) pick('engine').value = 'command-v1';
+    pick('engine').disabled = town;
     input('radius').max = multi ? '24' : '110';
     if (multi && input('radius').valueAsNumber > 24) input('radius').value = '20';
     for (const o of pick('goal').options)
-      if (o.value === 'plazas') o.disabled = !this.setup.mission!.district;
+      if (o.value === 'plazas' || o.value === 'occupation') o.disabled = !this.setup.mission!.district;
     say(
       'setup-rule',
       explain(
@@ -880,7 +958,15 @@ export class MissionPanel {
       opt.district ??
       (overlay ? overlay + (opt.large ? '-large' : '') : extra && opt.large ? 'large' : 'standard');
     pick('opponent').value = opt.opponent ?? 'mounted';
-    pick('count').value = String(opt.opponents ?? 250);
+    const town = card === 'bellstone';
+    options(
+      'count',
+      Object.fromEntries(
+        (town ? townSizes : ladderSizes).map((n) => [n, count(n) + (town ? ' riders' : '')]),
+      ),
+    );
+    pick('count').value = String(town ? (opt.townRiders ?? 1000) : (opt.opponents ?? 250));
+    if (!pick('count').value) pick('count').value = town ? '1000' : '250';
     visible('size', !!extra || variants.length > 0);
     visible('opponent', card === 'relay');
     this.scenarioInfo();
@@ -902,13 +988,14 @@ export class MissionPanel {
                 : undefined,
           opponent: pick('opponent').value as Opponent,
           opponents: Number(pick('count').value),
+          townRiders: Number(pick('count').value),
         });
     if (pick('engine').value === 'command-v1') scenario.mission!.engine = 'command-v1';
     return scenario;
   }
   private scenarioInfo() {
     const id = pick('preset').value;
-    visible('count', id === 'relay' && pick('opponent').value !== 'peer');
+    visible('count', id === 'bellstone' || (id === 'relay' && pick('opponent').value !== 'peer'));
     const s = this.fresh();
     say(
       'overview-text',
@@ -918,9 +1005,11 @@ export class MissionPanel {
         ' groups. ' +
         (s.mission?.engine
           ? 'Command trial. ' +
-            (id === 'relay'
-              ? 'Each modern member starts with 24 shots at full supply. No external support.'
-              : 'Groups coordinate using local sightings and delayed reports.')
+            (id === 'bellstone'
+              ? s.description
+              : id === 'relay'
+                ? 'Each modern member starts with 24 shots at full supply. No external support.'
+                : 'Groups coordinate using local sightings and delayed reports.')
           : s.description),
     );
   }
@@ -953,6 +1042,7 @@ export class MissionPanel {
       for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) m[key] = input(key).valueAsNumber;
       if (m.kind === 'passage' || m.kind === 'withdraw') m.sustain = Math.min(m.seconds, m.sustain);
       if (m.kind === 'plazas') m.x = m.z = 0;
+      if (m.kind === 'occupation') Object.assign(m, { engine: 'command-v1', x: 0, z: 0, radius: 60 });
       s.seed = input('seed').valueAsNumber;
     }
     const result = validateScenario(s);

@@ -67,6 +67,8 @@ export interface Company {
   stateChanges: number;
   orders: number;
   post: number;
+  /** Observed physical presence, separate from the assigned ward. */
+  presence?: { ward: number; since: number };
   /** Dense courtyard assignment and a friendly post taken over, if any. */
   courtyard: boolean;
   covering: number;
