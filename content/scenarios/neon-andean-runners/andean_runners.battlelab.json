@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_andean_runners_ridge",
+  "name": "Andean Highland Runners · Ridge Relay",
+  "description": "Two textile-led foot courier teams race across passable rolling_hills terrain to hold the central ridge relay post.",
+  "era": "Fictional highland",
+  "seed": 450201,
+  "terrain": {
+    "preset": "rolling_hills",
+    "size": "medium",
+    "seed": 450202,
+    "hillHeight": 0.48,
+    "forestDensity": 0.05,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Saffron Runners",
+      "factionId": "lumen_club",
+      "primaryColor": "#d97706",
+      "secondaryColor": "#fef3c7"
+    },
+    {
+      "id": 1,
+      "name": "Indigo Runners",
+      "factionId": "cobalt_club",
+      "primaryColor": "#1d4ed8",
+      "secondaryColor": "#dbeafe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "ar_s1",
+      "name": "South Relay 1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -26,
+      "z": 74,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "ar_s2",
+      "name": "South Relay 2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 26,
+      "z": 74,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "ar_n1",
+      "name": "North Relay 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -26,
+      "z": -74,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "ar_n2",
+      "name": "North Relay 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 26,
+      "z": -74,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "control",
+    "seconds": 480,
+    "sustain": 25,
+    "x": 0,
+    "z": 0,
+    "radius": 30,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Fictional ridge relay inspired by Andean woven unku tunics and highland foot-runner routes."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Visual references: Met Museum / Textile Museum geometric Andean unku tunics; Guaman Poma 1615 runner satchel silhouettes."
+    ],
+    "abstractions": [
+      "Avoids ceremonial emblems; uses simple geometric cloth bands and stock passable rolling_hills terrain."
+    ]
+  }
+}
