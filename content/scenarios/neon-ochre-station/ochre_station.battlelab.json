@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_c4_ochre_station",
-  "name": "C4 · Ochre Station (District Cart Escort)",
+  "name": "Ochre Station (District Cart Escort)",
   "description": "Stock cart-escort mission along the clear central avenue past the Ochre Station terracotta depot; roadway and goal circle stay physically clear.",
   "era": "Fictional modern",
   "seed": 500401,
@@ -101,7 +101,10 @@
     "stock": 100,
     "opening": "contest",
     "district": true,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

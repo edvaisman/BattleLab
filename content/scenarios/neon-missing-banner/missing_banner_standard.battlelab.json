@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_d2_missing_banner_standard",
-  "name": "D2 · The Missing Banner (Standard Arrival)",
+  "name": "The Missing Banner (Standard Arrival)",
   "description": "Reinforce mission where only real members of the designated Missing Banner Reserve company advance the required arrival count.",
   "era": "Fictional modern",
   "seed": 510201,
@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": false,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

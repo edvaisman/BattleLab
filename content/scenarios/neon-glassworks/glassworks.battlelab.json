@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_c1_glassworks",
-  "name": "C1 · Glassworks (District Control)",
+  "name": "Glassworks (District Control)",
   "description": "District control battle around the Glassworks sawtooth workshop block with clear unobstructed worker-court streets.",
   "era": "Fictional industrial",
   "seed": 500101,
@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": true,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_c3_hill_observatory",
-  "name": "C3 · Hill Observatory (Two-Team Hill Relay)",
+  "name": "Hill Observatory (Two-Team Hill Relay)",
   "description": "Two teams contest a rolling_hills ridge relay with a distant domed observatory, wind vane, and survey stones beyond the ridge.",
   "era": "Fictional modern",
   "seed": 500301,
@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": false,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

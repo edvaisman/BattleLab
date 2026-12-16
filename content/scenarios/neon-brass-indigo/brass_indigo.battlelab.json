@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_b4_brass_indigo",
-  "name": "B4 · Brass and Indigo (Timed Junction)",
+  "name": "Brass and Indigo (Timed Junction)",
   "description": "Two fictional 19th-century parade companies in two-tone coats and high shakos contest a timed road junction.",
   "era": "Fictional 19th-century",
   "seed": 490401,
@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": false,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

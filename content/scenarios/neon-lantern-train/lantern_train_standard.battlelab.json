@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_d3_lantern_train_standard",
-  "name": "D3 · Lantern Train (Standard Escort)",
+  "name": "Lantern Train (Standard Escort)",
   "description": "Escort game for the Lantern Relay clubs using a stock staffed cart (platforms: 1) and genuine V3 cart eligibility.",
   "era": "Fictional modern",
   "seed": 510301,
@@ -101,7 +101,10 @@
     "stock": 100,
     "opening": "contest",
     "district": false,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

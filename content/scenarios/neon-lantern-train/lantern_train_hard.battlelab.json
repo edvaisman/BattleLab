@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_d3_lantern_train_hard",
-  "name": "D3 · Lantern Train (Heavy Resistance)",
+  "name": "Lantern Train (Heavy Resistance)",
   "description": "Harder escort increasing Valley Wardens from 32 to 48 defenders across the same wooded road.",
   "era": "Fictional modern",
   "seed": 510301,
@@ -101,7 +101,10 @@
     "stock": 100,
     "opening": "contest",
     "district": false,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

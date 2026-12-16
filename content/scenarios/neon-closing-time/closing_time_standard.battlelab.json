@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_d4_closing_time_standard",
-  "name": "D4 · Closing Time (Standard)",
+  "name": "Closing Time (Standard)",
   "description": "Urban withdrawal on the 24-block district with a tighter 300s clock (vs 420s in D1) toward the north avenue exit (0, -120).",
   "era": "Fictional modern",
   "seed": 510401,
@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": true,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_c2_white_cliffs",
-  "name": "C2 · White Cliffs (Timed Coastal Exit)",
+  "name": "White Cliffs (Timed Coastal Exit)",
   "description": "Timed withdrawal toward the cliff-top daymark exit on clear open terrain; coastal headland sits cleanly outside playable bounds.",
   "era": "Fictional modern",
   "seed": 500201,
@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": false,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

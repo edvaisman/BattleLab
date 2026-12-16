@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_d1_last_ferry_hard",
-  "name": "D1 · The Last Ferry (High Pressure)",
+  "name": "The Last Ferry (High Pressure)",
   "description": "Harder difficulty increasing River Patrol from 32 to 48 defenders while keeping the same ferry exit and river seed.",
   "era": "Fictional modern",
   "seed": 510101,
@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": false,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

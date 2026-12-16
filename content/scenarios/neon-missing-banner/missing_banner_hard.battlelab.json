@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_d2_missing_banner_delayed",
-  "name": "D2 · The Missing Banner (Delayed Reserve)",
+  "name": "The Missing Banner (Delayed Reserve)",
   "description": "Delayed variant starting the designated Missing Banner Reserve further back (z=128) against 48 Ridge Guard.",
   "era": "Fictional modern",
   "seed": 510201,
@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": false,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

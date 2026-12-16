@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_d4_closing_time_hard",
-  "name": "D4 · Closing Time (Curfew Rush)",
+  "name": "Closing Time (Curfew Rush)",
   "description": "Tighter curfew variant increasing Market Wardens from 28 to 44 across the 24-block town.",
   "era": "Fictional modern",
   "seed": 510401,
@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": true,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

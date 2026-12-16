@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": true,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_b2_sahel_caravan",
-  "name": "B2 · Sahel Caravan (Mounted Relay)",
+  "name": "Sahel Caravan (Mounted Relay)",
   "description": "Opt-in medieval West African textile rider and caparisoned mount kit in a moving mounted relay.",
   "era": "Fictional medieval",
   "seed": 490201,
@@ -96,7 +96,10 @@
     "stock": 100,
     "opening": "contest",
     "district": false,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

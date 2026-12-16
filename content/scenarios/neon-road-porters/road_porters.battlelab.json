@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_b3_road_porters",
-  "name": "B3 · Rain on the Tōkaidō (Village Relay)",
+  "name": "Rain on the Tōkaidō (Village Relay)",
   "description": "Early modern woven-hat porters with tied travel loads contesting a rainy village relay distinct from the Heian festival.",
   "era": "Fictional early modern",
   "seed": 490301,
@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": false,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [

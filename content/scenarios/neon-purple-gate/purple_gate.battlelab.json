@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_b1_purple_gate",
-  "name": "B1 · The Purple Gate (Town Approach Control)",
+  "name": "The Purple Gate (Town Approach Control)",
   "description": "Opt-in Middle Byzantine court guard appearance contesting a town-approach banner control mission against an existing stock cast.",
   "era": "Fictional medieval",
   "seed": 490101,
@@ -100,7 +100,10 @@
     "stock": 100,
     "opening": "contest",
     "district": true,
-    "orders": []
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16"
   },
   "historicalNote": {
     "facts": [
