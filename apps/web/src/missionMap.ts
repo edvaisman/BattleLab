@@ -7,10 +7,12 @@ import {
 
 /** Spectator only. Map selection never writes to the rules engine. */
 export class MissionMap {
+  private destinations: Array<{ x: number; y: number; radius: number }> = [];
   private points: Array<{ x: number; y: number; id: number }> = [];
   constructor(
     private readonly canvas: HTMLCanvasElement,
     choose: (index: number) => void,
+    chooseGoal?: (post: number) => void,
   ) {
     canvas.onclick = (e) => {
       const rect = canvas.getBoundingClientRect();
@@ -24,6 +26,11 @@ export class MissionMap {
           best = point.id;
           distance = d;
         }
+      }
+      if (chooseGoal && distance > 18 ** 2) {
+        const hit = this.destinations.findIndex((z) => Math.hypot(x - z.x, y - z.y) <= z.radius);
+        if (hit >= 0) return chooseGoal(hit);
+        if (distance > 32 ** 2) return;
       }
       if (best >= 0) choose(best);
     };
@@ -89,6 +96,8 @@ export class MissionMap {
       ctx.lineWidth = selected === e.group ? 4 : 2;
       ctx.strokeRect(X(e.x - e.halfX), Y(e.z - e.halfZ), 2 * e.halfX * s, 2 * e.halfZ * s);
     }
+    this.destinations = zones.length === 4 ?
+      zones.map((z) => ({ x: X(z.x), y: Y(z.z), radius: s*z.radius })) : [];
     for (const [i, zone] of zones.entries()) {
       ctx.beginPath();
       const neutral = zone.ward && !zone.ward.groups.every(Boolean) ? '#879293' : '#f5cd73';

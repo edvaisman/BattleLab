@@ -1,0 +1,162 @@
+#briefing.folded.has-mission:has(#command-open:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) 90px 82px;
+  width: min(472px, calc(100vw - 684px));
+}
+#briefing.has-mission:not(.folded) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+}
+#briefing.has-mission:not(.folded) :is(#brief-toggle, #brief-content),
+#take-command-hud {
+  grid-column: 1/-1;
+}
+#briefing #command-open {
+  border: 0;
+  border-right: 1px solid var(--border-brass);
+  box-shadow: inset 0 -3px var(--cmd-team);
+  background: #d4b87b0a;
+  color: #f3ce8c;
+  padding: 0 6px;
+  min-height: 44px;
+  font-weight: 600;
+}
+#briefing:not(.folded) #command-open {
+  border-bottom: 1px solid var(--border-brass);
+}
+#briefing #command-open[aria-expanded='true'] {
+  background: #4b3e2e;
+}
+#take-command-hud {
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--border-brass);
+  background: linear-gradient(130deg, #1e242c, #131820);
+  font-size: 13px;
+}
+#take-command-hud .cmd-row,
+#cmd-groups {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+#cmd-groups {
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-bottom: 3px;
+}
+#take-command-hud :is(select, button, summary) {
+  min-height: 42px;
+  border: 1px solid #ffffff28;
+  border-radius: 8px;
+  color: #eeeae2;
+  background: #ffffff09;
+  font: inherit;
+  padding: 6px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#take-command-hud select {
+  flex: 1;
+  min-width: 0;
+  color-scheme: dark;
+  text-overflow: ellipsis;
+  background: #232931;
+}
+#take-command-hud button[aria-pressed='true'] {
+  border-color: #e5c58e;
+  color: #ffe5b6;
+  background: #a4815033;
+}
+#take-command-hud #cmd-send {
+  background: linear-gradient(#f5d699, #dfb875);
+  color: #18191b;
+  font-weight: 650;
+  min-width: 100px;
+}
+#take-command-hud :disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#take-command-hud :focus-visible {
+  outline: 2px solid #f3cd8e;
+  outline-offset: -3px;
+}
+#take-command-hud p {
+  color: #c3c8ce;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+#take-command-hud p:empty {
+  display: none;
+}
+#cmd-plans,
+#cmd-log,
+#m-general-decisions {
+  white-space: pre-line;
+}
+#cmd-player .cmd-row + .cmd-row {
+  margin-top: 5px;
+}
+#take-command-hud #cmd-result {
+  color: #eed29f;
+}
+#cmd-map {
+  width: 100%;
+  display: block;
+  border-radius: 7px;
+  max-height: 22vh;
+  margin-bottom: 8px;
+  touch-action: manipulation;
+}
+#take-command-hud summary {
+  border: 0;
+  background: none;
+  color: #efcf9d;
+  padding: 11px 0;
+}
+#cmd-history .cmd-row {
+  flex-wrap: wrap;
+}
+#cmd-log {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#cmd-history {
+  border-top: 1px solid #ffffff18;
+}
+#cmd-history:not([open]) {
+  margin-bottom: -8px;
+}
+@media (max-width: 1000px), (max-height: 530px) {
+  #briefing.folded.has-mission:has(#command-open:not([hidden])) {
+    width: min(484px, calc(100vw - 14px));
+    grid-template-columns: minmax(0, 1fr) 78px 76px;
+  }
+  #take-command-hud {
+    padding: 8px 10px;
+  }
+}
+@container (max-width:391px) {
+  #briefing.folded.has-mission #mission-open {
+    padding: 7px 9px;
+    gap: 5px;
+    font-size: 11px;
+  }
+  #briefing.folded.has-mission #mission-open::after {
+    display: none;
+  }
+  #take-command-hud {
+    font-size: 12px;
+  }
+}
+/* Leave the camera target visible while giving orders in the open desktop view. */
+@media (min-width: 951px) and (min-height: 531px) {
+  #app:has(#left-drawer.collapsed) #briefing.folded.has-mission:has(#take-command-hud:not([hidden])) {
+    left: 12px;
+    transform: none;
+    width: min(424px, calc(50vw - 24px));
+  }
+}

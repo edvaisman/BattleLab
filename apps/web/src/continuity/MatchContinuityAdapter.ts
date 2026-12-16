@@ -53,6 +53,8 @@ export interface MatchCapabilities {
 
 export interface ContinuityUiState {
   selectedSide: ArmyId | null;
+  controlledSide?: ArmyId | null;
+  selectedGroupIds?: string[];
   selectedGroupId: string | null;
   paused: boolean;
   layout: 'compact' | 'full';
@@ -91,6 +93,7 @@ export class MatchContinuityAdapter {
   private readonly branches: ArchivedBranch[] = [];
   private readonly memoryFallback = new Map<string, string>();
   private graphicsLost = false;
+  private nextBranch = 1;
   private uiState: ContinuityUiState = {
     selectedSide: null,
     selectedGroupId: null,
@@ -99,11 +102,11 @@ export class MatchContinuityAdapter {
   };
 
   getUiState(): ContinuityUiState {
-    return { ...this.uiState };
+    return structuredClone(this.uiState);
   }
 
   setUiState(patch: Partial<ContinuityUiState>): void {
-    this.uiState = { ...this.uiState, ...patch };
+    this.uiState = { ...this.uiState, ...structuredClone(patch) };
   }
 
   getLastValidSession(): ContinuitySession | null {
@@ -118,9 +121,15 @@ export class MatchContinuityAdapter {
     return this.graphicsLost;
   }
 
-  onGraphicsContextLost(sim: BattleSimulation): ContinuityResult<ContinuitySession> {
+  // In the live UI the pause message checkpoints the actual Worker. Avoid
+  // taking a second checkpoint from a partial, interpolated display copy.
+  suspendGraphics() {
     this.graphicsLost = true;
     this.uiState.paused = true;
+  }
+
+  onGraphicsContextLost(sim: BattleSimulation): ContinuityResult<ContinuitySession> {
+    this.suspendGraphics();
     if (sim.mission && sim.tick > 0 && sim.winnerArmyId < 0) {
       return this.saveCheckpoint(sim);
     }
@@ -132,7 +141,7 @@ export class MatchContinuityAdapter {
   }
 
   /** Honest, typed capability matrix read strictly from validated setup + live state. */
-  describeCapabilities(sim: BattleSimulation): MatchCapabilities {
+  describeCapabilities(sim: BattleSimulation, last = sim.historyStats.last): MatchCapabilities {
     const m = sim.scenario.mission;
     const isV3 = !!m && !!sim.mission;
     const isCommandTrial = isV3 && m.engine === 'command-v1';
@@ -153,8 +162,12 @@ export class MatchContinuityAdapter {
     }
 
     const ended = sim.winnerArmyId >= 0;
-    const canOrder = !ended;
-    const orderReason = ended ? 'Match has ended; start a replay or branch to issue new orders' : 'Ready';
+    const canOrder = !ended && !this.graphicsLost;
+    const orderReason = this.graphicsLost
+      ? 'Graphics are unavailable'
+      : ended
+        ? 'Replay or branch before issuing orders'
+        : 'Ready';
 
     const supportsZones = m.kind === 'plazas' || m.kind === 'occupation';
     const legalDirectives: Directive[] = ['join', 'hold', 'return', 'leave', 'release'];
@@ -169,17 +182,20 @@ export class MatchContinuityAdapter {
       isCommandTrial,
       canIssueOrders: { available: canOrder, reason: orderReason },
       canCheckpoint: {
-        available: sim.tick > 0 && !ended,
-        reason: ended
-          ? 'Completed match is saved as a replay rather than a live checkpoint'
-          : sim.tick === 0
-            ? 'Advance at least one tick before saving a live checkpoint'
-            : 'Ready to save live checkpoint',
+        available: sim.tick > 0 && !ended && sim.tick >= last,
+        reason:
+          sim.tick < last
+            ? 'Return to live play before saving a checkpoint'
+            : ended
+              ? 'A completed match can be saved as a replay'
+              : sim.tick === 0
+                ? 'Advance at least one tick before saving a live checkpoint'
+                : 'Ready to save live checkpoint',
       },
       canFork: {
-        available: sim.tick < sim.historyStats.last,
+        available: sim.tick < last,
         reason:
-          sim.tick < sim.historyStats.last
+          sim.tick < last
             ? 'Ready to fork a new timeline from tick ' + sim.tick
             : 'Scrub to an earlier tick in review before forking',
       },
@@ -188,36 +204,74 @@ export class MatchContinuityAdapter {
     };
   }
 
-  /** Issue an ordinary dated order with duplicate-input, empty-selection, and withdrawn guards. */
+  /** Identical preview and acceptance checks on the display copy and Worker.
+   * A scrubbed history ignores orders that would be removed on acceptance. */
+  reasonUnavailable(
+    sim: BattleSimulation,
+    groupId: string | null,
+    order: Directive,
+    last = sim.historyStats.last,
+    controlledSide: ArmyId | null = null,
+  ): string | null {
+    const caps = this.describeCapabilities(sim, last);
+    if (!caps.canIssueOrders.available) return caps.canIssueOrders.reason;
+    if (!groupId) return 'No group selected';
+    if (!DIRECTIVES.includes(order) || !caps.legalDirectives.includes(order))
+      return caps.directiveReasons[order] ?? 'Unsupported order for this setup';
+    const f = sim.formations.find((form) => form.id === groupId);
+    if (!f) return 'Selected group not found in active setup';
+    if (controlledSide !== null && f.armyId !== controlledSide) return 'Belongs to opposing side';
+    if (!f.aliveCount) return 'No remaining members';
+    if (f.isRouting) return 'Group is retreating or withdrawn';
+    const mission = sim.mission!;
+    if (mission.current.groups[f.index].rally?.phase === 'reforming') return 'Re-forming ranks';
+    const review = sim.tick < last;
+    const orders = mission.spec.orders;
+    if ((review ? mission.current.delivered : orders.length) >= 512) return 'Replay limit reached';
+    if (!review) {
+      for (let i = orders.length - 1; i >= 0 && orders[i].tick > sim.tick; i--) {
+        const pending = orders[i];
+        if (pending.tick !== sim.tick + 1 || pending.group !== groupId) continue;
+        if (pending.order === 'leave') return 'Withdrawal already ordered';
+        if (pending.order === order) return 'Duplicate order already queued for tick ' + (sim.tick + 1);
+        break;
+      }
+    }
+    return null;
+  }
+
   issueOrder(
     sim: BattleSimulation,
     groupId: string | null,
     order: Directive,
   ): ContinuityResult<{ tick: number; groupId: string; order: Directive }> {
-    const caps = this.describeCapabilities(sim);
-    if (!caps.canIssueOrders.available) return { ok: false, error: caps.canIssueOrders.reason };
-    if (!groupId) return { ok: false, error: 'No group selected' };
-    if (!DIRECTIVES.includes(order) || !caps.legalDirectives.includes(order)) {
-      return { ok: false, error: caps.directiveReasons[order] ?? 'Unsupported order for this setup' };
-    }
-    const f = sim.formations.find((form) => form.id === groupId);
-    if (!f) return { ok: false, error: 'Selected group not found in active setup' };
-    if (!f.aliveCount) return { ok: false, error: 'Selected group has no remaining members (withdrawn/defeated)' };
-    if (f.isRouting) return { ok: false, error: 'Selected group is retreating and cannot accept orders' };
-
-    // Deduplicate identical pending order on the very same next tick
-    const duplicate = sim.mission!.spec.orders.some(
-      (o) => o.tick === sim.tick + 1 && o.group === f.id && o.order === order,
+    const error = this.reasonUnavailable(
+      sim,
+      groupId,
+      order,
+      sim.historyStats.last,
+      this.uiState.controlledSide,
     );
-    if (duplicate) {
-      return { ok: false, error: 'Duplicate order already queued for tick ' + (sim.tick + 1) };
-    }
-
+    if (error) return { ok: false, error };
+    const f = sim.formations.find((form) => form.id === groupId)!;
+    const review = sim.tick < sim.historyStats.last;
+    const previous = review ? this.snapshotBranch(sim, 'Before order') : undefined;
     const accepted = sim.mission!.queue(sim, f.index, order);
     if (!accepted) return { ok: false, error: 'Order rejected by mission validator' };
-    this.uiState.selectedGroupId = f.id;
-    this.uiState.selectedSide = f.armyId;
+    if (previous) this.retain(previous);
+    // A batch may end with a different member than the one in focus.
+    // Preserve the field/inspector selection when the live UI owns it.
+    if (!this.uiState.selectedGroupIds) {
+      this.uiState.selectedGroupId = f.id;
+      this.uiState.selectedSide = f.armyId;
+    }
     return { ok: true, value: { tick: sim.tick + 1, groupId: f.id, order } };
+  }
+
+  /** The live Worker uses Recovery's existing slot, with no second full-world
+   * digest or localStorage copy on each periodic save. */
+  capture(sim: BattleSimulation) {
+    return checkpoint(sim, this.getUiState());
   }
 
   /** Save a live checkpoint (e.g. on tab hide / pause) without mutating simulation state.
@@ -225,7 +279,7 @@ export class MatchContinuityAdapter {
   saveCheckpoint(sim: BattleSimulation): ContinuityResult<ContinuitySession> {
     const caps = this.describeCapabilities(sim);
     if (!caps.canCheckpoint.available) return { ok: false, error: caps.canCheckpoint.reason };
-    const cp = checkpoint(sim);
+    const cp = this.capture(sim);
     const session: ContinuitySession = {
       mode: 'checkpoint',
       checkpoint: cp,
@@ -250,7 +304,9 @@ export class MatchContinuityAdapter {
     try {
       const sim = new BattleSimulation(structuredClone(session.checkpoint.scenario), false);
       sim.resumeMission(session.checkpoint.snapshot);
-      this.uiState = { ...session.ui };
+      if (sim.getStateDigest() !== session.digest || sim.mission!.spec.orders.length !== session.ordersCount)
+        return { ok: false, error: 'Checkpoint and order tape do not describe the same game' };
+      this.uiState = structuredClone(session.checkpoint.ui ?? session.ui);
       return { ok: true, value: { mode: 'checkpoint', sim, ui: this.getUiState() } };
     } catch (err) {
       return {
@@ -293,7 +349,10 @@ export class MatchContinuityAdapter {
   }
 
   /** Non-destructive scrub to an earlier tick in history (preserves future orders and history). */
-  scrubToTick(sim: BattleSimulation, targetTick: number): ContinuityResult<{ tick: number; preservedOrders: number }> {
+  scrubToTick(
+    sim: BattleSimulation,
+    targetTick: number,
+  ): ContinuityResult<{ tick: number; preservedOrders: number }> {
     if (!sim.mission) return { ok: false, error: 'Scrubbing requires a V3 mission' };
     const ordersBefore = sim.mission.spec.orders.length;
     try {
@@ -311,34 +370,47 @@ export class MatchContinuityAdapter {
     if (sim.tick >= sim.historyStats.last) {
       return { ok: false, error: 'Scrub to an earlier tick before forking' };
     }
-    const archived: ArchivedBranch = {
-      id: 'branch-' + (this.branches.length + 1) + '-t' + sim.tick,
-      label,
-      divergenceTick: sim.tick,
-      createdAtTick: sim.historyStats.last,
-      orders: structuredClone(sim.mission.spec.orders),
-      portableJson: this.exportPortableReplayJson(sim),
-    };
-    this.branches.push(archived);
-    if (this.branches.length > MAX_RETAINED_BRANCHES) this.branches.shift();
+    const archived = this.snapshotBranch(sim, label);
+    this.retain(archived);
     sim.branchHere();
     return { ok: true, value: archived };
   }
 
+  private snapshotBranch(sim: BattleSimulation, label: string): ArchivedBranch {
+    return {
+      id: 'branch-' + this.nextBranch++ + '-t' + sim.tick,
+      label,
+      divergenceTick: sim.tick,
+      createdAtTick: sim.historyStats.last,
+      orders: structuredClone(sim.mission!.spec.orders),
+      portableJson: this.exportPortableReplayJson(sim),
+    };
+  }
+
+  private retain(archived: ArchivedBranch) {
+    this.branches.push(archived);
+    if (this.branches.length > MAX_RETAINED_BRANCHES) this.branches.shift();
+  }
+
   safeWriteStorage(key: string, value: string): boolean {
-    this.memoryFallback.set(key, value);
     try {
       if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis && globalThis.localStorage) {
         globalThis.localStorage.setItem(key, value);
+        this.memoryFallback.delete(key);
         return true;
       }
     } catch {
       // Quota or security refusal: portable in-memory fallback retained
     }
+    this.memoryFallback.delete(key);
+    if (this.memoryFallback.size >= MAX_RETAINED_BRANCHES)
+      this.memoryFallback.delete(this.memoryFallback.keys().next().value!);
+    this.memoryFallback.set(key, value);
     return false;
   }
 
   safeReadStorage(key: string): string | null {
+    if (this.memoryFallback.has(key)) return this.memoryFallback.get(key)!;
     try {
       if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis && globalThis.localStorage) {
         const v = globalThis.localStorage.getItem(key);

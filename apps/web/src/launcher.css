@@ -532,3 +532,39 @@
     padding-block: 2px;
   }
 }
+
+.launch-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#battle-launcher .launch-heading h1 { margin: 0; white-space: nowrap; }
+#battle-launcher .launch-heading #launch-role {
+  width: auto;
+  max-width: 55%;
+  min-width: 0;
+  min-height: 42px;
+  height: 42px;
+  font-size: 13px;
+  color: var(--accent-brass-bright, #f0cd8b);
+  text-overflow: ellipsis;
+  padding-inline: 10px 22px;
+  border: 1px solid #a78a5f66;
+  background-color: #bc904317;
+}
+@media (max-width: 360px) {
+  #battle-launcher .launch-heading h1 { font-size: 20px; }
+}
+#battle-launcher #launch-continue {
+  position:absolute;
+  right:12px;
+  top:12px;
+  background:#17221ef5;
+  box-shadow:0 2px 10px #131a18aa;
+  color:#f4d195;
+  border-color:#d9b67988;
+  font-size:13px;
+  font-weight:600;
+  z-index:1;
+}

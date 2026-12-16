@@ -122,6 +122,14 @@ async function run(engine) {
     await tap('[data-page=settings]');
     assert.ok(await p.locator('#m-radius').isHidden());
     assert.ok(await p.locator('#m-limit').isHidden());
+    assert.equal(await p.locator('.m-scroll > section:visible').count(), 1);
+    assert.ok(await p.locator('#mission-settings').isVisible());
+    // Setup is intentionally locked once a battle starts.
+    assert.ok(await p.isDisabled('#m-goal'));
+    await tap('#mission-close');
+    await tap('#reset-btn');
+    await tap('#mission-open');
+    await tap('[data-page=settings]');
     await p.selectOption('#m-goal', 'hold');
     assert.equal(await p.inputValue('#m-limit'), '360');
     assert.equal(await p.inputValue('#m-sustain'), '20');
@@ -136,6 +144,7 @@ async function run(engine) {
     assert.equal(await p.isChecked('#m-cover'), false);
     await tap('#mission-open');
     assert.equal(await p.textContent('#m-kind'), 'Defend the town');
+    for (const side of [0, 1]) assert.equal(await p.inputValue('#m-gen-' + side), 'fair');
     await tap('#mission-close');
     await p.selectOption('#preset-select', 'new');
     await p.selectOption('#launch-map', 'neon_salt_plain_standard');

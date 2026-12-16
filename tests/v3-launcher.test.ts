@@ -60,6 +60,7 @@ describe('Battle setup', () => {
             const g = newGame(board, sides, mode);
             expect(g.mission?.kind).toBe(mode === 'authored' ? source.mission?.kind : mode);
             expect(g.mission?.engine).toBe('command-v1');
+            expect(g.mission?.generals).toEqual(['fair', 'fair']);
             expect(g.formations.reduce((n, f) => n + f.count, 0)).toBe(
               sideCount(roster, 0) + sideCount(roster, 1),
             );

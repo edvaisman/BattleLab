@@ -1,12 +1,11 @@
 import {
-  DIRECTIVES,
   PLAZA_ORDERS,
   type ArmyId,
   type Directive,
-  type GeneralMode,
   type RecordedDirective,
   type ScenarioV1,
 } from '@battlelab/scenario-schema';
+import { MatchContinuityAdapter, MAX_RETAINED_BRANCHES } from '../continuity/index.js';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 
 export type PlayControlMode = 'watch' | 'play-0' | 'play-1';
@@ -22,6 +21,8 @@ export interface CommandReceipt {
   groupName: string;
   order: Directive;
   status: ReceiptStatus;
+  // Used to discard future outcomes if the user rewinds and then branches.
+  resolvedTick?: number;
   reason: string;
 }
 
@@ -69,7 +70,7 @@ export interface MatchDebrief {
 }
 
 export interface TakeCommandHost {
-  queueOrder(groupIndex: number, order: Directive): boolean;
+  queueOrder(groupIndex: number, order: Directive, receiptId: number): boolean | 'sent';
   setPaused?(paused: boolean): void;
   seekTick?(tick: number): void;
   loadScenario?(scenario: ScenarioV1): void;
@@ -80,13 +81,13 @@ export interface TakeCommandHost {
  * cancellation guards, receipt lifecycle, debrief, branching, and rematch. */
 export class TakeCommandController {
   playMode: PlayControlMode = 'watch';
-  aiMode: Exclude<GeneralMode, 'legacy'> = 'fair';
   readonly selectedIds = new Set<string>();
   readonly receipts: CommandReceipt[] = [];
   readonly transitions: ObjectiveTransition[] = [];
   readonly savedBranches: TimelineBranch[] = [];
 
   private nextReceiptId = 1;
+  private nextBranch = 1;
   private lastLeader: -1 | 0 | 1 = -1;
   private lastClaims: [number, number] = [0, 0];
   private gestureActive = false;
@@ -94,7 +95,34 @@ export class TakeCommandController {
   private gesturePointers = new Set<number>();
   private gestureStartX = 0;
   private gestureStartY = 0;
-  private memoryStore = new Map<string, string>();
+  constructor(readonly continuity = new MatchContinuityAdapter()) {}
+  private readonly waiting = new Set<number>();
+
+  reset(mode: PlayControlMode = 'watch') {
+    this.setPlayMode(mode);
+    this.receipts.length = this.transitions.length = 0;
+    this.waiting.clear();
+    this.lastLeader = -1;
+    this.lastClaims = [0, 0];
+    this.cancelPointer();
+  }
+
+  branch(tick: number) {
+    // Pending receipts for this divergence belong to the next branch.
+    const retain = this.receipts.filter((r) => r.effectiveTick <= tick || this.waiting.has(r.id));
+    this.receipts.splice(0, this.receipts.length, ...retain);
+    // "Achieved" and "superseded" describe what happened later on the old
+    // tape. Reconcile with the restored locks instead of leaking that future.
+    for (const r of retain)
+      if (r.resolvedTick !== undefined && r.resolvedTick > tick) {
+        r.status = 'pending';
+        r.reason = 'Checking restored order';
+        delete r.resolvedTick;
+      }
+    while (this.transitions.length && this.transitions.at(-1)!.tick > tick) this.transitions.pop();
+    this.lastLeader = this.transitions.at(-1)?.leader ?? -1;
+    this.lastClaims = this.transitions.at(-1)?.claims ?? [0, 0];
+  }
 
   get controlledSide(): ArmyId | null {
     return this.playMode === 'play-0' ? 0 : this.playMode === 'play-1' ? 1 : null;
@@ -104,36 +132,15 @@ export class TakeCommandController {
     return this.playMode === 'play-0' ? 1 : this.playMode === 'play-1' ? 0 : null;
   }
 
-  setPlayMode(mode: PlayControlMode, sim?: BattleSimulation): void {
+  /** Taking the controls changes input permissions only. The validated
+   * mission owns the AI configuration for the entire replay. */
+  setPlayMode(mode: PlayControlMode, _sim?: BattleSimulation): void {
     this.playMode = mode;
     this.selectedIds.clear();
-    if (sim?.scenario.mission) {
-      this.syncGeneralsOnMission(sim);
-    }
   }
 
   takeOver(side: ArmyId, sim?: BattleSimulation): void {
     this.setPlayMode(side === 0 ? 'play-0' : 'play-1', sim);
-  }
-
-  setAiMode(mode: Exclude<GeneralMode, 'legacy'>, sim?: BattleSimulation): void {
-    this.aiMode = mode;
-    if (sim?.scenario.mission) {
-      this.syncGeneralsOnMission(sim);
-    }
-  }
-
-  private syncGeneralsOnMission(sim: BattleSimulation): void {
-    const m = sim.scenario.mission;
-    if (!m || m.engine !== 'command-v1') return;
-    const prev: [GeneralMode, GeneralMode] = m.generals ?? ['legacy', 'legacy'];
-    if (this.playMode === 'watch') {
-      m.generals = [this.aiMode, this.aiMode];
-    } else if (this.playMode === 'play-0') {
-      m.generals = [prev[0] === 'legacy' ? 'legacy' : this.aiMode, this.aiMode];
-    } else {
-      m.generals = [this.aiMode, prev[1] === 'legacy' ? 'legacy' : this.aiMode];
-    }
   }
 
   /** Gesture guard: a pinch, pan, twist, or canceled pointer must never queue an order. */
@@ -164,7 +171,7 @@ export class TakeCommandController {
   }
 
   endPointerIsCleanTap(pointerId: number): boolean {
-    this.gesturePointers.delete(pointerId);
+    if (!this.gesturePointers.delete(pointerId)) return false;
     const clean = this.gestureActive && !this.gestureCanceled && this.gesturePointers.size === 0;
     if (this.gesturePointers.size === 0) {
       this.gestureActive = false;
@@ -203,116 +210,35 @@ export class TakeCommandController {
 
   /** Legal directives for the current mission (never exposes plaza orders on non-plaza maps). */
   legalDirectives(sim: BattleSimulation): Directive[] {
-    const kind = sim.scenario.mission?.kind;
-    const base: Directive[] = ['join', 'hold', 'return', 'release'];
-    if (kind === 'plazas') return [...base, ...PLAZA_ORDERS];
-    return base;
+    return this.continuity.describeCapabilities(sim).legalDirectives;
   }
 
-  /** Preview which currently selected groups will accept or decline an order. */
-  previewOrder(sim: BattleSimulation, order: Directive): OrderPreview {
+  previewOrder(sim: BattleSimulation, order: Directive, last = sim.historyStats.last): OrderPreview {
     const eligible: EligibilityEntry[] = [];
     const ineligible: EligibilityEntry[] = [];
-    const m = sim.scenario.mission;
-
     for (const id of this.selectedIds) {
       const f = sim.formations.find((form) => form.id === id);
-      if (!f) {
-        ineligible.push({
-          groupIndex: -1,
-          groupId: id,
-          groupName: id,
-          eligible: false,
-          reason: 'Stale group ID not in current setup',
-        });
-        continue;
-      }
-      if (!m || !sim.mission) {
-        ineligible.push({
-          groupIndex: f.index,
-          groupId: f.id,
-          groupName: f.name,
-          eligible: false,
-          reason: 'Requires an active V3 mission',
-        });
-        continue;
-      }
-      if (this.controlledSide !== null && f.armyId !== this.controlledSide) {
-        ineligible.push({
-          groupIndex: f.index,
-          groupId: f.id,
-          groupName: f.name,
-          eligible: false,
-          reason: 'Belongs to opposing side',
-        });
-        continue;
-      }
-      if (sim.winnerArmyId >= 0) {
-        ineligible.push({
-          groupIndex: f.index,
-          groupId: f.id,
-          groupName: f.name,
-          eligible: false,
-          reason: 'Match has already ended',
-        });
-        continue;
-      }
-      if (!f.aliveCount) {
-        ineligible.push({
-          groupIndex: f.index,
-          groupId: f.id,
-          groupName: f.name,
-          eligible: false,
-          reason: 'No remaining members',
-        });
-        continue;
-      }
-      if (f.isRouting) {
-        ineligible.push({
-          groupIndex: f.index,
-          groupId: f.id,
-          groupName: f.name,
-          eligible: false,
-          reason: 'Group is retreating or withdrawn',
-        });
-        continue;
-      }
-      if (!DIRECTIVES.includes(order)) {
-        ineligible.push({
-          groupIndex: f.index,
-          groupId: f.id,
-          groupName: f.name,
-          eligible: false,
-          reason: 'Unsupported directive',
-        });
-        continue;
-      }
-      if (order.startsWith('plaza-') && m.kind !== 'plazas') {
-        ineligible.push({
-          groupIndex: f.index,
-          groupId: f.id,
-          groupName: f.name,
-          eligible: false,
-          reason: 'Map has no plaza objectives',
-        });
-        continue;
-      }
-      eligible.push({
-        groupIndex: f.index,
-        groupId: f.id,
-        groupName: f.name,
-        eligible: true,
-        reason: order === 'release' ? 'Returns group to AI general' : 'Ready to accept order',
+      const reason = this.continuity.reasonUnavailable(sim, id, order, last, this.controlledSide);
+      (reason ? ineligible : eligible).push({
+        groupIndex: f?.index ?? -1,
+        groupId: id,
+        groupName: f?.name ?? id,
+        eligible: !reason,
+        reason: reason ?? (order === 'release' ? 'Return to general' : 'Ready'),
       });
     }
-
     return { order, eligible, ineligible };
   }
 
   /** Dispatch a batch order through the validated Worker/sim queue path.
    * Handles mixed eligibility and stale IDs cleanly, recording distinct receipts. */
-  issueOrder(sim: BattleSimulation, order: Directive, host: TakeCommandHost): CommandReceipt[] {
-    const preview = this.previewOrder(sim, order);
+  issueOrder(
+    sim: BattleSimulation,
+    order: Directive,
+    host: TakeCommandHost,
+    last = sim.historyStats.last,
+  ): CommandReceipt[] {
+    const preview = this.previewOrder(sim, order, last);
     const created: CommandReceipt[] = [];
 
     for (const bad of preview.ineligible) {
@@ -332,14 +258,7 @@ export class TakeCommandController {
     }
 
     for (const good of preview.eligible) {
-      // Mark any prior pending/accepted receipt for this group as superseded
-      for (const prev of this.receipts) {
-        if (prev.groupId === good.groupId && (prev.status === 'pending' || prev.status === 'accepted')) {
-          prev.status = 'superseded';
-          prev.reason = 'Superseded by ' + order + ' at tick ' + sim.tick;
-        }
-      }
-      const queued = host.queueOrder(good.groupIndex, order);
+      const queued = host.queueOrder(good.groupIndex, order, this.nextReceiptId);
       const rec: CommandReceipt = {
         id: this.nextReceiptId++,
         issuedTick: sim.tick,
@@ -353,9 +272,37 @@ export class TakeCommandController {
       };
       this.receipts.push(rec);
       created.push(rec);
+      if (queued === 'sent') this.waiting.add(rec.id);
+      else if (queued) this.acknowledge(rec.id, sim.tick + 1);
     }
-
+    if (this.receipts.length > 512) this.receipts.splice(0, this.receipts.length - 512);
     return created;
+  }
+
+  /** Receipt of an authoritative next-tick command, possibly after a slow frame. */
+  acknowledge(id: number, tick: number, error?: string) {
+    this.waiting.delete(id);
+    const rec = this.receipts.find((r) => r.id === id);
+    if (!rec) return;
+    if (error) {
+      rec.status = 'rejected';
+      rec.reason = error;
+      return;
+    }
+    rec.effectiveTick = tick;
+    rec.issuedTick = tick - 1;
+    rec.reason = 'Queued for tick ' + tick;
+    for (const prev of this.receipts) {
+      if (
+        prev.id < id &&
+        prev.groupId === rec.groupId &&
+        (prev.status === 'pending' || prev.status === 'accepted')
+      ) {
+        prev.status = 'superseded';
+        prev.resolvedTick = tick;
+        prev.reason = 'Superseded by ' + rec.order + ' at tick ' + rec.issuedTick;
+      }
+    }
   }
 
   /** Synchronize receipt outcomes and objective transitions from real simulation state. */
@@ -379,42 +326,69 @@ export class TakeCommandController {
         claims: [...claims] as [number, number],
         inside: [s.score.inside[0], s.score.inside[1]],
       });
+      if (this.transitions.length > 256) this.transitions.shift();
       this.lastLeader = leader;
       this.lastClaims = claims;
     }
 
     // Update pending/accepted receipts from authoritative group state
     for (const rec of this.receipts) {
+      if (rec.status !== 'pending' && rec.status !== 'accepted') continue;
+      if (this.waiting.has(rec.id)) continue;
       if (rec.groupIndex < 0 || rec.groupIndex >= sim.formations.length) continue;
       const f = sim.formations[rec.groupIndex];
       const g = s.groups[rec.groupIndex];
 
+      const matchesLock =
+        g.lock === rec.order ||
+        (rec.order.startsWith('plaza-') &&
+          g.lock === 'join' &&
+          g.post === PLAZA_ORDERS.indexOf(rec.order as (typeof PLAZA_ORDERS)[number]));
       if (rec.status === 'pending' && sim.tick >= rec.effectiveTick) {
         if (rec.order === 'release') {
           if (g.lock === null) {
             rec.status = 'achieved';
-            rec.reason = 'Released back to AI general at tick ' + sim.tick;
+            rec.resolvedTick = sim.tick;
+            rec.reason = 'Handed back at tick ' + sim.tick;
           }
-        } else if (g.lock === rec.order || (rec.order.startsWith('plaza-') && g.lock === 'join')) {
+        } else if (matchesLock) {
           rec.status = 'accepted';
-          rec.reason = 'Accepted & locked at tick ' + sim.tick;
-        } else if (!f.aliveCount || f.isRouting) {
+          rec.reason = 'Manual control from tick ' + rec.effectiveTick;
+        }
+        if (rec.status === 'pending') {
           rec.status = 'rejected';
-          rec.reason = 'Group became unavailable before delivery';
+          rec.resolvedTick = sim.tick;
+          rec.reason =
+            !f.aliveCount || f.isRouting
+              ? 'Group became unavailable before delivery'
+              : 'Order no longer active at delivery';
         }
       }
 
       if (rec.status === 'accepted') {
-        if (rec.order.startsWith('plaza-')) {
+        if (!matchesLock) {
+          // A manual change through Mission or a dated replay order can also
+          // replace a command. Do not report a later arrival as its success.
+          rec.status = 'superseded';
+          rec.resolvedTick = sim.tick;
+          rec.reason = 'Control changed by tick ' + sim.tick;
+        } else if (rec.order.startsWith('plaza-')) {
           const targetPost = PLAZA_ORDERS.indexOf(rec.order as (typeof PLAZA_ORDERS)[number]);
           const zone = s.score.zones[targetPost];
-          if (zone && Math.hypot(f.centroidX - zone.x, f.centroidZ - zone.z) <= zone.radius) {
+          if (
+            zone &&
+            g.post === targetPost &&
+            (zone.ward ? g.presence?.ward === targetPost : (g.field?.inside ?? 0) > 0)
+          ) {
             rec.status = 'achieved';
-            rec.reason = 'Reached Plaza ' + 'ABCD'[targetPost] + ' at tick ' + sim.tick;
+            rec.resolvedTick = sim.tick;
+            rec.reason =
+              'Reached ' + (zone.ward ? 'ward ' : 'square ') + 'ABCD'[targetPost] + ' at tick ' + sim.tick;
           }
         } else if (rec.order === 'return') {
           if (Math.hypot(f.centroidX - g.homeX, f.centroidZ - g.homeZ) <= 14) {
             rec.status = 'achieved';
+            rec.resolvedTick = sim.tick;
             rec.reason = 'Returned to starting ground at tick ' + sim.tick;
           }
         }
@@ -432,7 +406,9 @@ export class TakeCommandController {
       endTick: sim.tick,
       reason: sim.mission?.current.score.reason ?? 'in_progress',
       totalReceipts: this.receipts.length,
-      acceptedCount: this.receipts.filter((r) => r.status === 'accepted' || r.status === 'achieved' || r.status === 'superseded').length,
+      acceptedCount: this.receipts.filter(
+        (r) => r.status === 'accepted' || r.status === 'achieved' || r.status === 'superseded',
+      ).length,
       rejectedCount: this.receipts.filter((r) => r.status === 'rejected').length,
       achievedCount: this.receipts.filter((r) => r.status === 'achieved').length,
       transitions: [...this.transitions],
@@ -441,14 +417,18 @@ export class TakeCommandController {
   }
 
   /** Save current timeline branch before forking at an earlier decision tick. */
-  saveCurrentBranch(sim: BattleSimulation, label: string, divergedFromTick: number | null = null): TimelineBranch {
+  saveCurrentBranch(
+    sim: BattleSimulation,
+    label: string,
+    divergedFromTick: number | null = null,
+  ): TimelineBranch {
     const orders = structuredClone(sim.mission?.spec.orders ?? []);
     const exportScenario: ScenarioV1 = {
       ...structuredClone(sim.scenario),
       ...(sim.mission ? { mission: { ...structuredClone(sim.mission.spec), orders } } : {}),
     };
     const branch: TimelineBranch = {
-      id: 'branch-' + (this.savedBranches.length + 1),
+      id: 'branch-' + this.nextBranch++,
       label,
       createdAtTick: sim.tick,
       divergedFromTick,
@@ -457,18 +437,23 @@ export class TakeCommandController {
       winnerArmyId: sim.winnerArmyId,
     };
     this.savedBranches.push(branch);
+    if (this.savedBranches.length > MAX_RETAINED_BRANCHES) this.savedBranches.shift();
     this.safeSaveStorage('battlelab:last-branch', branch.scenarioJson);
     return branch;
   }
 
   /** Fork at a previous decision tick: saves current timeline first, then returns
    * a fresh scenario trimmed to orders strictly before `branchTick`. */
-  createBranchedScenario(sim: BattleSimulation, branchTick: number, label = 'Previous timeline'): {
+  createBranchedScenario(
+    sim: BattleSimulation,
+    branchTick: number,
+    label = 'Previous timeline',
+  ): {
     savedPrevious: TimelineBranch;
     branchedScenario: ScenarioV1;
   } {
     const savedPrevious = this.saveCurrentBranch(sim, label, branchTick);
-    const trimmedOrders = (sim.mission?.spec.orders ?? []).filter((o) => o.tick < branchTick);
+    const trimmedOrders = (sim.mission?.spec.orders ?? []).filter((o) => o.tick <= branchTick);
     const branchedScenario: ScenarioV1 = {
       ...structuredClone(sim.scenario),
       ...(sim.mission ? { mission: { ...structuredClone(sim.mission.spec), orders: trimmedOrders } } : {}),
@@ -485,38 +470,14 @@ export class TakeCommandController {
         s.mission.generals = [s.mission.generals[1], s.mission.generals[0]];
       }
     }
-    this.playMode = this.playMode === 'play-0' ? 'play-1' : this.playMode === 'play-1' ? 'play-0' : 'watch';
-    this.selectedIds.clear();
-    this.receipts.length = 0;
-    this.transitions.length = 0;
-    this.lastLeader = -1;
-    this.lastClaims = [0, 0];
+    this.reset(this.playMode === 'play-0' ? 'play-1' : this.playMode === 'play-1' ? 'play-0' : 'watch');
     return s;
   }
 
-  /** Storage wrapper that degrades cleanly when localStorage is blocked or throws QuotaExceededError. */
   safeSaveStorage(key: string, value: string): boolean {
-    this.memoryStore.set(key, value);
-    try {
-      if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis && globalThis.localStorage) {
-        globalThis.localStorage.setItem(key, value);
-        return true;
-      }
-    } catch {
-      // Blocked storage: keep portable in-memory fallback
-    }
-    return false;
+    return this.continuity.safeWriteStorage(key, value);
   }
-
-  safeLoadStorage(key: string): string | null {
-    try {
-      if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis && globalThis.localStorage) {
-        const v = globalThis.localStorage.getItem(key);
-        if (v !== null) return v;
-      }
-    } catch {
-      // Fall back to in-memory store
-    }
-    return this.memoryStore.get(key) ?? null;
+  safeLoadStorage(key: string) {
+    return this.continuity.safeReadStorage(key);
   }
 }

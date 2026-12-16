@@ -16,6 +16,7 @@ import {
   missionVariant,
   validateScenario,
   serializeScenario,
+  parseScenarioJson,
   type Directive,
   type Drill,
   type Duty,
@@ -49,6 +50,7 @@ import { reviewHTML, type Recording } from '@battlelab/analytics';
 import reviewTemplate from './review.html?raw';
 import { FormationChart } from './FormationChart.js';
 import { MissionMap } from './missionMap.js';
+import { MAX_RETAINED_BRANCHES, REENTRY_DESCRIPTORS, type ArchivedBranch, type ContinuityUiState } from './continuity/index.js';
 import type { Driver } from './driver.js';
 import markup from './mission.html?raw';
 import './mission.css';
@@ -128,7 +130,9 @@ type Hooks = {
   select: (i: number) => void;
   seek: (tick: number) => void;
   focus: (i: number) => void;
-  load: (s: ScenarioV1, resume?: SimSnapshot) => void;
+  load: (s: ScenarioV1, resume?: SimSnapshot, ui?: ContinuityUiState) => void;
+  controlledSide: () => 0 | 1 | null;
+  continueFrom: (name: string, tick: number, restore: () => void) => void;
   edit: (s: ScenarioV1) => void;
   pause: () => void;
   play: () => void;
@@ -193,6 +197,8 @@ function explain(m: Mission, side: string[]) {
 export class MissionPanel {
   private readonly dialog = document.createElement('dialog');
   readonly storage = new Recovery();
+  private get continuity() { return this.driver.continuity; }
+  private readonly branches: ArchivedBranch[] = [];
   private sim!: BattleSimulation;
   private selected = 0;
   private setup!: ScenarioV1;
@@ -304,6 +310,28 @@ export class MissionPanel {
       el('import-scenario-btn').click();
     };
     node('report').onclick = () => this.report();
+    say('reentry-replay', REENTRY_DESCRIPTORS.replay.detail);
+    say('reentry-recording', REENTRY_DESCRIPTORS.recording.detail);
+    node('branch-json').onclick = () => {
+      const previous = this.branches[pick('branch').selectedIndex];
+      if (previous) this.transfer.offer('battlelab-tick-' + previous.divergenceTick + '.battlelab.json',
+        'Earlier timeline',previous.portableJson);
+    };
+    node('branch-load').onclick = () => {
+      const previous = this.branches[pick('branch').selectedIndex];
+      if (!previous) return;
+      const parsed = parseScenarioJson(previous.portableJson);
+      if (!parsed.ok || !parsed.value?.mission) return say('feedback','Could not open that timeline.');
+      const portableJson = this.continuity.exportPortableReplayJson(this.sim);
+      if (portableJson !== previous.portableJson) this.archive({
+        id: 'swap-' + this.sim.tick, divergenceTick: previous.divergenceTick,
+        label: 'Alternate run', createdAtTick: this.driver.history.last,
+        orders: structuredClone(this.sim.mission!.spec.orders), portableJson,
+      });
+      this.hooks.load(parsed.value);
+      this.dialog.close();
+      this.hooks.play();
+    };
     node('recording').onclick = () => {
       say('feedback', 'Preparing the movement recording…');
       this.driver.action({ type: 'recording' });
@@ -315,7 +343,14 @@ export class MissionPanel {
   get openNow() {
     return this.dialog.open;
   }
-  private open(page: Tab = 'overview') {
+  archive(branch: ArchivedBranch) {
+    this.branches.unshift(branch);
+    if (this.branches.length > MAX_RETAINED_BRANCHES) this.branches.pop();
+    node('branches').hidden = false;
+    pick('branch').replaceChildren(...this.branches.map((b,i) => new Option(
+      b.label + ' · tick ' + b.divergenceTick + ' · ' + b.orders.length + ' orders',String(i))));
+  }
+  open(page: Tab = 'overview') {
     this.hooks.pause();
     if (!this.dialog.open) this.dialog.showModal();
     this.show(page);
@@ -918,11 +953,7 @@ export class MissionPanel {
           : 'Under local control.',
     );
     const review = w.tick < this.driver.history.last;
-    const disable =
-      !f.aliveCount ||
-      f.isRouting ||
-      w.winnerArmyId >= 0 ||
-      (review ? state.delivered : m.spec.orders.length) >= 512;
+    const lead = this.hooks.controlledSide();
     this.dialog.querySelectorAll<HTMLButtonElement>('[data-order]').forEach((b) => {
       if (b.dataset.order!.startsWith('plaza-')) {
         const ward = m.spec.kind === 'occupation',
@@ -930,7 +961,10 @@ export class MissionPanel {
         b.hidden = !ward && m.spec.kind !== 'plazas';
         b.textContent = ward ? wardNames['abcd'.indexOf(code)] : 'Square ' + code.toUpperCase();
       }
-      b.disabled = disable || (!review && pending.some((o) => o.tick === w.tick + 1 && o.order === 'leave'));
+      const reason = this.continuity.reasonUnavailable(w, f.id, b.dataset.order as Directive, this.driver.history.last, lead);
+      b.disabled = Boolean(reason);
+      b.title = reason ?? (review ? 'Branch here and save the previous timeline' : '');
+      if (lead !== null && lead !== f.armyId) say('lock', 'Switch sides in Command to order this group.');
     });
   }
   private fillGroup() {
@@ -1181,6 +1215,7 @@ export class MissionPanel {
   private recoveryStatus() {
     const last = this.storage.available;
     el('restore-mission').hidden = !last;
+    if (last) this.hooks.continueFrom(last.scenario.name, last.snapshot.tick, () => this.restore());
     node('older').hidden = !this.storage.earlier;
     say('old-name', this.storage.earlier?.name ?? '');
     if (!this.dialog.open || this.section !== 'replay') return;
@@ -1203,7 +1238,7 @@ export class MissionPanel {
     );
     node<HTMLButtonElement>('resume').disabled = !last;
     node<HTMLButtonElement>('save').disabled =
-      !w.tick || w.winnerArmyId >= 0 || w.tick < this.driver.history.last;
+      !this.continuity.describeCapabilities(w, this.driver.history.last).canCheckpoint.available;
     say(
       'tape',
       'Seed ' +
@@ -1246,7 +1281,7 @@ export class MissionPanel {
       say('feedback', 'Could not validate the local checkpoint.');
       return;
     }
-    this.hooks.load(saved.scenario, saved.snapshot);
+    this.hooks.load(saved.scenario, saved.snapshot, saved.ui);
     this.dialog.close();
   }
   private prepareLink() {

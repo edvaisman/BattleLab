@@ -17,6 +17,7 @@
 </header>
 <div id="launch-config">
   <div class="launch-visual">
+    <button id="launch-continue" type="button" hidden>Continue</button>
     <canvas id="launch-map-view" aria-label="Map and starting formations" role="img"></canvas>
     <svg class="launch-north" width="40" height="66" viewBox="0 0 40 66" aria-hidden="true">
       <text x="20" y="12" fill="currentColor" text-anchor="middle" font-size="13" font-family="Georgia">N</text>
@@ -28,7 +29,14 @@
     <div class="launch-caption"><span id="launch-terrain"></span><strong id="launch-name"></strong></div>
   </div>
   <section class="launch-controls">
-    <h1 id="launch-title">New battle</h1>
+    <div class="launch-heading">
+      <h1 id="launch-title">New battle</h1>
+      <select id="launch-role" aria-label="Your role">
+        <option value="watch">Watch both</option>
+        <option value="play-0">Lead side A</option>
+        <option value="play-1">Lead side B</option>
+      </select>
+    </div>
     <label class="launch-line" for="launch-map"><span>01</span> Map</label>
     <select id="launch-map" aria-label="Map"></select>
     <div class="launch-line"><span>02</span> Sides <button type="button" id="launch-reset" hidden>Reset sides</button></div>

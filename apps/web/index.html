@@ -72,6 +72,7 @@
         <button type="button" id="mission-open" hidden aria-haspopup="dialog" aria-controls="mission-panel">
           <strong>Mission</strong><span></span>
         </button>
+        <button type="button" id="command-open" aria-label="Take command" aria-expanded="false" aria-controls="take-command-hud" hidden>Command</button>
         <button id="brief-toggle" type="button" aria-expanded="true" aria-controls="brief-content">
           <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <path d="M3 18V2m0 1c5-4 9 4 14 0v9c-5 4-9-4-14 0"/>
@@ -397,6 +398,7 @@
         <p id="victory-summary" class="muted"></p>
         <div class="btn-row-center">
           <button id="victory-replay-btn" class="brass-btn" type="button">Reset &amp; Re-run</button>
+          <button id="victory-command-btn" class="ghost-btn" type="button" hidden>Review orders</button>
           <button id="victory-dismiss-btn" class="ghost-btn" type="button">Inspect Battlefield</button>
         </div>
       </div>

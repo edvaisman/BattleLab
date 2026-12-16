@@ -15,7 +15,9 @@
 #mission-open[hidden],
 #mission-panel [hidden],
 #mission-clone[hidden] {
-  display: none;
+  /* Sections and controls have display rules of their own. Inactive tabs
+     must not remain stacked above the selected panel on narrow screens. */
+  display: none !important;
 }
 #mission-open > strong {
   white-space: nowrap;
@@ -216,7 +218,7 @@
   scrollbar-width: thin;
   scrollbar-color: #47525f #151e26;
 }
-#mission-panel .m-scroll section {
+#mission-panel .m-scroll section:not([hidden]) {
   display: grid;
   gap: 12px;
 }

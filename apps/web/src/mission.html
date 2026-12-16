@@ -223,11 +223,11 @@
     </details>
   </section>
   <section id="mission-replay" hidden>
-    <h3>Local checkpoint</h3>
+    <h3>Continue this match</h3>
     <p id="m-recovery"></p>
     <div class="m-actions">
       <button id="m-save" type="button">Save now</button>
-      <button id="m-resume" type="button">Restore</button>
+      <button id="m-resume" type="button">Continue</button>
     </div>
     <p class="m-caption">
       One slot in this browser. Playing saves about every six seconds and on pause. Restoring starts a new
@@ -241,7 +241,18 @@
       <button type="button" id="m-old-setup">Save earlier JSON</button>
       <div class="m-rule-line"></div>
     </div>
-    <h3>Take the replay with you</h3>
+    <div id="m-branches" hidden>
+      <h3>Earlier timelines</h3>
+      <label>Previous run<select id="m-branch"></select></label>
+      <p class="m-caption">This tab keeps the last eight branches. Save JSON to keep one after closing the tab.</p>
+      <div class="m-actions">
+        <button id="m-branch-json" type="button">Save earlier run</button>
+        <button id="m-branch-load" type="button">Replay earlier run</button>
+      </div>
+      <div class="m-rule-line"></div>
+    </div>
+    <h3>Replay from the start</h3>
+    <p id="m-reentry-replay" class="m-caption"></p>
     <p id="m-tape"></p>
     <div class="m-actions">
       <button id="m-export" type="button">Save JSON</button>
@@ -277,6 +288,7 @@
     </p>
     <div class="m-rule-line"></div>
     <h3>Watch without running the simulation</h3>
+    <p id="m-reentry-recording" class="m-caption"></p>
     <div class="m-actions"><button id="m-recording" type="button">Save movement recording</button></div>
     <p class="m-caption">
       One offline HTML file with group paths, platform positions, control counts and recent decisions. Covers

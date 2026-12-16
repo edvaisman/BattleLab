@@ -1,0 +1,30 @@
+<div class="cmd-row">
+  <select id="cmd-side" aria-label="Control a side"></select>
+  <button id="cmd-pause" type="button">Pause</button>
+  <button id="cmd-map-toggle" type="button" aria-expanded="false" aria-controls="cmd-map">Map</button>
+</div>
+<p id="cmd-plans"></p>
+<canvas id="cmd-map" width="640" height="292" aria-label="Select a group or preview an objective on the map" hidden></canvas>
+<div id="cmd-player" hidden>
+  <div class="cmd-row">
+    <button id="cmd-add" type="button" aria-pressed="false">+ Multi</button>
+    <div id="cmd-groups" role="group" aria-label="Choose groups"></div>
+  </div>
+  <div class="cmd-row">
+    <select id="cmd-order" aria-label="Choose an order"></select>
+    <button id="cmd-send" type="button">Send</button>
+  </div>
+  <p id="cmd-preview"></p>
+</div>
+<p id="cmd-result" role="status"></p>
+<details id="cmd-history">
+  <summary>Review orders</summary>
+  <div id="cmd-log"></div>
+  <p id="cmd-summary"></p>
+  <div class="cmd-row">
+    <button id="cmd-previous" type="button">Earlier decision</button>
+    <button id="cmd-latest" type="button">Latest</button>
+    <button id="cmd-save" type="button">Save</button>
+    <button id="cmd-swap" type="button">Swap sides</button>
+  </div>
+</details>

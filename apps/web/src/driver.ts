@@ -1,4 +1,12 @@
-import { Playback, applyFrame, type Action, type Frame, type Command } from './playback.js';
+import { MatchContinuityAdapter, type ContinuityUiState } from './continuity/index.js';
+import {
+  Playback,
+  type CommandNotice,
+  applyFrame,
+  type Action,
+  type Frame,
+  type Command,
+} from './playback.js';
 import type { BattleSimulation, SimSnapshot } from '@battlelab/simulation-core';
 
 import { DisplayMotion } from '@battlelab/renderer';
@@ -17,6 +25,9 @@ export class Driver {
   private pendingSeek?: number;
   private playing = false;
   private speed = 1;
+  // Both command surfaces must agree about the same active match, including
+  // display interruptions. Playback separately validates on the authoritative world.
+  readonly continuity = new MatchContinuityAdapter();
   readonly clock = new PresentationClock();
   motion!: DisplayMotion;
   private pending?: { frame: Frame; arrival: number };
@@ -43,6 +54,7 @@ export class Driver {
   constructor(
     private changed: (frame: Frame, refresh: boolean) => void,
     private failed: () => void,
+    private notify?: (notice: CommandNotice) => void,
   ) {}
   reset(view: BattleSimulation, fallback = false, resume?: SimSnapshot) {
     this.worker?.terminate();
@@ -77,6 +89,9 @@ export class Driver {
       budget: (matchMedia('(max-width: 800px)').matches ? 16 : 32) * 1048576,
     });
   }
+  setSelection(ui: ContinuityUiState) {
+    if (this.local || this.worker) this.post({ type: 'selection', ui });
+  }
   setCover(enabled: boolean) {
     this.post({ type: 'cover', enabled });
   }
@@ -110,6 +125,12 @@ export class Driver {
   }
   private accept(frame: Frame) {
     if (frame.generation !== this.generation) return;
+    // Orders and archived branches must survive a newer pause/seek command
+    // superseding the presentation frame they happened to travel on.
+    if (frame.notices) {
+      for (const notice of frame.notices) this.notify?.(notice);
+      delete frame.notices;
+    }
     if (frame.sequence === this.seek) {
       this.seek = undefined;
       if (this.pendingSeek !== undefined) {

@@ -14,6 +14,7 @@ import {
   type Sides,
 } from './battleSetup.js';
 import { SetupMap } from './setupMap.js';
+import type { PlayControlMode } from './command/TakeCommandController.js';
 import markup from './launcher.html?raw';
 import './launcher.css';
 import ferry from '../../../content/scenarios/neon-last-ferry/emblem.svg?url';
@@ -80,7 +81,9 @@ export class Launcher {
   private readonly map: SetupMap;
   private game!: ScenarioV1;
   private readonly more: string;
-  constructor(private launch: (game: ScenarioV1, action: 'go' | 'edit' | 'load') => void) {
+  constructor(
+    private launch: (game: ScenarioV1, action: 'go' | 'edit' | 'load', role: PlayControlMode) => void,
+  ) {
     this.dialog.id = 'battle-launcher';
     this.dialog.innerHTML = markup;
     document.body.append(this.dialog);
@@ -106,6 +109,18 @@ export class Launcher {
     new ResizeObserver(() => {
       if (this.dialog.open && this.game && !node('config').hidden) this.map.draw(this.game);
     }).observe(node('map-view'));
+  }
+  continueFrom(name: string, tick: number, restore: () => void) {
+    const b = node<HTMLButtonElement>('continue');
+    const seconds = Math.floor(tick / 20);
+    b.hidden = false;
+    b.title = name;
+    b.textContent = 'Continue · ' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    b.setAttribute('aria-label', 'Continue ' + name + ' at tick ' + tick);
+    b.onclick = () => {
+      this.dialog.close();
+      restore();
+    };
   }
   get openNow() {
     return this.dialog.open;
@@ -156,6 +171,10 @@ export class Launcher {
     node('reset').hidden = this.sides.every((key) => key === 'default');
     for (const [i, army] of this.game.armies.entries())
       select('side' + i).parentElement!.style.setProperty('--team', army.primaryColor);
+    for (const side of [0, 1] as const) {
+      const army = this.game.armies[side];
+      select('role').options[side + 1].textContent = 'Lead ' + army.name;
+    }
     node('rule').textContent = explain(this.game);
     node('count').textContent =
       count(sideCount(this.game, 0)) +
@@ -168,7 +187,7 @@ export class Launcher {
   }
   private choose(game: ScenarioV1, action: 'go' | 'edit' | 'load') {
     this.dialog.close();
-    this.launch(game, action);
+    this.launch(game, action, action === 'load' ? 'watch' : (select('role').value as PlayControlMode));
   }
   private browse() {
     const query = node<HTMLInputElement>('search').value.trim().toLowerCase();
