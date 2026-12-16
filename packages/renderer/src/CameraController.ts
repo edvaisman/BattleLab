@@ -145,15 +145,16 @@ export class CameraController {
   }
 
   private zoom(factor: number) {
-    const safeFactor = clamp(factor, 0.72, 1.38);
+    // In overhead and tracked views the distance is already bounded. Keep
+    // the actual ratio there, even when pointer moves are coalesced.
     if (this.locked) {
       this.adjustSeconds = 1.8;
-      this.distanceFactor = clamp(this.distanceFactor * safeFactor, 0.35, 3);
+      this.distanceFactor = clamp(this.distanceFactor * factor, 0.35, 3);
     } else if (this.mode === 'topdown') {
-      this.goal.y = clamp(this.goal.y * safeFactor, 35, 480);
+      this.goal.y = clamp(this.goal.y * factor, 35, 480);
     } else if (this.mode === 'free') {
       this.camera.getWorldDirection(this.direction);
-      const step = Math.max(18, this.goal.y) * (1 - safeFactor);
+      const step = Math.max(18, this.goal.y) * (1 - clamp(factor, 0.72, 1.38));
       const nextY = clamp(this.goal.y + this.direction.y * step, 10, 480);
       // A low ground camera switching to free can already be below the
       // zoom floor. Correct altitude without projecting the excess forward.

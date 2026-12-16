@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMission } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { CameraController } from '../packages/renderer/src/CameraController.js';
@@ -24,7 +24,17 @@ class MockTouchElement {
 }
 
 function createMockCamera() {
-  const pos = { x: 0, y: 0, z: 0, copy(v: { x: number; y: number; z: number }) { this.x = v.x; this.y = v.y; this.z = v.z; return this; } };
+  const pos = {
+    x: 0,
+    y: 0,
+    z: 0,
+    copy(v: { x: number; y: number; z: number }) {
+      this.x = v.x;
+      this.y = v.y;
+      this.z = v.z;
+      return this;
+    },
+  };
   const target = { x: 0, y: 0, z: -1 };
   return {
     fov: 50,
@@ -54,10 +64,12 @@ function createMockCamera() {
 }
 
 describe('Mobile touch camera controls (CameraController)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   it('supports 1-finger pan, 2-finger pinch zoom + twist yaw + pitch tilt, and clean finger release on 390x844 portrait', () => {
     // Provide minimal window stub in Node test environment
     const winListeners = new Map<string, Set<unknown>>();
-    (globalThis as unknown as { window: unknown }).window = {
+    vi.stubGlobal('window', {
       addEventListener: (t: string, f: unknown) => {
         if (!winListeners.has(t)) winListeners.set(t, new Set());
         winListeners.get(t)!.add(f);
@@ -65,7 +77,7 @@ describe('Mobile touch camera controls (CameraController)', () => {
       removeEventListener: (t: string, f: unknown) => {
         winListeners.get(t)?.delete(f);
       },
-    };
+    });
 
     const scenario = createMission('relay', { opponent: 'peer' });
     const sim = new BattleSimulation(scenario);
@@ -112,9 +124,38 @@ describe('Mobile touch camera controls (CameraController)', () => {
 
     // 5. touchstart / touchmove preventDefault blocks browser pinch-scroll hijack
     let prevented = false;
-    dom.dispatch('touchstart', { cancelable: true, preventDefault: () => { prevented = true; } });
+    dom.dispatch('touchstart', {
+      cancelable: true,
+      preventDefault: () => {
+        prevented = true;
+      },
+    });
     expect(prevented).toBe(true);
 
+    // Reused pointer ids must work after focus loss and a capture cancellation.
+    const touch = (type: string, id: number, x: number, y: number) =>
+      dom.dispatch(type, { pointerType: 'touch', pointerId: id, clientX: x, clientY: y });
+    touch('pointerdown', 5, 140, 380);
+    touch('pointerdown', 6, 240, 380);
+    for (const listener of winListeners.get('blur')!) (listener as () => void)();
+    touch('pointerdown', 5, 130, 440);
+    touch('lostpointercapture', 5, 130, 440);
+    touch('pointerdown', 6, 175, 390);
+    const oldX = ctrl.position.x,
+      oldZ = ctrl.position.z;
+    touch('pointermove', 6, 255, 390);
+    touch('pointerup', 6, 255, 390);
+    for (let i = 0; i < 40; i++) ctrl.update(1 / 60, sim.terrain, sim);
+    expect(Math.hypot(ctrl.position.x - oldX, ctrl.position.z - oldZ)).toBeGreaterThan(2);
     ctrl.dispose();
+    expect([...winListeners.values()].every((listeners) => !listeners.size)).toBe(true);
+    let preventedAfterDispose = false;
+    dom.dispatch('touchmove', {
+      cancelable: true,
+      preventDefault: () => {
+        preventedAfterDispose = true;
+      },
+    });
+    expect(preventedAfterDispose).toBe(false);
   });
 });

@@ -96,12 +96,37 @@ async function run(engine) {
     await tap('#play-pause-btn');
     await p.waitForTimeout(650);
     await capture('follow');
+    // Synthetic pointer events also exercise failed pointer capture. A
+    // two-finger adjustment keeps the tracked target. A one-finger pan releases it.
+    const touch = (id, type, x, y) =>
+      p.locator('#viewport canvas').dispatchEvent(type, {
+        pointerType: 'touch',
+        pointerId: id,
+        isPrimary: id === 6,
+        clientX: x,
+        clientY: y,
+        bubbles: true,
+      });
+    await touch(6, 'pointerdown', 150, 390);
+    await touch(7, 'pointerdown', 230, 390);
+    await touch(7, 'pointermove', 250, 415);
+    await touch(7, 'pointercancel', 250, 415);
+    assert.equal(await p.locator('.cam-btn.active').getAttribute('data-cam'), 'follow');
+    await touch(6, 'pointermove', 195, 408);
+    await touch(6, 'pointerup', 195, 408);
+    assert.equal(await p.locator('.cam-btn.active').getAttribute('data-cam'), 'free');
+    assert.match(await p.textContent('#squad-name'), /Birch/);
     await tap('#squad-close');
     assert.ok(await p.locator('#squad-dock').isHidden());
     await tap('#mission-open');
     await tap('[data-page=settings]');
     assert.ok(await p.locator('#m-radius').isHidden());
     assert.ok(await p.locator('#m-limit').isHidden());
+    await p.selectOption('#m-goal', 'hold');
+    assert.equal(await p.inputValue('#m-limit'), '360');
+    assert.equal(await p.inputValue('#m-sustain'), '20');
+    await p.selectOption('#m-goal', 'withdraw');
+    assert.ok(await p.locator('#m-radius').isHidden());
     await tap('#m-new');
     await p.selectOption('#launch-mode', 'authored');
     await p.selectOption('#launch-side0', 'host');
