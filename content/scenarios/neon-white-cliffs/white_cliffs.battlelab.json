@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_c2_white_cliffs",
+  "name": "C2 · White Cliffs (Timed Coastal Exit)",
+  "description": "Timed withdrawal toward the cliff-top daymark exit on clear open terrain; coastal headland sits cleanly outside playable bounds.",
+  "era": "Fictional modern",
+  "seed": 500201,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 500202,
+    "hillHeight": 0.14,
+    "forestDensity": 0.04,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Cliff Runners",
+      "factionId": "lumen_club",
+      "primaryColor": "#ea580c",
+      "secondaryColor": "#ffedd5"
+    },
+    {
+      "id": 1,
+      "name": "Shore Patrol",
+      "factionId": "cobalt_club",
+      "primaryColor": "#0284c7",
+      "secondaryColor": "#e0f2fe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "wc_1",
+      "name": "Runners 1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 20,
+      "x": -24,
+      "z": 76,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "wc_2",
+      "name": "Runners 2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 20,
+      "x": 24,
+      "z": 76,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "wc_p1",
+      "name": "Patrol 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -28,
+      "z": -42,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "wc_p2",
+      "name": "Patrol 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 28,
+      "z": -42,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "withdraw",
+    "seconds": 360,
+    "sustain": 20,
+    "x": 0,
+    "z": -104,
+    "radius": 28,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Coastal headland and striped daymark sit outside the playable boundary so no extra walkable land is implied."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Uses stock V3 timed withdraw objective rules."
+    ],
+    "abstractions": [
+      "Opt-in horizon landmark; zero extra physics."
+    ]
+  }
+}
