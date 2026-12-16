@@ -2,12 +2,15 @@ import * as THREE from 'three';
 import { packLoader } from './PackLoader.js';
 import type { BattlefieldTerrain } from '@battlelab/terrain';
 import { assembleFortress, type FortressTier } from '../../../tools/asset-import/fortress-v3/assemble.js';
+import { GatehouseArt } from './GatehouseArt.js';
 
 /** Load only for a V3 enclosure. Until every required node is usable the
  * original batched perimeter remains visible and responds to snapshot seeks. */
 export class FortressView {
   readonly group = new THREE.Group();
+  readonly addons = new GatehouseArt();
   private kit?: THREE.Group;
+  private batches: THREE.InstancedMesh[] = [];
   private disposed = false;
   private state = '';
   private tier: FortressTier = 'LOD1';
@@ -20,6 +23,8 @@ export class FortressView {
   ) {
     this.latest = terrain;
     this.group.name = 'Fortress modules';
+    this.group.add(this.addons.group);
+    this.addons.update(terrain, this.accent);
     const source = new URL('packs/fortress-v3/fortress_kit.glb', document.baseURI);
     void packLoader()
       .loadAsync(source.href)
@@ -51,13 +56,15 @@ export class FortressView {
       });
   }
   get ready() {
-    return !!this.group.children.length;
+    return this.batches.length > 0;
   }
   update(t: BattlefieldTerrain, height: number) {
     this.latest = t;
     this.height = height;
+    if (this.disposed) return;
+    this.addons.update(t, this.accent);
     const kit = this.kit;
-    if (!kit || this.disposed) return;
+    if (!kit) return;
     const tier =
       height < (this.tier === 'LOD0' ? 60 : 48)
         ? 'LOD0'
@@ -99,12 +106,16 @@ export class FortressView {
     for (const batch of batches.values()) {
       batch.computeBoundingSphere();
       this.group.add(batch);
+      this.batches.push(batch);
     }
     for (const obj of this.fallback) obj.visible = !this.ready;
   }
   private clear() {
-    for (const o of this.group.children) (o as THREE.InstancedMesh).dispose();
-    this.group.clear();
+    for (const o of this.batches) {
+      o.removeFromParent();
+      o.dispose();
+    }
+    this.batches = [];
   }
   releaseDeviceResources() {
     const resources = new Set<{ dispose(): void }>();
@@ -119,6 +130,7 @@ export class FortressView {
   }
   private release() {
     this.clear();
+    this.addons.dispose();
     this.releaseDeviceResources();
     this.kit = undefined;
   }
