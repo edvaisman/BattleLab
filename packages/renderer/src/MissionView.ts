@@ -106,7 +106,9 @@ export class MissionView {
     this.platforms = groups.reduce((n, g) => n + g.crews.length, 0);
     this.circle = perimeter(w);
     this.colors = w.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
-    this.buildings = new MarketBuildings(w.terrain.blocks, (x, z) => w.terrain.getHeight(x, z));
+    this.buildings = new MarketBuildings(w.terrain.blocks, (x, z) => w.terrain.getHeight(x, z), {
+      bellstone: w.mission!.spec.kind === 'occupation' || w.scenario.id === 'neon_bellstone_watch_250',
+    });
     this.transports = boxes(this.platforms * 10, 'Crewed platforms');
     if (this.platforms > 0) {
       let shuttleCount = 0;
