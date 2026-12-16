@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_d1_last_ferry_hard",
+  "name": "D1 · The Last Ferry (High Pressure)",
+  "description": "Harder difficulty increasing River Patrol from 32 to 48 defenders while keeping the same ferry exit and river seed.",
+  "era": "Fictional modern",
+  "seed": 510101,
+  "terrain": {
+    "preset": "river_crossing",
+    "size": "medium",
+    "seed": 510102,
+    "hillHeight": 0.16,
+    "forestDensity": 0.08,
+    "riverWidth": 0.4,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Ferry Runners",
+      "factionId": "lumen_club",
+      "primaryColor": "#f59e0b",
+      "secondaryColor": "#fef3c7"
+    },
+    {
+      "id": 1,
+      "name": "River Patrol",
+      "factionId": "cobalt_club",
+      "primaryColor": "#2563eb",
+      "secondaryColor": "#dbeafe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "lf_v1",
+      "name": "Ferry Group 1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 20,
+      "x": -20,
+      "z": 74,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "lf_v2",
+      "name": "Ferry Group 2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 20,
+      "x": 20,
+      "z": 74,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "lf_p1",
+      "name": "Bank Watch 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 24,
+      "x": -34,
+      "z": -64,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "lf_p2",
+      "name": "Bank Watch 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 24,
+      "x": 34,
+      "z": -64,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "withdraw",
+    "seconds": 420,
+    "sustain": 20,
+    "x": 0,
+    "z": -96,
+    "radius": 28,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "High-pressure variant of D1 Last Ferry."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Explicit roster change: River Patrol raised from 32 to 48."
+    ],
+    "abstractions": [
+      "Uses stock V3 withdraw objective rules."
+    ]
+  }
+}
