@@ -49,6 +49,7 @@ import { reviewHTML, type Recording } from '@battlelab/analytics';
 import reviewTemplate from './review.html?raw';
 import { FormationChart } from './FormationChart.js';
 import { MissionMap } from './missionMap.js';
+import { BattleTimelineView, buildBattleTimeline } from './timeline/index.js';
 import { MAX_RETAINED_BRANCHES, REENTRY_DESCRIPTORS, type ArchivedBranch, type ContinuityUiState } from './continuity/index.js';
 import type { Driver } from './driver.js';
 import markup from './mission.html?raw';
@@ -210,6 +211,7 @@ export class MissionPanel {
   private locked = false;
   private confirmed = false;
   private readonly transfer: Transfer;
+  private readonly timeline: BattleTimelineView;
   private prepared?: Promise<string>;
 
   constructor(
@@ -229,6 +231,19 @@ export class MissionPanel {
     for (const tab of this.tabs) tab.onclick = () => this.show(tab.dataset.page as Tab);
     this.chart = new FormationChart(() => this.tick(true), hooks.seek);
     this.map = new MissionMap(node<HTMLCanvasElement>('map'), (i) => this.choose(i));
+    this.timeline = new BattleTimelineView(node('timeline'), {
+      seek: (tick) => this.hooks.seek(tick),
+      selectGroup: (groupIndex) => {
+        this.setSelection(groupIndex);
+        this.hooks.focus(groupIndex);
+      },
+    });
+    const timelineWrap = node<HTMLDetailsElement>('timeline-wrap');
+    timelineWrap.ontoggle = () => {
+      if (timelineWrap.open && this.sim?.mission) {
+        this.timeline.update(buildBattleTimeline({ sim: this.sim }));
+      }
+    };
     this.launch.onclick = () => this.open();
     el('mission-close').onclick = () => this.dialog.close();
     this.dialog.onclose = () => {
@@ -719,6 +734,11 @@ export class MissionPanel {
       list.appendChild(row);
     }
     if (!list.childElementCount) list.textContent = 'Start the game to see decisions here.';
+    const timelineWrap = node<HTMLDetailsElement>('timeline-wrap');
+    if (w.winnerArmyId >= 0 && !timelineWrap.open) timelineWrap.open = true;
+    if (timelineWrap.open) {
+      this.timeline.update(buildBattleTimeline({ sim: w }));
+    }
   }
   private inspectGroup() {
     const w = this.sim,
