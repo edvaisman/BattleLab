@@ -87,10 +87,11 @@ export class Launcher {
   private deployView: DeploymentEditorView | null = null;
   private selection?: { map: string; sides: Sides; mode: string };
   private manual = new Set<number>();
-  private readonly shelfStore: SetupShelfStore;
-  private readonly shelfView: SetupShelfView;
+  private shelfView?: SetupShelfView;
+  private current?: ScenarioV1;
   constructor(
     private launch: (game: ScenarioV1, action: 'go' | 'edit' | 'load', role: PlayControlMode) => void,
+    download: (filename: string, body: string, mime: string) => void,
   ) {
     this.dialog.id = 'battle-launcher';
     this.dialog.innerHTML = markup;
@@ -114,20 +115,26 @@ export class Launcher {
     node('custom').onclick = () => this.choose(this.game, 'edit');
     node('deploy').onclick = () => this.toggleDeploy();
     node('search').oninput = () => this.browse();
-    this.shelfStore = new SetupShelfStore();
-    this.shelfView = new SetupShelfView(node('shelf'), this.shelfStore, {
-      onSelectSetup: (scenario) => this.choose(scenario, 'load'),
-    });
-    node('shelf-save').onclick = () => {
-      if (!this.game) return;
-      this.shelfStore.saveRecipe(this.game.name, this.game, 'rename');
-      this.shelfView.render();
+    const wrap = node<HTMLDetailsElement>('shelf-wrap');
+    wrap.ontoggle = () => {
+      if (!wrap.open) return;
+      // Never parse the saved library on the quick-start path.
+      this.shelfView ??= new SetupShelfView(node('shelf'), new SetupShelfStore(), {
+        onSelectSetup: (scenario) => this.choose(scenario, 'load'),
+        download: (filename, json) => download(filename, json, 'application/json'),
+      });
+      this.shelfView.open(this.game, this.current);
+      wrap.scrollTop = 0;
     };
     select('section').onchange = () => this.browse();
     this.dialog.oncancel = (event) => {
       if (this.deployView) {
         event.preventDefault();
         this.deployView.cancel();
+      } else if (wrap.open) {
+        event.preventDefault();
+        wrap.open = false;
+        wrap.querySelector('summary')!.focus();
       } else if (!node('archive').hidden) {
         event.preventDefault();
         this.view(false);
@@ -153,7 +160,8 @@ export class Launcher {
   get openNow() {
     return this.dialog.open;
   }
-  open(archive = false) {
+  open(archive = false, current?: ScenarioV1) {
+    this.current = current;
     node<HTMLInputElement>('search').value = '';
     select('section').value = '';
     this.dialog.showModal();
@@ -161,13 +169,13 @@ export class Launcher {
     this.view(archive);
   }
   private view(archive: boolean) {
+    node<HTMLDetailsElement>('shelf-wrap').open = false;
     node('config').hidden = node('actions').hidden = archive;
     node('archive').hidden = !archive;
     this.dialog.setAttribute('aria-labelledby', archive ? 'launch-archive-title' : 'launch-title');
     this.dialog.scrollTop = 0;
     if (archive) {
       node('more').textContent = '‹ New battle';
-      this.shelfView.render();
       this.browse();
       node('more').focus({ preventScroll: true });
     } else {

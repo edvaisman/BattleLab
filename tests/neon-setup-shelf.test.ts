@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { createMission, getDefaultScenario } from '@battlelab/scenario-schema';
+import { COMMAND_STYLES, createMission, getDefaultScenario } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import {
   SHELF_STORAGE_KEY,
+  MAX_SHELF_RECIPES,
   SetupShelfStore,
   compareSetups,
   safeRecipeFilename,
@@ -21,6 +22,60 @@ function memoryBackend(throwOnSet = false): ShelfStorageBackend {
 }
 
 describe('Custom Setup Shelf — save, reload, compare & fault tolerance (Issue #66)', () => {
+  it('compares traits, point rules and precise manual placement by group identity', () => {
+    const before = createMission('district'),
+      after = structuredClone(before);
+    after.commanders = { version: 1, sides: [COMMAND_STYLES.Cautious, null] };
+    after.mission!.generals = ['fair', 'fair'];
+    after.mission!.scoring = 'cumulative';
+    after.mission!.sustain = 453;
+    after.formations[1].x += 0.001;
+    after.formations[1].pinned = true;
+    after.formations[2].protection = 'reinforced';
+    after.formations.reverse();
+    const diffs = compareSetups(before, after);
+    expect(diffs.filter((d) => d.field === 'placement')).toHaveLength(1);
+    expect(diffs.some((d) => d.right.includes('discipline'))).toBe(true);
+    expect(diffs.some((d) => d.right.includes('453 points'))).toBe(true);
+    expect(diffs.some((d) => d.right.includes('reinforced'))).toBe(true);
+    expect(compareSetups(before, structuredClone(before))).toEqual([]);
+  });
+
+  it('keeps earlier files when full and resolves undo conflicts without overwriting', () => {
+    const store = new SetupShelfStore(memoryBackend());
+    const game = createMission('bellstone');
+    const first = store.saveRecipe('First', game).entry!;
+    const other = store.saveRecipe('Variant', game).entry!;
+    expect(store.renameRecipe(other.id, 'first').ok).toBe(false);
+    store.removeRecipe(other.id);
+    store.saveRecipe('Variant', game);
+    expect(store.undoLastRemove()?.name).toBe('Variant (2)');
+    for (let i = 3; i < MAX_SHELF_RECIPES; i++) expect(store.saveRecipe('Setup ' + i, game).ok).toBe(true);
+    expect(store.saveRecipe('No room', game)).toMatchObject({
+      ok: false,
+      persistedToStorage: false,
+      downloadFallbackJson: expect.any(String),
+    });
+    expect(store.list()).toHaveLength(MAX_SHELF_RECIPES);
+    expect(store.loadScenario(first.id).ok).toBe(true);
+  });
+
+  it('protects a damaged root and edits saved in another tab', () => {
+    const backend = memoryBackend();
+    const a = new SetupShelfStore(backend),
+      b = new SetupShelfStore(backend);
+    const game = createMission('ridge');
+    a.saveRecipe('From tab A', game);
+    expect(b.saveRecipe('From tab B', game).persistedToStorage).toBe(false);
+    expect(new SetupShelfStore(backend).list().map((e) => e.name)).toEqual(['From tab A']);
+    for (const raw of ['bad', '{"version":2}', '[null,{}]broken']) {
+      backend.setItem(SHELF_STORAGE_KEY, raw);
+      const store = new SetupShelfStore(backend);
+      expect(store.saveRecipe('Keep me', game).downloadFallbackJson).toBeTruthy();
+      expect(backend.getItem(SHELF_STORAGE_KEY)).toBe(raw);
+    }
+  });
+
   it('saves a named custom setup, reloads cleanly, launches bit-identical match, and compares side by side', () => {
     const backend = memoryBackend();
     const store1 = new SetupShelfStore(backend);

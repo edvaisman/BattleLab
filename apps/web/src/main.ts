@@ -92,10 +92,13 @@ class BattleLabApp {
       this.setPlaying(true);
       if (role !== 'watch') this.command.open(true);
     }
-  });
+  }, downloadTextFile);
   openSetup(archive = false) {
     if (this.isPlaying) this.setPlaying(false);
-    this.launcher.open(archive);
+    const current = structuredClone(this.scenario);
+    if (current.mission && this.sim.mission)
+      current.mission.orders = structuredClone(this.sim.mission.spec.orders);
+    this.launcher.open(archive, current);
   }
   private updateMenu() {
     const menu = el<HTMLSelectElement>('preset-select');

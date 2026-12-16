@@ -43,12 +43,12 @@ export interface SaveRecipeResult {
   error?: string;
 }
 
-export interface ImportRecipeResult {
-  ok: boolean;
-  entry?: SetupRecipeEntry;
+export interface ImportRecipeResult extends SaveRecipeResult {
   detectedKind?: 'setup' | 'replay-with-orders' | 'legacy-v2';
-  error?: string;
 }
+
+const byteSize = (s: string) => new TextEncoder().encode(s).length;
+const capName = (s: string) => Array.from(s.trim()).slice(0, 96).join('');
 
 export function safeRecipeFilename(name: string): string {
   const cleaned = name
@@ -73,7 +73,14 @@ export function normalizeCleanSetup(scenario: ScenarioV1): { clean: ScenarioV1; 
   return { clean, excludedNotes };
 }
 
-/** Compute a compact, honest semantic diff between two complete custom setups. */
+function pretty(key: string) {
+  return key
+    .replace(/_/g, ' ')
+    .replace(/[A-Z]/g, (x) => ' ' + x.toLowerCase())
+    .replace(/^./, (c) => c.toUpperCase());
+}
+
+/** Compare the game setup. Dated commands and checkpoints are kept separately. */
 export function compareSetups(left: ScenarioV1, right: ScenarioV1): SemanticDiffItem[] {
   const diffs: SemanticDiffItem[] = [];
   const add = (field: SemanticDiffItem['field'], label: string, a: string, b: string) => {
@@ -94,40 +101,93 @@ export function compareSetups(left: ScenarioV1, right: ScenarioV1): SemanticDiff
     `${right.armies[0]?.name} vs ${right.armies[1]?.name}`,
   );
 
-  const rosterSummary = (s: ScenarioV1) =>
-    `${s.formations.length} groups (${s.formations.reduce((n, f) => n + f.count, 0)} total): ` +
-    s.formations.map((f) => `${f.name}:${f.unitType}×${f.count}`).join(', ');
-  add('roster', 'Rosters', rosterSummary(left), rosterSummary(right));
-
-  const placementSummary = (s: ScenarioV1) =>
-    s.formations
-      .map((f) => `${f.id}@(${f.x.toFixed(1)},${f.z.toFixed(1)},${f.facing.toFixed(2)},${f.shape})`)
-      .join('; ');
-  if (placementSummary(left) !== placementSummary(right)) {
-    const moved = left.formations.filter((lf, i) => {
-      const rf = right.formations[i];
-      return !rf || lf.x !== rf.x || lf.z !== rf.z || lf.facing !== rf.facing || lf.shape !== rf.shape;
-    }).length;
-    add(
-      'placement',
-      'Placements',
-      `${left.formations.length} starting positions`,
-      `${moved} formation(s) changed position, facing, or shape`,
-    );
+  for (const k of ['hillHeight', 'forestDensity', 'riverWidth', 'fortificationStrength'] as const)
+    add('terrain', pretty(k), String(left.terrain[k]), String(right.terrain[k]));
+  for (const k of Object.keys(left.assumptions) as (keyof ScenarioV1['assumptions'])[])
+    add('rules', pretty(k), String(left.assumptions[k]), String(right.assumptions[k]));
+  for (const side of [0, 1] as const) {
+    const label = side ? 'Side B' : 'Side A';
+    const traits = (s: ScenarioV1) => {
+      const c = s.commanders?.sides[side];
+      return (
+        (s.mission?.generals?.[side] ?? 'original') +
+        (c
+          ? ' · aggression ' + c.aggression + ', creativity ' + c.creativity + ', discipline ' + c.discipline
+          : ' · authored')
+      );
+    };
+    const team = (s: ScenarioV1) => {
+      const a = s.armies[side];
+      return [a.factionId, a.primaryColor, a.secondaryColor].join(' · ');
+    };
+    add('sides', label + ' · faction and colors', team(left), team(right));
+    add('rules', label + ' · command', traits(left), traits(right));
   }
+  const goal = (s: ScenarioV1) => {
+    const m = s.mission;
+    if (!m) return 'Classic V2.1';
+    if (m.kind === 'deathmatch') return 'Last side standing · untimed';
+    const target = m.scoring === 'cumulative' ? m.sustain + ' points' : m.sustain + 's continuous';
+    return [m.kind, m.seconds + 's', target, 'X ' + m.x + ' Z ' + m.z + ' R ' + m.radius].join(' · ');
+  };
+  const rules = (s: ScenarioV1) => {
+    const m = s.mission;
+    if (!m) return 'Classic';
+    return [
+      m.engine ?? 'marker',
+      'revision ' + (m.revision ?? 'legacy'),
+      m.scoring ?? 'original clock',
+      m.district
+        ? [m.expanded ? 'expanded' : 'district', m.streets ?? 'original streets'].join(' ')
+        : 'field',
+      m.opening,
+      'stock ' + m.stock,
+    ].join(' · ');
+  };
+  add('goal', 'Objective', goal(left), goal(right));
+  add('rules', 'Board rules', rules(left), rules(right));
 
-  const goalSummary = (s: ScenarioV1) =>
-    s.mission
-      ? `${s.mission.kind} · ${s.mission.seconds}s · sustain ${s.mission.sustain}s · ${s.mission.engine ?? 'marker'}`
-      : 'Classic V2.1 (no V3 mission)';
-  add('goal', 'Goal & rules', goalSummary(left), goalSummary(right));
-
-  const extraRules = (s: ScenarioV1) =>
-    s.mission
-      ? `district=${!!s.mission.district}, opening=${s.mission.opening}, stock=${s.mission.stock}`
-      : 'classic';
-  add('rules', 'Board rules', extraRules(left), extraRules(right));
-
+  // Match by stable id. An insertion must not imply that every later group moved.
+  type Group = ScenarioV1['formations'][number];
+  const roster = (f?: Group) =>
+    f
+      ? [
+          f.armyId ? 'B' : 'A',
+          f.name,
+          f.count + ' × ' + pretty(f.unitType),
+          f.duty,
+          f.stance,
+          f.drill,
+          f.protection,
+          f.rider,
+          f.platforms ? f.platforms + ' platforms' : null,
+          f.model,
+          f.tempo === undefined ? null : 'tempo ' + f.tempo,
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      : 'Absent';
+  const placed = (f: Group) =>
+    [
+      'X ' + f.x + ' Z ' + f.z,
+      f.shape,
+      f.facing + ' rad',
+      'spacing ' + (f.spacing ?? 1),
+      f.pinned ? 'pinned' : 'automatic',
+    ].join(' · ');
+  const a = new Map(left.formations.map((f) => [f.id, f]));
+  const b = new Map(right.formations.map((f) => [f.id, f]));
+  for (const id of new Set([...a.keys(), ...b.keys()])) {
+    const l = a.get(id),
+      r = b.get(id);
+    add('roster', 'Roster · ' + id, roster(l), roster(r));
+    if (l && r) add('placement', l.name + ' · deployment', placed(l), placed(r));
+  }
+  const shared = (s: ScenarioV1) => s.formations.filter((f) => a.has(f.id) && b.has(f.id)).map((f) => f.id);
+  const l = shared(left),
+    r = shared(right);
+  const first = l.findIndex((id, i) => r[i] !== id);
+  if (first >= 0) add('roster', 'First reordered group', l[first], r[first]);
   return diffs;
 }
 
@@ -192,69 +252,74 @@ export class SetupShelfStore {
     });
   }
 
+  // If another tab writes or an old library cannot be read, keep that
+  // storage untouched. In-memory additions remain individually exportable.
+  private readBack: string | null | undefined;
   reload(): void {
     this.entries = [];
-    if (!this.backend) {
-      this.storageFailed = true;
-      return;
-    }
+    this.lastRemoved = null;
+    this.storageFailed = true;
+    this.readBack = undefined;
+    if (!this.backend) return;
     try {
       const raw = this.backend.getItem(SHELF_STORAGE_KEY);
-      if (!raw) return;
+      if (raw === null) {
+        this.readBack = null;
+        this.storageFailed = false;
+        return;
+      }
+      if (raw.length > MAX_SHELF_BYTES || byteSize(raw) > MAX_SHELF_BYTES) return;
       const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return;
-      for (const item of parsed) {
-        if (!item || typeof item !== 'object' || typeof item.id !== 'string' || typeof item.name !== 'string') {
-          continue;
-        }
-        if (typeof item.scenarioJson !== 'string') {
-          this.entries.push({
-            id: item.id,
-            kind: 'setup-recipe',
-            name: item.name,
-            createdAt: Number(item.createdAt) || 0,
-            updatedAt: Number(item.updatedAt) || 0,
-            scenarioJson: '',
-            excludedNotes: [],
-            corrupt: true,
-            corruptReason: 'Missing scenario payload',
-          });
-          continue;
-        }
-        const check = parseScenarioJson(item.scenarioJson);
+      if (!Array.isArray(parsed) || parsed.length > MAX_SHELF_RECIPES) return;
+
+      const ids = new Set<string>();
+      for (const [index, item] of parsed.entries()) {
+        let id = typeof item?.id === 'string' ? item.id : '';
+        while (!id || ids.has(id)) id = 'recovered-' + index + '-' + this.seq++;
+        ids.add(id);
+        const name = typeof item?.name === 'string' ? capName(item.name) : '';
+        const json = typeof item?.scenarioJson === 'string' ? item.scenarioJson : '';
+        const check = parseScenarioJson(json);
+        const badKind = item?.kind !== undefined && item.kind !== 'setup-recipe';
+        const clean = !badKind && check.ok && check.value ? normalizeCleanSetup(check.value) : null;
+        const notes = Array.isArray(item?.excludedNotes)
+          ? (item.excludedNotes.filter((v: unknown) => typeof v === 'string').slice(0, 4) as string[])
+          : [];
         this.entries.push({
-          id: item.id,
+          id,
           kind: 'setup-recipe',
-          name: item.name,
-          createdAt: Number(item.createdAt) || 0,
-          updatedAt: Number(item.updatedAt) || 0,
-          scenarioJson: item.scenarioJson,
-          excludedNotes: Array.isArray(item.excludedNotes) ? item.excludedNotes.map(String) : [],
-          ...(check.ok ? {} : { corrupt: true, corruptReason: check.errors[0] ?? 'Invalid scenario JSON' }),
+          name: name || 'Unnamed setup ' + (index + 1),
+          createdAt: Number(item?.createdAt) || 0,
+          updatedAt: Number(item?.updatedAt) || 0,
+          scenarioJson: clean ? serializeScenario(clean.clean) : json,
+          excludedNotes: [...notes, ...(clean?.excludedNotes ?? [])],
+          ...(clean
+            ? {}
+            : {
+                corrupt: true,
+                corruptReason: badKind ? 'Unknown setup version' : (check.errors[0] ?? 'Invalid setup'),
+              }),
         });
       }
+      this.readBack = raw;
       this.storageFailed = false;
     } catch {
-      this.storageFailed = true;
+      // A blocked store or unreadable root must never be overwritten.
     }
   }
 
   private persist(): boolean {
-    if (!this.backend) {
-      this.storageFailed = true;
-      return false;
-    }
+    this.storageFailed = true;
+    if (!this.backend || this.readBack === undefined) return false;
     try {
       const serialized = JSON.stringify(this.entries);
-      if (serialized.length > MAX_SHELF_BYTES) {
-        this.storageFailed = true;
+      if (byteSize(serialized) > MAX_SHELF_BYTES || this.backend.getItem(SHELF_STORAGE_KEY) !== this.readBack)
         return false;
-      }
       this.backend.setItem(SHELF_STORAGE_KEY, serialized);
+      this.readBack = serialized;
       this.storageFailed = false;
       return true;
     } catch {
-      this.storageFailed = true;
       return false;
     }
   }
@@ -264,8 +329,9 @@ export class SetupShelfStore {
     const existing = new Set(this.entries.map((e) => e.name.toLowerCase()));
     if (!existing.has(trimmed.toLowerCase())) return trimmed;
     let n = 2;
-    while (existing.has(`${trimmed} (${n})`.toLowerCase())) n++;
-    return `${trimmed} (${n})`;
+    const prefix = Array.from(trimmed).slice(0, 90).join('');
+    while (existing.has((prefix + ' (' + n + ')').toLowerCase())) n++;
+    return prefix + ' (' + n + ')';
   }
 
   saveRecipe(
@@ -283,7 +349,7 @@ export class SetupShelfStore {
       };
     }
 
-    const trimmed = name.trim() || checked.value.name || 'Untitled Setup';
+    const trimmed = capName(name) || capName(checked.value.name) || 'Untitled Setup';
     const scenarioJson = serializeScenario(checked.value);
     const dupIdx = this.entries.findIndex((e) => e.name.toLowerCase() === trimmed.toLowerCase());
 
@@ -295,9 +361,18 @@ export class SetupShelfStore {
       };
     }
 
+    const replacing = dupIdx >= 0 && conflictPolicy === 'overwrite';
+    const full: SaveRecipeResult = {
+      ok: false,
+      persistedToStorage: false,
+      downloadFallbackJson: scenarioJson,
+      error: 'Setup library is full. Download this setup or remove an entry first.',
+    };
+    if (!replacing && this.entries.length >= MAX_SHELF_RECIPES) return full;
+    const before = this.entries.slice();
     const now = Date.now();
     let entry: SetupRecipeEntry;
-    if (dupIdx >= 0 && conflictPolicy === 'overwrite') {
+    if (replacing) {
       entry = {
         ...this.entries[dupIdx],
         name: trimmed,
@@ -310,8 +385,12 @@ export class SetupShelfStore {
       this.entries[dupIdx] = entry;
     } else {
       const finalName = dupIdx >= 0 ? this.resolveUniqueName(trimmed) : trimmed;
+      let id: string;
+      do {
+        id = 'recipe-' + now + '-' + this.seq++;
+      } while (this.entries.some((e) => e.id === id));
       entry = {
-        id: `recipe-${now}-${this.seq++}`,
+        id,
         kind: 'setup-recipe',
         name: finalName,
         createdAt: now,
@@ -320,7 +399,10 @@ export class SetupShelfStore {
         excludedNotes,
       };
       this.entries.unshift(entry);
-      if (this.entries.length > MAX_SHELF_RECIPES) this.entries.pop();
+    }
+    if (byteSize(JSON.stringify(this.entries)) > MAX_SHELF_BYTES) {
+      this.entries = before;
+      return full;
     }
 
     const persisted = this.persist();
@@ -346,10 +428,17 @@ export class SetupShelfStore {
   renameRecipe(id: string, nextName: string): { ok: boolean; name?: string; error?: string } {
     const entry = this.entries.find((e) => e.id === id);
     if (!entry) return { ok: false, error: 'Setup recipe not found' };
-    const trimmed = nextName.trim();
+    const trimmed = capName(nextName);
+    if (this.entries.some((e) => e.id !== id && e.name.toLowerCase() === trimmed.toLowerCase()))
+      return { ok: false, error: 'Another setup already has that name.' };
     if (!trimmed) return { ok: false, error: 'Name cannot be empty' };
+    const original = { ...entry };
     entry.name = trimmed;
     entry.updatedAt = Date.now();
+    if (byteSize(JSON.stringify(this.entries)) > MAX_SHELF_BYTES) {
+      Object.assign(entry, original);
+      return { ok: false, error: 'Setup library is full. Choose a shorter name.' };
+    }
     this.persist();
     return { ok: true, name: entry.name };
   }
@@ -373,11 +462,18 @@ export class SetupShelfStore {
   }
 
   undoLastRemove(): SetupRecipeEntry | null {
-    if (!this.lastRemoved) return null;
+    if (!this.lastRemoved || this.entries.length >= MAX_SHELF_RECIPES) return null;
     const { entry, index } = this.lastRemoved;
-    this.lastRemoved = null;
+    const originalName = entry.name;
+    entry.name = this.resolveUniqueName(entry.name);
     const pos = Math.min(index, this.entries.length);
     this.entries.splice(pos, 0, entry);
+    if (byteSize(JSON.stringify(this.entries)) > MAX_SHELF_BYTES) {
+      this.entries.splice(pos, 1);
+      entry.name = originalName;
+      return null;
+    }
+    this.lastRemoved = null;
     this.persist();
     return { ...entry, excludedNotes: [...entry.excludedNotes] };
   }
@@ -389,23 +485,15 @@ export class SetupShelfStore {
   }
 
   importRecipeJson(rawJson: string, conflictPolicy: ConflictPolicy = 'rename'): ImportRecipeResult {
-    if (typeof rawJson !== 'string' || !rawJson.trim()) {
-      return { ok: false, error: 'Import payload is empty' };
-    }
     const parsed = parseScenarioJson(rawJson);
-    if (!parsed.ok || !parsed.value) {
-      return { ok: false, error: parsed.errors[0] ?? 'Invalid setup JSON' };
-    }
+    if (!parsed.ok || !parsed.value)
+      return { ok: false, persistedToStorage: false, error: parsed.errors[0] ?? 'Invalid setup JSON' };
     const sc = parsed.value;
-    const detectedKind: ImportRecipeResult['detectedKind'] = !sc.mission
+    const detectedKind = !sc.mission
       ? 'legacy-v2'
-      : sc.mission.orders.length > 0
+      : sc.mission.orders.length
         ? 'replay-with-orders'
         : 'setup';
-    const saved = this.saveRecipe(sc.name || 'Imported Setup', sc, conflictPolicy);
-    if (!saved.ok || !saved.entry) {
-      return { ok: false, error: saved.error };
-    }
-    return { ok: true, entry: saved.entry, detectedKind };
+    return { ...this.saveRecipe(sc.name || 'Imported Setup', sc, conflictPolicy), detectedKind };
   }
 }

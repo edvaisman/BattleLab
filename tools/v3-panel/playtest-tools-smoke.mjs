@@ -1,6 +1,7 @@
 // Built app. No application test hooks. Use the visible controls and portable
 // export to verify the draft and the tape that actually made it into playback.
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
 const server = await preview({
@@ -194,6 +195,98 @@ async function resultReview(p, initial, capture) {
   assert.equal(await tick(p), end);
   assert.deepEqual(await exportSetup(p), match);
   console.log('Scored result, inspect event and return', end, selected);
+  return match;
+}
+
+async function shelf(p, local, capture, match) {
+  await tap(p, '#mission-close');
+  if (await p.isVisible('#victory-dismiss-btn')) await tap(p, '#victory-dismiss-btn');
+  await p.selectOption('#preset-select', 'more');
+  const start = async () => {
+    await tap(p, '#launch-shelf-wrap > summary');
+    await p.waitForSelector('#shelf-name');
+  };
+  await start();
+  await p.selectOption('#shelf-source', '1');
+  assert.equal(await p.inputValue('#shelf-name'), match.name);
+  const label = 'Match <img src=bad> & A';
+  await p.fill('#shelf-name', label);
+  await tap(p, '#launch-shelf-save');
+  assert.match(await p.textContent('#shelf-status'), /Saved Match/);
+  assert.equal(await p.locator('#launch-shelf img').count(), 0);
+  const row = (name) => p.getByRole('article', { name, exact: true });
+  const pick = (name, task) => row(name).getByRole('button', { name: task, exact: true }).tap();
+  await row(label).locator('summary').tap();
+  await pick(label, 'Duplicate');
+  await row(label + ' copy')
+    .locator('summary')
+    .tap();
+  await row(label + ' copy')
+    .locator('input')
+    .fill('Spare');
+  await pick(label + ' copy', 'Rename');
+  await row('Spare').locator('summary').tap();
+  await pick('Spare', 'Remove');
+  assert.equal(await row('Spare').count(), 0);
+  await tap(p, '#shelf-undo');
+  assert.equal(await row('Spare').count(), 1);
+  const upload = (body) =>
+    p.setInputFiles('#shelf-file', {
+      name: 'setup.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(body),
+    });
+  await upload('{invalid');
+  await p.waitForFunction(() => !document.querySelector('#shelf-status').textContent.includes('Restored'));
+  assert.equal(await p.locator('#launch-shelf article').count(), 2);
+  const alt = structuredClone(match);
+  alt.mission.sustain = 137;
+  alt.name = 'Long play';
+  await upload(JSON.stringify(alt));
+  await pick(label, 'Compare');
+  await pick(alt.name, 'Compare');
+  assert.match(await p.textContent('#shelf-compare'), /137 points/);
+  assert.equal(await p.locator('#shelf-compare tbody').count(), 1);
+  await fits(p, '#battle-launcher');
+  await capture('compare');
+  await row(label).locator('summary').tap();
+  const download = async (run) => {
+    const [file] = await Promise.all([p.waitForEvent('download'), run()]);
+    const json = await readFile(await file.path(), 'utf8');
+    return JSON.parse(json);
+  };
+  assert.deepEqual(await download(() => pick(label, 'Export')), match);
+  await p.goto(url + (local ? '?local&setup' : '?setup'));
+  await tap(p, '#launch-more');
+  await start();
+  const search = p.locator('#shelf-search');
+  await search.pressSequentially('Match <img');
+  assert.equal(await search.inputValue(), 'Match <img');
+  assert.equal(await p.locator('#launch-shelf article').count(), 1);
+  await pick(label, 'Load');
+  await p.waitForSelector('#battle-launcher', { state: 'hidden' });
+  await tap(p, '#mission-open');
+  assert.equal(await tick(p), 0);
+  assert.deepEqual(await exportSetup(p), match);
+  console.log('Save active game, duplicate, rename, undo, compare, download, reload and load clean setup');
+  if (!local) {
+    await p.addInitScript(() =>
+      Object.defineProperty(window, 'localStorage', {
+        get() {
+          throw new DOMException('Storage blocked', 'SecurityError');
+        },
+      }),
+    );
+    await p.goto(url + '?setup');
+    await tap(p, '#launch-more');
+    await start();
+    await tap(p, '#launch-shelf-save');
+    assert.match(await p.textContent('#shelf-status'), /temporary/);
+    const data = await download(() => tap(p, '#shelf-download'));
+    assert.equal(data.mission.kind, 'deathmatch');
+    assert.deepEqual(data.mission.orders, []);
+    console.log('Storage denied, explicit setup download works');
+  }
 }
 
 async function run(browser, local) {
@@ -211,7 +304,8 @@ async function run(browser, local) {
     await p.waitForSelector('#battle-launcher[open]');
     const changed = await deploy(p, local, capture);
     const initial = await play(p, local, capture, changed);
-    await resultReview(p, initial, capture);
+    const match = await resultReview(p, initial, capture);
+    await shelf(p, local, capture, match);
     assert.deepEqual(errors, []);
   } catch (e) {
     console.error(prefix, errors, (await p.locator('body').innerText()).slice(0, 550));
