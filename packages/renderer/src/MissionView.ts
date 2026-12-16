@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { LifecycleState, unpackLifecycle, type BattleSimulation } from '@battlelab/simulation-core';
 import type { DisplayMotion } from './DisplayMotion.js';
+import { sceneLandmark } from './SceneLandmark.js';
 import { MarketBuildings } from './MarketBuildings.js';
 import { resolveObjectiveFlagPalette } from './FieldStandardsKit.js';
 import { DistrictCartKit, type CartPose } from './DistrictCartKit.js';
@@ -82,6 +83,7 @@ export class MissionView {
   readonly group = new THREE.Group();
   readonly circle;
   readonly buildings: MarketBuildings;
+  readonly landmark: ReturnType<typeof sceneLandmark>;
   readonly guards: Batch;
   readonly transports: Batch;
   readonly cartKit?: DistrictCartKit;
@@ -107,8 +109,11 @@ export class MissionView {
     this.platforms = groups.reduce((n, g) => n + g.crews.length, 0);
     this.circle = perimeter(w);
     this.colors = w.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
-    this.buildings = new MarketBuildings(w.terrain.blocks, (x, z) => w.terrain.getHeight(x, z), {
-      bellstone: w.mission!.spec.kind === 'occupation' || w.scenario.id === 'neon_bellstone_watch_250',
+    this.landmark = sceneLandmark(w.scenario.id, w.terrain);
+    if (this.landmark) this.group.add(this.landmark.art.group);
+    const blocks = w.terrain.blocks.filter(b => b !== this.landmark?.replaced);
+    this.buildings = new MarketBuildings(blocks, (x, z) => w.terrain.getHeight(x, z), {
+      bellstone: w.mission!.spec.kind === 'occupation' || w.scenario.id.includes('bellstone'),
     });
     this.transports = boxes(this.platforms * 10, 'Crewed platforms');
     if (this.platforms > 0) {
@@ -353,6 +358,7 @@ export class MissionView {
   }
   dispose() {
     this.group.removeFromParent();
+    this.landmark?.art.dispose();
     this.buildings.dispose();
     this.cartKit?.dispose();
     this.periodCartKit?.dispose();

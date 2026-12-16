@@ -16,11 +16,12 @@ import {
   createAnimatedSoldierMaterial,
 } from './ProceduralUnitGeometry.js';
 import { kitFor, loadKit, disposeKit, installPose, type Model, type Kit } from './HistoricalModels.js';
+import { buildTravellingKit, isTravellingKit, outfits, type TravellingKit } from './TravellingKits.js';
 import { buildMongolKit } from './MongolRidersKit.js';
 import { buildMarineKit, marineEligible, MarineSquadMarkers } from './MarinePlatoonKit.js';
 
 export type Quality = 'mobile' | 'balanced' | 'cinematic';
-export type AppearanceCast = 'stock' | 'marine_platoon' | 'mongol_host' | 'bellstone';
+export type AppearanceCast = TravellingKit | 'stock' | 'marine_platoon' | 'mongol_host' | 'bellstone';
 export const qualityScale = { mobile: 0.58, balanced: 1, cinematic: 1.65 };
 export function detailLevel(distance: number, last: number, scale: number) {
   // A Schmitt trigger on each band suppresses churn from small camera adjustments.
@@ -116,6 +117,7 @@ export class Crowd {
   private readonly requested = new Set<Kit>();
   private alive = true;
   private appearanceCast: AppearanceCast = 'stock';
+  private outfitSide = -1;
   readonly squadMarkers = new MarineSquadMarkers();
   private readonly squads: { index: number; squadIndex: number; x: number; y: number; z: number; active: boolean }[] = [];
   private badgesVisible = true;
@@ -129,9 +131,10 @@ export class Crowd {
   getAppearanceCast(): AppearanceCast {
     return this.appearanceCast;
   }
-  setAppearanceCast(cast: AppearanceCast, sim?: BattleSimulation) {
-    if (this.appearanceCast === cast) return;
+  setAppearanceCast(cast: AppearanceCast, sim?: BattleSimulation, side = -1) {
+    if (this.appearanceCast === cast && this.outfitSide === side) return;
     this.appearanceCast = cast;
+    this.outfitSide = side;
     this.squads.length = 0;
     this.squadMarkers.update([], false);
     if (sim) this.load(sim, this.allowImpostors);
@@ -216,9 +219,13 @@ export class Crowd {
       // Assign once per roster, before the first group disappears or a replay seeks.
       const squadIndex = marineOptIn ? perArmy[f.armyId]++ % 4 : -1;
       const mongolOptIn = (this.appearanceCast === 'mongol_host' || this.appearanceCast === 'bellstone') && Boolean(group?.riding) && choice !== 'procedural';
+      const costumed = isTravellingKit(this.appearanceCast) && choice === 'auto' && !!group &&
+        (this.outfitSide === -1 || f.armyId === this.outfitSide) &&
+        (outfits[this.appearanceCast].riding ? group.riding : !group.riding && marineEligible(sim.scenario.formations[f.index]));
       const kit: Kit | undefined =
         !canAnimate || choice === 'procedural'
           ? undefined
+          : costumed ? this.appearanceCast as TravellingKit
           : group?.riding
             ? mongolOptIn
               ? group.profile.role === 'outrider'
@@ -234,7 +241,9 @@ export class Crowd {
                 : choice === 'auto'
                   ? kitFor(sim.scenario.armies[f.armyId].factionId, unit)
                   : choice;
-      if (kit === 'marine_a' || kit === 'marine_b') {
+      if (kit && isTravellingKit(kit)) {
+        if (!this.models.has(kit)) this.models.set(kit, buildTravellingKit(kit));
+      } else if (kit === 'marine_a' || kit === 'marine_b') {
         this.squads.push({ index: f.index, squadIndex, x: 0, y: 0, z: 0, active: true });
         if (!this.models.has(kit)) this.models.set(kit, buildMarineKit(kit));
       } else if ((kit === 'mongol_outrider' || kit === 'mongol_warden') && !this.models.has(kit)) {

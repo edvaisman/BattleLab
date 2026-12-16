@@ -390,8 +390,8 @@ export class BattleRenderer {
     };
   }
 
-  setAppearanceCast(cast: AppearanceCast, sim?: BattleSimulation): void {
-    this.crowd.setAppearanceCast(cast, sim);
+  setAppearanceCast(cast: AppearanceCast, sim?: BattleSimulation, side = -1): void {
+    this.crowd.setAppearanceCast(cast, sim, side);
     this.lastRender = -Infinity;
   }
   setBannersVisible(visible: boolean): void {

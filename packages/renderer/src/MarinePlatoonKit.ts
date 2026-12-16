@@ -21,7 +21,7 @@ export type MarineVariant = 'marine_a' | 'marine_b';
 export const MARINE_SQUAD_SYMBOLS = ['chevron', 'bars', 'diamond', 'cross'] as const;
 export type MarineSquadSymbol = (typeof MARINE_SQUAD_SYMBOLS)[number];
 
-interface PartSpec {
+export interface PartSpec {
   geo: THREE.BufferGeometry;
   bone: 'torso' | 'head' | 'leftArm' | 'rightArm' | 'leftLeg' | 'rightLeg' | 'pack';
   uvRect: [number, number, number, number]; // [u0, v0, u1, v1] into atlas
@@ -230,8 +230,7 @@ function transformBonePoint(
   return [rx, Math.max(0, ry), rz];
 }
 
-function buildMarineLod(variant: MarineVariant, lod: number, atlas: THREE.DataTexture): Model {
-  const parts = buildMarineParts(variant, lod);
+export function bakeFootParts(parts: PartSpec[], atlas: THREE.DataTexture): Model {
   let totalVerts = 0;
   let totalIndices = 0;
   const cached: { pos: Float32Array; norm: Float32Array; uv: Float32Array; idx: Uint32Array | null; bone: PartSpec['bone']; uvRect: [number, number, number, number] }[] = [];
@@ -312,7 +311,7 @@ function buildMarineLod(variant: MarineVariant, lod: number, atlas: THREE.DataTe
 
 export function buildMarineKit(variant: MarineVariant): Model[] {
   const atlas = createMarineAtlas(variant);
-  return [0, 1, 2].map((lod) => buildMarineLod(variant, lod, atlas));
+  return [0, 1, 2].map((lod) => bakeFootParts(buildMarineParts(variant, lod), atlas));
 }
 
 /**

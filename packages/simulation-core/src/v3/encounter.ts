@@ -11,7 +11,9 @@ export function reviewEncounter(w: BattleSimulation, s: MissionState) {
   const town = w.scenario.mission!.district;
   const h = s.command!;
   for (const f of w.formations) {
-    const g = s.groups[f.index], v = g.field!, side = f.armyId;
+    const g = s.groups[f.index],
+      v = g.field!,
+      side = f.armyId;
     if (!ready(f, g) || v.maneuver || v.front || g.intent === 'commit' || g.intent === 'recover') continue;
     const sighting = s.reports[side];
     const reserve = !g.released;
@@ -39,15 +41,25 @@ export function reviewEncounter(w: BattleSimulation, s: MissionState) {
     }
     const task = reserve ? 'secure' : v.order.task;
     const partner = w.formations[v.order.partner];
-    if (!assign(w, s, f, {
-      x, z, task, tick: w.tick, reason,
-      partner: partner?.aliveCount && !partner.isRouting ? partner.index : -1,
-    })) continue;
+    if (
+      !assign(w, s, f, {
+        x,
+        z,
+        task,
+        tick: w.tick,
+        reason,
+        partner: partner?.aliveCount && !partner.isRouting ? partner.index : -1,
+      })
+    )
+      continue;
     if (reserve) {
       g.released = true;
       g.release = {
-        tick: w.tick, cause: sighting ? 'report' : 'scheduled', source: sighting?.source ?? -1,
-        observed: sighting?.tick ?? -1, received: sighting?.received ?? -1,
+        tick: w.tick,
+        cause: sighting ? 'report' : 'scheduled',
+        source: sighting?.source ?? -1,
+        observed: sighting?.tick ?? -1,
+        received: sighting?.received ?? -1,
       };
     }
     h.changes[side]++;

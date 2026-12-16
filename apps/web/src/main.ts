@@ -41,13 +41,11 @@ import {
 } from '@battlelab/scenario-schema';
 import { BattleSimulation, FIXED_DT, LifecycleState, type SimSnapshot } from '@battlelab/simulation-core';
 import { BattleAnalytics } from '@battlelab/analytics';
-import { BattleRenderer, marineEligible, type CameraMode } from '@battlelab/renderer';
+import { BattleRenderer, type CameraMode } from '@battlelab/renderer';
 import { MinimapCanvas } from './MinimapCanvas.js';
 import { TelemetryChart } from './TelemetryChart.js';
 
-function appearance(value: string) {
-  return value === 'marine_platoon' || value === 'mongol_host' || value === 'bellstone' ? value : 'stock';
-}
+import { configureCast } from './CastPicker.js';
 
 const STANCE_OPTIONS: Array<{ value: TacticalStance; label: string }> = [
   { value: 'advance', label: 'Advance' },
@@ -228,7 +226,6 @@ class BattleLabApp {
   private autoShadowsTrimmed = false;
   private hudRefreshTimer = 0;
   private toastTimer = 0;
-  private castPreference = new URLSearchParams(location.search).get('cast');
 
   constructor(start?: ScenarioV1, warning?: string) {
     const viewport = el<HTMLDivElement>('viewport');
@@ -238,12 +235,6 @@ class BattleLabApp {
       camera: mode=>this.setCameraMode(mode),
       free: ()=>this.highlightCamera('free'),
     });
-    // Presentation only. Never rebuild a running game or alter an imported setup.
-    const cast = el<HTMLSelectElement>('m-cast');
-    cast.onchange = () => {
-      this.castPreference = cast.value;
-      this.renderer.setAppearanceCast(appearance(cast.value), this.sim);
-    };
     const trails = el<HTMLSelectElement>('m-trails');
     trails.onchange = () => {
       const enabled = trails.value !== 'off';
@@ -986,17 +977,7 @@ class BattleLabApp {
     this.analytics.reset();
     this.analytics.record(this.sim, true);
 
-    const hasFoot = this.scenario.formations.some(marineEligible);
-    const hasRiders = this.sim.mission?.current.groups.some(g => g.profile.rider) ?? false;
-    const showCast = !!this.sim.mission && (hasFoot || hasRiders);
-    el('m-cast-field').hidden = !showCast;
-    const cast = el<HTMLSelectElement>('m-cast');
-    const themed = this.scenario.mission?.kind === 'occupation' || this.scenario.id.startsWith('neon_bellstone_') ||
-      this.scenario.id.startsWith('neon_north_market_') || this.scenario.id.startsWith('neon_stonebridge_');
-    const defaultCast = themed ? (hasFoot && hasRiders ? 'bellstone' : hasFoot ? 'marine_platoon' : 'mongol_host') : 'stock';
-    const active = appearance(this.castPreference ?? defaultCast);
-    cast.value = showCast ? active : 'stock';
-    this.renderer.setAppearanceCast(appearance(cast.value));
+    configureCast(this.sim, this.renderer);
     el<HTMLSelectElement>('m-trails').value = 'off';
     this.renderer.setFlightView(false);
     this.spectator.reset(this.sim,this.selectedFormationIndex);

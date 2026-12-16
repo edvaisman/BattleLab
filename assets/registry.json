@@ -125,6 +125,150 @@
       "intendedUse": "V3 team standards and objective pennants"
     },
     {
+      "id": "proc.unit.mongol-riders-v3",
+      "category": "character-mesh",
+      "source": "internal:packages/renderer/src/MongolRidersKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Two mounted steppe appearances and motion textures.",
+      "intendedUse": "V3 instanced appearance with three animated detail levels"
+    },
+    {
+      "id": "proc.unit.late-roman-couriers-v3",
+      "category": "character-mesh",
+      "source": "internal:packages/renderer/src/LateRomanCourierKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Courier, riding cloak and relay house.",
+      "intendedUse": "V3 instanced appearance with three animated detail levels"
+    },
+    {
+      "id": "proc.unit.andean-runners-v3",
+      "category": "character-mesh",
+      "source": "internal:packages/renderer/src/AndeanRunnerKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Woven tunic, satchel and cloth banner.",
+      "intendedUse": "V3 instanced appearance with three animated detail levels"
+    },
+    {
+      "id": "proc.unit.heian-festival-v3",
+      "category": "character-mesh",
+      "source": "internal:packages/renderer/src/HeianFestivalKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Layered robe, cap and festival stall.",
+      "intendedUse": "V3 instanced appearance with three animated detail levels"
+    },
+    {
+      "id": "proc.unit.purple-gate-v3",
+      "category": "character-mesh",
+      "source": "internal:packages/renderer/src/PurpleGateGuardKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Court tunic, hem, cloak and cap.",
+      "intendedUse": "V3 instanced appearance with three animated detail levels"
+    },
+    {
+      "id": "proc.unit.sahel-caravan-v3",
+      "category": "character-mesh",
+      "source": "internal:packages/renderer/src/SahelCaravanKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Woven horse cloth and rider.",
+      "intendedUse": "V3 instanced appearance with three animated detail levels"
+    },
+    {
+      "id": "proc.unit.road-porters-v3",
+      "category": "character-mesh",
+      "source": "internal:packages/renderer/src/RoadPortersKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Indigo coat, woven hat and wrapped load.",
+      "intendedUse": "V3 instanced appearance with three animated detail levels"
+    },
+    {
+      "id": "proc.unit.brass-indigo-v3",
+      "category": "character-mesh",
+      "source": "internal:packages/renderer/src/BrassIndigoKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Two-tone parade coat, trim and ceremonial hat.",
+      "intendedUse": "V3 instanced appearance with three animated detail levels"
+    },
+    {
+      "id": "proc.environment.glassworks-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/GlassworksLandmark.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Brick workshop and chimney.",
+      "intendedUse": "V3 town facade"
+    },
+    {
+      "id": "proc.environment.ochre-station-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/OchreStationLandmark.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Terracotta depot and clock.",
+      "intendedUse": "V3 town facade"
+    },
+    {
+      "id": "proc.environment.white-cliffs-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/WhiteCliffsLandmark.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Chalk headland and striped daymark.",
+      "intendedUse": "V3 scenery beyond the map edge"
+    },
+    {
+      "id": "proc.environment.hill-observatory-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/HillObservatoryLandmark.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Observatory, vane and survey stone.",
+      "intendedUse": "V3 scenery beyond the map edge"
+    },
+    {
+      "id": "proc.ui.last-ferry-v3",
+      "category": "icon",
+      "source": "internal:content/scenarios/neon-last-ferry/emblem.svg",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original vector emblem.",
+      "intendedUse": "Battle library and variant identification"
+    },
+    {
+      "id": "proc.ui.missing-banner-v3",
+      "category": "icon",
+      "source": "internal:content/scenarios/neon-missing-banner/emblem.svg",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original vector emblem.",
+      "intendedUse": "Battle library and variant identification"
+    },
+    {
+      "id": "proc.ui.lantern-train-v3",
+      "category": "icon",
+      "source": "internal:content/scenarios/neon-lantern-train/emblem.svg",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original vector emblem.",
+      "intendedUse": "Battle library and variant identification"
+    },
+    {
+      "id": "proc.ui.closing-time-v3",
+      "category": "icon",
+      "source": "internal:content/scenarios/neon-closing-time/emblem.svg",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original vector emblem.",
+      "intendedUse": "Battle library and variant identification"
+    },
+    {
       "id": "ext.0ad.antiquity.rome",
       "category": "animated-character",
       "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/romans/infantry_swordsman_e.xml",
