@@ -17,6 +17,7 @@ export function kitFor(faction: string, unit: UnitTypeId): Kit | undefined {
   if (visual.kit) return visual.kit;
   if (faction === 'han_dynasty' && visual.weapon === 'bow') return 'han_archer';
   if (faction === 'high_medieval' && visual.weapon === 'bow') return 'medieval_archer';
+  if (faction === 'high_medieval' && (role === 'melee' || role === 'polearm')) return 'medieval_foot_guard';
   const base = FACTION_CATALOG[faction]?.defaultUnit;
   if (base && (role === 'melee' || role === 'polearm') && UNIT_CATALOG[base].role !== 'ranged')
     return UNIT_CATALOG[base].visual.kit;

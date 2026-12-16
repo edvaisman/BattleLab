@@ -48,7 +48,7 @@ describe('Medieval archer kit and reusable V1 unit design (Issue #26)', () => {
     expect(kitFor('han_dynasty', 'han_archers')).toBe('han_archer');
     expect(kitFor('early_norse', 'archers')).toBeUndefined();
     expect(kitFor('roman_republic', 'archers')).toBeUndefined();
-    expect(kitFor('high_medieval', 'heavy_infantry')).toBeUndefined();
+    expect(kitFor('high_medieval', 'heavy_infantry')).toBe('medieval_foot_guard');
   });
 
   it('automatically selects medieval_archer for high_medieval archers on Ridge and Two Approaches rosters', () => {

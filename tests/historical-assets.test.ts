@@ -53,6 +53,7 @@ describe('Cached CC BY-SA characters', () => {
     'han',
     'han_archer',
     'medieval_archer',
+    'medieval_foot_guard',
     'modern_light',
     'modern_heavy',
   ] as const;

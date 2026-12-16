@@ -106,3 +106,7 @@ Gemini Neon’s market kit is integrated in MissionView. The two instanced varia
 ## Medieval archer · #26
 
 The selectable CC BY-SA 3.0 kit and [version 1 design](content/designs/medieval-archer.battlelab-designs.json) are integrated. The High Medieval faction uses this appearance for standard archers. Explicit overrides, Han archers and the procedural fallback retain their own paths. The art uses the existing gameplay role. Rebuild from the two shipped inputs with `python tools/asset-import/0ad/medieval_archer.py`. The isolated offline rebuild matched all 1,376,716 bytes with NumPy 2.3.5 and Pillow 13.0.0.
+
+## Medieval foot guard · #26
+
+The selectable CC BY-SA 3.0 kit and [version 1 design](content/designs/medieval-foot-guard.battlelab-designs.json) are integrated. The High Medieval faction uses `medieval_foot_guard` for melee and polearm infantry alongside `medieval_archer` for archers, while Early Norse retains the `medieval` shieldwall kit. Explicit overrides, prior saves, and the procedural fallback retain their own paths, with zero gameplay changes. Rebuild from the shipped `medieval.glb` input with `python3 tools/asset-import/0ad/medieval_foot_guard.py`; consecutive rebuilds match all 1,213,308 bytes (`sha256: 40b4a5aa96d849ba0da9beaf4d5ffdb7bd27f8638148cf3d2c8e9ba8ffd465a7`).

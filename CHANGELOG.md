@@ -9,6 +9,8 @@ All notable changes to BattleLab will be documented in this file.
 - Published the private 3.11 command playtest. Groups now coordinate entrance coverage, handovers and outward turns using actual occupants and delayed reports. Support groups seek usable positions behind partners and stay out of the transit queue. Mission → Groups shows progress.
 - Added the [owner replay comparison and transfer checks](benchmarks/v3/diagnostics/coordination/README.md). Both visiting columns now contribute. The full garrison still denies entry to the inner half, and movement remains uneven across the two wings.
 
+- Integrated Antigravity’s medieval foot guard kit and reusable design, including automatic selection for High Medieval melee/polearm infantry alongside the medieval archer, three levels of detail, license records, untouched Norse `medieval` variant, and procedural fallback.
+
 - Integrated Antigravity’s medieval archer kit and reusable design, including automatic selection for High Medieval archers, three levels of detail, license records and a procedural fallback.
 
 - Integrated Gemini Neon’s procedural market halls and tiled workshops into Market district, Village relay and Expanded district. Building silhouettes follow the occupied rectangles and require no external downloads.
