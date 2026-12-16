@@ -556,6 +556,7 @@
 @media (max-width: 360px) {
   #battle-launcher .launch-heading h1 { font-size: 20px; }
 }
+#battle-launcher #launch-deploy,
 #battle-launcher #launch-continue {
   position:absolute;
   right:12px;
@@ -567,4 +568,100 @@
   font-size:13px;
   font-weight:600;
   z-index:1;
+}
+#battle-launcher #launch-deploy {
+  right: auto;
+  left: 12px;
+}
+.launch-north {
+  top: 70px;
+  pointer-events: none;
+}
+@media (max-width: 790px) {
+  .launch-north { display: none; }
+}
+@media (max-height: 690px) {
+  #battle-launcher :is(#launch-deploy, #launch-continue) { top: 5px; padding-inline: 11px; }
+}
+@media (max-height: 460px) and (min-width: 600px) {
+  #battle-launcher .launch-visual { display: contents; }
+  #battle-launcher :is(.launch-caption, .launch-north, #launch-map-view) { display: none; }
+  #battle-launcher :is(#launch-deploy, #launch-continue) {
+    top: 1px;
+    left: 160px;
+    right: auto;
+    min-height: 40px;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  #battle-launcher #launch-continue { left: 245px; }
+}
+@media (max-height: 460px) and (max-width: 599px) {
+  #battle-launcher .launch-visual { display: block; height: 100px; }
+}
+#battle-launcher.deploying[open] { display: block; }
+#battle-launcher.deploying :is(#launch-actions, #launch-more, #launch-deploy, #launch-continue, .launch-caption, .launch-north),
+#battle-launcher.deploying .launch-controls > :not(#launch-deploy-panel) { display: none; }
+#battle-launcher.deploying .launch-visual {
+  display: block;
+  height: auto;
+  min-height: 285px;
+}
+#battle-launcher.deploying #launch-map-view {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#battle-launcher.deploying #launch-map-view:active { cursor: grabbing; }
+#battle-launcher.deploying #launch-map-view:focus-visible { outline-offset: -3px; }
+#battle-launcher.deploying .launch-controls { padding: 14px 17px; }
+#deploy-title {
+  font: normal 23px/1.2 var(--font-display);
+  color: #f7e6c3;
+  margin: 0 0 12px;
+}
+.bl-deploy-bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+}
+.bl-deploy-bar > * { grid-column: span 3; min-width: 0; }
+#battle-launcher .bl-deploy-bar :is(button, select, input) {
+  min-height: 44px;
+  padding: 0 7px;
+}
+#battle-launcher .bl-deploy-bar input[type=range] { accent-color: #f4ce89; cursor: pointer; }
+#battle-launcher .bl-deploy-bar button:disabled { opacity: .48; cursor: default; }
+#battle-launcher .bl-deploy-bar button:nth-of-type(n+3):nth-of-type(-n+5) { grid-column: span 2; }
+#battle-launcher #deploy-apply {
+  color: #271c11;
+  background: #edcb8a;
+  font-weight: 650;
+}
+#deploy-group, #deploy-position, .bl-deploy-bar p { grid-column: 1 / -1; }
+#deploy-position { font-variant-numeric: tabular-nums; font-size: 13px; color: #eaca8e; }
+.bl-deploy-bar p {
+  line-height: 1.35;
+  min-height: 2.7em;
+  color: #c5cbc9;
+  font-size: 14px;
+  margin: 0;
+}
+.bl-deploy-bar .invalid { color: #ffb29a; }
+@media (max-width: 790px) and (min-height: 461px) {
+  #battle-launcher.deploying .launch-visual { height: clamp(162px, 100dvh - 453px, 46dvh); min-height: 0; }
+  #battle-launcher.deploying .launch-controls { padding: 10px 14px; }
+}
+@media (max-height: 690px) {
+  #battle-launcher.deploying #deploy-title { font-size: 18px; margin-bottom: 4px; }
+  .bl-deploy-bar { gap: 5px; }
+  #battle-launcher.deploying .launch-controls { padding: 8px 10px; }
+}
+@media (max-height: 460px) and (min-width: 600px) {
+  #battle-launcher.deploying #launch-config {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 45%);
+  }
+  #battle-launcher.deploying .launch-controls { max-height: calc(100dvh - 46px); overflow: auto; }
 }

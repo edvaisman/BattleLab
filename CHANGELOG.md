@@ -4,6 +4,11 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Adjust starting positions with **Deploy**, then save, compare and export custom setups in **More battles**. A rejected placement preserves the previous draft.
+- Open **Map** to follow or inspect a group on a phone. Use **Review timeline** at the result to visit recorded events and return to the finish.
+- Fixed a WebKit crash copying the terrain into the small map. Reopening the large map and changing screen size keep the terrain and group markers aligned.
+- Replay checks now require an accepted player order and compare the state restored in the actual browser, including the local fallback.
+
 - Earn a point per second for each controlled square or circle. Both sides keep earned points through ties. The live panel, results, saves and recordings show the same score. A permanent departure stops delaying a win once the objective is secure. Recoverable groups still have time to come back.
 - Start Market District with 1,000 people per side, matched street widths and shared access to route planning. Generals compare the score, time left and commitments before sending another group. New starts correct four team assignments in the collection. Existing links and imports retain their original rules.
 

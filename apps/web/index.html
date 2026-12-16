@@ -398,6 +398,7 @@
         <p id="victory-summary" class="muted"></p>
         <div class="btn-row-center">
           <button id="victory-replay-btn" class="brass-btn" type="button">Reset &amp; Re-run</button>
+          <button id="victory-review-btn" class="ghost-btn" type="button" hidden>Review timeline</button>
           <button id="victory-command-btn" class="ghost-btn" type="button" hidden>Review orders</button>
           <button id="victory-dismiss-btn" class="ghost-btn" type="button">Inspect Battlefield</button>
         </div>
@@ -429,13 +430,36 @@
           <button class="cam-btn" data-cam="ground" type="button" title="Eye-level soldier perspective (1.85m)">Ground</button>
           <button class="cam-btn" data-cam="topdown" type="button" title="High tactical map view">Top-Down</button>
           <button class="cam-btn" data-cam="follow" type="button" title="Follow selected or active formation">Follow</button>
+          <button id="live-map-open" type="button" class="ghost-btn compact" aria-label="Expand live map" aria-controls="live-map-dialog" aria-haspopup="dialog">Map</button>
         </div>
       </footer>
 
       <!-- Bottom-Right Interactive Tactical Minimap -->
       <div id="minimap-wrap" class="glass-panel" title="Click or drag on minimap to reposition camera">
-        <canvas id="minimap-canvas" width="184" height="184"></canvas>
+        <canvas id="minimap-canvas" width="184" height="184" aria-label="Live map. Tap a group to focus, drag to move the camera."></canvas>
+        <span id="live-map-notice" role="status"></span>
       </div>
+      <dialog id="live-map-dialog" aria-labelledby="live-map-title">
+        <header>
+          <h2 id="live-map-title">Live map</h2>
+          <button id="live-map-close" class="ghost-btn" type="button">Back to play</button>
+        </header>
+        <div id="live-map-stage"></div>
+        <section>
+          <select id="live-map-groups" aria-label="Active group"></select>
+          <p id="live-map-selected"></p>
+          <div class="live-map-actions">
+            <button type="button" class="brass-btn" id="live-map-follow">Follow</button>
+            <button type="button" class="ghost-btn" id="live-map-inspect">Inspect</button>
+            <button type="button" class="ghost-btn" id="live-map-center">Recenter</button>
+          </div>
+          <p id="live-map-status" role="status"></p>
+          <details><summary>Map key and objectives</summary>
+            <p id="live-map-legend"></p><p id="live-map-objectives"></p>
+            <p>The camera outline estimates the view across level ground. Terrain can obscure parts of the view.</p>
+          </details>
+        </section>
+      </dialog>
 
       <!-- Help Modal -->
       <div id="help-modal" class="modal-backdrop hidden">

@@ -1,6 +1,13 @@
 import type { ScenarioV1 } from '@battlelab/scenario-schema';
-import { newScore } from '@battlelab/simulation-core';
+import { newScore, resolveDeployment } from '@battlelab/simulation-core';
 import { BattlefieldTerrain, SurfaceType } from '@battlelab/terrain';
+import type { FootprintGeometry } from './deployment/index.js';
+
+export interface DeploymentOverlay {
+  groups: FootprintGeometry[];
+  selected: number;
+  preview?: { x: number; z: number };
+}
 
 /** A small relief map of the selected board. Baked once on map / size
  * change. Changing a roster only redraws the deployment layer. */
@@ -11,9 +18,10 @@ export class SetupMap {
   private h = 0;
   private sx = 0;
   private sz = 0;
+  private terrain!: BattlefieldTerrain;
   constructor(private canvas: HTMLCanvasElement) {}
 
-  draw(s: ScenarioV1) {
+  draw(s: ScenarioV1, deployment?: DeploymentOverlay) {
     const width = this.canvas.clientWidth,
       height = this.canvas.clientHeight;
     if (!width || !height) return;
@@ -21,7 +29,7 @@ export class SetupMap {
     const key = JSON.stringify([s.terrain, m.district, m.expanded, m.streets, m.opening, width, height]);
     if (key !== this.key) {
       this.key = key;
-      const t = new BattlefieldTerrain(s.terrain, m.district, m.expanded, m.streets);
+      const t = this.terrain = new BattlefieldTerrain(s.terrain, m.district, m.expanded, m.streets);
       this.w = this.base.width = this.canvas.width = width * 2;
       this.h = this.base.height = this.canvas.height = height * 2;
       this.sx = this.w / t.width;
@@ -46,7 +54,19 @@ export class SetupMap {
         c.fill();
         c.stroke();
       }
-    for (const f of s.formations) {
+    if (deployment) {
+      for (const f of deployment.groups) {
+        if (f.index !== deployment.selected) this.outline(c, f, s.armies[f.armyId].primaryColor, false);
+      }
+      const f = deployment.groups[deployment.selected];
+      if (!f) return;
+      const color = s.armies[f.armyId].primaryColor;
+      this.outline(c, f, color, true);
+      const p = deployment.preview;
+      if (p) this.outline(c, f, color, true, p);
+      return;
+    }
+    for (const f of resolveDeployment(s, this.terrain).formations) {
       const x = this.w / 2 + f.x * this.sx,
         y = this.h / 2 + f.z * this.sz;
       const w = Math.max(14, Math.min(35, 6 + Math.sqrt(f.count) * 1.3));
@@ -64,6 +84,41 @@ export class SetupMap {
       c.fillRect(-4, 7, 8, 5);
       c.restore();
     }
+  }
+
+  private outline(
+    c: CanvasRenderingContext2D,
+    f: FootprintGeometry,
+    color: string,
+    selected: boolean,
+    preview?: { x: number; z: number },
+  ) {
+    c.save();
+    c.translate(this.w / 2 + (preview?.x ?? f.x) * this.sx, this.h / 2 + (preview?.z ?? f.z) * this.sz);
+    c.beginPath();
+    for (const p of f.corners) c.lineTo((p.x - f.x) * this.sx, (p.z - f.z) * this.sz);
+    c.closePath();
+    c.fillStyle = color;
+    c.globalAlpha = preview ? 0.48 : 0.88;
+    c.fill();
+    c.globalAlpha = 1;
+    c.lineWidth = selected ? 3 : 1.5;
+    c.strokeStyle = selected ? '#ffe393' : '#f7eed8bc';
+    if (preview) c.setLineDash([7, 4]);
+    c.stroke();
+    // Keep a visible, tappable center even for a ten-person group.
+    c.beginPath();
+    c.arc(0, 0, selected ? 10 : 6, 0, Math.PI * 2);
+    c.fill();
+    c.stroke();
+    if (selected) {
+      c.beginPath();
+      c.moveTo(0, 0);
+      const len = Math.max(f.depth / 2 + 6, 28 / Math.min(this.sx, this.sz));
+      c.lineTo(Math.sin(f.facing) * this.sx * len, Math.cos(f.facing) * this.sz * len);
+      c.stroke();
+    }
+    c.restore();
   }
 
   private paint(t: BattlefieldTerrain, opening: string) {

@@ -1,3 +1,4 @@
+import { Playback, type Frame } from '../apps/web/src/playback.js';
 import { describe, it, expect } from 'vitest';
 import { createMission, RULES_REVISION, type MissionId, type MissionOptions } from '@battlelab/scenario-schema';
 
@@ -346,5 +347,106 @@ describe('V3 rally and rejoin state machine (Issue #61)', () => {
         expect(Number.isFinite(sim1.kinematicsA[i * 4 + 1])).toBe(true);
       }
     }
+  });
+
+  it('distinguishes recoverable retreats from permanent exitBounds withdrawals in untimed deathmatch', () => {
+    const sc = createMission('bellstone');
+    sc.mission!.kind = 'deathmatch';
+    sc.mission!.engine = 'command-v1';
+    sc.mission!.seconds = 1800;
+    sc.mission!.sustain = 1;
+
+    const sim = new BattleSimulation(sc, true);
+    for (let i = 0; i < 40; i++) sim.step(0.05);
+
+    // Put all Side 0 groups into recoverable retreat -> deathmatch must postpone last-standing
+    const side0 = sim.formations.filter((f) => f.armyId === 0);
+    for (const f of side0) {
+      const g = sim.mission!.current.groups[f.index];
+      g.rally = {
+        phase: 'recovering',
+        cause: 'morale',
+        reason: 'Broke under pressure',
+        brokenAt: sim.tick,
+        recoverAt: sim.tick,
+        reformedAt: -1,
+        rejoinedAt: -1,
+        withdrawnAt: -1,
+        calmTicks: 0,
+        interrupts: 0,
+        rallies: 0,
+        breaks: 1,
+        rejoins: 0,
+        lastBreakCount: f.aliveCount,
+        targetX: f.centroidX,
+        targetZ: f.centroidZ,
+        cooldownUntil: 0,
+      };
+      f.isRouting = true;
+      for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+        if (unpackLifecycle(sim.identityPacked[i]) === LifecycleState.ALIVE) {
+          sim.identityPacked[i] = withLifecycle(sim.identityPacked[i], LifecycleState.ROUTING);
+        }
+      }
+    }
+    sim.step(0.05);
+    expect(sim.mission!.current.score.present[0]).toBe(0);
+    expect(sim.mission!.current.score.recoverable![0]).toBeGreaterThan(0);
+    expect(sim.winnerArmyId).toBe(-1);
+
+    // Now mark all Side 0 groups permanently withdrawn -> deathmatch ends cleanly with last-standing
+    for (const f of side0) {
+      sim.mission!.current.groups[f.index].rally!.phase = 'withdrawn';
+    }
+    sim.step(0.05);
+    expect(sim.mission!.current.score.recoverable![0]).toBe(0);
+    expect(sim.winnerArmyId).toBe(1);
+    expect(sim.mission!.current.score.reason).toBe('last-standing');
+  });
+
+  it('preserves rally state and exitBounds distinction across Worker Playback, seek, recording, and checkpoint resume', () => {
+    const sc = createMission('bellstone');
+
+    const frames: Frame[] = [];
+    const pb = new Playback((f) => { frames.push(f); pb.command({ type: 'recycle', buffer: f.buffer }); });
+    let seq = 1;
+    pb.command({ type: 'init', scenario: structuredClone(sc), generation: 1, budget: 64 * 1024 * 1024 });
+
+    const direct = new BattleSimulation(structuredClone(sc), true);
+    for (let i = 0; i < 60; i++) {
+      pb.command({ type: 'step', sequence: seq++ });
+      direct.step(0.05);
+    }
+
+    // Request recording & seek backward in Worker Playback
+    pb.command({ type: 'recording', sequence: seq++ });
+    const recFrame = frames.at(-1)!;
+    expect(recFrame.recording).toBeDefined();
+    expect(recFrame.mission?.rallyCounts).toBeDefined();
+
+    pb.command({ type: 'seek', tick: 20, sequence: seq++ });
+    expect(frames.at(-1)!.tick).toBe(20);
+    pb.command({ type: 'seek', tick: 60, sequence: seq++ });
+    expect(frames.at(-1)!.tick).toBe(60);
+
+    // Checkpoint from direct sim at tick 60, resume inside a fresh Worker Playback, advance 40 ticks
+    const snap = direct.captureSnapshot();
+    for (let i = 0; i < 40; i++) direct.step(0.05);
+
+    const resumedFrames: Frame[] = [];
+    const pbResumed = new Playback((f) => { resumedFrames.push(f); pbResumed.command({ type: 'recycle', buffer: f.buffer }); });
+    pbResumed.command({
+      type: 'init',
+      scenario: structuredClone(sc),
+      generation: 2,
+      budget: 64 * 1024 * 1024,
+      resume: snap,
+    });
+    for (let i = 0; i < 40; i++) pbResumed.command({ type: 'step', sequence: seq++ });
+
+    const lastResumed = resumedFrames.at(-1)!;
+    expect(lastResumed.tick).toBe(direct.tick);
+    expect(lastResumed.mission?.rallyCounts).toEqual(direct.mission!.current.rallyCounts);
+    expect(lastResumed.mission?.score).toEqual(direct.mission!.current.score);
   });
 });

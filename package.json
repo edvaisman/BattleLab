@@ -21,6 +21,7 @@
     "v3:smoke": "node tools/v3-smoke.mjs --root",
     "v3:take-command:smoke": "node tools/v3-panel/take-command-smoke.mjs",
     "v3:setup:smoke": "node tools/v3-panel/launcher-smoke.mjs",
+    "v3:tools:smoke": "node tools/v3-panel/playtest-tools-smoke.mjs",
     "v3:rally:check": "node --import tsx tools/v3-panel/rally-check.ts",
     "v3:setup:check": "node --import tsx tools/v3-panel/setup-check.ts",
     "v3:catalog:check": "node --import tsx tools/v3-panel/catalog-check.ts",
@@ -34,7 +35,10 @@
     "v3:command:smoke": "node tools/v3-command-smoke.mjs",
     "v3:inspect": "node --import tsx tools/v3-panel/reassembly.ts",
     "v3:record": "node --import tsx tools/v3-record.ts",
-    "v3:verify": "node --import tsx tools/scenario-compat/cli.ts verify && node --import tsx tools/v3-panel/court.ts --revision 5 && node --import tsx tools/v3-panel/court.ts --revision 6 && node --import tsx tools/v3-panel/court.ts --revision 7 && node --import tsx tools/v3-panel/playtest.ts && pnpm v3:behavior"
+    "v3:verify": "node --import tsx tools/scenario-compat/cli.ts verify && node --import tsx tools/v3-panel/court.ts --revision 5 && node --import tsx tools/v3-panel/court.ts --revision 6 && node --import tsx tools/v3-panel/court.ts --revision 7 && node --import tsx tools/v3-panel/playtest.ts && pnpm v3:behavior",
+    "v3:parity:smoke": "node --import tsx tools/parity/run-parity.ts --smoke",
+    "v3:parity:browser": "node --import tsx tools/parity/browser-parity.mjs",
+    "v3:parity:matrix": "node --import tsx tools/parity/run-parity.ts --matrix"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

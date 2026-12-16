@@ -6,49 +6,96 @@ import {
   type BattleSimulation,
 } from '@battlelab/simulation-core';
 import { SurfaceType } from '@battlelab/terrain';
+import { Matrix4, type PerspectiveCamera } from 'three';
+import {
+  createLiveMapProjection,
+  LiveMapController,
+  LiveMapOverlay,
+  type LiveMapHooks,
+} from './livemap/index.js';
+import { resizeTerrain } from './livemap/terrainPixels.js';
+import { groundView } from './livemap/cameraView.js';
 
 export class MinimapCanvas {
-  private readonly canvas: HTMLCanvasElement;
   private readonly ctx: CanvasRenderingContext2D;
-  private readonly bgCanvas: HTMLCanvasElement;
-  private readonly bgCtx: CanvasRenderingContext2D;
-  private readonly size = 184;
+  private terrain?: ImageData;
+  private background?: ImageData;
+  private readonly size = 256;
   private terrainKey = '';
+  readonly liveMap: LiveMapController;
+  private readonly overlay: LiveMapOverlay;
+  private readonly matrix = new Matrix4();
+  private lastSim: BattleSimulation | null = null;
+  private drag?: { id: number; x: number; y: number; moved: boolean };
 
-  constructor(canvas: HTMLCanvasElement, onNavigate: (worldX: number, worldZ: number) => void) {
-    this.canvas = canvas;
+  constructor(
+    private readonly canvas: HTMLCanvasElement,
+    hooks: LiveMapHooks,
+  ) {
     this.ctx = canvas.getContext('2d')!;
-    this.bgCanvas = document.createElement('canvas');
-    this.bgCanvas.width = this.size;
-    this.bgCanvas.height = this.size;
-    this.bgCtx = this.bgCanvas.getContext('2d')!;
+    this.liveMap = new LiveMapController({
+      ...hooks,
+      onToggleExpanded: (flag) => {
+        this.drag = undefined;
+        this.overlay.expand(flag);
+        hooks.onToggleExpanded?.(flag);
+      },
+    });
+    this.overlay = new LiveMapOverlay(canvas, this.liveMap, hooks);
 
-    let dragging = false;
-    const handlePointer = (e: MouseEvent): void => {
-      const rect = this.canvas.getBoundingClientRect();
-      const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      const nz = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-      onNavigate(nx * 2 - 1, nz * 2 - 1);
+    const handle = (event: PointerEvent, release: boolean) => {
+      const sim = this.lastSim;
+      const state = this.drag;
+      if (!state || !sim || state.id !== event.pointerId) return;
+      event.stopPropagation();
+      const box = canvas.getBoundingClientRect();
+      const vp = { width: box.width, height: box.height, dpr: devicePixelRatio };
+      const x = event.clientX - box.left,
+        y = event.clientY - box.top;
+      if (release) this.drag = undefined;
+      if (!box.width || !box.height) return;
+      if (Math.hypot(state.x - event.clientX, state.y - event.clientY) > 5) state.moved = true;
+      if (state.moved) {
+        const { width, depth } = sim.terrain;
+        const { wx, wz } = createLiveMapProjection(width, depth, vp).screenToWorld(x, y);
+        if (Math.abs(wx) <= width / 2 && Math.abs(wz) <= depth / 2) hooks.onJumpCamera?.(wx, wz);
+      } else if (release) {
+        const out = this.liveMap.tapAtScreen(sim, vp, x, y, 'all', this.liveMap.isExpanded ? 16 : 8);
+        this.overlay.announce(out.group, out.stackSize);
+      }
     };
-
-    this.canvas.addEventListener('mousedown', (e) => {
-      dragging = true;
-      handlePointer(e);
-    });
-    window.addEventListener('mousemove', (e) => {
-      if (dragging) handlePointer(e);
-    });
-    window.addEventListener('mouseup', () => {
-      dragging = false;
-    });
+    canvas.onpointerdown = (e) => {
+      e.stopPropagation();
+      if (!e.isPrimary) {
+        this.drag = undefined;
+        return;
+      }
+      if (e.button !== 0) return;
+      this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+      if (canvas.hasPointerCapture(e.pointerId) || !canvas.setPointerCapture) return;
+      try {
+        canvas.setPointerCapture(e.pointerId);
+      } catch {
+        this.drag = undefined;
+      }
+    };
+    canvas.onpointermove = (e) => handle(e, false);
+    canvas.onpointerup = (e) => handle(e, true);
+    canvas.onpointercancel = canvas.onlostpointercapture = () => {
+      this.drag = undefined;
+    };
   }
 
   bakeTerrain(sim: BattleSimulation): void {
+    this.lastSim = sim;
+    this.liveMap.resetViewState();
+    document.getElementById('live-map-notice')!.textContent = '';
+    this.drag = undefined;
     const t = sim.terrain;
     const key = JSON.stringify(t.config);
     if (this.terrainKey === key) return;
     const s = this.size;
-    const img = this.bgCtx.createImageData(s, s);
+    const img = this.ctx.createImageData(s, s);
     const data = img.data;
 
     for (let py = 0; py < s; py++) {
@@ -89,147 +136,175 @@ export class MinimapCanvas {
         data[idx + 3] = 255;
       }
     }
-    this.bgCtx.putImageData(img, 0, 0);
+    this.terrain = img;
+    this.background = undefined;
     this.terrainKey = key;
   }
 
   render(
     sim: BattleSimulation,
     scenario: ScenarioV1,
-    camX: number,
-    camZ: number,
-    camYaw: number,
-    selectedFormationIndex = -1,
-  ): void {
-    const ctx = this.ctx;
-    const s = this.size;
+    camera: PerspectiveCamera,
+    selected: number,
+    following: number | null,
+  ) {
+    this.lastSim = sim;
+    const { canvas, ctx: c, liveMap } = this;
     const t = sim.terrain;
-
-    ctx.drawImage(this.bgCanvas, 0, 0);
-
-    if (sim.mission) {
-      ctx.fillStyle = '#7c776f';
-      for (const b of t.blocks)
-        ctx.fillRect(
-          ((b.x - b.halfX + t.halfW) * s) / t.width,
-          ((b.z - b.halfZ + t.halfD) * s) / t.depth,
-          (b.halfX * 2 * s) / t.width,
-          (b.halfZ * 2 * s) / t.depth,
-        );
-      for (const m of sim.mission.current.score.zones) {
-        ctx.lineWidth = 1.8;
-        ctx.strokeStyle = '#ffdc75';
-        ctx.beginPath();
-        if (m.ward) {
-          ctx.strokeStyle =
-            m.leader === -1
-              ? m.ward.groups.every(Boolean)
-                ? '#ffdc75'
-                : '#879293'
-              : sim.scenario.armies[m.leader].primaryColor;
-          ctx.rect(
-            ((m.x - m.radius + t.halfW) * s) / t.width,
-            ((m.z - m.radius + t.halfD) * s) / t.depth,
-            (2 * m.radius * s) / t.width,
-            (2 * m.radius * s) / t.depth,
-          );
-        } else
-          ctx.arc(
-            ((m.x + t.halfW) * s) / t.width,
-            ((m.z + t.halfD) * s) / t.depth,
-            (m.radius * s) / t.width,
-            0,
-            Math.PI * 2,
-          );
-        ctx.stroke();
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
+    if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
+    c.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+    c.clearRect(0, 0, w, h);
+    const {
+      scale: s,
+      offsetX,
+      offsetY,
+    } = createLiveMapProjection(t.width, t.depth, { width: w, height: h, dpr });
+    const X = (x: number) => offsetX + x * s,
+      Z = (z: number) => offsetY + z * s;
+    this.matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    const level = t.getHeight(0, 0);
+    liveMap.syncSelection(selected, following);
+    liveMap.setViewFootprint(groundView(this.matrix.elements, t.halfW, t.halfD, level));
+    const snap = liveMap.buildSnapshot(sim);
+    const large = snap.expanded;
+    if (this.terrain) {
+      // putImageData addresses backing pixels and ignores the CSS transform.
+      const width = Math.max(1, Math.round((t.width * s * canvas.width) / w));
+      const height = Math.max(1, Math.round((t.depth * s * canvas.height) / h));
+      if (this.background?.width !== width || this.background.height !== height) {
+        this.background = c.createImageData(width, height);
+        resizeTerrain(this.terrain, this.background);
       }
+      c.putImageData(
+        this.background,
+        Math.round((canvas.width - width) / 2),
+        Math.round((canvas.height - height) / 2),
+      );
     }
-
-    // Fortifications overlay
-    if (t.fortifications.length > 0) {
-      ctx.lineWidth = 3;
-      for (const seg of t.fortifications) {
-        const x0 = ((seg.x0 + t.halfW) / t.width) * s;
-        const x1 = ((seg.x1 + t.halfW) / t.width) * s;
-        const z0 = ((seg.z0 + t.halfD) / t.depth) * s;
-        const z1 = ((seg.z1 + t.halfD) / t.depth) * s;
-        ctx.strokeStyle = seg.breached ? 'rgba(190,150,90,0.45)' : seg.isGate ? '#ffd174' : '#d6cfc0';
-        ctx.beginPath();
-        ctx.moveTo(x0, z0);
-        ctx.lineTo(x1, z1);
-        ctx.stroke();
+    c.save();
+    c.beginPath();
+    c.rect(X(-t.halfW), Z(-t.halfD), t.width * s, t.depth * s);
+    c.clip();
+    c.fillStyle = '#928878';
+    for (const b of t.blocks)
+      c.fillRect(X(b.x - b.halfX), Z(b.z - b.halfZ), 2 * b.halfX * s, 2 * b.halfZ * s);
+    for (const wall of t.fortifications) {
+      c.lineWidth = Math.max(1.7, s * wall.thickness);
+      c.strokeStyle = wall.breached ? '#8c7968' : wall.isGate ? '#ffc768' : '#d5cfc2';
+      c.beginPath();
+      c.moveTo(X(wall.x0), Z(wall.z0));
+      c.lineTo(X(wall.x1), Z(wall.z1));
+      c.stroke();
+    }
+    const colors = scenario.armies.map((a) => a.primaryColor);
+    for (const o of snap.objectives) {
+      c.beginPath();
+      if (o.kind === 'zone') c.arc(X(o.x), Z(o.z), o.radius! * s, 0, 2 * Math.PI);
+      else {
+        const a = o.halfX ?? o.radius!,
+          b = o.halfZ ?? o.radius!;
+        c.rect(X(o.x - a), Z(o.z - b), a * 2 * s, b * 2 * s);
       }
+      c.fillStyle = '#ffe07320';
+      c.fill();
+      c.strokeStyle = o.leader === 0 || o.leader === 1 ? colors[o.leader] : '#ffdc75';
+      c.lineWidth = large ? 2.3 : 1.5;
+      if (o.contested) c.setLineDash([4, 3]);
+      c.stroke();
+      c.setLineDash([]);
     }
-
-    // Subsampled live agents for crisp O(1) minimap speed even at 10,000 soldiers
-    const step = sim.agentCount > 4000 ? 3 : 1;
-    const col0 = scenario.armies[0].primaryColor;
-    const col1 = scenario.armies[1].primaryColor;
-
-    for (let i = 0; i < sim.agentCount; i += step) {
-      const id = sim.identityPacked[i];
-      const life = unpackLifecycle(id);
+    const region = snap.viewFootprint?.outline;
+    if (region?.length) {
+      c.beginPath();
+      for (const p of region) c.lineTo(X(p.x), Z(p.z));
+      c.closePath();
+      c.fillStyle = '#ffe29516';
+      c.fill();
+      c.strokeStyle = '#f9f0ca';
+      c.lineWidth = 1.1;
+      c.stroke();
+    }
+    // Sample members for texture. Every group gets a marker independently.
+    const stride = sim.agentCount > 4000 ? 3 : 1;
+    for (let i = 0; i < sim.agentCount; i += stride) {
+      const id = sim.identityPacked[i],
+        life = unpackLifecycle(id);
       if (life > LifecycleState.ROUTING || sim.mission?.carried[i]) continue;
-      const wx = sim.kinematicsA[i * 4];
-      const wz = sim.kinematicsA[i * 4 + 1];
-      const px = ((wx + t.halfW) / t.width) * s;
-      const py = ((wz + t.halfD) / t.depth) * s;
-      ctx.fillStyle = life === LifecycleState.ROUTING ? '#f0c869' : unpackArmyId(id) === 0 ? col0 : col1;
-      ctx.fillRect(px - 1, py - 1, 2, 2);
+      c.fillStyle = life === LifecycleState.ROUTING ? '#f0c869' : colors[unpackArmyId(id)];
+      c.fillRect(X(sim.kinematicsA[i * 4]) - 1, Z(sim.kinematicsA[i * 4 + 1]) - 1, 2, 2);
     }
-
-    // Highlight just the selected group's next waypoint. A line past
-    // the next bend would imply it can move through solid terrain.
-    const form = sim.formations[selectedFormationIndex];
-    if (form?.aliveCount && sim.tick > 0) {
-      const m = form.movement;
-      const px = ((form.centroidX + t.halfW) / t.width) * s;
-      const py = ((form.centroidZ + t.halfD) / t.depth) * s;
-      const tx = ((m.nextX + t.halfW) / t.width) * s;
-      const ty = ((m.nextZ + t.halfD) / t.depth) * s;
-      ctx.save();
-      ctx.strokeStyle = form.isRouting ? '#ffd680' : '#f4f3e8';
-      ctx.shadowColor = '#0a0e12';
-      ctx.shadowBlur = 2.5;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(px, py, 4, 0, Math.PI * 2);
-      ctx.stroke();
-      if (m.speed > 0 && Math.hypot(tx - px, ty - py) > 8) {
-        const angle = Math.atan2(ty - py, tx - px);
-        ctx.beginPath();
-        ctx.moveTo(px + Math.cos(angle) * 4, py + Math.sin(angle) * 4);
-        ctx.lineTo(tx, ty);
-        ctx.setLineDash([3, 2]);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.beginPath();
-        ctx.moveTo(tx - Math.cos(angle - 0.55) * 5, ty - Math.sin(angle - 0.55) * 5);
-        ctx.lineTo(tx, ty);
-        ctx.lineTo(tx - Math.cos(angle + 0.55) * 5, ty - Math.sin(angle + 0.55) * 5);
-        ctx.stroke();
+    for (const g of snap.groups) {
+      const x = X(g.x),
+        z = Z(g.z),
+        active = g.index === selected;
+      const ink = colors[g.armyId];
+      if (large) {
+        c.save();
+        c.translate(x, z);
+        c.rotate(-g.facing);
+        const fw = Math.max(10, g.width * s),
+          fd = Math.max(9, g.depth * s);
+        c.strokeStyle = active ? '#fff2c8' : ink;
+        c.lineWidth = active ? 2 : 1;
+        c.strokeRect(-fw / 2, -fd / 2, fw, fd);
+        c.beginPath();
+        c.moveTo(-3, fd / 2);
+        c.lineTo(0, fd / 2 + 5);
+        c.lineTo(3, fd / 2);
+        c.stroke();
+        c.restore();
       }
-      ctx.restore();
+      if (active && large && g.goalX !== undefined && g.goalZ !== undefined) {
+        const gx = X(g.goalX),
+          gz = Z(g.goalZ);
+        c.strokeStyle = '#ffe098';
+        c.lineWidth = 2.5;
+        c.beginPath();
+        c.moveTo(gx - 6, gz);
+        c.lineTo(gx + 6, gz);
+        c.moveTo(gx, gz - 6);
+        c.lineTo(gx, gz + 6);
+        c.stroke();
+      }
+      const m = sim.formations[g.index].movement;
+      if (active && sim.tick > 0 && m.speed > 0 && Math.hypot(m.nextX - g.x, m.nextZ - g.z) * s > 8) {
+        // Connect only the next waypoint, never imply a route through a wall.
+        c.strokeStyle = '#fff5d7';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(x, z);
+        c.lineTo(X(m.nextX), Z(m.nextZ));
+        c.setLineDash([3, 2]);
+        c.stroke();
+        c.setLineDash([]);
+      }
+      const r = (large ? 5 : 2.2) + (active ? 1.3 : 0);
+      c.beginPath();
+      if (g.shapeToken === 'circle') c.arc(x, z, r, 0, 2 * Math.PI);
+      else {
+        c.moveTo(x, z - r);
+        c.lineTo(x + r, z);
+        c.lineTo(x, z + r);
+        c.lineTo(x - r, z);
+        c.closePath();
+      }
+      c.fillStyle = ink;
+      c.fill();
+      c.strokeStyle = active ? '#fff7c6' : '#141917';
+      c.lineWidth = active ? 2 : 1;
+      c.stroke();
+      if (large && g.rallyPhase) {
+        c.font = 'bold 15px sans-serif';
+        c.fillStyle = '#fff0ae';
+        c.fillText('↺', x + 5, z - 5);
+      }
     }
-
-    // Camera position + viewing cone
-    const cx = ((camX + t.halfW) / t.width) * s;
-    const cy = ((camZ + t.halfD) / t.depth) * s;
-    const coneLen = 18;
-    const a1 = camYaw - 0.45;
-    const a2 = camYaw + 0.45;
-    ctx.strokeStyle = 'rgba(245, 222, 165, 0.85)';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.sin(a1) * coneLen, cy + Math.cos(a1) * coneLen);
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.sin(a2) * coneLen, cy + Math.cos(a2) * coneLen);
-    ctx.stroke();
-
-    ctx.fillStyle = '#f5d27b';
-    ctx.beginPath();
-    ctx.arc(cx, cy, 3, 0, Math.PI * 2);
-    ctx.fill();
+    c.restore();
+    if (large) this.overlay.render(snap);
   }
 }

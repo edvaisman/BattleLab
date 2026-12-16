@@ -18,6 +18,7 @@
 <div id="launch-config">
   <div class="launch-visual">
     <button id="launch-continue" type="button" hidden>Continue</button>
+    <button type="button" id="launch-deploy" aria-controls="launch-deploy-panel" aria-expanded="false">Deploy</button>
     <canvas id="launch-map-view" aria-label="Map and starting formations" role="img"></canvas>
     <svg class="launch-north" width="40" height="66" viewBox="0 0 40 66" aria-hidden="true">
       <text x="20" y="12" fill="currentColor" text-anchor="middle" font-size="13" font-family="Georgia">N</text>
@@ -45,6 +46,7 @@
     <label class="launch-line" for="launch-mode"><span>03</span> Scenario <small>Optional</small></label>
     <select id="launch-mode" aria-label="Optional scenario"></select>
     <p id="launch-rule" aria-live="polite"></p>
+    <div id="launch-deploy-panel" hidden></div>
   </section>
 </div>
 <footer id="launch-actions">
@@ -66,5 +68,9 @@
       </select>
     </div>
   </div>
+  <details id="launch-shelf-wrap">
+    <summary>Saved custom setups</summary>
+    <div id="launch-shelf"></div>
+  </details>
   <div id="launch-list"></div>
 </section>

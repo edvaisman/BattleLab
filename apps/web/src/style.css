@@ -960,6 +960,25 @@ input[type='range'] {
   text-align: center;
   z-index: 30;
   min-width: 340px;
+  max-width: min(94vw, 36rem);
+  max-height: 94dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.victory-banner .btn-row-center {
+  flex-wrap: wrap;
+}
+
+.victory-banner button[hidden] {
+  display: none;
+}
+
+@media (max-width: 540px) {
+  .victory-banner { padding: 18px 15px; }
+  .victory-banner .btn-row-center { gap: 7px; }
+  .victory-banner button { flex: 1 1 126px; min-height: 42px; }
+  .victory-banner button:last-child { flex-basis: 100%; }
 }
 
 .victory-kicker {
