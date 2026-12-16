@@ -14,6 +14,7 @@ import {
   type Sides,
 } from './battleSetup.js';
 import { SetupMap } from './setupMap.js';
+import { DeploymentEditorController, DeploymentEditorView, createSetupMapProjection } from './deployment/index.js';
 import type { PlayControlMode } from './command/TakeCommandController.js';
 import markup from './launcher.html?raw';
 import './launcher.css';
@@ -81,6 +82,8 @@ export class Launcher {
   private readonly map: SetupMap;
   private game!: ScenarioV1;
   private readonly more: string;
+  private deployController: DeploymentEditorController | null = null;
+  private deployView: DeploymentEditorView | null = null;
   constructor(
     private launch: (game: ScenarioV1, action: 'go' | 'edit' | 'load', role: PlayControlMode) => void,
   ) {
@@ -98,6 +101,18 @@ export class Launcher {
     node('close').onclick = () => this.dialog.close();
     node('go').onclick = () => this.choose(this.game, 'go');
     node('custom').onclick = () => this.choose(this.game, 'edit');
+    node('deploy').onclick = () => this.toggleDeploy();
+    const mapCanvas = node<HTMLCanvasElement>('map-view');
+    mapCanvas.addEventListener('pointerdown', (ev) => {
+      if (!this.deployController) return;
+      const rect = mapCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const terrain = this.deployController.getTerrain();
+      const proj = createSetupMapProjection(rect.width, rect.height, terrain.width, terrain.depth);
+      const { wx, wz } = proj.canvasToWorld(ev.clientX - rect.left, ev.clientY - rect.top);
+      this.deployController.moveGroup(this.deployController.selected, wx, wz);
+      this.deployView?.render();
+    });
     node('search').oninput = () => this.browse();
     select('section').onchange = () => this.browse();
     this.dialog.oncancel = (event) => {
@@ -183,7 +198,39 @@ export class Launcher {
       '  ·  ' +
       this.game.formations.length +
       ' groups';
+    this.closeDeploy(false);
     this.map.draw(this.game);
+  }
+  private toggleDeploy() {
+    if (this.deployController) {
+      if (this.deployController.isDirty && !window.confirm('Discard unsaved formation changes?')) return;
+      this.closeDeploy(true);
+      return;
+    }
+    const panel = node('deploy-panel');
+    this.deployController = new DeploymentEditorController(this.game, {
+      onChange: (draft) => this.map.draw(draft),
+      onCommit: (committed) => {
+        this.game = committed;
+        this.closeDeploy(false);
+        this.map.draw(this.game);
+      },
+      onCancel: () => this.closeDeploy(true),
+    });
+    this.deployView = new DeploymentEditorView(panel, this.deployController, () =>
+      window.confirm('Discard unsaved formation changes?'),
+    );
+    panel.hidden = false;
+    node('deploy').textContent = 'Close Deploy';
+  }
+  private closeDeploy(redrawOriginal: boolean) {
+    this.deployController = null;
+    this.deployView = null;
+    const panel = node('deploy-panel');
+    panel.hidden = true;
+    panel.replaceChildren();
+    node('deploy').textContent = 'Deploy';
+    if (redrawOriginal && this.game) this.map.draw(this.game);
   }
   private choose(game: ScenarioV1, action: 'go' | 'edit' | 'load') {
     this.dialog.close();

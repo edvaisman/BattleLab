@@ -45,10 +45,12 @@
     <label class="launch-line" for="launch-mode"><span>03</span> Scenario <small>Optional</small></label>
     <select id="launch-mode" aria-label="Optional scenario"></select>
     <p id="launch-rule" aria-live="polite"></p>
+    <div id="launch-deploy-panel" hidden></div>
   </section>
 </div>
 <footer id="launch-actions">
   <p id="launch-count" aria-live="polite"></p>
+  <button type="button" id="launch-deploy" title="Drag or nudge starting formations on the map">Deploy</button>
   <button type="button" id="launch-custom" title="Edit armies, formations, terrain, generals and rules">Customize</button>
   <button type="button" id="launch-go">Go <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M8 2l6 6-6 6"/></svg></button>
 </footer>
