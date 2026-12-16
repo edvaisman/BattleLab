@@ -213,8 +213,8 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
     // completed tick. No objective, deadline or survivor-count tiebreak.
     // A brief break in contact is not elimination. Recovery has a finite
     // window and permanent departures never prolong the match.
-    const red = s.present[0] || s.recoverable?.[0];
-    const blue = s.present[1] || s.recoverable?.[1];
+    const [red, blue] = s.present;
+    if ((!red && s.recoverable?.[0]) || (!blue && s.recoverable?.[1])) return;
     if (!red && !blue) return finish(2, 'disengaged');
     if (!red || !blue) return finish(red ? 0 : 1, 'last-standing');
     return;

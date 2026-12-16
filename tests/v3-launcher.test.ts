@@ -118,7 +118,7 @@ describe('Battle setup', () => {
 });
 
 describe('Last side standing', () => {
-  it.each(['neon_long_orchard_wooded', 'v3_grand'])(
+  it.each(['neon_long_orchard_wooded', 'v3_grand', 'v3_ridge'])(
     'lets exhausted riders finish a contact on foot in %s',
     (id) => {
       const board = boards.find((b) => b.id === id)!;
@@ -166,6 +166,9 @@ describe('Last side standing', () => {
     score.present = [0, 0];
     score.recoverable = [1, 1];
     scoreTick(score, m, [40, 40], 100);
+    expect(score.winner).toBe(-1);
+    score.recoverable[1] = 0;
+    scoreTick(score, m, [40, 40], 110);
     expect(score.winner).toBe(-1);
     score.present[1] = 10;
     score.recoverable[1] = 0;

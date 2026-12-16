@@ -71,3 +71,41 @@ it.each(['deathmatch', 'occupation'] as const)(
   },
   30000,
 );
+
+// Real play, no injected losses, altered morale, or forced state transitions.
+// Count an action only if it happens *after* this particular return and before
+// the next break. A changed status alone is not a useful return.
+it('returns groups on both sides to active play after natural retreats', () => {
+  const w = new BattleSimulation(newGame(boards[0], ['default', 'default'], 'deathmatch'), false);
+  const state = w.mission!.current;
+  const pending = new Map<number, number>();
+  const back = [0, 0],
+    acted = [0, 0];
+  while (w.tick < 6000 && w.winnerArmyId < 0) {
+    w.step();
+    for (const f of w.formations) {
+      const g = state.groups[f.index];
+      const r = g.rally!;
+      const actions = g.stats.close + g.stats.spent;
+      if (r.rejoinedAt === w.tick) {
+        expect(r.recoverAt).toBeGreaterThan(r.brokenAt);
+        expect(r.reformedAt).toBeGreaterThan(r.recoverAt);
+        expect(r.rejoinedAt).toBeGreaterThan(r.reformedAt);
+        expect(r.phase).toBe('none');
+        expect(f.isRouting).toBe(false);
+        expect(f.aliveCount).toBeGreaterThan(0);
+        back[f.armyId]++;
+        pending.set(f.index, actions);
+      } else if (r.phase !== 'none' || !f.aliveCount) {
+        pending.delete(f.index);
+      } else if (actions > (pending.get(f.index) ?? Infinity)) {
+        acted[f.armyId]++;
+        pending.delete(f.index);
+      }
+    }
+  }
+  expect(state.score.reason).toBe('last-standing');
+  expect(back).toEqual(state.rallyCounts!.returned);
+  expect(acted[0]).toBeGreaterThan(0);
+  expect(acted[1]).toBeGreaterThan(0);
+}, 45000);

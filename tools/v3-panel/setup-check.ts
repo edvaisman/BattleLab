@@ -23,6 +23,13 @@ for (const board of boards) {
       const start = performance.now();
       while (w.winnerArmyId === -1 && w.tick < watchdog) w.step();
       const winner = w.winnerArmyId;
+      const { generalDecision, rallyCounts } = w.mission!.current;
+      assert.equal(
+        generalDecision?.sides.every((g) => g.reviewCount > 0),
+        true,
+        key,
+      );
+      assert.ok(rallyCounts, key);
       const complete =
         (winner === 2 && !score.present[0] && !score.present[1] && score.reason === 'disengaged') ||
         ((winner === 0 || winner === 1) &&
@@ -42,6 +49,10 @@ for (const board of boards) {
           winner,
           active: score.present,
           withdrawn: score.withdrawn,
+          breaks: rallyCounts.broke,
+          returns: rallyCounts.returned,
+          decisions: generalDecision!.sides.map((g) => g.reviewCount),
+          changes: generalDecision!.sides.map((g) => g.replanCount),
           ms: Math.round(performance.now() - start),
         }),
       );
