@@ -6,6 +6,7 @@ import type { DisplayMotion } from './DisplayMotion.js';
 import { CameraController, type CameraMode } from './CameraController.js';
 import { EffectsAndBanners } from './EffectsAndBanners.js';
 import { MissionView } from './MissionView.js';
+import { FlightView, type FlightViewStats } from './FlightView.js';
 import { releaseDeviceResources } from './DeviceResources.js';
 import { buildTerrainScene, type TerrainSceneHandle } from './TerrainSceneBuilder.js';
 
@@ -26,6 +27,7 @@ export class BattleRenderer {
   readonly camera: THREE.PerspectiveCamera;
   readonly cameraController: CameraController;
   readonly effects: EffectsAndBanners;
+  readonly flightView: FlightView;
 
   private readonly fog = new THREE.FogExp2('#cfd8dc', 0.00115);
   private readonly sunLight: THREE.DirectionalLight;
@@ -102,7 +104,8 @@ export class BattleRenderer {
     this.scene.add(this.sunLight);
 
     this.effects = new EffectsAndBanners();
-    this.scene.add(this.crowd.group, this.crowd.squadMarkers.group, this.effects.group);
+    this.flightView = new FlightView();
+    this.scene.add(this.crowd.group, this.crowd.squadMarkers.group, this.effects.group, this.flightView.group);
 
     // Individual soldier selection highlight ring
     const ringGeo = new THREE.RingGeometry(0.85, 1.25, 24);
@@ -170,6 +173,7 @@ export class BattleRenderer {
 
     // Rebuild banners, gizmos and particles
     this.effects.rebuildForScenario(sim, scenario);
+    this.flightView.reset();
     this.selectionRing.visible = false;
 
     if (resetCamera) {
@@ -189,6 +193,7 @@ export class BattleRenderer {
     const kinA = sim.kinematicsA;
     const kinB = sim.kinematicsB;
     this.crowd.sync(sim, this.camera, alpha, this.quality, this.shadowsEnabled, motion, overview);
+    this.flightView.sample(sim);
 
     // Highlight inspected individual soldier if selected
     if (
@@ -315,6 +320,15 @@ export class BattleRenderer {
     return { x: hits[0].point.x, z: hits[0].point.z };
   }
 
+  setFlightView(enabled: boolean, focusGroup: number | null = null): void {
+    this.flightView.setFocusGroup(focusGroup);
+    this.flightView.setEnabled(enabled);
+  }
+
+  getFlightViewStats(): FlightViewStats {
+    return this.flightView.getStats();
+  }
+
   getRenderStats() {
     return {
       renderedAgents: this.crowd.submitted,
@@ -353,6 +367,7 @@ export class BattleRenderer {
     this.mission?.dispose();
     this.cameraController.dispose();
     this.terrainHandle?.dispose();
+    this.flightView.dispose();
     this.effects.dispose();
     this.crowd.dispose();
     this.selectionRing.geometry.dispose();
