@@ -12,3 +12,5 @@ export * from './FieldStandardsKit.js';
 export * from './MarinePlatoonKit.js';
 export * from './MongolRidersKit.js';
 export * from './FlightView.js';
+export * from './CoverTruthView.js';
+export * from './SquadFollowView.js';

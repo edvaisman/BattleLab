@@ -7,6 +7,8 @@ import { CameraController, type CameraMode } from './CameraController.js';
 import { EffectsAndBanners } from './EffectsAndBanners.js';
 import { MissionView } from './MissionView.js';
 import { FlightView, type FlightViewStats } from './FlightView.js';
+import { CoverTruthView } from './CoverTruthView.js';
+import { SquadFollowView } from './SquadFollowView.js';
 import { releaseDeviceResources } from './DeviceResources.js';
 import { buildTerrainScene, type TerrainSceneHandle } from './TerrainSceneBuilder.js';
 
@@ -28,6 +30,8 @@ export class BattleRenderer {
   readonly cameraController: CameraController;
   readonly effects: EffectsAndBanners;
   readonly flightView: FlightView;
+  readonly coverTruthView = new CoverTruthView();
+  readonly squadFollowView = new SquadFollowView();
 
   private readonly fog = new THREE.FogExp2('#cfd8dc', 0.00115);
   private readonly sunLight: THREE.DirectionalLight;
@@ -106,6 +110,7 @@ export class BattleRenderer {
     this.effects = new EffectsAndBanners();
     this.flightView = new FlightView();
     this.scene.add(this.crowd.group, this.crowd.squadMarkers.group, this.effects.group, this.flightView.group);
+    this.scene.add(this.coverTruthView.group, this.squadFollowView.group);
 
     // Individual soldier selection highlight ring
     const ringGeo = new THREE.RingGeometry(0.85, 1.25, 24);
@@ -174,6 +179,8 @@ export class BattleRenderer {
     // Rebuild banners, gizmos and particles
     this.effects.rebuildForScenario(sim, scenario);
     this.flightView.reset();
+    if (this.coverTruthView.isEnabled()) this.coverTruthView.rebuild(sim);
+    this.squadFollowView.reset();
     this.selectionRing.visible = false;
 
     if (resetCamera) {
@@ -194,6 +201,7 @@ export class BattleRenderer {
     const kinB = sim.kinematicsB;
     this.crowd.sync(sim, this.camera, alpha, this.quality, this.shadowsEnabled, motion, overview);
     this.flightView.sample(sim);
+    this.squadFollowView.sample(sim);
 
     // Highlight inspected individual soldier if selected
     if (
@@ -330,6 +338,36 @@ export class BattleRenderer {
     return this.flightView.getStats();
   }
 
+  setCoverTruthView(enabled: boolean, sim?: BattleSimulation) {
+    this.coverTruthView.setEnabled(enabled, sim);
+    this.lastRender = -Infinity;
+  }
+
+  getCoverTruthStats() {
+    return this.coverTruthView.getStats();
+  }
+
+  inspectGroupCover(sim: BattleSimulation, groupIndex: number) {
+    return this.coverTruthView.inspectGroup(sim, groupIndex);
+  }
+
+  getSquadChips(sim: BattleSimulation, armyId?: number) {
+    return this.squadFollowView.getSquadChips(sim, armyId);
+  }
+
+  selectSquadInspector(groupIndex: number | null, followCamera = false) {
+    this.squadFollowView.selectGroup(groupIndex, followCamera);
+    this.lastRender = -Infinity;
+  }
+
+  exitSquadFollowOnManualPan() {
+    this.squadFollowView.exitFollowOnManualPan();
+  }
+
+  getSquadFollowStats() {
+    return this.squadFollowView.getStats();
+  }
+
   getRenderStats() {
     return {
       renderedAgents: this.crowd.submitted,
@@ -369,6 +407,8 @@ export class BattleRenderer {
     this.cameraController.dispose();
     this.terrainHandle?.dispose();
     this.flightView.dispose();
+    this.coverTruthView.dispose();
+    this.squadFollowView.dispose();
     this.effects.dispose();
     this.crowd.dispose();
     this.selectionRing.geometry.dispose();
