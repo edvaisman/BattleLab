@@ -3,6 +3,7 @@ import { LifecycleState, unpackLifecycle, type BattleSimulation } from '@battlel
 import type { DisplayMotion } from './DisplayMotion.js';
 import { MarketBuildings } from './MarketBuildings.js';
 import { resolveObjectiveFlagPalette } from './FieldStandardsKit.js';
+import { DistrictCartKit, type CartPose } from './DistrictCartKit.js';
 
 // Dedicated world-space marks, with no reads back from the renderer into rules.
 const TAU = 2 * Math.PI;
@@ -73,6 +74,9 @@ export class MissionView {
   readonly buildings: MarketBuildings;
   readonly guards: Batch;
   readonly transports: Batch;
+  readonly cartKit?: DistrictCartKit;
+  private useTransportFallback = false;
+  private readonly cartPoses: CartPose[] = [];
   readonly flag = boxes(12, 'Claim pennant', true);
   readonly flagDetail = boxes(24, 'Claim pennant trim', true);
   readonly strip = boxes(10, 'Entry marker', true);
@@ -93,6 +97,16 @@ export class MissionView {
     this.colors = w.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
     this.buildings = new MarketBuildings(w.terrain.blocks, (x, z) => w.terrain.getHeight(x, z));
     this.transports = boxes(this.platforms * 10, 'Crewed platforms');
+    if (this.platforms > 0) {
+      try {
+        this.cartKit = new DistrictCartKit(this.platforms);
+        this.transports.add(this.cartKit.group);
+        this.transports.material.visible = false;
+      } catch {
+        this.cartKit = undefined;
+        this.useTransportFallback = true;
+      }
+    }
     this.guards = boxes(
       groups.reduce((n, g) => n + (g.profile.panel ? g.active : 0), 0),
       'Guard panels',
@@ -180,6 +194,7 @@ export class MissionView {
     this.close = close;
     this.guards.count = 0;
     this.transports.count = 0;
+    this.cartPoses.length = 0;
     const state = w.mission!.current;
     let token = 0;
     for (const f of w.formations) {
@@ -223,6 +238,18 @@ export class MissionView {
           box(side * 0.87, 0.38, -0.82, 0.27, 0.76, 0.74, 0x20252a);
           box(side * 0.87, 0.38, 0.8, 0.27, 0.76, 0.74, 0x20252a);
         }
+        if (this.cartKit && !this.useTransportFallback) {
+          this.cartPoses.push({
+            x,
+            y,
+            z,
+            angle: a,
+            staffed,
+            ready: crew.ready >= 20 && crew.availableAt <= w.tick,
+            hasPassenger: crew.passenger >= 0,
+            teamColor: paint,
+          });
+        }
       }
       if (!close || g.intent !== 'guard' || !g.profile.panel) continue;
       for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
@@ -249,10 +276,20 @@ export class MissionView {
     }
     flush(this.guards);
     flush(this.transports);
+    if (this.cartKit) {
+      this.cartKit.group.visible = !this.useTransportFallback && this.cartPoses.length > 0;
+      if (!this.useTransportFallback) this.cartKit.update(this.cartPoses);
+    }
+  }
+  setTransportFallback(fallback: boolean) {
+    this.useTransportFallback = fallback || !this.cartKit;
+    this.transports.material.visible = this.useTransportFallback;
+    if (this.cartKit) this.cartKit.group.visible = !this.useTransportFallback;
   }
   dispose() {
     this.group.removeFromParent();
     this.buildings.dispose();
+    this.cartKit?.dispose();
     for (const mesh of [this.transports, this.guards, this.flag, this.flagDetail, this.strip]) {
       mesh.dispose();
       mesh.geometry.dispose();
