@@ -61,23 +61,27 @@ describe('Modular MarketBuildings (Issue #27)', () => {
 
       expect(sim.terrain.blocks).toHaveLength(cfg.expectedBlocks);
       expect(view.buildings.count).toBe(cfg.expectedBlocks);
-      expect(view.buildings.stats.drawCalls).toBe(2);
+      expect(view.buildings.stats.drawCalls).toBeGreaterThanOrEqual(2);
+      expect(view.buildings.stats.drawCalls).toBeLessThanOrEqual(5);
       expect(view.buildings.stats.externalAssetBytes).toBe(0);
       expect(view.buildings.stats.variants.market_hall).toBeGreaterThan(0);
       expect(view.buildings.stats.variants.tiled_workshop).toBeGreaterThan(0);
-      expect(
-        view.buildings.stats.variants.market_hall + view.buildings.stats.variants.tiled_workshop,
-      ).toBe(cfg.expectedBlocks);
+      const totalVariants = Object.values(view.buildings.stats.variants).reduce((a, b) => a + b, 0);
+      expect(totalVariants).toBe(cfg.expectedBlocks);
 
       // Verify every single instanced mesh footprint matches its occupied block rectangle with zero protrusion
       let checked = 0;
-      const byVariant = {
-        market_hall: view.buildings.placements.filter((p) => p.variant === 'market_hall'),
-        tiled_workshop: view.buildings.placements.filter((p) => p.variant === 'tiled_workshop'),
+      const nameToVariant: Record<string, string> = {
+        'Low market halls': 'market_hall',
+        'Tiled workshops': 'tiled_workshop',
+        'Cloth dyers yards': 'dyers_yard',
+        'Long granaries': 'long_granary',
+        'Civic halls': 'civic_hall',
       };
 
       for (const mesh of view.buildings.instancedMeshes) {
-        const list = mesh.name.includes('hall') ? byVariant.market_hall : byVariant.tiled_workshop;
+        const variant = nameToVariant[mesh.name];
+        const list = view.buildings.placements.filter((p) => p.variant === variant);
         expect(mesh.count).toBe(list.length);
 
         for (let i = 0; i < mesh.count; i++) {
@@ -121,7 +125,7 @@ describe('Modular MarketBuildings (Issue #27)', () => {
     const pinchBlocks = planA.filter((p) => p.width > p.depth + 1);
     expect(pinchBlocks.length).toBe(2);
     for (const p of pinchBlocks) {
-      expect(p.variant).toBe('market_hall');
+      expect(['market_hall', 'long_granary']).toContain(p.variant);
       expect(p.rotationY === 0 || Math.abs(p.rotationY - Math.PI) < 1e-6).toBe(true);
     }
   });

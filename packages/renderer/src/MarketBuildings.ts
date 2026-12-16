@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { Block } from '@battlelab/terrain';
 
-export type MarketBuildingVariant = 'market_hall' | 'tiled_workshop';
+export type MarketBuildingVariant = 'market_hall' | 'tiled_workshop' | 'dyers_yard' | 'long_granary' | 'civic_hall';
 
 export interface MarketBuildingPlacement {
   index: number;
@@ -71,11 +71,18 @@ export function planMarketBuilding(
 ): MarketBuildingPlacement {
   const h = hashBlockGeometry(block);
   const isRectangular = block.halfX !== block.halfZ;
+  const squarePool: readonly MarketBuildingVariant[] = [
+    'market_hall',
+    'tiled_workshop',
+    'dyers_yard',
+    'long_granary',
+    'civic_hall',
+  ];
   const variant: MarketBuildingVariant = isRectangular
-    ? 'market_hall'
-    : (h & 1) === 0
-      ? 'market_hall'
-      : 'tiled_workshop';
+    ? (h & 1) === 0
+      ? 'long_granary'
+      : 'market_hall'
+    : squarePool[h % squarePool.length];
   const quarterTurns = isRectangular ? ((h >>> 1) & 1) * 2 : (h >>> 1) & 3;
   const tint = INSTANCE_TINTS[(h >>> 3) % INSTANCE_TINTS.length];
   return {
@@ -456,6 +463,129 @@ export function buildTiledWorkshopGeometry(): THREE.BufferGeometry {
 }
 
 /** Quick single-prism fallback geometry with pitched roof if detail generation fails. */
+/**
+ * Cloth Dyer's Yard (Issue #34A): L-shaped timber/plaster work sheds framing an open
+ * flagstone vat courtyard with hanging muted indigo cloth racks.
+ */
+export function buildDyersYardGeometry(): THREE.BufferGeometry {
+  const b = new LowPolyBuilder();
+  const plinth = 0x7b7267;
+  const yardStone = 0x999083;
+  const plaster = 0xded4c3;
+  const timber = 0x523f2e;
+  const roof = 0x8f4e39;
+  const trim = 0x453528;
+  const vatStone = 0x67615a;
+  const indigoVat = 0x364a63;
+  const indigoClothA = 0x3b5370;
+  const indigoClothB = 0x4b6482;
+  const ochreCloth = 0xa98552;
+
+  // Full-footprint foundation skirt + flagstone courtyard floor
+  b.box(-0.5, -0.22, -0.5, 0.5, 0.12, 0.5, plinth, yardStone);
+  // Low courtyard perimeter curb walls along open east/south edges
+  b.box(-0.5, 0.12, 0.44, 0.5, 0.30, 0.5, plaster, trim);
+  b.box(0.44, 0.12, -0.5, 0.5, 0.30, 0.5, plaster, trim);
+
+  // North dye-house shed wing
+  b.box(-0.48, 0.12, -0.48, 0.46, 0.62, -0.10, plaster, plaster);
+  b.gableRoofX(-0.5, 0.48, -0.5, -0.06, 0.62, 0.96, roof, plaster, trim);
+
+  // West storage wing
+  b.box(-0.48, 0.12, -0.10, -0.14, 0.56, 0.44, plaster, plaster);
+  b.gableRoofX(-0.5, -0.12, -0.12, 0.46, 0.56, 0.84, roof, plaster, trim);
+
+  // Open-yard stone dye vats
+  b.box(-0.04, 0.12, 0.02, 0.16, 0.28, 0.22, vatStone, indigoVat);
+  b.box(0.20, 0.12, 0.02, 0.38, 0.28, 0.22, vatStone, ochreCloth);
+
+  // Twin timber cloth-drying racks with draped muted indigo & linen bolts
+  for (const rz of [0.27, 0.37]) {
+    b.box(-0.04, 0.12, rz - 0.015, -0.01, 0.66, rz + 0.015, timber, timber);
+    b.box(0.36, 0.12, rz - 0.015, 0.39, 0.66, rz + 0.015, timber, timber);
+    b.box(-0.05, 0.62, rz - 0.015, 0.40, 0.66, rz + 0.015, timber, timber);
+  }
+  b.box(0.01, 0.32, 0.255, 0.14, 0.62, 0.285, indigoClothA, indigoClothA);
+  b.box(0.18, 0.34, 0.255, 0.33, 0.62, 0.285, indigoClothB, indigoClothB);
+  b.box(0.03, 0.36, 0.355, 0.18, 0.62, 0.385, indigoClothB, indigoClothB);
+  b.box(0.22, 0.33, 0.355, 0.34, 0.62, 0.385, ochreCloth, ochreCloth);
+
+  return b.build();
+}
+
+/**
+ * Long Granary (Issue #34A): elevated stone plinth, heavy timber buttress bays,
+ * high recessed ventilation louvers, and a long stepped terracotta gable roof.
+ */
+export function buildLongGranaryGeometry(): THREE.BufferGeometry {
+  const b = new LowPolyBuilder();
+  const plinth = 0x766e64;
+  const wall = 0xd9cebc;
+  const timber = 0x4f3c2b;
+  const louver = 0x312821;
+  const roof = 0x9b543b;
+  const ridge = 0x5c3728;
+
+  // Elevated stone plinth occupying full block footprint
+  b.box(-0.5, -0.22, -0.5, 0.5, 0.22, 0.5, plinth, plinth);
+  // Main granary storage body
+  b.box(-0.46, 0.22, -0.44, 0.46, 0.68, 0.44, wall, wall);
+
+  // External timber buttress posts along north/south flanks
+  for (const x of [-0.44, -0.22, 0, 0.22, 0.44]) {
+    b.box(x - 0.025, 0.20, 0.43, x + 0.025, 0.68, 0.47, timber, timber);
+    b.box(x - 0.025, 0.20, -0.47, x + 0.025, 0.68, -0.43, timber, timber);
+  }
+  // High recessed ventilation louver band under the eaves
+  b.box(-0.42, 0.56, 0.435, 0.42, 0.64, 0.455, louver, louver);
+  b.box(-0.42, 0.56, -0.455, 0.42, 0.64, -0.435, louver, louver);
+  // Loading door bay on +X end
+  b.box(0.45, 0.22, -0.11, 0.48, 0.52, 0.11, timber, timber);
+
+  // Steep gable roof + ventilated ridge monitor
+  b.gableRoofX(-0.5, 0.5, -0.5, 0.5, 0.68, 0.96, roof, wall, ridge);
+  b.box(-0.34, 0.93, -0.06, 0.34, 1.02, 0.06, louver, ridge);
+
+  return b.build();
+}
+
+/**
+ * Civic Hall (Issue #34A): dressed limestone hall with a recessed arched stone portico,
+ * stepped tiled hipped ridge, and central timber cupola.
+ */
+export function buildCivicHallGeometry(): THREE.BufferGeometry {
+  const b = new LowPolyBuilder();
+  const plinth = 0x827a70;
+  const stone = 0xe3dac9;
+  const shadow = 0x3b3530;
+  const trim = 0x5c4b3b;
+  const roof = 0x8d4c3b;
+  const ridge = 0x543429;
+
+  // Stepped stone foundation occupying full footprint
+  b.box(-0.5, -0.22, -0.5, 0.5, 0.16, 0.5, plinth, stone);
+  // Main civic hall volume (set back slightly on +Z for recessed arch portico)
+  b.box(-0.46, 0.16, -0.46, 0.46, 0.68, 0.34, stone, stone);
+
+  // Recessed arched portico on +Z front
+  b.box(-0.46, 0.16, 0.34, -0.32, 0.68, 0.48, stone, stone);
+  b.box(0.32, 0.16, 0.34, 0.46, 0.68, 0.48, stone, stone);
+  // Arch spandrel lintel & stepped arch stones
+  b.box(-0.32, 0.54, 0.34, 0.32, 0.68, 0.48, stone, stone);
+  b.box(-0.32, 0.44, 0.36, -0.22, 0.54, 0.47, stone, stone);
+  b.box(0.22, 0.44, 0.36, 0.32, 0.54, 0.47, stone, stone);
+  // Deep recessed portal shadow + entry steps
+  b.box(-0.24, 0.18, 0.32, 0.24, 0.48, 0.36, shadow, shadow);
+  b.box(-0.30, 0.14, 0.44, 0.30, 0.19, 0.50, plinth, stone);
+
+  // High tiled hipped roof + raised tiled ridge + central cupola
+  b.hippedRoof(-0.5, 0.5, -0.5, 0.5, -0.24, 0.24, 0.68, 0.96, roof, ridge);
+  b.box(-0.10, 0.94, -0.10, 0.10, 1.04, 0.10, stone, trim);
+  b.hippedRoof(-0.13, 0.13, -0.13, 0.13, -0.02, 0.02, 1.04, 1.12, roof, ridge);
+
+  return b.build();
+}
+
 export function buildFallbackBuildingGeometry(): THREE.BufferGeometry {
   const b = new LowPolyBuilder();
   b.box(-0.49, -0.2, -0.49, 0.49, 0.72, 0.49, 0xcab99f, 0xb8a68c);
@@ -529,7 +659,7 @@ export class MarketBuildings {
         drawCalls: 0,
         triangles: 0,
         externalAssetBytes: 0,
-        variants: { market_hall: 0, tiled_workshop: 0 },
+        variants: { market_hall: 0, tiled_workshop: 0, dyers_yard: 0, long_granary: 0, civic_hall: 0 },
         usingFallback: false,
       };
       return;
@@ -541,6 +671,9 @@ export class MarketBuildings {
     const byVariant: Record<MarketBuildingVariant, MarketBuildingPlacement[]> = {
       market_hall: [],
       tiled_workshop: [],
+      dyers_yard: [],
+      long_granary: [],
+      civic_hall: [],
     };
     for (const p of placements) byVariant[p.variant].push(p);
 
@@ -558,6 +691,9 @@ export class MarketBuildings {
       try {
         if (byVariant.market_hall.length) geometries.set('market_hall', buildMarketHallGeometry());
         if (byVariant.tiled_workshop.length) geometries.set('tiled_workshop', buildTiledWorkshopGeometry());
+        if (byVariant.dyers_yard.length) geometries.set('dyers_yard', buildDyersYardGeometry());
+        if (byVariant.long_granary.length) geometries.set('long_granary', buildLongGranaryGeometry());
+        if (byVariant.civic_hall.length) geometries.set('civic_hall', buildCivicHallGeometry());
       } catch {
         for (const geometry of geometries.values()) geometry.dispose();
         usingFallback = true;
@@ -590,12 +726,19 @@ export class MarketBuildings {
       this.group.add(mesh);
       totalTriangles = (fallbackGeom.attributes.position.count / 3) * placements.length;
     } else {
-      for (const variant of ['market_hall', 'tiled_workshop'] as const) {
+      const labels: Record<MarketBuildingVariant, string> = {
+        market_hall: 'Low market halls',
+        tiled_workshop: 'Tiled workshops',
+        dyers_yard: 'Cloth dyers yards',
+        long_granary: 'Long granaries',
+        civic_hall: 'Civic halls',
+      };
+      for (const variant of ['market_hall', 'tiled_workshop', 'dyers_yard', 'long_granary', 'civic_hall'] as const) {
         const list = byVariant[variant];
         if (!list.length) continue;
         const geom = geometries.get(variant)!;
         const mesh = new THREE.InstancedMesh(geom, this.material, list.length);
-        mesh.name = variant === 'market_hall' ? 'Low market halls' : 'Tiled workshops';
+        mesh.name = labels[variant];
         mesh.frustumCulled = false;
         mesh.receiveShadow = true;
         mesh.castShadow = true;
@@ -624,6 +767,9 @@ export class MarketBuildings {
       variants: {
         market_hall: byVariant.market_hall.length,
         tiled_workshop: byVariant.tiled_workshop.length,
+        dyers_yard: byVariant.dyers_yard.length,
+        long_granary: byVariant.long_granary.length,
+        civic_hall: byVariant.civic_hall.length,
       },
       usingFallback,
     };
