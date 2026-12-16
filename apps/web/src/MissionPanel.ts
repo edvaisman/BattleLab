@@ -1,4 +1,5 @@
 import { createOpenControlPair } from '@battlelab/renderer';
+import { changeSetupGoal } from './battleSetup.js';
 import { comparisonFor, extraGame } from './extraGames.js';
 import {
   DRILLS,
@@ -1083,7 +1084,7 @@ export class MissionPanel {
         delete m.engine;
         for (const f of s.formations) delete f.protection;
       }
-      m.kind = pick('goal').value as Mission['kind'];
+      changeSetupGoal(s, pick('goal').value as Mission['kind']);
       m.opening = pick('opening').value as Mission['opening'];
       m.seconds = input('limit').valueAsNumber;
       for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) m[key] = input(key).valueAsNumber;

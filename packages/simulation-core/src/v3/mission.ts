@@ -1,6 +1,7 @@
 import { sine, cosine } from './numeric.js';
 import {
   fieldProfile,
+  UNIT_CATALOG,
   DIRECTIVES,
   MAX_JSON_BYTES,
   type Directive,
@@ -125,6 +126,14 @@ function start(w: BattleSimulation, m: Mission) {
   }
   return s;
 }
+/** Keep the visible foot rig and collision footprint in sync. Reuse the
+ * original member ids, slots and home exits on both sides of a dismount. */
+export function syncRiderFootprint(w: BattleSimulation, f: Group, riding: boolean) {
+  const radius = UNIT_CATALOG[riding ? f.unitType : 'light_infantry'].radius;
+  const end = f.startAgentIdx + f.initialCount;
+  for (let i = f.startAgentIdx; i < end; i++) w.kinematicsB[4 * i + 2] = radius;
+}
+
 export class MissionRules {
   current: MissionState;
   readonly flags: Uint8Array;
@@ -277,6 +286,7 @@ export class MissionRules {
     f.moraleBand = f.isRouting ? 'routing' : f.morale < 0 ? 'wavering' : f.morale < 8 ? 'shaken' : 'steady';
     if (g.riding && f.avgStamina < 0.16) {
       g.riding = false;
+      syncRiderFootprint(w, f, false);
       record(this.current, w.tick, f.index, 'mobility', 'Riders continue on foot with the same headcount');
     }
   }

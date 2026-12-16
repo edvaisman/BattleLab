@@ -298,7 +298,10 @@ export class CommandCombat {
             (g.riding && g.profile.role === 'outrider' && g.tokens > 0)
           )
             continue;
-          const reach = e.stock ? 1.65 : !g.riding && g.profile.rider ? 1.85 : e.close;
+          // A rider on foot uses the foot action regardless of the old
+          // mounted loadout. An empty mounted group uses its own contact
+          // distance, which must extend beyond two mounted body radii.
+          const reach = g.profile.rider ? (g.riding ? e.close : 1.85) : e.stock ? 1.65 : e.close;
           const other = w.grid.findNearestEnemy(x, z, reach + 0.5, f.armyId ^ 1, a, w.identityPacked);
           if (other < 0 || !active(w, other)) continue;
           const dx = a[other * 4] - x,

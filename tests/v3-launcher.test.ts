@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BattleSimulation, newScore, scoreTick } from '@battlelab/simulation-core';
-import { createMission, serializeScenario, validateScenario } from '@battlelab/scenario-schema';
+import { UNIT_CATALOG, createMission, serializeScenario, validateScenario } from '@battlelab/scenario-schema';
 import { blockAt, SurfaceType } from '@battlelab/terrain';
 import { Recorder } from '@battlelab/analytics';
 import { MissionView } from '../packages/renderer/src/MissionView.js';
@@ -8,6 +8,7 @@ import {
   boards,
   boardTemplate,
   catalog,
+  changeSetupGoal,
   loadGame,
   modeOptions,
   newGame,
@@ -92,6 +93,17 @@ describe('Battle setup', () => {
       expect(w.mission!.current.score.zones).toEqual([]);
     }
   });
+  it('updates automatic names when the win condition changes and respects manual titles', () => {
+    const s = newGame(boards[0], ['default', 'default'], 'deathmatch');
+    const name = s.name;
+    changeSetupGoal(s, 'control');
+    expect(s.name).not.toBe(name);
+    expect(s.description).not.toContain('No time limit');
+    s.name = 'My own setup';
+    changeSetupGoal(s, 'deathmatch');
+    expect(s.name).toBe('My own setup');
+    expect(s.description).toContain('No time limit');
+  });
   it('keeps large authored rosters, gates and editable setup round trips', async () => {
     const keep = boards.find((b) => b.id === 'v3_grand')!;
     const s = newGame(keep, ['default', 'default'], 'authored');
@@ -106,6 +118,27 @@ describe('Battle setup', () => {
 });
 
 describe('Last side standing', () => {
+  it.each(['neon_long_orchard_wooded', 'v3_grand'])(
+    'lets exhausted riders finish a contact on foot in %s',
+    (id) => {
+      const board = boards.find((b) => b.id === id)!;
+      const w = new BattleSimulation(newGame(board, ['riders', 'riders'], 'deathmatch'), false);
+      const ids = w.formations.map((f) => [f.id, f.startAgentIdx, f.initialCount]);
+      const groups = w.mission!.current.groups;
+      expect(groups.every((g) => g.riding)).toBe(true);
+      while (w.tick < 18000 && w.winnerArmyId === -1) w.step();
+      const onFoot = w.formations.filter((f) => !groups[f.index].riding);
+      expect(onFoot.length).toBeGreaterThan(0);
+      for (const f of onFoot) {
+        for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++)
+          expect(w.kinematicsB[4 * i + 2]).toBeCloseTo(UNIT_CATALOG.light_infantry.radius, 5);
+      }
+      expect(w.formations.map((f) => [f.id, f.startAgentIdx, f.initialCount])).toEqual(ids);
+      expect(w.mission!.current.score.reason).toBe('last-standing');
+      expect(w.winnerArmyId).not.toBe(-1);
+    },
+    45000,
+  );
   it('has no objective, clock win or survivor tiebreak, including simultaneous elimination', () => {
     const scenario = newGame(boards[0], ['default', 'default'], 'deathmatch');
     const m = scenario.mission!;

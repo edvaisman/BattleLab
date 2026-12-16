@@ -1,6 +1,7 @@
 import {
   BattleSimulation,
   copyOrders,
+  syncRiderFootprint,
   FIXED_DT,
   GRAVITY,
   MAX_PROJECTILES,
@@ -256,6 +257,13 @@ export function applyFrame(
           p.z = c.z;
           p.angle = c.angle;
         }
+    }
+    // Footprints normally come from the initial setup. Riding can change
+    // mid-game or across a rewind, without a new per-member frame field.
+    for (const f of view.formations) {
+      const group = frame.mission.groups[f.index];
+      if (group.profile.rider && group.riding !== view.mission.current.groups[f.index].riding)
+        syncRiderFootprint(view, f, group.riding);
     }
     view.mission.current = frame.mission;
     if (frame.coverTicks) view.mission.coverTicks.set(frame.coverTicks);

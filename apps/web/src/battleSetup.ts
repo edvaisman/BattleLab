@@ -210,6 +210,31 @@ export function setupSides(board: Board, choices: Sides) {
   return game;
 }
 
+function matchText(game: ScenarioV1, board: Board, kind: Mission['kind']) {
+  return {
+    name: board.name + ' · ' + MISSION_NAMES[kind],
+    description:
+      game.armies.map((a) => a.name).join(' vs ') +
+      ' at ' + board.name + '. ' +
+      (kind === 'deathmatch'
+        ? 'The last side with active members wins. No time limit.'
+        : MISSION_NAMES[kind] + '.'),
+  };
+}
+
+/** Update generated text only. An author can override either field independently. */
+export function changeSetupGoal(game: ScenarioV1, kind: Mission['kind']) {
+  const mission = game.mission!;
+  const board = boards.find((b) => game.id === 'custom_' + b.id);
+  if (board && kind !== mission.kind) {
+    const previous = matchText(game, board, mission.kind);
+    const current = matchText(game, board, kind);
+    if (game.name === previous.name) game.name = current.name;
+    if (game.description === previous.description) game.description = current.description;
+  }
+  mission.kind = kind;
+}
+
 export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV1 {
   const game = setupSides(board, choices);
   if (!modeOptions(board, game).has(mode)) throw new Error('This roster cannot play that scenario.');
@@ -220,6 +245,7 @@ export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV
     delete m.requires;
     m.orders = [];
     m.revision = RULES_REVISION;
+    m.authored = '2026-12-16';
     if (mode !== 'authored') {
       m.kind = mode;
       if (mode === 'deathmatch') Object.assign(m, { seconds: 1800, sustain: 1, x: 0, z: 0, radius: 36 });
@@ -227,17 +253,9 @@ export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV
       else if (mode === 'plazas') Object.assign(m, { seconds: 360, sustain: 30, x: 0, z: 0, radius: 20 });
       else if (m.district) Object.assign(m, { x: 0, z: 0, radius: 32, sustain: 20 });
     }
-    game.name = board.name + ' · ' + MISSION_NAMES[m.kind];
     game.id = 'custom_' + board.id;
     game.era = 'Custom matchup';
-    game.description =
-      game.armies.map((a) => a.name).join(' vs ') +
-      ' at ' +
-      board.name +
-      '. ' +
-      (m.kind === 'deathmatch'
-        ? 'The last side with active members wins. No time limit.'
-        : MISSION_NAMES[m.kind] + '.');
+    Object.assign(game, matchText(game, board, m.kind));
   }
   // Room for seeded placement variation in dense historical formations.
   // Keep the original authored scenarios and imported files untouched.
