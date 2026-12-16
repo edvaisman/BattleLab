@@ -90,7 +90,8 @@ try {
     assert.ok(loss);
     await wait(() => document.querySelector('#viewport').dataset.graphics === 'restored');
     await step();
-    await p.selectOption('#preset-select', i === 1 ? 'siege_10k' : 'v3_court');
+    await p.selectOption('#preset-select', 'more');
+    await p.locator('[data-game="' + (i === 1 ? 'siege_10k' : 'v3_court') + '"]').click();
     await wait(
       (n) => Number(document.querySelector('#acc-total').textContent.replace(/\D/g, '')) === n,
       i === 1 ? 10000 : 48,

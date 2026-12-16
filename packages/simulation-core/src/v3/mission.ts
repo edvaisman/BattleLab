@@ -75,7 +75,12 @@ function start(w: BattleSimulation, m: Mission) {
     } else if (m.district) {
       x = m.x + lane * Math.min(m.radius * 0.65, 11);
     }
-    if (m.kind !== 'plazas' && place.stance === 'hold' && inZone(m, place.x, place.z)) {
+    if (m.kind === 'deathmatch') {
+      // Start on separate routes across the board. Use our own deployment
+      // and the public street grid, never the other side's starting slots.
+      x = m.district ? Math.round(place.x / 60) * 60 : place.x * 0.52;
+      z = -(Math.sign(place.z) || (a ? -1 : 1)) * (m.district ? 60 : 40);
+    } else if (m.kind !== 'plazas' && place.stance === 'hold' && inZone(m, place.x, place.z)) {
       x = place.x;
       z = place.z;
     }
@@ -98,7 +103,7 @@ function start(w: BattleSimulation, m: Mission) {
     }
     return g;
   });
-  reserveGround(w, m, groups);
+  if (m.kind !== 'deathmatch') reserveGround(w, m, groups);
   const s: MissionState = initialState(groups, initial, m);
   if (m.kind === 'reinforce' || m.kind === 'escort') {
     const index = w.formations.findIndex(
@@ -124,6 +129,9 @@ export class MissionRules {
   readonly flags: Uint8Array;
   readonly passing: Passing;
   readonly carried: Uint8Array;
+  /** Presentation evidence only. Each pair is the last obstructed action
+   * and last barrier stop. Never read by decisions or captured in saves. */
+  readonly coverTicks: Int32Array;
   private readonly game: MarkerGame | CommandCombat;
   private readonly council = new Council();
   constructor(
@@ -133,6 +141,7 @@ export class MissionRules {
     this.passing = new Passing(w.agentCount);
     this.flags = new Uint8Array(w.agentCount);
     this.carried = new Uint8Array(w.agentCount);
+    this.coverTicks = new Int32Array(w.formations.length * 2).fill(-1);
     this.game = spec.engine ? new CommandCombat(w.agentCount) : new MarkerGame(w.agentCount);
     this.current = start(w, spec);
     this.count(w, false);
@@ -142,6 +151,7 @@ export class MissionRules {
   }
   restore(s: MissionState, flags: Uint8Array) {
     this.current = structuredClone(s);
+    this.coverTicks.fill(-1);
     this.flags.set(flags);
     this.refreshSeats();
   }
@@ -335,7 +345,7 @@ export class MissionRules {
             f.routingCount = Math.max(0, f.routingCount - 1);
             continue;
           }
-          score.present[side]++;
+          if (m.kind !== 'deathmatch') score.present[side]++;
           continue;
         }
         score.present[side]++;
@@ -352,6 +362,7 @@ export class MissionRules {
           if (this.carried[i] || f.isRouting) continue;
           eligible++;
         }
+        if (!score.zones.length) continue;
         const zi = wards
           ? wardIndex(x, z)
           : score.zones.length === 1

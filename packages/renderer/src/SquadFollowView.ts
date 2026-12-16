@@ -47,7 +47,9 @@ export interface SquadFollowStats {
 const MAX_HISTORY_SAMPLES = 24;
 const SAMPLE_INTERVAL_TICKS = 4;
 const MAX_TRACK_SEGMENTS = 2048;
-const MAX_PAIR_SEGMENTS = 256;
+function displayed(sim: BattleSimulation, i:number, alpha:number) {
+  return sim.prevPose[i] + (sim.kinematicsA[i] - sim.prevPose[i]) * alpha;
+}
 
 /**
  * Pure read-only Squad Follow & Movement Inspector (Issue #44).
@@ -141,15 +143,12 @@ export class SquadFollowView {
   selectGroup(groupIndex: number | null, followCamera = false): void {
     if (this.selectedGroup !== groupIndex) {
       this.selectedGroup = groupIndex;
-      this.memberTracks.clear();
-      this.hasSmoothFocus = false;
+      this.reset();
     }
     this.followCamera = groupIndex !== null && followCamera;
     this.group.visible = groupIndex !== null;
     if (groupIndex === null) {
       this.clearGeometry();
-    } else {
-      this.ensureGeometry();
     }
     this.stats.selectedGroup = this.selectedGroup;
     this.stats.followCamera = this.followCamera;
@@ -191,7 +190,7 @@ export class SquadFollowView {
     };
   }
 
-  sample(sim: BattleSimulation): void {
+  sample(sim: BattleSimulation, alpha = 1): void {
     if (this.selectedGroup === null) return;
     const f = sim.formations[this.selectedGroup];
     if (!f) {
@@ -200,14 +199,13 @@ export class SquadFollowView {
     }
 
     const scenarioKey = `${sim.scenario.id}:${sim.scenario.seed}:${sim.agentCount}`;
-    if (scenarioKey !== this.lastScenarioKey || sim.tick === 0 || (this.lastTick >= 0 && sim.tick < this.lastTick)) {
+    if (scenarioKey !== this.lastScenarioKey || (this.lastTick >= 0 && sim.tick < this.lastTick)) {
       this.reset();
       this.lastScenarioKey = scenarioKey;
     }
 
     const shouldRecord =
       this.lastRecordedTick < 0 ||
-      sim.tick === 0 ||
       sim.tick - this.lastRecordedTick >= SAMPLE_INTERVAL_TICKS;
 
     if (sim.tick !== this.lastTick) {
@@ -240,8 +238,8 @@ export class SquadFollowView {
       }
       if (life !== LifecycleState.ALIVE) continue;
 
-      const x = sim.kinematicsA[id * 4];
-      const z = sim.kinematicsA[id * 4 + 1];
+      const x = displayed(sim, id * 4, alpha);
+      const z = displayed(sim, id * 4 + 1, alpha);
       const y = sim.terrain.getHeight(x, z) + 0.35;
       livingMembers++;
       sumX += x;
@@ -257,28 +255,24 @@ export class SquadFollowView {
         }
         const prev = hist[hist.length - 1];
         if (!prev || prev.tick !== sim.tick) {
-          hist.push({ tick: sim.tick, x, y, z });
+          const ax = sim.kinematicsA[id * 4], az = sim.kinematicsA[id * 4 + 1];
+          hist.push({ tick: sim.tick, x:ax, y:sim.terrain.getHeight(ax,az)+0.35, z:az });
           if (hist.length > MAX_HISTORY_SAMPLES) hist.shift();
         }
       }
     }
 
-    // Smooth focus target across all living members (no sudden jumps when a single leader changes)
+    for (const id of this.memberTracks.keys()) if (!aliveIds.has(id)) this.memberTracks.delete(id);
+    // The camera applies time-based damping. Use the same interpolated
+    // coordinates as the crowd so a paused frame never drifts.
+    this.hasSmoothFocus = livingMembers > 0;
     if (livingMembers > 0) {
-      const cx = sumX / livingMembers;
-      const cz = sumZ / livingMembers;
-      if (!this.hasSmoothFocus) {
-        this.smoothFocusX = cx;
-        this.smoothFocusZ = cz;
-        this.hasSmoothFocus = true;
-      } else {
-        this.smoothFocusX += (cx - this.smoothFocusX) * 0.25;
-        this.smoothFocusZ += (cz - this.smoothFocusZ) * 0.25;
-      }
+      this.smoothFocusX = sumX / livingMembers;
+      this.smoothFocusZ = sumZ / livingMembers;
     }
 
-    this.ensureGeometry();
-    this.rebuildGeometry(sim, f.startAgentIdx, f.initialCount, isPaired, aliveIds, livingPositions, livingMembers);
+    this.ensureGeometry(f.initialCount);
+    this.rebuildGeometry(sim, f.startAgentIdx, f.initialCount, isPaired, aliveIds, livingPositions, livingMembers, alpha);
 
     this.stats = {
       selectedGroup: this.selectedGroup,
@@ -294,8 +288,9 @@ export class SquadFollowView {
     };
   }
 
-  private ensureGeometry(): void {
-    if (this.trackLine) return;
+  private ensureGeometry(count: number): void {
+    if (this.memberDots && this.memberDots.geometry.attributes.position.count >= count) return;
+    this.clearGeometry();
 
     const trackGeo = new THREE.BufferGeometry();
     trackGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(MAX_TRACK_SEGMENTS * 6), 3));
@@ -309,7 +304,7 @@ export class SquadFollowView {
     this.trackLine.renderOrder = 16;
 
     const pairGeo = new THREE.BufferGeometry();
-    pairGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(MAX_PAIR_SEGMENTS * 6), 3));
+    pairGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(Math.floor(count / 2) * 6), 3));
     pairGeo.setDrawRange(0, 0);
     this.pairLine = new THREE.LineSegments(
       pairGeo,
@@ -329,7 +324,7 @@ export class SquadFollowView {
     this.orderLine.renderOrder = 17;
 
     const dotGeo = new THREE.BufferGeometry();
-    dotGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(256 * 3), 3));
+    dotGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
     dotGeo.setDrawRange(0, 0);
     this.memberDots = new THREE.Points(
       dotGeo,
@@ -349,6 +344,7 @@ export class SquadFollowView {
     aliveIds: Set<number>,
     livingPositions: number[],
     livingMembers: number,
+    alpha: number,
   ): void {
     if (!this.trackLine || !this.pairLine || !this.orderLine || !this.memberDots) return;
 
@@ -356,10 +352,15 @@ export class SquadFollowView {
     const tPos = (this.trackLine.geometry.attributes.position as THREE.BufferAttribute).array as Float32Array;
     const tCol = (this.trackLine.geometry.attributes.color as THREE.BufferAttribute).array as Float32Array;
     let seg = 0;
-    for (const [, hist] of this.memberTracks) {
-      for (let i = 1; i < hist.length && seg < MAX_TRACK_SEGMENTS; i++) {
+    // Allocate the most recent segment to every member before older
+    // samples. A large group cannot exhaust the whole budget on its leaders.
+    for (let age = 1; age < MAX_HISTORY_SAMPLES && seg < MAX_TRACK_SEGMENTS; age++) {
+      for (const hist of this.memberTracks.values()) {
+        if (age >= hist.length || seg >= MAX_TRACK_SEGMENTS) continue;
+        const i = hist.length - age;
         const a = hist[i - 1];
         const b = hist[i];
+        if (b.tick - a.tick > SAMPLE_INTERVAL_TICKS * 5) continue;
         const fade = i / (hist.length - 1);
         const idx = seg * 6;
         tPos[idx] = a.x; tPos[idx + 1] = a.y; tPos[idx + 2] = a.z;
@@ -378,12 +379,12 @@ export class SquadFollowView {
     const pPos = (this.pairLine.geometry.attributes.position as THREE.BufferAttribute).array as Float32Array;
     let pairs = 0;
     if (isPaired) {
-      for (let j = 0; j + 1 < initialCount && pairs < MAX_PAIR_SEGMENTS; j += 2) {
+      for (let j = 0; j + 1 < initialCount; j += 2) {
         const idA = startIdx + j;
         const idB = startIdx + j + 1;
         if (!aliveIds.has(idA) || !aliveIds.has(idB)) continue;
-        const ax = sim.kinematicsA[idA * 4], az = sim.kinematicsA[idA * 4 + 1];
-        const bx = sim.kinematicsA[idB * 4], bz = sim.kinematicsA[idB * 4 + 1];
+        const ax = displayed(sim,idA*4,alpha), az = displayed(sim,idA*4+1,alpha);
+        const bx = displayed(sim,idB*4,alpha), bz = displayed(sim,idB*4+1,alpha);
         const idx = pairs * 6;
         pPos[idx] = ax; pPos[idx + 1] = sim.terrain.getHeight(ax, az) + 0.55; pPos[idx + 2] = az;
         pPos[idx + 3] = bx; pPos[idx + 4] = sim.terrain.getHeight(bx, bz) + 0.55; pPos[idx + 5] = bz;
@@ -412,8 +413,8 @@ export class SquadFollowView {
 
     // 4. Living member highlight dots
     const dPos = (this.memberDots.geometry.attributes.position as THREE.BufferAttribute).array as Float32Array;
-    const count = Math.min(256, livingPositions.length / 3);
-    for (let i = 0; i < count * 3; i++) dPos[i] = livingPositions[i];
+    const count = livingPositions.length / 3;
+    dPos.set(livingPositions);
     this.memberDots.geometry.setDrawRange(0, count);
     this.memberDots.geometry.attributes.position.needsUpdate = true;
   }

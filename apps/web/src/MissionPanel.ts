@@ -1,3 +1,5 @@
+import { createOpenControlPair } from '@battlelab/renderer';
+import { comparisonFor, extraGame } from './extraGames.js';
 import {
   DRILLS,
   RULES_REVISION,
@@ -121,6 +123,7 @@ const sizes: Partial<Record<MissionId, string>> = {
 };
 type Tab = 'overview' | 'groups' | 'settings' | 'replay';
 type Hooks = {
+  setup: () => void;
   select: (i: number) => void;
   seek: (tick: number) => void;
   focus: (i: number) => void;
@@ -133,6 +136,8 @@ type Hooks = {
 };
 
 function explain(m: Mission, side: string[]) {
+  if (m.kind === 'deathmatch')
+    return 'The last side with active members wins. There is no time limit. Withdrawing groups are out. If both sides leave on the same tick, the match is a draw.';
   const margin = 'A lead requires over 10% more people inside. A tie resets the timer.';
   if (m.kind === 'occupation')
     return (
@@ -229,6 +234,7 @@ export class MissionPanel {
     };
     el('mission-clone').onclick = () => {
       const s = missionVariant(this.setup);
+      s.mission!.engine = 'command-v1';
       s.name = s.name.slice(0, 89) + ' · V3';
       this.hooks.load(s);
       this.open('settings');
@@ -259,6 +265,10 @@ export class MissionPanel {
     pick('engine').onchange = () => this.scenarioInfo();
     node('apply-group').onclick = () => this.edit(true);
     node('apply').onclick = () => this.edit(false);
+    node('new').onclick = () => {
+      this.dialog.close();
+      this.hooks.setup();
+    };
     node('load').onclick = () => {
       const s = this.fresh();
       this.hooks.load(s);
@@ -334,6 +344,30 @@ export class MissionPanel {
       return;
     }
     el('mission-title').textContent = s.name;
+    const pair = comparisonFor(s.id);
+    const comparison = node<HTMLAnchorElement>('pair');
+    comparison.hidden = !pair || serializeScenario(s) !== serializeScenario(extraGame(s.id)!);
+    if (pair && !comparison.hidden) {
+      const url = new URL(location.href);
+      url.search = url.hash = '';
+      url.searchParams.set('mission', pair.game.id);
+      comparison.href = url.href;
+      comparison.textContent = 'Compare with ' + pair.label + ' ↗';
+    }
+    const open = node<HTMLAnchorElement>('open-field');
+    open.hidden = true;
+    open.removeAttribute('href');
+    if (s.mission?.district && !['plazas','occupation'].includes(s.mission.kind) && comparison.hidden) {
+      const twin = createOpenControlPair(s).openControlScenario;
+      twin.name = twin.name.slice(0,75) + ' · Open field';
+      const check = validateScenario(twin);
+      if (check.ok && check.value) void missionLink(location.href, check.value).then(url => {
+        if (this.setup !== s) return;
+        open.href = url;
+        open.textContent = 'Compare on open ground · seed ' + s.seed + ' ↗';
+        open.hidden = false;
+      }).catch(() => { /* Large setups still support ordinary JSON export. */ });
+    }
     const trial = !!s.mission?.engine;
     say(
       'build',
@@ -395,7 +429,7 @@ export class MissionPanel {
     this.confirmed = false;
     if (this.sim?.mission) this.fillGroup();
   }
-  private choose(i: number) {
+  choose(i: number) {
     this.setSelection(i);
     this.hooks.select(i);
     this.show('groups');
@@ -429,9 +463,10 @@ export class MissionPanel {
     const town = m.kind === 'occupation',
       plazas = m.kind === 'plazas',
       exiting = m.kind === 'withdraw';
-    const metric = town || plazas ? s.claims : exiting ? s.withdrawn : s.inside;
+    const standing = m.kind === 'deathmatch';
+    const metric = standing ? s.present : town || plazas ? s.claims : exiting ? s.withdrawn : s.inside;
     const contested = town ? s.zones.filter((z) => z.ward!.groups.every(Boolean)).length : 0;
-    const summary = town
+    const summary = standing ? s.present.map(count).join(' · ') + ' active' : town
       ? s.claims[0] + '/4 wards' + (s.held ? ' · ' + clock(s.held) : '')
       : m.kind === 'passage'
         ? count(s.arrived[0]) + ' / ' + count(Math.ceil(state.initial[0] / 2)) + ' reached'
@@ -447,7 +482,7 @@ export class MissionPanel {
         : armies[s.winner === 0 ? 0 : 1] + ' won'
       : w.tick === 0
         ? MISSION_NAMES[m.kind]
-        : summary + '   ' + clock(remaining);
+        : standing ? summary : summary + '   ' + clock(remaining);
     const label = this.launch.querySelector('span')!;
     if (label.textContent !== compact) label.textContent = compact;
     if (!refresh || !this.dialog.open) return;
@@ -465,7 +500,7 @@ export class MissionPanel {
     if (this.section === 'replay') this.recoveryStatus();
     if (this.section !== 'overview') return;
     this.map.paint(w, this.selected);
-    say('time', clock(remaining) + ' left');
+    say('time', standing ? clock(w.tick) + ' elapsed' : clock(remaining) + ' left');
     say('kind', MISSION_NAMES[m.kind]);
     const key =
       s.requiredGroup < 0 ? '' : ' Required group · ' + this.setup.formations[s.requiredGroup].name + '.';
@@ -496,10 +531,10 @@ export class MissionPanel {
               : 'Each group acts on local sightings. Command waits for delayed reports.'),
       );
     }
-    say('measure', town ? 'Wards' : plazas ? 'Squares' : exiting ? 'Exited' : 'Inside');
+    say('measure', standing ? 'Active' : town ? 'Wards' : plazas ? 'Squares' : exiting ? 'Exited' : 'Inside');
     say(
       'map-key',
-      town ? 'Gold marks a contested ward. Gray marks an unclaimed ward.' : 'Rings mark the objectives.',
+      standing ? 'Lines show the selected group’s route.' : town ? 'Gold marks a contested ward. Gray marks an unclaimed ward.' : 'Rings mark the objectives.',
     );
     const wards = node('wards');
     wards.hidden = !town;
@@ -531,7 +566,7 @@ export class MissionPanel {
     const progress = s.leader === -1 ? lead : lead + ' leads · ' + seconds(s.held);
     say(
       'lead',
-      town
+      standing ? 'Active members' : town
         ? s.claims[0] >= 3
           ? 'Occupation · ' + clock(s.held) + ' of ' + clock(m.sustain * 20)
           : summary + ' taken · ' + contested + ' contested'
@@ -551,7 +586,7 @@ export class MissionPanel {
     );
     say(
       'reached',
-      town
+      standing ? 'Started with ' + state.initial.map(count).join(' / ') : town
         ? 'To establish control, keep 40% of a group (at least three) in one ward for ' +
             WARD_ENTRY_TICKS / 20 +
             's. A group counts in one ward at a time.'
@@ -606,7 +641,7 @@ export class MissionPanel {
           ? 'Withdrew'
           : 'Out of play'
         : g.field
-          ? (activity[g.intent] ?? intentLabel(g.intent, m.spec.kind === 'occupation'))
+          ? (activity[g.intent] ?? intentLabel(g.intent, m.spec.kind === 'occupation', m.spec.kind === 'deathmatch'))
           : labels[g.intent],
     );
     say(
@@ -623,7 +658,7 @@ export class MissionPanel {
     );
     let inside = 0;
     const assigned = state.score.zones[g.post];
-    for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+    if (assigned) for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
       if (
         unpackLifecycle(w.identityPacked[i]) === LifecycleState.ALIVE &&
         (!assigned.ward || (!m.carried[i] && !f.isRouting)) &&
@@ -632,7 +667,7 @@ export class MissionPanel {
         inside++;
     }
     const stats: Record<string, string> = {
-      'On objective': count(inside) + ' / ' + count(f.aliveCount),
+      ...(assigned ? { 'On objective': count(inside) + ' / ' + count(f.aliveCount) } : {}),
       Present: count(f.aliveCount) + ' / ' + count(f.initialCount),
       Cohesion: percent(f.cohesion),
       Energy: percent(f.avgStamina),
@@ -784,7 +819,7 @@ export class MissionPanel {
               : 'relief for ' + w.formations[dispatch.source].name + '.')
         : '',
       g.preceding >= 0 ? 'Waiting for ' + w.formations[g.preceding].name + ' to clear the passage.' : '',
-      assigned.ward
+      assigned?.ward
         ? (g.released ? 'Assigned to ' + wardNames[g.post] : 'In reserve') +
           ' · needs ' +
           townQuorum(f.initialCount) +
@@ -886,21 +921,25 @@ export class MissionPanel {
     for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) input(key).value = String(m[key]);
     visible('opening', !!this.sim.terrain.enclosure);
     pick('opening').value = m.opening;
-    pick('preset').value = presetId(this.setup) ?? 'court';
+    const current = presetId(this.setup);
+    node<HTMLDetailsElement>('variants').open = !!current && (current === 'bellstone' || current === 'relay');
+    pick('preset').value = current ?? 'bellstone';
     this.setupDescription();
     this.loadOptions(true);
   }
   private setupDescription() {
     const kind = pick('goal').value as Mission['kind'];
-    visible('sustain', kind !== 'passage' && kind !== 'withdraw');
+    const standing = kind === 'deathmatch';
+    visible('limit', !standing);
+    visible('sustain', !standing && kind !== 'passage' && kind !== 'withdraw');
     const town = kind === 'occupation',
       multi = kind === 'plazas';
-    visible('x', !multi && !town);
-    visible('z', !multi && !town);
-    visible('radius', !town);
+    visible('x', !standing && !multi && !town);
+    visible('z', !standing && !multi && !town);
+    visible('radius', !standing && !town);
     say('hold-label', town ? 'Hold three wards · s' : 'Continuous lead · s');
-    if (town) pick('engine').value = 'command-v1';
-    pick('engine').disabled = town;
+    if (town || standing) pick('engine').value = 'command-v1';
+    pick('engine').disabled = town || standing;
     input('radius').max = multi ? '24' : '110';
     if (multi && input('radius').valueAsNumber > 24) input('radius').value = '20';
     for (const o of pick('goal').options)
@@ -1040,6 +1079,10 @@ export class MissionPanel {
       m.seconds = input('limit').valueAsNumber;
       for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) m[key] = input(key).valueAsNumber;
       if (m.kind === 'passage' || m.kind === 'withdraw') m.sustain = Math.min(m.seconds, m.sustain);
+      if (m.kind === 'deathmatch') {
+        Object.assign(m, { engine: 'command-v1', x: 0, z: 0, radius: 36, seconds: 1800, sustain: 1 });
+        if (m.requires) m.requires = m.requires.filter(k => k !== 'plazas');
+      }
       if (m.kind === 'plazas') m.x = m.z = 0;
       if (m.kind === 'occupation') Object.assign(m, { engine: 'command-v1', x: 0, z: 0, radius: 60 });
       s.seed = input('seed').valueAsNumber;

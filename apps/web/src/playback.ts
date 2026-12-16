@@ -23,6 +23,7 @@ export type Command =
   | { type: 'init'; scenario: ScenarioV1; generation: number; budget: number; resume?: SimSnapshot }
   | { type: 'recycle'; buffer: ArrayBuffer }
   | { type: 'trails'; enabled: boolean }
+  | { type: 'cover'; enabled: boolean }
   | (Action & { sequence: number });
 export interface Frame {
   generation: number;
@@ -34,6 +35,7 @@ export interface Frame {
   rng: number;
   projectiles: number;
   trails?: boolean;
+  coverTicks?: Int32Array;
   bytes: number;
   formation: SimSnapshot['formations'];
   mission?: SimSnapshot['mission'];
@@ -256,6 +258,8 @@ export function applyFrame(
         }
     }
     view.mission.current = frame.mission;
+    if (frame.coverTicks) view.mission.coverTicks.set(frame.coverTicks);
+    else view.mission.coverTicks.fill(-1);
     view.mission.refreshSeats();
     view.mission.spec.orders = frame.tape;
   }
@@ -283,6 +287,7 @@ export class Playback {
   private recorder?: Recorder;
   private exportRequested = false;
   private trails = false;
+  private cover = false;
   private readonly analytics = new BattleAnalytics();
   constructor(private send: (frame: Frame) => void) {}
   dispose() {
@@ -290,6 +295,13 @@ export class Playback {
     this.clock.speed = 0;
   }
   command(cmd: Command) {
+    if (cmd.type === 'cover') {
+      if (this.cover !== cmd.enabled) {
+        this.cover = cmd.enabled;
+        this.publish();
+      }
+      return;
+    }
     if (cmd.type === 'trails') {
       if (this.trails !== cmd.enabled) {
         this.trails = cmd.enabled;
@@ -307,7 +319,7 @@ export class Playback {
     this.orderAccepted = undefined;
     this.exportRequested = cmd.type === 'recording';
     if (cmd.type === 'init') {
-      this.trails = false;
+      this.trails = this.cover = false;
       this.generation = cmd.generation;
       this.sim = new BattleSimulation(cmd.scenario, true, cmd.budget);
       if (cmd.resume) this.sim.resumeMission(cmd.resume);
@@ -410,6 +422,7 @@ export class Playback {
       rng: sim.rng.getState(),
       projectiles: sim.projCount,
       trails: this.trails,
+      ...(this.cover && sim.mission ? { coverTicks: sim.mission.coverTicks.slice() } : {}),
       stats: sim.historyStats,
       formation: sim.captureFormations(),
       orders: sim.scenario.commanders || sim.mission ? copyOrders(sim.orders) : undefined,

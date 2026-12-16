@@ -1,0 +1,138 @@
+import { describe, expect, it } from 'vitest';
+import { BattleSimulation, newScore, scoreTick } from '@battlelab/simulation-core';
+import { createMission, serializeScenario, validateScenario } from '@battlelab/scenario-schema';
+import { blockAt, SurfaceType } from '@battlelab/terrain';
+import { Recorder } from '@battlelab/analytics';
+import { MissionView } from '../packages/renderer/src/MissionView.js';
+import { boards, boardTemplate, catalog, loadGame, modeOptions, newGame, quickPicks, setupSides, sideCount, sideOptions } from '../apps/web/src/battleSetup.js';
+import { comparisonFor, extraGame,extraGames } from '../apps/web/src/extraGames.js';
+import { missionLink,presetLink,readLaunch } from '../apps/web/src/missionLinks.js';
+import { checkpoint,validCheckpoint } from '../apps/web/src/recovery.js';
+
+const base='https://example.test/BattleLab/';
+describe('Battle setup',()=>{
+  it('keeps the menu short and every archived game discoverable without downgrading its rules',async ()=>{
+    expect(quickPicks.length).toBeLessThanOrEqual(5);
+    expect(new Set(catalog.map(c=>c.id)).size).toBe(catalog.length);
+    for (const item of catalog) {
+      const s=loadGame(item.id)!;
+      expect(s.id).toBe(item.id);
+      expect(validateScenario(s).ok,item.id).toBe(true);
+      if(item.section==='Classic') expect(s.mission).toBeUndefined();
+      else expect(s.mission?.engine,item.id).toBe('command-v1');
+    }
+    for(const id of extraGames.keys()){
+      const first=extraGame(id)!;
+      const alt=comparisonFor(id);
+      if (alt) expect(comparisonFor(alt.game.id)?.game.id).toBe(id);
+      const link=presetLink(base,first)!;
+      expect(new URL(link).searchParams.get('mission')).toBe(id);
+      expect(serializeScenario((await readLaunch(new URL(link)))!)).toBe(serializeScenario(first));
+      first.seed++;
+      expect(presetLink(base,first)).toBeNull();
+      expect(first.seed).not.toBe(extraGame(id)!.seed);
+    }
+  });
+
+  it('builds every offered combination with the same validated command rules',()=>{
+    let total=0;
+    for(const board of boards) {
+      const source=boardTemplate(board);
+      for(const red of sideOptions(source,0).keys()) for(const blue of sideOptions(source,1).keys()) {
+        const sides:[string,string]=[red,blue];
+        const roster=setupSides(board,sides);
+        const modes=modeOptions(board,roster);
+        expect(modes.has('escort')).toBe(roster.formations.some(f=>!f.armyId&&!!f.platforms));
+        for(const mode of modes.keys()){
+          const g=newGame(board,sides,mode);
+          expect(g.mission?.kind).toBe(mode==='authored'?source.mission?.kind:mode);
+          expect(g.mission?.engine).toBe('command-v1');
+          expect(g.formations.reduce((n,f)=>n+f.count,0)).toBe(sideCount(roster,0)+sideCount(roster,1));
+          total++;
+        }
+      }
+    }
+    expect(total).toBeGreaterThan(2500);
+  },20000);
+  it('separates the largest custom rider footprints from one another, buildings and water',()=>{
+    for(const board of boards){
+      const s=newGame(board,['riders','riders'],'deathmatch');
+      const w=new BattleSimulation(s,false);
+      const {kinematicsA:a,kinematicsB:b,terrain:t}=w;
+      let bad=0;
+      for(let i=0;i<w.agentCount;i++){
+        const x=a[4*i],z=a[4*i+1],r=b[4*i+2];
+        if(blockAt(t.blocks,x,z,r)||t.findFortificationHit(x,0,z,r)||t.getSurfaceAt(x,z)===SurfaceType.DEEP_WATER)bad++;
+        for(let j=0;j<i;j++)if((x-a[j*4])**2+(z-a[4*j+1])**2<(r+b[4*j+2]-0.001)**2)bad++;
+      }
+      expect(bad,board.name).toBe(0);
+      w.step();
+      expect(w.mission!.current.score.zones).toEqual([]);
+    }
+  });
+  it('keeps large authored rosters, gates and editable setup round trips',async()=>{
+    const keep=boards.find(b=>b.id==='v3_grand')!;
+    const s=newGame(keep,['default','default'],'authored');
+    expect([sideCount(s,0),sideCount(s,1)]).toEqual([5000,5000]);
+    expect(s.mission?.kind).toBe('hold');
+    const custom=newGame(boards[0],['han','marines'],'deathmatch');
+    expect(custom.formations.some(f=>f.unitType==='han_archers')).toBe(true);
+    expect(custom.mission!.district).toBe(true);
+    const link=await missionLink(base,custom);
+    expect(serializeScenario((await readLaunch(new URL(link)))!)).toBe(serializeScenario(custom));
+  });
+});
+
+describe('Last side standing',()=>{
+  it('has no objective, clock win or survivor tiebreak, including simultaneous elimination',()=>{
+    const scenario=newGame(boards[0],['default','default'],'deathmatch');
+    const m=scenario.mission!;
+    for(const remaining of [[0,1],[1,0],[0,0]] as const) {
+      const s=newScore(m);
+      expect(s.zones).toEqual([]);
+      s.present=[1,10];
+      scoreTick(s,m,[10,10],m.seconds*20+5);
+      expect(s.winner).toBe(-1);
+      s.present=[...remaining];
+      scoreTick(s,m,[10,10],m.seconds*20+6);
+      expect(s.winner).toBe(remaining[0]?0:remaining[1]?1:2);
+    }
+    delete m.engine;
+    expect(validateScenario(scenario).ok).toBe(false);
+  });
+  it('runs real groups to completion and resumes past the old time limit with the same result',()=>{
+    const s=newGame(boards[1],['default','default'],'deathmatch');
+    s.mission!.seconds=10;
+    const w=new BattleSimulation(s,false);
+    const view=new MissionView(w);
+    expect(view.circle.visible).toBe(false);
+    expect(view.flag.count).toBe(0);
+    view.dispose();
+    const recording=new Recorder(w);
+    for(let i=0;i<250;i++){w.step();recording.capture(w)}
+    expect(w.winnerArmyId).toBe(-1);
+    expect(w.mission!.queue(w,0,'release')).toBe(true);
+    const record=checkpoint(w);
+    expect(validCheckpoint(record)).toBe(true);
+    const other=new BattleSimulation(record.scenario,false);
+    other.resumeMission(record.snapshot);
+    while(w.tick<4000&&w.winnerArmyId<0){
+      w.step();other.step();recording.capture(w);
+    }
+    expect(w.mission!.current.score.reason).toBe('last-standing');
+    expect(w.getStateDigest()).toBe(other.getStateDigest());
+    const replay=recording.export(w);
+    expect(replay.zones).toHaveLength(0);
+    expect(replay.duration).toBe(w.tick/20);
+    expect(replay.intents).not.toContain('Contest the circle');
+  });
+  it('lets exhausted specialists withdraw and tired members rest rather than circling forever',()=>{
+    const game=createMission('court');
+    game.mission!.engine='command-v1';
+    game.mission!.kind='deathmatch';
+    const w=new BattleSimulation(game,false);
+    while(w.tick<5000&&w.winnerArmyId<0)w.step();
+    expect(w.mission!.current.score.reason).toBe('last-standing');
+    expect(w.mission!.current.score.withdrawn.some(Boolean)).toBe(true);
+  },15000);
+});

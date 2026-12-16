@@ -79,7 +79,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     strain: g.strain,
     reserve: !g.released,
     atGoal: distance(f, g.goalX, g.goalZ) < Math.max(2, Math.min(m.radius * 0.22, f.depth * 0.25)),
-    clearing: needsRoom(w, f, g, zone),
+    clearing: !!zone && needsRoom(w, f, g, zone),
     recoveringLine:
       g.courtyard &&
       !specialist(g.profile) &&
@@ -94,8 +94,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     outerPost: station && g.goalZ > w.terrain.fortLineZ,
     contestable:
       !!c?.seen &&
-      inZone(zone, c.x, c.z) &&
-      distance(f, zone.x, zone.z) <= zone.radius * 1.25 &&
+      (!zone || (inZone(zone, c.x, c.z) && distance(f, zone.x, zone.z) <= zone.radius * 1.25)) &&
       (!w.terrain.enclosure ||
         m.kind !== 'hold' ||
         distance(f, g.goalX, g.goalZ) < Math.max(5, f.depth * 0.36)),
@@ -178,7 +177,7 @@ function issue(
         w.tick,
         f.index,
         'blocked',
-        'Regroup interrupted by ' + intentLabel(p.order, !!s.score.eligibleGroups).toLowerCase() + '.',
+        'Regroup interrupted by ' + intentLabel(p.order, !!s.score.eligibleGroups, !s.score.zones.length).toLowerCase() + '.',
       );
     }
   }
@@ -232,7 +231,7 @@ function issue(
     }
   }
   m.targetSince = w.tick;
-  record(s, w.tick, f.index, 'order', intentLabel(g.intent, !!s.score.eligibleGroups) + ' · ' + g.reason);
+  record(s, w.tick, f.index, 'order', intentLabel(g.intent, !!s.score.eligibleGroups, !s.score.zones.length) + ' · ' + g.reason);
 }
 function post(w: BattleSimulation, s: MissionState, f: Group, destination: number) {
   const g = s.groups[f.index];
@@ -602,7 +601,7 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     route.phase = order === 'rotate' ? 'skirmish' : 'contact';
   } else if (order === 'guard') {
     const zone = s.score.zones[g.post];
-    if (inZone(zone, f.centroidX, f.centroidZ) || g.pressureUntil > w.tick || close) {
+    if (!zone || inZone(zone, f.centroidX, f.centroidZ) || g.pressureUntil > w.tick || close) {
       x = f.anchorX;
       z = f.anchorZ;
     }

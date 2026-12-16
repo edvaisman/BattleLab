@@ -103,7 +103,16 @@ async function test(name) {
   };
   try {
     console.log('Start', name, info.version);
-    await p.goto(url + (has('root') ? '' : '?mission=court'));
+    if (has('root')) {
+      await p.goto(url);
+      await p.waitForSelector('#battle-launcher[open]');
+      assert.equal(await p.inputValue('#launch-mode'), 'deathmatch');
+      await tap('#launch-more');
+      await tap('[data-game="v3_court"]');
+      assert.equal(await p.inputValue('#m-engine'), 'command-v1');
+    }
+    // The compatibility fixture has its own explicit deep link.
+    await p.goto(url + '?mission=court');
     await p.waitForSelector('#mission-open:not([hidden])');
     await check(() => document.querySelector('#perf-backend').textContent.includes('Worker'));
     assert.equal(await get('#acc-total'), '48');
@@ -372,6 +381,7 @@ async function test(name) {
     info.pasteRoundTrip = true;
     await tab('settings');
     assert.equal(await p.inputValue('#m-stock'), '75');
+    if (!(await p.locator('#m-variants').evaluate(n=>n.open))) await tap('#m-variants summary');
     await select('#m-preset', 'district');
     await tap('#m-load');
     await check(() => document.querySelector('#acc-total').textContent.replace(/\D/g, '') === '2000');
@@ -383,6 +393,7 @@ async function test(name) {
     await layout(1024, 768, 'overview');
     await layout(1320, 768, 'overview');
     await tab('settings');
+    if (!(await p.locator('#m-variants').evaluate(n=>n.open))) await tap('#m-variants summary');
     await select('#m-preset', 'district');
     await tap('#m-load');
     await check(() => document.querySelector('#m-measure').textContent === 'Squares');
@@ -398,6 +409,7 @@ async function test(name) {
     await capture('district');
     info.redirect = true;
     await tab('settings');
+    if (!(await p.locator('#m-variants').evaluate(n=>n.open))) await tap('#m-variants summary');
     await select('#m-preset', 'relay');
     await select('#m-opponent', 'peer');
     await tap('#m-load');
@@ -407,7 +419,8 @@ async function test(name) {
     // Emulated high-DPI software GPUs share two host CPUs with the long runs.
     // Exercise full population inside the small touch viewport too.
     await p.setViewportSize({ width: 420, height: 810 });
-    await select('#preset-select', 'siege_10k');
+    await select('#preset-select','more');
+    await tap('[data-game="siege_10k"]');
     await check(() => document.querySelector('#mission-open').hidden);
     if (
       !(await p.locator('#left-drawer').isVisible()) ||

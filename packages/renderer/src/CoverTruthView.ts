@@ -4,6 +4,8 @@ import type { BattleSimulation } from '@battlelab/simulation-core';
 
 export type CoverObservationStatus =
   | 'blocked_opportunity'
+  | 'marker_stopped'
+  | 'blocked_path'
   | 'crowded_path'
   | 'clear_or_active'
   | 'missing_observation';
@@ -45,7 +47,12 @@ export interface OpenControlComparisonPair {
  * otherwise identical open-field control (zero ghost buildings).
  */
 export function createOpenControlPair(scenario: ScenarioV1): OpenControlComparisonPair {
-  const clone = (s: ScenarioV1): ScenarioV1 => JSON.parse(JSON.stringify(s));
+  const m = scenario.mission;
+  if (!m || m.kind === 'occupation' || m.kind === 'plazas' ||
+      scenario.terrain.preset !== 'open_plains' || scenario.terrain.size === 'small' ||
+      scenario.terrain.riverWidth > .05 || scenario.terrain.fortificationStrength > .1)
+    throw new Error('An open comparison needs an objective that works on both maps.');
+  const clone = (s: ScenarioV1) => structuredClone(s);
   const districtScenario = clone(scenario);
   const openControlScenario = clone(scenario);
 
@@ -58,12 +65,6 @@ export function createOpenControlPair(scenario: ScenarioV1): OpenControlComparis
   if (openControlScenario.mission) {
     openControlScenario.mission.district = false;
     delete openControlScenario.mission.expanded;
-    if (openControlScenario.mission.kind === 'plazas') {
-      openControlScenario.mission.kind = 'control';
-      openControlScenario.mission.orders = openControlScenario.mission.orders.filter(
-        (o) => !o.order.startsWith('plaza-'),
-      );
-    }
   }
 
   return {
@@ -272,31 +273,31 @@ export class CoverTruthView {
       };
     }
 
-    const contact = comp.contact;
-    const sightBlockedByBarrier = contact
-      ? sim.terrain.barrierTime(cx, cz, contact.x, contact.z, 0.12) <= 1
-      : false;
-
-    let status: CoverObservationStatus = 'clear_or_active';
-    if (comp.retry && comp.retry.until >= sim.tick) {
-      status = 'crowded_path';
-    } else if (sightBlockedByBarrier) {
-      status = 'blocked_opportunity';
-    } else if (!contact && comp.since === 0 && sim.tick === 0) {
-      status = 'missing_observation';
+    // An inferred ray from the current centroid says nothing about a
+    // previous individual action. Use observations recorded by the engine.
+    const ticks = sim.mission!.coverTicks;
+    const blocked = ticks[groupIndex * 2], stopped = ticks[groupIndex * 2 + 1];
+    const stalled = comp.stuck ? comp.progressAt : -1;
+    const lastRecordedTick = Math.max(blocked, stopped, stalled, comp.field?.shotsAt ?? -1);
+    let status: CoverObservationStatus = 'missing_observation';
+    if (lastRecordedTick >= 0) {
+      if (lastRecordedTick === stalled) status = comp.crowded ? 'crowded_path' : 'blocked_path';
+      else if (lastRecordedTick === stopped) status = 'marker_stopped';
+      else if (lastRecordedTick === blocked) status = 'blocked_opportunity';
+      else status = 'clear_or_active';
     }
 
     return {
       groupIndex,
       groupName,
       tick: sim.tick,
-      lastRecordedTick: contact?.tick ?? comp.since,
+      lastRecordedTick,
       intent: comp.intent,
       reason: comp.reason || 'recorded',
       status,
       terrainCoverAtCenter,
-      sightBlockedByBarrier,
-      hasObservation: true,
+      sightBlockedByBarrier: status === 'blocked_opportunity',
+      hasObservation: status !== 'missing_observation',
       sceneryGameplayEffect: 'none',
     };
   }

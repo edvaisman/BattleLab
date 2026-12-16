@@ -200,6 +200,7 @@ export class CommandCombat {
     if (!g.field!.gear.stock) return false;
     const window = shotWindow(w, f, i);
     if (typeof window === 'string') {
+      if (window === 'obstruction') w.mission!.coverTicks[f.index * 2] = w.tick;
       if (window === 'capacity') s.unserved++;
       return false;
     }

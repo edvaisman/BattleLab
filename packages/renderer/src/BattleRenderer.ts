@@ -201,7 +201,6 @@ export class BattleRenderer {
     const kinB = sim.kinematicsB;
     this.crowd.sync(sim, this.camera, alpha, this.quality, this.shadowsEnabled, motion, overview);
     this.flightView.sample(sim);
-    this.squadFollowView.sample(sim);
 
     // Highlight inspected individual soldier if selected
     if (
@@ -234,6 +233,7 @@ export class BattleRenderer {
     playing = true,
   ): boolean {
     if (this.contextLost) return false;
+    this.squadFollowView.sample(sim, alpha);
     this.cameraController.update(dt, sim.terrain, sim, motion, playing);
     this.camera.updateMatrixWorld();
     // Keep the camera responsive while limiting idle wind and water redraws.

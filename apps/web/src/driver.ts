@@ -77,6 +77,9 @@ export class Driver {
       budget: (matchMedia('(max-width: 800px)').matches ? 16 : 32) * 1048576,
     });
   }
+  setCover(enabled: boolean) {
+    this.post({ type: 'cover', enabled });
+  }
   setTrails(enabled: boolean) {
     this.post({ type: 'trails', enabled });
   }

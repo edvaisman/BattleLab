@@ -32,10 +32,10 @@ export class MissionMap {
     // Fit the actual groups plus the goal at a common scale. A full-map
     // overview would hide most of the courtyard inside an empty margin.
     const zones = w.mission!.current.score.zones;
-    let x0 = zones[0].x - m.radius,
-      x1 = zones.at(-1)!.x + m.radius,
-      z0 = zones[0].z - m.radius,
-      z1 = zones.at(-1)!.z + m.radius;
+    let x0 = zones.length ? zones[0].x - m.radius : 0,
+      x1 = zones.length ? zones.at(-1)!.x + m.radius : 0,
+      z0 = zones.length ? zones[0].z - m.radius : 0,
+      z1 = zones.length ? zones[0].z + m.radius : 0;
     for (const f of w.formations)
       if (f.aliveCount) {
         x0 = Math.min(x0, f.centroidX - f.width * 0.4);

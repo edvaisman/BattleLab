@@ -124,7 +124,8 @@ async function run(engine) {
       'neon_stonebridge_fair_ford',
       'neon_north_market_mounted_1000',
     ]) {
-      await p.selectOption('#preset-select', route);
+      await p.selectOption('#preset-select', 'more');
+      await tap('[data-game="'+route+'"]');
       await p.waitForFunction((id) => document.querySelector('#preset-select').value === id, route);
       await loaded();
       await tap('#mission-open');
@@ -136,7 +137,8 @@ async function run(engine) {
       await tap('#mission-close');
       assert.deepEqual(errors, []);
     }
-    await p.selectOption('#preset-select', 'v3_district');
+    await p.selectOption('#preset-select', 'more');
+    await tap('[data-game="v3_district"]');
     await p.waitForFunction(() =>
       document.querySelector('#mission-title').textContent.includes('Market district'),
     );

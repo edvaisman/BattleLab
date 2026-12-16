@@ -585,7 +585,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         const tick = asInteger(
           raw.tick,
           Math.max(1, orders.at(-1)?.tick ?? 1),
-          seconds * 20,
+          m.kind === 'deathmatch' ? 0x7fffffff : seconds * 20,
           'order.tick',
           errors,
         );
@@ -620,7 +620,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       ...(m.requires === undefined ? {} : { requires: requested }),
       kind: option(
         m.kind,
-        ['control', 'hold', 'passage', 'plazas', 'withdraw', 'escort', 'reinforce', 'occupation'],
+        ['control', 'hold', 'passage', 'plazas', 'withdraw', 'escort', 'reinforce', 'occupation', 'deathmatch'],
         'mission.kind',
         errors,
       ),
@@ -645,6 +645,8 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       (!mission.district || mission.x !== 0 || mission.z !== 0 || mission.radius > 24)
     )
       errors.push('Four squares require a district centered on 0, 0 and a radius up to 24');
+    if (mission.kind === 'deathmatch' && !mission.engine)
+      errors.push('Last side standing requires the command engine');
     if (mission.kind === 'occupation') {
       if (!mission.engine || !mission.district || mission.x || mission.z || mission.radius !== 60)
         errors.push(

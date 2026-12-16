@@ -14,6 +14,9 @@ export class CameraController {
   yaw = Math.PI;
   pitch = -0.38;
   followFormationIdx = 0;
+  /** Opt-in squad tracking. A pan detaches without cancelling this pointer. */
+  onManualPan?: () => void;
+  squadTarget?: () => {x:number; z:number} | null;
 
   private readonly goal = this.position.clone();
   private goalYaw = this.yaw;
@@ -65,6 +68,8 @@ export class CameraController {
   private readonly keyDown = (e: KeyboardEvent) => {
     const target = e.target as HTMLElement | null;
     if (target?.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName ?? '')) return;
+    if (target?.closest?.('dialog')) return;
+    if (/^(Key[WASD]|Arrow(Up|Left|Down|Right))$/.test(e.code)) this.beginPan();
     this.keys.add(e.code);
   };
   private readonly keyUp = (e: KeyboardEvent) => {
@@ -101,7 +106,20 @@ export class CameraController {
     this.move(dx, dy, this.drag === 'look');
   };
 
+  private beginPan() {
+    if (this.mode !== 'follow' || !this.onManualPan) return;
+    this.camera.getWorldDirection(this.direction);
+    this.yaw = this.goalYaw = Math.atan2(this.direction.x, this.direction.z);
+    this.pitch = this.goalPitch = Math.asin(clamp(this.direction.y, -1, 1));
+    this.goal.copy(this.position);
+    this.mode = 'free';
+    this.tracked = -1;
+    this.offset = this.elevation = 0;
+    this.distanceFactor = 1;
+    this.onManualPan();
+  }
   private move(dx: number, dy: number, rotate: boolean) {
+    if (!rotate && (dx || dy)) this.beginPan();
     if (this.locked) {
       this.adjustSeconds = 1.8;
       this.offset -= dx * 0.006;
@@ -137,7 +155,11 @@ export class CameraController {
       this.camera.getWorldDirection(this.direction);
       const step = Math.max(18, this.goal.y) * (1 - safeFactor);
       const nextY = clamp(this.goal.y + this.direction.y * step, 10, 480);
-      const applied = Math.abs(this.direction.y) > 1e-4 ? (nextY - this.goal.y) / this.direction.y : step;
+      // A low ground camera switching to free can already be below the
+      // zoom floor. Correct altitude without projecting the excess forward.
+      const fraction = Math.abs(this.direction.y * step) > 1e-4
+        ? clamp((nextY - this.goal.y) / (this.direction.y * step), 0, 1) : 1;
+      const applied = step * fraction;
       this.goal.x += this.direction.x * applied;
       this.goal.y = nextY;
       this.goal.z += this.direction.z * applied;
@@ -273,6 +295,12 @@ export class CameraController {
     motion: DisplayMotion | undefined,
     playing: boolean,
   ) {
+    const point = this.mode === 'follow' ? this.squadTarget?.() : undefined;
+    if (point === null) {
+      // An empty squad does not transfer the spectator to a stranger.
+      this.beginPan();
+      return;
+    }
     let form = sim.formations[this.followFormationIdx];
     if (!form?.aliveCount) {
       const replacement = sim.formations.reduce<typeof form | undefined>(
@@ -293,8 +321,8 @@ export class CameraController {
     this.lastMotion = motion;
     this.cut = motion?.cut ?? 0;
     const center = motion?.centers[form.index];
-    const x = center?.x ?? form.centroidX,
-      z = center?.z ?? form.centroidZ;
+    const x = point?.x ?? center?.x ?? form.centroidX,
+      z = point?.z ?? center?.z ?? form.centroidZ;
     const orbit = this.mode === 'orbit';
     const h = terrain.getHeight(x, z);
     // Ease both ends of the sight line by elapsed time. No 4 Hz lookAt steps.

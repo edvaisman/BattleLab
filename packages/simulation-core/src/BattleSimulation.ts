@@ -357,7 +357,7 @@ export class BattleSimulation {
       snap.mission.groups.length !== this.formations.length ||
       snap.formations.length !== this.formations.length ||
       snap.tick <= 0 ||
-      snap.tick >= this.mission.spec.seconds * 20 ||
+      (this.mission.spec.kind !== 'deathmatch' && snap.tick >= this.mission.spec.seconds * 20) ||
       snap.winnerArmyId !== -1 ||
       snap.mission.delivered > this.mission.spec.orders.length
     )

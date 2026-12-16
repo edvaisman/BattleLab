@@ -50,7 +50,7 @@ export function course(
       cost += Math.max(0, 1 - room / need) * 8;
     }
     const path = distance2(u - a, b - c);
-    const beyond = Math.max(0, distance2(a - goal.x, c - goal.z) - goal.radius);
+    const beyond = goal ? Math.max(0, distance2(a - goal.x, c - goal.z) - goal.radius) : 0;
     const cover = t.getForestCover(a, c);
     const score =
       -cost -

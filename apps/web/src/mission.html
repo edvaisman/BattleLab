@@ -15,6 +15,7 @@
   <section id="mission-overview">
     <div class="m-row"><strong id="m-kind"></strong><time id="m-time"></time></div>
     <p id="m-rule"></p>
+    <a id="m-pair" target="_blank" rel="noopener" hidden></a>
     <p id="m-command" class="m-caption" hidden></p>
     <label id="m-cast-field" hidden>
       Unit appearance
@@ -25,6 +26,9 @@
         <option value="bellstone">Marines and Mongol riders</option>
       </select>
     </label>
+    <label class="m-cover-toggle"><input type="checkbox" id="m-cover" />Show cover and solid blocks</label>
+    <p class="m-caption" id="m-cover-key" hidden></p>
+    <a id="m-open-field" hidden target="_blank" rel="noopener"></a>
     <label>Marker trails
       <select id="m-trails">
         <option value="off">Off</option>
@@ -82,6 +86,13 @@
       <label>Group<select id="m-group"></select></label>
       <button type="button" id="m-focus">Show on field</button>
     </div>
+    <div id="m-chips" aria-label="Group shortcuts"></div>
+    <div class="m-actions">
+      <button type="button" id="m-track-group">Track group</button>
+      <button type="button" id="m-follow-group">Follow group</button>
+    </div>
+    <p class="m-caption">Blue dots track active members. Trails sample at least four ticks apart. Gold lines link roster pairs. Cyan points toward the assigned destination. Pan to leave follow.</p>
+    <p id="m-cover-result" class="m-caption" hidden></p>
     <div class="m-decision">
       <span id="m-role"></span>
       <h3 id="m-order"></h3>
@@ -183,7 +194,8 @@
       <button id="m-apply" class="m-wide" type="button">Apply setup</button>
     </fieldset>
     <div class="m-rule-line"></div>
-    <h3>Load a fresh scenario</h3>
+    <button type="button" class="m-wide" id="m-new">New battle…</button>
+    <details id="m-variants"><summary>More preset variants</summary>
     <div class="m-fields">
       <label>Scenario<select id="m-preset"></select></label>
       <label>Variant<select id="m-size"></select></label>
@@ -196,6 +208,7 @@
       Loading replaces the current game. The roster stays the same across devices. Large games can play slower
       than real time.
     </p>
+    </details>
   </section>
   <section id="mission-replay" hidden>
     <h3>Local checkpoint</h3>

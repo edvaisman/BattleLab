@@ -78,7 +78,8 @@ export const labels: Record<Intent, string> = {
   relay: 'Send markers',
   wait: 'Wait for orders',
 };
-export function intentLabel(order: Intent, town: boolean) {
+export function intentLabel(order: Intent, town: boolean, deathmatch = false) {
+  if (deathmatch && order === 'contest') return 'Engage';
   return town && order === 'contest' ? 'Contest the ward' : labels[order];
 }
 // Use the same physical criterion to decide when a pause may end and to

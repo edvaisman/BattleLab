@@ -793,10 +793,11 @@
           if (key !== lastKey) {
             lastKey = key;
             const town = data.kind === 'occupation';
-            const measure = town ? f.claims : f.inside;
+            const standing = data.kind === 'deathmatch';
+            const measure = standing ? f.present : town ? f.claims : f.inside;
             for (const i of [0, 1]) {
-              text('inside' + i, nf.format(measure[i]) + (town ? ' wards' : ' inside'));
-              text('present' + i, nf.format(f.present[i]) + ' present');
+              text('inside' + i, nf.format(measure[i]) + (standing ? ' active' : town ? ' wards' : ' inside'));
+              text('present' + i, standing ? 'Started with ' + nf.format(data.roster[i]) : nf.format(f.present[i]) + ' present');
             }
             const total = measure[0] + measure[1];
             $('balance').style.background = total ? colors[1] : '#475559';
@@ -808,6 +809,7 @@
                 ? f.winner === 2
                   ? 'Draw'
                   : A[f.winner].name + ' won'
+                : standing ? 'Last side standing'
                 : town ? f.claims[0] + ' of 4 wards taken · ' + f.wards.filter(w => w.contested).length + ' contested'
                 : data.kind === 'plazas'
                   ? f.claims.join(' – ') + ' squares'
@@ -823,7 +825,7 @@
             );
             text(
               'result',
-              f.result || (town ? 'Three-ward hold · '+(f.held / rate).toFixed(1)+' / '+data.sustain+'s' : f.leader < 0 ? 'No control time' : (f.held / rate).toFixed(1) + ' s held'),
+              f.result || (standing ? 'No time limit' : town ? 'Three-ward hold · '+(f.held / rate).toFixed(1)+' / '+data.sustain+'s' : f.leader < 0 ? 'No control time' : (f.held / rate).toFixed(1) + ' s held'),
             );
             const unit = G[selected],
               front = b[h + 11],

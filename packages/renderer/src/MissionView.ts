@@ -74,6 +74,7 @@ function perimeter(sim: BattleSimulation) {
     polygonOffsetUnits: -1,
   });
   const result = new THREE.Mesh(geometry, material);
+  result.visible = positions.length > 0;
   result.name = wards ? 'Town ward boundaries' : 'Objective perimeter';
   return result;
 }

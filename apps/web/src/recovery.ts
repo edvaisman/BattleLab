@@ -41,7 +41,7 @@ export function validCheckpoint(entry: Checkpoint): boolean {
       snapshot?.mission?.score.winner !== -1 ||
       !Number.isInteger(snapshot.tick) ||
       snapshot.tick <= 0 ||
-      snapshot.tick >= 20 * m.seconds ||
+      (m.kind !== 'deathmatch' && snapshot.tick >= 20 * m.seconds) ||
       snapshot.identityPacked.length !== scenario.formations.reduce((n, f) => n + f.count, 0) ||
       snapshot.formations.length !== scenario.formations.length
     )

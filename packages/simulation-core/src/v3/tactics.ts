@@ -3,6 +3,7 @@ import { screen } from './support.js';
 import { turnLeg } from './turn.js';
 import { passageLeg } from './passage.js';
 import { doctrine, UNIT_CATALOG, type Mission } from '@battlelab/scenario-schema';
+import { movementArea } from './assignment.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
 import { note, type FieldGroup } from './fieldState.js';
@@ -40,7 +41,7 @@ export function planTactic(
   const linked = partner && partner.aliveCount && !partner.isRouting;
   const behavior = doctrine[p.drill];
   const initiative = clamp(behavior.initiative * 0.8 + o.aggression * 0.002, 0, 1);
-  const zone = s.score.zones[g.post];
+  const zone = movementArea(w, s, g.post);
   const home = Math.sign(g.homeZ - zone.z) || (f.armyId === 0 ? 1 : -1);
   const side = Math.sign(g.homeX - zone.x) || Math.sign(g.lane) || 1;
   const front = v.front;
@@ -57,7 +58,7 @@ export function planTactic(
   const travel = Math.max(0, edgeDistance(x, z) - zone.radius + f.depth * 0.4);
   const pace = UNIT_CATALOG[f.unitType].speed * e.pace * clamp(0.78 - v.stress * 0.32, 0.4, 0.85);
   const contributing = v.inside >= Math.max(1, 0.62 * g.active);
-  v.urgent = !contributing && m.kind !== 'withdraw' && m.seconds - tick / 20 <= m.sustain + travel / pace + 7;
+  v.urgent = m.kind !== 'deathmatch' && !contributing && m.kind !== 'withdraw' && m.seconds - tick / 20 <= m.sustain + travel / pace + 7;
   const choose = (
     order: Intent,
     reason: string,
@@ -88,6 +89,8 @@ export function planTactic(
     }
     return choose('wait', 'Held in reserve pending a report', x, z);
   }
+  if (m.kind === 'deathmatch' && !o.hasTokens && (p.role === 'support' || p.role === 'relay'))
+    return choose('leave', 'No remaining support actions · withdraw');
   if (o.fraction < 0.18 && (v.stress > 0.48 || f.morale < -3) && !v.urgent)
     return choose('leave', 'Remaining members cannot sustain the assignment');
   if (g.intent === 'commit') {
@@ -180,6 +183,8 @@ export function planTactic(
       o.energy < 0.17 ||
       (f.morale < -3 && v.stress > 0.2))
   ) {
+    if (m.kind === 'deathmatch' && o.energy < 0.17 && !o.pressured)
+      return choose('recover', 'Halt to recover energy', f.anchorX, f.anchorZ, f.facing, 92);
     const away = front ? normal : heading(0, -home);
     return choose(
       'recover',
@@ -224,6 +229,7 @@ export function planTactic(
           46,
         );
     }
+    if (m.kind === 'deathmatch') return choose('join', a.reason);
     if (o.atGoal && (contributing || !v.urgent)) return choose('hold', 'Watch assigned ground');
     // Support follows a real partner only until reaching its own assigned
     // sector. It must neither pass that partner nor follow a retreat home.

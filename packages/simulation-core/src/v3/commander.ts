@@ -1,3 +1,4 @@
+import { reviewEncounter } from './encounter.js';
 import { openTown, reviewTown } from './occupation.js';
 import { organizeTurn } from './turn.js';
 import { UNIT_CATALOG, type Mission, type ArmyId } from '@battlelab/scenario-schema';
@@ -51,21 +52,21 @@ export function initializeCommand(w: BattleSimulation, s: MissionState, m: Missi
       }
       const reason =
         task === 'reserve'
-          ? 'Await a report or a closing objective window'
+          ? m.kind === 'deathmatch' ? 'Wait for a sighting before joining the search' : 'Await a report or a closing objective window'
           : task === 'support'
             ? 'Sustain an active group from reachable ground'
             : task === 'wing'
               ? 'Use open ground alongside the main group'
               : m.kind === 'hold' && side === 1
                 ? 'Retain control through the deadline'
-                : 'Secure and keep the assigned ground';
+                : m.kind === 'deathmatch' ? 'Search along the deployment lane' : 'Secure and keep the assigned ground';
       assign(w, s, f, { task, partner, x: g.goalX, z: g.goalZ, tick: 0, reason });
     }
     // "In reserve" limits commitment, not all movement. A distant reserve
     // would receive a valid distress call too late to do anything useful.
     // Stage several groups abreast behind their own posts. Do not cross an
     // obstructed corridor or move closer if they are already in support range.
-    const held = own
+    const held = m.kind === 'deathmatch' ? [] : own
       .filter((f) => !s.groups[f.index].released)
       .sort((a, b) => a.centroidX - b.centroidX || a.index - b.index);
     for (const [index, f] of held.entries()) {
@@ -496,6 +497,10 @@ export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
   report(w, s);
   if (m.kind === 'occupation') return reviewTown(w, s);
   if (w.tick % 20 !== 0) return;
+  if (m.kind === 'deathmatch') {
+    organizeTurn(w, s, m);
+    return reviewEncounter(w, s);
+  }
   const h = s.command!;
   updateEntrances(w, s, m);
   reviewPassages(w, s);

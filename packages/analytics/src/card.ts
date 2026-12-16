@@ -34,6 +34,8 @@ export function missionCard(w: BattleSimulation) {
   if (m.opening === 'sealed') limits.push('The enclosure is intentionally unreachable from outside.');
   if (m.opening === 'switch')
     limits.push('The alternate entrance opens on a timer. The old opening closes when clear.');
+  if (m.kind === 'deathmatch')
+    limits.push('No time limit. The last side with active members wins. Withdrawing groups leave play permanently. A simultaneous exit is a draw.');
   if (m.kind === 'occupation')
     limits.push(
       'A group counts in one ward after six seconds with at least 40% of its starting roster and at least three people. Tied splits count nowhere. Only active members on foot or mounted count.',
@@ -113,7 +115,7 @@ export function missionCard(w: BattleSimulation) {
     seed: s.seed,
     terrainSeed: s.terrain.seed,
     objective: MISSION_NAMES[m.kind],
-    seconds: m.seconds,
+    seconds: m.kind === 'deathmatch' ? null : m.seconds,
     goals: structuredClone(m),
     brief: s.description,
     era: s.era,
@@ -139,8 +141,9 @@ export function missionCard(w: BattleSimulation) {
       reportPeriod: m.engine ? 20 : 40,
       memory: 120,
       initial: 'Seeded energy between 92% and 100%. No observed banners at tick zero.',
-      priority:
-        'Resolve all movement, contacts and exits for a tick together. Check the objective before absence and deadline conditions.',
+      priority: m.kind === 'deathmatch'
+        ? 'Count both sides after all actions and departures for the tick.'
+        : 'Resolve all movement, contacts and exits for a tick together. Check the objective before absence and deadline conditions.',
     },
     support:
       m.engine && !m.district

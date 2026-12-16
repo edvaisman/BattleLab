@@ -6,8 +6,10 @@ import { Briefing } from './Briefing.js';
 import { orderLabel } from './briefingData.js';
 import { Driver } from './driver.js';
 import { MissionPanel } from './MissionPanel.js';
-import { readLaunch, presetId } from './missionLinks.js';
-import { extraGame, extraGames } from './extraGames.js';
+import { readLaunch } from './missionLinks.js';
+import { Spectator } from './Spectator.js';
+import { gameMenu, Launcher } from './Launcher.js';
+import { boards, loadGame, newGame } from './battleSetup.js';
 import {
   ASSUMPTION_METADATA,
   BATTLEFIELD_DIMENSIONS,
@@ -20,8 +22,6 @@ import {
   UNIT_TYPE_IDS,
   countScenarioAgents,
   createMission,
-  isMissionId,
-  missionCards,
   missionDefaults,
   missionVariant,
   getDefaultScenario,
@@ -73,7 +73,39 @@ function el<T extends HTMLElement>(id: string): T {
   return node as T;
 }
 
+const primary = import.meta.env.MODE === 'candidate' || import.meta.env.VITE_V3_DEFAULT === '1';
 class BattleLabApp {
+  private readonly launcher = new Launcher((game, action) => {
+    this.loadScenario(game, true);
+    if (action === 'edit') {
+      this.setEditMode(true);
+      document.querySelector<HTMLButtonElement>('[data-tab="left-formations"]')!.click();
+      if (el('left-drawer').classList.contains('collapsed')) el('toggle-left-btn').click();
+      this.showToast('Edit formations here. Open Mission for rules or Generals for command styles.');
+    } else if (action === 'go') {
+      for (const side of ['left','right']) {
+        el(side + '-drawer').classList.add('collapsed');
+        el('toggle-' + side + '-btn').classList.remove('active');
+      }
+      this.setEditMode(false);
+      this.setPlaying(true);
+    }
+  });
+  openSetup(archive = false) {
+    if (this.isPlaying) this.setPlaying(false);
+    this.launcher.open(archive);
+  }
+  private updateMenu() {
+    const menu = el<HTMLSelectElement>('preset-select');
+    if (primary || this.scenario.mission) return gameMenu(menu,this.scenario);
+    // Preserve direct V2.1 preset access on the stable entry route.
+    menu.replaceChildren(...SCENARIO_PRESETS.map(p=>new Option(
+      p.name+' ('+countScenarioAgents(p).total.toLocaleString()+')',p.id)));
+    if (!SCENARIO_PRESETS.some(p=>p.id===this.scenario.id)) menu.add(new Option(this.scenario.name,this.scenario.id));
+    menu.add(new Option('New battle…','new'));
+    menu.add(new Option('More…','more'));
+    menu.value=this.scenario.id;
+  }
   private readonly briefing = new Briefing((side, traits) => {
     if (this.isPlaying || this.driver.history.last) return;
     if (side === null) delete this.scenario.commanders;
@@ -96,6 +128,7 @@ class BattleLabApp {
   private accepted!: ScenarioV1;
   private readonly analytics = new BattleAnalytics(0.5);
   private readonly renderer: BattleRenderer;
+  private readonly spectator: Spectator;
   private readonly minimap: MinimapCanvas;
   private readonly chart: TelemetryChart;
   private readonly roster = new FormationRoster(el('live-formations-table'), (index) => {
@@ -121,6 +154,7 @@ class BattleLabApp {
       this.handleEvents(frame.events);
       this.briefing.history(this.sim);
       this.panel.tick(refresh);
+      if (refresh) this.spectator.refresh();
       if (frame.orderAccepted !== undefined) this.panel.orderReceipt(frame.orderAccepted);
       if (frame.recording) {
         this.panel.offerRecording(frame.recording);
@@ -149,13 +183,13 @@ class BattleLabApp {
   private readonly panel = new MissionPanel(this.driver, {
     select: (i) => {
       this.selectedFormationIndex = i;
-      if (el<HTMLSelectElement>('m-trails').value === 'selected') this.renderer.setFlightView(true, i);
       this.syncFormationList();
       this.syncSelectedFormationInspector();
     },
     focus: (i) => this.focusFormation(i),
     seek:tick=>this.reviewTick(tick),
     load: (s, resume) => this.loadScenario(s, true, resume),
+    setup: () => this.openSetup(),
     edit: (s) => {
       this.scenario = s;
       this.rebuildSimulation(false);
@@ -199,6 +233,11 @@ class BattleLabApp {
   constructor(start?: ScenarioV1, warning?: string) {
     const viewport = el<HTMLDivElement>('viewport');
     this.renderer = new BattleRenderer(viewport);
+    this.spectator = new Spectator(this.renderer, this.driver, {
+      choose: i=> this.panel.choose(i),
+      camera: mode=>this.setCameraMode(mode),
+      free: ()=>this.highlightCamera('free'),
+    });
     // Presentation only. Never rebuild a running game or alter an imported setup.
     const cast = el<HTMLSelectElement>('m-cast');
     cast.onchange = () => {
@@ -284,33 +323,6 @@ class BattleLabApp {
   }
 
   private populateStaticControls(): void {
-    // Scenario presets
-    const presetSel = el<HTMLSelectElement>('preset-select');
-    presetSel.innerHTML = '';
-    for (const p of SCENARIO_PRESETS) {
-      const counts = countScenarioAgents(p);
-      const opt = document.createElement('option');
-      opt.value = p.id;
-      opt.textContent = `${p.name} (${counts.total.toLocaleString()})`;
-      presetSel.appendChild(opt);
-    }
-    const games = document.createElement('optgroup');
-    games.label = 'V3 · Missions';
-    for (const card of missionCards)
-      games.appendChild(
-        new Option('V3 · ' + card.name + ' (' + card.era.split(' · ').at(-1) + ')', 'v3_' + card.id),
-      );
-    presetSel.appendChild(games);
-    const extras = document.createElement('optgroup');
-    const comparisons = document.createElement('optgroup');
-    extras.label = 'V3 · More scenarios';
-    comparisons.label = 'V3 · Original comparison runs';
-    for (const { name, id } of extraGames.values()) {
-      const control = id.startsWith('neon_bellstone_') || id.startsWith('neon_north_market_');
-      (control ? comparisons : extras).appendChild(new Option((control ? 'Reference · ' : '') + name, id));
-    }
-    presetSel.append(extras, comparisons);
-
     // Faction selectors
     for (const selId of ['army0-faction-select', 'army1-faction-select']) {
       const sel = el<HTMLSelectElement>(selId);
@@ -426,15 +438,13 @@ class BattleLabApp {
     // Preset switch
     el<HTMLSelectElement>('preset-select').addEventListener('change', (e) => {
       const id = (e.target as HTMLSelectElement).value;
-      const key = id.slice(3);
-      const extra = extraGame(id);
-      const preset = extra ?? (id.startsWith('v3_') && isMissionId(key) ? createMission(key) : getPresetById(id));
-      if (preset) {
-        if (!extra && preset.mission && this.scenario.mission?.engine)
-          preset.mission.engine = this.scenario.mission.engine;
-        this.loadScenario(preset, true);
-        this.showToast(`Loaded preset: ${preset.name}`);
+      if (id === 'new' || id === 'more') {
+        this.updateMenu();
+        this.openSetup(id === 'more');
+        return;
       }
+      const preset = loadGame(id);
+      if (preset) this.loadScenario(preset, true);
     });
 
     // Edit vs Observe workspace mode
@@ -892,7 +902,7 @@ class BattleLabApp {
 
   private bindKeyboardShortcuts(): void {
     window.addEventListener('keydown', (e) => {
-      if (this.panel.openNow) return;
+      if (this.panel.openNow || this.launcher.openNow) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -931,14 +941,6 @@ class BattleLabApp {
     this.selectedFormationIndex = 0;
     this.inspectedAgentId = -1;
     el<HTMLElement>('agent-inspector').classList.add('hidden');
-    const preset = el<HTMLSelectElement>('preset-select');
-    preset.querySelector('option[value=""]')?.remove();
-    if (
-      !presetId(scenario) && !extraGames.has(scenario.id) &&
-      (scenario.mission || !SCENARIO_PRESETS.some((p) => p.id === scenario.id && p.name === scenario.name))
-    ) {
-      preset.add(new Option('Custom · ' + scenario.name, '', true, true));
-    } else preset.value = scenario.id;
     this.rebuildSimulation(resetCamera, resume);
     this.syncTerrainControls();
     this.syncAssumptionsUi();
@@ -964,6 +966,7 @@ class BattleLabApp {
     }
     this.scenario = result.value;
     this.accepted = structuredClone(this.scenario);
+    this.updateMenu();
     this.dragAction = 'none';
     this.isPlaying = false;
     this.inspectedAgentId = -1;
@@ -996,6 +999,7 @@ class BattleLabApp {
     this.renderer.setAppearanceCast(appearance(cast.value));
     el<HTMLSelectElement>('m-trails').value = 'off';
     this.renderer.setFlightView(false);
+    this.spectator.reset(this.sim,this.selectedFormationIndex);
     this.renderer.loadSimulation(this.sim, this.scenario, resetCamera);
     if (resetCamera) this.setCameraMode('free');
     this.renderer.effects.setGizmosVisible(
@@ -1114,6 +1118,11 @@ class BattleLabApp {
       this.renderer.cameraController.followFormationIdx = this.selectedFormationIndex;
     }
     this.renderer.setCameraMode(mode, this.sim);
+    this.spectator.onMode(mode);
+    this.highlightCamera(mode);
+  }
+
+  private highlightCamera(mode: CameraMode) {
     document.querySelectorAll<HTMLButtonElement>('.cam-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.cam === mode);
     });
@@ -1239,6 +1248,8 @@ class BattleLabApp {
 
   private syncSelectedFormationInspector(): void {
     this.panel.setSelection(this.selectedFormationIndex);
+    this.spectator.select(this.selectedFormationIndex);
+    if (el<HTMLSelectElement>('m-trails').value === 'selected') this.renderer.setFlightView(true,this.selectedFormationIndex);
     const f = this.scenario.formations[this.selectedFormationIndex];
     const box = el<HTMLElement>('formation-inspector');
     if (!f) {
@@ -1522,7 +1533,7 @@ class BattleLabApp {
   private loop(now: number): void {
     const rawDt = Math.max(0.001, (now - this.lastFrameTs) / 1000);
     this.lastFrameTs = now;
-    if (this.graphicsLost) {
+    if (this.graphicsLost || this.launcher.openNow) {
       requestAnimationFrame((ts) => this.loop(ts));
       return;
     }
@@ -1612,18 +1623,21 @@ function downloadTextFile(filename: string, content: string, mime: string): void
 }
 
 async function launch() {
-  const primary = import.meta.env.MODE === 'candidate' || import.meta.env.VITE_V3_DEFAULT === '1';
+  const url = new URL(location.href);
+  const showSetup = (primary || url.searchParams.has('setup')) &&
+    !url.searchParams.has('mission') && !/^#(battle|styles|setup)=/.test(url.hash);
   let start: ScenarioV1 | undefined,
     warning = '';
   try {
-    start = await readLaunch(new URL(location.href), primary);
+    start = showSetup ? newGame(boards[0], ['default','default'], 'deathmatch') : await readLaunch(url, primary);
   } catch {
     start = primary ? createMission('court') : undefined;
     warning = 'The shared setup is invalid. Load a saved JSON file to recover it.';
   }
   try {
     if (!document.createElement('canvas').getContext('webgl2')) throw new Error('Graphics unavailable');
-    new BattleLabApp(start, warning);
+    const app = new BattleLabApp(start, warning);
+    if (showSetup) app.openSetup();
   } catch (error) {
     console.error('BattleLab initialization failed', error);
     const message = document.createElement('section');

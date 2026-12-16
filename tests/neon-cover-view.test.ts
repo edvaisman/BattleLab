@@ -7,7 +7,11 @@ describe('CoverTruthView spectator overlay (Issue #43)', () => {
   it('draws authoritative footprints for 24-block, 48-block expanded, pinch blocks, open control, and no-cover patches without mutating state', () => {
     const normal = createMission('district');
     const expanded = createMission('district', { district: 'expanded' });
-    const pair = createOpenControlPair(normal);
+    expect(() => createOpenControlPair(normal)).toThrow(/both maps/);
+    expect(() => createOpenControlPair(createMission('bellstone'))).toThrow(/both maps/);
+    const trial = createMission('district');
+    trial.mission!.kind = 'control';
+    const pair = createOpenControlPair(trial);
 
     expect(pair.seed).toBe(normal.seed);
     expect(pair.districtScenario.mission!.district).toBe(true);
@@ -47,7 +51,8 @@ describe('CoverTruthView spectator overlay (Issue #43)', () => {
       simNormalRef.step();
     }
     const obs = view.inspectGroup(simNormal, 0);
-    expect(obs.hasObservation).toBe(true);
+    expect(obs.hasObservation).toBe(false);
+    expect(obs.status).toBe('missing_observation');
     expect(obs.sceneryGameplayEffect).toBe('none');
     expect(simNormal.getStateDigest()).toBe(simNormalRef.getStateDigest());
 

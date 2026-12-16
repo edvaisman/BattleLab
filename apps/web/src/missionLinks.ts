@@ -164,6 +164,11 @@ export async function readLaunch(url: URL, defaultMission = false) {
 export function presetLink(base: string, s: ScenarioV1) {
   const root = new URL(base);
   root.search = root.hash = '';
+  const extra = extraGame(s.id);
+  if (extra && serializeScenario(s) === serializeScenario(extra)) {
+    root.searchParams.set('mission', s.id);
+    return root.href;
+  }
   const id = s.mission && s.id === 'siege_10k' ? 'siege_10k' : presetId(s);
   if (!id) return null;
   root.searchParams.set('mission', id);

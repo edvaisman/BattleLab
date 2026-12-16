@@ -2,6 +2,7 @@ import type { Mission } from '@battlelab/scenario-schema';
 
 export type Pair = [number, number];
 export type EndReason =
+  | 'last-standing'
   | 'capture'
   | 'denied'
   | 'passage'
@@ -91,7 +92,7 @@ export function newScore(m?: Mission): Score {
             leader: -1 as const,
             ward: { groups: [0, 0] as Pair, held: 0 },
           }))
-        : m
+        : m && m.kind !== 'deathmatch'
           ? (m.kind === 'plazas' ? plazaX : [m.x]).map((x) => ({
               x,
               z: m.z,
@@ -165,6 +166,14 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
     s.winner = side;
     s.reason = reason;
   }
+  if (m.kind === 'deathmatch') {
+    // Only members still in play count. Evaluate both sides on the same
+    // completed tick. No objective, deadline or survivor-count tiebreak.
+    const [red, blue] = s.present;
+    if (!red && !blue) return finish(2, 'disengaged');
+    if (!red || !blue) return finish(red ? 0 : 1, 'last-standing');
+    return;
+  }
   s.peak[0] = Math.max(a, s.peak[0]);
   s.peak[1] = Math.max(b, s.peak[1]);
   if (m.kind === 'occupation') {
@@ -207,6 +216,7 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
   return finish(2, current === -1 ? 'contested' : 'expired');
 }
 export const resultText: Record<EndReason, string> = {
+  'last-standing': 'Only one side still has active members on the field.',
   insufficient: 'Neither side has enough groups left to claim the town.',
   unopposed: 'The visitors secured three wards and no defending squad could still contest them.',
   protected: 'The garrison still occupies the town and too few visiting groups remain to hold three wards.',
