@@ -44,10 +44,24 @@ describe('V3 AI Army General Planner (PR #54 / Issue #57)', () => {
     expect(memA.reviewCount).toBeGreaterThanOrEqual(1);
     expect(memB.reviewCount).toBeGreaterThanOrEqual(1);
     // Verify no local contact existed on tick 20
-    expect(simA.mission!.current.groups.filter((_, i) => simA.formations[i].armyId === 0).every((g) => !g.contact?.seen)).toBe(true);
+    expect(
+      simA
+        .mission!.current.groups.filter((_, i) => simA.formations[i].armyId === 0)
+        .every((g) => !g.contact?.seen),
+    ).toBe(true);
     // Full-board planner must differ in goal or assigned posts/scores due to the distant shift
-    const sigA = memA.goal + '|' + memA.chosenScore + '|' + memA.recipients.map((r) => `${r.groupId}:${r.post}`).join(',');
-    const sigB = memB.goal + '|' + memB.chosenScore + '|' + memB.recipients.map((r) => `${r.groupId}:${r.post}`).join(',');
+    const sigA =
+      memA.goal +
+      '|' +
+      memA.chosenScore +
+      '|' +
+      memA.recipients.map((r) => `${r.groupId}:${r.post}`).join(',');
+    const sigB =
+      memB.goal +
+      '|' +
+      memB.chosenScore +
+      '|' +
+      memB.recipients.map((r) => `${r.groupId}:${r.post}`).join(',');
     expect(sigA).not.toBe(sigB);
 
     // Fair-reports mode MUST NOT alter its decision from the unobserved distant change
@@ -73,11 +87,17 @@ describe('V3 AI Army General Planner (PR #54 / Issue #57)', () => {
     simCtrl.mission!.current.generalDecision = createGeneralDecisionState(scenario.mission);
     simCtrl.mission!.current.generalDecision.dispatchEnabled = false;
 
-    step(simLive, 260);
+    const accepted = new Set<string>();
+    for (let i = 0; i < 260; i++) {
+      simLive.step();
+      const mem = simLive.mission!.current.generalDecision?.sides[0];
+      if (mem?.lastReviewTick === simLive.tick) {
+        for (const r of mem.recipients) if (r.accepted) accepted.add(r.groupId);
+      }
+    }
     step(simCtrl, 260);
 
     const memLive = simLive.mission!.current.generalDecision!.sides[0];
-    const accepted = memLive.recipients.filter((r) => r.accepted);
     // Verify at least 2 accepted orders across reviews and measurable divergence from control
     expect(memLive.replanCount).toBeGreaterThanOrEqual(1);
     expect(simLive.getStateDigest()).not.toBe(simCtrl.getStateDigest());
@@ -98,7 +118,8 @@ describe('V3 AI Army General Planner (PR #54 / Issue #57)', () => {
         .map((f) => simLive.mission!.current.groups[f.index].field!.order.task),
     );
     expect(jobs.size).toBeGreaterThanOrEqual(2);
-    expect(accepted.length).toBeGreaterThanOrEqual(0);
+    expect(accepted.size).toBeGreaterThanOrEqual(2);
+    expect(simCtrl.mission!.current.generalDecision!.sides[0].replanCount).toBe(0);
   });
 
   it('Feedback: stays committed when plan holds and replans when expectations miss', () => {

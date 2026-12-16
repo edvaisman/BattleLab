@@ -12,6 +12,7 @@ export const taskNames: Record<Task, string> = {
   rally: 'Regroup behind support',
 };
 
+export const MAX_DISPATCH_AGE = 180;
 export interface Situation {
   source: number;
   observed: number;

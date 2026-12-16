@@ -1,12 +1,13 @@
 import { reviewEncounter } from './encounter.js';
 import { openTown, reviewTown } from './occupation.js';
 import { organizeTurn } from './turn.js';
-import { UNIT_CATALOG, type Mission, type ArmyId } from '@battlelab/scenario-schema';
+import { UNIT_CATALOG, type Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
 import type { MissionState } from './state.js';
 import { record } from './state.js';
-import { note, taskNames, type Situation, type Task } from './fieldState.js';
+import { revise } from './response.js';
+import { MAX_DISPATCH_AGE, note, type Situation, type Task } from './fieldState.js';
 import { distance2 } from './numeric.js';
 import { REPORT_DELAY, report } from './knowledge.js';
 import { planPassages, reviewPassages } from './passage.js';
@@ -53,23 +54,30 @@ export function initializeCommand(w: BattleSimulation, s: MissionState, m: Missi
       }
       const reason =
         task === 'reserve'
-          ? m.kind === 'deathmatch' ? 'Wait for a sighting before joining the search' : 'Await a report or a closing objective window'
+          ? m.kind === 'deathmatch'
+            ? 'Wait for a sighting before joining the search'
+            : 'Await a report or a closing objective window'
           : task === 'support'
             ? 'Sustain an active group from reachable ground'
             : task === 'wing'
               ? 'Use open ground alongside the main group'
               : m.kind === 'hold' && side === 1
                 ? 'Retain control through the deadline'
-                : m.kind === 'deathmatch' ? 'Search along the deployment lane' : 'Secure and keep the assigned ground';
+                : m.kind === 'deathmatch'
+                  ? 'Search along the deployment lane'
+                  : 'Secure and keep the assigned ground';
       assign(w, s, f, { task, partner, x: g.goalX, z: g.goalZ, tick: 0, reason });
     }
     // "In reserve" limits commitment, not all movement. A distant reserve
     // would receive a valid distress call too late to do anything useful.
     // Stage several groups abreast behind their own posts. Do not cross an
     // obstructed corridor or move closer if they are already in support range.
-    const held = m.kind === 'deathmatch' ? [] : own
-      .filter((f) => !s.groups[f.index].released)
-      .sort((a, b) => a.centroidX - b.centroidX || a.index - b.index);
+    const held =
+      m.kind === 'deathmatch'
+        ? []
+        : own
+            .filter((f) => !s.groups[f.index].released)
+            .sort((a, b) => a.centroidX - b.centroidX || a.index - b.index);
     for (const [index, f] of held.entries()) {
       const g = s.groups[f.index],
         zone = s.score.zones[g.post];
@@ -170,272 +178,6 @@ function send(w: BattleSimulation, s: MissionState, f: Group) {
     eventTick,
   });
   note(s, w.tick, f.index, 'setback', cause + ' · ' + g.active + ' active, ' + f.deaths + ' lost');
-}
-
-function revise(w: BattleSimulation, s: MissionState, a: ArmyId, r: Situation, deadline: boolean) {
-  const m = w.scenario.mission!,
-    h = s.command!,
-    source = w.formations[r.source],
-    tired = s.groups[r.source];
-  const field = tired.field!;
-  if (tired.lock || (!deadline && (field.order.task === 'rally' || field.order.tick > r.observed)))
-    return false;
-  // Passage duties survive ordinary pressure reports. A lost partner or
-  // thinning watch still needs a response through the same delayed queue.
-  if (field.passage && !deadline) {
-    const p = field.passage;
-    if (p.job === 'cover' && r.cause !== 'partner' && r.cause !== 'empty') return false;
-    if (p.job === 'open' || p.job === 'follow') {
-      if (field.stats.redirected || (r.cause !== 'withdrawal' && r.strength > source.initialCount * 0.8))
-        return false;
-    } else if (p.job !== 'cover') {
-      if (p.job !== 'seal' || (r.cause !== 'withdrawal' && r.strength > source.initialCount * 0.55))
-        return false;
-      const neighbor = w.formations.find((f) => {
-        if (f.armyId !== a || f.index === r.source) return false;
-        const c = s.groups[f.index],
-          q = c.field!.passage;
-        return q?.job === 'shoulder' && q.wing === p.wing && c.released && ready(f, c);
-      });
-      if (!neighbor) return false;
-      const relief = s.groups[neighbor.index].field!;
-      const fallback = relief.order;
-      const reason = 'Replace the thinning line at ' + source.name + ' after ' + r.cause;
-      if (
-        !assign(w, s, neighbor, {
-          task: 'relieve',
-          x: r.x,
-          z: r.z - Math.max(3, (neighbor.depth - source.depth) * 0.5),
-          partner: r.source,
-          tick: w.tick,
-          reason,
-        })
-      )
-        return false;
-      relief.passage = { ...relief.passage!, job: 'seal', since: w.tick };
-      if (ready(source, tired)) p.relief = { group: neighbor.index, x: fallback.x, z: fallback.z };
-      h.latest[a] = r;
-      h.lastChange[a] = w.tick;
-      h.changes[a]++;
-      note(s, w.tick, neighbor.index, 'revision', reason, undefined, r.source);
-      record(s, w.tick, neighbor.index, 'order', reason);
-      return true;
-    }
-  }
-  const defending = m.kind === 'hold' && a === 1;
-  if (
-    !deadline &&
-    (r.cause === 'partner' || r.cause === 'empty') &&
-    ready(source, tired) &&
-    (field.order.task === 'support' || field.order.task === 'wing')
-  ) {
-    // Losing a supporting link does not entitle the group to a new supply.
-    // Hand the assignment to a capable nearby partner or return to a post.
-    let pick = -1,
-      best = Infinity;
-    for (const candidate of w.formations) {
-      const other = s.groups[candidate.index];
-      if (
-        candidate === source ||
-        candidate.armyId !== a ||
-        !ready(candidate, other) ||
-        !line(other) ||
-        other.post !== r.post ||
-        !other.released ||
-        other.field!.order.task === 'rally'
-      )
-        continue;
-      const q = other.field!.passage;
-      const near = field.passage ? (field.front ?? field.passage) : null;
-      const cost =
-        distance2(
-          candidate.centroidX - (near?.x ?? source.centroidX),
-          candidate.centroidZ - (near?.z ?? source.centroidZ),
-        ) +
-        (field.passage && q?.wing !== field.passage.wing ? 45 : 0) +
-        (field.passage && q && q.job === 'shoulder' ? 28 : 0);
-      if (cost < best) {
-        best = cost;
-        pick = candidate.index;
-      }
-    }
-    const reason =
-      r.cause === 'empty'
-        ? 'Supplies exhausted · relinquish the support position'
-        : pick < 0
-          ? 'Linked group unavailable · return to post'
-          : 'New partner after loss of support · ' + w.formations[pick].name;
-    if (
-      !assign(w, s, source, {
-        ...field.order,
-        task: r.cause === 'empty' ? 'secure' : field.order.task,
-        tick: w.tick,
-        reason,
-        partner: r.cause === 'empty' ? -1 : pick,
-      })
-    )
-      return false;
-    h.latest[a] = r;
-    h.lastChange[a] = w.tick;
-    h.changes[a]++;
-    note(s, w.tick, source.index, 'revision', reason, undefined, pick);
-    record(s, w.tick, source.index, 'order', reason);
-    return true;
-  }
-  let receiver: Group | undefined,
-    value = Infinity;
-  for (const f of w.formations) {
-    const g = s.groups[f.index];
-    if (
-      g.field!.passage ||
-      f.armyId !== a ||
-      !ready(f, g) ||
-      f.index === r.source ||
-      g.field!.order.task === 'rally'
-    )
-      continue;
-    // A reserve is preferred. A committed partner can be redirected only
-    // after a fresh report and a useful separation from its own position.
-    if (
-      g.released &&
-      (deadline ||
-        !!field.passage ||
-        !line(g) ||
-        w.tick - g.field!.order.tick < 180 ||
-        g.pressureUntil > w.tick ||
-        g.field!.order.task === 'relieve' ||
-        g.contact?.seen ||
-        distance2(f.centroidX - r.x, f.centroidZ - r.z) < 8)
-    )
-      continue;
-    const cost =
-      (field.passage && Math.sign(g.homeX - field.passage.x) !== field.passage.wing ? 90 : 0) +
-      (g.released ? 800 : 0) +
-      distance2(f.centroidX - r.x, f.centroidZ - r.z) +
-      (line(g) ? 0 : 35) +
-      (g.post === r.post ? 0 : 30) +
-      g.field!.stress * 15;
-    if (cost < value) {
-      receiver = f;
-      value = cost;
-    }
-  }
-  const zone = s.score.zones[r.post];
-  if (!receiver) {
-    // With no relief available, a stalled group or one taking losses can
-    // change its assignment within the same zone. No omniscient pursuit.
-    if (
-      deadline ||
-      !!field.passage ||
-      !ready(source, tired) ||
-      !line(tired) ||
-      field.order.task === 'relieve' ||
-      field.stats.redirected >= 2 ||
-      (r.cause !== 'blocked' && r.cause !== 'losses' && r.cause !== 'pressure')
-    )
-      return false;
-    const offset = Math.min(zone.radius * 0.48, Math.max(6, source.width * 0.45));
-    const sign = Math.sign(field.order.x - zone.x) || Math.sign(tired.lane) || 1;
-    const x = zone.x + sign * (field.stats.redirected ? 0.22 : 1) * offset,
-      z = zone.z + (defending ? -1 : 1) * zone.radius * 0.12;
-    if (
-      distance2(x - r.x, z - r.z) < 3 ||
-      !assign(w, s, source, {
-        task: 'secure',
-        partner: field.order.partner,
-        x,
-        z,
-        tick: w.tick,
-        reason: 'Reassign accessible ground after ' + r.cause,
-      })
-    )
-      return false;
-    field.stats.redirected++;
-    note(s, w.tick, r.source, 'revision', 'No free relief · change of post after ' + r.cause);
-    record(s, w.tick, r.source, 'order', field.order.reason);
-  } else {
-    const g = s.groups[receiver.index],
-      reserve = !g.released;
-    const replacement = line(g) && !deadline && !tired.courtyard && line(tired) && r.cause !== 'blocked';
-    const task: Task = g.profile.rider ? 'wing' : !line(g) ? 'support' : deadline ? 'secure' : 'relieve';
-    const reason = deadline
-      ? 'Time needed to reach and hold the objective'
-      : r.cause + ' reported by ' + source.name + ' · ' + ((w.tick - r.observed) / 20).toFixed(1) + ' s old';
-    const spread = Math.min(0.56 * zone.radius, Math.max(6, (receiver.width + source.width) * 0.45));
-    const side = Math.sign(g.homeX - r.x) || Math.sign(g.lane) || 1;
-    const x = deadline
-      ? g.goalX
-      : replacement
-        ? r.x
-        : zone.x + Math.max(-0.71 * zone.radius, Math.min(0.71 * zone.radius, r.x + side * spread - zone.x));
-    const z = deadline ? g.goalZ : replacement ? r.z : zone.z + (defending ? -1 : 1) * zone.radius * 0.18;
-    const fallback = { x: g.goalX, z: g.goalZ };
-    if (!assign(w, s, receiver, { task, partner: r.source, x, z, tick: w.tick, reason })) return false;
-    g.post = r.post;
-    g.released = true;
-    if (reserve) {
-      if (
-        m.kind === 'hold' &&
-        w.terrain.enclosure &&
-        w.terrain.insideFort(m.x, m.z) &&
-        a === 0 &&
-        line(g) &&
-        g.homeZ > w.terrain.fortLineZ &&
-        z < w.terrain.fortLineZ
-      ) {
-        const gate = w.terrain.fortifications.find((b) => b.isGate);
-        if (gate) {
-          const wing = Math.sign(g.homeX - gate.centerX) || 1;
-          const rank = s.groups.filter(
-            (c) => c.field?.passage?.wing === wing && c.homeZ > w.terrain.fortLineZ && line(c),
-          ).length;
-          g.field!.passage = {
-            job: 'follow',
-            wing,
-            rank,
-            x: gate.centerX,
-            z: w.terrain.fortLineZ,
-            width: gate.length,
-            phase: 'approach',
-            through: 0,
-            holding: 0,
-            since: w.tick,
-          };
-          if (field.passage && !deadline) field.stats.redirected++;
-        }
-      }
-      g.release = {
-        tick: w.tick,
-        cause: deadline ? 'scheduled' : 'relief',
-        source: r.source,
-        observed: r.observed,
-        received: r.arrives,
-      };
-      s.activated[a]++;
-      s.released[a] = receiver.index;
-    }
-    // Relief is a two-party handoff. The previous group screens its own
-    // replacement until arrival, then recovers behind it.
-    if (replacement && ready(source, tired) && !g.courtyard) {
-      assign(w, s, source, {
-        task: 'rally',
-        partner: receiver.index,
-        x: fallback.x,
-        z: fallback.z,
-        tick: w.tick,
-        reason: 'Handover to ' + receiver.name,
-      });
-    }
-    s.changed[a] = w.tick;
-    w.orders[a].push({ tick: w.tick, formationIndex: receiver.index, stance: 'advance', reason });
-    if (w.orders[a].length > 3) w.orders[a].shift();
-    record(s, w.tick, receiver.index, reserve ? 'reserve' : 'order', taskNames[task] + ' · ' + reason);
-    note(s, w.tick, receiver.index, 'revision', taskNames[task] + ' · ' + reason, undefined, r.source);
-  }
-  h.latest[a] = r;
-  h.lastChange[a] = w.tick;
-  h.changes[a]++;
-  return true;
 }
 
 // The map publishes route changes. Redirect a nearby free line without
@@ -568,12 +310,21 @@ export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
       waiting.push(r);
       continue;
     }
-    if (w.tick - r.observed > 180) continue;
+    if (w.tick - r.observed > MAX_DISPATCH_AGE) continue;
+    // Reports for a single objective may arrive between five-second army
+    // reviews. Keep them until considered, resolved or expired.
+    if (isArmyGeneralActive(m, side)) {
+      if (s.score.zones.length === 1) {
+        const used = h.latest[side];
+        if (used?.source !== r.source || used.observed !== r.observed) waiting.push(r);
+      }
+      continue;
+    }
     if (w.tick < h.lastChange[side] + 100) {
       waiting.push(r);
       continue;
     }
-    if (!isArmyGeneralActive(m, side)) revise(w, s, side, r, false);
+    revise(w, s, side, r, false);
   }
   h.dispatches = waiting;
   organizeTurn(w, s, m);

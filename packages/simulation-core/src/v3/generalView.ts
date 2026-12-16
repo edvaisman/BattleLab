@@ -1,3 +1,4 @@
+import { MAX_DISPATCH_AGE } from './fieldState.js';
 import { MEMORY_TICKS } from './knowledge.js';
 import { inZone } from './objective.js';
 import type { ArmyId } from '@battlelab/scenario-schema';
@@ -32,6 +33,8 @@ function readBoard(world: BattleSimulation, side: ArmyId, fair: boolean) {
     return {
       relation: 'own' as const,
       ...location,
+      index: f.index,
+      initial: f.initialCount,
       locked: g.lock !== null,
       heldBack: !g.released,
       cohesion: f.cohesion,
@@ -110,6 +113,19 @@ function readBoard(world: BattleSimulation, side: ArmyId, fair: boolean) {
       leader: z.leader < 0 ? 'neither' : z.leader === side ? 'own' : 'other',
     })),
     groups,
+    // Delayed friendly reports are distinct from sightings. Never expose
+    // queued future information, mutable references or other-side requests.
+    dispatches: state.command.dispatches
+      .filter(
+        (r) =>
+          world.formations[r.source].armyId === side &&
+          r.arrives <= tick &&
+          tick >= r.observed &&
+          tick - r.observed <= MAX_DISPATCH_AGE &&
+          state.groups[r.source].field!.order.tick <= r.observed &&
+          !state.groups[r.source].lock,
+      )
+      .map((r) => ({ ...r })),
     board: {
       width: terrain.width,
       depth: terrain.depth,

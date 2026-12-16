@@ -1,7 +1,9 @@
 import { UNIT_CATALOG, type ArmyId, type GeneralMode, type Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import { assign, line, ready } from './assignment.js';
-import { note, type Task } from './fieldState.js';
+import { objectivePlans } from './objectivePlans.js';
+import { revise, routeReserve } from './response.js';
+import { note, type Situation, type Task } from './fieldState.js';
 import { fairGeneralView, generalView, type GeneralView } from './generalView.js';
 import { distance2 } from './numeric.js';
 import { plazaX, wardNames } from './objective.js';
@@ -30,6 +32,7 @@ export interface CandidatePlan {
   score: number;
   expectedClaims: number;
   assignments: PlannedAssignment[];
+  response?: Situation;
   workUnits: number;
 }
 
@@ -118,19 +121,10 @@ function zoneTargetPoint(
 ): { x: number; z: number } {
   const zone = view.zones[post] ?? view.zones[0];
   const dir = side === 0 ? 1 : -1;
-  if (view.kind === 'plazas') {
-    const px = plazaX[post] ?? zone.x;
-    const spread = ((slotOffset % 3) - 1) * 7;
-    const zOff = role === 'support' ? dir * 10 : role === 'wing' ? dir * 5 : 0;
-    return { x: px + spread, z: zone.z + zOff };
-  }
-  const lat =
-    role === 'wing'
-      ? (slotOffset % 2 === 0 ? 1 : -1) * Math.min(26, zone.radius * 0.72)
-      : ((slotOffset % 3) - 1) * Math.min(12, zone.radius * 0.35);
-  const zOff =
-    role === 'support' ? dir * Math.min(18, zone.radius * 0.65) : dir * Math.min(8, zone.radius * 0.25);
-  return { x: zone.x + lat, z: zone.z + zOff };
+  const px = plazaX[post] ?? zone.x;
+  const spread = ((slotOffset % 3) - 1) * 7;
+  const zOff = role === 'support' ? dir * 10 : role === 'wing' ? dir * 5 : 0;
+  return { x: px + spread, z: zone.z + zOff };
 }
 
 function estimateZoneEnemyStrength(view: GeneralView, zoneIndex: number): number {
@@ -240,10 +234,8 @@ function scorePlan(
     }
   }
 
-  // Objective threshold bonus (e.g. 3+ plazas or single zone majority)
-  const needed = view.kind === 'plazas' ? 3 : 1;
-  if (expectedClaims >= needed) zoneScore += 110;
-  else if (view.kind === 'plazas' && expectedClaims === 2) zoneScore += 35;
+  if (expectedClaims >= 3) zoneScore += 110;
+  else if (expectedClaims === 2) zoneScore += 35;
 
   if (tasksUsed.size >= 2) roleDiversityBonus = 14 + traits.creativity * 0.1;
 
@@ -327,24 +319,14 @@ function buildCandidatePlans(
   isInitialReview: boolean,
 ): CandidatePlan[] {
   if (view.kind === 'occupation' || view.kind === 'deathmatch') return fieldPlans(w, s, view, side);
+  if (view.kind !== 'plazas') return objectivePlans(w, s, view);
   const ownGroups = view.groups.filter((g): g is OwnGroupView => g.relation === 'own');
   const traits = w.scenario.commanders?.sides[side] ?? { aggression: 50, discipline: 50, creativity: 50 };
-  const zoneCount = view.zones.length;
-
-  // Map groupId -> formation index
-  const idxById = new Map<string, number>();
-  for (const f of w.formations) idxById.set(f.id, f.index);
-
-  // Eligible (unlocked, alive, non-routing) own groups
-  const movable = ownGroups.filter((og) => {
-    const idx = idxById.get(og.id);
-    if (idx === undefined) return false;
-    return ready(w.formations[idx], s.groups[idx]);
-  });
+  const movable = ownGroups.filter(({ index }) => ready(w.formations[index], s.groups[index]));
 
   // Plan 1: KEEP current allocations
   const keepAssignments: PlannedAssignment[] = ownGroups.map((og) => {
-    const idx = idxById.get(og.id)!;
+    const idx = og.index;
     return {
       groupIndex: idx,
       groupId: og.id,
@@ -352,7 +334,7 @@ function buildCandidatePlans(
       post: og.post,
       x: og.goal.x,
       z: og.goal.z,
-      partner: og.partner ? (idxById.get(og.partner) ?? -1) : -1,
+      partner: s.groups[idx].field!.order.partner,
       releaseReserve: false,
       reason: 'Keep current allocation',
     };
@@ -396,10 +378,10 @@ function buildCandidatePlans(
     for (const zi of targetZones) zoneLoad.set(zi, 0);
 
     // Keep locked/unready groups unchanged in projection
-    const movableIds = new Set(groupsToAssign.map((g) => g.id));
+    const movableIds = new Set(groupsToAssign.map((g) => g.index));
     for (const og of ownGroups) {
-      if (!movableIds.has(og.id)) {
-        const idx = idxById.get(og.id)!;
+      if (!movableIds.has(og.index)) {
+        const idx = og.index;
         result.push({
           groupIndex: idx,
           groupId: og.id,
@@ -407,7 +389,7 @@ function buildCandidatePlans(
           post: og.post,
           x: og.goal.x,
           z: og.goal.z,
-          partner: og.partner ? (idxById.get(og.partner) ?? -1) : -1,
+          partner: s.groups[idx].field!.order.partner,
           releaseReserve: false,
           reason: 'Keep locked/current state',
         });
@@ -416,8 +398,8 @@ function buildCandidatePlans(
 
     // Sort groups: line infantry first so they become primary leads, then support/riders/reserves
     const ordered = [...groupsToAssign].sort((a, b) => {
-      const ia = idxById.get(a.id)!;
-      const ib = idxById.get(b.id)!;
+      const ia = a.index;
+      const ib = b.index;
       const la = line(s.groups[ia]) ? 0 : 1;
       const lb = line(s.groups[ib]) ? 0 : 1;
       if (la !== lb) return la - lb;
@@ -426,7 +408,7 @@ function buildCandidatePlans(
 
     for (let k = 0; k < ordered.length; k++) {
       const og = ordered[k];
-      const idx = idxById.get(og.id)!;
+      const idx = og.index;
       const g = s.groups[idx];
       if (og.heldBack && !releaseReserves) {
         result.push({
@@ -485,94 +467,56 @@ function buildCandidatePlans(
         z: pt.z,
         partner,
         releaseReserve: og.heldBack && releaseReserves,
-        reason: label + (view.kind === 'plazas' ? ' · Plaza ' + 'ABCD'[bestZi] : ''),
+        reason: label + ' · Plaza ' + 'ABCD'[bestZi],
       });
     }
     return result;
   }
 
-  // Plan 2: FOCUS MAJORITY (best 3 zones on plazas, or coordinated primary + flank on single-zone)
-  const focusZones =
-    zoneCount >= 4
-      ? [...zoneMetrics]
-          .sort((a, b) => a.enemy + a.dist * 0.25 - (b.enemy + b.dist * 0.25))
-          .slice(0, 3)
-          .map((m) => m.zi)
-      : [0];
-  const focusAssign = allocateToZones(
-    movable,
-    focusZones,
-    reserves.length > 0 &&
-      (view.own.claims < (zoneCount >= 4 ? 3 : 1) || view.remaining < view.requiredTicks * 2.2),
-    zoneCount >= 4 ? 'Secure 3-plaza majority' : 'Coordinated objective push',
-  );
-  const focusEval = scorePlan(w, view, ownGroups, focusAssign, traits, false, isInitialReview);
-  plans.push({
-    id: 'focus-majority',
-    goal:
-      zoneCount >= 4
-        ? 'Secure 3-plaza majority (' + focusZones.map((z) => 'ABCD'[z]).join(', ') + ')'
-        : 'Coordinate main line and support on objective',
-    score: focusEval.score,
-    expectedClaims: focusEval.expectedClaims,
-    assignments: focusAssign,
-    workUnits: focusEval.workUnits,
-  });
-
-  // Plan 3: COUNTER-SHIFT (prioritize contesting enemy-held or uncontested distant zones)
-  const counterZones =
-    zoneCount >= 4
-      ? [...zoneMetrics]
-          .sort((a, b) => {
-            const pa = a.leader === 'other' ? -120 : a.leader === 'neither' ? -60 : 40;
-            const pb = b.leader === 'other' ? -120 : b.leader === 'neither' ? -60 : 40;
-            return pa + a.enemy * 0.6 + a.dist * 0.15 - (pb + b.enemy * 0.6 + b.dist * 0.15);
-          })
-          .slice(0, 3)
-          .map((m) => m.zi)
-      : [0];
-  const counterAssign = allocateToZones(
-    movable,
-    counterZones,
-    reserves.length > 0,
-    zoneCount >= 4 ? 'Counter rival claims' : 'Commit reserves to break stalemate',
-  );
-  const counterEval = scorePlan(w, view, ownGroups, counterAssign, traits, false, isInitialReview);
-  plans.push({
-    id: 'counter-shift',
-    goal:
-      zoneCount >= 4
-        ? 'Counter rival positions (' + counterZones.map((z) => 'ABCD'[z]).join(', ') + ')'
-        : 'Commit full weight including reserves',
-    score: counterEval.score,
-    expectedClaims: counterEval.expectedClaims,
-    assignments: counterAssign,
-    workUnits: counterEval.workUnits,
-  });
-
-  // Plan 4: RESERVE-SURGE (only when reserves exist and active groups are already committed)
-  if (reserves.length > 0 && activeMovable.length > 0) {
-    const surgeZones =
-      zoneCount >= 4
-        ? [...zoneMetrics]
-            .sort(
-              (a, b) => (a.leader === 'other' ? -90 : 0) + a.own - ((b.leader === 'other' ? -90 : 0) + b.own),
-            )
-            .slice(0, 2)
-            .map((m) => m.zi)
-        : [0];
-    const surgeAssign = allocateToZones(reserves, surgeZones, true, 'Release reserve to reinforce');
-    const surgeEval = scorePlan(w, view, ownGroups, surgeAssign, traits, false, isInitialReview);
+  function evaluate(id: CandidatePlan['id'], goal: string, assignments: PlannedAssignment[]) {
     plans.push({
-      id: 'reserve-surge',
-      goal: 'Hold front commitments and release reserves',
-      score: surgeEval.score,
-      expectedClaims: surgeEval.expectedClaims,
-      assignments: surgeAssign,
-      workUnits: surgeEval.workUnits,
+      id,
+      goal,
+      assignments,
+      ...scorePlan(w, view, ownGroups, assignments, traits, false, isInitialReview),
     });
   }
+  // The remaining goal is a three-of-four majority. Compare a nearby
+  // majority, a change of posts and a reinforcement of existing ones.
+  const focus = [...zoneMetrics]
+    .sort((a, b) => a.enemy + a.dist * 0.25 - (b.enemy + b.dist * 0.25))
+    .slice(0, 3)
+    .map((m) => m.zi);
+  const commit = reserves.length > 0 && (view.own.claims < 3 || view.remaining < view.requiredTicks * 2.2);
+  evaluate(
+    'focus-majority',
+    'Secure 3-plaza majority (' + focus.map((z) => 'ABCD'[z]).join(', ') + ')',
+    allocateToZones(movable, focus, commit, 'Secure 3-plaza majority'),
+  );
 
+  const priority = (z: (typeof zoneMetrics)[number]) =>
+    (z.leader === 'other' ? -120 : z.leader === 'neither' ? -60 : 40) + z.enemy * 0.6 + z.dist * 0.15;
+  const counter = [...zoneMetrics]
+    .sort((a, b) => priority(a) - priority(b))
+    .slice(0, 3)
+    .map((m) => m.zi);
+  evaluate(
+    'counter-shift',
+    'Counter rival positions (' + counter.map((z) => 'ABCD'[z]).join(', ') + ')',
+    allocateToZones(movable, counter, reserves.length > 0, 'Counter rival claims'),
+  );
+
+  if (reserves.length && activeMovable.length) {
+    const surge = [...zoneMetrics]
+      .sort((a, b) => (a.leader === 'other' ? -90 : 0) + a.own - ((b.leader === 'other' ? -90 : 0) + b.own))
+      .slice(0, 2)
+      .map((m) => m.zi);
+    evaluate(
+      'reserve-surge',
+      'Hold front commitments and release reserves',
+      allocateToZones(reserves, surge, true, 'Release reserve to reinforce'),
+    );
+  }
   return plans;
 }
 
@@ -585,6 +529,27 @@ function applyPlan(
 ): GeneralRecipientRecord[] {
   const recipients: GeneralRecipientRecord[] = [];
   if (plan.id === 'keep') return recipients;
+  if (plan.response) {
+    if (!dispatchEnabled) return recipients;
+    const prior = s.groups.map((g) => g.reassignments);
+    if (revise(w, s, side, plan.response, false)) {
+      for (const f of w.formations) {
+        const g = s.groups[f.index];
+        if (f.armyId !== side || g.reassignments === prior[f.index]) continue;
+        const { task, reason } = g.field!.order;
+        recipients.push({
+          groupIndex: f.index,
+          groupId: f.id,
+          name: f.name,
+          task,
+          post: g.post,
+          reason,
+          accepted: true,
+        });
+      }
+    }
+    return recipients;
+  }
 
   for (const a of plan.assignments) {
     const f = w.formations[a.groupIndex];
@@ -622,6 +587,7 @@ function applyPlan(
       g.post = a.post;
       if (a.releaseReserve && !g.released) {
         g.released = true;
+        routeReserve(w, s, f, a.z);
         g.release = {
           tick: w.tick,
           cause: 'scheduled',
@@ -683,8 +649,9 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
   // 2. Plan both sides from their captured snapshots
   const chosenPlans: Array<{
     side: ArmyId;
-    chosen: CandidatePlan;
-    runnerUp: CandidatePlan;
+    candidates: CandidatePlan[];
+    keep: CandidatePlan;
+    alternative: CandidatePlan;
     totalWork: number;
     expectationMissed: boolean;
   }> = [];
@@ -701,7 +668,6 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
     const totalWork = plans.reduce((acc, p) => acc + p.workUnits, 0);
     const sorted = [...plans].sort((a, b) => b.score - a.score);
     const best = sorted[0];
-    const second = sorted[1] ?? sorted[0];
     const keep = plans.find((p) => p.id === 'keep')!;
 
     const expectationMissed =
@@ -710,18 +676,36 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
         view.groups.some((g) => g.relation === 'own' && g.stalled && !g.locked));
 
     const switchMargin = expectationMissed || m.kind === 'deathmatch' ? 4 : 16;
-    const shouldSwitch =
-      best.id !== 'keep' && (mem.reviewCount === 0 || best.score > keep.score + switchMargin);
-    const chosen = shouldSwitch ? best : keep;
-    const runnerUp = chosen.id === best.id ? second : best;
-
-    chosenPlans.push({ side, chosen, runnerUp, totalWork, expectationMissed });
+    const candidates = sorted.filter(
+      (p) => p !== keep && p.score > keep.score + (mem.reviewCount === 0 ? 0 : switchMargin),
+    );
+    chosenPlans.push({
+      side,
+      candidates,
+      keep,
+      alternative: best === keep ? (sorted[1] ?? keep) : best,
+      totalWork,
+      expectationMissed,
+    });
   }
 
   // 3. Dispatch accepted orders for each active side
-  for (const { side, chosen, runnerUp, totalWork, expectationMissed } of chosenPlans) {
+  for (const { side, candidates, keep, alternative, totalWork, expectationMissed } of chosenPlans) {
     const mem = decision.sides[side];
-    const recipients = applyPlan(w, s, side, chosen, decision.dispatchEnabled);
+    let chosen = keep,
+      runnerUp = alternative;
+    let recipients: GeneralRecipientRecord[] = [];
+    for (const [i, proposal] of candidates.entries()) {
+      recipients = applyPlan(w, s, side, proposal, decision.dispatchEnabled);
+      // A high-priority dispatch may concern a locked or committed group.
+      // It must not starve a feasible lower-priority change on this review.
+      if (recipients.some((r) => r.accepted)) {
+        chosen = proposal;
+        runnerUp = candidates[i + 1] ?? keep;
+        break;
+      }
+      if (!decision.dispatchEnabled || !proposal.response) break;
+    }
     const acceptedCount = recipients.filter((r) => r.accepted).length;
 
     mem.reviewCount++;
@@ -735,7 +719,15 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
     mem.expectedClaims = chosen.expectedClaims;
     mem.recipients = recipients;
 
-    if (chosen.id === 'keep') {
+    if (candidates.length && acceptedCount === 0) {
+      // A proposal is not an order. A stale or unavailable recipient must
+      // not be counted as a successful replan in the replay or the debrief.
+      mem.stayedCount++;
+      mem.reason = decision.dispatchEnabled
+        ? 'No eligible change for this review'
+        : 'Dispatch disabled for comparison';
+      mem.changedSummary = 'No orders changed';
+    } else if (chosen.id === 'keep') {
       mem.stayedCount++;
       mem.reason =
         runnerUp === chosen
@@ -761,7 +753,10 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
         ' (' +
         runnerUp.score.toFixed(1) +
         ')';
-      mem.changedSummary = acceptedCount + ' of ' + recipients.length + ' orders accepted for ' + chosen.id;
+      mem.changedSummary =
+        chosen.response && recipients.length
+          ? recipients.map((r) => r.name + ' · ' + r.reason).join(' / ')
+          : acceptedCount + ' of ' + recipients.length + ' orders accepted for ' + chosen.id;
     }
   }
 }
