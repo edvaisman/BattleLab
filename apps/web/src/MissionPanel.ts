@@ -395,6 +395,14 @@ export class MissionPanel {
     if (!this.dialog.open) this.dialog.showModal();
     this.show(page);
   }
+  reviewTimeline() {
+    const wrap = node<HTMLDetailsElement>('timeline-wrap');
+    wrap.open = true;
+    this.open('overview');
+    const summary = wrap.querySelector('summary')!;
+    summary.focus({ preventScroll: true });
+    summary.scrollIntoView({ block: 'start' });
+  }
   private show(page: Tab) {
     this.section = page;
     this.confirmed = false;

@@ -842,6 +842,11 @@ class BattleLabApp {
     el<HTMLButtonElement>('victory-dismiss-btn').addEventListener('click', () => {
       el<HTMLElement>('victory-banner').classList.add('hidden');
     });
+    el<HTMLButtonElement>('victory-review-btn').onclick = () => {
+      if (!this.sim.mission) return;
+      el('victory-banner').classList.add('hidden');
+      this.panel.reviewTimeline();
+    };
   }
 
   private bindViewportPointerEvents(): void {
@@ -1433,6 +1438,7 @@ class BattleLabApp {
             .join('\n') +
           '\nElapsed ' +
           formatTime(this.sim.time);
+        el('victory-review-btn').hidden = !this.sim.mission;
         el<HTMLElement>('victory-banner').classList.remove('hidden');
       }
     }

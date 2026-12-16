@@ -144,6 +144,56 @@ async function play(p, local, capture, changed) {
   const after = await exportSetup(p);
   assert.deepEqual(after, original);
   console.log(local ? 'Local' : 'Worker', 'deployment, actual launch, event seek and return', target, end);
+  return original;
+}
+
+async function loadMatch(p, match) {
+  if (!(await p.locator('#m-entry').isVisible())) await tap(p, '#m-paste');
+  await p.fill('#m-entry', JSON.stringify(match));
+  await tap(p, '#m-check-text');
+  assert.equal(await p.isVisible('#m-load-text'), true, await p.textContent('#m-checked'));
+  await tap(p, '#m-load-text');
+  await p.waitForFunction(
+    (name) => document.querySelector('#mission-title').textContent === name,
+    match.name,
+  );
+  await p.waitForFunction(() => document.querySelector('#rewind-slider').valueAsNumber === 0);
+}
+
+async function resultReview(p, initial, capture) {
+  // A short synthetic fixture drives the real end-of-match UI.
+  const match = structuredClone(initial);
+  match.name = 'Result review';
+  const { x, z } = match.formations[0];
+  Object.assign(match.mission, { kind: 'control', scoring: 'cumulative', sustain: 3, x, z, radius: 36 });
+  await loadMatch(p, match);
+  await tap(p, '#m-play');
+  await p.waitForSelector('#victory-review-btn:visible');
+  await fits(p, '#victory-banner');
+  await capture('result');
+  const end = await tick(p);
+  assert.ok(end >= 60, 'expected the three-second point total');
+  assert.match(await p.textContent('#victory-summary'), /Control points 3–0/);
+  await tap(p, '#victory-review-btn');
+  await p.waitForSelector('#mission-panel[open] #m-timeline-wrap[open]');
+  const jump = p.getByRole('button', { name: 'Jump to final result' });
+  assert.ok(await jump.isVisible());
+  const events = p.getByLabel('Filter timeline by event');
+  await events.selectOption('decisive');
+  const rows = p.locator('.bl-timeline-row');
+  assert.equal(await rows.count(), 1);
+  assert.match(await rows.first().innerText(), /won/);
+  await events.selectOption('all');
+  const first = p.locator('.bl-timeline-row[data-seekable=true]').first();
+  const selected = Number(await first.getAttribute('data-tick'));
+  assert.ok(selected < end);
+  await first.tap();
+  await p.waitForFunction((n) => document.querySelector('#rewind-slider').valueAsNumber === n, selected);
+  await jump.tap();
+  await wait(p, end);
+  assert.equal(await tick(p), end);
+  assert.deepEqual(await exportSetup(p), match);
+  console.log('Scored result, inspect event and return', end, selected);
 }
 
 async function run(browser, local) {
@@ -160,7 +210,8 @@ async function run(browser, local) {
     await p.goto(url + (local ? '?local&setup' : ''));
     await p.waitForSelector('#battle-launcher[open]');
     const changed = await deploy(p, local, capture);
-    await play(p, local, capture, changed);
+    const initial = await play(p, local, capture, changed);
+    await resultReview(p, initial, capture);
     assert.deepEqual(errors, []);
   } catch (e) {
     console.error(prefix, errors, (await p.locator('body').innerText()).slice(0, 550));
