@@ -6,7 +6,11 @@ import {
   serializeScenario,
   type ScenarioV1,
 } from '@battlelab/scenario-schema';
-import { runRuntimeParityCase, type ParityOrderAction, type ParityRunReport } from './runtime-parity-harness.js';
+import {
+  runRuntimeParityCase,
+  type ParityOrderAction,
+  type ParityRunReport,
+} from './runtime-parity-harness.js';
 
 interface ParityFixture {
   id: string;
@@ -42,7 +46,7 @@ const FIXTURES: ParityFixture[] = [
       return s;
     },
     ticks: 60,
-    orders: [{ atTick: 15, groupIndex: 0, order: 'advance' }],
+    orders: [{ atTick: 15, groupIndex: 0, order: 'join' }],
     scrubTick: 30,
   },
   {
@@ -80,7 +84,7 @@ const FIXTURES: ParityFixture[] = [
       return s;
     },
     ticks: 80,
-    orders: [{ atTick: 25, groupIndex: 0, order: 'advance' }],
+    orders: [{ atTick: 25, groupIndex: 0, order: 'join' }],
     scrubTick: 40,
   },
 ];
@@ -100,7 +104,7 @@ for (const fx of selected) {
   const status = report.passed ? 'PASS' : 'FAIL';
   if (!report.passed) failed++;
   console.log(
-    `[${status}] ${fx.id} seed=${report.seed} ticks=${fx.ticks} digest=${report.workerDigest} mismatch=${report.firstMismatchTick ?? 'none'}`,
+    `[${status}] ${fx.id} seed=${report.seed} ticks=${fx.ticks} digest=${report.workerDigest} orders=${report.workerOrdersCount} accepted=${report.accepted} checkpoint=${report.checkpointMatchesReplay ?? 'n/a'} mismatch=${report.firstMismatchTick ?? 'none'}`,
   );
 }
 

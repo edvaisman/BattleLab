@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { createMission, getDefaultScenario, parseScenarioJson, serializeScenario } from '@battlelab/scenario-schema';
+import {
+  createMission,
+  getDefaultScenario,
+  parseScenarioJson,
+  serializeScenario,
+} from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { checkpoint, validCheckpoint } from '../apps/web/src/recovery.js';
 import { runRuntimeParityCase } from '../tools/parity/runtime-parity-harness.js';
@@ -9,12 +14,7 @@ describe('Runtime Parity Suite — Worker, Local Fallback & Replay (Issue #67)',
     const sc = createMission('bellstone');
     sc.mission!.engine = 'command-v1';
 
-    const report = runRuntimeParityCase(
-      sc,
-      80,
-      [{ atTick: 20, groupIndex: 0, order: 'hold' }],
-      40,
-    );
+    const report = runRuntimeParityCase(sc, 80, [{ atTick: 20, groupIndex: 0, order: 'hold' }], 40);
 
     expect(report.passed).toBe(true);
     expect(report.firstMismatchTick).toBeNull();
@@ -35,15 +35,21 @@ describe('Runtime Parity Suite — Worker, Local Fallback & Replay (Issue #67)',
     dm.mission!.seconds = 1800;
     dm.mission!.sustain = 1;
 
-    const report = runRuntimeParityCase(
-      dm,
-      60,
-      [{ atTick: 15, groupIndex: 0, order: 'advance' }],
-      30,
-    );
+    const report = runRuntimeParityCase(dm, 60, [{ atTick: 15, groupIndex: 0, order: 'join' }], 30);
     expect(report.passed).toBe(true);
     expect(report.workerDigest).toBe(report.localDigest);
     expect(report.workerDigest).toBe(report.replayDigest);
+    expect(report.workerOrdersCount).toBe(1);
+    expect(report.accepted).toBe(true);
+    expect(report.checkpointMatchesReplay).toBe(true);
+  });
+
+  it('fails when all three paths would agree only because the requested action was rejected', () => {
+    const game = createMission('ridge');
+    const report = runRuntimeParityCase(game, 3, [{ atTick: 1, groupIndex: 9999, order: 'hold' }]);
+    expect(report.workerOrdersCount).toBe(0);
+    expect(report.accepted).toBe(false);
+    expect(report.passed).toBe(false);
   });
 
   it('proves parity on a custom JSON import and a classic V2.1 archive entry', () => {
@@ -83,12 +89,7 @@ describe('Runtime Parity Suite — Worker, Local Fallback & Replay (Issue #67)',
     const sc = createMission('bellstone');
     sc.mission!.engine = 'command-v1';
     sc.mission!.generals = ['full-board', 'fair'];
-    const report = runRuntimeParityCase(
-      sc,
-      90,
-      [{ atTick: 25, groupIndex: 0, order: 'hold' }],
-      45,
-    );
+    const report = runRuntimeParityCase(sc, 90, [{ atTick: 25, groupIndex: 0, order: 'hold' }], 45);
     expect(report.passed).toBe(true);
     expect(report.workerDigest).toBe(report.localDigest);
     expect(report.workerDigest).toBe(report.replayDigest);
