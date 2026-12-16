@@ -22,6 +22,7 @@
     "v3:behavior": "node --import tsx tools/v3-panel/intent.ts --verify",
     "v3:command": "node --import tsx tools/v3-panel/command.ts",
     "v3:passage": "node --import tsx tools/v3-panel/passage.ts",
+    "v3:bellstone": "node --import tsx tools/v3-panel/bellstone.ts",
     "v3:command:smoke": "node tools/v3-command-smoke.mjs",
     "v3:inspect": "node --import tsx tools/v3-panel/reassembly.ts",
     "v3:record": "node --import tsx tools/v3-record.ts",

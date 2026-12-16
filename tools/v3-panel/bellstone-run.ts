@@ -62,7 +62,11 @@ export function runBellstone(setup: ScenarioV1, sample?: (w: BattleSimulation) =
         }
       }
     }
-    if (w.tick % 10 === 0 || w.winnerArmyId >= 0) sample?.(w);
+    if (
+      sample &&
+      (w.tick % 20 === 0 || w.winnerArmyId >= 0 || stats.some((g) => g.firstLaunchTick === w.tick))
+    )
+      sample(w);
   };
   observe();
   while (w.tick < m.seconds * 20 && w.winnerArmyId < 0) {
