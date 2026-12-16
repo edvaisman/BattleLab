@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createMission, getDefaultScenario } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
+import { resizeTerrain } from '../apps/web/src/livemap/terrainPixels.js';
 import { groundView } from '../apps/web/src/livemap/cameraView.js';
 import {
   LiveMapController,
@@ -9,6 +10,32 @@ import {
 } from '../apps/web/src/livemap/LiveMapController.js';
 
 describe('Interactive Live Spectator Map (Issue #65)', () => {
+  it('preserves the four terrain corners and the center across map sizes', () => {
+    const pixels = (width: number, height: number) =>
+      ({ width, height, data: new Uint8ClampedArray(width * height * 4) }) as ImageData;
+    const source = pixels(3, 3);
+    source.data.set(Array.from({ length: 36 }, (_, i) => 10 + i));
+    for (const [w, h] of [
+      [126, 126],
+      [512, 357],
+      [2, 3],
+    ]) {
+      const target = pixels(w, h);
+      resizeTerrain(source, target);
+      for (const [dst, src] of [
+        [0, 0],
+        [w - 1, 2],
+        [w * (h - 1), 6],
+        [w * h - 1, 8],
+      ]) {
+        expect(target.data.slice(4 * dst, 4 * dst + 4)).toEqual(source.data.slice(4 * src, 4 * src + 4));
+      }
+    }
+    const tiny = pixels(1, 1);
+    resizeTerrain(source, tiny);
+    expect(tiny.data).toEqual(source.data.slice(16, 20));
+  });
+
   it('clips the active perspective to the board even when no upper rays land', () => {
     // x in [-20,20], z in [4,44], viewed from above.
     const matrix = [0.05, 0, 0, 0, 0, 0, 0.02, 0, 0, 0.05, 0, 0, 0, -1.2, 0, 1];

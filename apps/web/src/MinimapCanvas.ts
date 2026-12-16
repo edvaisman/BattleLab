@@ -13,12 +13,13 @@ import {
   LiveMapOverlay,
   type LiveMapHooks,
 } from './livemap/index.js';
+import { resizeTerrain } from './livemap/terrainPixels.js';
 import { groundView } from './livemap/cameraView.js';
 
 export class MinimapCanvas {
   private readonly ctx: CanvasRenderingContext2D;
-  private readonly bgCanvas = document.createElement('canvas');
-  private readonly bgCtx = this.bgCanvas.getContext('2d')!;
+  private terrain?: ImageData;
+  private background?: ImageData;
   private readonly size = 256;
   private terrainKey = '';
   readonly liveMap: LiveMapController;
@@ -32,7 +33,6 @@ export class MinimapCanvas {
     hooks: LiveMapHooks,
   ) {
     this.ctx = canvas.getContext('2d')!;
-    this.bgCanvas.width = this.bgCanvas.height = this.size;
     this.liveMap = new LiveMapController({
       ...hooks,
       onToggleExpanded: (flag) => {
@@ -95,7 +95,7 @@ export class MinimapCanvas {
     const key = JSON.stringify(t.config);
     if (this.terrainKey === key) return;
     const s = this.size;
-    const img = this.bgCtx.createImageData(s, s);
+    const img = this.ctx.createImageData(s, s);
     const data = img.data;
 
     for (let py = 0; py < s; py++) {
@@ -136,7 +136,8 @@ export class MinimapCanvas {
         data[idx + 3] = 255;
       }
     }
-    this.bgCtx.putImageData(img, 0, 0);
+    this.terrain = img;
+    this.background = undefined;
     this.terrainKey = key;
   }
 
@@ -171,11 +172,24 @@ export class MinimapCanvas {
     liveMap.setViewFootprint(groundView(this.matrix.elements, t.halfW, t.halfD, level));
     const snap = liveMap.buildSnapshot(sim);
     const large = snap.expanded;
+    if (this.terrain) {
+      // putImageData addresses backing pixels and ignores the CSS transform.
+      const width = Math.max(1, Math.round((t.width * s * canvas.width) / w));
+      const height = Math.max(1, Math.round((t.depth * s * canvas.height) / h));
+      if (this.background?.width !== width || this.background.height !== height) {
+        this.background = c.createImageData(width, height);
+        resizeTerrain(this.terrain, this.background);
+      }
+      c.putImageData(
+        this.background,
+        Math.round((canvas.width - width) / 2),
+        Math.round((canvas.height - height) / 2),
+      );
+    }
     c.save();
     c.beginPath();
     c.rect(X(-t.halfW), Z(-t.halfD), t.width * s, t.depth * s);
     c.clip();
-    c.drawImage(this.bgCanvas, X(-t.halfW), Z(-t.halfD), t.width * s, t.depth * s);
     c.fillStyle = '#928878';
     for (const b of t.blocks)
       c.fillRect(X(b.x - b.halfX), Z(b.z - b.halfZ), 2 * b.halfX * s, 2 * b.halfZ * s);

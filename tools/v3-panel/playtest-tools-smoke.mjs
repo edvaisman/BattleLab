@@ -369,28 +369,47 @@ async function run(browser, local) {
     await shelf(p, local, capture, match);
     assert.deepEqual(errors, []);
   } catch (e) {
-    console.error(prefix, errors, (await p.locator('body').innerText()).slice(0, 550));
-    await capture('failed');
+    console.error(prefix, errors, e);
+    console.error(
+      await p
+        .locator('body')
+        .innerText({ timeout: 2000 })
+        .then((s) => s.slice(0, 550))
+        .catch(() => 'No page available'),
+    );
+    await capture('failed').catch(() => {});
     throw e;
   } finally {
-    await p.close();
+    await p.close().catch(() => {});
   }
 }
 try {
-  for (const engine of process.argv.includes('--webkit') ? [chromium, webkit] : [chromium]) {
-    const browser = await engine.launch(
-      engine === webkit
-        ? { executablePath: process.env.WEBKIT_PATH }
-        : {
-            executablePath: process.env.CHROMIUM_PATH,
-            args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
-          },
-    );
-    try {
-      await run(browser, false);
-      if (!process.argv.includes('--quick')) await run(browser, true);
-    } finally {
-      await browser.close();
+  const engines = process.argv.includes('--webkit-only')
+    ? [webkit]
+    : process.argv.includes('--webkit')
+      ? [chromium, webkit]
+      : [chromium];
+  for (const engine of engines) {
+    // Use independent processes. A crashed page or blocked storage in one
+    // runtime must not silently affect the next browser context.
+    for (const local of process.argv.includes('--quick')
+      ? [false]
+      : process.argv.includes('--local-only')
+        ? [true]
+        : [false, true]) {
+      const browser = await engine.launch(
+        engine === webkit
+          ? { executablePath: process.env.WEBKIT_PATH }
+          : {
+              executablePath: process.env.CHROMIUM_PATH,
+              args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+            },
+      );
+      try {
+        await run(browser, local);
+      } finally {
+        await browser.close();
+      }
     }
   }
 } finally {
