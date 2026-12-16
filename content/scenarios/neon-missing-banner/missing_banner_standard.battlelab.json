@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_d2_missing_banner_standard",
+  "name": "The Missing Banner (Standard Arrival)",
+  "description": "Reinforce mission where only real members of the designated Missing Banner Reserve company advance the required arrival count.",
+  "era": "Fictional modern",
+  "seed": 510201,
+  "terrain": {
+    "preset": "rolling_hills",
+    "size": "medium",
+    "seed": 510202,
+    "hillHeight": 0.34,
+    "forestDensity": 0.14,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Signal Relief",
+      "factionId": "lumen_club",
+      "primaryColor": "#e11d48",
+      "secondaryColor": "#ffe4e6"
+    },
+    {
+      "id": 1,
+      "name": "Ridge Guard",
+      "factionId": "cobalt_club",
+      "primaryColor": "#0284c7",
+      "secondaryColor": "#e0f2fe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "mb_vanguard",
+      "name": "Lead Escort",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 24,
+      "x": -16,
+      "z": 62,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "mb_reserve",
+      "name": "Missing Banner Reserve",
+      "armyId": 0,
+      "unitType": "modern_heavy_infantry",
+      "count": 16,
+      "x": 18,
+      "z": 86,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "reserve"
+    },
+    {
+      "id": "mb_def1",
+      "name": "Hill Watch 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 18,
+      "x": -20,
+      "z": -36,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "mb_def2",
+      "name": "Hill Watch 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 18,
+      "x": 20,
+      "z": -36,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "reinforce",
+    "seconds": 480,
+    "sustain": 20,
+    "x": 0,
+    "z": -12,
+    "radius": 28,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 12,
+    "authored": "2026-12-16"
+  },
+  "historicalNote": {
+    "facts": [
+      "V3 reinforce mission with designated duty: reserve arriving company."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Standard arrival: Missing Banner Reserve starts at z=86 vs 36 Ridge Guard."
+    ],
+    "abstractions": [
+      "Uses stock V3 reinforce requiredGroup eligibility rules."
+    ]
+  }
+}

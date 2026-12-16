@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_c4_ochre_station",
+  "name": "Ochre Station (District Cart Escort)",
+  "description": "Stock cart-escort mission along the clear central avenue past the Ochre Station terracotta depot; roadway and goal circle stay physically clear.",
+  "era": "Fictional modern",
+  "seed": 500401,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 500402,
+    "hillHeight": 0,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Station Convoy",
+      "factionId": "lumen_club",
+      "primaryColor": "#c26d3a",
+      "secondaryColor": "#ffedd5"
+    },
+    {
+      "id": 1,
+      "name": "Depot Wardens",
+      "factionId": "cobalt_club",
+      "primaryColor": "#1d4ed8",
+      "secondaryColor": "#dbeafe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "os_cart",
+      "name": "Depot Cart Crew",
+      "armyId": 0,
+      "unitType": "modern_heavy_infantry",
+      "count": 16,
+      "x": 0,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "platforms": 1,
+      "duty": "line"
+    },
+    {
+      "id": "os_esc",
+      "name": "Avenue Escort",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -60,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "wing"
+    },
+    {
+      "id": "os_d1",
+      "name": "Wardens West",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 14,
+      "x": -60,
+      "z": -60,
+      "facing": 0,
+      "shape": "column",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "os_d2",
+      "name": "Wardens East",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 14,
+      "x": 60,
+      "z": -60,
+      "facing": 0,
+      "shape": "column",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "escort",
+    "seconds": 420,
+    "sustain": 20,
+    "x": 0,
+    "z": -60,
+    "radius": 26,
+    "stock": 100,
+    "opening": "contest",
+    "district": true,
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 12,
+    "authored": "2026-12-16"
+  },
+  "historicalNote": {
+    "facts": [
+      "Terracotta depot and roof clock stay strictly inside unit block [-0.5, 0.5] bounds; central roadway and goal circle at (0, -60) are completely unobstructed."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Uses stock V3 cart-escort rules with platforms: 1."
+    ],
+    "abstractions": [
+      "Opt-in station landmark module."
+    ]
+  }
+}

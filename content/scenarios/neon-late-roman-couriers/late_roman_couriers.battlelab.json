@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_late_roman_couriers_junction",
+  "name": "Late Roman Couriers · Road Junction Relay",
+  "description": "Two opposing late-antique mounted courier clubs contest a timed central road junction with readable team trims.",
+  "era": "Fictional late antique",
+  "seed": 450101,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 450102,
+    "hillHeight": 0.14,
+    "forestDensity": 0.08,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Ochre Dispatch",
+      "factionId": "steppe_nomads",
+      "primaryColor": "#c46a24",
+      "secondaryColor": "#f5e1b8"
+    },
+    {
+      "id": 1,
+      "name": "Tyrian Relay",
+      "factionId": "roman_republic",
+      "primaryColor": "#6d2e5c",
+      "secondaryColor": "#e9d2e4"
+    }
+  ],
+  "formations": [
+    {
+      "id": "lr_o1",
+      "name": "West Riders",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 32,
+      "x": -42,
+      "z": 78,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "lr_o2",
+      "name": "East Riders",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 32,
+      "x": 42,
+      "z": 78,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "lr_t1",
+      "name": "North Riders",
+      "armyId": 1,
+      "unitType": "cavalry",
+      "count": 32,
+      "x": -42,
+      "z": -78,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "lr_t2",
+      "name": "Relay Guard",
+      "armyId": 1,
+      "unitType": "cavalry",
+      "count": 32,
+      "x": 42,
+      "z": -78,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "control",
+    "seconds": 480,
+    "sustain": 25,
+    "x": 0,
+    "z": 0,
+    "radius": 30,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 12,
+    "authored": "2026-12-16"
+  },
+  "historicalNote": {
+    "facts": [
+      "Fictional cross-era courier relay inspired by 4th-century cursus publicus mansio stations."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Visual references: Piazza Armerina mosaic hunting cloaks; Ravenna/Trier late-antique belted tunics and Pannonian caps."
+    ],
+    "abstractions": [
+      "Artistic interpretation: simplified low-poly civilian riding cloak and mansio facade; uses stock V3 cavalry roles."
+    ]
+  }
+}

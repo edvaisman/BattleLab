@@ -30,7 +30,8 @@ import {
 import { record, type Company, type MissionState } from './state.js';
 import { observe, occupant, report } from './knowledge.js';
 import { request, review } from './schedule.js';
-import { inZone, plazaX, withdrawAt, wardNames } from './objective.js';
+import { exitBounds, inZone, plazaX, withdrawAt, wardNames } from './objective.js';
+import { beginBreakOrWithdraw, minRallyPeople, rallyEnabled, stepRally } from './rally.js';
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 const distance = (f: Group, x: number, z: number) => distance2(x - f.centroidX, z - f.centroidZ);
@@ -79,7 +80,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     strain: g.strain,
     reserve: !g.released,
     atGoal: distance(f, g.goalX, g.goalZ) < Math.max(2, Math.min(m.radius * 0.22, f.depth * 0.25)),
-    clearing: needsRoom(w, f, g, zone),
+    clearing: !!zone && needsRoom(w, f, g, zone),
     recoveringLine:
       g.courtyard &&
       !specialist(g.profile) &&
@@ -94,8 +95,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     outerPost: station && g.goalZ > w.terrain.fortLineZ,
     contestable:
       !!c?.seen &&
-      inZone(zone, c.x, c.z) &&
-      distance(f, zone.x, zone.z) <= zone.radius * 1.25 &&
+      (!zone || (inZone(zone, c.x, c.z) && distance(f, zone.x, zone.z) <= zone.radius * 1.25)) &&
       (!w.terrain.enclosure ||
         m.kind !== 'hold' ||
         distance(f, g.goalX, g.goalZ) < Math.max(5, f.depth * 0.36)),
@@ -132,6 +132,16 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
       f.centroidZ > w.terrain.fortLineZ - Math.min(28, f.depth * 0.6 + 3) &&
       Math.max(f.width, f.depth) > Math.max(10, (w.terrain.fortifications[4]?.length ?? 0) * 0.3)
     ),
+    ...(rallyEnabled(m)
+      ? {
+          morale: f.morale,
+          rallyEnabled: true,
+          rallyRallies: g.rally?.rallies ?? 0,
+          rallyLastBreakCount: g.rally?.lastBreakCount ?? f.initialCount,
+          rallyCooldownUntil: g.rally?.cooldownUntil ?? 0,
+          rallyMinPeople: minRallyPeople(f.initialCount),
+        }
+      : {}),
   };
 }
 function issue(
@@ -178,7 +188,7 @@ function issue(
         w.tick,
         f.index,
         'blocked',
-        'Regroup interrupted by ' + intentLabel(p.order, !!s.score.eligibleGroups).toLowerCase() + '.',
+        'Regroup interrupted by ' + intentLabel(p.order, !!s.score.eligibleGroups, !s.score.zones.length).toLowerCase() + '.',
       );
     }
   }
@@ -230,9 +240,12 @@ function issue(
       if (unpackLifecycle(w.identityPacked[i]) === LifecycleState.ALIVE)
         w.identityPacked[i] = withLifecycle(w.identityPacked[i], LifecycleState.ROUTING);
     }
+    if (rallyEnabled(w.scenario.mission!)) {
+      beginBreakOrWithdraw(w, s, f, g, p, source);
+    }
   }
   m.targetSince = w.tick;
-  record(s, w.tick, f.index, 'order', intentLabel(g.intent, !!s.score.eligibleGroups) + ' · ' + g.reason);
+  record(s, w.tick, f.index, 'order', intentLabel(g.intent, !!s.score.eligibleGroups, !s.score.zones.length) + ' · ' + g.reason);
 }
 function post(w: BattleSimulation, s: MissionState, f: Group, destination: number) {
   const g = s.groups[f.index];
@@ -354,12 +367,13 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
       request(s.queue, f.index, w.tick);
     }
   }
+  stepRally(w, m, s);
   if (s.command) coordinate(w, s, m);
   if (m.opening === 'open' && s.stripNeeded) staffStrip(w, s);
   review(s.queue, w.tick, (i) => {
     const f = w.formations[i],
       g = s.groups[i];
-    if (!f.aliveCount || f.isRouting) return;
+    if (!f.aliveCount || f.isRouting || g.rally?.phase === 'reforming') return;
     if (g.field) {
       observeFront(w, s, f);
       dressFront(f, g);
@@ -374,7 +388,7 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     const scheduled = m.kind === 'withdraw' && f.armyId === 0 && w.tick >= withdrawAt(m);
     const tactic = g.field && !scheduled ? planTactic(w, s, m, f, o) : null;
     const p = scheduled
-      ? { order: 'leave' as const, reason: 'Scheduled exit window', tick: w.tick }
+      ? { order: 'leave' as const, breakCause: 'scheduled' as const, reason: 'Scheduled exit window', tick: w.tick }
       : (tactic ?? council.propose(o));
     if (p && g.intent === p.order && o.tick >= g.until && g.reason !== p.reason) {
       // A continuing activity can acquire a new reason without restarting
@@ -534,11 +548,18 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
       z = f.centroidZ;
     }
     if (order === 'wait' && g.released) route.phase = 'blocked';
+  } else if (order === 'leave' && g.rally?.phase === 'recovering') {
+    x = g.rally.targetX;
+    z = g.rally.targetZ;
+    route.phase = 'regroup';
+  } else if (order === 'leave' && g.rally?.phase === 'retreating') {
+    x = g.rally.targetX;
+    z = g.rally.targetZ;
+    route.phase = 'fallback';
   } else if (order === 'leave' || order === 'return') {
     x = g.homeX;
-    z = order === 'return' ? g.homeZ : Math.sign(g.homeZ || dir) * (t.halfD - 13);
+    z = order === 'return' ? g.homeZ : exitBounds(t, f, g).z;
     route.phase = 'fallback';
-    if (t.enclosure && t.insideFort(g.homeX, g.homeZ) && order === 'leave') z = t.enclosure.rearZ + 12;
   } else if (front && t.hasRiver) {
     const c = assignedBridge(w, g)!;
     const side = Math.sign(g.homeZ - t.getRiverCenterZ(g.homeX));
@@ -602,7 +623,7 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     route.phase = order === 'rotate' ? 'skirmish' : 'contact';
   } else if (order === 'guard') {
     const zone = s.score.zones[g.post];
-    if (inZone(zone, f.centroidX, f.centroidZ) || g.pressureUntil > w.tick || close) {
+    if (!zone || inZone(zone, f.centroidX, f.centroidZ) || g.pressureUntil > w.tick || close) {
       x = f.anchorX;
       z = f.anchorZ;
     }
@@ -758,9 +779,11 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
       ? 3
       : order === 'commit'
         ? base.sprintSpeed
-        : order === 'leave' && f.avgStamina > 0.25
-          ? Math.min(base.sprintSpeed, base.speed * 1.22)
-          : base.speed;
+        : order === 'leave' && g.rally?.phase === 'recovering'
+          ? base.speed * 0.45
+          : order === 'leave' && f.avgStamina > 0.25
+            ? Math.min(base.sprintSpeed, base.speed * 1.22)
+            : base.speed;
   let leash = clamp(1 - route.mismatch / Math.max(10, Math.min(f.depth + 6, 25)), 0.22, 1);
   if (order === 'leave' && route.gateHalf && d > 0.2) {
     const lag = ((f.anchorX - f.centroidX) * dx + (f.anchorZ - f.centroidZ) * dz) / d;

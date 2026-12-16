@@ -103,7 +103,16 @@ async function test(name) {
   };
   try {
     console.log('Start', name, info.version);
-    await p.goto(url + (has('root') ? '' : '?mission=court'));
+    if (has('root')) {
+      await p.goto(url);
+      await p.waitForSelector('#battle-launcher[open]');
+      assert.equal(await p.inputValue('#launch-mode'), 'deathmatch');
+      await tap('#launch-more');
+      await tap('[data-game="v3_court"]');
+      assert.equal(await p.inputValue('#m-engine'), 'command-v1');
+    }
+    // The compatibility fixture has its own explicit deep link.
+    await p.goto(url + '?mission=court');
     await p.waitForSelector('#mission-open:not([hidden])');
     await check(() => document.querySelector('#perf-backend').textContent.includes('Worker'));
     assert.equal(await get('#acc-total'), '48');
@@ -372,6 +381,7 @@ async function test(name) {
     info.pasteRoundTrip = true;
     await tab('settings');
     assert.equal(await p.inputValue('#m-stock'), '75');
+    if (!(await p.locator('#m-variants').evaluate(n=>n.open))) await tap('#m-variants summary');
     await select('#m-preset', 'district');
     await tap('#m-load');
     await check(() => document.querySelector('#acc-total').textContent.replace(/\D/g, '') === '2000');
@@ -383,6 +393,7 @@ async function test(name) {
     await layout(1024, 768, 'overview');
     await layout(1320, 768, 'overview');
     await tab('settings');
+    if (!(await p.locator('#m-variants').evaluate(n=>n.open))) await tap('#m-variants summary');
     await select('#m-preset', 'district');
     await tap('#m-load');
     await check(() => document.querySelector('#m-measure').textContent === 'Squares');
@@ -398,6 +409,7 @@ async function test(name) {
     await capture('district');
     info.redirect = true;
     await tab('settings');
+    if (!(await p.locator('#m-variants').evaluate(n=>n.open))) await tap('#m-variants summary');
     await select('#m-preset', 'relay');
     await select('#m-opponent', 'peer');
     await tap('#m-load');
@@ -407,7 +419,8 @@ async function test(name) {
     // Emulated high-DPI software GPUs share two host CPUs with the long runs.
     // Exercise full population inside the small touch viewport too.
     await p.setViewportSize({ width: 420, height: 810 });
-    await select('#preset-select', 'siege_10k');
+    await select('#preset-select','more');
+    await tap('[data-game="siege_10k"]');
     await check(() => document.querySelector('#mission-open').hidden);
     if (
       !(await p.locator('#left-drawer').isVisible()) ||
@@ -464,6 +477,7 @@ async function test(name) {
     await tab('replay');
     const contrast = await download('#m-export');
     assert.equal(contrast.mission.revision, 4);
+    assert.match(await get('#m-build'), /· 3\.4\b/);
     assert.equal(contrast.formations.length, 21);
     assert.deepEqual(contrast.commanders.sides, [
       { aggression: 95, creativity: 90, discipline: 25 },
@@ -477,6 +491,23 @@ async function test(name) {
     await select('#m-group', '1');
     await tap('#m-chart-panel summary');
     await check(() => document.querySelector('#m-chart-summary').textContent.includes('of 600'));
+    await tab('settings');
+    await tap('#m-current-copy');
+    assert.equal(await tick(),0);
+    assert.equal(await p.inputValue('#m-engine'),'command-v1');
+    assert.equal(await p.inputValue('#m-gen-0'),'fair');
+    assert.equal(await p.inputValue('#m-gen-1'),'fair');
+    assert.ok(await p.isHidden('#m-current-copy'));
+    await tab('replay');
+    const copy=await download('#m-export');
+    assert.ok((await get('#m-build')).includes('Command trial · 3.' + copy.mission.revision + ' ·'));
+    assert.equal(copy.mission.revision,migrated.mission.revision);
+    assert.deepEqual(copy.mission.orders,contrast.mission.orders);
+    assert.deepEqual(copy.formations,contrast.formations);
+    assert.deepEqual(copy.commanders,contrast.commanders);
+    assert.equal(copy.seed,contrast.seed);
+    assert.deepEqual(await download('#m-branch-json'),contrast);
+    info.rulesCopy = true;
     info.contrast = true;
     console.log(name, 'loaded 10k opposing styles and verified slot ownership controls');
     await p.goto(url + '?mission=court&local');

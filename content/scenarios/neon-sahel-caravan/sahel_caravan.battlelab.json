@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_b2_sahel_caravan",
+  "name": "Sahel Caravan (Mounted Relay)",
+  "description": "Opt-in medieval West African textile rider and caparisoned mount kit in a moving mounted relay.",
+  "era": "Fictional medieval",
+  "seed": 490201,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 490202,
+    "hillHeight": 0.12,
+    "forestDensity": 0.04,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Sahel Caravan",
+      "factionId": "steppe_nomads",
+      "primaryColor": "#d97706",
+      "secondaryColor": "#fef3c7"
+    },
+    {
+      "id": 1,
+      "name": "Steppe Outriders",
+      "factionId": "cobalt_club",
+      "primaryColor": "#1d4ed8",
+      "secondaryColor": "#dbeafe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "sc_1",
+      "name": "Caravan Riders 1",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 36,
+      "x": -45,
+      "z": 80,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "sc_2",
+      "name": "Caravan Riders 2",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 36,
+      "x": 45,
+      "z": 80,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "sc_o1",
+      "name": "Outriders 1",
+      "armyId": 1,
+      "unitType": "cavalry",
+      "count": 36,
+      "x": -45,
+      "z": -80,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "sc_o2",
+      "name": "Outriders 2",
+      "armyId": 1,
+      "unitType": "cavalry",
+      "count": 36,
+      "x": 45,
+      "z": -80,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "control",
+    "seconds": 420,
+    "sustain": 25,
+    "x": 0,
+    "z": 0,
+    "radius": 32,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 12,
+    "authored": "2026-12-16"
+  },
+  "historicalNote": {
+    "facts": [
+      "Cosmetic mounted kit inspired by 14th-16th c. Kanem-Bornu / Hausa quilted textile horse trappings and indigo-dyed cotton robes."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Visual references: British Museum / Horniman Hausa-Kanuri quilted horse trappings (lifidi); Mali terracotta equestrian figures (13th-15th c.)."
+    ],
+    "abstractions": [
+      "Avoids combining unrelated ceremonial designs; uses stock V3 cavalry roles."
+    ]
+  }
+}

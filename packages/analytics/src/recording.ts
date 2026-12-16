@@ -2,6 +2,7 @@ import {
   labels,
   intentLabel,
   currentWidth,
+  withdrawalExits,
   resultText,
   type BattleSimulation,
   type Entry,
@@ -75,6 +76,7 @@ function observe(w: BattleSimulation) {
     present: [...b.present],
     inside: [...b.inside],
     arrived: [...b.arrived],
+    ...(w.mission!.spec.kind === 'withdraw' ? { withdrawn: [...b.withdrawn] } : {}),
     leader: b.leader,
     held: b.held,
     claims: [...b.claims],
@@ -93,7 +95,7 @@ type Sample = ReturnType<typeof observe>;
 /** An in-memory observation segment. No actor, checkpoint, engine, raw orders or
  * RNG state can be recovered from the recording. Only the worker writes here. */
 export class Recorder {
-  readonly interval: number;
+  interval: number;
   private readonly samples: Sample[] = [];
   private readonly events: Entry[] = [];
   private last: number;
@@ -118,6 +120,19 @@ export class Recorder {
     while (i > 0 && tail[i - 1].tick === w.tick) i--;
     for (; i < tail.length; i++) this.events.push({ ...tail[i] });
     if (this.events.length > REVIEW_EVENTS) this.events.splice(0, this.events.length - REVIEW_EVENTS);
+    if ((w.tick - this.start) % this.interval !== 0) return;
+    // No time limit in last-side-standing games. Keep the opening and a
+    // uniform history inside the same motion budget, even after a long run.
+    if (
+      w.mission!.spec.kind === 'deathmatch' &&
+      this.samples.length &&
+      (this.samples.length + 2) * this.samples[0].buffer.byteLength > MOTION_BYTES
+    ) {
+      this.interval *= 2;
+      const count = Math.ceil(this.samples.length / 2);
+      for (let j = 1; j < count; j++) this.samples[j] = this.samples[j * 2];
+      this.samples.length = count;
+    }
     if ((w.tick - this.start) % this.interval === 0) this.samples.push(observe(w));
   }
   truncate(tick: number) {
@@ -145,7 +160,7 @@ export class Recorder {
       objective: MISSION_NAMES[m.spec.kind],
       kind: m.spec.kind,
       sustain: m.spec.sustain,
-      duration: m.spec.seconds,
+      duration: m.spec.kind === 'deathmatch' ? w.tick / 20 : m.spec.seconds,
       roster: [...s.initial],
       armies: w.scenario.armies.map((a) => ({ name: a.name, color: a.primaryColor })),
       groups: w.formations.map((f) => ({
@@ -155,7 +170,8 @@ export class Recorder {
         crews: s.groups[f.index].crews.length,
         role: s.groups[f.index].profile.role,
       })),
-      zones: s.score.zones.map(({ x, z, radius }) => ({ x, z, radius })),
+      zones: m.spec.kind === 'withdraw' ? [] : s.score.zones.map(({ x, z, radius }) => ({ x, z, radius })),
+      ...(m.spec.kind === 'withdraw' ? { exits: withdrawalExits(w) } : {}),
       walls: t.fortifications.map(({ x0, x1, z0, z1, id }) => ({ x0, x1, z0, z1, id })),
       blocks: t.blocks.map(({ x, z, halfX, halfZ }) => ({ x, z, halfX, halfZ })),
       width: t.width,
@@ -170,7 +186,7 @@ export class Recorder {
       riverWidth: t.riverHalfWidth * 2,
       groupStride: GROUP_FIELDS,
       crewStride: CREW_FIELDS,
-      intents: intents.map((k) => intentLabel(k, m.spec.kind === 'occupation')),
+      intents: intents.map((k) => intentLabel(k, m.spec.kind === 'occupation', m.spec.kind === 'deathmatch')),
       frames,
       events: this.events.filter((e) => e.tick <= w.tick),
     };

@@ -35,6 +35,7 @@ export interface Crew {
 }
 export interface Company {
   field?: import('./fieldState.js').FieldGroup;
+  rally?: import('./rally.js').RallyState;
   profile: Profile;
   homeX: number;
   homeZ: number;
@@ -254,7 +255,8 @@ export interface Entry {
     | 'blocked'
     | 'reject'
     | 'tag'
-    | 'recovered';
+    | 'recovered'
+    | 'rally';
   text: string;
 }
 export function initialState(groups: Company[], initial: Pair, spec: Mission) {
@@ -303,6 +305,8 @@ export interface Report {
 }
 export type MissionState = ReturnType<typeof initialState> & {
   command?: import('./fieldState.js').Headquarters;
+  generalDecision?: import('./armyGeneral.js').GeneralDecisionState;
+  rallyCounts?: import('./rally.js').RallyCounts;
 };
 
 export function record(s: MissionState, tick: number, group: number, kind: Entry['kind'], text: string) {

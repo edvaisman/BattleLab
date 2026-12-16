@@ -18,7 +18,7 @@ import { RIDER_ROWS } from './MountedModels.js';
 
 export type MongolRole = 'mongol_outrider' | 'mongol_warden';
 
-interface MountedPart {
+export interface MountedPart {
   geo: THREE.BufferGeometry;
   bone: 'horseBody' | 'horseHead' | 'flLeg' | 'frLeg' | 'blLeg' | 'brLeg' | 'riderTorso' | 'riderHead' | 'riderArm' | 'mane';
   uvRect: [number, number, number, number];
@@ -251,8 +251,7 @@ function sampleMountedPoint(
   return [rx, Math.max(0, ry), rz];
 }
 
-function buildMongolLod(role: MongolRole, lod: number, atlas: THREE.DataTexture, hair: THREE.DataTexture): Model {
-  const parts = buildMongolParts(role, lod);
+export function bakeRiderParts(parts: MountedPart[], atlas: THREE.DataTexture, hair: THREE.DataTexture): Model {
   let totalVerts = 0;
   let totalIndices = 0;
   const cached: {
@@ -340,5 +339,5 @@ function buildMongolLod(role: MongolRole, lod: number, atlas: THREE.DataTexture,
 
 export function buildMongolKit(role: MongolRole): Model[] {
   const { atlas, hair } = createMongolAtlas(role);
-  return [0, 1, 2].map((lod) => buildMongolLod(role, lod, atlas, hair));
+  return [0, 1, 2].map((lod) => bakeRiderParts(buildMongolParts(role, lod), atlas, hair));
 }

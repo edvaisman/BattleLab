@@ -1,6 +1,7 @@
 import { sine, cosine } from './numeric.js';
 import {
   fieldProfile,
+  UNIT_CATALOG,
   DIRECTIVES,
   MAX_JSON_BYTES,
   type Directive,
@@ -17,6 +18,7 @@ import {
 import { updateCrews, shareTokens } from './platforms.js';
 import {
   inZone,
+  exitBounds,
   plazaX,
   updateClaims,
   scoreTick,
@@ -38,6 +40,7 @@ import { Passing } from './passing.js';
 import { adaptShape } from './shape.js';
 import { Council, profile } from './policy.js';
 import { company, initialState, record, type MissionState } from './state.js';
+import { createRallyState, initialRallyCounts, isRecoveringOrReforming, rallyEnabled, refreshLiveRallyCounts } from './rally.js';
 
 /** A lone runner cannot operate a whole entrance in a large game. The
  * threshold never exceeds the number of people who could still arrive. */
@@ -75,7 +78,12 @@ function start(w: BattleSimulation, m: Mission) {
     } else if (m.district) {
       x = m.x + lane * Math.min(m.radius * 0.65, 11);
     }
-    if (m.kind !== 'plazas' && place.stance === 'hold' && inZone(m, place.x, place.z)) {
+    if (m.kind === 'deathmatch') {
+      // Start on separate routes across the board. Use our own deployment
+      // and the public street grid, never the other side's starting slots.
+      x = m.district ? Math.round(place.x / 60) * 60 : place.x * 0.52;
+      z = -(Math.sign(place.z) || (a ? -1 : 1)) * (m.district ? 60 : 40);
+    } else if (m.kind !== 'plazas' && place.stance === 'hold' && inZone(m, place.x, place.z)) {
       x = place.x;
       z = place.z;
     }
@@ -86,6 +94,7 @@ function start(w: BattleSimulation, m: Mission) {
       g.profile = p;
       g.field = createFieldGroup(place, g);
     }
+    if (rallyEnabled(m)) g.rally = createRallyState();
     g.post = post;
     for (let j = 0; j < f.initialCount; j++) {
       const id = f.startAgentIdx + j;
@@ -98,8 +107,9 @@ function start(w: BattleSimulation, m: Mission) {
     }
     return g;
   });
-  reserveGround(w, m, groups);
+  if (m.kind !== 'deathmatch') reserveGround(w, m, groups);
   const s: MissionState = initialState(groups, initial, m);
+  if (rallyEnabled(m)) s.rallyCounts = initialRallyCounts();
   if (m.kind === 'reinforce' || m.kind === 'escort') {
     const index = w.formations.findIndex(
       (f) =>
@@ -119,11 +129,22 @@ function start(w: BattleSimulation, m: Mission) {
   }
   return s;
 }
+/** Keep the visible foot rig and collision footprint in sync. Reuse the
+ * original member ids, slots and home exits on both sides of a dismount. */
+export function syncRiderFootprint(w: BattleSimulation, f: Group, riding: boolean) {
+  const radius = UNIT_CATALOG[riding ? f.unitType : 'light_infantry'].radius;
+  const end = f.startAgentIdx + f.initialCount;
+  for (let i = f.startAgentIdx; i < end; i++) w.kinematicsB[4 * i + 2] = radius;
+}
+
 export class MissionRules {
   current: MissionState;
   readonly flags: Uint8Array;
   readonly passing: Passing;
   readonly carried: Uint8Array;
+  /** Presentation evidence only. Each pair is the last obstructed action
+   * and last barrier stop. Never read by decisions or captured in saves. */
+  readonly coverTicks: Int32Array;
   private readonly game: MarkerGame | CommandCombat;
   private readonly council = new Council();
   constructor(
@@ -133,6 +154,7 @@ export class MissionRules {
     this.passing = new Passing(w.agentCount);
     this.flags = new Uint8Array(w.agentCount);
     this.carried = new Uint8Array(w.agentCount);
+    this.coverTicks = new Int32Array(w.formations.length * 2).fill(-1);
     this.game = spec.engine ? new CommandCombat(w.agentCount) : new MarkerGame(w.agentCount);
     this.current = start(w, spec);
     this.count(w, false);
@@ -142,6 +164,7 @@ export class MissionRules {
   }
   restore(s: MissionState, flags: Uint8Array) {
     this.current = structuredClone(s);
+    this.coverTicks.fill(-1);
     this.flags.set(flags);
     this.refreshSeats();
   }
@@ -160,6 +183,7 @@ export class MissionRules {
       orders.length >= 512 ||
       !f.aliveCount ||
       f.isRouting ||
+      isRecoveringOrReforming(this.current.groups[index]) ||
       !DIRECTIVES.includes(order) ||
       (order.startsWith('plaza-') && this.spec.kind !== 'plazas' && this.spec.kind !== 'occupation') ||
       orders.some((o) => o.tick === w.tick + 1 && o.group === f.id && o.order === 'leave')
@@ -266,6 +290,7 @@ export class MissionRules {
     f.moraleBand = f.isRouting ? 'routing' : f.morale < 0 ? 'wavering' : f.morale < 8 ? 'shaken' : 'steady';
     if (g.riding && f.avgStamina < 0.16) {
       g.riding = false;
+      syncRiderFootprint(w, f, false);
       record(this.current, w.tick, f.index, 'mobility', 'Riders continue on foot with the same headcount');
     }
   }
@@ -306,10 +331,7 @@ export class MissionRules {
       if (g.field) g.field.inside = 0;
       wards?.fill(0);
       let eligible = 0;
-      const exit =
-        f.isRouting && t.enclosure && t.insideFort(g.homeX, g.homeZ)
-          ? t.enclosure.rearZ + 12
-          : Math.sign(g.homeZ || (side === 0 ? 1 : -1)) * (t.halfD - 13);
+      const exit = exitBounds(t, f, g, f.isRouting);
       for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
         const life = unpackLifecycle(w.identityPacked[i]);
         if (life > LifecycleState.ROUTING) continue;
@@ -322,9 +344,11 @@ export class MissionRules {
         )
           busy = true;
         if (life === LifecycleState.ROUTING) {
+          const canExit = !rallyEnabled(m) || g.rally?.phase === 'withdrawn';
           if (
-            Math.abs(z - exit) < Math.max(8, f.depth * 0.7) &&
-            Math.abs(x - g.homeX) < Math.max(12, f.width)
+            canExit &&
+            Math.abs(z - exit.z) < exit.halfZ &&
+            Math.abs(x - exit.x) < exit.halfX
           ) {
             w.identityPacked[i] = withLifecycle(w.identityPacked[i], LifecycleState.WITHDRAWN);
             f.aliveCount--;
@@ -335,7 +359,11 @@ export class MissionRules {
             f.routingCount = Math.max(0, f.routingCount - 1);
             continue;
           }
-          score.present[side]++;
+          if (m.kind !== 'deathmatch') score.present[side]++;
+          continue;
+        }
+        if (isRecoveringOrReforming(g)) {
+          if (m.kind !== 'deathmatch') score.present[side]++;
           continue;
         }
         score.present[side]++;
@@ -352,6 +380,7 @@ export class MissionRules {
           if (this.carried[i] || f.isRouting) continue;
           eligible++;
         }
+        if (!score.zones.length) continue;
         const zi = wards
           ? wardIndex(x, z)
           : score.zones.length === 1
@@ -387,6 +416,7 @@ export class MissionRules {
         if (establishWard(g, here, w.tick)) score.zones[here].ward!.groups[side]++;
       }
     }
+    if (rallyEnabled(m)) score.recoverable = refreshLiveRallyCounts(w, s);
     s.stripNeeded = active ? stripMinimum(mobile, claim.length) : 0;
     s.gateCount = strip;
     if (!advance) {

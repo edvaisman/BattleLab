@@ -1,7 +1,11 @@
 import type { Mission } from '@battlelab/scenario-schema';
+import type { BattlefieldTerrain } from '@battlelab/terrain';
+import type { BattleSimulation } from '../BattleSimulation.js';
+import type { FormationRuntimeState } from '../types.js';
 
 export type Pair = [number, number];
 export type EndReason =
+  | 'last-standing'
   | 'capture'
   | 'denied'
   | 'passage'
@@ -34,6 +38,7 @@ export interface Score {
   arrived: Pair;
   present: Pair;
   eligibleGroups?: Pair;
+  recoverable?: Pair;
   peak: Pair;
   withdrawn: Pair;
   zones: Zone[];
@@ -91,7 +96,7 @@ export function newScore(m?: Mission): Score {
             leader: -1 as const,
             ward: { groups: [0, 0] as Pair, held: 0 },
           }))
-        : m
+        : m && m.kind !== 'deathmatch'
           ? (m.kind === 'plazas' ? plazaX : [m.x]).map((x) => ({
               x,
               z: m.z,
@@ -144,6 +149,44 @@ export function updateClaims(s: Score, m?: Mission) {
     if (l !== -1) s.claims[l]++;
   }
 }
+/** Scoring, movement and presentation share the same home exits. The
+ * ordinary rendezvous used before departure never scores this objective. */
+export function exitBounds(
+  t: BattlefieldTerrain,
+  f: Pick<FormationRuntimeState, 'armyId' | 'width' | 'depth'>,
+  g: { homeX: number; homeZ: number },
+  leaving = true,
+) {
+  const z =
+    leaving && t.enclosure && t.insideFort(g.homeX, g.homeZ)
+      ? t.enclosure.rearZ + 12
+      : Math.sign(g.homeZ || (f.armyId === 0 ? 1 : -1)) * (t.halfD - 13);
+  return { x: g.homeX, z, halfX: Math.max(12, f.width), halfZ: Math.max(8, f.depth * 0.7) };
+}
+
+/** Clip the drawn portion of each exit to the board. */
+export function withdrawalExits(w: BattleSimulation) {
+  const t = w.terrain,
+    m = w.mission;
+  if (m?.spec.kind !== 'withdraw') return [];
+  return w.formations
+    .filter((f) => !f.armyId)
+    .map((f) => {
+      const b = exitBounds(t, f, m.current.groups[f.index]);
+      const left = Math.max(-t.halfW, b.x - b.halfX);
+      const right = Math.min(t.halfW, b.x + b.halfX);
+      const north = Math.max(-t.halfD, b.z - b.halfZ);
+      const south = Math.min(t.halfD, b.z + b.halfZ);
+      return {
+        group: f.index,
+        x: (left + right) / 2,
+        z: (north + south) / 2,
+        halfX: (right - left) / 2,
+        halfZ: (south - north) / 2,
+      };
+    });
+}
+
 export const withdrawAt = (m: Mission) => Math.round((m.seconds * 20) / 3);
 export function objectiveLeader(s: Score, m: Mission): Leader {
   const [a, b] = s.inside;
@@ -165,6 +208,17 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
     s.winner = side;
     s.reason = reason;
   }
+  if (m.kind === 'deathmatch') {
+    // Only members still in play count. Evaluate both sides on the same
+    // completed tick. No objective, deadline or survivor-count tiebreak.
+    // A brief break in contact is not elimination. Recovery has a finite
+    // window and permanent departures never prolong the match.
+    const [red, blue] = s.present;
+    if ((!red && s.recoverable?.[0]) || (!blue && s.recoverable?.[1])) return;
+    if (!red && !blue) return finish(2, 'disengaged');
+    if (!red || !blue) return finish(red ? 0 : 1, 'last-standing');
+    return;
+  }
   s.peak[0] = Math.max(a, s.peak[0]);
   s.peak[1] = Math.max(b, s.peak[1]);
   if (m.kind === 'occupation') {
@@ -175,12 +229,13 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
     s.leader = current;
     if (s.held >= m.sustain * 20) return finish(0, 'occupation');
     const [visitors, home] = s.eligibleGroups!;
+    const [recVisitors, recHome] = s.recoverable ?? [0, 0];
     const defending = s.zones.some((z) => z.ward!.groups[1] > 0);
-    // A side must still occupy the town to win. End a resolved game when
-    // the other side can no longer field the groups needed to contest it.
-    if (!home && visitors < 3) return finish(2, 'insufficient');
-    if (!home && current === 0) return finish(0, 'unopposed');
-    if (visitors < 3 && defending) return finish(1, 'protected');
+    // A side must still occupy the town to win. Only bounded recoverable groups
+    // can postpone elimination; once none remain, end the resolved game cleanly.
+    if (!(home + recHome) && visitors + recVisitors < 3) return finish(2, 'insufficient');
+    if (!(home + recHome) && current === 0) return finish(0, 'unopposed');
+    if (visitors + recVisitors < 3 && defending) return finish(1, 'protected');
     if (tick >= m.seconds * 20)
       return defending ? finish(1, 'denied') : finish(2, a || b ? 'expired' : 'empty');
     return;
@@ -207,6 +262,7 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
   return finish(2, current === -1 ? 'contested' : 'expired');
 }
 export const resultText: Record<EndReason, string> = {
+  'last-standing': 'Only one side still has active members on the field.',
   insufficient: 'Neither side has enough groups left to claim the town.',
   unopposed: 'The visitors secured three wards and no defending squad could still contest them.',
   protected: 'The garrison still occupies the town and too few visiting groups remain to hold three wards.',

@@ -1,5 +1,5 @@
 import type { BattleSimulation } from '../BattleSimulation.js';
-import { LifecycleState, unpackArmyId, unpackLifecycle } from '../types.js';
+import { LifecycleState, unpackArmyId, unpackFormationIdx, unpackLifecycle } from '../types.js';
 import { distance2 } from './numeric.js';
 const active = (w: BattleSimulation, i: number) =>
   unpackLifecycle(w.identityPacked[i]) === LifecycleState.ALIVE && !w.mission?.carried[i];
@@ -62,6 +62,8 @@ export function advanceFlights(
       }
     });
     if (other !== -1) resolve(other, source, -dx, -dz, meta[k + 2]);
+    else if (time <= 1 && w.mission && source >= 0 && source < w.agentCount)
+      w.mission.coverTicks[2 * unpackFormationIdx(w.identityPacked[source]) + 1] = w.tick;
     if (time <= 1 || meta[k] + dt + 1e-7 >= meta[k + 1]) continue;
     const out = write * 3;
     w.projPrev[out] = x;

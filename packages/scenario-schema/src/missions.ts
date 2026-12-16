@@ -19,6 +19,7 @@ export const MISSION_NAMES: Record<Mission['kind'], string> = {
   passage: 'Reach the exit',
   plazas: 'Control three squares',
   occupation: 'Defend the town',
+  deathmatch: 'Last side standing',
   escort: 'Escort the cart',
   reinforce: 'Bring in reserves',
   withdraw: 'Leave the field',

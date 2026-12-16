@@ -12,3 +12,7 @@ export * from './FieldStandardsKit.js';
 export * from './MarinePlatoonKit.js';
 export * from './MongolRidersKit.js';
 export * from './FlightView.js';
+export * from './CoverTruthView.js';
+export * from './SquadFollowView.js';
+export { outfits, outfitKeys, isTravellingKit } from './TravellingKits.js';
+export type { AppearanceCast } from './Crowd.js';

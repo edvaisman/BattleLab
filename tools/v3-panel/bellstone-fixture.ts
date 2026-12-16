@@ -29,6 +29,9 @@ export function bellstone(count: OpponentCount = 1000, variant: Variant = 'squar
   const peer = count === 40;
   const s = createMission('relay', peer ? { opponent: 'peer' } : { opponent: 'mounted', opponents: count });
   const m = s.mission!;
+  // This tool reproduces the archived Bellstone comparison and its nine
+  // published JSON files. Fresh games use the current revision via newGame.
+  m.revision = 11;
   const arrival = variant.startsWith('arrival');
   const woodland = variant === 'grove' || variant === 'clearing';
   if (woodland) {

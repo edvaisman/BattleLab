@@ -15,16 +15,23 @@
   <section id="mission-overview">
     <div class="m-row"><strong id="m-kind"></strong><time id="m-time"></time></div>
     <p id="m-rule"></p>
+    <a id="m-pair" target="_blank" rel="noopener" hidden></a>
     <p id="m-command" class="m-caption" hidden></p>
+    <div id="m-general-decisions" class="m-caption" hidden></div>
+    <p id="m-rallies" class="m-caption" hidden></p>
     <label id="m-cast-field" hidden>
       Unit appearance
       <select id="m-cast">
         <option value="stock">Original models</option>
-        <option value="marine_platoon">Marine platoon · Squad badges</option>
-        <option value="mongol_host">Mongol riders</option>
-        <option value="bellstone">Marines and Mongol riders</option>
       </select>
     </label>
+    <label id="m-outfit-field" hidden>
+      Show outfit on
+      <select id="m-outfit-side"></select>
+    </label>
+    <label class="m-cover-toggle"><input type="checkbox" id="m-cover" />Show cover and solid blocks</label>
+    <p class="m-caption" id="m-cover-key" hidden></p>
+    <a id="m-open-field" hidden target="_blank" rel="noopener"></a>
     <label>Marker trails
       <select id="m-trails">
         <option value="off">Off</option>
@@ -82,6 +89,13 @@
       <label>Group<select id="m-group"></select></label>
       <button type="button" id="m-focus">Show on field</button>
     </div>
+    <div id="m-chips" aria-label="Group shortcuts"></div>
+    <div class="m-actions">
+      <button type="button" id="m-track-group">Track group</button>
+      <button type="button" id="m-follow-group">Follow group</button>
+    </div>
+    <p class="m-caption">Blue dots track active members. Trails sample at least four ticks apart. Gold lines link roster pairs. Cyan points toward the assigned destination. Pan to leave follow.</p>
+    <p id="m-cover-result" class="m-caption" hidden></p>
     <div class="m-decision">
       <span id="m-role"></span>
       <h3 id="m-order"></h3>
@@ -148,10 +162,24 @@
     <p id="m-readonly" hidden>Reset to edit the current setup. Save the replay first to keep your orders.</p>
     <fieldset id="m-environment">
       <legend>Objective and time</legend>
+      <div id="m-copy-options" hidden>
+        <p class="m-caption" id="m-compatibility"></p>
+        <button id="m-current-copy" type="button" class="m-wide">Try current rules on a copy</button>
+      </div>
       <div class="m-fields">
         <label>Rules<select id="m-engine">
           <option value="command-v1">Command trial</option>
           <option value="fixture">Marker fixture</option>
+        </select></label>
+        <label>Side A general<select id="m-gen-0">
+          <option value="legacy">Current commander</option>
+          <option value="full-board">AI general · Full board</option>
+          <option value="fair">AI general · Fair (reports only)</option>
+        </select></label>
+        <label>Side B general<select id="m-gen-1">
+          <option value="legacy">Current commander</option>
+          <option value="full-board">AI general · Full board</option>
+          <option value="fair">AI general · Fair (reports only)</option>
         </select></label>
         <label>Win condition<select id="m-goal"></select></label>
         <label
@@ -183,7 +211,8 @@
       <button id="m-apply" class="m-wide" type="button">Apply setup</button>
     </fieldset>
     <div class="m-rule-line"></div>
-    <h3>Load a fresh scenario</h3>
+    <button type="button" class="m-wide" id="m-new">New battle…</button>
+    <details id="m-variants"><summary>More preset variants</summary>
     <div class="m-fields">
       <label>Scenario<select id="m-preset"></select></label>
       <label>Variant<select id="m-size"></select></label>
@@ -196,13 +225,14 @@
       Loading replaces the current game. The roster stays the same across devices. Large games can play slower
       than real time.
     </p>
+    </details>
   </section>
   <section id="mission-replay" hidden>
-    <h3>Local checkpoint</h3>
+    <h3>Continue this match</h3>
     <p id="m-recovery"></p>
     <div class="m-actions">
       <button id="m-save" type="button">Save now</button>
-      <button id="m-resume" type="button">Restore</button>
+      <button id="m-resume" type="button">Continue</button>
     </div>
     <p class="m-caption">
       One slot in this browser. Playing saves about every six seconds and on pause. Restoring starts a new
@@ -216,7 +246,18 @@
       <button type="button" id="m-old-setup">Save earlier JSON</button>
       <div class="m-rule-line"></div>
     </div>
-    <h3>Take the replay with you</h3>
+    <div id="m-branches" hidden>
+      <h3>Earlier timelines</h3>
+      <label>Previous run<select id="m-branch"></select></label>
+      <p class="m-caption">This tab keeps the last eight branches. Save JSON to keep one after closing the tab.</p>
+      <div class="m-actions">
+        <button id="m-branch-json" type="button">Save earlier run</button>
+        <button id="m-branch-load" type="button">Replay earlier run</button>
+      </div>
+      <div class="m-rule-line"></div>
+    </div>
+    <h3>Replay from the start</h3>
+    <p id="m-reentry-replay" class="m-caption"></p>
     <p id="m-tape"></p>
     <div class="m-actions">
       <button id="m-export" type="button">Save JSON</button>
@@ -252,6 +293,7 @@
     </p>
     <div class="m-rule-line"></div>
     <h3>Watch without running the simulation</h3>
+    <p id="m-reentry-recording" class="m-caption"></p>
     <div class="m-actions"><button id="m-recording" type="button">Save movement recording</button></div>
     <p class="m-caption">
       One offline HTML file with group paths, platform positions, control counts and recent decisions. Covers

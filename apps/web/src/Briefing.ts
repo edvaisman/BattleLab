@@ -160,7 +160,7 @@ export class Briefing {
     } else this.open(innerHeight > 530);
     get('brief-readonly').hidden = !locked;
     get('brief-restore').hidden = locked || !this.current?.commanders;
-    get('briefing')
+    get('brief-content')
       .querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')
       .forEach((node) => (node.disabled = locked));
   }

@@ -56,9 +56,16 @@ export interface Observation {
   stationed?: boolean;
   outerPost?: boolean;
   deferReform?: boolean;
+  morale?: number;
+  rallyEnabled?: boolean;
+  rallyRallies?: number;
+  rallyLastBreakCount?: number;
+  rallyCooldownUntil?: number;
+  rallyMinPeople?: number;
 }
 export interface Proposal {
   order: Intent;
+  breakCause?: Exclude<import('./rally.js').BreakCause, 'player'>;
   reason: string;
   tick: number;
 }
@@ -78,7 +85,8 @@ export const labels: Record<Intent, string> = {
   relay: 'Send markers',
   wait: 'Wait for orders',
 };
-export function intentLabel(order: Intent, town: boolean) {
+export function intentLabel(order: Intent, town: boolean, deathmatch = false) {
+  if (deathmatch && order === 'contest') return 'Engage';
   return town && order === 'contest' ? 'Contest the ward' : labels[order];
 }
 // Use the same physical criterion to decide when a pause may end and to
@@ -114,6 +122,7 @@ export function player(order: Directive, tick: number): Proposal | null {
 type Rate = (o: Observation) => number;
 interface Candidate {
   order: Intent;
+  breakCause?: Proposal['breakCause'];
   reason: string;
   rate: Rate;
 }
@@ -255,13 +264,35 @@ const candidates: readonly Candidate[] = [
   { order: 'wait', reason: 'Await release by the general', rate: (o) => (o.reserve ? 0.92 : 0) },
   {
     order: 'leave',
+    breakCause: 'exhausted',
     reason: 'Independent support pieces have played their last marker',
     rate: (o) => (o.exhaustedRole && !o.reserve && !o.defending ? 0.95 : 0),
   },
   {
     order: 'leave',
+    breakCause: 'pressure',
+    reason: 'Cohesion and morale broke under pressure',
+    rate: (o) =>
+      o.rallyEnabled &&
+      o.morale !== undefined &&
+      o.tick >= (o.rallyCooldownUntil ?? 0) &&
+      o.morale <= -11 &&
+      o.fraction < 0.78 &&
+      (o.pressured || o.strain > 0.42)
+        ? 0.97
+        : 0,
+  },
+  {
+    order: 'leave',
     reason: 'Too few members remain to continue',
-    rate: (o) => (o.fraction < 0.24 - o.aggression * 0.0014 ? 0.99 : 0),
+    rate: (o) => {
+      if (!o.rallyEnabled) return o.fraction < 0.24 - o.aggression * 0.0014 ? 0.99 : 0;
+      if (o.rallyMinPeople !== undefined && o.people < o.rallyMinPeople) return 0.99;
+      if (o.fraction >= 0.24 - o.aggression * 0.0014) return 0;
+      if ((o.rallyRallies ?? 0) === 0) return 0.99;
+      if (o.tick < (o.rallyCooldownUntil ?? 0)) return 0;
+      return o.people <= Math.floor((o.rallyLastBreakCount ?? o.people) * 0.8) ? 0.99 : 0;
+    },
   },
 ];
 
@@ -296,7 +327,10 @@ export class Council {
     this.engine.arbitrate();
     this.engine.owner = null;
     const win = vote.choice;
-    return win ? { order: win.order, reason: win.reason, tick: o.tick } : null;
+    if (!win) return null;
+    const proposal: Proposal = { order: win.order, reason: win.reason, tick: o.tick };
+    if (win.breakCause) proposal.breakCause = win.breakCause;
+    return proposal;
   }
 }
 

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
-import { LifecycleState, unpackLifecycle, type BattleSimulation } from '@battlelab/simulation-core';
+import { LifecycleState, unpackLifecycle, withdrawalExits, type BattleSimulation } from '@battlelab/simulation-core';
 import type { DisplayMotion } from './DisplayMotion.js';
+import { sceneLandmark } from './SceneLandmark.js';
 import { MarketBuildings } from './MarketBuildings.js';
 import { resolveObjectiveFlagPalette } from './FieldStandardsKit.js';
 import { DistrictCartKit, type CartPose } from './DistrictCartKit.js';
@@ -37,7 +38,9 @@ function perimeter(sim: BattleSimulation) {
   const n = 144,
     positions: number[] = [],
     indices: number[] = [];
-  for (const m of sim.mission!.current.score.zones) {
+  const exits = withdrawalExits(sim);
+  const shapes = exits.length ? exits : sim.mission!.current.score.zones;
+  for (const m of shapes) {
     const base = positions.length / 3;
     for (let i = 0; i <= n; i++) {
       const a = (i * TAU) / n;
@@ -45,10 +48,12 @@ function perimeter(sim: BattleSimulation) {
         dz = Math.sin(a);
       // n is divisible by eight so the projection includes all four corners.
       // The outer edge coincides with the exact street boundary used by scoring.
-      const scale = wards ? Math.max(Math.abs(dx), Math.abs(dz)) : 1;
-      for (const r of [m.radius - (wards ? 0.72 : Math.max(0.59, m.radius * 0.023)), m.radius]) {
-        const x = m.x + (r * dx) / scale,
-          z = m.z + (r * dz) / scale;
+      const exit = 'halfX' in m;
+      const scale = wards || exit ? Math.max(Math.abs(dx), Math.abs(dz)) : 1;
+      const stroke = wards || exit ? 0.72 : Math.max(0.59, m.radius * 0.023);
+      for (const inset of [stroke, 0]) {
+        const x = m.x + ((exit ? m.halfX : m.radius) - inset) * dx / scale,
+          z = m.z + ((exit ? m.halfZ : m.radius) - inset) * dz / scale;
         positions.push(x, sim.terrain.getHeight(x, z) + (wards ? 0.16 : 0.35), z);
       }
       if (i) {
@@ -74,13 +79,15 @@ function perimeter(sim: BattleSimulation) {
     polygonOffsetUnits: -1,
   });
   const result = new THREE.Mesh(geometry, material);
-  result.name = wards ? 'Town ward boundaries' : 'Objective perimeter';
+  result.visible = positions.length > 0;
+  result.name = wards ? 'Town ward boundaries' : exits.length ? 'Home exits' : 'Objective perimeter';
   return result;
 }
 export class MissionView {
   readonly group = new THREE.Group();
   readonly circle;
   readonly buildings: MarketBuildings;
+  readonly landmark: ReturnType<typeof sceneLandmark>;
   readonly guards: Batch;
   readonly transports: Batch;
   readonly cartKit?: DistrictCartKit;
@@ -106,8 +113,11 @@ export class MissionView {
     this.platforms = groups.reduce((n, g) => n + g.crews.length, 0);
     this.circle = perimeter(w);
     this.colors = w.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
-    this.buildings = new MarketBuildings(w.terrain.blocks, (x, z) => w.terrain.getHeight(x, z), {
-      bellstone: w.mission!.spec.kind === 'occupation' || w.scenario.id === 'neon_bellstone_watch_250',
+    this.landmark = sceneLandmark(w.scenario.id, w.terrain);
+    if (this.landmark) this.group.add(this.landmark.art.group);
+    const blocks = w.terrain.blocks.filter(b => b !== this.landmark?.replaced);
+    this.buildings = new MarketBuildings(blocks, (x, z) => w.terrain.getHeight(x, z), {
+      bellstone: w.mission!.spec.kind === 'occupation' || w.scenario.id.includes('bellstone'),
     });
     this.transports = boxes(this.platforms * 10, 'Crewed platforms');
     if (this.platforms > 0) {
@@ -172,7 +182,7 @@ export class MissionView {
     const t = w.terrain,
       m = w.mission!.spec,
       s = w.mission!.current,
-      zones = s.score.zones;
+      zones = m.kind === 'withdraw' ? [] : s.score.zones;
     const key = zones.reduce((v, z) => v * 4 + (z.ward?.groups.every(Boolean) ? 3 : z.leader + 1), 0);
     if (this.lastOwner !== key) {
       this.lastOwner = key;
@@ -352,6 +362,7 @@ export class MissionView {
   }
   dispose() {
     this.group.removeFromParent();
+    this.landmark?.art.dispose();
     this.buildings.dispose();
     this.cartKit?.dispose();
     this.periodCartKit?.dispose();

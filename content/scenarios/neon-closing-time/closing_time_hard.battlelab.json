@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_d4_closing_time_hard",
+  "name": "Closing Time (Curfew Rush)",
+  "description": "Tighter curfew variant increasing Market Wardens from 28 to 44 across the 24-block town.",
+  "era": "Fictional modern",
+  "seed": 510401,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 510402,
+    "hillHeight": 0,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Evening Couriers",
+      "factionId": "lumen_club",
+      "primaryColor": "#ea580c",
+      "secondaryColor": "#ffedd5"
+    },
+    {
+      "id": 1,
+      "name": "Market Wardens",
+      "factionId": "cobalt_club",
+      "primaryColor": "#1e40af",
+      "secondaryColor": "#dbeafe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "ct_v1",
+      "name": "Courier West",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -60,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "ct_v2",
+      "name": "Courier East",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 60,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "ct_d1",
+      "name": "Street Guard 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 22,
+      "x": -60,
+      "z": -60,
+      "facing": 0,
+      "shape": "column",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "ct_d2",
+      "name": "Street Guard 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 22,
+      "x": 60,
+      "z": -60,
+      "facing": 0,
+      "shape": "column",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "withdraw",
+    "seconds": 300,
+    "sustain": 15,
+    "x": 0,
+    "z": -120,
+    "radius": 26,
+    "stock": 100,
+    "opening": "contest",
+    "district": true,
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 12,
+    "authored": "2026-12-16"
+  },
+  "historicalNote": {
+    "facts": [
+      "Harder curfew variant of D4 Closing Time."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Explicit roster change: Market Wardens raised from 28 to 44."
+    ],
+    "abstractions": [
+      "Uses stock V3 withdraw rules on 24-block district."
+    ]
+  }
+}

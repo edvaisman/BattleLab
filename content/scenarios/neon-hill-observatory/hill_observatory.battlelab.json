@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_c3_hill_observatory",
+  "name": "Hill Observatory (Two-Team Hill Relay)",
+  "description": "Two teams contest a rolling_hills ridge relay with a distant domed observatory, wind vane, and survey stones beyond the ridge.",
+  "era": "Fictional modern",
+  "seed": 500301,
+  "terrain": {
+    "preset": "rolling_hills",
+    "size": "medium",
+    "seed": 500302,
+    "hillHeight": 0.52,
+    "forestDensity": 0.08,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Survey Team A",
+      "factionId": "lumen_club",
+      "primaryColor": "#d97706",
+      "secondaryColor": "#fef3c7"
+    },
+    {
+      "id": 1,
+      "name": "Survey Team B",
+      "factionId": "cobalt_club",
+      "primaryColor": "#1d4ed8",
+      "secondaryColor": "#dbeafe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "ho_a1",
+      "name": "Survey A1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -28,
+      "z": 74,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "ho_a2",
+      "name": "Survey A2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 28,
+      "z": 74,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "ho_b1",
+      "name": "Survey B1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -28,
+      "z": -74,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "ho_b2",
+      "name": "Survey B2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 28,
+      "z": -74,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "control",
+    "seconds": 420,
+    "sustain": 25,
+    "x": 0,
+    "z": 0,
+    "radius": 30,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": [],
+    "engine": "command-v1",
+    "revision": 12,
+    "authored": "2026-12-16"
+  },
+  "historicalNote": {
+    "facts": [
+      "Distant observatory dome, wind vane, and survey stones sit beyond the playable ridge so they never block the central objective or follow camera."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Uses stock rolling_hills V3 control rules."
+    ],
+    "abstractions": [
+      "Opt-in background landmark module."
+    ]
+  }
+}

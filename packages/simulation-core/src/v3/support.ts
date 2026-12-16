@@ -1,3 +1,4 @@
+import { movementArea } from './assignment.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
 import { LifecycleState, unpackLifecycle } from '../types.js';
@@ -47,7 +48,7 @@ export function screen(w: BattleSimulation, s: MissionState, f: Group, line: Gro
     t.hasFortifications
   )
     return;
-  const zone = s.score.zones[g.post];
+  const zone = movementArea(w, s, g.post);
   const side = Math.sign(g.homeX - line.centroidX) || Math.sign(v.order.x - zone.x) || 1;
   const gap = Math.min(v.gear.reach * 0.7, (f.depth + line.depth) * 0.5 + 5);
   const x = line.centroidX + Math.max(-12, Math.min(12, v.order.x - line.centroidX)),

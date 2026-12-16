@@ -17,8 +17,15 @@ export default defineConfig({
     target: 'es2022',
     outDir: 'dist',
     sourcemap: true,
-    // Reuse the graphics library across game updates on the Pages origin.
-    rollupOptions: { output: { manualChunks: { three: ['three'] } } },
+    // Keep immutable setup data and the graphics runtime cacheable across UI updates.
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/three/')) return 'three';
+          if (id.includes('/content/scenarios/') && id.endsWith('.battlelab.json')) return 'catalog';
+        },
+      },
+    },
     chunkSizeWarningLimit: 900,
   },
   server: {

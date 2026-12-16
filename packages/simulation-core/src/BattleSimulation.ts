@@ -1,7 +1,7 @@
 import { sine, cosine, distance2, heading } from './v3/numeric.js';
 import { alternateSlots, squareAmount } from './v3/shape.js';
 import { FormationMovement, movementState, copyMovement } from './maneuver.js';
-import { partnerReady } from './v3/combat.js';
+import { contactRange, partnerReady } from './v3/combat.js';
 import { MissionRules } from './v3/mission.js';
 import { resultText } from './v3/objective.js';
 import { digestState } from './digest.js';
@@ -357,7 +357,7 @@ export class BattleSimulation {
       snap.mission.groups.length !== this.formations.length ||
       snap.formations.length !== this.formations.length ||
       snap.tick <= 0 ||
-      snap.tick >= this.mission.spec.seconds * 20 ||
+      (this.mission.spec.kind !== 'deathmatch' && snap.tick >= this.mission.spec.seconds * 20) ||
       snap.winnerArmyId !== -1 ||
       snap.mission.delivered > this.mission.spec.orders.length
     )
@@ -963,7 +963,7 @@ export class BattleSimulation {
       // Falling back is still group movement. Never send individuals
       // in divergent directions or along an infinite map-edge vector.
       if (life === LifecycleState.ROUTING) {
-        wantSprint = true;
+        wantSprint = company?.rally?.phase !== 'recovering';
       } else if (company) {
         // V3 decisions have one owner. Local steering may correct the assigned
         // slot but never picks a new objective using the full-information grid.
@@ -981,8 +981,9 @@ export class BattleSimulation {
         }
         if (field?.front && !engagedInMelee && !company.riding) {
           const front = field.front;
+          const canUseStock = !company.profile.rider && company.tokens > 0;
           if (
-            company.tokens &&
+            canUseStock &&
             (front.distance < field.gear.reach + 5 ||
               (front.x - x) ** 2 + (front.z - z) ** 2 < (field.gear.reach + 5) ** 2) &&
             company.intent !== 'return' &&
@@ -991,7 +992,8 @@ export class BattleSimulation {
           ) {
             faceLocal = heading(front.x - x, front.z - z);
           } else if (
-            !field.gear.stock &&
+            (!field.gear.stock || !canUseStock) &&
+            company.profile.role !== 'support' &&
             company.intent === 'contest' &&
             front.distance < form.depth + 7 &&
             (slotX - x) ** 2 + (slotZ - z) ** 2 < 9
@@ -1007,7 +1009,7 @@ export class BattleSimulation {
                 this.terrain.barrierTime(x, z, u, b) === Infinity
               ) {
                 const gap = distance2(u - x, b - z);
-                const portion = Math.max(0, 1 - (0.8 * field.gear.close) / Math.max(0.1, gap));
+                const portion = Math.max(0, 1 - (0.8 * contactRange(company, field.gear)) / Math.max(0.1, gap));
                 goalX = x + (u - x) * portion;
                 goalZ = z + (b - z) * portion;
                 faceLocal = heading(u - x, b - z);

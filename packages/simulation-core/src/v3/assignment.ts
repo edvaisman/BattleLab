@@ -4,7 +4,15 @@ import type { Company, MissionState } from './state.js';
 import type { Assignment } from './fieldState.js';
 import { request } from './schedule.js';
 
+/** A direction of travel still needs map bounds when there is no scoring
+ * area. This envelope never enters the score, observer data or renderer. */
+export function movementArea(w: BattleSimulation, s: MissionState, post: number) {
+  return s.score.zones[post] ?? { x: 0, z: 0, radius: w.terrain.halfW + w.terrain.halfD };
+}
+
 export function ready(f: Group, g: Company) {
+  const p = g.rally?.phase;
+  if (p === 'retreating' || p === 'recovering' || p === 'reforming' || p === 'withdrawn') return false;
   return !!f.aliveCount && !f.isRouting && !g.lock;
 }
 export const line = (g: Company) =>

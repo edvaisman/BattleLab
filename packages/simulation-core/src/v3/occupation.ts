@@ -1,6 +1,7 @@
 import type { ArmyId } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
+import type { GeneralView } from './generalView.js';
 import { assign, ready } from './assignment.js';
 import { note } from './fieldState.js';
 import { distance2 } from './numeric.js';
@@ -98,7 +99,7 @@ export function openTown(w: BattleSimulation, s: MissionState) {
   }
 }
 
-function reviewSide(w: BattleSimulation, s: MissionState, side: ArmyId) {
+export function townMove(w: BattleSimulation, s: MissionState, side: ArmyId, view?: GeneralView) {
   const own = w.formations.filter(
     (f) => f.armyId === side && !f.isRouting && f.aliveCount >= townQuorum(f.initialCount),
   );
@@ -141,6 +142,10 @@ function reviewSide(w: BattleSimulation, s: MissionState, side: ArmyId) {
       w.tick < Math.min(mission.sustain * 20, mission.seconds * 10)
     )
       continue;
+    const approach = view?.groups.filter((item) =>
+      item.relation === 'other' && !item.retreating && item.people &&
+      distance2(item.x - zone.x, item.z - zone.z) <= zone.radius + 24,
+    ).length ?? 0;
     const pressure = contested && report?.post === post && report.front?.engaged;
     const reason =
       side === 1 && zone.leader === 0
@@ -186,6 +191,7 @@ function reviewSide(w: BattleSimulation, s: MissionState, side: ArmyId) {
           continue;
       }
       const value =
+        Math.min(3, approach) * (side ? 24 : -20) +
         (missing ? 400 : pressure ? 300 : contested ? 240 : 160) -
         assigned[post].length * 48 +
         (side ? zone.ward!.held * 0.25 : 0) -
@@ -194,10 +200,14 @@ function reviewSide(w: BattleSimulation, s: MissionState, side: ArmyId) {
       if (!best || value > best.score) best = { f, post, score: value, partner: lead?.index ?? -1, reason };
     }
   }
-  if (best) send(w, s, best.f, best.post, best.reason, best.partner);
+  return best;
 }
 
 export function reviewTown(w: BattleSimulation, s: MissionState) {
   if (w.tick % 40) return;
-  for (const side of [0, 1] as const) reviewSide(w, s, side);
+  for (const side of [0, 1] as const) {
+    if ((w.scenario.mission?.generals?.[side] ?? 'legacy') !== 'legacy') continue;
+    const best = townMove(w, s, side);
+    if (best) send(w, s, best.f, best.post, best.reason, best.partner);
+  }
 }

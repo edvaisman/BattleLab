@@ -85,6 +85,13 @@ export function impactReady(w: BattleSimulation, f: Group, g: Company, i: number
  * Travel and walls share the world's swept collision solver with the
  * engineering fixture. This controller has its own eligibility, resource
  * accounting, timing, damage, readiness, fatigue and suppression rules. */
+/** Local movement and contact resolution must agree on the same footprint.
+ * A dismounted group keeps its stored kit, but can no longer use it. */
+export function contactRange(g: Company, gear: Equipment) {
+  if (g.profile.rider && !g.riding) return 1.85;
+  return gear.stock && !g.riding ? 1.65 : gear.close;
+}
+
 export class CommandCombat {
   private readonly changes: Float32Array;
   private readonly largest: Float32Array;
@@ -200,6 +207,7 @@ export class CommandCombat {
     if (!g.field!.gear.stock) return false;
     const window = shotWindow(w, f, i);
     if (typeof window === 'string') {
+      if (window === 'obstruction') w.mission!.coverTicks[f.index * 2] = w.tick;
       if (window === 'capacity') s.unserved++;
       return false;
     }
@@ -297,7 +305,7 @@ export class CommandCombat {
             (g.riding && g.profile.role === 'outrider' && g.tokens > 0)
           )
             continue;
-          const reach = e.stock ? 1.65 : !g.riding && g.profile.rider ? 1.85 : e.close;
+          const reach = contactRange(g, e);
           const other = w.grid.findNearestEnemy(x, z, reach + 0.5, f.armyId ^ 1, a, w.identityPacked);
           if (other < 0 || !active(w, other)) continue;
           const dx = a[other * 4] - x,

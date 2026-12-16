@@ -1,0 +1,115 @@
+#m-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+#mission-panel #m-chips button {
+  padding: 7px 11px;
+  min-height: 39px;
+  flex: 1 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#mission-panel #m-chips [aria-pressed='true'] {
+  color: #151d21;
+  background: #ebca8e;
+}
+#mission-panel .m-cover-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  font-size: 14px;
+  color: #ebdfc8;
+  cursor: pointer;
+}
+#mission-panel #m-cover {
+  appearance: none;
+  width: 42px;
+  height: 40px;
+  flex: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: grid;
+  align-items: center;
+}
+#mission-panel #m-cover::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  width: 42px;
+  height: 24px;
+  border-radius: 14px;
+  border: 1px solid #a9b2be;
+  background: radial-gradient(circle at 11px 50%, #d1dce3 7px, transparent 8px) #27303a;
+}
+#mission-panel #m-cover:checked::before {
+  background: radial-gradient(circle at 29px 50%, #25201a 7px, transparent 8px) #efd99e;
+  border-color: #efd99e;
+}
+#mission-panel #m-cover:focus-visible {
+  outline: 2px solid #efd99e;
+  outline-offset: 2px;
+}
+#mission-panel #m-cover-key[hidden],
+#mission-panel #m-cover-result[hidden],
+#squad-dock[hidden],
+body.clean #squad-dock {
+  display: none;
+}
+#squad-dock {
+  z-index: 12;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100vw - 20px), 410px);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid #aa906077;
+  border-radius: 10px;
+  background: #121920ee;
+  box-shadow: 0 4px 20px #10151a44;
+}
+#squad-dock div {
+  min-width: 0;
+  flex: 1;
+}
+#squad-dock strong,
+#squad-dock span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#squad-dock strong {
+  color: #efd293;
+  margin-bottom: 3px;
+}
+#squad-dock span {
+  font-size: 12px;
+  color: #d1dce3;
+}
+#squad-dock button {
+  color: #f4e7d2;
+  background: #ffffff0d;
+  border: 1px solid #ffffff2b;
+  border-radius: 6px;
+  min-height: 39px;
+  min-width: 38px;
+  padding: 6px 9px;
+  cursor: pointer;
+}
+#squad-dock button:disabled {
+  opacity: 0.6;
+}
+#squad-close {
+  font-size: 19px;
+}

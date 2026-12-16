@@ -194,6 +194,9 @@
   ],
   "mission": {
     "version": 3,
+    "engine": "command-v1",
+    "revision": 12,
+    "authored": "2026-12-16",
     "policy": 1,
     "kind": "hold",
     "seconds": 1200,

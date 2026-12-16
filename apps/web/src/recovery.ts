@@ -1,3 +1,4 @@
+import type { ContinuityUiState } from './continuity/index.js';
 import { digestState, type BattleSimulation, type SimSnapshot } from '@battlelab/simulation-core';
 import {
   validateScenario,
@@ -18,12 +19,44 @@ export interface Checkpoint {
   scenario: ScenarioV1;
   snapshot: SimSnapshot;
   fingerprint: string;
+  ui?: ContinuityUiState;
 }
-export function checkpoint(w: BattleSimulation): Checkpoint {
+
+/** A saved view can refer only to groups belonging to this exact setup. */
+export function validSelection(ui: ContinuityUiState, scenario: ScenarioV1) {
+  const { selectedSide, selectedGroupId, controlledSide, selectedGroupIds, paused, layout } = ui;
+  const side = (x: unknown) => x === 0 || x === 1 || x === null;
+  if (
+    !side(selectedSide) ||
+    !side(controlledSide ?? null) ||
+    typeof paused !== 'boolean' ||
+    (layout !== 'compact' && layout !== 'full')
+  )
+    return false;
+  if (
+    selectedGroupId !== null &&
+    !scenario.formations.some(
+      (f) => f.id === selectedGroupId && (selectedSide === null || f.armyId === selectedSide),
+    )
+  )
+    return false;
+  if (selectedGroupIds === undefined) return true;
+  return (
+    Array.isArray(selectedGroupIds) &&
+    selectedGroupIds.length <= scenario.formations.length &&
+    new Set(selectedGroupIds).size === selectedGroupIds.length &&
+    selectedGroupIds.every((id) =>
+      scenario.formations.some((f) => f.id === id && (controlledSide == null || f.armyId === controlledSide)),
+    )
+  );
+}
+
+export function checkpoint(w: BattleSimulation, ui?: ContinuityUiState): Checkpoint {
   if (!w.mission) throw new Error('This checkpoint format requires a mission');
   const data = {
     format: FORMAT,
     written: Date.now(),
+    ...(ui && validSelection(ui, w.scenario) ? { ui: structuredClone(ui) } : {}),
     scenario: structuredClone(w.scenario),
     snapshot: w.captureSnapshot(),
   };
@@ -38,10 +71,11 @@ export function validCheckpoint(entry: Checkpoint): boolean {
     if (
       !m ||
       !validateScenario(scenario).ok ||
+      (entry.ui !== undefined && !validSelection(entry.ui, scenario)) ||
       snapshot?.mission?.score.winner !== -1 ||
       !Number.isInteger(snapshot.tick) ||
       snapshot.tick <= 0 ||
-      snapshot.tick >= 20 * m.seconds ||
+      (m.kind !== 'deathmatch' && snapshot.tick >= 20 * m.seconds) ||
       snapshot.identityPacked.length !== scenario.formations.reduce((n, f) => n + f.count, 0) ||
       snapshot.formations.length !== scenario.formations.length
     )
@@ -146,7 +180,10 @@ export class Recovery {
           db.close();
         }
       } catch {
-        this.error = 'Could not write a checkpoint. Export your replay before leaving.';
+        // A live tab can still continue the latest valid match. Keep the
+        // previous on-disk checkpoint intact when quota or privacy settings refuse.
+        if (validCheckpoint(data)) this.available = data;
+        this.error = 'Saved in this tab only. Export your replay before leaving.';
       }
     }
     this.writing = undefined;

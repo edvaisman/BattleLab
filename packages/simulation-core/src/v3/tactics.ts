@@ -3,6 +3,7 @@ import { screen } from './support.js';
 import { turnLeg } from './turn.js';
 import { passageLeg } from './passage.js';
 import { doctrine, UNIT_CATALOG, type Mission } from '@battlelab/scenario-schema';
+import { movementArea } from './assignment.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
 import { note, type FieldGroup } from './fieldState.js';
@@ -40,7 +41,7 @@ export function planTactic(
   const linked = partner && partner.aliveCount && !partner.isRouting;
   const behavior = doctrine[p.drill];
   const initiative = clamp(behavior.initiative * 0.8 + o.aggression * 0.002, 0, 1);
-  const zone = s.score.zones[g.post];
+  const zone = movementArea(w, s, g.post);
   const home = Math.sign(g.homeZ - zone.z) || (f.armyId === 0 ? 1 : -1);
   const side = Math.sign(g.homeX - zone.x) || Math.sign(g.lane) || 1;
   const front = v.front;
@@ -57,7 +58,7 @@ export function planTactic(
   const travel = Math.max(0, edgeDistance(x, z) - zone.radius + f.depth * 0.4);
   const pace = UNIT_CATALOG[f.unitType].speed * e.pace * clamp(0.78 - v.stress * 0.32, 0.4, 0.85);
   const contributing = v.inside >= Math.max(1, 0.62 * g.active);
-  v.urgent = !contributing && m.kind !== 'withdraw' && m.seconds - tick / 20 <= m.sustain + travel / pace + 7;
+  v.urgent = m.kind !== 'deathmatch' && !contributing && m.kind !== 'withdraw' && m.seconds - tick / 20 <= m.sustain + travel / pace + 7;
   const choose = (
     order: Intent,
     reason: string,
@@ -88,22 +89,52 @@ export function planTactic(
     }
     return choose('wait', 'Held in reserve pending a report', x, z);
   }
-  if (o.fraction < 0.18 && (v.stress > 0.48 || f.morale < -3) && !v.urgent)
-    return choose('leave', 'Remaining members cannot sustain the assignment');
+  if (m.kind === 'deathmatch' && !o.hasTokens && (p.role === 'support' || p.role === 'relay'))
+    return { ...choose('leave', 'No remaining support actions · withdraw'), breakCause: 'exhausted' };
+  if (
+    o.rallyEnabled &&
+    o.morale !== undefined &&
+    o.tick >= (o.rallyCooldownUntil ?? 0) &&
+    o.morale <= -11 &&
+    o.fraction < 0.78 &&
+    (o.pressured || o.strain > 0.42)
+  )
+    return { ...choose('leave', 'Cohesion and morale broke under pressure'), breakCause: 'pressure' };
+  if (o.fraction < 0.18 && (v.stress > 0.48 || f.morale < -3) && !v.urgent) {
+    if (
+      !o.rallyEnabled ||
+      (o.rallyMinPeople !== undefined && o.people < o.rallyMinPeople) ||
+      (o.rallyRallies ?? 0) === 0 ||
+      (o.tick >= (o.rallyCooldownUntil ?? 0) && o.people <= Math.floor((o.rallyLastBreakCount ?? o.people) * 0.8))
+    )
+      return choose('leave', 'Remaining members cannot sustain the assignment');
+  }
   if (g.intent === 'commit') {
     // The decision is irreversible through contact. No chasing a new sight
     // sample mid-run. Momentum must still be earned by individual motion.
     if (ongoing() && v.stats.shocks === v.hitsAtCommit && o.energy > 0.24 && o.cohesion > 0.36)
       return persist();
     if (v.stats.shocks > v.hitsAtCommit && tick - g.since < 34 && ongoing()) return persist();
+    // A fixed step toward the home corner compounds on every cycle. On
+    // assigned ground, use the previous run's frame and slide back toward
+    // the group's post. Keep the original geometry for old replays.
+    let dx = side * 14,
+      dz = home * 19;
+    if (o.rallyEnabled && m.kind !== 'deathmatch' && v.leg?.intent === 'commit') {
+      const sx = sine(v.leg.facing),
+        sz = cosine(v.leg.facing);
+      const lateral = clamp((a.x - x) * sz - (a.z - z) * sx, -14, 14);
+      dx = -sx * 19 + sz * lateral;
+      dz = -sz * 19 - sx * lateral;
+    }
     return choose(
       'recover',
       v.stats.shocks > v.hitsAtCommit
         ? 'Contact made · break clear and recover'
         : 'Run ended · regroup before retrying',
-      x + side * 14,
-      z + home * 19,
-      heading(side * 14, home * 19),
+      x + dx,
+      z + dz,
+      heading(dx, dz),
       96,
     );
   }
@@ -180,6 +211,11 @@ export function planTactic(
       o.energy < 0.17 ||
       (f.morale < -3 && v.stress > 0.2))
   ) {
+    // Rest is a stationary leg, distinct from yielding under pressure.
+    // Walking home every review costs energy until the map boundary stops
+    // the group. Retain its anchor and facing so the slots can settle.
+    if ((o.rallyEnabled || m.kind === 'deathmatch') && o.energy < 0.17 && !o.pressured)
+      return choose('recover', 'Halt to recover energy', f.anchorX, f.anchorZ, f.facing, 92);
     const away = front ? normal : heading(0, -home);
     return choose(
       'recover',
@@ -224,6 +260,7 @@ export function planTactic(
           46,
         );
     }
+    if (m.kind === 'deathmatch') return choose('join', a.reason);
     if (o.atGoal && (contributing || !v.urgent)) return choose('hold', 'Watch assigned ground');
     // Support follows a real partner only until reaching its own assigned
     // sector. It must neither pass that partner nor follow a retreat home.

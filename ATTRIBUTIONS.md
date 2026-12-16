@@ -23,6 +23,10 @@ BattleLab V1 is an original TypeScript implementation informed by the following 
 
 ## Assets
 
+Gemini Neon contributed the [Mongol riders](packages/renderer/src/MongolRidersKit.ts) and seven [travelling outfits](packages/renderer/src/TravellingKits.ts) under the MIT license. The Late Roman courier, Andean runner and Heian festival packs include scenery. The Purple Gate, Sahel Caravan, Road Porters and Brass and Indigo include alternate silhouettes. BattleLab adapted them to the shared walking and riding animation system. The [historical notes](docs/historical/neon/) distinguish design references from original game art.
+
+The [Glassworks, White Cliffs, Hill Observatory and Ochre Station](packages/renderer/src/SceneLandmark.ts) landmarks and the [Last Ferry](content/scenarios/neon-last-ferry/emblem.svg), [Missing Banner](content/scenarios/neon-missing-banner/emblem.svg), [Lantern Train](content/scenarios/neon-lantern-train/emblem.svg) and [Closing Time](content/scenarios/neon-closing-time/emblem.svg) library emblems are original MIT artwork by Gemini Neon.
+
 Gemini Neon contributed the [Marine platoon and geometric badges](packages/renderer/src/MarinePlatoonKit.ts), [district shuttle](packages/renderer/src/DistrictCartKit.ts), [period wagon](packages/renderer/src/PeriodCartKit.ts), [gatehouse trim](packages/renderer/src/GatehouseArt.ts) and five [town landmarks and shop fronts](packages/renderer/src/MarketBuildings.ts) under the MIT license. These original procedural designs use the game's existing visual and animation interfaces. The platoon represents a fictional team.
 
 Gemini Neon contributed the [river crossings](packages/renderer/src/RiverCrossingKit.ts), [woodland and outcrops](packages/renderer/src/WoodlandKit.ts) and [field standards](packages/renderer/src/FieldStandardsKit.ts) under the MIT license. Original geometry and generated textures share the existing terrain and group data.

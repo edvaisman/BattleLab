@@ -8,7 +8,7 @@ import {
   supportsModel,
 } from './catalog.js';
 import { isCapability, capabilityCheck, compatibleRevision, type Capability } from './capabilities.js';
-import { DIRECTIVES, MODEL_NAMES, type ModelId } from './types.js';
+import { DIRECTIVES, GENERAL_MODES, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
 import type {
   ArmyConfig,
   Commanders,
@@ -520,6 +520,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         'version',
         'policy',
         'engine',
+        'generals',
         'revision',
         'authored',
         'requires',
@@ -539,6 +540,17 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       errors,
     );
     if (m.engine !== undefined && m.engine !== 'command-v1') errors.push('Unknown mission engine');
+    if (m.generals !== undefined) {
+      if (m.engine !== 'command-v1') errors.push('Army generals require command rules');
+      if (
+        !Array.isArray(m.generals) ||
+        m.generals.length !== 2 ||
+        !GENERAL_MODES.includes(m.generals[0] as never) ||
+        !GENERAL_MODES.includes(m.generals[1] as never)
+      ) {
+        errors.push('Expected two valid mission general modes');
+      }
+    }
     if (m.revision !== undefined && !compatibleRevision(m.revision))
       errors.push('Unsupported mission rules revision');
     if (
@@ -585,7 +597,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         const tick = asInteger(
           raw.tick,
           Math.max(1, orders.at(-1)?.tick ?? 1),
-          seconds * 20,
+          m.kind === 'deathmatch' ? 0x7fffffff : seconds * 20,
           'order.tick',
           errors,
         );
@@ -615,12 +627,13 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       version: 3,
       policy: 1,
       ...(m.engine === 'command-v1' ? { engine: m.engine } : {}),
+      ...(Array.isArray(m.generals) && m.generals.length === 2 && GENERAL_MODES.includes(m.generals[0] as never) && GENERAL_MODES.includes(m.generals[1] as never) ? { generals: [m.generals[0] as GeneralMode, m.generals[1] as GeneralMode] as [GeneralMode, GeneralMode] } : {}),
       ...(compatibleRevision(m.revision) ? { revision: m.revision } : {}),
       ...(typeof m.authored === 'string' ? { authored: m.authored } : {}),
       ...(m.requires === undefined ? {} : { requires: requested }),
       kind: option(
         m.kind,
-        ['control', 'hold', 'passage', 'plazas', 'withdraw', 'escort', 'reinforce', 'occupation'],
+        ['control', 'hold', 'passage', 'plazas', 'withdraw', 'escort', 'reinforce', 'occupation', 'deathmatch'],
         'mission.kind',
         errors,
       ),
@@ -645,6 +658,8 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       (!mission.district || mission.x !== 0 || mission.z !== 0 || mission.radius > 24)
     )
       errors.push('Four squares require a district centered on 0, 0 and a radius up to 24');
+    if (mission.kind === 'deathmatch' && !mission.engine)
+      errors.push('Last side standing requires the command engine');
     if (mission.kind === 'occupation') {
       if (!mission.engine || !mission.district || mission.x || mission.z || mission.radius !== 60)
         errors.push(

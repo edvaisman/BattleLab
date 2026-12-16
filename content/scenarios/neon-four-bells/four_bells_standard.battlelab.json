@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_four_bells_standard",
+  "name": "The Four Bells · Standard Start (40 vs 40)",
+  "description": "Four squads per side contest the four real V3 scoring squares across the 24-block district (three-square majority condition).",
+  "era": "Fictional modern",
+  "seed": 480401,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 480402,
+    "hillHeight": 0,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Orchard Visitors",
+      "factionId": "lumen_club",
+      "primaryColor": "#d06811",
+      "secondaryColor": "#fff1a0"
+    },
+    {
+      "id": 1,
+      "name": "Forty Marines",
+      "factionId": "cobalt_club",
+      "primaryColor": "#2754a2",
+      "secondaryColor": "#c2e8fd"
+    }
+  ],
+  "formations": [
+    {
+      "id": "bell_s1",
+      "name": "South Bell 1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -120,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "wing"
+    },
+    {
+      "id": "bell_s2",
+      "name": "South Bell 2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -60,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "bell_s3",
+      "name": "South Bell 3",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 60,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "bell_s4",
+      "name": "South Bell 4",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 120,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "wing"
+    },
+    {
+      "id": "bell_n1",
+      "name": "North Bell 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -120,
+      "z": -120,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "wing"
+    },
+    {
+      "id": "bell_n2",
+      "name": "North Bell 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -60,
+      "z": -120,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "bell_n3",
+      "name": "North Bell 3",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 60,
+      "z": -120,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "bell_n4",
+      "name": "North Bell 4",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 120,
+      "z": -120,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "wing"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "engine": "command-v1",
+    "revision": 12,
+    "authored": "2026-12-16",
+    "policy": 1,
+    "kind": "plazas",
+    "seconds": 420,
+    "sustain": 30,
+    "x": 0,
+    "z": 0,
+    "radius": 20,
+    "stock": 100,
+    "opening": "contest",
+    "district": true,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Four-square V3 plazas mission on the 24-block district with four 10-person squads per side."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Declared variable: standard north/south deployment vs mirrored east-west swapped start."
+    ],
+    "abstractions": [
+      "Uses stock V3 four-square plazas scoring rules."
+    ]
+  }
+}

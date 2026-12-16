@@ -578,6 +578,7 @@
           bounds[3] = Math.max(bounds[3], v + r);
         }
         for (const zone of data.zones) extend(zone.x, zone.z, zone.radius);
+        for (const e of data.exits || []) extend(e.x, e.z, Math.max(e.halfX, e.halfZ));
         for (const f of F)
           for (let i = 0; i < G.length; i++)
             if (f.buffer[i * S + 3]) extend(f.buffer[i * S] / 16, f.buffer[i * S + 1] / 16, 6);
@@ -674,6 +675,11 @@
               segment(b.x0, b.z0, b.x1, b.z1, '#101b1b', Math.max(6, 5 * scale));
               segment(b.x0, b.z0, b.x1, b.z1, '#b8b4a0', Math.max(3, 3 * scale));
             }
+          for (const e of data.exits || []) {
+            ctx.strokeStyle = selected === e.group ? '#fff3c9' : '#f5cd73';
+            ctx.lineWidth = selected === e.group ? 4 : 2;
+            ctx.strokeRect(X(e.x-e.halfX), Z(e.z-e.halfZ), 2*e.halfX*scale, 2*e.halfZ*scale);
+          }
           for (const [i, b] of data.zones.entries()) {
             const c = colors[f.zoneLead[i]] || (f.wards && !f.wards[i].contested ? '#879293' : '#f6ce80');
             if (data.kind === 'occupation') {
@@ -793,10 +799,14 @@
           if (key !== lastKey) {
             lastKey = key;
             const town = data.kind === 'occupation';
-            const measure = town ? f.claims : f.inside;
+            const standing = data.kind === 'deathmatch';
+            const [measure, label] = standing ? [f.present,' active'] : town ? [f.claims,' wards']
+              : data.kind === 'plazas' ? [f.claims,' squares']
+              : data.kind === 'withdraw' ? [f.withdrawn,' exited']
+              : data.kind === 'passage' ? [f.arrived,' arrived'] : [f.inside,' inside'];
             for (const i of [0, 1]) {
-              text('inside' + i, nf.format(measure[i]) + (town ? ' wards' : ' inside'));
-              text('present' + i, nf.format(f.present[i]) + ' present');
+              text('inside' + i, nf.format(measure[i]) + label);
+              text('present' + i, standing ? 'Started with ' + nf.format(data.roster[i]) : nf.format(f.present[i]) + ' present');
             }
             const total = measure[0] + measure[1];
             $('balance').style.background = total ? colors[1] : '#475559';
@@ -808,13 +818,14 @@
                 ? f.winner === 2
                   ? 'Draw'
                   : A[f.winner].name + ' won'
+                : standing ? 'Last side standing'
                 : town ? f.claims[0] + ' of 4 wards taken · ' + f.wards.filter(w => w.contested).length + ' contested'
                 : data.kind === 'plazas'
                   ? f.claims.join(' – ') + ' squares'
                   : data.kind === 'passage'
                     ? nf.format(f.arrived[0]) + ' arrived'
                     : data.kind === 'withdraw'
-                      ? 'Exit objective'
+                      ? nf.format(f.withdrawn[0]) + ' of ' + nf.format(Math.ceil(data.roster[0]*0.6)) + ' out'
                       : f.leader >= 0
                         ? A[f.leader].name + ' ahead'
                         : total
@@ -823,7 +834,7 @@
             );
             text(
               'result',
-              f.result || (town ? 'Three-ward hold · '+(f.held / rate).toFixed(1)+' / '+data.sustain+'s' : f.leader < 0 ? 'No control time' : (f.held / rate).toFixed(1) + ' s held'),
+              f.result || (standing ? 'No time limit' : town ? 'Three-ward hold · '+(f.held / rate).toFixed(1)+' / '+data.sustain+'s' : f.leader < 0 ? 'No control time' : (f.held / rate).toFixed(1) + ' s held'),
             );
             const unit = G[selected],
               front = b[h + 11],

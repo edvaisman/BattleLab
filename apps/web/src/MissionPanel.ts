@@ -1,3 +1,6 @@
+import { rallyReport, standingSummary } from './rallyReport.js';
+import { createOpenControlPair } from '@battlelab/renderer';
+import { changeSetupGoal, currentRulesCopy } from './battleSetup.js';
 import {
   DRILLS,
   RULES_REVISION,
@@ -10,9 +13,9 @@ import {
   ladderSizes,
   townSizes,
   missionCards,
-  missionVariant,
   validateScenario,
   serializeScenario,
+  parseScenarioJson,
   type Directive,
   type Drill,
   type Duty,
@@ -41,11 +44,12 @@ import {
 import { Transfer } from './transfer.js';
 import { Recovery, validCheckpoint } from './recovery.js';
 import { missionCard } from '@battlelab/analytics';
-import { missionLink, opponents, presetId, presetOptions } from './missionLinks.js';
+import { missionLink, opponents, pairedLink, presetId, presetOptions } from './missionLinks.js';
 import { reviewHTML, type Recording } from '@battlelab/analytics';
 import reviewTemplate from './review.html?raw';
 import { FormationChart } from './FormationChart.js';
 import { MissionMap } from './missionMap.js';
+import { MAX_RETAINED_BRANCHES, REENTRY_DESCRIPTORS, type ArchivedBranch, type ContinuityUiState } from './continuity/index.js';
 import type { Driver } from './driver.js';
 import markup from './mission.html?raw';
 import './mission.css';
@@ -64,6 +68,7 @@ function options(key: string, values: Record<string, string>) {
 function visible(key: string, show: boolean) {
   node(key).parentElement!.hidden = !show;
 }
+const rulesLabel = (mission: Mission) => mission.revision ? '3.' + mission.revision : 'unversioned';
 const count = (n: number) => n.toLocaleString('en-US');
 const percent = (n: number) => Math.round(100 * n) + '%';
 const seconds = (ticks: number) => (ticks / 20).toFixed(1) + 's';
@@ -121,10 +126,13 @@ const sizes: Partial<Record<MissionId, string>> = {
 };
 type Tab = 'overview' | 'groups' | 'settings' | 'replay';
 type Hooks = {
+  setup: () => void;
   select: (i: number) => void;
   seek: (tick: number) => void;
   focus: (i: number) => void;
-  load: (s: ScenarioV1, resume?: SimSnapshot) => void;
+  load: (s: ScenarioV1, resume?: SimSnapshot, ui?: ContinuityUiState) => void;
+  controlledSide: () => 0 | 1 | null;
+  continueFrom: (name: string, tick: number, restore: () => void) => void;
   edit: (s: ScenarioV1) => void;
   pause: () => void;
   play: () => void;
@@ -133,6 +141,8 @@ type Hooks = {
 };
 
 function explain(m: Mission, side: string[]) {
+  if (m.kind === 'deathmatch')
+    return 'The last side with active members wins. There is no time limit. Withdrawing groups are out. If both sides leave on the same tick, the match is a draw.';
   const margin = 'A lead requires over 10% more people inside. A tie resets the timer.';
   if (m.kind === 'occupation')
     return (
@@ -187,6 +197,8 @@ function explain(m: Mission, side: string[]) {
 export class MissionPanel {
   private readonly dialog = document.createElement('dialog');
   readonly storage = new Recovery();
+  private get continuity() { return this.driver.continuity; }
+  private readonly branches: ArchivedBranch[] = [];
   private sim!: BattleSimulation;
   private selected = 0;
   private setup!: ScenarioV1;
@@ -228,8 +240,7 @@ export class MissionPanel {
       this.hooks.play();
     };
     el('mission-clone').onclick = () => {
-      const s = missionVariant(this.setup);
-      s.name = s.name.slice(0, 89) + ' · V3';
+      const s = currentRulesCopy(this.setup);
       this.hooks.load(s);
       this.open('settings');
     };
@@ -253,12 +264,45 @@ export class MissionPanel {
     pick('opponent').onchange = () => this.scenarioInfo();
     pick('count').onchange = () => this.scenarioInfo();
     pick('size').onchange = () => this.scenarioInfo();
-    pick('goal').onchange = () => this.setupDescription();
+    pick('goal').onchange = () => {
+      // A fresh untimed game has no previous duration or claim time to reuse.
+      if (this.setup.mission?.kind === 'deathmatch' && pick('goal').value !== 'deathmatch'
+        && input('limit').value === '1800' && input('sustain').value === '1') {
+        input('limit').value = '360';
+        input('sustain').value = pick('goal').value === 'occupation' ? '60' : '20';
+      }
+      this.setupDescription();
+    };
     input('sustain').oninput = () => this.setupDescription();
     pick('drill').onchange = () => this.drillInfo();
     pick('engine').onchange = () => this.scenarioInfo();
     node('apply-group').onclick = () => this.edit(true);
     node('apply').onclick = () => this.edit(false);
+    node('current-copy').onclick = () => {
+      if (this.locked || !this.sim.mission) return;
+      // Orders can be queued on tick zero before the first step. Keep the
+      // actual tape, even if the editor still shows an earlier setup.
+      const portableJson = this.continuity.exportPortableReplayJson(this.sim);
+      const source = parseScenarioJson(portableJson);
+      if (!source.ok || !source.value?.mission) return say('feedback', 'Unable to copy this setup.');
+      let copy: ScenarioV1;
+      try {
+        copy = currentRulesCopy(source.value);
+      } catch (e) {
+        return say('feedback', e instanceof Error ? e.message : 'Could not prepare a copy.');
+      }
+      this.archive({
+        id: 'rules-' + this.setup.id, label: 'Original setup', divergenceTick: 0,
+        createdAtTick: 0, orders: source.value.mission.orders, portableJson,
+      });
+      this.hooks.load(copy);
+      this.show('settings');
+      say('feedback', 'Copy ready. The original is in Save for this tab.');
+    };
+    node('new').onclick = () => {
+      this.dialog.close();
+      this.hooks.setup();
+    };
     node('load').onclick = () => {
       const s = this.fresh();
       this.hooks.load(s);
@@ -285,6 +329,28 @@ export class MissionPanel {
       el('import-scenario-btn').click();
     };
     node('report').onclick = () => this.report();
+    say('reentry-replay', REENTRY_DESCRIPTORS.replay.detail);
+    say('reentry-recording', REENTRY_DESCRIPTORS.recording.detail);
+    node('branch-json').onclick = () => {
+      const previous = this.branches[pick('branch').selectedIndex];
+      if (previous) this.transfer.offer('battlelab-tick-' + previous.divergenceTick + '.battlelab.json',
+        'Earlier timeline',previous.portableJson);
+    };
+    node('branch-load').onclick = () => {
+      const previous = this.branches[pick('branch').selectedIndex];
+      if (!previous) return;
+      const parsed = parseScenarioJson(previous.portableJson);
+      if (!parsed.ok || !parsed.value?.mission) return say('feedback','Could not open that timeline.');
+      const portableJson = this.continuity.exportPortableReplayJson(this.sim);
+      if (portableJson !== previous.portableJson) this.archive({
+        id: 'swap-' + this.sim.tick, divergenceTick: previous.divergenceTick,
+        label: 'Alternate run', createdAtTick: this.driver.history.last,
+        orders: structuredClone(this.sim.mission!.spec.orders), portableJson,
+      });
+      this.hooks.load(parsed.value);
+      this.dialog.close();
+      this.hooks.play();
+    };
     node('recording').onclick = () => {
       say('feedback', 'Preparing the movement recording…');
       this.driver.action({ type: 'recording' });
@@ -296,7 +362,14 @@ export class MissionPanel {
   get openNow() {
     return this.dialog.open;
   }
-  private open(page: Tab = 'overview') {
+  archive(branch: ArchivedBranch) {
+    this.branches.unshift(branch);
+    if (this.branches.length > MAX_RETAINED_BRANCHES) this.branches.pop();
+    node('branches').hidden = false;
+    pick('branch').replaceChildren(...this.branches.map((b,i) => new Option(
+      b.label + ' · tick ' + b.divergenceTick + ' · ' + b.orders.length + ' orders',String(i))));
+  }
+  open(page: Tab = 'overview') {
     this.hooks.pause();
     if (!this.dialog.open) this.dialog.showModal();
     this.show(page);
@@ -334,15 +407,50 @@ export class MissionPanel {
       return;
     }
     el('mission-title').textContent = s.name;
-    const trial = !!s.mission?.engine;
+    const pair = pairedLink(location.href, s);
+    const comparison = node<HTMLAnchorElement>('pair');
+    comparison.hidden = !pair;
+    comparison.removeAttribute('href');
+    if (pair) {
+      comparison.href = pair.href;
+      comparison.textContent = 'Compare with ' + pair.label + ' ↗';
+    }
+    const open = node<HTMLAnchorElement>('open-field');
+    open.hidden = true;
+    open.removeAttribute('href');
+    if (s.mission?.district && !['plazas','occupation'].includes(s.mission.kind) && comparison.hidden) {
+      const twin = createOpenControlPair(s).openControlScenario;
+      twin.name = twin.name.slice(0,75) + ' · Open field';
+      const check = validateScenario(twin);
+      if (check.ok && check.value) void missionLink(location.href, check.value).then(url => {
+        if (this.setup !== s) return;
+        open.href = url;
+        open.textContent = 'Compare on open ground · seed ' + s.seed + ' ↗';
+        open.hidden = false;
+      }).catch(() => { /* Large setups still support ordinary JSON export. */ });
+    }
+    const m = s.mission!;
+    const trial = !!m.engine;
     say(
       'build',
       trial
-        ? 'Command trial · 3.' + RULES_REVISION + ' · ' + (import.meta.env.VITE_BUILD_REVISION || 'local')
-        : 'BattleLab  /  V3 playtest',
+        ? 'Command trial · ' + rulesLabel(m) + ' · ' + (import.meta.env.VITE_BUILD_REVISION || 'local')
+        : 'Marker rules · ' + rulesLabel(m),
     );
+    node('copy-options').hidden = trial && m.revision === RULES_REVISION && !!m.generals;
+    if (!node('copy-options').hidden) {
+      const description = m.revision !== RULES_REVISION
+        ? (m.revision ? 'Setup from 3.' + m.revision : 'Earlier setup') + ' · Rallying is off.'
+        : !trial ? 'This setup uses the marker rules.' : 'This setup uses local commanders.';
+      say('compatibility', description +
+        ' Try the command rules with rallying and ' + (m.generals ? 'your chosen' : 'reports-only') +
+        ' generals. The copy keeps the seed, sides, objective and dated orders. Find the original in Save for this tab.');
+    }
     node('command').hidden = !trial;
+    node('general-decisions').hidden = true;
     pick('engine').value = s.mission?.engine ?? 'fixture';
+    pick('gen-0').value = s.mission?.generals?.[0] ?? 'legacy';
+    pick('gen-1').value = s.mission?.generals?.[1] ?? 'legacy';
     const card = missionCard(sim);
     say(
       'card-info',
@@ -395,7 +503,7 @@ export class MissionPanel {
     this.confirmed = false;
     if (this.sim?.mission) this.fillGroup();
   }
-  private choose(i: number) {
+  choose(i: number) {
     this.setSelection(i);
     this.hooks.select(i);
     this.show('groups');
@@ -429,9 +537,10 @@ export class MissionPanel {
     const town = m.kind === 'occupation',
       plazas = m.kind === 'plazas',
       exiting = m.kind === 'withdraw';
-    const metric = town || plazas ? s.claims : exiting ? s.withdrawn : s.inside;
+    const standing = m.kind === 'deathmatch';
+    const metric = standing ? s.present : town || plazas ? s.claims : exiting ? s.withdrawn : m.kind === 'passage' ? s.arrived : s.inside;
     const contested = town ? s.zones.filter((z) => z.ward!.groups.every(Boolean)).length : 0;
-    const summary = town
+    const summary = standing ? standingSummary(state) : town
       ? s.claims[0] + '/4 wards' + (s.held ? ' · ' + clock(s.held) : '')
       : m.kind === 'passage'
         ? count(s.arrived[0]) + ' / ' + count(Math.ceil(state.initial[0] / 2)) + ' reached'
@@ -447,7 +556,7 @@ export class MissionPanel {
         : armies[s.winner === 0 ? 0 : 1] + ' won'
       : w.tick === 0
         ? MISSION_NAMES[m.kind]
-        : summary + '   ' + clock(remaining);
+        : standing ? summary : summary + '   ' + clock(remaining);
     const label = this.launch.querySelector('span')!;
     if (label.textContent !== compact) label.textContent = compact;
     if (!refresh || !this.dialog.open) return;
@@ -465,7 +574,7 @@ export class MissionPanel {
     if (this.section === 'replay') this.recoveryStatus();
     if (this.section !== 'overview') return;
     this.map.paint(w, this.selected);
-    say('time', clock(remaining) + ' left');
+    say('time', standing ? clock(w.tick) + ' elapsed' : clock(remaining) + ' left');
     say('kind', MISSION_NAMES[m.kind]);
     const key =
       s.requiredGroup < 0 ? '' : ' Required group · ' + this.setup.formations[s.requiredGroup].name + '.';
@@ -476,8 +585,30 @@ export class MissionPanel {
           ' inside, one fifth of the smaller remaining side.'
         : '';
     say('rule', s.reason ? compact + '. ' + resultText[s.reason] : explain(m, armies) + key + minimum);
+    const rallies = rallyReport(state, armies);
+    node('rallies').hidden = !rallies;
+    say('rallies', rallies);
     if (state.command) {
       const h = state.command;
+      const gd = state.generalDecision;
+      const gdEl = node('general-decisions');
+      if (gd && (gd.sides[0].mode !== 'legacy' || gd.sides[1].mode !== 'legacy')) {
+        const lines = gd.sides
+          .map((side, i) => {
+            if (side.mode === 'legacy') return '';
+            const label =
+              side.vision === 'full-board'
+                ? 'AI general · Full board (HQ)'
+                : 'AI general · Fair (reports only)';
+            return [armies[i], label, side.goal, side.changedSummary].filter(Boolean).join(' · ');
+          })
+          .filter(Boolean);
+        gdEl.textContent = lines.join('\n');
+        gdEl.hidden = false;
+      } else {
+        gdEl.textContent = '';
+        gdEl.hidden = true;
+      }
       const revision = h.history
         .slice()
         .reverse()
@@ -496,10 +627,10 @@ export class MissionPanel {
               : 'Each group acts on local sightings. Command waits for delayed reports.'),
       );
     }
-    say('measure', town ? 'Wards' : plazas ? 'Squares' : exiting ? 'Exited' : 'Inside');
+    say('measure', standing ? 'Active' : town ? 'Wards' : plazas ? 'Squares' : exiting ? 'Exited' : m.kind === 'passage' ? 'Arrived' : 'Inside');
     say(
       'map-key',
-      town ? 'Gold marks a contested ward. Gray marks an unclaimed ward.' : 'Rings mark the objectives.',
+      standing ? 'Lines show the selected group’s route.' : exiting ? 'Gold boxes show home exits. Select a visiting group to highlight its exit.' : town ? 'Gold marks a contested ward. Gray marks an unclaimed ward.' : 'Rings mark the objectives.',
     );
     const wards = node('wards');
     wards.hidden = !town;
@@ -531,7 +662,7 @@ export class MissionPanel {
     const progress = s.leader === -1 ? lead : lead + ' leads · ' + seconds(s.held);
     say(
       'lead',
-      town
+      standing ? 'Active members' : town
         ? s.claims[0] >= 3
           ? 'Occupation · ' + clock(s.held) + ' of ' + clock(m.sustain * 20)
           : summary + ' taken · ' + contested + ' contested'
@@ -551,7 +682,7 @@ export class MissionPanel {
     );
     say(
       'reached',
-      town
+      standing ? 'Started with ' + state.initial.map(count).join(' / ') : town
         ? 'To establish control, keep 40% of a group (at least three) in one ward for ' +
             WARD_ENTRY_TICKS / 20 +
             's. A group counts in one ward at a time.'
@@ -606,7 +737,7 @@ export class MissionPanel {
           ? 'Withdrew'
           : 'Out of play'
         : g.field
-          ? (activity[g.intent] ?? intentLabel(g.intent, m.spec.kind === 'occupation'))
+          ? (activity[g.intent] ?? intentLabel(g.intent, m.spec.kind === 'occupation', m.spec.kind === 'deathmatch'))
           : labels[g.intent],
     );
     say(
@@ -622,8 +753,8 @@ export class MissionPanel {
         : g.reason + ' · ' + seconds(w.tick - g.since) + ' in this state',
     );
     let inside = 0;
-    const assigned = state.score.zones[g.post];
-    for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
+    const assigned = m.spec.kind === 'withdraw' ? undefined : state.score.zones[g.post];
+    if (assigned) for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
       if (
         unpackLifecycle(w.identityPacked[i]) === LifecycleState.ALIVE &&
         (!assigned.ward || (!m.carried[i] && !f.isRouting)) &&
@@ -632,7 +763,7 @@ export class MissionPanel {
         inside++;
     }
     const stats: Record<string, string> = {
-      'On objective': count(inside) + ' / ' + count(f.aliveCount),
+      ...(assigned ? { 'On objective': count(inside) + ' / ' + count(f.aliveCount) } : {}),
       Present: count(f.aliveCount) + ' / ' + count(f.initialCount),
       Cohesion: percent(f.cohesion),
       Energy: percent(f.avgStamina),
@@ -737,6 +868,20 @@ export class MissionPanel {
     }
     if (g.profile.drill === 'follow') stats['Followed banner'] = count(g.stats.followed);
     if (f.isRouting || f.movement.withdrawn) stats['Reached exit'] = count(f.movement.withdrawn);
+    if (g.rally && (g.rally.phase !== 'none' || g.rally.breaks > 0)) {
+      stats['Rally state'] =
+        g.rally.phase === 'retreating'
+          ? 'Falling back to rally'
+          : g.rally.phase === 'recovering'
+            ? 'Recovering'
+            : g.rally.phase === 'reforming'
+              ? 'Re-forming'
+              : g.rally.phase === 'withdrawn'
+                ? 'Permanently withdrew'
+                : 'Rejoined (' + g.rally.rejoins + ')';
+      if (g.rally.reason) stats[g.rally.phase === 'withdrawn' ? 'Withdrawal' : 'Last break'] = g.rally.reason;
+      if (g.rally.rejoinedAt > 0) stats['Last return'] = clock(g.rally.rejoinedAt);
+    }
     if (g.preceding >= 0) stats['In queue behind'] = w.formations[g.preceding].name;
     const list = node('stats');
     list.replaceChildren();
@@ -784,7 +929,7 @@ export class MissionPanel {
               : 'relief for ' + w.formations[dispatch.source].name + '.')
         : '',
       g.preceding >= 0 ? 'Waiting for ' + w.formations[g.preceding].name + ' to clear the passage.' : '',
-      assigned.ward
+      assigned?.ward
         ? (g.released ? 'Assigned to ' + wardNames[g.post] : 'In reserve') +
           ' · needs ' +
           townQuorum(f.initialCount) +
@@ -840,11 +985,7 @@ export class MissionPanel {
           : 'Under local control.',
     );
     const review = w.tick < this.driver.history.last;
-    const disable =
-      !f.aliveCount ||
-      f.isRouting ||
-      w.winnerArmyId >= 0 ||
-      (review ? state.delivered : m.spec.orders.length) >= 512;
+    const lead = this.hooks.controlledSide();
     this.dialog.querySelectorAll<HTMLButtonElement>('[data-order]').forEach((b) => {
       if (b.dataset.order!.startsWith('plaza-')) {
         const ward = m.spec.kind === 'occupation',
@@ -852,7 +993,10 @@ export class MissionPanel {
         b.hidden = !ward && m.spec.kind !== 'plazas';
         b.textContent = ward ? wardNames['abcd'.indexOf(code)] : 'Square ' + code.toUpperCase();
       }
-      b.disabled = disable || (!review && pending.some((o) => o.tick === w.tick + 1 && o.order === 'leave'));
+      const reason = this.continuity.reasonUnavailable(w, f.id, b.dataset.order as Directive, this.driver.history.last, lead);
+      b.disabled = Boolean(reason);
+      b.title = reason ?? (review ? 'Branch here and save the previous timeline' : '');
+      if (lead !== null && lead !== f.armyId) say('lock', 'Switch sides in Command to order this group.');
     });
   }
   private fillGroup() {
@@ -881,26 +1025,34 @@ export class MissionPanel {
     const m = this.setup.mission!;
     pick('goal').value = m.kind;
     pick('engine').value = m.engine ?? 'fixture';
+    pick('gen-0').value = m.generals?.[0] ?? 'legacy';
+    pick('gen-1').value = m.generals?.[1] ?? 'legacy';
     input('seed').value = String(this.setup.seed);
     input('limit').value = String(m.seconds);
     for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) input(key).value = String(m[key]);
     visible('opening', !!this.sim.terrain.enclosure);
     pick('opening').value = m.opening;
-    pick('preset').value = presetId(this.setup) ?? 'court';
+    const current = presetId(this.setup);
+    node<HTMLDetailsElement>('variants').open = !!current && (current === 'bellstone' || current === 'relay');
+    pick('preset').value = current ?? 'bellstone';
     this.setupDescription();
     this.loadOptions(true);
   }
   private setupDescription() {
     const kind = pick('goal').value as Mission['kind'];
-    visible('sustain', kind !== 'passage' && kind !== 'withdraw');
+    const standing = kind === 'deathmatch';
+    visible('limit', !standing);
+    visible('sustain', !standing && kind !== 'passage' && kind !== 'withdraw');
     const town = kind === 'occupation',
       multi = kind === 'plazas';
-    visible('x', !multi && !town);
-    visible('z', !multi && !town);
-    visible('radius', !town);
+    const exit = kind === 'withdraw';
+    visible('x', !standing && !multi && !town && !exit);
+    visible('z', !standing && !multi && !town && !exit);
+    visible('radius', !standing && !town && !exit);
     say('hold-label', town ? 'Hold three wards · s' : 'Continuous lead · s');
-    if (town) pick('engine').value = 'command-v1';
-    pick('engine').disabled = town;
+    if (town || standing) pick('engine').value = 'command-v1';
+    pick('engine').disabled = town || standing;
+    this.generalControls();
     input('radius').max = multi ? '24' : '110';
     if (multi && input('radius').valueAsNumber > 24) input('radius').value = '20';
     for (const o of pick('goal').options)
@@ -990,9 +1142,16 @@ export class MissionPanel {
           townRiders: Number(pick('count').value),
         });
     if (pick('engine').value === 'command-v1') scenario.mission!.engine = 'command-v1';
+    const g0 = pick('gen-0').value as 'legacy' | 'full-board' | 'fair';
+    const g1 = pick('gen-1').value as 'legacy' | 'full-board' | 'fair';
+    if (scenario.mission!.engine && (g0 !== 'legacy' || g1 !== 'legacy')) scenario.mission!.generals = [g0, g1];
     return scenario;
   }
+  private generalControls() {
+    for (const id of ['gen-0', 'gen-1']) visible(id, pick('engine').value === 'command-v1');
+  }
   private scenarioInfo() {
+    this.generalControls();
     const id = pick('preset').value;
     visible('count', id === 'bellstone' || (id === 'relay' && pick('opponent').value !== 'peer'));
     const s = this.fresh();
@@ -1035,11 +1194,19 @@ export class MissionPanel {
         delete m.engine;
         for (const f of s.formations) delete f.protection;
       }
-      m.kind = pick('goal').value as Mission['kind'];
+      const g0 = pick('gen-0').value as 'legacy' | 'full-board' | 'fair';
+      const g1 = pick('gen-1').value as 'legacy' | 'full-board' | 'fair';
+      if (m.engine && (g0 !== 'legacy' || g1 !== 'legacy')) m.generals = [g0, g1];
+      else delete m.generals;
+      changeSetupGoal(s, pick('goal').value as Mission['kind']);
       m.opening = pick('opening').value as Mission['opening'];
       m.seconds = input('limit').valueAsNumber;
       for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) m[key] = input(key).valueAsNumber;
       if (m.kind === 'passage' || m.kind === 'withdraw') m.sustain = Math.min(m.seconds, m.sustain);
+      if (m.kind === 'deathmatch') {
+        Object.assign(m, { engine: 'command-v1', x: 0, z: 0, radius: 36, seconds: 1800, sustain: 1 });
+        if (m.requires) m.requires = m.requires.filter(k => k !== 'plazas');
+      }
       if (m.kind === 'plazas') m.x = m.z = 0;
       if (m.kind === 'occupation') Object.assign(m, { engine: 'command-v1', x: 0, z: 0, radius: 60 });
       s.seed = input('seed').valueAsNumber;
@@ -1080,6 +1247,7 @@ export class MissionPanel {
   private recoveryStatus() {
     const last = this.storage.available;
     el('restore-mission').hidden = !last;
+    if (last) this.hooks.continueFrom(last.scenario.name, last.snapshot.tick, () => this.restore());
     node('older').hidden = !this.storage.earlier;
     say('old-name', this.storage.earlier?.name ?? '');
     if (!this.dialog.open || this.section !== 'replay') return;
@@ -1102,15 +1270,15 @@ export class MissionPanel {
     );
     node<HTMLButtonElement>('resume').disabled = !last;
     node<HTMLButtonElement>('save').disabled =
-      !w.tick || w.winnerArmyId >= 0 || w.tick < this.driver.history.last;
+      !this.continuity.describeCapabilities(w, this.driver.history.last).canCheckpoint.available;
     say(
       'tape',
       'Seed ' +
         w.scenario.seed +
         ' · ' +
         w.mission!.spec.orders.length +
-        ' player orders · rules 3.' +
-        RULES_REVISION +
+        ' player orders · rules ' +
+        rulesLabel(w.mission!.spec) +
         ' · policy ' +
         w.mission!.spec.policy,
     );
@@ -1145,7 +1313,7 @@ export class MissionPanel {
       say('feedback', 'Could not validate the local checkpoint.');
       return;
     }
-    this.hooks.load(saved.scenario, saved.snapshot);
+    this.hooks.load(saved.scenario, saved.snapshot, saved.ui);
     this.dialog.close();
   }
   private prepareLink() {

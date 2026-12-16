@@ -1,4 +1,5 @@
 import type { Mission } from '@battlelab/scenario-schema';
+import { movementArea } from './assignment.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
 import { note, type Maneuver } from './fieldState.js';
@@ -14,14 +15,14 @@ type Point = { x: number; z: number };
  * not grant the companion sight or permit an attack. No opposing group
  * or full-information spatial query enters this selection. */
 export function organizeTurn(w: BattleSimulation, s: MissionState, m: Mission) {
-  if (m.kind !== 'hold' && m.kind !== 'control') return;
+  if (m.kind !== 'hold' && m.kind !== 'control' && m.kind !== 'deathmatch') return;
   const t = w.terrain;
   for (const a of [0, 1] as const) {
     const r = s.reports[a];
     if (!r?.front?.engaged || r.received !== w.tick) continue;
     const source = w.formations[r.source],
       g = s.groups[r.source],
-      zone = s.score.zones[r.post];
+      zone = movementArea(w, s, r.post);
     if (
       !source.aliveCount ||
       source.isRouting ||

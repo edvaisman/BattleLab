@@ -1,11 +1,18 @@
-import { type BattleSimulation, LifecycleState, unpackLifecycle } from '@battlelab/simulation-core';
+import {
+  type BattleSimulation,
+  LifecycleState,
+  unpackLifecycle,
+  withdrawalExits,
+} from '@battlelab/simulation-core';
 
 /** Spectator only. Map selection never writes to the rules engine. */
 export class MissionMap {
+  private destinations: Array<{ x: number; y: number; radius: number }> = [];
   private points: Array<{ x: number; y: number; id: number }> = [];
   constructor(
     private readonly canvas: HTMLCanvasElement,
     choose: (index: number) => void,
+    chooseGoal?: (post: number) => void,
   ) {
     canvas.onclick = (e) => {
       const rect = canvas.getBoundingClientRect();
@@ -20,6 +27,11 @@ export class MissionMap {
           distance = d;
         }
       }
+      if (chooseGoal && distance > 18 ** 2) {
+        const hit = this.destinations.findIndex((z) => Math.hypot(x - z.x, y - z.y) <= z.radius);
+        if (hit >= 0) return chooseGoal(hit);
+        if (distance > 32 ** 2) return;
+      }
       if (best >= 0) choose(best);
     };
   }
@@ -31,11 +43,18 @@ export class MissionMap {
     const { width, height } = canvas;
     // Fit the actual groups plus the goal at a common scale. A full-map
     // overview would hide most of the courtyard inside an empty margin.
-    const zones = w.mission!.current.score.zones;
-    let x0 = zones[0].x - m.radius,
-      x1 = zones.at(-1)!.x + m.radius,
-      z0 = zones[0].z - m.radius,
-      z1 = zones.at(-1)!.z + m.radius;
+    const exits = withdrawalExits(w);
+    const zones = m.kind === 'withdraw' ? [] : w.mission!.current.score.zones;
+    let x0 = zones.length ? zones[0].x - m.radius : 0,
+      x1 = zones.length ? zones.at(-1)!.x + m.radius : 0,
+      z0 = zones.length ? zones[0].z - m.radius : 0,
+      z1 = zones.length ? zones[0].z + m.radius : 0;
+    for (const e of exits) {
+      x0 = Math.min(x0, e.x - e.halfX);
+      x1 = Math.max(x1, e.x + e.halfX);
+      z0 = Math.min(z0, e.z - e.halfZ);
+      z1 = Math.max(z1, e.z + e.halfZ);
+    }
     for (const f of w.formations)
       if (f.aliveCount) {
         x0 = Math.min(x0, f.centroidX - f.width * 0.4);
@@ -72,6 +91,13 @@ export class MissionMap {
     ctx.fillStyle = '#fed67823';
     ctx.strokeStyle = '#f5cd73';
     ctx.lineWidth = 3;
+    for (const e of exits) {
+      ctx.strokeStyle = selected === e.group ? '#fff3c9' : '#f5cd73';
+      ctx.lineWidth = selected === e.group ? 4 : 2;
+      ctx.strokeRect(X(e.x - e.halfX), Y(e.z - e.halfZ), 2 * e.halfX * s, 2 * e.halfZ * s);
+    }
+    this.destinations = zones.length === 4 ?
+      zones.map((z) => ({ x: X(z.x), y: Y(z.z), radius: s*z.radius })) : [];
     for (const [i, zone] of zones.entries()) {
       ctx.beginPath();
       const neutral = zone.ward && !zone.ward.groups.every(Boolean) ? '#879293' : '#f5cd73';

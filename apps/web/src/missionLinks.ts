@@ -3,6 +3,9 @@ import {
   getPresetById,
   missionVariant,
   COMMAND_STYLES,
+  GENERAL_MODES,
+  RULES_REVISION,
+  type GeneralMode,
   commanderName,
   compatibleRevision,
   comparisonId,
@@ -20,7 +23,8 @@ import {
   type MissionId,
 } from '@battlelab/scenario-schema';
 
-import { extraGame } from './extraGames.js';
+import { comparisonFor, extraGame } from './extraGames.js';
+import { prepareStartingSpace } from './battleSetup.js';
 
 export const opponents = {
   mounted: 'Riders',
@@ -69,6 +73,23 @@ export function presetId(s: ScenarioV1): MissionId | null {
 }
 
 function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
+  const game = readReference(url, defaultMission);
+  if (url.searchParams.get('layout') === 'spaced') {
+    if (game?.mission?.engine !== 'command-v1' || game.mission.revision !== RULES_REVISION)
+      throw new Error('This starting layout requires current command rules');
+    prepareStartingSpace(game);
+  }
+  const modes = url.searchParams.get('generals');
+  if (modes === null) return game;
+  const parts = modes.split('.');
+  const valid = (v: string): v is GeneralMode => GENERAL_MODES.some((mode) => mode === v);
+  if (game?.mission?.engine !== 'command-v1' || parts.length !== 2 || !valid(parts[0]) || !valid(parts[1]))
+    throw new Error('Expected two general modes for a command game');
+  game.mission.generals = [parts[0], parts[1]];
+  return game;
+}
+
+function readReference(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   const q = url.searchParams;
   const id = q.get('mission') ?? (defaultMission ? 'court' : null);
   if (!id || id === 'legacy') return undefined;
@@ -164,10 +185,34 @@ export async function readLaunch(url: URL, defaultMission = false) {
 export function presetLink(base: string, s: ScenarioV1) {
   const root = new URL(base);
   root.search = root.hash = '';
+  const extra = extraGame(s.id);
+  const modes = s.mission?.generals;
+  // The editor validates before rendering and the menu appends the modes
+  // after loading. Compare canonical forms on both paths. Insertion order
+  // alone cannot make a reference setup custom.
+  const normalized = validateScenario(s);
+  if (!normalized.ok || !normalized.value) return null;
+  const expected = JSON.stringify(normalized.value);
+  const matches = () => {
+    const reference = readPreset(root, false)!;
+    if (JSON.stringify(validateScenario(reference).value) === expected) return true;
+    if (reference.mission?.engine !== 'command-v1' || reference.mission.revision !== RULES_REVISION)
+      return false;
+    prepareStartingSpace(reference);
+    if (JSON.stringify(validateScenario(reference).value) !== expected) return false;
+    root.searchParams.set('layout', 'spaced');
+    return true;
+  };
+  if (extra) {
+    root.searchParams.set('mission', s.id);
+    if (modes) root.searchParams.set('generals', modes.join('.'));
+    return matches() ? root.href : null;
+  }
   const id = s.mission && s.id === 'siege_10k' ? 'siege_10k' : presetId(s);
   if (!id) return null;
   root.searchParams.set('mission', id);
   if (s.mission?.engine) root.searchParams.set('engine', 'command');
+  if (modes) root.searchParams.set('generals', modes.join('.'));
   const custom = comparisonId(s);
   if (custom) root.searchParams.set('case', custom);
   const { large, opponent, opponents, district, bridge, outriders, townRiders } = custom
@@ -187,10 +232,6 @@ export function presetLink(base: string, s: ScenarioV1) {
       root.searchParams.set('size', String(opponents));
   }
   if (s.seed !== 1000001) root.searchParams.set('seed', String(s.seed));
-  const normalized = validateScenario(s);
-  if (!normalized.ok || !normalized.value) return null;
-  const matches = () =>
-    JSON.stringify(validateScenario(readPreset(root, false)!).value) === JSON.stringify(normalized.value);
   if (matches()) return root.href;
   // A preset with just two named styles is common. Keep this link short
   // and private to the fragment. Never drop edits, a revision or an order
@@ -207,6 +248,18 @@ export function presetLink(base: string, s: ScenarioV1) {
     }
   }
   return null;
+}
+
+/** A paired setup changes the comparison variable and keeps the same two
+ * controllers. Other edits would make the short reference misleading. */
+export function pairedLink(base: string, s: ScenarioV1) {
+  const pair = comparisonFor(s.id);
+  if (!pair) return;
+  const link = presetLink(base, s);
+  if (!link) return;
+  const target = new URL(link);
+  target.searchParams.set('mission', pair.game.id);
+  return { href: target.href, label: pair.label };
 }
 
 export async function missionLink(base: string, s: ScenarioV1): Promise<string> {

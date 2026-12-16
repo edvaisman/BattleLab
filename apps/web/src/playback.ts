@@ -1,6 +1,7 @@
 import {
   BattleSimulation,
   copyOrders,
+  syncRiderFootprint,
   FIXED_DT,
   GRAVITY,
   MAX_PROJECTILES,
@@ -9,20 +10,33 @@ import {
   type BattleEvent,
   type SimSnapshot,
 } from '@battlelab/simulation-core';
+import { BattleAnalytics, Recorder, type Recording, type TelemetrySample } from '@battlelab/analytics';
 import type { DisplayMotion } from '@battlelab/renderer';
 import type { Directive, Mission, ScenarioV1 } from '@battlelab/scenario-schema';
-import { checkpoint, type Checkpoint } from './recovery.js';
-import { BattleAnalytics, Recorder, type Recording, type TelemetrySample } from '@battlelab/analytics';
+import type { Checkpoint } from './recovery.js';
+import { MatchContinuityAdapter, type ArchivedBranch, type ContinuityUiState } from './continuity/index.js';
+
+export interface BatchMember {
+  groupId: string;
+  receiptId: number;
+}
+
+export type CommandNotice =
+  | { type: 'branch'; branch: ArchivedBranch }
+  | { type: 'receipt'; id: number; tick: number; error?: string };
 
 export type Action =
   | { type: 'play'; speed: number }
   | { type: 'pause' | 'step' | 'recording' }
   | { type: 'order'; index: number; order: Directive }
+  | { type: 'orders'; members: BatchMember[]; order: Directive }
   | { type: 'seek'; tick: number };
 export type Command =
   | { type: 'init'; scenario: ScenarioV1; generation: number; budget: number; resume?: SimSnapshot }
   | { type: 'recycle'; buffer: ArrayBuffer }
   | { type: 'trails'; enabled: boolean }
+  | { type: 'cover'; enabled: boolean }
+  | { type: 'selection'; ui: ContinuityUiState }
   | (Action & { sequence: number });
 export interface Frame {
   generation: number;
@@ -34,11 +48,13 @@ export interface Frame {
   rng: number;
   projectiles: number;
   trails?: boolean;
+  coverTicks?: Int32Array;
   bytes: number;
   formation: SimSnapshot['formations'];
   mission?: SimSnapshot['mission'];
   tape?: Mission['orders'];
   orderAccepted?: boolean;
+  notices?: CommandNotice[];
   recording?: Recording;
   saved?: Checkpoint;
   orders?: SimSnapshot['orders'];
@@ -255,7 +271,16 @@ export function applyFrame(
           p.angle = c.angle;
         }
     }
+    // Footprints normally come from the initial setup. Riding can change
+    // mid-game or across a rewind, without a new per-member frame field.
+    for (const f of view.formations) {
+      const group = frame.mission.groups[f.index];
+      if (group.profile.rider && group.riding !== view.mission.current.groups[f.index].riding)
+        syncRiderFootprint(view, f, group.riding);
+    }
     view.mission.current = frame.mission;
+    if (frame.coverTicks) view.mission.coverTicks.set(frame.coverTicks);
+    else view.mission.coverTicks.fill(-1);
     view.mission.refreshSeats();
     view.mission.spec.orders = frame.tape;
   }
@@ -279,10 +304,13 @@ export class Playback {
   private sentTick = 0;
   private lastSave = -Infinity;
   private saveSoon = false;
+  private continuity = new MatchContinuityAdapter();
+  private notices: CommandNotice[] = [];
   private orderAccepted?: boolean;
   private recorder?: Recorder;
   private exportRequested = false;
   private trails = false;
+  private cover = false;
   private readonly analytics = new BattleAnalytics();
   constructor(private send: (frame: Frame) => void) {}
   dispose() {
@@ -290,6 +318,17 @@ export class Playback {
     this.clock.speed = 0;
   }
   command(cmd: Command) {
+    if (cmd.type === 'selection') {
+      this.continuity.setUiState(cmd.ui);
+      return;
+    }
+    if (cmd.type === 'cover') {
+      if (this.cover !== cmd.enabled) {
+        this.cover = cmd.enabled;
+        this.publish();
+      }
+      return;
+    }
     if (cmd.type === 'trails') {
       if (this.trails !== cmd.enabled) {
         this.trails = cmd.enabled;
@@ -307,7 +346,9 @@ export class Playback {
     this.orderAccepted = undefined;
     this.exportRequested = cmd.type === 'recording';
     if (cmd.type === 'init') {
-      this.trails = false;
+      this.trails = this.cover = false;
+      this.continuity = new MatchContinuityAdapter();
+      this.notices.length = 0;
       this.generation = cmd.generation;
       this.sim = new BattleSimulation(cmd.scenario, true, cmd.budget);
       if (cmd.resume) this.sim.resumeMission(cmd.resume);
@@ -326,25 +367,39 @@ export class Playback {
     const sim = this.sim;
     if (cmd.type === 'seek') {
       const { first, last } = sim.historyStats;
-      sim.seek(Math.max(first, Math.min(last, cmd.tick)));
+      const tick = Math.max(first, Math.min(last, cmd.tick));
+      if (sim.mission) this.continuity.scrubToTick(sim, tick);
+      else sim.seek(tick);
     }
-    if (cmd.type === 'order') {
-      const last = sim.historyStats.last;
-      this.orderAccepted = sim.mission?.queue(sim, cmd.index, cmd.order) ?? false;
-      if (this.orderAccepted && sim.tick < last) {
-        this.recorder?.truncate(sim.tick);
-        this.analytics.truncateAfter(sim.time);
+    const prior = this.continuity.getArchivedBranches().at(-1);
+    const review = sim.tick < sim.historyStats.last;
+    let accepted = false;
+    if (cmd.type === 'order' || cmd.type === 'orders') {
+      // One message, one authoritative tick, FIFO outcomes. Never step in
+      // between members of a batch, even in the synchronous fallback.
+      const members = cmd.type === 'order'
+        ? [{ groupId: sim.formations[cmd.index]?.id, receiptId: 0 }] : cmd.members;
+      for (const { groupId, receiptId } of members) {
+        const result = this.continuity.issueOrder(sim, groupId, cmd.order);
+        accepted ||= result.ok;
+        if (cmd.type === 'orders')
+          this.notices.push({type:'receipt', id:receiptId, tick:sim.tick + 1, error:result.error});
       }
+      if (cmd.type === 'order') this.orderAccepted = accepted;
     }
-    if ((cmd.type === 'step' || cmd.type === 'play') && sim.winnerArmyId < 0) {
-      if (sim.tick < sim.historyStats.last) {
-        sim.branchHere();
-        this.recorder?.truncate(sim.tick);
-        this.analytics.truncateAfter(sim.time);
-      }
-      if (cmd.type === 'step') this.step();
+    const advancing = (cmd.type === 'step' || cmd.type === 'play') && sim.winnerArmyId < 0;
+    if (review && advancing) {
+      if (sim.mission) this.continuity.forkAtCurrentTick(sim);
+      else sim.branchHere();
     }
-    if (cmd.type === 'pause' || this.orderAccepted) this.saveSoon = true;
+    if (review && (advancing || accepted)) {
+      const branch = this.continuity.getArchivedBranches().at(-1);
+      if (branch && branch !== prior) this.notices.unshift({type:'branch',branch});
+      this.recorder?.truncate(sim.tick);
+      this.analytics.truncateAfter(sim.time);
+    }
+    if (advancing && cmd.type === 'step') this.step();
+    if (cmd.type === 'pause' || accepted) this.saveSoon = true;
     this.clock.set(performance.now(), cmd.type === 'play' && sim.winnerArmyId < 0 ? cmd.speed : 0);
     this.publish();
     if (this.clock.speed) this.schedule();
@@ -389,7 +444,8 @@ export class Playback {
       sim.tick === sim.historyStats.last &&
       (this.saveSoon || this.lastSend - this.lastSave >= 6000)
     ) {
-      saved = checkpoint(sim);
+      this.continuity.setUiState({ paused: !this.clock.speed });
+      saved = this.continuity.capture(sim);
       this.lastSave = this.lastSend;
     }
     this.saveSoon = false;
@@ -410,12 +466,14 @@ export class Playback {
       rng: sim.rng.getState(),
       projectiles: sim.projCount,
       trails: this.trails,
+      ...(this.cover && sim.mission ? { coverTicks: sim.mission.coverTicks.slice() } : {}),
       stats: sim.historyStats,
       formation: sim.captureFormations(),
       orders: sim.scenario.commanders || sim.mission ? copyOrders(sim.orders) : undefined,
       mission: sim.mission?.snapshot(),
       tape: sim.mission && structuredClone(sim.mission.spec.orders),
       orderAccepted: this.orderAccepted,
+      notices: this.notices.length ? this.notices.splice(0) : undefined,
       recording,
       saved,
       walls: sim.terrain.cloneFortificationHp(),
