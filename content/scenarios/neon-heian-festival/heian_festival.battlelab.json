@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_heian_festival_village",
+  "name": "Heian Road Festival · Village Contest",
+  "description": "Two travelling festival parties contest the western market avenue (-60, 0) on the 24-block town grid with accurate block collision.",
+  "era": "Fictional classical",
+  "seed": 450301,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 450302,
+    "hillHeight": 0,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Vermilion Procession",
+      "factionId": "lumen_club",
+      "primaryColor": "#b91c1c",
+      "secondaryColor": "#fde68a"
+    },
+    {
+      "id": 1,
+      "name": "Wisteria Procession",
+      "factionId": "cobalt_club",
+      "primaryColor": "#4338ca",
+      "secondaryColor": "#e0e7ff"
+    }
+  ],
+  "formations": [
+    {
+      "id": "hf_v1",
+      "name": "South Lane 1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -120,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "hf_v2",
+      "name": "South Lane 2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -60,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "hf_w1",
+      "name": "North Lane 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -120,
+      "z": -120,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "hf_w2",
+      "name": "North Lane 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -60,
+      "z": -120,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "control",
+    "seconds": 480,
+    "sustain": 25,
+    "x": -60,
+    "z": 0,
+    "radius": 26,
+    "stock": 100,
+    "opening": "contest",
+    "district": true,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Fictional village street contest inspired by Heian-period kariginu travel attire and cloth market stalls."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Visual references: Ban Dainagon Ekotoba (12th c.) crowd robes & eboshi caps; Shigisan Engi Emaki wooden street stalls."
+    ],
+    "abstractions": [
+      "Uses distinct western-lane objective (-60, 0) on the 24-block grid with accurate block collision."
+    ]
+  }
+}
