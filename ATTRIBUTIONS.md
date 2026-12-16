@@ -23,6 +23,8 @@ BattleLab V1 is an original TypeScript implementation informed by the following 
 
 ## Assets
 
+Gemini Neon contributed the [river crossings](packages/renderer/src/RiverCrossingKit.ts), [woodland and outcrops](packages/renderer/src/WoodlandKit.ts) and [field standards](packages/renderer/src/FieldStandardsKit.ts) under the MIT license. Original geometry and generated textures share the existing terrain and group data.
+
 Gemini Neon contributed the [V3 ground surface kit](packages/renderer/src/GroundSurfaceKit.ts) under the MIT license. It generates courtyard paving, worn roads and grass textures locally from original procedural artwork.
 
 The V3 [market hall, tiled workshop and procedural masonry](packages/renderer/src/MarketBuildings.ts) were contributed to BattleLab by Gemini Neon under the MIT license. They use no external textures or meshes.
@@ -52,6 +54,10 @@ BattleLab contributors assembled costume variants, substituted a hand prop for t
 ### High medieval archer (V3 field unit)
 
 The [medieval archer](assets/packs/0ad/medieval_archer.glb) adapts the 0 A.D. archer rig, bow/quiver props and baked animations © 2009 [Wildfire Games](http://www.wildfiregames.com/) (including the quiver mesh by Stanislas Daniel Claude Dolcini) together with the Millennium A.D. face tile © 2015 The Council of Modders, Fallen Empire Studio, Scion Development. BattleLab contributors reshaped the headgear into an iron kettle hat (*chapel-de-fer*) across all three LOD tiers and repainted the embedded `768×512` RGBA atlas with a padded gambeson, front-and-back team-colored surcoat, leather baldric/belt/quiver, and yew bow via [`tools/asset-import/0ad/medieval_archer.py`](tools/asset-import/0ad/medieval_archer.py) (MIT). The assembled model and embedded atlas remain under [Creative Commons Attribution-ShareAlike 3.0](http://creativecommons.org/licenses/by-sa/3.0/); retain both the [0 A.D.](assets/packs/0ad/LICENSE.txt) and [Millennium A.D.](assets/packs/0ad/millennium/LICENSE.txt) notices.
+
+### High medieval foot guard (V3 field unit)
+
+The [medieval foot guard](assets/packs/0ad/medieval_foot_guard.glb) adapts the 0 A.D. biped rig and baked animations © 2009 [Wildfire Games](http://www.wildfiregames.com/) together with the Millennium A.D. Norse infantry base mesh © 2015 The Council of Modders, Fallen Empire Studio, Scion Development (including the base shield mesh by Stanislas Daniel Claude Dolcini). BattleLab contributors reshaped the helmet into a flat-topped great helm and the shield into a pointed heater shield across all three LOD tiers, and repainted the embedded `768×512` RGBA atlas with a mail hauberk, team-colored surcoat, leather sword belt, and heater-shield heraldry via [`tools/asset-import/0ad/medieval_foot_guard.py`](tools/asset-import/0ad/medieval_foot_guard.py) (MIT) while keeping the Norse [`medieval.glb`](assets/packs/0ad/medieval.glb) variant unchanged. The assembled model and embedded atlas remain under [Creative Commons Attribution-ShareAlike 3.0](http://creativecommons.org/licenses/by-sa/3.0/); retain both the [0 A.D.](assets/packs/0ad/LICENSE.txt) and [Millennium A.D.](assets/packs/0ad/millennium/LICENSE.txt) notices.
 
 ### Fictional modern infantry
 

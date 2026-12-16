@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "designs": [
+    {
+      "army": {
+        "id": 0,
+        "name": "Attic League",
+        "factionId": "classical_greece",
+        "primaryColor": "#2754a2",
+        "secondaryColor": "#e6d8a2"
+      },
+      "formation": {
+        "id": "template",
+        "name": "Attic Hoplite Phalanx",
+        "armyId": 0,
+        "unitType": "spear_phalanx",
+        "count": 80,
+        "shape": "phalanx",
+        "stance": "hold",
+        "x": 0,
+        "z": 0,
+        "facing": 0,
+        "spacing": 0.9,
+        "tempo": 0.94,
+        "model": "athens"
+      }
+    },
+    {
+      "army": {
+        "id": 0,
+        "name": "Punic Harbor",
+        "factionId": "carthage",
+        "primaryColor": "#6d2e68",
+        "secondaryColor": "#f2cf7e"
+      },
+      "formation": {
+        "id": "template",
+        "name": "Punic Sacred Line",
+        "armyId": 0,
+        "unitType": "heavy_infantry",
+        "count": 72,
+        "shape": "shieldwall",
+        "stance": "advance",
+        "x": 0,
+        "z": 0,
+        "facing": 0,
+        "spacing": 0.96,
+        "tempo": 0.98,
+        "model": "carthage"
+      }
+    },
+    {
+      "army": {
+        "id": 0,
+        "name": "Roman Guest Company",
+        "factionId": "roman_republic",
+        "primaryColor": "#b83227",
+        "secondaryColor": "#f5d78e"
+      },
+      "formation": {
+        "id": "template",
+        "name": "Roman Guest Maniple",
+        "armyId": 0,
+        "unitType": "sword_cohort",
+        "count": 64,
+        "shape": "line",
+        "stance": "advance",
+        "x": 0,
+        "z": 0,
+        "facing": 0,
+        "spacing": 1.05,
+        "tempo": 1.02,
+        "model": "rome"
+      }
+    }
+  ]
+}

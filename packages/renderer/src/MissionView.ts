@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { LifecycleState, unpackLifecycle, type BattleSimulation } from '@battlelab/simulation-core';
 import type { DisplayMotion } from './DisplayMotion.js';
 import { MarketBuildings } from './MarketBuildings.js';
+import { resolveObjectiveFlagPalette } from './FieldStandardsKit.js';
 
 // Dedicated world-space marks, with no reads back from the renderer into rules.
 const TAU = 2 * Math.PI;
@@ -73,6 +74,7 @@ export class MissionView {
   readonly guards: Batch;
   readonly transports: Batch;
   readonly flag = boxes(12, 'Claim pennant', true);
+  readonly flagDetail = boxes(24, 'Claim pennant trim', true);
   readonly strip = boxes(10, 'Entry marker', true);
   readonly people: number;
   readonly platforms: number;
@@ -95,6 +97,7 @@ export class MissionView {
       groups.reduce((n, g) => n + (g.profile.panel ? g.active : 0), 0),
       'Guard panels',
     );
+    this.flag.add(this.flagDetail);
     this.group.add(this.circle, this.buildings.group, this.guards, this.transports, this.flag, this.strip);
     this.group.name = 'Mission';
     this.update(w, 1, 20);
@@ -127,24 +130,24 @@ export class MissionView {
     if (this.lastOwner !== key) {
       this.lastOwner = key;
       this.flag.count = 0;
+      this.flagDetail.count = 0;
       for (const zone of zones) {
         const { x, z, leader } = zone,
           y = t.getHeight(x, z);
-        this.add(this.flag, x, y + 3.3, z, 0.23, 6.6, 0.23, 0, 0xf9da92);
-        this.add(
-          this.flag,
-          x + 1.7,
-          y + 5.55,
-          z,
-          3.4,
-          2,
-          0.2,
-          0,
-          leader === -1 ? 0xffcf68 : this.colors[leader],
-        );
-        this.add(this.flag, x + 1.7, y + 6.55, z, 3.4, 0.14, 0.2, 0, 0xffde91);
+        const pal = resolveObjectiveFlagPalette(leader, this.colors);
+        // Core 3 instances in this.flag (tall mast, horizontal pennant body, top trim)
+        this.add(this.flag, x, y + 4.7, z, 0.28, 9.0, 0.28, 0, 0xf9da92);
+        this.add(this.flag, x + 2.15, y + 7.7, z, 4.1, 2.2, 0.22, 0, pal.clothColor);
+        this.add(this.flag, x + 2.15, y + 8.85, z, 4.15, 0.2, 0.24, 0, pal.trimColor);
+        // Distinct monumental objective guidon detail (plinth, crown finial, lower trim, twin fly-streamers)
+        this.add(this.flagDetail, x, y + 0.35, z, 1.5, 0.7, 1.5, 0, 0x8f887d);
+        this.add(this.flagDetail, x, y + 9.45, z, 0.72, 0.72, 0.28, 0, 0xffde91);
+        this.add(this.flagDetail, x + 2.15, y + 6.55, z, 4.15, 0.2, 0.24, 0, pal.trimColor);
+        this.add(this.flagDetail, x + 5.05, y + 8.22, z, 1.85, 0.72, 0.18, 0, pal.streamerColor);
+        this.add(this.flagDetail, x + 5.05, y + 7.18, z, 1.85, 0.72, 0.18, 0, pal.streamerColor);
       }
       flush(this.flag);
+      flush(this.flagDetail);
     }
     const gate = t.fortifications[4];
     const claim = gate?.breached && m.opening === 'open' ? t.fortifications[5] : gate;
@@ -250,7 +253,7 @@ export class MissionView {
   dispose() {
     this.group.removeFromParent();
     this.buildings.dispose();
-    for (const mesh of [this.transports, this.guards, this.flag, this.strip]) {
+    for (const mesh of [this.transports, this.guards, this.flag, this.flagDetail, this.strip]) {
       mesh.dispose();
       mesh.geometry.dispose();
       mesh.material.dispose();

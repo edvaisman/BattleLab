@@ -62,6 +62,33 @@
       "intendedUse": "V3 battlefield courtyard, road, and grassland surface rendering"
     },
     {
+      "id": "proc.environment.crossings-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/RiverCrossingKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original modular timber geometry and generated wood, stone and shallow-water textures.",
+      "intendedUse": "V3 bridge decks and ford markers"
+    },
+    {
+      "id": "proc.environment.woodland-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/WoodlandKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original oak, pine and cypress silhouettes and rock variants at multiple distances.",
+      "intendedUse": "V3 instanced vegetation and rocks"
+    },
+    {
+      "id": "proc.environment.standards-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/FieldStandardsKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original cloth outlines, team markings and procedural heraldic designs.",
+      "intendedUse": "V3 team standards and objective pennants"
+    },
+    {
       "id": "ext.0ad.antiquity.rome",
       "category": "animated-character",
       "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/romans/infantry_swordsman_e.xml",
@@ -181,6 +208,20 @@
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
       "modifications": "BattleLab adapted the 0 A.D. archer rig, bow/quiver props and 32-frame baked morph clips with a reshaped iron kettle hat (chapel-de-fer), Millennium A.D. face tile adaptation, high-medieval padded gambeson and front/back team-colored surcoat atlas, leather quiver and yew bow repaint, preserving all three measured LOD tiers and floor/stride calibration.",
       "intendedUse": "High medieval archers in BattleLab V3"
+    },
+    {
+      "id": "ext.0ad.medieval.foot_guard",
+      "category": "animated-character",
+      "source": "https://github.com/0ADMods/millenniumad/blob/91636b405ee8d0088ec3a34fba6074dbd5c9d0f3/art/actors/units/norse/infantry_swordsman_e.xml",
+      "sourceManifest": "assets/packs/0ad/millennium/sources.json",
+      "baseSourceManifest": "assets/packs/0ad/sources.json",
+      "path": "assets/packs/0ad/medieval_foot_guard.glb",
+      "sha256": "40b4a5aa96d849ba0da9beaf4d5ffdb7bd27f8638148cf3d2c8e9ba8ffd465a7",
+      "author": "The Council of Modders, Fallen Empire Studio, Scion Development (Millennium A.D.), Stanislas Daniel Claude Dolcini (base shield mesh), Wildfire Games (0 A.D.), BattleLab Contributors (high-medieval great helm, heater shield and surcoat adaptation)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "BattleLab adapted the 0 A.D. / Millennium A.D. medieval infantry rig and 32-frame baked morph clips into a High Medieval foot guard by reshaping the helmet into a flat-topped cylindrical great helm, narrowing and pointing the round shield into a heater shield across all three LOD tiers, and repainting the embedded 768x512 RGBA atlas with mail hauberk, team-colored heraldic surcoat, leather sword belt with brass buckle, and heraldic heater-shield face while preserving floor/stride calibration and leaving the Norse medieval.glb variant intact.",
+      "intendedUse": "High medieval foot guard (heavy infantry) in BattleLab V3"
     },
     {
       "id": "ext.0ad.fictional.modern_light",

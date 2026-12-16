@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_lantern_relay",
+  "name": "Modern Fictional · Lantern Relay",
+  "description": "A fictional modern district arena relay between Lumen Club and Cobalt Club featuring crewed shuttle groups on a compact street grid.",
+  "era": "Modern Arena · Fictional",
+  "seed": 4101,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 4102,
+    "hillHeight": 0,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Lumen Club",
+      "factionId": "lumen_club",
+      "primaryColor": "#e69f00",
+      "secondaryColor": "#fff3c4"
+    },
+    {
+      "id": 1,
+      "name": "Cobalt Club",
+      "factionId": "cobalt_club",
+      "primaryColor": "#1d6fa5",
+      "secondaryColor": "#cce8ff"
+    }
+  ],
+  "formations": [
+    {
+      "id": "lum_sprint",
+      "name": "Lumen Sprint Squad",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 48,
+      "x": -34,
+      "z": 78,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "spacing": 1.2,
+      "tempo": 1.08,
+      "model": "modern_light",
+      "drill": "bold"
+    },
+    {
+      "id": "lum_wardens",
+      "name": "Lumen Shield Wardens",
+      "armyId": 0,
+      "unitType": "modern_heavy_infantry",
+      "count": 48,
+      "x": 0,
+      "z": 74,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "spacing": 1,
+      "tempo": 0.98,
+      "model": "modern_heavy",
+      "drill": "flexible"
+    },
+    {
+      "id": "lum_shuttle",
+      "name": "Lumen Lantern Shuttles",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 24,
+      "x": 34,
+      "z": 82,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "spacing": 1.15,
+      "tempo": 1,
+      "model": "modern_light",
+      "platforms": 2,
+      "duty": "wing"
+    },
+    {
+      "id": "cob_runners",
+      "name": "Cobalt Relay Runners",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 48,
+      "x": 34,
+      "z": -78,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "advance",
+      "spacing": 1.2,
+      "tempo": 1.08,
+      "model": "modern_light",
+      "drill": "bold"
+    },
+    {
+      "id": "cob_wardens",
+      "name": "Cobalt Anchor Squad",
+      "armyId": 1,
+      "unitType": "modern_heavy_infantry",
+      "count": 48,
+      "x": 0,
+      "z": -74,
+      "facing": 0,
+      "shape": "line",
+      "stance": "advance",
+      "spacing": 1,
+      "tempo": 0.98,
+      "model": "modern_heavy",
+      "drill": "close"
+    },
+    {
+      "id": "cob_shuttle",
+      "name": "Cobalt Relay Shuttles",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 24,
+      "x": -34,
+      "z": -82,
+      "facing": 0,
+      "shape": "line",
+      "stance": "advance",
+      "spacing": 1.15,
+      "tempo": 1,
+      "model": "modern_light",
+      "platforms": 2,
+      "duty": "wing"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "mission": {
+    "version": 3,
+    "revision": 11,
+    "authored": "2026-12-15",
+    "policy": 1,
+    "engine": "command-v1",
+    "kind": "control",
+    "seconds": 150,
+    "sustain": 15,
+    "x": 0,
+    "z": 0,
+    "radius": 36,
+    "stock": 80,
+    "opening": "contest",
+    "district": true,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Modern arena club teams and district relay rules are purely fictional BattleLab sport settings."
+    ],
+    "disputed": [
+      "Optimal split between foot runners and crewed shuttle groups depends on street-grid lane selection."
+    ],
+    "reconstruction": [
+      "Lantern Relay is a fictional medium-board district game pitting Lumen Club against Cobalt Club with two crewed shuttle platforms per side."
+    ],
+    "abstractions": [
+      "Pulse tags, shuttle readiness, and objective clocks are non-lethal fictional sport mechanics."
+    ]
+  }
+}

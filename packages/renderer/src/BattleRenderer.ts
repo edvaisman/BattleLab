@@ -149,15 +149,15 @@ export class BattleRenderer {
   loadSimulation(sim: BattleSimulation, scenario: ScenarioV1, resetCamera = true): void {
     // The terrain's geometry and materials are immutable for the same configuration.
     const accent = sim.mission && sim.terrain.enclosure ? scenario.armies[1].primaryColor : undefined;
-    const v3Ground = Boolean(sim.mission);
-    const key = JSON.stringify([scenario.terrain, accent, sim.terrain.blocks.length, v3Ground]);
+    const useMissionArt = Boolean(sim.mission);
+    const key = JSON.stringify([scenario.terrain, accent, sim.terrain.blocks.length, useMissionArt]);
     if (!this.terrainHandle || this.terrainKey !== key) {
       if (this.terrainHandle) {
         this.scene.remove(this.terrainHandle.group);
         this.terrainHandle.dispose();
       }
       this.terrainKey = key;
-      this.terrainHandle = buildTerrainScene(sim.terrain, accent, v3Ground);
+      this.terrainHandle = buildTerrainScene(sim.terrain, accent, useMissionArt);
       this.scene.add(this.terrainHandle.group);
     }
     this.lastRender = -Infinity;

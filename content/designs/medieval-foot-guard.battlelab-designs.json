@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "designs": [
+    {
+      "army": {
+        "id": 0,
+        "name": "Household Guard",
+        "factionId": "high_medieval",
+        "primaryColor": "#1d3557",
+        "secondaryColor": "#d9a441"
+      },
+      "formation": {
+        "id": "template",
+        "name": "Medieval Foot Guard",
+        "armyId": 0,
+        "unitType": "heavy_infantry",
+        "count": 120,
+        "shape": "line",
+        "stance": "hold",
+        "x": 0,
+        "z": 0,
+        "facing": 0,
+        "spacing": 1.15,
+        "tempo": 1,
+        "model": "medieval_foot_guard"
+      }
+    }
+  ]
+}
