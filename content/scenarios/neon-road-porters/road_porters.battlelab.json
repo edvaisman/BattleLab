@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_b3_road_porters",
+  "name": "B3 · Rain on the Tōkaidō (Village Relay)",
+  "description": "Early modern woven-hat porters with tied travel loads contesting a rainy village relay distinct from the Heian festival.",
+  "era": "Fictional early modern",
+  "seed": 490301,
+  "terrain": {
+    "preset": "forested_valley",
+    "size": "medium",
+    "seed": 490302,
+    "hillHeight": 0.22,
+    "forestDensity": 0.32,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Post-Town Porters",
+      "factionId": "lumen_club",
+      "primaryColor": "#b45309",
+      "secondaryColor": "#fef3c7"
+    },
+    {
+      "id": 1,
+      "name": "Barrier Couriers",
+      "factionId": "cobalt_club",
+      "primaryColor": "#1e3a8a",
+      "secondaryColor": "#dbeafe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "rp_1",
+      "name": "Porter Team 1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -28,
+      "z": 72,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "rp_2",
+      "name": "Porter Team 2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 28,
+      "z": 72,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "rp_c1",
+      "name": "Courier Team 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -28,
+      "z": -72,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "rp_c2",
+      "name": "Courier Team 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 28,
+      "z": -72,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "control",
+    "seconds": 420,
+    "sustain": 25,
+    "x": 0,
+    "z": 0,
+    "radius": 30,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Cosmetic kit inspired by Edo-period (18th-19th c.) Tōkaidō post-town porters wearing wide woven kasa hats and short indigo coats."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Visual references: Hiroshige Fifty-Three Stations of the Tōkaidō (1833-34) Shōno rain porters; Edo-Tokyo Museum travel-pack silhouettes."
+    ],
+    "abstractions": [
+      "Distinct from Heian court attire in #45; uses stock V3 foot roles and light LOD2 fallback."
+    ]
+  }
+}
