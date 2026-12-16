@@ -16,6 +16,7 @@ pnpm v3:rally:check --board neon_salt_plain_standard --authored --out "$d/contro
 pnpm v3:rally:check --board v3_grand --authored --out "$d/hold.json"
 pnpm v3:rally:check --board v3_grand --authored --no-dispatch --out "$d/hold-control.json"
 pnpm v3:catalog:check > "$d/catalog.txt"
+pnpm v3:catalog:check --seeds 4 neon_b2_sahel_caravan neon_late_roman_couriers_junction > "$d/couriers.txt"
 pnpm v3:setup:check --all > "$d/matchups.txt"
 ```
 
@@ -36,18 +37,26 @@ All rows use the launcher defaults and seed for that map in the ordinary CPU sim
 | Setup | Result | Tick | Breaks | Returned | Acted after return | Changed orders | Moved | Acted |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Bellstone, untimed | A, last standing | 2,944 | 10 | 9 | 7 | 110 | 110 | 26 |
-| Bellstone, wards | A, occupation | 5,623 | 14 | 13 | 9 | 10 | 10 | 6 |
+| Bellstone, wards | A, occupation | 5,643 | 14 | 13 | 9 | 10 | 10 | 6 |
 | Salt Plain, timed | B, capture | 1,115 | 6 | 1 | 0 | 7 | 7 | 7 |
 | Market District | A, plazas | 1,434 | 15 | 4 | 3 | 4 | 4 | 3 |
-| The Ridge | A, capture | 2,161 | 6 | 0 | 0 | 10 | 10 | 9 |
+| The Ridge | A, capture | 2,150 | 4 | 0 | 0 | 12 | 12 | 9 |
 | Hilltop Fortress, Grand Siege | B, denial | 14,400 | 12 | 2 | 2 | 26 | 25 | 25 |
 | Same game, dispatch disabled | A, capture | 8,313 | 8 | 2 | 2 | 0 | 0 | 0 |
 
-Ridge is an adverse example. Two episodes reached their retreat limit under continued pressure. Four were unresolved at the finish. On Salt Plain one group returned at tick 934, then became too small to stay at tick 974 without a new action. A return does not guarantee useful participation.
+Ridge is an adverse example. Two episodes reached their retreat limit under continued pressure. Two were unresolved at the finish. On Salt Plain one group returned at tick 934, then became too small to stay at tick 974 without a new action. A return does not guarantee useful participation.
 
 On the standard 12-minute Grand Siege seed, disabling both generals' dispatches changed the winner. That isolates the combined effect of the orders on this setup. It does not attribute the outcome to one general or establish balance. With dispatch enabled, seven episodes reached their retreat limit, two ended in another break, two hit the repeat limit and one remained unresolved at the deadline.
 
 An additional eight-minute, 10,000-person owner setup used an explicit current-rules copy with both generals limited to reports. Both sides reviewed 96 times. A issued 11 changed assignments and B issued five. Fifteen were followed by measurable movement and 14 by an action. Three of four breaks returned and all three later acted. The matched dispatch-disabled run produced no changes from army generals and two returns from six breaks. B held in both games. Keep this setup separate from the standard 12-minute launcher game. The original file and individual trace are private.
+
+## Time off the objective
+
+In 89abbb1 both Sahel Caravan and Late Roman Couriers finished with an empty objective. The game counted a normal draw after 8,400 and 9,600 ticks respectively. A tired group kept moving while trying to recover. Each completed run also sent riders farther toward the same edge, even when the assigned position was in the other direction.
+
+On the current command rules a tired group without pressure can rest where it is. Regrouping on timed boards uses the previous movement and the assigned position. Neither decision changes stamina, scoring or positions directly. Earlier rules retain their original movement.
+
+The eight runs above use the published map seed plus offsets zero through three. Rest alone still left the objective empty for 1,119–2,353 consecutive ticks after someone had arrived. With both changes, all eight runs ended in a capture and recorded zero empty ticks after the first arrival. The two default seeds finished at ticks 3,980 and 4,332 respectively. The automated tests also require each group to participate and at least one tired group to recover energy and take part again. Both sides need not be present at every tick. These results establish participation on those inputs only.
 
 ## Other controls
 

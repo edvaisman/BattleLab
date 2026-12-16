@@ -115,14 +115,26 @@ export function planTactic(
     if (ongoing() && v.stats.shocks === v.hitsAtCommit && o.energy > 0.24 && o.cohesion > 0.36)
       return persist();
     if (v.stats.shocks > v.hitsAtCommit && tick - g.since < 34 && ongoing()) return persist();
+    // A fixed step toward the home corner compounds on every cycle. On
+    // assigned ground, use the previous run's frame and slide back toward
+    // the group's post. Keep the original geometry for old replays.
+    let dx = side * 14,
+      dz = home * 19;
+    if (o.rallyEnabled && m.kind !== 'deathmatch' && v.leg?.intent === 'commit') {
+      const sx = sine(v.leg.facing),
+        sz = cosine(v.leg.facing);
+      const lateral = clamp((a.x - x) * sz - (a.z - z) * sx, -14, 14);
+      dx = -sx * 19 + sz * lateral;
+      dz = -sz * 19 - sx * lateral;
+    }
     return choose(
       'recover',
       v.stats.shocks > v.hitsAtCommit
         ? 'Contact made · break clear and recover'
         : 'Run ended · regroup before retrying',
-      x + side * 14,
-      z + home * 19,
-      heading(side * 14, home * 19),
+      x + dx,
+      z + dz,
+      heading(dx, dz),
       96,
     );
   }
@@ -199,7 +211,10 @@ export function planTactic(
       o.energy < 0.17 ||
       (f.morale < -3 && v.stress > 0.2))
   ) {
-    if (m.kind === 'deathmatch' && o.energy < 0.17 && !o.pressured)
+    // Rest is a stationary leg, distinct from yielding under pressure.
+    // Walking home every review costs energy until the map boundary stops
+    // the group. Retain its anchor and facing so the slots can settle.
+    if ((o.rallyEnabled || m.kind === 'deathmatch') && o.energy < 0.17 && !o.pressured)
       return choose('recover', 'Halt to recover energy', f.anchorX, f.anchorZ, f.facing, 92);
     const away = front ? normal : heading(0, -home);
     return choose(

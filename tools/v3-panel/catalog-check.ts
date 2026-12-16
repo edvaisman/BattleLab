@@ -2,6 +2,7 @@
  * ordinary validated setup, recover from its portable link plus a checkpoint,
  * and observe until the real outcome. No direct order or score writes. */
 import assert from 'node:assert/strict';
+import { parseArgs } from 'node:util';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { serializeScenario, validateScenario } from '@battlelab/scenario-schema';
 import { catalog, loadGame } from '../../apps/web/src/battleSetup.js';
@@ -13,14 +14,27 @@ import {
 } from '../../packages/simulation-core/src/v3/rally.js';
 
 const base = 'https://example.test/';
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { seeds: { type: 'string', default: '1' } },
+});
+const seeds = Number(values.seeds);
+assert.ok(Number.isSafeInteger(seeds) && seeds > 0, 'Choose a positive number of seeds');
+const games = catalog.filter((g) => g.section !== 'Classic');
+for (const id of positionals)
+  assert.ok(
+    games.some((g) => g.id === id),
+    'Unknown V3 setup ' + id,
+  );
+const selected = games.filter((g) => !positionals.length || positionals.includes(g.id));
 const failures: string[] = [];
 let played = 0,
   restored = 0,
   paired = 0;
-for (const { id, section } of catalog) {
-  if (section === 'Classic') continue;
+async function check(id: string, offset: number) {
   try {
     const game = validateScenario(loadGame(id)).value!;
+    game.seed += offset;
     const m = game.mission!;
     const link = await missionLink(base, game);
     const round = validateScenario(await readLaunch(new URL(link))).value!;
@@ -43,9 +57,21 @@ for (const { id, section } of catalog) {
       recovery = false,
       maximumRecoveryAge = 0;
     const orders = [0, 0];
+    // A valid end at the deadline can hide both teams wandering away.
+    // Only count vacancy after the first real arrival, and report a
+    // completely untouched objective separately. No score changes.
+    const occupancy = m.kind === 'control' ? { firstArrival: -1, lastOccupied: -1, longestEmpty: 0 } : null;
     const limit = m.seconds * 20;
     while (w.winnerArmyId === -1 && w.tick < limit) {
       w.step();
+      if (occupancy) {
+        if (state.score.inside[0] + state.score.inside[1] > 0) {
+          if (occupancy.firstArrival < 0) occupancy.firstArrival = w.tick;
+          occupancy.lastOccupied = w.tick;
+        } else if (occupancy.lastOccupied >= 0) {
+          occupancy.longestEmpty = Math.max(occupancy.longestEmpty, w.tick - occupancy.lastOccupied);
+        }
+      }
       if (w.tick % 20 === 0) {
         for (const [i, g] of state.groups.entries()) {
           if (isRecoveringOrReforming(g)) {
@@ -112,6 +138,7 @@ for (const { id, section } of catalog) {
         orders,
         checkpointTick,
         maximumRecoveryAge,
+        ...(occupancy && { occupancy }),
         broke,
         returned,
         digest: w.getStateDigest(),
@@ -119,10 +146,13 @@ for (const { id, section } of catalog) {
     );
     played++;
   } catch (e) {
-    failures.push(id);
-    console.error(id, e instanceof Error ? e.message.slice(0, 450) : String(e));
+    const key = id + ' (seed +' + offset + ')';
+    failures.push(key);
+    console.error(key, e instanceof Error ? e.message.slice(0, 450) : String(e));
   }
 }
+for (const { id } of selected) for (let offset = 0; offset < seeds; offset++) await check(id, offset);
 console.log(JSON.stringify({ played, paired, restored, failures }));
 assert.deepEqual(failures, []);
+assert.equal(played, selected.length * seeds);
 assert.equal(played, restored);

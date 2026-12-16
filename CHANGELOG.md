@@ -8,6 +8,7 @@ All notable changes to BattleLab will be documented in this file.
 - Lead either side or watch. Give one or several groups orders, hand them back to the general, review decisions and save earlier branches. Continue a compatible session after reload. Imported setups keep their rules unless the player makes a current-rules copy.
 - Select reports-only or full-board generals independently. New menu games, shared setups and comparison links now carry the chosen controllers. Single-objective decisions now use delivered requests, observed progress and time remaining. Groups that break can recover and return. Permanent withdrawals and elimination remain distinct.
 - The nine map defaults and their menu entries use the same rosters and starting space. New links retain those positions, including the corrected Lantern Relay street starts.
+- Fatigued groups can rest in place in timed games. Mounted groups now regroup toward their assigned area after each run. The browser's battle picker uses the dark palette in WebKit.
 - Integrated the mobile gesture corrections, cover and group inspection tools, historical presentation kits and paired boards from the Neon queue. Withdrawal exits match the visible map and replay.
 
 - Bellstone Watch now scores sustained occupation of four streets with a six-minute deadline. Integrated the Mongol host, Bellstone town, spectator trails and Stonebridge Fair. Added a menu for the supplied scenario packs and preserved the earlier comparisons.

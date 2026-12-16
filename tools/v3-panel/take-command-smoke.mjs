@@ -78,6 +78,11 @@ async function exercise(browser, local) {
     await tap('#cmd-pause');
     await page.waitForFunction(() => document.querySelector('#cmd-pause').disabled);
     assert.equal(await page.textContent('#perf-backend'), local ? 'Local' : 'Worker');
+    assert.equal(
+      await page.locator('#preset-select').evaluate((el) => getComputedStyle(el).colorScheme),
+      'dark',
+      'keep native battle picker legible on WebKit',
+    );
     assert.equal(await page.inputValue('#cmd-side'), 'play-1');
     assert.equal(await page.isEnabled('#cmd-side'), true);
     assert.match(await page.textContent('#cmd-plans'), /Reports only/);

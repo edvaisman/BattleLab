@@ -115,6 +115,8 @@ body,
 }
 
 #preset-select {
+  /* Native WebKit menus otherwise draw a light face behind the cream label. */
+  color-scheme: dark;
   max-width: 220px;
   background: var(--surface-elevated);
   color: var(--text-primary);
