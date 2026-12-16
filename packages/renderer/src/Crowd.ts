@@ -16,8 +16,10 @@ import {
   createAnimatedSoldierMaterial,
 } from './ProceduralUnitGeometry.js';
 import { kitFor, loadKit, disposeKit, installPose, type Model, type Kit } from './HistoricalModels.js';
+import { buildMarineKit, MarineSquadMarkers } from './MarinePlatoonKit.js';
 
 export type Quality = 'mobile' | 'balanced' | 'cinematic';
+export type AppearanceCast = 'stock' | 'marine_platoon';
 export const qualityScale = { mobile: 0.58, balanced: 1, cinematic: 1.65 };
 export function detailLevel(distance: number, last: number, scale: number) {
   // A Schmitt trigger on each band suppresses churn from small camera adjustments.
@@ -112,7 +114,19 @@ export class Crowd {
   private mounted?: boolean[];
   private readonly requested = new Set<Kit>();
   private alive = true;
-  constructor(private readonly fetchKit: typeof loadKit = loadKit) {}
+  private appearanceCast: AppearanceCast = 'stock';
+  readonly squadMarkers = new MarineSquadMarkers();
+  constructor(private readonly fetchKit: typeof loadKit = loadKit) {
+  }
+  getAppearanceCast(): AppearanceCast {
+    return this.appearanceCast;
+  }
+  setAppearanceCast(cast: AppearanceCast, sim?: BattleSimulation) {
+    if (this.appearanceCast === cast) return;
+    this.appearanceCast = cast;
+    if (cast === 'stock') this.squadMarkers.update([], false);
+    if (sim) this.load(sim, this.allowImpostors);
+  }
   private groups: Group[] = [];
   private previous = new Uint8Array(0);
   private tints = new Float32Array(0);
@@ -182,7 +196,12 @@ export class Crowd {
       const group = sim.mission?.current.groups[f.index];
       const unit = group?.profile.rider && !group.riding ? 'light_infantry' : f.unitType;
       const choice = sim.scenario.formations[f.index].model ?? 'auto';
-      const kit =
+      const marineOptIn =
+        this.appearanceCast === 'marine_platoon' &&
+        unit === 'modern_light_infantry' &&
+        !group?.riding &&
+        choice !== 'procedural';
+      const kit: Kit | undefined =
         !canAnimate || choice === 'procedural'
           ? undefined
           : group?.riding
@@ -191,9 +210,14 @@ export class Crowd {
               : 'warden'
             : group?.profile.rider
               ? 'medieval'
-              : choice === 'auto'
-                ? kitFor(sim.scenario.armies[f.armyId].factionId, unit)
-                : choice;
+              : marineOptIn
+                ? (f.index % 2 === 0 ? 'marine_a' : 'marine_b')
+                : choice === 'auto'
+                  ? kitFor(sim.scenario.armies[f.armyId].factionId, unit)
+                  : choice;
+      if ((kit === 'marine_a' || kit === 'marine_b') && !this.models.has(kit)) {
+        this.models.set(kit, buildMarineKit(kit));
+      }
       const key = kit ?? unit;
       let g = groups.get(key);
       if (!g) {
@@ -388,9 +412,30 @@ export class Crowd {
       }
       for (const d of g.draws) this.upload += d.flush(shadows);
     }
+    if (this.appearanceCast === 'marine_platoon') {
+      const entries: { x: number; y: number; z: number; squadIndex: number }[] = [];
+      const perArmy = [0, 0];
+      for (const f of sim.formations) {
+        if (f.unitType !== 'modern_light_infantry' || f.aliveCount <= 0) continue;
+        const sq = perArmy[f.armyId]++;
+        entries.push({
+          x: f.centroidX,
+          y: sim.terrain.getHeight(f.centroidX, f.centroidZ),
+          z: f.centroidZ,
+          squadIndex: sq % 4,
+        });
+      }
+      this.squadMarkers.update(entries, true);
+      for (const child of this.squadMarkers.group.children) {
+        child.quaternion.copy(camera.quaternion);
+      }
+    } else {
+      this.squadMarkers.update([], false);
+    }
   }
   dispose() {
     this.alive = false;
+    this.squadMarkers.dispose();
     for (const g of this.groups) for (const d of g.draws) d.dispose();
     for (const models of this.models.values()) disposeKit(models);
     this.models.clear();
