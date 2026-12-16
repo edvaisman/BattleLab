@@ -252,10 +252,36 @@ try {
         const [mb] = values['perf-history'].split(' · ').slice(-1);
         assert.ok(parseFloat(mb) <= 16);
       }
+      await page.evaluate(() => {
+        // A pause click stops presentation immediately. The authoritative Worker
+        // can still be several steps ahead. Observe its pause reply before pairing
+        // the live tick and state hash, or the rewind test can compare two ticks.
+        const post = Worker.prototype.postMessage;
+        Worker.prototype.postMessage = function (cmd, ...args) {
+          if (cmd?.type === 'pause') {
+            Worker.prototype.postMessage = post;
+            const ack = ({ data }) => {
+              if (data.sequence !== cmd.sequence) return;
+              this.removeEventListener('message', ack);
+              window.soakPausedAt = data.tick;
+            };
+            this.addEventListener('message', ack);
+          }
+          return post.call(this, cmd, ...args);
+        };
+      });
       await click('#play-pause-btn');
       assert.notEqual(series.at(-1)['acc-alive'], '10,000 / 0');
-      const head = await page.inputValue(slider);
-      const fingerprint = await page.textContent('#acc-hash');
+      await wait(() => {
+        const slider = document.querySelector('#rewind-slider');
+        return window.soakPausedAt >= 1100 && slider.valueAsNumber === window.soakPausedAt &&
+          Number(slider.max) === window.soakPausedAt;
+      });
+      const { head, fingerprint } = await page.evaluate(() => ({
+        head: document.querySelector('#rewind-slider').valueAsNumber,
+        fingerprint: document.querySelector('#acc-hash').textContent,
+      }));
+      console.log('Paused Worker state', head, fingerprint);
       const jump = async (tick) => {
         await page.locator(slider).evaluate((el, value) => {
           el.value = value;
@@ -265,7 +291,13 @@ try {
       await jump(await page.locator(slider).getAttribute('min'));
       await wait(() => document.querySelector('#play-pause-btn').textContent.includes('Branch here'));
       await jump(head);
-      await wait((value) => document.querySelector('#acc-hash').textContent === value, fingerprint);
+      await wait(
+        ({ head, fingerprint }) =>
+          document.querySelector('#rewind-slider').valueAsNumber === head &&
+          !document.querySelector('#play-pause-btn').textContent.includes('Branch here') &&
+          document.querySelector('#acc-hash').textContent === fingerprint,
+        { head, fingerprint },
+      );
       for (let i = 0; i < 6; i++) {
         await click('#reset-btn');
         await click('#step-btn');
