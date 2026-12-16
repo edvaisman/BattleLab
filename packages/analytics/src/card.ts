@@ -34,6 +34,11 @@ export function missionCard(w: BattleSimulation) {
   if (m.opening === 'sealed') limits.push('The enclosure is intentionally unreachable from outside.');
   if (m.opening === 'switch')
     limits.push('The alternate entrance opens on a timer. The old opening closes when clear.');
+  if (m.kind === 'occupation')
+    limits.push(
+      'A group counts in one ward after six seconds with at least 40% of its starting roster and at least three people. Tied splits count nowhere. Only active members on foot or mounted count.',
+      'An established defender interrupts a ward’s clock. Visitors need the same three wards continuously. With no capable opposition, control of three wards settles the game early. Defenders win if they occupy town when fewer than three visiting groups remain or at the deadline.',
+    );
   if (caps.blocks) limits.push('Buildings are solid blocks. There are no indoor routes.');
   if (caps.crossings) limits.push('Deep cells block all centers. The bridge and shallow fords are passable.');
   if (caps.crews)

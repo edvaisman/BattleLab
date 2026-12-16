@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_north_market_peer_open_control",
+  "name": "North Market · Open control (40 vs 40 peer)",
+  "description": "Paired open-field control for North Market 40 vs 40 peer: identical seed, rosters, coordinates, mission clock, and orders with zero blocks.",
+  "era": "Fictional modern",
+  "seed": 384201,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "large",
+    "seed": 384202,
+    "hillHeight": 0,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "North Watch",
+      "factionId": "lumen_club",
+      "primaryColor": "#d06811",
+      "secondaryColor": "#fff1a0"
+    },
+    {
+      "id": 1,
+      "name": "Bellstone Forty",
+      "factionId": "cobalt_club",
+      "primaryColor": "#2754a2",
+      "secondaryColor": "#c2e8fd"
+    }
+  ],
+  "formations": [
+    {
+      "id": "nm_v_1",
+      "name": "Vanguard 1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 0,
+      "z": 0,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "nm_v_2",
+      "name": "Vanguard 2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 60,
+      "z": 0,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "nm_v_3",
+      "name": "Vanguard 3",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 120,
+      "z": 0,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "nm_v_4",
+      "name": "Vanguard 4",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 60,
+      "z": 60,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "reserve"
+    },
+    {
+      "id": "nm_d_1",
+      "name": "Market 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 0,
+      "z": -120,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "nm_d_2",
+      "name": "Market 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 60,
+      "z": -120,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "nm_d_3",
+      "name": "Market 3",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 120,
+      "z": -120,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "nm_d_4",
+      "name": "Market 4",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 120,
+      "z": -60,
+      "facing": -1.5707963267948966,
+      "shape": "loose",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "reserve"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "control",
+    "seconds": 600,
+    "sustain": 30,
+    "x": 60,
+    "z": -60,
+    "radius": 28,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "North Market places an asymmetric off-center objective at (60, -60) on the 48-block expanded district, with a paired open control."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Objective sits at the North-East Market Cross (60, -60) rather than the central square (0, 0).",
+      "Both 40-person peer sides deploy in clear 30-unit street lanes with zero block overlap."
+    ],
+    "abstractions": [
+      "Fictional cross-era street-grid scenario using stock V3 simulation rules."
+    ]
+  }
+}

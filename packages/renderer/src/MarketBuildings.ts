@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { Block } from '@battlelab/terrain';
 
-export type MarketBuildingVariant = 'market_hall' | 'tiled_workshop' | 'dyers_yard' | 'long_granary' | 'civic_hall' | 'loggia_hall' | 'recessed_workshop';
+export type MarketBuildingVariant = 'market_hall' | 'tiled_workshop' | 'dyers_yard' | 'long_granary' | 'civic_hall' | 'loggia_hall' | 'recessed_workshop' | 'bell_house' | 'cloth_exchange' | 'courier_lodge';
 
 export interface MarketBuildingPlacement {
   index: number;
@@ -68,6 +68,7 @@ export function planMarketBuilding(
   block: Block,
   index: number,
   groundY: number,
+  bellstone = false,
 ): MarketBuildingPlacement {
   const h = hashBlockGeometry(block);
   const isRectangular = block.halfX !== block.halfZ;
@@ -80,11 +81,22 @@ export function planMarketBuilding(
     'loggia_hall',
     'recessed_workshop',
   ];
-  const variant: MarketBuildingVariant = isRectangular
+  const districtVariant: MarketBuildingVariant = isRectangular
     ? (h & 1) === 0
       ? 'long_granary'
       : 'market_hall'
     : squarePool[h % squarePool.length];
+  const isBellHouse = !isRectangular && Math.abs(block.x + 30) < 1 && Math.abs(block.z + 30) < 1;
+  const isClothExchange = !isRectangular && Math.abs(block.x - 30) < 1 && Math.abs(block.z + 30) < 1;
+  const variant: MarketBuildingVariant = !bellstone ? districtVariant : isRectangular
+    ? 'courier_lodge'
+    : isBellHouse
+      ? 'bell_house'
+      : isClothExchange
+        ? 'cloth_exchange'
+        : (h & 1) === 0
+          ? 'market_hall'
+          : 'tiled_workshop';
   const quarterTurns = isRectangular ? ((h >>> 1) & 1) * 2 : (h >>> 1) & 3;
   const tint = INSTANCE_TINTS[(h >>> 3) % INSTANCE_TINTS.length];
   return {
@@ -464,7 +476,6 @@ export function buildTiledWorkshopGeometry(): THREE.BufferGeometry {
   return b.build();
 }
 
-/** Quick single-prism fallback geometry with pitched roof if detail generation fails. */
 /**
  * Cloth Dyer's Yard (Issue #34A): L-shaped timber/plaster work sheds framing an open
  * flagstone vat courtyard with hanging muted indigo cloth racks.
@@ -661,6 +672,85 @@ export function buildRecessedWorkshopGeometry(): THREE.BufferGeometry {
   return b.build();
 }
 
+/**
+ * Bellstone Watch — Low Bell House (Issue #41): solid stone hall with a low bell-gable
+ * lantern and a single warm terracotta-amber roof accent marking the objective square from above.
+ */
+export function buildBellHouseGeometry(): THREE.BufferGeometry {
+  const b = new LowPolyBuilder();
+  const plinth = 0x7b746a;
+  const limestone = 0xe4dccb;
+  const warmAccentRoof = 0xc5693c; // single warm roof accent identifying the town square from overhead
+  const ridge = 0x5c3626;
+  const timber = 0x4d3a2a;
+  const bellBronze = 0xb58f48;
+
+  b.box(-0.5, -0.22, -0.5, 0.5, 0.18, 0.5, plinth, limestone);
+  b.box(-0.48, 0.18, -0.48, 0.48, 0.68, 0.48, limestone, limestone);
+  // Blind recessed wall piers (strictly opaque solid volume, never implying a passage)
+  for (const x of [-0.36, 0, 0.36]) {
+    b.box(x - 0.05, 0.18, 0.47, x + 0.05, 0.68, 0.50, plinth, plinth);
+  }
+  b.hippedRoof(-0.5, 0.5, -0.5, 0.5, -0.22, 0.22, 0.68, 0.96, warmAccentRoof, ridge);
+  // Low central bell-gable lantern
+  b.box(-0.14, 0.92, -0.14, 0.14, 1.06, 0.14, limestone, timber);
+  b.box(-0.06, 0.95, -0.06, 0.06, 1.03, 0.06, bellBronze, bellBronze);
+  b.hippedRoof(-0.18, 0.18, -0.18, 0.18, -0.03, 0.03, 1.06, 1.16, warmAccentRoof, ridge);
+  return b.build();
+}
+
+/**
+ * Bellstone Watch — Arcaded Cloth Exchange (Issue #41): solid limestone hall with blind
+ * recessed arcade bays along the square frontage and muted linen-trim cornice.
+ */
+export function buildClothExchangeGeometry(): THREE.BufferGeometry {
+  const b = new LowPolyBuilder();
+  const plinth = 0x797268;
+  const stone = 0xe1d8c6;
+  const recess = 0x403932;
+  const roof = 0x8e503b;
+  const trim = 0x54392b;
+  const awning = 0xb99d73;
+
+  b.box(-0.5, -0.22, -0.5, 0.5, 0.16, 0.5, plinth, stone);
+  b.box(-0.48, 0.16, -0.48, 0.48, 0.68, 0.44, stone, stone);
+  // Blind arcade piers & shadowed niches on +Z frontage (solid wall directly behind)
+  for (const x of [-0.46, -0.23, 0, 0.23, 0.46]) {
+    b.box(x - 0.04, 0.16, 0.42, x + 0.04, 0.68, 0.50, stone, trim);
+  }
+  for (const x of [-0.345, -0.115, 0.115, 0.345]) {
+    b.box(x - 0.075, 0.20, 0.43, x + 0.075, 0.52, 0.46, recess, recess);
+  }
+  b.box(-0.48, 0.54, 0.44, 0.48, 0.62, 0.50, awning, trim);
+  b.gableRoofX(-0.5, 0.5, -0.5, 0.5, 0.68, 0.98, roof, stone, trim);
+  return b.build();
+}
+
+/**
+ * Bellstone Watch — Terraced Courier Lodge (Issue #41): stepped stone plinth terrace
+ * with timber upper balustrade occupying the central pinch blocks cleanly.
+ */
+export function buildCourierLodgeGeometry(): THREE.BufferGeometry {
+  const b = new LowPolyBuilder();
+  const plinth = 0x766e64;
+  const plaster = 0xddd3c1;
+  const timber = 0x4f3c2c;
+  const roof = 0x94523b;
+  const ridge = 0x563628;
+
+  b.box(-0.5, -0.22, -0.5, 0.5, 0.20, 0.5, plinth, plinth);
+  // Stepped lower terrace & main lodge core
+  b.box(-0.48, 0.20, -0.48, 0.48, 0.54, 0.48, plaster, plinth);
+  b.box(-0.44, 0.54, -0.40, 0.44, 0.72, 0.38, plaster, plaster);
+  // Timber balustrade posts along the terrace ledge
+  for (const x of [-0.44, -0.22, 0, 0.22, 0.44]) {
+    b.box(x - 0.02, 0.54, 0.44, x + 0.02, 0.66, 0.48, timber, timber);
+  }
+  b.box(-0.46, 0.63, 0.44, 0.46, 0.67, 0.48, timber, timber);
+  b.gableRoofX(-0.48, 0.48, -0.44, 0.44, 0.72, 0.99, roof, plaster, ridge);
+  return b.build();
+}
+
 export function buildFallbackBuildingGeometry(): THREE.BufferGeometry {
   const b = new LowPolyBuilder();
   b.box(-0.49, -0.2, -0.49, 0.49, 0.72, 0.49, 0xcab99f, 0xb8a68c);
@@ -699,13 +789,14 @@ function createSubtleGrainTexture(): THREE.DataTexture {
 }
 
 export interface MarketBuildingsOptions {
+  bellstone?: boolean;
   forceFallback?: boolean;
 }
 
 /**
  * Reusable instanced market-building layer.
  * - Zero geometry/texture allocation when `blocks.length === 0` (open-field maps).
- * - Renders all district blocks in at most 2 InstancedMesh draw calls (one per variant).
+ * - Renders all district blocks in at most 7 InstancedMesh draw calls (one per variant).
  * - Matches every block's exact occupied rectangle [x +- halfX, z +- halfZ] and height.
  */
 export class MarketBuildings {
@@ -714,6 +805,8 @@ export class MarketBuildings {
   readonly placements: readonly MarketBuildingPlacement[];
   readonly stats: MarketBuildingStats;
   private readonly meshes: THREE.InstancedMesh[] = [];
+  readonly debugBounds = new THREE.Group();
+  private debugBuilt = false;
   private readonly material: THREE.MeshStandardMaterial | null;
   private readonly texture: THREE.DataTexture | null;
 
@@ -723,6 +816,9 @@ export class MarketBuildings {
     options: MarketBuildingsOptions = {},
   ) {
     this.group.name = 'Market buildings';
+    this.debugBounds.name = 'District collision bounds overlay';
+    this.debugBounds.visible = false;
+    this.group.add(this.debugBounds);
     this.count = blocks.length;
 
     if (!blocks.length) {
@@ -734,13 +830,13 @@ export class MarketBuildings {
         drawCalls: 0,
         triangles: 0,
         externalAssetBytes: 0,
-        variants: { market_hall: 0, tiled_workshop: 0, dyers_yard: 0, long_granary: 0, civic_hall: 0, loggia_hall: 0, recessed_workshop: 0 },
+        variants: { market_hall: 0, tiled_workshop: 0, dyers_yard: 0, long_granary: 0, civic_hall: 0, loggia_hall: 0, recessed_workshop: 0, bell_house: 0, cloth_exchange: 0, courier_lodge: 0 },
         usingFallback: false,
       };
       return;
     }
 
-    const placements = blocks.map((b, i) => planMarketBuilding(b, i, getHeight(b.x, b.z)));
+    const placements = blocks.map((b, i) => planMarketBuilding(b, i, getHeight(b.x, b.z), options.bellstone));
     this.placements = placements;
 
     const byVariant: Record<MarketBuildingVariant, MarketBuildingPlacement[]> = {
@@ -751,6 +847,9 @@ export class MarketBuildings {
       civic_hall: [],
       loggia_hall: [],
       recessed_workshop: [],
+      bell_house: [],
+      cloth_exchange: [],
+      courier_lodge: [],
     };
     for (const p of placements) byVariant[p.variant].push(p);
 
@@ -773,6 +872,9 @@ export class MarketBuildings {
         if (byVariant.civic_hall.length) geometries.set('civic_hall', buildCivicHallGeometry());
         if (byVariant.loggia_hall.length) geometries.set('loggia_hall', buildLoggiaHallGeometry());
         if (byVariant.recessed_workshop.length) geometries.set('recessed_workshop', buildRecessedWorkshopGeometry());
+        if (byVariant.bell_house.length) geometries.set('bell_house', buildBellHouseGeometry());
+        if (byVariant.cloth_exchange.length) geometries.set('cloth_exchange', buildClothExchangeGeometry());
+        if (byVariant.courier_lodge.length) geometries.set('courier_lodge', buildCourierLodgeGeometry());
       } catch {
         for (const geometry of geometries.values()) geometry.dispose();
         usingFallback = true;
@@ -813,8 +915,11 @@ export class MarketBuildings {
         civic_hall: 'Civic halls',
         loggia_hall: 'Raised loggia halls',
         recessed_workshop: 'Recessed workshops',
+        bell_house: 'Bellstone bell house',
+        cloth_exchange: 'Arcaded cloth exchange',
+        courier_lodge: 'Terraced courier lodges',
       };
-      for (const variant of ['market_hall', 'tiled_workshop', 'dyers_yard', 'long_granary', 'civic_hall', 'loggia_hall', 'recessed_workshop'] as const) {
+      for (const variant of Object.keys(labels) as MarketBuildingVariant[]) {
         const list = byVariant[variant];
         if (!list.length) continue;
         const geom = geometries.get(variant)!;
@@ -853,9 +958,28 @@ export class MarketBuildings {
         civic_hall: byVariant.civic_hall.length,
         loggia_hall: byVariant.loggia_hall.length,
         recessed_workshop: byVariant.recessed_workshop.length,
+        bell_house: byVariant.bell_house.length,
+        cloth_exchange: byVariant.cloth_exchange.length,
+        courier_lodge: byVariant.courier_lodge.length,
       },
       usingFallback,
     };
+  }
+
+  setBoundsDebug(visible: boolean) {
+    if (visible && !this.debugBuilt && this.placements.length > 0) {
+      this.debugBuilt = true;
+      const mat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 });
+      for (const p of this.placements) {
+        const box = new THREE.BoxGeometry(p.width, p.height, p.depth);
+        const edges = new THREE.EdgesGeometry(box);
+        box.dispose();
+        const line = new THREE.LineSegments(edges, mat);
+        line.position.set(p.x, p.y + p.height * 0.5, p.z);
+        this.debugBounds.add(line);
+      }
+    }
+    this.debugBounds.visible = visible;
   }
 
   get instancedMeshes(): readonly THREE.InstancedMesh[] {
@@ -870,6 +994,14 @@ export class MarketBuildings {
     }
     this.material?.dispose();
     this.texture?.dispose();
+    const mats = new Set<THREE.Material>();
+    for (const c of this.debugBounds.children) {
+      const ls = c as THREE.LineSegments;
+      ls.geometry.dispose();
+      mats.add(ls.material as THREE.Material);
+    }
+    for (const m of mats) m.dispose();
+    this.debugBounds.clear();
   }
 }
 

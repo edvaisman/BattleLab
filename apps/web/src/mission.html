@@ -17,10 +17,19 @@
     <p id="m-rule"></p>
     <p id="m-command" class="m-caption" hidden></p>
     <label id="m-cast-field" hidden>
-      Modern infantry appearance
+      Unit appearance
       <select id="m-cast">
         <option value="stock">Original models</option>
         <option value="marine_platoon">Marine platoon · Squad badges</option>
+        <option value="mongol_host">Mongol riders</option>
+        <option value="bellstone">Marines and Mongol riders</option>
+      </select>
+    </label>
+    <label>Marker trails
+      <select id="m-trails">
+        <option value="off">Off</option>
+        <option value="all">All groups</option>
+        <option value="selected">Highlight selected group</option>
       </select>
     </label>
     <div class="m-map-wrap">
@@ -37,14 +46,20 @@
         </div>
         <div class="m-track"><i></i><i></i></div>
         <strong id="m-lead"></strong>
+        <div id="m-wards" hidden aria-label="Town wards">
+          <div><b>Northwest</b><span></span></div>
+          <div><b>Northeast</b><span></span></div>
+          <div><b>Southwest</b><span></span></div>
+          <div><b>Southeast</b><span></span></div>
+        </div>
         <p id="m-reached"></p>
         <p id="m-entrance"></p>
       </div>
     </div>
     <button id="m-inspect" class="m-wide" type="button"></button>
     <p class="m-caption">
-      Tap a group on the map to inspect it. Rings mark the objectives. A dotted line shows the selected
-      group’s next move.
+      Tap a group on the map to inspect it. <span id="m-map-key">Rings mark the objectives.</span>
+      The dotted line shows the selected group’s next move.
     </p>
     <div class="m-rule-line"></div>
     <details id="m-card">
@@ -143,7 +158,7 @@
           >Time limit · s<input id="m-limit" type="number" step="1" min="10" max="1800" inputmode="numeric"
         /></label>
         <label
-          >Continuous lead · s<input
+          ><span id="m-hold-label">Continuous lead · s</span><input
             id="m-sustain"
             type="number"
             step="1"

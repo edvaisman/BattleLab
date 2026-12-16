@@ -10,3 +10,5 @@ export * from './RiverCrossingKit.js';
 export * from './WoodlandKit.js';
 export * from './FieldStandardsKit.js';
 export * from './MarinePlatoonKit.js';
+export * from './MongolRidersKit.js';
+export * from './FlightView.js';

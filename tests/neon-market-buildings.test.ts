@@ -79,8 +79,10 @@ describe('Modular MarketBuildings (Issue #27)', () => {
         'Civic halls': 'civic_hall',
         'Raised loggia halls': 'loggia_hall',
         'Recessed workshops': 'recessed_workshop',
+        'Bellstone bell house': 'bell_house',
+        'Arcaded cloth exchange': 'cloth_exchange',
+        'Terraced courier lodges': 'courier_lodge',
       };
-
       for (const mesh of view.buildings.instancedMeshes) {
         const variant = nameToVariant[mesh.name];
         const list = view.buildings.placements.filter((p) => p.variant === variant);

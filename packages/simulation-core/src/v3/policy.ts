@@ -78,6 +78,9 @@ export const labels: Record<Intent, string> = {
   relay: 'Send markers',
   wait: 'Wait for orders',
 };
+export function intentLabel(order: Intent, town: boolean) {
+  return town && order === 'contest' ? 'Contest the ward' : labels[order];
+}
 // Use the same physical criterion to decide when a pause may end and to
 // credit it afterwards. Cohesion alone can hide a gap across a deep group.
 export function assembled(o: Pick<Observation, 'cohesion' | 'slotError'>) {

@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "id": "bellstone_grove_40",
+  "name": "Bellstone Watch · Bell grove · Peer",
+  "description": "Four squads of ten defend the bell square against 40 visiting peers. Visitors need 30 seconds of continuous control. The Marine platoon wins by holding at the 20-minute deadline or securing the square after all visitors leave. A draw is possible.",
+  "era": "Fictional crossover · 80 people",
+  "seed": 1000001,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "large",
+    "seed": 10010,
+    "hillHeight": 0,
+    "forestDensity": 0.8,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Visiting platoon",
+      "factionId": "cobalt_club",
+      "primaryColor": "#c44634",
+      "secondaryColor": "#ffe2a8"
+    },
+    {
+      "id": 1,
+      "name": "Marine platoon",
+      "factionId": "cobalt_club",
+      "primaryColor": "#2754a2",
+      "secondaryColor": "#c2e8fd"
+    }
+  ],
+  "formations": [
+    {
+      "drill": "pairs",
+      "duty": "line",
+      "id": "side1_1",
+      "name": "Ash squad",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -26,
+      "z": 0,
+      "facing": 0,
+      "shape": "line",
+      "stance": "hold"
+    },
+    {
+      "drill": "pairs",
+      "duty": "line",
+      "id": "side1_2",
+      "name": "Birch squad",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -6,
+      "z": -19,
+      "facing": 0,
+      "shape": "line",
+      "stance": "hold"
+    },
+    {
+      "drill": "pairs",
+      "duty": "line",
+      "id": "side1_3",
+      "name": "Cedar squad",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 6,
+      "z": -19,
+      "facing": 0,
+      "shape": "line",
+      "stance": "hold"
+    },
+    {
+      "drill": "pairs",
+      "duty": "line",
+      "id": "side1_4",
+      "name": "Elm squad",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 26,
+      "z": 0,
+      "facing": 0,
+      "shape": "line",
+      "stance": "hold"
+    },
+    {
+      "drill": "pairs",
+      "duty": "line",
+      "id": "side0_1",
+      "name": "Visitor 1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -30,
+      "z": 140,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "drill": "pairs",
+      "duty": "line",
+      "id": "side0_2",
+      "name": "Visitor 2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 30,
+      "z": 140,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "drill": "pairs",
+      "duty": "line",
+      "id": "side0_3",
+      "name": "Visitor 3",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -90,
+      "z": 140,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    },
+    {
+      "drill": "pairs",
+      "duty": "line",
+      "id": "side0_4",
+      "name": "Visitor 4",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 90,
+      "z": 140,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16",
+    "kind": "hold",
+    "seconds": 1200,
+    "sustain": 30,
+    "x": 0,
+    "z": 0,
+    "radius": 35,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [],
+    "disputed": [],
+    "reconstruction": [
+      "A fictional town, four ten-person squads and synthetic visiting groups."
+    ],
+    "abstractions": [
+      "The cast uses stock game models. Pulses, mounted markers, supplies and timing are game rules.",
+      "The side names imply no historical encounter, equipment accuracy or real-world prediction."
+    ]
+  }
+}

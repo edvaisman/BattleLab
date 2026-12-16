@@ -16,10 +16,11 @@ import {
   createAnimatedSoldierMaterial,
 } from './ProceduralUnitGeometry.js';
 import { kitFor, loadKit, disposeKit, installPose, type Model, type Kit } from './HistoricalModels.js';
+import { buildMongolKit } from './MongolRidersKit.js';
 import { buildMarineKit, marineEligible, MarineSquadMarkers } from './MarinePlatoonKit.js';
 
 export type Quality = 'mobile' | 'balanced' | 'cinematic';
-export type AppearanceCast = 'stock' | 'marine_platoon';
+export type AppearanceCast = 'stock' | 'marine_platoon' | 'mongol_host' | 'bellstone';
 export const qualityScale = { mobile: 0.58, balanced: 1, cinematic: 1.65 };
 export function detailLevel(distance: number, last: number, scale: number) {
   // A Schmitt trigger on each band suppresses churn from small camera adjustments.
@@ -208,19 +209,24 @@ export class Crowd {
       const unit = group?.profile.rider && !group.riding ? 'light_infantry' : f.unitType;
       const choice = sim.scenario.formations[f.index].model ?? 'auto';
       const marineOptIn =
-        this.appearanceCast === 'marine_platoon' &&
+        (this.appearanceCast === 'marine_platoon' || this.appearanceCast === 'bellstone') &&
         !!sim.mission &&
         !group?.riding &&
         marineEligible(sim.scenario.formations[f.index]);
       // Assign once per roster, before the first group disappears or a replay seeks.
       const squadIndex = marineOptIn ? perArmy[f.armyId]++ % 4 : -1;
+      const mongolOptIn = (this.appearanceCast === 'mongol_host' || this.appearanceCast === 'bellstone') && Boolean(group?.riding) && choice !== 'procedural';
       const kit: Kit | undefined =
         !canAnimate || choice === 'procedural'
           ? undefined
           : group?.riding
-            ? group.profile.role === 'outrider'
-              ? 'outrider'
-              : 'warden'
+            ? mongolOptIn
+              ? group.profile.role === 'outrider'
+                ? 'mongol_outrider'
+                : 'mongol_warden'
+              : group.profile.role === 'outrider'
+                ? 'outrider'
+                : 'warden'
             : group?.profile.rider
               ? 'medieval'
               : marineOptIn
@@ -231,6 +237,8 @@ export class Crowd {
       if (kit === 'marine_a' || kit === 'marine_b') {
         this.squads.push({ index: f.index, squadIndex, x: 0, y: 0, z: 0, active: true });
         if (!this.models.has(kit)) this.models.set(kit, buildMarineKit(kit));
+      } else if ((kit === 'mongol_outrider' || kit === 'mongol_warden') && !this.models.has(kit)) {
+        this.models.set(kit, buildMongolKit(kit));
       }
       const key = kit ?? unit;
       let g = groups.get(key);

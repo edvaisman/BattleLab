@@ -4,6 +4,10 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Bellstone Watch now scores sustained occupation of four streets with a six-minute deadline. Integrated the Mongol host, Bellstone town, spectator trails and Stonebridge Fair. Added a menu for the supplied scenario packs and preserved the earlier comparisons.
+
+- Added [Bellstone Watch](content/scenarios/bellstone/README.md), nine importable crossover games for comparing the stock command trial's finite projectiles, building obstruction, woodland cover and four-squad movement.
+
 - Added the two #32 transport kits, five #34 building variants, gate trim and the selectable #39 Marine platoon. Squad marks track interpolated centers and keep their identities as groups leave play.
 
 - Staged Gemini Neon's bridge and ford art, woodland silhouettes and field standards on the V3 ground-art review branch. V3-only terrain selection shares one switch. Added [four playable era games and twelve reusable company designs](content/scenarios/neon/README.md).

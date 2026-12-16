@@ -1,3 +1,4 @@
+import { inZone, townQuorum, wardNames } from './objective.js';
 import { screen } from './support.js';
 import { turnLeg } from './turn.js';
 import { passageLeg } from './passage.js';
@@ -8,7 +9,7 @@ import { note, type FieldGroup } from './fieldState.js';
 import { distance2, heading, cosine, sine } from './numeric.js';
 import { course } from './course.js';
 import { facingContact } from './line.js';
-import { legal, type Proposal, type Observation, type Intent } from './policy.js';
+import { legal, intentLabel, type Proposal, type Observation, type Intent } from './policy.js';
 import type { MissionState } from './state.js';
 
 type Leg = NonNullable<FieldGroup['leg']>;
@@ -51,7 +52,9 @@ export function planTactic(
       : f.facing;
   const nx = sine(normal),
     nz = cosine(normal);
-  const travel = Math.max(0, distance2(x - zone.x, z - zone.z) - zone.radius + f.depth * 0.4);
+  const edgeDistance = (u: number, b: number) =>
+    zone.ward ? Math.max(Math.abs(u - zone.x), Math.abs(b - zone.z)) : distance2(u - zone.x, b - zone.z);
+  const travel = Math.max(0, edgeDistance(x, z) - zone.radius + f.depth * 0.4);
   const pace = UNIT_CATALOG[f.unitType].speed * e.pace * clamp(0.78 - v.stress * 0.32, 0.4, 0.85);
   const contributing = v.inside >= Math.max(1, 0.62 * g.active);
   v.urgent = !contributing && m.kind !== 'withdraw' && m.seconds - tick / 20 <= m.sustain + travel / pace + 7;
@@ -124,6 +127,30 @@ export function planTactic(
       return choose('join', 'Relief in position · fall back to assigned post');
     }
     if (!front) return choose('hold', 'Cover until relief arrives', x, z);
+  }
+  if (zone.ward && g.released) {
+    // Enter the assigned neighborhood before reacting to unrelated sightings.
+    // A local contact can change how to work inside it, not which ward we serve.
+    const inPlace = inZone(zone, x, z) && v.inside >= townQuorum(f.initialCount);
+    const nearby = front && inZone(zone, front.x, front.z);
+    if (!inPlace) return choose('join', a.reason, a.x, a.z, heading(a.x - x, a.z - z));
+    // Repeatedly backing up across a ward and returning to it costs more
+    // energy. Once in the street, stop for a recovery interval.
+    if (o.energy < 0.17 && !v.urgent)
+      return choose('recover', 'Regain energy in the current street', x, z, f.facing, 160);
+    if (!nearby) {
+      // A contested ward reports no coordinates. Check its open streets
+      // until local sight supplies a real contact, then use normal tactics.
+      if (zone.ward.groups[1 - f.armyId]) {
+        const step = (Math.floor((tick - g.assignedAt) / 320) + f.index) % 4;
+        const u = zone.x + [0, 1, 0, -1][step] * zone.radius * 0.64;
+        const b = zone.z + [1, 0, -1, 0][step] * zone.radius * 0.64;
+        return choose('join', 'Check a contested street · ' + wardNames[g.post], u, b, heading(u - x, b - z));
+      }
+      if (distance2(x - a.x, z - a.z) > 10)
+        return choose('join', a.reason, a.x, a.z, heading(a.x - x, a.z - z));
+      return choose('hold', 'Watch the streets · ' + wardNames[g.post], x, z);
+    }
   }
   const turn = turnLeg(w, s, f, o, choose);
   if (turn) return turn;
@@ -235,7 +262,7 @@ export function planTactic(
   }
   // Prioritize reachable ground. A sighting outside a held area must not
   // pull the whole line away. Use the visible width to occupy distinct edges.
-  const edge = distance2(front.x - zone.x, front.z - zone.z) - zone.radius;
+  const edge = edgeDistance(front.x, front.z) - zone.radius;
   const outside = o.defending && edge > Math.min(8, zone.radius * 0.15) && range > f.depth * 0.5 + 4;
   if (v.urgent && range > Math.max(5, f.depth * 0.5) && a.task !== 'support')
     return choose('join', 'Use remaining time to reach the objective');
@@ -399,5 +426,11 @@ export function adoptTactic(w: BattleSimulation, s: MissionState, f: Group, p: T
     (g.intent === 'rotate' && !v.stats.turns) ||
     (g.intent === 'circle' && g.turn === 1)
   )
-    note(s, w.tick, f.index, 'tactic', p.order + ' · ' + p.reason);
+    note(
+      s,
+      w.tick,
+      f.index,
+      'tactic',
+      (s.score.eligibleGroups ? intentLabel(p.order, true) : p.order) + ' · ' + p.reason,
+    );
 }

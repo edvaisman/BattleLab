@@ -1,3 +1,4 @@
+import { openTown, reviewTown } from './occupation.js';
 import { organizeTurn } from './turn.js';
 import { UNIT_CATALOG, type Mission, type ArmyId } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
@@ -13,6 +14,7 @@ import { ready, line, assign } from './assignment.js';
 /** Initial contracts use deployment, friendly profiles and static ground only.
  * Keep space reserved even for an inactive group. Its turn comes on a report. */
 export function initializeCommand(w: BattleSimulation, s: MissionState, m: Mission) {
+  if (m.kind === 'occupation') return openTown(w, s);
   for (const side of [0, 1] as const) {
     const own = w.formations.filter((f) => f.armyId === side);
     const load = new Map<number, number>();
@@ -492,6 +494,7 @@ function updateEntrances(w: BattleSimulation, s: MissionState, m: Mission) {
 
 export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
   report(w, s);
+  if (m.kind === 'occupation') return reviewTown(w, s);
   if (w.tick % 20 !== 0) return;
   const h = s.command!;
   updateEntrances(w, s, m);

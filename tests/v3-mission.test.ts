@@ -31,6 +31,7 @@ describe('opt-in versioned battle rules', () => {
       [4500, 9000],
       [2000, 4000],
       [290, 8040],
+      [1040, 1040],
     ];
     for (const [index, { id }] of missionCards.entries())
       for (const large of [false, true]) {

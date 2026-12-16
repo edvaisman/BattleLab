@@ -1,0 +1,1346 @@
+[
+  {
+    "seed": 1000001,
+    "riders": 1000,
+    "duration": 194.05,
+    "winner": 0,
+    "reason": "unopposed",
+    "sustainedPresenceByWard": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "squadsAtPost": 4,
+    "visitorGroupsAtPost": 7,
+    "orders": [
+      9,
+      1
+    ],
+    "firstAction": 14.7,
+    "lastAction": 194.05,
+    "longestLull": 7.9,
+    "contested": 152.35,
+    "localSight": 181.5,
+    "interruptions": 0,
+    "peakSeconds": 34.45,
+    "remaining": [
+      946,
+      4
+    ],
+    "digest": "8b96f6d3f388b601",
+    "timeline": [
+      {
+        "seconds": 30,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 2,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 60,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/0",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          3
+        ]
+      },
+      {
+        "seconds": 90,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/0",
+          "3/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 120,
+        "wards": [
+          "0/1",
+          "1/1",
+          "3/0",
+          "3/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 150,
+        "wards": [
+          "1/1",
+          "1/1",
+          "2/0",
+          "3/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 6,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 180,
+        "wards": [
+          "2/1",
+          "2/0",
+          "1/0",
+          "2/0"
+        ],
+        "held": 20.4,
+        "visitingReservesSent": 6,
+        "activeGroups": [
+          10,
+          1
+        ]
+      },
+      {
+        "seconds": 194.05,
+        "wards": [
+          "2/0",
+          "2/0",
+          "2/0",
+          "2/0"
+        ],
+        "held": 34.45,
+        "visitingReservesSent": 6,
+        "activeGroups": [
+          10,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 1000002,
+    "riders": 1000,
+    "duration": 216.35,
+    "winner": 0,
+    "reason": "unopposed",
+    "sustainedPresenceByWard": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "squadsAtPost": 4,
+    "visitorGroupsAtPost": 6,
+    "orders": [
+      6,
+      0
+    ],
+    "firstAction": 15.1,
+    "lastAction": 216.35,
+    "longestLull": 13.85,
+    "contested": 145.95,
+    "localSight": 191.95,
+    "interruptions": 0,
+    "peakSeconds": 20.55,
+    "remaining": [
+      951,
+      4
+    ],
+    "digest": "3f468dda3bbe5f9f",
+    "timeline": [
+      {
+        "seconds": 30,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 2,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 60,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/0",
+          "2/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 3,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 90,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/0",
+          "2/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 3,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 120,
+        "wards": [
+          "1/1",
+          "1/1",
+          "1/0",
+          "2/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 150,
+        "wards": [
+          "1/1",
+          "1/1",
+          "1/0",
+          "2/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 180,
+        "wards": [
+          "2/1",
+          "2/1",
+          "1/0",
+          "1/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 210,
+        "wards": [
+          "2/1",
+          "2/0",
+          "1/0",
+          "1/0"
+        ],
+        "held": 14.2,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          1
+        ]
+      },
+      {
+        "seconds": 216.35,
+        "wards": [
+          "2/0",
+          "2/0",
+          "1/0",
+          "1/0"
+        ],
+        "held": 20.55,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 1000003,
+    "riders": 1000,
+    "duration": 169.05,
+    "winner": 0,
+    "reason": "unopposed",
+    "sustainedPresenceByWard": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "squadsAtPost": 4,
+    "visitorGroupsAtPost": 7,
+    "orders": [
+      7,
+      0
+    ],
+    "firstAction": 15.3,
+    "lastAction": 168.95,
+    "longestLull": 42.85,
+    "contested": 101.05,
+    "localSight": 115.2,
+    "interruptions": 0,
+    "peakSeconds": 2.7,
+    "remaining": [
+      956,
+      5
+    ],
+    "digest": "ed0eade74a005678",
+    "timeline": [
+      {
+        "seconds": 30,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 2,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 60,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/1",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 3,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 90,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/0",
+          "2/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 120,
+        "wards": [
+          "1/1",
+          "1/1",
+          "2/0",
+          "3/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 150,
+        "wards": [
+          "1/1",
+          "1/1",
+          "2/0",
+          "3/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 169.05,
+        "wards": [
+          "2/0",
+          "2/0",
+          "1/0",
+          "2/0"
+        ],
+        "held": 2.7,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          10,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 1000001,
+    "riders": 250,
+    "duration": 291.1,
+    "winner": 0,
+    "reason": "unopposed",
+    "sustainedPresenceByWard": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "squadsAtPost": 4,
+    "visitorGroupsAtPost": 8,
+    "orders": [
+      9,
+      1
+    ],
+    "firstAction": 15.6,
+    "lastAction": 291.1,
+    "longestLull": 17.75,
+    "contested": 251.05,
+    "localSight": 261.3,
+    "interruptions": 0,
+    "peakSeconds": 52.05,
+    "remaining": [
+      155,
+      4
+    ],
+    "digest": "ec45d48dadf13a1d",
+    "timeline": [
+      {
+        "seconds": 30,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 2,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 60,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/1",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 3,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 90,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/0",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          3
+        ]
+      },
+      {
+        "seconds": 120,
+        "wards": [
+          "1/1",
+          "1/1",
+          "2/0",
+          "2/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 150,
+        "wards": [
+          "2/1",
+          "1/1",
+          "1/0",
+          "2/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          9,
+          2
+        ]
+      },
+      {
+        "seconds": 180,
+        "wards": [
+          "1/1",
+          "2/1",
+          "1/0",
+          "1/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 6,
+        "activeGroups": [
+          8,
+          2
+        ]
+      },
+      {
+        "seconds": 210,
+        "wards": [
+          "1/1",
+          "2/1",
+          "2/0",
+          "1/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 6,
+        "activeGroups": [
+          8,
+          2
+        ]
+      },
+      {
+        "seconds": 240,
+        "wards": [
+          "2/0",
+          "2/1",
+          "1/0",
+          "1/0"
+        ],
+        "held": 0.95,
+        "visitingReservesSent": 6,
+        "activeGroups": [
+          8,
+          1
+        ]
+      },
+      {
+        "seconds": 270,
+        "wards": [
+          "2/0",
+          "2/1",
+          "1/0",
+          "1/0"
+        ],
+        "held": 30.95,
+        "visitingReservesSent": 6,
+        "activeGroups": [
+          8,
+          1
+        ]
+      },
+      {
+        "seconds": 291.1,
+        "wards": [
+          "2/0",
+          "2/0",
+          "1/0",
+          "1/0"
+        ],
+        "held": 52.05,
+        "visitingReservesSent": 6,
+        "activeGroups": [
+          8,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 1000002,
+    "riders": 250,
+    "duration": 239.3,
+    "winner": 0,
+    "reason": "occupation",
+    "sustainedPresenceByWard": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "squadsAtPost": 4,
+    "visitorGroupsAtPost": 7,
+    "orders": [
+      7,
+      1
+    ],
+    "firstAction": 15.6,
+    "lastAction": 217.6,
+    "longestLull": 23.15,
+    "contested": 203.75,
+    "localSight": 199.25,
+    "interruptions": 0,
+    "peakSeconds": 60,
+    "remaining": [
+      167,
+      11
+    ],
+    "digest": "7deec035ef7f824a",
+    "timeline": [
+      {
+        "seconds": 30,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 2,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 60,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/1",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 3,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 90,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/1",
+          "2/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          3
+        ]
+      },
+      {
+        "seconds": 120,
+        "wards": [
+          "1/1",
+          "1/1",
+          "2/0",
+          "2/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 150,
+        "wards": [
+          "2/1",
+          "2/1",
+          "1/0",
+          "1/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 180,
+        "wards": [
+          "1/1",
+          "2/0",
+          "1/0",
+          "1/0"
+        ],
+        "held": 0.7,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          9,
+          1
+        ]
+      },
+      {
+        "seconds": 210,
+        "wards": [
+          "1/1",
+          "2/0",
+          "2/0",
+          "1/0"
+        ],
+        "held": 30.7,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          9,
+          1
+        ]
+      },
+      {
+        "seconds": 239.3,
+        "wards": [
+          "2/0",
+          "2/0",
+          "1/0",
+          "1/0"
+        ],
+        "held": 60,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          9,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 1000003,
+    "riders": 250,
+    "duration": 226.5,
+    "winner": 0,
+    "reason": "occupation",
+    "sustainedPresenceByWard": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "squadsAtPost": 4,
+    "visitorGroupsAtPost": 7,
+    "orders": [
+      8,
+      1
+    ],
+    "firstAction": 15.6,
+    "lastAction": 221.9,
+    "longestLull": 17.1,
+    "contested": 149.85,
+    "localSight": 197.15,
+    "interruptions": 0,
+    "peakSeconds": 60,
+    "remaining": [
+      159,
+      10
+    ],
+    "digest": "1331fb40a0b73856",
+    "timeline": [
+      {
+        "seconds": 30,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 2,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 60,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/1",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 3,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 90,
+        "wards": [
+          "0/1",
+          "0/1",
+          "2/1",
+          "2/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          3
+        ]
+      },
+      {
+        "seconds": 120,
+        "wards": [
+          "1/1",
+          "1/1",
+          "2/0",
+          "2/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 4,
+        "activeGroups": [
+          10,
+          2
+        ]
+      },
+      {
+        "seconds": 150,
+        "wards": [
+          "1/1",
+          "1/1",
+          "2/0",
+          "1/0"
+        ],
+        "held": 0,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          9,
+          2
+        ]
+      },
+      {
+        "seconds": 180,
+        "wards": [
+          "1/1",
+          "1/0",
+          "1/0",
+          "2/0"
+        ],
+        "held": 13.5,
+        "visitingReservesSent": 6,
+        "activeGroups": [
+          8,
+          1
+        ]
+      },
+      {
+        "seconds": 210,
+        "wards": [
+          "0/1",
+          "2/0",
+          "2/0",
+          "1/0"
+        ],
+        "held": 43.5,
+        "visitingReservesSent": 6,
+        "activeGroups": [
+          7,
+          1
+        ]
+      },
+      {
+        "seconds": 226.5,
+        "wards": [
+          "0/0",
+          "2/0",
+          "1/0",
+          "1/0"
+        ],
+        "held": 60,
+        "visitingReservesSent": 6,
+        "activeGroups": [
+          7,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 1000001,
+    "riders": 100,
+    "duration": 151.8,
+    "winner": 1,
+    "reason": "protected",
+    "sustainedPresenceByWard": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "squadsAtPost": 4,
+    "visitorGroupsAtPost": 10,
+    "orders": [
+      10,
+      0
+    ],
+    "firstAction": 16.6,
+    "lastAction": 151.8,
+    "longestLull": 5.35,
+    "contested": 120.75,
+    "localSight": 137.35,
+    "interruptions": 0,
+    "peakSeconds": 0,
+    "remaining": [
+      22,
+      32
+    ],
+    "digest": "1aa53deae8934d21",
+    "timeline": [
+      {
+        "seconds": 30,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 2,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 60,
+        "wards": [
+          "0/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          6,
+          4
+        ]
+      },
+      {
+        "seconds": 90,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          6,
+          4
+        ]
+      },
+      {
+        "seconds": 120,
+        "wards": [
+          "1/1",
+          "1/1",
+          "2/0",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          6,
+          3
+        ]
+      },
+      {
+        "seconds": 150,
+        "wards": [
+          "2/1",
+          "0/1",
+          "0/0",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          3,
+          3
+        ]
+      },
+      {
+        "seconds": 151.8,
+        "wards": [
+          "1/1",
+          "0/1",
+          "0/0",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 1000002,
+    "riders": 100,
+    "duration": 169.8,
+    "winner": 1,
+    "reason": "protected",
+    "sustainedPresenceByWard": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "squadsAtPost": 4,
+    "visitorGroupsAtPost": 10,
+    "orders": [
+      10,
+      0
+    ],
+    "firstAction": 16.6,
+    "lastAction": 169.65,
+    "longestLull": 3.65,
+    "contested": 154.15,
+    "localSight": 155.8,
+    "interruptions": 0,
+    "peakSeconds": 0,
+    "remaining": [
+      25,
+      28
+    ],
+    "digest": "84aa40eb7a9154a3",
+    "timeline": [
+      {
+        "seconds": 30,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 2,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 60,
+        "wards": [
+          "0/1",
+          "0/1",
+          "0/1",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          7,
+          4
+        ]
+      },
+      {
+        "seconds": 90,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          6,
+          4
+        ]
+      },
+      {
+        "seconds": 120,
+        "wards": [
+          "1/1",
+          "1/1",
+          "2/0",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          6,
+          3
+        ]
+      },
+      {
+        "seconds": 150,
+        "wards": [
+          "1/1",
+          "1/1",
+          "1/0",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          5,
+          3
+        ]
+      },
+      {
+        "seconds": 169.8,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/0",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 1000003,
+    "riders": 100,
+    "duration": 155.65,
+    "winner": 1,
+    "reason": "protected",
+    "sustainedPresenceByWard": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "squadsAtPost": 4,
+    "visitorGroupsAtPost": 10,
+    "orders": [
+      11,
+      0
+    ],
+    "firstAction": 16.6,
+    "lastAction": 155.3,
+    "longestLull": 4.8,
+    "contested": 140,
+    "localSight": 141.65,
+    "interruptions": 0,
+    "peakSeconds": 0,
+    "remaining": [
+      23,
+      27
+    ],
+    "digest": "f84de58f5924a96e",
+    "timeline": [
+      {
+        "seconds": 30,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 2,
+        "activeGroups": [
+          10,
+          4
+        ]
+      },
+      {
+        "seconds": 60,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "1/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 5,
+        "activeGroups": [
+          8,
+          4
+        ]
+      },
+      {
+        "seconds": 90,
+        "wards": [
+          "0/1",
+          "0/1",
+          "1/1",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          7,
+          4
+        ]
+      },
+      {
+        "seconds": 120,
+        "wards": [
+          "1/1",
+          "1/1",
+          "2/1",
+          "2/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          6,
+          4
+        ]
+      },
+      {
+        "seconds": 150,
+        "wards": [
+          "2/1",
+          "0/1",
+          "1/0",
+          "0/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          3,
+          3
+        ]
+      },
+      {
+        "seconds": 155.65,
+        "wards": [
+          "1/1",
+          "0/1",
+          "1/0",
+          "0/1"
+        ],
+        "held": 0,
+        "visitingReservesSent": 8,
+        "activeGroups": [
+          2,
+          3
+        ]
+      }
+    ]
+  }
+]

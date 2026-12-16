@@ -22,6 +22,7 @@ export type Action =
 export type Command =
   | { type: 'init'; scenario: ScenarioV1; generation: number; budget: number; resume?: SimSnapshot }
   | { type: 'recycle'; buffer: ArrayBuffer }
+  | { type: 'trails'; enabled: boolean }
   | (Action & { sequence: number });
 export interface Frame {
   generation: number;
@@ -32,6 +33,7 @@ export interface Frame {
   winner: number;
   rng: number;
   projectiles: number;
+  trails?: boolean;
   bytes: number;
   formation: SimSnapshot['formations'];
   mission?: SimSnapshot['mission'];
@@ -93,7 +95,7 @@ export class FixedClock {
 // Per soldier: world pose, clip/phase/fall, HP, stamina, identity and two packed counters.
 // Only live projectile slots travel. Neither history nor solver buffers leave the owner.
 const STRIDE = 11;
-export function encode(sim: BattleSimulation, buffer: ArrayBuffer, elapsedTicks = 1) {
+export function encode(sim: BattleSimulation, buffer: ArrayBuffer, elapsedTicks = 1, trails = false) {
   const f = new Float32Array(buffer),
     u = new Uint32Array(buffer);
   for (let i = 0, k = 0; i < sim.agentCount; i++, k += STRIDE) {
@@ -132,7 +134,17 @@ export function encode(sim: BattleSimulation, buffer: ArrayBuffer, elapsedTicks 
     }
   }
   u.set(sim.projFlags.subarray(0, sim.projCount), offset);
-  return (offset + sim.projCount) * 4;
+  offset += sim.projCount;
+  // Continuity relies on the age, duration and source of this specific
+  // flight. A pooled array index can be reused between two display frames.
+  if (trails) {
+    for (let i = 0; i < sim.projCount; i++) {
+      f[offset++] = sim.projMeta[4 * i];
+      f[offset++] = sim.projMeta[4 * i + 1];
+      f[offset++] = sim.projMeta[4 * i + 3];
+    }
+  }
+  return offset * 4;
 }
 
 export function applyFrame(
@@ -221,6 +233,14 @@ export function applyFrame(
     offset = end;
   }
   view.projFlags.set(u.subarray(offset, offset + view.projCount));
+  if (frame.trails) {
+    offset += view.projCount;
+    for (let i = 0; i < view.projCount; i++) {
+      view.projMeta[4 * i] = f[offset++];
+      view.projMeta[4 * i + 1] = f[offset++];
+      view.projMeta[4 * i + 3] = f[offset++];
+    }
+  }
   view.terrain.restoreFortificationHp(frame.walls);
   frame.formation.forEach((state, i) => Object.assign(view.formations[i], state));
   if (frame.orders) view.orders = copyOrders(frame.orders);
@@ -262,6 +282,7 @@ export class Playback {
   private orderAccepted?: boolean;
   private recorder?: Recorder;
   private exportRequested = false;
+  private trails = false;
   private readonly analytics = new BattleAnalytics();
   constructor(private send: (frame: Frame) => void) {}
   dispose() {
@@ -269,6 +290,13 @@ export class Playback {
     this.clock.speed = 0;
   }
   command(cmd: Command) {
+    if (cmd.type === 'trails') {
+      if (this.trails !== cmd.enabled) {
+        this.trails = cmd.enabled;
+        this.publish();
+      }
+      return;
+    }
     if (cmd.type === 'recycle') {
       this.buffers.push(cmd.buffer);
       if (this.dirty) this.publish();
@@ -279,6 +307,7 @@ export class Playback {
     this.orderAccepted = undefined;
     this.exportRequested = cmd.type === 'recording';
     if (cmd.type === 'init') {
+      this.trails = false;
       this.generation = cmd.generation;
       this.sim = new BattleSimulation(cmd.scenario, true, cmd.budget);
       if (cmd.resume) this.sim.resumeMission(cmd.resume);
@@ -287,7 +316,7 @@ export class Playback {
       this.lastSave = performance.now();
       this.saveSoon = false;
       this.analytics.reset();
-      const capacity = 4 * (this.sim.agentCount * STRIDE + MAX_PROJECTILES * 10);
+      const capacity = 4 * (this.sim.agentCount * STRIDE + MAX_PROJECTILES * 13);
       this.buffers = [new ArrayBuffer(capacity), new ArrayBuffer(capacity)];
       this.analytics.record(this.sim, true);
       this.publish();
@@ -349,7 +378,7 @@ export class Playback {
     }
     this.dirty = false;
     const sim = this.sim;
-    const bytes = encode(sim, buffer, sim.tick - this.sentTick);
+    const bytes = encode(sim, buffer, sim.tick - this.sentTick, this.trails);
     this.sentTick = sim.tick;
     this.lastSend = performance.now();
     let saved: Checkpoint | undefined;
@@ -380,6 +409,7 @@ export class Playback {
       winner: sim.winnerArmyId,
       rng: sim.rng.getState(),
       projectiles: sim.projCount,
+      trails: this.trails,
       stats: sim.historyStats,
       formation: sim.captureFormations(),
       orders: sim.scenario.commanders || sim.mission ? copyOrders(sim.orders) : undefined,

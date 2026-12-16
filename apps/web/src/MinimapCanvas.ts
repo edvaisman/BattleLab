@@ -120,13 +120,27 @@ export class MinimapCanvas {
         ctx.lineWidth = 1.8;
         ctx.strokeStyle = '#ffdc75';
         ctx.beginPath();
-        ctx.arc(
-          ((m.x + t.halfW) * s) / t.width,
-          ((m.z + t.halfD) * s) / t.depth,
-          (m.radius * s) / t.width,
-          0,
-          Math.PI * 2,
-        );
+        if (m.ward) {
+          ctx.strokeStyle =
+            m.leader === -1
+              ? m.ward.groups.every(Boolean)
+                ? '#ffdc75'
+                : '#879293'
+              : sim.scenario.armies[m.leader].primaryColor;
+          ctx.rect(
+            ((m.x - m.radius + t.halfW) * s) / t.width,
+            ((m.z - m.radius + t.halfD) * s) / t.depth,
+            (2 * m.radius * s) / t.width,
+            (2 * m.radius * s) / t.depth,
+          );
+        } else
+          ctx.arc(
+            ((m.x + t.halfW) * s) / t.width,
+            ((m.z + t.halfD) * s) / t.depth,
+            (m.radius * s) / t.width,
+            0,
+            Math.PI * 2,
+          );
         ctx.stroke();
       }
     }

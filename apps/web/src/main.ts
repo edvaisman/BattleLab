@@ -7,6 +7,7 @@ import { orderLabel } from './briefingData.js';
 import { Driver } from './driver.js';
 import { MissionPanel } from './MissionPanel.js';
 import { readLaunch, presetId } from './missionLinks.js';
+import { extraGame, extraGames } from './extraGames.js';
 import {
   ASSUMPTION_METADATA,
   BATTLEFIELD_DIMENSIONS,
@@ -43,6 +44,10 @@ import { BattleAnalytics } from '@battlelab/analytics';
 import { BattleRenderer, marineEligible, type CameraMode } from '@battlelab/renderer';
 import { MinimapCanvas } from './MinimapCanvas.js';
 import { TelemetryChart } from './TelemetryChart.js';
+
+function appearance(value: string) {
+  return value === 'marine_platoon' || value === 'mongol_host' || value === 'bellstone' ? value : 'stock';
+}
 
 const STANCE_OPTIONS: Array<{ value: TacticalStance; label: string }> = [
   { value: 'advance', label: 'Advance' },
@@ -144,6 +149,7 @@ class BattleLabApp {
   private readonly panel = new MissionPanel(this.driver, {
     select: (i) => {
       this.selectedFormationIndex = i;
+      if (el<HTMLSelectElement>('m-trails').value === 'selected') this.renderer.setFlightView(true, i);
       this.syncFormationList();
       this.syncSelectedFormationInspector();
     },
@@ -188,16 +194,22 @@ class BattleLabApp {
   private autoShadowsTrimmed = false;
   private hudRefreshTimer = 0;
   private toastTimer = 0;
+  private castPreference = new URLSearchParams(location.search).get('cast');
 
   constructor(start?: ScenarioV1, warning?: string) {
     const viewport = el<HTMLDivElement>('viewport');
     this.renderer = new BattleRenderer(viewport);
     // Presentation only. Never rebuild a running game or alter an imported setup.
     const cast = el<HTMLSelectElement>('m-cast');
-    cast.value = new URLSearchParams(location.search).get('cast') === 'marine_platoon'
-      ? 'marine_platoon' : 'stock';
     cast.onchange = () => {
-      this.renderer.setAppearanceCast(cast.value === 'marine_platoon' ? 'marine_platoon' : 'stock', this.sim);
+      this.castPreference = cast.value;
+      this.renderer.setAppearanceCast(appearance(cast.value), this.sim);
+    };
+    const trails = el<HTMLSelectElement>('m-trails');
+    trails.onchange = () => {
+      const enabled = trails.value !== 'off';
+      this.driver.setTrails(enabled);
+      this.renderer.setFlightView(enabled, trails.value === 'selected' ? this.selectedFormationIndex : null);
     };
     const compact = this.compact;
     const hideDrawers = () => {
@@ -289,6 +301,15 @@ class BattleLabApp {
         new Option('V3 · ' + card.name + ' (' + card.era.split(' · ').at(-1) + ')', 'v3_' + card.id),
       );
     presetSel.appendChild(games);
+    const extras = document.createElement('optgroup');
+    const comparisons = document.createElement('optgroup');
+    extras.label = 'V3 · More scenarios';
+    comparisons.label = 'V3 · Original comparison runs';
+    for (const { name, id } of extraGames.values()) {
+      const control = id.startsWith('neon_bellstone_') || id.startsWith('neon_north_market_');
+      (control ? comparisons : extras).appendChild(new Option((control ? 'Reference · ' : '') + name, id));
+    }
+    presetSel.append(extras, comparisons);
 
     // Faction selectors
     for (const selId of ['army0-faction-select', 'army1-faction-select']) {
@@ -406,9 +427,10 @@ class BattleLabApp {
     el<HTMLSelectElement>('preset-select').addEventListener('change', (e) => {
       const id = (e.target as HTMLSelectElement).value;
       const key = id.slice(3);
-      const preset = id.startsWith('v3_') && isMissionId(key) ? createMission(key) : getPresetById(id);
+      const extra = extraGame(id);
+      const preset = extra ?? (id.startsWith('v3_') && isMissionId(key) ? createMission(key) : getPresetById(id));
       if (preset) {
-        if (preset.mission && this.scenario.mission?.engine)
+        if (!extra && preset.mission && this.scenario.mission?.engine)
           preset.mission.engine = this.scenario.mission.engine;
         this.loadScenario(preset, true);
         this.showToast(`Loaded preset: ${preset.name}`);
@@ -912,7 +934,7 @@ class BattleLabApp {
     const preset = el<HTMLSelectElement>('preset-select');
     preset.querySelector('option[value=""]')?.remove();
     if (
-      !presetId(scenario) &&
+      !presetId(scenario) && !extraGames.has(scenario.id) &&
       (scenario.mission || !SCENARIO_PRESETS.some((p) => p.id === scenario.id && p.name === scenario.name))
     ) {
       preset.add(new Option('Custom · ' + scenario.name, '', true, true));
@@ -961,11 +983,19 @@ class BattleLabApp {
     this.analytics.reset();
     this.analytics.record(this.sim, true);
 
-    const showCast = !!this.sim.mission && this.scenario.formations.some(marineEligible);
+    const hasFoot = this.scenario.formations.some(marineEligible);
+    const hasRiders = this.sim.mission?.current.groups.some(g => g.profile.rider) ?? false;
+    const showCast = !!this.sim.mission && (hasFoot || hasRiders);
     el('m-cast-field').hidden = !showCast;
     const cast = el<HTMLSelectElement>('m-cast');
-    if (!showCast) cast.value = 'stock';
-    this.renderer.setAppearanceCast(cast.value === 'marine_platoon' ? 'marine_platoon' : 'stock');
+    const themed = this.scenario.mission?.kind === 'occupation' || this.scenario.id.startsWith('neon_bellstone_') ||
+      this.scenario.id.startsWith('neon_north_market_') || this.scenario.id.startsWith('neon_stonebridge_');
+    const defaultCast = themed ? (hasFoot && hasRiders ? 'bellstone' : hasFoot ? 'marine_platoon' : 'mongol_host') : 'stock';
+    const active = appearance(this.castPreference ?? defaultCast);
+    cast.value = showCast ? active : 'stock';
+    this.renderer.setAppearanceCast(appearance(cast.value));
+    el<HTMLSelectElement>('m-trails').value = 'off';
+    this.renderer.setFlightView(false);
     this.renderer.loadSimulation(this.sim, this.scenario, resetCamera);
     if (resetCamera) this.setCameraMode('free');
     this.renderer.effects.setGizmosVisible(

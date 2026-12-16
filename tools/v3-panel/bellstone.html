@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>Bellstone Watch · BattleLab</title>
+    <style>
+      :root {
+        --ink: #182f35;
+        --muted: #506366;
+        --rule: #cfd3c9;
+        --paper: #f5f3eb;
+        --map: #112d35;
+        --sky: #86d4ff;
+        --red: #f28560;
+        --gold: #f2c36c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 18px clamp(16px, 3vw, 38px) 32px;
+      }
+      header,
+      .row,
+      .legend,
+      .nav,
+      .key,
+      .tools,
+      .score,
+      .steps {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .row,
+      .legend,
+      .nav,
+      .key,
+      .score {
+        justify-content: space-between;
+      }
+      header {
+        border-bottom: 1px solid var(--rule);
+        padding: 0 0 14px;
+        font-size: 13px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        letter-spacing: 2px;
+        font-weight: 800;
+      }
+      small,
+      .note,
+      .key {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      nav {
+        margin: 18px 0 24px;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(38px, 5vw, 62px) / 1.08 Georgia,
+          serif;
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        font:
+          normal 26px/1.25 Georgia,
+          serif;
+        letter-spacing: -0.02em;
+      }
+      nav p {
+        color: var(--muted);
+        margin-top: 7px;
+      }
+      button,
+      select,
+      a {
+        font: inherit;
+        cursor: pointer;
+        color: inherit;
+        text-decoration: none;
+        touch-action: manipulation;
+      }
+      button,
+      select,
+      .btn {
+        min-height: 45px;
+        border: 1px solid #bcc4ba;
+        background: #fffdf7;
+        font-size: 14px;
+        font-weight: 650;
+        border-radius: 9px;
+        padding: 9px 13px;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #078cc1;
+        outline-offset: 3px;
+      }
+      .btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+      }
+      .primary {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+        padding-inline: 20px;
+      }
+      a:hover,
+      button:hover {
+        filter: brightness(0.95);
+      }
+      .tools {
+        flex-shrink: 0;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(305px, 1fr);
+        align-items: start;
+        gap: clamp(20px, 3vw, 36px);
+      }
+      aside {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+      }
+      label.eyebrow,
+      .eyebrow {
+        font:
+          bold 11px/1.4 system-ui,
+          sans-serif;
+        letter-spacing: 1.65px;
+        text-transform: uppercase;
+      }
+      label.eyebrow {
+        display: block;
+        margin-bottom: 6px;
+      }
+      select {
+        width: 100%;
+        padding-right: 4px;
+        background: #fffdf7;
+        min-width: 0;
+        font-size: 16px;
+      }
+      .pair {
+        display: flex;
+        gap: 4px;
+        background: #e2e5dc;
+        border-radius: 11px;
+        padding: 4px;
+      }
+      .pair button {
+        flex: 1;
+        min-height: 40px;
+        border: 0;
+        background: transparent;
+        white-space: nowrap;
+        padding: 6px 9px;
+      }
+      .pair button[aria-pressed='true'] {
+        color: white;
+        background: #24545a;
+        box-shadow: 0 2px 5px #053c4233;
+      }
+      .panel {
+        display: flex;
+        flex-direction: column;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--map);
+        color: #e7f2ec;
+        box-shadow: 0 8px 24px #1a31351a;
+      }
+      .legend,
+      .nav {
+        padding: 14px 18px;
+        flex-wrap: wrap;
+      }
+      .legend {
+        font-size: 12px;
+        background: #10262e;
+        gap: 8px;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .dot {
+        height: 9px;
+        width: 9px;
+        display: inline-block;
+        border-radius: 50%;
+        background: var(--sky);
+      }
+      .dot.away {
+        background: var(--red);
+        border-radius: 1px;
+        transform: rotate(45deg);
+        width: 8px;
+        height: 8px;
+      }
+      .dot.goal {
+        background: none;
+        border: 2px solid var(--gold);
+        height: 12px;
+        width: 12px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.64;
+      }
+      .nav {
+        background: #0e262e;
+        padding-block: 10px;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .nav button {
+        background: #213d44;
+        border-color: #3e5961;
+        color: white;
+        min-width: 44px;
+        min-height: 43px;
+        padding: 6px 10px;
+      }
+      .inspect {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .inspect > * {
+        font-size: 14px;
+        flex: 1;
+        min-width: 105px;
+        padding: 6px;
+      }
+      .inspect button[aria-pressed='true'] {
+        background: #24545a;
+        color: white;
+      }
+      .nav button:disabled {
+        opacity: 0.5;
+      }
+      .nav output {
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      input {
+        min-width: 36px;
+        flex: 1;
+        accent-color: var(--gold);
+        height: 30px;
+        cursor: pointer;
+      }
+      .key {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .aim {
+        font-size: 14px;
+        line-height: 1.55;
+        min-height: 64px;
+      }
+      .score {
+        border-top: 1px solid var(--rule);
+        padding-top: 14px;
+        align-items: end;
+      }
+      .score b {
+        display: block;
+        font:
+          normal 30px/1.25 Georgia,
+          serif;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        text-align: right;
+        padding: 6px 3px;
+        border-bottom: 1px solid var(--rule);
+      }
+      th {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      summary {
+        cursor: pointer;
+        min-height: 45px;
+        font-weight: 660;
+        font-size: 15px;
+        padding: 12px 0;
+      }
+      details {
+        border-top: 1px solid var(--rule);
+        margin-top: 20px;
+        padding-bottom: 4px;
+      }
+      details p {
+        margin: 10px 0 0;
+        max-width: 77ch;
+      }
+      .steps {
+        flex-wrap: wrap;
+        margin-block: 10px;
+      }
+      .steps a {
+        background: #e2e5dc;
+        border-radius: 7px;
+        padding: 11px 14px;
+        min-width: 60px;
+        text-align: center;
+        font-weight: 650;
+      }
+      footer {
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 780px) {
+        main {
+          max-width: 600px;
+          padding-top: 12px;
+        }
+        header {
+          padding-bottom: 10px;
+        }
+        nav {
+          display: block;
+          margin: 14px 0 16px;
+        }
+        .tools {
+          margin-top: 12px;
+        }
+        .tools a:first-child {
+          flex: 1;
+        }
+        .layout {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          align-items: stretch;
+        }
+        aside {
+          display: contents;
+        }
+        .choice {
+          order: -3;
+        }
+        .pair {
+          order: -2;
+          margin-top: -7px;
+        }
+        .aim {
+          order: -1;
+          min-height: 0;
+        }
+        .legend {
+          padding: 11px 12px;
+          font-size: 11px;
+        }
+        .nav {
+          padding: 8px 10px;
+          gap: 8px;
+        }
+        .nav button {
+          padding-inline: 7px;
+        }
+        canvas {
+          aspect-ratio: 1.36;
+        }
+        .key {
+          font-size: 12px;
+        }
+        .score {
+          padding-top: 8px;
+        }
+      }
+      @media (max-width: 365px) {
+        main {
+          padding-inline: 12px;
+        }
+        .legend span:last-child {
+          display: none;
+        }
+        .btn {
+          padding: 8px 10px;
+        }
+        .brand {
+          letter-spacing: 1px;
+        }
+        .nav {
+          gap: 4px;
+        }
+        .nav output {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="brand"
+          ><svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M1 2h5v5h4V2h4v5h4V2h5v16L12 25 1 18Z" fill="#173940" />
+            <path d="M8 20v-5a4 4 0 0 1 8 0v5l-4 2.6Z" fill="#efb762" /></svg
+          >BATTLELAB</span
+        ><span id="version"></span>
+      </header>
+      <nav aria-label="Play or download the selected game">
+        <div>
+          <h1>Bellstone Watch</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="tools">
+          <a id="play" class="primary btn" target="_blank" rel="noopener noreferrer"
+            >Open in V3
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M3 13 13 3M4 3h9v9"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              /></svg></a
+          ><a class="btn" id="download">Save JSON</a>
+        </div>
+      </nav>
+      <div class="layout">
+        <section aria-label="Recorded map">
+          <div class="panel">
+            <div class="legend">
+              <span><i class="dot"></i>40 Marines</span><span><i class="dot away"></i><b id="away"></b></span
+              ><span><i class="dot goal"></i>Objective</span>
+            </div>
+            <canvas
+              width="940"
+              height="580"
+              id="map"
+              role="img"
+              aria-label="Recorded positions around the objective"
+            ></canvas>
+            <div class="nav">
+              <button type="button" id="back" aria-label="Previous sample">←</button>
+              <input type="range" id="scrub" min="0" max="100" value="0" aria-label="Recorded time" />
+              <button type="button" id="forward" aria-label="Next sample">→</button>
+              <output for="scrub" id="clock"></output>
+              <button type="button" id="zoom" aria-pressed="false">Zoom</button>
+            </div>
+          </div>
+          <div class="inspect">
+            <select id="focus" aria-label="Highlight a Marine squad">
+              <option value="-1">All squads</option>
+            </select>
+            <button id="first" type="button">First launch</button>
+            <button id="animate" type="button" aria-pressed="false">Play map</button>
+          </div>
+          <div class="key"><span id="count"></span><span id="tick"></span></div>
+        </section>
+        <aside>
+          <div class="choice">
+            <label class="eyebrow" for="case">Choose a comparison</label>
+            <select id="case">
+              <option>Town cover · 1,000 riders</option>
+              <option>Squad drill · 1,000 riders</option>
+              <option>Squad arrival · 250 riders</option>
+              <option>Peer projectiles · 40 visitors</option>
+              <option>Woodland cover · 40 visitors</option>
+            </select>
+          </div>
+          <div class="pair">
+            <button type="button" id="left"></button><button type="button" id="right"></button>
+          </div>
+          <p id="note" class="aim"></p>
+          <div class="score">
+            <div><small>Marine launches</small><b id="launches"></b></div>
+            <div><small>With partner</small><b id="paired"></b></div>
+            <div><small>Starting stock</small><b id="stock"></b></div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Squad</th>
+                <th scope="col">Launched</th>
+                <th scope="col">Paired</th>
+                <th scope="col">Moved 5+</th>
+              </tr>
+            </thead>
+            <tbody id="stats"></tbody>
+          </table>
+          <p class="note">
+            Totals cover the full run. “Moved 5+” counts members who reached five board units from their start
+            while active.
+          </p>
+        </aside>
+      </div>
+      <details id="results">
+        <summary>Compare the two outcomes</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Full run</th>
+              <th id="name0"></th>
+              <th id="name1"></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="note">
+          Every half second, each active Marine is checked for a blocked launch opportunity and for woodland
+          cover. These counts include repeated observations of the same person. A blocked opportunity spends
+          no token. An actual launch may still miss.
+        </p>
+      </details>
+      <details>
+        <summary>Other mounted group sizes</summary>
+        <p class="note">
+          Open another town or field game with the same forty Marines. The largest games are optional stress
+          tests. Try 100 or 250 first on a phone.
+        </p>
+        <p class="eyebrow">Town</p>
+        <div id="moreTown" class="steps"></div>
+        <p class="eyebrow">Open field</p>
+        <div id="moreOpen" class="steps"></div>
+      </details>
+      <details>
+        <summary>How to play and read the map</summary>
+        <p>
+          Use <strong>Open in V3</strong> to load the selected game into your existing playtest. Start
+          playback there. Choose <strong>Mission → Groups</strong> to inspect orders and remaining stock. If
+          your browser cannot open a shared link, save the JSON and use
+          <strong>Scenario → Load JSON</strong> in V3.
+        </p>
+        <p>
+          Visitors win after 30 continuous seconds of control under the game's presence and lead rules. The
+          Marines win if they control the square at 20 minutes or after all visitors leave. A draw is
+          possible.
+        </p>
+        <p>
+          The map shows the local reference run. Scrub it to see active individuals at one-second intervals,
+          each squad’s first launch and the exact final tick. Play map advances the recorded positions at 4×
+          speed. Points round to a quarter of a board unit. Roofs show solid footprints. Green marks locate
+          trees. Zoom crops to the central square. Changing the map time here leaves V3 unchanged.
+        </p>
+      </details>
+      <footer id="foot"></footer>
+    </main>
+    <script id="data" type="application/json">
+      <!--CARDS-->
+    </script>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const { cards, extra, rules } = JSON.parse(el('data').textContent);
+      const comparisons = [
+        [
+          0,
+          1,
+          'Town',
+          'Open field',
+          'Switch the 24 solid buildings on or off. Look for the first groups to enter the circle and the time of the first Marine launch.',
+        ],
+        [
+          0,
+          2,
+          'Pairs',
+          'Flexible',
+          'Only the four Marine squads change drill. Compare group movement, launches and the time before the square changes hands.',
+        ],
+        [
+          3,
+          4,
+          'Pairs',
+          'Flexible',
+          'The four squads start one street away. Scrub the first 20 seconds to follow their arrival, then compare the two drills.',
+        ],
+        [
+          5,
+          6,
+          'Town',
+          'Open field',
+          'Both teams use the same modern pulse profile. Compare each side’s first launch and the effect of the buildings.',
+        ],
+        [
+          7,
+          8,
+          'Clearing',
+          'Grove',
+          'Both games use the same terrain seed. Tree density changes the game’s cover and visibility. The trees do not act like solid buildings.',
+        ],
+      ];
+      const sum = (r, key) => r.squads.reduce((n, s) => n + s[key], 0);
+      const fmt = (x) => x.toLocaleString('en-US');
+      const time = (t) => (t / 20).toFixed(2).replace(/\.?(0+)$/, '') + ' s';
+      const first = (r) => Math.min(...r.squads.map((s) => s.firstLaunchTick ?? Infinity));
+      let active,
+        side = 0,
+        zoom = false,
+        download,
+        timer;
+      for (const [i, g] of cards[0].main.squads.entries()) el('focus').add(new Option(g.name, String(i)));
+      function stop() {
+        clearTimeout(timer);
+        timer = undefined;
+        el('animate').textContent = 'Play map';
+        el('animate').setAttribute('aria-pressed', 'false');
+      }
+      function nextSample() {
+        const i = +el('scrub').value;
+        if (i >= active.frames.length - 1) {
+          stop();
+          return;
+        }
+        timer = setTimeout(
+          () => {
+            el('scrub').stepUp();
+            draw();
+            nextSample();
+          },
+          (active.frames[i + 1].tick - active.frames[i].tick) * 12.5,
+        );
+      }
+      function table(id, rows) {
+        el(id).replaceChildren(
+          ...rows.map((values) => {
+            const tr = document.createElement('tr');
+            for (const v of values) {
+              const td = document.createElement('td');
+              td.textContent = v;
+              tr.appendChild(td);
+            }
+            return tr;
+          }),
+        );
+      }
+      function choose(next = 0, reset = false) {
+        stop();
+        const t = !reset && active ? active.frames[+el('scrub').value].tick : 0;
+        side = next;
+        const pair = comparisons[el('case').selectedIndex];
+        active = cards[pair[side]];
+        const { s, main: r, frames } = active;
+        const visitors = s.armies[0].name;
+        el('subtitle').textContent = 'Marine platoon · 40  /  ' + visitors + ' · ' + fmt(r.agents - 40);
+        el('away').textContent = fmt(r.agents - 40) + (r.agents === 80 ? ' peers' : ' riders');
+        el('play').href = active.href;
+        if (download) URL.revokeObjectURL(download);
+        download = URL.createObjectURL(
+          new Blob([JSON.stringify(s, null, 2) + '\n'], { type: 'application/json' }),
+        );
+        el('download').download = s.id + '.battlelab.json';
+        el('download').href = download;
+        for (const [i, id] of ['left', 'right'].entries()) {
+          el(id).textContent = pair[i + 2];
+          el(id).setAttribute('aria-pressed', String(i === side));
+          el('name' + i).textContent = pair[i + 2];
+        }
+        el('note').textContent = pair[4];
+        for (const [id, k] of [
+          ['launches', 'launches'],
+          ['paired', 'paired'],
+          ['stock', 'budget'],
+        ])
+          el(id).textContent = fmt(sum(r, k));
+        table(
+          'stats',
+          r.squads.map((g) => [g.name.split(' ')[0], g.launches, g.paired, g.movedFive + ' / 10']),
+        );
+        const a = cards[pair[0]].main,
+          b = cards[pair[1]].main;
+        const result = (r) => ['Visitors', 'Marines', 'Draw'][r.winner] ?? 'Unfinished';
+        const seen = (r, k) => fmt(sum(r, k)) + ' / ' + fmt(sum(r, 'samples'));
+        table('rows', [
+          ['Result', result(a), result(b)],
+          ['Duration', time(a.tick), time(b.tick)],
+          ['First Marine launch', ...[a, b].map((r) => (isFinite(first(r)) ? time(first(r)) : '—'))],
+          [
+            'First visitor launch',
+            ...[a, b].map((r) => (r.firstVisitorLaunchTick === null ? '—' : time(r.firstVisitorLaunchTick))),
+          ],
+          ['Marine launches', sum(a, 'launches'), sum(b, 'launches')],
+          ['Paired launches', sum(a, 'paired'), sum(b, 'paired')],
+          ['Marines in at 20 s', a.insideAt20s ?? '—', b.insideAt20s ?? '—'],
+          ['Blocked / checks', seen(a, 'blockedSamples'), seen(b, 'blockedSamples')],
+          ['In trees / checks', seen(a, 'woodlandSamples'), seen(b, 'woodlandSamples')],
+        ]);
+        el('foot').textContent =
+          'Seed ' +
+          r.seed +
+          ' · Fictional crossover using stock models and finite game markers. Recorded locally under command rules 3.' +
+          rules +
+          '. Opening the game requires access to the V3 playtest.';
+        el('version').textContent = 'Command trial  /  3.' + rules;
+        el('scrub').max = frames.length - 1;
+        const match = frames.findIndex((f) => f.tick >= t);
+        el('scrub').value = match < 0 ? frames.length - 1 : match;
+        draw();
+      }
+      function draw() {
+        if (!active) return;
+        const map = el('map'),
+          frame = active.frames[+el('scrub').value],
+          m = active.s.mission;
+        el('back').disabled = +el('scrub').value === 0;
+        el('forward').disabled = +el('scrub').value === active.frames.length - 1;
+        el('clock').textContent = time(frame.tick);
+        el('tick').textContent = 'Tick ' + fmt(frame.tick);
+        const scale = Math.min(3, Math.max(1, devicePixelRatio || 1));
+        const w = map.clientWidth,
+          h = map.clientHeight;
+        if (!w || !h) return;
+        map.width = Math.round(w * scale);
+        map.height = Math.round(h * scale);
+        const c = map.getContext('2d');
+        c.scale(scale, scale);
+        const d = Math.min(w / (zoom ? 170 : 506), h / (zoom ? 132 : 310)),
+          cx = w / 2,
+          cy = h / 2 - (zoom ? 0 : 25 * d);
+        const X = (x) => cx + x * d,
+          Y = (z) => cy + z * d;
+        c.fillStyle = '#142f37';
+        c.fillRect(0, 0, w, h);
+        function line(x, z, u, v, color, width = 1) {
+          c.beginPath();
+          c.strokeStyle = color;
+          c.lineWidth = width;
+          c.moveTo(X(x), Y(z));
+          c.lineTo(X(u), Y(v));
+          c.stroke();
+        }
+        function circle(x, z, r, fill, stroke, width = 1) {
+          c.beginPath();
+          c.arc(X(x), Y(z), r, 0, 2 * Math.PI);
+          if (fill) {
+            c.fillStyle = fill;
+            c.fill();
+          }
+          if (stroke) {
+            c.strokeStyle = stroke;
+            c.lineWidth = width;
+            c.stroke();
+          }
+        }
+        for (let i = -360; i <= 360; i += 30) {
+          const ink = i % 60 === 0 ? '#24434a' : '#1b3941';
+          line(i, -360, i, 360, ink);
+          line(-360, i, 360, i, ink);
+        }
+        for (const [x, z] of active.trees) circle(x, z, Math.max(2, 3.6 * d), '#376151', '#619177', 0.65);
+        for (const [x, z, a, b] of active.blocks) {
+          c.fillStyle = '#0c242bbf';
+          c.fillRect(X(x - a) + 2, Y(z - b) + 3, a * 2 * d, b * 2 * d);
+          c.fillStyle = '#3a565b';
+          c.fillRect(X(x - a), Y(z - b), a * 2 * d, b * 2 * d);
+          c.lineWidth = 1;
+          c.strokeStyle = '#688080';
+          c.strokeRect(X(x - a), Y(z - b), a * 2 * d, b * 2 * d);
+          line(x - a, z - b, x - a / 2, z, '#587075');
+          line(x - a / 2, z, x + a / 2, z, '#587075');
+          line(x + a / 2, z, x + a, z - b, '#587075');
+          line(x - a, z + b, x - a / 2, z, '#29474e');
+          line(x + a / 2, z, x + a, z + b, '#29474e');
+        }
+        circle(m.x, m.z, m.radius * d, '#eabb5522', '#f3c577', 1.65);
+        line(m.x, m.z + 3, m.x, m.z - 6, '#ffdb91', 1.5);
+        line(m.x, m.z - 5, m.x + 5, m.z - 5, '#ffdb91', 3);
+        const total = [];
+        const focus = +el('focus').value;
+        for (const group of [4, 0, 1, 2, 3]) {
+          const a = atob(frame.points[group]),
+            home = group !== 4;
+          total[group] = a.length / 4;
+          c.fillStyle = home ? '#a3e0ff' : '#ff916d';
+          c.globalAlpha = focus < 0 || focus === group ? 1 : home ? 0.18 : 0.42;
+          for (let i = 0; i < a.length; i += 4) {
+            const x = X((a.charCodeAt(i + 1) * 256 + a.charCodeAt(i) - 2048) / 4);
+            const z = Y((a.charCodeAt(i + 3) * 256 + a.charCodeAt(i + 2) - 2048) / 4);
+            const size = Math.max(0.96, d * 0.67);
+            c.beginPath();
+            if (home) {
+              c.arc(x, z, Math.max(focus === group ? 2.7 : 1.45, d * 0.75), 0, Math.PI * 2);
+              c.lineWidth = 0.7;
+              c.strokeStyle = '#102835';
+              c.stroke();
+            } else {
+              c.moveTo(x - size, z);
+              c.lineTo(x, z - size);
+              c.lineTo(x + size, z);
+              c.lineTo(x, z + size);
+              c.closePath();
+            }
+            c.fill();
+          }
+        }
+        c.globalAlpha = 1;
+        const launches = focus < 0 ? frame.spent.reduce((n, v) => n + v, 0) : frame.spent[focus];
+        el('count').textContent = 'Recorded · ' + launches + ' launched';
+        el('first').disabled =
+          focus < 0 ? !isFinite(first(active.main)) : active.main.squads[focus].firstLaunchTick === null;
+        map.setAttribute(
+          'aria-label',
+          'Recorded at ' +
+            time(frame.tick) +
+            '. Active Marines ' +
+            total.slice(0, 4).reduce((x, y) => x + y, 0) +
+            ', active visitors ' +
+            total[4] +
+            '. ' +
+            (zoom ? 'Center view.' : 'Wide view.'),
+        );
+      }
+      el('focus').onchange = draw;
+      el('animate').onclick = () => {
+        if (timer !== undefined) {
+          stop();
+          return;
+        }
+        if (+el('scrub').value === active.frames.length - 1) {
+          el('scrub').value = 0;
+          draw();
+        }
+        el('animate').textContent = 'Pause 4×';
+        el('animate').setAttribute('aria-pressed', 'true');
+        nextSample();
+      };
+      el('first').onclick = () => {
+        stop();
+        const focus = +el('focus').value;
+        const t = focus < 0 ? first(active.main) : active.main.squads[focus].firstLaunchTick;
+        el('scrub').value = active.frames.findIndex((f) => f.tick === t);
+        draw();
+      };
+      el('scrub').oninput = () => {
+        stop();
+        draw();
+      };
+      el('back').onclick = () => {
+        stop();
+        el('scrub').stepDown();
+        draw();
+      };
+      el('forward').onclick = () => {
+        stop();
+        el('scrub').stepUp();
+        draw();
+      };
+      el('case').onchange = () => choose(0, true);
+      el('left').onclick = () => choose(0);
+      el('right').onclick = () => choose(1);
+      el('zoom').onclick = () => {
+        zoom = !zoom;
+        el('zoom').setAttribute('aria-pressed', String(zoom));
+        el('zoom').textContent = zoom ? 'Wide' : 'Zoom';
+        draw();
+      };
+      for (const card of extra) {
+        for (const [id, k] of [
+          ['moreTown', 'town'],
+          ['moreOpen', 'open'],
+        ]) {
+          const a = document.createElement('a');
+          a.href = card[k];
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = fmt(card.size);
+          el(id).appendChild(a);
+        }
+      }
+      choose();
+      window.addEventListener('resize', draw);
+    </script>
+  </body>
+</html>

@@ -32,7 +32,8 @@ function flush(mesh: Batch) {
       attr.needsUpdate = true;
     }
 }
-function ring(sim: BattleSimulation) {
+function perimeter(sim: BattleSimulation) {
+  const wards = sim.mission!.spec.kind === 'occupation';
   const n = 144,
     positions: number[] = [],
     indices: number[] = [];
@@ -40,10 +41,15 @@ function ring(sim: BattleSimulation) {
     const base = positions.length / 3;
     for (let i = 0; i <= n; i++) {
       const a = (i * TAU) / n;
-      for (const r of [m.radius - Math.max(0.59, m.radius * 0.023), m.radius]) {
-        const x = m.x + r * Math.cos(a),
-          z = m.z + r * Math.sin(a);
-        positions.push(x, sim.terrain.getHeight(x, z) + 0.35, z);
+      const dx = Math.cos(a),
+        dz = Math.sin(a);
+      // n is divisible by eight so the projection includes all four corners.
+      // The outer edge coincides with the exact street boundary used by scoring.
+      const scale = wards ? Math.max(Math.abs(dx), Math.abs(dz)) : 1;
+      for (const r of [m.radius - (wards ? 0.72 : Math.max(0.59, m.radius * 0.023)), m.radius]) {
+        const x = m.x + (r * dx) / scale,
+          z = m.z + (r * dz) / scale;
+        positions.push(x, sim.terrain.getHeight(x, z) + (wards ? 0.16 : 0.35), z);
       }
       if (i) {
         const j = base + 2 * i;
@@ -53,20 +59,22 @@ function ring(sim: BattleSimulation) {
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  if (wards) geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(positions.length), 3));
   geometry.setIndex(indices);
   const material = new THREE.MeshBasicMaterial({
-    color: '#ffcf68',
+    vertexColors: wards,
+    color: wards ? '#ffffff' : '#ffcf68',
     side: THREE.DoubleSide,
     toneMapped: false,
     transparent: true,
-    opacity: 0.91,
+    opacity: wards ? 0.78 : 0.91,
     depthWrite: false,
     polygonOffset: true,
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -1,
   });
   const result = new THREE.Mesh(geometry, material);
-  result.name = 'Objective perimeter';
+  result.name = wards ? 'Town ward boundaries' : 'Objective perimeter';
   return result;
 }
 export class MissionView {
@@ -96,9 +104,11 @@ export class MissionView {
     const { groups } = w.mission!.current;
     this.people = w.agentCount;
     this.platforms = groups.reduce((n, g) => n + g.crews.length, 0);
-    this.circle = ring(w);
+    this.circle = perimeter(w);
     this.colors = w.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
-    this.buildings = new MarketBuildings(w.terrain.blocks, (x, z) => w.terrain.getHeight(x, z));
+    this.buildings = new MarketBuildings(w.terrain.blocks, (x, z) => w.terrain.getHeight(x, z), {
+      bellstone: w.mission!.spec.kind === 'occupation' || w.scenario.id === 'neon_bellstone_watch_250',
+    });
     this.transports = boxes(this.platforms * 10, 'Crewed platforms');
     if (this.platforms > 0) {
       let shuttleCount = 0;
@@ -163,12 +173,23 @@ export class MissionView {
       m = w.mission!.spec,
       s = w.mission!.current,
       zones = s.score.zones;
-    const key = zones.reduce((v, z) => v * 3 + z.leader + 1, 0);
+    const key = zones.reduce((v, z) => v * 4 + (z.ward?.groups.every(Boolean) ? 3 : z.leader + 1), 0);
     if (this.lastOwner !== key) {
       this.lastOwner = key;
       this.flag.count = 0;
       this.flagDetail.count = 0;
-      for (const zone of zones) {
+      for (const [index, zone] of zones.entries()) {
+        if (zone.ward) {
+          const colors = this.circle.geometry.getAttribute('color');
+          const count = colors.count / zones.length;
+          const tint =
+            zone.leader === -1
+              ? this.color.set(zone.ward.groups.every(Boolean) ? 0xffcb66 : 0xb8c2c3)
+              : this.color.copy(this.colors[zone.leader]).multiplyScalar(1.55);
+          for (let j = index * count; j < (index + 1) * count; j++) colors.setXYZ(j, tint.r, tint.g, tint.b);
+          colors.needsUpdate = true;
+          continue;
+        }
         const { x, z, leader } = zone,
           y = t.getHeight(x, z);
         const pal = resolveObjectiveFlagPalette(leader, this.colors);
@@ -224,7 +245,10 @@ export class MissionView {
     for (const f of w.formations) {
       const g = state.groups[f.index],
         paint = this.colors[f.armyId];
-      const style = g.crews.length > 0 ? selectTransportStyle(w.scenario.armies[f.armyId].factionId, f.unitType) : 'period';
+      const style =
+        g.crews.length > 0
+          ? selectTransportStyle(w.scenario.armies[f.armyId].factionId, f.unitType)
+          : 'period';
       for (const crew of g.crews) {
         const p = motion?.crews?.[token++];
         const x = p ? p.x + (crew.x - p.x) * alpha : crew.x;
@@ -323,7 +347,8 @@ export class MissionView {
       this.periodCartKit?.update(this.periodPoses);
     }
     if (this.cartKit) this.cartKit.group.visible = !this.useTransportFallback && this.cartPoses.length > 0;
-    if (this.periodCartKit) this.periodCartKit.group.visible = !this.useTransportFallback && this.periodPoses.length > 0;
+    if (this.periodCartKit)
+      this.periodCartKit.group.visible = !this.useTransportFallback && this.periodPoses.length > 0;
   }
   dispose() {
     this.group.removeFromParent();

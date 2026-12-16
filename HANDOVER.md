@@ -1,5 +1,15 @@
 # BattleLab handover
 
+## Bellstone Watch · town playtest · 16 December 2026
+
+The owner requested integration of the four new Neon packages, publication to the existing private V3 Site and a stop. The new `?mission=bellstone` game uses ward occupation, visible group assignments, the combined Marine and Mongol models, and Bellstone landmarks. [Playtest notes and earlier controls](content/scenarios/bellstone/README.md) include the reproducible `pnpm v3:town` measurements. The top menu also includes Stonebridge Fair, North Market and the original district comparisons. The optional flight overlay gets source and timing data from the regular Worker. Use `node tools/v3-panel/town-watch-smoke.mjs --webkit` after building the candidate. The game remains fictional. Physical phone checks and broader balance are open.
+
+## Bellstone Watch · 16 December 2026 · reference games
+
+The owner requested more Gemini work, including a Marine platoon, a Mongol mounted host and a playable defense map. [#38](https://github.com/edvaisman/BattleLab/issues/38) orders #39–45. Astra's [reference pack](content/scenarios/bellstone/README.md) uses stock assets and unchanged command rules from 3.11. It can be imported into the current playtest. The handoffs for the remaining #30 items and the #26 foot guard arrived separately. Keep [#31](https://github.com/edvaisman/BattleLab/issues/31) open pending the independent movement report. The Siege blocker #25 remains open.
+
+Use `pnpm v3:bellstone --out /tmp/bellstone --study` to generate 21 imports and the 27-run comparison. The [study guide](content/scenarios/bellstone/README.md) covers the optional recorded map and local browser test. The new [content queue](https://github.com/edvaisman/BattleLab/issues/47) follows Bellstone. Keep the parallel #46 implementation on its dedicated branch. The V1, V2.1 and published V3 builds are unchanged.
+
 ## Bellstone cast, towns and transport · 16 December 2026
 
 The district shuttle and wagon arrived as the complete ordered #32 pair. All three #34 branches and #39 are stacked on the #53 review. Use `?mission=relay&opponent=peer&engine=command&cast=marine_platoon` or Mission → Modern infantry appearance. The preference is local to the viewer. The saved [peer game](content/scenarios/neon/marine_platoon_peer.battlelab.json) also works with stock models. The render-only toggle, reset, import and ordinary Worker ran in headless Chromium and WebKit. Physical phone and GPU review remain open. Keep these patches separate from the AI assignment in #54.

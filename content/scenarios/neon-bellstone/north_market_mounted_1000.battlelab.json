@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_north_market_mounted_1000",
+  "name": "North Market · 40 vs 1,000 mounted (48-block expanded)",
+  "description": "Forty paired defenders hold the North-East Market Cross (60, -60) against 1,000 mounted challengers across the 48-block expanded town.",
+  "era": "Fictional crossover",
+  "seed": 384301,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "large",
+    "seed": 384302,
+    "hillHeight": 0,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Mounted clubs",
+      "factionId": "steppe_nomads",
+      "primaryColor": "#c44634",
+      "secondaryColor": "#ffe2a8"
+    },
+    {
+      "id": 1,
+      "name": "Forty",
+      "factionId": "cobalt_club",
+      "primaryColor": "#2754a2",
+      "secondaryColor": "#c2e8fd"
+    }
+  ],
+  "formations": [
+    {
+      "id": "nm_hold_1",
+      "name": "Cross Alpha",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 51,
+      "z": -65,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "nm_hold_2",
+      "name": "Cross Bravo",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 69,
+      "z": -65,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "nm_hold_3",
+      "name": "Cross Charlie",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 51,
+      "z": -53,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "nm_hold_4",
+      "name": "Cross Delta",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": 69,
+      "z": -53,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "nm_cav_1",
+      "name": "Banner 1",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 116,
+      "x": -120,
+      "z": 205,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "nm_cav_2",
+      "name": "Banner 2",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 117,
+      "x": -60,
+      "z": 205,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "nm_cav_3",
+      "name": "Banner 3",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 117,
+      "x": 0,
+      "z": 205,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "nm_cav_4",
+      "name": "Banner 4",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 116,
+      "x": 60,
+      "z": 205,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "nm_cav_5",
+      "name": "Banner 5",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 117,
+      "x": 120,
+      "z": 205,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "nm_cav_6",
+      "name": "Banner 6",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 117,
+      "x": 180,
+      "z": 205,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "nm_cav_7",
+      "name": "Banner 7",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 150,
+      "x": 0,
+      "z": 265,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "nm_cav_8",
+      "name": "Banner 8",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 150,
+      "x": 120,
+      "z": 265,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "hold",
+    "seconds": 1200,
+    "sustain": 30,
+    "x": 60,
+    "z": -60,
+    "radius": 28,
+    "stock": 100,
+    "opening": "contest",
+    "district": true,
+    "expanded": true,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "North Market 1,000-rider stress and gameplay scenario on the 48-block expanded district, with a paired open control."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "40 paired defenders hold the North-East Market Cross (60, -60) against 1,000 mounted challengers across 8 banners.",
+      "All 1,040 agents spawn completely clear of all 48 district blocks."
+    ],
+    "abstractions": [
+      "Fictional cross-era street-grid scenario using stock V3 simulation rules."
+    ]
+  }
+}

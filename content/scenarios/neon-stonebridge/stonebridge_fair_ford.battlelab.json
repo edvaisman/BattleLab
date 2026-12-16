@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_stonebridge_fair_ford",
+  "name": "Stonebridge Fair · West Ford Comparison (40 vs 250)",
+  "description": "Single-variable comparison shifting the identical 40 vs 250 hold and river seed onto the wider shallow west ford (x = -94).",
+  "era": "Fictional crossover",
+  "seed": 480101,
+  "terrain": {
+    "preset": "river_crossing",
+    "size": "medium",
+    "seed": 480102,
+    "hillHeight": 0.2,
+    "forestDensity": 0.12,
+    "riverWidth": 0.45,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Mounted clubs",
+      "factionId": "steppe_nomads",
+      "primaryColor": "#c44634",
+      "secondaryColor": "#ffe2a8"
+    },
+    {
+      "id": 1,
+      "name": "Forty",
+      "factionId": "cobalt_club",
+      "primaryColor": "#2754a2",
+      "secondaryColor": "#c2e8fd"
+    }
+  ],
+  "formations": [
+    {
+      "id": "fair_alpha",
+      "name": "Alpha Squad",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -112,
+      "z": -76,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "fair_bravo",
+      "name": "Bravo Squad",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -100,
+      "z": -76,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "fair_charlie",
+      "name": "Charlie Squad",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -88,
+      "z": -76,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "fair_delta",
+      "name": "Delta Squad",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 10,
+      "x": -76,
+      "z": -76,
+      "facing": 0,
+      "shape": "loose",
+      "stance": "hold",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "riders_west",
+      "name": "West Banner",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 87,
+      "x": -122,
+      "z": 88,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "riders_center",
+      "name": "Center Banner",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 88,
+      "x": -94,
+      "z": 88,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    },
+    {
+      "id": "riders_east",
+      "name": "East Banner",
+      "armyId": 0,
+      "unitType": "cavalry",
+      "count": 75,
+      "x": -66,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "hold",
+    "seconds": 1200,
+    "sustain": 30,
+    "x": -94,
+    "z": -76,
+    "radius": 32,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Stonebridge Fair is a fictional river-crossing crossover on the stock river_crossing terrain preset."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Declared comparison variable: crossing lane shifted from central_bridge (x=0, width=14, bridge surface) to west_ford (x=-94, width=20, shallow ford surface) on the identical terrain seed (480102).",
+      "Unavoidable secondary difference: the sinusoidal river meander shifts riverCenterZ slightly between x=0 and x=-94."
+    ],
+    "abstractions": [
+      "Uses stock V3 rules and rosters with zero engine changes."
+    ]
+  }
+}

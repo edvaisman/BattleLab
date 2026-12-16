@@ -1,5 +1,6 @@
 import {
   labels,
+  intentLabel,
   currentWidth,
   resultText,
   type BattleSimulation,
@@ -78,6 +79,9 @@ function observe(w: BattleSimulation) {
     held: b.held,
     claims: [...b.claims],
     zoneLead: b.zones.map((z) => z.leader),
+    ...(b.eligibleGroups
+      ? { wards: b.zones.map((z) => ({ contested: z.ward!.groups.every(Boolean), held: z.ward!.held })) }
+      : {}),
     open: w.terrain.fortifications.filter((g) => g.breached).map((g) => g.id),
     winner: b.winner,
     result: b.reason ? resultText[b.reason] : '',
@@ -166,7 +170,7 @@ export class Recorder {
       riverWidth: t.riverHalfWidth * 2,
       groupStride: GROUP_FIELDS,
       crewStride: CREW_FIELDS,
-      intents: intents.map((k) => labels[k]),
+      intents: intents.map((k) => intentLabel(k, m.spec.kind === 'occupation')),
       frames,
       events: this.events.filter((e) => e.tick <= w.tick),
     };

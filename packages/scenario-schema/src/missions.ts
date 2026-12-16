@@ -18,6 +18,7 @@ export const MISSION_NAMES: Record<Mission['kind'], string> = {
   control: 'Control the circle',
   passage: 'Reach the exit',
   plazas: 'Control three squares',
+  occupation: 'Defend the town',
   escort: 'Escort the cart',
   reinforce: 'Bring in reserves',
   withdraw: 'Leave the field',
@@ -97,9 +98,16 @@ export const missionCards = [
     era: 'Cross-era · 290',
     text: 'A fixed 40-person arena team faces 250 riders. The objective is a timed hold and both sides have finite tokens.',
   },
+  {
+    id: 'bellstone',
+    name: 'Bellstone Watch',
+    era: 'Town defence · 1,040',
+    text: 'Four Marine squads defend the streets against Mongol riders. The riders must occupy three wards at once and keep the defenders out.',
+  },
 ] as const;
 export type MissionId = (typeof missionCards)[number]['id'];
 export const isMissionId = (key: unknown): key is MissionId => missionCards.some((c) => c.id === key);
+export const townSizes = [100, 250, 1000] as const;
 export const ladderSizes = [100, 250, 500, 1000, 2000, 4000, 8000] as const;
 export type Opponent = 'mounted' | 'classical' | 'medieval' | 'line' | 'modern' | 'peer';
 export interface MissionOptions {
@@ -108,6 +116,7 @@ export interface MissionOptions {
   outriders?: boolean;
   district?: 'village' | 'expanded';
   opponents?: number;
+  townRiders?: number;
   opponent?: Opponent;
 }
 
@@ -202,7 +211,57 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
     return f;
   }
   const spread = (index: number, n: number, pitch: number) => (index - (n - 1) / 2) * pitch;
-  if (id === 'court') {
+  if (id === 'bellstone') {
+    const riders = options.townRiders ?? 1000;
+    if (!townSizes.some((n) => n === riders)) throw new RangeError('Unknown town roster');
+    if (riders !== 1000) {
+      s.name += ' · ' + riders + ' riders';
+    }
+    side(0, 'Mongol riders', 'steppe_nomads');
+    side(1, 'Marine platoon', 'cobalt_club');
+    Object.assign(m, {
+      kind: 'occupation',
+      engine: 'command-v1',
+      district: true,
+      seconds: 360,
+      sustain: 60,
+      x: 0,
+      z: 0,
+      radius: 60,
+      authored: '2026-12-16',
+    });
+    for (const [i, name] of ['Ash', 'Birch', 'Cedar', 'Elm'].entries()) {
+      add(1, 'modern_light_infantry', 10, i % 2 ? 60 : -60, i < 2 ? -14 : -88, {
+        name: name + ' squad',
+        drill: 'pairs',
+        stance: 'hold',
+      });
+    }
+    // Keep the 70/30 rider mix in independently assignable groups. Two
+    // start on the roads. The others move on the commander's orders.
+    const approaches = [-60, 60, -120, 120, -180, 180];
+    for (let i = 0; i < 10; i++) {
+      add(
+        0,
+        'cavalry',
+        riders / 10,
+        approaches[i % approaches.length],
+        166 + Math.floor(i / approaches.length) * 38,
+        {
+          name: 'Riders ' + (i + 1),
+          shape: i < 7 ? 'line' : 'column',
+          rider: i < 7 ? 'outrider' : 'warden',
+          duty: i < 2 ? 'line' : 'reserve',
+        },
+      );
+    }
+    s.historicalNote = {
+      facts: [],
+      disputed: [],
+      reconstruction: ['A fictional town and two teams from different eras.'],
+      abstractions: ['Squad sizes, movement, scoring and finite marker effects are game rules.'],
+    };
+  } else if (id === 'court') {
     side(0, 'Visitors', 'roman_republic');
     side(1, 'Keepers', 'high_medieval');
     Object.assign(m, { seconds: 180, sustain: 12, radius: 23 });

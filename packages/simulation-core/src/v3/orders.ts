@@ -21,7 +21,7 @@ import type { FormationMovement } from '../maneuver.js';
 import {
   accept,
   assembled,
-  labels,
+  intentLabel,
   player,
   type Council,
   type Observation,
@@ -30,7 +30,7 @@ import {
 import { record, type Company, type MissionState } from './state.js';
 import { observe, occupant, report } from './knowledge.js';
 import { request, review } from './schedule.js';
-import { inZone, plazaX, withdrawAt } from './objective.js';
+import { inZone, plazaX, withdrawAt, wardNames } from './objective.js';
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 const distance = (f: Group, x: number, z: number) => distance2(x - f.centroidX, z - f.centroidZ);
@@ -118,7 +118,7 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
     panelRest:
       w.tick < g.panelReady ||
       (g.intent === 'guard' && w.tick - g.since >= 48 + Math.round(20 * f.avgStamina)),
-    defending: m.kind === 'hold' && f.armyId === 1,
+    defending: (m.kind === 'hold' || m.kind === 'occupation') && f.armyId === 1,
     canRide: g.riding,
     aggression: traits?.aggression ?? 50,
     discipline: traits?.discipline ?? 50,
@@ -173,7 +173,13 @@ function issue(
       );
     } else {
       g.stats.reformInterrupted++;
-      record(s, w.tick, f.index, 'blocked', 'Regroup interrupted by ' + labels[p.order].toLowerCase() + '.');
+      record(
+        s,
+        w.tick,
+        f.index,
+        'blocked',
+        'Regroup interrupted by ' + intentLabel(p.order, !!s.score.eligibleGroups).toLowerCase() + '.',
+      );
     }
   }
   g.intent = p.order;
@@ -226,29 +232,42 @@ function issue(
     }
   }
   m.targetSince = w.tick;
-  record(s, w.tick, f.index, 'order', labels[g.intent] + ' · ' + g.reason);
+  record(s, w.tick, f.index, 'order', intentLabel(g.intent, !!s.score.eligibleGroups) + ' · ' + g.reason);
 }
 function post(w: BattleSimulation, s: MissionState, f: Group, destination: number) {
   const g = s.groups[f.index];
-  if (destination < 0 || destination === g.post) return;
+  if (destination < 0 || (destination === g.post && !s.score.zones[destination].ward)) return;
   g.post = destination;
   g.assignedAt = w.tick;
   g.reassignments++;
-  g.goalX = plazaX[destination] + ((f.index % 3) - 1) * 6;
+  const sector = s.score.zones[destination];
+  if (sector.ward) {
+    g.goalX = sector.x;
+    g.goalZ = sector.z;
+  } else g.goalX = plazaX[destination] + ((f.index % 3) - 1) * 6;
   if (g.field) {
     g.field.order = {
       ...g.field.order,
       x: g.goalX,
       z: g.goalZ,
       tick: w.tick,
-      reason: 'Player assigned square ' + 'ABCD'[destination],
+      reason: sector.ward
+        ? 'Player assigned ' + wardNames[destination]
+        : 'Player assigned square ' + 'ABCD'[destination],
+      ...(sector.ward ? { task: 'secure' as const, partner: -1 } : {}),
     };
     g.field.leg = null;
   }
   f.movement.traceTick = -1;
   f.movement.trace = [];
   f.movement.gateSide = 0;
-  record(s, w.tick, f.index, 'order', 'Reassigned to square ' + 'ABCD'[destination]);
+  record(
+    s,
+    w.tick,
+    f.index,
+    'order',
+    sector.ward ? 'Reassigned to ' + wardNames[destination] : 'Reassigned to square ' + 'ABCD'[destination],
+  );
 }
 function general(w: BattleSimulation, s: MissionState) {
   report(w, s);
@@ -326,6 +345,7 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     if (p) {
       const destination = PLAZA_ORDERS.findIndex((o) => o === cmd.order);
       if (f.aliveCount && !f.isRouting) post(w, s, f, destination);
+      if (m.kind === 'occupation' && destination >= 0) p.reason = 'Player selected ' + wardNames[destination];
       issue(w, s, f, view(w, f, g, m), p, 'player');
     } else if (g.intent !== 'leave') {
       g.lock = null;
@@ -630,6 +650,21 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
       const scale = bound / range;
       x = mission.x + (x - mission.x) * scale;
       z = mission.z + (z - mission.z) * scale;
+    }
+  }
+  if (
+    mission.kind === 'occupation' &&
+    !g.lock &&
+    !f.isRouting &&
+    g.released &&
+    !quiet &&
+    order !== 'leave' &&
+    order !== 'return'
+  ) {
+    const sector = s.score.zones[g.post];
+    if (!inZone(sector, x, z)) {
+      x = g.goalX;
+      z = g.goalZ;
     }
   }
   // A nearby flag can invite a local correction, never pull a group across
