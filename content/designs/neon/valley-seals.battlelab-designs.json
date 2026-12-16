@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "designs": [
+    {
+      "army": {
+        "id": 0,
+        "name": "Jade Seal",
+        "factionId": "han_dynasty",
+        "primaryColor": "#1f6f5b",
+        "secondaryColor": "#e8c468"
+      },
+      "formation": {
+        "id": "template",
+        "name": "Jade Banner Halberdiers",
+        "armyId": 0,
+        "unitType": "han_infantry",
+        "count": 72,
+        "shape": "line",
+        "stance": "advance",
+        "x": 0,
+        "z": 0,
+        "facing": 0,
+        "spacing": 1,
+        "tempo": 1,
+        "model": "han"
+      }
+    },
+    {
+      "army": {
+        "id": 0,
+        "name": "Cinnabar Seal",
+        "factionId": "han_dynasty",
+        "primaryColor": "#9e2a2b",
+        "secondaryColor": "#f4e4c1"
+      },
+      "formation": {
+        "id": "template",
+        "name": "Cinnabar Guard",
+        "armyId": 0,
+        "unitType": "han_infantry",
+        "count": 72,
+        "shape": "shieldwall",
+        "stance": "hold",
+        "x": 0,
+        "z": 0,
+        "facing": 0,
+        "spacing": 0.94,
+        "tempo": 0.96,
+        "model": "han"
+      }
+    },
+    {
+      "army": {
+        "id": 0,
+        "name": "Riverbend Bowmen",
+        "factionId": "han_dynasty",
+        "primaryColor": "#2b5c8f",
+        "secondaryColor": "#e6d5a8"
+      },
+      "formation": {
+        "id": "template",
+        "name": "Riverbend Bowmen",
+        "armyId": 0,
+        "unitType": "han_archers",
+        "count": 48,
+        "shape": "loose",
+        "stance": "skirmish",
+        "x": 0,
+        "z": 0,
+        "facing": 0,
+        "spacing": 1.25,
+        "tempo": 1,
+        "model": "han_archer"
+      }
+    }
+  ]
+}
