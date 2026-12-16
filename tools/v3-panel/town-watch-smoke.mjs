@@ -50,7 +50,7 @@ async function run(engine) {
     await tap('#mission-open');
     await tap('[data-page="overview"]');
     assert.equal(await p.textContent('#m-kind'), 'Defend the town');
-    assert.equal(await p.locator('#m-cast').inputValue(), 'marine_platoon');
+    assert.equal(await p.locator('#m-cast').inputValue(), 'bellstone');
     assert.equal(await p.locator('#m-wards > div:visible').count(), 4);
     assert.equal(await p.textContent('#m-measure'), 'Wards');
     assert.doesNotMatch(await p.innerText('#mission-overview'), /circle|rings mark/i);
@@ -62,6 +62,7 @@ async function run(engine) {
     await inspect();
     assert.equal(await p.textContent('#m-time'), '6:00 left');
     assert.equal(await p.textContent('#mission-title'), 'Bellstone Watch');
+    await p.selectOption('#m-trails', 'all');
     await tap('[data-page="settings"]');
     assert.equal(await p.inputValue('#m-goal'), 'occupation');
     assert.equal(await p.inputValue('#m-count'), '1000');
@@ -84,6 +85,8 @@ async function run(engine) {
     await p.waitForFunction(() => document.querySelector('#rewind-slider').valueAsNumber >= 160);
     await inspect();
     assert.match(await p.innerText('#m-wards'), /Defended/);
+    assert.equal(await p.inputValue('#m-trails'), 'all');
+    await p.selectOption('#m-trails', 'selected');
     await tap('[data-page="groups"]');
     await p.selectOption('#m-group', '7');
     assert.match(await p.textContent('#m-lock'), /Manual control/);
@@ -116,6 +119,23 @@ async function run(engine) {
     await inspect();
     assert.match(await p.textContent('#mission-title'), /100 riders/);
     await tap('#mission-close');
+    for (const route of [
+      'neon_stonebridge_fair_bridge',
+      'neon_stonebridge_fair_ford',
+      'neon_north_market_mounted_1000',
+    ]) {
+      await p.selectOption('#preset-select', route);
+      await p.waitForFunction((id) => document.querySelector('#preset-select').value === id, route);
+      await loaded();
+      await tap('#mission-open');
+      assert.match(
+        await p.textContent('#mission-title'),
+        route.includes('stonebridge') ? /Stonebridge Fair/ : /North Market/,
+      );
+      assert.equal(await p.inputValue('#m-trails'), 'off');
+      await tap('#mission-close');
+      assert.deepEqual(errors, []);
+    }
     await p.selectOption('#preset-select', 'v3_district');
     await p.waitForFunction(() =>
       document.querySelector('#mission-title').textContent.includes('Market district'),

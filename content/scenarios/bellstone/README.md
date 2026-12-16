@@ -1,6 +1,14 @@
 # Bellstone Watch
 
-A fictional S6 crossover for the V3 command trial. Open **Scenario → Load JSON** in V3 and select [the town game](bellstone_square_1000.battlelab.json). Check **Mission → Groups** for Ash, Birch, Cedar and Elm. The current build uses the light arena suit and two stock mounted appearances. [Gemini's art queue](https://github.com/edvaisman/BattleLab/issues/38) tracks the new casts, bespoke town and spectator tools.
+Open [Bellstone Watch](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?mission=bellstone) or load [the ward game](bellstone_wards_1000.battlelab.json) in the current V3 playtest. Four squads defend the town. Under **Mission → Setup** choose 100, 250 or 1,000 riders and load the scenario. Under **Mission → Groups** inspect an assignment, give an order or hand control back. **Mission → Marker trails** shows sampled movements of game markers. The simulation and the roster stay the same when the overlay changes.
+
+Each group can occupy one ward after six uninterrupted seconds with at least 40% of its original members and at least three people. A tie across wards counts nowhere. A single established defending group can interrupt a ward’s timer. The visitors need the same three wards for a continuous minute. If one side no longer fields enough groups, its opponent still has to occupy the relevant streets. At six minutes an established defender denies the town unless the visitors completed the hold first. An abandoned town can end in a draw.
+
+Run `pnpm v3:town` for [nine recorded games](../../../benchmarks/v3/bellstone/town-watch.json). Each row records time in seconds, actual arrivals, local sight, contested time and the longest interval without a recorded action after the first action. Neither early victory nor a long game proves balance. These are fictional game rules.
+
+## Earlier comparison games
+
+The nine files below preserve the original single-objective tests for comparison. The playable town above uses different rules and scores. The study exporter still recreates the older files for reproducibility.
 
 Forty Marines in four groups of ten defend the square against 1,000 Mongol riders in eight groups. The visitors need 30 continuous seconds of control under the existing presence and lead rules. The defenders win if they control the square at 20 simulated minutes, or if the visitors are gone and the defenders control it. A draw is possible.
 

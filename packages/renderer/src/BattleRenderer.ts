@@ -323,6 +323,7 @@ export class BattleRenderer {
   setFlightView(enabled: boolean, focusGroup: number | null = null): void {
     this.flightView.setFocusGroup(focusGroup);
     this.flightView.setEnabled(enabled);
+    this.lastRender = -Infinity;
   }
 
   getFlightViewStats(): FlightViewStats {

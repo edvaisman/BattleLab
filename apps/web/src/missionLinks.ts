@@ -20,6 +20,8 @@ import {
   type MissionId,
 } from '@battlelab/scenario-schema';
 
+import { extraGame } from './extraGames.js';
+
 export const opponents = {
   mounted: 'Riders',
   classical: 'Classical',
@@ -70,7 +72,11 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   const q = url.searchParams;
   const id = q.get('mission') ?? (defaultMission ? 'court' : null);
   if (!id || id === 'legacy') return undefined;
-  if (!isMissionId(id) && id !== 'siege_10k') throw new Error('Unrecognized mission link');
+  if (!isMissionId(id) && id !== 'siege_10k') {
+    const game = extraGame(id);
+    if (!game) throw new Error('Unrecognized mission link');
+    return game;
+  }
   const opponent = q.get('opponent') ?? 'mounted';
   const n = Number(q.get('size') ?? 250);
   if (!Object.hasOwn(opponents, opponent) || !ladderSizes.some((k) => k === n))
