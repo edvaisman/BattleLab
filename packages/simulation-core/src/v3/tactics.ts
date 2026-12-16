@@ -1,4 +1,4 @@
-import { inZone, townQuorum, wardNames } from './objective.js';
+import { controlWindow, inZone, townQuorum, wardNames } from './objective.js';
 import { screen } from './support.js';
 import { turnLeg } from './turn.js';
 import { passageLeg } from './passage.js';
@@ -58,7 +58,10 @@ export function planTactic(
   const travel = Math.max(0, edgeDistance(x, z) - zone.radius + f.depth * 0.4);
   const pace = UNIT_CATALOG[f.unitType].speed * e.pace * clamp(0.78 - v.stress * 0.32, 0.4, 0.85);
   const contributing = v.inside >= Math.max(1, 0.62 * g.active);
-  v.urgent = m.kind !== 'deathmatch' && !contributing && m.kind !== 'withdraw' && m.seconds - tick / 20 <= m.sustain + travel / pace + 7;
+  v.urgent = m.kind !== 'deathmatch' && !contributing && m.kind !== 'withdraw' &&
+    (s.score.controlTicks
+      ? controlWindow(s.score, m, f.armyId, tick) <= (travel / pace + 7) * 20
+      : m.seconds - tick / 20 <= m.sustain + travel / pace + 7);
   const choose = (
     order: Intent,
     reason: string,

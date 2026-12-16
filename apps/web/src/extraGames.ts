@@ -74,10 +74,26 @@ const scenarios = [...pairs.flatMap(([a,b]) => [a.game,b.game]), ...singles];
 // Load a new validated copy on selection so editing cannot change a later run.
 export const extraGames = new Map(scenarios.map(raw => [raw.id, raw] as const));
 
-export function extraGame(id: string): ScenarioV1 | undefined {
+export function extraGame(id: string, version: 'reference' | 'matched' = 'reference'): ScenarioV1 | undefined {
   const data = extraGames.get(id);
   if (!data) return;
   const result = validateScenario(data);
   if (!result.ok || !result.value) throw Error(result.errors.join(', '));
-  return result.value;
+  const game = result.value;
+  // Before the points release four collection links put a visiting group
+  // on the other team. Reproduce those links only, never new starts or JSON.
+  if (version === 'reference') {
+    const historical = new Map([
+      ['neon_league_games', 'car_center'],
+      ['neon_valley_seals', 'cin_center'],
+      ['neon_reed_crossing', 'ht_shield'],
+      ['neon_lantern_relay', 'cob_runners'],
+    ]).get(id);
+    if (historical) {
+      game.formations.find((f) => f.id === historical)!.armyId = 0;
+      delete game.mission!.scoring;
+      game.mission!.sustain = 15;
+    }
+  }
+  return game;
 }

@@ -7,6 +7,9 @@ export type Pair = [number, number];
 export type EndReason =
   | 'last-standing'
   | 'capture'
+  | 'control-target'
+  | 'control-time'
+  | 'level-time'
   | 'denied'
   | 'passage'
   | 'empty'
@@ -34,6 +37,8 @@ export interface Zone {
 export interface Score {
   leader: Leader;
   held: number;
+  /** Public match clock for each side. The current streak stays independent. */
+  controlTicks?: Pair;
   inside: Pair;
   arrived: Pair;
   present: Pair;
@@ -79,6 +84,7 @@ export function newScore(m?: Mission): Score {
   return {
     leader: -1,
     held: 0,
+    ...(m?.scoring === 'cumulative' ? { controlTicks: [0, 0] as Pair } : {}),
     inside: [0, 0],
     arrived: [0, 0],
     present: [0, 0],
@@ -132,8 +138,33 @@ export function lead(a: number, b: number): Leader {
 export function quorum(s: Score) {
   return Math.max(1, Math.ceil(Math.min(...s.present) / 5));
 }
+/** A multi-zone game divides the field requirement across its objectives.
+ * A driver passing through an empty square cannot claim it for a large team. */
+export function zoneQuorum(s: Score) {
+  return Math.ceil(quorum(s) / Math.max(1, s.zones.length));
+}
+
+export function controlPoints(ticks: Pair): Pair {
+  return [Math.floor(ticks[0] / 20), Math.floor(ticks[1] / 20)];
+}
+
+/** Latest useful arrival assuming the rival keeps its current income on
+ * approach and we then take the entire board. Uses only the public clock. */
+export function controlWindow(s: Score, m: Mission, side: 0 | 1, tick: number) {
+  const remaining = m.seconds * 20 - tick;
+  if (!s.controlTicks) return remaining - m.sustain * 20;
+  const own = s.controlTicks[side], rival = s.controlTicks[1 - side];
+  const target = m.sustain * 20;
+  const rate = s.claims[1 - side], capacity = s.zones.length;
+  const toPass = (remaining * capacity + own - rival - 20) / (capacity + rate);
+  const toTarget = remaining - (target - own) / capacity;
+  const rivalTarget = rate ? (target - rival) / rate : Infinity;
+  return Math.max(0, Math.floor(Math.min(remaining, rivalTarget, Math.max(toTarget, toPass))));
+}
+
 export function updateClaims(s: Score, m?: Mission) {
   s.claims[0] = s.claims[1] = 0;
+  const needed = s.controlTicks ? zoneQuorum(s) : m?.kind === 'hold' || m?.kind === 'control' ? quorum(s) : 1;
   for (const z of s.zones) {
     if (z.ward) {
       const [a, b] = z.ward.groups;
@@ -141,10 +172,7 @@ export function updateClaims(s: Score, m?: Mission) {
       if (z.leader !== -1) s.claims[z.leader]++;
       continue;
     }
-    const l =
-      (m?.kind === 'hold' || m?.kind === 'control') && Math.max(...z.inside) < quorum(s)
-        ? -1
-        : lead(...z.inside);
+    const l = Math.max(...z.inside) < needed ? -1 : lead(...z.inside);
     z.leader = l;
     if (l !== -1) s.claims[l]++;
   }
@@ -190,6 +218,8 @@ export function withdrawalExits(w: BattleSimulation) {
 export const withdrawAt = (m: Mission) => Math.round((m.seconds * 20) / 3);
 export function objectiveLeader(s: Score, m: Mission): Leader {
   const [a, b] = s.inside;
+  if (s.controlTicks)
+    return s.claims[0] > s.claims[1] ? 0 : s.claims[1] > s.claims[0] ? 1 : -1;
   if (m.kind === 'plazas' || m.kind === 'occupation') return s.claims[0] >= 3 ? 0 : s.claims[1] >= 3 ? 1 : -1;
   if (m.kind === 'escort') return s.cartInside && a >= 5 ? 0 : -1;
   if (m.kind === 'reinforce')
@@ -243,6 +273,21 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
   if (current < 0 || current !== s.leader) s.held = 0;
   s.leader = current;
   if (current !== -1) s.held++;
+  if (s.controlTicks) {
+    // Keep fractional seconds between visits. An interruption stops earning
+    // points, but it cannot erase earlier control or transfer it to a rival.
+    // Credit each square and settle both clocks on the very same tick.
+    s.controlTicks[0] += s.claims[0];
+    s.controlTicks[1] += s.claims[1];
+    const target = Math.max(...s.controlTicks) >= m.sustain * 20;
+    if (!s.present[0] && !s.present[1]) return finish(2, 'disengaged');
+    if (current !== -1 && !s.present[1 - current]) return finish(current, 'alone');
+    if (!target && tick < m.seconds * 20) return;
+    // Settle on the same whole points the players see. No hidden tiebreak.
+    const [red, blue] = controlPoints(s.controlTicks);
+    if (red === blue) return finish(2, !s.peak[0] && !s.peak[1] ? 'empty' : 'level-time');
+    return finish(red > blue ? 0 : 1, target ? 'control-target' : 'control-time');
+  }
   if (m.kind === 'withdraw') {
     if (s.withdrawn[0] * 5 >= initial[0] * 3) return finish(0, 'withdraw');
   } else if (m.kind === 'passage') {
@@ -268,6 +313,9 @@ export const resultText: Record<EndReason, string> = {
   protected: 'The garrison still occupies the town and too few visiting groups remain to hold three wards.',
   occupation: 'The visitors held three town wards without opposition for the full interval.',
   capture: 'Continuous control reached the required time.',
+  'control-target': 'The winning side reached the control point target.',
+  'control-time': 'The winning side earned more control points before time ran out.',
+  'level-time': 'Both sides finished with the same control score.',
   plazas: 'Three or more squares stayed under control for the full interval.',
   withdraw: 'At least 60% of the original visitors reached their exit.',
   escort: 'A staffed cart and five visitors stayed together in the circle.',

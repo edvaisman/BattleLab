@@ -50,6 +50,7 @@ export function findPaths(w: BattleSimulation, s: MissionState) {
       }
     },
     PATHS_PER_TICK,
+    w.scenario.mission?.scoring ? w.formations : undefined,
   );
   q.expanded += q.consumed;
   q.peakExpanded = Math.max(q.peakExpanded, q.consumed);

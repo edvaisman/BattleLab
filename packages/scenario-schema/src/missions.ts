@@ -17,13 +17,22 @@ export const MISSION_NAMES: Record<Mission['kind'], string> = {
   hold: 'Defend the banner',
   control: 'Control the circle',
   passage: 'Reach the exit',
-  plazas: 'Control three squares',
+  plazas: 'Control the squares',
   occupation: 'Defend the town',
   deathmatch: 'Last side standing',
   escort: 'Escort the cart',
   reinforce: 'Bring in reserves',
   withdraw: 'Leave the field',
 };
+export const canAccumulate = (kind: Mission['kind']) => kind === 'control' || kind === 'plazas';
+export const controlTarget = (kind: Mission['kind'], seconds: number) =>
+  Math.min(120, seconds) * (kind === 'plazas' ? 4 : 1);
+
+export function controlRule(m: Pick<Mission, 'kind' | 'sustain'>) {
+  const award = m.kind === 'plazas' ? 'Each square earns its side 1 point per second.' : 'Control the circle to earn 1 point per second.';
+  return award + ' First to ' + m.sustain + ' wins. At time, the higher score wins.';
+}
+
 export function missionDefaults(s: ScenarioV1): Mission {
   const fort = s.terrain.preset === 'hilltop_fortress';
   const large = s.terrain.size === 'large';
@@ -112,6 +121,8 @@ export const townSizes = [100, 250, 1000] as const;
 export const ladderSizes = [100, 250, 500, 1000, 2000, 4000, 8000] as const;
 export type Opponent = 'mounted' | 'classical' | 'medieval' | 'line' | 'modern' | 'peer';
 export interface MissionOptions {
+  /** Symmetric rosters for the field contest. Keep the original stress fixture available. */
+  matched?: boolean;
   large?: boolean;
   bridge?: boolean;
   outriders?: boolean;
@@ -398,7 +409,10 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
     const village = options.district === 'village',
       expanded = options.district === 'expanded';
     if (expanded) m.expanded = true;
-    if (!village) Object.assign(m, { kind: 'plazas', radius: 20 });
+    if (!village) {
+      Object.assign(m, { kind: 'plazas', radius: 20 });
+      if (options.matched) m.streets = 'regular';
+    }
     const scale = large || expanded ? 2 : 1;
     const lanes = expanded ? 9 : 7;
     if (village) {
@@ -413,7 +427,7 @@ export function createMission(id: MissionId, options: MissionOptions = {}): Scen
         ' blocks. All crews and passengers count in the roster.';
     }
     for (const a of [0, 1] as const) {
-      const n = village ? (a === 0 ? 3 : 4) : (a === 0 ? 24 : 16) * scale;
+      const n = village ? (a === 0 ? 3 : 4) : (options.matched ? 20 : a === 0 ? 24 : 16) * scale;
       for (let i = 0; i < n; i++)
         add(
           a,

@@ -252,6 +252,9 @@ export interface Mission {
   generals?: [GeneralMode, GeneralMode];
   kind: 'control' | 'hold' | 'passage' | 'plazas' | 'withdraw' | 'escort' | 'reinforce' | 'occupation' | 'deathmatch';
   seconds: number;
+  /** Two-sided contests share paired scheduling under either clock.
+   * Missing means the original scheduling and continuous lead. */
+  scoring?: 'cumulative' | 'continuous';
   sustain: number;
   x: number;
   z: number;
@@ -259,6 +262,8 @@ export interface Mission {
   stock: number;
   opening: 'contest' | 'single' | 'open' | 'double' | 'sealed' | 'switch';
   district: boolean;
+  /** Regular streets remove the original one-sided narrowing. */
+  streets?: 'regular';
   /** Optional second connected grid at twice the number of blocks. */
   expanded?: boolean;
   orders: RecordedDirective[];

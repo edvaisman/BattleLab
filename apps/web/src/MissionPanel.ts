@@ -1,9 +1,12 @@
 import { rallyReport, standingSummary } from './rallyReport.js';
 import { createOpenControlPair } from '@battlelab/renderer';
-import { changeSetupGoal, currentRulesCopy } from './battleSetup.js';
+import { changeSetupGoal, currentRulesCopy, prepareContest } from './battleSetup.js';
 import {
   DRILLS,
   RULES_REVISION,
+  canAccumulate,
+  controlRule,
+  controlTarget,
   MISSION_NAMES,
   createMission,
   comparisons,
@@ -33,6 +36,8 @@ import {
   LifecycleState,
   unpackLifecycle,
   quorum,
+  zoneQuorum,
+  controlPoints,
   WARD_ENTRY_TICKS,
   wardNames,
   townQuorum,
@@ -141,6 +146,9 @@ type Hooks = {
 };
 
 function explain(m: Mission, side: string[]) {
+  if (m.scoring === 'cumulative') return controlRule(m) +
+    ' A lead needs over 10% more people. Neither side scores on tied ground. Equal scores at time mean a draw.' +
+    ' If the other team has no one left who can return, secure an objective to win immediately.';
   if (m.kind === 'deathmatch')
     return 'The last side with active members wins. There is no time limit. Withdrawing groups are out. If both sides leave on the same tick, the match is a draw.';
   const margin = 'A lead requires over 10% more people inside. A tie resets the timer.';
@@ -264,18 +272,14 @@ export class MissionPanel {
     pick('opponent').onchange = () => this.scenarioInfo();
     pick('count').onchange = () => this.scenarioInfo();
     pick('size').onchange = () => this.scenarioInfo();
-    pick('goal').onchange = () => {
-      // A fresh untimed game has no previous duration or claim time to reuse.
-      if (this.setup.mission?.kind === 'deathmatch' && pick('goal').value !== 'deathmatch'
-        && input('limit').value === '1800' && input('sustain').value === '1') {
-        input('limit').value = '360';
-        input('sustain').value = pick('goal').value === 'occupation' ? '60' : '20';
-      }
-      this.setupDescription();
-    };
+    pick('goal').onchange = () => this.resetScoring(true);
+    pick('scoring').onchange = () => this.resetScoring(false);
     input('sustain').oninput = () => this.setupDescription();
     pick('drill').onchange = () => this.drillInfo();
-    pick('engine').onchange = () => this.scenarioInfo();
+    pick('engine').onchange = () => {
+      if (canAccumulate(pick('goal').value as Mission['kind'])) this.resetScoring(true);
+      this.scenarioInfo();
+    };
     node('apply-group').onclick = () => this.edit(true);
     node('apply').onclick = () => this.edit(false);
     node('current-copy').onclick = () => {
@@ -538,9 +542,10 @@ export class MissionPanel {
       plazas = m.kind === 'plazas',
       exiting = m.kind === 'withdraw';
     const standing = m.kind === 'deathmatch';
-    const metric = standing ? s.present : town || plazas ? s.claims : exiting ? s.withdrawn : m.kind === 'passage' ? s.arrived : s.inside;
+    const points = s.controlTicks && controlPoints(s.controlTicks);
+    const metric = points ?? (standing ? s.present : town || plazas ? s.claims : exiting ? s.withdrawn : m.kind === 'passage' ? s.arrived : s.inside);
     const contested = town ? s.zones.filter((z) => z.ward!.groups.every(Boolean)).length : 0;
-    const summary = standing ? standingSummary(state) : town
+    const summary = points ? points.join('–') + ' pts' : standing ? standingSummary(state) : town
       ? s.claims[0] + '/4 wards' + (s.held ? ' · ' + clock(s.held) : '')
       : m.kind === 'passage'
         ? count(s.arrived[0]) + ' / ' + count(Math.ceil(state.initial[0] / 2)) + ' reached'
@@ -578,8 +583,9 @@ export class MissionPanel {
     say('kind', MISSION_NAMES[m.kind]);
     const key =
       s.requiredGroup < 0 ? '' : ' Required group · ' + this.setup.formations[s.requiredGroup].name + '.';
-    const minimum =
-      m.kind === 'control' || m.kind === 'hold'
+    const minimum = points && plazas
+      ? ' Each square needs at least ' + count(zoneQuorum(s)) + ' active members for control.'
+      : m.kind === 'control' || m.kind === 'hold'
         ? ' Control requires at least ' +
           count(quorum(s)) +
           ' inside, one fifth of the smaller remaining side.'
@@ -627,7 +633,7 @@ export class MissionPanel {
               : 'Each group acts on local sightings. Command waits for delayed reports.'),
       );
     }
-    say('measure', standing ? 'Active' : town ? 'Wards' : plazas ? 'Squares' : exiting ? 'Exited' : m.kind === 'passage' ? 'Arrived' : 'Inside');
+    say('measure', points ? 'Goal ' + m.sustain + ' pts' : standing ? 'Active' : town ? 'Wards' : plazas ? 'Squares' : exiting ? 'Exited' : m.kind === 'passage' ? 'Arrived' : 'Inside');
     say(
       'map-key',
       standing ? 'Lines show the selected group’s route.' : exiting ? 'Gold boxes show home exits. Select a visiting group to highlight its exit.' : town ? 'Gold marks a contested ward. Gray marks an unclaimed ward.' : 'Rings mark the objectives.',
@@ -662,6 +668,9 @@ export class MissionPanel {
     const progress = s.leader === -1 ? lead : lead + ' leads · ' + seconds(s.held);
     say(
       'lead',
+      points ? (s.reason ? 'Final score' :
+        (plazas ? s.claims.join('–') + ' squares' : s.inside.map(count).join('–') + ' inside') +
+        ' · +' + s.claims[0] + ' / +' + s.claims[1] + ' per second') :
       standing ? 'Active members' : town
         ? s.claims[0] >= 3
           ? 'Occupation · ' + clock(s.held) + ' of ' + clock(m.sustain * 20)
@@ -1024,6 +1033,7 @@ export class MissionPanel {
   private configure() {
     const m = this.setup.mission!;
     pick('goal').value = m.kind;
+    pick('scoring').value = m.scoring ?? 'continuous';
     pick('engine').value = m.engine ?? 'fixture';
     pick('gen-0').value = m.generals?.[0] ?? 'legacy';
     pick('gen-1').value = m.generals?.[1] ?? 'legacy';
@@ -1038,6 +1048,17 @@ export class MissionPanel {
     this.setupDescription();
     this.loadOptions(true);
   }
+  private resetScoring(changedGoal: boolean) {
+    const kind = pick('goal').value as Mission['kind'];
+    if (this.setup.mission?.kind === 'deathmatch' && kind !== 'deathmatch' &&
+        input('limit').value === '1800' && input('sustain').value === '1') input('limit').value = '360';
+    if (changedGoal)
+      pick('scoring').value = canAccumulate(kind) && pick('engine').value === 'command-v1' ? 'cumulative' : 'continuous';
+    const limit = input('limit').valueAsNumber || 360;
+    input('sustain').value = String(pick('scoring').value === 'cumulative'
+      ? controlTarget(kind, limit) : Math.min(limit, kind === 'occupation' ? 60 : 20));
+    this.setupDescription();
+  }
   private setupDescription() {
     const kind = pick('goal').value as Mission['kind'];
     const standing = kind === 'deathmatch';
@@ -1049,7 +1070,11 @@ export class MissionPanel {
     visible('x', !standing && !multi && !town && !exit);
     visible('z', !standing && !multi && !town && !exit);
     visible('radius', !standing && !town && !exit);
-    say('hold-label', town ? 'Hold three wards · s' : 'Continuous lead · s');
+    const supportsPoints = canAccumulate(kind) && pick('engine').value === 'command-v1';
+    const scoring = supportsPoints && pick('scoring').value === 'cumulative' ? 'cumulative' : undefined;
+    visible('scoring', supportsPoints);
+    input('sustain').max = scoring && multi ? '7200' : '1800';
+    say('hold-label', scoring ? 'Points to win' : town ? 'Hold three wards · s' : 'Continuous lead · s');
     if (town || standing) pick('engine').value = 'command-v1';
     pick('engine').disabled = town || standing;
     this.generalControls();
@@ -1060,7 +1085,7 @@ export class MissionPanel {
     say(
       'setup-rule',
       explain(
-        { ...this.setup.mission!, kind, sustain: input('sustain').valueAsNumber || 1 },
+        { ...this.setup.mission!, kind, scoring, sustain: input('sustain').valueAsNumber || 1 },
         this.setup.armies.map((a) => a.name),
       ),
     );
@@ -1128,6 +1153,7 @@ export class MissionPanel {
     const scenario = hasComparison(card, key)
       ? createComparison(card, key)
       : createMission(card, {
+          matched: pick('engine').value === 'command-v1',
           large: pick('size').value.endsWith('large'),
           bridge: pick('size').value.startsWith('bridge'),
           outriders: pick('size').value.startsWith('outriders'),
@@ -1141,7 +1167,10 @@ export class MissionPanel {
           opponents: Number(pick('count').value),
           townRiders: Number(pick('count').value),
         });
-    if (pick('engine').value === 'command-v1') scenario.mission!.engine = 'command-v1';
+    if (pick('engine').value === 'command-v1') {
+      scenario.mission!.engine = 'command-v1';
+      prepareContest(scenario.mission!);
+    }
     const g0 = pick('gen-0').value as 'legacy' | 'full-board' | 'fair';
     const g1 = pick('gen-1').value as 'legacy' | 'full-board' | 'fair';
     if (scenario.mission!.engine && (g0 !== 'legacy' || g1 !== 'legacy')) scenario.mission!.generals = [g0, g1];
@@ -1199,6 +1228,9 @@ export class MissionPanel {
       if (m.engine && (g0 !== 'legacy' || g1 !== 'legacy')) m.generals = [g0, g1];
       else delete m.generals;
       changeSetupGoal(s, pick('goal').value as Mission['kind']);
+      if (m.engine && canAccumulate(m.kind) && pick('scoring').value === 'cumulative') m.scoring = 'cumulative';
+      else if (m.engine && canAccumulate(m.kind) && m.scoring) m.scoring = 'continuous';
+      else delete m.scoring;
       m.opening = pick('opening').value as Mission['opening'];
       m.seconds = input('limit').valueAsNumber;
       for (const key of ['sustain', 'stock', 'x', 'z', 'radius'] as const) m[key] = input(key).valueAsNumber;

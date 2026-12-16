@@ -36,6 +36,10 @@ export function missionCard(w: BattleSimulation) {
     limits.push('The alternate entrance opens on a timer. The old opening closes when clear.');
   if (m.kind === 'deathmatch')
     limits.push('No time limit. The last side with active members wins. Withdrawing groups leave play permanently. A simultaneous exit is a draw.');
+  if (m.scoring === 'cumulative')
+    limits.push('Each controlled zone earns one point per second. Scores persist through ties. First to ' +
+      m.sustain + ' points wins, or the higher whole score at the deadline. Equal scores draw. ' +
+      'When no opponent can return, securing an objective wins immediately.');
   if (m.kind === 'occupation')
     limits.push(
       'A group counts in one ward after six seconds with at least 40% of its starting roster and at least three people. Tied splits count nowhere. Only active members on foot or mounted count.',

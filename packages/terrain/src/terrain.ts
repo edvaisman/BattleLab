@@ -106,8 +106,8 @@ export class BattlefieldTerrain {
   private readonly riverAmp: number;
 
   readonly blocks: Block[];
-  constructor(config: TerrainConfig, district = false, expanded = false) {
-    this.blocks = district ? districtBlocks(expanded) : [];
+  constructor(config: TerrainConfig, district = false, expanded = false, readonly streets?: 'regular') {
+    this.blocks = district ? districtBlocks(expanded, streets) : [];
     this.config = { ...config };
     const dims = BATTLEFIELD_DIMENSIONS[config.size];
     this.width = dims.width;
@@ -584,6 +584,12 @@ export class BattlefieldTerrain {
   }
 
   private cellIndex(x: number, z: number) {
+    // Rounding translated coordinates always gives a half-cell tie to
+    // the positive side. Resolve it away from the middle on regular boards.
+    if (this.streets) {
+      x = Math.sign(x) * Math.round(Math.abs(x) / this.cellSize) * this.cellSize;
+      z = Math.sign(z) * Math.round(Math.abs(z) / this.cellSize) * this.cellSize;
+    }
     return (
       Math.max(0, Math.min(this.cols - 1, Math.round((x + this.halfW) / this.cellSize))) +
       this.cols * Math.max(0, Math.min(this.rows - 1, Math.round((z + this.halfD) / this.cellSize)))
@@ -592,6 +598,18 @@ export class BattlefieldTerrain {
 
   traceRoute(fromX: number, fromZ: number, toX: number, toZ: number, budget?: SearchBudget) {
     const grid = (this.navigation ??= this.buildNavigation());
+    // The regular district is an open plain with identical walkable cells
+    // across its centre. Break equal-cost path ties in the same local frame
+    // for both approaches. Never reflect paths over asymmetric obstacles.
+    if (this.streets && this.blocks.length && !this.hasRiver && !this.hasFortifications &&
+        (fromZ < 0 || (fromZ === 0 && toZ < 0))) {
+      const path = grid.trace(this.cellIndex(fromX, -fromZ), this.cellIndex(toX, -toZ), budget);
+      for (let i = 0; i < path.length; i++) {
+        const cell = path[i];
+        path[i] = cell % this.cols + (this.rows - 1 - Math.floor(cell / this.cols)) * this.cols;
+      }
+      return path;
+    }
     return grid.trace(this.cellIndex(fromX, fromZ), this.cellIndex(toX, toZ), budget);
   }
 

@@ -1,4 +1,4 @@
-import type { ScenarioV1 } from '@battlelab/scenario-schema';
+import { controlRule, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
   boards,
   boardTemplate,
@@ -39,6 +39,7 @@ const count = (n: number) => n.toLocaleString('en-US');
 
 function explain(game: ScenarioV1) {
   const { kind, sustain } = game.mission!;
+  if (game.mission!.scoring === 'cumulative') return controlRule(game.mission!);
   const a = game.armies[0].name;
   switch (kind) {
     case 'deathmatch':
