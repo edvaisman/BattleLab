@@ -258,11 +258,11 @@ export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV
   // New games use army command with delayed reports, including the default
   // rosters in optional scenarios. Imports and reference games bypass newGame.
   m.generals ??= ['fair', 'fair'];
+  m.revision = RULES_REVISION;
   if (mode !== 'authored' || choices.some((c) => c !== 'default' && c !== 'host')) {
     delete game.historicalNote;
     delete m.requires;
     m.orders = [];
-    m.revision = RULES_REVISION;
     m.authored = '2026-12-16';
     if (mode !== 'authored') {
       m.kind = mode;

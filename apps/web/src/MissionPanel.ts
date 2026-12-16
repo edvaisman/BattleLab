@@ -69,6 +69,7 @@ function options(key: string, values: Record<string, string>) {
 function visible(key: string, show: boolean) {
   node(key).parentElement!.hidden = !show;
 }
+const rulesLabel = (mission: Mission) => mission.revision ? '3.' + mission.revision : 'unversioned';
 const count = (n: number) => n.toLocaleString('en-US');
 const percent = (n: number) => Math.round(100 * n) + '%';
 const seconds = (ticks: number) => (ticks / 20).toFixed(1) + 's';
@@ -431,14 +432,14 @@ export class MissionPanel {
         open.hidden = false;
       }).catch(() => { /* Large setups still support ordinary JSON export. */ });
     }
-    const trial = !!s.mission?.engine;
+    const m = s.mission!;
+    const trial = !!m.engine;
     say(
       'build',
       trial
-        ? 'Command trial · 3.' + RULES_REVISION + ' · ' + (import.meta.env.VITE_BUILD_REVISION || 'local')
-        : 'BattleLab  /  V3 playtest',
+        ? 'Command trial · ' + rulesLabel(m) + ' · ' + (import.meta.env.VITE_BUILD_REVISION || 'local')
+        : 'Marker rules · ' + rulesLabel(m),
     );
-    const m = s.mission!;
     node('copy-options').hidden = trial && m.revision === RULES_REVISION && !!m.generals;
     if (!node('copy-options').hidden) {
       const description = m.revision !== RULES_REVISION
@@ -1279,8 +1280,8 @@ export class MissionPanel {
         w.scenario.seed +
         ' · ' +
         w.mission!.spec.orders.length +
-        ' player orders · rules 3.' +
-        RULES_REVISION +
+        ' player orders · rules ' +
+        rulesLabel(w.mission!.spec) +
         ' · policy ' +
         w.mission!.spec.policy,
     );

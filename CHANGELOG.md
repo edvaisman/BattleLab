@@ -4,7 +4,10 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
-- Added a tested, side-relative full-board input for the general experiment.
+- Start from a map and two sides. Choose an optional scenario, customize the setup or go straight to last side standing. Search the collection from the shorter menu.
+- Lead either side or watch. Give one or several groups orders, hand them back to the general, review decisions and save earlier branches. Continue a compatible session after reload. Imported setups keep their rules unless the player makes a current-rules copy.
+- Select reports-only or full-board generals independently. Single-objective decisions now use delivered requests, observed progress and time remaining. Groups that break can recover and return. Permanent withdrawals and elimination remain distinct.
+- Integrated the mobile gesture corrections, cover and group inspection tools, historical presentation kits and paired boards from the Neon queue. Withdrawal exits match the visible map and replay.
 
 - Bellstone Watch now scores sustained occupation of four streets with a six-minute deadline. Integrated the Mongol host, Bellstone town, spectator trails and Stonebridge Fair. Added a menu for the supplied scenario packs and preserved the earlier comparisons.
 

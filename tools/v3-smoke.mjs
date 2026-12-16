@@ -477,6 +477,7 @@ async function test(name) {
     await tab('replay');
     const contrast = await download('#m-export');
     assert.equal(contrast.mission.revision, 4);
+    assert.match(await get('#m-build'), /· 3\.4\b/);
     assert.equal(contrast.formations.length, 21);
     assert.deepEqual(contrast.commanders.sides, [
       { aggression: 95, creativity: 90, discipline: 25 },
@@ -499,6 +500,7 @@ async function test(name) {
     assert.ok(await p.isHidden('#m-current-copy'));
     await tab('replay');
     const copy=await download('#m-export');
+    assert.ok((await get('#m-build')).includes('Command trial · 3.' + copy.mission.revision + ' ·'));
     assert.equal(copy.mission.revision,migrated.mission.revision);
     assert.deepEqual(copy.mission.orders,contrast.mission.orders);
     assert.deepEqual(copy.formations,contrast.formations);

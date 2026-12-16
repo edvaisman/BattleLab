@@ -1,8 +1,20 @@
 # BattleLab handover
 
-## General observation contract · 16 December 2026
+## Unified V3 owner playtest · 16 December 2026
 
-The #54 branch supplies a side-relative full-board snapshot for the general experiment with tests that isolate live state. The planner will consume this same snapshot.
+The integration branch is `feat/astra-scenario-tools` ([#62](https://github.com/edvaisman/BattleLab/pull/62)) stacked on #56. It includes the 27 distinct handoff packages received after the town build. Keep the public V2.1 entry point, V1 archive and existing imports intact. The older notes below record earlier snapshots. The owner has since resumed development. [#25](https://github.com/edvaisman/BattleLab/issues/25) remains open.
+
+- The V3 candidate root starts with a map, two sides and an optional scenario. **Go** defaults to untimed last side standing. **Customize** uses the existing editor. The short menu has four shortcuts and a searchable overflow. The full collection and direct links keep their original setup. New matches use the shared command engine with reports-only generals. A whole-board experiment and local commanders are selectable separately by side.
+- #54, #57, #60 and #61 run on the existing Worker and local paths. Watch or lead either side. **Command** supports multiple selections and hand-back. The save panel keeps up to eight earlier branches for export in the current tab. A checkpoint restores the active branch and compatible UI state. Export other branches before leaving. The recording viewer is observational.
+- A loaded setup displays its actual rules. **Mission → Setup → Try current rules on a copy** keeps the seed, formations, terrain, objective, general traits and dated orders. Export the original from **Mission → Save**. The new rules let groups retreat, recover, re-form and act again. A group that already left permanently stays out. A side with only recoverable groups must return to win.
+- Single-goal reviews compare actual progress with the clock. They consider delivered friendly requests and release only eligible groups via the existing assignment and passage systems. The general sees no future reports or hidden enemy state in fair mode. A report can wait for the next five-second review. Count an order change only when a recipient accepts it. Town wards, timed plazas and untimed play have their own scoring signals. Observer settings, cover, tracking and artwork stay outside the decision loop.
+- Reproduce the paired checks in [the review notes](benchmarks/v3/diagnostics/command12/README.md). Keep owner files, generated traces, browser artifacts and publication credentials outside the repository. Automated Chromium and WebKit results do not qualify physical device performance.
+
+### Gemini Neon handoff
+
+The owner moved deliveries to **BattleLab Neon Drops** in their Drive. During active integration sessions check that folder and look for misplaced BattleLab archives. Compare file hashes and stable Git patch IDs, including repeated dependencies. Inspect the paths and apply-check each series in order against its stated base before integrating on the V3 branch. Leave the incoming ZIPs in place. The separate #46 investigation remains an independent control.
+
+The [next queue starts at #63](https://github.com/edvaisman/BattleLab/issues/63) and continues through #67. The timeline, manual deployment, observer map, setup comparison and cross-browser parity all extend this shell. Keep #58, #59 and additional standalone content paused. Gemini delivers independent tested patches. Astra owns integration and deployment. Check actual issue and Drive status before assigning more work.
 
 ## Bellstone Watch · town playtest · 16 December 2026
 

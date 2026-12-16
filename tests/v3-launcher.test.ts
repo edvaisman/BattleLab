@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BattleSimulation, newScore, scoreTick } from '@battlelab/simulation-core';
-import { UNIT_CATALOG, createMission, serializeScenario, validateScenario } from '@battlelab/scenario-schema';
+import { RULES_REVISION, UNIT_CATALOG, createMission, serializeScenario, validateScenario } from '@battlelab/scenario-schema';
 import { blockAt, SurfaceType } from '@battlelab/terrain';
 import { Recorder } from '@battlelab/analytics';
 import { MissionView } from '../packages/renderer/src/MissionView.js';
@@ -85,6 +85,7 @@ describe('Battle setup', () => {
             const g = newGame(board, sides, mode);
             expect(g.mission?.kind).toBe(mode === 'authored' ? source.mission?.kind : mode);
             expect(g.mission?.engine).toBe('command-v1');
+            expect(g.mission?.revision).toBe(RULES_REVISION);
             expect(g.mission?.generals).toEqual(['fair', 'fair']);
             expect(g.formations.reduce((n, f) => n + f.count, 0)).toBe(
               sideCount(roster, 0) + sideCount(roster, 1),

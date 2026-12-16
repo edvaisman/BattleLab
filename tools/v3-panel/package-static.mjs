@@ -1,20 +1,30 @@
-// Package the owner-requested rule 9 playtest. No publishing credentials,
+// Package the owner playtest and the two archived rule 9 viewers. No publishing credentials,
 // account metadata, autosaves, source maps or owner input files are needed.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { RULES_REVISION } from '@battlelab/scenario-schema';
 
 const [recordings, target] = process.argv.slice(2);
 assert(recordings && target, 'Supply a folder containing space.html and returns.html and a new output path');
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const short = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
 const source = 'apps/web/dist';
+const main = readdirSync(join(source, 'assets')).filter((name) => /^index-[\w-]+\.js$/.test(name));
+assert.equal(main.length, 1);
+assert(
+  readFileSync(join(source, 'assets', main[0]), 'utf8').includes(short),
+  'Build this checkout with VITE_BUILD_REVISION=$(git rev-parse --short HEAD) pnpm v3:build',
+);
 const sha256 = {};
 mkdirSync(target);
 function copy(src, name) {
   assert(lstatSync(src).isFile());
-  const data = readFileSync(src);
+  const data = name.endsWith('.js')
+    ? readFileSync(src, 'utf8').replace(/^\/\/# sourceMappingURL=.*$/gm, '')
+    : readFileSync(src);
   const path = join(target, name);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, data, { flag: 'wx' });
@@ -42,6 +52,6 @@ assert(readFileSync(join(target, 'space.html'), 'utf8').includes('id="crowd"'));
 const expected = JSON.parse(readFileSync('benchmarks/v3/diagnostics/space/classic9.json', 'utf8'));
 assert.equal(expected.summary.revision, 9);
 assert(readFileSync(join(target, 'returns.html'), 'utf8').includes(expected.summary.digest));
-const manifest = { revision, rules: 9, channel: 'V3 owner playtest', sha256 };
+const manifest = { revision, rules: RULES_REVISION, channel: 'V3 owner playtest', sha256 };
 writeFileSync(join(target, 'build.json'), JSON.stringify(manifest) + '\n', { flag: 'wx' });
 console.log(revision, Object.keys(sha256).length, 'files plus build.json', workers[0]);
