@@ -1,0 +1,144 @@
+#live-map-dialog {
+  color-scheme: dark;
+  color: var(--text-primary);
+  background: #131a20;
+  border: 1px solid #806746;
+  border-radius: 14px;
+  padding: 14px;
+  margin: auto;
+  width: min(940px, 96vw);
+  max-width: 96vw;
+  max-height: 95dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#live-map-dialog::backdrop {
+  background: #03070ad1;
+}
+#live-map-dialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 35%);
+  gap: 12px;
+}
+#live-map-dialog header {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#live-map-dialog h2 {
+  font: normal 22px var(--font-display);
+  margin: 0;
+}
+#live-map-stage {
+  background: #0c1115;
+  height: clamp(185px, 67dvh, 610px);
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+#minimap-canvas {
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+#live-map-dialog section {
+  align-self: start;
+  min-width: 0;
+  overflow-y: auto;
+  max-height: clamp(185px, 67dvh, 610px);
+}
+#live-map-dialog :is(select, button, summary) {
+  min-height: 44px;
+}
+#live-map-dialog select {
+  width: 100%;
+  font-size: 16px;
+  color: #eee7d4;
+  background: #242c35;
+}
+#live-map-dialog :is(button, select) {
+  padding: 5px 9px;
+}
+#live-map-dialog .live-map-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#live-map-dialog .live-map-actions button {
+  flex: 1;
+  font-size: 13px;
+}
+#live-map-dialog button[hidden] {
+  display: none;
+}
+#live-map-dialog :is(p, summary) {
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+#live-map-dialog summary {
+  padding: 10px 0;
+}
+#live-map-dialog p {
+  margin: 9px 0;
+}
+#live-map-selected {
+  color: #f4dbac;
+}
+#live-map-dialog details {
+  border-top: 1px solid #ffffff21;
+}
+#live-map-status,
+#live-map-dialog details p {
+  color: #bec6d2;
+}
+#live-map-open {
+  color: var(--accent-brass);
+  padding-inline: 8px;
+}
+#live-map-notice:not(:empty) {
+  position: absolute;
+  bottom: 5px;
+  left: 6px;
+  right: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #11161dda;
+  color: #f6e0ae;
+  pointer-events: none;
+  font-size: 11px;
+  padding: 2px;
+}
+@media (max-width: 620px) {
+  #live-map-dialog[open] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 10px;
+  }
+  #live-map-dialog section {
+    max-height: none;
+    overflow: visible;
+  }
+  #live-map-stage {
+    height: min(85vw, calc(95dvh - 340px));
+    min-height: 166px;
+  }
+}
+@media (max-width: 950px), (max-height: 530px) {
+  #live-map-open {
+    padding: 5px;
+    font-size: 11px;
+    min-height: 30px;
+  }
+}
+@media (max-width: 360px) {
+  #bottom-dock .camera-group {
+    gap: 2px;
+  }
+  #bottom-dock .camera-group button {
+    padding-inline: 4px;
+  }
+}

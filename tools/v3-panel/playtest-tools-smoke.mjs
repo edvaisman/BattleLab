@@ -198,6 +198,58 @@ async function resultReview(p, initial, capture) {
   return match;
 }
 
+async function checkMap(p, local, capture, match) {
+  // Starting from a real export at tick zero.
+  await tap(p, '#mission-close');
+  assert.equal(await tick(p), 0);
+  const map = p.locator('#minimap-canvas');
+  const open = async () => {
+    await tap(p, '#live-map-open');
+    await p.waitForSelector('#live-map-dialog[open] #minimap-canvas');
+    await p.waitForFunction(() => document.querySelector('#live-map-groups').options.length > 0);
+  };
+  await open();
+  await fits(p, '#live-map-dialog');
+  if (!local) {
+    await p.setViewportSize({ width: 844, height: 390 });
+    await fits(p, '#live-map-dialog');
+    await p.setViewportSize(mobile);
+  }
+  const box = await map.boundingBox();
+  const scale = Math.min(box.width, box.height) / 520;
+  const first = match.formations[0];
+  await p.selectOption('#live-map-groups', '1');
+  await p.waitForFunction(
+    (name) => document.querySelector('#live-map-selected').textContent.includes(name),
+    match.formations[1].name,
+  );
+  await p.touchscreen.tap(box.x + box.width / 2 + first.x * scale, box.y + box.height / 2 + first.z * scale);
+  await p.waitForFunction(() => document.querySelector('#live-map-groups').value === '0');
+  assert.ok((await p.textContent('#live-map-selected')).includes(first.name));
+  await capture('map');
+  const image = await map.evaluate((el) => el.toDataURL());
+  await tap(p, '#live-map-center');
+  await p.waitForFunction((prev) => document.querySelector('#minimap-canvas').toDataURL() !== prev, image);
+  await tap(p, '#live-map-follow');
+  await p.waitForSelector('.cam-btn.active[data-cam="follow"]');
+  await open();
+  if (local && p.context().browser().browserType().name() === 'chromium') {
+    await p.locator('#live-map-groups').press('ArrowDown');
+    await p.keyboard.press('Tab');
+  } else await p.selectOption('#live-map-groups', '1');
+  assert.equal(await p.inputValue('#live-map-groups'), '1');
+  await p.waitForSelector('.cam-btn.active[data-cam="free"]');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('#live-map-dialog', { state: 'hidden' });
+  await open();
+  await tap(p, '#live-map-inspect');
+  await p.waitForSelector('#mission-panel[open] #m-group');
+  assert.equal(await p.inputValue('#m-group'), '1');
+  assert.equal(await tick(p), 0);
+  assert.deepEqual(await exportSetup(p), match);
+  console.log('Live map tap, recenter, follow, Escape, inspect and unchanged orders');
+}
+
 async function shelf(p, local, capture, match) {
   await tap(p, '#mission-close');
   if (await p.isVisible('#victory-dismiss-btn')) await tap(p, '#victory-dismiss-btn');
@@ -269,6 +321,7 @@ async function shelf(p, local, capture, match) {
   assert.equal(await tick(p), 0);
   assert.deepEqual(await exportSetup(p), match);
   console.log('Save active game, duplicate, rename, undo, compare, download, reload and load clean setup');
+  await checkMap(p, local, capture, match);
   if (!local) {
     await p.addInitScript(() =>
       Object.defineProperty(window, 'localStorage', {
@@ -300,6 +353,14 @@ async function run(browser, local) {
       await p.screenshot({ path: process.env.V3_CAPTURES + '/' + prefix + '-' + label + '.png' });
   };
   try {
+    if (process.argv.includes('--map')) {
+      await p.goto(url + '?mission=neon_salt_plain_standard&engine=command' + (local ? '&local' : ''));
+      await tap(p, '#mission-open');
+      const game = await exportSetup(p);
+      await checkMap(p, local, capture, game);
+      assert.deepEqual(errors, []);
+      return;
+    }
     await p.goto(url + (local ? '?local&setup' : ''));
     await p.waitForSelector('#battle-launcher[open]');
     const changed = await deploy(p, local, capture);

@@ -337,25 +337,31 @@ class BattleLabApp {
     quality.addEventListener('change', applyQuality);
     applyQuality();
     this.chart = new TelemetryChart(el<HTMLCanvasElement>('telemetry-chart'));
-    this.minimap = new MinimapCanvas(
-      el<HTMLCanvasElement>('minimap-canvas'),
-      (nx, nz) => {
-        if (!this.sim) return;
-        if (this.renderer.cameraController.locked) this.setCameraMode('free');
-        this.renderer.cameraController.focusPoint(
-          nx * this.sim.terrain.halfW,
-          nz * this.sim.terrain.halfD,
-          this.sim.terrain,
-        );
+    const jump = (x: number, z: number) => {
+      if (this.renderer.cameraController.locked) this.setCameraMode('free');
+      this.renderer.cameraController.focusPoint(x, z, this.sim.terrain);
+    };
+    this.minimap = new MinimapCanvas(el<HTMLCanvasElement>('minimap-canvas'), {
+      onSelectGroup: (index) => {
+        this.selectedFormationIndex = index;
+        this.panel.setSelection(index);
+        this.syncFormationList();
+        this.syncSelectedFormationInspector();
       },
-      {
-        onSelectGroup: (index) => {
-          this.selectedFormationIndex = index;
-          this.syncFormationList();
-          this.syncSelectedFormationInspector();
-        },
+      onJumpCamera: jump,
+      onRecenter: () => jump(0, 0),
+      onFollowGroup: (index) => {
+        if (index === null || !this.sim.formations[index]?.aliveCount) return;
+        this.selectedFormationIndex = index;
+        this.setCameraMode('follow');
       },
-    );
+      onInspect: (index) => {
+        if (!this.sim.mission) return;
+        this.panel.setSelection(index);
+        this.panel.open('groups');
+      },
+      onToggleExpanded: () => { this.lastMap = -Infinity; },
+    });
 
     this.populateStaticControls();
     this.bindUiEvents();
@@ -956,7 +962,7 @@ class BattleLabApp {
 
   private bindKeyboardShortcuts(): void {
     window.addEventListener('keydown', (e) => {
-      if (this.panel.openNow || this.launcher.openNow) return;
+      if (this.panel.openNow || this.launcher.openNow || this.minimap.liveMap.isExpanded) return;
       if ((e.target as HTMLElement)?.closest?.('#take-command-hud')) return;
       const target = e.target as HTMLElement | null;
       if (
@@ -1423,6 +1429,7 @@ class BattleLabApp {
       ) {
         this.showToast(ev.message);
       } else if (ev.type === 'victory' && !this.victoryShown) {
+        this.minimap.liveMap.collapseToPlay();
         this.victoryShown = true;
         this.setPlaying(false);
         const [a0, a1] = this.sim.getArmySummaries();
@@ -1604,15 +1611,12 @@ class BattleLabApp {
       this.fpsSmoothed = 1000 / this.frameMsSmoothed;
       this.lastDrawTs = now;
     }
-    if (now - this.lastMap >= 100 && !document.body.classList.contains('clean') && !this.compact.matches) {
+    if (now - this.lastMap >= 100 && !document.body.classList.contains('clean') &&
+        (!this.compact.matches || this.minimap.liveMap.isExpanded)) {
       const cam = this.renderer.cameraController;
       this.minimap.render(
-        this.sim,
-        this.scenario,
-        cam.position.x,
-        cam.position.z,
-        cam.yaw,
-        this.selectedFormationIndex,
+        this.sim, this.scenario, this.renderer.camera, this.selectedFormationIndex,
+        cam.mode === 'follow' ? cam.followFormationIdx : null,
       );
       this.lastMap = now;
     }

@@ -1,7 +1,4 @@
-import {
-  withdrawalExits,
-  type BattleSimulation,
-} from '@battlelab/simulation-core';
+import { withdrawalExits, type BattleSimulation } from '@battlelab/simulation-core';
 
 export interface LiveMapViewport {
   width: number;
@@ -59,6 +56,7 @@ export interface CameraFootprint {
   centerZ: number;
   halfW: number;
   halfD: number;
+  outline?: Array<{ x: number; z: number }>;
 }
 
 export interface LiveMapSnapshot {
@@ -78,6 +76,7 @@ export interface LiveMapHooks {
   onJumpCamera?: (worldX: number, worldZ: number) => void;
   onFollowGroup?: (groupIndex: number | null) => void;
   onRecenter?: () => void;
+  onInspect?: (groupIndex: number) => void;
   onToggleExpanded?: (expanded: boolean) => void;
 }
 
@@ -92,12 +91,15 @@ export function createLiveMapProjection(
   const safeH = Math.max(1, vp.height);
   const safeTW = Math.max(1, terrainWidth);
   const safeTD = Math.max(1, terrainDepth);
-  const scale = Math.min(safeW / safeTW, safeH / safeTD);
+
   const offsetX = safeW * 0.5;
   const offsetY = safeH * 0.5;
   const yaw = vp.cameraYawRad ?? 0;
   const cos = Math.cos(yaw);
   const sin = Math.sin(yaw);
+  const w = Math.abs(cos) * safeTW + Math.abs(sin) * safeTD;
+  const h = Math.abs(sin) * safeTW + Math.abs(cos) * safeTD;
+  const scale = Math.min(safeW / w, safeH / h);
 
   return {
     scale,
@@ -177,16 +179,20 @@ export class LiveMapController {
   }
 
   resetViewState(): void {
+    this.collapseToPlay();
+    this.viewFootprint = null;
     this.selectedGroupIndex = null;
     this.followingGroupIndex = null;
     this.lastTapKey = '';
     this.stackCursor = 0;
   }
 
-  buildSnapshot(
-    sim: BattleSimulation,
-    visibleSide: 0 | 1 | 'all' = 'all',
-  ): LiveMapSnapshot {
+  syncSelection(index: number, following: number | null) {
+    this.selectedGroupIndex = index >= 0 ? index : null;
+    this.followingGroupIndex = following;
+  }
+
+  buildSnapshot(sim: BattleSimulation, visibleSide: 0 | 1 | 'all' = 'all'): LiveMapSnapshot {
     const m = sim.mission;
     const mode: LiveMapSnapshot['mode'] = !m
       ? 'legacy-v2'
@@ -221,7 +227,7 @@ export class LiveMapController {
             x: z.x,
             z: z.z,
             radius: z.radius,
-            contested: z.ward ? z.ward.groups[0] > 0 && z.ward.groups[1] > 0 : false,
+            contested: z.inside[0] > 0 && z.inside[1] > 0,
             leader: z.leader,
           });
         });
@@ -234,28 +240,19 @@ export class LiveMapController {
       }
     }
 
-    // Determine visible enemy sightings when restricted to one side
-    const seenEnemyIndices = new Set<number>();
-    if (visibleSide !== 'all' && m) {
-      for (const f of sim.formations) {
-        if (f.armyId !== visibleSide) continue;
-        const g = m.current.groups[f.index];
-        if (g.contact?.seen && f.targetFormationIdx >= 0) {
-          seenEnemyIndices.add(f.targetFormationIdx);
-        }
-      }
-    }
-
+    // Rival sightings need a dated report and an uncertainty marker, never
+    // the live formation centroid. The perspective view owns those reports.
     const groups: LiveMapGroupMarker[] = [];
     let hasRally = false;
     for (const f of sim.formations) {
       if (f.aliveCount <= 0) continue;
       const isOwn = visibleSide === 'all' || f.armyId === visibleSide;
-      if (!isOwn && !seenEnemyIndices.has(f.index)) continue;
+      if (!isOwn) continue;
 
       const g = m?.current.groups[f.index];
-      const rallyPhase = (g as { rally?: { phase?: string } } | undefined)?.rally?.phase;
-      if (rallyPhase && rallyPhase !== 'none') hasRally = true;
+      const phase = g?.rally?.phase;
+      const rallyPhase = phase && phase !== 'none' ? phase : f.isRouting ? 'retreating' : null;
+      if (rallyPhase) hasRally = true;
 
       groups.push({
         index: f.index,
@@ -271,14 +268,19 @@ export class LiveMapController {
         aliveCount: f.aliveCount,
         initialCount: f.initialCount,
         isRouting: f.isRouting,
-        ...(rallyPhase && rallyPhase !== 'none' ? { rallyPhase } : {}),
+        ...(rallyPhase ? { rallyPhase } : {}),
         // Never leak opposing-side order destinations in a restricted view
-        ...(isOwn && g ? { goalX: g.goalX, goalZ: g.goalZ } : {}),
+        ...(g && sim.tick > 0 ? { goalX: g.goalX, goalZ: g.goalZ } : {}),
       });
     }
 
-    if (hasRally) legend.push({ symbol: '↺', label: 'Retreating / rallying group' });
-    if (this.viewFootprint) legend.push({ symbol: '⛶', label: 'Active camera view' });
+    if (hasRally) legend.push({ symbol: '↺', label: 'Falling back or regrouping' });
+    if (groups.some((g) => g.goalX !== undefined))
+      legend.push({ symbol: '+', label: 'Selected destination' });
+    legend.push({ symbol: '▱', label: 'Formation and facing' });
+    if (sim.tick > 0) legend.push({ symbol: '┄', label: 'Next waypoint' });
+    if (objectives.some((o) => o.contested)) legend.push({ symbol: '◌', label: 'Both sides present' });
+    if (this.viewFootprint) legend.push({ symbol: '⛶', label: 'Camera view at ground level' });
 
     return {
       tick: sim.tick,
@@ -287,8 +289,12 @@ export class LiveMapController {
       groups,
       legend,
       viewFootprint: this.viewFootprint ? { ...this.viewFootprint } : null,
-      selectedGroupIndex: this.selectedGroupIndex,
-      followingGroupIndex: this.followingGroupIndex,
+      selectedGroupIndex: groups.some((g) => g.index === this.selectedGroupIndex)
+        ? this.selectedGroupIndex
+        : null,
+      followingGroupIndex: groups.some((g) => g.index === this.followingGroupIndex)
+        ? this.followingGroupIndex
+        : null,
       expanded: this.expanded,
     };
   }
@@ -306,6 +312,9 @@ export class LiveMapController {
     const snap = this.buildSnapshot(sim, visibleSide);
     const proj = createLiveMapProjection(sim.terrain.width, sim.terrain.depth, vp);
 
+    const world = proj.screenToWorld(sx, sy);
+    if (Math.abs(world.wx) > sim.terrain.halfW || Math.abs(world.wz) > sim.terrain.halfD)
+      return { hit: false, stackSize: 0 };
     const hits: Array<{ g: LiveMapGroupMarker; dist: number }> = [];
     for (const g of snap.groups) {
       const p = proj.worldToScreen(g.x, g.z);
@@ -313,7 +322,8 @@ export class LiveMapController {
       if (dist <= hitRadiusPx) hits.push({ g, dist });
     }
     if (!hits.length) {
-      const world = proj.screenToWorld(sx, sy);
+      this.lastTapKey = '';
+      this.followingGroupIndex = null;
       this.hooks.onJumpCamera?.(world.wx, world.wz);
       return { hit: false, stackSize: 0 };
     }
@@ -327,6 +337,7 @@ export class LiveMapController {
       this.stackCursor = 0;
     }
     const chosen = hits[this.stackCursor].g;
+    this.followingGroupIndex = null;
     this.selectedGroupIndex = chosen.index;
     this.hooks.onSelectGroup?.(chosen.index);
     this.hooks.onJumpCamera?.(chosen.x, chosen.z);

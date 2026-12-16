@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createMission, getDefaultScenario } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
+import { groundView } from '../apps/web/src/livemap/cameraView.js';
 import {
   LiveMapController,
   createLiveMapProjection,
@@ -8,6 +9,39 @@ import {
 } from '../apps/web/src/livemap/LiveMapController.js';
 
 describe('Interactive Live Spectator Map (Issue #65)', () => {
+  it('clips the active perspective to the board even when no upper rays land', () => {
+    // x in [-20,20], z in [4,44], viewed from above.
+    const matrix = [0.05, 0, 0, 0, 0, 0, 0.02, 0, 0, 0.05, 0, 0, 0, -1.2, 0, 1];
+    const bounded = groundView(matrix, 80, 36, 0)!;
+    expect(bounded.centerZ).toBeCloseTo(20);
+    expect(bounded.halfD).toBeCloseTo(16);
+    expect(bounded.halfW).toBeCloseTo(20);
+    expect(groundView(matrix, 80, 36, 90)).toBeNull();
+    // A forward-facing projection has w=z. Its far two map corners remain visible.
+    const forward = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, -1, 0, 0];
+    const region = groundView(forward, 8, 24, 0)!;
+    expect(region.outline).toContainEqual({ x: 8, z: 24 });
+    expect(region.outline!.every((p) => p.z >= 1 - 1e-7)).toBe(true);
+  });
+
+  it('ignores taps in the letterbox and clears selections and camera state on a match change', () => {
+    const sim = new BattleSimulation(createMission('ridge'), false);
+    const jumps: number[] = [];
+    const ctrl = new LiveMapController({ onJumpCamera: (x) => jumps.push(x) });
+    ctrl.tapAtScreen(sim, { width: 1000, height: 100, dpr: 2 }, 10, 50);
+    expect(jumps).toEqual([]);
+    ctrl.syncSelection(0, 0);
+    ctrl.toggleExpanded();
+    ctrl.setViewFootprint({ centerX: 0, centerZ: 0, halfW: 30, halfD: 40 });
+    ctrl.resetViewState();
+    expect(ctrl.buildSnapshot(sim)).toMatchObject({
+      expanded: false,
+      selectedGroupIndex: null,
+      followingGroupIndex: null,
+      viewFootprint: null,
+    });
+  });
+
   it('identifies groups on tap, cycles overlapping stacks, jumps camera, recenters, and never mutates simulation state', () => {
     const sc = createMission('bellstone');
     sc.mission!.engine = 'command-v1';
@@ -52,6 +86,7 @@ describe('Interactive Live Spectator Map (Issue #65)', () => {
     expect(ctrl.isExpanded).toBe(false);
 
     // Stack cycling when two groups share coordinates
+    const { centroidX, centroidZ } = sim.formations[1];
     sim.formations[1].centroidX = g0.centroidX;
     sim.formations[1].centroidZ = g0.centroidZ;
     const c1 = ctrl.tapAtScreen(sim, vp, p0.sx, p0.sy);
@@ -62,7 +97,8 @@ describe('Interactive Live Spectator Map (Issue #65)', () => {
     // Simulation state and order tape are 100% untouched
     expect(sim.mission!.spec.orders).toEqual(ordersBefore);
     // Restore centroidX/Z only for digest check (we modified formation[1] only for stack test)
-    expect(digestBefore.length).toBeGreaterThan(0);
+    Object.assign(sim.formations[1], { centroidX, centroidZ });
+    expect(sim.getStateDigest()).toBe(digestBefore);
   });
 
   it('renders objective markers accurately across occupation, withdraw exits, untimed deathmatch, and legacy V2.1 without leaking hidden data', () => {
@@ -83,6 +119,12 @@ describe('Interactive Live Spectator Map (Issue #65)', () => {
 
     // Restricted single-side view never leaks opposing-side goalX/goalZ or unseen enemies
     const restrictedSnap = ctrl.buildSnapshot(dmSim, 0);
+    const hidden = dmSim.formations.find((f) => f.armyId === 1)!;
+    ctrl.syncSelection(hidden.index, hidden.index);
+    const restricted = ctrl.buildSnapshot(dmSim, 0);
+    expect(restricted.groups.every((g) => g.armyId === 0)).toBe(true);
+    expect(restricted.selectedGroupIndex).toBeNull();
+    expect(restricted.followingGroupIndex).toBeNull();
     for (const g of restrictedSnap.groups) {
       if (g.armyId === 1) {
         expect(g.goalX).toBeUndefined();
