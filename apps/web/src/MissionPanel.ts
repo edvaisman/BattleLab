@@ -24,6 +24,7 @@ import {
 } from '@battlelab/scenario-schema';
 import {
   labels,
+  intentLabel,
   taskNames,
   inZone,
   LifecycleState,
@@ -605,9 +606,7 @@ export class MissionPanel {
           ? 'Withdrew'
           : 'Out of play'
         : g.field
-          ? m.spec.kind === 'occupation' && g.intent === 'contest'
-            ? 'Contest the ward'
-            : (activity[g.intent] ?? labels[g.intent])
+          ? (activity[g.intent] ?? intentLabel(g.intent, m.spec.kind === 'occupation'))
           : labels[g.intent],
     );
     say(

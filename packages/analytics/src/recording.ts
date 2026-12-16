@@ -1,5 +1,6 @@
 import {
   labels,
+  intentLabel,
   currentWidth,
   resultText,
   type BattleSimulation,
@@ -169,7 +170,7 @@ export class Recorder {
       riverWidth: t.riverHalfWidth * 2,
       groupStride: GROUP_FIELDS,
       crewStride: CREW_FIELDS,
-      intents: intents.map((k) => labels[k]),
+      intents: intents.map((k) => intentLabel(k, m.spec.kind === 'occupation')),
       frames,
       events: this.events.filter((e) => e.tick <= w.tick),
     };

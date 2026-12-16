@@ -21,7 +21,7 @@ import type { FormationMovement } from '../maneuver.js';
 import {
   accept,
   assembled,
-  labels,
+  intentLabel,
   player,
   type Council,
   type Observation,
@@ -173,7 +173,13 @@ function issue(
       );
     } else {
       g.stats.reformInterrupted++;
-      record(s, w.tick, f.index, 'blocked', 'Regroup interrupted by ' + labels[p.order].toLowerCase() + '.');
+      record(
+        s,
+        w.tick,
+        f.index,
+        'blocked',
+        'Regroup interrupted by ' + intentLabel(p.order, !!s.score.eligibleGroups).toLowerCase() + '.',
+      );
     }
   }
   g.intent = p.order;
@@ -226,7 +232,7 @@ function issue(
     }
   }
   m.targetSince = w.tick;
-  record(s, w.tick, f.index, 'order', labels[g.intent] + ' · ' + g.reason);
+  record(s, w.tick, f.index, 'order', intentLabel(g.intent, !!s.score.eligibleGroups) + ' · ' + g.reason);
 }
 function post(w: BattleSimulation, s: MissionState, f: Group, destination: number) {
   const g = s.groups[f.index];

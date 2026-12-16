@@ -188,15 +188,15 @@ class BattleLabApp {
   private autoShadowsTrimmed = false;
   private hudRefreshTimer = 0;
   private toastTimer = 0;
+  private castPreference = new URLSearchParams(location.search).get('cast');
 
   constructor(start?: ScenarioV1, warning?: string) {
     const viewport = el<HTMLDivElement>('viewport');
     this.renderer = new BattleRenderer(viewport);
     // Presentation only. Never rebuild a running game or alter an imported setup.
     const cast = el<HTMLSelectElement>('m-cast');
-    cast.value = new URLSearchParams(location.search).get('cast') === 'marine_platoon'
-      ? 'marine_platoon' : 'stock';
     cast.onchange = () => {
+      this.castPreference = cast.value;
       this.renderer.setAppearanceCast(cast.value === 'marine_platoon' ? 'marine_platoon' : 'stock', this.sim);
     };
     const compact = this.compact;
@@ -964,7 +964,8 @@ class BattleLabApp {
     const showCast = !!this.sim.mission && this.scenario.formations.some(marineEligible);
     el('m-cast-field').hidden = !showCast;
     const cast = el<HTMLSelectElement>('m-cast');
-    if (!showCast) cast.value = 'stock';
+    const defaultCast = this.scenario.mission?.kind === 'occupation' ? 'marine_platoon' : 'stock';
+    cast.value = showCast && (this.castPreference ?? defaultCast) === 'marine_platoon' ? 'marine_platoon' : 'stock';
     this.renderer.setAppearanceCast(cast.value === 'marine_platoon' ? 'marine_platoon' : 'stock');
     this.renderer.loadSimulation(this.sim, this.scenario, resetCamera);
     if (resetCamera) this.setCameraMode('free');

@@ -4,7 +4,7 @@ import type { FormationRuntimeState as Group } from '../types.js';
 import { assign, ready } from './assignment.js';
 import { note } from './fieldState.js';
 import { distance2 } from './numeric.js';
-import { townQuorum, wardNames } from './objective.js';
+import { townQuorum, wardNames, WARD_ENTRY_TICKS } from './objective.js';
 import { record, type MissionState } from './state.js';
 
 /** Public board state is the only information about the opposing side used
@@ -107,7 +107,13 @@ function reviewSide(w: BattleSimulation, s: MissionState, side: ArmyId) {
   const assigned = s.score.zones.map((_, post) =>
     own.filter((f) => {
       const g = s.groups[f.index];
-      return g.post === post && g.released && g.intent !== 'leave' && g.intent !== 'return';
+      return (
+        g.post === post &&
+        g.released &&
+        g.intent !== 'leave' &&
+        g.intent !== 'return' &&
+        (!g.lock || g.lock === 'join' || g.presence?.ward === post)
+      );
     }),
   );
   let best: { f: Group; post: number; score: number; partner: number; reason: string } | undefined;
@@ -165,13 +171,18 @@ function reviewSide(w: BattleSimulation, s: MissionState, side: ArmyId) {
           w.tick - g.presence.since >= 360 &&
           s.score.held > 0 &&
           (!g.contact?.seen || s.score.held >= mission.sustain * 10);
-        if (
-          !retake &&
-          (assigned[g.post].length <= 1 ||
-            from.groups[side] < 2 ||
-            from.groups[1 - side] ||
-            g.field!.order.partner < 0)
-        )
+        // A second established group can free one to take an uncovered
+        // street. Check actual presence before leaving a contested ward.
+        const spare =
+          from.groups[side] >= 2 &&
+          assigned[g.post].some((other) => {
+            const p = s.groups[other.index].presence;
+            return other !== f && p?.ward === g.post && w.tick - p.since >= WARD_ENTRY_TICKS;
+          });
+        const shortOfStreets =
+          missing &&
+          !own.some((other) => !s.groups[other.index].released && ready(other, s.groups[other.index]));
+        if (!retake && (!spare || (!shortOfStreets && (from.groups[1 - side] || g.field!.order.partner < 0))))
           continue;
       }
       const value =

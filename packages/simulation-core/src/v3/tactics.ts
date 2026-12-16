@@ -9,7 +9,7 @@ import { note, type FieldGroup } from './fieldState.js';
 import { distance2, heading, cosine, sine } from './numeric.js';
 import { course } from './course.js';
 import { facingContact } from './line.js';
-import { legal, type Proposal, type Observation, type Intent } from './policy.js';
+import { legal, intentLabel, type Proposal, type Observation, type Intent } from './policy.js';
 import type { MissionState } from './state.js';
 
 type Leg = NonNullable<FieldGroup['leg']>;
@@ -134,6 +134,10 @@ export function planTactic(
     const inPlace = inZone(zone, x, z) && v.inside >= townQuorum(f.initialCount);
     const nearby = front && inZone(zone, front.x, front.z);
     if (!inPlace) return choose('join', a.reason, a.x, a.z, heading(a.x - x, a.z - z));
+    // Repeatedly backing up across a ward and returning to it costs more
+    // energy. Once in the street, stop for a recovery interval.
+    if (o.energy < 0.17 && !v.urgent)
+      return choose('recover', 'Regain energy in the current street', x, z, f.facing, 160);
     if (!nearby) {
       // A contested ward reports no coordinates. Check its open streets
       // until local sight supplies a real contact, then use normal tactics.
@@ -422,5 +426,11 @@ export function adoptTactic(w: BattleSimulation, s: MissionState, f: Group, p: T
     (g.intent === 'rotate' && !v.stats.turns) ||
     (g.intent === 'circle' && g.turn === 1)
   )
-    note(s, w.tick, f.index, 'tactic', p.order + ' · ' + p.reason);
+    note(
+      s,
+      w.tick,
+      f.index,
+      'tactic',
+      (s.score.eligibleGroups ? intentLabel(p.order, true) : p.order) + ' · ' + p.reason,
+    );
 }
