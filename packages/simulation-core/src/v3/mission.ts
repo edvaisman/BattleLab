@@ -40,6 +40,7 @@ import { Passing } from './passing.js';
 import { adaptShape } from './shape.js';
 import { Council, profile } from './policy.js';
 import { company, initialState, record, type MissionState } from './state.js';
+import { createRallyState, initialRallyCounts, isRecoveringOrReforming, rallyEnabled, refreshLiveRallyCounts } from './rally.js';
 
 /** A lone runner cannot operate a whole entrance in a large game. The
  * threshold never exceeds the number of people who could still arrive. */
@@ -93,6 +94,7 @@ function start(w: BattleSimulation, m: Mission) {
       g.profile = p;
       g.field = createFieldGroup(place, g);
     }
+    if (rallyEnabled(m)) g.rally = createRallyState();
     g.post = post;
     for (let j = 0; j < f.initialCount; j++) {
       const id = f.startAgentIdx + j;
@@ -107,6 +109,7 @@ function start(w: BattleSimulation, m: Mission) {
   });
   if (m.kind !== 'deathmatch') reserveGround(w, m, groups);
   const s: MissionState = initialState(groups, initial, m);
+  if (rallyEnabled(m)) s.rallyCounts = initialRallyCounts();
   if (m.kind === 'reinforce' || m.kind === 'escort') {
     const index = w.formations.findIndex(
       (f) =>
@@ -340,7 +343,9 @@ export class MissionRules {
         )
           busy = true;
         if (life === LifecycleState.ROUTING) {
+          const canExit = !rallyEnabled(m) || g.rally?.phase === 'withdrawn';
           if (
+            canExit &&
             Math.abs(z - exit.z) < exit.halfZ &&
             Math.abs(x - exit.x) < exit.halfX
           ) {
@@ -366,6 +371,7 @@ export class MissionRules {
           Math.abs(x - claim.centerX) < claim.length * 0.5
         )
           strip++;
+        if (isRecoveringOrReforming(g)) continue;
         if (wards) {
           if (this.carried[i] || f.isRouting) continue;
           eligible++;
@@ -406,6 +412,7 @@ export class MissionRules {
         if (establishWard(g, here, w.tick)) score.zones[here].ward!.groups[side]++;
       }
     }
+    if (rallyEnabled(m)) score.recoverable = refreshLiveRallyCounts(w, s);
     s.stripNeeded = active ? stripMinimum(mobile, claim.length) : 0;
     s.gateCount = strip;
     if (!advance) {

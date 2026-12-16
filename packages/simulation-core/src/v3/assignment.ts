@@ -11,6 +11,8 @@ export function movementArea(w: BattleSimulation, s: MissionState, post: number)
 }
 
 export function ready(f: Group, g: Company) {
+  const p = g.rally?.phase;
+  if (p === 'retreating' || p === 'recovering' || p === 'reforming' || p === 'withdrawn') return false;
   return !!f.aliveCount && !f.isRouting && !g.lock;
 }
 export const line = (g: Company) =>

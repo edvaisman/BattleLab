@@ -38,6 +38,7 @@ export interface Score {
   arrived: Pair;
   present: Pair;
   eligibleGroups?: Pair;
+  recoverable?: Pair;
   peak: Pair;
   withdrawn: Pair;
   zones: Zone[];
@@ -225,12 +226,13 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
     s.leader = current;
     if (s.held >= m.sustain * 20) return finish(0, 'occupation');
     const [visitors, home] = s.eligibleGroups!;
+    const [recVisitors, recHome] = s.recoverable ?? [0, 0];
     const defending = s.zones.some((z) => z.ward!.groups[1] > 0);
-    // A side must still occupy the town to win. End a resolved game when
-    // the other side can no longer field the groups needed to contest it.
-    if (!home && visitors < 3) return finish(2, 'insufficient');
-    if (!home && current === 0) return finish(0, 'unopposed');
-    if (visitors < 3 && defending) return finish(1, 'protected');
+    // A side must still occupy the town to win. Only bounded recoverable groups
+    // can postpone elimination; once none remain, end the resolved game cleanly.
+    if (!(home + recHome) && visitors + recVisitors < 3) return finish(2, 'insufficient');
+    if (!(home + recHome) && current === 0) return finish(0, 'unopposed');
+    if (visitors + recVisitors < 3 && defending) return finish(1, 'protected');
     if (tick >= m.seconds * 20)
       return defending ? finish(1, 'denied') : finish(2, a || b ? 'expired' : 'empty');
     return;

@@ -5,6 +5,7 @@ import type { ScenarioV1, FormationPlacement, Mission, TerrainConfig } from './t
  * Older unversioned playtests can still import their roster and order tape.
  * A declared, unknown revision must never be silently reinterpreted. */
 export const RULES_REVISION = 12;
+export const RALLY_RULES_REVISION = 12;
 export const FIRST_RULES_REVISION = 4;
 export function compatibleRevision(value: unknown): value is number {
   return (

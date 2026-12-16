@@ -31,6 +31,7 @@ import { record, type Company, type MissionState } from './state.js';
 import { observe, occupant, report } from './knowledge.js';
 import { request, review } from './schedule.js';
 import { exitBounds, inZone, plazaX, withdrawAt, wardNames } from './objective.js';
+import { beginBreakOrWithdraw, minRallyPeople, rallyEnabled, stepRally } from './rally.js';
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 const distance = (f: Group, x: number, z: number) => distance2(x - f.centroidX, z - f.centroidZ);
@@ -131,6 +132,16 @@ function view(w: BattleSimulation, f: Group, g: Company, m: Mission): Observatio
       f.centroidZ > w.terrain.fortLineZ - Math.min(28, f.depth * 0.6 + 3) &&
       Math.max(f.width, f.depth) > Math.max(10, (w.terrain.fortifications[4]?.length ?? 0) * 0.3)
     ),
+    ...(rallyEnabled(m)
+      ? {
+          morale: f.morale,
+          rallyEnabled: true,
+          rallyRallies: g.rally?.rallies ?? 0,
+          rallyLastBreakCount: g.rally?.lastBreakCount ?? f.initialCount,
+          rallyCooldownUntil: g.rally?.cooldownUntil ?? 0,
+          rallyMinPeople: minRallyPeople(f.initialCount),
+        }
+      : {}),
   };
 }
 function issue(
@@ -228,6 +239,9 @@ function issue(
     for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
       if (unpackLifecycle(w.identityPacked[i]) === LifecycleState.ALIVE)
         w.identityPacked[i] = withLifecycle(w.identityPacked[i], LifecycleState.ROUTING);
+    }
+    if (rallyEnabled(w.scenario.mission!)) {
+      beginBreakOrWithdraw(w, s, f, g, p, source);
     }
   }
   m.targetSince = w.tick;
@@ -353,12 +367,13 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
       request(s.queue, f.index, w.tick);
     }
   }
+  stepRally(w, m, s);
   if (s.command) coordinate(w, s, m);
   if (m.opening === 'open' && s.stripNeeded) staffStrip(w, s);
   review(s.queue, w.tick, (i) => {
     const f = w.formations[i],
       g = s.groups[i];
-    if (!f.aliveCount || f.isRouting) return;
+    if (!f.aliveCount || f.isRouting || g.rally?.phase === 'reforming') return;
     if (g.field) {
       observeFront(w, s, f);
       dressFront(f, g);
@@ -533,6 +548,14 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
       z = f.centroidZ;
     }
     if (order === 'wait' && g.released) route.phase = 'blocked';
+  } else if (order === 'leave' && g.rally?.phase === 'recovering') {
+    x = g.rally.targetX;
+    z = g.rally.targetZ;
+    route.phase = 'regroup';
+  } else if (order === 'leave' && g.rally?.phase === 'retreating') {
+    x = g.rally.targetX;
+    z = g.rally.targetZ;
+    route.phase = 'fallback';
   } else if (order === 'leave' || order === 'return') {
     x = g.homeX;
     z = order === 'return' ? g.homeZ : exitBounds(t, f, g).z;
@@ -756,9 +779,11 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
       ? 3
       : order === 'commit'
         ? base.sprintSpeed
-        : order === 'leave' && f.avgStamina > 0.25
-          ? Math.min(base.sprintSpeed, base.speed * 1.22)
-          : base.speed;
+        : order === 'leave' && g.rally?.phase === 'recovering'
+          ? base.speed * 0.45
+          : order === 'leave' && f.avgStamina > 0.25
+            ? Math.min(base.sprintSpeed, base.speed * 1.22)
+            : base.speed;
   let leash = clamp(1 - route.mismatch / Math.max(10, Math.min(f.depth + 6, 25)), 0.22, 1);
   if (order === 'leave' && route.gateHalf && d > 0.2) {
     const lag = ((f.anchorX - f.centroidX) * dx + (f.anchorZ - f.centroidZ) * dz) / d;

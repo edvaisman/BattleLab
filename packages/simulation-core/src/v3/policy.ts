@@ -56,6 +56,12 @@ export interface Observation {
   stationed?: boolean;
   outerPost?: boolean;
   deferReform?: boolean;
+  morale?: number;
+  rallyEnabled?: boolean;
+  rallyRallies?: number;
+  rallyLastBreakCount?: number;
+  rallyCooldownUntil?: number;
+  rallyMinPeople?: number;
 }
 export interface Proposal {
   order: Intent;
@@ -261,8 +267,28 @@ const candidates: readonly Candidate[] = [
   },
   {
     order: 'leave',
+    reason: 'Cohesion and morale broke under pressure',
+    rate: (o) =>
+      o.rallyEnabled &&
+      o.morale !== undefined &&
+      o.tick >= (o.rallyCooldownUntil ?? 0) &&
+      o.morale <= -11 &&
+      o.fraction < 0.78 &&
+      (o.pressured || o.strain > 0.42)
+        ? 0.97
+        : 0,
+  },
+  {
+    order: 'leave',
     reason: 'Too few members remain to continue',
-    rate: (o) => (o.fraction < 0.24 - o.aggression * 0.0014 ? 0.99 : 0),
+    rate: (o) => {
+      if (!o.rallyEnabled) return o.fraction < 0.24 - o.aggression * 0.0014 ? 0.99 : 0;
+      if (o.rallyMinPeople !== undefined && o.people < o.rallyMinPeople) return 0.99;
+      if (o.fraction >= 0.24 - o.aggression * 0.0014) return 0;
+      if ((o.rallyRallies ?? 0) === 0) return 0.99;
+      if (o.tick < (o.rallyCooldownUntil ?? 0)) return 0;
+      return o.people <= Math.floor((o.rallyLastBreakCount ?? o.people) * 0.8) ? 0.99 : 0;
+    },
   },
 ];
 

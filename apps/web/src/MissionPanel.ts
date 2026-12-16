@@ -808,6 +808,18 @@ export class MissionPanel {
     }
     if (g.profile.drill === 'follow') stats['Followed banner'] = count(g.stats.followed);
     if (f.isRouting || f.movement.withdrawn) stats['Reached exit'] = count(f.movement.withdrawn);
+    if (g.rally && (g.rally.phase !== 'none' || g.rally.breaks > 0)) {
+      stats['Rally state'] =
+        g.rally.phase === 'retreating'
+          ? 'Falling back to rally'
+          : g.rally.phase === 'recovering'
+            ? 'Recovering'
+            : g.rally.phase === 'reforming'
+              ? 'Re-forming'
+              : g.rally.phase === 'withdrawn'
+                ? 'Permanently withdrew'
+                : 'Rejoined (' + g.rally.rejoins + ')';
+    }
     if (g.preceding >= 0) stats['In queue behind'] = w.formations[g.preceding].name;
     const list = node('stats');
     list.replaceChildren();

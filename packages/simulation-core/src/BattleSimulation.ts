@@ -963,7 +963,7 @@ export class BattleSimulation {
       // Falling back is still group movement. Never send individuals
       // in divergent directions or along an infinite map-edge vector.
       if (life === LifecycleState.ROUTING) {
-        wantSprint = true;
+        wantSprint = company?.rally?.phase !== 'recovering';
       } else if (company) {
         // V3 decisions have one owner. Local steering may correct the assigned
         // slot but never picks a new objective using the full-information grid.

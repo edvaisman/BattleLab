@@ -91,8 +91,24 @@ export function planTactic(
   }
   if (m.kind === 'deathmatch' && !o.hasTokens && (p.role === 'support' || p.role === 'relay'))
     return choose('leave', 'No remaining support actions · withdraw');
-  if (o.fraction < 0.18 && (v.stress > 0.48 || f.morale < -3) && !v.urgent)
-    return choose('leave', 'Remaining members cannot sustain the assignment');
+  if (
+    o.rallyEnabled &&
+    o.morale !== undefined &&
+    o.tick >= (o.rallyCooldownUntil ?? 0) &&
+    o.morale <= -11 &&
+    o.fraction < 0.78 &&
+    (o.pressured || o.strain > 0.42)
+  )
+    return choose('leave', 'Cohesion and morale broke under pressure');
+  if (o.fraction < 0.18 && (v.stress > 0.48 || f.morale < -3) && !v.urgent) {
+    if (
+      !o.rallyEnabled ||
+      (o.rallyMinPeople !== undefined && o.people < o.rallyMinPeople) ||
+      (o.rallyRallies ?? 0) === 0 ||
+      (o.tick >= (o.rallyCooldownUntil ?? 0) && o.people <= Math.floor((o.rallyLastBreakCount ?? o.people) * 0.8))
+    )
+      return choose('leave', 'Remaining members cannot sustain the assignment');
+  }
   if (g.intent === 'commit') {
     // The decision is irreversible through contact. No chasing a new sight
     // sample mid-run. Momentum must still be earned by individual motion.
