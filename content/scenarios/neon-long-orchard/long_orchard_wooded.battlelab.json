@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "neon_long_orchard_wooded",
   "name": "The Long Orchard · Wooded Valley (40 vs 40)",
-  "description": "Two 40-person paired teams contest a two-way control objective through a wooded valley using real terrain forestCover values.",
+  "description": "Two teams of 40 compete for the orchard. Compare the same valley without trees to see the effect of woodland cover.",
   "era": "Fictional modern",
   "seed": 480201,
   "terrain": {
@@ -146,6 +146,9 @@
   ],
   "mission": {
     "version": 3,
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16",
     "policy": 1,
     "kind": "control",
     "seconds": 600,

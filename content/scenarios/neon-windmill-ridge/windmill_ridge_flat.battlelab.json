@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "neon_windmill_ridge_flat",
   "name": "Windmill Ridge · Flat Control (40 vs 500)",
-  "description": "Flat open_plains control (hillHeight = 0) on the exact same seed, rosters, coordinates, and hold clock.",
+  "description": "The same seed, rosters and clock on open plains with hill height set to zero. Small ground variations remain.",
   "era": "Fictional crossover",
   "seed": 480301,
   "terrain": {
@@ -142,6 +142,9 @@
   ],
   "mission": {
     "version": 3,
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16",
     "policy": 1,
     "kind": "hold",
     "seconds": 1200,

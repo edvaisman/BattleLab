@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_four_bells_mirrored",
-  "name": "The Four Bells · Mirrored Start (40 vs 40 Plazas)",
+  "name": "The Four Bells · Mirrored Start (40 vs 40)",
   "description": "Second setup changing only the mirrored starting arrangement (army 0 north, army 1 south) on the exact same 24-block plazas board.",
   "era": "Fictional modern",
   "seed": 480401,
@@ -146,6 +146,9 @@
   ],
   "mission": {
     "version": 3,
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16",
     "policy": 1,
     "kind": "plazas",
     "seconds": 420,

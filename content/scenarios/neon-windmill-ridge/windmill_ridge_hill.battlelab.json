@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "neon_windmill_ridge_hill",
   "name": "Windmill Ridge · Hilltop Hold (40 vs 500)",
-  "description": "Forty Marines hold a commanding rolling_hills ridge objective at (0, -82) against 500 mounted riders climbing from the valley floor.",
+  "description": "Forty Marines and 500 riders contest a ridge on rolling ground. Compare it with the same rosters on open plains.",
   "era": "Fictional crossover",
   "seed": 480301,
   "terrain": {
@@ -142,6 +142,9 @@
   ],
   "mission": {
     "version": 3,
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16",
     "policy": 1,
     "kind": "hold",
     "seconds": 1200,

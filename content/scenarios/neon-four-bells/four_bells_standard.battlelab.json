@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "neon_four_bells_standard",
-  "name": "The Four Bells · Standard Start (40 vs 40 Plazas)",
+  "name": "The Four Bells · Standard Start (40 vs 40)",
   "description": "Four squads per side contest the four real V3 scoring squares across the 24-block district (three-square majority condition).",
   "era": "Fictional modern",
   "seed": 480401,
@@ -146,6 +146,9 @@
   ],
   "mission": {
     "version": 3,
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16",
     "policy": 1,
     "kind": "plazas",
     "seconds": 420,

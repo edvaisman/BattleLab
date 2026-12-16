@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "neon_salt_plain_standard",
   "name": "Salt Plain · Neutral Control (40 vs 40)",
-  "description": "Forty identical peers per side on an unfeatured flat plain with a symmetric central control circle and exact mirrored deployment.",
+  "description": "Two identical teams face off on open ground. Compare the same game with the team names and colors swapped.",
   "era": "Fictional modern",
   "seed": 480601,
   "terrain": {
@@ -146,6 +146,9 @@
   ],
   "mission": {
     "version": 3,
+    "engine": "command-v1",
+    "revision": 11,
+    "authored": "2026-12-16",
     "policy": 1,
     "kind": "control",
     "seconds": 600,
