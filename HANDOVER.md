@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## Bellstone Watch · 16 December 2026 · reference games
+
+The owner requested more Gemini work, including a Marine platoon, a Mongol mounted host and a playable defense map. [#38](https://github.com/edvaisman/BattleLab/issues/38) orders #39–45. Astra's [reference pack](content/scenarios/bellstone/README.md) uses stock assets and unchanged command rules from 3.11. It can be imported into the current playtest. The handoffs for the remaining #30 items and the #26 foot guard arrived separately. Keep [#31](https://github.com/edvaisman/BattleLab/issues/31) open pending the independent movement report. The Siege blocker #25 remains open.
+
+Use `pnpm v3:bellstone --out /tmp/bellstone --study` to generate 21 imports and the 27-run comparison. The [study guide](content/scenarios/bellstone/README.md) covers the optional recorded map and local browser test. The new [content queue](https://github.com/edvaisman/BattleLab/issues/47) follows Bellstone. Keep the parallel #46 implementation on its dedicated branch. The V1, V2.1 and published V3 builds are unchanged.
+
 ## Command playtest 3.11 · 15 December 2026 · paused for the night
 
 The owner requested publication of the checkpoint on the existing private Sites playtest. The service confirmed the update from 9385cc1 on PR #21. The public V2.1 release and Pages are unchanged. The root opens Ridge. Use `?mission=siege_10k&engine=command#setup=7` for the original 10,000-person Siege roster. Older setup imports may still select the marker fixture. Check Mission → Setup → Rules.
