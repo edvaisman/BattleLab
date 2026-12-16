@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "designs": [
+    {
+      "army": {
+        "id": 0,
+        "name": "Blue Lotus",
+        "factionId": "new_kingdom",
+        "primaryColor": "#047886",
+        "secondaryColor": "#fbdc80"
+      },
+      "formation": {
+        "id": "template",
+        "name": "Blue Lotus Skirmishers",
+        "armyId": 0,
+        "unitType": "egyptian_infantry",
+        "count": 64,
+        "shape": "loose",
+        "stance": "advance",
+        "x": 0,
+        "z": 0,
+        "facing": 0,
+        "spacing": 1.25,
+        "tempo": 1.05,
+        "model": "egyptian"
+      }
+    },
+    {
+      "army": {
+        "id": 0,
+        "name": "Sun Disk",
+        "factionId": "new_kingdom",
+        "primaryColor": "#0f6a75",
+        "secondaryColor": "#f5cb5c"
+      },
+      "formation": {
+        "id": "template",
+        "name": "Sun Disk Vanguard",
+        "armyId": 0,
+        "unitType": "egyptian_infantry",
+        "count": 80,
+        "shape": "line",
+        "stance": "advance",
+        "x": 0,
+        "z": 0,
+        "facing": 0,
+        "spacing": 1,
+        "tempo": 1,
+        "model": "egyptian"
+      }
+    },
+    {
+      "army": {
+        "id": 0,
+        "name": "Hattusa Guard",
+        "factionId": "hatti",
+        "primaryColor": "#a93428",
+        "secondaryColor": "#ffdaa1"
+      },
+      "formation": {
+        "id": "template",
+        "name": "Hattusa Shield Column",
+        "armyId": 0,
+        "unitType": "hittite_infantry",
+        "count": 72,
+        "shape": "shieldwall",
+        "stance": "hold",
+        "x": 0,
+        "z": 0,
+        "facing": 0,
+        "spacing": 0.92,
+        "tempo": 0.95,
+        "model": "hittite"
+      }
+    }
+  ]
+}

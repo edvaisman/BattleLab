@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_reed_crossing",
+  "name": "Bronze Age · The Reed Crossing",
+  "description": "A fictional Late Bronze Age river festival contest between New Kingdom and Hatti infantry over a shallow reed ford.",
+  "era": "Late Bronze Age · Fictional",
+  "seed": 1331,
+  "terrain": {
+    "preset": "river_crossing",
+    "size": "small",
+    "seed": 1332,
+    "hillHeight": 0.18,
+    "forestDensity": 0,
+    "riverWidth": 0.42,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "New Kingdom",
+      "factionId": "new_kingdom",
+      "primaryColor": "#047886",
+      "secondaryColor": "#fbdc80"
+    },
+    {
+      "id": 1,
+      "name": "Hatti",
+      "factionId": "hatti",
+      "primaryColor": "#a93428",
+      "secondaryColor": "#ffdaa1"
+    }
+  ],
+  "formations": [
+    {
+      "id": "nk_lotus",
+      "name": "Blue Lotus Skirmishers",
+      "armyId": 0,
+      "unitType": "egyptian_infantry",
+      "count": 64,
+      "x": -34,
+      "z": 54,
+      "facing": 3.141592653589793,
+      "shape": "loose",
+      "stance": "advance",
+      "spacing": 1.25,
+      "tempo": 1.05,
+      "model": "egyptian",
+      "drill": "bold"
+    },
+    {
+      "id": "nk_sundisk",
+      "name": "Sun Disk Vanguard",
+      "armyId": 0,
+      "unitType": "egyptian_infantry",
+      "count": 80,
+      "x": 0,
+      "z": 50,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "spacing": 1,
+      "tempo": 1,
+      "model": "egyptian",
+      "drill": "flexible"
+    },
+    {
+      "id": "nk_reed",
+      "name": "Reed Reserve",
+      "armyId": 0,
+      "unitType": "egyptian_infantry",
+      "count": 48,
+      "x": 34,
+      "z": 56,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "spacing": 1.05,
+      "tempo": 1,
+      "model": "egyptian",
+      "duty": "reserve"
+    },
+    {
+      "id": "ht_shield",
+      "name": "Hattusa Shield Column",
+      "armyId": 0,
+      "unitType": "hittite_infantry",
+      "count": 72,
+      "x": 0,
+      "z": -50,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "hold",
+      "spacing": 0.92,
+      "tempo": 0.95,
+      "model": "hittite",
+      "drill": "close"
+    },
+    {
+      "id": "ht_east",
+      "name": "Lion Gate Wing",
+      "armyId": 1,
+      "unitType": "hittite_infantry",
+      "count": 64,
+      "x": 36,
+      "z": -54,
+      "facing": 0,
+      "shape": "shieldwall",
+      "stance": "advance",
+      "spacing": 0.96,
+      "tempo": 0.95,
+      "model": "hittite",
+      "drill": "patient"
+    },
+    {
+      "id": "ht_west",
+      "name": "Cedar Ridge Guard",
+      "armyId": 1,
+      "unitType": "hittite_infantry",
+      "count": 56,
+      "x": -36,
+      "z": -54,
+      "facing": 0,
+      "shape": "line",
+      "stance": "advance",
+      "spacing": 1,
+      "tempo": 1,
+      "model": "hittite",
+      "duty": "wing"
+    }
+  ],
+  "assumptions": {
+    "moraleImpact": 1,
+    "fatigueRate": 1,
+    "chargeMultiplier": 2.5,
+    "flankingBonus": 1.5,
+    "arrowLethality": 1,
+    "cohesionStrength": 1,
+    "terrainSlopeEffect": 1,
+    "friendlyFire": false
+  },
+  "mission": {
+    "version": 3,
+    "revision": 11,
+    "authored": "2026-12-15",
+    "policy": 1,
+    "engine": "command-v1",
+    "kind": "control",
+    "seconds": 150,
+    "sustain": 15,
+    "x": 0,
+    "z": 0,
+    "radius": 34,
+    "stock": 80,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "New Kingdom Egypt and Hatti were peer Late Bronze Age powers whose infantry met in Levantine river valleys during the 13th century BCE."
+    ],
+    "disputed": [
+      "Exact infantry spacing, drill cadence, and small-unit command conventions are not preserved in contemporary reliefs."
+    ],
+    "reconstruction": [
+      "The Reed Crossing is a fictional river-festival game created for V3 playtesting. Colors, company names, and the ford layout are artistic interpretations."
+    ],
+    "abstractions": [
+      "Chariots and logistics are omitted. Objective control clocks, token stock, and uniform tags are fictional game rules."
+    ]
+  }
+}
