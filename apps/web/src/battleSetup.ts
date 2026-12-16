@@ -37,14 +37,19 @@ export const catalog = [
     detail: c.era + ' · ' + c.formations.reduce((n, f) => n + f.count, 0).toLocaleString('en-US'),
   })),
 ];
+/** A fresh menu choice uses the same defaults as Go. Direct links, imports
+ * and recovery read the exact authored setup through their own decoders. */
 export function loadGame(id: string) {
   const key = id.slice(3);
-  if (id.startsWith('v3_') && isMissionId(key)) {
-    const game = createMission(key);
-    game.mission!.engine = 'command-v1';
-    return game;
+  const game =
+    id.startsWith('v3_') && isMissionId(key)
+      ? createMission(key)
+      : (extraGame(id) ?? getPresetById(id) ?? undefined);
+  if (game?.mission && game.mission.revision === RULES_REVISION) {
+    game.mission.engine = 'command-v1';
+    game.mission.generals ??= ['fair', 'fair'];
   }
-  return extraGame(id) ?? getPresetById(id) ?? undefined;
+  return game;
 }
 
 /** Explicit opt-in for older setups and comparison fixtures. Never invoked
@@ -230,7 +235,9 @@ function matchText(game: ScenarioV1, board: Board, kind: Mission['kind']) {
     name: board.name + ' · ' + MISSION_NAMES[kind],
     description:
       game.armies.map((a) => a.name).join(' vs ') +
-      ' at ' + board.name + '. ' +
+      ' at ' +
+      board.name +
+      '. ' +
       (kind === 'deathmatch'
         ? 'The last side with active members wins. No time limit.'
         : MISSION_NAMES[kind] + '.'),

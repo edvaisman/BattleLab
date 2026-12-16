@@ -1,6 +1,6 @@
 # V3.12 command and recovery checks
 
-The launcher, editor, Worker and local fallback use the same validated setup. A fresh match uses dated observations. In **Mission → Setup**, either general can use the whole board for comparison. A direct import keeps its original rules. Use **Try current rules on a copy** to compare an older game. **Save earlier run** exports the previous setup and orders. The last eight alternatives are kept in the current tab only.
+The launcher, editor, Worker and local fallback use the same validated setup. A fresh match uses dated observations, including matches picked from the short menu and V3 catalog. In **Mission → Setup**, either general can use the whole board for comparison. A direct import keeps its original rules. Use **Try current rules on a copy** to compare an older game. **Save earlier run** exports the previous setup and orders. The last eight alternatives are kept in the current tab only.
 
 ## Reproduce
 
@@ -30,7 +30,7 @@ Supply `--file "$setup"` instead of a board for an exported setup. Add `--curren
 
 ## One run of each setup
 
-All rows use the launcher defaults and seed for that map in the ordinary CPU simulation. A and B follow the scenario order. Columns for changed assignments, movement and actions count **deliveries**, not unique groups. Repeated breaks count separately.
+All rows use the launcher defaults and seed for that map in the ordinary CPU simulation. A and B follow the scenario order. Columns for changed assignments, movement and actions count **deliveries**. A group can receive several orders. Repeated breaks count separately.
 
 | Setup | Result | Tick | Breaks | Returned | Acted after return | Changed orders | Moved | Acted |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -39,14 +39,18 @@ All rows use the launcher defaults and seed for that map in the ordinary CPU sim
 | Salt Plain, timed | B, capture | 1,115 | 6 | 1 | 0 | 7 | 7 | 7 |
 | Market District | A, plazas | 1,434 | 15 | 4 | 3 | 4 | 4 | 3 |
 | The Ridge | A, capture | 2,161 | 6 | 0 | 0 | 10 | 10 | 9 |
+| Hilltop Fortress, Grand Siege | B, denial | 14,400 | 12 | 2 | 2 | 26 | 25 | 25 |
+| Same game, dispatch disabled | A, capture | 8,313 | 8 | 2 | 2 | 0 | 0 | 0 |
 
 Ridge is an adverse example. Two episodes reached their retreat limit under continued pressure. Four were unresolved at the finish. On Salt Plain one group returned at tick 934, then became too small to stay at tick 974 without a new action. A return does not guarantee useful participation.
+
+On the standard 12-minute Grand Siege seed, disabling both generals' dispatches changed the winner. That isolates the combined effect of the orders on this setup. It does not attribute the outcome to one general or establish balance. With dispatch enabled, seven episodes reached their retreat limit, two ended in another break, two hit the repeat limit and one remained unresolved at the deadline.
 
 An additional eight-minute, 10,000-person owner setup used an explicit current-rules copy with both generals limited to reports. Both sides reviewed 96 times. A issued 11 changed assignments and B issued five. Fifteen were followed by measurable movement and 14 by an action. Three of four breaks returned and all three later acted. The matched dispatch-disabled run produced no changes from army generals and two returns from six breaks. B held in both games. Keep this setup separate from the standard 12-minute launcher game. The original file and individual trace are private.
 
 ## Other controls
 
-The nine maps yielded 440 last-side-standing pairings with the map's own seed, including reversed unequal rosters. All finished without a timer or control zones. The longest lasted 21,679 ticks, about 18 minutes at 20 Hz. This checks completion, not fairness.
+The nine maps yielded 440 last-side-standing pairings with the map's own seed, including reversed unequal rosters. All finished without a timer or control zones. The longest lasted 21,679 ticks, about 18 minutes at 20 Hz. This checks completion. It cannot establish fairness.
 
 For the Salt Plain last-side-standing comparison, run `--board neon_salt_plain_standard --seed 480601` without `--authored`. Repeat for each seed through 480632 with all four combinations of `--mirror` and `--swap-labels`. The mirror reverses starting X and heading. The swap relabels formations without reordering them. Map the winner back to physical spawn after the label swap. In 128 trials, zero of 64 label swaps changed the physical winner. Mirroring changed 14 of 32 outcomes. Terrain, processing order, heading and random variation remain separate questions. These controls do not rule out the earlier processing-order concern in #46.
 

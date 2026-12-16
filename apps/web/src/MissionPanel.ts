@@ -1,7 +1,6 @@
 import { rallyReport, standingSummary } from './rallyReport.js';
 import { createOpenControlPair } from '@battlelab/renderer';
 import { changeSetupGoal, currentRulesCopy } from './battleSetup.js';
-import { comparisonFor, extraGame } from './extraGames.js';
 import {
   DRILLS,
   RULES_REVISION,
@@ -45,7 +44,7 @@ import {
 import { Transfer } from './transfer.js';
 import { Recovery, validCheckpoint } from './recovery.js';
 import { missionCard } from '@battlelab/analytics';
-import { missionLink, opponents, presetId, presetOptions } from './missionLinks.js';
+import { missionLink, opponents, pairedLink, presetId, presetOptions } from './missionLinks.js';
 import { reviewHTML, type Recording } from '@battlelab/analytics';
 import reviewTemplate from './review.html?raw';
 import { FormationChart } from './FormationChart.js';
@@ -408,14 +407,12 @@ export class MissionPanel {
       return;
     }
     el('mission-title').textContent = s.name;
-    const pair = comparisonFor(s.id);
+    const pair = pairedLink(location.href, s);
     const comparison = node<HTMLAnchorElement>('pair');
-    comparison.hidden = !pair || serializeScenario(s) !== serializeScenario(extraGame(s.id)!);
-    if (pair && !comparison.hidden) {
-      const url = new URL(location.href);
-      url.search = url.hash = '';
-      url.searchParams.set('mission', pair.game.id);
-      comparison.href = url.href;
+    comparison.hidden = !pair;
+    comparison.removeAttribute('href');
+    if (pair) {
+      comparison.href = pair.href;
       comparison.textContent = 'Compare with ' + pair.label + ' ↗';
     }
     const open = node<HTMLAnchorElement>('open-field');

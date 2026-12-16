@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { BattleSimulation, newScore, scoreTick } from '@battlelab/simulation-core';
-import { RULES_REVISION, UNIT_CATALOG, createMission, serializeScenario, validateScenario } from '@battlelab/scenario-schema';
+import {
+  RULES_REVISION,
+  UNIT_CATALOG,
+  createMission,
+  serializeScenario,
+  validateScenario,
+} from '@battlelab/scenario-schema';
 import { blockAt, SurfaceType } from '@battlelab/terrain';
 import { Recorder } from '@battlelab/analytics';
 import { MissionView } from '../packages/renderer/src/MissionView.js';
@@ -19,7 +25,7 @@ import {
   sideOptions,
 } from '../apps/web/src/battleSetup.js';
 import { comparisonFor, extraGame, extraGames } from '../apps/web/src/extraGames.js';
-import { missionLink, presetLink, readLaunch } from '../apps/web/src/missionLinks.js';
+import { missionLink, pairedLink, presetLink, readLaunch } from '../apps/web/src/missionLinks.js';
 import { checkpoint, validCheckpoint } from '../apps/web/src/recovery.js';
 
 const base = 'https://example.test/BattleLab/';
@@ -32,7 +38,12 @@ describe('Battle setup', () => {
       expect(s.id).toBe(item.id);
       expect(validateScenario(s).ok, item.id).toBe(true);
       if (item.section === 'Classic') expect(s.mission).toBeUndefined();
-      else expect(s.mission?.engine, item.id).toBe('command-v1');
+      else {
+        expect(s.mission?.engine, item.id).toBe('command-v1');
+        expect(s.mission?.generals, item.id).toEqual(['fair', 'fair']);
+        const restored = await readLaunch(new URL(await missionLink(base, s)));
+        expect(serializeScenario(restored!), item.id).toEqual(serializeScenario(s));
+      }
     }
     for (const id of extraGames.keys()) {
       const first = extraGame(id)!;
@@ -45,6 +56,40 @@ describe('Battle setup', () => {
       expect(presetLink(base, first)).toBeNull();
       expect(first.seed).not.toBe(extraGame(id)!.seed);
     }
+  });
+
+  it('retains controller choices across comparisons without rewriting old links or hiding edits', async () => {
+    for (const id of extraGames.keys()) {
+      const reference = extraGame(id)!;
+      const game = loadGame(id)!;
+      game.mission!.generals = ['full-board', 'fair'];
+      const target = pairedLink(base, game);
+      const opposite = comparisonFor(id);
+      if (!opposite) {
+        expect(target).toBeUndefined();
+        continue;
+      }
+      const paired = (await readLaunch(new URL(target!.href)))!;
+      expect(paired.mission?.generals).toEqual(game.mission!.generals);
+      expect(paired.id).toBe(opposite.game.id);
+      const back = pairedLink(base, paired)!;
+      expect(serializeScenario((await readLaunch(new URL(back.href)))!)).toEqual(serializeScenario(game));
+      expect((await readLaunch(new URL(base + '?mission=' + id)))!.mission?.generals).toEqual(
+        reference.mission?.generals,
+      );
+      game.seed++;
+      expect(pairedLink(base, game)).toBeUndefined();
+      expect(extraGame(id)).toEqual(reference);
+    }
+    const url = new URL(base + '?mission=grand&engine=command');
+    expect((await readLaunch(url))!.mission!.generals).toBeUndefined();
+    for (const bad of ['fair', 'broken.fair', 'legacy.fair.legacy', '']) {
+      url.searchParams.set('generals', bad);
+      await expect(readLaunch(url)).rejects.toThrow(/general modes/);
+    }
+    await expect(readLaunch(new URL(base + '?mission=grand&generals=fair.fair'))).rejects.toThrow(
+      /general modes/,
+    );
   });
 
   it('copies a loaded setup into command rules only on request, including authored orders', () => {

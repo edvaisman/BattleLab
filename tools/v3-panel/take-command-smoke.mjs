@@ -167,6 +167,13 @@ async function exercise(browser, local) {
     await step();
     const latest = await tick();
     await tap('#cmd-history summary');
+    // The native <details> toggle is queued after the tap. The summary and
+    // the four rows are written together by its debrief handler.
+    await page.waitForFunction(
+      () =>
+        document.querySelector('#cmd-history').open &&
+        document.querySelector('#cmd-summary').textContent.startsWith('4 delivered'),
+    );
     assert.equal((await page.innerText('#cmd-log')).match(/Hold here/g)?.length, 2);
     assert.equal((await page.innerText('#cmd-log')).match(/Hand back/g)?.length, 2);
     await tap('#cmd-previous');
