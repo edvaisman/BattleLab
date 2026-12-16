@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added the two #32 transport kits, five #34 building variants, gate trim and the selectable #39 Marine platoon. Squad marks track interpolated centers and keep their identities as groups leave play.
+
 - Staged Gemini Neon's bridge and ford art, woodland silhouettes and field standards on the V3 ground-art review branch. V3-only terrain selection shares one switch. Added [four playable era games and twelve reusable company designs](content/scenarios/neon/README.md).
 
 - The separate ground art review for #29 adds Gemini Neon’s courtyard paving, worn earth roads and grass textures to V3 missions. Earlier game modes keep their existing materials.

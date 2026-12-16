@@ -56,6 +56,42 @@ async function run(engine) {
     assert.ok(guard, 'Foot guard kit was not requested');
     await p.goto(url + '?mission=gate&bridge=1&engine=command');
     await play();
+    for (const mission of ['gate', 'district&district=village', 'junction']) {
+      await p.goto(url + '?mission=' + mission + '&engine=command');
+      await play();
+    }
+    // A presentation preference must work in a regular release build, with
+    // no debug globals, URL overrides of game state, or replacement Worker.
+    await p.goto(url + '?mission=relay&opponent=peer&engine=command&cast=marine_platoon');
+    await play();
+    await p.locator('[data-cam="topdown"]').tap();
+    await p.locator('#mission-open').tap();
+    const cast = p.locator('#m-cast');
+    await cast.waitFor({ state: 'visible' });
+    assert.equal(await cast.inputValue(), 'marine_platoon');
+    const elapsed = await p.textContent('#m-time');
+    await cast.selectOption('stock');
+    assert.equal(await p.textContent('#m-time'), elapsed);
+    await cast.selectOption('marine_platoon');
+    await p.locator('#mission-close').tap();
+    await p.locator('#reset-btn').tap();
+    await p.locator('#mission-open').tap();
+    assert.equal(await cast.inputValue(), 'marine_platoon');
+    assert.equal(
+      await p.evaluate(
+        () =>
+          document.querySelector('.m-scroll').scrollWidth <=
+          document.querySelector('.m-scroll').clientWidth + 1,
+      ),
+      true,
+    );
+    await p.locator('#mission-close').tap();
+    await p.goto(url + '?mission=relay&opponent=peer&engine=command');
+    await p.locator('#mission-open:not([hidden])').tap();
+    assert.equal(await cast.inputValue(), 'stock');
+    await p.locator('#mission-close').tap();
+    assert.deepEqual(errors, []);
+    console.log(engine.name(), 'Appearance preference, switch, reset and stock launch passed');
     const directory = 'content/scenarios/neon/';
     for (const name of (await readdir(directory)).filter((n) => n.endsWith('.battlelab.json')).sort()) {
       const file = directory + name,
@@ -66,6 +102,13 @@ async function run(engine) {
         s.name,
       );
       await play(s.name);
+      if (s.id === 'neon_marine_platoon_peer') {
+        await p.locator('#mission-open').tap();
+        await cast.selectOption('marine_platoon');
+        await p.locator('#m-play').tap();
+        await p.locator('[data-cam="follow"]').tap();
+        await p.waitForFunction(() => document.querySelector('#rewind-slider').valueAsNumber >= 25);
+      }
       const expected = s.formations.reduce((n, f) => n + f.count, 0);
       assert.equal(Number((await p.textContent('#acc-total')).replace(/\D/g, '')), expected);
     }

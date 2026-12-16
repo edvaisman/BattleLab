@@ -3,6 +3,8 @@ import { LifecycleState, unpackLifecycle, type BattleSimulation } from '@battlel
 import type { DisplayMotion } from './DisplayMotion.js';
 import { MarketBuildings } from './MarketBuildings.js';
 import { resolveObjectiveFlagPalette } from './FieldStandardsKit.js';
+import { DistrictCartKit, type CartPose } from './DistrictCartKit.js';
+import { PeriodCartKit, selectTransportStyle } from './PeriodCartKit.js';
 
 // Dedicated world-space marks, with no reads back from the renderer into rules.
 const TAU = 2 * Math.PI;
@@ -73,6 +75,11 @@ export class MissionView {
   readonly buildings: MarketBuildings;
   readonly guards: Batch;
   readonly transports: Batch;
+  readonly cartKit?: DistrictCartKit;
+  readonly periodCartKit?: PeriodCartKit;
+  private useTransportFallback = false;
+  private readonly cartPoses: CartPose[] = [];
+  private readonly periodPoses: CartPose[] = [];
   readonly flag = boxes(12, 'Claim pennant', true);
   readonly flagDetail = boxes(24, 'Claim pennant trim', true);
   readonly strip = boxes(10, 'Entry marker', true);
@@ -93,6 +100,36 @@ export class MissionView {
     this.colors = w.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
     this.buildings = new MarketBuildings(w.terrain.blocks, (x, z) => w.terrain.getHeight(x, z));
     this.transports = boxes(this.platforms * 10, 'Crewed platforms');
+    if (this.platforms > 0) {
+      let shuttleCount = 0;
+      let periodCount = 0;
+      for (const f of w.formations) {
+        const count = groups[f.index]?.crews.length ?? 0;
+        if (count === 0) continue;
+        const style = selectTransportStyle(w.scenario.armies[f.armyId].factionId, f.unitType);
+        if (style === 'shuttle') shuttleCount += count;
+        else periodCount += count;
+      }
+      try {
+        if (shuttleCount > 0) {
+          this.cartKit = new DistrictCartKit(shuttleCount);
+          this.transports.add(this.cartKit.group);
+        }
+        if (periodCount > 0) {
+          this.periodCartKit = new PeriodCartKit(periodCount);
+          this.transports.add(this.periodCartKit.group);
+        }
+        if (this.cartKit || this.periodCartKit) {
+          this.transports.material.visible = false;
+        }
+      } catch {
+        this.cartKit?.dispose();
+        this.periodCartKit?.dispose();
+        this.cartKit = undefined;
+        this.periodCartKit = undefined;
+        this.useTransportFallback = true;
+      }
+    }
     this.guards = boxes(
       groups.reduce((n, g) => n + (g.profile.panel ? g.active : 0), 0),
       'Guard panels',
@@ -180,11 +217,14 @@ export class MissionView {
     this.close = close;
     this.guards.count = 0;
     this.transports.count = 0;
+    this.cartPoses.length = 0;
+    this.periodPoses.length = 0;
     const state = w.mission!.current;
     let token = 0;
     for (const f of w.formations) {
       const g = state.groups[f.index],
         paint = this.colors[f.armyId];
+      const style = g.crews.length > 0 ? selectTransportStyle(w.scenario.armies[f.armyId].factionId, f.unitType) : 'period';
       for (const crew of g.crews) {
         const p = motion?.crews?.[token++];
         const x = p ? p.x + (crew.x - p.x) * alpha : crew.x;
@@ -223,6 +263,20 @@ export class MissionView {
           box(side * 0.87, 0.38, -0.82, 0.27, 0.76, 0.74, 0x20252a);
           box(side * 0.87, 0.38, 0.8, 0.27, 0.76, 0.74, 0x20252a);
         }
+        if (this.cartKit || this.periodCartKit) {
+          const pose: CartPose = {
+            x,
+            y,
+            z,
+            angle: a,
+            staffed,
+            ready: crew.ready >= 20 && crew.availableAt <= w.tick,
+            hasPassenger: crew.passenger >= 0,
+            teamColor: paint,
+          };
+          if (style === 'shuttle' && this.cartKit) this.cartPoses.push(pose);
+          else if (style === 'period' && this.periodCartKit) this.periodPoses.push(pose);
+        }
       }
       if (!close || g.intent !== 'guard' || !g.profile.panel) continue;
       for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++) {
@@ -249,10 +303,33 @@ export class MissionView {
     }
     flush(this.guards);
     flush(this.transports);
+    if (this.cartKit) {
+      this.cartKit.group.visible = !this.useTransportFallback && this.cartPoses.length > 0;
+      if (!this.useTransportFallback) this.cartKit.update(this.cartPoses);
+    }
+    if (this.periodCartKit) {
+      this.periodCartKit.group.visible = !this.useTransportFallback && this.periodPoses.length > 0;
+      if (!this.useTransportFallback) this.periodCartKit.update(this.periodPoses);
+    }
+  }
+  setTransportFallback(fallback: boolean) {
+    const hasKit = Boolean(this.cartKit || this.periodCartKit);
+    this.useTransportFallback = fallback || !hasKit;
+    this.transports.material.visible = this.useTransportFallback;
+    // Playback can advance or seek while the box fallback is active. Restore
+    // the current pose immediately, even when paused on the same frame.
+    if (!this.useTransportFallback) {
+      this.cartKit?.update(this.cartPoses);
+      this.periodCartKit?.update(this.periodPoses);
+    }
+    if (this.cartKit) this.cartKit.group.visible = !this.useTransportFallback && this.cartPoses.length > 0;
+    if (this.periodCartKit) this.periodCartKit.group.visible = !this.useTransportFallback && this.periodPoses.length > 0;
   }
   dispose() {
     this.group.removeFromParent();
     this.buildings.dispose();
+    this.cartKit?.dispose();
+    this.periodCartKit?.dispose();
     for (const mesh of [this.transports, this.guards, this.flag, this.flagDetail, this.strip]) {
       mesh.dispose();
       mesh.geometry.dispose();

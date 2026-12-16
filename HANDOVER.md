@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Bellstone cast, towns and transport · 16 December 2026
+
+The district shuttle and wagon arrived as the complete ordered #32 pair. All three #34 branches and #39 are stacked on the #53 review. Use `?mission=relay&opponent=peer&engine=command&cast=marine_platoon` or Mission → Modern infantry appearance. The preference is local to the viewer. The saved [peer game](content/scenarios/neon/marine_platoon_peer.battlelab.json) also works with stock models. The render-only toggle, reset, import and ordinary Worker ran in headless Chromium and WebKit. Physical phone and GPU review remain open. Keep these patches separate from the AI assignment in #54.
+
 ## Incoming art and era games · 16 December 2026 · review only
 
 This draft sits on the #37 ground-art review at e38daba. The #26 guard, #30 river, woodland and standard kits and #33 era packs are staged together. Keep the three-way terrain hook on a single mission-art switch. The V2 fallback must continue to use the old scene. The four [era games and company files](content/scenarios/neon/README.md) work independently on stock 3.11. Delivery 2 of #32 references a missing first patch and stays separate.
