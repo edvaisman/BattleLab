@@ -62,6 +62,33 @@
       "intendedUse": "V3 battlefield courtyard, road, and grassland surface rendering"
     },
     {
+      "id": "proc.environment.crossings-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/RiverCrossingKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original modular timber geometry and generated wood, stone and shallow-water textures.",
+      "intendedUse": "V3 bridge decks and ford markers"
+    },
+    {
+      "id": "proc.environment.woodland-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/WoodlandKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original oak, pine and cypress silhouettes and rock variants at multiple distances.",
+      "intendedUse": "V3 instanced vegetation and rocks"
+    },
+    {
+      "id": "proc.environment.standards-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/FieldStandardsKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Original cloth outlines, team markings and procedural heraldic designs.",
+      "intendedUse": "V3 team standards and objective pennants"
+    },
+    {
       "id": "ext.0ad.antiquity.rome",
       "category": "animated-character",
       "source": "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/art/actors/units/romans/infantry_swordsman_e.xml",

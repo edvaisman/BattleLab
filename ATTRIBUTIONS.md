@@ -23,6 +23,8 @@ BattleLab V1 is an original TypeScript implementation informed by the following 
 
 ## Assets
 
+Gemini Neon contributed the [river crossings](packages/renderer/src/RiverCrossingKit.ts), [woodland and outcrops](packages/renderer/src/WoodlandKit.ts) and [field standards](packages/renderer/src/FieldStandardsKit.ts) under the MIT license. Original geometry and generated textures share the existing terrain and group data.
+
 Gemini Neon contributed the [V3 ground surface kit](packages/renderer/src/GroundSurfaceKit.ts) under the MIT license. It generates courtyard paving, worn roads and grass textures locally from original procedural artwork.
 
 The V3 [market hall, tiled workshop and procedural masonry](packages/renderer/src/MarketBuildings.ts) were contributed to BattleLab by Gemini Neon under the MIT license. They use no external textures or meshes.

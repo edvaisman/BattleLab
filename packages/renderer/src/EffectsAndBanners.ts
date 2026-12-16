@@ -8,6 +8,11 @@ import {
 } from '@battlelab/simulation-core';
 import type { DisplayMotion } from './DisplayMotion.js';
 import { createBannerTexture } from './ProceduralTextures.js';
+import {
+  createStandardClothGeometry,
+  createStandardTexture,
+  resolveStandardSpec,
+} from './FieldStandardsKit.js';
 
 const MAX_DUST_PARTICLES = 3200;
 const MAX_ARROW_INSTANCES = 4096;
@@ -169,29 +174,62 @@ export class EffectsAndBanners {
     }
 
     // Shared banner geometries
+    const useStandardsKit = Boolean(sim.mission);
     const poleGeo = new THREE.CylinderGeometry(0.08, 0.1, 7.6, 6);
     poleGeo.translate(0, 3.8, 0);
     const poleMat = new THREE.MeshStandardMaterial({ color: '#6b4d2e', roughness: 0.85 });
     const finialGeo = new THREE.OctahedronGeometry(0.26, 0);
     const finialMat = new THREE.MeshStandardMaterial({ color: '#d4af37', metalness: 0.65, roughness: 0.35 });
-    const clothGeo = new THREE.PlaneGeometry(2.1, 3.1, 4, 4);
     const barGeo = new THREE.BoxGeometry(2.2, 0.24, 0.12);
-    this.scenarioResources.push(poleGeo, poleMat, finialGeo, finialMat, clothGeo, barGeo);
+    this.scenarioResources.push(poleGeo, poleMat, finialGeo, finialMat, barGeo);
 
-    const armyBannerMats: THREE.MeshStandardMaterial[] = [0, 1].map((armyId) => {
-      const a = scenario.armies[armyId];
-      const faction = FACTION_CATALOG[a.factionId];
-      const tex = createBannerTexture(a.primaryColor, a.secondaryColor, faction?.bannerSymbol ?? 'eagle');
-      if (tex) this.scenarioResources.push(tex);
-      const m = new THREE.MeshStandardMaterial({
-        map: tex,
-        color: tex ? '#ffffff' : a.primaryColor,
-        side: THREE.DoubleSide,
-        roughness: 0.78,
+    let fallbackClothGeo: THREE.BufferGeometry | undefined;
+    let fallbackMats: THREE.MeshStandardMaterial[] | undefined;
+    let v3ClothGeos: [THREE.BufferGeometry, THREE.BufferGeometry] | undefined;
+    let v3Mats: [THREE.MeshStandardMaterial[], THREE.MeshStandardMaterial[]] | undefined;
+
+    if (useStandardsKit) {
+      const side0Geo = createStandardClothGeometry('swallowtail');
+      const side1Geo = createStandardClothGeometry('shield_point');
+      v3ClothGeos = [side0Geo, side1Geo];
+      this.scenarioResources.push(side0Geo, side1Geo);
+
+      const patternsBySide = [
+        ['side0_chevron', 'side0_cross_pattee', 'side0_bars_lozenge'] as const,
+        ['side1_saltire', 'side1_pale_annulet', 'side1_bend_lozenges'] as const,
+      ];
+      v3Mats = [0, 1].map((armyId) => {
+        const a = scenario.armies[armyId];
+        return patternsBySide[armyId].map((pattern) => {
+          const tex = createStandardTexture(a.primaryColor, a.secondaryColor, pattern);
+          const mat = new THREE.MeshStandardMaterial({
+            map: tex,
+            color: '#ffffff',
+            side: THREE.DoubleSide,
+            roughness: 0.76,
+          });
+          this.scenarioResources.push(tex, mat);
+          return mat;
+        });
+      }) as [THREE.MeshStandardMaterial[], THREE.MeshStandardMaterial[]];
+    } else {
+      fallbackClothGeo = new THREE.PlaneGeometry(2.1, 3.1, 4, 4);
+      this.scenarioResources.push(fallbackClothGeo);
+      fallbackMats = [0, 1].map((armyId) => {
+        const a = scenario.armies[armyId];
+        const faction = FACTION_CATALOG[a.factionId];
+        const tex = createBannerTexture(a.primaryColor, a.secondaryColor, faction?.bannerSymbol ?? 'eagle');
+        if (tex) this.scenarioResources.push(tex);
+        const m = new THREE.MeshStandardMaterial({
+          map: tex,
+          color: tex ? '#ffffff' : a.primaryColor,
+          side: THREE.DoubleSide,
+          roughness: 0.78,
+        });
+        this.scenarioResources.push(m);
+        return m;
       });
-      this.scenarioResources.push(m);
-      return m;
-    });
+    }
 
     for (let fIdx = 0; fIdx < sim.formations.length; fIdx++) {
       const form = sim.formations[fIdx];
@@ -199,7 +237,15 @@ export class EffectsAndBanners {
       const pole = new THREE.Mesh(poleGeo, poleMat);
       const finial = new THREE.Mesh(finialGeo, finialMat);
       finial.position.y = 7.75;
-      const cloth = new THREE.Mesh(clothGeo, armyBannerMats[form.armyId]);
+
+      let cloth: THREE.Mesh;
+      if (useStandardsKit && v3ClothGeos && v3Mats) {
+        const spec = resolveStandardSpec(form.armyId, form.id, fIdx);
+        cloth = new THREE.Mesh(v3ClothGeos[spec.armyId], v3Mats[spec.armyId][spec.variantIndex]);
+        cloth.name = `standard_${spec.cut}_${spec.pattern}`;
+      } else {
+        cloth = new THREE.Mesh(fallbackClothGeo!, fallbackMats![form.armyId]);
+      }
       cloth.position.set(1.12, 5.7, 0);
       cloth.castShadow = true;
 
