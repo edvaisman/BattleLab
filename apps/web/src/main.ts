@@ -198,7 +198,8 @@ class BattleLabApp {
       this.syncSelectedFormationInspector();
     },
     focus: (i) => this.focusFormation(i),
-    seek:tick=>this.reviewTick(tick),
+    seek: (tick) => this.reviewTick(tick),
+    samples: () => this.analytics.samples,
     load: (s, resume, ui) => this.loadScenario(s, true, resume, ui),
     controlledSide: () => this.command.controller.controlledSide,
     continueFrom: (name, tick, restore) => this.launcher.continueFrom(name, tick, restore),

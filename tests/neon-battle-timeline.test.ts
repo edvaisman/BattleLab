@@ -22,6 +22,23 @@ function runWithAnalytics(sim: BattleSimulation, ticks: number) {
 }
 
 describe('Playable After-Action Timeline (Issue #63)', () => {
+  it('uses the Worker retention window when the presentation copy has no local history', () => {
+    const scenario = createMission('court');
+    const view = new BattleSimulation(scenario, false);
+    const samples = runWithAnalytics(view, 100).samples;
+    const history = { ...view.historyStats, first: 10, last: 160, checkpoints: 3 };
+    const model = buildBattleTimeline({ sim: view, samples, history });
+    expect(model.window).toMatchObject({ firstTick: 10, lastTick: 160, isPartialWindow: true });
+    expect(model.entries.some((e) => e.tick < 10 && !e.seekable)).toBe(true);
+    expect(model.entries.some((e) => e.tick >= 10 && e.seekable)).toBe(true);
+    const seeks: number[] = [];
+    const nav = new BattleTimelineNavigator(model, { seek: (tick) => seeks.push(tick) });
+    nav.inspectEntry(model.entries.find((e) => !e.seekable)!.id);
+    expect(seeks).toHaveLength(0);
+    nav.jumpToFinalResult();
+    expect(seeks).toEqual([160]);
+  });
+
   it('inspects turning points on a scored match, jumps back to final tick, and leaves orders and digests unchanged', () => {
     const sc = createMission('bellstone');
     sc.mission!.engine = 'command-v1';

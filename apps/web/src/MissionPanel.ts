@@ -43,7 +43,7 @@ import {
 } from '@battlelab/simulation-core';
 import { Transfer } from './transfer.js';
 import { Recovery, validCheckpoint } from './recovery.js';
-import { missionCard } from '@battlelab/analytics';
+import { missionCard, type TelemetrySample } from '@battlelab/analytics';
 import { missionLink, opponents, pairedLink, presetId, presetOptions } from './missionLinks.js';
 import { reviewHTML, type Recording } from '@battlelab/analytics';
 import reviewTemplate from './review.html?raw';
@@ -130,6 +130,7 @@ type Hooks = {
   setup: () => void;
   select: (i: number) => void;
   seek: (tick: number) => void;
+  samples: () => readonly TelemetrySample[];
   focus: (i: number) => void;
   load: (s: ScenarioV1, resume?: SimSnapshot, ui?: ContinuityUiState) => void;
   controlledSide: () => 0 | 1 | null;
@@ -212,6 +213,9 @@ export class MissionPanel {
   private confirmed = false;
   private readonly transfer: Transfer;
   private readonly timeline: BattleTimelineView;
+  private timelineWindow = '';
+  private timelineFinal = false;
+  private pendingFocus?: { tick: number; index: number };
   private prepared?: Promise<string>;
 
   constructor(
@@ -232,18 +236,16 @@ export class MissionPanel {
     this.chart = new FormationChart(() => this.tick(true), hooks.seek);
     this.map = new MissionMap(node<HTMLCanvasElement>('map'), (i) => this.choose(i));
     this.timeline = new BattleTimelineView(node('timeline'), {
-      seek: (tick) => this.hooks.seek(tick),
-      selectGroup: (groupIndex) => {
-        this.setSelection(groupIndex);
-        this.hooks.focus(groupIndex);
+      seek: (tick) => {
+        if (this.pendingFocus?.tick !== tick) this.pendingFocus = undefined;
+        this.hooks.seek(tick);
+      },
+      onObserve: ({ groupIndex, tick, seekable }) => {
+        this.pendingFocus = seekable && groupIndex >= 0 ? { tick, index: groupIndex } : undefined;
       },
     });
     const timelineWrap = node<HTMLDetailsElement>('timeline-wrap');
-    timelineWrap.ontoggle = () => {
-      if (timelineWrap.open && this.sim?.mission) {
-        this.timeline.update(buildBattleTimeline({ sim: this.sim }));
-      }
-    };
+    timelineWrap.ontoggle = () => this.refreshTimeline();
     this.launch.onclick = () => this.open();
     el('mission-close').onclick = () => this.dialog.close();
     this.dialog.onclose = () => {
@@ -407,6 +409,11 @@ export class MissionPanel {
   reset(s: ScenarioV1, sim: BattleSimulation, index: number) {
     this.transfer.clear();
     this.chart.reset();
+    this.timeline.reset();
+    this.timelineWindow = '';
+    this.timelineFinal = false;
+    this.pendingFocus = undefined;
+    node<HTMLDetailsElement>('timeline-wrap').open = false;
     this.sim = sim;
     this.selected = index;
     this.setup = s;
@@ -541,9 +548,33 @@ export class MissionPanel {
         ok ? 'Order queued for the next tick.' : 'Order declined. Check the group and the replay limit.',
       );
   }
+  private refreshTimeline() {
+    const sim = this.sim;
+    if (!sim?.mission || !this.dialog.open || this.section !== 'overview') return;
+    const wrap = node<HTMLDetailsElement>('timeline-wrap');
+    if (sim.winnerArmyId >= 0 && !this.timelineFinal) {
+      wrap.open = true;
+      this.timelineFinal = true;
+    }
+    if (!wrap.open) return;
+    const history = this.driver.history;
+    // Keep the final log and its filters while inspecting earlier events.
+    // Resuming a fork changes the retained window and invalidates that log.
+    const key = [history.first, history.last, history.checkpoints, sim.mission.spec.orders.length].join('/');
+    if (key === this.timelineWindow) return;
+    this.timelineWindow = key;
+    this.timeline.update(buildBattleTimeline({ sim, history, samples: this.hooks.samples() }));
+  }
   tick(refresh = false) {
     const w = this.sim;
     if (!w?.mission) return;
+    if (this.pendingFocus?.tick === w.tick) {
+      const { index } = this.pendingFocus;
+      this.pendingFocus = undefined;
+      this.setSelection(index);
+      this.hooks.select(index);
+      this.hooks.focus(index);
+    }
     const m = w.mission.spec,
       state = w.mission.current,
       s = state.score;
@@ -734,11 +765,7 @@ export class MissionPanel {
       list.appendChild(row);
     }
     if (!list.childElementCount) list.textContent = 'Start the game to see decisions here.';
-    const timelineWrap = node<HTMLDetailsElement>('timeline-wrap');
-    if (w.winnerArmyId >= 0 && !timelineWrap.open) timelineWrap.open = true;
-    if (timelineWrap.open) {
-      this.timeline.update(buildBattleTimeline({ sim: w }));
-    }
+    this.refreshTimeline();
   }
   private inspectGroup() {
     const w = this.sim,

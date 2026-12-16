@@ -49,6 +49,8 @@ export interface BattleTimelineModel {
 
 export interface TimelineBuildOptions {
   sim: BattleSimulation;
+  /** A Worker mirror contains the current snapshot only. Retention belongs to the driver. */
+  history?: BattleSimulation['historyStats'];
   samples?: readonly TelemetrySample[];
   visibleSide?: 0 | 1 | 'all';
   maxRows?: number;
@@ -121,7 +123,7 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
     sim.scenario.armies[1]?.name || 'Side B',
   ];
   const groupNames = sim.formations.map((f) => f.name || f.id);
-  const history = sim.historyStats;
+  const history = opts.history ?? sim.historyStats;
   const finalTick = Math.max(sim.tick, history.last);
   const firstTick = history.checkpoints > 0 ? history.first : sim.tick;
   const lastTick = history.checkpoints > 0 ? history.last : sim.tick;
@@ -130,9 +132,9 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
 
   let notice: string | null = null;
   if (isSampleOnly) {
-    notice = `Sample-only view (${samples.length} telemetry samples; live seek window not retained).`;
+    notice = `Sample-only view (${samples.length} telemetry samples, live seek window unavailable).`;
   } else if (isPartialWindow) {
-    notice = `Retained scrub window covers ${formatClock(firstTick)}–${formatClock(lastTick)}; earlier ticks are read-only.`;
+    notice = `Retained scrub window covers ${formatClock(firstTick)}–${formatClock(lastTick)}. Earlier ticks are read-only.`;
   }
 
   const mode: BattleTimelineModel['mode'] = !mission

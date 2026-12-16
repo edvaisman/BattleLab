@@ -22,12 +22,25 @@ export class BattleTimelineView {
     this.root.classList.add('bl-timeline');
   }
 
+  reset() {
+    this.filter = { side: 'all', groupIndex: 'all', category: 'all' };
+    this.model = null;
+    this.navigator = null;
+    this.statusText = '';
+    this.root.replaceChildren();
+  }
+
   setFilter(next: Partial<TimelineFilter>): void {
+    const focus = this.root.ownerDocument.activeElement;
+    const index = Array.from(this.root.querySelectorAll('select')).findIndex((el) => el === focus);
     this.filter = { ...this.filter, ...next };
+    this.statusText = '';
     this.render();
+    if (index >= 0) this.root.querySelectorAll('select')[index]?.focus({ preventScroll: true });
   }
 
   update(model: BattleTimelineModel): void {
+    this.statusText = '';
     this.model = model;
     this.navigator = new BattleTimelineNavigator(model, this.hooks);
     this.render();
@@ -83,6 +96,32 @@ export class BattleTimelineView {
     };
     header.appendChild(groupSelect);
 
+    const category = doc.createElement('select');
+    category.setAttribute('aria-label', 'Filter timeline by event');
+    for (const [key, title] of [
+      ['all', 'All events'], ['objective', 'Objective'], ['contact', 'Contact'],
+      ['order', 'Orders'], ['plan', 'Decisions'], ['rally', 'Recovery'],
+      ['force-shift', 'Strength'], ['decisive', 'Outcome'],
+    ] as const) {
+      const item = doc.createElement('option');
+      item.value = key;
+      item.textContent = title;
+      item.selected = this.filter.category === key;
+      category.appendChild(item);
+    }
+    category.onchange = () => this.setFilter({ category: category.value as TimelineFilter['category'] });
+    header.appendChild(category);
+
+    const live = doc.createElement('p');
+    live.setAttribute('role', 'status');
+    live.className = 'bl-timeline-status';
+    live.textContent = this.statusText;
+    const select = (button?: HTMLButtonElement) => {
+      const active = this.root.querySelector('.bl-timeline-row[aria-pressed="true"]');
+      active?.setAttribute('aria-pressed', 'false');
+      button?.setAttribute('aria-pressed', 'true');
+      live.textContent = this.statusText;
+    };
     const jumpBtn = doc.createElement('button');
     jumpBtn.type = 'button';
     jumpBtn.textContent = model.hasWinner ? 'Jump to final result' : 'Jump to latest tick';
@@ -90,10 +129,17 @@ export class BattleTimelineView {
     jumpBtn.onclick = () => {
       const res = this.navigator?.jumpToFinalResult();
       this.statusText = res?.ok ? `Returned to tick ${res.tick}.` : 'Latest tick unavailable.';
-      this.render();
+      select();
     };
     header.appendChild(jumpBtn);
     this.root.appendChild(header);
+    this.root.appendChild(live);
+    if (model.capped) {
+      const note = doc.createElement('p');
+      note.className = 'bl-timeline-notice';
+      note.textContent = 'Showing ' + model.entries.length + ' highlights from ' + model.totalRawEvents + ' events.';
+      this.root.appendChild(note);
+    }
 
     if (model.window.notice) {
       const notice = doc.createElement('p');
@@ -122,6 +168,8 @@ export class BattleTimelineView {
       btn.className = 'bl-timeline-row';
       btn.style.minHeight = '44px';
       btn.dataset.entryId = entry.id;
+      btn.dataset.tick = String(entry.tick);
+      btn.dataset.seekable = String(entry.seekable);
       btn.setAttribute('aria-pressed', String(this.navigator?.activeId === entry.id));
 
       const suffix = entry.collapsedCount > 1 ? ` (×${entry.collapsedCount})` : '';
@@ -131,7 +179,7 @@ export class BattleTimelineView {
         this.statusText = res?.ok
           ? `Inspecting ${entry.actor} at ${entry.timeSec}s.`
           : (res?.reason ?? 'Entry outside scrub window.');
-        this.render();
+        select(btn);
       };
       btn.onkeydown = (ev) => {
         const buttons = Array.from(list.querySelectorAll<HTMLButtonElement>('button.bl-timeline-row'));
@@ -155,12 +203,5 @@ export class BattleTimelineView {
 
     this.root.appendChild(list);
 
-    if (this.statusText) {
-      const live = doc.createElement('p');
-      live.setAttribute('aria-live', 'polite');
-      live.className = 'bl-timeline-status';
-      live.textContent = this.statusText;
-      this.root.appendChild(live);
-    }
   }
 }
