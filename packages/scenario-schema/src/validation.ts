@@ -8,6 +8,7 @@ import {
   supportsModel,
 } from './catalog.js';
 import { isCapability, capabilityCheck, compatibleRevision, type Capability } from './capabilities.js';
+import { canAccumulate } from './missions.js';
 import { DIRECTIVES, GENERAL_MODES, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
 import type {
   ArmyConfig,
@@ -526,6 +527,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         'requires',
         'kind',
         'seconds',
+        'scoring',
         'sustain',
         'x',
         'z',
@@ -533,6 +535,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         'stock',
         'opening',
         'district',
+        'streets',
         'expanded',
         'orders',
       ]),
@@ -610,6 +613,8 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         });
       }
     if (typeof m.district !== 'boolean') errors.push('Expected a district switch');
+    if (m.streets !== undefined && (!m.district || m.streets !== 'regular'))
+      errors.push('Regular streets require a district');
     if (
       m.expanded !== undefined &&
       (typeof m.expanded !== 'boolean' || !m.district || terrain.size !== 'large')
@@ -638,7 +643,11 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         errors,
       ),
       seconds,
-      sustain: asInteger(m.sustain, 1, seconds, 'mission.sustain', errors),
+      ...(m.scoring === 'cumulative' || m.scoring === 'continuous' ? { scoring: m.scoring } : {}),
+      sustain: asInteger(
+        m.sustain, 1, m.scoring === 'cumulative' && m.kind === 'plazas' ? 4 * seconds : seconds,
+        'mission.sustain', errors,
+      ),
       x: asFiniteNumber(m.x, -halfW + radius, halfW - radius, 'mission.x', errors),
       z: asFiniteNumber(m.z, -halfD + radius, halfD - radius, 'mission.z', errors),
       radius,
@@ -650,9 +659,12 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         errors,
       ),
       district: m.district === true,
+      ...(m.streets === 'regular' ? { streets: m.streets } : {}),
       ...(m.expanded === undefined ? {} : { expanded: m.expanded === true }),
       orders,
     };
+    if (m.scoring !== undefined && (!mission.scoring || !canAccumulate(mission.kind) || !mission.engine))
+      errors.push('Select a supported scoring rule for a command game with a circle or four squares');
     if (
       mission.kind === 'plazas' &&
       (!mission.district || mission.x !== 0 || mission.z !== 0 || mission.radius > 24)

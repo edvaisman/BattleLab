@@ -6,6 +6,8 @@ BattleLab is a browser-based historical sandbox. Build two armies on a 3D map, f
 
 ## V3 browser playtest on this branch
 
+Choose **Market district** from the short list for a matched 2,000-person game. Each controlled square earns a point per second. Reach 480 or lead at the deadline. Both sides keep their scores during a tie. Choose **Mission → Setup** to switch clocks. [How to reproduce the comparison](benchmarks/v3/diagnostics/command12/control-games.md).
+
 Run `pnpm install --frozen-lockfile`, then `pnpm dev` and append `?mission=court` to the local address. For the dedicated build use `pnpm v3:build` and `pnpm preview`. The ordinary build still opens V2.1. This work is separate from the published game.
 
 - **Mission → Setup** selects a scenario, a comparison and a seed. Try `?mission=grand#styles=Daring.Cautious.4` for the earlier 10,000-person setup with those two styles. The setup retains its revision. Play uses the current rules.

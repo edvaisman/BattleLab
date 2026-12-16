@@ -128,7 +128,7 @@ export function objectivePlans(w: BattleSimulation, s: MissionState, v: GeneralV
     })
     .sort((a, b) => a.eta - b.eta || a.g.index - b.g.index);
   const { g, eta } = ranked[0];
-  const closing = remaining <= holdTime + eta + 200;
+  const closing = (v.contest?.arrivalWindow ?? (remaining - holdTime)) <= eta + 200;
   const noCoverage = !working.length;
   const need = noCoverage
     ? 85

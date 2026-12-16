@@ -15,7 +15,7 @@ import {
   type SimulationAssumptions,
 } from '@battlelab/scenario-schema';
 import { BattlefieldTerrain, SurfaceType } from '@battlelab/terrain';
-import { placementSlots, resolveDeployment, SpawnRoll, type Deployment } from './deployment.js';
+import { placementSlots, resolveDeployment, spawnOrder, SpawnRoll, type Deployment } from './deployment.js';
 import { copyOrders, nextOrder, type OrderHistory } from './command.js';
 import { normalizeAngle, stepAngleToward } from './formationMath.js';
 import { SeededRng } from './rng.js';
@@ -129,6 +129,7 @@ export class BattleSimulation {
       this.scenario.terrain,
       this.scenario.mission?.district,
       this.scenario.mission?.expanded,
+      this.scenario.mission?.streets,
     );
     this.rng = new SeededRng(this.scenario.seed);
     this.deployment = resolveDeployment(this.scenario, this.terrain);
@@ -178,9 +179,9 @@ export class BattleSimulation {
   }
 
   private spawnFormations(): void {
-    let cursor = 0;
+    let drawStart = 0;
     const roll = new SpawnRoll();
-    for (let fIdx = 0; fIdx < this.deployment.formations.length; fIdx++) {
+    for (const { index: fIdx, start, ordinal } of spawnOrder(this.scenario)) {
       const fp = this.deployment.formations[fIdx];
       const def = UNIT_CATALOG[fp.unitType];
       const layout = placementSlots(fp);
@@ -197,7 +198,8 @@ export class BattleSimulation {
         unitNumericId: def.numericId,
         shape: fp.shape,
         stance: fp.stance,
-        startAgentIdx: cursor,
+        startAgentIdx: start,
+        ...(this.scenario.mission?.scoring ? { contest: { ordinal, drawStart } } : {}),
         initialCount: fp.count,
         aliveCount: fp.count,
         routingCount: 0,
@@ -235,10 +237,11 @@ export class BattleSimulation {
         form.alternate = alternateSlots(form, fp);
         form.movement.blend = 0;
       }
-      this.formations.push(form);
+      this.formations[fIdx] = form;
+      drawStart += fp.count;
 
       for (let s = 0; s < fp.count; s++) {
-        const i = cursor++;
+        const i = start + s;
         const lx = layout.localX[s];
         const lz = layout.localZ[s];
         // Rotate local (+X right, +Z forward) into world coordinates

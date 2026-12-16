@@ -1,4 +1,6 @@
 import {
+  canAccumulate,
+  controlTarget,
   createMission,
   getPresetById,
   isMissionId,
@@ -19,7 +21,7 @@ import { extraGame, extraGames } from './extraGames.js';
 
 /** The short menu is deliberately independent of registry size. Every item
  * in the archive and every quick pick resolves through the same loader. */
-export const quickPicks = ['v3_bellstone', 'v3_grand', 'v3_ridge', 'neon_four_bells_standard'] as const;
+export const quickPicks = ['v3_bellstone', 'v3_grand', 'v3_ridge', 'v3_district'] as const;
 export const catalog = [
   ...missionCards.map((c) => ({ id: 'v3_' + c.id, name: c.name, section: 'BattleLab', detail: c.era })),
   ...[...extraGames.values()].map((c) => ({
@@ -44,14 +46,23 @@ export function loadGame(id: string) {
   const key = id.slice(3);
   const game =
     id.startsWith('v3_') && isMissionId(key)
-      ? createMission(key, key === 'bellstone' ? { townRiders: 250 } : undefined)
-      : (extraGame(id) ?? getPresetById(id) ?? undefined);
+      ? createMission(key, key === 'bellstone' ? { townRiders: 250 } : { matched: true })
+      : (extraGame(id, 'matched') ?? getPresetById(id) ?? undefined);
   if (game?.mission && game.mission.revision === RULES_REVISION) {
     game.mission.engine = 'command-v1';
+    prepareContest(game.mission);
     game.mission.generals ??= ['fair', 'fair'];
     prepareStartingSpace(game);
   }
   return game;
+}
+
+/** Only fresh, symmetric control games opt into points. JSON, checkpoints,
+ * authored stress runs and old reference links keep their chosen clocks. */
+export function prepareContest(m: Mission) {
+  if (m.engine !== 'command-v1' || !canAccumulate(m.kind) || m.orders.length) return;
+  m.scoring = 'cumulative';
+  m.sustain = controlTarget(m.kind, m.seconds);
 }
 
 /** Only new starts and explicitly tagged menu links use this layout. Do
@@ -59,7 +70,7 @@ export function loadGame(id: string) {
  * Seeded position variation needs slack in the three close-packed shapes.
  * For a district anchor inside a building, use the adjoining cross street. */
 export function prepareStartingSpace(game: ScenarioV1) {
-  const blocks = game.mission?.district ? districtBlocks(game.mission.expanded) : [];
+  const blocks = game.mission?.district ? districtBlocks(game.mission.expanded, game.mission.streets) : [];
   for (const f of game.formations) {
     if (f.shape === 'shieldwall' || f.shape === 'phalanx' || f.shape === 'square')
       f.spacing = Math.max(f.spacing ?? 1, 1.15);
@@ -274,6 +285,7 @@ export function changeSetupGoal(game: ScenarioV1, kind: Mission['kind']) {
     if (game.description === previous.description) game.description = current.description;
   }
   mission.kind = kind;
+  if (!canAccumulate(kind)) delete mission.scoring;
 }
 
 export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV1 {
@@ -291,11 +303,16 @@ export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV
     m.orders = [];
     m.authored = '2026-12-16';
     if (mode !== 'authored') {
+      if (m.scoring) {
+        delete m.scoring;
+        m.sustain = 20;
+      }
       m.kind = mode;
       if (mode === 'deathmatch') Object.assign(m, { seconds: 1800, sustain: 1, x: 0, z: 0, radius: 36 });
       else if (mode === 'occupation') Object.assign(m, { seconds: 360, sustain: 60, x: 0, z: 0, radius: 60 });
       else if (mode === 'plazas') Object.assign(m, { seconds: 360, sustain: 30, x: 0, z: 0, radius: 20 });
       else if (m.district) Object.assign(m, { x: 0, z: 0, radius: 32, sustain: 20 });
+      prepareContest(m);
     }
     game.id = 'custom_' + board.id;
     game.era = 'Custom matchup';

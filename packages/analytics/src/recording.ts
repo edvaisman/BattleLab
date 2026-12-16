@@ -4,6 +4,7 @@ import {
   currentWidth,
   withdrawalExits,
   resultText,
+  controlPoints,
   type BattleSimulation,
   type Entry,
   type Intent,
@@ -79,6 +80,7 @@ function observe(w: BattleSimulation) {
     ...(w.mission!.spec.kind === 'withdraw' ? { withdrawn: [...b.withdrawn] } : {}),
     leader: b.leader,
     held: b.held,
+    ...(b.controlTicks ? { points: controlPoints(b.controlTicks) } : {}),
     claims: [...b.claims],
     zoneLead: b.zones.map((z) => z.leader),
     ...(b.eligibleGroups

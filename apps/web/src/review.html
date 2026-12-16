@@ -834,7 +834,8 @@
             );
             text(
               'result',
-              f.result || (standing ? 'No time limit' : town ? 'Three-ward hold · '+(f.held / rate).toFixed(1)+' / '+data.sustain+'s' : f.leader < 0 ? 'No control time' : (f.held / rate).toFixed(1) + ' s held'),
+              f.points ? f.points.join('–') + ' pts · ' + (f.result || 'First to ' + data.sustain)
+                : f.result || (standing ? 'No time limit' : town ? 'Three-ward hold · '+(f.held / rate).toFixed(1)+' / '+data.sustain+'s' : f.leader < 0 ? 'No control time' : (f.held / rate).toFixed(1) + ' s held'),
             );
             const unit = G[selected],
               front = b[h + 11],

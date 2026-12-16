@@ -232,7 +232,8 @@ export class CommandCombat {
       (1 - w.stamina[i]) * 0.04 +
       Math.min(1, motion / 5) * 0.065 +
       (paired ? 0.008 : e.volley === 'pulse' ? 0.026 : 0.041);
-    let bits = Math.imul(i + 17, 0x45d9f3b) ^ Math.imul(w.ammo[i], 0x27d4eb2d) ^ w.scenario.seed;
+    const member = f.contest ? f.contest.drawStart + j : i;
+    let bits = Math.imul(member + 17, 0x45d9f3b) ^ Math.imul(w.ammo[i], 0x27d4eb2d) ^ w.scenario.seed;
     bits = Math.imul(bits ^ (bits >>> 16), 0x45d9f3b);
     const angle = heading(dx, dz) + (bits / 2147483648) * scatter;
     w.projVel[q] = e.speed * sine(angle);
@@ -288,7 +289,7 @@ export class CommandCombat {
       )
         continue;
       if (g.profile.role === 'block') this.links.rebuild(w, f);
-      for (let j = (w.tick + f.index) & 3; j < f.initialCount; j += 4) {
+      for (let j = (w.tick + (f.contest?.ordinal ?? f.index)) & 3; j < f.initialCount; j += 4) {
         const i = f.startAgentIdx + j;
         if (!active(w, i) || w.attackCooldown[i] > 0) continue;
         const k = i * 4,
@@ -368,7 +369,7 @@ export class CommandCombat {
       v.stress = Math.min(1, v.stress + (this.stress[a] ?? 0));
       g.strain = Math.min(1, g.strain + (this.strain[a] ?? 0));
       this.stress[a] = this.strain[a] = 0;
-      for (let j = (w.tick + a) & 3; j < f.initialCount; j += 4) {
+      for (let j = (w.tick + (f.contest?.ordinal ?? a)) & 3; j < f.initialCount; j += 4) {
         const i = f.startAgentIdx + j;
         if (this.exertion[i]) {
           w.stamina[i] = Math.max(0, w.stamina[i] - this.exertion[i]);

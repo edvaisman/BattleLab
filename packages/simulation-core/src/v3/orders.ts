@@ -257,7 +257,7 @@ function post(w: BattleSimulation, s: MissionState, f: Group, destination: numbe
   if (sector.ward) {
     g.goalX = sector.x;
     g.goalZ = sector.z;
-  } else g.goalX = plazaX[destination] + ((f.index % 3) - 1) * 6;
+  } else g.goalX = plazaX[destination] + (((f.contest?.ordinal ?? f.index) % 3) - 1) * 6;
   if (g.field) {
     g.field.order = {
       ...g.field.order,
@@ -397,7 +397,7 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     }
     if (p) issue(w, s, f, o, p, 'policy');
     if (tactic) adoptTactic(w, s, f, tactic, old);
-  });
+  }, 8, m.scoring ? w.formations : undefined);
 }
 
 // Only the posted "one, then two" game needs someone to leave the main
@@ -616,7 +616,7 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     z = contact.z + dir * 18;
     route.phase = 'skirmish';
   } else if (order === 'relay' || order === 'rotate') {
-    if (order === 'relay' || (Math.floor(w.tick / 40) + f.index) % 2 === 0) {
+    if (order === 'relay' || (Math.floor(w.tick / 40) + (f.contest?.ordinal ?? f.index)) % 2 === 0) {
       x = f.anchorX;
       z = f.anchorZ;
     }
@@ -653,7 +653,7 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     } else if (!front && !approach) z = Math.max(g.goalZ, z);
   }
   if (!g.field && g.stuck && !quiet && !f.isRouting && !front && !onStrip && !court) {
-    x += ((f.index + g.waits) % 2 === 0 ? 1 : -1) * 8;
+    x += (((f.contest?.ordinal ?? f.index) + g.waits) % 2 === 0 ? 1 : -1) * 8;
     route.phase = 'regroup';
   }
   const mission = w.scenario.mission!;

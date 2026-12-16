@@ -1,5 +1,12 @@
 # BattleLab handover
 
+## Control games · 16 December 2026
+
+`feat/astra-objective-scoring` builds on #62. Standard starts for **Control the circle** and **Control the squares** now use cumulative points. Market District is the matched 1,000 per side game. Start it from the short list or pick Market District → Four squares. The default when skipping a scenario is still untimed last side standing. In Mission → Setup choose Continuous lead to test the other clock. A saved setup without a scoring field keeps the legacy clock, scheduling and street grid. Preserve the distinction between a new start and a replay.
+
+- Run `pnpm v3:contest:check --trace v3_district` and the [paired controls](benchmarks/v3/diagnostics/command12/control-games.md). Opposing presence and delivered orders are separate observations. Keep the old 56.3-second District for replay verification only.
+- The integration branch for the next set of Neon tools is `feat/astra-playtest-tools`. Use the [active queue](https://github.com/edvaisman/BattleLab/issues/78) and check the repair requests on #68 and #72 before substituting a newer ZIP. A delivery is pending until the real controls work with Worker playback. Sites publication is separate.
+
 ## Unified V3 owner playtest · 16 December 2026
 
 The integration branch is `feat/astra-scenario-tools` ([#62](https://github.com/edvaisman/BattleLab/pull/62)) stacked on #56. It includes the 27 distinct handoff packages received after the town build. Keep the public V2.1 entry point, V1 archive and existing imports intact. The older notes below record earlier snapshots. The owner has since resumed development. [#25](https://github.com/edvaisman/BattleLab/issues/25) remains open.

@@ -2,6 +2,7 @@ import { UNIT_CATALOG, type ArmyId, type GeneralMode, type Mission } from '@batt
 import type { BattleSimulation } from '../BattleSimulation.js';
 import { assign, line, ready } from './assignment.js';
 import { objectivePlans } from './objectivePlans.js';
+import { contestPlans } from './contestPlans.js';
 import { revise, routeReserve } from './response.js';
 import { note, type Situation, type Task } from './fieldState.js';
 import { fairGeneralView, generalView, type GeneralView } from './generalView.js';
@@ -320,6 +321,7 @@ function buildCandidatePlans(
 ): CandidatePlan[] {
   if (view.kind === 'occupation' || view.kind === 'deathmatch') return fieldPlans(w, s, view, side);
   if (view.kind !== 'plazas') return objectivePlans(w, s, view);
+  if (view.contest) return contestPlans(w, s, view);
   const ownGroups = view.groups.filter((g): g is OwnGroupView => g.relation === 'own');
   const traits = w.scenario.commanders?.sides[side] ?? { aggression: 50, discipline: 50, creativity: 50 };
   const movable = ownGroups.filter(({ index }) => ready(w.formations[index], s.groups[index]));

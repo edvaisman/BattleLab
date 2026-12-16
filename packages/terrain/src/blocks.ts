@@ -7,7 +7,7 @@ export interface Block {
 }
 
 /** A fixed street lattice. The 30-unit clear lanes fit compact columns. */
-export function districtBlocks(expanded = false) {
+export function districtBlocks(expanded = false, streets?: 'regular') {
   const blocks: Block[] = [];
   const extentX = expanded ? 210 : 150,
     extentZ = expanded ? 150 : 90;
@@ -17,7 +17,7 @@ export function districtBlocks(expanded = false) {
       blocks.push({
         x,
         z,
-        halfX: Math.abs(x) === 30 && z === 30 ? 22 : 15,
+        halfX: !streets && Math.abs(x) === 30 && z === 30 ? 22 : 15,
         halfZ: 15,
         height: 8 + (((x + z + 240) / 60) % 3) * 2,
       });

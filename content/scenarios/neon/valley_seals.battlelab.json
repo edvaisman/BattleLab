@@ -82,7 +82,7 @@
     {
       "id": "cin_center",
       "name": "Cinnabar Guard",
-      "armyId": 0,
+      "armyId": 1,
       "unitType": "han_infantry",
       "count": 72,
       "x": 0,
@@ -146,7 +146,8 @@
     "engine": "command-v1",
     "kind": "control",
     "seconds": 150,
-    "sustain": 15,
+    "scoring": "cumulative",
+    "sustain": 120,
     "x": 0,
     "z": 0,
     "radius": 34,

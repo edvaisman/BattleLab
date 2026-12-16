@@ -24,7 +24,7 @@ import {
 } from '@battlelab/scenario-schema';
 
 import { comparisonFor, extraGame } from './extraGames.js';
-import { prepareStartingSpace } from './battleSetup.js';
+import { prepareContest, prepareStartingSpace } from './battleSetup.js';
 
 export const opponents = {
   mounted: 'Riders',
@@ -74,6 +74,12 @@ export function presetId(s: ScenarioV1): MissionId | null {
 
 function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   const game = readReference(url, defaultMission);
+  if (url.searchParams.has('contest')) {
+    if (url.searchParams.get('contest') !== 'points' || !game?.mission)
+      throw new Error('Unknown contest rules');
+    prepareContest(game.mission);
+    if (!game.mission.scoring) throw new Error('This scenario does not support control points');
+  }
   if (url.searchParams.get('layout') === 'spaced') {
     if (game?.mission?.engine !== 'command-v1' || game.mission.revision !== RULES_REVISION)
       throw new Error('This starting layout requires current command rules');
@@ -94,7 +100,7 @@ function readReference(url: URL, defaultMission: boolean): ScenarioV1 | undefine
   const id = q.get('mission') ?? (defaultMission ? 'court' : null);
   if (!id || id === 'legacy') return undefined;
   if (!isMissionId(id) && id !== 'siege_10k') {
-    const game = extraGame(id);
+    const game = extraGame(id, q.get('contest') === 'points' ? 'matched' : 'reference');
     if (!game) throw new Error('Unrecognized mission link');
     return game;
   }
@@ -111,6 +117,7 @@ function readReference(url: URL, defaultMission: boolean): ScenarioV1 | undefine
       : custom !== null
         ? createComparison(id, custom)
         : createMission(id, {
+            matched: q.get('contest') === 'points',
             large: q.get('large') === '1',
             bridge: q.get('bridge') === '1',
             outriders: q.get('outriders') === '1',
@@ -187,6 +194,7 @@ export function presetLink(base: string, s: ScenarioV1) {
   root.search = root.hash = '';
   const extra = extraGame(s.id);
   const modes = s.mission?.generals;
+  if (s.mission?.scoring === 'cumulative') root.searchParams.set('contest', 'points');
   // The editor validates before rendering and the menu appends the modes
   // after loading. Compare canonical forms on both paths. Insertion order
   // alone cannot make a reference setup custom.
@@ -194,7 +202,15 @@ export function presetLink(base: string, s: ScenarioV1) {
   if (!normalized.ok || !normalized.value) return null;
   const expected = JSON.stringify(normalized.value);
   const matches = () => {
-    const reference = readPreset(root, false)!;
+    // An editor can change the goal while keeping the source ID. Such
+    // setups need a full portable link if the source cannot take this rule.
+    let reference: ScenarioV1 | undefined;
+    try {
+      reference = readPreset(root, false);
+    } catch {
+      return false;
+    }
+    if (!reference) return false;
     if (JSON.stringify(validateScenario(reference).value) === expected) return true;
     if (reference.mission?.engine !== 'command-v1' || reference.mission.revision !== RULES_REVISION)
       return false;

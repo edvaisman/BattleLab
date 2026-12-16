@@ -1,5 +1,7 @@
 # V3.12 command and recovery checks
 
+The control rows below describe the menu at `4918a9d`. For the revised scoring rules, matched Market District and comparisons with the original clocks, see [Control games](control-games.md).
+
 The launcher, editor, Worker and local fallback use the same validated setup. A fresh match uses dated observations, including matches picked from the short menu and V3 catalog. In **Mission → Setup**, either general can use the whole board for comparison. A direct import keeps its original rules. Use **Try current rules on a copy** to compare an older game. **Save earlier run** exports the previous setup and orders. The last eight alternatives are kept in the current tab only.
 
 ## Reproduce

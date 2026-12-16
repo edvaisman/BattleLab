@@ -18,10 +18,10 @@ export class SetupMap {
       height = this.canvas.clientHeight;
     if (!width || !height) return;
     const m = s.mission!;
-    const key = JSON.stringify([s.terrain, m.district, m.expanded, m.opening, width, height]);
+    const key = JSON.stringify([s.terrain, m.district, m.expanded, m.streets, m.opening, width, height]);
     if (key !== this.key) {
       this.key = key;
-      const t = new BattlefieldTerrain(s.terrain, m.district, m.expanded);
+      const t = new BattlefieldTerrain(s.terrain, m.district, m.expanded, m.streets);
       this.w = this.base.width = this.canvas.width = width * 2;
       this.h = this.base.height = this.canvas.height = height * 2;
       this.sx = this.w / t.width;
