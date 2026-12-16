@@ -85,6 +85,13 @@ export function impactReady(w: BattleSimulation, f: Group, g: Company, i: number
  * Travel and walls share the world's swept collision solver with the
  * engineering fixture. This controller has its own eligibility, resource
  * accounting, timing, damage, readiness, fatigue and suppression rules. */
+/** Local movement and contact resolution must agree on the same footprint.
+ * A dismounted group keeps its stored kit, but can no longer use it. */
+export function contactRange(g: Company, gear: Equipment) {
+  if (g.profile.rider && !g.riding) return 1.85;
+  return gear.stock && !g.riding ? 1.65 : gear.close;
+}
+
 export class CommandCombat {
   private readonly changes: Float32Array;
   private readonly largest: Float32Array;
@@ -298,10 +305,7 @@ export class CommandCombat {
             (g.riding && g.profile.role === 'outrider' && g.tokens > 0)
           )
             continue;
-          // A rider on foot uses the foot action regardless of the old
-          // mounted loadout. An empty mounted group uses its own contact
-          // distance, which must extend beyond two mounted body radii.
-          const reach = g.profile.rider ? (g.riding ? e.close : 1.85) : e.stock ? 1.65 : e.close;
+          const reach = contactRange(g, e);
           const other = w.grid.findNearestEnemy(x, z, reach + 0.5, f.armyId ^ 1, a, w.identityPacked);
           if (other < 0 || !active(w, other)) continue;
           const dx = a[other * 4] - x,

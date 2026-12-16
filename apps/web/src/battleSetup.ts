@@ -245,6 +245,8 @@ export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV
     delete m.requires;
     m.orders = [];
     m.revision = RULES_REVISION;
+    // Unedited archive entries retain their original AI and replay behavior.
+    m.generals = ['fair', 'fair'];
     m.authored = '2026-12-16';
     if (mode !== 'authored') {
       m.kind = mode;

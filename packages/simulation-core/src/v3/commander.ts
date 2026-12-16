@@ -496,9 +496,9 @@ function updateEntrances(w: BattleSimulation, s: MissionState, m: Mission) {
 
 export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
   report(w, s);
-  if (m.kind === 'occupation') return reviewTown(w, s);
   if (w.tick % 20 !== 0) return;
   stepArmyGenerals(w, s, m);
+  if (m.kind === 'occupation') return reviewTown(w, s);
   if (m.kind === 'deathmatch') {
     organizeTurn(w, s, m);
     return reviewEncounter(w, s);

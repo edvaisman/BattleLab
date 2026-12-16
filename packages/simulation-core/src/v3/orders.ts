@@ -388,7 +388,7 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     const scheduled = m.kind === 'withdraw' && f.armyId === 0 && w.tick >= withdrawAt(m);
     const tactic = g.field && !scheduled ? planTactic(w, s, m, f, o) : null;
     const p = scheduled
-      ? { order: 'leave' as const, reason: 'Scheduled exit window', tick: w.tick }
+      ? { order: 'leave' as const, breakCause: 'scheduled' as const, reason: 'Scheduled exit window', tick: w.tick }
       : (tactic ?? council.propose(o));
     if (p && g.intent === p.order && o.tick >= g.until && g.reason !== p.reason) {
       // A continuing activity can acquire a new reason without restarting

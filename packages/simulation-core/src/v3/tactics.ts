@@ -90,7 +90,7 @@ export function planTactic(
     return choose('wait', 'Held in reserve pending a report', x, z);
   }
   if (m.kind === 'deathmatch' && !o.hasTokens && (p.role === 'support' || p.role === 'relay'))
-    return choose('leave', 'No remaining support actions · withdraw');
+    return { ...choose('leave', 'No remaining support actions · withdraw'), breakCause: 'exhausted' };
   if (
     o.rallyEnabled &&
     o.morale !== undefined &&
@@ -99,7 +99,7 @@ export function planTactic(
     o.fraction < 0.78 &&
     (o.pressured || o.strain > 0.42)
   )
-    return choose('leave', 'Cohesion and morale broke under pressure');
+    return { ...choose('leave', 'Cohesion and morale broke under pressure'), breakCause: 'pressure' };
   if (o.fraction < 0.18 && (v.stress > 0.48 || f.morale < -3) && !v.urgent) {
     if (
       !o.rallyEnabled ||

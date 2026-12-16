@@ -159,6 +159,31 @@ describe('Last side standing', () => {
     delete m.engine;
     expect(validateScenario(scenario).ok).toBe(false);
   });
+  it('waits for recoverable groups but ends as soon as a deliberate withdrawal is final', () => {
+    const s = newGame(boards[0], ['guard', 'guard'], 'deathmatch');
+    const m = s.mission!;
+    const score = newScore(m);
+    score.present = [0, 0];
+    score.recoverable = [1, 1];
+    scoreTick(score, m, [40, 40], 100);
+    expect(score.winner).toBe(-1);
+    score.present[1] = 10;
+    score.recoverable[1] = 0;
+    scoreTick(score, m, [40, 40], 200);
+    expect(score.winner).toBe(-1);
+    score.recoverable[0] = 0;
+    scoreTick(score, m, [40, 40], 201);
+    expect(score.winner).toBe(1);
+    const w = new BattleSimulation(s);
+    const leaving = w.formations.filter((f) => f.armyId === 0);
+    for (const f of leaving) expect(w.mission!.queue(w, f.index, 'leave')).toBe(true);
+    w.step();
+    expect(w.winnerArmyId).toBe(1);
+    for (const f of leaving) {
+      const r = w.mission!.current.groups[f.index].rally!;
+      expect([r.cause, r.phase]).toEqual(['player', 'withdrawn']);
+    }
+  });
   it('runs real groups to completion and resumes past the old time limit with the same result', () => {
     const s = newGame(boards[1], ['default', 'default'], 'deathmatch');
     s.mission!.seconds = 10;

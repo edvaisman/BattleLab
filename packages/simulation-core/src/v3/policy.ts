@@ -65,6 +65,7 @@ export interface Observation {
 }
 export interface Proposal {
   order: Intent;
+  breakCause?: Exclude<import('./rally.js').BreakCause, 'player'>;
   reason: string;
   tick: number;
 }
@@ -121,6 +122,7 @@ export function player(order: Directive, tick: number): Proposal | null {
 type Rate = (o: Observation) => number;
 interface Candidate {
   order: Intent;
+  breakCause?: Proposal['breakCause'];
   reason: string;
   rate: Rate;
 }
@@ -262,11 +264,13 @@ const candidates: readonly Candidate[] = [
   { order: 'wait', reason: 'Await release by the general', rate: (o) => (o.reserve ? 0.92 : 0) },
   {
     order: 'leave',
+    breakCause: 'exhausted',
     reason: 'Independent support pieces have played their last marker',
     rate: (o) => (o.exhaustedRole && !o.reserve && !o.defending ? 0.95 : 0),
   },
   {
     order: 'leave',
+    breakCause: 'pressure',
     reason: 'Cohesion and morale broke under pressure',
     rate: (o) =>
       o.rallyEnabled &&
@@ -323,7 +327,10 @@ export class Council {
     this.engine.arbitrate();
     this.engine.owner = null;
     const win = vote.choice;
-    return win ? { order: win.order, reason: win.reason, tick: o.tick } : null;
+    if (!win) return null;
+    const proposal: Proposal = { order: win.order, reason: win.reason, tick: o.tick };
+    if (win.breakCause) proposal.breakCause = win.breakCause;
+    return proposal;
   }
 }
 

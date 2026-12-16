@@ -1,4 +1,4 @@
-import type { Mission } from '@battlelab/scenario-schema';
+import { RALLY_RULES_REVISION, type Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import {
   LifecycleState,
@@ -15,7 +15,7 @@ import { assembled, type Proposal } from './policy.js';
 import { request } from './schedule.js';
 import { record, type Company, type MissionState } from './state.js';
 
-export const RALLY_REVISION = 12;
+export const RALLY_REVISION = RALLY_RULES_REVISION;
 export const MAX_RALLIES = 2;
 export const MIN_RALLY_FRACTION = 0.12;
 export const MIN_RETREAT_TICKS = 100; // 5.0 s
@@ -135,6 +135,7 @@ function isWalkableRallySpot(w: BattleSimulation, f: Group, x: number, z: number
   if (t.getSurfaceAt(x, z) === SurfaceType.DEEP_WATER) return false;
   const pad = Math.min(6, Math.max(3, Math.min(f.width, f.depth) * 0.25));
   if (t.blocks.length && blockAt(t.blocks, x, z, pad)) return false;
+  if (t.findFortificationHit(x, 0, z, pad)) return false;
   return true;
 }
 
@@ -217,11 +218,9 @@ function nearestActiveEnemyDistance(w: BattleSimulation, f: Group): number {
 
 function classifyBreakCause(p: Proposal, source: 'player' | 'policy'): BreakCause {
   if (source === 'player') return 'player';
-  const r = p.reason.toLowerCase();
-  if (r.includes('scheduled exit')) return 'scheduled';
-  if (r.includes('last marker') || r.includes('support')) return 'exhausted';
-  if (r.includes('morale') || r.includes('pressure')) return 'pressure';
-  return 'losses';
+  // Explanatory copy may change or be localized. Only the typed decision
+  // distinguishes an exit from an involuntary break.
+  return p.breakCause ?? 'losses';
 }
 
 function makePermanentWithdrawal(
@@ -303,6 +302,10 @@ export function beginBreakOrWithdraw(
 
   const spot = findRallyPoint(w, f, g, false);
   r.phase = 'retreating';
+  g.intent = 'leave';
+  f.movement.trace = [];
+  f.movement.traceTick = -1;
+  f.movement.gateSide = 0;
   r.cause = cause;
   r.reason = p.reason;
   r.brokenAt = w.tick;
@@ -317,17 +320,9 @@ export function beginBreakOrWithdraw(
 
   if (s.rallyCounts) s.rallyCounts.broke[f.armyId]++;
   const causeText =
-    cause === 'pressure' || cause === 'morale'
-      ? 'Broke under pressure'
-      : 'Broke after heavy losses';
+    cause === 'pressure' || cause === 'morale' ? 'Broke under pressure' : 'Broke after heavy losses';
   g.reason = causeText + ' · falling back to rally';
-  record(
-    s,
-    w.tick,
-    f.index,
-    'rally',
-    causeText + ' · ' + f.aliveCount + ' falling back to rally',
-  );
+  record(s, w.tick, f.index, 'rally', causeText + ' · ' + f.aliveCount + ' falling back to rally');
   if (s.command) note(s, w.tick, f.index, 'setback', causeText + ' · falling back to rally');
 }
 
@@ -435,7 +430,14 @@ export function stepRally(w: BattleSimulation, m: Mission, s: MissionState): voi
 
     if (r.phase === 'retreating') {
       if (elapsed >= RETREAT_TIMEOUT_TICKS) {
-        makePermanentWithdrawal(w, s, f, g, r.cause ?? 'pressure', 'Unable to break contact before retreat limit');
+        makePermanentWithdrawal(
+          w,
+          s,
+          f,
+          g,
+          r.cause ?? 'pressure',
+          'Unable to break contact before retreat limit',
+        );
         continue;
       }
       const distToTarget = distance2(f.centroidX - r.targetX, f.centroidZ - r.targetZ);
@@ -448,13 +450,7 @@ export function stepRally(w: BattleSimulation, m: Mission, s: MissionState): voi
         r.targetX = f.centroidX;
         r.targetZ = f.centroidZ;
         g.reason = 'Recovering cohesion and energy at rally ground';
-        record(
-          s,
-          w.tick,
-          f.index,
-          'rally',
-          'Reached rally ground · ' + f.aliveCount + ' recovering',
-        );
+        record(s, w.tick, f.index, 'rally', 'Reached rally ground · ' + f.aliveCount + ' recovering');
       }
       continue;
     }
@@ -482,13 +478,7 @@ export function stepRally(w: BattleSimulation, m: Mission, s: MissionState): voi
           r.targetX = deeper.x;
           r.targetZ = deeper.z;
           g.reason = 'Recovery interrupted · falling further back';
-          record(
-            s,
-            w.tick,
-            f.index,
-            'rally',
-            'Recovery interrupted under pressure · pulling further back',
-          );
+          record(s, w.tick, f.index, 'rally', 'Recovery interrupted under pressure · pulling further back');
         }
         continue;
       }
@@ -549,7 +539,12 @@ export function stepRally(w: BattleSimulation, m: Mission, s: MissionState): voi
             s,
             f,
             g,
-            { order: 'leave', reason: 'Broke again under pressure while re-forming', tick: w.tick },
+            {
+              order: 'leave',
+              breakCause: 'pressure',
+              reason: 'Broke again under pressure while re-forming',
+              tick: w.tick,
+            },
             'policy',
           );
           f.isRouting = true;

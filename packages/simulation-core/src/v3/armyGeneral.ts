@@ -4,7 +4,9 @@ import { assign, line, ready } from './assignment.js';
 import { note, type Task } from './fieldState.js';
 import { fairGeneralView, generalView, type GeneralView } from './generalView.js';
 import { distance2 } from './numeric.js';
-import { plazaX } from './objective.js';
+import { plazaX, wardNames } from './objective.js';
+import { townMove } from './occupation.js';
+import { encounterOrders } from './encounter.js';
 import { record, type MissionState } from './state.js';
 
 export const GENERAL_REVIEW_INTERVAL = 100; // 5.0 s
@@ -23,7 +25,7 @@ export interface PlannedAssignment {
 }
 
 export interface CandidatePlan {
-  id: 'keep' | 'focus-majority' | 'counter-shift' | 'reserve-surge';
+  id: 'keep' | 'focus-majority' | 'counter-shift' | 'reserve-surge' | 'search' | 'respond' | 'ward';
   goal: string;
   score: number;
   expectedClaims: number;
@@ -100,10 +102,7 @@ export function createSideGeneralMemory(mode: GeneralMode): SideGeneralMemory {
 
 export function createGeneralDecisionState(m?: Mission): GeneralDecisionState {
   return {
-    sides: [
-      createSideGeneralMemory(generalModeFor(m, 0)),
-      createSideGeneralMemory(generalModeFor(m, 1)),
-    ],
+    sides: [createSideGeneralMemory(generalModeFor(m, 0)), createSideGeneralMemory(generalModeFor(m, 1))],
     dispatchEnabled: true,
   };
 }
@@ -125,8 +124,12 @@ function zoneTargetPoint(
     const zOff = role === 'support' ? dir * 10 : role === 'wing' ? dir * 5 : 0;
     return { x: px + spread, z: zone.z + zOff };
   }
-  const lat = role === 'wing' ? (slotOffset % 2 === 0 ? 1 : -1) * Math.min(26, zone.radius * 0.72) : ((slotOffset % 3) - 1) * Math.min(12, zone.radius * 0.35);
-  const zOff = role === 'support' ? dir * Math.min(18, zone.radius * 0.65) : dir * Math.min(8, zone.radius * 0.25);
+  const lat =
+    role === 'wing'
+      ? (slotOffset % 2 === 0 ? 1 : -1) * Math.min(26, zone.radius * 0.72)
+      : ((slotOffset % 3) - 1) * Math.min(12, zone.radius * 0.35);
+  const zOff =
+    role === 'support' ? dir * Math.min(18, zone.radius * 0.65) : dir * Math.min(8, zone.radius * 0.25);
   return { x: zone.x + lat, z: zone.z + zOff };
 }
 
@@ -248,6 +251,74 @@ function scorePlan(
   return { score: Number(total.toFixed(2)), expectedClaims, workUnits };
 }
 
+/** A last-side match has no zones. A town is scored by established groups,
+ * not the headcount near one flag. Use the same legal jobs and public
+ * thresholds as the corresponding local coordinators. */
+function fieldPlans(w: BattleSimulation, s: MissionState, view: GeneralView, side: ArmyId): CandidatePlan[] {
+  const town = view.kind === 'occupation';
+  const keep: CandidatePlan = {
+    id: 'keep',
+    goal: town ? 'Maintain established neighborhoods' : 'Stay on the current search routes',
+    score: 0,
+    assignments: [],
+    expectedClaims: view.own.claims,
+    workUnits: view.groups.length,
+  };
+  if (town) {
+    const move = townMove(w, s, side, view);
+    if (!move) return [keep];
+    const { f, post, partner, reason } = move;
+    const zone = view.zones[post];
+    const goal = reason + ' · ' + wardNames[post];
+    return [
+      keep,
+      {
+        id: 'ward',
+        goal,
+        score: Math.round(move.score),
+        expectedClaims: view.own.claims,
+        workUnits: view.groups.length * view.zones.length,
+        assignments: [
+          {
+            groupIndex: f.index,
+            groupId: f.id,
+            task: partner >= 0 ? 'relieve' : 'secure',
+            post,
+            x: zone.x,
+            z: zone.z + (partner >= 0 ? (side ? -1 : 1) * zone.radius * 0.48 : 0),
+            partner,
+            releaseReserve: !s.groups[f.index].released,
+            reason: goal,
+          },
+        ],
+      },
+    ];
+  }
+  const jobs = encounterOrders(w, s, side, view);
+  if (!jobs.length) return [keep];
+  const known = view.groups.filter((g) => g.relation === 'other' && !g.retreating && g.people);
+  const gain = jobs.reduce((sum, job) => {
+    const g = s.groups[job.groupIndex];
+    const d = distance2(job.x - g.goalX, job.z - g.goalZ);
+    return sum + (job.releaseReserve || g.stuck ? 50 : Math.min(50, d * 0.8));
+  }, 0);
+  return [
+    keep,
+    {
+      id: known.length ? 'respond' : 'search',
+      goal: !known.length
+        ? 'Extend the search into unchecked lanes'
+        : view.vision === 'full-board'
+          ? 'Divide the approaches between available groups'
+          : 'Redirect free groups toward the last confirmed sighting',
+      score: Math.round(gain),
+      expectedClaims: 0,
+      assignments: jobs,
+      workUnits: view.groups.length * Math.max(1, known.length),
+    },
+  ];
+}
+
 function buildCandidatePlans(
   w: BattleSimulation,
   s: MissionState,
@@ -255,6 +326,7 @@ function buildCandidatePlans(
   side: ArmyId,
   isInitialReview: boolean,
 ): CandidatePlan[] {
+  if (view.kind === 'occupation' || view.kind === 'deathmatch') return fieldPlans(w, s, view, side);
   const ownGroups = view.groups.filter((g): g is OwnGroupView => g.relation === 'own');
   const traits = w.scenario.commanders?.sides[side] ?? { aggression: 50, discipline: 50, creativity: 50 };
   const zoneCount = view.zones.length;
@@ -300,10 +372,8 @@ function buildCandidatePlans(
   // Rank zones by opportunity (low enemy strength + close to our average centroid)
   const activeMovable = movable.filter((og) => !og.heldBack);
   const reserves = movable.filter((og) => og.heldBack);
-  const avgX =
-    ownGroups.length > 0 ? ownGroups.reduce((sum, g) => sum + g.x, 0) / ownGroups.length : 0;
-  const avgZ =
-    ownGroups.length > 0 ? ownGroups.reduce((sum, g) => sum + g.z, 0) / ownGroups.length : 0;
+  const avgX = ownGroups.length > 0 ? ownGroups.reduce((sum, g) => sum + g.x, 0) / ownGroups.length : 0;
+  const avgZ = ownGroups.length > 0 ? ownGroups.reduce((sum, g) => sum + g.z, 0) / ownGroups.length : 0;
 
   const zoneMetrics = view.zones.map((z, zi) => ({
     zi,
@@ -432,7 +502,8 @@ function buildCandidatePlans(
   const focusAssign = allocateToZones(
     movable,
     focusZones,
-    reserves.length > 0 && (view.own.claims < (zoneCount >= 4 ? 3 : 1) || view.remaining < view.requiredTicks * 2.2),
+    reserves.length > 0 &&
+      (view.own.claims < (zoneCount >= 4 ? 3 : 1) || view.remaining < view.requiredTicks * 2.2),
     zoneCount >= 4 ? 'Secure 3-plaza majority' : 'Coordinated objective push',
   );
   const focusEval = scorePlan(w, view, ownGroups, focusAssign, traits, false, isInitialReview);
@@ -484,7 +555,9 @@ function buildCandidatePlans(
     const surgeZones =
       zoneCount >= 4
         ? [...zoneMetrics]
-            .sort((a, b) => (a.leader === 'other' ? -90 : 0) + a.own - ((b.leader === 'other' ? -90 : 0) + b.own))
+            .sort(
+              (a, b) => (a.leader === 'other' ? -90 : 0) + a.own - ((b.leader === 'other' ? -90 : 0) + b.own),
+            )
             .slice(0, 2)
             .map((m) => m.zi)
         : [0];
@@ -520,7 +593,8 @@ function applyPlan(
       a.releaseReserve ||
       a.post !== g.post ||
       a.task !== g.field!.order.task ||
-      distance2(a.x - g.goalX, a.z - g.goalZ) > 14;
+      a.partner !== g.field!.order.partner ||
+      distance2(a.x - g.goalX, a.z - g.goalZ) > (plan.id === 'respond' || plan.id === 'search' ? 0.1 : 14);
     if (!changed) continue;
 
     if (!dispatchEnabled) {
@@ -562,7 +636,15 @@ function applyPlan(
       s.command!.lastChange[side] = w.tick;
       s.command!.changes[side]++;
       record(s, w.tick, f.index, a.releaseReserve ? 'reserve' : 'order', 'AI general · ' + a.reason);
-      note(s, w.tick, f.index, 'revision', 'AI general · ' + a.reason, undefined, a.partner >= 0 ? a.partner : undefined);
+      note(
+        s,
+        w.tick,
+        f.index,
+        'revision',
+        'AI general · ' + a.reason,
+        undefined,
+        a.partner >= 0 ? a.partner : undefined,
+      );
     }
     recipients.push({
       groupIndex: f.index,
@@ -583,7 +665,10 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
   const active0 = isArmyGeneralActive(m, 0);
   const active1 = isArmyGeneralActive(m, 1);
   if (!active0 && !active1) return;
-  if (w.tick !== GENERAL_INITIAL_REVIEW && (w.tick < GENERAL_INITIAL_REVIEW || (w.tick - GENERAL_INITIAL_REVIEW) % GENERAL_REVIEW_INTERVAL !== 0))
+  if (
+    w.tick !== GENERAL_INITIAL_REVIEW &&
+    (w.tick < GENERAL_INITIAL_REVIEW || (w.tick - GENERAL_INITIAL_REVIEW) % GENERAL_REVIEW_INTERVAL !== 0)
+  )
     return;
 
   if (!s.generalDecision) s.generalDecision = createGeneralDecisionState(m);
@@ -596,7 +681,13 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
   ];
 
   // 2. Plan both sides from their captured snapshots
-  const chosenPlans: Array<{ side: ArmyId; chosen: CandidatePlan; runnerUp: CandidatePlan; totalWork: number; expectationMissed: boolean }> = [];
+  const chosenPlans: Array<{
+    side: ArmyId;
+    chosen: CandidatePlan;
+    runnerUp: CandidatePlan;
+    totalWork: number;
+    expectationMissed: boolean;
+  }> = [];
 
   for (const side of [0, 1] as const) {
     const view = views[side];
@@ -618,8 +709,9 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
       (view.own.claims < mem.expectedClaims ||
         view.groups.some((g) => g.relation === 'own' && g.stalled && !g.locked));
 
-    const switchMargin = expectationMissed ? 4 : 16;
-    const shouldSwitch = best.id !== 'keep' && (mem.reviewCount === 0 || best.score > keep.score + switchMargin);
+    const switchMargin = expectationMissed || m.kind === 'deathmatch' ? 4 : 16;
+    const shouldSwitch =
+      best.id !== 'keep' && (mem.reviewCount === 0 || best.score > keep.score + switchMargin);
     const chosen = shouldSwitch ? best : keep;
     const runnerUp = chosen.id === best.id ? second : best;
 
@@ -646,13 +738,15 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
     if (chosen.id === 'keep') {
       mem.stayedCount++;
       mem.reason =
-        'Stayed committed (' +
-        chosen.score.toFixed(1) +
-        ' vs ' +
-        runnerUp.id +
-        ' ' +
-        runnerUp.score.toFixed(1) +
-        ')';
+        runnerUp === chosen
+          ? 'No unassigned work this review'
+          : 'Stayed committed (' +
+            chosen.score.toFixed(1) +
+            ' vs ' +
+            runnerUp.id +
+            ' ' +
+            runnerUp.score.toFixed(1) +
+            ')';
       mem.changedSummary = 'Kept existing plan';
     } else {
       mem.replanCount++;
@@ -667,8 +761,7 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
         ' (' +
         runnerUp.score.toFixed(1) +
         ')';
-      mem.changedSummary =
-        acceptedCount + ' of ' + recipients.length + ' orders accepted for ' + chosen.id;
+      mem.changedSummary = acceptedCount + ' of ' + recipients.length + ' orders accepted for ' + chosen.id;
     }
   }
 }

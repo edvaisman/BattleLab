@@ -541,6 +541,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     );
     if (m.engine !== undefined && m.engine !== 'command-v1') errors.push('Unknown mission engine');
     if (m.generals !== undefined) {
+      if (m.engine !== 'command-v1') errors.push('Army generals require command rules');
       if (
         !Array.isArray(m.generals) ||
         m.generals.length !== 2 ||

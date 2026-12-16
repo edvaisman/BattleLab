@@ -183,6 +183,7 @@ export class MissionRules {
       orders.length >= 512 ||
       !f.aliveCount ||
       f.isRouting ||
+      isRecoveringOrReforming(this.current.groups[index]) ||
       !DIRECTIVES.includes(order) ||
       (order.startsWith('plaza-') && this.spec.kind !== 'plazas' && this.spec.kind !== 'occupation') ||
       orders.some((o) => o.tick === w.tick + 1 && o.group === f.id && o.order === 'leave')
@@ -361,6 +362,10 @@ export class MissionRules {
           if (m.kind !== 'deathmatch') score.present[side]++;
           continue;
         }
+        if (isRecoveringOrReforming(g)) {
+          if (m.kind !== 'deathmatch') score.present[side]++;
+          continue;
+        }
         score.present[side]++;
         if (!side) mobile++;
         if (
@@ -371,7 +376,6 @@ export class MissionRules {
           Math.abs(x - claim.centerX) < claim.length * 0.5
         )
           strip++;
-        if (isRecoveringOrReforming(g)) continue;
         if (wards) {
           if (this.carried[i] || f.isRouting) continue;
           eligible++;

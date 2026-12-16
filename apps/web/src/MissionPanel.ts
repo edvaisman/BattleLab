@@ -385,6 +385,7 @@ export class MissionPanel {
         : 'BattleLab  /  V3 playtest',
     );
     node('command').hidden = !trial;
+    node('general-decisions').hidden = true;
     pick('engine').value = s.mission?.engine ?? 'fixture';
     pick('gen-0').value = s.mission?.generals?.[0] ?? 'legacy';
     pick('gen-1').value = s.mission?.generals?.[1] ?? 'legacy';
@@ -534,16 +535,10 @@ export class MissionPanel {
               side.vision === 'full-board'
                 ? 'AI general · Full board (HQ)'
                 : 'AI general · Fair (reports only)';
-            const recs = side.recipients.length
-              ? ' · Orders: ' +
-                side.recipients
-                  .map((r) => `${r.name}→${r.task}${r.accepted ? '' : ' (declined)'}`)
-                  .join(', ')
-              : '';
-            return `${armies[i]} [${label}]: ${side.goal} (${side.reason}; runner-up: ${side.runnerUp} ${side.runnerUpScore.toFixed(1)})${recs}`;
+            return [armies[i], label, side.goal, side.changedSummary].filter(Boolean).join(' · ');
           })
           .filter(Boolean);
-        gdEl.textContent = lines.join(' | ');
+        gdEl.textContent = lines.join('\n');
         gdEl.hidden = false;
       } else {
         gdEl.textContent = '';
@@ -991,6 +986,7 @@ export class MissionPanel {
     say('hold-label', town ? 'Hold three wards · s' : 'Continuous lead · s');
     if (town || standing) pick('engine').value = 'command-v1';
     pick('engine').disabled = town || standing;
+    this.generalControls();
     input('radius').max = multi ? '24' : '110';
     if (multi && input('radius').valueAsNumber > 24) input('radius').value = '20';
     for (const o of pick('goal').options)
@@ -1082,10 +1078,14 @@ export class MissionPanel {
     if (pick('engine').value === 'command-v1') scenario.mission!.engine = 'command-v1';
     const g0 = pick('gen-0').value as 'legacy' | 'full-board' | 'fair';
     const g1 = pick('gen-1').value as 'legacy' | 'full-board' | 'fair';
-    if (g0 !== 'legacy' || g1 !== 'legacy') scenario.mission!.generals = [g0, g1];
+    if (scenario.mission!.engine && (g0 !== 'legacy' || g1 !== 'legacy')) scenario.mission!.generals = [g0, g1];
     return scenario;
   }
+  private generalControls() {
+    for (const id of ['gen-0', 'gen-1']) visible(id, pick('engine').value === 'command-v1');
+  }
   private scenarioInfo() {
+    this.generalControls();
     const id = pick('preset').value;
     visible('count', id === 'bellstone' || (id === 'relay' && pick('opponent').value !== 'peer'));
     const s = this.fresh();
@@ -1130,7 +1130,7 @@ export class MissionPanel {
       }
       const g0 = pick('gen-0').value as 'legacy' | 'full-board' | 'fair';
       const g1 = pick('gen-1').value as 'legacy' | 'full-board' | 'fair';
-      if (g0 !== 'legacy' || g1 !== 'legacy') m.generals = [g0, g1];
+      if (m.engine && (g0 !== 'legacy' || g1 !== 'legacy')) m.generals = [g0, g1];
       else delete m.generals;
       changeSetupGoal(s, pick('goal').value as Mission['kind']);
       m.opening = pick('opening').value as Mission['opening'];
