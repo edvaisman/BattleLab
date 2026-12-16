@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added reproducible mixed and fixed-size command replays and four checks for the existing game rules in #46.
+
 - Published the private 3.11 command playtest. Groups now coordinate entrance coverage, handovers and outward turns using actual occupants and delayed reports. Support groups seek usable positions behind partners and stay out of the transit queue. Mission → Groups shows progress.
 - Added the [owner replay comparison and transfer checks](benchmarks/v3/diagnostics/coordination/README.md). Both visiting columns now contribute. The full garrison still denies entry to the inner half, and movement remains uneven across the two wings.
 

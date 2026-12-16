@@ -2,7 +2,7 @@
 
 [Integrated engine checkpoint](../../plans/v3-behavior-priorities.md) · [Issue #25](https://github.com/edvaisman/BattleLab/issues/25) · [PR #46](https://github.com/edvaisman/BattleLab/pull/46)
 
-**Status — implemented, verified, and ready for review.** All seven layers are connected and verified in one continuous, deterministic `command-v1` replay on mixed **Ridge** (`?mission=ridge&outriders=1&engine=command`, seed `1000001`, rules revision `11`, base commit `106f389`, Worker + replay unchanged). No scenario-name branches exist in `packages/simulation-core/src/v3/`. No optimization or outcome tuning was performed ahead of this review.
+**Status — existing command loop reproduced.** This patch adds a runner, evidence and tests. It leaves game decisions unchanged. Seven layers were observed in one continuous, deterministic `command-v1` replay on mixed **Ridge** (`?mission=ridge&outriders=1&engine=command`, seed `1000001`, rules revision `11`, base commit `106f389`, Worker + replay unchanged). The supplied static check found none of its five named preset strings in the top-level V3 source files. No optimization or outcome tuning was performed ahead of this review.
 
 ## Follow one decision through the game
 
@@ -100,7 +100,7 @@ Executed in `tools/reviews/neon-command-mvp/playtest.ts` using `terrain.preset =
 | `1000003` | `false` | `1388` | `1` | `capture` | `92` | `85` | `46c160b383eae92c` |
 | `1000003` | `true` | `2041` | `1` | `capture` | `123` | `101` | `9fb1ea4d8cd5b005` |
 
-- **Geometry / deployment variation**: `3` south wins vs `3` north wins (zero north/south bias).
-- **Persistent side preference**: `0` side-0 wins vs `6` side-1 wins (`100%` persistent side-1 advantage across all seeds and both deployment orientations). This order sensitivity in sequential formation/agent processing is reported explicitly for follow-up after whole-loop review rather than masked with ad-hoc tuning.
+- **Map ends.** Three winners started at each end. That split follows automatically when the same side wins every paired swap.
+- **Side identity.** Side 1 won all six. These swaps hold roster order fixed and change both starting coordinates while assignment depth still depends on team ID. They cannot isolate update order or exclude a geometry effect. Test roster order and team labels independently before attributing a cause.
 
 Sieges should strongly favor defenders. Attackers should generally need overwhelming superiority to stand a chance. Preserve that asymmetry without hard-coding a winner. A defender win, attacker losses or a failed entry alone do not indicate a defect. Track directional artifacts separately under [#31](https://github.com/edvaisman/BattleLab/issues/31).

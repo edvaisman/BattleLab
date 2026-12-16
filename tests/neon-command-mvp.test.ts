@@ -1,3 +1,4 @@
+import { setImmediate as yieldToRunner } from 'node:timers/promises';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -23,11 +24,15 @@ function stripKey(s: ScenarioV1, groupIdx: number, key: 'protection' | 'drill') 
   return copy;
 }
 
+// Large full-world replays can occupy a test worker for more than 30 seconds.
+// Yield between fixed ticks so Vitest can deliver its control messages.
+const replayBudgetMs = 120_000;
+
 describe('PR #46 neon-command-mvp acceptance loop', () => {
-  it('connects all 7 layers in one deterministic mixed Ridge replay with verified execution', () => {
+  it('connects all 7 layers in one deterministic mixed Ridge replay with verified execution', async () => {
     const setup = ridge();
 
-    const runOnce = () => {
+    const runOnce = async () => {
       const w = new BattleSimulation(setup, false);
       const s = w.mission!.current;
       const h = s.command!;
@@ -51,6 +56,7 @@ describe('PR #46 neon-command-mvp acceptance loop', () => {
 
       while (w.tick < setup.mission!.seconds * 20 && w.winnerArmyId < 0) {
         w.step();
+        if (w.tick % 128 === 0) await yieldToRunner();
         const g19 = s.groups[19];
         const g27 = s.groups[27];
 
@@ -135,8 +141,8 @@ describe('PR #46 neon-command-mvp acceptance loop', () => {
       };
     };
 
-    const a = runOnce();
-    const b = runOnce();
+    const a = await runOnce();
+    const b = await runOnce();
 
     // Exact replay determinism
     expect(a).toEqual(b);
@@ -172,9 +178,9 @@ describe('PR #46 neon-command-mvp acceptance loop', () => {
     expect(a.side0MovingShots).toBeGreaterThan(0);
     expect(a.side0Shocks).toBeGreaterThan(0);
     expect(a.side0Recoveries).toBeGreaterThan(0);
-  });
+  }, replayBudgetMs);
 
-  it('produces distinct outcomes on mixed Ridge for equipment-only and doctrine-only edits', () => {
+  it('produces distinct outcomes on mixed Ridge for equipment-only and doctrine-only edits', async () => {
     const base = ridge();
     const reinforced = ridge((s) => {
       s.formations[19].protection = 'reinforced';
@@ -190,12 +196,13 @@ describe('PR #46 neon-command-mvp acceptance loop', () => {
     expect(stripKey(base, 19, 'protection')).toEqual(stripKey(light, 19, 'protection'));
     expect(stripKey(base, 19, 'drill')).toEqual(stripKey(bold, 19, 'drill'));
 
-    const sample = (sc: ScenarioV1) => {
+    const sample = async (sc: ScenarioV1) => {
       const w = new BattleSimulation(sc, false);
       const s = w.mission!.current;
       let firstGuard: number | null = null;
       while (w.tick < 1100 && w.winnerArmyId < 0) {
         w.step();
+        if (w.tick % 128 === 0) await yieldToRunner();
         if (firstGuard === null && s.groups[19].intent === 'guard') firstGuard = w.tick;
       }
       const g19 = s.groups[19];
@@ -209,10 +216,10 @@ describe('PR #46 neon-command-mvp acceptance loop', () => {
       };
     };
 
-    const rBase = sample(base);
-    const rReinforced = sample(reinforced);
-    const rLight = sample(light);
-    const rBold = sample(bold);
+    const rBase = await sample(base);
+    const rReinforced = await sample(reinforced);
+    const rLight = await sample(light);
+    const rBold = await sample(bold);
 
     // Equipment-only: armor & pace change, initial guard timing stays the same, reinforced takes less damage
     expect(rReinforced.armor).toBeGreaterThan(rLight.armor);
@@ -226,7 +233,7 @@ describe('PR #46 neon-command-mvp acceptance loop', () => {
     expect(rBold.firstGuard).not.toBeNull();
     expect(rBold.firstGuard!).toBeGreaterThan(rBase.firstGuard!);
     expect(rBold.blocks).toBeLessThan(rBase.blocks);
-  });
+  }, replayBudgetMs);
 
   it('exercises fixed-40 and peer control deterministically through command-v1 with conserved budgets', () => {
     for (const opponent of ['mounted', 'peer'] as const) {
