@@ -263,7 +263,7 @@ export class MissionView {
           box(side * 0.87, 0.38, -0.82, 0.27, 0.76, 0.74, 0x20252a);
           box(side * 0.87, 0.38, 0.8, 0.27, 0.76, 0.74, 0x20252a);
         }
-        if (!this.useTransportFallback) {
+        if (this.cartKit || this.periodCartKit) {
           const pose: CartPose = {
             x,
             y,
@@ -316,6 +316,12 @@ export class MissionView {
     const hasKit = Boolean(this.cartKit || this.periodCartKit);
     this.useTransportFallback = fallback || !hasKit;
     this.transports.material.visible = this.useTransportFallback;
+    // Playback can advance or seek while the box fallback is active. Restore
+    // the current pose immediately, even when paused on the same frame.
+    if (!this.useTransportFallback) {
+      this.cartKit?.update(this.cartPoses);
+      this.periodCartKit?.update(this.periodPoses);
+    }
     if (this.cartKit) this.cartKit.group.visible = !this.useTransportFallback && this.cartPoses.length > 0;
     if (this.periodCartKit) this.periodCartKit.group.visible = !this.useTransportFallback && this.periodPoses.length > 0;
   }

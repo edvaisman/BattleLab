@@ -49,8 +49,44 @@
       "source": "internal:packages/renderer/src/MarketBuildings.ts",
       "author": "BattleLab Contributors (Gemini Neon)",
       "license": "MIT",
-      "modifications": "Original low-poly market hall and tiled workshop meshes, fallback roof and deterministic procedural masonry grain.",
+      "modifications": "Original market hall, workshop, dyer’s yard, granary, civic hall, loggia and recessed shop meshes. Two palettes, fallback roofs and deterministic masonry grain.",
       "intendedUse": "Instanced V3 district buildings matching occupied rectangles"
+    },
+    {
+      "id": "proc.unit.marine-platoon-v3",
+      "category": "character-mesh",
+      "source": "internal:packages/renderer/src/MarinePlatoonKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Two original coastal uniforms, three detail levels, motion textures and four geometric badges.",
+      "intendedUse": "Optional V3 modern infantry appearance"
+    },
+    {
+      "id": "proc.environment.district-shuttle-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/DistrictCartKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Batched shuttle, wheels, canopy, availability marker and passenger.",
+      "intendedUse": "V3 district transports"
+    },
+    {
+      "id": "proc.environment.period-wagon-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/PeriodCartKit.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Painted freight wagon, canvas cover and cargo with original procedural geometry.",
+      "intendedUse": "V3 period transports"
+    },
+    {
+      "id": "proc.environment.gatehouse-v3",
+      "category": "environment-kit",
+      "source": "internal:packages/renderer/src/GatehouseArt.ts",
+      "author": "BattleLab Contributors (Gemini Neon)",
+      "license": "MIT",
+      "modifications": "Independent stone trim, gate crest and tower roofs for the existing enclosure.",
+      "intendedUse": "V3 gate and tower details that follow playback state"
     },
     {
       "id": "proc.terrain.ground-surface-kit-v3",

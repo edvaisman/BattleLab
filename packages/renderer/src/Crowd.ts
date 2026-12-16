@@ -16,7 +16,7 @@ import {
   createAnimatedSoldierMaterial,
 } from './ProceduralUnitGeometry.js';
 import { kitFor, loadKit, disposeKit, installPose, type Model, type Kit } from './HistoricalModels.js';
-import { buildMarineKit, MarineSquadMarkers } from './MarinePlatoonKit.js';
+import { buildMarineKit, marineEligible, MarineSquadMarkers } from './MarinePlatoonKit.js';
 
 export type Quality = 'mobile' | 'balanced' | 'cinematic';
 export type AppearanceCast = 'stock' | 'marine_platoon';
@@ -116,7 +116,14 @@ export class Crowd {
   private alive = true;
   private appearanceCast: AppearanceCast = 'stock';
   readonly squadMarkers = new MarineSquadMarkers();
-  constructor(private readonly fetchKit: typeof loadKit = loadKit) {
+  private readonly squads: { index: number; squadIndex: number; x: number; y: number; z: number; active: boolean }[] = [];
+  private badgesVisible = true;
+  private readonly eye = new THREE.Vector3();
+  constructor(private readonly fetchKit: typeof loadKit = loadKit) {}
+  setBadgesVisible(visible: boolean) {
+    this.badgesVisible = visible;
+    this.squadMarkers.group.visible = visible && this.squads.length > 0;
+    this.tick = -1;
   }
   getAppearanceCast(): AppearanceCast {
     return this.appearanceCast;
@@ -124,7 +131,8 @@ export class Crowd {
   setAppearanceCast(cast: AppearanceCast, sim?: BattleSimulation) {
     if (this.appearanceCast === cast) return;
     this.appearanceCast = cast;
-    if (cast === 'stock') this.squadMarkers.update([], false);
+    this.squads.length = 0;
+    this.squadMarkers.update([], false);
     if (sim) this.load(sim, this.allowImpostors);
   }
   private groups: Group[] = [];
@@ -192,15 +200,20 @@ export class Crowd {
     this.tints = new Float32Array(sim.agentCount * 4);
     const colors = sim.scenario.armies.map((a) => new THREE.Color(a.primaryColor));
     this.mounted = sim.mission?.current.groups.map((g) => g.riding);
+    const perArmy = [0, 0];
+    this.squads.length = 0;
+    this.squadMarkers.update([], false);
     for (const f of sim.formations) {
       const group = sim.mission?.current.groups[f.index];
       const unit = group?.profile.rider && !group.riding ? 'light_infantry' : f.unitType;
       const choice = sim.scenario.formations[f.index].model ?? 'auto';
       const marineOptIn =
         this.appearanceCast === 'marine_platoon' &&
-        unit === 'modern_light_infantry' &&
+        !!sim.mission &&
         !group?.riding &&
-        choice !== 'procedural';
+        marineEligible(sim.scenario.formations[f.index]);
+      // Assign once per roster, before the first group disappears or a replay seeks.
+      const squadIndex = marineOptIn ? perArmy[f.armyId]++ % 4 : -1;
       const kit: Kit | undefined =
         !canAnimate || choice === 'procedural'
           ? undefined
@@ -211,12 +224,13 @@ export class Crowd {
             : group?.profile.rider
               ? 'medieval'
               : marineOptIn
-                ? (f.index % 2 === 0 ? 'marine_a' : 'marine_b')
+                ? (squadIndex % 2 === 0 ? 'marine_a' : 'marine_b')
                 : choice === 'auto'
                   ? kitFor(sim.scenario.armies[f.armyId].factionId, unit)
                   : choice;
-      if ((kit === 'marine_a' || kit === 'marine_b') && !this.models.has(kit)) {
-        this.models.set(kit, buildMarineKit(kit));
+      if (kit === 'marine_a' || kit === 'marine_b') {
+        this.squads.push({ index: f.index, squadIndex, x: 0, y: 0, z: 0, active: true });
+        if (!this.models.has(kit)) this.models.set(kit, buildMarineKit(kit));
       }
       const key = kit ?? unit;
       let g = groups.get(key);
@@ -412,25 +426,25 @@ export class Crowd {
       }
       for (const d of g.draws) this.upload += d.flush(shadows);
     }
-    if (this.appearanceCast === 'marine_platoon') {
-      const entries: { x: number; y: number; z: number; squadIndex: number }[] = [];
-      const perArmy = [0, 0];
-      for (const f of sim.formations) {
-        if (f.unitType !== 'modern_light_infantry' || f.aliveCount <= 0) continue;
-        const sq = perArmy[f.armyId]++;
-        entries.push({
-          x: f.centroidX,
-          y: sim.terrain.getHeight(f.centroidX, f.centroidZ),
-          z: f.centroidZ,
-          squadIndex: sq % 4,
-        });
+    if (this.badgesVisible && this.squads.length) {
+      for (const badge of this.squads) {
+        const f = sim.formations[badge.index];
+        const center = motion?.centers[badge.index];
+        badge.active = f.aliveCount > 0;
+        badge.x = center?.x ?? f.centroidX;
+        badge.z = center?.z ?? f.centroidZ;
+        badge.y = sim.terrain.getHeight(badge.x, badge.z);
       }
-      this.squadMarkers.update(entries, true);
+      this.squadMarkers.update(this.squads, true);
       for (const child of this.squadMarkers.group.children) {
+        if (!child.visible) continue;
         child.quaternion.copy(camera.quaternion);
+        // Keep the symbol legible above a small group without covering the flag.
+        const depth = -this.eye.copy(child.position).applyMatrix4(camera.matrixWorldInverse).z;
+        const scale = THREE.MathUtils.clamp((depth * 0.032) / camera.projectionMatrix.elements[5], 1, 6);
+        child.scale.setScalar(scale);
+        child.translateX(-0.85 * scale);
       }
-    } else {
-      this.squadMarkers.update([], false);
     }
   }
   dispose() {

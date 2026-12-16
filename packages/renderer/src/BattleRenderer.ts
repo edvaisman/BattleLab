@@ -339,6 +339,12 @@ export class BattleRenderer {
 
   setAppearanceCast(cast: AppearanceCast, sim?: BattleSimulation): void {
     this.crowd.setAppearanceCast(cast, sim);
+    this.lastRender = -Infinity;
+  }
+  setBannersVisible(visible: boolean): void {
+    this.effects.setBannersVisible(visible);
+    this.crowd.setBadgesVisible(visible);
+    this.lastRender = -Infinity;
   }
   getAppearanceCast(): AppearanceCast {
     return this.crowd.getAppearanceCast();

@@ -40,7 +40,7 @@ import {
 } from '@battlelab/scenario-schema';
 import { BattleSimulation, FIXED_DT, LifecycleState, type SimSnapshot } from '@battlelab/simulation-core';
 import { BattleAnalytics } from '@battlelab/analytics';
-import { BattleRenderer, type CameraMode } from '@battlelab/renderer';
+import { BattleRenderer, marineEligible, type CameraMode } from '@battlelab/renderer';
 import { MinimapCanvas } from './MinimapCanvas.js';
 import { TelemetryChart } from './TelemetryChart.js';
 
@@ -192,6 +192,13 @@ class BattleLabApp {
   constructor(start?: ScenarioV1, warning?: string) {
     const viewport = el<HTMLDivElement>('viewport');
     this.renderer = new BattleRenderer(viewport);
+    // Presentation only. Never rebuild a running game or alter an imported setup.
+    const cast = el<HTMLSelectElement>('m-cast');
+    cast.value = new URLSearchParams(location.search).get('cast') === 'marine_platoon'
+      ? 'marine_platoon' : 'stock';
+    cast.onchange = () => {
+      this.renderer.setAppearanceCast(cast.value === 'marine_platoon' ? 'marine_platoon' : 'stock', this.sim);
+    };
     const compact = this.compact;
     const hideDrawers = () => {
       if (!compact.matches) return;
@@ -858,7 +865,7 @@ class BattleLabApp {
       !clean && this.editMode && !this.isPlaying,
       this.selectedFormationIndex,
     );
-    this.renderer.effects.setBannersVisible(!clean);
+    this.renderer.setBannersVisible(!clean);
   }
 
   private bindKeyboardShortcuts(): void {
@@ -954,6 +961,11 @@ class BattleLabApp {
     this.analytics.reset();
     this.analytics.record(this.sim, true);
 
+    const showCast = !!this.sim.mission && this.scenario.formations.some(marineEligible);
+    el('m-cast-field').hidden = !showCast;
+    const cast = el<HTMLSelectElement>('m-cast');
+    if (!showCast) cast.value = 'stock';
+    this.renderer.setAppearanceCast(cast.value === 'marine_platoon' ? 'marine_platoon' : 'stock');
     this.renderer.loadSimulation(this.sim, this.scenario, resetCamera);
     if (resetCamera) this.setCameraMode('free');
     this.renderer.effects.setGizmosVisible(

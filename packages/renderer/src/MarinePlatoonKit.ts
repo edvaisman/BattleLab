@@ -1,5 +1,10 @@
 import * as THREE from 'three';
 import type { Model } from './HistoricalModels.js';
+import type { FormationPlacement } from '@battlelab/scenario-schema';
+
+export function marineEligible(f: FormationPlacement) {
+  return f.unitType === 'modern_light_infantry' && (!f.model || f.model === 'auto');
+}
 
 /**
  * Original MIT procedural Marine Platoon visual family (Issue #38 / #39).
@@ -381,14 +386,14 @@ export class MarineSquadMarkers {
         new THREE.MeshBasicMaterial({
           map,
           transparent: true,
-          side: THREE.DoubleSide,
+          side: THREE.FrontSide,
           depthWrite: false,
           toneMapped: false,
         }),
     );
   }
 
-  update(entries: readonly { x: number; y: number; z: number; squadIndex: number }[], visible: boolean): void {
+  update(entries: readonly { x: number; y: number; z: number; squadIndex: number; active?: boolean }[], visible: boolean): void {
     this.group.visible = visible && entries.length > 0;
     if (!this.group.visible) return;
     while (this.meshes.length < entries.length) {
@@ -402,9 +407,13 @@ export class MarineSquadMarkers {
       const m = this.meshes[i];
       if (i < entries.length) {
         const e = entries[i];
-        m.material = this.materials[e.squadIndex % 4];
+        const slot = e.squadIndex % this.materials.length;
+        if (m.material !== this.materials[slot]) {
+          m.material = this.materials[slot];
+          m.name = `Marine squad badge (${MARINE_SQUAD_SYMBOLS[slot]})`;
+        }
         m.position.set(e.x, e.y + 3.1, e.z);
-        m.visible = true;
+        m.visible = e.active ?? true;
       } else {
         m.visible = false;
       }

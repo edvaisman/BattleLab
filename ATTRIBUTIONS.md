@@ -23,6 +23,8 @@ BattleLab V1 is an original TypeScript implementation informed by the following 
 
 ## Assets
 
+Gemini Neon contributed the [Marine platoon and geometric badges](packages/renderer/src/MarinePlatoonKit.ts), [district shuttle](packages/renderer/src/DistrictCartKit.ts), [period wagon](packages/renderer/src/PeriodCartKit.ts), [gatehouse trim](packages/renderer/src/GatehouseArt.ts) and five [town landmarks and shop fronts](packages/renderer/src/MarketBuildings.ts) under the MIT license. These original procedural designs use the game's existing visual and animation interfaces. The platoon represents a fictional team.
+
 Gemini Neon contributed the [river crossings](packages/renderer/src/RiverCrossingKit.ts), [woodland and outcrops](packages/renderer/src/WoodlandKit.ts) and [field standards](packages/renderer/src/FieldStandardsKit.ts) under the MIT license. Original geometry and generated textures share the existing terrain and group data.
 
 Gemini Neon contributed the [V3 ground surface kit](packages/renderer/src/GroundSurfaceKit.ts) under the MIT license. It generates courtyard paving, worn roads and grass textures locally from original procedural artwork.
