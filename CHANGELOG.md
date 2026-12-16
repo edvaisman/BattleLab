@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Staged Gemini Neon's bridge and ford art, woodland silhouettes and field standards on the V3 ground-art review branch. V3-only terrain selection shares one switch. Added [four playable era games and twelve reusable company designs](content/scenarios/neon/README.md).
+
 - The separate ground art review for #29 adds Gemini Neon’s courtyard paving, worn earth roads and grass textures to V3 missions. Earlier game modes keep their existing materials.
 
 - Published the private 3.11 command playtest. Groups now coordinate entrance coverage, handovers and outward turns using actual occupants and delayed reports. Support groups seek usable positions behind partners and stay out of the transit queue. Mission → Groups shows progress.

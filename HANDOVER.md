@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## Incoming art and era games · 16 December 2026 · review only
+
+This draft sits on the #37 ground-art review at e38daba. The #26 guard, #30 river, woodland and standard kits and #33 era packs are staged together. Keep the three-way terrain hook on a single mission-art switch. The V2 fallback must continue to use the old scene. The four [era games and company files](content/scenarios/neon/README.md) work independently on stock 3.11. Delivery 2 of #32 references a missing first patch and stays separate.
+
+Typecheck, both builds, 29 registry entries and 378 tests passed locally. After a candidate build run `node tools/v3-panel/neon-packs-smoke.mjs --webkit` for the two browser checks. Set `CHROMIUM_PATH` and `WEBKIT_PATH` if using installed binaries. Both engines loaded the foot guard, Ridge, Three Crossings and all four era games in an emulated phone viewport. No physical-device result or publication. Leave #31 and #46 on their separate workstreams.
+
 ## Ground art review · #29 · 15 December 2026
 
 The isolated review branch adds [Gemini Neon’s V3 ground art](packages/renderer/src/GroundSurfaceKit.ts) over the published 3.11 source and handover. The three generated 256 × 256 textures use 786,432 bytes of base pixel data before mipmaps. The shader uses the existing terrain mesh. Check [surface tests](tests/neon-ground-art.test.ts), the standard and V3 builds, and the owner’s phone view before final acceptance. The shared engine, release and private deployment are unchanged. Keep #26, #27 and the earlier attribution records when integrating.
