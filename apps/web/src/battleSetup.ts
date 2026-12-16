@@ -14,6 +14,7 @@ import {
   type ScenarioV1,
   type UnitTypeId,
 } from '@battlelab/scenario-schema';
+import { blockAt, districtBlocks } from '@battlelab/terrain';
 import { extraGame, extraGames } from './extraGames.js';
 
 /** The short menu is deliberately independent of registry size. Every item
@@ -43,13 +44,31 @@ export function loadGame(id: string) {
   const key = id.slice(3);
   const game =
     id.startsWith('v3_') && isMissionId(key)
-      ? createMission(key)
+      ? createMission(key, key === 'bellstone' ? { townRiders: 250 } : undefined)
       : (extraGame(id) ?? getPresetById(id) ?? undefined);
   if (game?.mission && game.mission.revision === RULES_REVISION) {
     game.mission.engine = 'command-v1';
     game.mission.generals ??= ['fair', 'fair'];
+    prepareStartingSpace(game);
   }
   return game;
+}
+
+/** Only new starts and explicitly tagged menu links use this layout. Do
+ * not move edited formations, historical imports or saved checkpoints.
+ * Seeded position variation needs slack in the three close-packed shapes.
+ * For a district anchor inside a building, use the adjoining cross street. */
+export function prepareStartingSpace(game: ScenarioV1) {
+  const blocks = game.mission?.district ? districtBlocks(game.mission.expanded) : [];
+  for (const f of game.formations) {
+    if (f.shape === 'shieldwall' || f.shape === 'phalanx' || f.shape === 'square')
+      f.spacing = Math.max(f.spacing ?? 1, 1.15);
+    const block = blockAt(blocks, f.x, f.z, 0);
+    if (block) {
+      const side = Math.sign(f.z - block.z) || Math.sign(-block.z);
+      f.z = block.z + side * block.halfZ * 2;
+    }
+  }
 }
 
 /** Explicit opt-in for older setups and comparison fixtures. Never invoked
@@ -147,7 +166,7 @@ export const rosters: Record<string, Roster> = {
 export type Sides = [string, string];
 
 export function boardTemplate(board: Board) {
-  return board.id === 'v3_bellstone' ? createMission('bellstone', { townRiders: 250 }) : loadGame(board.id)!;
+  return loadGame(board.id)!;
 }
 export function sideCount(s: ScenarioV1, side: ArmyId) {
   return s.formations.reduce((n, f) => n + (f.armyId === side ? f.count : 0), 0);
@@ -282,10 +301,7 @@ export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV
     game.era = 'Custom matchup';
     Object.assign(game, matchText(game, board, m.kind));
   }
-  // Room for seeded placement variation in dense historical formations.
-  // Keep the original authored scenarios and imported files untouched.
-  for (const f of game.formations)
-    if (!f.spacing && (f.shape === 'shieldwall' || f.shape === 'phalanx')) f.spacing = 1.15;
+  prepareStartingSpace(game);
   const checked = validateScenario(game);
   if (!checked.ok || !checked.value) throw Error(checked.errors.join(' '));
   return checked.value;

@@ -4,6 +4,7 @@ import {
   missionVariant,
   COMMAND_STYLES,
   GENERAL_MODES,
+  RULES_REVISION,
   type GeneralMode,
   commanderName,
   compatibleRevision,
@@ -23,6 +24,7 @@ import {
 } from '@battlelab/scenario-schema';
 
 import { comparisonFor, extraGame } from './extraGames.js';
+import { prepareStartingSpace } from './battleSetup.js';
 
 export const opponents = {
   mounted: 'Riders',
@@ -72,6 +74,11 @@ export function presetId(s: ScenarioV1): MissionId | null {
 
 function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   const game = readReference(url, defaultMission);
+  if (url.searchParams.get('layout') === 'spaced') {
+    if (game?.mission?.engine !== 'command-v1' || game.mission.revision !== RULES_REVISION)
+      throw new Error('This starting layout requires current command rules');
+    prepareStartingSpace(game);
+  }
   const modes = url.searchParams.get('generals');
   if (modes === null) return game;
   const parts = modes.split('.');
@@ -180,10 +187,26 @@ export function presetLink(base: string, s: ScenarioV1) {
   root.search = root.hash = '';
   const extra = extraGame(s.id);
   const modes = s.mission?.generals;
+  // The editor validates before rendering and the menu appends the modes
+  // after loading. Compare canonical forms on both paths. Insertion order
+  // alone cannot make a reference setup custom.
+  const normalized = validateScenario(s);
+  if (!normalized.ok || !normalized.value) return null;
+  const expected = JSON.stringify(normalized.value);
+  const matches = () => {
+    const reference = readPreset(root, false)!;
+    if (JSON.stringify(validateScenario(reference).value) === expected) return true;
+    if (reference.mission?.engine !== 'command-v1' || reference.mission.revision !== RULES_REVISION)
+      return false;
+    prepareStartingSpace(reference);
+    if (JSON.stringify(validateScenario(reference).value) !== expected) return false;
+    root.searchParams.set('layout', 'spaced');
+    return true;
+  };
   if (extra) {
     root.searchParams.set('mission', s.id);
     if (modes) root.searchParams.set('generals', modes.join('.'));
-    return serializeScenario(s) === serializeScenario(readPreset(root, false)!) ? root.href : null;
+    return matches() ? root.href : null;
   }
   const id = s.mission && s.id === 'siege_10k' ? 'siege_10k' : presetId(s);
   if (!id) return null;
@@ -209,10 +232,6 @@ export function presetLink(base: string, s: ScenarioV1) {
       root.searchParams.set('size', String(opponents));
   }
   if (s.seed !== 1000001) root.searchParams.set('seed', String(s.seed));
-  const normalized = validateScenario(s);
-  if (!normalized.ok || !normalized.value) return null;
-  const matches = () =>
-    JSON.stringify(validateScenario(readPreset(root, false)!).value) === JSON.stringify(normalized.value);
   if (matches()) return root.href;
   // A preset with just two named styles is common. Keep this link short
   // and private to the fragment. Never drop edits, a revision or an order

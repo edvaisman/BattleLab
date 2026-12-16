@@ -64,6 +64,9 @@ describe('Battle setup', () => {
       const game = loadGame(id)!;
       game.mission!.generals = ['full-board', 'fair'];
       const target = pairedLink(base, game);
+      const inEditor = validateScenario(game).value!;
+      expect(pairedLink(base, inEditor), id).toEqual(target);
+      expect(presetLink(base, inEditor), id).toEqual(presetLink(base, game));
       const opposite = comparisonFor(id);
       if (!opposite) {
         expect(target).toBeUndefined();
@@ -72,7 +75,7 @@ describe('Battle setup', () => {
       const paired = (await readLaunch(new URL(target!.href)))!;
       expect(paired.mission?.generals).toEqual(game.mission!.generals);
       expect(paired.id).toBe(opposite.game.id);
-      const back = pairedLink(base, paired)!;
+      const back = pairedLink(base, validateScenario(paired).value!)!;
       expect(serializeScenario((await readLaunch(new URL(back.href)))!)).toEqual(serializeScenario(game));
       expect((await readLaunch(new URL(base + '?mission=' + id)))!.mission?.generals).toEqual(
         reference.mission?.generals,

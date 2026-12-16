@@ -15,6 +15,7 @@ pnpm v3:rally:check --board v3_ridge --authored --out "$d/ridge.json"
 pnpm v3:rally:check --board neon_salt_plain_standard --authored --out "$d/control.json"
 pnpm v3:rally:check --board v3_grand --authored --out "$d/hold.json"
 pnpm v3:rally:check --board v3_grand --authored --no-dispatch --out "$d/hold-control.json"
+pnpm v3:catalog:check > "$d/catalog.txt"
 pnpm v3:setup:check --all > "$d/matchups.txt"
 ```
 
@@ -49,6 +50,8 @@ On the standard 12-minute Grand Siege seed, disabling both generals' dispatches 
 An additional eight-minute, 10,000-person owner setup used an explicit current-rules copy with both generals limited to reports. Both sides reviewed 96 times. A issued 11 changed assignments and B issued five. Fifteen were followed by measurable movement and 14 by an action. Three of four breaks returned and all three later acted. The matched dispatch-disabled run produced no changes from army generals and two returns from six breaks. B held in both games. Keep this setup separate from the standard 12-minute launcher game. The original file and individual trace are private.
 
 ## Other controls
+
+The catalog check opens every current V3 menu item, reloads the share link and verifies both directions of each paired comparison. It checks a saved state and the following 101 ticks, or the remaining ticks of the game when shorter. It requires a real result by the authored deadline and bounded recovery. The separate start test reconstructs every member’s intended position from formation slots and seeded offsets. It checks the resulting coordinates for obstacle displacement and overlap within 0.001 world units. These tests cover the default placements. User edits can change the available space.
 
 The nine maps yielded 440 last-side-standing pairings with the map's own seed, including reversed unequal rosters. All finished without a timer or control zones. The longest lasted 21,679 ticks, about 18 minutes at 20 Hz. This checks completion. It cannot establish fairness.
 
