@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Neon #46 replay · 16 December 2026
+
+The #46 bundle reproduces the current command loop without changing game behavior. Run `node --import tsx tools/reviews/neon-command-mvp/playtest.ts --verify` and see [the playtest](docs/reviews/neon-command-mvp/playtest.md). All four new checks passed locally after allowing the long replays more test time. The six mirror outcomes warrant an independent check of roster order and side assignment. They do not establish a cause. Keep #25 open. The whole-board general is a separate implementation on `feat/neon-army-general`.
+
 ## Command playtest 3.11 · 15 December 2026 · paused for the night
 
 The owner requested publication of the checkpoint on the existing private Sites playtest. The service confirmed the update from 9385cc1 on PR #21. The public V2.1 release and Pages are unchanged. The root opens Ridge. Use `?mission=siege_10k&engine=command#setup=7` for the original 10,000-person Siege roster. Older setup imports may still select the marker fixture. Check Mission → Setup → Rules.
