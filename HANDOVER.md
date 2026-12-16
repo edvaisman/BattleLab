@@ -1,5 +1,14 @@
 # BattleLab handover
 
+## Playtest tools · 16 December 2026
+
+`feat/astra-playtest-tools` builds on [#84](https://github.com/edvaisman/BattleLab/pull/84). It integrates the #63–67 handoffs plus additional coverage from #61. Keep the next handoffs separate until their actual play paths pass. This branch has no new scoring or command rules.
+
+- Choose **Deploy** in the launcher. Select a group, drag it or nudge it with the keyboard. Check the footprint and undo an edit. The preview uses the same seeded member offsets as startup. Manual placements stay pinned through changes to generals. Invalid moves leave the last valid draft available.
+- Under **More battles → Saved custom setups**, save a draft or the setup of the loaded battle. Compare by group ID, export, reopen or delete and undo. This stores starts, without played orders or elapsed time. Use the replay and recovery controls for a running match. The shelf holds up to 40 entries per origin. Export before leaving if storage is unavailable.
+- During play use **Map** for the full-size version of the live minimap. Select a marker or pick a group from the list, then inspect, follow or recenter. The camera outline estimates the view on a level plane. After a result, **Review timeline** opens retained history. Select an event, inspect that tick and return to the end. Missing or evicted history cannot be reconstructed by the timeline.
+- Run `pnpm v3:parity:matrix` for the headless cases. Run `pnpm v3:build` first for `pnpm v3:tools:smoke --webkit`, `pnpm v3:setup:smoke --webkit` and `pnpm v3:parity:browser --webkit --matrix`. The last command uses real app controls and IndexedDB checkpoints. It requires matching Worker and local states per browser after a real accepted order, rewind, recovery, export and replay. Cross-browser and Node comparisons are diagnostic. Software browsers do not measure physical phone input or GPU performance.
+
 ## Control games · 16 December 2026
 
 `feat/astra-objective-scoring` builds on #62. Standard starts for **Control the circle** and **Control the squares** now use cumulative points. Market District is the matched 1,000 per side game. Start it from the short list or pick Market District → Four squares. The default when skipping a scenario is still untimed last side standing. In Mission → Setup choose Continuous lead to test the other clock. A saved setup without a scoring field keeps the legacy clock, scheduling and street grid. Preserve the distinction between a new start and a replay.
