@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_b1_purple_gate",
+  "name": "B1 · The Purple Gate (Town Approach Control)",
+  "description": "Opt-in Middle Byzantine court guard appearance contesting a town-approach banner control mission against an existing stock cast.",
+  "era": "Fictional medieval",
+  "seed": 490101,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 490102,
+    "hillHeight": 0,
+    "forestDensity": 0,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Purple Gate Guard",
+      "factionId": "lumen_club",
+      "primaryColor": "#6b21a8",
+      "secondaryColor": "#fde68a"
+    },
+    {
+      "id": 1,
+      "name": "Cobalt Wardens",
+      "factionId": "cobalt_club",
+      "primaryColor": "#1d4ed8",
+      "secondaryColor": "#dbeafe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "pg_1",
+      "name": "Court Guard 1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -60,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "pg_2",
+      "name": "Court Guard 2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 60,
+      "z": 120,
+      "facing": 3.141592653589793,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "pg_d1",
+      "name": "Approach 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": -60,
+      "z": -120,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "pg_d2",
+      "name": "Approach 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 16,
+      "x": 60,
+      "z": -120,
+      "facing": 0,
+      "shape": "column",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "control",
+    "seconds": 420,
+    "sustain": 25,
+    "x": 0,
+    "z": 0,
+    "radius": 28,
+    "stock": 100,
+    "opening": "contest",
+    "district": true,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Cosmetic opt-in court guard kit inspired by 10th-11th c. Byzantine court tunics and patterned hems."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Visual references: Menologion of Basil II (c. 1000) court cloaks; San Vitale / Hosios Loukas mosaic bordered hems."
+    ],
+    "abstractions": [
+      "Purely cosmetic opt-in geometry using stock V3 foot roles and zero stat changes."
+    ]
+  }
+}
