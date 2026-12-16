@@ -2,10 +2,11 @@ import * as THREE from 'three';
 import { articulation } from './ProceduralUnitGeometry.js';
 import { packLoader } from './PackLoader.js';
 import { loadRider, mountedPose } from './MountedModels.js';
+import { buildMongolKit } from './MongolRidersKit.js';
 import { buildMarineKit } from './MarinePlatoonKit.js';
 import { UNIT_CATALOG, FACTION_CATALOG, type ModelKit, type UnitTypeId } from '@battlelab/scenario-schema';
 
-export type Kit = ModelKit | 'warden' | 'outrider' | 'marine_a' | 'marine_b';
+export type Kit = ModelKit | 'warden' | 'outrider' | 'marine_a' | 'marine_b' | 'mongol_outrider' | 'mongol_warden';
 export interface Model {
   geometry: THREE.BufferGeometry;
   atlas: THREE.Texture;
@@ -32,6 +33,7 @@ export function kitFor(faction: string, unit: UnitTypeId): Kit | undefined {
 export async function loadKit(kit: Kit): Promise<Model[]> {
   if (kit === 'outrider' || kit === 'warden') return loadRider(kit);
   if (kit === 'marine_a' || kit === 'marine_b') return Promise.resolve(buildMarineKit(kit));
+  if (kit === 'mongol_outrider' || kit === 'mongol_warden') return Promise.resolve(buildMongolKit(kit));
   const url = new URL('packs/0ad/' + kit + '.glb', document.baseURI);
   const { scene } = await packLoader().loadAsync(url.href);
   return [0, 1, 2].map((lod) => {
