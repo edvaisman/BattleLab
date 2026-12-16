@@ -15,6 +15,7 @@ import {
 } from './battleSetup.js';
 import { SetupMap } from './setupMap.js';
 import { DeploymentEditorController, DeploymentEditorView, createSetupMapProjection } from './deployment/index.js';
+import { SetupShelfStore, SetupShelfView } from './shelf/index.js';
 import type { PlayControlMode } from './command/TakeCommandController.js';
 import markup from './launcher.html?raw';
 import './launcher.css';
@@ -84,6 +85,8 @@ export class Launcher {
   private readonly more: string;
   private deployController: DeploymentEditorController | null = null;
   private deployView: DeploymentEditorView | null = null;
+  private readonly shelfStore: SetupShelfStore;
+  private readonly shelfView: SetupShelfView;
   constructor(
     private launch: (game: ScenarioV1, action: 'go' | 'edit' | 'load', role: PlayControlMode) => void,
   ) {
@@ -114,6 +117,15 @@ export class Launcher {
       this.deployView?.render();
     });
     node('search').oninput = () => this.browse();
+    this.shelfStore = new SetupShelfStore(typeof localStorage !== 'undefined' ? localStorage : null);
+    this.shelfView = new SetupShelfView(node('shelf'), this.shelfStore, {
+      onSelectSetup: (scenario) => this.choose(scenario, 'load'),
+    });
+    node('shelf-save').onclick = () => {
+      if (!this.game) return;
+      this.shelfStore.saveRecipe(this.game.name, this.game, 'rename');
+      this.shelfView.render();
+    };
     select('section').onchange = () => this.browse();
     this.dialog.oncancel = (event) => {
       if (!node('archive').hidden) {
@@ -154,6 +166,7 @@ export class Launcher {
     this.dialog.scrollTop = 0;
     if (archive) {
       node('more').textContent = '‹ New battle';
+      this.shelfView.render();
       this.browse();
       node('more').focus({ preventScroll: true });
     } else {
