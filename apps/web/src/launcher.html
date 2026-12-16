@@ -18,6 +18,7 @@
 <div id="launch-config">
   <div class="launch-visual">
     <button id="launch-continue" type="button" hidden>Continue</button>
+    <button type="button" id="launch-deploy" aria-controls="launch-deploy-panel" aria-expanded="false">Deploy</button>
     <canvas id="launch-map-view" aria-label="Map and starting formations" role="img"></canvas>
     <svg class="launch-north" width="40" height="66" viewBox="0 0 40 66" aria-hidden="true">
       <text x="20" y="12" fill="currentColor" text-anchor="middle" font-size="13" font-family="Georgia">N</text>
@@ -50,7 +51,6 @@
 </div>
 <footer id="launch-actions">
   <p id="launch-count" aria-live="polite"></p>
-  <button type="button" id="launch-deploy" title="Drag or nudge starting formations on the map">Deploy</button>
   <button type="button" id="launch-custom" title="Edit armies, formations, terrain, generals and rules">Customize</button>
   <button type="button" id="launch-go">Go <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 8h13M8 2l6 6-6 6"/></svg></button>
 </footer>

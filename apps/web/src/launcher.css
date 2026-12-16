@@ -556,6 +556,7 @@
 @media (max-width: 360px) {
   #battle-launcher .launch-heading h1 { font-size: 20px; }
 }
+#battle-launcher #launch-deploy,
 #battle-launcher #launch-continue {
   position:absolute;
   right:12px;
@@ -567,4 +568,18 @@
   font-size:13px;
   font-weight:600;
   z-index:1;
+}
+#battle-launcher #launch-deploy {
+  right: auto;
+  left: 12px;
+}
+.launch-north {
+  top: 70px;
+  pointer-events: none;
+}
+@media (max-width: 790px) {
+  .launch-north { display: none; }
+}
+@media (max-height: 690px) {
+  #battle-launcher :is(#launch-deploy, #launch-continue) { top: 5px; padding-inline: 11px; }
 }

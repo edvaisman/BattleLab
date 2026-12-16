@@ -117,7 +117,7 @@ export class Launcher {
       this.deployView?.render();
     });
     node('search').oninput = () => this.browse();
-    this.shelfStore = new SetupShelfStore(typeof localStorage !== 'undefined' ? localStorage : null);
+    this.shelfStore = new SetupShelfStore();
     this.shelfView = new SetupShelfView(node('shelf'), this.shelfStore, {
       onSelectSetup: (scenario) => this.choose(scenario, 'load'),
     });
