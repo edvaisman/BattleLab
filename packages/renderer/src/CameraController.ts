@@ -54,6 +54,8 @@ export class CameraController {
       'lostpointercapture',
     ] as const)
       domElement.addEventListener(type, this.touch);
+    domElement.addEventListener('touchstart', this.blockBrowserTouch, { passive: false });
+    domElement.addEventListener('touchmove', this.blockBrowserTouch, { passive: false });
     this.snap();
   }
 
@@ -77,6 +79,9 @@ export class CameraController {
     this.goalYaw = this.mode === 'orbit' ? this.yaw - this.offset : this.yaw;
   };
   private readonly noMenu = (e: MouseEvent) => e.preventDefault();
+  private readonly blockBrowserTouch = (e: TouchEvent) => {
+    if (e.cancelable) e.preventDefault();
+  };
   private readonly mouseDown = (e: MouseEvent) => {
     if (e.button !== 1 && e.button !== 2) return;
     e.preventDefault();
@@ -105,7 +110,15 @@ export class CameraController {
       this.goalYaw -= dx * 0.0042;
       this.goalPitch = clamp(this.goalPitch - dy * 0.0042, -1.5, 0.85);
     } else {
-      const scale = Math.max(8, this.goal.y) / Math.max(1, this.domElement.clientHeight);
+      const viewportSpan = Math.max(
+        1,
+        Math.min(
+          this.domElement.clientWidth || this.domElement.clientHeight || 1,
+          this.domElement.clientHeight || this.domElement.clientWidth || 1,
+        ),
+      );
+      const fovScale = Math.tan(THREE.MathUtils.degToRad((this.camera.fov || 50) * 0.5)) * 2;
+      const scale = (Math.max(12, this.goal.y) * fovScale) / viewportSpan;
       const c = Math.cos(this.yaw),
         s = Math.sin(this.yaw);
       this.goal.x += (dx * c + dy * s) * scale;
@@ -114,14 +127,20 @@ export class CameraController {
   }
 
   private zoom(factor: number) {
+    const safeFactor = clamp(factor, 0.72, 1.38);
     if (this.locked) {
       this.adjustSeconds = 1.8;
-      this.distanceFactor = clamp(this.distanceFactor * factor, 0.35, 3);
+      this.distanceFactor = clamp(this.distanceFactor * safeFactor, 0.35, 3);
     } else if (this.mode === 'topdown') {
-      this.goal.y = clamp(this.goal.y * factor, 35, 480);
+      this.goal.y = clamp(this.goal.y * safeFactor, 35, 480);
     } else if (this.mode === 'free') {
       this.camera.getWorldDirection(this.direction);
-      this.goal.addScaledVector(this.direction, Math.max(18, this.goal.y) * (1 - factor));
+      const step = Math.max(18, this.goal.y) * (1 - safeFactor);
+      const nextY = clamp(this.goal.y + this.direction.y * step, 10, 480);
+      const applied = Math.abs(this.direction.y) > 1e-4 ? (nextY - this.goal.y) / this.direction.y : step;
+      this.goal.x += this.direction.x * applied;
+      this.goal.y = nextY;
+      this.goal.z += this.direction.z * applied;
     }
   }
   private readonly wheel = (e: WheelEvent) => {
@@ -133,12 +152,23 @@ export class CameraController {
     if (e.pointerType !== 'touch') return;
     if (e.type === 'pointerdown') {
       if (this.touches.size >= 2) return;
-      this.domElement.setPointerCapture(e.pointerId);
+      try {
+        this.domElement.setPointerCapture?.(e.pointerId);
+      } catch {
+        // Synthetic or detached pointers may throw on capture; still track cleanly.
+      }
       this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
       return;
     }
     if (e.type !== 'pointermove') {
       this.touches.delete(e.pointerId);
+      try {
+        if (this.domElement.hasPointerCapture?.(e.pointerId)) {
+          this.domElement.releasePointerCapture?.(e.pointerId);
+        }
+      } catch {
+        // Ignore already-released capture.
+      }
       return;
     }
     const p = this.touches.get(e.pointerId);
@@ -146,13 +176,40 @@ export class CameraController {
     const dx = e.clientX - p.x,
       dy = e.clientY - p.y;
     if (this.touches.size === 2) {
-      for (const other of this.touches.values())
+      for (const other of this.touches.values()) {
         if (other !== p) {
-          const before = Math.hypot(other.x - p.x, other.y - p.y);
-          const after = Math.hypot(other.x - e.clientX, other.y - e.clientY);
-          if (Math.min(before, after) > 5) this.zoom(before / after);
+          const prevDx = p.x - other.x,
+            prevDy = p.y - other.y;
+          const nextDx = e.clientX - other.x,
+            nextDy = e.clientY - other.y;
+          const before = Math.hypot(prevDx, prevDy);
+          const after = Math.hypot(nextDx, nextDy);
+          if (Math.min(before, after) > 8) {
+            this.zoom(before / after);
+            const prevAngle = Math.atan2(prevDy, prevDx);
+            const nextAngle = Math.atan2(nextDy, nextDx);
+            const twist = angleDelta(prevAngle, nextAngle);
+            if (Math.abs(twist) > 0.001 && Math.abs(twist) < 0.6) {
+              if (this.locked) {
+                this.adjustSeconds = 1.8;
+                this.offset -= twist;
+              } else if (this.mode !== 'topdown') {
+                this.goalYaw -= twist;
+              }
+            }
+          }
+          // Two-finger vertical midpoint drag tilts camera pitch in free mode
+          if (this.mode === 'free') {
+            this.goalPitch = clamp(this.goalPitch - dy * 0.0024, -1.48, -0.08);
+          } else if (this.locked) {
+            this.adjustSeconds = 1.8;
+            this.elevation = clamp(this.elevation + dy * 0.0025, -0.18, 1);
+          }
         }
-    } else this.move(dx, dy, this.mode === 'ground');
+      }
+    } else {
+      this.move(dx, dy, this.mode === 'ground');
+    }
     p.x = e.clientX;
     p.y = e.clientY;
   };
@@ -342,5 +399,7 @@ export class CameraController {
       'lostpointercapture',
     ] as const)
       this.domElement.removeEventListener(type, this.touch);
+    this.domElement.removeEventListener('touchstart', this.blockBrowserTouch);
+    this.domElement.removeEventListener('touchmove', this.blockBrowserTouch);
   }
 }

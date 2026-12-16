@@ -1026,7 +1026,7 @@ input[type='range'] {
 }
 
 /* Layout and touch controls */
-#viewport canvas { touch-action:none }
+#viewport, #viewport canvas { touch-action:none; -webkit-user-select:none; user-select:none }
 :disabled { opacity:.55; cursor:default }
 a, summary { color:var(--accent-brass-bright) }
 summary { cursor:pointer }
