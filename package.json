@@ -21,6 +21,7 @@
     "v3:smoke": "node tools/v3-smoke.mjs --root",
     "v3:take-command:smoke": "node tools/v3-panel/take-command-smoke.mjs",
     "v3:setup:smoke": "node tools/v3-panel/launcher-smoke.mjs",
+    "v3:tools:smoke": "node tools/v3-panel/playtest-tools-smoke.mjs",
     "v3:rally:check": "node --import tsx tools/v3-panel/rally-check.ts",
     "v3:setup:check": "node --import tsx tools/v3-panel/setup-check.ts",
     "v3:catalog:check": "node --import tsx tools/v3-panel/catalog-check.ts",

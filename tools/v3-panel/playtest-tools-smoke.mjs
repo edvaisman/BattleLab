@@ -1,0 +1,192 @@
+// Built app. No application test hooks. Use the visible controls and portable
+// export to verify the draft and the tape that actually made it into playback.
+import assert from 'node:assert/strict';
+import { chromium, webkit } from 'playwright';
+import { preview } from 'vite';
+const server = await preview({
+  configFile: false,
+  root: 'apps/web',
+  base: '/',
+  preview: { host: '127.0.0.1', port: 4287, strictPort: true },
+});
+const url = 'http://127.0.0.1:4287/';
+const mobile = { width: 390, height: 844 };
+const desktop = { width: 1280, height: 800 };
+const tap = (p, q) => p.locator(q).tap();
+const wait = (p, ticks) =>
+  p.waitForFunction((n) => document.querySelector('#rewind-slider').valueAsNumber >= n, ticks);
+const tick = (p) => p.locator('#rewind-slider').evaluate((el) => el.valueAsNumber);
+async function fits(p, selector) {
+  const fit = await p.locator(selector).evaluate((el) => ({
+    over: el.scrollWidth - el.clientWidth,
+    clipped: [...el.querySelectorAll('button, input, select')]
+      .filter((b) => {
+        const r = b.getBoundingClientRect();
+        return r.width > 0 && (r.left < -1 || r.right > innerWidth + 1);
+      })
+      .map((b) => b.id || b.textContent.slice(0, 22)),
+  }));
+  assert.ok(fit.over <= 2 && !fit.clipped.length, selector + JSON.stringify(fit));
+}
+async function exportSetup(p) {
+  await tap(p, '[data-page=replay]');
+  await tap(p, '#m-export');
+  return JSON.parse(await p.inputValue('#m-payload'));
+}
+async function deploy(p, local, capture) {
+  const canvas = p.locator('#launch-map-view');
+  const position = () => p.textContent('#deploy-position');
+  if (!local)
+    for (const viewport of [{ width: 320, height: 600 }, { width: 844, height: 390 }, mobile]) {
+      await p.setViewportSize(viewport);
+      await fits(p, '#battle-launcher');
+      await tap(p, '#launch-deploy');
+      await p.waitForSelector('#deploy-group');
+      await fits(p, '#battle-launcher');
+      assert.ok((await canvas.boundingBox()).height > 130);
+      await capture('deploy-' + viewport.width);
+      await tap(p, '#deploy-cancel');
+    }
+  await p.selectOption('#launch-map', 'neon_salt_plain_standard');
+  await tap(p, '#launch-deploy');
+  const initial = await position();
+  assert.match(initial, /X -24 · Z 70/);
+  const rect = await canvas.boundingBox();
+  const pt = (x, z) => ({
+    x: rect.x + rect.width * (0.5 + x / 520),
+    y: rect.y + rect.height * (0.5 + z / 520),
+  });
+  const from = pt(-24, 70),
+    to = pt(-95, 88);
+  const chromiumTouch = !local && p.context().browser().browserType().name() === 'chromium';
+  if (chromiumTouch) {
+    const session = await p.context().newCDPSession(p);
+    const touch = (type, ...touchPoints) => session.send('Input.dispatchTouchEvent', { type, touchPoints });
+    await touch('touchStart', from);
+    await touch('touchMove', to);
+    await touch('touchCancel');
+    assert.equal(await position(), initial);
+    await touch('touchStart', from);
+    await touch('touchMove', to);
+    await touch('touchEnd');
+    await session.detach();
+  } else {
+    await p.mouse.move(from.x, from.y);
+    await p.mouse.down();
+    await p.mouse.move(to.x, to.y, { steps: 3 });
+    await p.mouse.up();
+  }
+  const moved = await position();
+  assert.notEqual(moved, initial, await p.textContent('#launch-deploy-panel p'));
+  await p.getByRole('button', { name: 'Undo', exact: true }).tap();
+  assert.equal(await position(), initial);
+  await p.getByRole('button', { name: 'Redo', exact: true }).tap();
+  assert.equal(await position(), moved);
+  await canvas.press('ArrowLeft');
+  await canvas.press('e');
+  const changed = await position();
+  assert.notEqual(changed, moved);
+  await p.locator('#launch-deploy-panel input[type=range]').press('ArrowRight');
+  const resized = await position();
+  assert.match(resized, /×1.01/);
+  await p.touchscreen.tap(rect.x + 1, rect.y + 2);
+  await p.waitForSelector('#launch-deploy-panel .invalid');
+  assert.equal(await position(), resized);
+  p.once('dialog', (dialog) => dialog.dismiss());
+  await p.keyboard.press('Escape');
+  assert.equal(await position(), resized);
+  await tap(p, '#deploy-apply');
+  await tap(p, '#launch-more');
+  await tap(p, '#launch-more');
+  await p.selectOption('#launch-mode', 'authored');
+  await p.selectOption('#launch-mode', 'deathmatch');
+  p.once('dialog', (dialog) => dialog.dismiss());
+  await p.selectOption('#launch-map', { index: 0 });
+  assert.equal(await p.inputValue('#launch-map'), 'neon_salt_plain_standard');
+  p.once('dialog', (dialog) => dialog.dismiss());
+  await p.selectOption('#launch-side1', { index: 1 });
+  assert.equal(await p.inputValue('#launch-side1'), 'default');
+  await tap(p, '#launch-deploy');
+  assert.equal(await position(), resized);
+  await tap(p, '#deploy-cancel');
+  return resized;
+}
+
+async function play(p, local, capture, changed) {
+  await tap(p, '#launch-go');
+  await wait(p, 65);
+  await tap(p, '#mission-open');
+  await p.waitForSelector('#mission-panel[open]');
+  assert.equal(await p.textContent('#perf-backend'), local ? 'Local' : 'Worker');
+  const original = await exportSetup(p);
+  const f = original.formations[0];
+  assert.equal(f.pinned, true);
+  assert.ok(changed.includes('X ' + Math.round(f.x) + ' · Z ' + Math.round(f.z)), changed);
+  assert.equal(f.spacing, 1.01);
+  await tap(p, '[data-page=overview]');
+  await tap(p, '#m-timeline-wrap summary');
+  await p.waitForSelector('.bl-timeline-row[data-seekable=true]');
+  const end = await tick(p);
+  const target = await p
+    .locator('.bl-timeline-row[data-seekable=true]')
+    .evaluateAll((els, tick) => els.map((e) => Number(e.dataset.tick)).find((t) => t < tick), end);
+  assert.ok(Number.isFinite(target), 'no earlier event for ' + end);
+  await capture('timeline');
+  await fits(p, '#mission-panel');
+  await p
+    .locator('.bl-timeline-row[data-seekable=true][data-tick="' + target + '"]')
+    .first()
+    .tap();
+  await p.waitForFunction((n) => document.querySelector('#rewind-slider').valueAsNumber === n, target);
+  await tap(p, '.bl-timeline-head button');
+  await wait(p, end);
+  assert.equal(await tick(p), end);
+  const after = await exportSetup(p);
+  assert.deepEqual(after, original);
+  console.log(local ? 'Local' : 'Worker', 'deployment, actual launch, event seek and return', target, end);
+}
+
+async function run(browser, local) {
+  const p = await browser.newPage({ viewport: local ? desktop : mobile, hasTouch: true, isMobile: !local });
+  const prefix = browser.browserType().name() + '-' + (local ? 'local' : 'worker');
+  const errors = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  p.setDefaultTimeout(35000);
+  const capture = async (label) => {
+    if (process.env.V3_CAPTURES)
+      await p.screenshot({ path: process.env.V3_CAPTURES + '/' + prefix + '-' + label + '.png' });
+  };
+  try {
+    await p.goto(url + (local ? '?local&setup' : ''));
+    await p.waitForSelector('#battle-launcher[open]');
+    const changed = await deploy(p, local, capture);
+    await play(p, local, capture, changed);
+    assert.deepEqual(errors, []);
+  } catch (e) {
+    console.error(prefix, errors, (await p.locator('body').innerText()).slice(0, 550));
+    await capture('failed');
+    throw e;
+  } finally {
+    await p.close();
+  }
+}
+try {
+  for (const engine of process.argv.includes('--webkit') ? [chromium, webkit] : [chromium]) {
+    const browser = await engine.launch(
+      engine === webkit
+        ? { executablePath: process.env.WEBKIT_PATH }
+        : {
+            executablePath: process.env.CHROMIUM_PATH,
+            args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+          },
+    );
+    try {
+      await run(browser, false);
+      if (!process.argv.includes('--quick')) await run(browser, true);
+    } finally {
+      await browser.close();
+    }
+  }
+} finally {
+  await server.close();
+}

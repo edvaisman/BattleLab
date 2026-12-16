@@ -14,7 +14,7 @@ import {
   type Sides,
 } from './battleSetup.js';
 import { SetupMap } from './setupMap.js';
-import { DeploymentEditorController, DeploymentEditorView, createSetupMapProjection } from './deployment/index.js';
+import { DeploymentEditorController, DeploymentEditorView, validateFormationPlacement } from './deployment/index.js';
 import { SetupShelfStore, SetupShelfView } from './shelf/index.js';
 import type { PlayControlMode } from './command/TakeCommandController.js';
 import markup from './launcher.html?raw';
@@ -84,8 +84,9 @@ export class Launcher {
   private readonly map: SetupMap;
   private game!: ScenarioV1;
   private readonly more: string;
-  private deployController: DeploymentEditorController | null = null;
   private deployView: DeploymentEditorView | null = null;
+  private selection?: { map: string; sides: Sides; mode: string };
+  private manual = new Set<number>();
   private readonly shelfStore: SetupShelfStore;
   private readonly shelfView: SetupShelfView;
   constructor(
@@ -97,26 +98,21 @@ export class Launcher {
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;
     choices('map', new Map(boards.map((b) => [b.id, b.name])));
-    select('map').onchange = () => this.reset();
-    for (const id of ['side0', 'side1']) select(id).onchange = () => this.rules();
+    select('map').onchange = () => {
+      if (this.replaceDeployment()) this.reset();
+    };
+    for (const id of ['side0', 'side1']) select(id).onchange = () => {
+      if (this.replaceDeployment()) this.rules();
+    };
     select('mode').onchange = () => this.preview();
-    node('reset').onclick = () => this.reset(select('mode').value);
+    node('reset').onclick = () => {
+      if (this.replaceDeployment()) this.reset(select('mode').value);
+    };
     node('more').onclick = () => this.view(node('archive').hidden);
-    node('close').onclick = () => this.dialog.close();
+    node('close').onclick = () => this.deployView ? this.deployView.cancel() : this.dialog.close();
     node('go').onclick = () => this.choose(this.game, 'go');
     node('custom').onclick = () => this.choose(this.game, 'edit');
     node('deploy').onclick = () => this.toggleDeploy();
-    const mapCanvas = node<HTMLCanvasElement>('map-view');
-    mapCanvas.addEventListener('pointerdown', (ev) => {
-      if (!this.deployController) return;
-      const rect = mapCanvas.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      const terrain = this.deployController.getTerrain();
-      const proj = createSetupMapProjection(rect.width, rect.height, terrain.width, terrain.depth);
-      const { wx, wz } = proj.canvasToWorld(ev.clientX - rect.left, ev.clientY - rect.top);
-      this.deployController.moveGroup(this.deployController.selected, wx, wz);
-      this.deployView?.render();
-    });
     node('search').oninput = () => this.browse();
     this.shelfStore = new SetupShelfStore();
     this.shelfView = new SetupShelfView(node('shelf'), this.shelfStore, {
@@ -129,13 +125,17 @@ export class Launcher {
     };
     select('section').onchange = () => this.browse();
     this.dialog.oncancel = (event) => {
-      if (!node('archive').hidden) {
+      if (this.deployView) {
+        event.preventDefault();
+        this.deployView.cancel();
+      } else if (!node('archive').hidden) {
         event.preventDefault();
         this.view(false);
       }
     };
     new ResizeObserver(() => {
-      if (this.dialog.open && this.game && !node('config').hidden) this.map.draw(this.game);
+      if (this.deployView) this.deployView.redraw();
+      else if (this.dialog.open && this.game && !node('config').hidden) this.map.draw(this.game);
     }).observe(node('map-view'));
   }
   continueFrom(name: string, tick: number, restore: () => void) {
@@ -172,7 +172,8 @@ export class Launcher {
       node('more').focus({ preventScroll: true });
     } else {
       node('more').innerHTML = this.more;
-      this.preview();
+      // Visiting the archive or reopening setup must keep applied positions.
+      this.map.draw(this.game);
       select('map').focus({ preventScroll: true });
     }
   }
@@ -181,6 +182,18 @@ export class Launcher {
   }
   private get sides(): Sides {
     return [select('side0').value, select('side1').value];
+  }
+  private replaceDeployment() {
+    if (this.manual.size && this.selection && !window.confirm('Replace your applied deployment with the starting positions?')) {
+      const { map, sides, mode } = this.selection;
+      select('map').value = map;
+      select('mode').value = mode;
+      select('side0').value = sides[0];
+      select('side1').value = sides[1];
+      return false;
+    }
+    this.manual.clear();
+    return true;
   }
   private reset(mode = 'deathmatch') {
     const base = boardTemplate(this.board);
@@ -196,7 +209,21 @@ export class Launcher {
     this.preview();
   }
   private preview() {
-    this.game = newGame(this.board, this.sides, select('mode').value as GameMode);
+    const mode = select('mode').value as GameMode;
+    const game = newGame(this.board, this.sides, mode);
+    if (this.manual.size) {
+      // A new scoring mode can change the spawn sequence. Keep valid edits,
+      // and ask before replacing a deployment which no longer fits.
+      const next = structuredClone(game);
+      for (const i of this.manual) next.formations[i] = this.game.formations[i];
+      const editor = new DeploymentEditorController(next);
+      if ([...this.manual].every((i) =>
+        validateFormationPlacement(next, editor.getTerrain(), i, next.formations[i]).valid,
+      )) game.formations = next.formations;
+      else if (!this.replaceDeployment()) return;
+    }
+    this.selection = { map: this.board.id, sides: this.sides, mode };
+    this.game = game;
     node('reset').hidden = this.sides.every((key) => key === 'default');
     for (const [i, army] of this.game.armies.entries())
       select('side' + i).parentElement!.style.setProperty('--team', army.primaryColor);
@@ -212,41 +239,48 @@ export class Launcher {
       '  ·  ' +
       this.game.formations.length +
       ' groups';
-    this.closeDeploy(false);
     this.map.draw(this.game);
   }
   private toggleDeploy() {
-    if (this.deployController) {
-      if (this.deployController.isDirty && !window.confirm('Discard unsaved formation changes?')) return;
-      this.closeDeploy(true);
-      return;
-    }
+    if (this.deployView) return this.deployView.cancel();
     const panel = node('deploy-panel');
-    this.deployController = new DeploymentEditorController(this.game, {
-      onChange: (draft) => this.map.draw(draft),
+    const canvas = node<HTMLCanvasElement>('map-view');
+    const ctrl = new DeploymentEditorController(this.game, {
       onCommit: (committed) => {
+        committed.formations.forEach((f, i) => {
+          if (JSON.stringify(f) !== JSON.stringify(this.game.formations[i])) this.manual.add(i);
+        });
         this.game = committed;
-        this.closeDeploy(false);
-        this.map.draw(this.game);
+        this.closeDeploy();
       },
-      onCancel: () => this.closeDeploy(true),
+      onCancel: () => this.closeDeploy(),
     });
-    this.deployView = new DeploymentEditorView(panel, this.deployController, () =>
-      window.confirm('Discard unsaved formation changes?'),
-    );
     panel.hidden = false;
-    node('deploy').textContent = 'Close Deploy';
+    this.dialog.classList.add('deploying');
+    this.dialog.setAttribute('aria-labelledby', 'deploy-title');
+    node('deploy').setAttribute('aria-expanded', 'true');
+    this.deployView = new DeploymentEditorView(
+      panel, ctrl, canvas,
+      (draft, overlay) => this.map.draw(draft, overlay),
+      () => window.confirm('Discard unsaved formation changes?'),
+    );
   }
-  private closeDeploy(redrawOriginal: boolean) {
-    this.deployController = null;
+
+  private closeDeploy() {
+    this.deployView?.dispose();
     this.deployView = null;
+    this.dialog.classList.remove('deploying');
+    this.dialog.setAttribute('aria-labelledby', 'launch-title');
     const panel = node('deploy-panel');
     panel.hidden = true;
     panel.replaceChildren();
-    node('deploy').textContent = 'Deploy';
-    if (redrawOriginal && this.game) this.map.draw(this.game);
+    node('deploy').setAttribute('aria-expanded', 'false');
+    node('deploy').focus({ preventScroll: true });
+    this.map.draw(this.game);
   }
+
   private choose(game: ScenarioV1, action: 'go' | 'edit' | 'load') {
+    if (this.deployView) return;
     this.dialog.close();
     this.launch(game, action, action === 'load' ? 'watch' : (select('role').value as PlayControlMode));
   }

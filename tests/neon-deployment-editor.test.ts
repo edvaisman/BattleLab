@@ -1,10 +1,65 @@
 import { describe, it, expect } from 'vitest';
-import { createMission, getPresetById, parseScenarioJson } from '@battlelab/scenario-schema';
-import { BattleSimulation } from '@battlelab/simulation-core';
+import { COMMAND_STYLES, createMission, getPresetById, parseScenarioJson } from '@battlelab/scenario-schema';
+import { BattleSimulation, spawnOffsets, visitPlacement } from '@battlelab/simulation-core';
 import { DeploymentEditorController } from '../apps/web/src/deployment/DeploymentEditorController.js';
 import { createSetupMapProjection } from '../apps/web/src/deployment/DeploymentEditorView.js';
 
 describe('Deployment Editor — drag, rotate, resize & validate formations (Issue #64)', () => {
+  it('pins the displayed commander layout and places every seeded member at the previewed point', () => {
+    const base = createMission('ridge');
+    base.commanders = { version: 1, sides: [COMMAND_STYLES.Daring, COMMAND_STYLES.Cautious] };
+    const ed = new DeploymentEditorController(base);
+    const before = ed.getPlacements()[0];
+    expect(before.x).not.toBe(base.formations[0].x);
+    expect(ed.nudgeGroup(0, 7, -4).ok).toBe(true);
+    expect(ed.rotateGroup(0, 0.4935).ok).toBe(true);
+    expect(ed.resizeFrontage(0, 1.24, 'column').ok).toBe(true);
+    const preview = ed.getPlacements()[0];
+    expect(preview.x).toBeCloseTo(before.x + 7);
+    expect(preview.pinned).toBe(true);
+    const game = ed.commit().scenario!;
+    game.commanders!.sides[0] = COMMAND_STYLES.Cautious;
+    const sim = new BattleSimulation(game, false);
+    const expected: number[] = [];
+    visitPlacement(preview, spawnOffsets(game)[0], (x, z) => {
+      expected.push(Math.fround(x), Math.fround(z));
+    });
+    const actual: number[] = [];
+    for (let i = 0; i < preview.count; i++) {
+      const k = 4 * (sim.formations[0].startAgentIdx + i);
+      actual.push(sim.kinematicsA[k], sim.kinematicsA[k + 1]);
+    }
+    expect(actual).toEqual(expected);
+  });
+
+  it('rejects a collision between distant formation tips without losing redo history', () => {
+    const base = createMission('ridge');
+    const first = base.formations[0];
+    Object.assign(first, { x: 0, z: 84, shape: 'column', facing: 0 });
+    base.formations[1] = { ...first, id: 'neighbour', name: 'Neighbour', z: -84 };
+    base.formations.length = 2;
+    const ed = new DeploymentEditorController(base);
+    const offsets = spawnOffsets(base);
+    const points = base.formations.map((f, i) => {
+      const members: [number, number][] = [];
+      visitPlacement(f, offsets[i], (x, z) => {
+        members.push([x, z]);
+      });
+      return members.sort((a, b) => a[1] - b[1]);
+    });
+    const a = points[0][0],
+      b = points[1].at(-1)!;
+    expect(ed.nudgeGroup(0, 1, 0).ok).toBe(true);
+    ed.undo();
+    const attempted = ed.nudgeGroup(0, b[0] - a[0], b[1] - a[1]);
+    expect(attempted.validation.footprint.z - base.formations[1].z).toBeGreaterThan(20);
+    expect(attempted.validation.issues.map((i) => i.code)).toContain('overlap');
+    expect(ed.moveGroup(0, NaN, 0).ok).toBe(false);
+    expect(ed.isDirty).toBe(false);
+    expect(ed.redo()).toBe(true);
+    expect(ed.getPlacements()[0].x).toBe(1);
+  });
+
   it('moves, rotates, resizes frontage, undoes, commits, and spawns units where previewed', () => {
     const base = createMission('ridge');
     const origX = base.formations[0].x;

@@ -107,6 +107,42 @@ function proposal(f: FormationPlacement, t: CommanderTraits, seed: number): Form
   };
 }
 
+/** Seeded offsets for preview, placement checks and commander deployment.
+ * Never borrow the active battle's random stream. */
+export function spawnOffsets(s: ScenarioV1) {
+  const jitter: Float64Array[] = [];
+  const rng = new SeededRng(s.seed), roll = new SpawnRoll();
+  for (const { index } of spawnOrder(s)) {
+    const f = s.formations[index];
+    const offsets = new Float64Array(f.count * 2);
+    for (let i = 0; i < f.count; i++) {
+      roll.next(rng, UNIT_CATALOG[f.unitType].attackCooldown);
+      offsets[i * 2] = roll.dx;
+      offsets[i * 2 + 1] = roll.dz;
+    }
+    jitter[index] = offsets;
+  }
+  return jitter;
+}
+
+/** Iterate the exact spawn slots without constructing a second simulation.
+ * Returning false stops early. x,z are the authored points before collision. */
+export function visitPlacement(
+  f: FormationPlacement,
+  offsets: Float64Array,
+  visit: (x: number, z: number, member: number) => boolean | void,
+) {
+  const layout = placementSlots(f);
+  const facing = normalizeAngle(f.facing);
+  const c = Math.cos(facing), sn = Math.sin(facing);
+  for (let i = 0; i < f.count; i++) {
+    const x = f.x + layout.localX[i] * c + layout.localZ[i] * sn + offsets[i * 2];
+    const z = f.z - layout.localX[i] * sn + layout.localZ[i] * c + offsets[i * 2 + 1];
+    if (visit(x, z, i) === false) return false;
+  }
+  return true;
+}
+
 // A transient spatial hash uses flat cell lists, built once per setup change.
 // Negative tokens denote the original footprint, positive tokens a reserved
 // replacement. Unprocessed and pinned formations always reserve their ground.
@@ -137,29 +173,10 @@ export function resolveDeployment(s: ScenarioV1, terrain: BattlefieldTerrain): D
   const cells = new Map<number, number[]>();
   const side = 2 * Math.max(...s.formations.map((f) => UNIT_CATALOG[f.unitType].radius)) + 0.01;
   const stride = Math.ceil(terrain.width / side) + 3;
-  const jitter: Float64Array[] = [];
-  const rng = new SeededRng(s.seed),
-    roll = new SpawnRoll();
-  for (const { index } of spawnOrder(s)) {
-    const f = s.formations[index];
-    const offsets = new Float64Array(f.count * 2);
-    for (let i = 0; i < f.count; i++) {
-      roll.next(rng, UNIT_CATALOG[f.unitType].attackCooldown);
-      offsets[i * 2] = roll.dx;
-      offsets[i * 2 + 1] = roll.dz;
-    }
-    jitter[index] = offsets;
-  }
+  const jitter = spawnOffsets(s);
   function visit(f: FormationPlacement, index: number, mode: 'reserve' | 'check' | 'accept') {
-    const layout = placementSlots(f);
     const radius = UNIT_CATALOG[f.unitType].radius;
-    const facing = normalizeAngle(f.facing);
-    const c = Math.cos(facing),
-      sn = Math.sin(facing);
-    const offsets = jitter[index];
-    for (let i = 0; i < f.count; i++) {
-      const x = f.x + layout.localX[i] * c + layout.localZ[i] * sn + offsets[i * 2];
-      const z = f.z - layout.localX[i] * sn + layout.localZ[i] * c + offsets[i * 2 + 1];
+    return visitPlacement(f, jitter[index], (x, z) => {
       const p = terrain.resolveObstacles(x, z, radius, f.z, f.x);
       const cell =
         Math.floor((p.x + terrain.halfW) / side) + stride * Math.floor((p.z + terrain.halfD) / side);
@@ -170,7 +187,7 @@ export function resolveDeployment(s: ScenarioV1, terrain: BattlefieldTerrain): D
           cells.set(cell, list);
         }
         list.push(p.x, p.z, radius, mode === 'reserve' ? -index - 1 : index + 1);
-        continue;
+        return true;
       }
       if (p.hitObstacle) return false;
       for (let row = -1; row <= 1; row++)
@@ -187,8 +204,8 @@ export function resolveDeployment(s: ScenarioV1, terrain: BattlefieldTerrain): D
             if (dx * dx + dz * dz < distance * distance) return false;
           }
         }
-    }
-    return true;
+      return true;
+    });
   }
   placements.forEach((f, i) => visit(f, i, 'reserve'));
   for (let i = 0; i < n; i++) {
