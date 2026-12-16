@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "neon_b4_brass_indigo",
+  "name": "B4 · Brass and Indigo (Timed Junction)",
+  "description": "Two fictional 19th-century parade companies in two-tone coats and high shakos contest a timed road junction.",
+  "era": "Fictional 19th-century",
+  "seed": 490401,
+  "terrain": {
+    "preset": "open_plains",
+    "size": "medium",
+    "seed": 490402,
+    "hillHeight": 0.1,
+    "forestDensity": 0.05,
+    "riverWidth": 0,
+    "fortificationStrength": 0
+  },
+  "armies": [
+    {
+      "id": 0,
+      "name": "Brass Parade",
+      "factionId": "lumen_club",
+      "primaryColor": "#ca8a04",
+      "secondaryColor": "#fef9c3"
+    },
+    {
+      "id": 1,
+      "name": "Indigo Parade",
+      "factionId": "cobalt_club",
+      "primaryColor": "#1e3a8a",
+      "secondaryColor": "#dbeafe"
+    }
+  ],
+  "formations": [
+    {
+      "id": "bi_1",
+      "name": "Brass Company 1",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 20,
+      "x": -30,
+      "z": 72,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "bi_2",
+      "name": "Brass Company 2",
+      "armyId": 0,
+      "unitType": "modern_light_infantry",
+      "count": 20,
+      "x": 30,
+      "z": 72,
+      "facing": 3.141592653589793,
+      "shape": "line",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "bi_i1",
+      "name": "Indigo Company 1",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 20,
+      "x": -30,
+      "z": -72,
+      "facing": 0,
+      "shape": "line",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    },
+    {
+      "id": "bi_i2",
+      "name": "Indigo Company 2",
+      "armyId": 1,
+      "unitType": "modern_light_infantry",
+      "count": 20,
+      "x": 30,
+      "z": -72,
+      "facing": 0,
+      "shape": "line",
+      "stance": "advance",
+      "drill": "pairs",
+      "duty": "line"
+    }
+  ],
+  "mission": {
+    "version": 3,
+    "policy": 1,
+    "kind": "control",
+    "seconds": 420,
+    "sustain": 25,
+    "x": 0,
+    "z": 0,
+    "radius": 30,
+    "stock": 100,
+    "opening": "contest",
+    "district": false,
+    "orders": []
+  },
+  "historicalNote": {
+    "facts": [
+      "Fictional 19th-century ceremonial parade company avoiding all real regimental insignia."
+    ],
+    "disputed": [],
+    "reconstruction": [
+      "Visual references: 1820s-1850s municipal civic band shakos and braided two-tone parade coats (Met Costume Institute / V&A)."
+    ],
+    "abstractions": [
+      "Purely fictional ceremonial silhouettes using stock V3 foot roles."
+    ]
+  }
+}
