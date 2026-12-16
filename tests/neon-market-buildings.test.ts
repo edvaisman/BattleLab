@@ -62,7 +62,7 @@ describe('Modular MarketBuildings (Issue #27)', () => {
       expect(sim.terrain.blocks).toHaveLength(cfg.expectedBlocks);
       expect(view.buildings.count).toBe(cfg.expectedBlocks);
       expect(view.buildings.stats.drawCalls).toBeGreaterThanOrEqual(2);
-      expect(view.buildings.stats.drawCalls).toBeLessThanOrEqual(5);
+      expect(view.buildings.stats.drawCalls).toBeLessThanOrEqual(7);
       expect(view.buildings.stats.externalAssetBytes).toBe(0);
       expect(view.buildings.stats.variants.market_hall).toBeGreaterThan(0);
       expect(view.buildings.stats.variants.tiled_workshop).toBeGreaterThan(0);
@@ -77,6 +77,8 @@ describe('Modular MarketBuildings (Issue #27)', () => {
         'Cloth dyers yards': 'dyers_yard',
         'Long granaries': 'long_granary',
         'Civic halls': 'civic_hall',
+        'Raised loggia halls': 'loggia_hall',
+        'Recessed workshops': 'recessed_workshop',
       };
 
       for (const mesh of view.buildings.instancedMeshes) {

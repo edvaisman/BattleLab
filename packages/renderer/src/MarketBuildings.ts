@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { Block } from '@battlelab/terrain';
 
-export type MarketBuildingVariant = 'market_hall' | 'tiled_workshop' | 'dyers_yard' | 'long_granary' | 'civic_hall';
+export type MarketBuildingVariant = 'market_hall' | 'tiled_workshop' | 'dyers_yard' | 'long_granary' | 'civic_hall' | 'loggia_hall' | 'recessed_workshop';
 
 export interface MarketBuildingPlacement {
   index: number;
@@ -27,7 +27,7 @@ export interface MarketBuildingStats {
 
 // Restrained warm plaster/stone variation tints (high luminance so vertex colors stay natural
 // and never compete with army team colors or yellow objective rings).
-const INSTANCE_TINTS = [0xf7f1e6, 0xefe7da, 0xf4ecdf, 0xeae1d4, 0xf8f3ea] as const;
+const INSTANCE_TINTS = [0xf7f1e6, 0xefe7da, 0xf4ecdf, 0xeae1d4, 0xf8f3ea, 0xebe8e1, 0xf2e7d5, 0xe6e2da] as const;
 
 /**
  * Pure deterministic 32-bit hash derived solely from block geometry and world placement.
@@ -77,6 +77,8 @@ export function planMarketBuilding(
     'dyers_yard',
     'long_granary',
     'civic_hall',
+    'loggia_hall',
+    'recessed_workshop',
   ];
   const variant: MarketBuildingVariant = isRectangular
     ? (h & 1) === 0
@@ -586,6 +588,79 @@ export function buildCivicHallGeometry(): THREE.BufferGeometry {
   return b.build();
 }
 
+/**
+ * Raised Loggia Hall (Issue #34B): second neutral material set (pale limestone plaster,
+ * weathered slate-clay roof trim, dark timber shutters) with a raised stone loggia arcade.
+ */
+export function buildLoggiaHallGeometry(): THREE.BufferGeometry {
+  const b = new LowPolyBuilder();
+  const plinth = 0x797671;
+  const limestone = 0xe5e0d5;
+  const shutter = 0x433b33;
+  const roof = 0x73635a;
+  const trim = 0x4f453e;
+  const shadow = 0x35312d;
+
+  // Raised stone foundation + front loggia terrace
+  b.box(-0.5, -0.22, -0.5, 0.5, 0.22, 0.5, plinth, limestone);
+  // Main upper hall set back behind the raised +Z loggia walkway
+  b.box(-0.48, 0.22, -0.48, 0.48, 0.68, 0.26, limestone, limestone);
+  // Recessed loggia shadow wall
+  b.box(-0.42, 0.22, 0.25, 0.42, 0.52, 0.28, shadow, shadow);
+  // Five stone arcade piers along the raised loggia edge (+Z)
+  for (const x of [-0.46, -0.23, 0, 0.23, 0.46]) {
+    b.box(x - 0.035, 0.22, 0.42, x + 0.035, 0.66, 0.49, limestone, trim);
+  }
+  // Loggia entablature beam & dark timber shuttered upper windows on flanks
+  b.box(-0.48, 0.60, 0.40, 0.48, 0.68, 0.49, trim, limestone);
+  for (const z of [-0.26, 0.02]) {
+    b.box(-0.495, 0.36, z - 0.07, -0.475, 0.54, z + 0.07, shutter, shutter);
+    b.box(0.475, 0.36, z - 0.07, 0.495, 0.54, z + 0.07, shutter, shutter);
+  }
+  // Hipped weathered slate-clay roof with light limestone ridge trim
+  b.hippedRoof(-0.5, 0.5, -0.5, 0.5, -0.26, 0.26, 0.68, 0.98, roof, trim);
+  return b.build();
+}
+
+/**
+ * Recessed Workshop Frontage (Issue #34B): ochre-wash plaster, timber lintel bay,
+ * recessed street-facing workbench alcove, and louvered dark shutters.
+ */
+export function buildRecessedWorkshopGeometry(): THREE.BufferGeometry {
+  const b = new LowPolyBuilder();
+  const plinth = 0x766d62;
+  const ochrePlaster = 0xdfd0b7;
+  const timber = 0x4c3b2c;
+  const shutter = 0x3f362d;
+  const shadow = 0x2f2924;
+  const roof = 0x7d5846;
+  const trim = 0x4a392d;
+
+  // Full footprint plinth
+  b.box(-0.5, -0.22, -0.5, 0.5, 0.14, 0.5, plinth, plinth);
+  // Main workshop rear mass
+  b.box(-0.48, 0.14, -0.48, 0.48, 0.66, 0.28, ochrePlaster, ochrePlaster);
+  // Flanking side cheek walls framing the recessed shopfront (+Z)
+  b.box(-0.48, 0.14, 0.28, -0.34, 0.66, 0.48, ochrePlaster, ochrePlaster);
+  b.box(0.34, 0.14, 0.28, 0.48, 0.66, 0.48, ochrePlaster, ochrePlaster);
+  // Recessed timber shopfront alcove + counter + overhead lintel
+  b.box(-0.34, 0.14, 0.26, 0.34, 0.48, 0.30, shadow, shadow);
+  b.box(-0.32, 0.14, 0.30, 0.32, 0.30, 0.42, timber, ochrePlaster);
+  b.box(-0.36, 0.48, 0.28, 0.36, 0.66, 0.48, ochrePlaster, timber);
+  b.box(-0.36, 0.46, 0.44, 0.36, 0.51, 0.49, timber, timber);
+
+  // Shuttered windows on back and sides
+  for (const x of [-0.24, 0.24]) {
+    b.box(x - 0.08, 0.34, -0.495, x + 0.08, 0.52, -0.475, shutter, shutter);
+  }
+  b.box(-0.495, 0.34, -0.14, -0.475, 0.52, 0.06, shutter, shutter);
+  b.box(0.475, 0.34, -0.14, 0.495, 0.52, 0.06, shutter, shutter);
+
+  // Gable roof with second neutral roof trim
+  b.gableRoofX(-0.5, 0.5, -0.5, 0.5, 0.66, 0.98, roof, ochrePlaster, trim);
+  return b.build();
+}
+
 export function buildFallbackBuildingGeometry(): THREE.BufferGeometry {
   const b = new LowPolyBuilder();
   b.box(-0.49, -0.2, -0.49, 0.49, 0.72, 0.49, 0xcab99f, 0xb8a68c);
@@ -659,7 +734,7 @@ export class MarketBuildings {
         drawCalls: 0,
         triangles: 0,
         externalAssetBytes: 0,
-        variants: { market_hall: 0, tiled_workshop: 0, dyers_yard: 0, long_granary: 0, civic_hall: 0 },
+        variants: { market_hall: 0, tiled_workshop: 0, dyers_yard: 0, long_granary: 0, civic_hall: 0, loggia_hall: 0, recessed_workshop: 0 },
         usingFallback: false,
       };
       return;
@@ -674,6 +749,8 @@ export class MarketBuildings {
       dyers_yard: [],
       long_granary: [],
       civic_hall: [],
+      loggia_hall: [],
+      recessed_workshop: [],
     };
     for (const p of placements) byVariant[p.variant].push(p);
 
@@ -694,6 +771,8 @@ export class MarketBuildings {
         if (byVariant.dyers_yard.length) geometries.set('dyers_yard', buildDyersYardGeometry());
         if (byVariant.long_granary.length) geometries.set('long_granary', buildLongGranaryGeometry());
         if (byVariant.civic_hall.length) geometries.set('civic_hall', buildCivicHallGeometry());
+        if (byVariant.loggia_hall.length) geometries.set('loggia_hall', buildLoggiaHallGeometry());
+        if (byVariant.recessed_workshop.length) geometries.set('recessed_workshop', buildRecessedWorkshopGeometry());
       } catch {
         for (const geometry of geometries.values()) geometry.dispose();
         usingFallback = true;
@@ -732,8 +811,10 @@ export class MarketBuildings {
         dyers_yard: 'Cloth dyers yards',
         long_granary: 'Long granaries',
         civic_hall: 'Civic halls',
+        loggia_hall: 'Raised loggia halls',
+        recessed_workshop: 'Recessed workshops',
       };
-      for (const variant of ['market_hall', 'tiled_workshop', 'dyers_yard', 'long_granary', 'civic_hall'] as const) {
+      for (const variant of ['market_hall', 'tiled_workshop', 'dyers_yard', 'long_granary', 'civic_hall', 'loggia_hall', 'recessed_workshop'] as const) {
         const list = byVariant[variant];
         if (!list.length) continue;
         const geom = geometries.get(variant)!;
@@ -770,6 +851,8 @@ export class MarketBuildings {
         dyers_yard: byVariant.dyers_yard.length,
         long_granary: byVariant.long_granary.length,
         civic_hall: byVariant.civic_hall.length,
+        loggia_hall: byVariant.loggia_hall.length,
+        recessed_workshop: byVariant.recessed_workshop.length,
       },
       usingFallback,
     };

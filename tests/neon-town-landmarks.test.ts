@@ -43,7 +43,7 @@ describe('Town Neighborhood Landmarks (Issue #34A)', () => {
       expect(view.buildings.stats.variants.dyers_yard).toBeGreaterThan(0);
       expect(view.buildings.stats.variants.long_granary).toBeGreaterThan(0);
       expect(view.buildings.stats.variants.civic_hall).toBeGreaterThan(0);
-      expect(view.buildings.stats.drawCalls).toBeLessThanOrEqual(5);
+      expect(view.buildings.stats.drawCalls).toBeLessThanOrEqual(7);
 
       for (const mesh of view.buildings.instancedMeshes) {
         for (let i = 0; i < mesh.count; i++) {
