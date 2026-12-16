@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added a tested, side-relative full-board input for the general experiment.
+
 - Bellstone Watch now scores sustained occupation of four streets with a six-minute deadline. Integrated the Mongol host, Bellstone town, spectator trails and Stonebridge Fair. Added a menu for the supplied scenario packs and preserved the earlier comparisons.
 
 - Added [Bellstone Watch](content/scenarios/bellstone/README.md), nine importable crossover games for comparing the stock command trial's finite projectiles, building obstruction, woodland cover and four-squad movement.

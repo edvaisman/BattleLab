@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## General observation contract · 16 December 2026
+
+The #54 branch supplies a side-relative full-board snapshot for the general experiment with tests that isolate live state. The planner will consume this same snapshot.
+
 ## Bellstone Watch · town playtest · 16 December 2026
 
 The owner requested integration of the four new Neon packages, publication to the existing private V3 Site and a stop. The new `?mission=bellstone` game uses ward occupation, visible group assignments, the combined Marine and Mongol models, and Bellstone landmarks. [Playtest notes and earlier controls](content/scenarios/bellstone/README.md) include the reproducible `pnpm v3:town` measurements. The top menu also includes Stonebridge Fair, North Market and the original district comparisons. The optional flight overlay gets source and timing data from the regular Worker. Use `node tools/v3-panel/town-watch-smoke.mjs --webkit` after building the candidate. The game remains fictional. Physical phone checks and broader balance are open.
