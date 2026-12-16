@@ -159,7 +159,7 @@ export function shareTokens(w: BattleSimulation, s: MissionState, f: Group, carr
   const g = s.groups[f.index];
   if (
     !w.scenario.mission!.district ||
-    w.tick % 20 !== f.index % 20 ||
+    w.tick % 20 !== (f.contest?.ordinal ?? f.index) % 20 ||
     !g.released ||
     w.deployment.formations[f.index].duty !== 'relief' ||
     f.isRouting ||

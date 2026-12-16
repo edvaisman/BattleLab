@@ -31,6 +31,21 @@ export class SpawnRoll {
   }
 }
 
+/** A contest may be saved by team or in interleaved order. Keep the dense
+ * member slots in file order (selection, replay and renderer), but consume
+ * the seed in a consistent team order. Within-team order is meaningful. */
+export function spawnOrder(s: ScenarioV1) {
+  const ranks = [0, 0];
+  let next = 0;
+  const order = s.formations.map((f, index) => {
+    const start = next;
+    next += f.count;
+    return { index, start, side: f.armyId, ordinal: ranks[f.armyId]++ };
+  });
+  if (s.mission?.scoring) order.sort((a, b) => a.side - b.side);
+  return order;
+}
+
 export function placementSlots(f: FormationPlacement) {
   const layout = buildFormationSlots(f.count, f.shape, UNIT_CATALOG[f.unitType].radius);
   if (f.spacing !== undefined) {
@@ -125,14 +140,15 @@ export function resolveDeployment(s: ScenarioV1, terrain: BattlefieldTerrain): D
   const jitter: Float64Array[] = [];
   const rng = new SeededRng(s.seed),
     roll = new SpawnRoll();
-  for (const f of s.formations) {
+  for (const { index } of spawnOrder(s)) {
+    const f = s.formations[index];
     const offsets = new Float64Array(f.count * 2);
     for (let i = 0; i < f.count; i++) {
       roll.next(rng, UNIT_CATALOG[f.unitType].attackCooldown);
       offsets[i * 2] = roll.dx;
       offsets[i * 2 + 1] = roll.dz;
     }
-    jitter.push(offsets);
+    jitter[index] = offsets;
   }
   function visit(f: FormationPlacement, index: number, mode: 'reserve' | 'check' | 'accept') {
     const layout = placementSlots(f);

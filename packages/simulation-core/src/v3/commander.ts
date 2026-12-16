@@ -1,4 +1,5 @@
 import { reviewEncounter } from './encounter.js';
+import { controlWindow } from './objective.js';
 import { openTown, reviewTown } from './occupation.js';
 import { organizeTurn } from './turn.js';
 import { UNIT_CATALOG, type Mission } from '@battlelab/scenario-schema';
@@ -311,10 +312,10 @@ export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
       continue;
     }
     if (w.tick - r.observed > MAX_DISPATCH_AGE) continue;
-    // Reports for a single objective may arrive between five-second army
+    // Reports for a scoring objective may arrive between five-second army
     // reviews. Keep them until considered, resolved or expired.
     if (isArmyGeneralActive(m, side)) {
-      if (s.score.zones.length === 1) {
+      if (s.score.zones.length === 1 || s.score.controlTicks) {
         const used = h.latest[side];
         if (used?.source !== r.source || used.observed !== r.observed) waiting.push(r);
       }
@@ -341,7 +342,9 @@ export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
     const walk =
       distance2(reserve.centroidX - g.goalX, reserve.centroidZ - g.goalZ) /
       Math.max(0.5, UNIT_CATALOG[reserve.unitType].speed * 0.76);
-    if (m.seconds - w.tick / 20 > m.sustain + walk + 10) continue;
+    if (s.score.controlTicks
+      ? controlWindow(s.score, m, a, w.tick) > (walk + 10) * 20
+      : m.seconds - w.tick / 20 > m.sustain + walk + 10) continue;
     revise(
       w,
       s,

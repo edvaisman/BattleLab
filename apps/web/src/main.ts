@@ -42,7 +42,7 @@ import {
   type TerrainPreset,
   type UnitTypeId,
 } from '@battlelab/scenario-schema';
-import { BattleSimulation, FIXED_DT, LifecycleState, unpackFormationIdx, type SimSnapshot } from '@battlelab/simulation-core';
+import { BattleSimulation, controlPoints, FIXED_DT, LifecycleState, unpackFormationIdx, type SimSnapshot } from '@battlelab/simulation-core';
 import { BattleAnalytics } from '@battlelab/analytics';
 import { BattleRenderer, type CameraMode } from '@battlelab/renderer';
 import { MinimapCanvas } from './MinimapCanvas.js';
@@ -1424,7 +1424,9 @@ class BattleLabApp {
             ? 'Draw'
             : this.scenario.armies[winner === 0 ? 0 : 1].name + ' wins'
           : ev.message;
+        const control = this.sim.mission?.current.score.controlTicks;
         el<HTMLElement>('victory-summary').textContent =
+          (control ? 'Control points ' + controlPoints(control).join('–') + '\n' : '') +
           (this.sim.mission ? ev.message + '\n' : '') +
           [a0, a1]
             .map((army) => this.scenario.armies[army.armyId].name + ' · ' + sideReport(this.sim,army))

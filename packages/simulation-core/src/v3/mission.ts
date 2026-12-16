@@ -64,17 +64,21 @@ function start(w: BattleSimulation, m: Mission) {
     const f = w.formations[i],
       a = f.armyId;
     initial[a] += f.initialCount;
-    const own = places.filter((p) => p.armyId === a).sort((a, b) => a.x - b.x || a.z - b.z);
+    // Opposite columns start at mirrored depths. Use distance from the
+    // objectives to assign their lanes in the same order on either side.
+    const depth = (z: number) => m.scoring && m.kind === 'plazas' ? Math.abs(z - m.z) : z;
+    const own = places.filter((p) => p.armyId === a).sort((a, b) => a.x - b.x || depth(a.z) - depth(b.z));
     const row = Math.floor(Math.abs(place.z - m.z) / 35) % 3;
     // Derive slots using own deployment only. The opponent's formation and
     // position may be unknown. No group seeks the same point as the whole army.
     const lane = ((own.indexOf(place) + 0.5) / own.length - 0.5) * 2;
+    const home = (m.scoring && Math.sign(place.z - m.z)) || (a === 0 ? 1 : -1);
     let x = m.x + lane * m.radius * 0.87,
-      z = m.z + (a === 0 ? 1 : -1) * m.radius * (0.08 + 0.19 * row);
+      z = m.z + home * m.radius * (0.08 + 0.19 * row);
     const post = m.kind === 'plazas' ? Math.floor((lane + 1) * 2) : 0;
     if (m.kind === 'plazas') {
       x = plazaX[post] + ((own.indexOf(place) % 3) - 1) * 6;
-      z = m.z + (a === 0 ? 1 : -1) * (row - 1) * 8;
+      z = m.z + home * (row - 1) * 8;
     } else if (m.district) {
       x = m.x + lane * Math.min(m.radius * 0.65, 11);
     }
@@ -359,7 +363,10 @@ export class MissionRules {
             f.routingCount = Math.max(0, f.routingCount - 1);
             continue;
           }
-          if (m.kind !== 'deathmatch') score.present[side]++;
+          // A permanent departure is final even if the walk to the edge
+          // takes another minute. A group with a live rally can still play.
+          // Keep the original exit timing for historical continuous clocks.
+          if (m.kind !== 'deathmatch' && !(score.controlTicks && canExit)) score.present[side]++;
           continue;
         }
         if (isRecoveringOrReforming(g)) {
@@ -381,6 +388,7 @@ export class MissionRules {
           eligible++;
         }
         if (!score.zones.length) continue;
+        if (score.controlTicks && this.carried[i]) continue;
         const zi = wards
           ? wardIndex(x, z)
           : score.zones.length === 1
@@ -454,16 +462,20 @@ export class MissionRules {
     }
     const old = score.leader;
     scoreTick(score, m, s.initial, w.tick);
-    if (score.leader !== old)
+    if (score.leader !== old) {
+      const description = score.leader < 0
+        ? score.controlTicks ? 'Equal scoring rates' : 'No clear lead'
+        : w.scenario.armies[score.leader === 0 ? 0 : 1].name +
+          (score.controlTicks ? ' earns points faster' : ' leads');
       record(
         s,
         w.tick,
         -1,
         'score',
-        (score.leader < 0 ? 'No clear lead' : w.scenario.armies[score.leader === 0 ? 0 : 1].name + ' leads') +
-          ' · ' +
-          (m.kind === 'occupation' ? score.claims : score.inside).join(' / '),
+        description + ' · ' +
+          (m.kind === 'occupation' || (score.controlTicks && m.kind === 'plazas') ? score.claims : score.inside).join(' / '),
       );
+    }
     if (score.reason) {
       w.winnerArmyId = score.winner;
       record(s, w.tick, -1, 'result', resultText[score.reason]);

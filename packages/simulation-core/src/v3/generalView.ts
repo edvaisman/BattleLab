@@ -1,6 +1,6 @@
 import { MAX_DISPATCH_AGE } from './fieldState.js';
 import { MEMORY_TICKS } from './knowledge.js';
-import { inZone } from './objective.js';
+import { controlWindow, inZone, zoneQuorum } from './objective.js';
 import type { ArmyId } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 
@@ -102,6 +102,14 @@ function readBoard(world: BattleSimulation, side: ArmyId, fair: boolean) {
     },
     remaining: mission.kind === 'deathmatch' ? 0 : mission.seconds * 20 - tick,
     requiredTicks: mission.sustain * 20,
+    ...(score.controlTicks ? {
+      contest: {
+        own: score.controlTicks[side],
+        other: score.controlTicks[other],
+        arrivalWindow: controlWindow(score, mission, side, tick),
+        minimum: zoneQuorum(score),
+      },
+    } : {}),
     heldTicks: score.held,
     leader: score.leader < 0 ? 'neither' : score.leader === side ? 'own' : 'other',
     zones: score.zones.map((z) => ({

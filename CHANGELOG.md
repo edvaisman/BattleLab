@@ -4,6 +4,9 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Earn a point per second for each controlled square or circle. Both sides keep earned points through ties. The live panel, results, saves and recordings show the same score. A permanent departure stops delaying a win once the objective is secure. Recoverable groups still have time to come back.
+- Start Market District with 1,000 people per side, matched street widths and shared access to route planning. Generals compare the score, time left and commitments before sending another group. New starts correct four team assignments in the collection. Existing links and imports retain their original rules.
+
 - Start from a map and two sides. Choose an optional scenario, customize the setup or go straight to last side standing. Search the collection from the shorter menu.
 - Lead either side or watch. Give one or several groups orders, hand them back to the general, review decisions and save earlier branches. Continue a compatible session after reload. Imported setups keep their rules unless the player makes a current-rules copy.
 - Select reports-only or full-board generals independently. New menu games, shared setups and comparison links now carry the chosen controllers. Single-objective decisions now use delivered requests, observed progress and time remaining. Groups that break can recover and return. Permanent withdrawals and elimination remain distinct.

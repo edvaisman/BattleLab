@@ -62,6 +62,8 @@ export interface FormationRuntimeState {
   shape: FormationShape;
   stance: TacticalStance;
   startAgentIdx: number;
+  /** Derived once from the participating teams. Absent on legacy replays. */
+  contest?: { ordinal: number; drawStart: number };
   initialCount: number;
   aliveCount: number;
   routingCount: number;
