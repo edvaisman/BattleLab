@@ -9,6 +9,7 @@ import {
   boardTemplate,
   catalog,
   changeSetupGoal,
+  currentRulesCopy,
   loadGame,
   modeOptions,
   newGame,
@@ -44,6 +45,30 @@ describe('Battle setup', () => {
       expect(presetLink(base, first)).toBeNull();
       expect(first.seed).not.toBe(extraGame(id)!.seed);
     }
+  });
+
+  it('copies a loaded setup into command rules only on request, including authored orders', () => {
+    const input = createMission('grand');
+    input.mission!.revision = 11;
+    delete input.mission!.engine;
+    input.mission!.orders = [{ tick: 5, group: input.formations[0].id, order: 'hold' }];
+    const prior = structuredClone(input);
+    const copy = currentRulesCopy(input);
+    expect(input).toEqual(prior);
+    expect(copy.name).not.toEqual(input.name);
+    expect(copy.mission).toEqual({
+      ...prior.mission,
+      engine: 'command-v1',
+      revision: 12,
+      generals: ['fair', 'fair'],
+    });
+    expect({ ...copy, mission: prior.mission, name: prior.name }).toEqual(prior);
+    copy.formations[0].count = 1;
+    copy.mission!.orders.length = 0;
+    expect(input).toEqual(prior);
+    const old = loadGame('siege_10k')!;
+    expect(currentRulesCopy(old).mission?.generals).toEqual(['fair', 'fair']);
+    expect(old.mission).toBeUndefined();
   });
 
   it('builds every offered combination with the same validated command rules', () => {

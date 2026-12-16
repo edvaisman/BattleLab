@@ -1,5 +1,6 @@
+import { rallyReport, standingSummary } from './rallyReport.js';
 import { createOpenControlPair } from '@battlelab/renderer';
-import { changeSetupGoal } from './battleSetup.js';
+import { changeSetupGoal, currentRulesCopy } from './battleSetup.js';
 import { comparisonFor, extraGame } from './extraGames.js';
 import {
   DRILLS,
@@ -13,7 +14,6 @@ import {
   ladderSizes,
   townSizes,
   missionCards,
-  missionVariant,
   validateScenario,
   serializeScenario,
   parseScenarioJson,
@@ -240,9 +240,7 @@ export class MissionPanel {
       this.hooks.play();
     };
     el('mission-clone').onclick = () => {
-      const s = missionVariant(this.setup);
-      s.mission!.engine = 'command-v1';
-      s.name = s.name.slice(0, 89) + ' · V3';
+      const s = currentRulesCopy(this.setup);
       this.hooks.load(s);
       this.open('settings');
     };
@@ -280,6 +278,27 @@ export class MissionPanel {
     pick('engine').onchange = () => this.scenarioInfo();
     node('apply-group').onclick = () => this.edit(true);
     node('apply').onclick = () => this.edit(false);
+    node('current-copy').onclick = () => {
+      if (this.locked || !this.sim.mission) return;
+      // Orders can be queued on tick zero before the first step. Keep the
+      // actual tape, even if the editor still shows an earlier setup.
+      const portableJson = this.continuity.exportPortableReplayJson(this.sim);
+      const source = parseScenarioJson(portableJson);
+      if (!source.ok || !source.value?.mission) return say('feedback', 'Unable to copy this setup.');
+      let copy: ScenarioV1;
+      try {
+        copy = currentRulesCopy(source.value);
+      } catch (e) {
+        return say('feedback', e instanceof Error ? e.message : 'Could not prepare a copy.');
+      }
+      this.archive({
+        id: 'rules-' + this.setup.id, label: 'Original setup', divergenceTick: 0,
+        createdAtTick: 0, orders: source.value.mission.orders, portableJson,
+      });
+      this.hooks.load(copy);
+      this.show('settings');
+      say('feedback', 'Copy ready. The original is in Save for this tab.');
+    };
     node('new').onclick = () => {
       this.dialog.close();
       this.hooks.setup();
@@ -419,6 +438,16 @@ export class MissionPanel {
         ? 'Command trial · 3.' + RULES_REVISION + ' · ' + (import.meta.env.VITE_BUILD_REVISION || 'local')
         : 'BattleLab  /  V3 playtest',
     );
+    const m = s.mission!;
+    node('copy-options').hidden = trial && m.revision === RULES_REVISION && !!m.generals;
+    if (!node('copy-options').hidden) {
+      const description = m.revision !== RULES_REVISION
+        ? (m.revision ? 'Setup from 3.' + m.revision : 'Earlier setup') + ' · Rallying is off.'
+        : !trial ? 'This setup uses the marker rules.' : 'This setup uses local commanders.';
+      say('compatibility', description +
+        ' Try the command rules with rallying and ' + (m.generals ? 'your chosen' : 'reports-only') +
+        ' generals. The copy keeps the seed, sides, objective and dated orders. Find the original in Save for this tab.');
+    }
     node('command').hidden = !trial;
     node('general-decisions').hidden = true;
     pick('engine').value = s.mission?.engine ?? 'fixture';
@@ -513,7 +542,7 @@ export class MissionPanel {
     const standing = m.kind === 'deathmatch';
     const metric = standing ? s.present : town || plazas ? s.claims : exiting ? s.withdrawn : m.kind === 'passage' ? s.arrived : s.inside;
     const contested = town ? s.zones.filter((z) => z.ward!.groups.every(Boolean)).length : 0;
-    const summary = standing ? s.present.map(count).join(' · ') + ' active' : town
+    const summary = standing ? standingSummary(state) : town
       ? s.claims[0] + '/4 wards' + (s.held ? ' · ' + clock(s.held) : '')
       : m.kind === 'passage'
         ? count(s.arrived[0]) + ' / ' + count(Math.ceil(state.initial[0] / 2)) + ' reached'
@@ -558,6 +587,9 @@ export class MissionPanel {
           ' inside, one fifth of the smaller remaining side.'
         : '';
     say('rule', s.reason ? compact + '. ' + resultText[s.reason] : explain(m, armies) + key + minimum);
+    const rallies = rallyReport(state, armies);
+    node('rallies').hidden = !rallies;
+    say('rallies', rallies);
     if (state.command) {
       const h = state.command;
       const gd = state.generalDecision;
@@ -849,6 +881,8 @@ export class MissionPanel {
               : g.rally.phase === 'withdrawn'
                 ? 'Permanently withdrew'
                 : 'Rejoined (' + g.rally.rejoins + ')';
+      if (g.rally.reason) stats[g.rally.phase === 'withdrawn' ? 'Withdrawal' : 'Last break'] = g.rally.reason;
+      if (g.rally.rejoinedAt > 0) stats['Last return'] = clock(g.rally.rejoinedAt);
     }
     if (g.preceding >= 0) stats['In queue behind'] = w.formations[g.preceding].name;
     const list = node('stats');

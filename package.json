@@ -20,6 +20,7 @@
     "v3:smoke": "node tools/v3-smoke.mjs --root",
     "v3:take-command:smoke": "node tools/v3-panel/take-command-smoke.mjs",
     "v3:setup:smoke": "node tools/v3-panel/launcher-smoke.mjs",
+    "v3:rally:check": "node --import tsx tools/v3-panel/rally-check.ts",
     "v3:setup:check": "node --import tsx tools/v3-panel/setup-check.ts",
     "v3:cases": "node --expose-gc --import tsx tools/v3-lab/run.ts",
     "v3:behavior": "node --import tsx tools/v3-panel/intent.ts --verify",

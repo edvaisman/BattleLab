@@ -3,6 +3,7 @@ import {
   getPresetById,
   isMissionId,
   missionCards,
+  missionVariant,
   MISSION_NAMES,
   RULES_REVISION,
   SCENARIO_PRESETS,
@@ -44,6 +45,20 @@ export function loadGame(id: string) {
     return game;
   }
   return extraGame(id) ?? getPresetById(id) ?? undefined;
+}
+
+/** Explicit opt-in for older setups and comparison fixtures. Never invoked
+ * by import, checkpoint recovery, or shared links. Keep timed orders intact. */
+export function currentRulesCopy(source: ScenarioV1) {
+  const game = missionVariant(source);
+  const m = game.mission!;
+  game.name = game.name.slice(0, 100) + ' · Rules 3.' + RULES_REVISION;
+  m.engine = 'command-v1';
+  m.revision = RULES_REVISION;
+  m.generals ??= ['fair', 'fair'];
+  const result = validateScenario(game);
+  if (!result.ok || !result.value) throw new Error(result.errors.join(' '));
+  return result.value;
 }
 
 export const boards = [

@@ -1,3 +1,4 @@
+import { sideReport } from './rallyReport.js';
 import { FormationRoster } from './FormationRoster';
 import { Sound } from './sound.js';
 import { Library } from './library.js';
@@ -1415,19 +1416,7 @@ class BattleLabApp {
         el<HTMLElement>('victory-summary').textContent =
           (this.sim.mission ? ev.message + '\n' : '') +
           [a0, a1]
-            .map(
-              (army) =>
-                this.scenario.armies[army.armyId].name +
-                ' · ' +
-                army.fighting +
-                ' active, ' +
-                army.routing +
-                ' falling back, ' +
-                army.withdrawn +
-                ' withdrew, ' +
-                army.casualties +
-                ' lost',
-            )
+            .map((army) => this.scenario.armies[army.armyId].name + ' · ' + sideReport(this.sim,army))
             .join('\n') +
           '\nElapsed ' +
           formatTime(this.sim.time);
@@ -1470,15 +1459,7 @@ class BattleLabApp {
       const here = army.alive - army.withdrawn;
       const readout = el<HTMLElement>('army' + army.armyId + '-count');
       readout.textContent = here.toLocaleString();
-      readout.title =
-        army.fighting +
-        ' active, ' +
-        army.routing +
-        ' falling back, ' +
-        army.withdrawn +
-        ' withdrew, ' +
-        army.casualties +
-        ' lost';
+      readout.title = sideReport(this.sim,army);
       el<HTMLElement>('balance-bar-' + army.armyId).style.width = (here / onField) * 100 + '%';
     }
     el<HTMLElement>('sim-clock').textContent = formatTime(this.sim.time);

@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { parseScenarioJson, serializeScenario } from '@battlelab/scenario-schema';
+import { rallyReport, standingSummary, sideReport } from '../apps/web/src/rallyReport.js';
 import { boards, newGame } from '../apps/web/src/battleSetup.js';
 import { fairGeneralView, generalView } from '../packages/simulation-core/src/v3/generalView.js';
 import { MEMORY_TICKS } from '../packages/simulation-core/src/v3/knowledge.js';
@@ -79,6 +80,10 @@ it('returns groups on both sides to active play after natural retreats', () => {
   const w = new BattleSimulation(newGame(boards[0], ['default', 'default'], 'deathmatch'), false);
   const state = w.mission!.current;
   const pending = new Map<number, number>();
+  const names = w.scenario.armies.map((a) => a.name);
+  let sawRanks = false;
+  expect(rallyReport(state, names)).toBe('');
+  expect(standingSummary(state)).toContain('active');
   const back = [0, 0],
     acted = [0, 0];
   while (w.tick < 6000 && w.winnerArmyId < 0) {
@@ -87,6 +92,13 @@ it('returns groups on both sides to active play after natural retreats', () => {
       const g = state.groups[f.index];
       const r = g.rally!;
       const actions = g.stats.close + g.stats.spent;
+      if (r.reformedAt === w.tick && !sawRanks) {
+        const army = w.getArmySummaries()[f.armyId];
+        expect(rallyReport(state, names)).toContain('re-forming');
+        expect(sideReport(w, army)).toContain(state.score.present[f.armyId] + ' active, ');
+        expect(sideReport(w, army)).toContain('re-forming');
+        sawRanks = true;
+      }
       if (r.rejoinedAt === w.tick) {
         expect(r.recoverAt).toBeGreaterThan(r.brokenAt);
         expect(r.reformedAt).toBeGreaterThan(r.recoverAt);
@@ -105,6 +117,8 @@ it('returns groups on both sides to active play after natural retreats', () => {
     }
   }
   expect(state.score.reason).toBe('last-standing');
+  expect(sawRanks).toBe(true);
+  expect(rallyReport(state, names)).toContain('returns from');
   expect(back).toEqual(state.rallyCounts!.returned);
   expect(acted[0]).toBeGreaterThan(0);
   expect(acted[1]).toBeGreaterThan(0);

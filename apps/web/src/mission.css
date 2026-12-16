@@ -558,3 +558,5 @@
     padding: 10px var(--pad);
   }
 }
+
+#mission-panel #m-rallies { white-space: pre-line; }
