@@ -1,0 +1,1672 @@
+{
+  "weightsSha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+  "duplicateMatch": true,
+  "wrongSeed": {
+    "side": 0,
+    "index": 1,
+    "tick": 320,
+    "field": "sampledAction",
+    "expected": 4,
+    "actual": 1
+  },
+  "negativeControl": {
+    "caughtMutation": true,
+    "firstMismatch": {
+      "side": 0,
+      "index": 0,
+      "tick": 20,
+      "field": "reward",
+      "expected": 0.01206250000000001,
+      "actual": 0.059479166666666645
+    }
+  },
+  "games": [
+    {
+      "id": "neon_salt_plain_standard",
+      "missionKind": "control",
+      "pointScoring": true,
+      "seed": 15400000,
+      "sampleSeed": 15400900,
+      "winner": 1,
+      "reason": "alone",
+      "endTick": 2041,
+      "terminalOffGrid": true,
+      "finalPotential": 0.0071875,
+      "terminalPrize": -1,
+      "exactMatch": true,
+      "firstMismatch": null,
+      "maxRewardAbsError": 0,
+      "maxLogitAbsError": 0,
+      "maxMemoryAbsError": 0,
+      "undiscountedZeroSumGap": 0,
+      "discountedZeroSumGap": 0.025245167,
+      "seats": [
+        {
+          "side": 0,
+          "decisions": 14,
+          "emptyPath": false,
+          "transitions": [
+            {
+              "tick": 20,
+              "sampled": 0,
+              "choices": 4,
+              "reward": 0.01206250000000001,
+              "calculated": 0.01206250000000001
+            },
+            {
+              "tick": 320,
+              "sampled": 1,
+              "choices": 5,
+              "reward": 0.059479166666666645,
+              "calculated": 0.059479166666666645
+            },
+            {
+              "tick": 420,
+              "sampled": 1,
+              "choices": 4,
+              "reward": 0.07000000000000005,
+              "calculated": 0.07000000000000005
+            },
+            {
+              "tick": 720,
+              "sampled": 4,
+              "choices": 5,
+              "reward": 0.027083333333333265,
+              "calculated": 0.027083333333333265
+            },
+            {
+              "tick": 820,
+              "sampled": 2,
+              "choices": 4,
+              "reward": 0.06083333333333335,
+              "calculated": 0.06083333333333335
+            },
+            {
+              "tick": 920,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.03166666666666673,
+              "calculated": 0.03166666666666673
+            },
+            {
+              "tick": 1120,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0.015833333333333255,
+              "calculated": 0.015833333333333255
+            },
+            {
+              "tick": 1220,
+              "sampled": 1,
+              "choices": 4,
+              "reward": 0.004583333333333384,
+              "calculated": 0.004583333333333384
+            },
+            {
+              "tick": 1320,
+              "sampled": 2,
+              "choices": 3,
+              "reward": 0.004583333333333273,
+              "calculated": 0.004583333333333273
+            },
+            {
+              "tick": 1420,
+              "sampled": 1,
+              "choices": 3,
+              "reward": -0.0086666666666666,
+              "calculated": -0.0086666666666666
+            },
+            {
+              "tick": 1520,
+              "sampled": 2,
+              "choices": 3,
+              "reward": -0.06083333333333332,
+              "calculated": -0.06083333333333332
+            },
+            {
+              "tick": 1620,
+              "sampled": 2,
+              "choices": 3,
+              "reward": -0.07208333333333336,
+              "calculated": -0.07208333333333336
+            },
+            {
+              "tick": 1720,
+              "sampled": 2,
+              "choices": 3,
+              "reward": -0.115,
+              "calculated": -0.115
+            },
+            {
+              "tick": 2020,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -1.0223541666666667,
+              "calculated": -1.0223541666666667
+            }
+          ],
+          "firstTick": 20,
+          "lastTick": 2020,
+          "maxGapTicks": 300,
+          "undiscountedSum": -0.9928125,
+          "uncreditedBeforeFirst": 0,
+          "creditedAfterLast": -1.022354167,
+          "discountedReturnFromFirst": -0.883753256,
+          "expectedUndiscountedFromPotential": -0.9928125
+        },
+        {
+          "side": 1,
+          "decisions": 12,
+          "emptyPath": false,
+          "transitions": [
+            {
+              "tick": 20,
+              "sampled": 0,
+              "choices": 4,
+              "reward": -0.01206250000000001,
+              "calculated": -0.01206250000000001
+            },
+            {
+              "tick": 320,
+              "sampled": 2,
+              "choices": 5,
+              "reward": -0.059479166666666645,
+              "calculated": -0.059479166666666645
+            },
+            {
+              "tick": 420,
+              "sampled": 1,
+              "choices": 4,
+              "reward": -0.03166666666666669,
+              "calculated": -0.03166666666666669
+            },
+            {
+              "tick": 620,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.03833333333333336,
+              "calculated": -0.03833333333333336
+            },
+            {
+              "tick": 720,
+              "sampled": 2,
+              "choices": 4,
+              "reward": -0.027083333333333265,
+              "calculated": -0.027083333333333265
+            },
+            {
+              "tick": 820,
+              "sampled": 2,
+              "choices": 3,
+              "reward": -0.06083333333333335,
+              "calculated": -0.06083333333333335
+            },
+            {
+              "tick": 920,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.027083333333333348,
+              "calculated": -0.027083333333333348
+            },
+            {
+              "tick": 1020,
+              "sampled": 2,
+              "choices": 3,
+              "reward": -0.004583333333333384,
+              "calculated": -0.004583333333333384
+            },
+            {
+              "tick": 1120,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.015833333333333255,
+              "calculated": -0.015833333333333255
+            },
+            {
+              "tick": 1220,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.009166666666666656,
+              "calculated": -0.009166666666666656
+            },
+            {
+              "tick": 1420,
+              "sampled": 0,
+              "choices": 3,
+              "reward": 0.0086666666666666,
+              "calculated": 0.0086666666666666
+            },
+            {
+              "tick": 1520,
+              "sampled": 2,
+              "choices": 3,
+              "reward": 1.2702708333333335,
+              "calculated": 1.2702708333333335
+            }
+          ],
+          "firstTick": 20,
+          "lastTick": 1520,
+          "maxGapTicks": 300,
+          "undiscountedSum": 0.9928125,
+          "uncreditedBeforeFirst": 0,
+          "creditedAfterLast": 1.270270833,
+          "discountedReturnFromFirst": 0.908998423,
+          "expectedUndiscountedFromPotential": 0.9928125
+        }
+      ],
+      "trajectoryDigest": "c71727070535f563"
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "missionKind": "control",
+      "pointScoring": true,
+      "seed": 15400001,
+      "sampleSeed": 15400901,
+      "winner": 0,
+      "reason": "alone",
+      "endTick": 1594,
+      "terminalOffGrid": true,
+      "finalPotential": 0.565020833,
+      "terminalPrize": 1,
+      "exactMatch": true,
+      "firstMismatch": null,
+      "maxRewardAbsError": 0,
+      "maxLogitAbsError": 0,
+      "maxMemoryAbsError": 0,
+      "undiscountedZeroSumGap": 0,
+      "discountedZeroSumGap": 0.000474126,
+      "seats": [
+        {
+          "side": 0,
+          "decisions": 11,
+          "emptyPath": false,
+          "transitions": [
+            {
+              "tick": 20,
+              "sampled": 0,
+              "choices": 4,
+              "reward": 0.03456250000000003,
+              "calculated": 0.03456250000000003
+            },
+            {
+              "tick": 320,
+              "sampled": 3,
+              "choices": 4,
+              "reward": 0.09458333333333335,
+              "calculated": 0.09458333333333335
+            },
+            {
+              "tick": 420,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0.14874999999999997,
+              "calculated": 0.14874999999999997
+            },
+            {
+              "tick": 720,
+              "sampled": 1,
+              "choices": 4,
+              "reward": 0.03833333333333333,
+              "calculated": 0.03833333333333333
+            },
+            {
+              "tick": 820,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.00666666666666671,
+              "calculated": -0.00666666666666671
+            },
+            {
+              "tick": 920,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0.004583333333333384,
+              "calculated": 0.004583333333333384
+            },
+            {
+              "tick": 1020,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.027083333333333348,
+              "calculated": 0.027083333333333348
+            },
+            {
+              "tick": 1120,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.04958333333333331,
+              "calculated": 0.04958333333333331
+            },
+            {
+              "tick": 1220,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.04958333333333337,
+              "calculated": 0.04958333333333337
+            },
+            {
+              "tick": 1320,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.04291666666666666,
+              "calculated": 0.04291666666666666
+            },
+            {
+              "tick": 1520,
+              "sampled": 2,
+              "choices": 3,
+              "reward": 1.0817083333333333,
+              "calculated": 1.0817083333333333
+            }
+          ],
+          "firstTick": 20,
+          "lastTick": 1520,
+          "maxGapTicks": 300,
+          "undiscountedSum": 1.565020833,
+          "uncreditedBeforeFirst": 0,
+          "creditedAfterLast": 1.081708333,
+          "discountedReturnFromFirst": 1.471459352,
+          "expectedUndiscountedFromPotential": 1.565020833
+        },
+        {
+          "side": 1,
+          "decisions": 14,
+          "emptyPath": false,
+          "transitions": [
+            {
+              "tick": 20,
+              "sampled": 0,
+              "choices": 4,
+              "reward": -0.03456250000000003,
+              "calculated": -0.03456250000000003
+            },
+            {
+              "tick": 320,
+              "sampled": 4,
+              "choices": 5,
+              "reward": -0.09458333333333335,
+              "calculated": -0.09458333333333335
+            },
+            {
+              "tick": 420,
+              "sampled": 5,
+              "choices": 6,
+              "reward": -0.08333333333333329,
+              "calculated": -0.08333333333333329
+            },
+            {
+              "tick": 520,
+              "sampled": 2,
+              "choices": 4,
+              "reward": -0.03833333333333333,
+              "calculated": -0.03833333333333333
+            },
+            {
+              "tick": 620,
+              "sampled": 1,
+              "choices": 3,
+              "reward": -0.027083333333333348,
+              "calculated": -0.027083333333333348
+            },
+            {
+              "tick": 720,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.03833333333333333,
+              "calculated": -0.03833333333333333
+            },
+            {
+              "tick": 820,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.00666666666666671,
+              "calculated": 0.00666666666666671
+            },
+            {
+              "tick": 920,
+              "sampled": 0,
+              "choices": 3,
+              "reward": -0.004583333333333384,
+              "calculated": -0.004583333333333384
+            },
+            {
+              "tick": 1020,
+              "sampled": 0,
+              "choices": 4,
+              "reward": -0.027083333333333348,
+              "calculated": -0.027083333333333348
+            },
+            {
+              "tick": 1120,
+              "sampled": 0,
+              "choices": 3,
+              "reward": -0.04958333333333331,
+              "calculated": -0.04958333333333331
+            },
+            {
+              "tick": 1220,
+              "sampled": 0,
+              "choices": 4,
+              "reward": -0.04958333333333337,
+              "calculated": -0.04958333333333337
+            },
+            {
+              "tick": 1320,
+              "sampled": 3,
+              "choices": 4,
+              "reward": -0.038333333333333275,
+              "calculated": -0.038333333333333275
+            },
+            {
+              "tick": 1420,
+              "sampled": 1,
+              "choices": 3,
+              "reward": -0.004583333333333384,
+              "calculated": -0.004583333333333384
+            },
+            {
+              "tick": 1520,
+              "sampled": 1,
+              "choices": 3,
+              "reward": -1.0817083333333333,
+              "calculated": -1.0817083333333333
+            }
+          ],
+          "firstTick": 20,
+          "lastTick": 1520,
+          "maxGapTicks": 300,
+          "undiscountedSum": -1.565020833,
+          "uncreditedBeforeFirst": 0,
+          "creditedAfterLast": -1.081708333,
+          "discountedReturnFromFirst": -1.470985226,
+          "expectedUndiscountedFromPotential": -1.565020833
+        }
+      ],
+      "trajectoryDigest": "ef49900b5369c572"
+    },
+    {
+      "id": "v3_district",
+      "missionKind": "plazas",
+      "pointScoring": true,
+      "seed": 15400000,
+      "sampleSeed": 15400910,
+      "winner": 1,
+      "reason": "alone",
+      "endTick": 3714,
+      "terminalOffGrid": true,
+      "finalPotential": -0.484747917,
+      "terminalPrize": -1,
+      "exactMatch": true,
+      "firstMismatch": null,
+      "maxRewardAbsError": 0,
+      "maxLogitAbsError": 0,
+      "maxMemoryAbsError": 0,
+      "undiscountedZeroSumGap": 0,
+      "discountedZeroSumGap": -0.056079756,
+      "seats": [
+        {
+          "side": 0,
+          "decisions": 22,
+          "emptyPath": false,
+          "transitions": [
+            {
+              "tick": 20,
+              "sampled": 0,
+              "choices": 5,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 120,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 220,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 320,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 420,
+              "sampled": 3,
+              "choices": 6,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 520,
+              "sampled": 5,
+              "choices": 6,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 620,
+              "sampled": 0,
+              "choices": 6,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 720,
+              "sampled": 1,
+              "choices": 6,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 820,
+              "sampled": 3,
+              "choices": 5,
+              "reward": -0.004500000000000004,
+              "calculated": -0.004500000000000004
+            },
+            {
+              "tick": 920,
+              "sampled": 0,
+              "choices": 5,
+              "reward": -0.003149999999999953,
+              "calculated": -0.003149999999999953
+            },
+            {
+              "tick": 1020,
+              "sampled": 0,
+              "choices": 5,
+              "reward": -0.0040500000000000536,
+              "calculated": -0.0040500000000000536
+            },
+            {
+              "tick": 1120,
+              "sampled": 1,
+              "choices": 4,
+              "reward": 0.0008291666666666638,
+              "calculated": 0.0008291666666666638
+            },
+            {
+              "tick": 1220,
+              "sampled": 0,
+              "choices": 4,
+              "reward": -0.010669791666666671,
+              "calculated": -0.010669791666666671
+            },
+            {
+              "tick": 1320,
+              "sampled": 0,
+              "choices": 5,
+              "reward": -0.013991666666666614,
+              "calculated": -0.013991666666666614
+            },
+            {
+              "tick": 1420,
+              "sampled": 0,
+              "choices": 5,
+              "reward": -0.017010416666666722,
+              "calculated": -0.017010416666666722
+            },
+            {
+              "tick": 1520,
+              "sampled": 0,
+              "choices": 5,
+              "reward": -0.017202083333333326,
+              "calculated": -0.017202083333333326
+            },
+            {
+              "tick": 1620,
+              "sampled": 0,
+              "choices": 5,
+              "reward": -0.023928124999999953,
+              "calculated": -0.023928124999999953
+            },
+            {
+              "tick": 1720,
+              "sampled": 0,
+              "choices": 5,
+              "reward": -0.0338958333333334,
+              "calculated": -0.0338958333333334
+            },
+            {
+              "tick": 1820,
+              "sampled": 2,
+              "choices": 3,
+              "reward": -0.02788437499999996,
+              "calculated": -0.02788437499999996
+            },
+            {
+              "tick": 2120,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0.0031812499999999966,
+              "calculated": 0.0031812499999999966
+            },
+            {
+              "tick": 2320,
+              "sampled": 1,
+              "choices": 3,
+              "reward": -0.010370833333333357,
+              "calculated": -0.010370833333333357
+            },
+            {
+              "tick": 2420,
+              "sampled": 3,
+              "choices": 4,
+              "reward": -1.3221052083333333,
+              "calculated": -1.3221052083333333
+            }
+          ],
+          "firstTick": 20,
+          "lastTick": 2420,
+          "maxGapTicks": 300,
+          "undiscountedSum": -1.484747917,
+          "uncreditedBeforeFirst": 0,
+          "creditedAfterLast": -1.322105208,
+          "discountedReturnFromFirst": -1.322688265,
+          "expectedUndiscountedFromPotential": -1.484747917
+        },
+        {
+          "side": 1,
+          "decisions": 26,
+          "emptyPath": false,
+          "transitions": [
+            {
+              "tick": 20,
+              "sampled": 0,
+              "choices": 5,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 120,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 620,
+              "sampled": 0,
+              "choices": 5,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 720,
+              "sampled": 0,
+              "choices": 5,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 820,
+              "sampled": 4,
+              "choices": 5,
+              "reward": 0.004500000000000004,
+              "calculated": 0.004500000000000004
+            },
+            {
+              "tick": 920,
+              "sampled": 4,
+              "choices": 5,
+              "reward": 0.003149999999999953,
+              "calculated": 0.003149999999999953
+            },
+            {
+              "tick": 1020,
+              "sampled": 3,
+              "choices": 5,
+              "reward": 0.0040500000000000536,
+              "calculated": 0.0040500000000000536
+            },
+            {
+              "tick": 1120,
+              "sampled": 3,
+              "choices": 5,
+              "reward": -0.0008291666666666638,
+              "calculated": -0.0008291666666666638
+            },
+            {
+              "tick": 1220,
+              "sampled": 0,
+              "choices": 3,
+              "reward": 0.010669791666666671,
+              "calculated": 0.010669791666666671
+            },
+            {
+              "tick": 1320,
+              "sampled": 0,
+              "choices": 3,
+              "reward": 0.013991666666666614,
+              "calculated": 0.013991666666666614
+            },
+            {
+              "tick": 1420,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0.017010416666666722,
+              "calculated": 0.017010416666666722
+            },
+            {
+              "tick": 1520,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.017202083333333326,
+              "calculated": 0.017202083333333326
+            },
+            {
+              "tick": 1620,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0.057823958333333356,
+              "calculated": 0.057823958333333356
+            },
+            {
+              "tick": 1820,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.014891666666666609,
+              "calculated": 0.014891666666666609
+            },
+            {
+              "tick": 1920,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.0030718750000000017,
+              "calculated": 0.0030718750000000017
+            },
+            {
+              "tick": 2020,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.009920833333333351,
+              "calculated": 0.009920833333333351
+            },
+            {
+              "tick": 2120,
+              "sampled": 0,
+              "choices": 3,
+              "reward": -0.0031812499999999966,
+              "calculated": -0.0031812499999999966
+            },
+            {
+              "tick": 2320,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.03860416666666666,
+              "calculated": 0.03860416666666666
+            },
+            {
+              "tick": 2620,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.07527499999999998,
+              "calculated": 0.07527499999999998
+            },
+            {
+              "tick": 2920,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.025640625000000028,
+              "calculated": 0.025640625000000028
+            },
+            {
+              "tick": 3020,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.0310604166666667,
+              "calculated": 0.0310604166666667
+            },
+            {
+              "tick": 3120,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.022091666666666676,
+              "calculated": 0.022091666666666676
+            },
+            {
+              "tick": 3220,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.022991666666666633,
+              "calculated": 0.022991666666666633
+            },
+            {
+              "tick": 3320,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.032895833333333346,
+              "calculated": 0.032895833333333346
+            },
+            {
+              "tick": 3420,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.02526250000000002,
+              "calculated": 0.02526250000000002
+            },
+            {
+              "tick": 3520,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 1.0586541666666667,
+              "calculated": 1.0586541666666667
+            }
+          ],
+          "firstTick": 20,
+          "lastTick": 3520,
+          "maxGapTicks": 500,
+          "undiscountedSum": 1.484747917,
+          "uncreditedBeforeFirst": 0,
+          "creditedAfterLast": 1.058654167,
+          "discountedReturnFromFirst": 1.266608509,
+          "expectedUndiscountedFromPotential": 1.484747917
+        }
+      ],
+      "trajectoryDigest": "515a1a253c365772"
+    },
+    {
+      "id": "v3_court",
+      "missionKind": "hold",
+      "pointScoring": false,
+      "seed": 15400000,
+      "sampleSeed": 15400920,
+      "winner": 1,
+      "reason": "denied",
+      "endTick": 3600,
+      "terminalOffGrid": false,
+      "finalPotential": -0.15,
+      "terminalPrize": -1,
+      "exactMatch": true,
+      "firstMismatch": null,
+      "maxRewardAbsError": 0,
+      "maxLogitAbsError": 0,
+      "maxMemoryAbsError": 0,
+      "undiscountedZeroSumGap": -0.01875,
+      "discountedZeroSumGap": 0.010252504,
+      "seats": [
+        {
+          "side": 0,
+          "decisions": 25,
+          "emptyPath": false,
+          "transitions": [
+            {
+              "tick": 520,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 720,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 820,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.018749999999999985,
+              "calculated": -0.018749999999999985
+            },
+            {
+              "tick": 920,
+              "sampled": 0,
+              "choices": 2,
+              "reward": -4.85722573273506e-17,
+              "calculated": -4.85722573273506e-17
+            },
+            {
+              "tick": 1120,
+              "sampled": 3,
+              "choices": 5,
+              "reward": -0.018749999999999985,
+              "calculated": -0.018749999999999985
+            },
+            {
+              "tick": 1220,
+              "sampled": 2,
+              "choices": 4,
+              "reward": 4.85722573273506e-17,
+              "calculated": 4.85722573273506e-17
+            },
+            {
+              "tick": 1320,
+              "sampled": 2,
+              "choices": 3,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 1420,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 1520,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.01875000000000003,
+              "calculated": -0.01875000000000003
+            },
+            {
+              "tick": 1620,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.018749999999999982,
+              "calculated": -0.018749999999999982
+            },
+            {
+              "tick": 1720,
+              "sampled": 2,
+              "choices": 3,
+              "reward": -0.01875000000000003,
+              "calculated": -0.01875000000000003
+            },
+            {
+              "tick": 1820,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.01874999999999999,
+              "calculated": -0.01874999999999999
+            },
+            {
+              "tick": 1920,
+              "sampled": 2,
+              "choices": 3,
+              "reward": 0.03750000000000002,
+              "calculated": 0.03750000000000002
+            },
+            {
+              "tick": 2020,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 2120,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.018749999999999982,
+              "calculated": 0.018749999999999982
+            },
+            {
+              "tick": 2220,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.03750000000000001,
+              "calculated": -0.03750000000000001
+            },
+            {
+              "tick": 2320,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 2420,
+              "sampled": 2,
+              "choices": 3,
+              "reward": 0.018749999999999975,
+              "calculated": 0.018749999999999975
+            },
+            {
+              "tick": 2520,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.07499999999999998,
+              "calculated": -0.07499999999999998
+            },
+            {
+              "tick": 2720,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.018750000000000044,
+              "calculated": 0.018750000000000044
+            },
+            {
+              "tick": 2820,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -2.7755575615628914e-17,
+              "calculated": -2.7755575615628914e-17
+            },
+            {
+              "tick": 3020,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.01874999999999999,
+              "calculated": -0.01874999999999999
+            },
+            {
+              "tick": 3120,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.03750000000000002,
+              "calculated": 0.03750000000000002
+            },
+            {
+              "tick": 3420,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.03749999999999999,
+              "calculated": -0.03749999999999999
+            },
+            {
+              "tick": 3520,
+              "sampled": 0,
+              "choices": 3,
+              "reward": -1,
+              "calculated": -1
+            }
+          ],
+          "firstTick": 520,
+          "lastTick": 3520,
+          "maxGapTicks": 300,
+          "undiscountedSum": -1.15,
+          "uncreditedBeforeFirst": 0,
+          "creditedAfterLast": -1,
+          "discountedReturnFromFirst": -1.000079328,
+          "expectedUndiscountedFromPotential": -1.15
+        },
+        {
+          "side": 1,
+          "decisions": 21,
+          "emptyPath": false,
+          "transitions": [
+            {
+              "tick": 920,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.018750000000000034,
+              "calculated": 0.018750000000000034
+            },
+            {
+              "tick": 1020,
+              "sampled": 1,
+              "choices": 3,
+              "reward": -0.018749999999999985,
+              "calculated": -0.018749999999999985
+            },
+            {
+              "tick": 1120,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0.018749999999999937,
+              "calculated": 0.018749999999999937
+            },
+            {
+              "tick": 1320,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 1420,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 1520,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.01875000000000003,
+              "calculated": 0.01875000000000003
+            },
+            {
+              "tick": 1620,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.018749999999999982,
+              "calculated": 0.018749999999999982
+            },
+            {
+              "tick": 1720,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.01875000000000003,
+              "calculated": 0.01875000000000003
+            },
+            {
+              "tick": 1820,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.01874999999999999,
+              "calculated": 0.01874999999999999
+            },
+            {
+              "tick": 1920,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.03750000000000002,
+              "calculated": -0.03750000000000002
+            },
+            {
+              "tick": 2020,
+              "sampled": 1,
+              "choices": 3,
+              "reward": -0.018749999999999982,
+              "calculated": -0.018749999999999982
+            },
+            {
+              "tick": 2220,
+              "sampled": 2,
+              "choices": 3,
+              "reward": 0.03750000000000001,
+              "calculated": 0.03750000000000001
+            },
+            {
+              "tick": 2320,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 2420,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.018749999999999975,
+              "calculated": -0.018749999999999975
+            },
+            {
+              "tick": 2520,
+              "sampled": 2,
+              "choices": 3,
+              "reward": 0.03749999999999999,
+              "calculated": 0.03749999999999999
+            },
+            {
+              "tick": 2620,
+              "sampled": 3,
+              "choices": 4,
+              "reward": 0.03749999999999999,
+              "calculated": 0.03749999999999999
+            },
+            {
+              "tick": 2720,
+              "sampled": 1,
+              "choices": 3,
+              "reward": -0.018750000000000017,
+              "calculated": -0.018750000000000017
+            },
+            {
+              "tick": 3020,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.01874999999999999,
+              "calculated": 0.01874999999999999
+            },
+            {
+              "tick": 3120,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.03750000000000002,
+              "calculated": -0.03750000000000002
+            },
+            {
+              "tick": 3220,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 3320,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 1.0375,
+              "calculated": 1.0375
+            }
+          ],
+          "firstTick": 920,
+          "lastTick": 3320,
+          "maxGapTicks": 300,
+          "undiscountedSum": 1.13125,
+          "uncreditedBeforeFirst": 0.01875,
+          "creditedAfterLast": 1.0375,
+          "discountedReturnFromFirst": 1.010331832,
+          "expectedUndiscountedFromPotential": 1.13125
+        }
+      ],
+      "trajectoryDigest": "109943953386f43f"
+    },
+    {
+      "id": "v3_court",
+      "missionKind": "hold",
+      "pointScoring": false,
+      "seed": 15400001,
+      "sampleSeed": 15400921,
+      "winner": 2,
+      "reason": "expired",
+      "endTick": 3600,
+      "terminalOffGrid": false,
+      "finalPotential": 0.05625,
+      "terminalPrize": 0,
+      "exactMatch": true,
+      "firstMismatch": null,
+      "maxRewardAbsError": 0,
+      "maxLogitAbsError": 0,
+      "maxMemoryAbsError": 0,
+      "undiscountedZeroSumGap": -0.01875,
+      "discountedZeroSumGap": -0.020841398,
+      "seats": [
+        {
+          "side": 0,
+          "decisions": 21,
+          "emptyPath": false,
+          "transitions": [
+            {
+              "tick": 520,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 720,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 820,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.018749999999999985,
+              "calculated": -0.018749999999999985
+            },
+            {
+              "tick": 920,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.03750000000000002,
+              "calculated": -0.03750000000000002
+            },
+            {
+              "tick": 1120,
+              "sampled": 3,
+              "choices": 5,
+              "reward": -0.018749999999999982,
+              "calculated": -0.018749999999999982
+            },
+            {
+              "tick": 1220,
+              "sampled": 2,
+              "choices": 4,
+              "reward": -0.01875000000000003,
+              "calculated": -0.01875000000000003
+            },
+            {
+              "tick": 1320,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0.01875000000000003,
+              "calculated": 0.01875000000000003
+            },
+            {
+              "tick": 1420,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 1520,
+              "sampled": 0,
+              "choices": 2,
+              "reward": -0.01874999999999999,
+              "calculated": -0.01874999999999999
+            },
+            {
+              "tick": 1620,
+              "sampled": 2,
+              "choices": 4,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 1720,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.01874999999999999,
+              "calculated": 0.01874999999999999
+            },
+            {
+              "tick": 1820,
+              "sampled": 4,
+              "choices": 5,
+              "reward": 0.037499999999999964,
+              "calculated": 0.037499999999999964
+            },
+            {
+              "tick": 1920,
+              "sampled": 3,
+              "choices": 5,
+              "reward": 4.85722573273506e-17,
+              "calculated": 4.85722573273506e-17
+            },
+            {
+              "tick": 2220,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 2320,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.018749999999999985,
+              "calculated": 0.018749999999999985
+            },
+            {
+              "tick": 2520,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 2620,
+              "sampled": 2,
+              "choices": 3,
+              "reward": 0.018749999999999985,
+              "calculated": 0.018749999999999985
+            },
+            {
+              "tick": 2720,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 3020,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 3120,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 3320,
+              "sampled": 0,
+              "choices": 2,
+              "reward": 0.05625,
+              "calculated": 0.05625
+            }
+          ],
+          "firstTick": 520,
+          "lastTick": 3320,
+          "maxGapTicks": 300,
+          "undiscountedSum": 0.05625,
+          "uncreditedBeforeFirst": 0,
+          "creditedAfterLast": 0.05625,
+          "discountedReturnFromFirst": 0.044338863,
+          "expectedUndiscountedFromPotential": 0.05625
+        },
+        {
+          "side": 1,
+          "decisions": 15,
+          "emptyPath": false,
+          "transitions": [
+            {
+              "tick": 920,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.018750000000000034,
+              "calculated": 0.018750000000000034
+            },
+            {
+              "tick": 1020,
+              "sampled": 2,
+              "choices": 3,
+              "reward": 0.018749999999999982,
+              "calculated": 0.018749999999999982
+            },
+            {
+              "tick": 1120,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0.03750000000000001,
+              "calculated": 0.03750000000000001
+            },
+            {
+              "tick": 1320,
+              "sampled": 0,
+              "choices": 2,
+              "reward": -0.01875000000000003,
+              "calculated": -0.01875000000000003
+            },
+            {
+              "tick": 1420,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0,
+              "calculated": 0
+            },
+            {
+              "tick": 1520,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.01874999999999999,
+              "calculated": 0.01874999999999999
+            },
+            {
+              "tick": 1720,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.01874999999999999,
+              "calculated": -0.01874999999999999
+            },
+            {
+              "tick": 1820,
+              "sampled": 1,
+              "choices": 3,
+              "reward": -0.037499999999999964,
+              "calculated": -0.037499999999999964
+            },
+            {
+              "tick": 1920,
+              "sampled": 1,
+              "choices": 3,
+              "reward": 0.018749999999999982,
+              "calculated": 0.018749999999999982
+            },
+            {
+              "tick": 2020,
+              "sampled": 1,
+              "choices": 3,
+              "reward": -0.01875000000000003,
+              "calculated": -0.01875000000000003
+            },
+            {
+              "tick": 2320,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.03749999999999997,
+              "calculated": -0.03749999999999997
+            },
+            {
+              "tick": 2720,
+              "sampled": 0,
+              "choices": 2,
+              "reward": -0.018750000000000034,
+              "calculated": -0.018750000000000034
+            },
+            {
+              "tick": 2820,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 4.85722573273506e-17,
+              "calculated": 4.85722573273506e-17
+            },
+            {
+              "tick": 2920,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.018749999999999985,
+              "calculated": 0.018749999999999985
+            },
+            {
+              "tick": 3020,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.05625,
+              "calculated": -0.05625
+            }
+          ],
+          "firstTick": 920,
+          "lastTick": 3020,
+          "maxGapTicks": 400,
+          "undiscountedSum": -0.075,
+          "uncreditedBeforeFirst": 0.01875,
+          "creditedAfterLast": -0.05625,
+          "discountedReturnFromFirst": -0.065180261,
+          "expectedUndiscountedFromPotential": -0.075
+        }
+      ],
+      "trajectoryDigest": "a125bcae7c99a017"
+    },
+    {
+      "id": "v3_bellstone",
+      "missionKind": "occupation",
+      "pointScoring": false,
+      "seed": 15400000,
+      "sampleSeed": 15400930,
+      "winner": 0,
+      "reason": "unopposed",
+      "endTick": 4960,
+      "terminalOffGrid": false,
+      "finalPotential": 0.2349,
+      "terminalPrize": 1,
+      "exactMatch": true,
+      "firstMismatch": null,
+      "maxRewardAbsError": 0,
+      "maxLogitAbsError": 0,
+      "maxMemoryAbsError": 0,
+      "undiscountedZeroSumGap": 1.2349,
+      "discountedZeroSumGap": null,
+      "seats": [
+        {
+          "side": 0,
+          "decisions": 9,
+          "emptyPath": false,
+          "transitions": [
+            {
+              "tick": 320,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.0018000000000000017,
+              "calculated": -0.0018000000000000017
+            },
+            {
+              "tick": 420,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.03959999999999998,
+              "calculated": -0.03959999999999998
+            },
+            {
+              "tick": 920,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.018000000000000016,
+              "calculated": -0.018000000000000016
+            },
+            {
+              "tick": 1220,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.09224999999999997,
+              "calculated": 0.09224999999999997
+            },
+            {
+              "tick": 1920,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.003600000000000006,
+              "calculated": -0.003600000000000006
+            },
+            {
+              "tick": 2120,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 0.06570000000000001,
+              "calculated": 0.06570000000000001
+            },
+            {
+              "tick": 2420,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.0049499999999999544,
+              "calculated": -0.0049499999999999544
+            },
+            {
+              "tick": 2820,
+              "sampled": 1,
+              "choices": 2,
+              "reward": -0.027000000000000024,
+              "calculated": -0.027000000000000024
+            },
+            {
+              "tick": 3420,
+              "sampled": 1,
+              "choices": 2,
+              "reward": 1.1719,
+              "calculated": 1.1719
+            }
+          ],
+          "firstTick": 320,
+          "lastTick": 3420,
+          "maxGapTicks": 700,
+          "undiscountedSum": 1.2349,
+          "uncreditedBeforeFirst": 0,
+          "creditedAfterLast": 1.1719,
+          "discountedReturnFromFirst": 1.061188715,
+          "expectedUndiscountedFromPotential": 1.2349
+        },
+        {
+          "side": 1,
+          "decisions": 0,
+          "emptyPath": true,
+          "transitions": [],
+          "firstTick": null,
+          "lastTick": null,
+          "maxGapTicks": 0,
+          "undiscountedSum": 0,
+          "uncreditedBeforeFirst": -1.2349,
+          "creditedAfterLast": 0,
+          "discountedReturnFromFirst": null,
+          "expectedUndiscountedFromPotential": 0
+        }
+      ],
+      "trajectoryDigest": "fc8b2ae64e11f04b"
+    }
+  ]
+}
