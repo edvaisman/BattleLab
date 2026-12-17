@@ -1,0 +1,905 @@
+{
+  "study": "neon-chain-credit",
+  "summary": {
+    "trajectory": "Scripted choices on deterministic worlds. Each event represents an eligible decision. No gradients or sampled policies are used.",
+    "bookkeepingError": "The original interval mode assigns the change since the previous 20-tick score to the new action, including up to 19 ticks before the decision.",
+    "intendedDesignChoice": "Each open stream receives the shared team change and any terminal prize. A commander can start later or skip reviews.",
+    "boundary": "Decision mode closes the prior action on the last available score before each choice. Each stream is independently checked at every transition."
+  },
+  "byBoard": [
+    {
+      "board": "neon_salt_plain_standard",
+      "games": 4,
+      "offCycleEnds": 4,
+      "totalPaths": 24,
+      "totalTransitions": 107,
+      "nonzeroShifts": 64,
+      "sumAbsShift": 0.596004,
+      "maxAbsShift": 0.027646,
+      "skippedSingleOptionReviews": 176,
+      "longGapPaths": 23,
+      "lateStartPaths": 0
+    },
+    {
+      "board": "v3_court",
+      "games": 4,
+      "offCycleEnds": 0,
+      "totalPaths": 24,
+      "totalTransitions": 206,
+      "nonzeroShifts": 40,
+      "sumAbsShift": 0.75,
+      "maxAbsShift": 0.01875,
+      "skippedSingleOptionReviews": 462,
+      "longGapPaths": 24,
+      "lateStartPaths": 8
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "games": 4,
+      "offCycleEnds": 4,
+      "totalPaths": 24,
+      "totalTransitions": 107,
+      "nonzeroShifts": 69,
+      "sumAbsShift": 0.478878,
+      "maxAbsShift": 0.0225,
+      "skippedSingleOptionReviews": 234,
+      "longGapPaths": 22,
+      "lateStartPaths": 0
+    },
+    {
+      "board": "v3_district",
+      "games": 4,
+      "offCycleEnds": 4,
+      "totalPaths": 40,
+      "totalTransitions": 621,
+      "nonzeroShifts": 572,
+      "sumAbsShift": 1.524929,
+      "maxAbsShift": 0.010286,
+      "skippedSingleOptionReviews": 957,
+      "longGapPaths": 40,
+      "lateStartPaths": 0
+    }
+  ],
+  "syntheticControls": {
+    "preStepBleedPositive": {
+      "offCycleEnd": true,
+      "nonzeroShifts": 4,
+      "maxAbsShift": 0.5,
+      "side0Path0FirstDiff": {
+        "index": 0,
+        "tick": 20,
+        "currentReward": 0,
+        "closedReward": 0.5,
+        "shift": -0.5
+      }
+    },
+    "zeroBleedNegative": {
+      "nonzeroShifts": 0,
+      "sumAbsShift": 0
+    }
+  },
+  "forcedOpeningRuns": [
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17100000,
+      "sameOpening": true,
+      "completed": true,
+      "ticks": 1651,
+      "winner": 1,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 6,
+      "skippedSingleOptionReviews": 44,
+      "paths": 5,
+      "transitions": 19,
+      "boundaries": {
+        "compared": 19,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 5,
+        "preFirstAbsolute": 0.030520833333333407,
+        "finalPrizes": 5
+      },
+      "nonzeroShifts": 14,
+      "sumSignedShift": 0.006104,
+      "sumAbsShift": 0.09802,
+      "maxAbsShift": 0.016396,
+      "allSumsValid": true,
+      "longGapPaths": 3,
+      "lateStartPaths": 5,
+      "duplicationFactors": [
+        2,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 0,
+        "tick": 420,
+        "currentReward": -0.025083,
+        "closedReward": -0.024125,
+        "shift": -0.000958
+      }
+    },
+    {
+      "board": "v3_court",
+      "seed": 17100000,
+      "sameOpening": true,
+      "completed": true,
+      "ticks": 3600,
+      "winner": 1,
+      "offCycleEnd": false,
+      "forcedOpeningPicks": 6,
+      "skippedSingleOptionReviews": 114,
+      "paths": 6,
+      "transitions": 44,
+      "boundaries": {
+        "compared": 44,
+        "maxError": 1.3877787807814457e-17,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 12,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.2625,
+      "maxAbsShift": 0.0375,
+      "allSumsValid": true,
+      "longGapPaths": 6,
+      "lateStartPaths": 6,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 1,
+        "slot": -1,
+        "level": "general",
+        "index": 4,
+        "tick": 1020,
+        "currentReward": 0,
+        "closedReward": 0.01875,
+        "shift": -0.01875
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17100000,
+      "sameOpening": true,
+      "completed": true,
+      "ticks": 1801,
+      "winner": 1,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 6,
+      "skippedSingleOptionReviews": 57,
+      "paths": 5,
+      "transitions": 18,
+      "boundaries": {
+        "compared": 18,
+        "maxError": 5.551115123125783e-17,
+        "preFirstChanges": 5,
+        "preFirstAbsolute": 0.025729166666666636,
+        "finalPrizes": 5
+      },
+      "nonzeroShifts": 9,
+      "sumSignedShift": 0.005146,
+      "sumAbsShift": 0.07073,
+      "maxAbsShift": 0.01125,
+      "allSumsValid": true,
+      "longGapPaths": 5,
+      "lateStartPaths": 5,
+      "duplicationFactors": [
+        2,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 1,
+        "tick": 520,
+        "currentReward": -0.239167,
+        "closedReward": -0.227917,
+        "shift": -0.01125
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17100000,
+      "sameOpening": true,
+      "completed": true,
+      "ticks": 5133,
+      "winner": 0,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 10,
+      "skippedSingleOptionReviews": 244,
+      "paths": 10,
+      "transitions": 154,
+      "boundaries": {
+        "compared": 154,
+        "maxError": 5.551115123125783e-17,
+        "preFirstChanges": 8,
+        "preFirstAbsolute": 0.010350000000000008,
+        "finalPrizes": 10
+      },
+      "nonzeroShifts": 143,
+      "sumSignedShift": -0.00045,
+      "sumAbsShift": 0.37889,
+      "maxAbsShift": 0.007539,
+      "allSumsValid": true,
+      "longGapPaths": 10,
+      "lateStartPaths": 10,
+      "duplicationFactors": [
+        5,
+        5
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 0,
+        "tick": 520,
+        "currentReward": -0.00045,
+        "closedReward": -0.0018,
+        "shift": 0.00135
+      }
+    }
+  ],
+  "liveRuns": [
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17100000,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 1651,
+      "winner": 1,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 44,
+      "paths": 6,
+      "transitions": 25,
+      "boundaries": {
+        "compared": 25,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 19,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.12854,
+      "maxAbsShift": 0.016396,
+      "allSumsValid": true,
+      "longGapPaths": 5,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 0,
+        "tick": 20,
+        "currentReward": 0.068292,
+        "closedReward": 0.062188,
+        "shift": 0.006104
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17100001,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 1841,
+      "winner": 1,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 47,
+      "paths": 6,
+      "transitions": 29,
+      "boundaries": {
+        "compared": 29,
+        "maxError": 4.440892098500626e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 17,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.219252,
+      "maxAbsShift": 0.027646,
+      "allSumsValid": true,
+      "longGapPaths": 6,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 0,
+        "tick": 20,
+        "currentReward": -0.073708,
+        "closedReward": -0.078854,
+        "shift": 0.005146
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17100002,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 1882,
+      "winner": 1,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 45,
+      "paths": 6,
+      "transitions": 31,
+      "boundaries": {
+        "compared": 31,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 14,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.14146,
+      "maxAbsShift": 0.0225,
+      "allSumsValid": true,
+      "longGapPaths": 6,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 1,
+        "tick": 420,
+        "currentReward": -0.061646,
+        "closedReward": -0.066792,
+        "shift": 0.005146
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17100003,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 1492,
+      "winner": 1,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 40,
+      "paths": 6,
+      "transitions": 22,
+      "boundaries": {
+        "compared": 22,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 14,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.106752,
+      "maxAbsShift": 0.016396,
+      "allSumsValid": true,
+      "longGapPaths": 6,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 0,
+        "tick": 20,
+        "currentReward": -0.098646,
+        "closedReward": -0.103792,
+        "shift": 0.005146
+      }
+    },
+    {
+      "board": "v3_court",
+      "seed": 17100000,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 3600,
+      "winner": 1,
+      "offCycleEnd": false,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 120,
+      "paths": 6,
+      "transitions": 57,
+      "boundaries": {
+        "compared": 57,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 10,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.1875,
+      "maxAbsShift": 0.01875,
+      "allSumsValid": true,
+      "longGapPaths": 6,
+      "lateStartPaths": 2,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 1,
+        "slot": 0,
+        "level": "commander",
+        "index": 1,
+        "tick": 820,
+        "currentReward": -0.075,
+        "closedReward": -0.05625,
+        "shift": -0.01875
+      }
+    },
+    {
+      "board": "v3_court",
+      "seed": 17100001,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 3600,
+      "winner": 1,
+      "offCycleEnd": false,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 117,
+      "paths": 6,
+      "transitions": 43,
+      "boundaries": {
+        "compared": 43,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 10,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.1875,
+      "maxAbsShift": 0.01875,
+      "allSumsValid": true,
+      "longGapPaths": 6,
+      "lateStartPaths": 2,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": 1,
+        "level": "commander",
+        "index": 0,
+        "tick": 1720,
+        "currentReward": -0.01875,
+        "closedReward": -0.0375,
+        "shift": 0.01875
+      }
+    },
+    {
+      "board": "v3_court",
+      "seed": 17100002,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 3600,
+      "winner": 1,
+      "offCycleEnd": false,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 113,
+      "paths": 6,
+      "transitions": 57,
+      "boundaries": {
+        "compared": 57,
+        "maxError": 1.1102230246251565e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 12,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.225,
+      "maxAbsShift": 0.01875,
+      "allSumsValid": true,
+      "longGapPaths": 6,
+      "lateStartPaths": 2,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 2,
+        "tick": 720,
+        "currentReward": 0.01875,
+        "closedReward": 0.0375,
+        "shift": -0.01875
+      }
+    },
+    {
+      "board": "v3_court",
+      "seed": 17100003,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 3600,
+      "winner": 1,
+      "offCycleEnd": false,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 112,
+      "paths": 6,
+      "transitions": 49,
+      "boundaries": {
+        "compared": 49,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 8,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.15,
+      "maxAbsShift": 0.01875,
+      "allSumsValid": true,
+      "longGapPaths": 6,
+      "lateStartPaths": 2,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 1,
+        "slot": -1,
+        "level": "general",
+        "index": 4,
+        "tick": 920,
+        "currentReward": 0.01875,
+        "closedReward": 0.0375,
+        "shift": -0.01875
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17100000,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 1801,
+      "winner": 1,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 57,
+      "paths": 6,
+      "transitions": 24,
+      "boundaries": {
+        "compared": 24,
+        "maxError": 5.551115123125783e-17,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 14,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.09646,
+      "maxAbsShift": 0.01125,
+      "allSumsValid": true,
+      "longGapPaths": 5,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 0,
+        "tick": 20,
+        "currentReward": -0.075896,
+        "closedReward": -0.081042,
+        "shift": 0.005146
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17100001,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 2094,
+      "winner": 1,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 60,
+      "paths": 6,
+      "transitions": 26,
+      "boundaries": {
+        "compared": 26,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 22,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.142582,
+      "maxAbsShift": 0.0225,
+      "allSumsValid": true,
+      "longGapPaths": 6,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 0,
+        "tick": 20,
+        "currentReward": 0.051354,
+        "closedReward": 0.055146,
+        "shift": -0.003792
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17100002,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 1953,
+      "winner": 0,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 56,
+      "paths": 6,
+      "transitions": 25,
+      "boundaries": {
+        "compared": 25,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 21,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.165876,
+      "maxAbsShift": 0.01125,
+      "allSumsValid": true,
+      "longGapPaths": 6,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 0,
+        "tick": 20,
+        "currentReward": 0.130083,
+        "closedReward": 0.135229,
+        "shift": -0.005146
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17100003,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 2213,
+      "winner": 0,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 61,
+      "paths": 6,
+      "transitions": 32,
+      "boundaries": {
+        "compared": 32,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 12,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.07396,
+      "maxAbsShift": 0.01125,
+      "allSumsValid": true,
+      "longGapPaths": 5,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        3,
+        3
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": -1,
+        "level": "general",
+        "index": 0,
+        "tick": 20,
+        "currentReward": 0.121,
+        "closedReward": 0.126146,
+        "shift": -0.005146
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17100000,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 5133,
+      "winner": 0,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 244,
+      "paths": 10,
+      "transitions": 164,
+      "boundaries": {
+        "compared": 164,
+        "maxError": 5.551115123125783e-17,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 10
+      },
+      "nonzeroShifts": 151,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.38924,
+      "maxAbsShift": 0.007539,
+      "allSumsValid": true,
+      "longGapPaths": 10,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        5,
+        5
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": 0,
+        "level": "commander",
+        "index": 0,
+        "tick": 20,
+        "currentReward": -0.00675,
+        "closedReward": -0.0054,
+        "shift": -0.00135
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17100001,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 4574,
+      "winner": 1,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 215,
+      "paths": 10,
+      "transitions": 155,
+      "boundaries": {
+        "compared": 155,
+        "maxError": 1.734723475976807e-18,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 10
+      },
+      "nonzeroShifts": 136,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.298962,
+      "maxAbsShift": 0.0063,
+      "allSumsValid": true,
+      "longGapPaths": 10,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        5,
+        5
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": 0,
+        "level": "commander",
+        "index": 0,
+        "tick": 20,
+        "currentReward": -0.00315,
+        "closedReward": -0.0027,
+        "shift": -0.00045
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17100002,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 3619,
+      "winner": 0,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 171,
+      "paths": 10,
+      "transitions": 129,
+      "boundaries": {
+        "compared": 129,
+        "maxError": 2.7755575615628914e-17,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 10
+      },
+      "nonzeroShifts": 123,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.425595,
+      "maxAbsShift": 0.010096,
+      "allSumsValid": true,
+      "longGapPaths": 10,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        5,
+        5
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": 0,
+        "level": "commander",
+        "index": 0,
+        "tick": 20,
+        "currentReward": -0.0036,
+        "closedReward": -0.0009,
+        "shift": -0.0027
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17100003,
+      "sameOpening": false,
+      "completed": true,
+      "ticks": 5873,
+      "winner": 1,
+      "offCycleEnd": true,
+      "forcedOpeningPicks": 0,
+      "skippedSingleOptionReviews": 327,
+      "paths": 10,
+      "transitions": 173,
+      "boundaries": {
+        "compared": 173,
+        "maxError": 1.1102230246251565e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 10
+      },
+      "nonzeroShifts": 162,
+      "sumSignedShift": 0,
+      "sumAbsShift": 0.411132,
+      "maxAbsShift": 0.010286,
+      "allSumsValid": true,
+      "longGapPaths": 10,
+      "lateStartPaths": 0,
+      "duplicationFactors": [
+        5,
+        5
+      ],
+      "firstExactDiff": {
+        "side": 0,
+        "slot": 0,
+        "level": "commander",
+        "index": 0,
+        "tick": 20,
+        "currentReward": -0.013342,
+        "closedReward": -0.013278,
+        "shift": -0.000064
+      }
+    }
+  ]
+}
