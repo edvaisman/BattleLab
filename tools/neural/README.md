@@ -56,6 +56,7 @@ Training uses generalized advantage estimation with λ = 0.96 and γ = 0.995 per
 
 ```sh
 pnpm exec vitest run tests/neural-general.test.ts
+pnpm v3:neural:catalog
 pnpm v3:neural:bench --pairs 2 --workers 2 --out tmp/pairs neon_salt_plain_standard
 pnpm v3:neural:bench --candidate tmp/candidate.json --pairs 12 --first 10001000 --out tmp/dev v3_district
 pnpm v3:neural:profile
@@ -65,6 +66,8 @@ pnpm v3:neural:evaluate --run all --out tmp/reproduction --workers 4
 pnpm v3:build
 pnpm v3:neural:smoke --webkit --matrix
 ```
+
+The catalog check runs two Neural controllers on each V3 menu setup. It starts from JSON, checkpoints just after the first review, recovers into the linked version of the same game and compares the next review. It checks compatibility and makes no estimate of playing strength.
 
 Without `--run`, evaluation verifies the saved per-seed rows, side assignments, model hashes, control identities and aggregate reports. A full rerun plays thousands of games and needs a fresh output directory. Use `--run fair` for just the five-map comparison. The replication command checks the [additional training starts and wooded controls](../../benchmarks/v3/neural/replication.md) separately. See the [benchmark report](../../benchmarks/v3/neural/README.md) and [original protocol](../../benchmarks/v3/neural/protocol.md). Browser checks use Playwright with optional `CHROMIUM_PATH` and `WEBKIT_PATH`.
 

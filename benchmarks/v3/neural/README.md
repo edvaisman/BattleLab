@@ -74,7 +74,7 @@ The [additional comparisons](transfer/pairs.jsonl) did not show an advantage. In
 
 ## Did Fair reproduce itself?
 
-The [Fair vs Fair control](same/pairs.jsonl) repeated 12 worlds on each main layout. The two runs in every pair agreed on the exact end-state digest, accepted orders, game tick, score and result. Counting each seat as the candidate gave 12 wins and 12 losses on each layout by construction. On both Four Bells layouts, substituting the trained General in those same games also preserved both order sequences, end ticks, points and winners.
+The [Fair vs Fair control](same/pairs.jsonl) repeated 12 worlds on each main layout. The two runs in every pair agreed on the exact end-state digest, accepted orders, game tick, score and result. I also [replayed all 60 worlds in the original #91 checkout](same/README.md). All 60 digests, outcomes, scores and end ticks matched both runs. Counting each seat as the candidate gave 12 wins and 12 losses on each layout by construction. On both Four Bells layouts, substituting the trained General in those same games also preserved both order sequences, end ticks, points and winners.
 
 ## Design and evidence
 

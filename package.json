@@ -26,6 +26,7 @@
     "v3:setup:check": "node --import tsx tools/v3-panel/setup-check.ts",
     "v3:catalog:check": "node --import tsx tools/v3-panel/catalog-check.ts",
     "v3:neural:bench": "node --import tsx tools/neural/bench.ts",
+    "v3:neural:catalog": "node --import tsx tools/neural/catalog.ts",
     "v3:neural:evaluate": "node --import tsx tools/neural/evaluate.ts",
     "v3:neural:replicate": "node --import tsx tools/neural/replicate.ts",
     "v3:neural:profile": "node --import tsx tools/neural/profile.ts",
