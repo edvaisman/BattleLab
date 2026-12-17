@@ -5,20 +5,20 @@
  * includes a null control + manual-lock interruption check, and extracts concrete examples
  * of accepted orders with and without physical effect.
  */
-import assert from "node:assert/strict";
-import { BattleSimulation, zoneQuorum } from "@battlelab/simulation-core";
-import { loadGame } from "../../apps/web/src/battleSetup.js";
-import { playMatch } from "../neural/match.js";
+import assert from 'node:assert/strict';
+import { BattleSimulation, zoneQuorum } from '@battlelab/simulation-core';
+import { loadGame } from '../../apps/web/src/battleSetup.js';
+import { playMatch } from '../neural/match.js';
 import {
   OrderExecutionTracker,
   type Side,
   type SideExecutionSummary,
   type TrackedOrderRecord,
   type UnitTickState,
-} from "./tracker.js";
+} from './tracker.js';
 
 export const DEV_SEEDS = [16000000, 16000001, 16000002, 16000003] as const;
-export const STUDY_BOARDS = ["v3_district", "neon_salt_plain_standard"] as const;
+export const STUDY_BOARDS = ['v3_district', 'neon_salt_plain_standard'] as const;
 export type StudyBoardId = (typeof STUDY_BOARDS)[number];
 
 function snapshotUnits(world: BattleSimulation): Map<number, UnitTickState> {
@@ -28,13 +28,10 @@ function snapshotUnits(world: BattleSimulation): Map<number, UnitTickState> {
   for (const f of world.formations) {
     const g = state.groups[f.index];
     const field = g.field!;
-    const leg = field.leg
-      ? { intent: field.leg.intent, x: field.leg.x, z: field.leg.z }
-      : null;
+    const leg = field.leg ? { intent: field.leg.intent, x: field.leg.x, z: field.leg.z } : null;
     const partnerIdx = field.order.partner;
-    const partnerId = partnerIdx >= 0 ? (world.formations[partnerIdx]?.id ?? "") : "";
-    const zoneLeader =
-      g.post >= 0 && g.post < score.zones.length ? score.zones[g.post].leader : -1;
+    const partnerId = partnerIdx >= 0 ? (world.formations[partnerIdx]?.id ?? '') : '';
+    const zoneLeader = g.post >= 0 && g.post < score.zones.length ? score.zones[g.post].leader : -1;
     map.set(f.index, {
       groupIndex: f.index,
       groupId: f.id,
@@ -72,17 +69,18 @@ export function traceMatch(
   boardId: StudyBoardId,
   seed: number,
   neuralSeat: Side,
+  stopAfter?: number,
 ): TracedMatchResult {
   const game = loadGame(boardId);
-  assert(game?.mission?.engine === "command-v1", `Expected command-v1 on ${boardId}`);
+  assert(game?.mission?.engine === 'command-v1', `Expected command-v1 on ${boardId}`);
   game.seed = seed;
-  game.mission.generals = neuralSeat === 0 ? ["neural-v1", "fair"] : ["fair", "neural-v1"];
+  game.mission.generals = neuralSeat === 0 ? ['neural-v1', 'fair'] : ['fair', 'neural-v1'];
 
   const world = new BattleSimulation(game, false);
   const state = world.mission!.current;
   const score = state.score;
   const tracker = new OrderExecutionTracker();
-  const limit = game.mission.seconds * 20;
+  const limit = Math.min(stopAfter ?? Infinity, game.mission.seconds * 20);
 
   while (world.winnerArmyId === -1 && world.tick < limit) {
     world.step();
@@ -98,7 +96,7 @@ export function traceMatch(
         if (!u) continue;
         const isObjectiveOrder =
           Boolean(score.controlTicks) &&
-          (order.task === "secure" || order.task === "relieve") &&
+          (order.task === 'secure' || order.task === 'relieve') &&
           !g.field!.inside;
         tracker.recordAccepted(
           {
@@ -122,6 +120,7 @@ export function traceMatch(
     tracker.stepTick(world.tick, units, zoneQuorum(score));
   }
 
+  if (stopAfter === undefined) assert(world.winnerArmyId >= 0 && score.reason, 'Incomplete match');
   tracker.finish(world.tick, snapshotUnits(world));
   return {
     boardId,
@@ -164,9 +163,9 @@ export function crossCheckWithMatchRunner(
 ): RunnerCrossCheck {
   const t = traced ?? traceMatch(boardId, seed, neuralSeat);
   const game = loadGame(boardId);
-  assert(game?.mission?.engine === "command-v1");
+  assert(game?.mission?.engine === 'command-v1');
   game.seed = seed;
-  const ref = playMatch(game, neuralSeat, "neural-v1", "fair");
+  const ref = playMatch(game, neuralSeat, 'neural-v1', 'fair');
 
   const tCounts = {
     winner: t.winnerArmyId,
@@ -222,7 +221,7 @@ export function runNullControl(): NullControlResult {
   const tracker = new OrderExecutionTracker();
   const baseUnit: UnitTickState = {
     groupIndex: 0,
-    groupId: "ctrl_u0",
+    groupId: 'ctrl_u0',
     side: 0,
     aliveCount: 10,
     initialCount: 10,
@@ -234,9 +233,9 @@ export function runNullControl(): NullControlResult {
     locked: false,
     routing: false,
     rallyPhase: null,
-    task: "secure",
-    partnerId: "",
-    leg: { intent: "join", x: 10, z: 0 },
+    task: 'secure',
+    partnerId: '',
+    leg: { intent: 'join', x: 10, z: 0 },
     zoneLeader: -1,
   };
   tracker.recordAccepted(
@@ -244,14 +243,14 @@ export function runNullControl(): NullControlResult {
       tick: 20,
       side: 0,
       groupIndex: 0,
-      groupId: "ctrl_u0",
-      task: "secure",
+      groupId: 'ctrl_u0',
+      task: 'secure',
       post: 0,
-      partnerId: "",
+      partnerId: '',
       goalX: 25,
       goalZ: 0,
       isObjectiveOrder: true,
-      issuer: "null-control",
+      issuer: 'null-control',
     },
     baseUnit,
   );
@@ -262,14 +261,14 @@ export function runNullControl(): NullControlResult {
       tick: 30,
       side: 0,
       groupIndex: 0,
-      groupId: "ctrl_u0",
-      task: "secure",
+      groupId: 'ctrl_u0',
+      task: 'secure',
       post: 0,
-      partnerId: "",
+      partnerId: '',
       goalX: 25,
       goalZ: 0,
       isObjectiveOrder: true,
-      issuer: "null-control",
+      issuer: 'null-control',
     },
     unit30,
   );
@@ -278,19 +277,23 @@ export function runNullControl(): NullControlResult {
   tracker.finish(60, map);
 
   // 2. Live manual-lock interruption control on Salt Plain seed 16000000.
-  const game = loadGame("neon_salt_plain_standard");
-  assert(game?.mission?.engine === "command-v1");
+  const game = loadGame('neon_salt_plain_standard');
+  assert(game?.mission?.engine === 'command-v1');
   game.seed = 16000000;
-  game.mission.generals = ["neural-v1", "fair"];
+  game.mission.generals = ['neural-v1', 'fair'];
   const world = new BattleSimulation(game, false);
   const state = world.mission!.current;
   const score = state.score;
   const liveTracker = new OrderExecutionTracker();
   let lockedGroupIdx = -1;
-  let lockedGroupId = "";
+  let lockedGroupId = '';
   let acceptedTick = -1;
 
-  while (world.tick < 600 && world.winnerArmyId === -1 && (acceptedTick < 0 || world.tick < acceptedTick + 20)) {
+  while (
+    world.tick < 600 &&
+    world.winnerArmyId === -1 &&
+    (acceptedTick < 0 || world.tick < acceptedTick + 20)
+  ) {
     world.step();
     const units = snapshotUnits(world);
     if (lockedGroupIdx < 0) {
@@ -320,7 +323,7 @@ export function runNullControl(): NullControlResult {
           lockedGroupIdx = firstAcc.groupIndex;
           lockedGroupId = firstAcc.groupId;
           acceptedTick = world.tick;
-          world.mission!.queue(world, lockedGroupIdx, "hold");
+          world.mission!.queue(world, lockedGroupIdx, 'hold');
           break;
         }
       }
@@ -336,7 +339,7 @@ export function runNullControl(): NullControlResult {
     syntheticNoopProgress: repeatRec.maxProgressMeters,
     liveManualLockGroupId: lockedGroupId,
     liveManualLockAcceptedTick: acceptedTick,
-    liveManualLockOutcome: liveRec?.outcome ?? "none",
+    liveManualLockOutcome: liveRec?.outcome ?? 'none',
     liveManualLockEndedTick: liveRec?.endedTick ?? -1,
   };
 }
@@ -389,7 +392,7 @@ export function runFullExecutionStudy(
         if (!exampleWithEffect) {
           const hit = traced.records.find(
             (r) =>
-              (r.outcome === "sustained-scoring" || r.outcome === "sustained-arrival") &&
+              (r.outcome === 'sustained-scoring' || r.outcome === 'sustained-arrival') &&
               r.firstChangedLegTick !== null &&
               r.netProgressMeters >= 3,
           );
@@ -398,9 +401,7 @@ export function runFullExecutionStudy(
         if (!exampleWithoutEffect) {
           const miss = traced.records.find(
             (r) =>
-              r.firstChangedLegTick === null &&
-              r.maxProgressMeters < 0.25 &&
-              r.sustainedArrivalTick === null,
+              r.firstChangedLegTick === null && r.maxProgressMeters < 0.25 && r.sustainedArrivalTick === null,
           );
           if (miss) exampleWithoutEffect = miss;
         }
