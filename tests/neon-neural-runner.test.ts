@@ -3,10 +3,11 @@ import {
   evaluateRunnerSeat,
   getRunnerWeightsSha256,
   runControl15200030,
+  summarizeRunner,
+  runRunnerStudy,
 } from '../tools/neon-neural-runner/study.js';
 
-const EXPECTED_WEIGHTS_SHA256 =
-  '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90';
+const EXPECTED_WEIGHTS_SHA256 = '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90';
 
 describe('PR #112: first later command vs runner-up counterfactual on Salt Plain', () => {
   it('pins the frozen update-40 weights.json SHA-256 hash', () => {
@@ -29,6 +30,16 @@ describe('PR #112: first later command vs runner-up counterfactual on Salt Plain
     expect(ctrl.seat.runnerUp?.acceptedGroups).toEqual(['sp_a1']);
     expect(ctrl.zeroOptionAccepted).toEqual([]);
     expect(ctrl.zeroOptionMatchesInspector).toBe(true);
+    // A finished game can use winner 2. The active-game sentinel is -1.
+    const drawn = structuredClone(ctrl.seat);
+    drawn.greedy.winner = 2;
+    drawn.runnerUp!.winner = 2;
+    expect(summarizeRunner([drawn], drawn.seed, 1)).toMatchObject({
+      greedyDraws: 1,
+      runnerDraws: 1,
+      runnerLosses: 0,
+      greedyLosses: 0,
+    });
   });
 
   it('verifies parity and GRU transition on first study seed 15650000 both seats', () => {
@@ -41,4 +52,10 @@ describe('PR #112: first later command vs runner-up counterfactual on Salt Plain
       expect(res.inspectorRecipientsMatched).toBe(true);
     }
   });
+});
+
+it('rejects an invalid development range before any replay', () => {
+  expect(() => runRunnerStudy(15_650_023, 2)).toThrow();
+  expect(() => runRunnerStudy(15_650_000, 0)).toThrow();
+  expect(() => runRunnerStudy(15_650_000, 0.5)).toThrow();
 });

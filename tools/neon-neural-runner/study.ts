@@ -17,7 +17,10 @@ import { fileURLToPath } from 'node:url';
 import type { ArmyId } from '@battlelab/scenario-schema';
 import { BattleSimulation, controlPoints, digestState } from '@battlelab/simulation-core';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
-import { GENERAL_INITIAL_REVIEW } from '../../packages/simulation-core/src/v3/armyGeneral.js';
+import {
+  GENERAL_INITIAL_REVIEW,
+  GENERAL_REVIEW_INTERVAL,
+} from '../../packages/simulation-core/src/v3/armyGeneral.js';
 import {
   greedy,
   parseModel,
@@ -192,8 +195,14 @@ function replayWithSampler(
   const limit = game.mission.seconds * 20;
 
   while (w.winnerArmyId === -1 && w.tick < limit) {
+    // Before discovery, a candidate can only be chosen on a scheduled review.
+    // Keep the exact tick-before snapshot without hashing every combat tick.
+    const next = w.tick + 1;
     const needPre =
-      (discoverFirstLater && discoveredTick === null) ||
+      (discoverFirstLater &&
+        discoveredTick === null &&
+        next > GENERAL_INITIAL_REVIEW &&
+        (next - GENERAL_INITIAL_REVIEW) % GENERAL_REVIEW_INTERVAL === 0) ||
       (discoveredTick !== null && w.tick === discoveredTick - 1);
     if (needPre) {
       lastPreStepNormDigest = normalizedSnapshotDigest(w, side).normalizedDigest;
@@ -225,9 +234,7 @@ function replayWithSampler(
       winner: w.winnerArmyId,
       reason: score.reason!,
       endTick: w.tick,
-      points: pts
-        ? ([Number(pts[0].toFixed(1)), Number(pts[1].toFixed(1))] as [number, number])
-        : null,
+      points: pts ? ([Number(pts[0].toFixed(1)), Number(pts[1].toFixed(1))] as [number, number]) : null,
       digest: fin.rawDigest,
       normalizedDigest: fin.normalizedDigest,
       targetPlan,
@@ -269,18 +276,18 @@ function runDeployment(seed: number, side: ArmyId, targetTick: number | null) {
 }
 
 /** Run the full verification & runner-up counterfactual for a single Salt Plain seed-seat. */
-export function evaluateRunnerSeat(
-  seed: number,
-  side: ArmyId,
-  explicitTick?: number,
-): SeatRunnerResult {
+export function evaluateRunnerSeat(seed: number, side: ArmyId, explicitTick?: number): SeatRunnerResult {
+  assert(
+    Number.isSafeInteger(seed) &&
+      (seed === CONTROL_SEED || (seed >= STUDY_FIRST_SEED && seed < STUDY_FIRST_SEED + STUDY_SEED_COUNT)),
+  );
+  assert(side === 0 || side === 1);
   const greedyRun = replayWithSampler(seed, side, explicitTick === undefined, explicitTick ?? null);
   const targetTick = greedyRun.capture?.tick ?? null;
   const dep = runDeployment(seed, side, targetTick);
   const dupRun = replayWithSampler(seed, side, false, targetTick);
 
-  const deploymentMatchesGreedy =
-    greedyRun.outcome.normalizedDigest === dep.finalNormalizedDigest;
+  const deploymentMatchesGreedy = greedyRun.outcome.normalizedDigest === dep.finalNormalizedDigest;
   const duplicateMatchesGreedy = dupRun.outcome.digest === greedyRun.outcome.digest;
 
   if (targetTick === null || !greedyRun.capture) {
@@ -323,6 +330,7 @@ export function evaluateRunnerSeat(
   assert(runnerRun.capture, 'Expected capture on runner-up replay');
 
   const prefixInputsMatched =
+    dep.preTargetNormalizedDigest !== null &&
     greedyRun.outcome.preTargetNormalizedDigest === dep.preTargetNormalizedDigest &&
     runnerRun.outcome.preTargetNormalizedDigest === dep.preTargetNormalizedDigest &&
     digestState(greedyRun.capture.obs) === digestState(runnerRun.capture.obs) &&
@@ -350,11 +358,8 @@ export function evaluateRunnerSeat(
 
   let winnerDirection: SeatRunnerResult['winnerDirection'] = 'none';
   if (winnerChanged) {
-    const greedyWon = greedyRun.outcome.winner === side;
-    const runnerWon = runnerRun.outcome.winner === side;
-    if (!greedyWon && runnerWon) winnerDirection = 'helped';
-    else if (greedyWon && !runnerWon) winnerDirection = 'hurt';
-    else winnerDirection = 'other';
+    const score = (winner: number) => (winner === 2 ? 0.5 : winner === side ? 1 : 0);
+    winnerDirection = score(runnerRun.outcome.winner) > score(greedyRun.outcome.winner) ? 'helped' : 'hurt';
   }
 
   return {
@@ -373,8 +378,7 @@ export function evaluateRunnerSeat(
     gruTransitionPreserved,
     inspectorRecipientsMatched,
     sameAcceptedRecipients:
-      digestState(greedyRun.outcome.acceptedGroups) ===
-      digestState(runnerRun.outcome.acceptedGroups),
+      digestState(greedyRun.outcome.acceptedGroups) === digestState(runnerRun.outcome.acceptedGroups),
     top1ZeroAccepted: greedyRun.outcome.acceptedGroups.length === 0,
     top2ZeroAccepted: runnerRun.outcome.acceptedGroups.length === 0,
     top1HadDeclined: greedyRun.outcome.declinedGroups.length > 0,
@@ -409,8 +413,7 @@ function summarizeGaps(gaps: number[]) {
   if (gaps.length === 0) return null;
   const sorted = [...gaps].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
-  const median =
-    sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+  const median = sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
   const mean = sorted.reduce((s, x) => s + x, 0) / sorted.length;
   return {
     count: sorted.length,
@@ -422,7 +425,14 @@ function summarizeGaps(gaps: number[]) {
 }
 
 export function runRunnerStudy(firstSeed = STUDY_FIRST_SEED, count = STUDY_SEED_COUNT) {
-  assert(firstSeed >= 15_650_000 && firstSeed + count - 1 <= 15_999_999, 'Seeds outside dev split');
+  assert(
+    Number.isSafeInteger(firstSeed) &&
+      Number.isSafeInteger(count) &&
+      count > 0 &&
+      firstSeed >= STUDY_FIRST_SEED &&
+      firstSeed + count <= STUDY_FIRST_SEED + STUDY_SEED_COUNT,
+    'Seeds outside dev split',
+  );
   const results: SeatRunnerResult[] = [];
   for (let i = 0; i < count; i++) {
     const seed = firstSeed + i;
@@ -431,15 +441,19 @@ export function runRunnerStudy(firstSeed = STUDY_FIRST_SEED, count = STUDY_SEED_
     }
   }
 
+  return summarizeRunner(results, firstSeed, count);
+}
+
+export function summarizeRunner(results: SeatRunnerResult[], firstSeed: number, count: number) {
   const withChoice = results.filter((r) => r.hasChoice);
   const noChoice = results.filter((r) => !r.hasChoice);
   const flipped = withChoice.filter((r) => r.winnerChanged);
   const nonFlipped = withChoice.filter((r) => !r.winnerChanged);
 
   const greedyWins = results.filter((r) => r.greedy.winner === r.side).length;
-  const greedyDraws = results.filter((r) => r.greedy.winner < 0).length;
+  const greedyDraws = results.filter((r) => r.greedy.winner === 2).length;
   const runnerWins = results.filter((r) => (r.runnerUp ?? r.greedy).winner === r.side).length;
-  const runnerDraws = results.filter((r) => (r.runnerUp ?? r.greedy).winner < 0).length;
+  const runnerDraws = results.filter((r) => (r.runnerUp ?? r.greedy).winner === 2).length;
 
   return {
     boardId: RUNNER_BOARD,

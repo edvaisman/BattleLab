@@ -23,6 +23,7 @@ function parseArgs(argv: string[]) {
     if (a === '--first-seed' && argv[i + 1]) firstSeed = Number(argv[++i]);
     else if (a === '--count' && argv[i + 1]) count = Number(argv[++i]);
     else if (a === '--control-only') controlOnly = true;
+    else throw new Error('Unknown or incomplete argument ' + a);
   }
   return { firstSeed, count, controlOnly };
 }
