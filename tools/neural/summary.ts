@@ -21,6 +21,7 @@ export function summarize(rows: PairResult[]) {
     const sum = (key: keyof (typeof all)[number]) => all.reduce((n, s) => n + s[key], 0);
     return {
       reviews: sum('reviews'),
+      policyChoices: sum('policyChoices'),
       changed: sum('changed'),
       accepted: sum('accepted'),
       newOrders: sum('newOrders'),
@@ -45,12 +46,6 @@ export function summarize(rows: PairResult[]) {
     if (score === 1 && r.games[0].winner !== 2) splits++;
     scores.push(score / 2);
   }
-  const rng = new SeededRng('pair-bootstrap-v1');
-  const boots = Array.from({ length: 10000 }, () => {
-    let n = 0;
-    for (let j = 0; j < scores.length; j++) n += scores[rng.int(0, scores.length)];
-    return n / scores.length;
-  }).sort((a, b) => a - b);
   return {
     id: rows[0].id,
     people: rows[0].people,
@@ -61,8 +56,20 @@ export function summarize(rows: PairResult[]) {
     swept: scores.filter((x) => x === 0).length,
     splits,
     score: (total.win + total.draw / 2) / (2 * rows.length),
-    interval95: [boots[249], boots[9749]],
+    interval95: interval95(scores),
     candidate: stats('candidate'),
     opponent: stats('opponent'),
   };
+}
+
+/** Resample whole seeds, including both controller seats. */
+export function interval95(scores: number[]) {
+  assert(scores.length);
+  const rng = new SeededRng('pair-bootstrap-v1');
+  const boots = Array.from({ length: 10000 }, () => {
+    let n = 0;
+    for (let j = 0; j < scores.length; j++) n += scores[rng.int(0, scores.length)];
+    return n / scores.length;
+  }).sort((a, b) => a - b);
+  return [boots[249], boots[9749]];
 }

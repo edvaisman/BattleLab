@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url';
 import { playPair, type PairResult, type Player } from './match.js';
 import { summarize } from './summary.js';
 import { parseModel } from '../../packages/simulation-core/src/v3/neural/network.js';
-import shipped from '../../packages/simulation-core/src/v3/neural/weights.json';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -26,23 +25,32 @@ const pairs = Number(values.pairs),
 assert([pairs, first, workers].every((n) => Number.isSafeInteger(n) && n > 0) && first + pairs <= 2 ** 32);
 const ids = positionals.length ? positionals : ['v3_district'];
 assert.equal(new Set(ids).size, ids.length);
-function player(value: string): Player {
-  if (value === 'neural-v1' || value === 'fair' || value === 'full-board') return value;
-  return parseModel(JSON.parse(readFileSync(value, 'utf8')));
+function player(value: string) {
+  if (value === 'fair' || value === 'full-board' || value === 'release-only')
+    return { controller: value as Player, identity: value };
+  const bundled = value === 'neural-v1' || value === 'zero-memory';
+  const file = readFileSync(
+    bundled ? new URL('../../packages/simulation-core/src/v3/neural/weights.json', import.meta.url) : value,
+  );
+  const model = parseModel(JSON.parse(file.toString()));
+  const controller: Player = bundled ? value : model;
+  const mode = value === 'zero-memory' ? value : 'neural-v1';
+  return {
+    controller,
+    identity: { mode, sha256: createHash('sha256').update(file).digest('hex') },
+  };
 }
 const candidate = player(values.candidate),
   opponent = player(values.opponent);
-// With an offline override all neural sides use the same sampling seam.
-const custom = typeof candidate === 'object' || typeof opponent === 'object';
-const resolve = (p: Player) => (custom && p === 'neural-v1' ? parseModel(shipped) : p);
-function identity(p: Player) {
-  if (p === 'fair' || p === 'full-board') return p;
-  const model = p === 'neural-v1' ? parseModel(shipped) : p;
-  return { mode: 'neural-v1', sha256: createHash('sha256').update(JSON.stringify(model)).digest('hex') };
-}
-const config = { first, pairs, ids, candidate: identity(candidate), opponent: identity(opponent) };
+const config = {
+  first,
+  pairs,
+  ids,
+  candidate: candidate.identity,
+  opponent: opponent.identity,
+};
 type Job = { id: string; seed: number };
-const play = (job: Job) => playPair(job.id, job.seed, resolve(candidate), resolve(opponent));
+const play = (job: Job) => playPair(job.id, job.seed, candidate.controller, opponent.controller);
 if (process.send) {
   process.on('message', (j: Job) => process.send!(play(j)));
 } else {
