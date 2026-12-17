@@ -11,6 +11,7 @@ import {
   unpackFormationIdx,
   unpackLifecycle,
 } from '@battlelab/simulation-core';
+import { chainMode } from '../../packages/simulation-core/src/v3/chain/types.js';
 import { fairGeneralView } from '../../packages/simulation-core/src/v3/generalView.js';
 import { execution, sectorName } from '../../apps/web/src/command/commandTree.js';
 
@@ -133,7 +134,7 @@ function sample(w: BattleSimulation, review: number) {
 export function journal(setup: ScenarioV1, stride = 20, limit?: number) {
   assert(
     setup.mission?.engine === 'command-v1' &&
-      setup.mission.generals?.every((m) => m === 'command-rules' || m === 'neural-v2'),
+      setup.mission.generals?.every(chainMode),
   );
   assert(Number.isSafeInteger(stride) && stride > 0);
   const game = structuredClone(setup);
