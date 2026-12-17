@@ -261,7 +261,8 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
         const text = isStay
           ? `General review (${mem.vision}): stay — no accepted recipients (latest review only; ${mem.reviewCount} total).`
           : `General review (${mem.vision}): ${mem.planId} with ${acceptedCount} accepted recipient(s) — ${mem.goal} (latest review only; ${mem.reviewCount} total).`;
-        push(mem.lastReviewTick, side, -1, 'plan', text, {
+        const controller = mem.mode !== 'neural-v1' ? '' : mem.neuralFallback ? 'Fair fallback · ' : 'Neural v1 · ';
+        push(mem.lastReviewTick, side, -1, 'plan', controller + text, {
           deliveryTick: mem.lastReviewTick,
           isLatestOnly: true,
         });

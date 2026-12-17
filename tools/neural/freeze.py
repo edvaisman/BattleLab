@@ -5,13 +5,17 @@ import json
 from pathlib import Path
 
 
-def freeze(source, target):
+def frozen(source):
     model = json.loads(source.read_text())
     if model.get('version') != 1:
         raise ValueError('Expected a v1 actor checkpoint')
     for name, weights in model['layers'].items():
         model['layers'][name] = [round(x, 6) for x in weights]
-    data = json.dumps(model, separators=(',', ':'), allow_nan=False).encode()
+    return json.dumps(model, separators=(',', ':'), allow_nan=False).encode()
+
+
+def freeze(source, target):
+    data = frozen(source)
     target.write_bytes(data)
     print(target, len(data), 'bytes', hashlib.sha256(data).hexdigest())
 

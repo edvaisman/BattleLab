@@ -20,7 +20,13 @@ export interface Decision extends Prediction {
 }
 // Only supplied by the headless learner. Neither callbacks nor model files
 // can arrive in a mission, save, command or player-controlled link.
-export type Sampler = (side: 0 | 1, tick: number, input: Observation, memory: number[]) => Decision;
+export type Sampler = (
+  side: 0 | 1,
+  tick: number,
+  input: Observation,
+  memory: number[],
+  proposals: readonly string[],
+) => Decision;
 
 const H = HIDDEN;
 const shapes = {
@@ -107,5 +113,8 @@ export function predict(model: Model, obs: Observation, previous: number[]): Pre
 
 export function greedy(model: Model, obs: Observation, previous: number[]): Decision {
   const result = predict(model, obs, previous);
-  return { ...result, index: result.logits.indexOf(Math.max(...result.logits)) };
+  return {
+    ...result,
+    index: result.logits.indexOf(Math.max(...result.logits)),
+  };
 }
