@@ -1,5 +1,6 @@
 import { dressFront } from './line.js';
-import { refreshLinks } from './chain/coordination.js';
+import { chainMode } from './chain/types.js';
+import { detachOpeningLinks, refreshLinks } from './chain/coordination.js';
 import { coordinate } from './commander.js';
 import { planTactic, adoptTactic } from './tactics.js';
 import { observeFront, hasFieldAction } from './sight.js';
@@ -216,6 +217,7 @@ function issue(
     g.released = true;
     g.retry = null;
     if (g.field) {
+      if (chainMode(w.scenario.mission?.generals?.[f.armyId])) detachOpeningLinks(w, s, f.index);
       if (g.field.order.issuer) {
         const order = g.field.order;
         order.partner = -1;

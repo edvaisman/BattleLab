@@ -47,6 +47,37 @@ function available(w: BattleSimulation, s: MissionState, i: number, a: Assignmen
   return other.task !== 'rally';
 }
 
+function continueAlone(w: BattleSimulation, s: MissionState, i: number) {
+  const g = s.groups[i],
+    v = g.field!,
+    a = v.order,
+    former = a.partner;
+  a.partner = -1;
+  if (a.method === 'paired') delete a.method;
+  if (a.task === 'relieve') a.task = 'secure';
+  if (a.task === 'rally' && v.handedOver) return;
+  a.reason = 'Continue independently on the assigned ground';
+  v.station = null;
+  if (g.intent === 'join' || g.intent === 'rotate' || g.intent === 'relay' || g.intent === 'hold')
+    v.leg = null;
+  request(s.queue, i, w.tick);
+  note(s, w.tick, i, 'revision', 'Partner unavailable · continue independently', undefined, former);
+}
+
+/** Deployment can link a flank or support group to another formation before
+ * either has a commander. These orders can also survive a keep decision.
+ * Revoke both ends on an accepted takeover, before a same-tick release. */
+export function detachOpeningLinks(w: BattleSimulation, s: MissionState, unit: number) {
+  const army = w.formations[unit].armyId;
+  s.groups[unit].field!.order.partner = -1;
+  for (const f of w.formations) {
+    if (f.armyId !== army || f.index === unit) continue;
+    const g = s.groups[f.index],
+      a = g.field?.order;
+    if (a?.partner === unit && !a.issuer && !g.lock) continueAlone(w, s, f.index);
+  }
+}
+
 /** Run after player orders and command dispatch, before anyone reacts.
  * Do not let a stale slot, replacement or cached support leg direct play. */
 export function refreshLinks(w: BattleSimulation, s: MissionState) {
@@ -80,16 +111,7 @@ export function refreshLinks(w: BattleSimulation, s: MissionState) {
           note(s, w.tick, i, 'revision', reason, undefined, former);
           continue;
         }
-        a.partner = -1;
-        if (a.method === 'paired') delete a.method;
-        if (a.task === 'relieve') a.task = 'secure';
-        if (a.task === 'rally' && v.handedOver) continue;
-        a.reason = 'Continue independently on the assigned ground';
-        v.station = null;
-        if (g.intent === 'join' || g.intent === 'rotate' || g.intent === 'relay' || g.intent === 'hold')
-          v.leg = null;
-        request(s.queue, i, w.tick);
-        note(s, w.tick, i, 'revision', 'Partner unavailable · continue independently', undefined, former);
+        continueAlone(w, s, i);
       }
   }
 }

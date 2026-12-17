@@ -255,6 +255,78 @@ describe('Army, commander and formation execution', () => {
     expect(order(i).partner).toBe(-1);
     expect(order(j).partner).toBe(-1);
   });
+  it.each([
+    ['v3_ridge', 2, 0],
+    ['v3_court', 1, 0],
+    ['neon_lantern_relay', 2, 1],
+    ['neon_north_market_peer_40v40', 0, 1],
+    [salt, 0, 1],
+  ] as const)('breaks deployment links before the first commander review on %s', (id, i, partner) => {
+    const game = setup(id);
+    game.seed = 17000000;
+    const w = new BattleSimulation(game, false);
+    step(w, 1);
+    const g = w.mission!.current.groups;
+    const initial = g.map((u) => u.field!.order.partner);
+    const oldLeg = g[i].field!.leg;
+    expect(initial[i]).toBe(partner);
+    expect(g[i].field!.order.issuer).toBeUndefined();
+    expect(w.mission!.queue(w, partner, 'hold')).toBe(true);
+    step(w, 2);
+    expect(g[partner].lock).toBe('hold');
+    expect(g.map((u) => u.field!.order.partner)).toEqual(
+      initial.map((p, index) => (index === partner || p === partner ? -1 : p)),
+    );
+    if (oldLeg) expect(g[i].field!.leg).not.toBe(oldLeg);
+    const saved = w.captureSnapshot();
+    const scenario = parseScenarioJson(serializeScenario(w.scenario)).value!;
+    const resume = new BattleSimulation(scenario, false);
+    resume.resumeMission(saved);
+    const replay = new BattleSimulation(scenario, false);
+    for (const tick of [3, 19, 20, 121]) {
+      step(w, tick);
+      step(resume, tick);
+      step(replay, tick);
+      expect(g[partner].lock).toBe('hold');
+      expect(g[i].field!.order.partner).not.toBe(partner);
+      // Once commanders arrive they can assign a different, live partner.
+      const linked = g[i].field!.order.partner;
+      if (linked < 0) expect(g[i].reason).not.toMatch(/open side of the linked group/);
+      else {
+        expect(tick).toBeGreaterThanOrEqual(20);
+        expect(g[linked].lock).toBeNull();
+      }
+      expect(resume.getStateDigest()).toBe(w.getStateDigest());
+      expect(replay.getStateDigest()).toBe(w.getStateDigest());
+    }
+  });
+  it('keeps Fair deployment behavior unchanged when only the other army uses commanders', () => {
+    const game = setup('v3_ridge');
+    game.seed = 17000000;
+    game.mission!.generals = ['fair', 'command-rules'];
+    const w = new BattleSimulation(game, false);
+    step(w, 1);
+    expect(w.mission!.queue(w, 0, 'hold')).toBe(true);
+    step(w, 3);
+    expect(w.mission!.current.groups[2].field!.order.partner).toBe(0);
+  });
+  it('does not revive a cached wing movement on an immediate hold and release', () => {
+    const game = setup('v3_ridge');
+    game.seed = 17000000;
+    const w = new BattleSimulation(game, false);
+    step(w, 4);
+    const g = w.mission!.current.groups;
+    const oldLeg = g[2].field!.leg!;
+    expect(oldLeg).toBeTruthy();
+    expect(g[2].field!.order.partner).toBe(0);
+    expect(w.mission!.queue(w, 0, 'hold')).toBe(true);
+    expect(w.mission!.queue(w, 0, 'release')).toBe(true);
+    step(w, 5);
+    expect(g[0].lock).toBeNull();
+    expect(g[2].field!.order.partner).toBe(-1);
+    expect(g[2].field!.leg).not.toBe(oldLeg);
+    expect(g[2].field!.leg?.x).not.toBe(oldLeg.x);
+  });
   it('invalidates a flanking order as soon as the player takes its partner on Ridge', () => {
     const game = setup('v3_ridge');
     game.seed = 17000000;
