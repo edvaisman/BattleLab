@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
-import { BattleSimulation, digestState } from '@battlelab/simulation-core';
+import { loadGame } from '../../apps/web/src/battleSetup.ts';
+import { BattleSimulation, digestState, controlPoints } from '@battlelab/simulation-core';
 
 const server = await preview({
   configFile: false,
@@ -19,9 +20,29 @@ const step = async (page, tick) => {
   await tap(page, '#step-btn');
   await at(page, tick);
 };
+// Keep real taps for the first steps and for recovery. Advance to a later
+// review with the public Step button without waiting for every frame.
+async function through(page, from, to) {
+  if (to <= 3) {
+    for (let i = from + 1; i <= to; i++) await step(page, i);
+    return;
+  }
+  await at(page, from);
+  await page.locator('#step-btn').evaluate((button, n) => {
+    for (let i = 0; i < n; i++) button.click();
+  }, to - from);
+  await at(page, to);
+}
 
 async function checkpoint(page, tick, after = 0) {
-  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  // A seek and a portable replay can reach exactly the same tick while
+  // inspecting different groups. A pause can also write another entry after
+  // our last read. Wait for the save requested here, not an older same-tick one.
+  const requested = await page.evaluate(() => {
+    const start = Date.now();
+    window.dispatchEvent(new Event('pagehide'));
+    return start;
+  });
   // The write request and the rendered frame arrive independently.
   const saved = await page.evaluateHandle(
     async ({ tick, after }) => {
@@ -47,7 +68,7 @@ async function checkpoint(page, tick, after = 0) {
       } while (performance.now() < until);
       throw Error('Checkpoint was not written at tick ' + tick);
     },
-    { tick, after },
+    { tick, after: Math.max(after, requested - 1) },
   );
   // Transport typed views with their exact bytes, including signed zero.
   const raw = await saved.evaluate((entry) =>
@@ -100,7 +121,199 @@ function equalState(a, b, where) {
   );
 }
 
+// Start in the launcher with no controller parameters. Exercise both actual
+// selectors, including a neural opponent and two independent neural players.
+async function configure(browser, local) {
+  const p = await browser.newPage({
+    viewport: local ? { width: 390, height: 844 } : { width: 1280, height: 800 },
+    hasTouch: local,
+    isMobile: local,
+  });
+  const errors = [];
+  p.setDefaultTimeout(90000);
+  p.on('pageerror', (e) => errors.push(e.message));
+  const press = (s) => (local ? tap(p, s) : p.locator(s).click());
+  try {
+    await p.goto(url + '?setup' + (local ? '&local' : ''));
+    await p.selectOption('#launch-map', 'v3_district');
+    await p.selectOption('#launch-mode', 'authored');
+    await press('#launch-custom');
+    await p.waitForSelector('#left-drawer:not(.collapsed)');
+    await press('#toggle-left-btn');
+    await press('#mission-open');
+    await press('[data-page=settings]');
+    const modes = [local ? 'full-board' : 'neural-v1', 'neural-v1'];
+    for (const side of [0, 1]) {
+      const selector = '#m-gen-' + side;
+      assert.equal(await p.inputValue(selector), 'fair');
+      await p.selectOption(selector, modes[side]);
+    }
+    await press('#m-apply');
+    await p.waitForSelector('[data-page=overview][aria-pressed=true]');
+    await press('[data-page=replay]');
+    await press('#m-export');
+    const portable = JSON.parse(await p.inputValue('#m-payload'));
+    assert.deepEqual(portable.mission.generals, modes);
+    assert.equal(portable.mission.kind, 'plazas');
+    assert.equal(portable.mission.scoring, 'cumulative');
+    await press('#mission-close');
+    await p.waitForFunction(
+      (mode) => document.querySelector('#perf-backend').textContent === mode,
+      local ? 'Local' : 'Worker',
+    );
+    await through(p, 0, 20);
+    const next = await checkpoint(p, 20);
+    assert.deepEqual(next.scenario, portable);
+    const sim = new BattleSimulation(structuredClone(portable), true);
+    while (sim.tick < 20) sim.step();
+    assert.equal(next.digest, digestState(sim.captureSnapshot()));
+    const sides = next.snapshot.mission.generalDecision.sides;
+    for (const [side, d] of sides.entries()) {
+      assert.equal(d.mode, modes[side]);
+      if (d.mode === 'full-board') {
+        assert.equal(d.vision, 'full-board');
+        assert.equal(d.neuralMemory, undefined);
+      } else {
+        assert.equal(d.vision, 'fair-reports');
+        assert.equal(d.neuralFallback, false);
+        assert.equal(d.neuralMemory.length, 16);
+        assert.equal(d.recipients.filter((r) => r.accepted).length, 4);
+      }
+    }
+    await press('#mission-open');
+    await press('[data-page=overview]');
+    assert.equal(
+      (await p.textContent('#m-general-decisions')).split('Neural v1 · Reports only').length - 1,
+      local ? 1 : 2,
+    );
+    assert.deepEqual(errors, []);
+    console.log(
+      browser.browserType().name(),
+      local ? 'local' : 'Worker',
+      'Setup',
+      modes.join(' vs '),
+      next.digest,
+    );
+  } finally {
+    await p.close();
+  }
+}
+
+// Follow a close Salt Plain decision all the way to the official result.
+// The normal app saves only live games. Verify the final live tick through
+// IndexedDB, then compare the displayed winner and points to the Node finish.
+async function finishExample(browser, local) {
+  const name = browser.browserType().name() + ' ' + (local ? 'local' : 'Worker');
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.setDefaultTimeout(90000);
+  const suffix = local ? '&local' : '';
+  const backend = () =>
+    page.waitForFunction(
+      (value) => document.querySelector('#perf-backend')?.textContent === value,
+      local ? 'Local' : 'Worker',
+    );
+  try {
+    const game = loadGame('neon_salt_plain_standard');
+    game.seed = 15201003;
+    game.mission.generals = ['fair', 'neural-v1'];
+    const sim = new BattleSimulation(game, true);
+    let written = 0;
+    const check = async (tick) => {
+      const live = await checkpoint(page, tick, written);
+      written = live.written;
+      assert.equal(live.scenario.seed, game.seed);
+      assert.deepEqual(live.scenario.mission.generals, game.mission.generals);
+      while (sim.tick < tick && sim.winnerArmyId === -1) sim.step();
+      const snapshot = sim.captureSnapshot();
+      equalState(live, { snapshot, digest: digestState(snapshot) }, name);
+      return live;
+    };
+    const advance = async (from, to) => {
+      for (let i = from; i < to; i += 32) await through(page, i, Math.min(i + 32, to));
+    };
+    await page.goto(
+      url +
+        '?mission=neon_salt_plain_standard&engine=command&generals=fair.neural-v1&contest=points&layout=spaced' +
+        suffix,
+    );
+    await backend();
+    await tap(page, '#mission-open');
+    await tap(page, '[data-page=replay]');
+    await tap(page, '#m-paste');
+    await page.fill('#m-entry', JSON.stringify(game));
+    await tap(page, '#m-check-text');
+    await tap(page, '#m-load-text');
+    await at(page, 0);
+    await tap(page, '#mission-close');
+    await advance(0, 819);
+    const before = await check(819);
+    await page.goto(url + '?setup' + suffix);
+    await tap(page, '#launch-continue');
+    await at(page, 819);
+    await backend();
+    await step(page, 820);
+    const after = await check(820);
+    const choice = after.snapshot.mission.generalDecision.sides[1];
+    assert.equal(choice.neuralFallback, false);
+    assert.equal(choice.neuralProposal.count, 4);
+    assert.deepEqual(
+      choice.recipients.filter((r) => r.accepted).map((r) => r.groupId),
+      ['sp_b3'],
+    );
+    assert.notDeepEqual(before.snapshot.mission.generalDecision.sides[1].neuralMemory, choice.neuralMemory);
+    await tap(page, '#mission-open');
+    await page.waitForFunction(() =>
+      document.querySelector('#m-general-decisions')?.textContent.includes('Respond to Squad 3'),
+    );
+    await tap(page, '#mission-close');
+    await advance(820, 2060);
+    const last = await check(2060);
+    assert.equal(sim.winnerArmyId, -1);
+    await step(page, 2061);
+    sim.step();
+    assert.equal(sim.winnerArmyId, 0);
+    const score = controlPoints(sim.mission.current.score.controlTicks);
+    assert.deepEqual(score, [21, 57]);
+    await page.waitForSelector('#victory-banner:visible');
+    assert.equal(await page.textContent('#victory-title'), game.armies[0].name + ' wins');
+    assert.ok((await page.textContent('#victory-summary')).includes('Control points ' + score.join('–')));
+    assert.deepEqual(errors, []);
+    console.log(
+      name,
+      'Salt Plain',
+      game.seed,
+      'ticks 819/820/2060',
+      before.digest,
+      after.digest,
+      last.digest,
+      'winner A 21–57 at 2061',
+    );
+  } catch (e) {
+    console.error(
+      name,
+      errors,
+      await page
+        .locator('#rewind-slider')
+        .inputValue()
+        .catch(() => '?'),
+      (await page.locator('body').innerText()).slice(0, 350),
+    );
+    throw e;
+  } finally {
+    await page.close();
+  }
+}
+
+const neural = process.argv.includes('--neural');
 async function exercise(browser, local, fixture) {
+  const review = neural ? 20 : 3;
+  const controllers = neural ? 'neural-v1.fair&contest=points&layout=spaced' : 'fair.fair';
   const name = browser.browserType().name() + ' ' + (local ? 'local' : 'Worker') + ' ' + fixture;
   const p = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const errors = [];
@@ -120,7 +333,7 @@ async function exercise(browser, local, fixture) {
   };
   try {
     await p.goto(
-      url + '?mission=' + fixture + '&engine=command&generals=fair.fair' + (local ? '&local' : ''),
+      url + '?mission=' + fixture + '&engine=command&generals=' + controllers + (local ? '&local' : ''),
     );
     await p.waitForSelector('#mission-open:visible');
     await checkBackend();
@@ -138,8 +351,29 @@ async function exercise(browser, local, fixture) {
     assert.deepEqual(first.scenario.mission.orders, [{ tick: 2, group: actor, order: 'hold' }]);
     assert.equal(first.snapshot.mission.groups[1].lock, 'hold');
     await tap(p, '[data-cam=topdown]');
-    await step(p, 3);
-    const next = await checkpoint(p, 3);
+    await through(p, 2, review);
+    const next = await checkpoint(p, review);
+    if (neural) {
+      const [a, b] = next.snapshot.mission.generalDecision.sides;
+      assert.equal(a.mode, 'neural-v1');
+      assert.equal(a.neuralFallback, false);
+      assert.equal(a.neuralMemory.length, 16);
+      assert(a.neuralProposal.count > 1);
+      assert.equal(typeof a.neuralFingerprint, 'string');
+      assert.notEqual(a.neuralFingerprint, 'offline');
+      assert.equal(a.vision, 'fair-reports');
+      assert.equal(b.mode, 'fair');
+      assert.equal(next.snapshot.mission.groups[1].lock, 'hold');
+      await tap(p, '#mission-open');
+      assert.equal(await p.inputValue('#m-gen-0'), 'neural-v1');
+      assert.equal(await p.inputValue('#m-gen-1'), 'fair');
+      assert.match(
+        await p.textContent('#m-general-decisions'),
+        /Neural v1.*Considered .* plans.*Alternative/,
+      );
+      if (fixture === 'district') assert(a.recipients.some((r) => r.accepted && r.groupIndex !== 1));
+      await tap(p, '#mission-close');
+    }
     const seek = async (tick) => {
       await p.locator('#rewind-slider').evaluate((s, t) => {
         s.value = String(t);
@@ -148,9 +382,11 @@ async function exercise(browser, local, fixture) {
       await at(p, tick);
     };
     await seek(1);
-    await seek(3);
-    const back = await checkpoint(p, 3, next.written);
+    await seek(review);
+    const back = await checkpoint(p, review, next.written);
     equalState(next, back, name + ' seek');
+    assert.equal(next.ui.selectedGroupId, actor, name + ' held group focus');
+    assert.deepEqual(back.ui, next.ui, name + ' seek selection');
     await tap(p, '#mission-open');
     await tap(p, '[data-page=replay]');
     await tap(p, '#m-export');
@@ -161,36 +397,45 @@ async function exercise(browser, local, fixture) {
     await p.fill('#m-entry', '{"broken":true}');
     await tap(p, '#m-check-text');
     assert.equal(await p.isVisible('#m-load-text'), false);
-    await at(p, 3);
+    await at(p, review);
     await p.fill('#m-entry', JSON.stringify(portable));
     await tap(p, '#m-check-text');
     await tap(p, '#m-load-text');
     await at(p, 0);
     await tap(p, '#mission-close');
-    for (let i = 1; i <= 3; i++) await step(p, i);
-    const replay = await checkpoint(p, 3, back.written);
+    await through(p, 0, review);
+    const replay = await checkpoint(p, review, back.written);
     equalState(next, replay, name + ' portable replay');
+    assert.equal(replay.ui.selectedGroupId, portable.formations[0].id, name + ' fresh import selection');
     await checkBackend();
     await p.goto(url + '?setup' + (local ? '&local' : ''));
     await tap(p, '#launch-continue');
-    await at(p, 3);
-    await step(p, 4);
-    const resumed = await checkpoint(p, 4);
+    await at(p, review);
+    await step(p, review + 1);
+    const resumed = await checkpoint(p, review + 1);
     assert.deepEqual(resumed.scenario.mission.orders, portable.mission.orders);
+    assert.deepEqual(resumed.ui, replay.ui, name + ' continued selection');
     await checkBackend();
     const sim = new BattleSimulation(structuredClone(portable), true);
     const node = [];
-    for (let i = 1; i <= 4; i++) {
+    for (let i = 1; i <= review + 1; i++) {
       sim.step();
-      if (i > 1) node.push(digestState(sim.captureSnapshot()));
+      if (i === 2 || i >= review) node.push(digestState(sim.captureSnapshot()));
     }
     const states = [first, next, resumed];
     assert.deepEqual(errors, []);
+    if (neural)
+      assert.deepEqual(
+        states.map((s) => s.digest),
+        node,
+        name + ' vs Node',
+      );
     console.log(
       name,
       'seed',
       portable.seed,
-      'ticks 2, 3 and 4',
+      'ticks',
+      [2, review, review + 1],
       states.map((s) => s.digest).join(' '),
       'also match Node',
       states.every((s, i) => s.digest === node[i]),
@@ -218,14 +463,26 @@ try {
           },
     );
     try {
+      if (neural && process.argv.includes('--finish')) {
+        await finishExample(browser, false);
+        await finishExample(browser, true);
+        continue;
+      }
+      if (neural && process.argv.includes('--setup')) {
+        await configure(browser, false);
+        await configure(browser, true);
+        continue;
+      }
       for (const fixture of process.argv.includes('--matrix')
-        ? ['neon_salt_plain_standard', 'district', 'grand']
+        ? neural
+          ? ['neon_salt_plain_standard', 'district']
+          : ['neon_salt_plain_standard', 'district', 'grand']
         : ['neon_salt_plain_standard']) {
         const worker = await exercise(browser, false, fixture);
         const local = await exercise(browser, true, fixture);
         for (const [i, game] of worker.entries()) {
           equalState(game, local[i], fixture + ' production Worker and fallback');
-          assert.deepEqual(game.ui, local[i].ui);
+          assert.deepEqual(game.ui, local[i].ui, fixture + ' selection at ' + game.snapshot.tick);
           assert.deepEqual(game.scenario, local[i].scenario);
         }
       }

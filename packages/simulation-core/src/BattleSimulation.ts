@@ -1,3 +1,5 @@
+import { compatibleState } from './v3/neural/controller.js';
+import { GENERAL_INITIAL_REVIEW } from './v3/armyGeneral.js';
 import { sine, cosine, distance2, heading } from './v3/numeric.js';
 import { alternateSlots, squareAmount } from './v3/shape.js';
 import { FormationMovement, movementState, copyMovement } from './maneuver.js';
@@ -120,7 +122,9 @@ export class BattleSimulation {
     scenario: ScenarioV1,
     private readonly recordHistory = true,
     readonly historyBudget = DEFAULT_HISTORY_BYTES,
+    readonly trainingSampler?: import('./v3/neural/network.js').Sampler,
   ) {
+    if (recordHistory && trainingSampler) throw new Error('Offline policy sampling cannot record replays');
     const result = validateScenario(scenario);
     if (!result.ok || !result.value) throw new RangeError(result.errors.join(', '));
     this.scenario = result.value;
@@ -365,6 +369,15 @@ export class BattleSimulation {
       snap.mission.delivered > this.mission.spec.orders.length
     )
       throw new Error('Incompatible mission checkpoint');
+    for (const team of [0, 1] as const) {
+      const mem = snap.mission.generalDecision?.sides[team];
+      const neural = this.mission.spec.generals?.[team] === 'neural-v1';
+      if (
+        (neural && snap.tick >= GENERAL_INITIAL_REVIEW && !mem?.reviewCount) ||
+        (mem && (neural !== (mem.mode === 'neural-v1') || (neural && !compatibleState(mem))))
+      )
+        throw new Error('Incompatible neural General checkpoint');
+    }
     this.restoreSnapshot(snap);
     this.latestTick = snap.tick;
     this.snapshots.length = this.checkpointBytes.length = this.retainedBytes = 0;

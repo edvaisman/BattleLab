@@ -1,0 +1,2735 @@
+[
+  {
+    "sweep": "fair",
+    "id": "v3_district",
+    "seed": 23000006,
+    "commonOpening": "3ea092afa0b2200e",
+    "firstDispatch": {
+      "tick": 4320,
+      "records": [
+        [
+          {
+            "tick": 4320,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              232,
+              285
+            ],
+            "choice": "Keep current posts · +2 / +2 per second",
+            "plan": "keep",
+            "accepted": []
+          },
+          {
+            "tick": 4320,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              232,
+              285
+            ],
+            "choice": "Stop rival scoring at square A · about 69s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_12",
+                "secure",
+                0,
+                -120,
+                0,
+                ""
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "tick": 4320,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              232,
+              285
+            ],
+            "choice": "Keep current posts · +2 / +2 per second",
+            "plan": "keep",
+            "accepted": []
+          },
+          {
+            "tick": 4320,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              232,
+              285
+            ],
+            "choice": "Keep current posts · +2 / +2 per second",
+            "plan": "keep",
+            "accepted": []
+          }
+        ]
+      ]
+    },
+    "firstMovement": {
+      "tick": 4320,
+      "group": "side1_12",
+      "member": 0
+    },
+    "firstScore": {
+      "tick": 5028,
+      "left": [
+        303,
+        355
+      ],
+      "right": [
+        303,
+        356
+      ]
+    },
+    "games": [
+      {
+        "side": 0,
+        "events": [
+          {
+            "tick": 20,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "side0_17",
+                "secure",
+                2,
+                66,
+                8,
+                ""
+              ],
+              [
+                "side0_18",
+                "secure",
+                1,
+                -54,
+                8,
+                ""
+              ],
+              [
+                "side0_19",
+                "secure",
+                3,
+                126,
+                8,
+                ""
+              ],
+              [
+                "side0_20",
+                "secure",
+                0,
+                -114,
+                8,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 20,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "side1_17",
+                "secure",
+                2,
+                66,
+                -8,
+                ""
+              ],
+              [
+                "side1_18",
+                "secure",
+                1,
+                -54,
+                -8,
+                ""
+              ],
+              [
+                "side1_19",
+                "secure",
+                3,
+                126,
+                -8,
+                ""
+              ],
+              [
+                "side1_20",
+                "secure",
+                0,
+                -114,
+                -8,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2020,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              25,
+              55
+            ],
+            "choice": "Stop rival scoring at square C · about 60s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_20",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2320,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              40,
+              85
+            ],
+            "choice": "Stop rival scoring at square D · about 104s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_4",
+                "secure",
+                3,
+                120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2720,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              79,
+              125
+            ],
+            "choice": "Stop rival scoring at square B · about 35s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_3",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2820,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              89,
+              135
+            ],
+            "choice": "Stop rival scoring at square A · about 52s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_15",
+                "secure",
+                0,
+                -120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 3320,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              139,
+              185
+            ],
+            "choice": "Stop rival scoring at square B · about 33s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_8",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 3420,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              149,
+              195
+            ],
+            "choice": "Stop rival scoring at square B · about 37s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_17",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 4320,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              232,
+              285
+            ],
+            "choice": "Stop rival scoring at square A · about 69s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_12",
+                "secure",
+                0,
+                -120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 4920,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              292,
+              345
+            ],
+            "choice": "Stop rival scoring at square B · about 51s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_14",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 5120,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              312,
+              360
+            ],
+            "choice": "Secure square C · about 17s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_5",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          }
+        ],
+        "digest": "863f0a3f7756e31e",
+        "points": [
+          445,
+          480
+        ],
+        "tick": 6448,
+        "winner": 1
+      },
+      {
+        "side": 1,
+        "events": [
+          {
+            "tick": 20,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "side0_17",
+                "secure",
+                2,
+                66,
+                8,
+                ""
+              ],
+              [
+                "side0_18",
+                "secure",
+                1,
+                -54,
+                8,
+                ""
+              ],
+              [
+                "side0_19",
+                "secure",
+                3,
+                126,
+                8,
+                ""
+              ],
+              [
+                "side0_20",
+                "secure",
+                0,
+                -114,
+                8,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 20,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "side1_17",
+                "secure",
+                2,
+                66,
+                -8,
+                ""
+              ],
+              [
+                "side1_18",
+                "secure",
+                1,
+                -54,
+                -8,
+                ""
+              ],
+              [
+                "side1_19",
+                "secure",
+                3,
+                126,
+                -8,
+                ""
+              ],
+              [
+                "side1_20",
+                "secure",
+                0,
+                -114,
+                -8,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2020,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              25,
+              55
+            ],
+            "choice": "Stop rival scoring at square C · about 60s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_20",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2320,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              40,
+              85
+            ],
+            "choice": "Stop rival scoring at square D · about 104s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_4",
+                "secure",
+                3,
+                120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2720,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              79,
+              125
+            ],
+            "choice": "Stop rival scoring at square B · about 35s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_3",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2820,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              89,
+              135
+            ],
+            "choice": "Stop rival scoring at square A · about 52s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_15",
+                "secure",
+                0,
+                -120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 3320,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              139,
+              185
+            ],
+            "choice": "Stop rival scoring at square B · about 33s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_8",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 3420,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              149,
+              195
+            ],
+            "choice": "Stop rival scoring at square B · about 37s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_17",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 4820,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              282,
+              335
+            ],
+            "choice": "Stop rival scoring at square C · about 17s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_18",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 5620,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              370,
+              399
+            ],
+            "choice": "Reinforce square C",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "side1_19",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          }
+        ],
+        "digest": "7fb3f1fe5e11db2e",
+        "points": [
+          480,
+          450
+        ],
+        "tick": 6564,
+        "winner": 0
+      }
+    ]
+  },
+  {
+    "sweep": "neural-v1",
+    "id": "v3_district",
+    "seed": 23000029,
+    "commonOpening": "d81fd917608ec695",
+    "firstDispatch": {
+      "tick": 2720,
+      "records": [
+        [
+          {
+            "tick": 2720,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              90,
+              70
+            ],
+            "choice": "Keep current posts · +2 / +1 per second",
+            "plan": "keep",
+            "accepted": []
+          },
+          {
+            "tick": 2720,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              90,
+              70
+            ],
+            "choice": "Stop rival scoring at square C · about 68s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_4",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "tick": 2720,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              90,
+              70
+            ],
+            "choice": "Secure square B · about 32s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_15",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2720,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              90,
+              70
+            ],
+            "choice": "Keep current posts · +1 / +2 per second",
+            "plan": "keep",
+            "accepted": []
+          }
+        ]
+      ]
+    },
+    "firstMovement": {
+      "tick": 2720,
+      "group": "side0_15",
+      "member": 12
+    },
+    "firstScore": {
+      "tick": 3087,
+      "left": [
+        126,
+        89
+      ],
+      "right": [
+        127,
+        89
+      ]
+    },
+    "games": [
+      {
+        "side": 0,
+        "events": [
+          {
+            "tick": 20,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "side0_17",
+                "secure",
+                2,
+                66,
+                8,
+                ""
+              ],
+              [
+                "side0_18",
+                "secure",
+                1,
+                -54,
+                8,
+                ""
+              ],
+              [
+                "side0_19",
+                "secure",
+                3,
+                126,
+                8,
+                ""
+              ],
+              [
+                "side0_20",
+                "secure",
+                0,
+                -114,
+                8,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 20,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "side1_17",
+                "secure",
+                2,
+                66,
+                -8,
+                ""
+              ],
+              [
+                "side1_18",
+                "secure",
+                1,
+                -54,
+                -8,
+                ""
+              ],
+              [
+                "side1_19",
+                "secure",
+                3,
+                126,
+                -8,
+                ""
+              ],
+              [
+                "side1_20",
+                "secure",
+                0,
+                -114,
+                -8,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2320,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              38,
+              50
+            ],
+            "choice": "Stop rival scoring at square A · about 71s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_12",
+                "secure",
+                0,
+                -120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2420,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              49,
+              55
+            ],
+            "choice": "Secure square C · about 18s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_14",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2420,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              49,
+              55
+            ],
+            "choice": "Stop rival scoring at square B · about 16s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_6",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2720,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              90,
+              70
+            ],
+            "choice": "Stop rival scoring at square C · about 68s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_4",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2820,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              100,
+              75
+            ],
+            "choice": "Stop rival scoring at square D · about 68s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_11",
+                "secure",
+                3,
+                120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 3220,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              140,
+              96
+            ],
+            "choice": "Stop rival scoring at square B · about 54s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_5",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 3820,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              200,
+              156
+            ],
+            "choice": "Stop rival scoring at square A · about 51s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_14",
+                "secure",
+                0,
+                -120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 4120,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              230,
+              186
+            ],
+            "choice": "Stop rival scoring at square D · about 55s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_6",
+                "secure",
+                3,
+                120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 4420,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              260,
+              216
+            ],
+            "choice": "Stop rival scoring at square C · about 52s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_20",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          }
+        ],
+        "digest": "9c446a0e69b534b3",
+        "points": [
+          480,
+          382
+        ],
+        "tick": 6620,
+        "winner": 0
+      },
+      {
+        "side": 1,
+        "events": [
+          {
+            "tick": 20,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "side0_17",
+                "secure",
+                2,
+                66,
+                8,
+                ""
+              ],
+              [
+                "side0_18",
+                "secure",
+                1,
+                -54,
+                8,
+                ""
+              ],
+              [
+                "side0_19",
+                "secure",
+                3,
+                126,
+                8,
+                ""
+              ],
+              [
+                "side0_20",
+                "secure",
+                0,
+                -114,
+                8,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 20,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "side1_17",
+                "secure",
+                2,
+                66,
+                -8,
+                ""
+              ],
+              [
+                "side1_18",
+                "secure",
+                1,
+                -54,
+                -8,
+                ""
+              ],
+              [
+                "side1_19",
+                "secure",
+                3,
+                126,
+                -8,
+                ""
+              ],
+              [
+                "side1_20",
+                "secure",
+                0,
+                -114,
+                -8,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2320,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              38,
+              50
+            ],
+            "choice": "Stop rival scoring at square A · about 71s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_12",
+                "secure",
+                0,
+                -120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2420,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              49,
+              55
+            ],
+            "choice": "Secure square C · about 18s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_14",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2420,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              49,
+              55
+            ],
+            "choice": "Stop rival scoring at square B · about 16s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_6",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2720,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              90,
+              70
+            ],
+            "choice": "Secure square B · about 32s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_15",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 2820,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              100,
+              75
+            ],
+            "choice": "Secure square B · about 12s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_11",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 3020,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              120,
+              85
+            ],
+            "choice": "Stop rival scoring at square D · about 69s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_20",
+                "secure",
+                3,
+                120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 3220,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              145,
+              95
+            ],
+            "choice": "Stop rival scoring at square C · about 72s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_13",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 3720,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              207,
+              127
+            ],
+            "choice": "Protect our lead at square B · about 33s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_14",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 3720,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              207,
+              127
+            ],
+            "choice": "Stop rival scoring at square B · about 23s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_4",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 3920,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              229,
+              137
+            ],
+            "choice": "Stop rival scoring at square A · about 55s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_17",
+                "secure",
+                0,
+                -120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 4220,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              259,
+              160
+            ],
+            "choice": "Stop rival scoring at square B · about 54s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_5",
+                "secure",
+                1,
+                -60,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 4220,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              259,
+              160
+            ],
+            "choice": "Secure square A · about 15s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side1_4",
+                "secure",
+                0,
+                -120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 4620,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              299,
+              180
+            ],
+            "choice": "Secure square A · about 75s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_10",
+                "secure",
+                0,
+                -120,
+                0,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 4920,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              328,
+              195
+            ],
+            "choice": "Secure square C · about 19s away",
+            "plan": "counter-shift",
+            "accepted": [
+              [
+                "side0_7",
+                "secure",
+                2,
+                60,
+                0,
+                ""
+              ]
+            ]
+          }
+        ],
+        "digest": "4dccb91465a90558",
+        "points": [
+          476,
+          480
+        ],
+        "tick": 7304,
+        "winner": 1
+      }
+    ]
+  },
+  {
+    "sweep": "fair",
+    "id": "neon_long_orchard_wooded",
+    "seed": 23000002,
+    "commonOpening": "5e6de9390e0dcd34",
+    "firstDispatch": {
+      "tick": 420,
+      "records": [
+        [
+          {
+            "tick": 420,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Respond to Visitor 3 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_3",
+                "secure",
+                0,
+                6,
+                3.84,
+                "v_2"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Respond to Marine 2 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_2",
+                "secure",
+                0,
+                -6,
+                3.84,
+                "m_1"
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "tick": 420,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Respond to Visitor 3 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_3",
+                "secure",
+                0,
+                6,
+                3.84,
+                "v_2"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Respond to Marine 3 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_3",
+                "secure",
+                0,
+                6,
+                3.84,
+                "m_2"
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "firstMovement": {
+      "tick": 420,
+      "group": "m_2",
+      "member": 0
+    },
+    "firstScore": {
+      "tick": 442,
+      "left": [
+        0,
+        1
+      ],
+      "right": [
+        0,
+        0
+      ]
+    },
+    "games": [
+      {
+        "side": 0,
+        "events": [
+          {
+            "tick": 20,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "v_4",
+                "secure",
+                0,
+                20.88,
+                14.72,
+                "v_3"
+              ]
+            ]
+          },
+          {
+            "tick": 20,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "m_4",
+                "secure",
+                0,
+                20.88,
+                -14.72,
+                "m_3"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Respond to Visitor 3 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_3",
+                "secure",
+                0,
+                6,
+                3.84,
+                "v_2"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Respond to Marine 2 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_2",
+                "secure",
+                0,
+                -6,
+                3.84,
+                "m_1"
+              ]
+            ]
+          },
+          {
+            "tick": 520,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              4
+            ],
+            "choice": "Respond to Visitor 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_4",
+                "secure",
+                0,
+                6,
+                3.84,
+                "v_3"
+              ]
+            ]
+          },
+          {
+            "tick": 520,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              0,
+              4
+            ],
+            "choice": "Respond to Marine 4 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_4",
+                "secure",
+                0,
+                6,
+                3.84,
+                "m_3"
+              ]
+            ]
+          },
+          {
+            "tick": 820,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              2,
+              12
+            ],
+            "choice": "Respond to Visitor 2 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_2",
+                "secure",
+                0,
+                -6,
+                3.84,
+                "v_1"
+              ]
+            ]
+          },
+          {
+            "tick": 1020,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              12,
+              12
+            ],
+            "choice": "Respond to Marine 2 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_2",
+                "secure",
+                0,
+                -1.32,
+                3.84,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 1120,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              17,
+              12
+            ],
+            "choice": "Respond to Marine 1 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_1",
+                "secure",
+                0,
+                -6,
+                3.84,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 1220,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              22,
+              12
+            ],
+            "choice": "Respond to Visitor 2 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_2",
+                "secure",
+                0,
+                -1.32,
+                3.84,
+                "v_1"
+              ]
+            ]
+          },
+          {
+            "tick": 1320,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              27,
+              12
+            ],
+            "choice": "Respond to Visitor 1 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_1",
+                "secure",
+                0,
+                -6,
+                3.84,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 1320,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              27,
+              12
+            ],
+            "choice": "Respond to Marine 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_4",
+                "secure",
+                0,
+                1.32,
+                3.84,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 1420,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              27,
+              14
+            ],
+            "choice": "Respond to Marine 1 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_1",
+                "rally",
+                0,
+                -1.32,
+                3.84,
+                "m_2"
+              ],
+              [
+                "m_2",
+                "relieve",
+                0,
+                -6,
+                3.84,
+                "m_1"
+              ]
+            ]
+          }
+        ],
+        "digest": "117871177dc0c20a",
+        "points": [
+          27,
+          27
+        ],
+        "tick": 1684,
+        "winner": 1
+      },
+      {
+        "side": 1,
+        "events": [
+          {
+            "tick": 20,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "v_4",
+                "secure",
+                0,
+                20.88,
+                14.72,
+                "v_3"
+              ]
+            ]
+          },
+          {
+            "tick": 20,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "m_4",
+                "secure",
+                0,
+                20.88,
+                -14.72,
+                "m_3"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Respond to Visitor 3 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_3",
+                "secure",
+                0,
+                6,
+                3.84,
+                "v_2"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Respond to Marine 3 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_3",
+                "secure",
+                0,
+                6,
+                3.84,
+                "m_2"
+              ]
+            ]
+          },
+          {
+            "tick": 520,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              0,
+              4
+            ],
+            "choice": "Respond to Visitor 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_4",
+                "secure",
+                0,
+                6,
+                3.84,
+                "v_3"
+              ]
+            ]
+          },
+          {
+            "tick": 520,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              4
+            ],
+            "choice": "Respond to Marine 2 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_2",
+                "secure",
+                0,
+                -6,
+                3.84,
+                "m_1"
+              ]
+            ]
+          },
+          {
+            "tick": 820,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              11,
+              6
+            ],
+            "choice": "Respond to Visitor 1 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_1",
+                "secure",
+                0,
+                -6,
+                3.84,
+                "v_2"
+              ]
+            ]
+          },
+          {
+            "tick": 820,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              11,
+              6
+            ],
+            "choice": "Respond to Marine 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_4",
+                "secure",
+                0,
+                6,
+                3.84,
+                "m_3"
+              ]
+            ]
+          },
+          {
+            "tick": 920,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              16,
+              6
+            ],
+            "choice": "Respond to Visitor 3 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_3",
+                "secure",
+                0,
+                1.32,
+                3.84,
+                "v_2"
+              ]
+            ]
+          },
+          {
+            "tick": 1220,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              31,
+              6
+            ],
+            "choice": "Respond to Visitor 1 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_1",
+                "secure",
+                0,
+                -1.32,
+                3.84,
+                "v_2"
+              ]
+            ]
+          },
+          {
+            "tick": 1320,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              36,
+              6
+            ],
+            "choice": "Respond to Visitor 3 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_3",
+                "rally",
+                0,
+                10.8,
+                6.4,
+                "v_4"
+              ],
+              [
+                "v_4",
+                "relieve",
+                0,
+                1.32,
+                3.84,
+                "v_3"
+              ]
+            ]
+          }
+        ],
+        "digest": "40ac23a475efe40c",
+        "points": [
+          37,
+          6
+        ],
+        "tick": 1332,
+        "winner": 0
+      }
+    ]
+  },
+  {
+    "sweep": "neural-v1",
+    "id": "neon_long_orchard_wooded",
+    "seed": 23000001,
+    "commonOpening": "b0cb0d12ca0a13d5",
+    "firstDispatch": {
+      "tick": 420,
+      "records": [
+        [
+          {
+            "tick": 420,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              3,
+              0
+            ],
+            "choice": "Respond to Visitor 2 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_2",
+                "secure",
+                0,
+                -6,
+                3.84,
+                "v_1"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              3,
+              0
+            ],
+            "choice": "Respond to Marine 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_4",
+                "secure",
+                0,
+                6,
+                3.84,
+                "m_3"
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "tick": 420,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              3,
+              0
+            ],
+            "choice": "Respond to Visitor 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_4",
+                "secure",
+                0,
+                6,
+                3.84,
+                "v_3"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              3,
+              0
+            ],
+            "choice": "Respond to Marine 1 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_1",
+                "secure",
+                0,
+                -6,
+                3.84,
+                "m_2"
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "firstMovement": {
+      "tick": 420,
+      "group": "v_2",
+      "member": 0
+    },
+    "firstScore": {
+      "tick": 463,
+      "left": [
+        4,
+        0
+      ],
+      "right": [
+        3,
+        0
+      ]
+    },
+    "games": [
+      {
+        "side": 0,
+        "events": [
+          {
+            "tick": 20,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "v_4",
+                "secure",
+                0,
+                20.88,
+                14.72,
+                "v_3"
+              ]
+            ]
+          },
+          {
+            "tick": 20,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "m_4",
+                "secure",
+                0,
+                20.88,
+                -14.72,
+                "m_3"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              3,
+              0
+            ],
+            "choice": "Respond to Visitor 2 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_2",
+                "secure",
+                0,
+                -6,
+                3.84,
+                "v_1"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              3,
+              0
+            ],
+            "choice": "Respond to Marine 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_4",
+                "secure",
+                0,
+                6,
+                3.84,
+                "m_3"
+              ]
+            ]
+          },
+          {
+            "tick": 820,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              5,
+              16
+            ],
+            "choice": "Respond to Visitor 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_4",
+                "secure",
+                0,
+                6,
+                3.84,
+                "v_3"
+              ]
+            ]
+          },
+          {
+            "tick": 820,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              5,
+              16
+            ],
+            "choice": "Respond to Marine 2 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_2",
+                "secure",
+                0,
+                -6,
+                3.84,
+                "m_1"
+              ]
+            ]
+          },
+          {
+            "tick": 1020,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              5,
+              26
+            ],
+            "choice": "Respond to Visitor 2 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_2",
+                "secure",
+                0,
+                -1.32,
+                3.84,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 1320,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              15,
+              30
+            ],
+            "choice": "Respond to Visitor 3 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_3",
+                "secure",
+                0,
+                6,
+                3.84,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 1320,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              15,
+              30
+            ],
+            "choice": "Respond to Marine 2 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_2",
+                "secure",
+                0,
+                -1.32,
+                3.84,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 1420,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              20,
+              30
+            ],
+            "choice": "Respond to Visitor 2 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_1",
+                "relieve",
+                0,
+                -1.32,
+                3.84,
+                "v_2"
+              ],
+              [
+                "v_2",
+                "rally",
+                0,
+                -10.8,
+                6.4,
+                "v_1"
+              ]
+            ]
+          },
+          {
+            "tick": 1620,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              30,
+              30
+            ],
+            "choice": "Respond to Marine 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_4",
+                "secure",
+                0,
+                1.32,
+                3.84,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 1720,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              35,
+              30
+            ],
+            "choice": "Respond to Visitor 1 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_1",
+                "rally",
+                0,
+                10.8,
+                6.4,
+                "v_4"
+              ],
+              [
+                "v_4",
+                "relieve",
+                0,
+                -1.32,
+                3.84,
+                "v_1"
+              ]
+            ]
+          },
+          {
+            "tick": 1720,
+            "side": 1,
+            "controller": "fair",
+            "points": [
+              35,
+              30
+            ],
+            "choice": "Respond to Marine 3 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_3",
+                "secure",
+                0,
+                6,
+                3.84,
+                ""
+              ]
+            ]
+          }
+        ],
+        "digest": "8cdc87cc7e396b09",
+        "points": [
+          51,
+          30
+        ],
+        "tick": 2044,
+        "winner": 0
+      },
+      {
+        "side": 1,
+        "events": [
+          {
+            "tick": 20,
+            "side": 0,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "v_4",
+                "secure",
+                0,
+                20.88,
+                14.72,
+                "v_3"
+              ]
+            ]
+          },
+          {
+            "tick": 20,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              0,
+              0
+            ],
+            "choice": "Send remaining reserves to their assigned ground",
+            "plan": "reinforce",
+            "accepted": [
+              [
+                "m_4",
+                "secure",
+                0,
+                20.88,
+                -14.72,
+                "m_3"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              3,
+              0
+            ],
+            "choice": "Respond to Visitor 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_4",
+                "secure",
+                0,
+                6,
+                3.84,
+                "v_3"
+              ]
+            ]
+          },
+          {
+            "tick": 420,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              3,
+              0
+            ],
+            "choice": "Respond to Marine 1 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_1",
+                "secure",
+                0,
+                -6,
+                3.84,
+                "m_2"
+              ]
+            ]
+          },
+          {
+            "tick": 520,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              5,
+              0
+            ],
+            "choice": "Respond to Marine 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_4",
+                "secure",
+                0,
+                6,
+                3.84,
+                "m_3"
+              ]
+            ]
+          },
+          {
+            "tick": 620,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              5,
+              2
+            ],
+            "choice": "Respond to Visitor 3 · withdrawal",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_1",
+                "relieve",
+                0,
+                6.96,
+                14.72,
+                "v_3"
+              ]
+            ]
+          },
+          {
+            "tick": 820,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              5,
+              12
+            ],
+            "choice": "Respond to Marine 3 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_3",
+                "rally",
+                0,
+                6,
+                3.84,
+                "m_4"
+              ],
+              [
+                "m_4",
+                "relieve",
+                0,
+                6.96,
+                -14.72,
+                "m_3"
+              ]
+            ]
+          },
+          {
+            "tick": 1120,
+            "side": 0,
+            "controller": "fair",
+            "points": [
+              5,
+              27
+            ],
+            "choice": "Respond to Visitor 2 · pressure",
+            "plan": "respond",
+            "accepted": [
+              [
+                "v_2",
+                "secure",
+                0,
+                -6,
+                3.84,
+                ""
+              ]
+            ]
+          },
+          {
+            "tick": 1120,
+            "side": 1,
+            "controller": "neural-v1",
+            "points": [
+              5,
+              27
+            ],
+            "choice": "Respond to Marine 4 · losses",
+            "plan": "respond",
+            "accepted": [
+              [
+                "m_3",
+                "relieve",
+                0,
+                6.96,
+                -14.72,
+                "m_4"
+              ],
+              [
+                "m_4",
+                "rally",
+                0,
+                6,
+                3.84,
+                "m_3"
+              ]
+            ]
+          }
+        ],
+        "digest": "e9ac4c61a9d50a5f",
+        "points": [
+          5,
+          31
+        ],
+        "tick": 1191,
+        "winner": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,203 @@
+{
+  "config": {
+    "first": 20000000,
+    "pairs": 12,
+    "ids": [
+      "neon_reed_crossing",
+      "neon_valley_seals",
+      "v3_relay",
+      "v3_bellstone"
+    ],
+    "candidate": {
+      "mode": "neural-v1",
+      "sha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90"
+    },
+    "opponent": "fair"
+  },
+  "results": [
+    {
+      "id": "neon_reed_crossing",
+      "people": 384,
+      "pairs": 12,
+      "win": 12,
+      "draw": 0,
+      "loss": 12,
+      "starts": [
+        {
+          "win": 0,
+          "draw": 0,
+          "loss": 12
+        },
+        {
+          "win": 12,
+          "draw": 0,
+          "loss": 0
+        }
+      ],
+      "sweeps": 0,
+      "swept": 0,
+      "splits": 12,
+      "score": 0.5,
+      "interval95": [
+        0.5,
+        0.5
+      ],
+      "candidate": {
+        "reviews": 666,
+        "policyChoices": 213,
+        "changed": 99,
+        "accepted": 101,
+        "newOrders": 58,
+        "arrived": 16,
+        "scoring": 12
+      },
+      "opponent": {
+        "reviews": 666,
+        "policyChoices": 0,
+        "changed": 95,
+        "accepted": 97,
+        "newOrders": 59,
+        "arrived": 30,
+        "scoring": 11
+      }
+    },
+    {
+      "id": "neon_valley_seals",
+      "people": 368,
+      "pairs": 12,
+      "win": 11,
+      "draw": 0,
+      "loss": 13,
+      "starts": [
+        {
+          "win": 11,
+          "draw": 0,
+          "loss": 1
+        },
+        {
+          "win": 0,
+          "draw": 0,
+          "loss": 12
+        }
+      ],
+      "sweeps": 0,
+      "swept": 1,
+      "splits": 11,
+      "score": 0.4583333333333333,
+      "interval95": [
+        0.375,
+        0.5
+      ],
+      "candidate": {
+        "reviews": 714,
+        "policyChoices": 363,
+        "changed": 117,
+        "accepted": 117,
+        "newOrders": 4,
+        "arrived": 4,
+        "scoring": 1
+      },
+      "opponent": {
+        "reviews": 714,
+        "policyChoices": 0,
+        "changed": 120,
+        "accepted": 120,
+        "newOrders": 4,
+        "arrived": 4,
+        "scoring": 2
+      }
+    },
+    {
+      "id": "v3_relay",
+      "people": 290,
+      "pairs": 12,
+      "win": 12,
+      "draw": 0,
+      "loss": 12,
+      "starts": [
+        {
+          "win": 12,
+          "draw": 0,
+          "loss": 0
+        },
+        {
+          "win": 0,
+          "draw": 0,
+          "loss": 12
+        }
+      ],
+      "sweeps": 0,
+      "swept": 0,
+      "splits": 12,
+      "score": 0.5,
+      "interval95": [
+        0.5,
+        0.5
+      ],
+      "candidate": {
+        "reviews": 571,
+        "policyChoices": 320,
+        "changed": 79,
+        "accepted": 79,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      },
+      "opponent": {
+        "reviews": 571,
+        "policyChoices": 0,
+        "changed": 68,
+        "accepted": 68,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      }
+    },
+    {
+      "id": "v3_bellstone",
+      "people": 290,
+      "pairs": 12,
+      "win": 11,
+      "draw": 0,
+      "loss": 13,
+      "starts": [
+        {
+          "win": 8,
+          "draw": 0,
+          "loss": 4
+        },
+        {
+          "win": 3,
+          "draw": 0,
+          "loss": 9
+        }
+      ],
+      "sweeps": 0,
+      "swept": 1,
+      "splits": 11,
+      "score": 0.4583333333333333,
+      "interval95": [
+        0.375,
+        0.5
+      ],
+      "candidate": {
+        "reviews": 1405,
+        "policyChoices": 143,
+        "changed": 143,
+        "accepted": 143,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      },
+      "opponent": {
+        "reviews": 1405,
+        "policyChoices": 0,
+        "changed": 141,
+        "accepted": 141,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      }
+    }
+  ]
+}
