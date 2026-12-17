@@ -11,6 +11,7 @@ import time
 
 import torch
 from torch import nn
+from schedule import fixture
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'neural'))
 from train import check_resume, digest, encode, improve, rollout
@@ -65,7 +66,8 @@ def batches(args, step, policy, schedule):
     for i in range(step * args.batch, (step + 1) * args.batch):
         board = schedule[i % len(schedule)]
         forced = (i + i // len(schedule)) % 3 == 0
-        jobs.append(dict(id=board, seed=args.first + i, sampleSeed=args.seed + i, sameOpening=forced))
+        jobs.append(dict(id=board, seed=args.first + i, sampleSeed=args.seed + i, sameOpening=forced,
+                         feedback=args.feedback, **fixture(i, schedule, args.league)))
     cost = {DISTRICT: 20, 'v3_bellstone': 5, 'neon_league_games': 2}
     chunks = [[] for _ in range(args.workers)]
     loads = [0] * len(chunks)
@@ -99,7 +101,11 @@ def train(args):
     optim = {k: torch.optim.Adam(m.parameters(), lr=args.lr) for k, m in actors.items()}
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
-    conf = {k: v for k, v in vars(args).items() if k not in ('steps', 'workers', 'out', 'resume', 'init')}
+    conf = {k: v for k, v in vars(args).items() if k not in ('steps', 'workers', 'out', 'resume', 'init', 'feedback', 'league')}
+    if args.feedback != 'interval':
+        conf['feedback'] = args.feedback
+    if args.league:
+        conf['league'] = True
     if args.init is not None:
         conf['init_sha256'] = initialize(actors, args.init)
     conf.update(widths=WIDTHS, schedule=CURRICULA[args.curriculum], version=2)
@@ -138,6 +144,12 @@ def train(args):
                            key=lambda g: g['seed'])
             expected = args.first + step * args.batch
             assert [g['seed'] for g in games] == list(range(expected, expected + args.batch))
+            for j, game in enumerate(games, step*args.batch):
+                scheduled = fixture(j, conf['schedule'], args.league)
+                assert game['id'] == conf['schedule'][j % len(conf['schedule'])]
+                assert game.get('rival') == scheduled.get('rival')
+                assert game.get('rivalSeat') == scheduled.get('rivalSeat')
+                assert bool(game.get('common')) == bool(scheduled.get('matched'))
             stats = {k: improve(m, optim[k], [{'paths': g[k]} for g in games], args.epochs)
                      for k, m in actors.items()}
             choices = Counter()
@@ -147,6 +159,8 @@ def train(args):
                          before=digest(payload), after=digest(encode(bundle(actors))), choices=choices,
                          matches=[[g['id'], g['seed'], g['ticks'], g['winner'], g['reason'],
                                    g['sameOpening']] for g in games])
+            if args.league:
+                stats['fixtures'] = [[g.get('rival'), g.get('rivalSeat'), g.get('common')] for g in games]
             line = encode(stats)
             torch.save(dict(step=step+1, weights=actors.state_dict(),
                             optimizer={k: o.state_dict() for k, o in optim.items()},
@@ -169,9 +183,15 @@ if __name__ == '__main__':
     p.add_argument('--first', type=int, default=4000000)
     p.add_argument('--curriculum', choices=CURRICULA, default='mixed')
     p.add_argument('--workers', type=int, default=4)
+    p.add_argument('--feedback', choices=['interval', 'decision'], default='interval',
+                   help='Use decision to close each reward interval immediately before the next choice')
+    p.add_argument('--league', action='store_true',
+                   help='Include active Fair, scripted commanders and common District releases')
     p.add_argument('--resume', action='store_true')
     cfg = p.parse_args()
     if min(cfg.workers, cfg.steps, cfg.batch, cfg.epochs, cfg.first) <= 0 or \
             cfg.first + cfg.steps * cfg.batch > 10_000_000 or not (0 < cfg.lr < 1):
         p.error('Use positive sizes, a valid learning rate and the training seed interval')
+    if cfg.league and (cfg.curriculum != 'mixed' or cfg.feedback != 'decision'):
+        p.error('The opponent rotation uses --curriculum mixed --feedback decision')
     train(cfg)

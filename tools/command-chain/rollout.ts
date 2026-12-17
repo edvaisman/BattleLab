@@ -6,7 +6,9 @@ import { BattleSimulation } from '@battlelab/simulation-core';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 import { SeededRng } from '../../packages/simulation-core/src/rng.js';
 import type { Observation } from '../../packages/simulation-core/src/v3/neural/network.js';
-import type { Council } from '../../packages/simulation-core/src/v3/chain/review.js';
+import { TeamCredit } from './feedback.js';
+import { handoff } from './duel.js';
+import { scripted, type Council } from '../../packages/simulation-core/src/v3/chain/review.js';
 import { observe } from '../../packages/simulation-core/src/v3/chain/features.js';
 import {
   initial,
@@ -28,12 +30,31 @@ interface Request {
   seed: number;
   sampleSeed: number;
   sameOpening: boolean;
+  feedback?: 'interval' | 'decision';
+  rival?: 'fair' | 'command-rules';
+  rivalSeat?: 0 | 1;
+  matched?: boolean;
   model?: Bundle;
 }
-function play({ id, seed, sampleSeed, sameOpening }: Request, model: Bundle) {
+function play(
+  { id, seed, sampleSeed, sameOpening, feedback = 'interval', rival, rivalSeat, matched = false }: Request,
+  model: Bundle,
+) {
+  assert(
+    (rival === undefined && rivalSeat === undefined) ||
+      ((rival === 'fair' || rival === 'command-rules') && (rivalSeat === 0 || rivalSeat === 1)),
+  );
+  assert(!matched || (sameOpening && id === 'v3_district'));
+  assert(!sameOpening || matched || rival !== 'fair');
+  assert(feedback === 'interval' || feedback === 'decision');
   const setup = loadGame(id);
   assert(setup?.mission?.engine === 'command-v1');
-  setup.mission.generals = ['command-rules', 'command-rules'];
+  const players = [
+    rival && rivalSeat === 0 ? rival : 'command-rules',
+    rival && rivalSeat === 1 ? rival : 'command-rules',
+  ] as const;
+  setup.mission.generals = matched ? ['neural-v1', 'neural-v1'] : [...players];
+  const credit = ([0, 1] as const).map((side) => new TeamCredit(side, feedback));
   setup.seed = seed;
   const seats = [0, 1].map(() => new Map<number, { rng: SeededRng; path: Transition[] }>());
   const choices: Record<string, number> = {};
@@ -53,6 +74,10 @@ function play({ id, seed, sampleSeed, sameOpening }: Request, model: Bundle) {
             : 0;
         return { index, logits: options.map(() => 0) };
       }
+      if (side === rivalSeat) {
+        assert(rival === 'command-rules');
+        return scripted.pick(b, slot, duty, units, options, previous);
+      }
       let stream = seats[side].get(slot);
       if (!stream) {
         stream = { rng: new SeededRng('council/' + sampleSeed + '/' + side + '/' + slot), path: [] };
@@ -68,6 +93,7 @@ function play({ id, seed, sampleSeed, sameOpening }: Request, model: Bundle) {
       while (action < exps.length - 1 && (u -= exps[action]) > 0) action++;
       assert(Number.isFinite(u), 'Non-finite action distribution');
       stream.path.push({ tick, obs, memory, logits: result.logits, action, reward: 0 });
+      credit[side].choose(slot, stream.path.at(-1)!, potential());
       const id = (slot < 0 ? 'general/' : 'commander/') + options[action].id;
       choices[id] = (choices[id] ?? 0) + 1;
       return { ...result, index: action };
@@ -81,19 +107,15 @@ function play({ id, seed, sampleSeed, sameOpening }: Request, model: Bundle) {
     const margin = points ? (points[0] - points[1]) / (setup!.mission!.sustain * 20) : 0;
     return 0.65 * margin + 0.45 * (score.present[0] / state.initial[0] - score.present[1] / state.initial[1]);
   }
-  let last = 0;
+  const reserves = w.formations.filter((f) => !state.groups[f.index].released).map((f) => f.index);
+  let common: string | undefined;
   const limit = setup.mission.seconds * 20;
   while (w.winnerArmyId < 0 && w.tick < limit) {
     w.step();
-    if (w.tick % 20 === 0 || w.winnerArmyId >= 0) {
+    if (matched && w.tick === 20) common = handoff(w, [...players], reserves);
+    if ((feedback === 'interval' && w.tick % 20 === 0) || w.winnerArmyId >= 0) {
       const next = potential();
-      const prize = w.winnerArmyId === 0 ? 1 : w.winnerArmyId === 1 ? -1 : 0;
-      // Both levels receive team rewards. Never reveal privileged attrition
-      // to either actor. Credit only the last sampled action for that slot.
-      for (const [i, streams] of seats.entries())
-        for (const { path } of streams.values())
-          path.at(-1)!.reward += (i === 0 ? 1 : -1) * (next - last + prize);
-      last = next;
+      for (const stream of credit) stream.score(w.tick, next, w.winnerArmyId);
     }
   }
   assert(w.winnerArmyId >= 0 && score.reason, 'Training requires a completed game');
@@ -108,6 +130,9 @@ function play({ id, seed, sampleSeed, sameOpening }: Request, model: Bundle) {
     commander,
     choices,
     sameOpening,
+    rival,
+    rivalSeat,
+    common,
     ticks: w.tick,
     winner: w.winnerArmyId,
     reason: score.reason,

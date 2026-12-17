@@ -45,6 +45,63 @@ class CommandLearning(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'checksum'):
                 initialize(actors, policy)
 
+    def test_league_ledger(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'league'
+            cmd = [sys.executable, '-B', 'tools/command-chain/learn.py', '--out', str(path),
+                   '--league', '--feedback', 'decision', '--steps', '1', '--batch', '12',
+                   '--first', '8099500', '--workers', '1']
+            subprocess.run(cmd, check=True)
+            verify(path, 1)
+            log = path / 'progress.jsonl'
+            r = json.loads(log.read_bytes())
+            self.assertTrue(any(x[0] == 'fair' for x in r['fixtures']))
+            self.assertTrue(any(x[0] == 'command-rules' for x in r['fixtures']))
+            r['fixtures'][0][0] = 'full-board'
+            log.write_text(json.dumps(r) + '\n')
+            with self.assertRaisesRegex(ValueError, 'opponent mismatch'):
+                verify(path, 1)
+
+    def test_feedback_and_opponent_rotation(self):
+        from learn import MIXED, Actor, bundle, rollout, WIDTHS
+        from schedule import fixture
+        import torch
+        torch.set_num_threads(1)
+        torch.set_default_dtype(torch.float64)
+        torch.manual_seed(243)
+        policy = bundle({k: Actor(h) for k, h in WIDTHS.items()})
+        for slot, board in enumerate(MIXED):
+            block = [fixture(i, MIXED, True) for i in range(slot, 12*len(MIXED), len(MIXED))]
+            self.assertEqual(sum(g['matched'] for g in block), 4 if board == 'v3_district' else 0)
+            for rival in ('fair', 'command-rules'):
+                seats = [g['rivalSeat'] for g in block if g.get('rival') == rival]
+                self.assertGreater(len(seats), 0)
+                self.assertEqual(seats.count(0), seats.count(1))
+
+        base = dict(id='neon_salt_plain_standard', seed=8099000, sampleSeed=243, sameOpening=False)
+        jobs = [dict(base, model=policy), dict(base, feedback='decision')]
+        jobs.extend(dict(base, rival=rival, rivalSeat=side, feedback='decision')
+                    for rival in ('fair', 'command-rules') for side in (0, 1))
+        jobs.append(dict(base, id='v3_district', matched=True, sameOpening=True,
+                         rival='fair', rivalSeat=0, feedback='decision'))
+        with subprocess.Popen(['node', '--import', 'tsx', 'tools/command-chain/rollout.ts'],
+                              text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as worker:
+            past, live, *others = rollout(worker, jobs)
+        self.assertEqual(len(others[-1]['common']), 16)
+        for g in others:
+            # Only sampled sides have actions in the training stream.
+            self.assertLessEqual(len(g['general']), 1)
+            self.assertGreater(sum(g['choices'].values()), 0)
+            if g.get('common'):
+                self.assertTrue(all(row['tick'] > 20 for role in WIDTHS for path in g[role] for row in path))
+        deltas = []
+        for role in WIDTHS:
+            for a, b in zip(past[role], live[role], strict=True):
+                for l, r in zip(a, b, strict=True):
+                    deltas.append(abs(l.pop('reward') - r.pop('reward')))
+        self.assertGreater(max(deltas), 1e-6)
+        self.assertEqual(live, past, 'Feedback must not change a single choice, input or logit')
+
     def test_workers_resume_and_consistency(self):
         with tempfile.TemporaryDirectory() as tmp:
             a, b = (Path(tmp) / name for name in ('restarted', 'continuous'))

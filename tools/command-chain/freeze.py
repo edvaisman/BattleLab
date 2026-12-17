@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from schedule import fixture
 
 
 def sha(data):
@@ -32,6 +33,10 @@ def frozen(source):
 
 def verify(folder, step):
     config = json.loads((folder / 'config.json').read_bytes())
+    league = config.get('league', False)
+    if config.get('feedback', 'interval') not in ('interval', 'decision') or (
+            league and (config.get('feedback') != 'decision' or config.get('curriculum') != 'mixed')):
+        raise ValueError('Unknown feedback or opponent schedule')
     raw = (folder / 'progress.jsonl').read_bytes().splitlines()
     if step < 0 or len(raw) < max(1, step):
         raise ValueError('Incomplete training run')
@@ -48,10 +53,19 @@ def verify(folder, step):
         if (row['step'] != i+1 or row['before'] != previous or row['after'] != actual or
                 len(row['matches']) != count or row['games'] != count):
             raise ValueError('Missing games or broken checkpoint chain')
+        if ('fixtures' in row) != league or len(row.get('fixtures', [])) != (count if league else 0):
+            raise ValueError('Invalid fixture list')
         for j, (board, seed, ticks, winner, reason, forced) in enumerate(row['matches'], i*count):
             if (seed != first+j or board != boards[j % len(boards)] or ticks <= 0 or
                     winner not in (0, 1, 2) or not reason or forced != ((j+j//len(boards)) % 3 == 0)):
                 raise ValueError('Training game mismatch')
+            if league:
+                scheduled = fixture(j, boards, league)
+                rival, seat, common = row['fixtures'][j % count]
+                if (rival != scheduled.get('rival') or seat != scheduled.get('rivalSeat') or
+                        bool(common) != scheduled['matched'] or
+                        (common is not None and (not isinstance(common, str) or len(common) != 16))):
+                    raise ValueError('Training opponent mismatch')
         for k in ('general', 'commander'):
             if (row[k]['decisions'] <= 0 or row[k]['max_logit_error'] > 2e-5 or
                     row[k]['decisions'] != sum(v for key, v in row['choices'].items() if key.startswith(k+'/'))):

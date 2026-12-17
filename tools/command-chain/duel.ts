@@ -68,7 +68,7 @@ const sides = [0, 1] as const;
 
 /** Keep all orders and physical state exactly as both deployed v1 actors left them.
  * Only change the future controller. A v1 continuation keeps its own memory. */
-function handoff(w: BattleSimulation, seats: Player[], reserves: number[]) {
+export function handoff(w: BattleSimulation, seats: Player[], reserves: number[]) {
   const { current: s, spec } = w.mission!,
     records = s.generalDecision!.sides;
   assert(w.tick === 20 && reserves.length > 0);
