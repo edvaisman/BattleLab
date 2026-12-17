@@ -1,0 +1,59 @@
+{
+  "config": {
+    "first": 20000000,
+    "pairs": 100,
+    "ids": [
+      "v3_district"
+    ],
+    "candidate": "release-only",
+    "opponent": "fair"
+  },
+  "results": [
+    {
+      "id": "v3_district",
+      "people": 2000,
+      "pairs": 100,
+      "win": 157,
+      "draw": 0,
+      "loss": 43,
+      "starts": [
+        {
+          "win": 84,
+          "draw": 0,
+          "loss": 16
+        },
+        {
+          "win": 73,
+          "draw": 0,
+          "loss": 27
+        }
+      ],
+      "sweeps": 58,
+      "swept": 1,
+      "splits": 41,
+      "score": 0.785,
+      "interval95": [
+        0.735,
+        0.835
+      ],
+      "candidate": {
+        "reviews": 10375,
+        "policyChoices": 6655,
+        "changed": 200,
+        "accepted": 800,
+        "newOrders": 800,
+        "arrived": 663,
+        "scoring": 639
+      },
+      "opponent": {
+        "reviews": 10375,
+        "policyChoices": 0,
+        "changed": 1213,
+        "accepted": 1213,
+        "newOrders": 1211,
+        "arrived": 226,
+        "scoring": 219
+      }
+    }
+  ]
+}

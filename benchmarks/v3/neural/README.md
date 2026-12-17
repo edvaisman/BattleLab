@@ -2,6 +2,8 @@
 
 In **Market District**, the prespecified primary test, Neural won **162 of 200** games. The score was **81.0%** with a paired 95% interval of **76–86%**. It won from both starting sides. It also won 171 of 200 on the unseen wooded Long Orchard. On Salt Plain the interval includes 50%. On both Four Bells layouts neither General issued an accepted change. These results depend on the game and opening. Keep Fair as the default.
 
+**A single opening explains most of the District advantage.** Sending all four eligible reserves immediately and then leaving the plan alone won 157 of 200. The evidence for an additional advantage from later decisions is inconclusive.
+
 ## Main comparison
 
 Each row uses 100 seeds and two starting sides per seed. Scores count draws as half. A sweep wins both seats, a split wins one and loses one, and a reverse sweep loses both. Pairs with a draw belong to none of these three counts. Seat A and B show wins, draws and losses from the perspective of Neural. Asterisks mark layouts excluded from both training and selection.
@@ -39,6 +41,14 @@ The [initial network](initial.json) had the same legal choices, metadata, clock 
 | Four Bells, mirrored | 79–0–121 | 39.5% | +10.5 | +4.5 to +16.5 | 85 |
 | Salt Plain | 21–0–179 | 10.5% | +44 | +37.75 to +50.25 | 109 |
 | Long Orchard, wooded | 57–0–143 | 28.5% | +57 | +49.5 to +64 | 124 |
+
+## How much did later decisions contribute?
+
+The [release-only control](opening/pairs.jsonl) used the same reserve proposal through the usual assignment checks, then kept the current orders at every later review. It won 84 games on side A and 73 on B. Its 78.5% score has a paired 95% interval of 73.5–83.5%. It issued exactly 800 orders. Of those, 663 reached the sustained presence threshold and 639 did so with their side in the lead.
+
+The trained General changed its order sequence relative to release-only in 159 of 200 games. Of these games 19 had a different winner. The trained policy turned 12 losses into wins and 7 wins into losses. Its net gain was **2.5 percentage points** with a paired 95% interval of **−2 to +7 points**. The data support the opening's usefulness. They leave room for a small benefit or cost from later choices.
+
+Two examples show the limits of that opening. On side A of seed 20000000, Neural dispatched four reserves at tick 20 and issued its next accepted order at tick 2120 with an 85–45 lead. It won 480–59. On the same side of seed 20000088 it sent the same four groups, issued its next order at 2220 while trailing 54–55 and lost 408–480. These are selected illustrations.
 
 ## Design and evidence
 
