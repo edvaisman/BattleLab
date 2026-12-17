@@ -8,13 +8,10 @@
 import assert from 'node:assert/strict';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 import { playMatch } from '../neural/match.js';
-import {
-  analyzeMemoryCounterexample,
-  getMemoryWeightsSha256,
-  runFreshBlock,
-} from './trace.js';
+import { analyzeMemoryCounterexample, getMemoryWeightsSha256, runFreshBlock } from './trace.js';
 
 const weightsSha256 = getMemoryWeightsSha256();
+assert.equal(weightsSha256, '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90');
 
 if (process.argv.includes('--scan')) {
   const setup = loadGame('neon_salt_plain_standard')!;
@@ -46,6 +43,22 @@ assert.equal(discovery.singleResetReproducesFirstChoice, true);
 assert.equal(discovery.delayedResetMatchesCarriedAtDiffTick, true);
 
 const skipFresh = process.argv.includes('--skip-fresh');
+const winnerChange = skipFresh
+  ? null
+  : analyzeMemoryCounterexample('neon_salt_plain_standard', 15_201_003, 1);
+if (winnerChange) {
+  assert(
+    winnerChange.deployedMatchesCarried &&
+      winnerChange.duplicateMatchesCarried &&
+      winnerChange.shamRoundTripMatchesCarried,
+  );
+  assert(
+    winnerChange.preInterventionIdentical &&
+      winnerChange.singleResetReproducesFirstChoice &&
+      winnerChange.delayedResetMatchesCarriedAtDiffTick,
+  );
+  assert.notEqual(winnerChange.outcomes.carried.winner, winnerChange.outcomes.alwaysReset.winner);
+}
 const saltPlainFresh = skipFresh ? null : runFreshBlock('neon_salt_plain_standard', 15_201_000, 12);
 const districtFresh = skipFresh ? null : runFreshBlock('v3_district', 15_201_000, 2);
 
@@ -54,6 +67,7 @@ console.log(
     {
       weightsSha256,
       discovery,
+      winnerChange,
       freshDevelopmentBlocks: {
         saltPlain: saltPlainFresh,
         district: districtFresh,

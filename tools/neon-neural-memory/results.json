@@ -1,0 +1,1317 @@
+{
+  "weightsSha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+  "discovery": {
+    "boardId": "neon_salt_plain_standard",
+    "seed": 15200030,
+    "seat": 0,
+    "firstChange": {
+      "movement": {
+        "tick": 1225,
+        "left": [
+          "sp_a1",
+          -11.14215874671936,
+          18.521456718444824
+        ],
+        "right": [
+          "sp_a1",
+          -11.076506853103638,
+          18.561424732208252
+        ]
+      },
+      "score": null
+    },
+    "singleResetMotionMatchesAlwaysReset": true,
+    "singleResetStateMatchesAlwaysReset": false,
+    "singleResetTicks": [
+      1220
+    ],
+    "delayedResetTicks": [
+      1420
+    ],
+    "deployedDigest": "da1aefdd3e150c61",
+    "comparisonDigest": "778bd3c9bc6482eb",
+    "deployedMatchesCarried": true,
+    "duplicateMatchesCarried": true,
+    "shamRoundTripMatchesCarried": true,
+    "firstMemoryInDiffTick": 320,
+    "firstLogitDiffTick": 320,
+    "firstRankingDiffTick": 1220,
+    "firstChoiceDiffTick": 1220,
+    "firstChoiceDiffDetail": {
+      "tick": 1220,
+      "inputMatched": true,
+      "plansMatched": true,
+      "carried": {
+        "tick": 1220,
+        "plans": [
+          "keep",
+          "respond",
+          "respond",
+          "respond"
+        ],
+        "inputDigest": "c54feb17733d2ef4",
+        "memoryInDigest": "8d23c61c8b8f4477",
+        "memoryOutDigest": "3684287260e74913",
+        "logits": [
+          1.696278,
+          4.01801,
+          3.931894,
+          4.020859
+        ],
+        "ranking": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "chosenIndex": 3,
+        "chosenPlanId": "respond"
+      },
+      "alwaysReset": {
+        "tick": 1220,
+        "plans": [
+          "keep",
+          "respond",
+          "respond",
+          "respond"
+        ],
+        "inputDigest": "c54feb17733d2ef4",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "582c86d6fb1231cf",
+        "logits": [
+          1.568742,
+          4.009113,
+          3.913297,
+          4.007428
+        ],
+        "ranking": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "chosenIndex": 1,
+        "chosenPlanId": "respond"
+      }
+    },
+    "firstOrderDiff": {
+      "index": 4,
+      "kind": "different-group-same-tick",
+      "carriedOrder": {
+        "tick": 1220,
+        "groupId": "sp_a4",
+        "groupIndex": 3,
+        "task": "secure",
+        "post": 0,
+        "x": 1.32,
+        "z": 3.5999999999999996,
+        "partner": "sp_a3",
+        "startX": 14.873720645904541,
+        "startZ": 10.092515468597412,
+        "movedMeters": 8.9,
+        "measuredAt": 1320
+      },
+      "alwaysResetOrder": {
+        "tick": 1220,
+        "groupId": "sp_a1",
+        "groupIndex": 0,
+        "task": "secure",
+        "post": 0,
+        "x": -6,
+        "z": 3.5999999999999996,
+        "partner": "",
+        "startX": -11.21281361579895,
+        "startZ": 19.391225337982178,
+        "movedMeters": 16.34,
+        "measuredAt": 1320
+      }
+    },
+    "preInterventionIdentical": true,
+    "singleResetReproducesFirstChoice": true,
+    "singleResetMatchesAlwaysResetFinal": true,
+    "delayedResetTick": 1420,
+    "delayedResetMatchesCarriedAtDiffTick": true,
+    "outcomes": {
+      "carried": {
+        "tick": 1754,
+        "winner": 0,
+        "points": [
+          67,
+          1
+        ],
+        "orders": 9,
+        "ordersDigest": "5a0ed087cef033c6",
+        "stateDigest": "782f6caed4e11107",
+        "reason": "alone"
+      },
+      "alwaysReset": {
+        "tick": 1734,
+        "winner": 0,
+        "points": [
+          66,
+          1
+        ],
+        "orders": 9,
+        "ordersDigest": "11426e4486cc0486",
+        "stateDigest": "d2acdc1ee68ea911",
+        "reason": "alone"
+      },
+      "singleReset": {
+        "tick": 1734,
+        "winner": 0,
+        "points": [
+          66,
+          1
+        ],
+        "orders": 9,
+        "ordersDigest": "11426e4486cc0486",
+        "stateDigest": "8baa10b32fd94544",
+        "reason": "alone"
+      },
+      "delayedReset": {
+        "tick": 1754,
+        "winner": 0,
+        "points": [
+          67,
+          1
+        ],
+        "orders": 9,
+        "ordersDigest": "5a0ed087cef033c6",
+        "stateDigest": "f4699a994ec1ce13",
+        "reason": "alone"
+      }
+    }
+  },
+  "winnerChange": {
+    "boardId": "neon_salt_plain_standard",
+    "seed": 15201003,
+    "seat": 1,
+    "firstChange": {
+      "movement": {
+        "tick": 825,
+        "left": [
+          "sp_b3",
+          8.577166001001993,
+          -22.52324612935384
+        ],
+        "right": [
+          "sp_b3",
+          8.571854750315348,
+          -22.627667744954426
+        ]
+      },
+      "score": {
+        "tick": 1656,
+        "left": [
+          0,
+          57
+        ],
+        "right": [
+          0,
+          58
+        ]
+      }
+    },
+    "singleResetMotionMatchesAlwaysReset": true,
+    "singleResetStateMatchesAlwaysReset": false,
+    "singleResetTicks": [
+      820
+    ],
+    "delayedResetTicks": [
+      920
+    ],
+    "deployedDigest": "15aab2644a2c164d",
+    "comparisonDigest": "30d9b27410a01c28",
+    "deployedMatchesCarried": true,
+    "duplicateMatchesCarried": true,
+    "shamRoundTripMatchesCarried": true,
+    "firstMemoryInDiffTick": 320,
+    "firstLogitDiffTick": 320,
+    "firstRankingDiffTick": 820,
+    "firstChoiceDiffTick": 820,
+    "firstChoiceDiffDetail": {
+      "tick": 820,
+      "inputMatched": true,
+      "plansMatched": true,
+      "carried": {
+        "tick": 820,
+        "plans": [
+          "keep",
+          "respond",
+          "respond",
+          "respond"
+        ],
+        "inputDigest": "2c3378684eb37003",
+        "memoryInDigest": "089afddbc5e58df2",
+        "memoryOutDigest": "13a261b66afe7862",
+        "logits": [
+          1.683579,
+          3.968275,
+          4.045544,
+          4.043959
+        ],
+        "ranking": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "chosenIndex": 2,
+        "chosenPlanId": "respond"
+      },
+      "alwaysReset": {
+        "tick": 820,
+        "plans": [
+          "keep",
+          "respond",
+          "respond",
+          "respond"
+        ],
+        "inputDigest": "2c3378684eb37003",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "7da842b7d07178da",
+        "logits": [
+          1.630803,
+          3.956933,
+          4.031161,
+          4.031202
+        ],
+        "ranking": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "chosenIndex": 3,
+        "chosenPlanId": "respond"
+      }
+    },
+    "firstOrderDiff": {
+      "index": 4,
+      "kind": "different-order-or-missing",
+      "carriedOrder": {
+        "tick": 820,
+        "groupId": "sp_b3",
+        "groupIndex": 6,
+        "task": "secure",
+        "post": 0,
+        "x": 1.32,
+        "z": 3.5999999999999996,
+        "partner": "sp_b4",
+        "startX": 8.488283713658651,
+        "startZ": -22.84389813741048,
+        "movedMeters": 9.65,
+        "measuredAt": 920
+      },
+      "alwaysResetOrder": {
+        "tick": 920,
+        "groupId": "sp_b2",
+        "groupIndex": 5,
+        "task": "relieve",
+        "post": 0,
+        "x": -19.575,
+        "z": -13.8,
+        "partner": "sp_b4",
+        "startX": -7.031617113522121,
+        "startZ": -33.419284275599885,
+        "movedMeters": 13.41,
+        "measuredAt": 1020
+      }
+    },
+    "preInterventionIdentical": true,
+    "singleResetReproducesFirstChoice": true,
+    "singleResetMatchesAlwaysResetFinal": true,
+    "delayedResetTick": 920,
+    "delayedResetMatchesCarriedAtDiffTick": true,
+    "outcomes": {
+      "carried": {
+        "tick": 2061,
+        "winner": 0,
+        "points": [
+          21,
+          57
+        ],
+        "orders": 7,
+        "ordersDigest": "1dbf54f8f3ed73b6",
+        "stateDigest": "b22a67c3b62974ac",
+        "reason": "alone"
+      },
+      "alwaysReset": {
+        "tick": 2104,
+        "winner": 1,
+        "points": [
+          0,
+          78
+        ],
+        "orders": 10,
+        "ordersDigest": "3c76c71de93d0f08",
+        "stateDigest": "8c0a336ff8207e28",
+        "reason": "alone"
+      },
+      "singleReset": {
+        "tick": 2104,
+        "winner": 1,
+        "points": [
+          0,
+          78
+        ],
+        "orders": 10,
+        "ordersDigest": "3c76c71de93d0f08",
+        "stateDigest": "e91d8c67b64c1128",
+        "reason": "alone"
+      },
+      "delayedReset": {
+        "tick": 2061,
+        "winner": 0,
+        "points": [
+          21,
+          57
+        ],
+        "orders": 7,
+        "ordersDigest": "1dbf54f8f3ed73b6",
+        "stateDigest": "60968c41599f2500",
+        "reason": "alone"
+      }
+    }
+  },
+  "freshDevelopmentBlocks": {
+    "saltPlain": {
+      "boardId": "neon_salt_plain_standard",
+      "firstSeed": 15201000,
+      "count": 12,
+      "totalSeedSeats": 24,
+      "orderDivergences": 2,
+      "winnerChanges": 1,
+      "carriedWDL": [
+        12,
+        0,
+        12
+      ],
+      "resetWDL": [
+        13,
+        0,
+        11
+      ],
+      "meanMarginDeltaCarriedMinusReset": -1.96,
+      "rows": [
+        {
+          "seed": 15201000,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 68,
+          "resetMargin": 68,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1853,
+            "reason": "alone",
+            "points": [
+              69,
+              1
+            ],
+            "digest": "cb56fa954c48ec1a",
+            "orders": "cef856afe27a9043"
+          },
+          "reset": {
+            "tick": 1853,
+            "reason": "alone",
+            "points": [
+              69,
+              1
+            ],
+            "digest": "ff6f61c9c86d9402",
+            "orders": "cef856afe27a9043"
+          }
+        },
+        {
+          "seed": 15201000,
+          "seat": 1,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -8,
+          "resetMargin": -8,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1974,
+            "reason": "alone",
+            "points": [
+              34,
+              26
+            ],
+            "digest": "cb33981f03897d17",
+            "orders": "3fa338f098a41d07"
+          },
+          "reset": {
+            "tick": 1974,
+            "reason": "alone",
+            "points": [
+              34,
+              26
+            ],
+            "digest": "33ccb1853ac3d4dd",
+            "orders": "3fa338f098a41d07"
+          }
+        },
+        {
+          "seed": 15201001,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -60,
+          "resetMargin": -60,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1724,
+            "reason": "alone",
+            "points": [
+              3,
+              63
+            ],
+            "digest": "057b12254e569fc3",
+            "orders": "63892ec32aec684a"
+          },
+          "reset": {
+            "tick": 1724,
+            "reason": "alone",
+            "points": [
+              3,
+              63
+            ],
+            "digest": "8b3b1141ea2e1805",
+            "orders": "63892ec32aec684a"
+          }
+        },
+        {
+          "seed": 15201001,
+          "seat": 1,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -66,
+          "resetMargin": -66,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1922,
+            "reason": "alone",
+            "points": [
+              69,
+              3
+            ],
+            "digest": "2c61e9f4ad826e46",
+            "orders": "228134ae6dda601c"
+          },
+          "reset": {
+            "tick": 1922,
+            "reason": "alone",
+            "points": [
+              69,
+              3
+            ],
+            "digest": "556213c7e42c68ef",
+            "orders": "228134ae6dda601c"
+          }
+        },
+        {
+          "seed": 15201002,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -80,
+          "resetMargin": -80,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1913,
+            "reason": "alone",
+            "points": [
+              0,
+              80
+            ],
+            "digest": "4f19b19982a0ec4d",
+            "orders": "7eb4de465e7c9288"
+          },
+          "reset": {
+            "tick": 1913,
+            "reason": "alone",
+            "points": [
+              0,
+              80
+            ],
+            "digest": "34fb0dee57477cfe",
+            "orders": "7eb4de465e7c9288"
+          }
+        },
+        {
+          "seed": 15201002,
+          "seat": 1,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 66,
+          "resetMargin": 66,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1921,
+            "reason": "alone",
+            "points": [
+              3,
+              69
+            ],
+            "digest": "a4564052abeb1e21",
+            "orders": "34aa6dd266f9aaf0"
+          },
+          "reset": {
+            "tick": 1921,
+            "reason": "alone",
+            "points": [
+              3,
+              69
+            ],
+            "digest": "8d23e7cf8bdb1070",
+            "orders": "34aa6dd266f9aaf0"
+          }
+        },
+        {
+          "seed": 15201003,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -79,
+          "resetMargin": -79,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1962,
+            "reason": "alone",
+            "points": [
+              0,
+              79
+            ],
+            "digest": "e1530b61affcbbb7",
+            "orders": "74cd03ca44503ed9"
+          },
+          "reset": {
+            "tick": 1962,
+            "reason": "alone",
+            "points": [
+              0,
+              79
+            ],
+            "digest": "8430c0fe8088127f",
+            "orders": "74cd03ca44503ed9"
+          }
+        },
+        {
+          "seed": 15201003,
+          "seat": 1,
+          "ordersDiffer": true,
+          "winnerChanged": true,
+          "firstChoiceDiffTick": 820,
+          "carriedOutcome": "loss",
+          "resetOutcome": "win",
+          "carriedMargin": 36,
+          "resetMargin": 78,
+          "marginDelta": -42,
+          "carried": {
+            "tick": 2061,
+            "reason": "alone",
+            "points": [
+              21,
+              57
+            ],
+            "digest": "b22a67c3b62974ac",
+            "orders": "1dbf54f8f3ed73b6"
+          },
+          "reset": {
+            "tick": 2104,
+            "reason": "alone",
+            "points": [
+              0,
+              78
+            ],
+            "digest": "8c0a336ff8207e28",
+            "orders": "3c76c71de93d0f08"
+          }
+        },
+        {
+          "seed": 15201004,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -74,
+          "resetMargin": -74,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1821,
+            "reason": "alone",
+            "points": [
+              0,
+              74
+            ],
+            "digest": "c1e32e3f21d55cbf",
+            "orders": "e437a19a92c68c9b"
+          },
+          "reset": {
+            "tick": 1821,
+            "reason": "alone",
+            "points": [
+              0,
+              74
+            ],
+            "digest": "ace3b79d0c949aeb",
+            "orders": "e437a19a92c68c9b"
+          }
+        },
+        {
+          "seed": 15201004,
+          "seat": 1,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 77,
+          "resetMargin": 77,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 2003,
+            "reason": "alone",
+            "points": [
+              1,
+              78
+            ],
+            "digest": "45bd481eea8885b0",
+            "orders": "db25d180c3a532e8"
+          },
+          "reset": {
+            "tick": 2003,
+            "reason": "alone",
+            "points": [
+              1,
+              78
+            ],
+            "digest": "93f9935c3cd16593",
+            "orders": "db25d180c3a532e8"
+          }
+        },
+        {
+          "seed": 15201005,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -77,
+          "resetMargin": -77,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1821,
+            "reason": "alone",
+            "points": [
+              0,
+              77
+            ],
+            "digest": "ae6db547a958f167",
+            "orders": "716cfe41b962f0bd"
+          },
+          "reset": {
+            "tick": 1821,
+            "reason": "alone",
+            "points": [
+              0,
+              77
+            ],
+            "digest": "1e9791fb7c1a08e1",
+            "orders": "716cfe41b962f0bd"
+          }
+        },
+        {
+          "seed": 15201005,
+          "seat": 1,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 63,
+          "resetMargin": 63,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1553,
+            "reason": "alone",
+            "points": [
+              0,
+              63
+            ],
+            "digest": "cff274391e91e320",
+            "orders": "6910755f3ea24442"
+          },
+          "reset": {
+            "tick": 1553,
+            "reason": "alone",
+            "points": [
+              0,
+              63
+            ],
+            "digest": "ec9f6aa56d03be1e",
+            "orders": "6910755f3ea24442"
+          }
+        },
+        {
+          "seed": 15201006,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -83,
+          "resetMargin": -83,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 2034,
+            "reason": "alone",
+            "points": [
+              0,
+              83
+            ],
+            "digest": "b9237e999c03c2b6",
+            "orders": "58efd383eec6f3a9"
+          },
+          "reset": {
+            "tick": 2034,
+            "reason": "alone",
+            "points": [
+              0,
+              83
+            ],
+            "digest": "e020aa2f4bc9a480",
+            "orders": "58efd383eec6f3a9"
+          }
+        },
+        {
+          "seed": 15201006,
+          "seat": 1,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -33,
+          "resetMargin": -33,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1911,
+            "reason": "alone",
+            "points": [
+              54,
+              21
+            ],
+            "digest": "5b44adea61af1173",
+            "orders": "374d06553847d541"
+          },
+          "reset": {
+            "tick": 1911,
+            "reason": "alone",
+            "points": [
+              54,
+              21
+            ],
+            "digest": "843c7f0d27aad6fe",
+            "orders": "374d06553847d541"
+          }
+        },
+        {
+          "seed": 15201007,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -70,
+          "resetMargin": -70,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1692,
+            "reason": "alone",
+            "points": [
+              0,
+              70
+            ],
+            "digest": "7e283cc304632782",
+            "orders": "642015991d54760d"
+          },
+          "reset": {
+            "tick": 1692,
+            "reason": "alone",
+            "points": [
+              0,
+              70
+            ],
+            "digest": "1ac4e8c54a0baf52",
+            "orders": "642015991d54760d"
+          }
+        },
+        {
+          "seed": 15201007,
+          "seat": 1,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 81,
+          "resetMargin": 81,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1921,
+            "reason": "alone",
+            "points": [
+              0,
+              81
+            ],
+            "digest": "5342131b37fc821d",
+            "orders": "f7b020915a1e1c4a"
+          },
+          "reset": {
+            "tick": 1921,
+            "reason": "alone",
+            "points": [
+              0,
+              81
+            ],
+            "digest": "e7fc983b8742c0a1",
+            "orders": "f7b020915a1e1c4a"
+          }
+        },
+        {
+          "seed": 15201008,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 71,
+          "resetMargin": 71,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1883,
+            "reason": "alone",
+            "points": [
+              71,
+              0
+            ],
+            "digest": "a03c2271a7de52ae",
+            "orders": "ad0a260cb116c97f"
+          },
+          "reset": {
+            "tick": 1883,
+            "reason": "alone",
+            "points": [
+              71,
+              0
+            ],
+            "digest": "299f90c9b0d2fb5f",
+            "orders": "ad0a260cb116c97f"
+          }
+        },
+        {
+          "seed": 15201008,
+          "seat": 1,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 64,
+          "resetMargin": 64,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 2263,
+            "reason": "alone",
+            "points": [
+              12,
+              76
+            ],
+            "digest": "c6d12598e77ecc5b",
+            "orders": "86e6a509252ffc2a"
+          },
+          "reset": {
+            "tick": 2263,
+            "reason": "alone",
+            "points": [
+              12,
+              76
+            ],
+            "digest": "e5a78dea34009d08",
+            "orders": "86e6a509252ffc2a"
+          }
+        },
+        {
+          "seed": 15201009,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 80,
+          "resetMargin": 80,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 2063,
+            "reason": "alone",
+            "points": [
+              80,
+              0
+            ],
+            "digest": "6340b95b93d0dd3a",
+            "orders": "1807ef719610958a"
+          },
+          "reset": {
+            "tick": 2063,
+            "reason": "alone",
+            "points": [
+              80,
+              0
+            ],
+            "digest": "c173b1d2ac4b24ed",
+            "orders": "1807ef719610958a"
+          }
+        },
+        {
+          "seed": 15201009,
+          "seat": 1,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 49,
+          "resetMargin": 49,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1702,
+            "reason": "alone",
+            "points": [
+              7,
+              56
+            ],
+            "digest": "ac3d409b6fb81a99",
+            "orders": "760258d8b4867c13"
+          },
+          "reset": {
+            "tick": 1702,
+            "reason": "alone",
+            "points": [
+              7,
+              56
+            ],
+            "digest": "d6cc9981fccaecfb",
+            "orders": "760258d8b4867c13"
+          }
+        },
+        {
+          "seed": 15201010,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": -42,
+          "resetMargin": -42,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 2133,
+            "reason": "alone",
+            "points": [
+              16,
+              58
+            ],
+            "digest": "8a99227d0df4f8c8",
+            "orders": "2c04ccd701522962"
+          },
+          "reset": {
+            "tick": 2133,
+            "reason": "alone",
+            "points": [
+              16,
+              58
+            ],
+            "digest": "2ba22c6d4fcc997d",
+            "orders": "2c04ccd701522962"
+          }
+        },
+        {
+          "seed": 15201010,
+          "seat": 1,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": -10,
+          "resetMargin": -10,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 2164,
+            "reason": "alone",
+            "points": [
+              46,
+              36
+            ],
+            "digest": "10c783326b0a1653",
+            "orders": "0b4e0d220a1b4562"
+          },
+          "reset": {
+            "tick": 2164,
+            "reason": "alone",
+            "points": [
+              46,
+              36
+            ],
+            "digest": "923e9f45d8e6890a",
+            "orders": "0b4e0d220a1b4562"
+          }
+        },
+        {
+          "seed": 15201011,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -48,
+          "resetMargin": -48,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 1592,
+            "reason": "alone",
+            "points": [
+              4,
+              52
+            ],
+            "digest": "2ebd078999924d59",
+            "orders": "c3b17d6aef744d5c"
+          },
+          "reset": {
+            "tick": 1592,
+            "reason": "alone",
+            "points": [
+              4,
+              52
+            ],
+            "digest": "9570d4904c603805",
+            "orders": "c3b17d6aef744d5c"
+          }
+        },
+        {
+          "seed": 15201011,
+          "seat": 1,
+          "ordersDiffer": true,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": 1320,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 49,
+          "resetMargin": 54,
+          "marginDelta": -5,
+          "carried": {
+            "tick": 2042,
+            "reason": "alone",
+            "points": [
+              13,
+              62
+            ],
+            "digest": "13a15db3a1c88372",
+            "orders": "e90f6eb18f1756d1"
+          },
+          "reset": {
+            "tick": 2091,
+            "reason": "alone",
+            "points": [
+              13,
+              67
+            ],
+            "digest": "9aa4b9fc0d540ed4",
+            "orders": "859eab187c01b9a5"
+          }
+        }
+      ]
+    },
+    "district": {
+      "boardId": "v3_district",
+      "firstSeed": 15201000,
+      "count": 2,
+      "totalSeedSeats": 4,
+      "orderDivergences": 1,
+      "winnerChanges": 0,
+      "carriedWDL": [
+        2,
+        0,
+        2
+      ],
+      "resetWDL": [
+        2,
+        0,
+        2
+      ],
+      "meanMarginDeltaCarriedMinusReset": 1,
+      "rows": [
+        {
+          "seed": 15201000,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -1,
+          "resetMargin": -1,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 6383,
+            "reason": "control-target",
+            "points": [
+              479,
+              480
+            ],
+            "digest": "e60b94857634131b",
+            "orders": "c4a272a315249e7b"
+          },
+          "reset": {
+            "tick": 6383,
+            "reason": "control-target",
+            "points": [
+              479,
+              480
+            ],
+            "digest": "85625b4d5a36984e",
+            "orders": "c4a272a315249e7b"
+          }
+        },
+        {
+          "seed": 15201000,
+          "seat": 1,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 328,
+          "resetMargin": 328,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 3535,
+            "reason": "alone",
+            "points": [
+              31,
+              359
+            ],
+            "digest": "2cc31cbb9c6c4c50",
+            "orders": "b068d1777e9f69f4"
+          },
+          "reset": {
+            "tick": 3535,
+            "reason": "alone",
+            "points": [
+              31,
+              359
+            ],
+            "digest": "5d9c75cdeb336736",
+            "orders": "b068d1777e9f69f4"
+          }
+        },
+        {
+          "seed": 15201001,
+          "seat": 0,
+          "ordersDiffer": false,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": null,
+          "carriedOutcome": "loss",
+          "resetOutcome": "loss",
+          "carriedMargin": -44,
+          "resetMargin": -44,
+          "marginDelta": 0,
+          "carried": {
+            "tick": 6308,
+            "reason": "control-target",
+            "points": [
+              436,
+              480
+            ],
+            "digest": "aa9a9b2166025355",
+            "orders": "3e4f0fb346c01900"
+          },
+          "reset": {
+            "tick": 6308,
+            "reason": "control-target",
+            "points": [
+              436,
+              480
+            ],
+            "digest": "f7b4712ecf1fa454",
+            "orders": "3e4f0fb346c01900"
+          }
+        },
+        {
+          "seed": 15201001,
+          "seat": 1,
+          "ordersDiffer": true,
+          "winnerChanged": false,
+          "firstChoiceDiffTick": 5620,
+          "carriedOutcome": "win",
+          "resetOutcome": "win",
+          "carriedMargin": 237,
+          "resetMargin": 233,
+          "marginDelta": 4,
+          "carried": {
+            "tick": 6033,
+            "reason": "control-target",
+            "points": [
+              243,
+              480
+            ],
+            "digest": "6b05bbd9bc133795",
+            "orders": "4c04fc32b34fbb22"
+          },
+          "reset": {
+            "tick": 6050,
+            "reason": "control-target",
+            "points": [
+              247,
+              480
+            ],
+            "digest": "b5d739ade77f8f7e",
+            "orders": "7fdb493a07ce25be"
+          }
+        }
+      ]
+    }
+  }
+}

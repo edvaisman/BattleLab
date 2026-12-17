@@ -60,7 +60,8 @@ export interface AcceptedOrderTrace {
   partner: string;
   startX: number;
   startZ: number;
-  movedMetersAtPlus100: number;
+  movedMeters: number;
+  measuredAt: number;
 }
 
 export interface MemoryRunResult {
@@ -72,6 +73,11 @@ export interface MemoryRunResult {
   reviews: ReviewTrace[];
   acceptedOrders: AcceptedOrderTrace[];
   ordersDigest: string;
+  stateDigest: string;
+  comparisonDigest: string;
+  reviewDigest: string;
+  resetTicks: number[];
+  motion: { tick: number; positions: [string, number, number][]; points: number[] }[];
   endTick: number;
   winner: number;
   outcome: 'win' | 'draw' | 'loss';
@@ -99,6 +105,7 @@ export function runMemoryTrace(
   seat: ArmyId,
   mode: MemoryMode,
   interventionTick: number | null = null,
+  trackMotion = false,
 ): MemoryRunResult {
   const game = loadGame(boardId);
   assert(game?.mission?.engine === 'command-v1', `Unknown board: ${boardId}`);
@@ -106,6 +113,9 @@ export function runMemoryTrace(
   game.mission.generals = ['fair', 'fair'];
   game.mission.generals[seat] = 'neural-v1';
 
+  const motion: MemoryRunResult['motion'] = [];
+  const reviewRecords: string[] = [];
+  const resetTicks: number[] = [];
   const reviews: ReviewTrace[] = [];
   const acceptedOrders: AcceptedOrderTrace[] = [];
 
@@ -115,11 +125,11 @@ export function runMemoryTrace(
       : (side, tick, input, previous, plans) => {
           assert.equal(side, seat);
           let memIn = previous;
-          if (mode === 'always-reset') {
-            memIn = initialMemory();
-          } else if (mode === 'single-reset' && interventionTick !== null && tick === interventionTick) {
-            memIn = initialMemory();
-          } else if (mode === 'delayed-reset' && interventionTick !== null && tick === interventionTick) {
+          if (
+            mode === 'always-reset' ||
+            ((mode === 'single-reset' || mode === 'delayed-reset') && tick === interventionTick)
+          ) {
+            resetTicks.push(tick);
             memIn = initialMemory();
           } else if (mode === 'sham-roundtrip') {
             memIn = JSON.parse(JSON.stringify(previous)) as number[];
@@ -132,7 +142,7 @@ export function runMemoryTrace(
             inputDigest: digestState(input),
             memoryInDigest: digestState(memIn),
             memoryOutDigest: digestState(decision.memory),
-            logits: decision.logits.map((x) => Number(x.toFixed(6))),
+            logits: [...decision.logits],
             ranking: rankIndices(decision.logits),
             chosenIndex: decision.index,
             chosenPlanId: plans[decision.index] ?? '',
@@ -147,9 +157,19 @@ export function runMemoryTrace(
 
   while (world.winnerArmyId < 0 && world.tick < limit) {
     world.step();
+    if (trackMotion) {
+      motion.push({
+        tick: world.tick,
+        positions: world.formations.map((f) => [f.id, f.centroidX, f.centroidZ]),
+        points: score.controlTicks ? controlPoints(score.controlTicks) : [],
+      });
+    }
     const rec = state.generalDecision?.sides[seat];
     if (rec?.lastReviewTick === world.tick) {
       assert(!rec.neuralFallback, 'Unexpected neural fallback');
+      const { neuralFingerprint, ...decision } = rec;
+      assert(neuralFingerprint && (neuralFingerprint === 'offline') === (mode !== 'deployed'));
+      reviewRecords.push(digestState(decision));
       for (const r of rec.recipients) {
         if (!r.accepted) continue;
         const f = world.formations[r.groupIndex];
@@ -160,31 +180,30 @@ export function runMemoryTrace(
           groupIndex: r.groupIndex,
           task: r.task,
           post: r.post,
-          x: Number(g.goalX.toFixed(2)),
-          z: Number(g.goalZ.toFixed(2)),
+          x: g.goalX,
+          z: g.goalZ,
           partner: world.formations[g.field!.order.partner]?.id ?? '',
-          startX: Number(f.centroidX.toFixed(2)),
-          startZ: Number(f.centroidZ.toFixed(2)),
-          movedMetersAtPlus100: 0,
+          startX: f.centroidX,
+          startZ: f.centroidZ,
+          movedMeters: 0,
+          measuredAt: 0,
         });
       }
     }
     for (const o of acceptedOrders) {
       if (world.tick === o.tick + 100) {
         const f = world.formations[o.groupIndex];
-        o.movedMetersAtPlus100 = Number(
-          Math.hypot(f.centroidX - o.startX, f.centroidZ - o.startZ).toFixed(2),
-        );
+        o.measuredAt = world.tick;
+        o.movedMeters = Number(Math.hypot(f.centroidX - o.startX, f.centroidZ - o.startZ).toFixed(2));
       }
     }
   }
 
   for (const o of acceptedOrders) {
-    if (o.movedMetersAtPlus100 === 0) {
+    if (!o.measuredAt) {
       const f = world.formations[o.groupIndex];
-      o.movedMetersAtPlus100 = Number(
-        Math.hypot(f.centroidX - o.startX, f.centroidZ - o.startZ).toFixed(2),
-      );
+      o.measuredAt = world.tick;
+      o.movedMeters = Number(Math.hypot(f.centroidX - o.startX, f.centroidZ - o.startZ).toFixed(2));
     }
   }
 
@@ -195,11 +214,26 @@ export function runMemoryTrace(
   const outcome: 'win' | 'draw' | 'loss' =
     world.winnerArmyId === seat ? 'win' : world.winnerArmyId === 1 - seat ? 'loss' : 'draw';
 
+  if (mode === 'single-reset' || mode === 'delayed-reset')
+    assert.deepEqual(resetTicks, [interventionTick], 'Reset must fire at a real choice');
+  const snapshot = world.captureSnapshot();
+  delete snapshot.mission!.generalDecision!.sides[seat].neuralFingerprint;
+  const comparisonDigest = digestState({
+    scenario: world.scenario,
+    maxHp: world.maxHp,
+    snapshot,
+    formations: world.formations,
+  });
   return {
     boardId,
     seed,
     seat,
     mode,
+    resetTicks,
+    reviewDigest: digestState(reviewRecords),
+    stateDigest: world.getStateDigest(),
+    comparisonDigest,
+    motion,
     interventionTick,
     reviews,
     acceptedOrders,
@@ -223,9 +257,9 @@ export function analyzeMemoryCounterexample(
   seat: ArmyId = 0,
 ) {
   const deployed = runMemoryTrace(boardId, seed, seat, 'deployed');
-  const carried = runMemoryTrace(boardId, seed, seat, 'carried');
+  const carried = runMemoryTrace(boardId, seed, seat, 'carried', null, true);
   const duplicate = runMemoryTrace(boardId, seed, seat, 'carried');
-  const alwaysReset = runMemoryTrace(boardId, seed, seat, 'always-reset');
+  const alwaysReset = runMemoryTrace(boardId, seed, seat, 'always-reset', null, true);
   const sham = runMemoryTrace(boardId, seed, seat, 'sham-roundtrip');
 
   // Find first review where memoryIn, logits, ranking, and chosenIndex differ.
@@ -304,42 +338,62 @@ export function analyzeMemoryCounterexample(
   // Single-review reset at firstChoiceDiffTick + delayed reset at next review after firstChoiceDiffTick.
   const singleReset =
     firstChoiceDiffTick !== null
-      ? runMemoryTrace(boardId, seed, seat, 'single-reset', firstChoiceDiffTick)
+      ? runMemoryTrace(boardId, seed, seat, 'single-reset', firstChoiceDiffTick, true)
       : null;
 
   const nextReviewAfterDiff =
     firstChoiceDiffTick !== null
-      ? carried.reviews.find((r) => r.tick > firstChoiceDiffTick)?.tick ?? firstChoiceDiffTick + 100
+      ? (carried.reviews.find((r) => r.tick > firstChoiceDiffTick)?.tick ?? null)
       : null;
   const delayedReset =
     nextReviewAfterDiff !== null
       ? runMemoryTrace(boardId, seed, seat, 'delayed-reset', nextReviewAfterDiff)
       : null;
 
-  // Verify strict pre-intervention identity across carried, alwaysReset, singleReset, sham, delayedReset.
+  // Always resetting can change logits and memory earlier. Compare only the
+  // observable inputs, available plans, actual selections and commands there.
+  const prefix = (run: MemoryRunResult, tick: number) =>
+    digestState({
+      proposals: run.reviews
+        .filter((r) => r.tick <= tick)
+        .map((r) => [r.tick, r.inputDigest, r.plans, r.tick < tick ? r.chosenIndex : null]),
+      orders: run.acceptedOrders
+        .filter((o) => o.tick < tick)
+        .map((o) => [o.tick, o.groupId, o.task, o.post, o.x, o.z, o.partner]),
+    });
   const preInterventionIdentical =
-    firstChoiceDiffTick !== null && singleReset !== null && delayedReset !== null
-      ? carried.reviews
-          .filter((r) => r.tick < firstChoiceDiffTick)
-          .every((r, idx) => {
-            const sr = singleReset.reviews[idx];
-            const dr = delayedReset.reviews[idx];
-            return (
-              sr &&
-              dr &&
-              r.tick === sr.tick &&
-              r.inputDigest === sr.inputDigest &&
-              r.chosenIndex === sr.chosenIndex &&
-              r.tick === dr.tick &&
-              r.inputDigest === dr.inputDigest &&
-              r.chosenIndex === dr.chosenIndex
-            );
-          }) &&
-        digestState(carried.acceptedOrders.filter((o) => o.tick < firstChoiceDiffTick)) ===
-          digestState(singleReset.acceptedOrders.filter((o) => o.tick < firstChoiceDiffTick)) &&
-        digestState(carried.acceptedOrders.filter((o) => o.tick < firstChoiceDiffTick)) ===
-          digestState(alwaysReset.acceptedOrders.filter((o) => o.tick < firstChoiceDiffTick))
-      : false;
+    firstChoiceDiffTick !== null &&
+    !!singleReset &&
+    !!delayedReset &&
+    [singleReset, alwaysReset, sham, duplicate, delayedReset].every(
+      (r) => prefix(r, firstChoiceDiffTick) === prefix(carried, firstChoiceDiffTick),
+    ) &&
+    [singleReset, delayedReset].every(
+      (r) =>
+        digestState(r.reviews.filter((d) => d.tick < firstChoiceDiffTick)) ===
+        digestState(carried.reviews.filter((d) => d.tick < firstChoiceDiffTick)),
+    );
+  function firstChange(a: MemoryRunResult, b: MemoryRunResult) {
+    let movement = null,
+      score = null;
+    for (let i = 0; i < Math.min(a.motion.length, b.motion.length); i++) {
+      const left = a.motion[i],
+        right = b.motion[i];
+      assert.equal(left.tick, right.tick);
+      if (!movement) {
+        const idx = left.positions.findIndex(([id, x, z], j) => {
+          const [other, u, v] = right.positions[j];
+          assert.equal(id, other);
+          return x !== u || z !== v;
+        });
+        if (idx >= 0) movement = { tick: left.tick, left: left.positions[idx], right: right.positions[idx] };
+      }
+      if (!score && left.points.some((n, j) => n !== right.points[j]))
+        score = { tick: left.tick, left: left.points, right: right.points };
+      if (score && movement) break;
+    }
+    return { movement, score };
+  }
 
   const singleResetReproducesFirstChoice =
     firstChoiceDiffTick !== null && singleReset !== null
@@ -357,16 +411,28 @@ export function analyzeMemoryCounterexample(
     boardId,
     seed,
     seat,
+    firstChange: firstChange(carried, alwaysReset),
+    singleResetMotionMatchesAlwaysReset:
+      !!singleReset && digestState(singleReset.motion) === digestState(alwaysReset.motion),
+    singleResetStateMatchesAlwaysReset: singleReset?.stateDigest === alwaysReset.stateDigest,
+    singleResetTicks: singleReset?.resetTicks,
+    delayedResetTicks: delayedReset?.resetTicks,
+    deployedDigest: deployed.stateDigest,
+    comparisonDigest: deployed.comparisonDigest,
     deployedMatchesCarried:
+      deployed.comparisonDigest === carried.comparisonDigest &&
+      deployed.reviewDigest === carried.reviewDigest &&
       deployed.winner === carried.winner &&
       digestState(deployed.points) === digestState(carried.points) &&
       deployed.endTick === carried.endTick &&
       deployed.ordersDigest === carried.ordersDigest,
     duplicateMatchesCarried:
+      duplicate.stateDigest === carried.stateDigest &&
       duplicate.endTick === carried.endTick &&
       duplicate.ordersDigest === carried.ordersDigest &&
       digestState(duplicate.reviews) === digestState(carried.reviews),
     shamRoundTripMatchesCarried:
+      sham.stateDigest === carried.stateDigest &&
       sham.endTick === carried.endTick &&
       sham.ordersDigest === carried.ordersDigest &&
       digestState(sham.reviews) === digestState(carried.reviews),
@@ -380,19 +446,52 @@ export function analyzeMemoryCounterexample(
     singleResetReproducesFirstChoice,
     singleResetMatchesAlwaysResetFinal:
       singleReset !== null &&
+      singleReset.winner === alwaysReset.winner &&
       singleReset.endTick === alwaysReset.endTick &&
       singleReset.ordersDigest === alwaysReset.ordersDigest &&
       digestState(singleReset.points) === digestState(alwaysReset.points),
     delayedResetTick: nextReviewAfterDiff,
     delayedResetMatchesCarriedAtDiffTick,
     outcomes: {
-      carried: { tick: carried.endTick, winner: carried.winner, points: carried.points, orders: carried.acceptedOrders.length, ordersDigest: carried.ordersDigest },
-      alwaysReset: { tick: alwaysReset.endTick, winner: alwaysReset.winner, points: alwaysReset.points, orders: alwaysReset.acceptedOrders.length, ordersDigest: alwaysReset.ordersDigest },
+      carried: {
+        tick: carried.endTick,
+        winner: carried.winner,
+        points: carried.points,
+        orders: carried.acceptedOrders.length,
+        ordersDigest: carried.ordersDigest,
+        stateDigest: carried.stateDigest,
+        reason: carried.reason,
+      },
+      alwaysReset: {
+        tick: alwaysReset.endTick,
+        winner: alwaysReset.winner,
+        points: alwaysReset.points,
+        orders: alwaysReset.acceptedOrders.length,
+        ordersDigest: alwaysReset.ordersDigest,
+        stateDigest: alwaysReset.stateDigest,
+        reason: alwaysReset.reason,
+      },
       singleReset: singleReset
-        ? { tick: singleReset.endTick, winner: singleReset.winner, points: singleReset.points, orders: singleReset.acceptedOrders.length, ordersDigest: singleReset.ordersDigest }
+        ? {
+            tick: singleReset.endTick,
+            winner: singleReset.winner,
+            points: singleReset.points,
+            orders: singleReset.acceptedOrders.length,
+            ordersDigest: singleReset.ordersDigest,
+            stateDigest: singleReset.stateDigest,
+            reason: singleReset.reason,
+          }
         : null,
       delayedReset: delayedReset
-        ? { tick: delayedReset.endTick, winner: delayedReset.winner, points: delayedReset.points, orders: delayedReset.acceptedOrders.length, ordersDigest: delayedReset.ordersDigest }
+        ? {
+            tick: delayedReset.endTick,
+            winner: delayedReset.winner,
+            points: delayedReset.points,
+            orders: delayedReset.acceptedOrders.length,
+            ordersDigest: delayedReset.ordersDigest,
+            stateDigest: delayedReset.stateDigest,
+            reason: delayedReset.reason,
+          }
         : null,
     },
   };
@@ -410,6 +509,8 @@ export function runFreshBlock(boardId: string, firstSeed: number, count: number)
     carriedMargin: number;
     resetMargin: number;
     marginDelta: number;
+    carried: { tick: number; reason: string; points: number[] | null; digest: string; orders: string };
+    reset: { tick: number; reason: string; points: number[] | null; digest: string; orders: string };
   }> = [];
 
   for (let i = 0; i < count; i++) {
@@ -420,7 +521,10 @@ export function runFreshBlock(boardId: string, firstSeed: number, count: number)
       let firstChoiceDiffTick: number | null = null;
       const n = Math.min(carried.reviews.length, reset.reviews.length);
       for (let r = 0; r < n; r++) {
-        if (carried.reviews[r].tick !== reset.reviews[r].tick || carried.reviews[r].chosenIndex !== reset.reviews[r].chosenIndex) {
+        if (
+          carried.reviews[r].tick !== reset.reviews[r].tick ||
+          carried.reviews[r].chosenIndex !== reset.reviews[r].chosenIndex
+        ) {
           firstChoiceDiffTick = Math.min(carried.reviews[r].tick, reset.reviews[r].tick);
           break;
         }
@@ -436,6 +540,20 @@ export function runFreshBlock(boardId: string, firstSeed: number, count: number)
         carriedMargin: carried.margin,
         resetMargin: reset.margin,
         marginDelta: carried.margin - reset.margin,
+        carried: {
+          tick: carried.endTick,
+          reason: carried.reason,
+          points: carried.points,
+          digest: carried.stateDigest,
+          orders: carried.ordersDigest,
+        },
+        reset: {
+          tick: reset.endTick,
+          reason: reset.reason,
+          points: reset.points,
+          digest: reset.stateDigest,
+          orders: reset.ordersDigest,
+        },
       });
     }
   }
@@ -458,9 +576,7 @@ export function runFreshBlock(boardId: string, firstSeed: number, count: number)
       rows.filter((r) => r.resetOutcome === 'draw').length,
       rows.filter((r) => r.resetOutcome === 'loss').length,
     ],
-    meanMarginDeltaCarriedMinusReset: Number(
-      (rows.reduce((s, r) => s + r.marginDelta, 0) / n).toFixed(2),
-    ),
-    divergentRows: rows.filter((r) => r.ordersDiffer),
+    meanMarginDeltaCarriedMinusReset: Number((rows.reduce((s, r) => s + r.marginDelta, 0) / n).toFixed(2)),
+    rows,
   };
 }
