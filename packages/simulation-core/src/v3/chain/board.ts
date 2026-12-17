@@ -1,4 +1,4 @@
-import { UNIT_CATALOG } from '@battlelab/scenario-schema';
+import { UNIT_CATALOG, isProfile } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../../BattleSimulation.js';
 import { ready } from '../assignment.js';
 import type { GeneralView } from '../generalView.js';
@@ -70,7 +70,8 @@ export function chainBoard(
     };
   });
   const movable = ['plazas', 'control', 'hold', 'occupation', 'deathmatch'].includes(v.kind);
-  return { v, units, sectors, multiple, movable };
+  const mode = w.scenario.mission?.generals?.[v.side];
+  return { v, units, sectors, multiple, movable, ...(isProfile(mode) && { profile: mode }) };
 }
 
 export const active = (u: Formation) => u.available && !u.heldBack;

@@ -230,7 +230,17 @@ export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs' | 'varia
 export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
 export type Rider = 'outrider' | 'warden';
 export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
-export const GENERAL_MODES = ['legacy', 'full-board', 'fair', 'neural-v1', 'command-rules'] as const;
+/** Stable replay IDs. Names and aliases are presentation only. */
+export const PROFILE_MODES = [
+  'balanced-v1', 'daring-v1', 'disciplined-v1', 'maneuvering-v1', 'economical-v1',
+] as const;
+export type ProfileMode = (typeof PROFILE_MODES)[number];
+export function isProfile(mode: unknown): mode is ProfileMode {
+  return typeof mode === 'string' && PROFILE_MODES.some((p) => mode === p);
+}
+export const GENERAL_MODES = [
+  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', ...PROFILE_MODES,
+] as const;
 export type GeneralMode = (typeof GENERAL_MODES)[number];
 export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS] as const;
 export type Directive = (typeof DIRECTIVES)[number];
@@ -248,6 +258,8 @@ export interface Mission {
   policy: 1;
   /** Omitted for the original engineering fixture. */
   engine?: 'command-v1';
+  /** Opt in both sides to the same version of field execution. */
+  commandRules?: 'profiles-v1';
   /** Optional per-side army general mode (defaults to legacy commander). */
   generals?: [GeneralMode, GeneralMode];
   kind: 'control' | 'hold' | 'passage' | 'plazas' | 'withdraw' | 'escort' | 'reinforce' | 'occupation' | 'deathmatch';
