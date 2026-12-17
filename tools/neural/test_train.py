@@ -6,9 +6,22 @@ import sys
 import tempfile
 import unittest
 from training_log import record
+from select_checkpoint import finalists, score, DISTRICT, SALT, BELLS
 
 
 class SelfPlay(unittest.TestCase):
+    def test_checkpoint_ranking(self):
+        def trial(step, wins, salt, bells):
+            def count(n):
+                return [n, 0, 24 - n]
+            return dict(update=step, win_draw_loss={DISTRICT: count(wins), SALT: count(salt),
+                                                     BELLS: count(bells)})
+        rows = [trial(0, 24, 24, 24), trial(20, 14, 12, 9), trial(40, 14, 15, 9),
+                trial(60, 14, 15, 9), trial(80, 14, 15, 7), trial(100, 13, 24, 24)]
+        leaders = finalists(rows)
+        self.assertEqual([r['update'] for r in leaders], [40, 60])
+        self.assertEqual(max(leaders, key=score)['update'], 40)
+
     def test_resume_and_parallel_order(self):
         root = Path(__file__).resolve().parents[2]
         with tempfile.TemporaryDirectory(dir=root) as folder:
@@ -22,7 +35,11 @@ class SelfPlay(unittest.TestCase):
                 subprocess.run(cmd, cwd=root, check=True)
                 return out
             one = run('full', 2, 2)
-            run('split', 1, 1)
+            partial = run('split', 1, 1)
+            # Simulate loss of power between replacing latest.pt and
+            # finishing its progress line. The checkpoint owns that line.
+            progress = partial / 'progress.jsonl'
+            progress.write_bytes(progress.read_bytes()[:17])
             two = run('split', 2, 1, resume=True)
             for i in range(3):
                 file = f'policy-{i:04d}.json'

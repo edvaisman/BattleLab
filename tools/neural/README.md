@@ -36,12 +36,15 @@ python3 -m venv tmp/trainer
 tmp/trainer/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu
 tmp/trainer/bin/python -B tools/neural/test_train.py
 tmp/trainer/bin/python -B tools/neural/train.py --out tmp/mixed --steps 100 --batch 48 --workers 4
+python3 -B tools/neural/select_checkpoint.py tmp/mixed --out tmp/selection --workers 4
+cmp tmp/selection/development.json benchmarks/v3/neural/development.json
 python3 -B tools/neural/training_log.py tmp/mixed --selected 40 --out tmp/training.json
+cmp tmp/training.json benchmarks/v3/neural/training.json
 python3 tools/neural/freeze.py tmp/mixed/policy-0040.json tmp/candidate.json
 cmp tmp/candidate.json packages/simulation-core/src/v3/neural/weights.json
 ```
 
-For a quick trial use `--out tmp/quick --steps 2 --batch 4 --workers 2 --curriculum quick`. Use a new directory for each run. Add `--resume` with the same configuration and a larger total step count to continue from a trusted local `latest.pt`. The full checkpoint includes the optimizer and critic. The integration test compares a two-worker run with a stopped and resumed single-worker run. Exact byte identity across different math libraries or PyTorch versions is not guaranteed.
+For a quick trial use `--out tmp/quick --steps 2 --batch 4 --workers 2 --curriculum quick` with the trainer. The development comparison requires the full 100 updates. Use a new directory for each run. Add `--resume` with the same configuration and a larger total step count to continue from a trusted local `latest.pt`. The full checkpoint includes the optimizer, critic and last log entry. Resume validates prior actors and recovers a partial last line if the run was interrupted during that write. The integration test compares a two-worker run with an interrupted and resumed single-worker run. Exact byte identity across different math libraries or PyTorch versions is not guaranteed.
 
 The 100 batches used 48 complete games each. Both sides play the same frozen policy for a batch, with separate seeded categorical draws. Sampling never consumes game randomness. The learner sorts games by seed before updating the weights. The first training seed is 3000000. The default seed for initialization and exploration is 173. The [training ledger](../../benchmarks/v3/neural/training.json) records map counts, finishes and every checkpoint hash. The shipped model is update 40, after 1,920 games. [Selection](../../benchmarks/v3/neural/selection.md) explains why a later update was not selected.
 

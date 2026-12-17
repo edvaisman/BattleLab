@@ -28,6 +28,39 @@ def digest(data):
     return hashlib.sha256(data.encode()).hexdigest()
 
 
+def check_resume(out, checkpoint, actor):
+    """Check the existing run before appending, including an interrupted final write."""
+    step = checkpoint['step']
+    progress = out / 'progress.jsonl'
+    lines = progress.read_text().splitlines(keepends=True)
+    saved = checkpoint.get('last_row')
+    # The optimizer checkpoint is replaced atomically before logging. Only
+    # the very last line may be missing or partially written on interruption.
+    repair = False
+    if saved is not None:
+        if len(lines) == step - 1:
+            lines.append('')
+        if len(lines) != step or not (saved + '\n').startswith(lines[-1]):
+            raise ValueError('Training log does not match the saved checkpoint')
+        repair = lines[-1] != saved + '\n'
+        lines[-1] = saved + '\n'
+    if len(lines) != step or not lines[-1].endswith('\n'):
+        raise ValueError('Incomplete training log')
+    previous = None
+    for i, line in enumerate(lines):
+        row = json.loads(line)
+        actual = hashlib.sha256((out / f'policy-{i:04d}.json').read_bytes()).hexdigest()
+        if row['step'] != i + 1 or row['before'] != actual or (i and previous != actual):
+            raise ValueError(f'Broken checkpoint chain before update {i+1}')
+        previous = row['after']
+    if previous != digest(encode(actor)):
+        raise ValueError('Actor does not match the training log')
+    if repair:
+        tmp = out / 'next.jsonl'
+        tmp.write_text(''.join(lines))
+        tmp.replace(progress)
+
+
 def rollout(worker, rows):
     result = []
     for row in rows:
@@ -120,14 +153,18 @@ def train(args):
     start = 0
     if args.resume:
         saved = torch.load(out / 'latest.pt', weights_only=True)
-        if saved['config'] != conf:
+        if saved['config'] != conf or json.loads((out / 'config.json').read_text()) != conf:
             raise ValueError('Training configuration changed on resume')
         start = saved['step']
+        if start > args.steps:
+            raise ValueError('Cannot resume to an earlier update')
         model.load_state_dict(saved['weights'])
         optim.load_state_dict(saved['optimizer'])
-    elif (out / 'config.json').exists():
-        raise FileExistsError('Choose a new output directory or --resume')
-    (out / 'config.json').write_text(encode(conf))
+        check_resume(out, saved, model.export())
+    else:
+        if any(out.iterdir()):
+            raise FileExistsError('Choose an empty output directory or --resume')
+        (out / 'config.json').write_text(encode(conf))
     schedule = CURRICULA[args.curriculum]
     with ExitStack() as stack:
         runners = [stack.enter_context(subprocess.Popen(
@@ -160,10 +197,11 @@ def train(args):
             stats.update(step=step + 1, games=len(games), seconds=round(time.monotonic() - tick, 3),
                          before=digest(payload), after=digest(encode(model.export())),
                          matches=[[g['id'], g['seed'], g['ticks'], g['winner'], g['reason']] for g in games])
+            line = encode(stats)
             torch.save(dict(step=step+1, weights=model.state_dict(), optimizer=optim.state_dict(),
-                            config=conf), out / 'next.pt')
+                            config=conf, last_row=line), out / 'next.pt')
             (out / 'next.pt').replace(out / 'latest.pt')
-            print(encode(stats), file=log, flush=True)
+            print(line, file=log, flush=True)
             print(step + 1, stats['decisions'], 'decisions', stats['seconds'], 's',
                   'entropy', round(stats['entropy'], 4), 'error', stats['max_logit_error'], flush=True)
 
