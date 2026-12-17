@@ -1,0 +1,5158 @@
+[
+  {
+    "game": "18100000_balanced-v1_daring-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 3620,
+        "turn": 4220,
+        "back": 4620,
+        "out": -22.49,
+        "ret": 32.49,
+        "present": [
+          80,
+          79,
+          77
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 2380,
+        "blocked": 50,
+        "insideTicks": 3928,
+        "metres": 241.01,
+        "firstAction": 1273,
+        "firstEntry": 763
+      },
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 4882,
+        "blocked": 35,
+        "insideTicks": 4336,
+        "metres": 244.24,
+        "firstAction": 1274,
+        "firstEntry": 754
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_balanced-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 2820,
+        "turn": 3320,
+        "back": 3820,
+        "out": -5.32,
+        "ret": 45.11,
+        "present": [
+          115,
+          115,
+          110
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_daring-v1_balanced-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 3820,
+        "turn": 4220,
+        "back": 4720,
+        "out": 32.35,
+        "ret": -47.31,
+        "present": [
+          118,
+          118,
+          118
+        ],
+        "engagement": false
+      },
+      {
+        "i": 0,
+        "tick": 2920,
+        "turn": 3420,
+        "back": 3920,
+        "out": -15.9,
+        "ret": 7.44,
+        "present": [
+          108,
+          96,
+          75
+        ],
+        "engagement": true
+      },
+      {
+        "i": 3,
+        "tick": 2420,
+        "turn": 2920,
+        "back": 3420,
+        "out": 5.52,
+        "ret": -11.19,
+        "present": [
+          129,
+          129,
+          129
+        ],
+        "engagement": true
+      },
+      {
+        "i": 3,
+        "tick": 3920,
+        "turn": 4420,
+        "back": 4820,
+        "out": 32.6,
+        "ret": -45.26,
+        "present": [
+          126,
+          118,
+          117
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_daring-v1_balanced-v1",
+    "side": 1,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 13,
+        "tick": 4720,
+        "turn": 5220,
+        "back": 5620,
+        "out": 52.35,
+        "ret": -16.69,
+        "present": [
+          0,
+          107,
+          94
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_balanced-v1_daring-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 4032,
+        "blocked": 0,
+        "insideTicks": 4576,
+        "metres": 217.1,
+        "firstAction": 1026,
+        "firstEntry": 777
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_balanced-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 820,
+        "retreatEnd": 4049,
+        "blocked": 95,
+        "insideTicks": 4776,
+        "metres": 434.91,
+        "firstAction": 1047,
+        "firstEntry": 737
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_daring-v1_balanced-v1",
+    "side": 1,
+    "profile": "balanced",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 2290,
+        "blocked": 0,
+        "insideTicks": 4932,
+        "metres": 273.46,
+        "firstAction": 1297,
+        "firstEntry": 724
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_balanced-v1_daring-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 5,
+        "tick": 4820,
+        "turn": 5320,
+        "back": 5720,
+        "out": -7.63,
+        "ret": 37.4,
+        "present": [
+          34,
+          60,
+          25
+        ],
+        "engagement": true
+      },
+      {
+        "i": 3,
+        "tick": 4820,
+        "turn": 5320,
+        "back": 5720,
+        "out": -37.23,
+        "ret": 35.37,
+        "present": [
+          102,
+          90,
+          79
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1080,
+        "retreatEnd": 5118,
+        "blocked": 46,
+        "insideTicks": 4636,
+        "metres": 264.16,
+        "firstAction": 2965,
+        "firstEntry": 1553
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_daring-v1_balanced-v1",
+    "side": 1,
+    "profile": "balanced",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 2300,
+        "blocked": 0,
+        "insideTicks": 4890,
+        "metres": 244.43,
+        "firstAction": 1248,
+        "firstEntry": 727
+      },
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 1951,
+        "blocked": 78,
+        "insideTicks": 5056,
+        "metres": 284.09,
+        "firstAction": 980,
+        "firstEntry": 416
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_balanced-v1_daring-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 2,
+        "tick": 3920,
+        "turn": 4320,
+        "back": 4920,
+        "out": -6.2,
+        "ret": 18.74,
+        "present": [
+          135,
+          132,
+          130
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 841,
+        "retreatEnd": 4260,
+        "blocked": 0,
+        "insideTicks": 4273,
+        "metres": 194.24,
+        "firstAction": 1222,
+        "firstEntry": 763
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_daring-v1_balanced-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 2320,
+        "turn": 2820,
+        "back": 3320,
+        "out": 7.91,
+        "ret": -6.46,
+        "present": [
+          114,
+          114,
+          114
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 960,
+        "retreatEnd": 2560,
+        "blocked": 85,
+        "insideTicks": 4492,
+        "metres": 229.58,
+        "firstAction": 1371,
+        "firstEntry": 733
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_daring-v1_balanced-v1",
+    "side": 1,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 3820,
+        "turn": 4220,
+        "back": 4620,
+        "out": -6.38,
+        "ret": 6.38,
+        "present": [
+          113,
+          113,
+          88
+        ],
+        "engagement": true
+      },
+      {
+        "i": 14,
+        "tick": 4220,
+        "turn": 4620,
+        "back": 5020,
+        "out": 6.38,
+        "ret": -6.36,
+        "present": [
+          113,
+          88,
+          71
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 4752,
+        "blocked": 0,
+        "insideTicks": 4456,
+        "metres": 227.9,
+        "firstAction": 999,
+        "firstEntry": 769
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_balanced-v1_disciplined-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 5420,
+        "turn": 5820,
+        "back": 6220,
+        "out": 39.51,
+        "ret": -38.59,
+        "present": [
+          75,
+          75,
+          75
+        ],
+        "engagement": false
+      },
+      {
+        "i": 3,
+        "tick": 4120,
+        "turn": 4620,
+        "back": 5020,
+        "out": -28.78,
+        "ret": 46.6,
+        "present": [
+          117,
+          117,
+          92
+        ],
+        "engagement": false
+      },
+      {
+        "i": 3,
+        "tick": 4620,
+        "turn": 5020,
+        "back": 5520,
+        "out": 46.6,
+        "ret": -46.66,
+        "present": [
+          117,
+          92,
+          108
+        ],
+        "engagement": true
+      },
+      {
+        "i": 3,
+        "tick": 5020,
+        "turn": 5520,
+        "back": 6020,
+        "out": -46.66,
+        "ret": 47.59,
+        "present": [
+          92,
+          108,
+          86
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 2400,
+        "blocked": 140,
+        "insideTicks": 5518,
+        "metres": 264.6,
+        "firstAction": 1293,
+        "firstEntry": 763
+      },
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1740,
+        "retreatEnd": 4712,
+        "blocked": 590,
+        "insideTicks": 4726,
+        "metres": 221.07,
+        "firstAction": 1302,
+        "firstEntry": 754
+      },
+      {
+        "i": 7,
+        "id": "side0_8",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1060,
+        "retreatEnd": 2277,
+        "blocked": 60,
+        "insideTicks": 5130,
+        "metres": 541.48,
+        "firstAction": 1022,
+        "firstEntry": 649
+      },
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 2100,
+        "retreatEnd": 5298,
+        "blocked": 0,
+        "insideTicks": 4363,
+        "metres": 329.52,
+        "firstAction": 2858,
+        "firstEntry": 1557
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_disciplined-v1_balanced-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 3120,
+        "turn": 3720,
+        "back": 4120,
+        "out": 20.39,
+        "ret": -59.24,
+        "present": [
+          113,
+          84,
+          113
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 2540,
+        "blocked": 55,
+        "insideTicks": 5669,
+        "metres": 314.42,
+        "firstAction": 1273,
+        "firstEntry": 763
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_disciplined-v1_balanced-v1",
+    "side": 1,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 13,
+        "tick": 4820,
+        "turn": 5420,
+        "back": 5820,
+        "out": 64.51,
+        "ret": -38.96,
+        "present": [
+          0,
+          109,
+          109
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 5420,
+        "turn": 5820,
+        "back": 6420,
+        "out": -38.96,
+        "ret": 38.81,
+        "present": [
+          109,
+          109,
+          108
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 830,
+        "retreatEnd": 4331,
+        "blocked": 225,
+        "insideTicks": 5103,
+        "metres": 311.76,
+        "firstAction": 951,
+        "firstEntry": 413
+      },
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 20,
+        "idleEnd": 720,
+        "retreat": 1280,
+        "retreatEnd": 6129,
+        "blocked": 25,
+        "insideTicks": 5230,
+        "metres": 518.43,
+        "firstAction": 1251,
+        "firstEntry": 826
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_balanced-v1_disciplined-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 1320,
+        "turn": 1920,
+        "back": 2320,
+        "out": -12.16,
+        "ret": 7.4,
+        "present": [
+          147,
+          148,
+          139
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 9,
+        "id": "side0_10",
+        "role": "warden",
+        "idle": 20,
+        "idleEnd": 920,
+        "retreat": 1250,
+        "retreatEnd": 5049,
+        "blocked": 110,
+        "insideTicks": 4047,
+        "metres": 407.26,
+        "firstAction": 1322,
+        "firstEntry": 1003
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_disciplined-v1_balanced-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 2920,
+        "turn": 3320,
+        "back": 3720,
+        "out": -9.97,
+        "ret": 23.72,
+        "present": [
+          88,
+          85,
+          19
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_balanced-v1_disciplined-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 5,
+        "tick": 5420,
+        "turn": 5820,
+        "back": 6220,
+        "out": -5.4,
+        "ret": 5.14,
+        "present": [
+          19,
+          20,
+          26
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_balanced-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 6550,
+        "blocked": 40,
+        "insideTicks": 7674,
+        "metres": 366.82,
+        "firstAction": 1347,
+        "firstEntry": 727
+      },
+      {
+        "i": 17,
+        "id": "side1_8",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1070,
+        "retreatEnd": 5917,
+        "blocked": 0,
+        "insideTicks": 4849,
+        "metres": 632.58,
+        "firstAction": 838,
+        "firstEntry": 649
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_disciplined-v1_balanced-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 9,
+        "id": "side0_10",
+        "role": "warden",
+        "idle": 20,
+        "idleEnd": 920,
+        "retreat": 1140,
+        "retreatEnd": 4519,
+        "blocked": 170,
+        "insideTicks": 4816,
+        "metres": 481.22,
+        "firstAction": 1196,
+        "firstEntry": 996
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_disciplined-v1_balanced-v1",
+    "side": 1,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 15,
+        "tick": 2320,
+        "turn": 2720,
+        "back": 3320,
+        "out": 17.88,
+        "ret": -9.05,
+        "present": [
+          0,
+          5,
+          0
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 2320,
+        "turn": 2720,
+        "back": 3320,
+        "out": -5.23,
+        "ret": 10.37,
+        "present": [
+          118,
+          104,
+          104
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 4020,
+        "turn": 4420,
+        "back": 4920,
+        "out": -32.59,
+        "ret": 43.73,
+        "present": [
+          104,
+          98,
+          95
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 4420,
+        "turn": 4920,
+        "back": 5320,
+        "out": 43.73,
+        "ret": -35.18,
+        "present": [
+          98,
+          95,
+          84
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1140,
+        "retreatEnd": 4420,
+        "blocked": 76,
+        "insideTicks": 3814,
+        "metres": 309.28,
+        "firstAction": 1304,
+        "firstEntry": 727
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_balanced-v1_disciplined-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 2410,
+        "blocked": 0,
+        "insideTicks": 6346,
+        "metres": 370.58,
+        "firstAction": 1163,
+        "firstEntry": 763
+      },
+      {
+        "i": 5,
+        "id": "side0_6",
+        "role": "outrider",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 820,
+        "retreatEnd": 5565,
+        "blocked": 0,
+        "insideTicks": 3596,
+        "metres": 619.4,
+        "firstAction": 536,
+        "firstEntry": 719
+      },
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 6308,
+        "blocked": 0,
+        "insideTicks": 5295,
+        "metres": 345.09,
+        "firstAction": 2373,
+        "firstEntry": 1553
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_balanced-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 4320,
+        "turn": 4720,
+        "back": 5120,
+        "out": 42.38,
+        "ret": -23.86,
+        "present": [
+          113,
+          105,
+          92
+        ],
+        "engagement": true
+      },
+      {
+        "i": 14,
+        "tick": 5920,
+        "turn": 6320,
+        "back": 6720,
+        "out": -19.31,
+        "ret": 16.0,
+        "present": [
+          70,
+          68,
+          60
+        ],
+        "engagement": true
+      },
+      {
+        "i": 10,
+        "tick": 6020,
+        "turn": 6420,
+        "back": 6820,
+        "out": -7.13,
+        "ret": 6.21,
+        "present": [
+          0,
+          0,
+          0
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 3420,
+        "turn": 3820,
+        "back": 4420,
+        "out": 13.75,
+        "ret": -37.12,
+        "present": [
+          78,
+          89,
+          13
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 5220,
+        "turn": 5620,
+        "back": 6020,
+        "out": -32.62,
+        "ret": 32.67,
+        "present": [
+          89,
+          89,
+          89
+        ],
+        "engagement": false
+      },
+      {
+        "i": 13,
+        "tick": 5620,
+        "turn": 6020,
+        "back": 6420,
+        "out": 32.67,
+        "ret": -47.54,
+        "present": [
+          89,
+          89,
+          89
+        ],
+        "engagement": false
+      },
+      {
+        "i": 13,
+        "tick": 6020,
+        "turn": 6420,
+        "back": 6820,
+        "out": -47.54,
+        "ret": 47.43,
+        "present": [
+          89,
+          89,
+          89
+        ],
+        "engagement": false
+      }
+    ],
+    "inspect": [
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 980,
+        "retreatEnd": 2841,
+        "blocked": 73,
+        "insideTicks": 6441,
+        "metres": 297.39,
+        "firstAction": 995,
+        "firstEntry": 411
+      },
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1320,
+        "retreatEnd": 5342,
+        "blocked": 20,
+        "insideTicks": 6073,
+        "metres": 359.47,
+        "firstAction": 1157,
+        "firstEntry": 770
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_disciplined-v1_balanced-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 2820,
+        "turn": 3420,
+        "back": 3820,
+        "out": 9.47,
+        "ret": -5.71,
+        "present": [
+          104,
+          104,
+          104
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_balanced-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 1320,
+        "turn": 1720,
+        "back": 2220,
+        "out": -7.74,
+        "ret": 11.01,
+        "present": [
+          150,
+          141,
+          105
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 5042,
+        "blocked": 105,
+        "insideTicks": 4449,
+        "metres": 249.46,
+        "firstAction": 1157,
+        "firstEntry": 754
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_balanced-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 4159,
+        "blocked": 55,
+        "insideTicks": 4880,
+        "metres": 488.14,
+        "firstAction": 1108,
+        "firstEntry": 721
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_maneuvering-v1_balanced-v1",
+    "side": 1,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 13,
+        "tick": 4120,
+        "turn": 4520,
+        "back": 5120,
+        "out": -28.87,
+        "ret": 47.74,
+        "present": [
+          120,
+          120,
+          120
+        ],
+        "engagement": false
+      },
+      {
+        "i": 13,
+        "tick": 4520,
+        "turn": 5120,
+        "back": 5520,
+        "out": 47.74,
+        "ret": -43.29,
+        "present": [
+          120,
+          120,
+          120
+        ],
+        "engagement": false
+      }
+    ],
+    "inspect": [],
+    "unproductive": [
+      {
+        "tick": 6020,
+        "i": 19,
+        "side": 1,
+        "inside": 0,
+        "x": 88.08829243977864,
+        "z": -28.672580401102703,
+        "initial": 36,
+        "stock": 0,
+        "kills": 19,
+        "contacts": 1172,
+        "end": 6053,
+        "stop": "finish",
+        "delta": 0.3717978262285297,
+        "fired": 0,
+        "gains": 0,
+        "lost": 0
+      }
+    ]
+  },
+  {
+    "game": "18100001_balanced-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 4020,
+        "turn": 4520,
+        "back": 5020,
+        "out": -58.37,
+        "ret": 32.55,
+        "present": [
+          85,
+          102,
+          64
+        ],
+        "engagement": true
+      },
+      {
+        "i": 3,
+        "tick": 4420,
+        "turn": 4820,
+        "back": 5220,
+        "out": -46.11,
+        "ret": 28.48,
+        "present": [
+          11,
+          82,
+          71
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_balanced-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 2530,
+        "blocked": 171,
+        "insideTicks": 5559,
+        "metres": 285.77,
+        "firstAction": 1307,
+        "firstEntry": 770
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_maneuvering-v1_balanced-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 5120,
+        "turn": 5520,
+        "back": 6120,
+        "out": 22.26,
+        "ret": -23.2,
+        "present": [
+          82,
+          61,
+          48
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 1,
+        "id": "side0_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1200,
+        "retreatEnd": 2311,
+        "blocked": 25,
+        "insideTicks": 5909,
+        "metres": 312.67,
+        "firstAction": 1022,
+        "firstEntry": 398
+      },
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 5238,
+        "blocked": 110,
+        "insideTicks": 4755,
+        "metres": 298.37,
+        "firstAction": 2177,
+        "firstEntry": 1552
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_balanced-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 6120,
+        "turn": 6520,
+        "back": 6920,
+        "out": -21.17,
+        "ret": 25.64,
+        "present": [
+          105,
+          103,
+          92
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 5440,
+        "blocked": 100,
+        "insideTicks": 6713,
+        "metres": 402.36,
+        "firstAction": 1276,
+        "firstEntry": 731
+      },
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 860,
+        "retreatEnd": 4852,
+        "blocked": 555,
+        "insideTicks": 4100,
+        "metres": 460.23,
+        "firstAction": 1075,
+        "firstEntry": 753
+      },
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 960,
+        "retreatEnd": 6138,
+        "blocked": 50,
+        "insideTicks": 6450,
+        "metres": 373.58,
+        "firstAction": 2264,
+        "firstEntry": 1550
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_balanced-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 3340,
+        "blocked": 140,
+        "insideTicks": 6820,
+        "metres": 410.34,
+        "firstAction": 1219,
+        "firstEntry": 779
+      },
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 940,
+        "retreatEnd": 5469,
+        "blocked": 50,
+        "insideTicks": 6419,
+        "metres": 827.86,
+        "firstAction": 1139,
+        "firstEntry": 721
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_balanced-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 13,
+        "tick": 4420,
+        "turn": 4820,
+        "back": 5420,
+        "out": -29.53,
+        "ret": 29.6,
+        "present": [
+          108,
+          108,
+          108
+        ],
+        "engagement": false
+      },
+      {
+        "i": 13,
+        "tick": 4820,
+        "turn": 5420,
+        "back": 5820,
+        "out": 29.6,
+        "ret": -31.01,
+        "present": [
+          108,
+          108,
+          108
+        ],
+        "engagement": false
+      },
+      {
+        "i": 13,
+        "tick": 5420,
+        "turn": 5820,
+        "back": 6420,
+        "out": -31.01,
+        "ret": 30.7,
+        "present": [
+          108,
+          108,
+          108
+        ],
+        "engagement": false
+      },
+      {
+        "i": 13,
+        "tick": 5820,
+        "turn": 6420,
+        "back": 6820,
+        "out": 30.7,
+        "ret": -34.09,
+        "present": [
+          108,
+          108,
+          90
+        ],
+        "engagement": true
+      },
+      {
+        "i": 14,
+        "tick": 3620,
+        "turn": 4020,
+        "back": 4620,
+        "out": -24.8,
+        "ret": 52.71,
+        "present": [
+          131,
+          131,
+          131
+        ],
+        "engagement": true
+      },
+      {
+        "i": 14,
+        "tick": 4020,
+        "turn": 4620,
+        "back": 5020,
+        "out": 52.71,
+        "ret": -22.51,
+        "present": [
+          131,
+          131,
+          116
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_maneuvering-v1_balanced-v1",
+    "side": 1,
+    "profile": "balanced",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 2071,
+        "blocked": 45,
+        "insideTicks": 6140,
+        "metres": 310.7,
+        "firstAction": 1022,
+        "firstEntry": 414
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_balanced-v1_economical-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 5458,
+        "blocked": 0,
+        "insideTicks": 4620,
+        "metres": 287.05,
+        "firstAction": 2827,
+        "firstEntry": 1557
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_balanced-v1_economical-v1",
+    "side": 1,
+    "profile": "economical",
+    "physical": [
+      {
+        "i": 13,
+        "tick": 4920,
+        "turn": 5420,
+        "back": 5820,
+        "out": 20.32,
+        "ret": -17.79,
+        "present": [
+          109,
+          102,
+          94
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_economical-v1_balanced-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 980,
+        "retreatEnd": 4712,
+        "blocked": 55,
+        "insideTicks": 4103,
+        "metres": 209.83,
+        "firstAction": 1227,
+        "firstEntry": 754
+      },
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 4448,
+        "blocked": 0,
+        "insideTicks": 3827,
+        "metres": 263.82,
+        "firstAction": 2045,
+        "firstEntry": 1557
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_economical-v1_balanced-v1",
+    "side": 1,
+    "profile": "balanced",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 878,
+        "retreatEnd": 3659,
+        "blocked": 65,
+        "insideTicks": 4971,
+        "metres": 253.54,
+        "firstAction": 951,
+        "firstEntry": 413
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_balanced-v1_economical-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 1320,
+        "turn": 1920,
+        "back": 2320,
+        "out": -12.16,
+        "ret": 7.4,
+        "present": [
+          147,
+          148,
+          139
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 9,
+        "id": "side0_10",
+        "role": "warden",
+        "idle": 20,
+        "idleEnd": 920,
+        "retreat": 1250,
+        "retreatEnd": 5049,
+        "blocked": 110,
+        "insideTicks": 4047,
+        "metres": 407.26,
+        "firstAction": 1322,
+        "firstEntry": 1003
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_economical-v1_balanced-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 2580,
+        "blocked": 245,
+        "insideTicks": 3497,
+        "metres": 194.3,
+        "firstAction": 1355,
+        "firstEntry": 762
+      },
+      {
+        "i": 1,
+        "id": "side0_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 987,
+        "retreatEnd": 4258,
+        "blocked": 193,
+        "insideTicks": 3500,
+        "metres": 183.7,
+        "firstAction": 1046,
+        "firstEntry": 399
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_balanced-v1_economical-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 5620,
+        "turn": 6220,
+        "back": 6620,
+        "out": -21.06,
+        "ret": 44.46,
+        "present": [
+          65,
+          65,
+          65
+        ],
+        "engagement": false
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_balanced-v1_economical-v1",
+    "side": 1,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 3471,
+        "blocked": 70,
+        "insideTicks": 6230,
+        "metres": 314.66,
+        "firstAction": 1058,
+        "firstEntry": 414
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_economical-v1_balanced-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 960,
+        "retreatEnd": 4230,
+        "blocked": 95,
+        "insideTicks": 6994,
+        "metres": 368.18,
+        "firstAction": 1292,
+        "firstEntry": 763
+      },
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 6482,
+        "blocked": 885,
+        "insideTicks": 6030,
+        "metres": 333.44,
+        "firstAction": 1084,
+        "firstEntry": 753
+      },
+      {
+        "i": 9,
+        "id": "side0_10",
+        "role": "warden",
+        "idle": 20,
+        "idleEnd": 920,
+        "retreat": 820,
+        "retreatEnd": 3669,
+        "blocked": 35,
+        "insideTicks": 6492,
+        "metres": 775.25,
+        "firstAction": 1196,
+        "firstEntry": 996
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_economical-v1_balanced-v1",
+    "side": 1,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 4120,
+        "turn": 4520,
+        "back": 5120,
+        "out": -11.04,
+        "ret": 14.92,
+        "present": [
+          86,
+          82,
+          82
+        ],
+        "engagement": true
+      },
+      {
+        "i": 14,
+        "tick": 4520,
+        "turn": 5120,
+        "back": 5520,
+        "out": 14.92,
+        "ret": -43.95,
+        "present": [
+          82,
+          82,
+          82
+        ],
+        "engagement": false
+      },
+      {
+        "i": 14,
+        "tick": 7320,
+        "turn": 7720,
+        "back": 8320,
+        "out": -31.48,
+        "ret": 31.28,
+        "present": [
+          56,
+          54,
+          54
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 5220,
+        "turn": 5720,
+        "back": 6120,
+        "out": -47.69,
+        "ret": 47.73,
+        "present": [
+          103,
+          88,
+          103
+        ],
+        "engagement": false
+      },
+      {
+        "i": 13,
+        "tick": 5720,
+        "turn": 6120,
+        "back": 6520,
+        "out": 47.73,
+        "ret": -41.45,
+        "present": [
+          88,
+          103,
+          84
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 6120,
+        "turn": 6520,
+        "back": 7120,
+        "out": -41.45,
+        "ret": 41.41,
+        "present": [
+          103,
+          84,
+          84
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 6520,
+        "turn": 7120,
+        "back": 7520,
+        "out": 41.41,
+        "ret": -35.27,
+        "present": [
+          84,
+          84,
+          84
+        ],
+        "engagement": false
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_balanced-v1_economical-v1",
+    "side": 0,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 4720,
+        "turn": 5320,
+        "back": 5720,
+        "out": -47.89,
+        "ret": 46.89,
+        "present": [
+          110,
+          110,
+          110
+        ],
+        "engagement": false
+      },
+      {
+        "i": 3,
+        "tick": 5320,
+        "turn": 5720,
+        "back": 6120,
+        "out": 46.89,
+        "ret": -46.77,
+        "present": [
+          110,
+          110,
+          110
+        ],
+        "engagement": true
+      },
+      {
+        "i": 3,
+        "tick": 5720,
+        "turn": 6120,
+        "back": 6520,
+        "out": -46.77,
+        "ret": 47.79,
+        "present": [
+          110,
+          110,
+          110
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 4972,
+        "blocked": 35,
+        "insideTicks": 7128,
+        "metres": 313.7,
+        "firstAction": 1315,
+        "firstEntry": 774
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_balanced-v1_economical-v1",
+    "side": 1,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1080,
+        "retreatEnd": 4332,
+        "blocked": 112,
+        "insideTicks": 6903,
+        "metres": 274.03,
+        "firstAction": 1165,
+        "firstEntry": 770
+      },
+      {
+        "i": 18,
+        "id": "side1_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 2133,
+        "retreatEnd": 7901,
+        "blocked": 0,
+        "insideTicks": 6402,
+        "metres": 350.02,
+        "firstAction": 3384,
+        "firstEntry": 1500
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_economical-v1_balanced-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 6620,
+        "turn": 7020,
+        "back": 7520,
+        "out": 22.0,
+        "ret": -40.33,
+        "present": [
+          31,
+          31,
+          30
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 9,
+        "id": "side0_10",
+        "role": "warden",
+        "idle": 20,
+        "idleEnd": 920,
+        "retreat": 940,
+        "retreatEnd": 5229,
+        "blocked": 50,
+        "insideTicks": 5254,
+        "metres": 864.65,
+        "firstAction": 1324,
+        "firstEntry": 996
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_economical-v1_balanced-v1",
+    "side": 1,
+    "profile": "balanced",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 5820,
+        "turn": 6220,
+        "back": 6620,
+        "out": -42.99,
+        "ret": 40.96,
+        "present": [
+          131,
+          129,
+          125
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1560,
+        "retreatEnd": 5360,
+        "blocked": 29,
+        "insideTicks": 5314,
+        "metres": 498.57,
+        "firstAction": 1356,
+        "firstEntry": 725
+      },
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 20,
+        "idleEnd": 720,
+        "retreat": 1060,
+        "retreatEnd": 4589,
+        "blocked": 60,
+        "insideTicks": 4469,
+        "metres": 824.88,
+        "firstAction": 1197,
+        "firstEntry": 826
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_daring-v1_disciplined-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 3420,
+        "turn": 3820,
+        "back": 4320,
+        "out": 6.74,
+        "ret": -8.86,
+        "present": [
+          103,
+          103,
+          103
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1880,
+        "retreatEnd": 4582,
+        "blocked": 118,
+        "insideTicks": 3878,
+        "metres": 230.67,
+        "firstAction": 1297,
+        "firstEntry": 705
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_disciplined-v1_daring-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1200,
+        "retreatEnd": 2670,
+        "blocked": 0,
+        "insideTicks": 4178,
+        "metres": 312.45,
+        "firstAction": 1298,
+        "firstEntry": 763
+      },
+      {
+        "i": 1,
+        "id": "side0_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1318,
+        "retreatEnd": 2419,
+        "blocked": 0,
+        "insideTicks": 5132,
+        "metres": 296.22,
+        "firstAction": 956,
+        "firstEntry": 399
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_disciplined-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 10,
+        "tick": 4720,
+        "turn": 5220,
+        "back": 5720,
+        "out": -11.23,
+        "ret": 17.25,
+        "present": [
+          99,
+          98,
+          90
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 4320,
+        "turn": 4720,
+        "back": 5220,
+        "out": 56.02,
+        "ret": -37.78,
+        "present": [
+          10,
+          135,
+          135
+        ],
+        "engagement": false
+      },
+      {
+        "i": 13,
+        "tick": 4720,
+        "turn": 5220,
+        "back": 5720,
+        "out": -37.78,
+        "ret": 46.3,
+        "present": [
+          135,
+          135,
+          135
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 4392,
+        "blocked": 0,
+        "insideTicks": 5049,
+        "metres": 270.36,
+        "firstAction": 1328,
+        "firstEntry": 723
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_daring-v1_disciplined-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 1220,
+        "turn": 1720,
+        "back": 2220,
+        "out": -15.71,
+        "ret": 6.29,
+        "present": [
+          117,
+          146,
+          146
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_daring-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1200,
+        "retreatEnd": 2331,
+        "blocked": 105,
+        "insideTicks": 3684,
+        "metres": 190.77,
+        "firstAction": 985,
+        "firstEntry": 412
+      },
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1140,
+        "retreatEnd": 2942,
+        "blocked": 45,
+        "insideTicks": 3327,
+        "metres": 182.53,
+        "firstAction": 1127,
+        "firstEntry": 769
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_disciplined-v1_daring-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 4620,
+        "turn": 5120,
+        "back": 5520,
+        "out": -47.41,
+        "ret": 39.08,
+        "present": [
+          99,
+          93,
+          90
+        ],
+        "engagement": true
+      },
+      {
+        "i": 4,
+        "tick": 5120,
+        "turn": 5520,
+        "back": 6020,
+        "out": 39.08,
+        "ret": -39.01,
+        "present": [
+          93,
+          90,
+          80
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 1,
+        "id": "side0_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 4391,
+        "blocked": 100,
+        "insideTicks": 4673,
+        "metres": 519.84,
+        "firstAction": 973,
+        "firstEntry": 399
+      },
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 4442,
+        "blocked": 70,
+        "insideTicks": 6503,
+        "metres": 359.57,
+        "firstAction": 1025,
+        "firstEntry": 777
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_disciplined-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 2370,
+        "blocked": 40,
+        "insideTicks": 4038,
+        "metres": 529.78,
+        "firstAction": 1266,
+        "firstEntry": 724
+      },
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1200,
+        "retreatEnd": 3952,
+        "blocked": 73,
+        "insideTicks": 4180,
+        "metres": 532.44,
+        "firstAction": 1320,
+        "firstEntry": 723
+      },
+      {
+        "i": 18,
+        "id": "side1_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1260,
+        "retreatEnd": 4908,
+        "blocked": 20,
+        "insideTicks": 5975,
+        "metres": 418.05,
+        "firstAction": 2781,
+        "firstEntry": 1491
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_daring-v1_disciplined-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 1620,
+        "turn": 2120,
+        "back": 2620,
+        "out": -6.93,
+        "ret": 11.0,
+        "present": [
+          148,
+          140,
+          117
+        ],
+        "engagement": true
+      },
+      {
+        "i": 4,
+        "tick": 2120,
+        "turn": 2620,
+        "back": 3120,
+        "out": 11.0,
+        "ret": -9.41,
+        "present": [
+          140,
+          117,
+          109
+        ],
+        "engagement": true
+      },
+      {
+        "i": 4,
+        "tick": 2620,
+        "turn": 3120,
+        "back": 3620,
+        "out": -9.41,
+        "ret": 24.82,
+        "present": [
+          117,
+          109,
+          93
+        ],
+        "engagement": true
+      },
+      {
+        "i": 4,
+        "tick": 3120,
+        "turn": 3620,
+        "back": 4020,
+        "out": 24.82,
+        "ret": -33.85,
+        "present": [
+          109,
+          93,
+          91
+        ],
+        "engagement": true
+      },
+      {
+        "i": 4,
+        "tick": 3620,
+        "turn": 4020,
+        "back": 4420,
+        "out": -33.85,
+        "ret": 30.59,
+        "present": [
+          93,
+          91,
+          89
+        ],
+        "engagement": true
+      },
+      {
+        "i": 3,
+        "tick": 4320,
+        "turn": 4820,
+        "back": 5220,
+        "out": -13.41,
+        "ret": 32.46,
+        "present": [
+          96,
+          96,
+          90
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1180,
+        "retreatEnd": 5332,
+        "blocked": 150,
+        "insideTicks": 6316,
+        "metres": 341.41,
+        "firstAction": 1150,
+        "firstEntry": 705
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_daring-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 990,
+        "retreatEnd": 4220,
+        "blocked": 125,
+        "insideTicks": 4904,
+        "metres": 432.77,
+        "firstAction": 1247,
+        "firstEntry": 727
+      },
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 20,
+        "idleEnd": 1020,
+        "retreat": 820,
+        "retreatEnd": 3879,
+        "blocked": 195,
+        "insideTicks": 6574,
+        "metres": 622.17,
+        "firstAction": 1391,
+        "firstEntry": 1062
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_disciplined-v1_daring-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 5220,
+        "turn": 5820,
+        "back": 6220,
+        "out": -34.01,
+        "ret": 29.18,
+        "present": [
+          47,
+          32,
+          31
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_disciplined-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 15,
+        "tick": 6320,
+        "turn": 6720,
+        "back": 7120,
+        "out": -11.59,
+        "ret": 6.44,
+        "present": [
+          10,
+          0,
+          2
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1100,
+        "retreatEnd": 2201,
+        "blocked": 0,
+        "insideTicks": 4618,
+        "metres": 560.47,
+        "firstAction": 974,
+        "firstEntry": 414
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_daring-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 3520,
+        "turn": 4120,
+        "back": 4520,
+        "out": 57.71,
+        "ret": -23.2,
+        "present": [
+          76,
+          80,
+          76
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 20,
+        "idleEnd": 820,
+        "retreat": 940,
+        "retreatEnd": 4469,
+        "blocked": 105,
+        "insideTicks": 4521,
+        "metres": 483.72,
+        "firstAction": 1135,
+        "firstEntry": 902
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_disciplined-v1_daring-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 2542,
+        "blocked": 0,
+        "insideTicks": 5300,
+        "metres": 211.72,
+        "firstAction": 1147,
+        "firstEntry": 777
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_disciplined-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 13,
+        "tick": 3920,
+        "turn": 4420,
+        "back": 4920,
+        "out": 17.69,
+        "ret": -42.79,
+        "present": [
+          114,
+          106,
+          101
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1260,
+        "retreatEnd": 5540,
+        "blocked": 40,
+        "insideTicks": 4557,
+        "metres": 289.54,
+        "firstAction": 1298,
+        "firstEntry": 725
+      },
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1670,
+        "retreatEnd": 4302,
+        "blocked": 30,
+        "insideTicks": 3579,
+        "metres": 365.33,
+        "firstAction": 1359,
+        "firstEntry": 724
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_daring-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 3620,
+        "turn": 4120,
+        "back": 4520,
+        "out": 32.54,
+        "ret": -39.78,
+        "present": [
+          97,
+          97,
+          91
+        ],
+        "engagement": true
+      },
+      {
+        "i": 4,
+        "tick": 4120,
+        "turn": 4520,
+        "back": 5120,
+        "out": -39.78,
+        "ret": 18.9,
+        "present": [
+          97,
+          91,
+          54
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 1,
+        "id": "side0_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 2261,
+        "blocked": 145,
+        "insideTicks": 4695,
+        "metres": 551.43,
+        "firstAction": 1061,
+        "firstEntry": 399
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_daring-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1620,
+        "retreatEnd": 4282,
+        "blocked": 85,
+        "insideTicks": 6732,
+        "metres": 351.64,
+        "firstAction": 1353,
+        "firstEntry": 740
+      },
+      {
+        "i": 18,
+        "id": "side1_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1200,
+        "retreatEnd": 7448,
+        "blocked": 40,
+        "insideTicks": 6890,
+        "metres": 386.87,
+        "firstAction": 3211,
+        "firstEntry": 1511
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_maneuvering-v1_daring-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1220,
+        "retreatEnd": 4520,
+        "blocked": 45,
+        "insideTicks": 3997,
+        "metres": 222.03,
+        "firstAction": 1343,
+        "firstEntry": 736
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_maneuvering-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 2360,
+        "blocked": 0,
+        "insideTicks": 4005,
+        "metres": 216.77,
+        "firstAction": 1240,
+        "firstEntry": 728
+      },
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 2271,
+        "blocked": 0,
+        "insideTicks": 4107,
+        "metres": 263.78,
+        "firstAction": 1056,
+        "firstEntry": 415
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_daring-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1140,
+        "retreatEnd": 5072,
+        "blocked": 18,
+        "insideTicks": 4880,
+        "metres": 276.35,
+        "firstAction": 1291,
+        "firstEntry": 705
+      },
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 4638,
+        "blocked": 35,
+        "insideTicks": 3654,
+        "metres": 336.47,
+        "firstAction": 2864,
+        "firstEntry": 1559
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_daring-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 2021,
+        "blocked": 130,
+        "insideTicks": 5467,
+        "metres": 316.1,
+        "firstAction": 976,
+        "firstEntry": 408
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_maneuvering-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1690,
+        "retreatEnd": 4172,
+        "blocked": 0,
+        "insideTicks": 5976,
+        "metres": 421.29,
+        "firstAction": 1216,
+        "firstEntry": 723
+      },
+      {
+        "i": 18,
+        "id": "side1_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1380,
+        "retreatEnd": 6018,
+        "blocked": 0,
+        "insideTicks": 5581,
+        "metres": 394.49,
+        "firstAction": 2574,
+        "firstEntry": 1491
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_daring-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 4020,
+        "turn": 4420,
+        "back": 4920,
+        "out": 35.68,
+        "ret": -32.81,
+        "present": [
+          88,
+          88,
+          85
+        ],
+        "engagement": true
+      },
+      {
+        "i": 4,
+        "tick": 4420,
+        "turn": 4920,
+        "back": 5420,
+        "out": -32.81,
+        "ret": 44.14,
+        "present": [
+          88,
+          85,
+          85
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_daring-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 13,
+        "tick": 4220,
+        "turn": 4620,
+        "back": 5120,
+        "out": 54.72,
+        "ret": -30.54,
+        "present": [
+          4,
+          86,
+          60
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 4620,
+        "turn": 5120,
+        "back": 5620,
+        "out": -30.54,
+        "ret": 35.39,
+        "present": [
+          86,
+          60,
+          57
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 5120,
+        "turn": 5620,
+        "back": 6020,
+        "out": 35.39,
+        "ret": -22.95,
+        "present": [
+          60,
+          57,
+          57
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 5620,
+        "turn": 6020,
+        "back": 6420,
+        "out": -22.95,
+        "ret": 26.39,
+        "present": [
+          57,
+          57,
+          57
+        ],
+        "engagement": true
+      },
+      {
+        "i": 14,
+        "tick": 4520,
+        "turn": 5020,
+        "back": 5520,
+        "out": -24.51,
+        "ret": 27.0,
+        "present": [
+          133,
+          133,
+          110
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_maneuvering-v1_daring-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 2720,
+        "turn": 3120,
+        "back": 3620,
+        "out": 14.24,
+        "ret": -12.74,
+        "present": [
+          95,
+          73,
+          67
+        ],
+        "engagement": true
+      },
+      {
+        "i": 3,
+        "tick": 3120,
+        "turn": 3620,
+        "back": 4020,
+        "out": -12.74,
+        "ret": 12.97,
+        "present": [
+          73,
+          67,
+          58
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 1,
+        "id": "side0_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 3311,
+        "blocked": 65,
+        "insideTicks": 3304,
+        "metres": 233.29,
+        "firstAction": 1077,
+        "firstEntry": 400
+      },
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1080,
+        "retreatEnd": 3662,
+        "blocked": 0,
+        "insideTicks": 2939,
+        "metres": 212.5,
+        "firstAction": 1043,
+        "firstEntry": 724
+      },
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 4238,
+        "blocked": 0,
+        "insideTicks": 3102,
+        "metres": 254.19,
+        "firstAction": 2703,
+        "firstEntry": 1545
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_daring-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 3820,
+        "turn": 4420,
+        "back": 4820,
+        "out": 17.51,
+        "ret": -23.48,
+        "present": [
+          123,
+          73,
+          70
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 820,
+        "retreatEnd": 4872,
+        "blocked": 0,
+        "insideTicks": 4133,
+        "metres": 179.59,
+        "firstAction": 980,
+        "firstEntry": 740
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_maneuvering-v1_daring-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 4120,
+        "turn": 4720,
+        "back": 5120,
+        "out": -15.67,
+        "ret": 38.06,
+        "present": [
+          93,
+          92,
+          92
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 4488,
+        "blocked": 0,
+        "insideTicks": 4238,
+        "metres": 282.11,
+        "firstAction": 2833,
+        "firstEntry": 1544
+      },
+      {
+        "i": 9,
+        "id": "side0_10",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1030,
+        "retreatEnd": 5229,
+        "blocked": 0,
+        "insideTicks": 4537,
+        "metres": 534.73,
+        "firstAction": 1054,
+        "firstEntry": 720
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_maneuvering-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 3320,
+        "turn": 3720,
+        "back": 4120,
+        "out": -32.38,
+        "ret": 45.7,
+        "present": [
+          88,
+          88,
+          81
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_daring-v1_economical-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 2820,
+        "turn": 3220,
+        "back": 3720,
+        "out": 5.18,
+        "ret": -12.91,
+        "present": [
+          120,
+          120,
+          102
+        ],
+        "engagement": true
+      },
+      {
+        "i": 4,
+        "tick": 3220,
+        "turn": 3720,
+        "back": 4120,
+        "out": -12.91,
+        "ret": 29.6,
+        "present": [
+          120,
+          102,
+          98
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 2280,
+        "retreatEnd": 4982,
+        "blocked": 28,
+        "insideTicks": 4588,
+        "metres": 236.72,
+        "firstAction": 1297,
+        "firstEntry": 705
+      },
+      {
+        "i": 4,
+        "id": "side0_5",
+        "role": "relay",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 5254,
+        "blocked": 0,
+        "insideTicks": 4516,
+        "metres": 317.58,
+        "firstAction": 965,
+        "firstEntry": 739
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_economical-v1_daring-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 820,
+        "retreatEnd": 2290,
+        "blocked": 0,
+        "insideTicks": 4404,
+        "metres": 278.69,
+        "firstAction": 1298,
+        "firstEntry": 763
+      },
+      {
+        "i": 1,
+        "id": "side0_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1318,
+        "retreatEnd": 2419,
+        "blocked": 0,
+        "insideTicks": 5702,
+        "metres": 311.03,
+        "firstAction": 956,
+        "firstEntry": 399
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_economical-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 13,
+        "tick": 4420,
+        "turn": 4820,
+        "back": 5220,
+        "out": 54.13,
+        "ret": -37.34,
+        "present": [
+          10,
+          130,
+          101
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_daring-v1_economical-v1",
+    "side": 1,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 2910,
+        "blocked": 35,
+        "insideTicks": 3636,
+        "metres": 217.5,
+        "firstAction": 1336,
+        "firstEntry": 724
+      },
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 2151,
+        "blocked": 175,
+        "insideTicks": 3410,
+        "metres": 203.17,
+        "firstAction": 985,
+        "firstEntry": 412
+      },
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 960,
+        "retreatEnd": 2762,
+        "blocked": 45,
+        "insideTicks": 3591,
+        "metres": 194.69,
+        "firstAction": 1127,
+        "firstEntry": 769
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_economical-v1_daring-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 5820,
+        "turn": 6420,
+        "back": 6820,
+        "out": -47.27,
+        "ret": 41.94,
+        "present": [
+          125,
+          100,
+          93
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 5248,
+        "blocked": 35,
+        "insideTicks": 6266,
+        "metres": 394.94,
+        "firstAction": 2919,
+        "firstEntry": 1559
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_economical-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 960,
+        "retreatEnd": 2430,
+        "blocked": 25,
+        "insideTicks": 6223,
+        "metres": 368.53,
+        "firstAction": 1266,
+        "firstEntry": 724
+      },
+      {
+        "i": 16,
+        "id": "side1_7",
+        "role": "outrider",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 7446,
+        "blocked": 0,
+        "insideTicks": 5800,
+        "metres": 588.78,
+        "firstAction": 497,
+        "firstEntry": 962
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_daring-v1_economical-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 2720,
+        "turn": 3220,
+        "back": 3720,
+        "out": -11.34,
+        "ret": 25.58,
+        "present": [
+          117,
+          114,
+          114
+        ],
+        "engagement": true
+      },
+      {
+        "i": 4,
+        "tick": 3220,
+        "turn": 3720,
+        "back": 4220,
+        "out": 25.58,
+        "ret": -47.08,
+        "present": [
+          114,
+          114,
+          114
+        ],
+        "engagement": false
+      }
+    ],
+    "inspect": [
+      {
+        "i": 9,
+        "id": "side0_10",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 3979,
+        "blocked": 0,
+        "insideTicks": 6384,
+        "metres": 636,
+        "firstAction": 941,
+        "firstEntry": 727
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_economical-v1_daring-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 4420,
+        "turn": 4920,
+        "back": 5320,
+        "out": -15.29,
+        "ret": 12.95,
+        "present": [
+          91,
+          91,
+          80
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 3000,
+        "blocked": 45,
+        "insideTicks": 5032,
+        "metres": 237.28,
+        "firstAction": 1374,
+        "firstEntry": 763
+      },
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 4582,
+        "blocked": 665,
+        "insideTicks": 4958,
+        "metres": 212.61,
+        "firstAction": 1171,
+        "firstEntry": 753
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_economical-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 1020,
+        "turn": 1520,
+        "back": 1920,
+        "out": 12.96,
+        "ret": -5.79,
+        "present": [
+          150,
+          141,
+          116
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_daring-v1_economical-v1",
+    "side": 1,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1760,
+        "retreatEnd": 4812,
+        "blocked": 55,
+        "insideTicks": 4044,
+        "metres": 253.37,
+        "firstAction": 996,
+        "firstEntry": 769
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_economical-v1_daring-v1",
+    "side": 1,
+    "profile": "daring",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 2440,
+        "retreatEnd": 5302,
+        "blocked": 35,
+        "insideTicks": 4000,
+        "metres": 254.97,
+        "firstAction": 1362,
+        "firstEntry": 724
+      },
+      {
+        "i": 18,
+        "id": "side1_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1980,
+        "retreatEnd": 5218,
+        "blocked": 0,
+        "insideTicks": 3215,
+        "metres": 294.1,
+        "firstAction": 2728,
+        "firstEntry": 1499
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_disciplined-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 2430,
+        "blocked": 50,
+        "insideTicks": 5206,
+        "metres": 266.13,
+        "firstAction": 1412,
+        "firstEntry": 732
+      },
+      {
+        "i": 7,
+        "id": "side0_8",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 5397,
+        "blocked": 0,
+        "insideTicks": 5289,
+        "metres": 565.34,
+        "firstAction": 922,
+        "firstEntry": 649
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_disciplined-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 18,
+        "id": "side1_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 4488,
+        "blocked": 0,
+        "insideTicks": 4425,
+        "metres": 313,
+        "firstAction": 3061,
+        "firstEntry": 1513
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_maneuvering-v1_disciplined-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 2,
+        "tick": 1020,
+        "turn": 1420,
+        "back": 2020,
+        "out": -21.73,
+        "ret": 5.05,
+        "present": [
+          135,
+          198,
+          164
+        ],
+        "engagement": true
+      },
+      {
+        "i": 4,
+        "tick": 4520,
+        "turn": 5120,
+        "back": 5520,
+        "out": -59.39,
+        "ret": 22.48,
+        "present": [
+          103,
+          124,
+          104
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1560,
+        "retreatEnd": 6278,
+        "blocked": 0,
+        "insideTicks": 5441,
+        "metres": 325.05,
+        "firstAction": 2761,
+        "firstEntry": 1546
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_maneuvering-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 4481,
+        "blocked": 260,
+        "insideTicks": 6212,
+        "metres": 257.52,
+        "firstAction": 1051,
+        "firstEntry": 415
+      },
+      {
+        "i": 15,
+        "id": "side1_6",
+        "role": "outrider",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 820,
+        "retreatEnd": 3645,
+        "blocked": 0,
+        "insideTicks": 5481,
+        "metres": 512.2,
+        "firstAction": 536,
+        "firstEntry": 824
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_disciplined-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 13,
+        "tick": 4520,
+        "turn": 4920,
+        "back": 5520,
+        "out": 5.22,
+        "ret": -29.94,
+        "present": [
+          116,
+          116,
+          111
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 17,
+        "id": "side1_8",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 880,
+        "retreatEnd": 3897,
+        "blocked": 60,
+        "insideTicks": 4434,
+        "metres": 390.25,
+        "firstAction": 853,
+        "firstEntry": 631
+      },
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1320,
+        "retreatEnd": 4279,
+        "blocked": 0,
+        "insideTicks": 4643,
+        "metres": 532.42,
+        "firstAction": 1119,
+        "firstEntry": 722
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_maneuvering-v1_disciplined-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 3420,
+        "turn": 3820,
+        "back": 4420,
+        "out": 5.74,
+        "ret": -27.0,
+        "present": [
+          98,
+          98,
+          83
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 977,
+        "retreatEnd": 4569,
+        "blocked": 45,
+        "insideTicks": 3847,
+        "metres": 184.68,
+        "firstAction": 1099,
+        "firstEntry": 723
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_maneuvering-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 2382,
+        "blocked": 315,
+        "insideTicks": 3801,
+        "metres": 192.96,
+        "firstAction": 1225,
+        "firstEntry": 769
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_disciplined-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 1,
+        "id": "side0_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1080,
+        "retreatEnd": 2301,
+        "blocked": 60,
+        "insideTicks": 5955,
+        "metres": 316.87,
+        "firstAction": 1043,
+        "firstEntry": 397
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_disciplined-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 940,
+        "retreatEnd": 3609,
+        "blocked": 140,
+        "insideTicks": 4884,
+        "metres": 461.08,
+        "firstAction": 1074,
+        "firstEntry": 721
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_maneuvering-v1_disciplined-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 4520,
+        "turn": 5120,
+        "back": 5520,
+        "out": -47.78,
+        "ret": 47.78,
+        "present": [
+          100,
+          100,
+          100
+        ],
+        "engagement": true
+      },
+      {
+        "i": 3,
+        "tick": 5120,
+        "turn": 5520,
+        "back": 5920,
+        "out": 47.78,
+        "ret": -47.87,
+        "present": [
+          100,
+          100,
+          100
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 2390,
+        "blocked": 0,
+        "insideTicks": 4959,
+        "metres": 301.74,
+        "firstAction": 1348,
+        "firstEntry": 736
+      },
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1480,
+        "retreatEnd": 5312,
+        "blocked": 100,
+        "insideTicks": 5018,
+        "metres": 261.88,
+        "firstAction": 1033,
+        "firstEntry": 724
+      },
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1260,
+        "retreatEnd": 5658,
+        "blocked": 0,
+        "insideTicks": 4824,
+        "metres": 305.12,
+        "firstAction": 2945,
+        "firstEntry": 1545
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_maneuvering-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1740,
+        "retreatEnd": 5930,
+        "blocked": 94,
+        "insideTicks": 4705,
+        "metres": 263.98,
+        "firstAction": 1270,
+        "firstEntry": 726
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_disciplined-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [
+      {
+        "i": 8,
+        "tick": 5620,
+        "turn": 6220,
+        "back": 6620,
+        "out": -18.94,
+        "ret": 11.57,
+        "present": [
+          191,
+          184,
+          184
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1260,
+        "retreatEnd": 4630,
+        "blocked": 70,
+        "insideTicks": 5234,
+        "metres": 347.76,
+        "firstAction": 1399,
+        "firstEntry": 733
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_maneuvering-v1_disciplined-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 5320,
+        "turn": 5920,
+        "back": 6320,
+        "out": 20.27,
+        "ret": -40.44,
+        "present": [
+          63,
+          63,
+          63
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_maneuvering-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1080,
+        "retreatEnd": 2690,
+        "blocked": 75,
+        "insideTicks": 5134,
+        "metres": 299.57,
+        "firstAction": 1331,
+        "firstEntry": 724
+      },
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1320,
+        "retreatEnd": 3692,
+        "blocked": 310,
+        "insideTicks": 4533,
+        "metres": 343.2,
+        "firstAction": 1166,
+        "firstEntry": 770
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_disciplined-v1_economical-v1",
+    "side": 0,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 915,
+        "retreatEnd": 4077,
+        "blocked": 45,
+        "insideTicks": 3324,
+        "metres": 186.92,
+        "firstAction": 1224,
+        "firstEntry": 754
+      },
+      {
+        "i": 7,
+        "id": "side0_8",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1140,
+        "retreatEnd": 2497,
+        "blocked": 0,
+        "insideTicks": 2660,
+        "metres": 346.83,
+        "firstAction": 998,
+        "firstEntry": 649
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_economical-v1_disciplined-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [
+      {
+        "i": 3,
+        "tick": 2620,
+        "turn": 3020,
+        "back": 3420,
+        "out": 10.25,
+        "ret": -23.78,
+        "present": [
+          108,
+          90,
+          81
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_economical-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 4820,
+        "turn": 5320,
+        "back": 5820,
+        "out": 48.82,
+        "ret": -19.66,
+        "present": [
+          97,
+          114,
+          92
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 4111,
+        "blocked": 125,
+        "insideTicks": 5639,
+        "metres": 525.34,
+        "firstAction": 934,
+        "firstEntry": 415
+      },
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 4332,
+        "blocked": 0,
+        "insideTicks": 5999,
+        "metres": 372.32,
+        "firstAction": 1364,
+        "firstEntry": 769
+      },
+      {
+        "i": 18,
+        "id": "side1_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 7458,
+        "blocked": 0,
+        "insideTicks": 4811,
+        "metres": 383.25,
+        "firstAction": 2830,
+        "firstEntry": 1496
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_disciplined-v1_economical-v1",
+    "side": 1,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 20,
+        "idleEnd": 820,
+        "retreat": 940,
+        "retreatEnd": 2909,
+        "blocked": 70,
+        "insideTicks": 3366,
+        "metres": 425.94,
+        "firstAction": 1236,
+        "firstEntry": 914
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_economical-v1_disciplined-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 2250,
+        "blocked": 0,
+        "insideTicks": 2345,
+        "metres": 198.32,
+        "firstAction": 1227,
+        "firstEntry": 762
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_disciplined-v1_economical-v1",
+    "side": 1,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 13,
+        "id": "side1_4",
+        "role": "relay",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1300,
+        "retreatEnd": 6493,
+        "blocked": 0,
+        "insideTicks": 5630,
+        "metres": 406.69,
+        "firstAction": 1133,
+        "firstEntry": 832
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_economical-v1_disciplined-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 960,
+        "retreatEnd": 2560,
+        "blocked": 45,
+        "insideTicks": 5554,
+        "metres": 289.77,
+        "firstAction": 1221,
+        "firstEntry": 763
+      },
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1077,
+        "retreatEnd": 5179,
+        "blocked": 105,
+        "insideTicks": 6357,
+        "metres": 317.1,
+        "firstAction": 1167,
+        "firstEntry": 753
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_economical-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [
+      {
+        "i": 19,
+        "tick": 5120,
+        "turn": 5520,
+        "back": 5920,
+        "out": -17.27,
+        "ret": 38.22,
+        "present": [
+          33,
+          33,
+          32
+        ],
+        "engagement": true
+      },
+      {
+        "i": 19,
+        "tick": 5520,
+        "turn": 5920,
+        "back": 6320,
+        "out": 38.22,
+        "ret": -38.41,
+        "present": [
+          33,
+          32,
+          32
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1140,
+        "retreatEnd": 5220,
+        "blocked": 64,
+        "insideTicks": 5323,
+        "metres": 333.05,
+        "firstAction": 1292,
+        "firstEntry": 727
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_disciplined-v1_economical-v1",
+    "side": 1,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1230,
+        "retreatEnd": 5180,
+        "blocked": 70,
+        "insideTicks": 3860,
+        "metres": 336.11,
+        "firstAction": 1372,
+        "firstEntry": 725
+      },
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 960,
+        "retreatEnd": 4631,
+        "blocked": 145,
+        "insideTicks": 5486,
+        "metres": 263.33,
+        "firstAction": 975,
+        "firstEntry": 411
+      },
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1760,
+        "retreatEnd": 4452,
+        "blocked": 0,
+        "insideTicks": 3683,
+        "metres": 305.71,
+        "firstAction": 1154,
+        "firstEntry": 770
+      },
+      {
+        "i": 18,
+        "id": "side1_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1740,
+        "retreatEnd": 5178,
+        "blocked": 25,
+        "insideTicks": 4397,
+        "metres": 306.64,
+        "firstAction": 3056,
+        "firstEntry": 1500
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_economical-v1_disciplined-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1080,
+        "retreatEnd": 3912,
+        "blocked": 65,
+        "insideTicks": 7050,
+        "metres": 333.98,
+        "firstAction": 1414,
+        "firstEntry": 774
+      },
+      {
+        "i": 9,
+        "id": "side0_10",
+        "role": "warden",
+        "idle": 20,
+        "idleEnd": 920,
+        "retreat": 960,
+        "retreatEnd": 3979,
+        "blocked": 10,
+        "insideTicks": 6505,
+        "metres": 701.94,
+        "firstAction": 1270,
+        "firstEntry": 996
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_economical-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 7020,
+        "turn": 7420,
+        "back": 7820,
+        "out": -26.66,
+        "ret": 39.88,
+        "present": [
+          79,
+          79,
+          75
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 11,
+        "id": "side1_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 2461,
+        "blocked": 238,
+        "insideTicks": 7990,
+        "metres": 230.52,
+        "firstAction": 909,
+        "firstEntry": 411
+      },
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1200,
+        "retreatEnd": 6642,
+        "blocked": 0,
+        "insideTicks": 7134,
+        "metres": 333.12,
+        "firstAction": 1149,
+        "firstEntry": 770
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_maneuvering-v1_economical-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 2,
+        "tick": 1020,
+        "turn": 1420,
+        "back": 2020,
+        "out": -21.73,
+        "ret": 5.05,
+        "present": [
+          135,
+          198,
+          164
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 1,
+        "id": "side0_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1200,
+        "retreatEnd": 4311,
+        "blocked": 120,
+        "insideTicks": 4151,
+        "metres": 354.59,
+        "firstAction": 985,
+        "firstEntry": 401
+      },
+      {
+        "i": 8,
+        "id": "side0_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 900,
+        "retreatEnd": 5518,
+        "blocked": 0,
+        "insideTicks": 4651,
+        "metres": 281.6,
+        "firstAction": 2813,
+        "firstEntry": 1546
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_economical-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1269,
+        "retreatEnd": 2859,
+        "blocked": 60,
+        "insideTicks": 5149,
+        "metres": 239.62,
+        "firstAction": 1412,
+        "firstEntry": 732
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100000_economical-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 3989,
+        "blocked": 20,
+        "insideTicks": 5483,
+        "metres": 424.64,
+        "firstAction": 1111,
+        "firstEntry": 721
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_maneuvering-v1_economical-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 2,
+        "id": "side0_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1320,
+        "retreatEnd": 4652,
+        "blocked": 45,
+        "insideTicks": 3944,
+        "metres": 203.51,
+        "firstAction": 1099,
+        "firstEntry": 723
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_maneuvering-v1_economical-v1",
+    "side": 1,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 2382,
+        "blocked": 40,
+        "insideTicks": 3898,
+        "metres": 210.57,
+        "firstAction": 1225,
+        "firstEntry": 769
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100001_economical-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 18,
+        "id": "side1_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1440,
+        "retreatEnd": 5168,
+        "blocked": 0,
+        "insideTicks": 4656,
+        "metres": 302.6,
+        "firstAction": 2772,
+        "firstEntry": 1516
+      },
+      {
+        "i": 19,
+        "id": "side1_10",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1200,
+        "retreatEnd": 4199,
+        "blocked": 105,
+        "insideTicks": 4898,
+        "metres": 546.21,
+        "firstAction": 1119,
+        "firstEntry": 722
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_maneuvering-v1_economical-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 4,
+        "tick": 4920,
+        "turn": 5320,
+        "back": 5920,
+        "out": 30.39,
+        "ret": -30.22,
+        "present": [
+          134,
+          125,
+          93
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_economical-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 1,
+        "id": "side0_2",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 2241,
+        "blocked": 35,
+        "insideTicks": 4827,
+        "metres": 237.31,
+        "firstAction": 1043,
+        "firstEntry": 397
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100002_economical-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 14,
+        "tick": 3520,
+        "turn": 3920,
+        "back": 4420,
+        "out": 11.59,
+        "ret": -36.01,
+        "present": [
+          104,
+          97,
+          91
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 18,
+        "id": "side1_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 840,
+        "retreatEnd": 4548,
+        "blocked": 0,
+        "insideTicks": 3709,
+        "metres": 277.95,
+        "firstAction": 3035,
+        "firstEntry": 1515
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_maneuvering-v1_economical-v1",
+    "side": 0,
+    "profile": "maneuvering",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 4250,
+        "blocked": 34,
+        "insideTicks": 4303,
+        "metres": 230.9,
+        "firstAction": 1305,
+        "firstEntry": 736
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_maneuvering-v1_economical-v1",
+    "side": 1,
+    "profile": "economical",
+    "physical": [
+      {
+        "i": 13,
+        "tick": 3520,
+        "turn": 3920,
+        "back": 4420,
+        "out": -8.35,
+        "ret": 39.18,
+        "present": [
+          87,
+          87,
+          86
+        ],
+        "engagement": true
+      },
+      {
+        "i": 13,
+        "tick": 3920,
+        "turn": 4420,
+        "back": 4820,
+        "out": 39.18,
+        "ret": -46.44,
+        "present": [
+          87,
+          86,
+          85
+        ],
+        "engagement": true
+      }
+    ],
+    "inspect": [
+      {
+        "i": 10,
+        "id": "side1_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1020,
+        "retreatEnd": 2630,
+        "blocked": 95,
+        "insideTicks": 4207,
+        "metres": 233.92,
+        "firstAction": 1331,
+        "firstEntry": 724
+      },
+      {
+        "i": 12,
+        "id": "side1_3",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1200,
+        "retreatEnd": 3572,
+        "blocked": 0,
+        "insideTicks": 4153,
+        "metres": 239.24,
+        "firstAction": 1166,
+        "firstEntry": 770
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_economical-v1_maneuvering-v1",
+    "side": 0,
+    "profile": "economical",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 0,
+        "id": "side0_1",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1260,
+        "retreatEnd": 4630,
+        "blocked": 70,
+        "insideTicks": 6113,
+        "metres": 425.62,
+        "firstAction": 1399,
+        "firstEntry": 733
+      },
+      {
+        "i": 6,
+        "id": "side0_7",
+        "role": "outrider",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 960,
+        "retreatEnd": 6116,
+        "blocked": 0,
+        "insideTicks": 6727,
+        "metres": 690.3,
+        "firstAction": 498,
+        "firstEntry": 676
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18100003_economical-v1_maneuvering-v1",
+    "side": 1,
+    "profile": "maneuvering",
+    "physical": [
+      {
+        "i": 13,
+        "tick": 6220,
+        "turn": 6620,
+        "back": 7020,
+        "out": -26.79,
+        "ret": 47.9,
+        "present": [
+          112,
+          112,
+          112
+        ],
+        "engagement": false
+      },
+      {
+        "i": 13,
+        "tick": 6620,
+        "turn": 7020,
+        "back": 7420,
+        "out": 47.9,
+        "ret": -42.95,
+        "present": [
+          112,
+          112,
+          112
+        ],
+        "engagement": false
+      }
+    ],
+    "inspect": [
+      {
+        "i": 18,
+        "id": "side1_9",
+        "role": "block",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1012,
+        "retreatEnd": 8000,
+        "blocked": 60,
+        "insideTicks": 6481,
+        "metres": 398.64,
+        "firstAction": 1992,
+        "firstEntry": 1520
+      }
+    ],
+    "unproductive": []
+  }
+]

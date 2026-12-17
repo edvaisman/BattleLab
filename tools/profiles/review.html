@@ -35,6 +35,7 @@ details{margin-top:10px}summary{cursor:pointer;font-size:.9rem;color:var(--gold)
 #copydata{width:100%;font:12px/1.4 monospace;min-height:88px;color:var(--dim);background:#121c21;resize:vertical}
 #event{font-size:.94rem;margin:14px 0 0;color:var(--paper)}#end{font-variant-numeric:tabular-nums}
 .section{padding:34px 0 0;margin-top:32px;border-top:1px solid var(--line)}.paired{margin-top:18px}.card p{margin-top:8px;font-size:.94rem}.gridwrap{overflow-x:auto;margin-top:15px}
+#compare-note div{margin:5px 0}#compare-note strong{color:var(--gold)}#jump-compare{margin-right:18px}#contrast-guide{scroll-margin-top:16px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.88rem}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--dim);font-size:.69rem;letter-spacing:.06em}td:first-child,th:first-child{text-align:left}
 #results button,.card button{min-height:38px;padding:7px 10px}
@@ -72,6 +73,14 @@ tbody tr:hover{background:#202e36}footer{padding:36px 0;color:var(--dim);font-si
 <div class="timeline"><button id="prev" aria-label="Previous command review">‹</button><input id="time" type="range" min="0" step="1" aria-label="Review tick"><button id="next" aria-label="Next command review">›</button></div>
 
 <p id="event"></p>
+<div id="compare-panel" hidden>
+  <div id="compare-note" style="margin:12px 0" aria-live="polite"></div>
+  <div class="buttons">
+    <button type="button" id="compare-swap"></button>
+    <button type="button" id="compare-time"></button>
+    <button type="button" id="compare-end">Close comparison</button>
+  </div>
+</div>
 <div style="margin-top:14px"><label for="unit">Follow one formation</label><select id="unit"></select></div><p id="unit-info" class="hint" style="margin:8px 0"></p>
 </figure>
 <details class="summary">
@@ -101,6 +110,7 @@ tbody tr:hover{background:#202e36}footer{padding:36px 0;color:var(--dim);font-si
 <p id="relief-summary" class="sub"></p>
 <div class="paired" id="cases"></div>
 <p id="bridge" class="sub"></p>
+<p id="wing-audit" class="sub" hidden></p>
 </section>
 <section class="section" id="withdrawal" hidden>
 <span class="kicker">Replaying the same moments</span><h2>When a retreat comes under fire</h2>
@@ -119,10 +129,12 @@ tbody tr:hover{background:#202e36}footer{padding:36px 0;color:var(--dim);font-si
 <span class="kicker">The Contested Ridge</span><h2 id="league-title">Five General profiles</h2>
 <p class="sub" id="league-text"></p>
 <p id="archive" class="sub" hidden>Previous build · <a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles-v2-book.html#league" target="_blank" rel="noopener">All 80 league games and six transfers</a></p>
-<p class="sub"><a href="#records">See each match and open its replay</a></p>
+<p class="sub"><a id="jump-compare" href="#contrast-guide" hidden>Switch Generals on the same side</a> <a href="#records">Open a replay</a></p>
 <div class="gridwrap" id="scorecard"></div>
 <p class="sub" id="revisions" hidden></p>
+<p class="sub" id="ownership" hidden></p>
 <div class="gridwrap" id="matches"></div>
+<p class="sub" id="contrast-guide" hidden>Choose a profile below to follow the same formation in both battles. Switch profiles to compare the orders, then check the two positions at the same later time. The opposing General, starting side and seed stay fixed.</p>
 <div class="paired" id="contrasts"></div>
 </section>
 <section class="section" id="records">
@@ -130,7 +142,7 @@ tbody tr:hover{background:#202e36}footer{padding:36px 0;color:var(--dim);font-si
 <p class="sub">The Ridge and Crossing award one point per second of control. The Banner requires a continuous hold. The same forty defenders carry 960 rounds in both Banner setups. No ammunition scales with the opposition.</p>
 <div class="gridwrap" id="results"></div>
 </section>
-<footer><p><a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html" target="_blank" rel="noopener">Explore six replays from the separate neural trial ↗</a></p><p id="stamp"></p><p>These are fictional command styles. Historical aliases have no effect on capability. Automated browser checks do not establish performance on a phone or iPad.</p></footer>
+<footer><p><a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html#commanders" target="_blank" rel="noopener">Compare trained and scripted commanders in a separate trial ↗</a></p><p id="stamp"></p><p>These are fictional command styles. Historical aliases have no effect on capability. Automated browser checks do not establish performance on a phone or iPad.</p></footer>
 </main>
 <script type="application/json" id="report"><!-- DATA --></script>
 <script type="module"><!-- SCRIPT --></script>

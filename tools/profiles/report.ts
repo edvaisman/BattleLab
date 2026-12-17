@@ -211,7 +211,99 @@ for (const trial of reaction) {
     );
   }
 }
+const contrasts = phase === 'league' ? result('styles') : null;
+if (contrasts) {
+  assert.deepEqual(Object.keys(contrasts).sort(), [
+    'cautious',
+    'daring',
+    'disciplined',
+    'economical',
+    'maneuvering',
+  ]);
+  for (const c of Object.values(contrasts) as {
+    seed: number;
+    seat: 0 | 1;
+    unit: number;
+    tick: number;
+    at: number;
+    metres: number;
+    enemy: string;
+    common: string;
+    branches: {
+      setup: string;
+      mode: string;
+      actual: { i: number; x: number; z: number };
+      available: { input: string };
+    }[];
+  }[]) {
+    assert.equal(c.branches.length, 2);
+    const [a, b] = c.branches.map((arm) => {
+      const matches = games.filter(
+        (g) => g.seed === c.seed && g.modes[c.seat] === arm.mode && g.modes[1 - c.seat] === c.enemy,
+      );
+      assert.equal(matches.length, 1);
+      const g = matches[0];
+      const start: ScenarioV1 = JSON.parse(g.setup);
+      assert.equal(digestState(start), arm.setup);
+      assert.equal(arm.available.input, c.common);
+      assert.equal(arm.actual.i, c.unit);
+      assert.equal(start.formations[c.unit].armyId, c.seat);
+      const at = (tick: number) => g.reviews.find((r) => r.tick === tick)!;
+      assert.deepEqual(at(c.at).positions[c.unit].slice(0, 2), [arm.actual.x, arm.actual.z]);
+      // Compare every setup field after aligning only the selected General.
+      start.mission!.generals![c.seat] = 'balanced-v1';
+      const before = at(c.tick);
+      // Arrival, combat, and the time of the next order are later outcomes.
+      // Reserve status can change immediately when the order is accepted.
+      const issued = (side: number) =>
+        before.sides[side].orders.map(({ i, slot, method, action, mate, target }) => ({
+          i,
+          slot,
+          method,
+          action,
+          mate,
+          target,
+        }));
+      const receipt = issued(c.seat).find((v) => v.i === c.unit);
+      const positions = before.positions.map(([x, z, n, , inside]) => [x, z, n, inside]);
+      return { start, receipt, positions, opponent: issued(1 - c.seat) };
+    });
+    assert.deepEqual(a.start, b.start);
+    assert.deepEqual(a.positions, b.positions);
+    assert.deepEqual(a.opponent, b.opponent);
+    assert.notDeepEqual(a.receipt, b.receipt);
+    const [p, q] = c.branches.map((arm) => arm.actual);
+    assert(Math.abs(Math.hypot(p.x - q.x, p.z - q.z) - c.metres) < 0.00501);
+  }
+}
+const checks =
+  phase === 'league' && existsSync(join(out, 'results/followthrough.json')) ? result('followthrough') : null;
+if (checks) {
+  const q = checks.league;
+  assert.equal(q.field, field.field);
+  assert.equal(q.membership.reassigned, aggregate.authority.transferred);
+  assert.equal(q.membership.reassigned, q.membership.active + q.viaReserve.length);
+  for (const [profile, stats] of Object.entries(aggregate.styles) as [
+    string,
+    { n: number; peak_withdrawal: number; peak_idle: number },
+  ][]) {
+    assert.equal(q.groups[profile].formations, stats.n * 10);
+    assert.equal(q.longest[profile].ticks, stats.peak_withdrawal);
+    assert.equal(q.groups[profile].idlePeak, stats.peak_idle);
+  }
+  for (const example of q.belowOneMetre) {
+    const g = games.find((x) => x.key === example.game)!;
+    const s: ScenarioV1 = JSON.parse(g.setup);
+    const i = s.formations.findIndex((z) => z.id === example.unit);
+    const rec = g.reviews.find((r) => r.tick === example.tick)!.sides[s.formations[i].armyId];
+    const order = rec.orders.find((o) => o.i === i)!;
+    assert(order.delta < 1 && !order.engaged && !order.inside);
+    assert.equal(order.end, example.end);
+    assert.equal(order.stop, example.stop);
+  }
+}
 const data = {
+  checks,
   reaction,
   withdrawal,
   field,
@@ -223,7 +315,7 @@ const data = {
   aggregate,
   site,
   control: read('control/summary'),
-  contrasts: phase === 'league' ? result('styles') : null,
+  contrasts,
 };
 const dir = 'tools/profiles/';
 const page = readFileSync(dir + 'review.html', 'utf8')

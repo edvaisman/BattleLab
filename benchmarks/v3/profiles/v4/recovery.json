@@ -12,19 +12,21 @@
       "economical-v1"
     ]
   },
-  "replays": 12,
+  "replays": 86,
   "listings": 12,
   "role_pairs": 6,
-  "reviewed": 896,
+  "reviewed": 9808,
   "repeat_labels": {
-    "partner": 2,
-    "x+z": 5,
-    "partner+x+z": 1
+    "x+z": 48,
+    "partner": 79,
+    "partner+x+z": 4
   },
   "relief": {
-    "handover": 6,
-    "superseded": 3,
-    "detached": 3
+    "detached": 13,
+    "handover": 58,
+    "superseded": 52,
+    "finish": 4,
+    "outgoing lost": 1
   },
-  "ready_at_end_of_step": 6
+  "ready_at_end_of_step": 58
 }

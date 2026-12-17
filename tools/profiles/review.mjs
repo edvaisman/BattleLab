@@ -48,6 +48,7 @@ const isExample = (g) =>
   g.modes.join() === 'disciplined,daring';
 const example = games.find(isExample);
 let game,
+  comparison,
   setup,
   review,
   mark,
@@ -147,6 +148,7 @@ function laterResponse() {
   }
 }
 function choose(g, tick) {
+  comparison = undefined;
   game = g;
   setup = JSON.parse(g.setup);
   el('field').value = g.board;
@@ -517,6 +519,63 @@ function draw() {
       detail += ' Dashed ring · ' + code(source) + ' reported contact here.';
     }
   }
+  el('compare-panel').hidden = !comparison || iUnit !== comparison.test.unit;
+  if (!el('compare-panel').hidden) {
+    const { test, arm, other, describe, select } = comparison;
+    const here = review.tick;
+    const name = cap(other.mode);
+    const isFollowUp = here === test.at;
+    const more = isFollowUp ? test.tick : test.at;
+    const note = [node('strong', title(iUnit) + ' at ' + clock(test.tick))];
+    for (const branch of [arm, other]) {
+      const row = node('div');
+      const order = describe(branch, false);
+      row.append(node('b', cap(branch.mode)), ' · ' + order);
+      note.push(row);
+    }
+    if (isFollowUp) {
+      const [a, b] = project([other.actual.x, other.actual.z]);
+      const [x, y] = project(people[iUnit]);
+      svg +=
+        '<g id="other-position"><title>' +
+        esc(name) +
+        ' at ' +
+        clock(here) +
+        '</title>' +
+        '<path d="M' +
+        x +
+        ' ' +
+        y +
+        ' L' +
+        a +
+        ' ' +
+        b +
+        '" stroke="#fff7d6" stroke-width="2"/>' +
+        '<circle cx="' +
+        a +
+        '" cy="' +
+        b +
+        '" r="14" fill="none" stroke="#fff7d6" stroke-dasharray="2 3" stroke-width="2"/></g>';
+      detail += ' Dotted white ring · ' + name + ' at this review.';
+      note.push(
+        node(
+          'strong',
+          'At ' + clock(here) + ' the formation centers are ' + test.metres.toFixed(2) + ' m apart.',
+        ),
+      );
+    } else if (here !== test.tick) {
+      note.push(node('span', 'Use the time button to return to the measured positions.'));
+    }
+    el('compare-note').replaceChildren(...note);
+    el('compare-swap').textContent = 'See ' + name;
+    el('compare-time').textContent = (isFollowUp ? 'Orders ' : 'Positions ') + clock(more);
+    el('compare-swap').onclick = () => select(other, isFollowUp ? test.at : test.tick);
+    el('compare-time').onclick = () => select(arm, more);
+    el('compare-end').onclick = () => {
+      comparison = undefined;
+      draw();
+    };
+  }
   el('map').setAttribute('viewBox', '0 0 500 440');
   el('map').innerHTML = svg;
   const at = next?.tick ?? game.tick;
@@ -658,6 +717,86 @@ function executionCases() {
       ['See the start', h.from],
       ['See the result', h.end],
     ]);
+  }
+  if (data.checks) {
+    const q = data.checks.league;
+    const total = (metric) => Object.values(q.groups).reduce((n, r) => n + (r[metric] ?? 0), 0);
+    const transfer = q.moves.active;
+    el('ownership').hidden = false;
+    el('ownership').textContent =
+      'Across consecutive reviews, there were ' +
+      q.membership.reassigned +
+      ' changes of commander. In ' +
+      q.viaReserve.length +
+      ' of those cases the formation had returned to reserve in between. Of ' +
+      q.membership.active +
+      ' direct transfers, ' +
+      transfer['already present'] +
+      ' already had people at the objective. Of the others, ' +
+      (transfer.arrived ?? 0) +
+      ' arrived in force for at least one second. ' +
+      (transfer.partial ?? 0) +
+      ' entered without meeting that test. ' +
+      transfer.engagedDuringMiss +
+      ' fought outside the objective without entering before their orders changed.';
+    el('wing-audit').hidden = false;
+    el('wing-audit').textContent =
+      'On the Ridge, ' +
+      num(total('formations') - total('noAction')) +
+      ' of ' +
+      num(total('formations')) +
+      ' formations fired, made contact or scored a kill. Of ' +
+      num(total('wing')) +
+      ' wing orders, ' +
+      total('wingNoContact') +
+      ' began outside the objective and ended without entry or engagement. Across the five profiles, ' +
+      total('longWithdrawal') +
+      ' formations spent at least 40 seconds in a single withdrawal or recovery. ' +
+      'For ' +
+      total('withdrawalAtEnd') +
+      ' of them, their longest withdrawal lasted until the final whistle.';
+    const long = Object.values(q.longest).sort((a, b) => b.ticks - a.ticks)[0];
+    const u = (g, id) => JSON.parse(g.setup).formations.findIndex((v) => v.id === id);
+    if (long?.samples.length > 1) {
+      const g = byKey(long.game),
+        a = long.samples[0],
+        b = long.samples.at(-1);
+      const note =
+        'The longest withdrawal lasted ' +
+        (long.ticks / 20).toFixed(1) +
+        ' seconds. At ' +
+        clock(a.tick) +
+        ' this formation had ' +
+        a.people +
+        ' people left. At ' +
+        clock(b.tick) +
+        ' it had ' +
+        b.people +
+        '. It scored ' +
+        (b.kills - a.kills) +
+        ' kills between those reviews. The General could see ' +
+        long.messages.length +
+        ' distinct reports from this formation during the withdrawal.';
+      add('How long did withdrawal take?', g, u(g, long.formation), note, [
+        ['First sample', a.tick],
+        ['Last sample', b.tick],
+      ]);
+    }
+    const lost = q.belowOneMetre.find((v) => v.public.contest && v.stop === 'finish');
+    if (lost) {
+      const g = byKey(lost.game);
+      const note =
+        'At ' +
+        clock(lost.tick) +
+        ' the public control clock left ' +
+        (lost.public.contest.arrivalWindow / 20).toFixed(1) +
+        ' seconds if the lead held. The order was “' +
+        lost.order +
+        '”. Before the battle ended, the formation moved at most ' +
+        lost.metres.toFixed(2) +
+        ' m from its starting point and recorded no engagement. This was a new assignment within one command.';
+      add('An order with too little time', g, u(g, lost.unit), note, [['Inspect last order', lost.tick]]);
+    }
   }
   const pauses = data.probes
     .flatMap((p) => p.waits.map((w) => ({ ...w, game: p.game })))
@@ -834,11 +973,10 @@ function render() {
     (scores.sides.A || 0) +
     ' of ' +
     scores.count +
-    ' games, Indigo won ' +
+    ' games. Indigo won ' +
     (scores.sides.B || 0) +
     '. ' +
-    (scores.sides.draw || 0) +
-    ' draws. ' +
+    (scores.sides.draw === 1 ? 'One game ended in a draw. ' : (scores.sides.draw || 0) + ' draws. ') +
     (league ? 'Each pairing played eight times. The first six games are included once. ' : '') +
     'Treat these as tests of behavior on one field. Reserve time is the median first release. Arrivals exclude formations already on the objective. A missed move never entered before its order ended.';
   const revisions = scores.revisions;
@@ -897,15 +1035,19 @@ function render() {
         (v.margin > 0 ? '+' : '') + v.margin.toFixed(1),
       ]),
     );
+    el('jump-compare').hidden = false;
+    el('contrast-guide').hidden = false;
     for (const c of Object.values(data.contrasts)) {
       const card = node('article', null, 'card');
       const [a, b] = c.branches;
       const find = (x) =>
         games.find((z) => z.seed === c.seed && z.modes[c.seat] === x.mode && z.modes[1 - c.seat] === c.enemy);
       const formation = JSON.parse(find(b).setup).formations[c.unit].name;
-      const describe = (x) => {
+      const describe = (x, showName = true) => {
         const order = x.orders.find((u) => u.i === c.unit);
-        return cap(x.mode) + ' · ' + x.goal + ' · ' + (order ? order.reason : 'no new order');
+        return (
+          (showName ? cap(x.mode) + ' · ' : '') + x.goal + ' · ' + (order ? order.reason : 'no new order')
+        );
       };
       card.append(
         node('h3', cap(b.mode) + ' vs ' + cap(a.mode) + ' on the same side'),
@@ -924,11 +1066,21 @@ function render() {
         node('p', describe(b), 'hint'),
         node('p', 'The formation centers differed by ' + c.metres.toFixed(2) + ' m at tick ' + c.at + '.'),
       );
+      function select(arm, tick) {
+        const other = arm === a ? b : a;
+        choose(find(arm), tick);
+        comparison = { test: c, arm, other, describe, select };
+        el('unit').value = String(c.unit);
+        draw();
+      }
       const row = node('div', null, 'row');
       row.style.marginTop = '10px';
       for (const arm of [a, b]) {
         const button = node('button', 'See ' + cap(arm.mode));
-        button.onclick = () => openGame(find(arm), c.tick);
+        button.onclick = () => {
+          select(arm, c.tick);
+          el('field').scrollIntoView({ block: 'start' });
+        };
         row.append(button);
       }
       card.append(row);

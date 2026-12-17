@@ -122,5 +122,13 @@
       "reversals": 3,
       "casualties": 5316
     }
+  },
+  "revisions": {
+    "missed": 11,
+    "engaged": 0,
+    "changed": 11,
+    "prior_eta": 11,
+    "next_entry": 11,
+    "next_sustained": 11
   }
 }

@@ -80,6 +80,67 @@ for (const engine of [chromium, webkit]) {
           return unique.size;
         });
         assert.equal(count, await p.locator('#results button').count());
+        if (count === 86) {
+          assert(await p.isVisible('#jump-compare'));
+          assert(!/\b1 draws\b/.test(await p.textContent('#league-text')));
+          const tested = await p.evaluate(() => {
+            const data = JSON.parse(document.getElementById('report').textContent);
+            const e = (id) => document.getElementById(id);
+            const tests = Object.values(data.contrasts);
+            const actions = [...e('contrasts').querySelectorAll('button')];
+            if (tests.length !== 5 || actions.length !== 10) throw Error('Missing profile comparisons');
+            tests.forEach((c, i) => {
+              const [a, b] = c.branches;
+              const check = (v, t) => {
+                const g = JSON.parse(e('copydata').value);
+                if (
+                  g.seed !== c.seed ||
+                  g.mission.generals[c.seat] !== v.mode + '-v1' ||
+                  +e('unit').value !== c.unit
+                )
+                  throw Error('Wrong match or formation');
+                if (e('compare-panel').hidden || !e('when').textContent.endsWith('Tick ' + t))
+                  throw Error('Wrong comparison tick');
+                if (new URL(e('live').href).searchParams.get('group') !== g.formations[c.unit].id)
+                  throw Error('Wrong live map target');
+                if (e('map').innerHTML.includes('NaN') || e('compare-note').textContent.includes('undefined'))
+                  throw Error('Incomplete comparison');
+                if (e('compare-note').querySelectorAll('b').length !== 2)
+                  throw Error('Both roles must be visible');
+                if (!!e('other-position') !== (t === c.at)) throw Error('Wrong position cue');
+              };
+              actions[i * 2].click();
+              check(a, c.tick);
+              e('compare-time').click();
+              check(a, c.at);
+              e('compare-swap').click();
+              check(b, c.at);
+              e('compare-time').click();
+              check(b, c.tick);
+              e('compare-end').click();
+              if (!e('compare-panel').hidden || e('other-position')) throw Error('Stale comparison');
+              actions[i * 2 + 1].click();
+              check(b, c.tick);
+            });
+            return tests.length;
+          });
+          assert.equal(tested, 5);
+          await press('#compare-time');
+          await p.locator('#compare-panel').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+          await p.screenshot({ path: note + '-' + id + '-contrast.png' });
+          await press('#compare-end');
+        }
+        if (await p.isVisible('#wing-audit')) {
+          assert.match(await p.textContent('#wing-audit'), /1,600 of 1,600/);
+          assert.match(await p.textContent('#ownership'), /213 direct transfers/);
+          await p.getByRole('button', { name: 'Last sample', exact: true }).click();
+          assert.match(await p.textContent('#event'), /122.0 seconds/);
+          assert.equal(await p.inputValue('#unit'), '12');
+          await p.getByRole('button', { name: 'Inspect last order', exact: true }).click();
+          assert.match(await p.textContent('#event'), /0.37 m/);
+          assert.equal(await p.inputValue('#unit'), '19');
+          assert((await p.textContent('#when')).endsWith('Tick 6020'));
+        }
         if (await p.isVisible('#reaction')) {
           assert(!/undefined|NaN/.test(await p.textContent('#responses')));
           const target = p.locator('#responses button').first();

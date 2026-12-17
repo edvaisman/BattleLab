@@ -1,0 +1,5300 @@
+[
+  {
+    "game": "18110000_daring-v1_disciplined-v1",
+    "details": [
+      {
+        "side": 0,
+        "tick": 520,
+        "sight": {
+          "observed": 478,
+          "received": 500,
+          "source": 7,
+          "engaged": false,
+          "x": -141.64,
+          "z": -5.33,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_4",
+            "commander": 0,
+            "method": "cover",
+            "task": "support",
+            "end": 1874,
+            "stop": "routing",
+            "displacement": 126.46,
+            "present": 0,
+            "entry": 1089,
+            "combat": 1259,
+            "fired": 1602,
+            "kills": 34
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 520,
+        "sight": {
+          "observed": 476,
+          "received": 500,
+          "source": 15,
+          "engaged": false,
+          "x": -140.98,
+          "z": 33.91,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_4",
+            "commander": 0,
+            "method": "cover",
+            "task": "support",
+            "end": 1220,
+            "stop": "superseded",
+            "displacement": 96.13,
+            "present": 0,
+            "entry": 941,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 620,
+        "sight": {
+          "observed": 591,
+          "received": 620,
+          "source": 0,
+          "engaged": false,
+          "x": -137.87,
+          "z": 18.17,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "reinforce",
+          0,
+          [
+            [
+              8,
+              0
+            ]
+          ]
+        ],
+        "withoutSight": [
+          "reinforce",
+          0,
+          [
+            [
+              8,
+              0
+            ]
+          ]
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_9",
+            "commander": 0,
+            "method": "brace",
+            "task": "secure",
+            "end": 2220,
+            "stop": "superseded",
+            "displacement": 79.52,
+            "present": 0,
+            "entry": 2019,
+            "combat": 2186,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 620,
+        "sight": {
+          "observed": 598,
+          "received": 620,
+          "source": 17,
+          "engaged": false,
+          "x": -133.34,
+          "z": 18.3,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 720,
+        "sight": {
+          "observed": 678,
+          "received": 700,
+          "source": 7,
+          "engaged": true,
+          "x": -137.06,
+          "z": 21.13,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_5",
+            "commander": 1,
+            "method": "cover",
+            "task": "support",
+            "end": 2320,
+            "stop": "superseded",
+            "displacement": 44.72,
+            "present": 149,
+            "entry": null,
+            "combat": 1854,
+            "fired": 754,
+            "kills": 28
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 720,
+        "sight": {
+          "observed": 676,
+          "received": 700,
+          "source": 15,
+          "engaged": true,
+          "x": -138.04,
+          "z": 21.2,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "reinforce",
+          0,
+          [
+            [
+              18,
+              0
+            ]
+          ]
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_9",
+            "commander": 0,
+            "method": "brace",
+            "task": "secure",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 139.51,
+            "present": 0,
+            "entry": 1287,
+            "combat": 2750,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 820,
+        "sight": {
+          "observed": 792,
+          "received": 820,
+          "source": 11,
+          "engaged": false,
+          "x": -0.89,
+          "z": 20.55,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "protect",
+          2,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          2,
+          []
+        ],
+        "withoutReports": [
+          "protect",
+          2,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_7",
+            "commander": 2,
+            "method": "screen",
+            "task": "wing",
+            "end": 1920,
+            "stop": "superseded",
+            "displacement": 38.53,
+            "present": 0,
+            "entry": null,
+            "combat": 821,
+            "fired": 623,
+            "kills": 45
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 920,
+        "sight": {
+          "observed": 875,
+          "received": 900,
+          "source": 14,
+          "engaged": false,
+          "x": 1.17,
+          "z": 14.46,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "reinforce",
+          2,
+          [
+            [
+              19,
+              2
+            ]
+          ]
+        ],
+        "withoutSight": [
+          "reinforce",
+          2,
+          [
+            [
+              19,
+              2
+            ]
+          ]
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_10",
+            "commander": 2,
+            "method": "sweep",
+            "task": "wing",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 134.41,
+            "present": 0,
+            "entry": 973,
+            "combat": 1590,
+            "fired": 0,
+            "kills": 9
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 1020,
+        "sight": {
+          "observed": 990,
+          "received": 1020,
+          "source": 9,
+          "engaged": false,
+          "x": 134.58,
+          "z": -53.79,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1520,
+            "stop": "superseded",
+            "displacement": 8.57,
+            "present": 0,
+            "entry": null,
+            "combat": 1021,
+            "fired": 488,
+            "kills": 28
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1020,
+        "sight": {
+          "observed": 998,
+          "received": 1020,
+          "source": 17,
+          "engaged": true,
+          "x": -136.73,
+          "z": 53.07,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1120,
+        "sight": {
+          "observed": 1073,
+          "received": 1100,
+          "source": 12,
+          "engaged": true,
+          "x": 135.88,
+          "z": -51.44,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1220,
+        "sight": {
+          "observed": 1196,
+          "received": 1220,
+          "source": 15,
+          "engaged": true,
+          "x": -146.78,
+          "z": 59.48,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_4",
+            "commander": 0,
+            "method": "cover",
+            "task": "support",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 47.2,
+            "present": 150,
+            "entry": null,
+            "combat": 1222,
+            "fired": 1195,
+            "kills": 107
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1320,
+        "sight": {
+          "observed": 1278,
+          "received": 1300,
+          "source": 17,
+          "engaged": true,
+          "x": -127.29,
+          "z": 57.41,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1420,
+        "sight": {
+          "observed": 1396,
+          "received": 1420,
+          "source": 5,
+          "engaged": false,
+          "x": -147.33,
+          "z": 69.25,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1420,
+        "sight": {
+          "observed": 1392,
+          "received": 1420,
+          "source": 11,
+          "engaged": true,
+          "x": -4.52,
+          "z": 39.39,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1520,
+        "sight": {
+          "observed": 1471,
+          "received": 1500,
+          "source": 0,
+          "engaged": true,
+          "x": -132.12,
+          "z": 58.92,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1920,
+            "stop": "superseded",
+            "displacement": 9.18,
+            "present": 0,
+            "entry": null,
+            "combat": 1523,
+            "fired": 197,
+            "kills": 15
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1520,
+        "sight": {
+          "observed": 1474,
+          "received": 1500,
+          "source": 13,
+          "engaged": false,
+          "x": -7.83,
+          "z": 31.09,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1620,
+        "sight": {
+          "observed": 1597,
+          "received": 1620,
+          "source": 16,
+          "engaged": false,
+          "x": 131.98,
+          "z": -41.56,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "reinforce",
+          1,
+          [
+            [
+              16,
+              1
+            ]
+          ]
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1720,
+        "sight": {
+          "observed": 1670,
+          "received": 1700,
+          "source": 19,
+          "engaged": true,
+          "x": 126.75,
+          "z": -43.69,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "reinforce",
+          0,
+          [
+            [
+              16,
+              0
+            ]
+          ]
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1820,
+        "sight": {
+          "observed": 1793,
+          "received": 1820,
+          "source": 12,
+          "engaged": true,
+          "x": 135.26,
+          "z": -31.61,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "reinforce",
+          0,
+          [
+            [
+              16,
+              0
+            ]
+          ]
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1920,
+        "sight": {
+          "observed": 1876,
+          "received": 1900,
+          "source": 5,
+          "engaged": false,
+          "x": -141.76,
+          "z": 69.78,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 14.9,
+            "present": 0,
+            "entry": null,
+            "combat": 1927,
+            "fired": 202,
+            "kills": 10
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1920,
+        "sight": {
+          "observed": 1875,
+          "received": 1900,
+          "source": 14,
+          "engaged": false,
+          "x": 2.78,
+          "z": 31.84,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "reinforce",
+          1,
+          [
+            [
+              16,
+              1
+            ]
+          ]
+        ],
+        "withoutSight": [
+          "reinforce",
+          0,
+          [
+            [
+              16,
+              0
+            ]
+          ]
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_7",
+            "commander": 1,
+            "method": "screen",
+            "task": "wing",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 47.84,
+            "present": 0,
+            "entry": null,
+            "combat": 1932,
+            "fired": 561,
+            "kills": 51
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 2020,
+        "sight": {
+          "observed": 1991,
+          "received": 2020,
+          "source": 0,
+          "engaged": true,
+          "x": -132.11,
+          "z": 55.55,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 2220,
+        "sight": {
+          "observed": 2199,
+          "received": 2220,
+          "source": 8,
+          "engaged": true,
+          "x": 1.12,
+          "z": 26.34,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_9",
+            "commander": 0,
+            "method": "push",
+            "task": "secure",
+            "end": 2620,
+            "stop": "superseded",
+            "displacement": 11.2,
+            "present": 36,
+            "entry": null,
+            "combat": 2254,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 2320,
+        "sight": {
+          "observed": 2273,
+          "received": 2300,
+          "source": 2,
+          "engaged": true,
+          "x": 136.04,
+          "z": -6.37,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_5",
+            "commander": 1,
+            "method": "cover",
+            "task": "support",
+            "end": 2720,
+            "stop": "superseded",
+            "displacement": 19.6,
+            "present": 0,
+            "entry": 2348,
+            "combat": 2417,
+            "fired": 659,
+            "kills": 80
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 2420,
+        "sight": {
+          "observed": 2397,
+          "received": 2420,
+          "source": 6,
+          "engaged": true,
+          "x": 133.21,
+          "z": -14.11,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 2620,
+        "sight": {
+          "observed": 2594,
+          "received": 2620,
+          "source": 3,
+          "engaged": true,
+          "x": -3.9,
+          "z": 36.4,
+          "role": "unknown"
+        },
+        "dispatchCount": 6,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_9",
+            "commander": 0,
+            "method": "brace",
+            "task": "secure",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 6.8,
+            "present": 76,
+            "entry": null,
+            "combat": 2621,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 2720,
+        "sight": {
+          "observed": 2676,
+          "received": 2700,
+          "source": 5,
+          "engaged": true,
+          "x": -144.32,
+          "z": 66.97,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "press",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_5",
+            "commander": 1,
+            "method": "cover",
+            "task": "support",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 7.43,
+            "present": 105,
+            "entry": null,
+            "combat": 2723,
+            "fired": 538,
+            "kills": 42
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 3020,
+        "sight": {
+          "observed": 2996,
+          "received": 3020,
+          "source": 5,
+          "engaged": true,
+          "x": -142.7,
+          "z": 71.84,
+          "role": "unknown"
+        },
+        "dispatchCount": 8,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_4",
+            "commander": 0,
+            "method": "cover",
+            "task": "support",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 5.62,
+            "present": 1,
+            "entry": null,
+            "combat": 3022,
+            "fired": 124,
+            "kills": 11
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 3020,
+        "sight": {
+          "observed": 2994,
+          "received": 3020,
+          "source": 13,
+          "engaged": false,
+          "x": 21.17,
+          "z": 49.34,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "protect",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 13.47,
+            "present": 0,
+            "entry": null,
+            "combat": 3022,
+            "fired": 49,
+            "kills": 2
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 3120,
+        "sight": {
+          "observed": 3071,
+          "received": 3100,
+          "source": 0,
+          "engaged": true,
+          "x": -131.41,
+          "z": 41.21,
+          "role": "unknown"
+        },
+        "dispatchCount": 4,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      }
+    ],
+    "changedSight": 9,
+    "changedReports": 10
+  },
+  {
+    "game": "18110001_daring-v1_disciplined-v1",
+    "details": [
+      {
+        "side": 0,
+        "tick": 520,
+        "sight": {
+          "observed": 478,
+          "received": 500,
+          "source": 7,
+          "engaged": false,
+          "x": -141.63,
+          "z": -5.27,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_4",
+            "commander": 0,
+            "method": "cover",
+            "task": "support",
+            "end": 1724,
+            "stop": "routing",
+            "displacement": 118.58,
+            "present": 0,
+            "entry": 1087,
+            "combat": 1266,
+            "fired": 1368,
+            "kills": 38
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 520,
+        "sight": {
+          "observed": 476,
+          "received": 500,
+          "source": 15,
+          "engaged": false,
+          "x": -135.53,
+          "z": 33.4,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_4",
+            "commander": 0,
+            "method": "cover",
+            "task": "support",
+            "end": 1220,
+            "stop": "superseded",
+            "displacement": 96.14,
+            "present": 0,
+            "entry": 942,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 620,
+        "sight": {
+          "observed": 591,
+          "received": 620,
+          "source": 0,
+          "engaged": false,
+          "x": -137.9,
+          "z": 18.03,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "reinforce",
+          0,
+          [
+            [
+              8,
+              0
+            ]
+          ]
+        ],
+        "withoutSight": [
+          "reinforce",
+          0,
+          [
+            [
+              8,
+              0
+            ]
+          ]
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_9",
+            "commander": 0,
+            "method": "brace",
+            "task": "secure",
+            "end": 2320,
+            "stop": "superseded",
+            "displacement": 73.15,
+            "present": 0,
+            "entry": 2294,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 620,
+        "sight": {
+          "observed": 598,
+          "received": 620,
+          "source": 17,
+          "engaged": false,
+          "x": -136.48,
+          "z": 18.57,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 720,
+        "sight": {
+          "observed": 678,
+          "received": 700,
+          "source": 7,
+          "engaged": true,
+          "x": -135.29,
+          "z": 22.31,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_5",
+            "commander": 1,
+            "method": "cover",
+            "task": "support",
+            "end": 2220,
+            "stop": "superseded",
+            "displacement": 44.52,
+            "present": 149,
+            "entry": null,
+            "combat": 1786,
+            "fired": 114,
+            "kills": 10
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 720,
+        "sight": {
+          "observed": 676,
+          "received": 700,
+          "source": 15,
+          "engaged": true,
+          "x": -139.27,
+          "z": 21.62,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "reinforce",
+          0,
+          [
+            [
+              18,
+              0
+            ]
+          ]
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_9",
+            "commander": 0,
+            "method": "brace",
+            "task": "secure",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 146.46,
+            "present": 0,
+            "entry": 1288,
+            "combat": 2622,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 820,
+        "sight": {
+          "observed": 792,
+          "received": 820,
+          "source": 11,
+          "engaged": false,
+          "x": 0.23,
+          "z": 20.15,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "protect",
+          2,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          2,
+          []
+        ],
+        "withoutReports": [
+          "protect",
+          2,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_7",
+            "commander": 2,
+            "method": "screen",
+            "task": "wing",
+            "end": 1920,
+            "stop": "superseded",
+            "displacement": 35.85,
+            "present": 0,
+            "entry": null,
+            "combat": 821,
+            "fired": 524,
+            "kills": 29
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 920,
+        "sight": {
+          "observed": 871,
+          "received": 900,
+          "source": 0,
+          "engaged": true,
+          "x": -141.69,
+          "z": 51.89,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1520,
+            "stop": "superseded",
+            "displacement": 10.07,
+            "present": 0,
+            "entry": null,
+            "combat": 924,
+            "fired": 526,
+            "kills": 32
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 920,
+        "sight": {
+          "observed": 875,
+          "received": 900,
+          "source": 14,
+          "engaged": false,
+          "x": 2.98,
+          "z": 14.52,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "reinforce",
+          2,
+          [
+            [
+              19,
+              2
+            ]
+          ]
+        ],
+        "withoutSight": [
+          "reinforce",
+          2,
+          [
+            [
+              19,
+              2
+            ]
+          ]
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_10",
+            "commander": 2,
+            "method": "sweep",
+            "task": "wing",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 135.74,
+            "present": 0,
+            "entry": 972,
+            "combat": 1387,
+            "fired": 0,
+            "kills": 6
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1020,
+        "sight": {
+          "observed": 998,
+          "received": 1020,
+          "source": 17,
+          "engaged": false,
+          "x": -133.87,
+          "z": 57.9,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1120,
+        "sight": {
+          "observed": 1073,
+          "received": 1100,
+          "source": 12,
+          "engaged": true,
+          "x": 135.94,
+          "z": -51.73,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1220,
+        "sight": {
+          "observed": 1196,
+          "received": 1220,
+          "source": 15,
+          "engaged": true,
+          "x": -127.45,
+          "z": 56.66,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_4",
+            "commander": 0,
+            "method": "cover",
+            "task": "support",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 52.47,
+            "present": 150,
+            "entry": null,
+            "combat": 1222,
+            "fired": 1040,
+            "kills": 104
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 1320,
+        "sight": {
+          "observed": 1270,
+          "received": 1300,
+          "source": 9,
+          "engaged": true,
+          "x": 134.08,
+          "z": -40.84,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1320,
+        "sight": {
+          "observed": 1278,
+          "received": 1300,
+          "source": 17,
+          "engaged": true,
+          "x": -131.77,
+          "z": 56.78,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1420,
+        "sight": {
+          "observed": 1394,
+          "received": 1420,
+          "source": 3,
+          "engaged": false,
+          "x": 1.46,
+          "z": 10.19,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1420,
+        "sight": {
+          "observed": 1392,
+          "received": 1420,
+          "source": 11,
+          "engaged": true,
+          "x": -3.89,
+          "z": 39.27,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1520,
+        "sight": {
+          "observed": 1478,
+          "received": 1500,
+          "source": 7,
+          "engaged": true,
+          "x": -134.67,
+          "z": 60.61,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1920,
+            "stop": "superseded",
+            "displacement": 12.69,
+            "present": 0,
+            "entry": null,
+            "combat": 1521,
+            "fired": 97,
+            "kills": 6
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1520,
+        "sight": {
+          "observed": 1474,
+          "received": 1500,
+          "source": 13,
+          "engaged": false,
+          "x": -7.77,
+          "z": 28.25,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1620,
+        "sight": {
+          "observed": 1597,
+          "received": 1620,
+          "source": 16,
+          "engaged": false,
+          "x": 133.94,
+          "z": -41.52,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "reinforce",
+          1,
+          [
+            [
+              16,
+              1
+            ]
+          ]
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1720,
+        "sight": {
+          "observed": 1671,
+          "received": 1700,
+          "source": 10,
+          "engaged": false,
+          "x": -132.43,
+          "z": 42.16,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1820,
+        "sight": {
+          "observed": 1794,
+          "received": 1820,
+          "source": 13,
+          "engaged": false,
+          "x": 1.48,
+          "z": 33.02,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1920,
+        "sight": {
+          "observed": 1872,
+          "received": 1900,
+          "source": 1,
+          "engaged": true,
+          "x": 2.2,
+          "z": 27.59,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 2320,
+            "stop": "superseded",
+            "displacement": 6.62,
+            "present": 0,
+            "entry": null,
+            "combat": 1934,
+            "fired": 66,
+            "kills": 4
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1920,
+        "sight": {
+          "observed": 1876,
+          "received": 1900,
+          "source": 15,
+          "engaged": true,
+          "x": -133.7,
+          "z": 41.64,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "reinforce",
+          0,
+          [
+            [
+              16,
+              0
+            ]
+          ]
+        ],
+        "withoutSight": [
+          "reinforce",
+          0,
+          [
+            [
+              16,
+              0
+            ]
+          ]
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_7",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 2320,
+            "stop": "superseded",
+            "displacement": 10.91,
+            "present": 0,
+            "entry": null,
+            "combat": 1921,
+            "fired": 51,
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 2120,
+        "sight": {
+          "observed": 2078,
+          "received": 2100,
+          "source": 7,
+          "engaged": true,
+          "x": -137.02,
+          "z": 44.09,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 2220,
+        "sight": {
+          "observed": 2193,
+          "received": 2220,
+          "source": 2,
+          "engaged": true,
+          "x": 134.41,
+          "z": 4.43,
+          "role": "unknown"
+        },
+        "dispatchCount": 4,
+        "chosen": [
+          "press",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_5",
+            "commander": 1,
+            "method": "cover",
+            "task": "support",
+            "end": 2620,
+            "stop": "superseded",
+            "displacement": 10.29,
+            "present": 46,
+            "entry": null,
+            "combat": 2222,
+            "fired": 1086,
+            "kills": 122
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 2320,
+        "sight": {
+          "observed": 2276,
+          "received": 2300,
+          "source": 5,
+          "engaged": false,
+          "x": -141.5,
+          "z": 39.78,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 14.92,
+            "present": 0,
+            "entry": null,
+            "combat": 2327,
+            "fired": 44,
+            "kills": 2
+          },
+          {
+            "group": "side0_9",
+            "commander": 0,
+            "method": "push",
+            "task": "secure",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 16.34,
+            "present": 4,
+            "entry": null,
+            "combat": 2343,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 2320,
+        "sight": {
+          "observed": 2278,
+          "received": 2300,
+          "source": 17,
+          "engaged": true,
+          "x": -131.66,
+          "z": 30.97,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_7",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 33.18,
+            "present": 0,
+            "entry": null,
+            "combat": 2393,
+            "fired": 548,
+            "kills": 46
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 2620,
+        "sight": {
+          "observed": 2596,
+          "received": 2620,
+          "source": 5,
+          "engaged": false,
+          "x": -144.54,
+          "z": 38.93,
+          "role": "unknown"
+        },
+        "dispatchCount": 7,
+        "chosen": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_5",
+            "commander": 1,
+            "method": "cover",
+            "task": "support",
+            "end": 3120,
+            "stop": "superseded",
+            "displacement": 16.28,
+            "present": 123,
+            "entry": null,
+            "combat": 2621,
+            "fired": 459,
+            "kills": 36
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 2820,
+        "sight": {
+          "observed": 2793,
+          "received": 2820,
+          "source": 2,
+          "engaged": true,
+          "x": 138.96,
+          "z": -7.04,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          2,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          2,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          2,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_7",
+            "commander": 2,
+            "method": "screen",
+            "task": "wing",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 19.76,
+            "present": 0,
+            "entry": null,
+            "combat": 2821,
+            "fired": 210,
+            "kills": 20
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 3020,
+        "sight": {
+          "observed": 2999,
+          "received": 3020,
+          "source": 8,
+          "engaged": true,
+          "x": -1.2,
+          "z": 30.84,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 3120,
+        "sight": {
+          "observed": 3071,
+          "received": 3100,
+          "source": 0,
+          "engaged": true,
+          "x": -136.72,
+          "z": 28.64,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "press",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_5",
+            "commander": 1,
+            "method": "cover",
+            "task": "support",
+            "end": 3188,
+            "stop": "finish",
+            "displacement": 0.23,
+            "present": 84,
+            "entry": null,
+            "combat": 3121,
+            "fired": 119,
+            "kills": 16
+          }
+        ]
+      }
+    ],
+    "changedSight": 7,
+    "changedReports": 12
+  },
+  {
+    "game": "18120000_maneuvering-v1_disciplined-v1",
+    "details": [
+      {
+        "side": 1,
+        "tick": 420,
+        "sight": {
+          "observed": 392,
+          "received": 420,
+          "source": 1,
+          "engaged": false,
+          "x": -27.28,
+          "z": -64.62,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_3",
+            "commander": 1,
+            "method": "anchor",
+            "task": "secure",
+            "end": 1420,
+            "stop": "superseded",
+            "displacement": 15.63,
+            "present": 10,
+            "entry": null,
+            "combat": 422,
+            "fired": 117,
+            "kills": 15
+          },
+          {
+            "group": "side1_4",
+            "commander": 1,
+            "method": "anchor",
+            "task": "secure",
+            "end": 1320,
+            "stop": "superseded",
+            "displacement": 6.06,
+            "present": 10,
+            "entry": null,
+            "combat": 423,
+            "fired": 134,
+            "kills": 23
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 520,
+        "sight": {
+          "observed": 474,
+          "received": 500,
+          "source": 3,
+          "engaged": false,
+          "x": 4.81,
+          "z": -43.53,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 620,
+        "sight": {
+          "observed": 593,
+          "received": 620,
+          "source": 2,
+          "engaged": false,
+          "x": -4.66,
+          "z": -33.61,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 720,
+        "sight": {
+          "observed": 671,
+          "received": 700,
+          "source": 0,
+          "engaged": false,
+          "x": -29.98,
+          "z": -52.61,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 820,
+        "sight": {
+          "observed": 791,
+          "received": 820,
+          "source": 4,
+          "engaged": true,
+          "x": 12.15,
+          "z": -78.86,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_3",
+            "commander": 0,
+            "method": "anchor",
+            "task": "wing",
+            "end": 2004,
+            "stop": "finish",
+            "displacement": 85.73,
+            "present": 0,
+            "entry": 996,
+            "combat": 897,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 820,
+        "sight": {
+          "observed": 794,
+          "received": 820,
+          "source": 3,
+          "engaged": false,
+          "x": -1.42,
+          "z": -31.12,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 920,
+        "sight": {
+          "observed": 873,
+          "received": 900,
+          "source": 6,
+          "engaged": false,
+          "x": 15.9,
+          "z": -78.22,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_2",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1720,
+            "stop": "superseded",
+            "displacement": 32.41,
+            "present": 0,
+            "entry": 956,
+            "combat": 924,
+            "fired": 229,
+            "kills": 1
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 920,
+        "sight": {
+          "observed": 872,
+          "received": 900,
+          "source": 1,
+          "engaged": false,
+          "x": -7.55,
+          "z": -41.32,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_1",
+            "commander": 0,
+            "method": "push",
+            "task": "secure",
+            "end": 1520,
+            "stop": "superseded",
+            "displacement": 0.29,
+            "present": 10,
+            "entry": null,
+            "combat": 924,
+            "fired": 42,
+            "kills": 9
+          },
+          {
+            "group": "side1_2",
+            "commander": 0,
+            "method": "push",
+            "task": "secure",
+            "end": 2004,
+            "stop": "finish",
+            "displacement": 15.72,
+            "present": 10,
+            "entry": null,
+            "combat": 923,
+            "fired": 89,
+            "kills": 16
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1020,
+        "sight": {
+          "observed": 991,
+          "received": 1020,
+          "source": 0,
+          "engaged": false,
+          "x": -29.78,
+          "z": -54.69,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1120,
+        "sight": {
+          "observed": 1072,
+          "received": 1100,
+          "source": 5,
+          "engaged": true,
+          "x": -1.25,
+          "z": -85.32,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_1",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1720,
+            "stop": "superseded",
+            "displacement": 30.26,
+            "present": 0,
+            "entry": 1141,
+            "combat": 1149,
+            "fired": 104,
+            "kills": 2
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1120,
+        "sight": {
+          "observed": 1073,
+          "received": 1100,
+          "source": 2,
+          "engaged": false,
+          "x": 19.11,
+          "z": -64.8,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1220,
+        "sight": {
+          "observed": 1192,
+          "received": 1220,
+          "source": 1,
+          "engaged": false,
+          "x": -5.3,
+          "z": -54.48,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1320,
+        "sight": {
+          "observed": 1271,
+          "received": 1300,
+          "source": 4,
+          "engaged": true,
+          "x": 1.39,
+          "z": -88.03,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1320,
+        "sight": {
+          "observed": 1274,
+          "received": 1300,
+          "source": 3,
+          "engaged": false,
+          "x": 7.78,
+          "z": -44.87,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_4",
+            "commander": 1,
+            "method": "sweep",
+            "task": "wing",
+            "end": 1720,
+            "stop": "superseded",
+            "displacement": 16.63,
+            "present": 10,
+            "entry": null,
+            "combat": 1342,
+            "fired": 21,
+            "kills": 2
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1420,
+        "sight": {
+          "observed": 1393,
+          "received": 1420,
+          "source": 2,
+          "engaged": false,
+          "x": -16.31,
+          "z": -64.66,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "press",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_3",
+            "commander": 1,
+            "method": "push",
+            "task": "secure",
+            "end": 2004,
+            "stop": "finish",
+            "displacement": 18.54,
+            "present": 8,
+            "entry": null,
+            "combat": 1428,
+            "fired": 37,
+            "kills": 7
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 1520,
+        "sight": {
+          "observed": 1473,
+          "received": 1500,
+          "source": 6,
+          "engaged": true,
+          "x": 16.98,
+          "z": -84.67,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1520,
+        "sight": {
+          "observed": 1471,
+          "received": 1500,
+          "source": 0,
+          "engaged": true,
+          "x": -15.7,
+          "z": -70.16,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "protect",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_1",
+            "commander": 0,
+            "method": "anchor",
+            "task": "secure",
+            "end": 2004,
+            "stop": "finish",
+            "displacement": 12.19,
+            "present": 10,
+            "entry": null,
+            "combat": 1525,
+            "fired": 13,
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 1620,
+        "sight": {
+          "observed": 1593,
+          "received": 1620,
+          "source": 6,
+          "engaged": true,
+          "x": 13.56,
+          "z": -97.96,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1620,
+        "sight": {
+          "observed": 1594,
+          "received": 1620,
+          "source": 3,
+          "engaged": true,
+          "x": 18.93,
+          "z": -82.28,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1720,
+        "sight": {
+          "observed": 1672,
+          "received": 1700,
+          "source": 5,
+          "engaged": false,
+          "x": -6.6,
+          "z": -102.72,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_1",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 2004,
+            "stop": "finish",
+            "displacement": 11.17,
+            "present": 54,
+            "entry": null,
+            "combat": 1723,
+            "fired": 77,
+            "kills": 6
+          },
+          {
+            "group": "side0_2",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 2004,
+            "stop": "finish",
+            "displacement": 16.14,
+            "present": 50,
+            "entry": null,
+            "combat": 1732,
+            "fired": 80,
+            "kills": 4
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1720,
+        "sight": {
+          "observed": 1672,
+          "received": 1700,
+          "source": 1,
+          "engaged": true,
+          "x": 6.22,
+          "z": -76.07,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "press",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_4",
+            "commander": 1,
+            "method": "push",
+            "task": "secure",
+            "end": 2004,
+            "stop": "finish",
+            "displacement": 5.22,
+            "present": 10,
+            "entry": null,
+            "combat": 1742,
+            "fired": 14,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1820,
+        "sight": {
+          "observed": 1791,
+          "received": 1820,
+          "source": 0,
+          "engaged": false,
+          "x": -8.07,
+          "z": -75.28,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1920,
+        "sight": {
+          "observed": 1873,
+          "received": 1900,
+          "source": 2,
+          "engaged": false,
+          "x": 0.76,
+          "z": -80.02,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      }
+    ],
+    "changedSight": 3,
+    "changedReports": 9
+  },
+  {
+    "game": "18120001_maneuvering-v1_disciplined-v1",
+    "details": [
+      {
+        "side": 1,
+        "tick": 420,
+        "sight": {
+          "observed": 392,
+          "received": 420,
+          "source": 1,
+          "engaged": false,
+          "x": -25.51,
+          "z": -63.53,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_4",
+            "commander": 1,
+            "method": null,
+            "task": "relieve",
+            "end": 1420,
+            "stop": "superseded",
+            "displacement": 20.69,
+            "present": 10,
+            "entry": null,
+            "combat": 423,
+            "fired": 129,
+            "kills": 26
+          },
+          {
+            "group": "side1_3",
+            "commander": 1,
+            "method": "rest",
+            "task": "rally",
+            "end": 640,
+            "stop": "reserve",
+            "displacement": 7.03,
+            "present": 10,
+            "entry": null,
+            "combat": 422,
+            "fired": 53,
+            "kills": 7
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 520,
+        "sight": {
+          "observed": 474,
+          "received": 500,
+          "source": 3,
+          "engaged": false,
+          "x": 11.74,
+          "z": -43.78,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 620,
+        "sight": {
+          "observed": 591,
+          "received": 620,
+          "source": 4,
+          "engaged": true,
+          "x": 5.85,
+          "z": -86.21,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_2",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1420,
+            "stop": "superseded",
+            "displacement": 31.0,
+            "present": 0,
+            "entry": 727,
+            "combat": 689,
+            "fired": 257,
+            "kills": 0
+          },
+          {
+            "group": "side0_3",
+            "commander": 0,
+            "method": "anchor",
+            "task": "wing",
+            "end": 1420,
+            "stop": "superseded",
+            "displacement": 35.9,
+            "present": 0,
+            "entry": 990,
+            "combat": 621,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 620,
+        "sight": {
+          "observed": 593,
+          "received": 620,
+          "source": 2,
+          "engaged": false,
+          "x": 7.39,
+          "z": -32.93,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 720,
+        "sight": {
+          "observed": 671,
+          "received": 700,
+          "source": 0,
+          "engaged": false,
+          "x": -33.7,
+          "z": -44.78,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 820,
+        "sight": {
+          "observed": 791,
+          "received": 820,
+          "source": 4,
+          "engaged": false,
+          "x": 10.91,
+          "z": -82.86,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_1",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1620,
+            "stop": "superseded",
+            "displacement": 28.72,
+            "present": 0,
+            "entry": 875,
+            "combat": 856,
+            "fired": 250,
+            "kills": 4
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 820,
+        "sight": {
+          "observed": 794,
+          "received": 820,
+          "source": 3,
+          "engaged": false,
+          "x": -9.67,
+          "z": -45.84,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 920,
+        "sight": {
+          "observed": 872,
+          "received": 900,
+          "source": 1,
+          "engaged": false,
+          "x": -13,
+          "z": -42.24,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_1",
+            "commander": 0,
+            "method": "push",
+            "task": "secure",
+            "end": 1420,
+            "stop": "superseded",
+            "displacement": 0.15,
+            "present": 10,
+            "entry": null,
+            "combat": 921,
+            "fired": 48,
+            "kills": 9
+          },
+          {
+            "group": "side1_2",
+            "commander": 0,
+            "method": "push",
+            "task": "secure",
+            "end": 1420,
+            "stop": "superseded",
+            "displacement": 0.17,
+            "present": 10,
+            "entry": null,
+            "combat": 921,
+            "fired": 55,
+            "kills": 9
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 1020,
+        "sight": {
+          "observed": 993,
+          "received": 1020,
+          "source": 6,
+          "engaged": true,
+          "x": 13.78,
+          "z": -79.3,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1020,
+        "sight": {
+          "observed": 991,
+          "received": 1020,
+          "source": 0,
+          "engaged": false,
+          "x": -23.54,
+          "z": -47.28,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1120,
+        "sight": {
+          "observed": 1073,
+          "received": 1100,
+          "source": 2,
+          "engaged": false,
+          "x": 19.51,
+          "z": -68.2,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1220,
+        "sight": {
+          "observed": 1192,
+          "received": 1220,
+          "source": 5,
+          "engaged": true,
+          "x": -3.86,
+          "z": -88.99,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1220,
+        "sight": {
+          "observed": 1192,
+          "received": 1220,
+          "source": 1,
+          "engaged": false,
+          "x": 0.2,
+          "z": -50,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1320,
+        "sight": {
+          "observed": 1271,
+          "received": 1300,
+          "source": 4,
+          "engaged": true,
+          "x": 0.39,
+          "z": -91.93,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1320,
+        "sight": {
+          "observed": 1274,
+          "received": 1300,
+          "source": 3,
+          "engaged": true,
+          "x": 3.59,
+          "z": -60.44,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 0,
+        "tick": 1420,
+        "sight": {
+          "observed": 1391,
+          "received": 1420,
+          "source": 4,
+          "engaged": true,
+          "x": -4.33,
+          "z": -92.13,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_2",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1820,
+            "stop": "superseded",
+            "displacement": 16.69,
+            "present": 34,
+            "entry": null,
+            "combat": 1428,
+            "fired": 62,
+            "kills": 2
+          },
+          {
+            "group": "side0_3",
+            "commander": 0,
+            "method": "push",
+            "task": "wing",
+            "end": 1929,
+            "stop": "finish",
+            "displacement": 44.02,
+            "present": 8,
+            "entry": null,
+            "combat": 1440,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1420,
+        "sight": {
+          "observed": 1393,
+          "received": 1420,
+          "source": 2,
+          "engaged": true,
+          "x": 0.7,
+          "z": -61.32,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "press",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_2",
+            "commander": 0,
+            "method": null,
+            "task": "relieve",
+            "end": 1920,
+            "stop": "superseded",
+            "displacement": 14.51,
+            "present": 10,
+            "entry": null,
+            "combat": 1421,
+            "fired": 36,
+            "kills": 4
+          },
+          {
+            "group": "side1_1",
+            "commander": 0,
+            "method": "rest",
+            "task": "rally",
+            "end": 1620,
+            "stop": "reserve",
+            "displacement": 6.35,
+            "present": 10,
+            "entry": null,
+            "combat": 1431,
+            "fired": 31,
+            "kills": 6
+          },
+          {
+            "group": "side1_4",
+            "commander": 1,
+            "method": "push",
+            "task": "secure",
+            "end": 1929,
+            "stop": "finish",
+            "displacement": 12.99,
+            "present": 10,
+            "entry": null,
+            "combat": 1429,
+            "fired": 32,
+            "kills": 5
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 1620,
+        "sight": {
+          "observed": 1593,
+          "received": 1620,
+          "source": 6,
+          "engaged": true,
+          "x": 21.35,
+          "z": -101.84,
+          "role": "unknown"
+        },
+        "dispatchCount": 3,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_1",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1929,
+            "stop": "finish",
+            "displacement": 23.63,
+            "present": 24,
+            "entry": null,
+            "combat": 1656,
+            "fired": 49,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1720,
+        "sight": {
+          "observed": 1674,
+          "received": 1700,
+          "source": 3,
+          "engaged": false,
+          "x": 14.92,
+          "z": -94.5,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "deploy",
+          -1,
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "withoutSight": [
+          "deploy",
+          -1,
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "withoutReports": [
+          "deploy",
+          -1,
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_1",
+            "commander": 0,
+            "method": "push",
+            "task": "secure",
+            "end": 1929,
+            "stop": "finish",
+            "displacement": 0.2,
+            "present": 10,
+            "entry": null,
+            "combat": 1721,
+            "fired": 14,
+            "kills": 1
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 1820,
+        "sight": {
+          "observed": 1792,
+          "received": 1820,
+          "source": 5,
+          "engaged": false,
+          "x": -6.23,
+          "z": -103.37,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_2",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1929,
+            "stop": "finish",
+            "displacement": 10.59,
+            "present": 52,
+            "entry": null,
+            "combat": 1874,
+            "fired": 2,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 1820,
+        "sight": {
+          "observed": 1794,
+          "received": 1820,
+          "source": 3,
+          "engaged": false,
+          "x": 20.9,
+          "z": -84.61,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 1920,
+        "sight": {
+          "observed": 1872,
+          "received": 1900,
+          "source": 1,
+          "engaged": false,
+          "x": -8.13,
+          "z": -71.31,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_2",
+            "commander": 0,
+            "method": "push",
+            "task": "secure",
+            "end": 1929,
+            "stop": "finish",
+            "displacement": 0.01,
+            "present": 10,
+            "entry": null,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      }
+    ],
+    "changedSight": 4,
+    "changedReports": 7
+  },
+  {
+    "game": "18130000_maneuvering-v1_disciplined-v1",
+    "details": [
+      {
+        "side": 0,
+        "tick": 420,
+        "sight": {
+          "observed": 392,
+          "received": 420,
+          "source": 5,
+          "engaged": true,
+          "x": -4.81,
+          "z": -86.5,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_4",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 920,
+            "stop": "superseded",
+            "displacement": 45.17,
+            "present": 0,
+            "entry": 533,
+            "combat": 544,
+            "fired": 84,
+            "kills": 1
+          },
+          {
+            "group": "side0_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 920,
+            "stop": "superseded",
+            "displacement": 96.68,
+            "present": 0,
+            "entry": 802,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 420,
+        "sight": {
+          "observed": 392,
+          "received": 420,
+          "source": 1,
+          "engaged": false,
+          "x": -23.27,
+          "z": -68.57,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_3",
+            "commander": 1,
+            "method": "anchor",
+            "task": "secure",
+            "end": 713,
+            "stop": "routing",
+            "displacement": 25.82,
+            "present": 10,
+            "entry": null,
+            "combat": 421,
+            "fired": 132,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 520,
+        "sight": {
+          "observed": 474,
+          "received": 500,
+          "source": 7,
+          "engaged": false,
+          "x": -4.95,
+          "z": -88.65,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 520,
+        "sight": {
+          "observed": 474,
+          "received": 500,
+          "source": 3,
+          "engaged": false,
+          "x": 26.75,
+          "z": -63.62,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_4",
+            "commander": 1,
+            "method": "anchor",
+            "task": "secure",
+            "end": 894,
+            "stop": "routing",
+            "displacement": 20.73,
+            "present": 8,
+            "entry": null,
+            "combat": 535,
+            "fired": 143,
+            "kills": 1
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 620,
+        "sight": {
+          "observed": 592,
+          "received": 620,
+          "source": 5,
+          "engaged": false,
+          "x": -6.29,
+          "z": -91.48,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_1",
+            "commander": 1,
+            "method": "screen",
+            "task": "wing",
+            "end": 1123,
+            "stop": "finish",
+            "displacement": 28.78,
+            "present": 54,
+            "entry": null,
+            "combat": 643,
+            "fired": 46,
+            "kills": 2
+          },
+          {
+            "group": "side0_3",
+            "commander": 1,
+            "method": "screen",
+            "task": "wing",
+            "end": 1123,
+            "stop": "finish",
+            "displacement": 32.88,
+            "present": 55,
+            "entry": null,
+            "combat": 622,
+            "fired": 61,
+            "kills": 6
+          },
+          {
+            "group": "side0_5",
+            "commander": 1,
+            "method": "screen",
+            "task": "wing",
+            "end": 1123,
+            "stop": "finish",
+            "displacement": 31.42,
+            "present": 26,
+            "entry": null,
+            "combat": 621,
+            "fired": 67,
+            "kills": 8
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 620,
+        "sight": {
+          "observed": 593,
+          "received": 620,
+          "source": 2,
+          "engaged": true,
+          "x": 19.58,
+          "z": -71.7,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_1",
+            "commander": 0,
+            "method": "push",
+            "task": "secure",
+            "end": 901,
+            "stop": "routing",
+            "displacement": 0.46,
+            "present": 9,
+            "entry": null,
+            "combat": 621,
+            "fired": 91,
+            "kills": 4
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 720,
+        "sight": {
+          "observed": 674,
+          "received": 700,
+          "source": 7,
+          "engaged": true,
+          "x": -3.36,
+          "z": -101.95,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          2,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          2,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          2,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_7",
+            "commander": 2,
+            "method": "push",
+            "task": "wing",
+            "end": 1123,
+            "stop": "finish",
+            "displacement": 47.16,
+            "present": 0,
+            "entry": 724,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          },
+          {
+            "group": "side0_8",
+            "commander": 2,
+            "method": "push",
+            "task": "wing",
+            "end": 1123,
+            "stop": "finish",
+            "displacement": 86.84,
+            "present": 0,
+            "entry": 1007,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 820,
+        "sight": {
+          "observed": 797,
+          "received": 820,
+          "source": 10,
+          "engaged": false,
+          "x": -5.07,
+          "z": -110.72,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "reinforce",
+          2,
+          [
+            [
+              5,
+              2
+            ]
+          ]
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_2",
+            "commander": 2,
+            "method": "screen",
+            "task": "wing",
+            "end": 1123,
+            "stop": "finish",
+            "displacement": 12.84,
+            "present": 88,
+            "entry": null,
+            "combat": 828,
+            "fired": 18,
+            "kills": 2
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 920,
+        "sight": {
+          "observed": 872,
+          "received": 900,
+          "source": 5,
+          "engaged": true,
+          "x": -10.47,
+          "z": -109.92,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_4",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1123,
+            "stop": "finish",
+            "displacement": 7.86,
+            "present": 76,
+            "entry": null,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          },
+          {
+            "group": "side0_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1123,
+            "stop": "finish",
+            "displacement": 15.43,
+            "present": 51,
+            "entry": null,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      }
+    ],
+    "changedSight": 2,
+    "changedReports": 4
+  },
+  {
+    "game": "18130001_maneuvering-v1_disciplined-v1",
+    "details": [
+      {
+        "side": 0,
+        "tick": 420,
+        "sight": {
+          "observed": 392,
+          "received": 420,
+          "source": 5,
+          "engaged": true,
+          "x": -7.48,
+          "z": -88.79,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_4",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1020,
+            "stop": "superseded",
+            "displacement": 42.93,
+            "present": 0,
+            "entry": 543,
+            "combat": 552,
+            "fired": 88,
+            "kills": 0
+          },
+          {
+            "group": "side0_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1020,
+            "stop": "superseded",
+            "displacement": 99.38,
+            "present": 0,
+            "entry": 829,
+            "combat": 947,
+            "fired": 1,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 420,
+        "sight": {
+          "observed": 392,
+          "received": 420,
+          "source": 1,
+          "engaged": false,
+          "x": -24.57,
+          "z": -70.27,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_3",
+            "commander": 1,
+            "method": "anchor",
+            "task": "secure",
+            "end": 953,
+            "stop": "routing",
+            "displacement": 34.15,
+            "present": 10,
+            "entry": null,
+            "combat": 421,
+            "fired": 150,
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 520,
+        "sight": {
+          "observed": 474,
+          "received": 500,
+          "source": 7,
+          "engaged": false,
+          "x": -7.58,
+          "z": -92.97,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutSight": [
+          "continue",
+          -1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": []
+      },
+      {
+        "side": 1,
+        "tick": 520,
+        "sight": {
+          "observed": 474,
+          "received": 500,
+          "source": 3,
+          "engaged": false,
+          "x": 24.77,
+          "z": -62.02,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "protect",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "continue",
+          -1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_4",
+            "commander": 1,
+            "method": "anchor",
+            "task": "secure",
+            "end": 804,
+            "stop": "routing",
+            "displacement": 16.32,
+            "present": 9,
+            "entry": null,
+            "combat": 543,
+            "fired": 103,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 620,
+        "sight": {
+          "observed": 592,
+          "received": 620,
+          "source": 5,
+          "engaged": false,
+          "x": -3.06,
+          "z": -91.54,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "press",
+          2,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          2,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          2,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_7",
+            "commander": 2,
+            "method": "push",
+            "task": "wing",
+            "end": 1124,
+            "stop": "finish",
+            "displacement": 71.89,
+            "present": 0,
+            "entry": 764,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          },
+          {
+            "group": "side0_8",
+            "commander": 2,
+            "method": "push",
+            "task": "wing",
+            "end": 1124,
+            "stop": "finish",
+            "displacement": 109.56,
+            "present": 0,
+            "entry": 992,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "tick": 620,
+        "sight": {
+          "observed": 593,
+          "received": 620,
+          "source": 2,
+          "engaged": false,
+          "x": 8.16,
+          "z": -65.88,
+          "role": "unknown"
+        },
+        "dispatchCount": 1,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side1_1",
+            "commander": 0,
+            "method": "push",
+            "task": "secure",
+            "end": 981,
+            "stop": "routing",
+            "displacement": 3.31,
+            "present": 8,
+            "entry": null,
+            "combat": 621,
+            "fired": 105,
+            "kills": 6
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 720,
+        "sight": {
+          "observed": 674,
+          "received": 700,
+          "source": 7,
+          "engaged": true,
+          "x": -4.5,
+          "z": -100.32,
+          "role": "unknown"
+        },
+        "dispatchCount": 2,
+        "chosen": [
+          "protect",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_2",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1120,
+            "stop": "superseded",
+            "displacement": 19.24,
+            "present": 28,
+            "entry": null,
+            "combat": 782,
+            "fired": 31,
+            "kills": 2
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 820,
+        "sight": {
+          "observed": 797,
+          "received": 820,
+          "source": 10,
+          "engaged": false,
+          "x": -4.41,
+          "z": -107.75,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "reinforce",
+          2,
+          [
+            [
+              8,
+              2
+            ]
+          ]
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_5",
+            "commander": 2,
+            "method": "screen",
+            "task": "wing",
+            "end": 1124,
+            "stop": "finish",
+            "displacement": 14.48,
+            "present": 84,
+            "entry": null,
+            "combat": 868,
+            "fired": 36,
+            "kills": 3
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 920,
+        "sight": {
+          "observed": 872,
+          "received": 900,
+          "source": 5,
+          "engaged": false,
+          "x": -8.29,
+          "z": -109.93,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          1,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          1,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          1,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_1",
+            "commander": 1,
+            "method": "screen",
+            "task": "wing",
+            "end": 1124,
+            "stop": "finish",
+            "displacement": 9.04,
+            "present": 107,
+            "entry": null,
+            "combat": 937,
+            "fired": 9,
+            "kills": 2
+          },
+          {
+            "group": "side0_3",
+            "commander": 1,
+            "method": "screen",
+            "task": "wing",
+            "end": 1124,
+            "stop": "finish",
+            "displacement": 8.21,
+            "present": 100,
+            "entry": null,
+            "combat": 934,
+            "fired": 13,
+            "kills": 0
+          }
+        ]
+      },
+      {
+        "side": 0,
+        "tick": 1020,
+        "sight": {
+          "observed": 954,
+          "received": 980,
+          "source": 7,
+          "engaged": false,
+          "x": -6.02,
+          "z": -111.48,
+          "role": "unknown"
+        },
+        "dispatchCount": 0,
+        "chosen": [
+          "press",
+          0,
+          []
+        ],
+        "withoutSight": [
+          "press",
+          0,
+          []
+        ],
+        "withoutReports": [
+          "press",
+          0,
+          []
+        ],
+        "actualOrders": [
+          {
+            "group": "side0_4",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1124,
+            "stop": "finish",
+            "displacement": 7.43,
+            "present": 78,
+            "entry": null,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          },
+          {
+            "group": "side0_6",
+            "commander": 0,
+            "method": "screen",
+            "task": "wing",
+            "end": 1124,
+            "stop": "finish",
+            "displacement": 8.7,
+            "present": 60,
+            "entry": null,
+            "combat": null,
+            "fired": 0,
+            "kills": 0
+          }
+        ]
+      }
+    ],
+    "changedSight": 3,
+    "changedReports": 5
+  }
+]

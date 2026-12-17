@@ -1,5 +1,14 @@
 # BattleLab handover
 
+## The repaired Ridge and follow-up orders · 17 December 2026
+
+Use the [compact milestone report](benchmarks/v3/profiles/README.md) for the full results, replays, earlier failures and reproduction instructions. The six initial games and 74 additional games share the v4 engine. The Crossing and Banner tests add six. We checked all 86 after recovery on the restored default, 9,808 actual acceptances and all 12 original team permutations. The two browsers exercised each saved setup and the paired profile controls. Nine offline tests cover replacement orders and authority. No learned weights are selected by this league. The separate training and comparison work is in #139.
+
+* **Play now.** [Start the Ridge](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?field=profiles-v4&contest=points&mission=v3_contested_ridge&seed=18100002&generals=disciplined-v1.daring-v1&view=map&group=side1_5). Choose both Generals or lead a side. [Compare orders](https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles.html#contrast-guide) from the same position. Map and 3D both use `84f9f22`. Physical phones, iPad and embedded ChatGPT still need review.
+* **One exchange.** At one second Daring sent cavalry and a mounted screen. Disciplined received a sighting and replied with spears, archers and outriders at 36 seconds. The answer changed who held the Ridge at 76 seconds. Daring pressed the center. The right archers fired 278 more shots and scored 48 more kills before the next order in an isolated comparison.
+* **What fails.** On 18100003 against Economical a Daring spear formation fell from 122 to 47 while trying to recover. It resumed contesting after a 122-second withdrawal. The v5 stop to defend cost more casualties in isolated checks.
+* **Next change.** Test a shielded withdrawal that keeps moving under attack in #140. Use the same starts and count losses and re-entry before considering promotion.
+
 ## Which rules should a new battle use?
 
 Use the v4 field shown on the Site. New setups select it automatically. Existing v5 links still use the recorded experiment. [Two more matched checks](benchmarks/v3/profiles/README.md#when-is-it-worth-turning-back) ruled out stopping only at close quarters and shortening that reply as simple fixes for a costly withdrawal. The latter increased local action changes from 3.13 to 5.74 in the 72 common close starts. Keep #140 separate until its movement and survival results can be verified.

@@ -1,6 +1,7 @@
 """Run with python3 -B tools/profiles/test_qualify.py."""
 import unittest
 from qualify import follow_up
+from followthrough import membership
 
 
 class RevisionTest(unittest.TestCase):
@@ -40,6 +41,55 @@ class RevisionTest(unittest.TestCase):
         self.orders[(170, 2)]["groupId"] = "different"
         with self.assertRaises(AssertionError):
             self.run_case()
+
+
+class OwnershipTest(unittest.TestCase):
+    def setUp(self):
+        def review(tick, slot, move):
+            return dict(side=0, tick=tick, reserves=[], unavailable=[],
+                        commanders=[dict(slot=slot, members=[0])],
+                        units=[dict(i=0, side=0, held=False, locked=False)],
+                        transfers=[dict(move, unit=0, to=slot)], orders=[dict(i=0, slot=slot)])
+        self.ledger = [
+            review(20, 0, {"from": -1}),
+            review(120, 1, {"from": 0}),
+            review(220, 2, {"from": -1, "reserveSince": 199}),
+        ]
+        self.trace = dict(formations=[dict(side=0, i=0, held=True)], reviews=self.ledger,
+                          summary=dict(counts=dict(transferred=2)))
+
+    def test_three_sources(self):
+        counts, via = membership(self.trace)
+        self.assertEqual(counts, dict(openingReserves=1, active=1, fromRecovery=1, reassigned=2))
+        self.assertEqual((len(via), via[0]["prior"], via[0]["reserveSince"]), (1, 1, 199))
+
+    def test_false_source(self):
+        for source in (-1, 2):
+            self.ledger[1]["transfers"][0]["from"] = source
+            with self.assertRaises(AssertionError):
+                membership(self.trace)
+
+    def test_missing_move_or_false_recovery_time(self):
+        self.ledger[2]["transfers"][0]["reserveSince"] = 119
+        with self.assertRaises(AssertionError):
+            membership(self.trace)
+        self.ledger[2]["transfers"].clear()
+        with self.assertRaises(AssertionError):
+            membership(self.trace)
+
+    def test_player_hold_and_duplicate(self):
+        self.ledger[1]["units"][0]["locked"] = True
+        with self.assertRaisesRegex(AssertionError, "locked member"):
+            membership(self.trace)
+        self.ledger[1]["units"][0]["locked"] = False
+        self.ledger[1]["unavailable"] = [0]
+        with self.assertRaisesRegex(AssertionError, "bad roster"):
+            membership(self.trace)
+
+    def test_recipient(self):
+        self.ledger[1]["orders"][0]["slot"] = 0
+        with self.assertRaises(AssertionError):
+            membership(self.trace)
 
 
 if __name__ == "__main__":
