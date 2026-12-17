@@ -28,6 +28,18 @@ Each entry gives Neural / Fair totals in the same games. A review with an accept
 | Salt Plain | 2,601 | 1,129 / 1,268 | 1,406 / 1,450 | 447 / 692 | 218 / 253 | 177 / 197 |
 | Long Orchard, wooded | 2,148 | 1,422 / 1,230 | 1,717 / 1,274 | 368 / 977 | 303 / 348 | 289 / 111 |
 
+## What did training change?
+
+The [initial network](initial.json) had the same legal choices, metadata, clock and opponent. It chose the concentrated opening in every game. Each difference is the trained score minus the initial score, in percentage points, resampling both arms together by seed. Changed winners include transitions to and from a draw. The [raw control](initial/pairs.jsonl) uses the same seeds and seats as the main test. The accepted order sequence changed in all 200 games on each map.
+
+| Game | Initial W–D–L | Initial score | Trained minus initial | 95% interval in points | Changed winners |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Market District | 97–0–103 | 48.5% | +32.5 | +24.5 to +40 | 97 |
+| Four Bells | 104–0–96 | 52% | −2 | −8.5 to +4.5 | 92 |
+| Four Bells, mirrored | 79–0–121 | 39.5% | +10.5 | +4.5 to +16.5 | 85 |
+| Salt Plain | 21–0–179 | 10.5% | +44 | +37.75 to +50.25 | 109 |
+| Long Orchard, wooded | 57–0–143 | 28.5% | +57 | +49.5 to +64 | 124 |
+
 ## Design and evidence
 
 - [Protocol](protocol.md) was committed at `44b9e64` before training. Each pair uses one layout, fixed roster order and world seed, with controllers exchanged in a fresh world. Final seeds start at 20,000,000. The [per-seed results](fair/pairs.jsonl) and [summary](fair/summary.json) include both seats. Each interval resamples whole seed pairs 10,000 times with a fixed RNG. It describes variation across those seeds on that game. The degenerate Four Bells interval follows from every pair splitting evenly.
