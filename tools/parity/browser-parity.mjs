@@ -113,6 +113,84 @@ function equalState(a, b, where) {
   );
 }
 
+// Start in the launcher with no controller parameters. Exercise both actual
+// selectors, including a neural opponent and two independent neural players.
+async function configure(browser, local) {
+  const p = await browser.newPage({
+    viewport: local ? { width: 390, height: 844 } : { width: 1280, height: 800 },
+    hasTouch: local,
+    isMobile: local,
+  });
+  const errors = [];
+  p.setDefaultTimeout(90000);
+  p.on('pageerror', (e) => errors.push(e.message));
+  const press = (s) => (local ? tap(p, s) : p.locator(s).click());
+  try {
+    await p.goto(url + '?setup' + (local ? '&local' : ''));
+    await p.selectOption('#launch-map', 'v3_district');
+    await p.selectOption('#launch-mode', 'authored');
+    await press('#launch-custom');
+    await p.waitForSelector('#left-drawer:not(.collapsed)');
+    await press('#toggle-left-btn');
+    await press('#mission-open');
+    await press('[data-page=settings]');
+    const modes = [local ? 'full-board' : 'neural-v1', 'neural-v1'];
+    for (const side of [0, 1]) {
+      const selector = '#m-gen-' + side;
+      assert.equal(await p.inputValue(selector), 'fair');
+      await p.selectOption(selector, modes[side]);
+    }
+    await press('#m-apply');
+    await p.waitForSelector('[data-page=overview][aria-pressed=true]');
+    await press('[data-page=replay]');
+    await press('#m-export');
+    const portable = JSON.parse(await p.inputValue('#m-payload'));
+    assert.deepEqual(portable.mission.generals, modes);
+    assert.equal(portable.mission.kind, 'plazas');
+    assert.equal(portable.mission.scoring, 'cumulative');
+    await press('#mission-close');
+    await p.waitForFunction(
+      (mode) => document.querySelector('#perf-backend').textContent === mode,
+      local ? 'Local' : 'Worker',
+    );
+    await through(p, 0, 20);
+    const next = await checkpoint(p, 20);
+    assert.deepEqual(next.scenario, portable);
+    const sim = new BattleSimulation(structuredClone(portable), true);
+    while (sim.tick < 20) sim.step();
+    assert.equal(next.digest, digestState(sim.captureSnapshot()));
+    const sides = next.snapshot.mission.generalDecision.sides;
+    for (const [side, d] of sides.entries()) {
+      assert.equal(d.mode, modes[side]);
+      if (d.mode === 'full-board') {
+        assert.equal(d.vision, 'full-board');
+        assert.equal(d.neuralMemory, undefined);
+      } else {
+        assert.equal(d.vision, 'fair-reports');
+        assert.equal(d.neuralFallback, false);
+        assert.equal(d.neuralMemory.length, 16);
+        assert.equal(d.recipients.filter((r) => r.accepted).length, 4);
+      }
+    }
+    await press('#mission-open');
+    await press('[data-page=overview]');
+    assert.equal(
+      (await p.textContent('#m-general-decisions')).split('Neural v1 · Reports only').length - 1,
+      local ? 1 : 2,
+    );
+    assert.deepEqual(errors, []);
+    console.log(
+      browser.browserType().name(),
+      local ? 'local' : 'Worker',
+      'Setup',
+      modes.join(' vs '),
+      next.digest,
+    );
+  } finally {
+    await p.close();
+  }
+}
+
 const neural = process.argv.includes('--neural');
 async function exercise(browser, local, fixture) {
   const review = neural ? 20 : 3;
@@ -253,6 +331,11 @@ try {
           },
     );
     try {
+      if (neural && process.argv.includes('--setup')) {
+        await configure(browser, false);
+        await configure(browser, true);
+        continue;
+      }
       for (const fixture of process.argv.includes('--matrix')
         ? (neural ? ['neon_salt_plain_standard', 'district'] : ['neon_salt_plain_standard', 'district', 'grand'])
         : ['neon_salt_plain_standard']) {
