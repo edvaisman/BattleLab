@@ -14,12 +14,30 @@ export const screen = [
   { id: 'neon_long_orchard_clearing', opening: 'free', pairs: 12, weight: 8 },
 ] as const;
 type Series = Map<string, Row[]>;
+
+export function updateNumber(name: string) {
+  if (name === 'preference') return 20; // reference is the guided update at 20
+  return Number(/(?:^|-)(\d+)$/.exec(name)?.[1] ?? 0);
+}
+type Standing = { name: string; score: number; boards: { score: number; margin: number | null }[] };
+export function byProtocol(a: Standing, b: Standing) {
+  return (
+    b.score - a.score ||
+    b.boards[0].score - a.boards[0].score ||
+    (b.boards[0].margin ?? 0) - (a.boards[0].margin ?? 0) ||
+    updateNumber(a.name) - updateNumber(b.name) ||
+    a.name.localeCompare(b.name, 'en', { numeric: true })
+  );
+}
 export function rank(trials: Map<string, Series>, reference: string, first = 16500000, scale = 1) {
   const control = trials.get(reference);
   assert(control);
   const records = Array.from(trials, ([name, groups]) => {
     assert.equal(groups.size, screen.length);
-    let score = 0;
+    // Every board has a different sample size. Count half-wins in exact
+    // integer units so floating-point summation cannot decide a tie.
+    let numerator = 0;
+    const candidates = new Set<string>();
     const hashes = new Set<string | null>();
     const boards = screen.map(({ id, opening, pairs, weight }) => {
       const key = id + '/' + opening,
@@ -30,7 +48,9 @@ export function rank(trials: Map<string, Series>, reference: string, first = 165
       assert(s.first === first && s.first + s.pairs < 20000000 && s.opponent === 'fair');
       hashes.add(s.weights);
       const d = difference(rows, before);
-      score += (s.score * weight) / 100;
+      candidates.add(s.candidate);
+      assert(120 % pairs === 0);
+      numerator += (2 * s.wins + s.draws) * weight * (120 / pairs);
       return {
         id,
         opening,
@@ -45,15 +65,11 @@ export function rank(trials: Map<string, Series>, reference: string, first = 165
       };
     });
     assert.equal(hashes.size, 1);
+    assert.equal(candidates.size, 1);
+    const score = numerator / (4 * 120 * scale * 100);
     return { name, weights: [...hashes][0], score, boards };
   });
-  return records.sort(
-    (a, b) =>
-      b.score - a.score ||
-      b.boards[0].score - a.boards[0].score ||
-      (b.boards[0].margin ?? 0) - (a.boards[0].margin ?? 0) ||
-      a.name.localeCompare(b.name, 'en', { numeric: true }),
-  );
+  return records.sort(byProtocol);
 }
 
 export function collect(args: string[]) {
