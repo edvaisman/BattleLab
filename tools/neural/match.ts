@@ -93,7 +93,7 @@ export function playMatch(game: ScenarioV1, side: ArmyId, candidate: Player, opp
           order.post,
           group.goalX,
           group.goalZ,
-          group.field!.order.partner,
+          w.formations[group.field!.order.partner]?.id ?? '',
         ]);
         if (!score.controlTicks || (order.task !== 'secure' && order.task !== 'relieve')) continue;
         const i = order.groupIndex;
@@ -147,6 +147,7 @@ export function playMatch(game: ScenarioV1, side: ArmyId, candidate: Player, opp
     digest: w.getStateDigest(),
     opening: openings[side],
     orders: digestState(orders[side]),
+    opponentOrders: digestState(orders[1 - side]),
     candidate: stats[side],
     opponent: stats[1 - side],
   };

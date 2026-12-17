@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from training_log import record
 
 
 class SelfPlay(unittest.TestCase):
@@ -34,6 +35,15 @@ class SelfPlay(unittest.TestCase):
                 self.assertNotEqual(row['before'], row['after'])
                 self.assertLess(row['max_logit_error'], 2e-5)
                 self.assertTrue(all(match[4] for match in row['matches']))
+            ledger = record(two, 1)
+            self.assertEqual(ledger, record(one, 1))
+            self.assertEqual(ledger['games'], 8)
+            self.assertEqual(ledger['selected_games'], 4)
+            self.assertEqual(ledger['selected_decisions'], rows[0]['decisions'])
+            self.assertNotEqual(ledger['deployed_sha256'], ledger['initial_sha256'])
+            (two / 'policy-0001.json').write_bytes(b'{}')
+            with self.assertRaisesRegex(ValueError, 'Broken checkpoint chain'):
+                record(two, 1)
 
 
 if __name__ == '__main__':

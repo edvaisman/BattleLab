@@ -30,6 +30,12 @@ const maps = [
 const initial = join(root, 'initial.json');
 const sha = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const frozen = sha('packages/simulation-core/src/v3/neural/weights.json');
+const training = JSON.parse(readFileSync(join(root, 'training.json'), 'utf8'));
+assert.equal(training.deployed_sha256, frozen, 'Run against the selected trained actor');
+assert.equal(training.initial_sha256, sha(initial), 'Incorrect initial actor');
+assert(training.games === training.config.batch * training.updates.length);
+assert(training.config.first + training.games <= 10000000);
+assert(!training.by_map.neon_four_bells_mirrored && !training.by_map.neon_long_orchard_wooded);
 
 const series = [
   { name: 'fair', ids: maps, pairs: 100, candidate: 'neural-v1' },
@@ -109,15 +115,18 @@ for (const { name, ids, pairs, candidate } of selected) {
     for (const [i, r] of sample.entries()) {
       assert.equal(r.seed, first + i);
       for (const g of r.games) {
-        assert(g.tick > 0 && g.reason && g.digest && g.orders);
+        assert(g.tick > 0 && g.reason && g.digest && g.orders && g.opponentOrders);
         for (const c of [g.candidate, g.opponent]) {
           assert(c.reviews >= c.changed && c.accepted >= c.changed && c.accepted >= c.newOrders);
+          assert(c.policyChoices >= 0 && c.policyChoices <= c.reviews);
           assert(c.newOrders >= c.arrived && c.arrived >= c.scoring);
         }
       }
       if (candidate === 'fair') {
         const [a, b] = r.games;
         assert.equal(a.digest, b.digest, 'Fair self-match diverged');
+        assert.equal(a.orders, b.opponentOrders);
+        assert.equal(b.orders, a.opponentOrders);
         assert.deepEqual(a.candidate, b.opponent);
         assert.deepEqual(a.opponent, b.candidate);
       }
