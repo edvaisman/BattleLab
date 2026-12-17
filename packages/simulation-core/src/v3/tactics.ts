@@ -201,9 +201,30 @@ export function planTactic(
   if (role) return role;
   const warned = o.pressured || o.warned || !!(front?.firing && range < 50);
   const mounted = !!g.contact?.seen && g.contact.mounted && range < Math.max(20, f.depth * 0.65 + 9);
+  const needsRecover =
+    !v.urgent &&
+    (v.stress > behavior.resolve + (recentlyCovered ? 0.29 : 0.18) ||
+      o.energy < 0.17 ||
+      (f.morale < -3 && v.stress > 0.2));
+  const closeMelee =
+    profileRules &&
+    g.intent === 'contest' &&
+    range < Math.max(12, f.depth * 0.6 + 5) &&
+    tick - g.since < 55;
   const braceContact =
-    profileRules && method === 'brace' && e.panel && !!front && range < Math.max(24, f.depth * 0.7 + 12);
+    profileRules &&
+    method === 'brace' &&
+    e.panel &&
+    !!front &&
+    range < Math.max(24, f.depth * 0.7 + 12);
+  const recoverBlocksGuard =
+    profileRules &&
+    (needsRecover || (g.intent === 'recover' && v.stress > behavior.resolve * 0.85)) &&
+    !(mounted && range < f.depth * 0.55 + 6);
+  const meleeBlocksGuard = closeMelee && !mounted;
   if (
+    !recoverBlocksGuard &&
+    !meleeBlocksGuard &&
     legal(o, 'guard') &&
     (warned || mounted || braceContact) &&
     (method === 'brace' ||

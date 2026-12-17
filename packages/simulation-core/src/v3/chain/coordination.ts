@@ -111,16 +111,42 @@ export function detachOpeningLinks(w: BattleSimulation, s: MissionState, unit: n
 export function refreshLinks(w: BattleSimulation, s: MissionState) {
   const decisions = s.generalDecision;
   if (!decisions) return;
+  const profileRules = w.scenario.mission?.commandRules === 'profiles-v1';
   for (const mem of decisions.sides) {
     if (!mem.chain) continue;
+    if (profileRules) {
+      for (const i of mem.chain.unavailable) {
+        const f = w.formations[i],
+          g = s.groups[i],
+          a = g.field?.order;
+        if (!f.aliveCount || f.isRouting || !a?.issuer || a.partner < 0) continue;
+        const pf = w.formations[a.partner],
+          pg = s.groups[a.partner];
+        if (!pf?.aliveCount || pf.isRouting || !pg.released) {
+          a.partner = -1;
+          if (a.method === 'paired') delete a.method;
+        }
+      }
+    }
     for (const c of mem.chain.commanders)
       for (const i of c.members) {
         const f = w.formations[i],
           g = s.groups[i],
           v = g.field!,
           a = v.order;
-        if (!a.issuer || a.partner < 0 || !g.released || !ready(f, g) || available(w, s, i, a, c.members))
+        if (!a.issuer || a.partner < 0 || !g.released) continue;
+        if (!ready(f, g)) {
+          if (profileRules && f.aliveCount && !f.isRouting) {
+            const pf = w.formations[a.partner],
+              pg = s.groups[a.partner];
+            if (!pf?.aliveCount || pf.isRouting || !pg.released) {
+              a.partner = -1;
+              if (a.method === 'paired') delete a.method;
+            }
+          }
           continue;
+        }
+        if (available(w, s, i, a, c.members)) continue;
         const former = a.partner;
         if (a.task === 'rally' && !v.handedOver) {
           // A replacement that never arrived cannot free the outgoing unit.

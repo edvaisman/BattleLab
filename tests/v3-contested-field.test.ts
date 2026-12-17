@@ -315,3 +315,83 @@ describe('V3 Matched Causal Controls on Contested Ridge', () => {
     expect(dz).toBeGreaterThan(20);
   }, 120000);
 });
+
+describe('V3 Field Qualification Regressions (anti-oscillation & stale-partner cleanup)', () => {
+  it('prevents guard from preempting recovery when stressed or interrupting active close melee', () => {
+    const scenario = contestedRidge(18100000);
+    scenario.mission!.generals = ['daring-v1', 'disciplined-v1'];
+    const sim = new BattleSimulation(scenario);
+    for (let i = 0; i < 40; i++) sim.step();
+
+    const s = sim.mission!.current;
+    const m = sim.mission!.spec;
+    const spear = sim.formations.find((f) => f.armyId === 0 && s.groups[f.index].profile.role === 'block')!;
+    const sg = s.groups[spear.index];
+    sg.field!.order.method = 'brace';
+    sg.field!.front = { x: spear.centroidX, z: spear.centroidZ - 10, distance: 10, span: 12, count: 200, firing: false };
+
+    // 1. High stress: recover must not be preempted by guard
+    sg.field!.stress = 0.95;
+    sg.intent = 'recover';
+    const obsStressed = {
+      tick: sim.tick,
+      profile: sg.profile,
+      current: sg.intent,
+      since: sg.since,
+      readyAt: sg.readyAt,
+      people: spear.aliveCount,
+      fraction: 1,
+      cohesion: 0.9,
+      slotError: 0,
+      energy: 0.8,
+      strain: 0.2,
+      reserve: false,
+      atGoal: false,
+      contestable: true,
+      gap: 10,
+      hasTokens: false,
+      markerAvailable: false,
+      exhaustedRole: false,
+      blocked: false,
+      pressured: true,
+      warned: true,
+      defending: false,
+      canRide: false,
+      aggression: 50,
+      discipline: 50,
+      drift: 0,
+    };
+    const stressedTactic = planTactic(sim, s, m, spear, obsStressed);
+    expect(stressedTactic.order).toBe('recover');
+
+    // 2. Active close melee contest (non-mounted): guard must not interrupt within 55 ticks
+    sg.field!.stress = 0.05;
+    sg.intent = 'contest';
+    sg.since = sim.tick - 10;
+    sg.field!.leg = { intent: 'contest', x: spear.centroidX, z: spear.centroidZ - 8, facing: 0, expires: sim.tick + 25 };
+    const meleeTactic = planTactic(sim, s, m, spear, { ...obsStressed, current: 'contest', since: sg.since });
+    expect(meleeTactic.order).toBe('contest');
+  });
+
+  it('clears stale partner pointers on temporarily unavailable formations when partner routes', () => {
+    const scenario = contestedRidge(18100000);
+    scenario.mission!.generals = ['daring-v1', 'disciplined-v1'];
+    const sim = new BattleSimulation(scenario);
+    for (let i = 0; i < 40; i++) sim.step();
+
+    const s = sim.mission!.current;
+    const chain = s.generalDecision!.sides[0].chain!;
+    const slot0 = chain.commanders[0];
+    const [unitIdx, partnerIdx] = slot0.members;
+
+    // Move unitIdx into unavailable while it still holds a delegated partner pointing at partnerIdx
+    chain.unavailable.push(unitIdx);
+    const uOrder = s.groups[unitIdx].field!.order;
+    uOrder.partner = partnerIdx;
+    uOrder.issuer = { slot: 0, duty: 'press', tactic: 'drive' };
+    sim.formations[partnerIdx].isRouting = true;
+
+    refreshLinks(sim, s);
+    expect(s.groups[unitIdx].field!.order.partner).toBe(-1);
+  });
+});
