@@ -69,6 +69,83 @@ const title = (i) => code(i) + ' ' + unitName(i);
 const sectors = ['Left', 'Center', 'Right'];
 const callSign = (n) => (n < 0 ? (n === -1 ? 'Reserve' : 'Returning') : (sectors[n] ?? 'Command ' + (n + 1)));
 const archiveMessage = 'Use the text box below if downloads are unavailable.';
+const responseFor = (g) => data.reaction?.find((r) => r.ordinary === g.digest && r.downstream);
+function responseNote(r) {
+  const a = r.downstream,
+    z = a.last,
+    game = games.find((g) => g.digest === r.ordinary);
+  const unit = JSON.parse(game.setup).formations[a.missing.i].name;
+  const fired = z.delivered.shots - z.heldBack.shots;
+  const kills = z.delivered.kills - z.heldBack.kills;
+  const delta = (x) => Math.abs(x) + (x < 0 ? ' fewer' : ' more');
+  return (
+    'At ' +
+    clock(a.missing.tick) +
+    ', ' +
+    unit +
+    ' received a new order. With only that order withheld in a separate replay, the formation ended up ' +
+    z.metres.toFixed(1) +
+    ' m away from its recorded position. By tick ' +
+    z.tick +
+    ' the real order had produced ' +
+    (fired ? delta(fired) + ' shots' : 'the same number of shots') +
+    ' and ' +
+    (kills ? delta(kills) + ' kills' : 'the same number of kills') +
+    '.'
+  );
+}
+function laterResponse() {
+  if (!data.reaction?.length) return;
+  el('reaction').hidden = false;
+  for (const r of data.reaction.slice().reverse()) {
+    const g = games.find((g) => g.digest === r.ordinary),
+      a = r.downstream;
+    const first = r.firstPlan;
+    const panel = node('article', null, 'card');
+    const causal =
+      first &&
+      r.publicInputs &&
+      first.delivered.plan === 'press' &&
+      first.heldBack.plan === 'continue' &&
+      first.delivered.observed.public.leader === 'neither' &&
+      first.heldBack.observed.public.leader === 'own' &&
+      ['delivered', 'heldBack'].every((key) => {
+        const u = r.publicInputs[key],
+          other = r.publicInputs[key === 'delivered' ? 'heldBack' : 'delivered'];
+        return (
+          JSON.stringify(u.possession) === JSON.stringify(other.original) &&
+          JSON.stringify(u.points) === JSON.stringify(u.original)
+        );
+      });
+    const caption = first
+      ? 'At ' +
+        clock(first.delivered.tick) +
+        ' Daring chose “' +
+        first.delivered.goal +
+        '”. In the copy, Daring chose “' +
+        first.heldBack.goal +
+        '”.'
+      : 'Daring kept the same army plan in both copies through ' + clock(r.limit) + '.';
+    panel.append(
+      node('h3', causal ? 'Who holds the ridge?' : 'A different response'),
+      node('p', 'Ridge · ' + r.seed, 'hint'),
+      node(
+        'p',
+        causal
+          ? 'At ' +
+              clock(first.delivered.tick) +
+              ' neither side held the ridge, so Daring pressed the centre. In the copy, Indigo held it and kept its assignments. Swapping only the public information about who held the ground reversed both decisions. Swapping only the points did not.'
+          : caption,
+      ),
+    );
+    if (a) {
+      const btn = node('button', 'Inspect ' + clock(a.missing.tick));
+      btn.onclick = () => openGame(g, a.missing.tick);
+      panel.append(node('p', responseNote(r)), btn);
+    }
+    el('responses').append(panel);
+  }
+}
 function choose(g, tick) {
   game = g;
   setup = JSON.parse(g.setup);
@@ -117,6 +194,12 @@ function choose(g, tick) {
         g.reviews.findIndex((r) => r.tick === t),
       );
     }
+    const later = responseFor(g);
+    if (later)
+      jump(
+        'Later orders',
+        g.reviews.findIndex((r) => r.tick === later.downstream.missing.tick),
+      );
   } else {
     jump('Opening', 0);
     const sight = g.reviews.findIndex((r) => r.sides.some((x) => x.contact));
@@ -172,6 +255,9 @@ function show(k, preset = false) {
         '.',
     ],
   };
+  const later = responseFor(game);
+  if (later && later.downstream.missing.tick === tick)
+    moments[tick] = [later.downstream.missing.i, responseNote(later)];
   const event = isExample(game) && moments[tick];
   if (preset) el('unit').value = event ? event[0] : -1;
   el('event').textContent = event ? event[1] : '';
@@ -686,7 +772,7 @@ function render() {
   }
   if (field.field === 'profiles-v4') {
     el('notice').textContent =
-      'New field trial. Replacements can move up and take over. A shield line can still get stuck trying to recover under attack.';
+      'Replacements can move up and take over. A shield line can still get stuck trying to recover under attack.';
     el('notice').hidden = false;
   }
   el('archive').hidden = data.phase === 'league';
@@ -877,6 +963,13 @@ function render() {
     ' · ' +
     field.source +
     ' · 20 ticks per second. Totals preserve superseded, interrupted and unfinished orders.';
-  choose(example);
+  laterResponse();
+  const linked = data.reaction?.find((r) => r.seed === 18100002 && r.downstream);
+  if (linked && location.hash === '#counterplay')
+    choose(
+      games.find((g) => g.digest === linked.ordinary),
+      linked.downstream.missing.tick,
+    );
+  else choose(example);
 }
 render();

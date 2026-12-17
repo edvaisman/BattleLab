@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## The ordinary counter-response · 17 December 2026
+
+[Trace seed 18100002](benchmarks/v3/profiles/README.md#a-delayed-counter-response) with Disciplined against Daring. The answering screen is consequential later, even though Daring keeps the same immediate reply at 820 in both copies. Current possession changes the army decision at 1520. In the live game watch Indigo Right Archers switch from protecting the centre to advancing in support. They are already inside. This is a change in participation, with no new arrival credited. `reaction.ts` can be run on the v4 traces through the versioned simulation. The published v4 book is generated with the matching v4 runtime and updated analysis tools. Tests on the development branch passed all 717 checks in 147 files with one Vitest thread.
+
 ## Decision after the fixed-window tests · 17 December 2026
 
 Keep the published profile battle on v4 while evaluating a moving withdrawal. [The v5 panel test](benchmarks/v3/profiles/README.md#why-the-stationary-defence-stayed-in-review) found a real close response and a harmful pause in the open. In the isolated test 84 of 136 complete windows lost more people. At 12 m or farther the mean loss rose from 15.25 to 19.33 with no gain in kills. The following order now has a separate travel record, so a revised order can no longer be mistaken for a formation that never arrived. All earlier receipts stay in the ledger. See #140 for the next comparison.

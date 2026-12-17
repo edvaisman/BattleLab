@@ -80,6 +80,24 @@ for (const engine of [chromium, webkit]) {
           return unique.size;
         });
         assert.equal(count, await p.locator('#results button').count());
+        if (await p.isVisible('#reaction')) {
+          assert(!/undefined|NaN/.test(await p.textContent('#responses')));
+          const target = p.locator('#responses button').first();
+          if (await target.count()) {
+            await target.click();
+            assert.equal(await p.locator('#jumps button[aria-pressed=true]').textContent(), 'Later orders');
+            const v = JSON.parse(await p.inputValue('#copydata'));
+            assert.equal(v.seed, 18100002);
+            if (v.mission.commandRules === 'profiles-v4') {
+              assert.match(await p.textContent('#event'), /278 more shots and 48 more kills/);
+              assert.equal(await p.inputValue('#unit'), '14');
+              assert.equal(
+                new URL(await p.getAttribute('#live', 'href')).searchParams.get('group'),
+                'side1_5',
+              );
+            }
+          }
+        }
         await p.selectOption('#field', 'v3_mixed_crossing');
         assert.match(await p.textContent('#losses'), /1,500/);
         await p.selectOption('#field', 'v3_banner_250');
@@ -125,6 +143,15 @@ for (const engine of [chromium, webkit]) {
           assert.equal(await p.inputValue('#field'), 'v3_contested_ridge');
         }
         assert(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+        if ((await p.locator('#responses button').count()) === 2) {
+          await p.goto('about:blank');
+          await p.goto(url + '#counterplay');
+          assert.equal(JSON.parse(await p.inputValue('#copydata')).seed, 18100002);
+          assert.match(await p.textContent('#event'), /order/);
+          assert.equal(await p.locator('#jumps button[aria-pressed=true]').textContent(), 'Later orders');
+          assert(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+          if (note) await p.screenshot({ path: note + '-' + id + '-response.png' });
+        }
         assert.deepEqual(errors, []);
         console.log(
           id,

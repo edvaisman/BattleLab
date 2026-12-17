@@ -177,7 +177,42 @@ for (const [n, comparison] of withdrawal.entries()) {
     if (n) assert.equal(row.also_active, 0);
   }
 }
+// Publish the comparison only when all three orders match the ordinary game.
+// The displayed scenario is always the live arm. The alternative is offline.
+const reaction = existsSync(join(out, 'results/reaction.json')) ? result('reaction') : [];
+for (const trial of reaction) {
+  const g = games.find((g) => g.digest === trial.ordinary);
+  assert(g && g.seed === trial.seed && trial.rules === field.field);
+  assert.equal(digestState(JSON.parse(g.setup)), trial.setup);
+  const d = trial.downstream;
+  if (!d) continue;
+  const order = g.reviews
+    .find((r) => r.tick === d.missing.tick)!
+    .sides[1].orders.find((o) => o.i === d.missing.i);
+  assert(order && order.method === d.order.method && d.missing.side === 1);
+  assert.equal(trial.source.missing.tick, 720);
+  assert.equal(trial.source.missing.i, 5);
+  assert(d.stop <= order.end && d.last.tick === d.stop - 1 && d.firstMotion >= d.missing.tick);
+  assert.deepEqual(d.start.delivered, d.start.heldBack);
+  if (trial.seed === 18100002 && trial.rules === 'profiles-v4') {
+    const signals = trial.publicInputs;
+    assert.deepEqual(signals.delivered.possession, signals.heldBack.original);
+    assert.deepEqual(signals.heldBack.possession, signals.delivered.original);
+    assert.deepEqual(signals.delivered.points, signals.delivered.original);
+    assert.deepEqual(signals.heldBack.points, signals.heldBack.original);
+    assert.deepEqual(
+      [trial.firstPlan.delivered.tick, trial.firstPlan.delivered.plan, trial.firstPlan.heldBack.plan],
+      [1520, 'press', 'continue'],
+    );
+    assert.deepEqual([d.missing.tick, d.missing.i, order.method, d.order.slot], [1520, 14, 'cover', 1]);
+    assert.deepEqual(
+      [trial.firstPlan.delivered.observed.public.leader, trial.firstPlan.heldBack.observed.public.leader],
+      ['neither', 'own'],
+    );
+  }
+}
 const data = {
+  reaction,
   withdrawal,
   field,
   phase,

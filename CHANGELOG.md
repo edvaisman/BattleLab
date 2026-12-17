@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Follow the delayed counter-response on the Ridge. The field book now compares a single screen order and a later archer order in separate copies, with a link to the affected formation in the live game.
+
 - Traced replacement orders through arrival and engagement. Added fixed-duration withdrawal comparisons with the new response enabled for both armies or just one formation. Kept the stationary shield response in review after it exposed moving infantry to extra losses at range.
 
 - Shield troops still under attack during a failed withdrawal can fight back, seek cover or defend their rally post. The new behavior applies to new profile games and respects player orders and exhaustion. Older battles keep their original rules.
