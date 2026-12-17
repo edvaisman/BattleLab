@@ -81,3 +81,7 @@ This exploratory follow-up separates later decisions from the first reserve rele
 Start both sides with the ordinary deployed actor. Require the same complete tick-20 snapshot in both arrangements, including both recurrent states, orders, random state and all positions. Verify the opening released every eligible reserve through ordinary dispatch. Immediately after that tick, have one side use the existing Fair General. Clear just that side's neural-only fields and preserve shared review counts, expectations, commands and field state. The first subsequent review occurs at tick 120. Assert the correct controller and reports-only view on every review. Include the opening orders in the totals.
 
 Use the official match result with a half point per draw. Report paired intervals, results by seat and accepted orders separately on each layout. Neither side may sample or use Full board. Both continue to use their own proposal sets. This compares the complete controllers after the opener and cannot distinguish better proposals from better ranking. The switch is offline only. Do not represent it as a portable game or a setting in the application.
+
+```sh
+pnpm v3:neural:evaluate --run continuation --out tmp/continuation --workers 4 --check-openings
+```

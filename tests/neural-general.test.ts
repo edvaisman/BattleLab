@@ -16,7 +16,7 @@ import {
 } from '../packages/simulation-core/src/v3/neural/network.js';
 import raw from '../packages/simulation-core/src/v3/neural/weights.json';
 import { intervention, playPair } from '../tools/neural/match.js';
-import { checkDirectPair, directOpening } from '../tools/neural/direct.js';
+import { checkContinuationPair, checkDirectPair, directOpening } from '../tools/neural/direct.js';
 import { pairedDifference, summarize } from '../tools/neural/summary.js';
 
 const model = parseModel(raw);
@@ -264,6 +264,22 @@ describe('Neural v1 · reports only', () => {
     pair.games[0].opponentOrders = 'different';
     expect(() => checkDirectPair(pair)).toThrow(/different orders/);
     expect(() => directOpening('neon_four_bells_standard', 15_600_001)).toThrow(/reserve release/);
+  }, 30_000);
+
+  it('hands the same opening to active Fair and detects a mismatched state', () => {
+    const seed = 15_750_003;
+    const pair = playPair('neon_long_orchard_wooded', seed, 'neural-v1', 'fair-after-release');
+    checkContinuationPair(pair);
+    for (const game of pair.games) {
+      expect(game.opponent.policyChoices).toBe(1);
+      expect(game.opponent.reviews).toBeGreaterThan(1);
+    }
+    pair.games[1].commonOpening = 'stale';
+    expect(() => checkContinuationPair(pair)).toThrow(/Common opening/);
+    expect(() => playPair('neon_salt_plain_standard', seed, 'neural-v1', 'fair-after-release')).toThrow(
+      /release reserves/,
+    );
+    expect(() => intervention(1, 'fair', 'fair-after-release')).toThrow(/matched opening/);
   }, 30_000);
 
   it('benchmarks both starting sides through official results with independent fresh worlds', () => {

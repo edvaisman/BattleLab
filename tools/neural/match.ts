@@ -3,7 +3,10 @@ import type { ArmyId, GeneralMode, ScenarioV1 } from '@battlelab/scenario-schema
 import { BattleSimulation, controlPoints, zoneQuorum } from '@battlelab/simulation-core';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 import { digestState } from '../../packages/simulation-core/src/digest.js';
-import { GENERAL_INITIAL_REVIEW } from '../../packages/simulation-core/src/v3/armyGeneral.js';
+import {
+  GENERAL_INITIAL_REVIEW,
+  GENERAL_REVIEW_INTERVAL,
+} from '../../packages/simulation-core/src/v3/armyGeneral.js';
 import {
   greedy,
   initialMemory,
@@ -13,7 +16,14 @@ import {
 } from '../../packages/simulation-core/src/v3/neural/network.js';
 import shipped from '../../packages/simulation-core/src/v3/neural/weights.json';
 
-export type Player = 'fair' | 'neural-v1' | 'full-board' | 'release-only' | 'zero-memory' | Model;
+export type Player =
+  | 'fair'
+  | 'neural-v1'
+  | 'full-board'
+  | 'release-only'
+  | 'zero-memory'
+  | 'fair-after-release'
+  | Model;
 const mode = (p: Player): GeneralMode => (p === 'fair' || p === 'full-board' ? p : 'neural-v1');
 const counts = () => ({
   reviews: 0,
@@ -28,6 +38,13 @@ const counts = () => ({
 // These interventions are exclusive to offline evaluation. Ordinary
 // neural-v1 vs Fair uses the exact in-game path, with no sampler.
 export function intervention(side: ArmyId, candidate: Player, opponent: Player): Sampler | undefined {
+  if (candidate === 'fair-after-release' || opponent === 'fair-after-release') {
+    assert(
+      candidate === 'neural-v1' && opponent === 'fair-after-release',
+      'The matched opening requires Neural vs Fair after release',
+    );
+    return;
+  }
   if ([candidate, opponent].every((p) => mode(p) === p)) return;
   const model = parseModel(shipped);
   return (i, tick, obs, previous, ids) => {
@@ -48,6 +65,44 @@ export function intervention(side: ArmyId, candidate: Player, opponent: Player):
   };
 }
 
+/** Experimental comparison only. Complete the first review with two deployed
+ * actors, then hand one side to the real Fair planner without resetting the
+ * field, common decision history or assignments. No portable setup encodes
+ * this change of controller. */
+function continueWithFair(w: BattleSimulation, side: ArmyId, reserves: string[]) {
+  assert.equal(w.tick, GENERAL_INITIAL_REVIEW);
+  const m = w.mission!,
+    state = m.current;
+  assert.deepEqual(m.spec.generals, ['neural-v1', 'neural-v1']);
+  const sides = state.generalDecision!.sides;
+  const released: string[] = [];
+  for (const rec of sides) {
+    assert(
+      rec.mode === 'neural-v1' &&
+        !rec.neuralFallback &&
+        rec.neuralMemory &&
+        rec.neuralFingerprint &&
+        rec.neuralFingerprint !== 'offline',
+    );
+    assert(rec.planId === 'reinforce' && rec.recipients.length > 0, 'Both sides must release reserves');
+    for (const order of rec.recipients) {
+      const g = state.groups[order.groupIndex];
+      assert(order.accepted && !g.lock && g.released && g.assignedAt === w.tick);
+      released.push(order.groupId);
+    }
+  }
+  assert.deepEqual(released.sort(), reserves.sort());
+  const digest = w.getStateDigest();
+  const switched = sides[side];
+  m.spec.generals![side] = 'fair';
+  switched.mode = 'fair';
+  delete switched.neuralProposal;
+  delete switched.neuralMemory;
+  delete switched.neuralFingerprint;
+  delete switched.neuralFallback;
+  return digest;
+}
+
 /** Identical clocks and setups. Swapping players never changes the roster
  * order, starting positions, terrain or world RNG. */
 export function playMatch(game: ScenarioV1, side: ArmyId, candidate: Player, opponent: Player) {
@@ -57,6 +112,11 @@ export function playMatch(game: ScenarioV1, side: ArmyId, candidate: Player, opp
   const w = new BattleSimulation(setup, false, undefined, intervention(side, candidate, opponent));
   const state = w.mission!.current,
     score = state.score;
+  const matched = opponent === 'fair-after-release';
+  const reserves = matched
+    ? w.formations.filter((f) => !state.groups[f.index].released).map((f) => f.id)
+    : [];
+  let commonOpening: string | undefined;
   const stats = [counts(), counts()];
   const orders: (string | number)[][][] = [[], []];
   const openings = ['none', 'none'];
@@ -77,6 +137,13 @@ export function playMatch(game: ScenarioV1, side: ArmyId, candidate: Player, opp
       const record = state.generalDecision?.sides[team];
       if (record?.lastReviewTick !== w.tick) continue;
       assert(!record.neuralFallback, 'Cannot benchmark a missing model');
+      if (matched) {
+        const fair = team !== side && w.tick > GENERAL_INITIAL_REVIEW;
+        assert.equal(record.mode, fair ? 'fair' : 'neural-v1');
+        assert.equal(record.vision, 'fair-reports');
+        if (fair) assert(record.neuralMemory === undefined && record.neuralProposal === undefined);
+        assert.equal(w.tick, GENERAL_INITIAL_REVIEW + stats[team].reviews * GENERAL_REVIEW_INTERVAL);
+      }
       const c = stats[team];
       c.reviews++;
       if (record.neuralProposal) c.policyChoices++;
@@ -108,6 +175,8 @@ export function playMatch(game: ScenarioV1, side: ArmyId, candidate: Player, opp
         });
       }
     }
+    if (matched && w.tick === GENERAL_INITIAL_REVIEW)
+      commonOpening = continueWithFair(w, side === 0 ? 1 : 0, reserves);
     // Same one-second uninterrupted presence criterion as v3:contest:check.
     for (const [i, job] of pending) {
       const f = w.formations[i],
@@ -138,7 +207,13 @@ export function playMatch(game: ScenarioV1, side: ArmyId, candidate: Player, opp
     }
   }
   assert(w.winnerArmyId >= 0 && score.reason, 'No official result by the deadline');
+  if (matched)
+    assert(
+      commonOpening && stats[1 - side].reviews > 1 && stats[1 - side].policyChoices === 1,
+      'Missing switch to Fair',
+    );
   return {
+    ...(commonOpening ? { commonOpening } : {}),
     side,
     tick: w.tick,
     winner: w.winnerArmyId,
@@ -157,11 +232,14 @@ export function playPair(id: string, seed: number, candidate: Player, opponent: 
   const game = loadGame(id);
   assert(game?.mission, 'Unknown game ' + id);
   game.seed = seed;
+  const games = ([0, 1] as const).map((side) => playMatch(game, side, candidate, opponent));
+  if (opponent === 'fair-after-release')
+    assert.equal(games[0].commonOpening, games[1].commonOpening, 'Opening states differ');
   return {
     id,
     seed,
     people: game.formations.reduce((n, f) => n + f.count, 0),
-    games: ([0, 1] as const).map((side) => playMatch(game, side, candidate, opponent)),
+    games,
   };
 }
 export type PairResult = ReturnType<typeof playPair>;

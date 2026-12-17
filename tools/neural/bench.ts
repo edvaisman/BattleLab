@@ -26,7 +26,12 @@ assert([pairs, first, workers].every((n) => Number.isSafeInteger(n) && n > 0) &&
 const ids = positionals.length ? positionals : ['v3_district'];
 assert.equal(new Set(ids).size, ids.length);
 function player(value: string) {
-  if (value === 'fair' || value === 'full-board' || value === 'release-only')
+  if (
+    value === 'fair' ||
+    value === 'full-board' ||
+    value === 'release-only' ||
+    value === 'fair-after-release'
+  )
     return { controller: value as Player, identity: value };
   const bundled = value === 'neural-v1' || value === 'zero-memory';
   const file = readFileSync(

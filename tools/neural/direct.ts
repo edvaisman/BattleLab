@@ -89,3 +89,17 @@ export function checkDirectPair(row: PairResult) {
     assert(match.candidate.accepted >= opening[match.side].length);
   }
 }
+
+/** Verify the stored tick-20 state before switching to Fair against a fresh,
+ * ordinary Neural self-game. Keep the hidden states and controller records. */
+export function checkContinuationPair(row: PairResult) {
+  const game = loadGame(row.id);
+  assert(game?.mission?.engine === 'command-v1');
+  game.seed = row.seed;
+  game.mission.generals = ['neural-v1', 'neural-v1'];
+  const world = new BattleSimulation(game, false);
+  for (let i = 0; i < GENERAL_INITIAL_REVIEW; i++) world.step();
+  const digest = world.getStateDigest();
+  for (const match of row.games)
+    assert.equal(match.commonOpening, digest, 'Common opening differs from self-play');
+}

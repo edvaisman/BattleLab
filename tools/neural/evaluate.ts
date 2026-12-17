@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { readLedger } from './ledger.js';
 import { pairedDifference, summarize } from './summary.js';
-import { checkDirectPair } from './direct.js';
+import { checkDirectPair, checkContinuationPair } from './direct.js';
 import type { PairResult } from './match.js';
 
 const { values } = parseArgs({
@@ -57,6 +57,14 @@ const series = [
     opponent: 'release-only',
     first: 22000000,
   },
+  {
+    name: 'continuation',
+    ids: [district, 'neon_long_orchard_wooded'],
+    pairs: 100,
+    candidate: 'neural-v1',
+    opponent: 'fair-after-release',
+    first: 23000000,
+  },
   { name: 'initial', ids: maps, pairs: 100, candidate: initial },
   { name: 'opening', ids: [district], pairs: 100, candidate: 'release-only' },
   { name: 'memory', ids: [district, salt], pairs: 100, candidate: 'zero-memory' },
@@ -78,8 +86,8 @@ const selected = series.filter((s) => !values.run || values.run === 'all' || val
 assert(selected.length, 'Unknown evaluation series');
 if (values['check-openings'])
   assert(
-    selected.some((s) => s.name === 'direct'),
-    'Use --check-openings with the direct comparison',
+    selected.some((s) => s.name === 'direct' || s.name === 'continuation'),
+    'Use --check-openings with the direct or continuation comparison',
   );
 const reference = new Map<string, PairResult[]>();
 let games = 0;
@@ -138,6 +146,18 @@ for (const { name, ids, pairs, candidate, opponent = 'fair', first = primaryFirs
         }
         if (values['check-openings']) checkDirectPair(r);
       }
+      if (name === 'continuation') {
+        assert.match(r.games[0].commonOpening ?? '', /^[0-9a-f]{16}$/);
+        assert.equal(r.games[1].commonOpening, r.games[0].commonOpening);
+        for (const game of r.games) {
+          const released = id === district ? 4 : 1;
+          assert.equal(game.opening, 'reinforce');
+          assert.equal(game.opponent.policyChoices, 1);
+          assert(game.candidate.accepted >= released && game.opponent.accepted >= released);
+          assert(game.opponent.reviews > 1);
+        }
+        if (values['check-openings']) checkContinuationPair(r);
+      }
       if (candidate === 'fair') {
         const [a, b] = r.games;
         assert.equal(a.digest, b.digest, 'Fair self-match diverged');
@@ -167,6 +187,8 @@ for (const { name, ids, pairs, candidate, opponent = 'fair', first = primaryFirs
     results,
   });
   console.log('Verified', name, rows.length, 'pairs');
+  if (name === 'continuation' && values['check-openings'])
+    console.log('Verified common full state through tick 20 for', 2 * rows.length, 'games');
   if (name === 'direct' && values['check-openings'])
     console.log('Verified identical openings and opponent order digests for', 2 * rows.length, 'games');
 }
