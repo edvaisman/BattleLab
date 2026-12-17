@@ -12,7 +12,7 @@ import { MissionPanel } from './MissionPanel.js';
 import { readLaunch } from './missionLinks.js';
 import { Spectator } from './Spectator.js';
 import { gameMenu, Launcher } from './Launcher.js';
-import { boards, loadGame, newGame } from './battleSetup.js';
+import { loadGame } from './battleSetup.js';
 import {
   ASSUMPTION_METADATA,
   BATTLEFIELD_DIMENSIONS,
@@ -1665,7 +1665,7 @@ async function launch() {
   let start: ScenarioV1 | undefined,
     warning = '';
   try {
-    start = showSetup ? newGame(boards[0], ['default','default'], 'deathmatch') : await readLaunch(url, primary);
+    start = showSetup ? loadGame('v3_contested_ridge') : await readLaunch(url, primary);
   } catch {
     start = primary ? createMission('court') : undefined;
     warning = 'The shared setup is invalid. Load a saved JSON file to recover it.';

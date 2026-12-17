@@ -1,4 +1,5 @@
 import { generalPreferences } from '@battlelab/scenario-schema';
+import { tacticsFor } from './commander.js';
 import { distance2 } from '../numeric.js';
 import { active, canTransfer, free, label, postFor } from './board.js';
 import type { Board, DirectivePlan, Formation, Transfer } from './types.js';
@@ -123,6 +124,16 @@ export function staffPlans(b: Board, transfer: (u: Formation, to: number) => Tra
     const pressure = (attention ? 14 : 0) + (peril ? 16 : 0) + (report ? 8 : 0);
     const serious = !!peril || urgent || blocked || atRisk;
     const event = serious || !!report || attention || opening;
+    // A new sight or loss does not by itself warrant sending the same
+    // formation back and forth. Once the line is engaged, reverse its
+    // stance only for a material change or after the commitment interval.
+    const reversal = (to: 'press' | 'protect') => {
+      const opposite = to === 'protect' ? 'press' : 'protect';
+      const early = open.some((u) => u.lastDuty === opposite && v.tick - u.lastAssigned < p.commitment);
+      if (!early || urgent || blocked) return 0;
+      if (to === 'press') return atRisk && !peril ? 0 : 58;
+      return exposed || tired || report?.cause === 'losses' ? 0 : 58;
+    };
     const wait = (age: number) => (!opening && !serious && age < p.commitment ? 32 : 0);
     const hold = wait(v.tick - latest);
     const costOfRoute = !accessible ? 24 : blocked ? 13 : 0;
@@ -175,7 +186,8 @@ export function staffPlans(b: Board, transfer: (u: Formation, to: number) => Tra
         (supported ? 4 : 0) -
         exposure -
         costOfRoute -
-        (pressing && !blocked ? 65 : 0) -
+        reversal('press') -
+        (pressing ? 65 : 0) -
         (winning && !atRisk ? 10 : 0);
       const defend =
         basis +
@@ -188,9 +200,17 @@ export function staffPlans(b: Board, transfer: (u: Formation, to: number) => Tra
         (winning ? 7 : 0) +
         (supported ? 3 : 0) -
         (atRisk || urgent ? 26 : 0) -
-        (covering && !blocked ? 65 : 0);
-      offer('press', route > 10 ? 'Press the reachable flank' : 'Press the objective', advance);
-      offer('protect', tired || exposed ? 'Shorten the exposed line' : 'Hold with support', defend);
+        reversal('protect') -
+        (covering ? 65 : 0);
+      // Only ask for a changed deployment when at least one legal
+      // implementation exists. A commander may already be covering the
+      // requested ground, or all candidate legs may be committed.
+      const feasible = (id: 'press' | 'protect') =>
+        tacticsFor(b, slot, id, team, new Set()).some((t) => t.orders.length);
+      if (feasible('press'))
+        offer('press', route > 10 ? 'Press the reachable flank' : 'Press the objective', advance);
+      if (feasible('protect'))
+        offer('protect', tired || exposed ? 'Shorten the exposed line' : 'Hold with support', defend);
     }
 
     // Keep the donor viable, avoid breaking a live pair and require time

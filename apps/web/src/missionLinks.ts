@@ -4,6 +4,9 @@ import {
   missionVariant,
   COMMAND_STYLES,
   GENERAL_MODES,
+  isProfile,
+  profileGame,
+  profileBoards,
   RULES_REVISION,
   type GeneralMode,
   commanderName,
@@ -77,13 +80,18 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   if (url.searchParams.has('contest')) {
     if (url.searchParams.get('contest') !== 'points' || !game?.mission)
       throw new Error('Unknown contest rules');
-    prepareContest(game.mission);
+    if (!game.mission.commandRules) prepareContest(game.mission);
     if (!game.mission.scoring) throw new Error('This scenario does not support control points');
   }
   if (url.searchParams.get('layout') === 'spaced') {
     if (game?.mission?.engine !== 'command-v1' || game.mission.revision !== RULES_REVISION)
       throw new Error('This starting layout requires current command rules');
     prepareStartingSpace(game);
+  }
+  const field = url.searchParams.get('field');
+  if (field !== null) {
+    if (game?.mission?.engine !== 'command-v1' || field !== 'profiles-v1') throw new Error('Unknown field rules');
+    game.mission.commandRules=field;
   }
   const modes = url.searchParams.get('generals');
   if (modes === null) return game;
@@ -92,6 +100,7 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   if (game?.mission?.engine !== 'command-v1' || parts.length !== 2 || !valid(parts[0]) || !valid(parts[1]))
     throw new Error('Expected two general modes for a command game');
   game.mission.generals = [parts[0], parts[1]];
+  if(parts.some(isProfile))game.mission.commandRules='profiles-v1';
   return game;
 }
 
@@ -99,6 +108,11 @@ function readReference(url: URL, defaultMission: boolean): ScenarioV1 | undefine
   const q = url.searchParams;
   const id = q.get('mission') ?? (defaultMission ? 'court' : null);
   if (!id || id === 'legacy') return undefined;
+  if (profileBoards.some(b=>b.id===id)) {
+    const seed=q.has('seed') ? Number(q.get('seed')) : undefined;
+    if(seed!==undefined&&(!Number.isSafeInteger(seed)||seed<0||seed>2147483647)) throw new Error('Invalid seed');
+    return profileGame(id,seed);
+  }
   if (!isMissionId(id) && id !== 'siege_10k') {
     const game = extraGame(id, q.get('contest') === 'points' ? 'matched' : 'reference');
     if (!game) throw new Error('Unrecognized mission link');
@@ -194,6 +208,7 @@ export function presetLink(base: string, s: ScenarioV1) {
   root.search = root.hash = '';
   const extra = extraGame(s.id);
   const modes = s.mission?.generals;
+  if (s.mission?.commandRules) root.searchParams.set('field',s.mission.commandRules);
   if (s.mission?.scoring === 'cumulative') root.searchParams.set('contest', 'points');
   // The editor validates before rendering and the menu appends the modes
   // after loading. Compare canonical forms on both paths. Insertion order
@@ -219,6 +234,12 @@ export function presetLink(base: string, s: ScenarioV1) {
     root.searchParams.set('layout', 'spaced');
     return true;
   };
+  if (profileBoards.some(b=>b.id===s.id)) {
+    root.searchParams.set('mission',s.id);
+    root.searchParams.set('seed',String(s.seed));
+    if(modes)root.searchParams.set('generals',modes.join('.'));
+    return matches() ? root.href : null;
+  }
   if (extra) {
     root.searchParams.set('mission', s.id);
     if (modes) root.searchParams.set('generals', modes.join('.'));

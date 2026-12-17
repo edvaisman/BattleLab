@@ -40,7 +40,8 @@ describe('Battle setup', () => {
       if (item.section === 'Classic') expect(s.mission).toBeUndefined();
       else {
         expect(s.mission?.engine, item.id).toBe('command-v1');
-        expect(s.mission?.generals, item.id).toEqual(['fair', 'fair']);
+        if (!s.mission?.commandRules) expect(s.mission?.generals, item.id).toEqual(['fair', 'fair']);
+        else expect(s.mission.generals?.every(m => m.endsWith('-v1')), item.id).toBe(true);
         const restored = await readLaunch(new URL(await missionLink(base, s)));
         expect(serializeScenario(restored!), item.id).toEqual(serializeScenario(s));
       }
@@ -134,7 +135,7 @@ describe('Battle setup', () => {
             expect(g.mission?.kind).toBe(mode === 'authored' ? source.mission?.kind : mode);
             expect(g.mission?.engine).toBe('command-v1');
             expect(g.mission?.revision).toBe(RULES_REVISION);
-            expect(g.mission?.generals).toEqual(['fair', 'fair']);
+            expect(g.mission?.generals).toEqual(source.mission?.generals ?? ['fair', 'fair']);
             expect(g.formations.reduce((n, f) => n + f.count, 0)).toBe(
               sideCount(roster, 0) + sideCount(roster, 1),
             );

@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## General profiles · 17 December 2026
+
+Use [draft #132](https://github.com/edvaisman/BattleLab/pull/132), stacked on #119 at `88b37b4`. The owner review is provisional. `pnpm v3:build` selects the existing setup screen. Open The Contested Ridge with Daring and Disciplined and press Go to watch. Swap Generals keeps both armies in place. Choose Lead before Go to issue player orders. The profile preferences run in the existing rules hierarchy with versioned sight and overlap fixes. Keep the old Fair and neural-v1 comparisons on their original field.
+
+The [qualification protocol](benchmarks/v3/profiles/protocol.md) names the seeds and gates. The review data in `previewForces.ts` keeps the two mixed encounters usable while the #133 and #134 deliveries are pending. Their integration must be rechecked before preserving results as a final comparison. Do not publish this review over the released game.
+
 ## Neural General · 17 December 2026
 
 [Draft #99](https://github.com/edvaisman/BattleLab/pull/99) is stacked on #91. The first trained actor is opt-in. Preserve Fair as the default and keep V2.1 and legacy games intact. A player can select Neural v1 in Mission → Setup or set one entry of the command game's general pair to `neural-v1`. The actor runs in the same local and Worker game loops. It ranks game plans. It receives the Fair view and the legal alternatives. Keep private observations, opponent internals, future commands, reward calculation and sampling out of the player inference path.

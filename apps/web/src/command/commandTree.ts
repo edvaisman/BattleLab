@@ -1,5 +1,5 @@
 import { taskNames, wardNames, type BattleSimulation, type MissionState } from '@battlelab/simulation-core';
-import { DRILLS, type ArmyId } from '@battlelab/scenario-schema';
+import { generalLabels, isProfile, DRILLS, type ArmyId } from '@battlelab/scenario-schema';
 
 type General = NonNullable<MissionState['generalDecision']>['sides'][number];
 type Chain = NonNullable<General['chain']>;
@@ -45,6 +45,7 @@ const tactics = {
 };
 const numberOf = (n: number, noun: string) => n + ' ' + noun + (n === 1 ? '' : 's');
 export function chainLabel(mode: string, fallback = false) {
+  if (isProfile(mode)) return generalLabels[mode].name + ' · ' + generalLabels[mode].alias;
   if (mode === 'command-rules') return 'Commanders · Rules';
   if (mode === 'neural-v2')
     return fallback ? 'Neural v2 unavailable · Command rules' : 'Neural v2 · Commanders';

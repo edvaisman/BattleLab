@@ -87,7 +87,31 @@ export function audit(
   const game = loadGame(id)!;
   game.seed = seed;
   game.mission!.generals = modes;
-  const w = new BattleSimulation(game, false, undefined, undefined, options.policy, checkReview);
+  const w = new BattleSimulation(game, false, undefined, undefined, options.policy, () =>
+    auditLog.checkReview(),
+  );
+  const m = w.mission!;
+  const auditLog = observeCommand(w);
+  const limit = options.limit ?? m.spec.seconds * 20;
+  while (w.winnerArmyId < 0 && w.tick < limit) {
+    if (options.manual && (w.tick === 119 || w.tick === 219)) {
+      for (const side of sides) {
+        const index = w.formations.find((f) => f.armyId === side)!.index;
+        assert(m.queue(w, index, w.tick === 119 ? 'hold' : 'release'));
+      }
+    }
+    w.step();
+    auditLog.step();
+  }
+  if (!options.limit) assert(w.winnerArmyId >= 0 && m.current.score.reason);
+  const { records: _detail, ...report } = auditLog.finish();
+  return { id, seed, modes, ...report };
+}
+
+/** Share the original order, role and membership checks with offline profile
+ * traces. Construct this after loading any checkpoint so the state is current. */
+export function observeCommand(w: BattleSimulation) {
+  const { id, seed } = w.scenario;
   const m = w.mission!,
     s = m.current;
   const tracker = new OrderExecutionTracker();
@@ -178,31 +202,23 @@ export function audit(
       }
     }
   }
-  const limit = options.limit ?? m.spec.seconds * 20;
-  while (w.winnerArmyId < 0 && w.tick < limit) {
-    if (options.manual && (w.tick === 119 || w.tick === 219)) {
-      for (const side of sides) {
-        const index = w.formations.find((f) => f.armyId === side)!.index;
-        assert(m.queue(w, index, w.tick === 119 ? 'hold' : 'release'));
-      }
-    }
-    w.step();
+  function step() {
     const units = positions(w);
     tracker.stepTick(w.tick, units, zoneQuorum(s.score));
   }
-  if (!options.limit) assert(w.winnerArmyId >= 0 && s.score.reason);
-  tracker.finish(w.tick, positions(w));
-  assert.equal(counts.changes, tracker.getRecords().length);
-  return {
-    id,
-    seed,
-    modes,
-    tick: w.tick,
-    winner: w.winnerArmyId,
-    digest: w.getStateDigest(),
-    counts,
-    sizes: [...sizes].sort((a, b) => a - b),
-    methods,
-    execution: sides.map((i) => tracker.getSideSummary(i)),
-  };
+  function finish() {
+    tracker.finish(w.tick, positions(w));
+    assert.equal(counts.changes, tracker.getRecords().length);
+    return {
+      tick: w.tick,
+      winner: w.winnerArmyId,
+      digest: w.getStateDigest(),
+      counts,
+      sizes: [...sizes].sort((a, b) => a - b),
+      methods,
+      records: tracker.getRecords(),
+      execution: sides.map((i) => tracker.getSideSummary(i)),
+    };
+  }
+  return { checkReview, step, finish };
 }

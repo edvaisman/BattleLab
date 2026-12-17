@@ -1,0 +1,65 @@
+import { validateScenario } from './validation.js';
+import { createMission } from './missions.js';
+import { contestedRidge, mixedCrossing } from './previewForces.js';
+import type { ScenarioV1 } from './types.js';
+
+/** Enlarge only the mounted team. The same four defending teams, their
+ * stock, equipment, support, time limit and banner all come from Relay. */
+export function atTheBanner(n: 250 | 1000, seed = n === 250 ? 18120000 : 18130000): ScenarioV1 {
+  const game = createMission('relay', { opponent: 'mounted', opponents: n });
+  game.id = 'v3_banner_' + n;
+  game.seed = seed;
+  game.mission!.engine = 'command-v1';
+  game.mission!.commandRules = 'profiles-v1';
+  game.mission!.generals = ['maneuvering-v1', 'disciplined-v1'];
+  return game;
+}
+
+export const profileBoards = [
+  {
+    id: 'v3_contested_ridge',
+    name: 'The Contested Ridge',
+    detail: 'Mixed forces · 3,000',
+    scenario: 'Ridge control',
+  },
+  {
+    id: 'v3_mixed_crossing',
+    name: 'Mixed Crossing',
+    detail: 'River approaches · 3,000',
+    scenario: 'Crossing control',
+  },
+  {
+    id: 'v3_banner_250',
+    name: 'Forty at the banner · 250',
+    detail: 'Open field · 290',
+    scenario: 'Forty against 250',
+  },
+  {
+    id: 'v3_banner_1000',
+    name: 'Forty at the banner · 1,000',
+    detail: 'Open field · 1,040',
+    scenario: 'Forty against 1,000',
+  },
+] as const;
+function authored(id: string, seed?: number) {
+  switch (id) {
+    case 'v3_contested_ridge':
+      return contestedRidge(seed ?? 18100000);
+    case 'v3_mixed_crossing':
+      return mixedCrossing(seed ?? 18110000);
+    case 'v3_banner_250':
+      return atTheBanner(250, seed);
+    case 'v3_banner_1000':
+      return atTheBanner(1000, seed);
+  }
+  return undefined;
+}
+
+/** Keep the launcher, headless fixtures and direct links on one portable representation. */
+export function profileGame(id: string, seed?: number) {
+  const raw = authored(id, seed);
+  if (!raw) return undefined;
+  const checked = validateScenario(raw);
+  if (!checked.ok || !checked.value) throw Error(checked.errors.join(' '));
+  return checked.value;
+}

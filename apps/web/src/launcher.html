@@ -43,7 +43,17 @@
     <div class="launch-line"><span>02</span> Sides <button type="button" id="launch-reset" hidden>Reset sides</button></div>
     <label class="launch-side"><i aria-hidden="true"></i><select id="launch-side0" aria-label="First side"></select></label>
     <label class="launch-side"><i aria-hidden="true"></i><select id="launch-side1" aria-label="Second side"></select></label>
-    <label class="launch-line" for="launch-mode"><span>03</span> Scenario <small>Optional</small></label>
+    <div class="launch-line"><span>03</span> Generals <button id="launch-swap" type="button">Swap Generals</button></div>
+    <div class="launch-generals">
+      <label><span id="launch-label0">Side A</span><select id="launch-general0" aria-label="Side A general"></select></label>
+      <label><span id="launch-label1">Side B</span><select id="launch-general1" aria-label="Side B general"></select></label>
+    </div>
+    <details id="launch-approaches" hidden>
+      <summary>Command preferences</summary>
+      <div id="launch-hint0"></div><div id="launch-hint1"></div>
+      <small>Fictional styles. The same equipment and rules apply to both sides.</small>
+    </details>
+    <label class="launch-line" for="launch-mode"><span>04</span> Objective</label>
     <select id="launch-mode" aria-label="Optional scenario"></select>
     <p id="launch-rule" aria-live="polite"></p>
     <div id="launch-deploy-panel" hidden></div>

@@ -10,3 +10,6 @@ export * from './profiles.js';
 export * from './equipment.js';
 
 export * from './generalProfiles.js';
+
+export * from './profileGames.js';
+export * from './previewForces.js';
