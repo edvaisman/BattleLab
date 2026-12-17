@@ -2,6 +2,7 @@ import { blockAt } from '@battlelab/terrain';
 import type { PlannedAssignment } from '../armyGeneral.js';
 import { distance2 } from '../numeric.js';
 import { free, label, postFor, ranged } from './board.js';
+import { reliefCandidate } from './coordination.js';
 import type { Board, Directive, Formation, Method, Tactic, TacticPlan } from './types.js';
 
 const line = (u: Formation) => !u.mounted && !ranged(u);
@@ -186,17 +187,36 @@ export function tacticsFor(
     v.kind !== 'occupation' &&
     distance2(fresh.x - fatigued.x, fresh.z - fatigued.z) > 8
   ) {
+    const dir = side(fatigued);
+    const bound = (val: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, val));
+    const rx = fatigued.x;
+    const rz =
+      reliefCandidate && profileRules
+        ? bound(
+            fatigued.z + dir * Math.min(7, Math.max(4, zone.radius * 0.08)),
+            zone.z - zone.radius * 0.88,
+            zone.z + zone.radius * 0.88,
+          )
+        : fatigued.z;
+    const fx =
+      reliefCandidate && profileRules
+        ? bound(
+            fatigued.x * 0.85 + zone.x * 0.15,
+            zone.x - zone.radius * 0.82,
+            zone.x + zone.radius * 0.82,
+          )
+        : zone.x;
+    const fz =
+      reliefCandidate && profileRules
+        ? bound(
+            fatigued.z + dir * Math.min(18, Math.max(12, zone.radius * 0.25)),
+            zone.z - zone.radius * 0.85,
+            zone.z + zone.radius * 0.85,
+          )
+        : zone.z + dir * zone.radius * 0.72;
     offer('rotate', 'Cover a tired unit until its replacement arrives', trouble ? 34 : 10, [
-      order(fresh, fatigued.x, fatigued.z, 'Relieve the front', undefined, fatigued, 'relieve'),
-      order(
-        fatigued,
-        zone.x,
-        zone.z + side(fatigued) * zone.radius * 0.72,
-        'Rebuild after the handover',
-        'rest',
-        fresh,
-        'rally',
-      ),
+      order(fresh, rx, rz, 'Relieve the front', undefined, fatigued, 'relieve'),
+      order(fatigued, fx, fz, 'Rebuild after the handover', 'rest', fresh, 'rally'),
     ]);
   }
   // Retain commitments between changes in mission, readiness or local

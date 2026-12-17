@@ -3,7 +3,7 @@ import { screen } from './support.js';
 import { turnLeg } from './turn.js';
 import { passageLeg } from './passage.js';
 import { doctrine, UNIT_CATALOG, type Mission } from '@battlelab/scenario-schema';
-import { replacementReady } from './chain/coordination.js';
+import { reliefCandidate, replacementReady } from './chain/coordination.js';
 import { movementArea, ready } from './assignment.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
@@ -164,11 +164,38 @@ export function planTactic(
         v.reliefArrived = tick;
         note(s, tick, f.index, 'revision', 'Relief reached the line · handing over', undefined, a.partner);
       }
+      if (reliefCandidate && profileRules) {
+        const atPost = distance2(x - a.x, z - a.z) < 8;
+        const clearAndTired = !o.pressured && range > 12 && o.energy < 0.45;
+        if (atPost || clearAndTired) {
+          if (legal(o, 'recover') && (o.energy < 0.65 || v.stress > 0.15))
+            return choose('recover', 'Relieved · recover readiness', x, z, f.facing, 60);
+          return choose('hold', 'Relieved · rebuilding readiness', x, z, normal, 32);
+        }
+        return choose('join', 'Relief in position · fall back to assigned post', a.x, a.z, heading(a.x - x, a.z - z), 28);
+      }
       if (distance2(x - a.x, z - a.z) < 6 && !front) return choose('hold', 'Relieved · rebuilding readiness');
       return choose('join', 'Relief in position · fall back to assigned post');
     }
     if(profileRules && front && legal(o,'guard')) return choose('guard','Cover until relief arrives',x,z,normal,32);
     if (!front||profileRules) return choose('hold', 'Cover until relief arrives', x, z);
+  }
+  if (
+    reliefCandidate &&
+    profileRules &&
+    a.task === 'relieve' &&
+    linked &&
+    !v.urgent &&
+    s.groups[a.partner].field!.order.task === 'rally' &&
+    !s.groups[a.partner].field!.handedOver &&
+    replacementReady(w, s, f.index)
+  ) {
+    const tx = partner.centroidX;
+    const tz = clamp(partner.centroidZ + home * 4, zone.z - zone.radius * 0.88, zone.z + zone.radius * 0.88);
+    const atRelief = distToPartner < 11.5 || distance2(x - a.x, z - a.z) < 7.5;
+    const pinned = o.pressured && range < 3.5 && v.stress > 0.28;
+    if (!atRelief && !pinned)
+      return choose('join', 'Move to relieve ' + partner.name, tx, tz, heading(tx - x, tz - z), 28);
   }
   if (zone.ward && g.released) {
     // Enter the assigned neighborhood before reacting to unrelated sightings.

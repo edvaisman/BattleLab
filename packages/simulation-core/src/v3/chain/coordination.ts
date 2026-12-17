@@ -5,6 +5,13 @@ import { inZone } from '../objective.js';
 import { request } from '../schedule.js';
 import type { MissionState } from '../state.js';
 
+/** Opt-in gate for the relief rendezvous and recovery candidate so the
+ * 52295ed baseline remains bit-for-bit reproducible by default. */
+export let reliefCandidate = false;
+export function setReliefCandidate(enabled: boolean) {
+  reliefCandidate = enabled;
+}
+
 /** Use the same readiness threshold when retaining a relief pair and when
  * allowing the original formation to give up its position. */
 export function replacementReady(w: BattleSimulation, s: MissionState, j: number) {
