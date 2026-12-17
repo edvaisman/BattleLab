@@ -86,6 +86,34 @@ class CommandLearning(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'No non-tied'):
                 fit(reference[name], dataset, torch.arange(3), torch.arange(3, 6))
 
+    def test_rotation_report_rejects_unmatched_openings(self):
+        from copy import deepcopy
+        from training_report import compare_rotation, describe
+        row = dict(step=1, before='shared', choices={'general/press': 1, 'commander/drive': 2},
+                   matches=[['v3_district', 100, 2111, 1, 'alone', True],
+                            ['neon_salt_plain_standard', 101, 3410, 0, 'capture', False]],
+                   fixtures=[['fair', 1, '4'*16], [None, None, None]],
+                   general=dict(decisions=1, entropy=.2, max_logit_error=2e-6),
+                   commander=dict(decisions=2, entropy=.1, max_logit_error=3e-6))
+        metrics = describe([row])
+        self.assertEqual(metrics['opponents'], {'fair':1, 'self':1})
+        self.assertEqual(metrics['matched'], {'fair':1})
+        self.assertEqual(metrics['ticks'], 5521)
+        self.assertEqual(metrics['policies']['commander']['choices'], {'drive':2})
+        test = deepcopy(row)
+        test['matches'][1][3] = 2
+        self.assertEqual(compare_rotation([row], [test])['first_batch']['different_winner'], 1)
+        test['fixtures'][0][2] = '6'*16
+        with self.assertRaisesRegex(ValueError, 'opening mismatch'):
+            compare_rotation([row], [test])
+        test = deepcopy(row)
+        test['matches'][1][1] = 102
+        with self.assertRaisesRegex(ValueError, 'Unpaired'):
+            compare_rotation([row], [test])
+        row['general']['max_logit_error'] = float('nan')
+        with self.assertRaisesRegex(ValueError, 'inference drift'):
+            describe([row])
+
     def test_league_ledger(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'league'
