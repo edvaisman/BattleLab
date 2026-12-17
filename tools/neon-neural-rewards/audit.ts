@@ -23,6 +23,7 @@ import {
   type Observation,
   type Sampler,
 } from '../../packages/simulation-core/src/v3/neural/network.js';
+import { SeededRng } from '../../packages/simulation-core/src/rng.js';
 import rawModel from '../../packages/simulation-core/src/v3/neural/weights.json';
 
 const WEIGHTS_PATH = fileURLToPath(
@@ -67,6 +68,7 @@ export interface SeatCreditSummary {
   undiscountedSum: number;
   uncreditedBeforeFirst: number;
   creditedAfterLast: number;
+  transitions: { tick: number; sampled: number; choices: number; reward: number; calculated: number }[];
   discountedReturnFromFirst: number | null;
   expectedUndiscountedFromPotential: number;
 }
@@ -98,12 +100,9 @@ export function getRewardsWeightsSha256(): string {
   return createHash('sha256').update(readFileSync(WEIGHTS_PATH)).digest('hex');
 }
 
-export function invokeRolloutWorker(
-  id: string,
-  seed: number,
-  sampleSeed: number,
-): WorkerRollout {
+export function invokeRolloutWorker(id: string, seed: number, sampleSeed: number): WorkerRollout {
   assert(seed >= 15_400_000 && seed <= 15_409_999, `Seed ${seed} outside PR #108 range 15400000..15409999`);
+  assert(Number.isSafeInteger(sampleSeed) && sampleSeed >= 15_400_000 && sampleSeed <= 15_409_999);
   const request = { id, seed, sampleSeed, model: rawModel };
   const output = spawnSync(process.execPath, ['--import', 'tsx', 'tools/neural/rollout.ts'], {
     input: JSON.stringify(request) + '\n',
@@ -113,22 +112,27 @@ export function invokeRolloutWorker(
   });
   assert.ifError(output.error);
   assert.equal(output.status, 0, output.stderr);
-  return JSON.parse(output.stdout) as WorkerRollout;
+  const result = JSON.parse(output.stdout) as WorkerRollout;
+  assert.equal(result.id, id);
+  assert.equal(result.seed, seed);
+  return result;
 }
 
 function maxAbsDiff(a: number[], b: number[]): number {
   if (a.length !== b.length) return Infinity;
   let m = 0;
   for (let i = 0; i < a.length; i++) {
+    if (!Number.isFinite(a[i]) || !Number.isFinite(b[i])) return Infinity;
     const d = Math.abs(a[i] - b[i]);
     if (d > m) m = d;
   }
   return m;
 }
 
-/** Learner's gap-dependent discounted return at decision 0:
+/** Diagnostic discounted sum using the learner's gap-dependent gamma.
+ *  The actual critic targets also use value bootstrapping and GAE (lambda=0.96).
  *  G_j = r_j + (0.995 ** ((t_{j+1} - t_j) / 100)) * G_{j+1}  (tools/neural/train.py:111-112). */
-function learnerDiscountedReturn(rows: WorkerTransition[]): number | null {
+function discountedRewardSum(rows: WorkerTransition[]): number | null {
   if (rows.length === 0) return null;
   let g = 0;
   for (let j = rows.length - 1; j >= 0; j--) {
@@ -143,15 +147,13 @@ function learnerDiscountedReturn(rows: WorkerTransition[]): number | null {
   return g;
 }
 
-export function verifyRolloutAgainstReplay(
-  rollout: WorkerRollout,
-  sampleSeed: number,
-): RolloutAuditResult {
+export function verifyRolloutAgainstReplay(rollout: WorkerRollout, sampleSeed: number): RolloutAuditResult {
   const setup = loadGame(rollout.id);
   assert(setup?.mission?.engine === 'command-v1', `Unknown board: ${rollout.id}`);
   setup.mission.generals = ['neural-v1', 'neural-v1'];
   setup.seed = rollout.seed;
 
+  const streams = [0, 1].map((side) => new SeededRng('self-play/' + sampleSeed + '/' + side));
   const cursor: [number, number] = [0, 0];
   const reconstructedRewards: [number[], number[]] = [[], []];
   const uncreditedBeforeFirst: [number, number] = [0, 0];
@@ -188,6 +190,17 @@ export function verifyRolloutAgainstReplay(
         actual: plans.length,
       });
     }
+    // Reconstruct the categorical draw independently with a cumulative
+    // distribution. A wrong seed or swapped stream would otherwise go
+    // unnoticed when replay simply accepts the worker's recorded actions.
+    const high = Math.max(...result.logits);
+    const masses = result.logits.map((x) => Math.exp(x - high));
+    const cutoff = streams[side].next() * masses.reduce((s, x) => s + x, 0);
+    let total = 0;
+    const found = masses.findIndex((m) => (total += m) >= cutoff);
+    const draw = found < 0 ? masses.length - 1 : found;
+    if (row.action !== draw)
+      recordMismatch({ side, index: idx, tick, field: 'sampledAction', expected: draw, actual: row.action });
     if (digestState(obs) !== digestState(row.obs)) {
       recordMismatch({
         side,
@@ -201,7 +214,14 @@ export function verifyRolloutAgainstReplay(
     const logitErr = maxAbsDiff(result.logits, row.logits);
     if (logitErr > maxLogitAbsError) maxLogitAbsError = logitErr;
     if (logitErr > 1e-12) {
-      recordMismatch({ side, index: idx, tick, field: 'logits', expected: row.logits, actual: result.logits });
+      recordMismatch({
+        side,
+        index: idx,
+        tick,
+        field: 'logits',
+        expected: row.logits,
+        actual: result.logits,
+      });
     }
     const memErr = maxAbsDiff(memory, row.memory);
     if (memErr > maxMemoryAbsError) maxMemoryAbsError = memErr;
@@ -210,7 +230,8 @@ export function verifyRolloutAgainstReplay(
     }
 
     reconstructedRewards[side].push(0);
-    return { ...result, index: row.action };
+    const valid = Number.isSafeInteger(row.action) && row.action >= 0 && row.action < plans.length;
+    return { ...result, index: valid ? row.action : draw };
   };
 
   const w = new BattleSimulation(setup, false, undefined, replaySampler);
@@ -256,7 +277,14 @@ export function verifyRolloutAgainstReplay(
   }
 
   if (w.tick !== rollout.ticks) {
-    recordMismatch({ side: -1, index: -1, tick: w.tick, field: 'ticks', expected: rollout.ticks, actual: w.tick });
+    recordMismatch({
+      side: -1,
+      index: -1,
+      tick: w.tick,
+      field: 'ticks',
+      expected: rollout.ticks,
+      actual: w.tick,
+    });
   }
   if (w.winnerArmyId !== rollout.winner) {
     recordMismatch({
@@ -294,7 +322,8 @@ export function verifyRolloutAgainstReplay(
     for (let j = 0; j < rollout.paths[side].length; j++) {
       const expected = reconstructedRewards[side][j] ?? NaN;
       const actual = rollout.paths[side][j].reward;
-      const err = Math.abs(expected - actual);
+      const err =
+        Number.isFinite(expected) && Number.isFinite(actual) ? Math.abs(expected - actual) : Infinity;
       if (err > maxRewardAbsError) maxRewardAbsError = err;
       if (err > 1e-12) {
         recordMismatch({
@@ -318,11 +347,22 @@ export function verifyRolloutAgainstReplay(
     }
     const undiscountedSum = rows.reduce((s, r) => s + r.reward, 0);
     const totalSigned = side === 0 ? finalPotential + terminalPrize : -(finalPotential + terminalPrize);
-    const disc = learnerDiscountedReturn(rows);
+    const disc = discountedRewardSum(rows);
+    if (!firstMismatch) {
+      assert(Math.abs(totalSigned - uncreditedBeforeFirst[side] - undiscountedSum) < 1e-12);
+      assert(Math.abs((rows.at(-1)?.reward ?? 0) - creditedAfterLast[side]) < 1e-12);
+    }
     return {
       side,
       decisions: rows.length,
       emptyPath: rows.length === 0,
+      transitions: rows.map((r, j) => ({
+        tick: r.tick,
+        sampled: r.action,
+        choices: r.logits.length,
+        reward: r.reward,
+        calculated: reconstructedRewards[side][j],
+      })),
       firstTick: rows[0]?.tick ?? null,
       lastTick: rows.at(-1)?.tick ?? null,
       maxGapTicks: maxGap,
@@ -334,9 +374,7 @@ export function verifyRolloutAgainstReplay(
     };
   }) as [SeatCreditSummary, SeatCreditSummary];
 
-  const undiscountedZeroSumGap = Number(
-    (seats[0].undiscountedSum + seats[1].undiscountedSum).toFixed(9),
-  );
+  const undiscountedZeroSumGap = Number((seats[0].undiscountedSum + seats[1].undiscountedSum).toFixed(9));
   const discountedZeroSumGap =
     seats[0].discountedReturnFromFirst !== null && seats[1].discountedReturnFromFirst !== null
       ? Number((seats[0].discountedReturnFromFirst + seats[1].discountedReturnFromFirst).toFixed(9))

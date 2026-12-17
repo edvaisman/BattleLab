@@ -12,6 +12,8 @@ import {
 } from './audit.js';
 
 const weightsSha256 = getRewardsWeightsSha256();
+assert.equal(weightsSha256, '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90');
+let wrongSeed;
 
 const CASES = [
   { id: 'neon_salt_plain_standard', seed: 15_400_000, sampleSeed: 15_400_900 },
@@ -30,7 +32,11 @@ for (let i = 0; i < CASES.length; i++) {
   const c = CASES[i];
   const rollout = invokeRolloutWorker(c.id, c.seed, c.sampleSeed);
   const audit = verifyRolloutAgainstReplay(rollout, c.sampleSeed);
-  assert.equal(audit.exactMatch, true, `Replay mismatch on ${c.id} seed ${c.seed}: ${JSON.stringify(audit.firstMismatch)}`);
+  assert.equal(
+    audit.exactMatch,
+    true,
+    `Replay mismatch on ${c.id} seed ${c.seed}: ${JSON.stringify(audit.firstMismatch)}`,
+  );
   results.push(audit);
 
   if (i === 0) {
@@ -38,6 +44,8 @@ for (let i = 0; i < CASES.length; i++) {
     const dupAudit = verifyRolloutAgainstReplay(dup, c.sampleSeed);
     duplicateMatch = audit.trajectoryDigest === dupAudit.trajectoryDigest && dupAudit.exactMatch;
     assert.equal(duplicateMatch, true, 'Duplicate worker rollout diverged');
+    wrongSeed = verifyRolloutAgainstReplay(rollout, c.sampleSeed + 1).firstMismatch;
+    assert.equal(wrongSeed?.field, 'sampledAction');
     negativeControlResult = runNegativeRewardControl(rollout, c.sampleSeed);
     assert.equal(negativeControlResult.caughtMutation, true, 'Negative reward swap control was not caught');
   }
@@ -48,6 +56,7 @@ console.log(
     {
       weightsSha256,
       duplicateMatch,
+      wrongSeed,
       negativeControl: negativeControlResult,
       games: results,
     },

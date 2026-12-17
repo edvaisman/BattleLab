@@ -26,10 +26,12 @@ describe('PR #108 self-play reward timing and terminal credit audit', () => {
     expect(audit1.trajectoryDigest).toBe(audit2.trajectoryDigest);
     expect(Math.abs(audit1.undiscountedZeroSumGap)).toBeLessThan(1e-9);
 
+    const wrongSeed = verifyRolloutAgainstReplay(r1, 15_400_901);
+    expect(wrongSeed.firstMismatch?.field).toBe('sampledAction');
     const neg = runNegativeRewardControl(r1, 15_400_900);
     expect(neg.caughtMutation).toBe(true);
     expect(neg.firstMismatch?.field).toBe('reward');
-  }, 30_000);
+  }, 60_000);
 
   it('reconstructs non-point-scoring rewards cleanly on v3_court', () => {
     const rollout = invokeRolloutWorker('v3_court', 15_400_000, 15_400_920);
@@ -37,6 +39,8 @@ describe('PR #108 self-play reward timing and terminal credit audit', () => {
 
     expect(audit.exactMatch).toBe(true);
     expect(audit.pointScoring).toBe(false);
+    expect(audit.seats[1].uncreditedBeforeFirst).toBeCloseTo(0.01875, 10);
+    expect(audit.undiscountedZeroSumGap).toBeCloseTo(-0.01875, 10);
     expect(audit.maxRewardAbsError).toBeLessThan(1e-12);
-  }, 30_000);
+  }, 60_000);
 });
