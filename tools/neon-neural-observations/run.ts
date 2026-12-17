@@ -1,47 +1,39 @@
-/** Development probe for the actual inputs to the recurrent policy. */
+/** Development probe and full boundary audit for the actual inputs to the recurrent policy. */
 import assert from 'node:assert/strict';
-import { BattleSimulation, digestState } from '@battlelab/simulation-core';
-import { loadGame } from '../../apps/web/src/battleSetup.js';
-import { greedy, parseModel, type Sampler } from '../../packages/simulation-core/src/v3/neural/network.js';
-import weights from '../../packages/simulation-core/src/v3/neural/weights.json';
+import { runFullObservationAudit } from './audit.js';
 
-const model = parseModel(weights);
-function capture(received?: number) {
-  const setup = loadGame('neon_salt_plain_standard')!;
-  setup.seed = 15000000;
-  setup.mission!.generals = ['neural-v1', 'fair'];
-  const records: unknown[] = [];
-  const sampler: Sampler = (side, tick, input, memory, plans) => {
-    const selected = greedy(model, input, memory);
-    records.push({
-      side,
-      tick,
-      plans,
-      features: digestState(input),
-      logits: digestState(selected.logits),
-      state: digestState(selected.memory),
-    });
-    return selected;
-  };
-  const world = new BattleSimulation(setup, false, undefined, sampler);
-  if (received)
-    world.mission!.current.pendingReports[0] = {
-      army: 0,
-      source: 0,
-      post: 0,
-      tick: 0,
-      received,
-      x: 4,
-      z: 8,
-      front: { x: 4, z: 8, span: 15, facing: 0, engaged: false },
-    };
-  while (world.tick < 20) world.step();
-  assert.equal(records.length, 1);
-  return records[0];
+const seed = Number(process.argv[2] ?? 15000000);
+const summary = runFullObservationAudit(seed);
+
+for (const r of summary.reportLifecycle) {
+  assert.equal(r.cleanMatchesInTransit, true, `in-transit report leaked on ${r.boardId} side ${r.side}`);
+  assert.equal(r.deliveredChangesFeatures, true, `delivered report did not change features on ${r.boardId} side ${r.side}`);
+  assert.equal(r.deliveredChangesLogits, true, `delivered report did not change logits on ${r.boardId} side ${r.side}`);
+  assert.equal(r.deliveredChangesMemory, true, `delivered report did not change memory on ${r.boardId} side ${r.side}`);
+  assert.equal(r.expiredMatchesCleanAtBoundary, true, `expired report leaked at boundary on ${r.boardId} side ${r.side}`);
+  assert.equal(r.almostExpiredStillDelivered, true, `age-119 report dropped early on ${r.boardId} side ${r.side}`);
 }
-const clean = capture(),
-  pending = capture(21),
-  delivered = capture(20);
-assert.deepEqual(clean, pending);
-assert.notDeepEqual(clean, delivered);
-console.log({ clean, pending, delivered });
+
+for (const d of summary.dispatchStaleness) {
+  assert.equal(d.inTransitMatchesClean, true, `in-transit dispatch leaked on ${d.boardId} side ${d.side}`);
+  assert.equal(d.deliveredChangesFeatures, true, `delivered dispatch did not change features on ${d.boardId} side ${d.side}`);
+  assert.equal(d.expiredMatchesClean, true, `expired dispatch leaked on ${d.boardId} side ${d.side}`);
+  assert.equal(d.staleAfterLockMatchesLockedClean, true, `locked-source dispatch leaked on ${d.boardId} side ${d.side}`);
+  assert.equal(d.staleAfterReassignmentMatchesClean, true, `reassigned-source dispatch leaked on ${d.boardId} side ${d.side}`);
+  assert.equal(d.otherSideDispatchMatchesClean, true, `other-side dispatch leaked on ${d.boardId} side ${d.side}`);
+}
+
+for (const h of summary.hiddenEnemyMovement) {
+  assert.equal(h.policyInvariant, true, `hidden enemy movement leaked on ${h.boardId} side ${h.side}`);
+  assert.equal(h.leakyObserverCaughtLeak, true, `leaky observer control failed on ${h.boardId} side ${h.side}`);
+}
+
+for (const rr of summary.recoveryAndReplay) {
+  assert.equal(rr.duplicateControlIdentical, true, `duplicate control diverged on ${rr.boardId} side ${rr.side}`);
+  assert.equal(rr.checkpointRecoveryIdentical, true, `checkpoint recovery diverged on ${rr.boardId} side ${rr.side}`);
+  assert.equal(rr.portableReplayIdentical, true, `portable replay diverged on ${rr.boardId} side ${rr.side}`);
+  assert.equal(rr.postRecoveryHiddenMoveInvariant, true, `post-recovery hidden enemy move leaked on ${rr.boardId} side ${rr.side}`);
+  assert.equal(rr.finalStateDigestMatch, true, `final state digest diverged on ${rr.boardId} side ${rr.side}`);
+}
+
+console.log(JSON.stringify(summary, null, 2));
