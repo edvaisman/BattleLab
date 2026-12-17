@@ -10,6 +10,41 @@ from freeze import verify, frozen
 
 
 class CommandLearning(unittest.TestCase):
+    def test_demos_transfer_and_tamper_detection(self):
+        from demos import generate
+        from distill import read_demos, train
+        from learn import Actor, initialize, WIDTHS
+        import torch
+        with tempfile.TemporaryDirectory() as tmp:
+            data, models = (Path(tmp)/p for p in ('data', 'models'))
+            # Exercise the real worker, including both seats, noise and a
+            # whole validation block. Keep complete-game work out of Vitest.
+            generate(data, workers=2, blocks=2)
+            index = (data/'index.json').read_bytes()
+            generate(data, workers=1, blocks=2)
+            self.assertEqual(index, (data/'index.json').read_bytes())
+            bad = json.loads(index)
+            bad[0]['sha256'] = ''
+            with self.assertRaisesRegex(ValueError, 'checksum'):
+                read_demos(data, bad)
+            train(data, models, seed=242, epochs=2, held=12)
+            actors = torch.nn.ModuleDict({k: Actor(h) for k, h in WIDTHS.items()})
+            policy = models/'teacher.pt'
+            checksum = initialize(actors, policy)
+            self.assertEqual(checksum, json.loads((models/'report.json').read_text())['sha256'])
+            run = Path(tmp)/'fit'
+            cmd = [sys.executable,'-B','tools/command-chain/learn.py','--curriculum','quick',
+                   '--first','7105000','--seed','242','--batch','4','--steps','1',
+                   '--workers','1','--out',str(run),'--init',str(policy)]
+            subprocess.run(cmd, check=True)
+            self.assertEqual(verify(run,0).read_bytes(), (models/'policy.json').read_bytes())
+            self.assertNotEqual(verify(run,1).read_bytes(), (models/'policy.json').read_bytes())
+            saved = torch.load(policy, weights_only=True)
+            saved['actors']['general.logit.bias'][0] += 1
+            torch.save(saved, policy)
+            with self.assertRaisesRegex(ValueError, 'checksum'):
+                initialize(actors, policy)
+
     def test_workers_resume_and_consistency(self):
         with tempfile.TemporaryDirectory() as tmp:
             a, b = (Path(tmp) / name for name in ('restarted', 'continuous'))

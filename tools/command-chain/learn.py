@@ -78,6 +78,18 @@ def batches(args, step, policy, schedule):
     return chunks
 
 
+def initialize(actors, path):
+    """Transfer the two demonstrator policies, never their optimizer state."""
+    checkpoint = torch.load(path, weights_only=True, map_location='cpu')
+    actors.load_state_dict(checkpoint['actors'], strict=True)
+    checksum = digest(encode(bundle(actors)))
+    if checkpoint['sha256'] != checksum or checkpoint['config']['width'] != WIDTHS:
+        raise ValueError('Initial policy checksum or architecture mismatch')
+    if any(not torch.isfinite(x).all() for x in actors.parameters()):
+        raise ValueError('Non-finite teacher parameter')
+    return checksum
+
+
 def train(args):
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
@@ -87,7 +99,9 @@ def train(args):
     optim = {k: torch.optim.Adam(m.parameters(), lr=args.lr) for k, m in actors.items()}
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
-    conf = {k: v for k, v in vars(args).items() if k not in ('steps', 'workers', 'out', 'resume')}
+    conf = {k: v for k, v in vars(args).items() if k not in ('steps', 'workers', 'out', 'resume', 'init')}
+    if args.init is not None:
+        conf['init_sha256'] = initialize(actors, args.init)
     conf.update(widths=WIDTHS, schedule=CURRICULA[args.curriculum], version=2)
     start = 0
     if args.resume:
@@ -146,6 +160,7 @@ def train(args):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--init', type=Path, help='Optional teacher.pt from distill.py, also required on resume')
     p.add_argument('--steps', type=int, default=100)
     p.add_argument('--batch', type=int, default=48)
     p.add_argument('--epochs', type=int, default=5)

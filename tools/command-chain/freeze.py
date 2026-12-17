@@ -40,7 +40,7 @@ def verify(folder, step):
     boards = config['schedule']
     path = lambda i: folder / f'policy-{i:04d}.json'
     previous = sha(path(0).read_bytes())
-    if json.loads(raw[0])['before'] != previous:
+    if json.loads(raw[0])['before'] != previous or config.get('init_sha256', previous) != previous:
         raise ValueError('Wrong initial actor')
     for i, line in enumerate(raw[:step]):
         row = json.loads(line)
