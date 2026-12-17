@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Documented the [owner's General profiles and counterplay build handoff](docs/plans/v3-general-profiles-milestone.md): shared competent profiles, a 3,000-person demonstration, a bounded league and transfer checks, with an early playable candidate before full qualification. This is a development brief; profile implementation and milestone results remain pending.
+
 - Added **Neural v1 · Reports only** as an optional General for either side. Mission shows the preferred plan, alternative and accepted changes. Neural play runs locally and retains player locks, replay and checkpoint recovery. Existing games keep their selected controllers.
 - Added CPU self-play training, versioned actor export and paired comparisons against Fair and Full board with untrained, memory and opening controls. Played the learned policy directly against the reserve-opening rule and against active Fair from an identical opening on separate sets of 200 seed pairs. Tested a deterministic release followed by Fair against the unchanged Fair opponent. Rechecked the selected training run after a resume and compared two additional initializations. The offline inspector replays each candidate assignment from the same review. See the [evaluation](benchmarks/v3/neural/README.md).
 
