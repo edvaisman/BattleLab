@@ -1,0 +1,6089 @@
+{
+  "weightsSha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+  "control": {
+    "seat": {
+      "seed": 15200030,
+      "side": 0,
+      "hasChoice": true,
+      "targetTick": 1220,
+      "optionCount": 4,
+      "top1": {
+        "index": 3,
+        "plan": "respond",
+        "logit": 4.020859
+      },
+      "top2": {
+        "index": 1,
+        "plan": "respond",
+        "logit": 4.01801
+      },
+      "logitGap": 0.0028489999999994353,
+      "isTie": false,
+      "deploymentMatchesGreedy": true,
+      "duplicateMatchesGreedy": true,
+      "prefixInputsMatched": true,
+      "gruTransitionPreserved": true,
+      "inspectorRecipientsMatched": true,
+      "sameAcceptedRecipients": false,
+      "top1ZeroAccepted": false,
+      "top2ZeroAccepted": false,
+      "top1HadDeclined": false,
+      "top2HadDeclined": false,
+      "greedy": {
+        "winner": 0,
+        "reason": "alone",
+        "endTick": 1754,
+        "points": [
+          67,
+          1
+        ],
+        "digest": "782f6caed4e11107",
+        "normalizedDigest": "34ee061ee288a6ec",
+        "targetPlan": "respond",
+        "targetGoal": "Respond to Squad 4 · losses",
+        "targetRecipients": [
+          {
+            "group": "sp_a4",
+            "task": "secure",
+            "post": 0,
+            "accepted": true,
+            "reason": "Reassign accessible ground after losses"
+          }
+        ],
+        "acceptedGroups": [
+          "sp_a4"
+        ],
+        "declinedGroups": [],
+        "preTargetNormalizedDigest": "738ee4f939acf959",
+        "postTargetMemory": [
+          -0.072715,
+          -0.164152,
+          0.350767,
+          -0.635645,
+          -0.553816,
+          0.25261,
+          0.427233,
+          -0.290693,
+          -0.413088,
+          -0.071874,
+          -0.526129,
+          0.265811,
+          0.531474,
+          -0.509268,
+          -0.688093,
+          -0.674715
+        ]
+      },
+      "runnerUp": {
+        "winner": 0,
+        "reason": "alone",
+        "endTick": 1734,
+        "points": [
+          66,
+          1
+        ],
+        "digest": "de1c4dfd91b4a36f",
+        "normalizedDigest": "63047f51df4273d6",
+        "targetPlan": "respond",
+        "targetGoal": "Respond to Squad 1 · losses",
+        "targetRecipients": [
+          {
+            "group": "sp_a1",
+            "task": "secure",
+            "post": 0,
+            "accepted": true,
+            "reason": "Reassign accessible ground after losses"
+          }
+        ],
+        "acceptedGroups": [
+          "sp_a1"
+        ],
+        "declinedGroups": [],
+        "preTargetNormalizedDigest": "738ee4f939acf959",
+        "postTargetMemory": [
+          -0.072715,
+          -0.164152,
+          0.350767,
+          -0.635645,
+          -0.553816,
+          0.25261,
+          0.427233,
+          -0.290693,
+          -0.413088,
+          -0.071874,
+          -0.526129,
+          0.265811,
+          0.531474,
+          -0.509268,
+          -0.688093,
+          -0.674715
+        ]
+      },
+      "pointsChanged": true,
+      "pointDiffDelta": -1,
+      "winnerChanged": false,
+      "winnerDirection": "none"
+    },
+    "zeroOptionIndex": 2,
+    "zeroOptionAccepted": [],
+    "zeroOptionDeclined": [],
+    "zeroOptionMatchesInspector": true
+  },
+  "study": {
+    "boardId": "neon_salt_plain_standard",
+    "firstSeed": 15650000,
+    "seedCount": 24,
+    "totalSeats": 48,
+    "allDeploymentMatched": true,
+    "allDuplicatesMatched": true,
+    "allPrefixInputsMatched": true,
+    "allGruPreserved": true,
+    "allInspectorMatched": true,
+    "withChoiceCount": 48,
+    "noChoiceCount": 0,
+    "tieCount": 0,
+    "sameAcceptedRecipientsCount": 0,
+    "changedRecipientsCount": 48,
+    "top1ZeroAcceptedCount": 0,
+    "top2ZeroAcceptedCount": 0,
+    "top1HadDeclinedCount": 0,
+    "top2HadDeclinedCount": 0,
+    "pointsChangedCount": 47,
+    "winnerChangedCount": 18,
+    "helpedCount": 9,
+    "hurtCount": 9,
+    "greedyWins": 25,
+    "greedyDraws": 0,
+    "greedyLosses": 23,
+    "runnerWins": 25,
+    "runnerDraws": 0,
+    "runnerLosses": 23,
+    "logitGapsAll": {
+      "count": 48,
+      "min": 0.00023,
+      "median": 0.249585,
+      "mean": 0.239105,
+      "max": 0.992762
+    },
+    "logitGapsWinnerFlipped": {
+      "count": 18,
+      "min": 0.00023,
+      "median": 0.153656,
+      "mean": 0.196772,
+      "max": 0.448354
+    },
+    "logitGapsNoWinnerFlip": {
+      "count": 30,
+      "min": 0.001395,
+      "median": 0.314927,
+      "mean": 0.264506,
+      "max": 0.992762
+    },
+    "results": [
+      {
+        "seed": 15650000,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.660273
+        },
+        "top2": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.249475
+        },
+        "logitGap": 0.4107980000000002,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1373,
+          "points": [
+            1,
+            46
+          ],
+          "digest": "4451788fe68371bb",
+          "normalizedDigest": "250d74172447c471",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "c04fbb1aceec7c29",
+          "postTargetMemory": [
+            0.02058,
+            -0.153744,
+            0.206682,
+            -0.259276,
+            0.655406,
+            -0.229696,
+            0.248845,
+            -0.389634,
+            0.621206,
+            0.092414,
+            0.043715,
+            0.061671,
+            0.17083,
+            -0.213415,
+            -0.231176,
+            -0.152203
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1832,
+          "points": [
+            0,
+            68
+          ],
+          "digest": "4a7ece41a250de4c",
+          "normalizedDigest": "727316b3f9a7e0a7",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 4 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a4",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a4"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "c04fbb1aceec7c29",
+          "postTargetMemory": [
+            0.02058,
+            -0.153744,
+            0.206682,
+            -0.259276,
+            0.655406,
+            -0.229696,
+            0.248845,
+            -0.389634,
+            0.621206,
+            0.092414,
+            0.043715,
+            0.061671,
+            0.17083,
+            -0.213415,
+            -0.231176,
+            -0.152203
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -23,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650000,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.681217
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.646288
+        },
+        "logitGap": 0.03492899999999999,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1862,
+          "points": [
+            0,
+            71
+          ],
+          "digest": "f04eac4ab18f4088",
+          "normalizedDigest": "71fbc7f014d48f54",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "abcbc7e3df597e15",
+          "postTargetMemory": [
+            0.018504,
+            -0.170529,
+            0.221213,
+            -0.284377,
+            0.663479,
+            -0.224969,
+            0.278962,
+            -0.373006,
+            0.625054,
+            0.102318,
+            0.05469,
+            0.057317,
+            0.178795,
+            -0.213672,
+            -0.237079,
+            -0.155322
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 2054,
+          "points": [
+            29,
+            53
+          ],
+          "digest": "c89d57d52930c785",
+          "normalizedDigest": "4830737d9af88b3e",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "abcbc7e3df597e15",
+          "postTargetMemory": [
+            0.018504,
+            -0.170529,
+            0.221213,
+            -0.284377,
+            0.663479,
+            -0.224969,
+            0.278962,
+            -0.373006,
+            0.625054,
+            0.102318,
+            0.05469,
+            0.057317,
+            0.178795,
+            -0.213672,
+            -0.237079,
+            -0.155322
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -47,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650001,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.626774
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.217519
+        },
+        "logitGap": 0.40925500000000037,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1689,
+          "points": [
+            0,
+            68
+          ],
+          "digest": "538327756832ad28",
+          "normalizedDigest": "df7cbfe72799a8fd",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "da095412cb71dce9",
+          "postTargetMemory": [
+            -0.004253,
+            -0.158451,
+            -0.188953,
+            -0.011506,
+            0.811987,
+            -0.168526,
+            0.023075,
+            -0.478218,
+            0.750336,
+            0.070764,
+            0.043713,
+            0.048448,
+            0.199827,
+            -0.189723,
+            0.120811,
+            0.20305
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1694,
+          "points": [
+            0,
+            68
+          ],
+          "digest": "2e6b7cfa081c0d2e",
+          "normalizedDigest": "f830a79c83b0cd59",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "da095412cb71dce9",
+          "postTargetMemory": [
+            -0.004253,
+            -0.158451,
+            -0.188953,
+            -0.011506,
+            0.811987,
+            -0.168526,
+            0.023075,
+            -0.478218,
+            0.750336,
+            0.070764,
+            0.043713,
+            0.048448,
+            0.199827,
+            -0.189723,
+            0.120811,
+            0.20305
+          ]
+        },
+        "pointsChanged": false,
+        "pointDiffDelta": 0,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650001,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 4.189538
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.187066
+        },
+        "logitGap": 0.0024720000000000297,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1961,
+          "points": [
+            0,
+            80
+          ],
+          "digest": "95d458cfab745c24",
+          "normalizedDigest": "6a5a3907160508c7",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "8039275e42a4e23e",
+          "postTargetMemory": [
+            -0.034972,
+            -0.058847,
+            0.106016,
+            -0.524694,
+            0.195675,
+            -0.203956,
+            0.49671,
+            -0.171895,
+            0.332058,
+            0.021162,
+            -0.078786,
+            0.019708,
+            0.31932,
+            -0.241319,
+            -0.527246,
+            -0.315407
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1913,
+          "points": [
+            0,
+            79
+          ],
+          "digest": "963b8e1868d5dd7c",
+          "normalizedDigest": "4b619f6de7856b0b",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "8039275e42a4e23e",
+          "postTargetMemory": [
+            -0.034972,
+            -0.058847,
+            0.106016,
+            -0.524694,
+            0.195675,
+            -0.203956,
+            0.49671,
+            -0.171895,
+            0.332058,
+            0.021162,
+            -0.078786,
+            0.019708,
+            0.31932,
+            -0.241319,
+            -0.527246,
+            -0.315407
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -1,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650002,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.255696
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.243527
+        },
+        "logitGap": 0.012169000000000096,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1209,
+          "points": [
+            0,
+            45
+          ],
+          "digest": "40568fb3b8f609b9",
+          "normalizedDigest": "3a41e347f0f920be",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 4 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a4",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a4"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "ad7283190df65cf8",
+          "postTargetMemory": [
+            -0.003397,
+            -0.143787,
+            -0.220896,
+            0.026799,
+            0.805853,
+            -0.17027,
+            -0.021963,
+            -0.500409,
+            0.75711,
+            0.058388,
+            0.036757,
+            0.054408,
+            0.188374,
+            -0.189065,
+            0.1286,
+            0.205375
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1642,
+          "points": [
+            0,
+            67
+          ],
+          "digest": "98934f7ba896ef55",
+          "normalizedDigest": "b13a1ea31e44996d",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "ad7283190df65cf8",
+          "postTargetMemory": [
+            -0.003397,
+            -0.143787,
+            -0.220896,
+            0.026799,
+            0.805853,
+            -0.17027,
+            -0.021963,
+            -0.500409,
+            0.75711,
+            0.058388,
+            0.036757,
+            0.054408,
+            0.188374,
+            -0.189065,
+            0.1286,
+            0.205375
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -22,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650002,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.201996
+        },
+        "top2": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 4.18049
+        },
+        "logitGap": 0.02150600000000047,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1762,
+          "points": [
+            0,
+            73
+          ],
+          "digest": "7c9d7a74dff5f9cf",
+          "normalizedDigest": "cff1005e0cab97e9",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "b5c61d0d46e32bc2",
+          "postTargetMemory": [
+            -0.032813,
+            -0.051029,
+            0.124812,
+            -0.531484,
+            0.192056,
+            -0.21266,
+            0.507753,
+            -0.161648,
+            0.309956,
+            0.024951,
+            -0.081069,
+            0.019127,
+            0.328832,
+            -0.241538,
+            -0.525516,
+            -0.316583
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1721,
+          "points": [
+            0,
+            71
+          ],
+          "digest": "2c5c66d841cf8aac",
+          "normalizedDigest": "1009aae09151cf67",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "b5c61d0d46e32bc2",
+          "postTargetMemory": [
+            -0.032813,
+            -0.051029,
+            0.124812,
+            -0.531484,
+            0.192056,
+            -0.21266,
+            0.507753,
+            -0.161648,
+            0.309956,
+            0.024951,
+            -0.081069,
+            0.019127,
+            0.328832,
+            -0.241538,
+            -0.525516,
+            -0.316583
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -2,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650003,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 1,
+          "plan": "respond",
+          "logit": 3.618453
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.559752
+        },
+        "logitGap": 0.058701000000000114,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2124,
+          "points": [
+            46,
+            32
+          ],
+          "digest": "9f4b35829cef3eb7",
+          "normalizedDigest": "10aa741e2aac4daf",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "ab4f5e11a47e8320",
+          "postTargetMemory": [
+            0.016659,
+            -0.187874,
+            0.170228,
+            -0.24817,
+            0.663039,
+            -0.215378,
+            0.256804,
+            -0.386174,
+            0.65689,
+            0.103152,
+            0.053559,
+            0.060234,
+            0.164673,
+            -0.210848,
+            -0.228298,
+            -0.156801
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1713,
+          "points": [
+            1,
+            64
+          ],
+          "digest": "78acc4acf73261ba",
+          "normalizedDigest": "5aa6594414a259ff",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "ab4f5e11a47e8320",
+          "postTargetMemory": [
+            0.016659,
+            -0.187874,
+            0.170228,
+            -0.24817,
+            0.663039,
+            -0.215378,
+            0.256804,
+            -0.386174,
+            0.65689,
+            0.103152,
+            0.053559,
+            0.060234,
+            0.164673,
+            -0.210848,
+            -0.228298,
+            -0.156801
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -77,
+        "winnerChanged": true,
+        "winnerDirection": "hurt"
+      },
+      {
+        "seed": 15650003,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.668284
+        },
+        "top2": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.595364
+        },
+        "logitGap": 0.07291999999999987,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1821,
+          "points": [
+            0,
+            72
+          ],
+          "digest": "9a1fec6944a953be",
+          "normalizedDigest": "f8b5a5135f8ed9ed",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "b3dcfdf24eceeb3d",
+          "postTargetMemory": [
+            0.018506,
+            -0.166703,
+            0.18074,
+            -0.241554,
+            0.657655,
+            -0.224406,
+            0.237989,
+            -0.393886,
+            0.639324,
+            0.091392,
+            0.044728,
+            0.062265,
+            0.163026,
+            -0.211952,
+            -0.227809,
+            -0.152992
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1772,
+          "points": [
+            55,
+            12
+          ],
+          "digest": "f288b91ca1d75d85",
+          "normalizedDigest": "4d65a9b697970253",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "b3dcfdf24eceeb3d",
+          "postTargetMemory": [
+            0.018506,
+            -0.166703,
+            0.18074,
+            -0.241554,
+            0.657655,
+            -0.224406,
+            0.237989,
+            -0.393886,
+            0.639324,
+            0.091392,
+            0.044728,
+            0.062265,
+            0.163026,
+            -0.211952,
+            -0.227809,
+            -0.152992
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -115,
+        "winnerChanged": true,
+        "winnerDirection": "hurt"
+      },
+      {
+        "seed": 15650004,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.674783
+        },
+        "top2": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.270497
+        },
+        "logitGap": 0.4042859999999999,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1793,
+          "points": [
+            38,
+            34
+          ],
+          "digest": "b2f4c9f0993c1582",
+          "normalizedDigest": "b9c9cb8da5081d5a",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "a9b1d5d44569b920",
+          "postTargetMemory": [
+            0.02242,
+            -0.136338,
+            0.199791,
+            -0.237791,
+            0.650531,
+            -0.237156,
+            0.225578,
+            -0.398808,
+            0.614233,
+            0.078549,
+            0.040294,
+            0.064943,
+            0.165342,
+            -0.213292,
+            -0.227738,
+            -0.151039
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1861,
+          "points": [
+            6,
+            69
+          ],
+          "digest": "8c6307b7d510c48f",
+          "normalizedDigest": "effe3569aa45c9bc",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "a9b1d5d44569b920",
+          "postTargetMemory": [
+            0.02242,
+            -0.136338,
+            0.199791,
+            -0.237791,
+            0.650531,
+            -0.237156,
+            0.225578,
+            -0.398808,
+            0.614233,
+            0.078549,
+            0.040294,
+            0.064943,
+            0.165342,
+            -0.213292,
+            -0.227738,
+            -0.151039
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -67,
+        "winnerChanged": true,
+        "winnerDirection": "hurt"
+      },
+      {
+        "seed": 15650004,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 4,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.689592
+        },
+        "top2": {
+          "index": 1,
+          "plan": "respond",
+          "logit": 2.69683
+        },
+        "logitGap": 0.9927620000000004,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1632,
+          "points": [
+            0,
+            66
+          ],
+          "digest": "0d31ac243ed81574",
+          "normalizedDigest": "12bac99d8591a63b",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "aa536be5cd81b01f",
+          "postTargetMemory": [
+            0.02335,
+            -0.113675,
+            0.262439,
+            -0.23996,
+            0.633899,
+            -0.240492,
+            0.248941,
+            -0.374062,
+            0.567093,
+            0.042149,
+            0.038734,
+            0.055878,
+            0.15245,
+            -0.209131,
+            -0.24307,
+            -0.168936
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1885,
+          "points": [
+            0,
+            79
+          ],
+          "digest": "7529426edab8197a",
+          "normalizedDigest": "3c0ea8c82e6a7aa0",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · losses",
+          "targetRecipients": [
+            {
+              "group": "sp_b1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after losses"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "aa536be5cd81b01f",
+          "postTargetMemory": [
+            0.02335,
+            -0.113675,
+            0.262439,
+            -0.23996,
+            0.633899,
+            -0.240492,
+            0.248941,
+            -0.374062,
+            0.567093,
+            0.042149,
+            0.038734,
+            0.055878,
+            0.15245,
+            -0.209131,
+            -0.24307,
+            -0.168936
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 13,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650005,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.632601
+        },
+        "top2": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.224571
+        },
+        "logitGap": 0.4080300000000001,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1472,
+          "points": [
+            0,
+            59
+          ],
+          "digest": "8ef703dc9c5c955e",
+          "normalizedDigest": "035c789b7a398efb",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "eeb9460bc1cb0307",
+          "postTargetMemory": [
+            -0.00178,
+            -0.132235,
+            -0.180418,
+            -0.002668,
+            0.807355,
+            -0.183672,
+            0.003332,
+            -0.48348,
+            0.736945,
+            0.060046,
+            0.035823,
+            0.050671,
+            0.204782,
+            -0.189421,
+            0.125983,
+            0.207938
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 2084,
+          "points": [
+            0,
+            88
+          ],
+          "digest": "3b64568350bf4617",
+          "normalizedDigest": "11b5f528232dddff",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "eeb9460bc1cb0307",
+          "postTargetMemory": [
+            -0.00178,
+            -0.132235,
+            -0.180418,
+            -0.002668,
+            0.807355,
+            -0.183672,
+            0.003332,
+            -0.48348,
+            0.736945,
+            0.060046,
+            0.035823,
+            0.050671,
+            0.204782,
+            -0.189421,
+            0.125983,
+            0.207938
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -29,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650005,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 4,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.189559
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.989763
+        },
+        "logitGap": 0.19979600000000008,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1744,
+          "points": [
+            0,
+            72
+          ],
+          "digest": "f6083558e14b4cbe",
+          "normalizedDigest": "19c0bc2850bca07e",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "675cbf441ce841f2",
+          "postTargetMemory": [
+            -0.03215,
+            -0.031234,
+            0.194378,
+            -0.54425,
+            0.169647,
+            -0.217776,
+            0.533138,
+            -0.127934,
+            0.241283,
+            -0.004376,
+            -0.078693,
+            0.010891,
+            0.331555,
+            -0.241076,
+            -0.530184,
+            -0.332041
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1580,
+          "points": [
+            0,
+            64
+          ],
+          "digest": "152572fe4abd2669",
+          "normalizedDigest": "873ff6cdd2ea744a",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "675cbf441ce841f2",
+          "postTargetMemory": [
+            -0.03215,
+            -0.031234,
+            0.194378,
+            -0.54425,
+            0.169647,
+            -0.217776,
+            0.533138,
+            -0.127934,
+            0.241283,
+            -0.004376,
+            -0.078693,
+            0.010891,
+            0.331555,
+            -0.241076,
+            -0.530184,
+            -0.332041
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -8,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650006,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.698835
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.248194
+        },
+        "logitGap": 0.45064100000000007,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1743,
+          "points": [
+            7,
+            58
+          ],
+          "digest": "607f0605e4703258",
+          "normalizedDigest": "4e35ed14fa3707e9",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "dfc2d35293f9f258",
+          "postTargetMemory": [
+            0.021093,
+            -0.1537,
+            0.203495,
+            -0.260022,
+            0.655129,
+            -0.232866,
+            0.249427,
+            -0.38567,
+            0.623764,
+            0.093423,
+            0.049183,
+            0.061463,
+            0.173892,
+            -0.212892,
+            -0.227624,
+            -0.151411
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1852,
+          "points": [
+            0,
+            77
+          ],
+          "digest": "b5f4ecbb5182d300",
+          "normalizedDigest": "d8a0389af11dd05b",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "dfc2d35293f9f258",
+          "postTargetMemory": [
+            0.021093,
+            -0.1537,
+            0.203495,
+            -0.260022,
+            0.655129,
+            -0.232866,
+            0.249427,
+            -0.38567,
+            0.623764,
+            0.093423,
+            0.049183,
+            0.061463,
+            0.173892,
+            -0.212892,
+            -0.227624,
+            -0.151411
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -26,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650006,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.67651
+        },
+        "top2": {
+          "index": 1,
+          "plan": "respond",
+          "logit": 3.630191
+        },
+        "logitGap": 0.046319,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1208,
+          "points": [
+            0,
+            45
+          ],
+          "digest": "648545364025588b",
+          "normalizedDigest": "fdd05ff728a539e3",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "dc0d0999d8fb5a2a",
+          "postTargetMemory": [
+            0.019808,
+            -0.159182,
+            0.250841,
+            -0.300686,
+            0.657949,
+            -0.236711,
+            0.297792,
+            -0.363179,
+            0.598129,
+            0.109121,
+            0.044097,
+            0.055872,
+            0.189738,
+            -0.213707,
+            -0.236725,
+            -0.156666
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1892,
+          "points": [
+            0,
+            79
+          ],
+          "digest": "5e71cc396c395eeb",
+          "normalizedDigest": "b5560083d6ffc737",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "dc0d0999d8fb5a2a",
+          "postTargetMemory": [
+            0.019808,
+            -0.159182,
+            0.250841,
+            -0.300686,
+            0.657949,
+            -0.236711,
+            0.297792,
+            -0.363179,
+            0.598129,
+            0.109121,
+            0.044097,
+            0.055872,
+            0.189738,
+            -0.213707,
+            -0.236725,
+            -0.156666
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 34,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650007,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.258665
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.139233
+        },
+        "logitGap": 0.1194320000000002,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1706,
+          "points": [
+            0,
+            71
+          ],
+          "digest": "2d09793b685b0aee",
+          "normalizedDigest": "80c3a1816a5ccc19",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · losses",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after losses"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "eecbc42daf5e4f87",
+          "postTargetMemory": [
+            0.002656,
+            -0.084004,
+            -0.180807,
+            0.035254,
+            0.799267,
+            -0.193046,
+            -0.050111,
+            -0.51228,
+            0.724851,
+            0.018322,
+            0.0322,
+            0.058617,
+            0.197344,
+            -0.191617,
+            0.116373,
+            0.223946
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1922,
+          "points": [
+            0,
+            82
+          ],
+          "digest": "8b5552a0ab0de855",
+          "normalizedDigest": "dd4b3c825137f122",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · losses",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after losses"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "eecbc42daf5e4f87",
+          "postTargetMemory": [
+            0.002656,
+            -0.084004,
+            -0.180807,
+            0.035254,
+            0.799267,
+            -0.193046,
+            -0.050111,
+            -0.51228,
+            0.724851,
+            0.018322,
+            0.0322,
+            0.058617,
+            0.197344,
+            -0.191617,
+            0.116373,
+            0.223946
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -11,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650007,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 4,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.21052
+        },
+        "top2": {
+          "index": 1,
+          "plan": "respond",
+          "logit": 3.945741
+        },
+        "logitGap": 0.2647789999999999,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1833,
+          "points": [
+            0,
+            77
+          ],
+          "digest": "826681287b8c030e",
+          "normalizedDigest": "8f23309a11eb6226",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "0656f48494300ce7",
+          "postTargetMemory": [
+            -0.035697,
+            0.014183,
+            0.211941,
+            -0.499022,
+            0.170406,
+            -0.248672,
+            0.474289,
+            -0.138076,
+            0.164301,
+            -0.033043,
+            -0.118889,
+            0.012806,
+            0.327823,
+            -0.244224,
+            -0.511187,
+            -0.336908
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1542,
+          "points": [
+            0,
+            63
+          ],
+          "digest": "af894194d0259d86",
+          "normalizedDigest": "521a5d1f87f58086",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · losses",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after losses"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "0656f48494300ce7",
+          "postTargetMemory": [
+            -0.035697,
+            0.014183,
+            0.211941,
+            -0.499022,
+            0.170406,
+            -0.248672,
+            0.474289,
+            -0.138076,
+            0.164301,
+            -0.033043,
+            -0.118889,
+            0.012806,
+            0.327823,
+            -0.244224,
+            -0.511187,
+            -0.336908
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -14,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650008,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.730343
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.2782
+        },
+        "logitGap": 0.45214299999999996,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2063,
+          "points": [
+            78,
+            2
+          ],
+          "digest": "17d8f142a7a1a8c4",
+          "normalizedDigest": "6debb21056eb905a",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "c90e4dfa80488f44",
+          "postTargetMemory": [
+            0.023425,
+            -0.105587,
+            0.230992,
+            -0.235028,
+            0.642358,
+            -0.251425,
+            0.20872,
+            -0.4067,
+            0.573377,
+            0.072527,
+            0.016899,
+            0.066898,
+            0.167508,
+            -0.21487,
+            -0.227367,
+            -0.152227
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1483,
+          "points": [
+            50,
+            2
+          ],
+          "digest": "34f09b352d084b44",
+          "normalizedDigest": "4b1867bc4ad33f13",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · losses",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after losses"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "c90e4dfa80488f44",
+          "postTargetMemory": [
+            0.023425,
+            -0.105587,
+            0.230992,
+            -0.235028,
+            0.642358,
+            -0.251425,
+            0.20872,
+            -0.4067,
+            0.573377,
+            0.072527,
+            0.016899,
+            0.066898,
+            0.167508,
+            -0.21487,
+            -0.227367,
+            -0.152227
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -28,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650008,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.713856
+        },
+        "top2": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.264128
+        },
+        "logitGap": 0.4497279999999999,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2019,
+          "points": [
+            30,
+            47
+          ],
+          "digest": "8eb8eaa3e907a83e",
+          "normalizedDigest": "e845bc29b5fc70f0",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "fa24c4bb6853e036",
+          "postTargetMemory": [
+            0.022138,
+            -0.130981,
+            0.218768,
+            -0.249448,
+            0.650138,
+            -0.238742,
+            0.231343,
+            -0.397186,
+            0.601069,
+            0.080559,
+            0.035371,
+            0.064205,
+            0.169412,
+            -0.214554,
+            -0.231728,
+            -0.152826
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2329,
+          "points": [
+            8,
+            74
+          ],
+          "digest": "c7a0070e7e057d7a",
+          "normalizedDigest": "0cacc220b36d30bd",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 4 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b4",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b4"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "fa24c4bb6853e036",
+          "postTargetMemory": [
+            0.022138,
+            -0.130981,
+            0.218768,
+            -0.249448,
+            0.650138,
+            -0.238742,
+            0.231343,
+            -0.397186,
+            0.601069,
+            0.080559,
+            0.035371,
+            0.064205,
+            0.169412,
+            -0.214554,
+            -0.231728,
+            -0.152826
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 49,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650009,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.709476
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.316081
+        },
+        "logitGap": 0.39339499999999994,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2197,
+          "points": [
+            76,
+            11
+          ],
+          "digest": "2a6430d99e47903b",
+          "normalizedDigest": "50060b10dc7df153",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "da48bf5271caf736",
+          "postTargetMemory": [
+            0.022975,
+            -0.121495,
+            0.241808,
+            -0.263909,
+            0.648597,
+            -0.249311,
+            0.244236,
+            -0.38828,
+            0.577737,
+            0.085425,
+            0.030619,
+            0.061822,
+            0.177809,
+            -0.214614,
+            -0.228128,
+            -0.151514
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1982,
+          "points": [
+            62,
+            14
+          ],
+          "digest": "21f38d223849f48a",
+          "normalizedDigest": "7c5f1329cf5d71dd",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "da48bf5271caf736",
+          "postTargetMemory": [
+            0.022975,
+            -0.121495,
+            0.241808,
+            -0.263909,
+            0.648597,
+            -0.249311,
+            0.244236,
+            -0.38828,
+            0.577737,
+            0.085425,
+            0.030619,
+            0.061822,
+            0.177809,
+            -0.214614,
+            -0.228128,
+            -0.151514
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -17,
+        "winnerChanged": true,
+        "winnerDirection": "hurt"
+      },
+      {
+        "seed": 15650009,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.646992
+        },
+        "top2": {
+          "index": 1,
+          "plan": "respond",
+          "logit": 3.638903
+        },
+        "logitGap": 0.008089000000000013,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1921,
+          "points": [
+            33,
+            41
+          ],
+          "digest": "2723e0b3cdb2cc35",
+          "normalizedDigest": "6aa22f91a1836e13",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "239519cd0b91a96e",
+          "postTargetMemory": [
+            0.017998,
+            -0.170135,
+            0.219661,
+            -0.281,
+            0.661993,
+            -0.22848,
+            0.275482,
+            -0.373675,
+            0.621247,
+            0.107929,
+            0.047368,
+            0.057169,
+            0.179605,
+            -0.212873,
+            -0.230846,
+            -0.155788
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1590,
+          "points": [
+            1,
+            56
+          ],
+          "digest": "6f7688ebeedb09a3",
+          "normalizedDigest": "5fc5d83aa562591c",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "239519cd0b91a96e",
+          "postTargetMemory": [
+            0.017998,
+            -0.170135,
+            0.219661,
+            -0.281,
+            0.661993,
+            -0.22848,
+            0.275482,
+            -0.373675,
+            0.621247,
+            0.107929,
+            0.047368,
+            0.057169,
+            0.179605,
+            -0.212873,
+            -0.230846,
+            -0.155788
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 47,
+        "winnerChanged": true,
+        "winnerDirection": "helped"
+      },
+      {
+        "seed": 15650010,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.729786
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.236199
+        },
+        "logitGap": 0.4935869999999998,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2047,
+          "points": [
+            76,
+            3
+          ],
+          "digest": "a35848f0975ab479",
+          "normalizedDigest": "9610d52aecb03dc8",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "d2ddc8dcf7381fe0",
+          "postTargetMemory": [
+            0.023695,
+            -0.109445,
+            0.223332,
+            -0.229612,
+            0.644401,
+            -0.248212,
+            0.209081,
+            -0.407786,
+            0.581018,
+            0.06757,
+            0.022043,
+            0.066915,
+            0.163372,
+            -0.21495,
+            -0.230128,
+            -0.149946
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1997,
+          "points": [
+            29,
+            33
+          ],
+          "digest": "ad7e0d0962f437ab",
+          "normalizedDigest": "40944fabd1de7d82",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · losses",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after losses"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "d2ddc8dcf7381fe0",
+          "postTargetMemory": [
+            0.023695,
+            -0.109445,
+            0.223332,
+            -0.229612,
+            0.644401,
+            -0.248212,
+            0.209081,
+            -0.407786,
+            0.581018,
+            0.06757,
+            0.022043,
+            0.066915,
+            0.163372,
+            -0.21495,
+            -0.230128,
+            -0.149946
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -77,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650010,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.662501
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.653921
+        },
+        "logitGap": 0.00857999999999981,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1884,
+          "points": [
+            70,
+            2
+          ],
+          "digest": "4ddf069a0ca5a2b5",
+          "normalizedDigest": "7edfc4c16b876f7c",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "b3daabb244484190",
+          "postTargetMemory": [
+            0.01901,
+            -0.151895,
+            0.22243,
+            -0.265424,
+            0.656964,
+            -0.237091,
+            0.254284,
+            -0.38344,
+            0.605946,
+            0.099269,
+            0.035415,
+            0.059634,
+            0.176396,
+            -0.213009,
+            -0.22688,
+            -0.155491
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2214,
+          "points": [
+            63,
+            21
+          ],
+          "digest": "e28e42695fc6482a",
+          "normalizedDigest": "6f3392312604077a",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "b3daabb244484190",
+          "postTargetMemory": [
+            0.01901,
+            -0.151895,
+            0.22243,
+            -0.265424,
+            0.656964,
+            -0.237091,
+            0.254284,
+            -0.38344,
+            0.605946,
+            0.099269,
+            0.035415,
+            0.059634,
+            0.176396,
+            -0.213009,
+            -0.22688,
+            -0.155491
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 26,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650011,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.717046
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.267703
+        },
+        "logitGap": 0.4493429999999998,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 2021,
+          "points": [
+            24,
+            53
+          ],
+          "digest": "5798ff6f08f888ec",
+          "normalizedDigest": "6943b6a05523586d",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "c1e087ba1d439985",
+          "postTargetMemory": [
+            0.021553,
+            -0.133613,
+            0.210043,
+            -0.242661,
+            0.649771,
+            -0.238259,
+            0.225058,
+            -0.399827,
+            0.605723,
+            0.083039,
+            0.032196,
+            0.064857,
+            0.168202,
+            -0.21372,
+            -0.228276,
+            -0.153588
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1293,
+          "points": [
+            0,
+            40
+          ],
+          "digest": "46517dbb6a1b1468",
+          "normalizedDigest": "d64ae34c59b793b0",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "c1e087ba1d439985",
+          "postTargetMemory": [
+            0.021553,
+            -0.133613,
+            0.210043,
+            -0.242661,
+            0.649771,
+            -0.238259,
+            0.225058,
+            -0.399827,
+            0.605723,
+            0.083039,
+            0.032196,
+            0.064857,
+            0.168202,
+            -0.21372,
+            -0.228276,
+            -0.153588
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -11,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650011,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.709684
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.25785
+        },
+        "logitGap": 0.4518340000000003,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 2171,
+          "points": [
+            19,
+            58
+          ],
+          "digest": "fd46955efd56f728",
+          "normalizedDigest": "913c9bbf986b60b4",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "40f3c737c638499f",
+          "postTargetMemory": [
+            0.022531,
+            -0.1293,
+            0.228158,
+            -0.255907,
+            0.650617,
+            -0.239014,
+            0.239064,
+            -0.394278,
+            0.596289,
+            0.077999,
+            0.038383,
+            0.063387,
+            0.170369,
+            -0.215603,
+            -0.236805,
+            -0.15127
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 2304,
+          "points": [
+            18,
+            71
+          ],
+          "digest": "87355dbc787b8cea",
+          "normalizedDigest": "f1dbb1660da639ca",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · losses",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after losses"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "40f3c737c638499f",
+          "postTargetMemory": [
+            0.022531,
+            -0.1293,
+            0.228158,
+            -0.255907,
+            0.650617,
+            -0.239014,
+            0.239064,
+            -0.394278,
+            0.596289,
+            0.077999,
+            0.038383,
+            0.063387,
+            0.170369,
+            -0.215603,
+            -0.236805,
+            -0.15127
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 14,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650012,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 4.201418
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.929596
+        },
+        "logitGap": 0.27182200000000023,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1924,
+          "points": [
+            26,
+            40
+          ],
+          "digest": "b56fa0814d60c8e3",
+          "normalizedDigest": "eb331a2960fdb576",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "91cc59044aba2c04",
+          "postTargetMemory": [
+            -0.033751,
+            0.014723,
+            0.088481,
+            -0.481583,
+            0.233736,
+            -0.249792,
+            0.467482,
+            -0.202751,
+            0.301241,
+            -0.003471,
+            -0.088021,
+            0.026741,
+            0.329226,
+            -0.245144,
+            -0.509432,
+            -0.297435
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1944,
+          "points": [
+            68,
+            3
+          ],
+          "digest": "9704721cd3ea032b",
+          "normalizedDigest": "8ec6d3ff6a7532f5",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · losses",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after losses"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "91cc59044aba2c04",
+          "postTargetMemory": [
+            -0.033751,
+            0.014723,
+            0.088481,
+            -0.481583,
+            0.233736,
+            -0.249792,
+            0.467482,
+            -0.202751,
+            0.301241,
+            -0.003471,
+            -0.088021,
+            0.026741,
+            0.329226,
+            -0.245144,
+            -0.509432,
+            -0.297435
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 79,
+        "winnerChanged": true,
+        "winnerDirection": "helped"
+      },
+      {
+        "seed": 15650012,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.231438
+        },
+        "top2": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.216418
+        },
+        "logitGap": 0.015019999999999811,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2001,
+          "points": [
+            76,
+            2
+          ],
+          "digest": "71e359192ee98e48",
+          "normalizedDigest": "fb9ee3c0be648643",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "aba21a3b17e26dde",
+          "postTargetMemory": [
+            -0.001145,
+            -0.13403,
+            -0.189056,
+            -0.000298,
+            0.808602,
+            -0.172245,
+            0.002422,
+            -0.489445,
+            0.746724,
+            0.048761,
+            0.050464,
+            0.052011,
+            0.198402,
+            -0.19091,
+            0.116202,
+            0.212415
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1783,
+          "points": [
+            3,
+            63
+          ],
+          "digest": "d7c7a4c31d34ef44",
+          "normalizedDigest": "4e1c43c21713429b",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 4 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b4",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b4"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "aba21a3b17e26dde",
+          "postTargetMemory": [
+            -0.001145,
+            -0.13403,
+            -0.189056,
+            -0.000298,
+            0.808602,
+            -0.172245,
+            0.002422,
+            -0.489445,
+            0.746724,
+            0.048761,
+            0.050464,
+            0.052011,
+            0.198402,
+            -0.19091,
+            0.116202,
+            0.212415
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 134,
+        "winnerChanged": true,
+        "winnerDirection": "helped"
+      },
+      {
+        "seed": 15650013,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.188754
+        },
+        "top2": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.989836
+        },
+        "logitGap": 0.19891800000000037,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2013,
+          "points": [
+            78,
+            0
+          ],
+          "digest": "4aa8d7cab949d70c",
+          "normalizedDigest": "13b474c73b6978fa",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "2cc785be60e4ffb9",
+          "postTargetMemory": [
+            -0.032008,
+            -0.012639,
+            0.140603,
+            -0.51039,
+            0.175931,
+            -0.228764,
+            0.473653,
+            -0.188418,
+            0.256816,
+            0.004725,
+            -0.106171,
+            0.021197,
+            0.331611,
+            -0.247705,
+            -0.524036,
+            -0.312905
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2603,
+          "points": [
+            51,
+            39
+          ],
+          "digest": "b465443adeb6f173",
+          "normalizedDigest": "9e9e8b96a46916ec",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "2cc785be60e4ffb9",
+          "postTargetMemory": [
+            -0.032008,
+            -0.012639,
+            0.140603,
+            -0.51039,
+            0.175931,
+            -0.228764,
+            0.473653,
+            -0.188418,
+            0.256816,
+            0.004725,
+            -0.106171,
+            0.021197,
+            0.331611,
+            -0.247705,
+            -0.524036,
+            -0.312905
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -66,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650013,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.668946
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.220592
+        },
+        "logitGap": 0.44835400000000014,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1463,
+          "points": [
+            51,
+            1
+          ],
+          "digest": "db5b2105a2cd4545",
+          "normalizedDigest": "ee30cc0e1ce9d0c1",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "1945a2b68d9e859c",
+          "postTargetMemory": [
+            -0.004427,
+            -0.158563,
+            -0.191744,
+            -0.011101,
+            0.812438,
+            -0.16757,
+            0.017283,
+            -0.479221,
+            0.752097,
+            0.070917,
+            0.045003,
+            0.04887,
+            0.198211,
+            -0.189685,
+            0.122234,
+            0.201495
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1994,
+          "points": [
+            4,
+            73
+          ],
+          "digest": "ddc9598a5dbacb83",
+          "normalizedDigest": "cf70abebb9eaddf5",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "1945a2b68d9e859c",
+          "postTargetMemory": [
+            -0.004427,
+            -0.158563,
+            -0.191744,
+            -0.011101,
+            0.812438,
+            -0.16757,
+            0.017283,
+            -0.479221,
+            0.752097,
+            0.070917,
+            0.045003,
+            0.04887,
+            0.198211,
+            -0.189685,
+            0.122234,
+            0.201495
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 119,
+        "winnerChanged": true,
+        "winnerDirection": "helped"
+      },
+      {
+        "seed": 15650014,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 4.198386
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.170044
+        },
+        "logitGap": 0.02834200000000031,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1632,
+          "points": [
+            66,
+            0
+          ],
+          "digest": "12d300b2f3c778b4",
+          "normalizedDigest": "b31fab1868d538a5",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "d049a8d4c04c3b3a",
+          "postTargetMemory": [
+            -0.035674,
+            -0.008964,
+            0.079265,
+            -0.489045,
+            0.242139,
+            -0.244882,
+            0.484282,
+            -0.188346,
+            0.326446,
+            0.018599,
+            -0.086417,
+            0.025388,
+            0.330332,
+            -0.241185,
+            -0.505153,
+            -0.301162
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1801,
+          "points": [
+            74,
+            0
+          ],
+          "digest": "02ea22e15dcc745b",
+          "normalizedDigest": "f8073f3654bd2982",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "d049a8d4c04c3b3a",
+          "postTargetMemory": [
+            -0.035674,
+            -0.008964,
+            0.079265,
+            -0.489045,
+            0.242139,
+            -0.244882,
+            0.484282,
+            -0.188346,
+            0.326446,
+            0.018599,
+            -0.086417,
+            0.025388,
+            0.330332,
+            -0.241185,
+            -0.505153,
+            -0.301162
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 8,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650014,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.569265
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.230656
+        },
+        "logitGap": 0.33860899999999994,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1603,
+          "points": [
+            63,
+            0
+          ],
+          "digest": "7c3b89046a598f8d",
+          "normalizedDigest": "5b9c9c336d4e8044",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "1fee2b81d862599f",
+          "postTargetMemory": [
+            -0.002495,
+            -0.1514,
+            -0.220495,
+            0.022781,
+            0.812741,
+            -0.163195,
+            -0.002055,
+            -0.491284,
+            0.76514,
+            0.037221,
+            0.062899,
+            0.052368,
+            0.186287,
+            -0.190212,
+            0.113246,
+            0.213755
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1653,
+          "points": [
+            46,
+            18
+          ],
+          "digest": "0ebb973f545f40eb",
+          "normalizedDigest": "16e69e83cedb228a",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "1fee2b81d862599f",
+          "postTargetMemory": [
+            -0.002495,
+            -0.1514,
+            -0.220495,
+            0.022781,
+            0.812741,
+            -0.163195,
+            -0.002055,
+            -0.491284,
+            0.76514,
+            0.037221,
+            0.062899,
+            0.052368,
+            0.186287,
+            -0.190212,
+            0.113246,
+            0.213755
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 35,
+        "winnerChanged": true,
+        "winnerDirection": "helped"
+      },
+      {
+        "seed": 15650015,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.653497
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.20561
+        },
+        "logitGap": 0.44788700000000015,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1683,
+          "points": [
+            9,
+            52
+          ],
+          "digest": "045c3f334ae1e5ca",
+          "normalizedDigest": "0f20983225923bae",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "0e3e0954da3d9821",
+          "postTargetMemory": [
+            -0.002289,
+            -0.118041,
+            -0.193772,
+            0.029971,
+            0.804339,
+            -0.18449,
+            -0.038183,
+            -0.503823,
+            0.737228,
+            0.046964,
+            0.025615,
+            0.055216,
+            0.195184,
+            -0.18976,
+            0.127107,
+            0.208552
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1111,
+          "points": [
+            3,
+            32
+          ],
+          "digest": "1299d02a8872b071",
+          "normalizedDigest": "6a790225b25b6b33",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · losses",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after losses"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "0e3e0954da3d9821",
+          "postTargetMemory": [
+            -0.002289,
+            -0.118041,
+            -0.193772,
+            0.029971,
+            0.804339,
+            -0.18449,
+            -0.038183,
+            -0.503823,
+            0.737228,
+            0.046964,
+            0.025615,
+            0.055216,
+            0.195184,
+            -0.18976,
+            0.127107,
+            0.208552
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 14,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650015,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 4.200005
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.199333
+        },
+        "logitGap": 0.0006719999999997839,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2294,
+          "points": [
+            88,
+            4
+          ],
+          "digest": "b8469341403acf32",
+          "normalizedDigest": "013b142b5c7aad15",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "5ad21315d144ba6f",
+          "postTargetMemory": [
+            -0.030713,
+            -0.030504,
+            0.143106,
+            -0.527919,
+            0.188275,
+            -0.222703,
+            0.495612,
+            -0.168672,
+            0.278135,
+            0.012482,
+            -0.088622,
+            0.01951,
+            0.334667,
+            -0.244789,
+            -0.528746,
+            -0.312691
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1964,
+          "points": [
+            3,
+            75
+          ],
+          "digest": "b0ca0b3da5ff4560",
+          "normalizedDigest": "2d1e959a4631fefe",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "5ad21315d144ba6f",
+          "postTargetMemory": [
+            -0.030713,
+            -0.030504,
+            0.143106,
+            -0.527919,
+            0.188275,
+            -0.222703,
+            0.495612,
+            -0.168672,
+            0.278135,
+            0.012482,
+            -0.088622,
+            0.01951,
+            0.334667,
+            -0.244789,
+            -0.528746,
+            -0.312691
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 156,
+        "winnerChanged": true,
+        "winnerDirection": "helped"
+      },
+      {
+        "seed": 15650016,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.664933
+        },
+        "top2": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.26806
+        },
+        "logitGap": 0.3968729999999998,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 2032,
+          "points": [
+            0,
+            85
+          ],
+          "digest": "744ad8a0d3a21e90",
+          "normalizedDigest": "ed736b7245432cb7",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "949e3ccec8dbec16",
+          "postTargetMemory": [
+            -0.009113,
+            -0.19054,
+            -0.303752,
+            0.069929,
+            0.831528,
+            -0.174307,
+            -0.097893,
+            -0.481906,
+            0.794364,
+            0.069799,
+            0.067609,
+            0.043961,
+            0.113966,
+            -0.187391,
+            0.180346,
+            0.219272
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1383,
+          "points": [
+            0,
+            52
+          ],
+          "digest": "d474f254cbc0fb1b",
+          "normalizedDigest": "8fbb2e66479574d6",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 4 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a4",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a4"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "949e3ccec8dbec16",
+          "postTargetMemory": [
+            -0.009113,
+            -0.19054,
+            -0.303752,
+            0.069929,
+            0.831528,
+            -0.174307,
+            -0.097893,
+            -0.481906,
+            0.794364,
+            0.069799,
+            0.067609,
+            0.043961,
+            0.113966,
+            -0.187391,
+            0.180346,
+            0.219272
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 33,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650016,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.193873
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 4.192259
+        },
+        "logitGap": 0.0016140000000000043,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1581,
+          "points": [
+            0,
+            61
+          ],
+          "digest": "3176f4c735a70651",
+          "normalizedDigest": "c01390770a40cc28",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "4b84e40413a1f099",
+          "postTargetMemory": [
+            -0.034767,
+            -0.043123,
+            0.111407,
+            -0.512302,
+            0.183595,
+            -0.213521,
+            0.48229,
+            -0.182695,
+            0.308872,
+            0.014432,
+            -0.094884,
+            0.020936,
+            0.319509,
+            -0.243636,
+            -0.527555,
+            -0.314796
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1634,
+          "points": [
+            46,
+            17
+          ],
+          "digest": "78f9c77bbc076e98",
+          "normalizedDigest": "02fd2abd4c3b2b59",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "4b84e40413a1f099",
+          "postTargetMemory": [
+            -0.034767,
+            -0.043123,
+            0.111407,
+            -0.512302,
+            0.183595,
+            -0.213521,
+            0.48229,
+            -0.182695,
+            0.308872,
+            0.014432,
+            -0.094884,
+            0.020936,
+            0.319509,
+            -0.243636,
+            -0.527555,
+            -0.314796
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -90,
+        "winnerChanged": true,
+        "winnerDirection": "hurt"
+      },
+      {
+        "seed": 15650017,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.715725
+        },
+        "top2": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.333781
+        },
+        "logitGap": 0.38194399999999984,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1982,
+          "points": [
+            5,
+            73
+          ],
+          "digest": "39d4167843737d8e",
+          "normalizedDigest": "38fad615adbdd0e6",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "ed8b771c23f87dbb",
+          "postTargetMemory": [
+            0.022055,
+            -0.138758,
+            0.200495,
+            -0.240043,
+            0.653826,
+            -0.230978,
+            0.226563,
+            -0.399856,
+            0.620105,
+            0.072726,
+            0.048777,
+            0.06508,
+            0.162747,
+            -0.214725,
+            -0.236245,
+            -0.152612
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 2033,
+          "points": [
+            7,
+            67
+          ],
+          "digest": "fffa762ffcce51f5",
+          "normalizedDigest": "cd9826f4771b1e12",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 4 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a4",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a4"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "ed8b771c23f87dbb",
+          "postTargetMemory": [
+            0.022055,
+            -0.138758,
+            0.200495,
+            -0.240043,
+            0.653826,
+            -0.230978,
+            0.226563,
+            -0.399856,
+            0.620105,
+            0.072726,
+            0.048777,
+            0.06508,
+            0.162747,
+            -0.214725,
+            -0.236245,
+            -0.152612
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 8,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650017,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.65458
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.653185
+        },
+        "logitGap": 0.001395000000000035,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1892,
+          "points": [
+            3,
+            70
+          ],
+          "digest": "7ec5e76ae117cdf0",
+          "normalizedDigest": "1f7433e7e42d3818",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "eb944d00f41ca5f9",
+          "postTargetMemory": [
+            0.017395,
+            -0.17496,
+            0.201877,
+            -0.271821,
+            0.662273,
+            -0.223176,
+            0.264374,
+            -0.379658,
+            0.634693,
+            0.106099,
+            0.049561,
+            0.058688,
+            0.17419,
+            -0.212244,
+            -0.229187,
+            -0.158015
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 2023,
+          "points": [
+            0,
+            80
+          ],
+          "digest": "b3d097e40c9612cf",
+          "normalizedDigest": "f8249ab099bed535",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "eb944d00f41ca5f9",
+          "postTargetMemory": [
+            0.017395,
+            -0.17496,
+            0.201877,
+            -0.271821,
+            0.662273,
+            -0.223176,
+            0.264374,
+            -0.379658,
+            0.634693,
+            0.106099,
+            0.049561,
+            0.058688,
+            0.17419,
+            -0.212244,
+            -0.229187,
+            -0.158015
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 13,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650018,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 4,
+        "top1": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 4.176981
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.942589
+        },
+        "logitGap": 0.2343919999999997,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 2054,
+          "points": [
+            39,
+            48
+          ],
+          "digest": "287e5481d975a8ec",
+          "normalizedDigest": "a970f5937c6dbfdc",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "f40902bf27cb7b4a",
+          "postTargetMemory": [
+            -0.039826,
+            -0.01718,
+            0.104749,
+            -0.494281,
+            0.224746,
+            -0.226613,
+            0.507826,
+            -0.16211,
+            0.322089,
+            -0.006469,
+            -0.06885,
+            0.017592,
+            0.313857,
+            -0.237896,
+            -0.512106,
+            -0.316722
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1723,
+          "points": [
+            71,
+            0
+          ],
+          "digest": "730da28496b449b9",
+          "normalizedDigest": "6979b17437c66029",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 4 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a4",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a4"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "f40902bf27cb7b4a",
+          "postTargetMemory": [
+            -0.039826,
+            -0.01718,
+            0.104749,
+            -0.494281,
+            0.224746,
+            -0.226613,
+            0.507826,
+            -0.16211,
+            0.322089,
+            -0.006469,
+            -0.06885,
+            0.017592,
+            0.313857,
+            -0.237896,
+            -0.512106,
+            -0.316722
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 80,
+        "winnerChanged": true,
+        "winnerDirection": "helped"
+      },
+      {
+        "seed": 15650018,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.60547
+        },
+        "top2": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.22148
+        },
+        "logitGap": 0.38398999999999983,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1961,
+          "points": [
+            66,
+            11
+          ],
+          "digest": "e0f281596dc3eab7",
+          "normalizedDigest": "22ea5675eef829da",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "a70478ed4bcbdc6f",
+          "postTargetMemory": [
+            -0.003339,
+            -0.140302,
+            -0.198047,
+            0.009846,
+            0.808475,
+            -0.174312,
+            -0.009125,
+            -0.49165,
+            0.747643,
+            0.056685,
+            0.039317,
+            0.051927,
+            0.194372,
+            -0.189848,
+            0.123842,
+            0.207059
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1793,
+          "points": [
+            74,
+            0
+          ],
+          "digest": "781b25a734f2388d",
+          "normalizedDigest": "5ff110f532eed8b6",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 4 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b4",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b4"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "a70478ed4bcbdc6f",
+          "postTargetMemory": [
+            -0.003339,
+            -0.140302,
+            -0.198047,
+            0.009846,
+            0.808475,
+            -0.174312,
+            -0.009125,
+            -0.49165,
+            0.747643,
+            0.056685,
+            0.039317,
+            0.051927,
+            0.194372,
+            -0.189848,
+            0.123842,
+            0.207059
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -19,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650019,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.68431
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.677673
+        },
+        "logitGap": 0.006637000000000004,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2061,
+          "points": [
+            60,
+            11
+          ],
+          "digest": "b454cfc86124d0e0",
+          "normalizedDigest": "d113d8f137c3a28e",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "ea94543db3e25f16",
+          "postTargetMemory": [
+            0.019591,
+            -0.144229,
+            0.192461,
+            -0.228262,
+            0.655967,
+            -0.23476,
+            0.219104,
+            -0.40093,
+            0.618739,
+            0.079496,
+            0.034655,
+            0.064623,
+            0.161806,
+            -0.21232,
+            -0.227244,
+            -0.156377
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2112,
+          "points": [
+            32,
+            45
+          ],
+          "digest": "8cbe8a990997df82",
+          "normalizedDigest": "6714ef102c54efac",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "ea94543db3e25f16",
+          "postTargetMemory": [
+            0.019591,
+            -0.144229,
+            0.192461,
+            -0.228262,
+            0.655967,
+            -0.23476,
+            0.219104,
+            -0.40093,
+            0.618739,
+            0.079496,
+            0.034655,
+            0.064623,
+            0.161806,
+            -0.21232,
+            -0.227244,
+            -0.156377
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -62,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650019,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.714442
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.675913
+        },
+        "logitGap": 0.038529000000000035,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1901,
+          "points": [
+            4,
+            69
+          ],
+          "digest": "a6892a75c5eaae92",
+          "normalizedDigest": "208ca4251bfe9c51",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "1b36243902db494a",
+          "postTargetMemory": [
+            0.020468,
+            -0.136156,
+            0.216838,
+            -0.246797,
+            0.655124,
+            -0.238517,
+            0.229954,
+            -0.394244,
+            0.603705,
+            0.079828,
+            0.037264,
+            0.063227,
+            0.167705,
+            -0.214169,
+            -0.231787,
+            -0.155112
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1901,
+          "points": [
+            55,
+            8
+          ],
+          "digest": "e05ab152679706ad",
+          "normalizedDigest": "f0e047f060e16d93",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "1b36243902db494a",
+          "postTargetMemory": [
+            0.020468,
+            -0.136156,
+            0.216838,
+            -0.246797,
+            0.655124,
+            -0.238517,
+            0.229954,
+            -0.394244,
+            0.603705,
+            0.079828,
+            0.037264,
+            0.063227,
+            0.167705,
+            -0.214169,
+            -0.231787,
+            -0.155112
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -112,
+        "winnerChanged": true,
+        "winnerDirection": "hurt"
+      },
+      {
+        "seed": 15650020,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 4.187287
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.187057
+        },
+        "logitGap": 0.0002300000000001745,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1593,
+          "points": [
+            4,
+            55
+          ],
+          "digest": "7ef81a54089541f8",
+          "normalizedDigest": "d7e296ae9b733957",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "27fc0f4fee37f82f",
+          "postTargetMemory": [
+            -0.035762,
+            -0.026416,
+            0.080435,
+            -0.508938,
+            0.24799,
+            -0.235281,
+            0.497316,
+            -0.178727,
+            0.341265,
+            0.03102,
+            -0.078497,
+            0.02389,
+            0.327046,
+            -0.239789,
+            -0.510219,
+            -0.30126
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1824,
+          "points": [
+            64,
+            4
+          ],
+          "digest": "7a5fae4efaa62901",
+          "normalizedDigest": "888484732b8b2411",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "27fc0f4fee37f82f",
+          "postTargetMemory": [
+            -0.035762,
+            -0.026416,
+            0.080435,
+            -0.508938,
+            0.24799,
+            -0.235281,
+            0.497316,
+            -0.178727,
+            0.341265,
+            0.03102,
+            -0.078497,
+            0.02389,
+            0.327046,
+            -0.239789,
+            -0.510219,
+            -0.30126
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 111,
+        "winnerChanged": true,
+        "winnerDirection": "helped"
+      },
+      {
+        "seed": 15650020,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.556364
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.147989
+        },
+        "logitGap": 0.40837499999999993,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1845,
+          "points": [
+            2,
+            69
+          ],
+          "digest": "93c9cd4e7bc60382",
+          "normalizedDigest": "1539c438125257aa",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "a3a20084305d1fb5",
+          "postTargetMemory": [
+            -0.001663,
+            -0.120647,
+            -0.202704,
+            0.03189,
+            0.806141,
+            -0.177982,
+            -0.034264,
+            -0.504501,
+            0.744813,
+            0.034649,
+            0.039376,
+            0.05554,
+            0.188557,
+            -0.190483,
+            0.119107,
+            0.212263
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1716,
+          "points": [
+            64,
+            0
+          ],
+          "digest": "1c2b17dea31adcf0",
+          "normalizedDigest": "703eb758a1ac1963",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · losses",
+          "targetRecipients": [
+            {
+              "group": "sp_b3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after losses"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "a3a20084305d1fb5",
+          "postTargetMemory": [
+            -0.001663,
+            -0.120647,
+            -0.202704,
+            0.03189,
+            0.806141,
+            -0.177982,
+            -0.034264,
+            -0.504501,
+            0.744813,
+            0.034649,
+            0.039376,
+            0.05554,
+            0.188557,
+            -0.190483,
+            0.119107,
+            0.212263
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -131,
+        "winnerChanged": true,
+        "winnerDirection": "hurt"
+      },
+      {
+        "seed": 15650021,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 4.192813
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.175984
+        },
+        "logitGap": 0.016829000000000427,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1784,
+          "points": [
+            60,
+            8
+          ],
+          "digest": "2fae062b44da6806",
+          "normalizedDigest": "81091265c185ec91",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "d633b6844b0221cf",
+          "postTargetMemory": [
+            -0.037572,
+            -0.032622,
+            0.061287,
+            -0.500534,
+            0.250908,
+            -0.229733,
+            0.489598,
+            -0.185037,
+            0.360747,
+            0.027686,
+            -0.075144,
+            0.02445,
+            0.319179,
+            -0.239041,
+            -0.508838,
+            -0.301438
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1193,
+          "points": [
+            2,
+            37
+          ],
+          "digest": "3ccd237155ce93e6",
+          "normalizedDigest": "801d8b258d743752",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "d633b6844b0221cf",
+          "postTargetMemory": [
+            -0.037572,
+            -0.032622,
+            0.061287,
+            -0.500534,
+            0.250908,
+            -0.229733,
+            0.489598,
+            -0.185037,
+            0.360747,
+            0.027686,
+            -0.075144,
+            0.02445,
+            0.319179,
+            -0.239041,
+            -0.508838,
+            -0.301438
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -87,
+        "winnerChanged": true,
+        "winnerDirection": "hurt"
+      },
+      {
+        "seed": 15650021,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.634412
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 3.225843
+        },
+        "logitGap": 0.4085690000000004,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 2031,
+          "points": [
+            8,
+            68
+          ],
+          "digest": "1b9cc4b72ce0ef9b",
+          "normalizedDigest": "8c005037e45b512e",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "5eeb4b9b275d8750",
+          "postTargetMemory": [
+            -0.004631,
+            -0.162257,
+            -0.201343,
+            -0.007001,
+            0.812882,
+            -0.162594,
+            0.012304,
+            -0.482139,
+            0.757952,
+            0.065648,
+            0.048383,
+            0.049527,
+            0.191432,
+            -0.189908,
+            0.11892,
+            0.203416
+          ]
+        },
+        "runnerUp": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 2180,
+          "points": [
+            2,
+            81
+          ],
+          "digest": "a8ec1a8d14053f37",
+          "normalizedDigest": "1f1399033e9754d4",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "5eeb4b9b275d8750",
+          "postTargetMemory": [
+            -0.004631,
+            -0.162257,
+            -0.201343,
+            -0.007001,
+            0.812882,
+            -0.162594,
+            0.012304,
+            -0.482139,
+            0.757952,
+            0.065648,
+            0.048383,
+            0.049527,
+            0.191432,
+            -0.189908,
+            0.11892,
+            0.203416
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 19,
+        "winnerChanged": true,
+        "winnerDirection": "helped"
+      },
+      {
+        "seed": 15650022,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 4.190089
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.166857
+        },
+        "logitGap": 0.02323200000000014,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1874,
+          "points": [
+            78,
+            0
+          ],
+          "digest": "8c5d5a7095a399d1",
+          "normalizedDigest": "64b775630dc543af",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "84673c44646e8a15",
+          "postTargetMemory": [
+            -0.035023,
+            -0.025519,
+            0.081563,
+            -0.509352,
+            0.244391,
+            -0.237973,
+            0.501893,
+            -0.175076,
+            0.339461,
+            0.031233,
+            -0.07824,
+            0.023654,
+            0.329476,
+            -0.239284,
+            -0.507352,
+            -0.300776
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1952,
+          "points": [
+            82,
+            0
+          ],
+          "digest": "1d19b6cd9ef53a21",
+          "normalizedDigest": "4c835d68579ed309",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "84673c44646e8a15",
+          "postTargetMemory": [
+            -0.035023,
+            -0.025519,
+            0.081563,
+            -0.509352,
+            0.244391,
+            -0.237973,
+            0.501893,
+            -0.175076,
+            0.339461,
+            0.031233,
+            -0.07824,
+            0.023654,
+            0.329476,
+            -0.239284,
+            -0.507352,
+            -0.300776
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 4,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650022,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.619827
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.254751
+        },
+        "logitGap": 0.36507599999999973,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1901,
+          "points": [
+            80,
+            0
+          ],
+          "digest": "86ef59bfea53a8ad",
+          "normalizedDigest": "86ff594263f3416d",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "bcb75d19b6c36823",
+          "postTargetMemory": [
+            -0.005075,
+            -0.167307,
+            -0.26066,
+            0.051288,
+            0.812315,
+            -0.150586,
+            -0.03173,
+            -0.504602,
+            0.78463,
+            0.037421,
+            0.061865,
+            0.056188,
+            0.168298,
+            -0.189334,
+            0.116177,
+            0.207125
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1722,
+          "points": [
+            71,
+            0
+          ],
+          "digest": "084610ee88c84e74",
+          "normalizedDigest": "c93d25cb998d1a3e",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "bcb75d19b6c36823",
+          "postTargetMemory": [
+            -0.005075,
+            -0.167307,
+            -0.26066,
+            0.051288,
+            0.812315,
+            -0.150586,
+            -0.03173,
+            -0.504602,
+            0.78463,
+            0.037421,
+            0.061865,
+            0.056188,
+            0.168298,
+            -0.189334,
+            0.116177,
+            0.207125
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": 9,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650023,
+        "side": 0,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 4.197139
+        },
+        "top2": {
+          "index": 2,
+          "plan": "respond",
+          "logit": 4.174367
+        },
+        "logitGap": 0.022771999999999792,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1631,
+          "points": [
+            60,
+            4
+          ],
+          "digest": "5307bf5a5739532b",
+          "normalizedDigest": "f0c1fdb3373123b8",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 3 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a3",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a3"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "eeaf2bc94e14d7f7",
+          "postTargetMemory": [
+            -0.037297,
+            -0.034706,
+            0.053386,
+            -0.495912,
+            0.252003,
+            -0.229057,
+            0.492074,
+            -0.182123,
+            0.371856,
+            0.025164,
+            -0.068951,
+            0.024719,
+            0.318967,
+            -0.238067,
+            -0.506505,
+            -0.300991
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1784,
+          "points": [
+            47,
+            13
+          ],
+          "digest": "9444b729fe618f58",
+          "normalizedDigest": "43f76b5f9f59a834",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_a2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_a2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "eeaf2bc94e14d7f7",
+          "postTargetMemory": [
+            -0.037297,
+            -0.034706,
+            0.053386,
+            -0.495912,
+            0.252003,
+            -0.229057,
+            0.492074,
+            -0.182123,
+            0.371856,
+            0.025164,
+            -0.068951,
+            0.024719,
+            0.318967,
+            -0.238067,
+            -0.506505,
+            -0.300991
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -22,
+        "winnerChanged": false,
+        "winnerDirection": "none"
+      },
+      {
+        "seed": 15650023,
+        "side": 1,
+        "hasChoice": true,
+        "targetTick": 320,
+        "optionCount": 5,
+        "top1": {
+          "index": 4,
+          "plan": "respond",
+          "logit": 3.642709
+        },
+        "top2": {
+          "index": 3,
+          "plan": "respond",
+          "logit": 3.221222
+        },
+        "logitGap": 0.42148699999999995,
+        "isTie": false,
+        "deploymentMatchesGreedy": true,
+        "duplicateMatchesGreedy": true,
+        "prefixInputsMatched": true,
+        "gruTransitionPreserved": true,
+        "inspectorRecipientsMatched": true,
+        "sameAcceptedRecipients": false,
+        "top1ZeroAccepted": false,
+        "top2ZeroAccepted": false,
+        "top1HadDeclined": false,
+        "top2HadDeclined": false,
+        "greedy": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 1711,
+          "points": [
+            23,
+            46
+          ],
+          "digest": "5300b9f880e38721",
+          "normalizedDigest": "f96a43d101f72272",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 2 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b2",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b2"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "3000acc75735553e",
+          "postTargetMemory": [
+            -0.002416,
+            -0.149961,
+            -0.213515,
+            0.014454,
+            0.813228,
+            -0.161449,
+            -0.003546,
+            -0.490567,
+            0.764312,
+            0.035879,
+            0.064928,
+            0.052727,
+            0.185767,
+            -0.19088,
+            0.108354,
+            0.212549
+          ]
+        },
+        "runnerUp": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 1824,
+          "points": [
+            75,
+            0
+          ],
+          "digest": "509c71d304c4c563",
+          "normalizedDigest": "6ddabfc64da2316e",
+          "targetPlan": "respond",
+          "targetGoal": "Respond to Squad 1 · pressure",
+          "targetRecipients": [
+            {
+              "group": "sp_b1",
+              "task": "secure",
+              "post": 0,
+              "accepted": true,
+              "reason": "Reassign accessible ground after pressure"
+            }
+          ],
+          "acceptedGroups": [
+            "sp_b1"
+          ],
+          "declinedGroups": [],
+          "preTargetNormalizedDigest": "3000acc75735553e",
+          "postTargetMemory": [
+            -0.002416,
+            -0.149961,
+            -0.213515,
+            0.014454,
+            0.813228,
+            -0.161449,
+            -0.003546,
+            -0.490567,
+            0.764312,
+            0.035879,
+            0.064928,
+            0.052727,
+            0.185767,
+            -0.19088,
+            0.108354,
+            0.212549
+          ]
+        },
+        "pointsChanged": true,
+        "pointDiffDelta": -98,
+        "winnerChanged": true,
+        "winnerDirection": "hurt"
+      }
+    ]
+  }
+}
