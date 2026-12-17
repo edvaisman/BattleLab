@@ -1,3 +1,4 @@
+import { inspectReview } from '../tools/neural/decision.js';
 import { describe, expect, it } from 'vitest';
 import { analyzeMemoryCounterexample, getMemoryWeightsSha256 } from '../tools/neon-neural-memory/trace.js';
 
@@ -34,6 +35,18 @@ describe('PR #107 GRU memory decision trace and single-review reset', () => {
     const result = analyzeMemoryCounterexample('neon_salt_plain_standard', 15_201_003, 1);
     expect(result.preInterventionIdentical).toBe(true);
     expect(result.firstChoiceDiffTick).toBe(820);
+    const trace = inspectReview('neon_salt_plain_standard', 15_201_003, 1, 820);
+    expect(trace.kind).toBe('choice');
+    if (trace.kind !== 'choice') throw new Error('Missing scored choice');
+    expect(trace.options[trace.preferred].recipients.filter((r) => r.accepted).map((r) => r.group)).toEqual([
+      'sp_b3',
+    ]);
+    const alternate = trace.options[trace.withZeroMemory];
+    expect(alternate.goal).toContain('Squad 4');
+    expect(alternate.applied).toBe('keep');
+    expect(alternate.recipients.some((r) => r.accepted)).toBe(false);
+    expect(result.firstOrderDiff?.carriedOrder).toMatchObject({ tick: 820, groupId: 'sp_b3' });
+    expect(result.firstOrderDiff?.alwaysResetOrder).toMatchObject({ tick: 920, groupId: 'sp_b2' });
     expect(result.firstChange.movement?.tick).toBe(825);
     expect(result.firstChange.score?.tick).toBe(1656);
     expect(result.outcomes.carried.winner).toBe(0);

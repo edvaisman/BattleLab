@@ -7,9 +7,9 @@ This development study compares the same frozen update-40 actor against Fair wit
 | Salt Plain | Carried | Reset once | Changed choice | First different formation center | First different score |
 | --- | --- | --- | --- | --- | --- |
 | 15200030 A, selected | Win 67–1 at 1754 | Win 66–1 at 1734 | 1220, sp_a4 → sp_a1 | 1225, sp_a1 | Same until the shorter game ended |
-| 15201003 B, from the fresh block | Loss 21–57 at 2061 | Win 0–78 at 2104 | 820, sp_b3 → sp_b2 | 825, sp_b3 | 1656, 0–57 vs 0–58 |
+| 15201003 B, from the fresh block | Loss 21–57 at 2061 | Win 0–78 at 2104 | 820, sp_b3 → no assignment | 825, sp_b3 | 1656, 0–57 vs 0–58 |
 
-Scores are in A–B order. In the second example B lost while ahead on points. A was the only remaining side. Reset delayed the finish, B survived and A did not. The engine's finish reason was `alone` in each case.
+Scores are in A–B order. In the second example B lost while ahead on points. A was the only remaining side. Reset delayed the finish, B survived and A did not. At 820 carrying memory responds to Squad 3 and issues an order. Resetting favors the proposal for Squad 4 by 0.000041. It receives no assignment. The next accepted order on the reset path is for Squad 2 at 920. The two entries at index 4 in the command traces therefore refer to different ticks. The engine's finish reason was `alone` in each case.
 
 For both examples, always clearing memory changed the first logit at tick 320. The chosen index stayed unchanged until the tick in the table. Replaying only that switch in memory reproduced every formation center and score at every tick of the always-reset game, plus accepted orders and the official finish. **The final internal states still differ.** Subsequent memory inputs follow different rules. Delaying the reset to tick 1420 and 920 respectively gave the original orders and finish. The earlier logit changes by themselves did not move a formation.
 
@@ -30,6 +30,7 @@ The selected game is excluded. The second trace explains the sole winner reversa
 pnpm typecheck
 pnpm exec vitest run tests/neon-neural-memory.test.ts
 node --import tsx tools/neon-neural-memory/run.ts --scan
+pnpm v3:neural:inspect --game neon_salt_plain_standard --seed 15201003 --side 1 --tick 820
 node --import tsx tools/neon-neural-memory/run.ts > /tmp/memory.json
 cmp /tmp/memory.json tools/neon-neural-memory/results.json
 ```
