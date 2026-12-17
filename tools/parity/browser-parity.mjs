@@ -100,7 +100,10 @@ function equalState(a, b, where) {
   );
 }
 
+const neural = process.argv.includes('--neural');
 async function exercise(browser, local, fixture) {
+  const review = neural ? 20 : 3;
+  const controllers = neural ? 'neural-v1.fair&contest=points&layout=spaced' : 'fair.fair';
   const name = browser.browserType().name() + ' ' + (local ? 'local' : 'Worker') + ' ' + fixture;
   const p = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const errors = [];
@@ -120,7 +123,7 @@ async function exercise(browser, local, fixture) {
   };
   try {
     await p.goto(
-      url + '?mission=' + fixture + '&engine=command&generals=fair.fair' + (local ? '&local' : ''),
+      url + '?mission=' + fixture + '&engine=command&generals=' + controllers + (local ? '&local' : ''),
     );
     await p.waitForSelector('#mission-open:visible');
     await checkBackend();
@@ -138,8 +141,22 @@ async function exercise(browser, local, fixture) {
     assert.deepEqual(first.scenario.mission.orders, [{ tick: 2, group: actor, order: 'hold' }]);
     assert.equal(first.snapshot.mission.groups[1].lock, 'hold');
     await tap(p, '[data-cam=topdown]');
-    await step(p, 3);
-    const next = await checkpoint(p, 3);
+    for (let i = 3; i <= review; i++) await step(p, i);
+    const next = await checkpoint(p, review);
+    if (neural) {
+      const [a,b] = next.snapshot.mission.generalDecision.sides;
+      assert.equal(a.mode, 'neural-v1');
+      assert.equal(a.neuralFallback, false);
+      assert.equal(a.neuralMemory.length, 16);
+      assert.equal(a.vision, 'fair-reports');
+      assert.equal(b.mode, 'fair');
+      assert.equal(next.snapshot.mission.groups[1].lock, 'hold');
+      await tap(p, '#mission-open');
+      assert.equal(await p.inputValue('#m-gen-0'), 'neural-v1');
+      assert.equal(await p.inputValue('#m-gen-1'), 'fair');
+      assert.match(await p.textContent('#m-general-decisions'), /Neural v1/);
+      await tap(p, '#mission-close');
+    }
     const seek = async (tick) => {
       await p.locator('#rewind-slider').evaluate((s, t) => {
         s.value = String(t);
@@ -148,8 +165,8 @@ async function exercise(browser, local, fixture) {
       await at(p, tick);
     };
     await seek(1);
-    await seek(3);
-    const back = await checkpoint(p, 3, next.written);
+    await seek(review);
+    const back = await checkpoint(p, review, next.written);
     equalState(next, back, name + ' seek');
     await tap(p, '#mission-open');
     await tap(p, '[data-page=replay]');
@@ -161,28 +178,28 @@ async function exercise(browser, local, fixture) {
     await p.fill('#m-entry', '{"broken":true}');
     await tap(p, '#m-check-text');
     assert.equal(await p.isVisible('#m-load-text'), false);
-    await at(p, 3);
+    await at(p, review);
     await p.fill('#m-entry', JSON.stringify(portable));
     await tap(p, '#m-check-text');
     await tap(p, '#m-load-text');
     await at(p, 0);
     await tap(p, '#mission-close');
-    for (let i = 1; i <= 3; i++) await step(p, i);
-    const replay = await checkpoint(p, 3, back.written);
+    for (let i = 1; i <= review; i++) await step(p, i);
+    const replay = await checkpoint(p, review, back.written);
     equalState(next, replay, name + ' portable replay');
     await checkBackend();
     await p.goto(url + '?setup' + (local ? '&local' : ''));
     await tap(p, '#launch-continue');
-    await at(p, 3);
-    await step(p, 4);
-    const resumed = await checkpoint(p, 4);
+    await at(p, review);
+    await step(p, review + 1);
+    const resumed = await checkpoint(p, review + 1);
     assert.deepEqual(resumed.scenario.mission.orders, portable.mission.orders);
     await checkBackend();
     const sim = new BattleSimulation(structuredClone(portable), true);
     const node = [];
-    for (let i = 1; i <= 4; i++) {
+    for (let i = 1; i <= review + 1; i++) {
       sim.step();
-      if (i > 1) node.push(digestState(sim.captureSnapshot()));
+      if (i === 2 || i >= review) node.push(digestState(sim.captureSnapshot()));
     }
     const states = [first, next, resumed];
     assert.deepEqual(errors, []);
@@ -190,7 +207,7 @@ async function exercise(browser, local, fixture) {
       name,
       'seed',
       portable.seed,
-      'ticks 2, 3 and 4',
+      'ticks', [2, review, review + 1],
       states.map((s) => s.digest).join(' '),
       'also match Node',
       states.every((s, i) => s.digest === node[i]),
