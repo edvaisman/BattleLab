@@ -311,14 +311,19 @@ async function finishExample(browser, local) {
 }
 
 const neural = process.argv.includes('--neural');
+const profiles = process.argv.includes('--profiles');
 async function exercise(browser, local, fixture) {
-  const review = neural ? 20 : 3;
-  const controllers = neural ? 'neural-v1.fair&contest=points&layout=spaced' : 'fair.fair';
+  const review = profiles ? 20 : neural ? 20 : 3;
+  const controllers = profiles
+    ? 'disciplined-v1.daring-v1&field=profiles-v2'
+    : neural
+      ? 'neural-v1.fair&contest=points&layout=spaced'
+      : 'fair.fair';
   const name = browser.browserType().name() + ' ' + (local ? 'local' : 'Worker') + ' ' + fixture;
   const p = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
-  p.setDefaultTimeout(40000);
+  p.setDefaultTimeout(profiles ? 120000 : 40000);
   const checkBackend = async () => {
     await p.waitForFunction(
       (v) => document.querySelector('#perf-backend').textContent === v,
@@ -337,6 +342,7 @@ async function exercise(browser, local, fixture) {
     );
     await p.waitForSelector('#mission-open:visible');
     await checkBackend();
+    if (profiles) console.log(name, 'opening and reviewing mission');
     await step(p, 1);
     await tap(p, '#mission-open');
     await tap(p, '[data-page=groups]');
@@ -353,6 +359,39 @@ async function exercise(browser, local, fixture) {
     await tap(p, '[data-cam=topdown]');
     await through(p, 2, review);
     const next = await checkpoint(p, review);
+    if (profiles) {
+      console.log(name, 'review', review, next.digest);
+      assert.equal(next.scenario.mission.commandRules, 'profiles-v2');
+      const pair = ['disciplined-v1', 'daring-v1'];
+      assert.deepEqual(next.scenario.mission.generals, pair);
+      const { groups, generalDecision } = next.snapshot.mission;
+      assert.equal(groups[1].lock, 'hold');
+      for (const [index, memory] of generalDecision.sides.entries()) {
+        assert.equal(memory.mode, pair[index]);
+        assert.equal(memory.vision, 'fair-reports');
+        assert(memory.chain?.commanders.length);
+        assert(memory.recipients.every((r) => r.accepted && r.groupIndex !== 1));
+        assert(memory.chain.commanders.every((c) => !c.members.includes(1)));
+      }
+      await tap(p, '#mission-open');
+      await tap(p, '[data-page=overview]');
+      if (!(await p.locator('#m-chain').evaluate((el) => el.open))) await tap(p, '#m-chain summary');
+      await p.locator('#m-chain .chain-army').nth(1).waitFor({ state: 'attached' });
+      assert.equal(await p.locator('#m-chain .chain-army').count(), 2);
+      assert.match(await p.textContent('#m-chain'), /Disciplined/);
+      assert.match(await p.textContent('#m-chain'), /Daring/);
+      assert.match(await p.textContent('#m-chain'), /Player · hold/);
+      assert((await p.locator('#m-chain .chain-receipts').count()) > 0);
+      assert.equal(
+        await p.locator('#m-chain').evaluate((node) => node.scrollWidth <= node.clientWidth + 2),
+        true,
+      );
+      if (process.env.V3_CAPTURES)
+        await p.screenshot({
+          path: process.env.V3_CAPTURES + '/' + name.replaceAll(' ', '-') + '-orders.png',
+        });
+      await tap(p, '#mission-close');
+    }
     if (neural) {
       const [a, b] = next.snapshot.mission.generalDecision.sides;
       assert.equal(a.mode, 'neural-v1');
@@ -389,6 +428,7 @@ async function exercise(browser, local, fixture) {
     assert.deepEqual(back.ui, next.ui, name + ' seek selection');
     await tap(p, '#mission-open');
     await tap(p, '[data-page=replay]');
+    if (profiles) console.log(name, 'copy and import');
     await tap(p, '#m-export');
     const portable = JSON.parse(await p.inputValue('#m-payload'));
     assert.deepEqual(portable, next.scenario);
@@ -424,7 +464,7 @@ async function exercise(browser, local, fixture) {
     }
     const states = [first, next, resumed];
     assert.deepEqual(errors, []);
-    if (neural)
+    if (neural || profiles)
       assert.deepEqual(
         states.map((s) => s.digest),
         node,
@@ -473,11 +513,15 @@ try {
         await configure(browser, true);
         continue;
       }
-      for (const fixture of process.argv.includes('--matrix')
-        ? neural
-          ? ['neon_salt_plain_standard', 'district']
-          : ['neon_salt_plain_standard', 'district', 'grand']
-        : ['neon_salt_plain_standard']) {
+      for (const fixture of profiles
+        ? process.argv.includes('--matrix')
+          ? ['v3_contested_ridge', 'v3_mixed_crossing', 'v3_banner_250', 'v3_banner_1000']
+          : ['v3_contested_ridge']
+        : process.argv.includes('--matrix')
+          ? neural
+            ? ['neon_salt_plain_standard', 'district']
+            : ['neon_salt_plain_standard', 'district', 'grand']
+          : ['neon_salt_plain_standard']) {
         const worker = await exercise(browser, false, fixture);
         const local = await exercise(browser, true, fixture);
         for (const [i, game] of worker.entries()) {
