@@ -255,6 +255,69 @@ describe('Army, commander and formation execution', () => {
     expect(order(i).partner).toBe(-1);
     expect(order(j).partner).toBe(-1);
   });
+  it('invalidates a flanking order as soon as the player takes its partner on Ridge', () => {
+    const game = setup('v3_ridge');
+    game.seed = 17000000;
+    game.mission!.generals = ['command-rules', 'command-rules'];
+    const w = new BattleSimulation(game, false);
+    step(w, 25);
+    const s = w.mission!.current;
+    const index = (id: string) => w.formations.find((f) => f.id === id)!.index;
+    const wing = s.groups[index('side0_3')],
+      other = index('side0_1');
+    expect(wing.field!.order).toMatchObject({ task: 'wing', partner: other, issuer: { slot: 0 } });
+    const before = wing.field!.leg;
+    expect(before).not.toBeNull();
+    expect(w.mission!.queue(w, other, 'hold')).toBe(true);
+    step(w, 26);
+    expect(s.groups[other].lock).toBe('hold');
+    expect(wing.field!.order.partner).toBe(-1);
+    expect(wing.field!.leg).not.toBe(before);
+    const resumed = new BattleSimulation(w.scenario, false);
+    resumed.resumeMission(w.captureSnapshot());
+    for (const tick of [73, 120, 123, 145]) {
+      step(w, tick);
+      step(resumed, tick);
+      expect(s.groups[other].lock).toBe('hold');
+      expect(wing.field!.order.partner).not.toBe(other);
+      expect(w.getStateDigest()).toBe(resumed.getStateDigest());
+    }
+    expect(w.mission!.queue(w, other, 'release')).toBe(true);
+    step(w, 146);
+    expect(s.groups[other].lock).toBeNull();
+    expect(read(w).chain!.unavailable).toContain(other);
+    step(w, 220);
+    expect(read(w).chain!.commanders.flatMap((c) => c.members)).toContain(other);
+  });
+  it('rejects an impossible player lock at review but permits the same takeover one tick later', () => {
+    const game = setup();
+    game.seed = 16920000;
+    game.mission!.generals = ['command-rules', 'command-rules'];
+    const w = new BattleSimulation(game, false);
+    step(w, 1020);
+    const r = read(w),
+      i = r.chain!.commanders[0].members[0];
+    const s = w.captureSnapshot();
+    expect(s.mission!.groups[i].field!.order.issuer).toBeUndefined();
+    const restore = (snap: typeof s) => new BattleSimulation(w.scenario, false).resumeMission(snap);
+    restore(structuredClone(s));
+    for (const mutant of ['lock', 'self', 'issuer', 'transfer']) {
+      const bad = structuredClone(s);
+      const member = bad.mission!.groups[i];
+      const cmd = bad.mission!.generalDecision!.sides[0].chain!;
+      if (mutant === 'lock') member.lock = 'hold';
+      else if (mutant === 'self') member.field!.order.partner = i;
+      else if (mutant === 'issuer')
+        member.field!.order.issuer = { slot: 1, duty: 'continue', tactic: 'near' };
+      else cmd.transfers = [{ unit: i, from: -2, to: 0 }];
+      expect(() => restore(bad)).toThrow(/chain of command/);
+    }
+    expect(w.mission!.queue(w, i, 'hold')).toBe(true);
+    step(w, 1021);
+    expect(read(w).chain!.commanders[0].members).toContain(i);
+    expect(w.mission!.current.groups[i].lock).toBe('hold');
+    restore(w.captureSnapshot());
+  });
   it.each([16920000, 16920003])(
     'cancels a missing replacement and releases the front from waiting on seed %i',
     (seed) => {

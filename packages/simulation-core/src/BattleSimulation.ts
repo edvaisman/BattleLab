@@ -380,7 +380,7 @@ export class BattleSimulation {
       const mode = this.mission.spec.generals?.[team];
       const own = this.formations.filter((f) => f.armyId === team).map((f) => f.index);
       const compatible = chainMode(mode)
-        ? compatibleCommand(mode, mem, own, snap.mission, snap.tick)
+        ? compatibleCommand(mode, mem, own, snap.mission, snap.tick, this.formations)
         : !mem?.chain && !chainMode(mem?.mode) && own.every((i) => {
             const order = snap.mission!.groups[i]?.field?.order;
             return order?.issuer === undefined && order?.method === undefined;
