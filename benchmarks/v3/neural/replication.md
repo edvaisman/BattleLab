@@ -22,6 +22,16 @@ As a secondary comparison, replace only the Fair opponent with the existing Full
 pnpm v3:neural:evaluate --run full --out tmp/secondary --workers 4
 ```
 
+## Can Neural beat the opening rule directly?
+
+The existing controls ask how each player performs against Fair. A direct game asks a different question. In this exploratory test, pit update 40 against the deterministic release-only rule on Market District and wooded Long Orchard. Both can issue the same initial reserve release. Only Neural can subsequently change the General's assignments. Keep the frozen actor and ordinary in-game rules. Exchange players for both seats with the same listing on **100 fresh seeds per map starting at 22000000**. Use official W–D–L, a half point per draw and a paired 95% interval separately for each map. Do not combine these games with the results against Fair, the training restarts or #111's development seeds.
+
+Check both starting seats against a copy using the release rule at tick 20. Compare the accepted recipients and goals, then check that the simple player issues exactly those orders and no more. Report any opening mismatch. The offline sampler returns the ordinary greedy result for Neural and the fixed rule for its opponent. The rule ranks the release plan first at tick 20 and keep first thereafter, independent of the learned weights. The shared engine still moves the groups, fights and scores the game.
+
+```sh
+pnpm v3:neural:bench --candidate neural-v1 --opponent release-only --pairs 100 --first 22000000 --workers 4 --out tmp/head-to-head v3_district neon_long_orchard_wooded
+```
+
 ## Reproduction
 
 Complete the 100-update training run in `tmp/mixed` using the [training guide](../../../tools/neural/README.md). For the additional runs use the same interpreter and mixed curriculum.
