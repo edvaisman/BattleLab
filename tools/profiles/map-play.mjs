@@ -11,7 +11,8 @@ const file = resolve(process.argv[2]),
   prefix = process.argv[3];
 const sha256 = createHash('sha256').update(readFileSync(file)).digest('hex');
 const game = 'mission=v3_contested_ridge&contest=points&seed=18100000&generals=disciplined-v1.daring-v1';
-const query = '?' + game + '&view=map&group=side1_10';
+const exchange = process.argv.includes('--exchange');
+const query = '?' + game + '&view=map&group=' + (exchange ? 'side1_8' : 'side1_10');
 for (const engine of [chromium, webkit]) {
   const browser = await engine.launch(
     engine === webkit
@@ -22,7 +23,7 @@ for (const engine of [chromium, webkit]) {
         },
   );
   try {
-    for (const mobile of [false, true]) {
+    for (const mobile of exchange ? [engine === webkit] : [false, true]) {
       const viewport = mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 };
       const id = engine.name() + '-' + (mobile ? 'mobile' : 'desktop');
       const p = await browser.newPage({ viewport, isMobile: mobile, hasTouch: mobile });
@@ -41,7 +42,7 @@ for (const engine of [chromium, webkit]) {
         await p.goto(url + query + (mobile ? '&local' : ''));
         await p.waitForSelector('#live-map-dialog[open]');
         await p.waitForFunction(() => document.getElementById('live-map-groups').options.length === 20);
-        assert.equal(await p.inputValue('#live-map-groups'), '19');
+        assert.equal(await p.inputValue('#live-map-groups'), exchange ? '17' : '19');
         assert(await p.locator('#live-map-dialog').evaluate((d) => d.scrollWidth <= d.clientWidth + 1));
         const opening = await p.textContent('#live-map-readout');
         assert.match(opening, /3,?000 on map/);
@@ -53,6 +54,42 @@ for (const engine of [chromium, webkit]) {
           document.getElementById('live-map-orders').textContent.includes('Now '),
         );
         const order = await p.textContent('#live-map-orders');
+        if (exchange) {
+          assert.match(order, /Sweep/);
+          assert.match(await p.textContent('#live-map-selected'), /Indigo Left Wardens/);
+          await p.selectOption('#live-map-speed', '4');
+          await p.waitForFunction(
+            () => document.querySelector('#live-map-orders').textContent.includes('Hold near edge'),
+            undefined,
+            { timeout: 180000 },
+          );
+          await press('#live-map-play');
+          await p.waitForFunction(() => document.querySelector('#live-map-play').textContent === 'Resume');
+          const answer = await p.textContent('#live-map-orders');
+          const clock = await p.textContent('#live-map-readout');
+          const tick = +(await p.inputValue('#rewind-slider'));
+          assert(tick >= 820);
+          assert.match(answer, /Protect the objective/);
+          assert.deepEqual(errors, []);
+          assert.deepEqual(external, []);
+          if (prefix) await p.screenshot({ path: prefix + '-' + id + '.png' });
+          await p.selectOption('#live-map-groups', '13');
+          await p.waitForFunction(() =>
+            document.querySelector('#live-map-orders').textContent.includes('Cover'),
+          );
+          console.log(
+            JSON.stringify({
+              id,
+              sha256,
+              tick,
+              clock,
+              order,
+              answer,
+              archers: await p.textContent('#live-map-orders'),
+            }),
+          );
+          continue;
+        }
         assert.match(order, /Reinforce|Deploy reserves/);
         const { rows, refresh } = await p.evaluate(async () => {
           const rows = [];
