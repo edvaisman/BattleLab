@@ -1,0 +1,22 @@
+--setup
+Portable SHA-256 05425ee5b06a857a89df19feed2fd5ddf25d142d57cf2c310a3f0239fa8b65f6
+chromium Worker Setup neural-v2 vs neural-v2 3fae0c401d1bef30
+chromium local Setup neural-v1 vs neural-v2 2b38c47b2583a225
+webkit Worker Setup neural-v2 vs neural-v2 3fae0c401d1bef30
+webkit local Setup neural-v1 vs neural-v2 2b38c47b2583a225
+--matrix
+Portable SHA-256 05425ee5b06a857a89df19feed2fd5ddf25d142d57cf2c310a3f0239fa8b65f6
+chromium Worker neon_salt_plain_standard seed 480601 ticks [ 2, 20, 21 ] d64312e2a615ae50 916bb0978fc79609 913f5f38c906008e also match Node true
+chromium local neon_salt_plain_standard seed 480601 ticks [ 2, 20, 21 ] d64312e2a615ae50 916bb0978fc79609 913f5f38c906008e also match Node true
+chromium Worker district seed 1000001 ticks [ 2, 20, 21 ] b63d90494221b726 eeaf5edf39f85848 e51d2f11c2db42cf also match Node true
+chromium local district seed 1000001 ticks [ 2, 20, 21 ] b63d90494221b726 eeaf5edf39f85848 e51d2f11c2db42cf also match Node true
+webkit Worker neon_salt_plain_standard seed 480601 ticks [ 2, 20, 21 ] d64312e2a615ae50 916bb0978fc79609 913f5f38c906008e also match Node true
+webkit local neon_salt_plain_standard seed 480601 ticks [ 2, 20, 21 ] d64312e2a615ae50 916bb0978fc79609 913f5f38c906008e also match Node true
+webkit Worker district seed 1000001 ticks [ 2, 20, 21 ] b63d90494221b726 eeaf5edf39f85848 e51d2f11c2db42cf also match Node true
+webkit local district seed 1000001 ticks [ 2, 20, 21 ] b63d90494221b726 eeaf5edf39f85848 e51d2f11c2db42cf also match Node true
+--finish
+Portable SHA-256 05425ee5b06a857a89df19feed2fd5ddf25d142d57cf2c310a3f0239fa8b65f6
+chromium Worker Salt Plain 16909001 fair/neural-v2 ticks 419 420 2163 b562c0e499283424 8d87b7d63910526e cf76b5c1f8113126 winner 1 [ 3, 86 ] at 2164
+chromium local Salt Plain 16909001 fair/neural-v2 ticks 419 420 2163 b562c0e499283424 8d87b7d63910526e cf76b5c1f8113126 winner 1 [ 3, 86 ] at 2164
+webkit Worker Salt Plain 16909001 fair/neural-v2 ticks 419 420 2163 b562c0e499283424 8d87b7d63910526e cf76b5c1f8113126 winner 1 [ 3, 86 ] at 2164
+webkit local Salt Plain 16909001 fair/neural-v2 ticks 419 420 2163 b562c0e499283424 8d87b7d63910526e cf76b5c1f8113126 winner 1 [ 3, 86 ] at 2164
