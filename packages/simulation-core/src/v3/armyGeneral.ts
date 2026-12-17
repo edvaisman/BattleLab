@@ -61,7 +61,9 @@ export interface GeneralRecipientRecord {
 export interface SideGeneralMemory {
   mode: GeneralMode;
   neuralMemory?: number[];
+  neuralFingerprint?: string;
   neuralFallback?: boolean;
+  neuralProposal?: { count: number; goal: string };
   vision: 'full-board' | 'fair-reports' | 'legacy';
   planId: string;
   goal: string;

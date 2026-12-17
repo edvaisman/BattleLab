@@ -144,17 +144,21 @@ async function exercise(browser, local, fixture) {
     for (let i = 3; i <= review; i++) await step(p, i);
     const next = await checkpoint(p, review);
     if (neural) {
-      const [a,b] = next.snapshot.mission.generalDecision.sides;
+      const [a, b] = next.snapshot.mission.generalDecision.sides;
       assert.equal(a.mode, 'neural-v1');
       assert.equal(a.neuralFallback, false);
       assert.equal(a.neuralMemory.length, 16);
+      assert(a.neuralProposal.count > 1);
+      assert.equal(typeof a.neuralFingerprint, 'string');
+      assert.notEqual(a.neuralFingerprint, 'offline');
       assert.equal(a.vision, 'fair-reports');
       assert.equal(b.mode, 'fair');
       assert.equal(next.snapshot.mission.groups[1].lock, 'hold');
       await tap(p, '#mission-open');
       assert.equal(await p.inputValue('#m-gen-0'), 'neural-v1');
       assert.equal(await p.inputValue('#m-gen-1'), 'fair');
-      assert.match(await p.textContent('#m-general-decisions'), /Neural v1/);
+      assert.match(await p.textContent('#m-general-decisions'), /Neural v1.*Considered .* plans.*Alternative/);
+      if (fixture === 'district') assert(a.recipients.some((r) => r.accepted && r.groupIndex !== 1));
       await tap(p, '#mission-close');
     }
     const seek = async (tick) => {
@@ -236,7 +240,7 @@ try {
     );
     try {
       for (const fixture of process.argv.includes('--matrix')
-        ? ['neon_salt_plain_standard', 'district', 'grand']
+        ? (neural ? ['neon_salt_plain_standard', 'district'] : ['neon_salt_plain_standard', 'district', 'grand'])
         : ['neon_salt_plain_standard']) {
         const worker = await exercise(browser, false, fixture);
         const local = await exercise(browser, true, fixture);
