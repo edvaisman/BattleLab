@@ -901,6 +901,12 @@ export class MissionPanel {
       const v = g.field,
         t = v.stats;
       stats['Assignment'] = taskNames[v.order.task];
+      if (v.order.issuer) {
+        stats['Ordered destination'] = v.order.x.toFixed(1) + ', ' + v.order.z.toFixed(1);
+        stats['Current leg'] = v.leg
+          ? v.leg.x.toFixed(1) + ', ' + v.leg.z.toFixed(1)
+          : 'Waiting for review';
+      }
       const partner = v.maneuver?.partner ?? v.order.partner;
       if (partner >= 0) stats['Partner'] = w.formations[partner].name;
       if (!g.lock && !f.isRouting && f.aliveCount) {

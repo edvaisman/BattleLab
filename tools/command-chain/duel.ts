@@ -13,6 +13,7 @@ export const players = [
   'general',
   'commanders',
   'memoryless',
+  'skip-spread',
 ] as const;
 export type Player = (typeof players)[number];
 export interface Contest {
@@ -23,7 +24,8 @@ export interface Contest {
   opening: 'free' | 'release';
 }
 
-const offline = (p: Player) => p === 'both' || p === 'general' || p === 'commanders' || p === 'memoryless';
+const offline = (p: Player) =>
+  p === 'both' || p === 'general' || p === 'commanders' || p === 'memoryless' || p === 'skip-spread';
 const mode = (p: Player): GeneralMode => (offline(p) ? 'command-rules' : (p as GeneralMode));
 function control(seats: Player[], learned?: Council): Council | undefined {
   if (!seats.some(offline)) return;
@@ -35,7 +37,16 @@ function control(seats: Player[], learned?: Council): Council | undefined {
       if (p === 'command-rules' || (p === 'general' && slot >= 0) || (p === 'commanders' && slot < 0))
         return scripted.pick(b, slot, duty, units, options, previous);
       assert(offline(p));
-      return learned.pick(b, slot, duty, units, options, p === 'memoryless' ? undefined : previous);
+      const best = learned.pick(b, slot, duty, units, options, p === 'memoryless' ? undefined : previous);
+      // Development-only counterfactual. Preserve the complete input, scores
+      // and recurrent transition. Change only a discretionary wide approach.
+      if (p === 'skip-spread' && slot >= 0 && options[best.index].id === 'spread') {
+        const scores = best.logits.map((x, i) => (i === best.index ? -Infinity : x));
+        const index = scores.indexOf(Math.max(...scores));
+        assert(index !== best.index);
+        return { ...best, index };
+      }
+      return best;
     },
   };
 }

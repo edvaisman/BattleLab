@@ -7,7 +7,7 @@ const roleNames = {
   block: 'Spears',
   cohort: 'Swords',
   guard: 'Guard',
-  relay: 'Archers',
+  relay: 'Ranged',
   warden: 'Riders',
   outrider: 'Mounted archers',
   team: 'Fireteam',
@@ -63,8 +63,31 @@ export function unitCommand(sim: BattleSimulation, j: number) {
         issuer.duty + ' / ' + issuer.tactic,
       ]
     : ['No delegated order yet'];
-  return [role + ' at review ' + rec.lastReviewTick, ...detail].join(' · ');
+  return [role + ' at review ' + rec.lastReviewTick, ...detail, 'Now ' + execution(sim, j)].join(' · ');
 }
+/** Assignment is an intention. Report current motion separately so a
+ * bottleneck or a locally chosen response is visible during play. */
+export function execution(sim: BattleSimulation, j: number) {
+  const f = sim.formations[j],
+    g = sim.mission!.current.groups[j];
+  if (!f.aliveCount) return 'out of play';
+  if (f.isRouting) return 'routing';
+  if (g.lock) return 'under player control';
+  const phase = f.movement.phase;
+  if (phase === 'gate') return 'approaching the gate';
+  if (phase === 'waiting') return 'waiting for space';
+  if (phase === 'crossing') return 'crossing';
+  if (phase === 'blocked' || g.stuck) return 'blocked';
+  if (!g.released) return 'in reserve';
+  const inside = g.field?.inside ?? 0;
+  if (inside) return inside + ' on the objective';
+  if (phase === 'advance' || phase === 'wide') return 'advancing';
+  if (phase === 'contact') return 'in contact';
+  if (phase === 'regroup') return 'regrouping';
+  if (phase === 'hold') return 'holding';
+  return phase;
+}
+
 function element<K extends keyof HTMLElementTagNameMap>(name: K, content: string, cls?: string) {
   const e = document.createElement(name);
   if (cls) e.className = cls;
@@ -118,6 +141,7 @@ function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: numbe
         element('b', f.name + ' · ' + f.aliveCount),
         element('span', role + ' · ' + DRILLS[g.profile.drill]),
         element('span', task),
+        element('span', 'Now ' + execution(sim, j)),
       );
       btn.onclick = () => choose(j);
       list.append(btn);
