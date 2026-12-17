@@ -1,14 +1,19 @@
-/** Inspect sustained exposed recovery on the live Ridge. Record what is
- * actually accomplished and what the commander can know. No interventions. */
+/** Inspect sustained exposed recovery on the live Ridge or Crossing.
+ * Records per-interval exposure, guard/recover reversals, and defensive stand-outs. */
 import assert from 'node:assert/strict';
 import { BattleSimulation } from '@battlelab/simulation-core';
-import { profileGame } from '@battlelab/scenario-schema';
+import { profileGame, type ProfileRules } from '@battlelab/scenario-schema';
+
 const args = process.argv.slice(2);
 const seed = Number(args.find((x) => /^\d+$/.test(x)) ?? '18100000');
 const game = profileGame(args.includes('--crossing') ? 'v3_mixed_crossing' : 'v3_contested_ridge', seed)!;
 if (args.includes('--swap')) game.mission!.generals!.reverse();
+const fieldArg = args.find((x) => x.startsWith('--field='));
+if (fieldArg) game.mission!.commandRules = fieldArg.slice('--field='.length) as ProfileRules;
+
 const w = new BattleSimulation(game, false),
   s = w.mission!.current;
+
 const sample = (i: number) => {
   const f = w.formations[i],
     g = s.groups[i],
@@ -37,15 +42,33 @@ const sample = (i: number) => {
     reason: g.reason,
   };
 };
+
 const open = new Map<
   number,
   { start: ReturnType<typeof sample>; last: ReturnType<typeof sample>; underPressure: number }
 >();
+const prevIntent = new Map<number, string>();
+let grReversals = 0;
+let spearExposedIntervals = 0;
+let spearExposedTicks = 0;
+let spearExposedLosses = 0;
+let spearHalfLosses = 0;
+let standOuts = 0;
+
 function close(i: number) {
   const a = open.get(i);
   if (!a) return;
   const { start, last } = a;
   const ticks = last.t - start.t + 1;
+  const losses = start.living - last.living;
+  const dealt = last.damage - start.damage;
+  const received = last.taken - start.taken;
+  if (s.groups[i].field!.gear.panel && ticks >= 180 && a.underPressure >= 180 && received > 0) {
+    spearExposedIntervals++;
+    spearExposedTicks += ticks;
+    spearExposedLosses += losses;
+    if (losses >= start.living * 0.5) spearHalfLosses++;
+  }
   if (ticks >= 180)
     console.log(
       JSON.stringify({
@@ -53,9 +76,9 @@ function close(i: number) {
         ticks,
         underPressure: a.underPressure,
         travelled: Math.hypot(last.x - start.x, last.z - start.z),
-        losses: start.living - last.living,
-        dealt: last.damage - start.damage,
-        received: last.taken - start.taken,
+        losses,
+        dealt,
+        received,
         start,
         last,
         following: sample(i).intent,
@@ -63,11 +86,18 @@ function close(i: number) {
     );
   open.delete(i);
 }
+
 while (w.winnerArmyId < 0 && w.tick < game.mission!.seconds * 20) {
   w.step();
   for (const f of w.formations) {
     const i = f.index,
       g = s.groups[i];
+    const prev = prevIntent.get(i);
+    if ((prev === 'guard' && g.intent === 'recover') || (prev === 'recover' && g.intent === 'guard')) {
+      grReversals++;
+    }
+    if (prev === 'recover' && g.reason.startsWith('Withdrawal exposed')) standOuts++;
+    prevIntent.set(i, g.intent);
     if (g.intent !== 'recover' || !g.released || g.lock || f.isRouting || !f.aliveCount) {
       close(i);
       continue;
@@ -81,6 +111,12 @@ while (w.winnerArmyId < 0 && w.tick < game.mission!.seconds * 20) {
 }
 for (const i of open.keys()) close(i);
 assert(w.winnerArmyId >= 0);
+
+let totalSpearLosses = 0;
+for (const f of w.formations) {
+  if (s.groups[f.index].field!.gear.panel) totalSpearLosses += f.initialCount - f.aliveCount;
+}
+
 console.log(
   JSON.stringify({
     seed,
@@ -89,5 +125,12 @@ console.log(
     tick: w.tick,
     winner: w.winnerArmyId,
     digest: w.getStateDigest(),
+    spearExposedIntervals,
+    spearExposedTicks,
+    spearExposedLosses,
+    totalSpearLosses,
+    spearHalfLosses,
+    grReversals,
+    standOuts,
   }),
 );

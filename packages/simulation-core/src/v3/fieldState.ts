@@ -96,6 +96,8 @@ export interface FieldGroup {
   supportAt: number;
   coveredAt: number;
   clearLeg: { x: number; z: number; until: number } | null;
+  /** Local defensive stand window after a failed exposed recovery. */
+  standUntil?: number;
   movingPair: number;
   urgent: boolean;
   aim: { x: number; z: number }[];

@@ -170,8 +170,11 @@ export function planTactic(
         const atPost = distance2(x - a.x, z - a.z) < 8;
         const clearAndTired = !o.pressured && range > 12 && o.energy < 0.45;
         if (atPost || clearAndTired) {
-          if (legal(o, 'recover') && (o.energy < 0.65 || v.stress > 0.15))
+          const safeToRest = !(o.pressured && front && range < Math.max(12, f.depth * 0.6 + 5));
+          if (safeToRest && legal(o, 'recover') && (o.energy < 0.65 || v.stress > 0.15))
             return choose('recover', 'Relieved · recover readiness', x, z, f.facing, 60);
+          if (!safeToRest && legal(o, 'guard'))
+            return choose('guard', 'Relieved · defend rally post under pressure', x, z, normal, 48);
           return choose('hold', 'Relieved · rebuilding readiness', x, z, normal, 32);
         }
         return choose('join', 'Relief in position · fall back to assigned post', a.x, a.z, heading(a.x - x, a.z - z), 28);
@@ -231,8 +234,20 @@ export function planTactic(
   const warned = o.pressured || o.warned || !!(front?.firing && range < 50);
   const mounted = !!g.contact?.seen && g.contact.mounted && range < Math.max(20, f.depth * 0.65 + 9);
   const recoveryRules = usesGuardRecovery(m.commandRules);
+  const shieldLine = localRelief && e.panel && !p.rider && !p.stock;
+  const exposedRecover =
+    shieldLine &&
+    g.intent === 'recover' &&
+    tick - g.since >= 120 &&
+    o.energy >= 0.24 &&
+    o.pressured &&
+    !!front &&
+    v.lastImpact >= tick - 45;
+  if (exposedRecover) v.standUntil = tick + 240;
+  const standingFirm = shieldLine && (v.standUntil ?? -1) > tick && o.energy >= 0.24 && !v.urgent;
   const needsRecover =
     !v.urgent &&
+    !standingFirm &&
     (v.stress > behavior.resolve + (recentlyCovered ? 0.29 : 0.18) ||
       o.energy < 0.17 ||
       (f.morale < -3 && v.stress > 0.2));
@@ -249,9 +264,33 @@ export function planTactic(
     range < Math.max(24, f.depth * 0.7 + 12);
   const recoverBlocksGuard =
     recoveryRules &&
+    !standingFirm &&
     (needsRecover || (g.intent === 'recover' && v.stress > behavior.resolve * 0.85)) &&
     !(mounted && range < f.depth * 0.55 + 6);
-  const meleeBlocksGuard = closeMelee && !mounted;
+  const meleeBlocksGuard = (closeMelee || (standingFirm && range < Math.max(12, f.depth * 0.6 + 5))) && !mounted;
+  if (
+    standingFirm &&
+    g.released &&
+    front &&
+    !mounted &&
+    range < Math.max(12, f.depth * 0.6 + 5) &&
+    legal(o, 'contest')
+  ) {
+    return choose('contest', 'Withdrawal exposed · stand and fight back', front.x, front.z, normal, 48);
+  }
+  if (standingFirm && g.released && front && !mounted && legal(o, 'guard')) {
+    const cov = course(w, s, f, a.x, a.z, 'cover');
+    const tx = cov && distance2(x - cov.x, z - cov.z) > 4 ? cov.x : x;
+    const tz = cov && distance2(x - cov.x, z - cov.z) > 4 ? cov.z : z;
+    return choose(
+      'guard',
+      cov ? 'Withdrawal exposed · take cover behind shields' : 'Withdrawal exposed · raise shields under fire',
+      tx,
+      tz,
+      normal,
+      60,
+    );
+  }
   if (
     !recoverBlocksGuard &&
     !meleeBlocksGuard &&
