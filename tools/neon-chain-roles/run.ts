@@ -1,36 +1,18 @@
-/** Starter for Gemini Neon. This reads declared game data and real orders.
- * Keep the diagnostic offline and the v1 game unchanged. */
-import assert from "node:assert/strict";
-import { BattleSimulation } from "@battlelab/simulation-core";
-import { loadGame } from "../../apps/web/src/battleSetup.js";
-import { fairGeneralView } from "../../packages/simulation-core/src/v3/generalView.js";
+/**
+ * CLI runner for PR #116 — Unit Capability & Order Availability Audit.
+ *
+ * Usage:
+ *   node --import tsx tools/neon-chain-roles/run.ts
+ */
+import {
+  inventoryBoardRoles,
+  ROLE_SEEDS,
+  runPairedCapabilityTrials,
+} from './study.js';
 
-const game = loadGame("v3_ridge");
-assert(game?.mission?.engine === "command-v1");
-game.seed = 15800000;
-game.mission.generals = ["neural-v1", "fair"];
-const world = new BattleSimulation(game, false);
-for (const at of [20, 21, 121]) {
-  while (world.tick < at) world.step();
-  assert.equal(world.tick, at);
-  const state = world.mission!.current;
-  for (const seat of [0, 1] as const) {
-    const view = fairGeneralView(world, seat);
-    const groups = view.groups
-      .filter((f) => f.relation === "own")
-      .map((f) => {
-        const g = state.groups[f.index];
-        return {
-          id: f.id,
-          role: g.profile.role,
-          drill: g.profile.drill,
-          gear: g.field!.gear,
-          left: f.stock,
-        };
-      });
-    assert(
-      groups.length && new Set(groups.map((f) => f.id)).size === groups.length,
-    );
-    console.log(JSON.stringify({ tick: world.tick, seat, groups }));
-  }
-}
+const inventory = inventoryBoardRoles(ROLE_SEEDS[0]);
+const trials = ROLE_SEEDS.flatMap((seed) =>
+  ([0, 1] as const).flatMap((side) => runPairedCapabilityTrials(seed, side)),
+);
+
+console.log(JSON.stringify({ inventory, trialCount: trials.length, trials }, null, 2));
