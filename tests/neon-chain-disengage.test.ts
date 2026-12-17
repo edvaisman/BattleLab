@@ -11,6 +11,7 @@ async function auditDisengage(
   swap = false,
 ) {
   const game = profileGame(scenario, seed)!;
+  game.mission!.commandRules = 'profiles-v5';
   if (swap) game.mission!.generals!.reverse();
   const w = new BattleSimulation(game, false);
   const s = w.mission!.current;
@@ -103,6 +104,7 @@ function makeShieldScenario(
   range = 5,
 ) {
   const game = profileGame('v3_contested_ridge', 18100000)!;
+  game.mission!.commandRules = 'profiles-v5';
   const w = new BattleSimulation(game, false);
   const s = w.mission!.current;
   const f = w.formations.find((u) => s.groups[u.index].field!.gear.panel)!;

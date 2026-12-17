@@ -5,11 +5,12 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BattleSimulation } from '@battlelab/simulation-core';
-import { PROFILE_RULES } from '@battlelab/scenario-schema';
 import { name, schedule, rulesKey } from './league.js';
 
 const [root, worker = '0', workers = '1'] = process.argv.slice(2);
 const old = 'profiles-v4';
+// Pin the trial even when a new browser game takes the original path.
+const alternative = 'profiles-v5';
 const key = rulesKey();
 const deadline = 480;
 const review = 240;
@@ -20,7 +21,7 @@ const stored = new Map(
     .map((r) => r.split(','))
     .map((x) => [x[0], x[8]]),
 );
-assert(root && PROFILE_RULES.toString() !== old);
+assert(root);
 mkdirSync(root, { recursive: true });
 function read(w: BattleSimulation, i: number) {
   const f = w.formations[i],
@@ -117,6 +118,7 @@ for (const [n, game] of schedule('listing').slice(0, 8).entries()) {
   if (n % +workers !== +worker) continue;
   const id = name(game),
     path = join(root, id + '.json');
+  game.mission!.commandRules = alternative;
   const orig = structuredClone(game);
   orig.mission!.commandRules = old;
   const w = new BattleSimulation(orig, false);
@@ -212,7 +214,7 @@ for (const [n, game] of schedule('listing').slice(0, 8).entries()) {
   const result = {
     id,
     old,
-    field: PROFILE_RULES,
+    field: alternative,
     sha256: key,
     horizon: deadline,
     review,

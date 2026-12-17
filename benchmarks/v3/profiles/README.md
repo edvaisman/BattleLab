@@ -56,14 +56,33 @@ Other formations also responded in 125 of the 134 full windows in the first test
 
 For example, on Ridge 18100000 with Daring on A, the centre spears at tick 1211 moved 7.64 m and lost 28 over the next twelve seconds in v4. With just their reply enabled they moved 1.57 m and lost 44. Neither dealt damage. At tick 2822 the next spear formation in close combat lost 27 instead of 18 but killed 16 instead of zero. The useful close response is worth preserving. At range the next candidate should keep moving out of danger.
 
-Recreate the fixed starts on the matching field after the twelve-game checks below. Use the same probe source for both runs. Keep separate output folders.
+### When is it worth turning back?
+
+The two follow-ups changed only the enrolled unit in a temporary copy. [Close only](v5/withdrawals-close.json) requires the existing melee test for the local response. [Brief reply](v5/withdrawals-brief.json) adds a 48-tick deadline for that response, down from 240. This deadline limits when a response may be proposed again. A normal action already in progress keeps its usual duration. Both trials reproduced all 64 more distant starts without extra losses or kills. Neither is a new game setting.
+
+Of the 144 starts, 136 lasted the full 24 seconds in **every** version. [Comparing these same starts](v5/withdrawals-common.json) leaves 72 at less than 12 m. Travel is distance from the starting position in any direction. The last column counts changes in local action, including returns to recovery.
+
+| Response at close range | Own losses | Enemy losses | Travel | Changes |
+| --- | ---: | ---: | ---: | ---: |
+| Continue recovery as in v4 | 15.00 | 1.85 | 12.90 m | 3.13 |
+| Stationary defence as in v5 | 23.64 | 9.64 | 8.83 m | 4.61 |
+| Require melee | 23.71 | 9.61 | 9.21 m | 4.29 |
+| Require melee and shorten the reply | 18.94 | 3.39 | 12.58 m | 5.74 |
+
+The brief reply moved almost as far but took more casualties in 46 of those 72 windows and fewer in 13. One more close start lasted 24 seconds with the brief reply, but ended early under the longer defence. Including that start gives 47 worse and 13 better. Neither variant reliably restored a safe retreat. Fresh profile setups use v4. Explicit v5 saves still load. The next question is whether a shield line can keep moving under cover without losing its rest or protection.
+
+For the exact hashes use the archived field at `4ebe942`. Set `lab` to the absolute path of the current `tools/profiles` directory before checking out the archived field in its own working directory. The analysis scripts below come from that directory. Work from the archive root with the dependencies installed. Start `out` with a copy of `benchmarks/v3/profiles/v5/field.json` saved as `$out/field.json`. Each probe has its own folder.
 
 ```sh
 node --import tsx tools/profiles/withdrawal.ts "$out/windows"
-python3 -B tools/profiles/windows.py "$out/windows" "$out"
-python3 -B tools/profiles/isolate.py "$out/single"
-python3 -B tools/profiles/windows.py "$out/single" "$out" --reference "$out/windows"
-python3 -B tools/profiles/test_qualify.py
+python3 -B "$lab/windows.py" "$out/windows" "$out"
+for probe in field close brief
+do
+  python3 -B "$lab/isolate.py" "$out/$probe" --control "$probe"
+  python3 -B "$lab/windows.py" "$out/$probe" "$out" --reference "$out/windows" --control "$probe"
+done
+python3 -B "$lab/compare_windows.py" "$out/results"
+python3 -B "$lab/test_qualify.py"
 ```
 
 ## Reproduce

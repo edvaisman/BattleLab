@@ -15,7 +15,7 @@ describe('Recovery revision and saved earlier behavior', () => {
     ['profiles-v2', '0554c9d647abd0f0', 0],
     ['profiles-v3', '439fc4dbb31e4b89', 0],
     ['profiles-v4', 'c59149f4d9ad5774', 0],
-    ['profiles-v5', undefined, 0],
+    ['profiles-v5', '7bb14a8149046b64', 0],
   ] as const)(
     'plays the authored 1,000-rider start through its original %s rules',
     async (rule, hash, expected) => {
@@ -43,12 +43,12 @@ describe('Recovery revision and saved earlier behavior', () => {
       }
       expect(w.winnerArmyId).toBeGreaterThanOrEqual(0);
       expect(stale).toBe(expected);
-      if (hash) expect(w.getStateDigest()).toBe(hash);
+      expect(w.getStateDigest()).toBe(hash);
     },
     45000,
   );
 
-  function fixture(rule: ProfileRules = 'profiles-v5') {
+  function fixture(rule: ProfileRules = 'profiles-v4') {
     const s = profileGame('v3_banner_1000', 18130001)!;
     s.mission!.commandRules = rule;
     const w = new BattleSimulation(s, false);

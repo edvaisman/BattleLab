@@ -232,12 +232,13 @@ export type Rider = 'outrider' | 'warden';
 export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
 /** Replay IDs are immutable. v1 used file-order schedules outside the Ridge,
  * v2 fixed army order, v3 fixed recovery. v4 adds movement review and relief.
- * v5 adds local defense when withdrawal fails.
+ * v5 records the stationary defence experiment. It remains playable by ID.
+ * New games retain v4 after the fixed-start tests showed higher losses in v5.
  * Names and historical aliases are presentation only. */
-export const PROFILE_RULES = 'profiles-v5';
+export const PROFILE_RULES = 'profiles-v4';
 // Separate motion experiment based on v2. Keep the exact rules for its replays.
 export const MOTION_RULES = 'profiles-motion-v1';
-export type ProfileRules = 'profiles-v1' | 'profiles-v2' | 'profiles-v3' | 'profiles-v4' | typeof MOTION_RULES | typeof PROFILE_RULES;
+export type ProfileRules = 'profiles-v1' | 'profiles-v2' | 'profiles-v3' | typeof PROFILE_RULES | 'profiles-v5' | typeof MOTION_RULES;
 export function isProfileRules(value: unknown): value is ProfileRules {
   return value === 'profiles-v1' || revisedProfileField(value);
 }

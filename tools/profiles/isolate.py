@@ -1,8 +1,8 @@
 """Repeat withdrawal.ts enabling the new response for the enrolled unit only.
 
 The ordinary game has no intervention hook. This program copies only the
-necessary sources into a temporary sandbox and makes one additional test
-in the private copy. It accepts no tuning parameters.
+necessary sources into a temporary sandbox. The fixed controls separate
+range and duration in that private copy. They are never game modes.
 """
 import argparse
 from pathlib import Path
@@ -18,7 +18,9 @@ def edit(p, old, new):
     p.write_text(text.replace(old, new))
 
 
-def run(folder, worker, workers):
+def run(folder, worker, workers, control="field"):
+    if control not in ("field", "close", "brief"):
+        raise ValueError("Unknown control")
     if worker not in range(workers):
         raise ValueError("Invalid partition")
     output = folder.resolve()
@@ -40,11 +42,18 @@ def run(folder, worker, workers):
         probe = d/"tools/profiles/withdrawal.ts"
         bit = "usesLocalDefence(m.commandRules)"
         edit(tactics, bit, bit + " && (w as BattleSimulation & { responseTrial?: number }).responseTrial === f.index")
+        flags = "singleFormation: true, "
+        if control in ("close", "brief"):
+            edit(tactics, "    shieldLine &&\n    g.released", "    shieldLine && melee &&\n    g.released")
+            flags = "closeControl: true, " + flags
+        if control == "brief":
+            edit(tactics, "const deadline = exposed ? tick + 240", "const deadline = exposed ? tick + 48")
+            flags = "singleLeg: true, " + flags
         edit(probe, "world.resumeMission(structuredClone(snap))",
              "Object.assign(world, {responseTrial: i}).resumeMission(structuredClone(snap))")
         edit(probe, "fresh.resumeMission(structuredClone(world.captureSnapshot()))",
              "Object.assign(fresh, {responseTrial: i}).resumeMission(structuredClone(world.captureSnapshot()))")
-        edit(probe, "reference: w.getStateDigest(),", "singleFormation: true, reference: w.getStateDigest(),")
+        edit(probe, "reference: w.getStateDigest(),", flags + "reference: w.getStateDigest(),")
         subprocess.run(["node", "--import", "tsx", "tools/profiles/withdrawal.ts", str(output),
                         str(worker), str(workers)], cwd=d, check=True)
 
@@ -54,5 +63,6 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("worker", type=int, nargs="?", default=0)
     parser.add_argument("workers", type=int, nargs="?", default=1)
+    parser.add_argument("--control", choices=["field", "close", "brief"], default="field")
     args = parser.parse_args()
-    run(args.folder, args.worker, args.workers)
+    run(args.folder, args.worker, args.workers, args.control)

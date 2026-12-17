@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Which rules should a new battle use?
+
+Use the v4 field shown on the Site. New setups select it automatically. Existing v5 links still use the recorded experiment. [Two more matched checks](benchmarks/v3/profiles/README.md#when-is-it-worth-turning-back) ruled out stopping only at close quarters and shortening that reply as simple fixes for a costly withdrawal. The latter increased local action changes from 3.13 to 5.74 in the 72 common close starts. Keep #140 separate until its movement and survival results can be verified.
+
 ## The ordinary counter-response · 17 December 2026
 
 [Trace seed 18100002](benchmarks/v3/profiles/README.md#a-delayed-counter-response) with Disciplined against Daring. The answering screen is consequential later, even though Daring keeps the same immediate reply at 820 in both copies. Current possession changes the army decision at 1520. In the live game watch Indigo Right Archers switch from protecting the centre to advancing in support. They are already inside. This is a change in participation, with no new arrival credited. `reaction.ts` can be run on the v4 traces through the versioned simulation. The published v4 book is generated with the matching v4 runtime and updated analysis tools. Tests on the development branch passed all 717 checks in 147 files with one Vitest thread.

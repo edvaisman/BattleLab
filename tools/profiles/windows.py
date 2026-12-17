@@ -18,7 +18,7 @@ METRICS = ("losses", "kills", "taken", "dealt", "metres", "pressure", "recovery"
 ARMS = ("before", "after")
 
 
-def read(folder, field, baseline, reference=None):
+def read(folder, field, baseline, reference=None, control="field"):
     with (baseline / "verified.csv").open(newline="") as f:
         originals = [g for g in csv.DictReader(f) if int(g["game"].split("_")[0]) < 18120000]
     assert len(originals) == 8
@@ -26,6 +26,8 @@ def read(folder, field, baseline, reference=None):
     for g in originals:
         key = g["game"]
         d = json.loads((folder / (key + ".json")).read_text())
+        assert d.get("closeControl", False) is (control in ("close", "brief"))
+        assert d.get("singleLeg", False) is (control == "brief")
         if reference is not None:
             paired = json.loads((reference / (key + ".json")).read_text())
             assert d["singleFormation"] is True and "singleFormation" not in paired
@@ -98,10 +100,13 @@ def summarize(rows):
     return result
 
 
-def analyze(folder, root, reference=None):
+def analyze(folder, root, reference=None, control="field"):
+    assert control in ("field", "close", "brief") and (control == "field" or reference is not None)
     field = json.loads((root / "field.json").read_text())
     implementation = field
     prefix = "withdrawals" if reference is None else "withdrawals-single"
+    if control != "field":
+        prefix = "withdrawals-" + control
     if reference is not None:
         first = json.loads((folder / "18100000_daring-v1_disciplined-v1.json").read_text())
         assert first["singleFormation"] and first["sha256"] != field["sha256"]
@@ -110,11 +115,13 @@ def analyze(folder, root, reference=None):
         assert ordinary["field"] == field
         assert all(json.loads((reference / (c["game"] + ".json")).read_bytes())["sha256"] == field["sha256"]
                    for c in ordinary["controls"])
-    moments = list(read(folder, implementation, Path("benchmarks/v3/profiles/v4"), reference))
+    moments = list(read(folder, implementation, Path("benchmarks/v3/profiles/v4"), reference, control))
     checks = moments.pop()
     assert len(moments) == 2 * sum(c["starts"] for c in checks)
     summary = {"field": field, "controls": checks, "by_game": [], "at": {}, "by_distance": {}, "cases": [],
                "scope": "single" if reference else "both", "probe_sha256": implementation["sha256"]}
+    if control != "field":
+        summary["control"] = control
     for t in (240, 480):
         block = [x for x in moments if x["horizon"] == t]
         summary["at"][str(t)] = summarize(block)
@@ -153,5 +160,6 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("root", type=Path)
     p.add_argument("--reference", type=Path, help="Ordinary two-army results when testing a single unit")
+    p.add_argument("--control", choices=["field", "close", "brief"], default="field")
     a = p.parse_args()
-    analyze(a.folder, a.root, a.reference)
+    analyze(a.folder, a.root, a.reference, a.control)
