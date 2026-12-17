@@ -653,7 +653,15 @@
   font-weight: 400;
   font-size: 12px;
 }
-#mission-panel #m-chain .chain-joined, #m-chain button span:nth-of-type(2),
+#mission-panel #m-chain .chain-size {
+  color: #aec0cb;
+  font-variant-numeric: tabular-nums;
+}
+#mission-panel #m-chain .chain-command strong {
+  font-weight: 500;
+  color: #edf4f9;
+}
+#mission-panel #m-chain .chain-joined, #m-chain button .chain-order,
 #mission-panel #m-issuer {
   color: #f3d5a1;
 }

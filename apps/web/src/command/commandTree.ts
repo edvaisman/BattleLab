@@ -23,6 +23,27 @@ const methods = {
   cover: 'Cover',
   rest: 'Rebuild',
 };
+const duties = {
+  continue: 'Keep current task',
+  deploy: 'Deploy reserves',
+  press: 'Advance',
+  protect: 'Protect the objective',
+  reinforce: 'Reinforce',
+  regroup: 'Regroup',
+  search: 'Search',
+};
+const tactics = {
+  continue: 'Maintain orders',
+  deploy: 'Position arrivals',
+  near: 'Hold the near edge',
+  drive: 'Drive through the center',
+  spread: 'Use the full frontage',
+  combine: 'Coordinate by equipment',
+  rotate: 'Relieve a tired group',
+  sweep: 'Move the wing',
+  search: 'Sweep the next lane',
+};
+const numberOf = (n: number, noun: string) => n + ' ' + noun + (n === 1 ? '' : 's');
 export function chainLabel(mode: string, fallback = false) {
   if (mode === 'command-rules') return 'Commanders · Rules';
   if (mode === 'neural-v2')
@@ -45,7 +66,7 @@ export function unitCommand(sim: BattleSimulation, j: number) {
   const rec = s.generalDecision?.sides[side],
     chain = rec?.chain;
   if (!chain) return '';
-  if (group.lock) return 'Player control · Commander orders suspended';
+  if (group.lock) return 'Player control · Commander orders suspended · Now ' + execution(sim, j);
   const current = chain.commanders.find((c) => c.members.includes(j));
   const role = current
     ? sectorName(sim, side, current.slot) + ' command'
@@ -60,9 +81,9 @@ export function unitCommand(sim: BattleSimulation, j: number) {
         sectorName(sim, side, issuer.slot) +
           ' ordered ' +
           (order.method ? methods[order.method] : taskNames[order.task]),
-        issuer.duty + ' / ' + issuer.tactic,
+        duties[issuer.duty] + ' → ' + tactics[issuer.tactic],
       ]
-    : ['No delegated order yet'];
+    : ['No active commander order'];
   return [role + ' at review ' + rec.lastReviewTick, ...detail, 'Now ' + execution(sim, j)].join(' · ');
 }
 /** Assignment is an intention. Report current motion separately so a
@@ -72,19 +93,22 @@ export function execution(sim: BattleSimulation, j: number) {
     g = sim.mission!.current.groups[j];
   if (!f.aliveCount) return 'out of play';
   if (f.isRouting) return 'routing';
-  if (g.lock) return 'under player control';
   const phase = f.movement.phase;
+  if (phase === 'withdrawn') return 'withdrawn';
+  if (!g.released) return 'in reserve';
   if (phase === 'gate') return 'approaching the gate';
   if (phase === 'waiting') return 'waiting for space';
   if (phase === 'crossing') return 'crossing';
   if (phase === 'blocked' || g.stuck) return 'blocked';
-  if (!g.released) return 'in reserve';
+  if (phase === 'fallback') return 'falling back';
   const inside = g.field?.inside ?? 0;
   if (inside) return inside + ' on the objective';
   if (phase === 'advance' || phase === 'wide') return 'advancing';
   if (phase === 'contact') return 'in contact';
   if (phase === 'regroup') return 'regrouping';
   if (phase === 'hold') return 'holding';
+  if (phase === 'guard') return 'guarding';
+  if (phase === 'skirmish') return 'skirmishing';
   return phase;
 }
 
@@ -98,12 +122,11 @@ function element<K extends keyof HTMLElementTagNameMap>(name: K, content: string
 function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: number) => void) {
   const s = sim.mission!.current,
     section = element('article', '', 'chain-army');
-  const heading = element('h4', sim.scenario.armies[side].name);
+  const heading = element('h4', sim.scenario.armies[side].name + ' · General');
   heading.style.setProperty('--team', sim.scenario.armies[side].primaryColor);
   section.append(heading);
   const general = s.generalDecision!.sides[side];
-  const focus = c.focus === -1 ? 'All commanders' : sectorName(sim, side, c.focus);
-  section.append(element('strong', focus + ' · ' + c.goal));
+  section.append(element('strong', c.goal));
   const reason = c.report ? 'Report of ' + c.report.cause + ' at tick ' + c.report.observed + ' · ' : '';
   section.append(
     element('p', reason + (c.choices > 1 ? 'Also considered ' + c.alternative : 'Only available plan')),
@@ -111,9 +134,11 @@ function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: numbe
   section.append(
     element(
       'p',
-      ['Review ' + general.lastReviewTick, c.changes + ' orders so far', c.reformed + ' roster changes'].join(
-        ' · ',
-      ),
+      [
+        'Review at tick ' + general.lastReviewTick,
+        numberOf(c.changes, 'order') + ' so far',
+        numberOf(c.reformed, 'roster change'),
+      ].join(' · '),
     ),
   );
   function addUnits(ids: number[], el: HTMLElement) {
@@ -140,8 +165,12 @@ function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: numbe
       btn.append(
         element('b', f.name + ' · ' + f.aliveCount),
         element('span', role + ' · ' + DRILLS[g.profile.drill]),
-        element('span', task),
-        element('span', 'Now ' + execution(sim, j)),
+        element(
+          'span',
+          (o.issuer && !g.lock && g.released && f.aliveCount && !f.isRouting ? 'Order · ' : '') + task,
+          'chain-order',
+        ),
+        element('span', 'Now · ' + execution(sim, j), 'chain-execution'),
       );
       btn.onclick = () => choose(j);
       list.append(btn);
@@ -154,9 +183,24 @@ function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: numbe
     const at = k.members.reduce((n, i) => n + sim.formations[i].aliveCount, 0);
     const size = k.members.length;
     block.append(
-      element('h5', name + ' · ' + size + (size === 1 ? ' group' : ' groups') + ' · ' + at + ' people'),
+      element('h5', name + ' commander'),
+      element(
+        'p',
+        [
+          numberOf(size, 'group'),
+          at + (at === 1 ? ' person' : ' people'),
+          numberOf(k.accepted, 'new order'),
+        ].join(' · '),
+        'chain-size',
+      ),
     );
-    block.append(element('p', k.duty + ' → ' + k.goal + ' · ' + k.accepted + ' new orders'));
+    const instruction =
+      k.duty === 'continue'
+        ? k.tactic === 'continue'
+          ? k.goal
+          : 'Local decision → ' + k.goal
+        : duties[k.duty] + ' → ' + k.goal;
+    block.append(element('strong', instruction));
     if (k.choices > 1) block.append(element('p', 'Alternative · ' + k.alternative));
     const moved = c.transfers
       .filter((t) => t.to === k.slot)
@@ -195,7 +239,7 @@ export function renderTree(panel: HTMLDetailsElement, sim: BattleSimulation, cho
   body.replaceChildren(
     element(
       'p',
-      'Rosters reflect the last review. Select any group to inspect its current orders and movement.',
+      'The General assigns groups. Each commander chooses how to carry out the assignment. Select a group to compare its orders with its current movement.',
     ),
   );
   for (const side of [0, 1] as const) {

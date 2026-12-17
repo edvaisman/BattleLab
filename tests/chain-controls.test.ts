@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { loadGame } from '../apps/web/src/battleSetup.js';
 import { TakeCommandController } from '../apps/web/src/command/TakeCommandController.js';
-import { sectorName, unitCommand } from '../apps/web/src/command/commandTree.js';
+import { execution, sectorName, unitCommand } from '../apps/web/src/command/commandTree.js';
 import { buildBattleTimeline } from '../apps/web/src/timeline/BattleTimelineModel.js';
 
 function district() {
@@ -26,6 +26,22 @@ describe('Review and take over a command', () => {
     }
     const rows = buildBattleTimeline({ sim }).entries.filter((e) => e.isLatestOnly);
     expect(rows.filter((e) => e.observedChange.includes('4 transfers'))).toHaveLength(2);
+  });
+  it('distinguishes a delegated task from space, reserve and local movement', () => {
+    const sim = district(),
+      side = sim.mission!.current.generalDecision!.sides[0];
+    const j = side.chain!.lastOrders[0].groupIndex;
+    const f = sim.formations[j],
+      g = sim.mission!.current.groups[j];
+    f.movement.phase = 'waiting';
+    expect(unitCommand(sim, j)).toContain('ordered');
+    expect(unitCommand(sim, j)).toContain('Now waiting for space');
+    f.movement.phase = 'advance';
+    g.stuck = false;
+    expect(unitCommand(sim, j)).toContain('Now advancing');
+    g.released = false;
+    f.movement.phase = 'waiting';
+    expect(execution(sim, j)).toBe('in reserve');
   });
   it('selects an allied roster once and sends the normal player orders with per-unit receipts', () => {
     const sim = district(),
