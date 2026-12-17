@@ -2,7 +2,7 @@
 
 In **Market District**, the prespecified primary test, Neural won **162 of 200** games. The score was **81.0%** with a paired 95% interval of **76–86%**. It won from both starting sides. It also won 171 of 200 on the unseen wooded Long Orchard. On Salt Plain the interval includes 50%. On both Four Bells layouts neither General issued an accepted change. These results depend on the game and opening. Keep Fair as the default.
 
-**A single opening explains most of the District advantage.** Sending all four eligible reserves immediately and then leaving the plan alone won 157 of 200. Against Fair the additional advantage from later decisions is uncertain. In a separate [direct match](#can-neural-beat-the-opening-rule-directly), Neural beat the fixed opening rule 112–88. In a further [equal-opening comparison](#what-if-fair-takes-over-after-the-same-opening), active Fair beat Neural 113–87.
+**A single opening explains most of the District advantage.** Sending all four eligible reserves immediately and then leaving the plan alone won 157 of 200. Against Fair the additional advantage from later decisions is uncertain. In a separate [direct match](#can-neural-beat-the-opening-rule-directly), Neural beat the fixed opening rule 112–88. In a further [equal-opening comparison](#what-if-fair-takes-over-after-the-same-opening), active Fair beat Neural 113–87. Giving [only the challenger that opening](#what-if-an-opening-rule-helps-only-one-side) and letting Fair plan afterward won 164 of 200 against ordinary Fair. There is no clear advantage for the trained policy over that rule.
 
 **Training sensitivity.** The selected checkpoint won 39 of 48 on fresh District games. Two more 40-update starts won 28 and 25 against the same opponent. Only the original run opened by releasing the reserves. See [the additional starts](replication.md#results-on-the-two-additional-starts) for the initial actors, per-map results and limitations.
 
@@ -86,6 +86,21 @@ Both sides used the ordinary deployed actor through tick 20. Every starting dige
 The District advantage in the original comparison depends on who can send reserves at the start. The later decisions beat a player that stopped issuing orders but lost to active Fair on these fresh pairs. The tests have different opponents and world seeds. They compare whole controllers and cannot attribute the difference to ranking, proposal generation or a particular order. The model and game rules were held fixed throughout.
 
 [Four example pairs](continuation/README.md) trace the first command difference through movement and public scores. On Market District 23000006, the first differing order occurred at tick 4320. Positions or velocities already differed on that tick. Scores first differed at 5028. Fair won both games. On 23000029, Neural won both.
+
+## What if an opening rule helps only one side?
+
+On the same worlds as the original benchmark, a deterministic rule that releases reserves once and then lets Fair plan scored **82% on Market District**. Neural scored 81%. The difference is small and the paired interval includes zero. The comparison does not show a benefit from neural ranking over this simple alternative. It also cannot establish exact equivalence.
+
+The [new arm](assisted/pairs.jsonl) uses an unmodified Fair opponent from the start. At tick 20 only the candidate takes the reserve plan by its ID. That choice uses no learned scores. Starting at tick 120 the real Fair planner chooses for both sides. This differs from the previous comparison, in which both teams released reserves before playing each other. This [exploratory test](replication.md#how-much-does-a-fixed-release-followed-by-fair-achieve-against-ordinary-fair) deliberately reuses the original 100 seed pairs per layout for matched differences.
+
+| Game | Release then Fair W–D–L | Score (95% interval) | Seat A | Seat B | Neural minus this rule in percentage points (95% interval) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Market District | 164–0–36 | 82% (77–87%) | 88–0–12 | 76–0–24 | −1 (−4.5 to +2.5) |
+| Long Orchard, wooded | 173–1–26 | 86.75% (82.5–91%) | 91–0–9 | 82–1–17 | −1.25 (−5 to +2.5) |
+
+On District the rule sent 800 opening orders and 676 later orders. The trained player’s order sequence differed from the rule’s in 128 games. In six of those games Neural won where the rule lost. In eight the rule won where Neural lost. On wooded Long Orchard, the rule sent 200 opening orders and 1,445 later orders. Neural changed the order sequence in all 200 games, with 20 different outcomes including one draw for the rule.
+
+The [opening check](../../../tools/neural/direct.ts) pairs the rule with an independent run of ordinary Neural against Fair. It verifies the unchanged opponent’s entire first decision, the candidate’s assignments and goals, and the rest of the field. Only the acting side’s private policy state, scores, alternative and score explanation may differ. Both the rule and the controller switch are offline diagnostics. Neither was added to the game.
 
 ## Did carrying memory forward help?
 

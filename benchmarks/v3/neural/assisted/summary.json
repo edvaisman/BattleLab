@@ -1,0 +1,106 @@
+{
+  "config": {
+    "first": 20000000,
+    "pairs": 100,
+    "ids": [
+      "v3_district",
+      "neon_long_orchard_wooded"
+    ],
+    "candidate": "release-then-fair",
+    "opponent": "fair"
+  },
+  "results": [
+    {
+      "id": "v3_district",
+      "people": 2000,
+      "pairs": 100,
+      "win": 164,
+      "draw": 0,
+      "loss": 36,
+      "starts": [
+        {
+          "win": 88,
+          "draw": 0,
+          "loss": 12
+        },
+        {
+          "win": 76,
+          "draw": 0,
+          "loss": 24
+        }
+      ],
+      "sweeps": 65,
+      "swept": 1,
+      "splits": 34,
+      "score": 0.82,
+      "interval95": [
+        0.77,
+        0.87
+      ],
+      "candidate": {
+        "reviews": 10322,
+        "policyChoices": 200,
+        "changed": 876,
+        "accepted": 1476,
+        "newOrders": 1476,
+        "arrived": 790,
+        "scoring": 767
+      },
+      "opponent": {
+        "reviews": 10322,
+        "policyChoices": 0,
+        "changed": 1186,
+        "accepted": 1186,
+        "newOrders": 1186,
+        "arrived": 244,
+        "scoring": 236
+      }
+    },
+    {
+      "id": "neon_long_orchard_wooded",
+      "people": 80,
+      "pairs": 100,
+      "win": 173,
+      "draw": 1,
+      "loss": 26,
+      "starts": [
+        {
+          "win": 91,
+          "draw": 0,
+          "loss": 9
+        },
+        {
+          "win": 82,
+          "draw": 1,
+          "loss": 17
+        }
+      ],
+      "sweeps": 73,
+      "swept": 0,
+      "splits": 26,
+      "score": 0.8675,
+      "interval95": [
+        0.825,
+        0.91
+      ],
+      "candidate": {
+        "reviews": 3557,
+        "policyChoices": 200,
+        "changed": 1343,
+        "accepted": 1645,
+        "newOrders": 470,
+        "arrived": 373,
+        "scoring": 355
+      },
+      "opponent": {
+        "reviews": 3557,
+        "policyChoices": 0,
+        "changed": 1183,
+        "accepted": 1217,
+        "newOrders": 951,
+        "arrived": 333,
+        "scoring": 111
+      }
+    }
+  ]
+}
