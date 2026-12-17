@@ -1,46 +1,57 @@
-/** #105 development starter. Inspect the actual training worker's two real trajectories. */
+/**
+ * PR #108 CLI runner — Self-play reward timing and terminal credit audit across
+ * Salt Plain (point-scoring), Market District (point-scoring), Court (non-point-scoring hold),
+ * and Bellstone (non-point-scoring occupation) using development seeds 15400000..15409999.
+ */
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import model from '../../packages/simulation-core/src/v3/neural/weights.json';
-import { digestState } from '@battlelab/simulation-core';
+import {
+  getRewardsWeightsSha256,
+  invokeRolloutWorker,
+  runNegativeRewardControl,
+  verifyRolloutAgainstReplay,
+} from './audit.js';
 
-const request = { id: 'neon_salt_plain_standard', seed: 15_400_000, sampleSeed: 15_400_900, model };
-const output = spawnSync(process.execPath, ['--import', 'tsx', 'tools/neural/rollout.ts'], {
-  input: JSON.stringify(request) + '\n',
-  encoding: 'utf8',
-  maxBuffer: 16 * 1024 ** 2,
-  timeout: 120_000,
-});
-assert.ifError(output.error);
-assert.equal(output.status, 0, output.stderr);
-type Row = { tick: number; reward: number; action: number; logits: number[] };
-const { id, seed, winner, reason, ticks, paths } = JSON.parse(output.stdout) as {
-  id: string;
-  seed: number;
-  winner: number;
-  reason: string;
-  ticks: number;
-  paths: Row[][];
-};
-assert.equal(seed, request.seed);
-assert.equal(id, request.id);
-assert.equal(paths.length, 2);
-const seats = paths.map((rows, side) => {
-  assert(rows.length);
-  let t = 0;
-  for (const row of rows) {
-    assert(row.tick > t && row.tick <= ticks);
-    assert(Number.isFinite(row.reward));
-    assert(row.action >= 0 && row.action < row.logits.length);
-    t = row.tick;
+const weightsSha256 = getRewardsWeightsSha256();
+
+const CASES = [
+  { id: 'neon_salt_plain_standard', seed: 15_400_000, sampleSeed: 15_400_900 },
+  { id: 'neon_salt_plain_standard', seed: 15_400_001, sampleSeed: 15_400_901 },
+  { id: 'v3_district', seed: 15_400_000, sampleSeed: 15_400_910 },
+  { id: 'v3_court', seed: 15_400_000, sampleSeed: 15_400_920 },
+  { id: 'v3_court', seed: 15_400_001, sampleSeed: 15_400_921 },
+  { id: 'v3_bellstone', seed: 15_400_000, sampleSeed: 15_400_930 },
+] as const;
+
+const results = [];
+let duplicateMatch = false;
+let negativeControlResult: ReturnType<typeof runNegativeRewardControl> | null = null;
+
+for (let i = 0; i < CASES.length; i++) {
+  const c = CASES[i];
+  const rollout = invokeRolloutWorker(c.id, c.seed, c.sampleSeed);
+  const audit = verifyRolloutAgainstReplay(rollout, c.sampleSeed);
+  assert.equal(audit.exactMatch, true, `Replay mismatch on ${c.id} seed ${c.seed}: ${JSON.stringify(audit.firstMismatch)}`);
+  results.push(audit);
+
+  if (i === 0) {
+    const dup = invokeRolloutWorker(c.id, c.seed, c.sampleSeed);
+    const dupAudit = verifyRolloutAgainstReplay(dup, c.sampleSeed);
+    duplicateMatch = audit.trajectoryDigest === dupAudit.trajectoryDigest && dupAudit.exactMatch;
+    assert.equal(duplicateMatch, true, 'Duplicate worker rollout diverged');
+    negativeControlResult = runNegativeRewardControl(rollout, c.sampleSeed);
+    assert.equal(negativeControlResult.caughtMutation, true, 'Negative reward swap control was not caught');
   }
-  return {
-    side,
-    decisions: rows.length,
-    first: rows[0].tick,
-    last: t,
-    undiscounted: rows.reduce((n, r) => n + r.reward, 0),
-    trajectory: digestState(rows),
-  };
-});
-console.log(JSON.stringify({ id, seed, winner, reason, ticks, seats }));
+}
+
+console.log(
+  JSON.stringify(
+    {
+      weightsSha256,
+      duplicateMatch,
+      negativeControl: negativeControlResult,
+      games: results,
+    },
+    null,
+    2,
+  ),
+);
