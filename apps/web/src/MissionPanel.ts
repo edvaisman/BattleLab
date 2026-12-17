@@ -903,6 +903,17 @@ export class MissionPanel {
       const v = g.field,
         t = v.stats;
       stats['Assignment'] = taskNames[v.order.task];
+      if (v.movementReview && f.aliveCount) {
+        const { status, actions } = v.movementReview;
+        stats['Last movement check'] = {
+          waiting: g.preceding >= 0 ? 'Queued' : 'Waiting under orders',
+          'in-position': 'At local destination',
+          moving: 'Tracking movement',
+          engaged: 'In action · ' + count(actions) + ' attacks or blocks',
+          recovering: 'Regaining readiness',
+          blocked: 'Passage blocked',
+        }[status];
+      }
       if (v.order.issuer) {
         stats['Ordered destination'] = v.order.x.toFixed(1) + ', ' + v.order.z.toFixed(1);
         stats['Current leg'] = v.leg

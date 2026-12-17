@@ -1,4 +1,5 @@
-import { usesArmyOrder } from '@battlelab/scenario-schema';
+import { MOTION_RULES, usesArmyOrder } from '@battlelab/scenario-schema';
+import { reviewMovement } from './movementReview.js';
 import { dressFront } from './line.js';
 import { chainMode } from './chain/types.js';
 import { detachOpeningLinks, refreshLinks } from './chain/coordination.js';
@@ -850,12 +851,22 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
               : 0.87;
   route.speed = d < 0.2 ? 0 : speed * tempo * leash * limit * (0.7 + 0.3 * f.avgStamina);
   if (g.field) route.speed *= g.field.gear.pace * (1 - 0.35 * g.field.stress);
-  if (w.tick - g.progressAt >= 120) {
-    const stalled =
+  let stalled: boolean | undefined;
+  if (mission.commandRules === MOTION_RULES && g.field) {
+    stalled = reviewMovement(
+      f, g, g.field, w.tick,
+      !!front || quiet || (order === 'leave' && g.rally?.phase === 'recovering'),
+      d > 2 || route.phase === 'blocked' || f.isRouting ||
+        distance2(route.goalX - f.anchorX, route.goalZ - f.anchorZ) > 2,
+    );
+  } else if (w.tick - g.progressAt >= 120) {
+    stalled =
       (d > 2 || route.phase === 'blocked' || f.isRouting) &&
       !front &&
       !quiet &&
       distance2(g.lastX - f.centroidX, g.lastZ - f.centroidZ) < 1.5;
+  }
+  if (stalled !== undefined) {
     const nearby = stalled && f.isRouting ? crowded(w, f) : 0;
     if (stalled) {
       g.waits++;
@@ -870,7 +881,14 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
             : 'No progress for six seconds. Recheck the passage.',
         );
       route.traceTick = -1;
-    } else if (g.stuck) record(s, w.tick, f.index, 'recovered', 'Movement resumed');
+    } else if (g.stuck) {
+      const status = g.field?.movementReview?.status;
+      record(s, w.tick, f.index, 'recovered',
+        status === 'engaged' ? 'In action at the front' :
+        status === 'recovering' ? 'Regaining readiness' :
+        status === 'waiting' ? 'Waiting under orders' :
+        status === 'in-position' ? 'Reached the current position' : 'Movement resumed');
+    }
     g.crowded = nearby;
     g.stuck = stalled;
     g.progressAt = w.tick;

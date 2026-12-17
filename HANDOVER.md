@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Formation progress · 17 December 2026
+
+`feat/astra-objective-execution` stacks on #132 at `1f4539c`. Use `?mission=v3_contested_ridge&field=profiles-motion-v1` and inspect **Mission → Groups**. The [field comparison and reproduction steps](docs/reviews/v3-formation-progress.md) cover the Ridge, Mixed Crossing and Banner 250, including seat swaps. The catalog test now follows per-army spawn order where the game does. Existing links, the league and published builds retain their own field versions. Keep the queue and movement evidence separate from General strength claims. This branch does not change Gemini's commander or tactical planner files.
+
 ## General profiles · 17 December 2026
 
 Use [draft #132](https://github.com/edvaisman/BattleLab/pull/132), stacked on #119 at `88b37b4`. The owner review is provisional. `pnpm v3:build` selects the existing setup screen. Open The Contested Ridge with Daring and Disciplined and press Go to watch. Swap Generals keeps both armies in place. Choose Lead before Go to issue player orders. The profile preferences run in the existing rules hierarchy with versioned sight and overlap fixes. Keep the old Fair and neural-v1 comparisons on their original field.
