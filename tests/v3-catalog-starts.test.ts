@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { BattleSimulation, SeededRng, SpawnRoll } from '@battlelab/simulation-core';
-import { createMission, UNIT_CATALOG, validateScenario } from '@battlelab/scenario-schema';
+import { createMission, UNIT_CATALOG, usesArmyOrder, validateScenario } from '@battlelab/scenario-schema';
 import { boards, catalog, currentRulesCopy, loadGame, newGame } from '../apps/web/src/battleSetup.js';
 import { extraGame } from '../apps/web/src/extraGames.js';
 import { presetLink, readLaunch } from '../apps/web/src/missionLinks.js';
@@ -40,7 +40,13 @@ it('places every fresh catalog member at the intended spot, clear of obstacles a
     const stride = Math.ceil(w.terrain.width / size) + 3;
     let shifted = 0,
       overlap = 0;
-    for (const f of w.formations) {
+    // Dense member buffers always follow file order. An army-stable game
+    // draws the spawn rolls for A then B, preserving each side's internal
+    // order. Reconstruct that order independently of the spawn loop.
+    const byDraw = usesArmyOrder(game.mission)
+      ? [...w.formations].sort((a, b) => a.armyId - b.armyId)
+      : w.formations;
+    for (const f of byDraw) {
       const origin = w.deployment.formations[f.index];
       const cos = Math.cos(origin.facing),
         sin = Math.sin(origin.facing);

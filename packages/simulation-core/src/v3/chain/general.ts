@@ -1,3 +1,4 @@
+import { staffPlans } from './staff.js';
 import { active, canTransfer, free, label, postFor } from './board.js';
 import type { Board, DirectivePlan, Formation, Transfer } from './types.js';
 import { distance2 } from '../numeric.js';
@@ -18,6 +19,7 @@ function move(u: Formation, to: number): Transfer {
  * or tactical methods are available to the General. Only the recipient
  * commander writes orders for the resulting roster. */
 export function directivesFor(b: Board) {
+  if (b.profile && b.v.kind !== 'deathmatch') return staffPlans(b, move);
   const { v, units, sectors } = b;
   const plans: DirectivePlan[] = [
     { id: 'continue', goal: 'Maintain current responsibilities', focus: -1, transfers: [], score: 0 },

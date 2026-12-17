@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from schedule import fixture
+from schedule import field_manifest, fixture
 
 
 def sha(data):
@@ -34,6 +34,12 @@ def frozen(source):
 def verify(folder, step):
     config = json.loads((folder / 'config.json').read_bytes())
     league = config.get('league', False)
+    pool = config.get('opponents')
+    if bool(pool) != (config.get('curriculum') == 'ridge') or (pool and (
+            league or config.get('feedback') != 'decision' or config['batch'] % 10 or
+            config['schedule'] != ['v3_contested_ridge'] or pool != field_manifest())):
+        raise ValueError('Unknown reference profiles or field revision')
+    rotation = league or bool(pool)
     if config.get('feedback', 'interval') not in ('interval', 'decision') or (
             league and (config.get('feedback') != 'decision' or config.get('curriculum') != 'mixed')):
         raise ValueError('Unknown feedback or opponent schedule')
@@ -53,21 +59,21 @@ def verify(folder, step):
         if (row['step'] != i+1 or row['before'] != previous or row['after'] != actual or
                 len(row['matches']) != count or row['games'] != count):
             raise ValueError('Missing games or broken checkpoint chain')
-        if ('fixtures' in row) != league or len(row.get('fixtures', [])) != (count if league else 0):
+        if ('fixtures' in row) != rotation or len(row.get('fixtures', [])) != (count if rotation else 0):
             raise ValueError('Invalid fixture list')
         for j, (board, seed, ticks, winner, reason, forced) in enumerate(row['matches'], i*count):
             if (seed != first+j or board != boards[j % len(boards)] or ticks <= 0 or
-                    winner not in (0, 1, 2) or not reason or forced != ((j+j//len(boards)) % 3 == 0)):
+                    winner not in (0, 1, 2) or not reason or forced != (not pool and (j+j//len(boards)) % 3 == 0)):
                 raise ValueError('Training game mismatch')
-            if league:
-                scheduled = fixture(j, boards, league)
+            if rotation:
+                scheduled = fixture(j, boards, league, pool, config.get('seed'))
                 rival, seat, common = row['fixtures'][j % count]
                 if (rival != scheduled.get('rival') or seat != scheduled.get('rivalSeat') or
                         bool(common) != scheduled['matched'] or
                         (common is not None and (not isinstance(common, str) or len(common) != 16))):
                     raise ValueError('Training opponent mismatch')
         for k in ('general', 'commander'):
-            if (row[k]['decisions'] <= 0 or row[k]['max_logit_error'] > 2e-5 or
+            if (row[k]['decisions'] <= 0 or not 0 <= row[k]['max_logit_error'] <= 2e-5 or
                     row[k]['decisions'] != sum(v for key, v in row['choices'].items() if key.startswith(k+'/'))):
                 raise ValueError('Bad decision count or parity failure')
         previous = actual

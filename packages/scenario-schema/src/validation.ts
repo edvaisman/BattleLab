@@ -9,7 +9,7 @@ import {
 } from './catalog.js';
 import { isCapability, capabilityCheck, compatibleRevision, type Capability } from './capabilities.js';
 import { canAccumulate } from './missions.js';
-import { DIRECTIVES, GENERAL_MODES, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
+import { DIRECTIVES, GENERAL_MODES, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
 import type {
   ArmyConfig,
   Commanders,
@@ -522,6 +522,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         'policy',
         'engine',
         'generals',
+        'commandRules',
         'revision',
         'authored',
         'requires',
@@ -543,6 +544,10 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       errors,
     );
     if (m.engine !== undefined && m.engine !== 'command-v1') errors.push('Unknown mission engine');
+    if (m.commandRules !== undefined && (!isProfileRules(m.commandRules) || m.engine !== 'command-v1'))
+      errors.push('Unknown command rules or missing command engine');
+    if (Array.isArray(m.generals) && m.generals.some(isProfile) && !isProfileRules(m.commandRules))
+      errors.push('These General profiles require versioned command field rules');
     if (m.generals !== undefined) {
       if (m.engine !== 'command-v1') errors.push('Army generals require command rules');
       if (
@@ -632,6 +637,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       version: 3,
       policy: 1,
       ...(m.engine === 'command-v1' ? { engine: m.engine } : {}),
+      ...(isProfileRules(m.commandRules) ? { commandRules: m.commandRules } : {}),
       ...(Array.isArray(m.generals) && m.generals.length === 2 && GENERAL_MODES.includes(m.generals[0] as never) && GENERAL_MODES.includes(m.generals[1] as never) ? { generals: [m.generals[0] as GeneralMode, m.generals[1] as GeneralMode] as [GeneralMode, GeneralMode] } : {}),
       ...(compatibleRevision(m.revision) ? { revision: m.revision } : {}),
       ...(typeof m.authored === 'string' ? { authored: m.authored } : {}),

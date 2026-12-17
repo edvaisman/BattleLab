@@ -1,0 +1,342 @@
+[
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100000,
+    "modes": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 54,
+    "first": {},
+    "result": [
+      {
+        "tick": 5368,
+        "winner": 0,
+        "points": [
+          2400,
+          430
+        ],
+        "digest": "cc5558fd17fc7b0d"
+      },
+      {
+        "tick": 5368,
+        "winner": 0,
+        "points": [
+          2400,
+          430
+        ],
+        "digest": "075b6e1a9cb35f9c"
+      }
+    ]
+  },
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100000,
+    "modes": [
+      "disciplined-v1",
+      "daring-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 65,
+    "first": {},
+    "result": [
+      {
+        "tick": 6505,
+        "winner": 0,
+        "points": [
+          2400,
+          625
+        ],
+        "digest": "d887de2190c4662a"
+      },
+      {
+        "tick": 6505,
+        "winner": 0,
+        "points": [
+          2400,
+          625
+        ],
+        "digest": "b50a920d676acdbd"
+      }
+    ]
+  },
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100001,
+    "modes": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 43,
+    "first": {},
+    "result": [
+      {
+        "tick": 4283,
+        "winner": 0,
+        "points": [
+          2400,
+          0
+        ],
+        "digest": "b07ddf7c795e7f08"
+      },
+      {
+        "tick": 4283,
+        "winner": 0,
+        "points": [
+          2400,
+          0
+        ],
+        "digest": "6aa9ff057e6c895e"
+      }
+    ]
+  },
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100001,
+    "modes": [
+      "disciplined-v1",
+      "daring-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 64,
+    "first": {},
+    "result": [
+      {
+        "tick": 6411,
+        "winner": 0,
+        "points": [
+          2400,
+          1176
+        ],
+        "digest": "a3d67c666d94613a"
+      },
+      {
+        "tick": 6411,
+        "winner": 0,
+        "points": [
+          2400,
+          1176
+        ],
+        "digest": "2178dd39fea9d80e"
+      }
+    ]
+  },
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100002,
+    "modes": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 75,
+    "first": {},
+    "result": [
+      {
+        "tick": 7454,
+        "winner": 0,
+        "points": [
+          2400,
+          0
+        ],
+        "digest": "9988ae6e1dfea3ef"
+      },
+      {
+        "tick": 7454,
+        "winner": 0,
+        "points": [
+          2400,
+          0
+        ],
+        "digest": "e9112a060fc97f51"
+      }
+    ]
+  },
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100002,
+    "modes": [
+      "disciplined-v1",
+      "daring-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 51,
+    "first": {},
+    "result": [
+      {
+        "tick": 5034,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "e1ebba6089d07caf"
+      },
+      {
+        "tick": 5034,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "b4cc5d19f689b79f"
+      }
+    ]
+  },
+  {
+    "id": "v3_mixed_crossing",
+    "seed": 18110000,
+    "modes": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 43,
+    "first": {},
+    "result": [
+      {
+        "tick": 4272,
+        "winner": 1,
+        "points": [
+          881,
+          2400
+        ],
+        "digest": "1686564a23c46dd6"
+      },
+      {
+        "tick": 4272,
+        "winner": 1,
+        "points": [
+          881,
+          2400
+        ],
+        "digest": "ba12f86827a35b6f"
+      }
+    ]
+  },
+  {
+    "id": "v3_mixed_crossing",
+    "seed": 18110001,
+    "modes": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 32,
+    "first": {},
+    "result": [
+      {
+        "tick": 3188,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "b20cd67923122398"
+      },
+      {
+        "tick": 3188,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "8e7c8be06bdee01a"
+      }
+    ]
+  },
+  {
+    "id": "v3_banner_250",
+    "seed": 18120000,
+    "modes": [
+      "maneuvering-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 20,
+    "first": {},
+    "result": [
+      {
+        "tick": 2004,
+        "winner": 0,
+        "digest": "afd64f286904ad68"
+      },
+      {
+        "tick": 2004,
+        "winner": 0,
+        "digest": "7effa02812418831"
+      }
+    ]
+  },
+  {
+    "id": "v3_banner_250",
+    "seed": 18120001,
+    "modes": [
+      "maneuvering-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 24,
+    "first": {},
+    "result": [
+      {
+        "tick": 2346,
+        "winner": 0,
+        "digest": "aecb9e05cdb96eb1"
+      },
+      {
+        "tick": 2346,
+        "winner": 0,
+        "digest": "184141701c76217c"
+      }
+    ]
+  },
+  {
+    "id": "v3_banner_1000",
+    "seed": 18130000,
+    "modes": [
+      "maneuvering-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 12,
+    "first": {},
+    "result": [
+      {
+        "tick": 1123,
+        "winner": 0,
+        "digest": "b7e653604aa2c769"
+      },
+      {
+        "tick": 1123,
+        "winner": 0,
+        "digest": "70b30c304cb3d6b8"
+      }
+    ]
+  },
+  {
+    "id": "v3_banner_1000",
+    "seed": 18130001,
+    "modes": [
+      "maneuvering-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v2",
+    "reviews": 12,
+    "first": {},
+    "result": [
+      {
+        "tick": 1124,
+        "winner": 0,
+        "digest": "9875f24178873bdf"
+      },
+      {
+        "tick": 1124,
+        "winner": 0,
+        "digest": "0554c9d647abd0f0"
+      }
+    ]
+  }
+]

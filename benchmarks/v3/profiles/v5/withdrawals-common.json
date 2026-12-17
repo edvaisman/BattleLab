@@ -1,0 +1,293 @@
+{
+  "field_sha256": "6aeebafdf4e4f3bef0ce1d903d17fe3ecdca4ecaae5849ea1868577f96333eee",
+  "horizons": {
+    "240": {
+      "incomplete": 4,
+      "near": {
+        "matched": 76,
+        "v4": {
+          "losses": 9.421,
+          "kills": 0.566,
+          "metres": 8.098,
+          "pressure": 188.105,
+          "changes": 1.211,
+          "taken": 1131.393,
+          "dealt": 113.354,
+          "more": 0,
+          "fewer": 0
+        },
+        "single": {
+          "losses": 13.474,
+          "kills": 6.434,
+          "metres": 4.05,
+          "pressure": 198.526,
+          "changes": 2.197,
+          "taken": 1645.01,
+          "dealt": 922.072,
+          "more": 52,
+          "fewer": 9
+        },
+        "close": {
+          "losses": 13.382,
+          "kills": 6.434,
+          "metres": 4.204,
+          "pressure": 197.447,
+          "changes": 2.105,
+          "taken": 1638.25,
+          "dealt": 921.782,
+          "more": 50,
+          "fewer": 11
+        },
+        "brief": {
+          "losses": 11.566,
+          "kills": 2.053,
+          "metres": 5.761,
+          "pressure": 194.789,
+          "changes": 3.632,
+          "taken": 1390.04,
+          "dealt": 350.355,
+          "more": 48,
+          "fewer": 13
+        }
+      },
+      "far": {
+        "matched": 64,
+        "v4": {
+          "losses": 11.078,
+          "kills": 0.141,
+          "metres": 5.834,
+          "pressure": 172.641,
+          "changes": 1.219,
+          "taken": 1454.389,
+          "dealt": 22.948,
+          "more": 0,
+          "fewer": 0
+        },
+        "single": {
+          "losses": 11.891,
+          "kills": 0.172,
+          "metres": 3.137,
+          "pressure": 188.516,
+          "changes": 4.797,
+          "taken": 1595.277,
+          "dealt": 21.535,
+          "more": 20,
+          "fewer": 30
+        },
+        "close": {
+          "losses": 11.078,
+          "kills": 0.141,
+          "metres": 5.834,
+          "pressure": 172.641,
+          "changes": 1.219,
+          "taken": 1454.389,
+          "dealt": 22.948,
+          "more": 0,
+          "fewer": 0
+        },
+        "brief": {
+          "losses": 11.078,
+          "kills": 0.141,
+          "metres": 5.834,
+          "pressure": 172.641,
+          "changes": 1.219,
+          "taken": 1454.389,
+          "dealt": 22.948,
+          "more": 0,
+          "fewer": 0
+        }
+      },
+      "all": {
+        "matched": 140,
+        "v4": {
+          "losses": 10.179,
+          "kills": 0.371,
+          "metres": 7.063,
+          "pressure": 181.036,
+          "changes": 1.214,
+          "taken": 1279.049,
+          "dealt": 72.025,
+          "more": 0,
+          "fewer": 0
+        },
+        "single": {
+          "losses": 12.75,
+          "kills": 3.571,
+          "metres": 3.633,
+          "pressure": 193.95,
+          "changes": 3.386,
+          "taken": 1622.275,
+          "dealt": 510.398,
+          "more": 72,
+          "fewer": 39
+        },
+        "close": {
+          "losses": 12.329,
+          "kills": 3.557,
+          "metres": 4.949,
+          "pressure": 186.107,
+          "changes": 1.7,
+          "taken": 1554.199,
+          "dealt": 510.887,
+          "more": 50,
+          "fewer": 11
+        },
+        "brief": {
+          "losses": 11.343,
+          "kills": 1.179,
+          "metres": 5.795,
+          "pressure": 184.664,
+          "changes": 2.529,
+          "taken": 1419.457,
+          "dealt": 200.683,
+          "more": 48,
+          "fewer": 13
+        }
+      }
+    },
+    "480": {
+      "incomplete": 8,
+      "near": {
+        "matched": 72,
+        "v4": {
+          "losses": 15.0,
+          "kills": 1.847,
+          "metres": 12.895,
+          "pressure": 349.639,
+          "changes": 3.125,
+          "taken": 1826.612,
+          "dealt": 291.909,
+          "more": 0,
+          "fewer": 0
+        },
+        "single": {
+          "losses": 23.639,
+          "kills": 9.639,
+          "metres": 8.83,
+          "pressure": 356.597,
+          "changes": 4.611,
+          "taken": 2868.463,
+          "dealt": 1330.815,
+          "more": 49,
+          "fewer": 15
+        },
+        "close": {
+          "losses": 23.708,
+          "kills": 9.611,
+          "metres": 9.206,
+          "pressure": 353.819,
+          "changes": 4.292,
+          "taken": 2869.975,
+          "dealt": 1325.484,
+          "more": 49,
+          "fewer": 14
+        },
+        "brief": {
+          "losses": 18.944,
+          "kills": 3.389,
+          "metres": 12.584,
+          "pressure": 359.861,
+          "changes": 5.736,
+          "taken": 2292.707,
+          "dealt": 536.892,
+          "more": 46,
+          "fewer": 13
+        }
+      },
+      "far": {
+        "matched": 64,
+        "v4": {
+          "losses": 15.25,
+          "kills": 0.641,
+          "metres": 9.236,
+          "pressure": 315.219,
+          "changes": 3.875,
+          "taken": 2071.095,
+          "dealt": 72.625,
+          "more": 0,
+          "fewer": 0
+        },
+        "single": {
+          "losses": 19.328,
+          "kills": 0.469,
+          "metres": 7.924,
+          "pressure": 348.688,
+          "changes": 8.094,
+          "taken": 2506.883,
+          "dealt": 63.047,
+          "more": 35,
+          "fewer": 24
+        },
+        "close": {
+          "losses": 15.25,
+          "kills": 0.641,
+          "metres": 9.236,
+          "pressure": 315.219,
+          "changes": 3.875,
+          "taken": 2071.095,
+          "dealt": 72.625,
+          "more": 0,
+          "fewer": 0
+        },
+        "brief": {
+          "losses": 15.25,
+          "kills": 0.641,
+          "metres": 9.236,
+          "pressure": 315.219,
+          "changes": 3.875,
+          "taken": 2071.095,
+          "dealt": 72.625,
+          "more": 0,
+          "fewer": 0
+        }
+      },
+      "all": {
+        "matched": 136,
+        "v4": {
+          "losses": 15.118,
+          "kills": 1.279,
+          "metres": 11.173,
+          "pressure": 333.441,
+          "changes": 3.478,
+          "taken": 1941.663,
+          "dealt": 188.717,
+          "more": 0,
+          "fewer": 0
+        },
+        "single": {
+          "losses": 21.61,
+          "kills": 5.324,
+          "metres": 8.404,
+          "pressure": 352.875,
+          "changes": 6.25,
+          "taken": 2698.308,
+          "dealt": 734.218,
+          "more": 84,
+          "fewer": 39
+        },
+        "close": {
+          "losses": 19.728,
+          "kills": 5.39,
+          "metres": 9.22,
+          "pressure": 335.654,
+          "changes": 4.096,
+          "taken": 2494.031,
+          "dealt": 735.903,
+          "more": 49,
+          "fewer": 14
+        },
+        "brief": {
+          "losses": 17.206,
+          "kills": 2.096,
+          "metres": 11.008,
+          "pressure": 338.853,
+          "changes": 4.86,
+          "taken": 2188.419,
+          "dealt": 318.414,
+          "more": 46,
+          "fewer": 13
+        }
+      }
+    }
+  }
+}

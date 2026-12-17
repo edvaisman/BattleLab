@@ -1,7 +1,8 @@
 import { blockAt } from '@battlelab/terrain';
 import type { PlannedAssignment } from '../armyGeneral.js';
 import { distance2 } from '../numeric.js';
-import { free, label, postFor, ranged } from './board.js';
+import { arrivalWindow, free, label, postFor, ranged } from './board.js';
+import { usesLocalRelief } from '@battlelab/scenario-schema';
 import type { Board, Directive, Formation, Method, Tactic, TacticPlan } from './types.js';
 
 const line = (u: Formation) => !u.mounted && !ranged(u);
@@ -20,7 +21,8 @@ export function tacticsFor(
   const { v } = b,
     post = postFor(b, slot),
     zone = v.zones[post],
-    name = label(b, slot);
+    name = label(b, slot),
+    profileRules = !!b.profile;
   const updates = members.filter((u) => incoming.has(u.index));
   const required = updates.map((u) => u.index);
   const isNew = (u: Formation) => incoming.has(u.index);
@@ -28,7 +30,7 @@ export function tacticsFor(
   const offset = (u: Formation) => ((members.indexOf(u) + 0.5) / members.length - 0.5) * 2;
   const mate = (u: Formation) =>
     members
-      .filter((p) => p !== u && line(p) && !p.protected)
+      .filter((p) => p !== u && line(p) && !p.protected && (!profileRules || !p.committed))
       .sort(
         (p, q) => distance2(u.x - p.x, u.z - p.z) - distance2(u.x - q.x, u.z - q.z) || p.index - q.index,
       )[0];
@@ -93,12 +95,27 @@ export function tacticsFor(
     const z = same ? u.goal.z : (zone?.z ?? u.goal.z);
     const partner = mate(u);
     const task = ranged(u) && u.stock ? 'support' : u.mounted ? 'wing' : 'secure';
+    const initialMethod: Method | undefined = !profileRules
+      ? undefined
+      : ranged(u) && u.stock
+        ? 'cover'
+        : u.mounted && u.role === 'outrider' && u.stock
+          ? 'screen'
+          : u.mounted && u.role === 'outrider'
+            ? 'anchor'
+            : u.mounted && u.role === 'warden'
+              ? duty === 'protect'
+                ? 'anchor'
+                : 'sweep'
+              : u.shield && duty === 'protect'
+                ? 'brace'
+                : 'push';
     return order(
       u,
       x,
       z,
       same ? 'Commit to the assigned ground' : 'Join this command',
-      undefined,
+      initialMethod,
       task !== 'secure' ? partner : members.find((p) => p.id === u.partner),
       task,
     );
@@ -157,28 +174,52 @@ export function tacticsFor(
       (u) => line(u) && u !== fatigued && u.energy > 0.56 && u.stress < 0.12 && u.people > u.initial * 0.65,
     )
     .sort((a, c) => Number(isNew(c)) - Number(isNew(a)) || c.energy - a.energy)[0];
+  const reliefTimeOk =
+    !profileRules ||
+    !fresh ||
+    !fatigued ||
+    (distance2(fresh.x - fatigued.x, fresh.z - fatigued.z) / Math.max(1, fresh.pace)) * 20 <
+      arrivalWindow(b) * 0.75;
   if (
     fresh &&
     fatigued &&
+    reliefTimeOk &&
     v.kind !== 'occupation' &&
     distance2(fresh.x - fatigued.x, fresh.z - fatigued.z) > 8
   ) {
+    const localRelief = profileRules && usesLocalRelief(b.fieldRevision);
+    const dir = side(fatigued);
+    const bound = (val: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, val));
+    const rx = fatigued.x;
+    const rz = localRelief
+      ? bound(
+          fatigued.z + dir * Math.min(7, Math.max(4, zone.radius * 0.08)),
+          zone.z - zone.radius * 0.88,
+          zone.z + zone.radius * 0.88,
+        )
+      : fatigued.z;
+    const fx = localRelief
+      ? bound(fatigued.x * 0.85 + zone.x * 0.15, zone.x - zone.radius * 0.82, zone.x + zone.radius * 0.82)
+      : zone.x;
+    const fz = localRelief
+      ? bound(
+          fatigued.z + dir * Math.min(18, Math.max(12, zone.radius * 0.25)),
+          zone.z - zone.radius * 0.85,
+          zone.z + zone.radius * 0.85,
+        )
+      : zone.z + dir * zone.radius * 0.72;
     offer('rotate', 'Cover a tired unit until its replacement arrives', trouble ? 34 : 10, [
-      order(fresh, fatigued.x, fatigued.z, 'Relieve the front', undefined, fatigued, 'relieve'),
-      order(
-        fatigued,
-        zone.x,
-        zone.z + side(fatigued) * zone.radius * 0.72,
-        'Rebuild after the handover',
-        'rest',
-        fresh,
-        'rally',
-      ),
+      order(fresh, rx, rz, 'Relieve the front', undefined, fatigued, 'relieve'),
+      order(fatigued, fx, fz, 'Rebuild after the handover', 'rest', fresh, 'rally'),
     ]);
   }
   // Retain commitments between changes in mission, readiness or local
   // reports. The same movement leg is never restarted as a fresh order.
-  if (duty === 'continue' && !trouble && !initial && !now.some((u) => u.stalled)) return planned;
+  const idleOutside =
+    profileRules &&
+    now.some((u) => !u.heldBack && !u.inside && distance2(u.x - u.goal.x, u.z - u.goal.z) < 6);
+  if (duty === 'continue' && !trouble && !initial && !now.some((u) => u.stalled) && !idleOutside)
+    return planned;
   const teams = now
     .filter(
       (u) =>
@@ -207,7 +248,24 @@ export function tacticsFor(
     const width = tactic === 'spread' ? 0.94 : tactic === 'drive' ? 0.32 : 0.66;
     const depth = tactic === 'drive' ? -0.25 : hold ? 0.5 : 0.08;
     const at = (span: number, d: number) => point(u, span, d);
-    if (ranged(u) && u.stock)
+    if (ranged(u) && u.stock) {
+      if (profileRules) {
+        const span = tactic === 'spread' ? 0.84 : width;
+        const rangedDepth =
+          tactic === 'drive'
+            ? Math.min(0.56, depth + 0.24)
+            : hold
+              ? Math.min(0.76, depth + 0.44)
+              : Math.min(0.68, depth + 0.36);
+        return order(
+          u,
+          ...at(span, rangedDepth),
+          tactic === 'drive' ? 'Press forward in ranged support' : 'Cover from behind the line',
+          'cover',
+          ally,
+          'support',
+        );
+      }
       return order(
         u,
         ...at(width, Math.min(0.72, depth + 0.38)),
@@ -216,12 +274,50 @@ export function tacticsFor(
         ally,
         'support',
       );
-    if (u.mounted && unit === 'outrider' && u.stock)
-      return order(u, ...at(0.91, 0.24), 'Screen the edge with mounted fire', 'screen', ally, 'wing');
-    if (u.mounted && unit === 'warden')
+    }
+    if (u.mounted && unit === 'outrider') {
+      if (u.stock) {
+        if (profileRules) {
+          const span = tactic === 'spread' ? 0.94 : hold ? 0.84 : 0.88;
+          const screenDepth = hold ? 0.42 : tactic === 'drive' ? -0.04 : tactic === 'spread' ? 0.14 : 0.22;
+          return order(
+            u,
+            ...at(span, screenDepth),
+            hold ? 'Screen the defensive flank with mounted fire' : 'Harass the open flank with mounted fire',
+            'screen',
+            ally,
+            'wing',
+          );
+        }
+        return order(u, ...at(0.91, 0.24), 'Screen the edge with mounted fire', 'screen', ally, 'wing');
+      }
+      if (profileRules)
+        return order(u, ...at(0.82, 0.62), 'Stock spent · hold safe flank', 'anchor', ally, 'wing');
+    }
+    if (u.mounted && unit === 'warden') {
+      if (profileRules) {
+        if (hold) return order(u, ...at(0.82, 0.52), 'Hold flank for counter-charge', 'anchor', ally, 'wing');
+        if ((tactic === 'drive' || tactic === 'combine') && u.energy > 0.42 && u.stress < 0.24)
+          return order(
+            u,
+            ...at(0.78, -0.18),
+            'Commit heavy cavalry on the open approach',
+            'push',
+            ally,
+            'wing',
+          );
+        return order(u, ...at(0.94, -0.08), 'Turn the open edge', 'sweep', ally, 'wing');
+      }
       return order(u, ...at(0.94, hold ? 0.54 : -0.12), 'Turn the open edge', 'sweep', ally, 'wing');
-    if (tactic === 'combine' && u.shield)
-      return order(u, ...at(width, -0.06), 'Shield the approach', 'brace', undefined);
+    }
+    if (u.shield && (tactic === 'combine' || (profileRules && hold)))
+      return order(
+        u,
+        ...at(width, tactic === 'combine' ? -0.06 : 0.42),
+        tactic === 'combine' ? 'Shield the approach' : 'Brace shield line on the near edge',
+        'brace',
+        undefined,
+      );
     const paired = teams.indexOf(u);
     if (tactic === 'combine' && paired >= 0 && teams[paired ^ 1])
       return order(

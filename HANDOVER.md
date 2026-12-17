@@ -1,5 +1,56 @@
 # BattleLab handover
 
+## The repaired Ridge and follow-up orders · 17 December 2026
+
+Use the [compact milestone report](benchmarks/v3/profiles/README.md) for the full results, replays, earlier failures and reproduction instructions. The six initial games and 74 additional games share the v4 engine. The Crossing and Banner tests add six. We checked all 86 after recovery on the restored default, 9,808 actual acceptances and all 12 original team permutations. The two browsers exercised each saved setup and the paired profile controls. Nine offline tests cover replacement orders and authority. No learned weights are selected by this league. The separate training and comparison work is in #139.
+
+* **Play now.** [Start the Ridge](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?field=profiles-v4&contest=points&mission=v3_contested_ridge&seed=18100002&generals=disciplined-v1.daring-v1&view=map&group=side1_5). Choose both Generals or lead a side. [Compare orders](https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles.html#contrast-guide) from the same position. Map and 3D both use `84f9f22`. Physical phones, iPad and embedded ChatGPT still need review.
+* **One exchange.** At one second Daring sent cavalry and a mounted screen. Disciplined received a sighting and replied with spears, archers and outriders at 36 seconds. The answer changed who held the Ridge at 76 seconds. Daring pressed the center. The right archers fired 278 more shots and scored 48 more kills before the next order in an isolated comparison.
+* **What fails.** On 18100003 against Economical a Daring spear formation fell from 122 to 47 while trying to recover. It resumed contesting after a 122-second withdrawal. The v5 stop to defend cost more casualties in isolated checks.
+* **Next change.** Test a shielded withdrawal that keeps moving under attack in #140. Use the same starts and count losses and re-entry before considering promotion.
+
+## Which rules should a new battle use?
+
+Use the v4 field shown on the Site. New setups select it automatically. Existing v5 links still use the recorded experiment. [Two more matched checks](benchmarks/v3/profiles/README.md#when-is-it-worth-turning-back) ruled out stopping only at close quarters and shortening that reply as simple fixes for a costly withdrawal. The latter increased local action changes from 3.13 to 5.74 in the 72 common close starts. Keep #140 separate until its movement and survival results can be verified.
+
+## The ordinary counter-response · 17 December 2026
+
+[Trace seed 18100002](benchmarks/v3/profiles/README.md#a-delayed-counter-response) with Disciplined against Daring. The answering screen is consequential later, even though Daring keeps the same immediate reply at 820 in both copies. Current possession changes the army decision at 1520. In the live game watch Indigo Right Archers switch from protecting the centre to advancing in support. They are already inside. This is a change in participation, with no new arrival credited. `reaction.ts` can be run on the v4 traces through the versioned simulation. The published v4 book is generated with the matching v4 runtime and updated analysis tools. Tests on the development branch passed all 717 checks in 147 files with one Vitest thread.
+
+## Decision after the fixed-window tests · 17 December 2026
+
+Keep the published profile battle on v4 while evaluating a moving withdrawal. [The v5 panel test](benchmarks/v3/profiles/README.md#why-the-stationary-defence-stayed-in-review) found a real close response and a harmful pause in the open. In the isolated test 84 of 136 complete windows lost more people. At 12 m or farther the mean loss rose from 15.25 to 19.33 with no gain in kills. The following order now has a separate travel record, so a revised order can no longer be mistaken for a formation that never arrived. All earlier receipts stay in the ledger. See #140 for the next comparison.
+
+## Shielded formations under fire · 17 December 2026
+
+New profile games use `profiles-v5`. Older share links and replays retain their own version. Gemini’s #138 gives a shield line a local reply if it is still being hit after six seconds trying to recover. It can fight back at close range, seek cover or raise shields. A relieved unit facing an enemy can also defend its post. Astra bound the twelve-second response window to an accepted movement leg. Assignment changes cancel it. Energy, contact, recent hits, shield rest, player orders, cavalry and passage priorities still apply. No new equipment, command capacity or source of sight is granted.
+
+A shorter time in recovery alone proves little. `tools/profiles/withdrawal.ts` restores the same state one tick before six seconds of recovery with pressure and recent impact in the eight earlier mixed battles. Compare survival, return damage and orders twelve and twenty-four seconds later across all activities. Windows can overlap. Keep the archived v4 digests, ordinary full matches and no-change replays as controls.
+
+## Play on the live map · 17 December 2026
+
+Pick a formation in the field book and choose **Watch on map** to start the same battle from the beginning with that formation selected. The live map keeps the ordinary simulation, camera controls and issued orders. It skips drawing the covered 3D scene. Use Start, Pause or the speed menu in the map. Choose Back to play or Follow for the 3D view. In player mode the order line only reads your own commands. The existing spectator map remains an overview. The 2D number counts submitted member markers and can differ from the number of individually simulated people, especially above 4,000. Chromium and WebKit checks are in `tools/profiles/map-play.mjs`. A WebGL2 context is still required.
+
+## Field evidence · 17 December 2026
+
+[Review the results](benchmarks/v3/profiles/README.md#field-repairs-and-the-private-playtest) for `a930987`. The private version 10 field book includes the two ordinary exchanges, the single-order comparison, a replacement approaching and relieving a tired unit, the costly retreat and bridge queuing. Use the five portable starts in `benchmarks/v3/profiles/v4/replays`. Check the complete interval record on all six Ridge starts before calling a disengagement fix successful. Gemini has #138. Keep trained weights, published references and the field candidate separate.
+
+## Combined field · 17 December 2026
+
+Field `profiles-v4` combines #135 local relief, #136 movement evidence and #137 shield recovery and partner cleanup. Each change affects all five profiles. The old preview, stable scheduling, guard-only and movement-only fields are selectable by saved setup. Gemini’s raw candidate was verified on its starter before integration. The test switch is now local to the field version so separate simulations cannot affect one another. Use `tools/neon-chain-relief/run.ts --candidate` for the combined field. The independent replay checker follows a relieved unit for another 200 ticks even if it is retasked. Compare its recorded assignment before attributing any stamina change to the relief order.
+
+## Formation progress · 17 December 2026
+
+`feat/astra-objective-execution` stacks on #132 at `1f4539c`. Use `?mission=v3_contested_ridge&field=profiles-motion-v1` and inspect **Mission → Groups**. The [field comparison and reproduction steps](docs/reviews/v3-formation-progress.md) cover the Ridge, Mixed Crossing and Banner 250, including seat swaps. The catalog test now follows per-army spawn order where the game does. Existing links, the league and published builds retain their own field versions. Keep the queue and movement evidence separate from General strength claims. This branch does not change Gemini's commander or tactical planner files.
+
+## General profiles · 17 December 2026
+
+Use [draft #132](https://github.com/edvaisman/BattleLab/pull/132), stacked on #119 at `88b37b4`. The owner review is provisional. `pnpm v3:build` selects the existing setup screen. Open The Contested Ridge with Daring and Disciplined and press Go to watch. Swap Generals keeps both armies in place. Choose Lead before Go to issue player orders. The profile preferences run in the existing rules hierarchy with versioned sight and overlap fixes. Keep the old Fair and neural-v1 comparisons on their original field.
+
+The [qualification protocol](benchmarks/v3/profiles/protocol.md) names the seeds and gates. Gemini supplied the mixed worlds and role execution in Neon bundle 129 (tip `12aa438`, distinct from the owner's plan PR). Drafts #133 and #134 preserve that code and the shared review corrections. Use `contested.ts` and the gated field tactics together. Retain the `fe8fcc8` preview for comparison only. Its six games split 3–3 on an earlier layout. None count toward qualification. The owner authorized the private Sites playtest and retained the public release. Sites version 8 at `52295ed` is archived as the first integrated preview. `profiles-v2` extends paired scheduling to the Banner. Use the new revision for qualification. See #135 for Gemini's separate relief candidate.
+
+See [the verified first complete trial](benchmarks/v3/profiles/README.md) for all 86 results, receipts, recovery checks and portable games from Sites version 9. The completed round robin exposed poor relief and false reports of stalled groups. Keep that field available to replay the originals. Integrate #135, #136 and #137 before repeating affected matches. Only the two specified seed pairs passed the complete ordinary exchange test.
+
 ## Neural General · 17 December 2026
 
 [Draft #99](https://github.com/edvaisman/BattleLab/pull/99) is stacked on #91. The first trained actor is opt-in. Preserve Fair as the default and keep V2.1 and legacy games intact. A player can select Neural v1 in Mission → Setup or set one entry of the command game's general pair to `neural-v1`. The actor runs in the same local and Worker game loops. It ranks game plans. It receives the Fair view and the legal alternatives. Keep private observations, opponent internals, future commands, reward calculation and sampling out of the player inference path.

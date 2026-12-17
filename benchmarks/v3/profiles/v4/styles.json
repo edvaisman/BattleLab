@@ -1,0 +1,1696 @@
+{
+  "daring": {
+    "seed": 18100000,
+    "seat": 0,
+    "enemy": "disciplined",
+    "tick": 20,
+    "common": "4ad5131b1fcaac4e",
+    "unit": 9,
+    "from_state": [
+      127.62,
+      202.08,
+      100,
+      0
+    ],
+    "metres": 7.05,
+    "at": 120,
+    "branches": [
+      {
+        "mode": "balanced",
+        "setup": "7b291df36c69c369",
+        "available": {
+          "input": "4ad5131b1fcaac4e",
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 8360,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            1,
+            []
+          ],
+          "noReports": [
+            "press",
+            1,
+            []
+          ],
+          "eta": []
+        },
+        "goal": "Center · Press the objective · initial deployment",
+        "plan": "press",
+        "focus": 1,
+        "orders": [
+          {
+            "i": 5,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 0,
+            "target": [
+              -24.000000000000007,
+              8.96
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 7,
+            "role": "warden",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "sweep",
+            "mate": 0,
+            "target": [
+              -13.97333333333334,
+              -5.12
+            ],
+            "reason": "Left · Turn the open edge",
+            "inside": 0
+          },
+          {
+            "i": 1,
+            "role": "block",
+            "slot": 1,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "secure",
+            "method": "push",
+            "mate": -1,
+            "target": [
+              -3.413333333333333,
+              -16
+            ],
+            "reason": "Center · Advance on the objective",
+            "inside": 0
+          },
+          {
+            "i": 4,
+            "role": "relay",
+            "slot": 1,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "support",
+            "method": "cover",
+            "mate": 1,
+            "target": [
+              3.413333333333333,
+              -0.6400000000000006
+            ],
+            "reason": "Center · Press forward in ranged support",
+            "inside": 0
+          },
+          {
+            "i": 6,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 2,
+            "target": [
+              39.040000000000006,
+              8.96
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 0
+          }
+        ],
+        "actual": {
+          "i": 9,
+          "side": 0,
+          "role": "warden",
+          "task": "reserve",
+          "order": 0,
+          "mate": -1,
+          "target": [
+            44.8,
+            38.4
+          ],
+          "intent": "join",
+          "reason": "Move into supporting distance while held in reserve",
+          "leg": [
+            "join",
+            23.2,
+            89.53
+          ],
+          "held": true,
+          "locked": false,
+          "x": 111.64,
+          "z": 186.13,
+          "inside": 0,
+          "people": 100,
+          "kills": 0,
+          "routing": false,
+          "stock": 0,
+          "fired": 0,
+          "engagement": 0,
+          "guard": 0,
+          "deflected": 0,
+          "charge": 0,
+          "support": 0,
+          "harry": 0,
+          "recovery": 0,
+          "blocked": false,
+          "cohesion": 0.97,
+          "energy": 0.91,
+          "stress": 0
+        }
+      },
+      {
+        "mode": "daring",
+        "setup": "46a97a66494522ed",
+        "available": {
+          "input": "4ad5131b1fcaac4e",
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 8360,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "reinforce",
+            1,
+            [
+              [
+                9,
+                1
+              ]
+            ]
+          ],
+          "noReports": [
+            "reinforce",
+            1,
+            [
+              [
+                9,
+                1
+              ]
+            ]
+          ],
+          "eta": [
+            {
+              "unit": 9,
+              "from": -1,
+              "to": 1,
+              "eta": 752,
+              "distance": 204.44,
+              "window": 8360,
+              "pace": 6.4,
+              "energy": 0.97,
+              "cohesion": 0.96,
+              "stress": 0
+            }
+          ]
+        },
+        "goal": "Center · Release warden reserve · initial deployment",
+        "plan": "reinforce",
+        "focus": 1,
+        "orders": [
+          {
+            "i": 5,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 0,
+            "target": [
+              -24.000000000000007,
+              8.96
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 7,
+            "role": "warden",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "sweep",
+            "mate": 0,
+            "target": [
+              -13.97333333333334,
+              -5.12
+            ],
+            "reason": "Left · Turn the open edge",
+            "inside": 0
+          },
+          {
+            "i": 9,
+            "role": "warden",
+            "slot": 1,
+            "duty": "reinforce",
+            "tactic": "combine",
+            "task": "wing",
+            "method": "push",
+            "mate": 1,
+            "target": [
+              11.093333333333334,
+              -11.52
+            ],
+            "reason": "Center · Commit heavy cavalry on the open approach",
+            "inside": 0
+          },
+          {
+            "i": 1,
+            "role": "block",
+            "slot": 1,
+            "duty": "reinforce",
+            "tactic": "combine",
+            "task": "secure",
+            "method": "brace",
+            "mate": -1,
+            "target": [
+              -9.386666666666668,
+              -3.84
+            ],
+            "reason": "Center · Shield the approach",
+            "inside": 0
+          },
+          {
+            "i": 4,
+            "role": "relay",
+            "slot": 1,
+            "duty": "reinforce",
+            "tactic": "combine",
+            "task": "support",
+            "method": "cover",
+            "mate": 1,
+            "target": [
+              0,
+              28.16
+            ],
+            "reason": "Center · Cover from behind the line",
+            "inside": 0
+          },
+          {
+            "i": 6,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 2,
+            "target": [
+              39.040000000000006,
+              8.96
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 0
+          }
+        ],
+        "actual": {
+          "i": 9,
+          "side": 0,
+          "role": "warden",
+          "task": "wing",
+          "method": "push",
+          "slot": 1,
+          "order": 20,
+          "mate": 1,
+          "target": [
+            11.09,
+            -11.52
+          ],
+          "intent": "join",
+          "reason": "Approach the open side of the linked group",
+          "leg": [
+            "join",
+            21.09,
+            -11.52
+          ],
+          "held": false,
+          "locked": false,
+          "x": 115.95,
+          "z": 180.55,
+          "inside": 0,
+          "people": 100,
+          "kills": 0,
+          "routing": false,
+          "stock": 0,
+          "fired": 0,
+          "engagement": 0,
+          "guard": 0,
+          "deflected": 0,
+          "charge": 0,
+          "support": 0,
+          "harry": 0,
+          "recovery": 0,
+          "blocked": false,
+          "cohesion": 0.97,
+          "energy": 0.92,
+          "stress": 0
+        }
+      }
+    ]
+  },
+  "disciplined": {
+    "seed": 18100000,
+    "seat": 0,
+    "enemy": "daring",
+    "tick": 20,
+    "common": "4ad5131b1fcaac4e",
+    "unit": 4,
+    "from_state": [
+      47.25,
+      156.71,
+      150,
+      2400
+    ],
+    "metres": 1.31,
+    "at": 220,
+    "branches": [
+      {
+        "mode": "balanced",
+        "setup": "6b233e84eb12ebac",
+        "available": {
+          "input": "4ad5131b1fcaac4e",
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 8360,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            1,
+            []
+          ],
+          "noReports": [
+            "press",
+            1,
+            []
+          ],
+          "eta": []
+        },
+        "goal": "Center · Press the objective · initial deployment",
+        "plan": "press",
+        "focus": 1,
+        "orders": [
+          {
+            "i": 5,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 0,
+            "target": [
+              -24.000000000000007,
+              8.96
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 7,
+            "role": "warden",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "sweep",
+            "mate": 0,
+            "target": [
+              -13.97333333333334,
+              -5.12
+            ],
+            "reason": "Left · Turn the open edge",
+            "inside": 0
+          },
+          {
+            "i": 1,
+            "role": "block",
+            "slot": 1,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "secure",
+            "method": "push",
+            "mate": -1,
+            "target": [
+              -3.413333333333333,
+              -16
+            ],
+            "reason": "Center · Advance on the objective",
+            "inside": 0
+          },
+          {
+            "i": 4,
+            "role": "relay",
+            "slot": 1,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "support",
+            "method": "cover",
+            "mate": 1,
+            "target": [
+              3.413333333333333,
+              -0.6400000000000006
+            ],
+            "reason": "Center · Press forward in ranged support",
+            "inside": 0
+          },
+          {
+            "i": 6,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 2,
+            "target": [
+              39.040000000000006,
+              8.96
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 0
+          }
+        ],
+        "actual": {
+          "i": 4,
+          "side": 0,
+          "role": "relay",
+          "task": "support",
+          "method": "cover",
+          "slot": 1,
+          "order": 20,
+          "mate": 1,
+          "target": [
+            3.41,
+            -0.64
+          ],
+          "intent": "join",
+          "reason": "Keep a working gap behind Vermilion Center Spears",
+          "leg": [
+            "join",
+            3.41,
+            109.77
+          ],
+          "held": false,
+          "locked": false,
+          "x": 24.7,
+          "z": 136.44,
+          "inside": 0,
+          "people": 150,
+          "kills": 0,
+          "routing": false,
+          "stock": 2400,
+          "fired": 0,
+          "engagement": 0,
+          "guard": 0,
+          "deflected": 0,
+          "charge": 0,
+          "support": 0,
+          "harry": 0,
+          "recovery": 0,
+          "blocked": false,
+          "cohesion": 0.94,
+          "energy": 0.9,
+          "stress": 0
+        }
+      },
+      {
+        "mode": "disciplined",
+        "setup": "0790239e68f8bc43",
+        "available": {
+          "input": "4ad5131b1fcaac4e",
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 8360,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "protect",
+            1,
+            []
+          ],
+          "noReports": [
+            "protect",
+            1,
+            []
+          ],
+          "eta": []
+        },
+        "goal": "Center · Hold with support · initial deployment",
+        "plan": "protect",
+        "focus": 1,
+        "orders": [
+          {
+            "i": 5,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 0,
+            "target": [
+              -24.000000000000007,
+              8.96
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 7,
+            "role": "warden",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "sweep",
+            "mate": 0,
+            "target": [
+              -13.97333333333334,
+              -5.12
+            ],
+            "reason": "Left · Turn the open edge",
+            "inside": 0
+          },
+          {
+            "i": 1,
+            "role": "block",
+            "slot": 1,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "secure",
+            "method": "brace",
+            "mate": -1,
+            "target": [
+              -7.04,
+              26.88
+            ],
+            "reason": "Center · Brace shield line on the near edge",
+            "inside": 0
+          },
+          {
+            "i": 4,
+            "role": "relay",
+            "slot": 1,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "support",
+            "method": "cover",
+            "mate": 1,
+            "target": [
+              7.04,
+              48.64
+            ],
+            "reason": "Center · Cover from behind the line",
+            "inside": 0
+          },
+          {
+            "i": 6,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 2,
+            "target": [
+              39.040000000000006,
+              8.96
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 0
+          }
+        ],
+        "actual": {
+          "i": 4,
+          "side": 0,
+          "role": "relay",
+          "task": "support",
+          "method": "cover",
+          "slot": 1,
+          "order": 20,
+          "mate": 1,
+          "target": [
+            7.04,
+            48.64
+          ],
+          "intent": "join",
+          "reason": "Keep a working gap behind Vermilion Center Spears",
+          "leg": [
+            "join",
+            7.04,
+            109.84
+          ],
+          "held": false,
+          "locked": false,
+          "x": 25.77,
+          "z": 135.69,
+          "inside": 0,
+          "people": 150,
+          "kills": 0,
+          "routing": false,
+          "stock": 2400,
+          "fired": 0,
+          "engagement": 0,
+          "guard": 0,
+          "deflected": 0,
+          "charge": 0,
+          "support": 0,
+          "harry": 0,
+          "recovery": 0,
+          "blocked": false,
+          "cohesion": 0.93,
+          "energy": 0.9,
+          "stress": 0
+        }
+      }
+    ]
+  },
+  "maneuvering": {
+    "seed": 18100000,
+    "seat": 0,
+    "enemy": "daring",
+    "tick": 20,
+    "common": "4ad5131b1fcaac4e",
+    "unit": 4,
+    "from_state": [
+      47.25,
+      156.71,
+      150,
+      2400
+    ],
+    "metres": 21.85,
+    "at": 120,
+    "branches": [
+      {
+        "mode": "balanced",
+        "setup": "6b233e84eb12ebac",
+        "available": {
+          "input": "4ad5131b1fcaac4e",
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 8360,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            1,
+            []
+          ],
+          "noReports": [
+            "press",
+            1,
+            []
+          ],
+          "eta": []
+        },
+        "goal": "Center · Press the objective · initial deployment",
+        "plan": "press",
+        "focus": 1,
+        "orders": [
+          {
+            "i": 5,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 0,
+            "target": [
+              -24.000000000000007,
+              8.96
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 7,
+            "role": "warden",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "sweep",
+            "mate": 0,
+            "target": [
+              -13.97333333333334,
+              -5.12
+            ],
+            "reason": "Left · Turn the open edge",
+            "inside": 0
+          },
+          {
+            "i": 1,
+            "role": "block",
+            "slot": 1,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "secure",
+            "method": "push",
+            "mate": -1,
+            "target": [
+              -3.413333333333333,
+              -16
+            ],
+            "reason": "Center · Advance on the objective",
+            "inside": 0
+          },
+          {
+            "i": 4,
+            "role": "relay",
+            "slot": 1,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "support",
+            "method": "cover",
+            "mate": 1,
+            "target": [
+              3.413333333333333,
+              -0.6400000000000006
+            ],
+            "reason": "Center · Press forward in ranged support",
+            "inside": 0
+          },
+          {
+            "i": 6,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 2,
+            "target": [
+              39.040000000000006,
+              8.96
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 0
+          }
+        ],
+        "actual": {
+          "i": 4,
+          "side": 0,
+          "role": "relay",
+          "task": "support",
+          "method": "cover",
+          "slot": 1,
+          "order": 20,
+          "mate": 1,
+          "target": [
+            3.41,
+            -0.64
+          ],
+          "intent": "join",
+          "reason": "Keep a working gap behind Vermilion Center Spears",
+          "leg": [
+            "join",
+            3.41,
+            119.59
+          ],
+          "held": false,
+          "locked": false,
+          "x": 35.23,
+          "z": 147.08,
+          "inside": 0,
+          "people": 150,
+          "kills": 0,
+          "routing": false,
+          "stock": 2400,
+          "fired": 0,
+          "engagement": 0,
+          "guard": 0,
+          "deflected": 0,
+          "charge": 0,
+          "support": 0,
+          "harry": 0,
+          "recovery": 0,
+          "blocked": false,
+          "cohesion": 0.97,
+          "energy": 0.93,
+          "stress": 0
+        }
+      },
+      {
+        "mode": "maneuvering",
+        "setup": "194828072fe04970",
+        "available": {
+          "input": "4ad5131b1fcaac4e",
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 8360,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            0,
+            []
+          ],
+          "noReports": [
+            "press",
+            0,
+            []
+          ],
+          "eta": []
+        },
+        "goal": "Left · Press the reachable flank · initial deployment",
+        "plan": "press",
+        "focus": 0,
+        "orders": [
+          {
+            "i": 0,
+            "role": "block",
+            "slot": 0,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "secure",
+            "method": "push",
+            "mate": -1,
+            "target": [
+              -34.13333333333334,
+              -16
+            ],
+            "reason": "Left · Advance on the objective",
+            "inside": 0
+          },
+          {
+            "i": 3,
+            "role": "relay",
+            "slot": 0,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "support",
+            "method": "cover",
+            "mate": 0,
+            "target": [
+              -30.720000000000006,
+              -0.6400000000000006
+            ],
+            "reason": "Left · Press forward in ranged support",
+            "inside": 0
+          },
+          {
+            "i": 5,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "wing",
+            "method": "screen",
+            "mate": 0,
+            "target": [
+              -24.320000000000007,
+              -2.56
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 7,
+            "role": "warden",
+            "slot": 0,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "wing",
+            "method": "push",
+            "mate": 0,
+            "target": [
+              -16.53333333333334,
+              -11.52
+            ],
+            "reason": "Left · Commit heavy cavalry on the open approach",
+            "inside": 0
+          },
+          {
+            "i": 6,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 2,
+            "target": [
+              39.040000000000006,
+              8.96
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 0
+          }
+        ],
+        "actual": {
+          "i": 4,
+          "side": 0,
+          "role": "relay",
+          "task": "support",
+          "order": 0,
+          "mate": 2,
+          "target": [
+            19.2,
+            25.6
+          ],
+          "intent": "join",
+          "reason": "Keep a working gap behind Vermilion Right Spears",
+          "leg": [
+            "join",
+            67.04,
+            127.81
+          ],
+          "held": false,
+          "locked": false,
+          "x": 56.98,
+          "z": 145.03,
+          "inside": 0,
+          "people": 150,
+          "kills": 0,
+          "routing": false,
+          "stock": 2400,
+          "fired": 0,
+          "engagement": 0,
+          "guard": 0,
+          "deflected": 0,
+          "charge": 0,
+          "support": 0,
+          "harry": 0,
+          "recovery": 0,
+          "blocked": false,
+          "cohesion": 0.94,
+          "energy": 0.93,
+          "stress": 0
+        }
+      }
+    ]
+  },
+  "economical": {
+    "seed": 18100000,
+    "seat": 0,
+    "enemy": "daring",
+    "tick": 20,
+    "common": "4ad5131b1fcaac4e",
+    "unit": 4,
+    "from_state": [
+      47.25,
+      156.71,
+      150,
+      2400
+    ],
+    "metres": 1.31,
+    "at": 220,
+    "branches": [
+      {
+        "mode": "balanced",
+        "setup": "6b233e84eb12ebac",
+        "available": {
+          "input": "4ad5131b1fcaac4e",
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 8360,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            1,
+            []
+          ],
+          "noReports": [
+            "press",
+            1,
+            []
+          ],
+          "eta": []
+        },
+        "goal": "Center · Press the objective · initial deployment",
+        "plan": "press",
+        "focus": 1,
+        "orders": [
+          {
+            "i": 5,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 0,
+            "target": [
+              -24.000000000000007,
+              8.96
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 7,
+            "role": "warden",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "sweep",
+            "mate": 0,
+            "target": [
+              -13.97333333333334,
+              -5.12
+            ],
+            "reason": "Left · Turn the open edge",
+            "inside": 0
+          },
+          {
+            "i": 1,
+            "role": "block",
+            "slot": 1,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "secure",
+            "method": "push",
+            "mate": -1,
+            "target": [
+              -3.413333333333333,
+              -16
+            ],
+            "reason": "Center · Advance on the objective",
+            "inside": 0
+          },
+          {
+            "i": 4,
+            "role": "relay",
+            "slot": 1,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "support",
+            "method": "cover",
+            "mate": 1,
+            "target": [
+              3.413333333333333,
+              -0.6400000000000006
+            ],
+            "reason": "Center · Press forward in ranged support",
+            "inside": 0
+          },
+          {
+            "i": 6,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 2,
+            "target": [
+              39.040000000000006,
+              8.96
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 0
+          }
+        ],
+        "actual": {
+          "i": 4,
+          "side": 0,
+          "role": "relay",
+          "task": "support",
+          "method": "cover",
+          "slot": 1,
+          "order": 20,
+          "mate": 1,
+          "target": [
+            3.41,
+            -0.64
+          ],
+          "intent": "join",
+          "reason": "Keep a working gap behind Vermilion Center Spears",
+          "leg": [
+            "join",
+            3.41,
+            109.77
+          ],
+          "held": false,
+          "locked": false,
+          "x": 24.7,
+          "z": 136.44,
+          "inside": 0,
+          "people": 150,
+          "kills": 0,
+          "routing": false,
+          "stock": 2400,
+          "fired": 0,
+          "engagement": 0,
+          "guard": 0,
+          "deflected": 0,
+          "charge": 0,
+          "support": 0,
+          "harry": 0,
+          "recovery": 0,
+          "blocked": false,
+          "cohesion": 0.94,
+          "energy": 0.9,
+          "stress": 0
+        }
+      },
+      {
+        "mode": "economical",
+        "setup": "15b67e58e6369328",
+        "available": {
+          "input": "4ad5131b1fcaac4e",
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 8360,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "protect",
+            1,
+            []
+          ],
+          "noReports": [
+            "protect",
+            1,
+            []
+          ],
+          "eta": []
+        },
+        "goal": "Center · Hold with support · initial deployment",
+        "plan": "protect",
+        "focus": 1,
+        "orders": [
+          {
+            "i": 5,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 0,
+            "target": [
+              -24.000000000000007,
+              8.96
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 7,
+            "role": "warden",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "sweep",
+            "mate": 0,
+            "target": [
+              -13.97333333333334,
+              -5.12
+            ],
+            "reason": "Left · Turn the open edge",
+            "inside": 0
+          },
+          {
+            "i": 1,
+            "role": "block",
+            "slot": 1,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "secure",
+            "method": "brace",
+            "mate": -1,
+            "target": [
+              -7.04,
+              26.88
+            ],
+            "reason": "Center · Brace shield line on the near edge",
+            "inside": 0
+          },
+          {
+            "i": 4,
+            "role": "relay",
+            "slot": 1,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "support",
+            "method": "cover",
+            "mate": 1,
+            "target": [
+              7.04,
+              48.64
+            ],
+            "reason": "Center · Cover from behind the line",
+            "inside": 0
+          },
+          {
+            "i": 6,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 2,
+            "target": [
+              39.040000000000006,
+              8.96
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 0
+          }
+        ],
+        "actual": {
+          "i": 4,
+          "side": 0,
+          "role": "relay",
+          "task": "support",
+          "method": "cover",
+          "slot": 1,
+          "order": 20,
+          "mate": 1,
+          "target": [
+            7.04,
+            48.64
+          ],
+          "intent": "join",
+          "reason": "Keep a working gap behind Vermilion Center Spears",
+          "leg": [
+            "join",
+            7.04,
+            109.84
+          ],
+          "held": false,
+          "locked": false,
+          "x": 25.77,
+          "z": 135.69,
+          "inside": 0,
+          "people": 150,
+          "kills": 0,
+          "routing": false,
+          "stock": 2400,
+          "fired": 0,
+          "engagement": 0,
+          "guard": 0,
+          "deflected": 0,
+          "charge": 0,
+          "support": 0,
+          "harry": 0,
+          "recovery": 0,
+          "blocked": false,
+          "cohesion": 0.93,
+          "energy": 0.9,
+          "stress": 0
+        }
+      }
+    ]
+  },
+  "cautious": {
+    "seed": 18100000,
+    "seat": 0,
+    "enemy": "balanced",
+    "tick": 1920,
+    "common": "6db96ac416e0db77",
+    "unit": 5,
+    "from_state": [
+      -70.94,
+      44.15,
+      83,
+      734
+    ],
+    "metres": 3.91,
+    "at": 2020,
+    "branches": [
+      {
+        "mode": "disciplined",
+        "setup": "11ea6abb7a16326c",
+        "available": {
+          "input": "6db96ac416e0db77",
+          "contact": {
+            "observed": 1875,
+            "received": 1900,
+            "source": 4,
+            "engaged": true,
+            "x": 9.56,
+            "z": -7.73,
+            "role": "unknown",
+            "flag": 11
+          },
+          "messages": [
+            {
+              "source": 4,
+              "observed": 1840,
+              "arrives": 1860,
+              "x": 7.04,
+              "z": 48.64,
+              "post": 0,
+              "cause": "losses",
+              "strength": 133,
+              "losses": 17,
+              "eventTick": 1836
+            },
+            {
+              "source": 3,
+              "observed": 1860,
+              "arrives": 1880,
+              "x": -32.53333333333334,
+              "z": 48.64,
+              "post": 0,
+              "cause": "losses",
+              "strength": 135,
+              "losses": 15,
+              "eventTick": 1857
+            },
+            {
+              "source": 5,
+              "observed": 1900,
+              "arrives": 1920,
+              "x": -24.53333333333334,
+              "z": 26.88,
+              "post": 0,
+              "cause": "losses",
+              "strength": 84,
+              "losses": 16,
+              "eventTick": 1890
+            }
+          ],
+          "public": {
+            "leader": "other",
+            "claims": [
+              0,
+              1
+            ],
+            "contest": {
+              "own": 141,
+              "other": 251,
+              "arrivalWindow": 2149,
+              "minimum": 232
+            },
+            "held": 251
+          },
+          "choice": [
+            "press",
+            0,
+            []
+          ],
+          "noReports": [
+            "press",
+            0,
+            []
+          ],
+          "noSight": [
+            "press",
+            0,
+            []
+          ],
+          "noDispatch": [
+            "press",
+            0,
+            []
+          ],
+          "eta": []
+        },
+        "goal": "Left · Press the objective · losses",
+        "plan": "press",
+        "focus": 0,
+        "orders": [
+          {
+            "i": 5,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "wing",
+            "method": "screen",
+            "mate": -1,
+            "target": [
+              -24.320000000000007,
+              -2.56
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 7
+          }
+        ],
+        "actual": {
+          "i": 5,
+          "side": 0,
+          "role": "outrider",
+          "task": "wing",
+          "method": "screen",
+          "slot": 0,
+          "order": 1920,
+          "mate": -1,
+          "target": [
+            -24.32,
+            -2.56
+          ],
+          "intent": "circle",
+          "reason": "Move across the visible front while spending limited stock",
+          "leg": [
+            "circle",
+            -94.1,
+            47.26
+          ],
+          "held": false,
+          "locked": false,
+          "x": -67.95,
+          "z": 39.75,
+          "inside": 6,
+          "people": 81,
+          "kills": 13,
+          "routing": false,
+          "stock": 664,
+          "fired": 411,
+          "engagement": 326,
+          "guard": 0,
+          "deflected": 0,
+          "charge": 0,
+          "support": 0,
+          "harry": 267,
+          "recovery": 0,
+          "blocked": false,
+          "cohesion": 0.91,
+          "energy": 0.54,
+          "stress": 0.51
+        }
+      },
+      {
+        "mode": "economical",
+        "setup": "b0dd0b9d9deef3f7",
+        "available": {
+          "input": "6db96ac416e0db77",
+          "contact": {
+            "observed": 1875,
+            "received": 1900,
+            "source": 4,
+            "engaged": true,
+            "x": 9.56,
+            "z": -7.73,
+            "role": "unknown",
+            "flag": 11
+          },
+          "messages": [
+            {
+              "source": 4,
+              "observed": 1840,
+              "arrives": 1860,
+              "x": 7.04,
+              "z": 48.64,
+              "post": 0,
+              "cause": "losses",
+              "strength": 133,
+              "losses": 17,
+              "eventTick": 1836
+            },
+            {
+              "source": 3,
+              "observed": 1860,
+              "arrives": 1880,
+              "x": -32.53333333333334,
+              "z": 48.64,
+              "post": 0,
+              "cause": "losses",
+              "strength": 135,
+              "losses": 15,
+              "eventTick": 1857
+            },
+            {
+              "source": 5,
+              "observed": 1900,
+              "arrives": 1920,
+              "x": -24.53333333333334,
+              "z": 26.88,
+              "post": 0,
+              "cause": "losses",
+              "strength": 84,
+              "losses": 16,
+              "eventTick": 1890
+            }
+          ],
+          "public": {
+            "leader": "other",
+            "claims": [
+              0,
+              1
+            ],
+            "contest": {
+              "own": 141,
+              "other": 251,
+              "arrivalWindow": 2149,
+              "minimum": 232
+            },
+            "held": 251
+          },
+          "choice": [
+            "continue",
+            -1,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "noDispatch": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "goal": "Keep the current assignments",
+        "plan": "continue",
+        "focus": -1,
+        "orders": [],
+        "actual": {
+          "i": 5,
+          "side": 0,
+          "role": "outrider",
+          "task": "wing",
+          "method": "screen",
+          "slot": 0,
+          "order": 720,
+          "mate": -1,
+          "target": [
+            -24.53,
+            26.88
+          ],
+          "intent": "circle",
+          "reason": "Move across the visible front while spending limited stock",
+          "leg": [
+            "circle",
+            -98.79,
+            42.41
+          ],
+          "held": false,
+          "locked": false,
+          "x": -71.24,
+          "z": 41.86,
+          "inside": 6,
+          "people": 81,
+          "kills": 9,
+          "routing": false,
+          "stock": 657,
+          "fired": 418,
+          "engagement": 316,
+          "guard": 0,
+          "deflected": 0,
+          "charge": 0,
+          "support": 0,
+          "harry": 276,
+          "recovery": 0,
+          "blocked": false,
+          "cohesion": 0.96,
+          "energy": 0.52,
+          "stress": 0.35
+        }
+      }
+    ]
+  }
+}

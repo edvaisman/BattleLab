@@ -1,4 +1,6 @@
 import {
+  profileBoards,
+  profileGame,
   canAccumulate,
   controlTarget,
   createMission,
@@ -21,8 +23,9 @@ import { extraGame, extraGames } from './extraGames.js';
 
 /** The short menu is deliberately independent of registry size. Every item
  * in the archive and every quick pick resolves through the same loader. */
-export const quickPicks = ['v3_bellstone', 'v3_grand', 'v3_ridge', 'v3_district'] as const;
+export const quickPicks = ['v3_contested_ridge', 'v3_bellstone', 'v3_grand', 'v3_ridge', 'v3_district'] as const;
 export const catalog = [
+  ...profileBoards.map(c=>({...c,section:'BattleLab'})),
   ...missionCards.map((c) => ({ id: 'v3_' + c.id, name: c.name, section: 'BattleLab', detail: c.era })),
   ...[...extraGames.values()].map((c) => ({
     id: c.id,
@@ -43,6 +46,8 @@ export const catalog = [
 /** A fresh menu choice uses the same defaults as Go. Direct links, imports
  * and recovery read the exact authored setup through their own decoders. */
 export function loadGame(id: string) {
+  const authored = profileGame(id);
+  if (authored) return authored;
   const key = id.slice(3);
   const game =
     id.startsWith('v3_') && isMissionId(key)
@@ -121,6 +126,7 @@ export const boards = [
   { id: 'v3_grand', name: 'Hilltop Fortress', detail: 'Enclosed keep · 10k', scenario: 'Grand Siege' },
   { id: 'v3_district', name: 'Market District', detail: 'City blocks', scenario: 'Four squares' },
   { id: 'v3_ridge', name: 'The Ridge', detail: 'High ground · 5k', scenario: 'The Ridge' },
+  ...profileBoards,
 ] as const;
 export type Board = (typeof boards)[number];
 export type GameMode = 'authored' | Mission['kind'];
@@ -318,7 +324,7 @@ export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV
     game.era = 'Custom matchup';
     Object.assign(game, matchText(game, board, m.kind));
   }
-  prepareStartingSpace(game);
+  if(!m.commandRules || mode!=='authored' || choices.some(c=>c!=='default')) prepareStartingSpace(game);
   const checked = validateScenario(game);
   if (!checked.ok || !checked.value) throw Error(checked.errors.join(' '));
   return checked.value;

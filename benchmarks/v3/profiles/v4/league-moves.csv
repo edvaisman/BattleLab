@@ -1,0 +1,551 @@
+game,side,style,tick,unit,source,destination,action,task,distance,pace,energy,cohesion,stress,eta,window,too_late,already_inside,moved,entry,sustained,leading,result,ticks_before_end,reason,stopped_before_eta,engaged,revised,same_command,next_task,next_method,next_entry,next_sustained,next_engaged,next_in_window
+18100000_balanced-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,746,832,1271,arrived,2800,superseded,0,994,2820,True,secure,anchor,,,3063,False
+18100000_balanced-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1493,1603,,True
+18100000_balanced-v1_daring-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1672,,True
+18100000_balanced-v1_daring-v1,0,balanced,920,side0_10,-1,2,reinforce,wing,55.1,6.4,0.95,1,0,240,7460,0,0,930,995,1069,,arrived,900,superseded,0,1250,1820,True,wing,sweep,,,1908,False
+18100000_balanced-v1_daring-v1,0,balanced,1820,side0_6,0,1,reinforce,wing,63.28,6.4,0.54,0.94,0,291,2000,0,0,1850,1973,,,partial,500,superseded,0,1821,2320,True,wing,screen,2385,,2321,False
+18100000_balanced-v1_daring-v1,1,daring,1920,side1_2,1,0,reinforce,secure,0,3.25,0.89,0.94,0,0,6480,0,130,1940,,,,already present,400,superseded,0,1980,2320,True,secure,brace,,,2323,False
+18100000_balanced-v1_daring-v1,0,balanced,2220,side0_3,2,1,reinforce,relieve,0,3.25,0.76,0.96,0.01,0,5736,0,160,2260,,,,already present,1000,superseded,0,2221,3220,True,secure,brace,,,3307,False
+18100000_balanced-v1_daring-v1,1,daring,2720,side1_9,2,0,reinforce,secure,39.7,3.25,0.29,0.92,0,368,5680,0,195,2750,,,,already present,400,superseded,0,2772,3120,True,secure,brace,,,3124,False
+18100000_balanced-v1_daring-v1,1,daring,4320,side1_1,0,1,reinforce,secure,7.06,3.25,0.75,0.96,0.06,102,4080,0,84,4370,,,,already present,400,superseded,0,4330,4720,True,secure,brace,,,4729,False
+18100000_balanced-v1_daring-v1,1,daring,4420,side1_9,0,1,reinforce,secure,0,3.25,0.43,0.87,0,0,3980,0,165,4460,,,,already present,400,superseded,0,4422,4820,True,secure,brace,,,4822,False
+18100000_balanced-v1_daring-v1,1,daring,4520,side1_6,0,1,reinforce,wing,90.77,6.4,0.33,0.88,0,417,3880,0,0,4530,,,,missed,500,superseded,0,4541,5020,True,wing,screen,,,5041,False
+18100000_daring-v1_balanced-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,725,807,807,arrived,2700,superseded,0,943,2720,True,wing,sweep,,,2749,False
+18100000_daring-v1_balanced-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.78,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1547,1634,,True
+18100000_daring-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.72,6.4,0.65,0.98,0,260,7660,0,0,730,838,966,1431,arrived,1600,superseded,0,1443,2320,True,wing,anchor,,,2663,False
+18100000_daring-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.77,3.25,0.64,0.7,0,801,2343,0,0,840,,,,missed,400,superseded,1,,1220,True,secure,push,1502,1599,,True
+18100000_daring-v1_balanced-v1,1,balanced,4620,side1_7,2,1,reinforce,wing,58.92,6.4,0.3,0.92,0,289,1859,0,4,4640,,,,already present,400,superseded,0,4641,5020,True,wing,screen,,,5033,False
+18100000_daring-v1_balanced-v1,0,daring,6520,side0_9,0,2,reinforce,secure,0,3.25,0.92,0.87,0,0,1880,0,96,6575,,,,already present,157,finish,0,6530,,False,,,,,,False
+18100001_balanced-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,737,820,937,arrived,1900,superseded,0,1047,1920,True,wing,anchor,,,1922,False
+18100001_balanced-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,1491,,,partial,800,superseded,1,,1520,True,secure,brace,,,2589,False
+18100001_balanced-v1_daring-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.38,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1673,,True
+18100001_balanced-v1_daring-v1,0,balanced,920,side0_10,-1,2,reinforce,wing,56.42,6.4,0.98,1,0,243,2397,0,0,930,1003,1085,,arrived,500,superseded,0,1231,1420,True,wing,anchor,,,1451,False
+18100001_daring-v1_balanced-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,713,819,879,arrived,2700,superseded,0,1098,2720,True,wing,sweep,,,2777,False
+18100001_daring-v1_balanced-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.76,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1539,1635,,True
+18100001_daring-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.67,6.4,0.65,0.98,0,259,7660,0,0,730,835,962,,arrived,1300,superseded,0,1158,2020,False,wing,sweep,,,2188,False
+18100001_daring-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.84,3.25,0.64,0.7,0,802,7531,0,0,840,,,,missed,400,superseded,1,,1220,True,secure,brace,1499,1620,,True
+18100001_daring-v1_balanced-v1,1,balanced,1820,side1_7,2,0,reinforce,wing,114.71,6.4,0.45,0.91,0,498,6427,0,0,1830,,,,missed,400,superseded,1,1822,2220,True,wing,screen,2655,,2221,False
+18100001_daring-v1_balanced-v1,1,balanced,2020,side1_10,2,0,reinforce,wing,46.72,6.4,0.25,0.91,0,242,6227,0,74,2045,,,,already present,1000,superseded,0,2188,3020,True,wing,anchor,,,3084,False
+18100001_daring-v1_balanced-v1,0,daring,4320,side0_1,0,1,reinforce,secure,8.27,3.25,0.91,0.79,0,108,4080,0,131,4395,,,,already present,400,superseded,0,4322,4720,True,secure,brace,,,4721,False
+18100002_balanced-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,743,827,1067,arrived,1700,superseded,0,986,1720,True,wing,anchor,,,1756,False
+18100002_balanced-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1497,1605,,True
+18100002_balanced-v1_daring-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.45,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1672,,True
+18100002_balanced-v1_daring-v1,0,balanced,920,side0_10,-1,2,reinforce,wing,56.44,6.4,0.98,1,0,243,7460,0,0,930,1003,1084,,arrived,700,superseded,0,1304,1620,True,wing,anchor,,,1621,False
+18100002_balanced-v1_daring-v1,1,daring,2620,side1_6,0,1,reinforce,wing,91.5,6.4,0.3,0.91,0.11,444,5780,0,0,2650,,,,missed,400,superseded,1,2621,3020,True,wing,screen,,,3021,False
+18100002_balanced-v1_daring-v1,0,balanced,4520,side0_1,0,2,reinforce,secure,28.68,3.25,0.83,0.94,0.04,256,1669,0,44,4560,,,,already present,400,superseded,0,4521,4920,True,secure,push,,,4925,False
+18100002_balanced-v1_daring-v1,1,daring,5720,side1_1,0,2,reinforce,secure,28.2,3.25,0.82,0.91,0,249,2680,0,51,5740,,,,already present,400,superseded,0,5863,6120,True,secure,brace,,,6124,False
+18100002_daring-v1_balanced-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,727,805,834,arrived,2000,superseded,0,941,2020,True,wing,sweep,,,2083,False
+18100002_daring-v1_balanced-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.82,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1540,1640,,True
+18100002_daring-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.61,6.4,0.65,0.97,0,259,7660,0,0,730,836,963,1361,arrived,3200,superseded,0,1334,3920,True,wing,anchor,,,3971,False
+18100002_daring-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.79,3.25,0.64,0.7,0,801,2355,0,0,840,,,,missed,400,superseded,1,,1220,True,secure,push,1505,1601,2070,True
+18100002_daring-v1_balanced-v1,0,daring,4120,side0_9,0,2,reinforce,secure,10.66,3.25,0.56,0.79,0,131,4280,0,162,4155,,,,already present,1000,superseded,0,4125,5120,True,secure,brace,,,5177,False
+18100002_daring-v1_balanced-v1,0,daring,4820,side0_1,0,2,reinforce,secure,34.41,3.25,0.86,0.68,0.14,316,3580,0,77,4900,,,,already present,500,superseded,0,4821,5320,True,secure,brace,,,5331,False
+18100003_balanced-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.45,6.4,0.97,0.96,0,752,8360,0,0,30,754,832,1311,arrived,1900,superseded,0,904,1920,True,wing,anchor,,,2002,False
+18100003_balanced-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,700,superseded,1,,1420,True,secure,brace,1499,1625,,True
+18100003_balanced-v1_daring-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1555,1681,,True
+18100003_balanced-v1_daring-v1,0,balanced,920,side0_10,-1,0,reinforce,wing,70.88,6.4,0.98,1,0,292,7460,0,0,930,967,1018,,arrived,3040,routing,0,1216,,False,,,,,,False
+18100003_balanced-v1_daring-v1,0,balanced,2420,side0_3,2,0,reinforce,secure,31.75,3.25,0.91,0.86,0,271,1911,0,152,2470,,,,already present,400,superseded,0,2631,2820,True,relieve,,,,2860,False
+18100003_balanced-v1_daring-v1,1,daring,3820,side1_3,2,0,reinforce,secure,15.19,3.25,0.92,0.78,0.02,157,4580,0,108,3860,,,,already present,400,superseded,0,3829,4220,True,secure,brace,,,4222,False
+18100003_balanced-v1_daring-v1,1,daring,4320,side1_2,1,0,reinforce,secure,0,3.25,0.75,0.85,0,0,4080,0,41,4335,,,,already present,400,superseded,0,,4720,True,secure,brace,,,,False
+18100003_daring-v1_balanced-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,732,824,824,arrived,3000,superseded,0,1082,3020,False,secure,push,,,3194,False
+18100003_daring-v1_balanced-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.78,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,brace,1542,1638,,True
+18100003_daring-v1_balanced-v1,1,balanced,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1500,1600,,True
+18100003_daring-v1_balanced-v1,1,balanced,820,side1_10,-1,2,reinforce,wing,56.37,6.4,0.81,1,0,250,2335,0,0,830,907,1010,1977,arrived,2000,superseded,0,1169,2820,True,wing,anchor,,,2829,False
+18100003_daring-v1_balanced-v1,1,balanced,2120,side1_9,2,1,reinforce,secure,1.12,3.25,0.3,0.93,0,59,5546,0,200,2145,,,,already present,400,superseded,0,2398,2520,True,relieve,,,,2566,False
+18100003_daring-v1_balanced-v1,0,daring,3020,side0_10,1,0,reinforce,secure,0,6.4,0.27,0.81,0,0,5380,0,41,3040,,,,already present,400,superseded,0,3194,3420,True,secure,anchor,,,3502,False
+18100003_daring-v1_balanced-v1,1,balanced,4720,side1_10,2,1,reinforce,wing,6.57,6.4,0.28,0.94,0,77,505,0,55,4735,,,,already present,504,finish,0,4806,,False,,,,,,False
+18100000_balanced-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1496,1599,,True
+18100000_balanced-v1_disciplined-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7571,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1672,,True
+18100000_balanced-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,2389,0,0,830,902,1015,3598,arrived,5460,finish,0,1267,,False,,,,,,False
+18100000_balanced-v1_disciplined-v1,0,balanced,920,side0_10,-1,2,reinforce,wing,55.1,6.4,0.95,1,0,240,7480,0,0,930,995,1116,,arrived,1100,superseded,0,1156,2020,True,wing,anchor,,,2069,False
+18100000_balanced-v1_disciplined-v1,1,disciplined,4320,side1_9,2,1,reinforce,secure,0,3.25,0.69,0.75,0,0,4080,0,196,4355,,,,already present,400,superseded,0,4321,4720,True,secure,brace,,,4723,False
+18100000_balanced-v1_disciplined-v1,0,balanced,4420,side0_1,0,2,reinforce,secure,26.4,3.25,0.97,0.85,0,231,1805,0,82,4455,,,,already present,800,superseded,0,4456,5220,True,secure,brace,,,5387,False
+18100000_balanced-v1_disciplined-v1,1,disciplined,4420,side1_1,0,1,reinforce,secure,11.16,3.25,0.9,0.79,0,129,3980,0,68,4440,,,,already present,700,superseded,0,4488,5120,True,rally,rest,,,5349,False
+18100000_disciplined-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.72,6.4,0.65,0.98,0,260,7660,0,0,730,826,976,1688,arrived,1300,superseded,0,1251,2020,True,wing,sweep,,,2102,False
+18100000_disciplined-v1_balanced-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7580,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1679,2045,True
+18100000_disciplined-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.77,3.25,0.64,0.7,0,801,2379,0,0,840,,,,missed,400,superseded,1,,1220,True,secure,push,1502,1599,,True
+18100000_disciplined-v1_balanced-v1,0,disciplined,920,side0_10,-1,2,reinforce,wing,55.25,6.4,0.94,0.99,0,241,7480,0,0,930,996,1095,,arrived,400,superseded,0,,1320,True,wing,anchor,,,1387,False
+18100000_disciplined-v1_balanced-v1,0,disciplined,2720,side0_3,2,1,reinforce,secure,4.55,3.25,0.96,0.73,0.13,84,4830,0,130,2805,,,,already present,400,superseded,0,2888,3120,True,secure,brace,,,3124,False
+18100000_disciplined-v1_balanced-v1,1,balanced,2820,side1_9,2,0,reinforce,secure,25.37,3.25,0.36,0.64,0,257,5580,0,200,2895,,,,already present,400,superseded,0,2825,3220,True,secure,brace,,,3221,False
+18100000_disciplined-v1_balanced-v1,0,disciplined,4420,side0_10,2,0,reinforce,secure,63.85,6.4,0.37,0.98,0,302,3377,0,1,4445,,,,already present,400,superseded,0,4558,4820,True,secure,anchor,,,5401,False
+18100001_balanced-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1492,1620,,True
+18100001_balanced-v1_disciplined-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.38,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1673,,True
+18100001_balanced-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,7560,0,0,830,913,1011,1045,arrived,2900,superseded,0,1333,3720,True,wing,anchor,,,,False
+18100001_balanced-v1_disciplined-v1,0,balanced,920,side0_10,-1,2,reinforce,wing,56.42,6.4,0.98,1,0,243,7460,0,0,930,1003,1097,,arrived,4130,routing,0,1322,,False,,,,,,False
+18100001_balanced-v1_disciplined-v1,1,disciplined,4220,side1_6,0,2,reinforce,wing,103.05,6.4,0.24,0.92,0.02,478,4180,0,0,4265,,,,missed,400,superseded,1,4221,4620,True,wing,screen,,,4621,False
+18100001_disciplined-v1_balanced-v1,1,balanced,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1492,1620,2420,True
+18100001_disciplined-v1_balanced-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.38,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1673,,True
+18100001_disciplined-v1_balanced-v1,1,balanced,820,side1_10,-1,2,reinforce,wing,56.41,6.4,0.82,1,0,250,7560,0,0,830,909,1008,1081,arrived,3282,finish,0,1300,,False,,,,,,False
+18100001_disciplined-v1_balanced-v1,0,disciplined,920,side0_10,-1,2,reinforce,wing,55.17,6.4,0.94,1,0,240,7460,0,0,930,996,1078,,arrived,3182,finish,0,1339,,False,,,,,,False
+18100001_disciplined-v1_balanced-v1,1,balanced,2920,side1_7,2,0,reinforce,wing,142.11,6.4,0.28,0.91,0,630,5480,0,0,2935,,,,missed,900,superseded,0,2958,3820,True,wing,screen,,,,False
+18100002_balanced-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1499,1601,,True
+18100002_balanced-v1_disciplined-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.45,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1671,2200,True
+18100002_balanced-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.1,6.4,0.77,0.99,0,248,7560,0,0,830,901,1014,,arrived,400,superseded,0,,1220,True,wing,push,,,1365,False
+18100002_balanced-v1_disciplined-v1,0,balanced,920,side0_10,-1,2,reinforce,wing,56.44,6.4,0.98,1,0,243,7480,0,0,930,1003,1121,1341,arrived,1700,superseded,0,1230,2620,True,wing,anchor,,,2719,False
+18100002_balanced-v1_disciplined-v1,0,balanced,1720,side0_6,0,1,reinforce,wing,57.82,6.4,0.57,0.91,0.03,273,2201,0,10,1745,,,,already present,400,superseded,0,1721,2120,True,wing,screen,,,2121,False
+18100002_balanced-v1_disciplined-v1,0,balanced,2920,side0_9,2,1,reinforce,secure,0.75,3.25,0.52,0.78,0,6,5396,0,196,2940,,,,already present,400,superseded,0,2935,3320,True,relieve,,,,3321,False
+18100002_balanced-v1_disciplined-v1,0,balanced,3420,side0_6,1,2,reinforce,wing,73.19,6.4,0.27,0.96,0,347,4980,0,20,3445,,,,already present,500,superseded,0,3421,3920,True,wing,screen,,,3935,False
+18100002_balanced-v1_disciplined-v1,1,disciplined,6520,side1_3,-1,2,reinforce,secure,0,3.25,0.99,0.61,0,0,1880,0,92,6785,,,,already present,400,superseded,0,,6920,True,secure,brace,,,7613,False
+18100002_balanced-v1_disciplined-v1,1,disciplined,7820,side1_3,2,1,reinforce,secure,16.28,3.25,0.96,0.7,0,164,580,0,92,7860,,,,already present,400,superseded,0,7825,8220,True,secure,brace,,,8222,False
+18100002_disciplined-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.61,6.4,0.65,0.97,0,259,7660,0,0,730,830,975,1351,arrived,1200,superseded,0,1258,1920,True,wing,anchor,,,2256,False
+18100002_disciplined-v1_balanced-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.45,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1686,,True
+18100002_disciplined-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.79,3.25,0.64,0.7,0,801,7560,0,0,840,,,,missed,400,superseded,1,,1220,True,secure,push,1505,1601,,True
+18100002_disciplined-v1_balanced-v1,0,disciplined,920,side0_10,-1,2,reinforce,wing,55.17,6.4,0.95,0.99,0,240,7480,0,0,930,996,1081,,arrived,700,superseded,0,1196,1620,True,wing,anchor,,,1942,False
+18100002_disciplined-v1_balanced-v1,0,disciplined,2120,side0_9,2,0,reinforce,secure,26.33,3.25,0.29,0.94,0,261,6019,0,200,2150,,,,already present,400,superseded,0,,2520,True,secure,brace,,,2773,False
+18100002_disciplined-v1_balanced-v1,0,disciplined,4620,side0_1,0,2,reinforce,secure,51.65,3.25,0.77,0.82,0.01,423,3780,0,61,4635,,,,already present,400,superseded,1,4757,5020,True,secure,brace,,,5054,False
+18100003_balanced-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1500,1600,,True
+18100003_balanced-v1_disciplined-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7573,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1673,,True
+18100003_balanced-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.1,6.4,0.77,0.99,0,248,2387,0,0,830,902,1017,,arrived,610,routing,0,1262,,False,,,,,,False
+18100003_balanced-v1_disciplined-v1,0,balanced,920,side0_10,-1,2,reinforce,wing,56.41,6.4,0.98,1,0,243,7480,0,0,930,1003,1106,2576,arrived,3800,superseded,0,1287,4720,True,wing,anchor,,,4752,False
+18100003_balanced-v1_disciplined-v1,0,balanced,3120,side0_9,-1,2,reinforce,secure,11.56,3.25,0.52,0.92,0,138,5280,0,200,3140,,,,already present,500,superseded,0,,3620,True,secure,brace,,,3626,False
+18100003_balanced-v1_disciplined-v1,1,disciplined,3320,side1_8,0,2,reinforce,wing,28.85,6.4,0.25,0.85,0,170,1541,0,51,3340,,,,already present,700,superseded,0,3363,4020,True,wing,anchor,,,4064,False
+18100003_balanced-v1_disciplined-v1,0,balanced,4120,side0_8,0,2,reinforce,wing,13.37,6.4,0.28,0.94,0,105,2034,0,41,4135,,,,already present,900,superseded,0,4138,5020,False,secure,push,,,5078,False
+18100003_balanced-v1_disciplined-v1,0,balanced,4920,side0_1,0,2,reinforce,secure,57.93,3.25,0.77,0.95,0,461,3480,0,14,4940,,,,already present,400,superseded,1,4984,5320,True,secure,brace,,,,False
+18100003_balanced-v1_disciplined-v1,0,balanced,5020,side0_8,2,0,reinforce,secure,15.99,6.4,0.25,0.89,0.03,117,3380,0,31,5110,,,,already present,400,superseded,0,5078,5420,True,secure,anchor,,,5432,False
+18100003_balanced-v1_disciplined-v1,0,balanced,6320,side0_8,0,2,reinforce,secure,0,6.4,0.45,0.97,0,0,2080,0,28,6375,,,,already present,400,superseded,0,6322,6720,True,secure,anchor,,,,False
+18100003_balanced-v1_disciplined-v1,0,balanced,7020,side0_3,2,0,reinforce,secure,10.18,3.25,0.76,0.89,0,123,1380,0,79,7045,,,,already present,269,finish,0,7021,,False,,,,,,False
+18100003_disciplined-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.58,6.4,0.65,0.98,0,259,7660,0,0,730,826,981,,arrived,710,routing,0,1197,,False,,,,,,False
+18100003_disciplined-v1_balanced-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7580,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1673,,True
+18100003_disciplined-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.84,3.25,0.64,0.7,0,801,2363,0,0,840,,,,missed,400,superseded,1,,1220,True,secure,brace,1503,1621,,True
+18100003_disciplined-v1_balanced-v1,0,disciplined,920,side0_10,-1,2,reinforce,wing,55.15,6.4,0.95,0.99,0,240,7480,0,0,930,996,1091,,arrived,3400,superseded,0,1324,4320,True,wing,anchor,,,4338,False
+18100003_disciplined-v1_balanced-v1,1,balanced,2620,side1_9,2,0,reinforce,secure,32.9,3.25,0.25,0.69,0,325,5780,0,200,2645,,,,already present,400,superseded,0,2803,3020,True,secure,brace,,,3021,False
+18100003_disciplined-v1_balanced-v1,1,balanced,3120,side1_3,2,0,reinforce,secure,19.32,3.25,0.88,0.75,0.02,188,5280,0,135,3155,,,,already present,400,superseded,0,3121,3520,True,secure,brace,,,3521,False
+18100000_balanced-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.87,6.4,0.68,0.94,0,274,7760,0,0,625,721,827,,arrived,400,superseded,0,,1020,True,wing,push,,,1108,False
+18100000_balanced-v1_maneuvering-v1,0,balanced,720,side0_10,-1,2,reinforce,wing,55.37,6.4,0.64,0.96,0,255,7660,0,0,735,834,970,2197,arrived,2400,superseded,0,1213,3120,True,wing,anchor,,,3265,False
+18100000_balanced-v1_maneuvering-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7580,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1555,1666,,True
+18100000_balanced-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.17,3.25,0.6,0.69,0,766,2243,0,0,940,,,,missed,400,superseded,1,,1320,True,secure,push,1513,1605,,True
+18100000_balanced-v1_maneuvering-v1,0,balanced,2120,side0_9,2,1,reinforce,secure,5.73,3.25,0.32,0.97,0,96,6129,0,200,2140,,,,already present,400,superseded,0,2403,2520,True,relieve,,,,2521,False
+18100000_balanced-v1_maneuvering-v1,0,balanced,4720,side0_9,1,2,reinforce,secure,0,3.25,0.51,0.77,0,0,3680,0,170,4740,,,,already present,400,superseded,0,4721,5120,True,secure,brace,,,5122,False
+18100000_balanced-v1_maneuvering-v1,1,maneuvering,4920,side1_3,2,0,reinforce,secure,34.37,3.25,0.89,0.77,0,292,681,0,141,4965,,,,already present,400,superseded,0,5095,5320,True,secure,push,,,5328,False
+18100000_balanced-v1_maneuvering-v1,1,maneuvering,5220,side1_9,2,0,reinforce,secure,31.8,3.25,0.76,0.66,0,284,381,0,162,5295,,,,already present,380,finish,0,5289,,False,,,,,,False
+18100000_maneuvering-v1_balanced-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.67,6.4,0.68,0.94,0,273,7760,0,0,625,722,832,,arrived,400,superseded,0,,1020,True,wing,push,,,1125,False
+18100000_maneuvering-v1_balanced-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1546,1642,,True
+18100000_maneuvering-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.72,6.4,0.65,0.98,0,260,7660,0,0,730,826,979,,arrived,1400,superseded,0,1260,2120,True,wing,anchor,,,2248,False
+18100000_maneuvering-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.77,3.25,0.64,0.7,0,801,7580,0,0,840,,,,missed,400,superseded,1,,1220,True,secure,brace,1502,1620,,True
+18100000_maneuvering-v1_balanced-v1,0,maneuvering,2120,side0_9,2,0,reinforce,secure,34.34,3.25,0.27,0.95,0,326,6280,0,200,2145,,,,already present,400,superseded,0,,2520,True,secure,brace,,,2553,False
+18100001_balanced-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.79,6.4,0.68,0.94,0,274,7760,0,0,625,722,835,,arrived,400,superseded,0,,1020,True,wing,push,,,1104,False
+18100001_balanced-v1_maneuvering-v1,0,balanced,720,side0_10,-1,2,reinforce,wing,56.66,6.4,0.65,0.98,0,259,7660,0,0,730,825,937,937,arrived,1700,superseded,0,1123,2420,True,wing,anchor,,,2800,False
+18100001_balanced-v1_maneuvering-v1,0,balanced,920,side0_9,-1,2,reinforce,secure,98.89,3.25,0.6,0.71,0,802,7480,0,0,935,,,,missed,400,superseded,1,,1320,True,secure,brace,1562,1670,,True
+18100001_balanced-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.23,3.25,0.6,0.69,0,767,2239,0,0,940,,,,missed,500,superseded,1,,1420,True,secure,push,1515,1605,,True
+18100001_balanced-v1_maneuvering-v1,0,balanced,3820,side0_1,0,2,reinforce,secure,29.92,3.25,0.88,0.84,0.08,269,2360,0,78,3850,,,,already present,400,superseded,0,3821,4220,True,secure,brace,,,4221,False
+18100001_balanced-v1_maneuvering-v1,1,maneuvering,5520,side1_3,2,1,reinforce,secure,9.68,3.25,0.88,0.94,0,117,2880,0,59,5540,,,,already present,600,superseded,0,,6120,True,secure,brace,,,6300,False
+18100001_maneuvering-v1_balanced-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.29,6.4,0.68,0.95,0,272,7760,0,0,625,720,836,,arrived,400,superseded,0,,1020,True,wing,push,,,1114,False
+18100001_maneuvering-v1_balanced-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.25,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1552,1642,,True
+18100001_maneuvering-v1_balanced-v1,1,balanced,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,700,superseded,1,,1420,True,secure,brace,1494,1616,2741,True
+18100001_maneuvering-v1_balanced-v1,1,balanced,820,side1_10,-1,2,reinforce,wing,56.41,6.4,0.82,1,0,250,7580,0,0,830,907,1022,1243,arrived,1100,superseded,0,1247,1920,True,wing,anchor,,,1949,False
+18100001_maneuvering-v1_balanced-v1,1,balanced,5120,side1_9,2,1,reinforce,secure,1.06,3.25,0.72,0.6,0,58,3280,0,140,5145,,,,already present,1000,superseded,0,5362,6120,True,secure,brace,,,6122,False
+18100001_maneuvering-v1_balanced-v1,1,balanced,5720,side1_6,0,1,reinforce,secure,19.23,6.4,0.26,0.78,0.15,137,2680,0,48,5735,,,,already present,500,superseded,0,5722,6220,True,secure,anchor,,,6227,False
+18100002_balanced-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.81,6.4,0.68,0.94,0,274,7760,0,0,625,721,822,,arrived,400,superseded,0,,1020,True,wing,push,,,1139,False
+18100002_balanced-v1_maneuvering-v1,0,balanced,720,side0_10,-1,2,reinforce,wing,56.69,6.4,0.65,0.98,0,259,7660,0,0,730,826,982,,arrived,1200,superseded,0,1202,1920,True,wing,anchor,,,1924,False
+18100002_balanced-v1_maneuvering-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.45,3.25,0.64,0.71,0,843,7580,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1550,1671,2264,True
+18100002_balanced-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.18,3.25,0.6,0.69,0,766,2242,0,0,940,,,,missed,400,superseded,1,,1320,True,secure,push,1515,1604,,True
+18100002_balanced-v1_maneuvering-v1,1,maneuvering,2620,side1_6,0,1,reinforce,wing,88.99,6.4,0.32,0.94,0,408,5667,0,0,2625,,,,missed,400,superseded,1,2657,3020,True,wing,screen,,,3021,False
+18100002_balanced-v1_maneuvering-v1,1,maneuvering,3520,side1_2,1,2,reinforce,secure,0,3.25,0.82,0.77,0.04,0,4753,0,77,3535,,,,already present,772,routing,0,3522,,False,,,,,,False
+18100002_balanced-v1_maneuvering-v1,1,maneuvering,6020,side1_1,0,1,reinforce,secure,35.86,3.25,0.66,0.91,0,313,2313,0,0,6055,6101,6256,6256,arrived,1171,routing,0,6687,,False,,,,,,False
+18100002_balanced-v1_maneuvering-v1,0,balanced,6220,side0_9,2,1,reinforce,secure,0,3.25,0.9,0.82,0.13,0,1003,0,73,6240,,,,already present,900,superseded,0,6221,7120,True,secure,push,,,7123,False
+18100002_balanced-v1_maneuvering-v1,1,maneuvering,7020,side1_9,2,1,reinforce,secure,0,3.25,0.81,0.72,0,0,1380,0,120,7045,,,,already present,600,superseded,0,7034,7620,True,secure,push,,,7656,False
+18100002_maneuvering-v1_balanced-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.35,6.4,0.68,0.95,0,272,7760,0,0,625,720,850,,arrived,400,superseded,0,,1020,True,wing,push,,,1139,False
+18100002_maneuvering-v1_balanced-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.31,3.25,0.68,0.71,0,886,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1545,1645,,True
+18100002_maneuvering-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.61,6.4,0.65,0.97,0,259,7660,0,0,730,830,975,,arrived,1200,superseded,0,1165,1920,True,wing,anchor,,,1921,False
+18100002_maneuvering-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.79,3.25,0.64,0.7,0,801,7580,0,0,840,,,,missed,600,superseded,1,,1420,True,secure,brace,1505,1613,,True
+18100002_maneuvering-v1_balanced-v1,1,balanced,4520,side1_9,2,0,reinforce,relieve,34.52,3.25,0.8,0.93,0,294,3880,0,153,4565,,,,already present,500,superseded,0,4523,5020,True,secure,brace,,,5021,False
+18100002_maneuvering-v1_balanced-v1,0,maneuvering,5720,side0_9,2,0,reinforce,secure,15.04,3.25,0.55,0.8,0.02,166,260,0,106,5775,,,,already present,259,finish,0,5721,,False,,,,,,False
+18100003_balanced-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.76,6.4,0.68,0.94,0,274,7760,0,0,625,721,812,,arrived,400,superseded,0,,1020,True,wing,push,,,1151,False
+18100003_balanced-v1_maneuvering-v1,0,balanced,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1549,1678,2199,True
+18100003_balanced-v1_maneuvering-v1,0,balanced,920,side0_10,-1,0,reinforce,wing,70.88,6.4,0.98,1,0,292,7480,0,0,930,967,1018,1339,arrived,1660,routing,0,1256,,False,,,,,,False
+18100003_balanced-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.25,3.25,0.6,0.69,0,767,2242,0,0,940,,,,missed,400,superseded,1,,1320,True,secure,push,1520,1628,1924,True
+18100003_balanced-v1_maneuvering-v1,1,maneuvering,1620,side1_6,0,1,reinforce,wing,65.31,6.4,0.56,0.91,0,299,2061,0,0,1635,1763,1891,,arrived,400,superseded,0,1621,2020,True,wing,screen,,,2021,False
+18100003_balanced-v1_maneuvering-v1,0,balanced,2320,side0_3,2,0,reinforce,secure,24.16,3.25,0.56,0.76,0,234,6080,0,153,2360,,,,already present,400,superseded,0,2514,2720,True,secure,brace,,,2722,False
+18100003_balanced-v1_maneuvering-v1,0,balanced,5220,side0_3,0,2,reinforce,secure,0,3.25,0.94,0.92,0.03,0,3180,0,99,5260,,,,already present,400,superseded,0,5222,5620,True,rally,rest,,,5629,False
+18100003_balanced-v1_maneuvering-v1,0,balanced,6520,side0_3,-1,2,reinforce,secure,0,3.25,0.96,0.76,0,0,1880,0,98,6630,,,,already present,400,superseded,0,6736,6920,True,rally,rest,,,6975,False
+18100003_maneuvering-v1_balanced-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.28,6.4,0.68,0.95,0,272,7760,0,0,625,720,834,,arrived,400,superseded,0,,1020,True,wing,push,,,1119,False
+18100003_maneuvering-v1_balanced-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1544,1643,,True
+18100003_maneuvering-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.58,6.4,0.65,0.98,0,259,7660,0,0,730,826,982,,arrived,1450,routing,0,1203,,False,,,,,,False
+18100003_maneuvering-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.84,3.25,0.64,0.7,0,801,7580,0,0,840,1506,1602,,arrived,800,superseded,1,,1620,True,secure,brace,,,,False
+18100000_balanced-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1494,1603,,True
+18100000_balanced-v1_economical-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7571,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1672,,True
+18100000_balanced-v1_economical-v1,0,balanced,920,side0_10,-1,2,reinforce,wing,55.1,6.4,0.95,1,0,240,7480,0,0,930,995,1106,1351,arrived,700,superseded,0,1156,1620,True,wing,anchor,,,1770,False
+18100000_balanced-v1_economical-v1,1,economical,1120,side1_10,-1,0,reinforce,wing,69.04,6.4,1,0.99,0,285,7002,0,0,1130,1161,1212,1711,arrived,3190,routing,0,1490,,False,,,,,,False
+18100000_balanced-v1_economical-v1,1,economical,3720,side1_9,2,1,reinforce,secure,20.42,3.25,0.25,0.82,0,218,4407,0,142,3740,,,,already present,400,superseded,0,3726,4120,True,secure,brace,,,4147,False
+18100000_balanced-v1_economical-v1,0,balanced,4020,side0_1,0,2,reinforce,secure,52.2,3.25,0.82,0.96,0,415,4380,0,49,4050,,,,already present,400,superseded,1,4202,4420,True,secure,brace,,,4435,False
+18100000_balanced-v1_economical-v1,1,economical,4820,side1_1,0,1,reinforce,secure,14.69,3.25,0.86,0.92,0.03,154,1338,0,48,4860,,,,already present,500,superseded,0,4864,5320,True,secure,push,,,5397,False
+18100000_economical-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.72,6.4,0.65,0.98,0,260,7660,0,0,730,826,976,1688,arrived,1300,superseded,0,1251,2020,True,wing,sweep,,,2102,False
+18100000_economical-v1_balanced-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7580,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1679,2045,True
+18100000_economical-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.77,3.25,0.64,0.7,0,801,2379,0,0,840,,,,missed,400,superseded,1,,1220,True,secure,push,1502,1599,,True
+18100000_economical-v1_balanced-v1,0,economical,920,side0_10,-1,2,reinforce,wing,55.25,6.4,0.94,0.99,0,241,7480,0,0,930,996,1095,,arrived,400,superseded,0,,1320,True,wing,anchor,,,1387,False
+18100000_economical-v1_balanced-v1,0,economical,3120,side0_6,0,1,reinforce,wing,50.1,6.4,0.34,0.95,0.16,267,4481,0,0,3130,3276,3454,,arrived,400,superseded,0,3121,3520,True,wing,screen,,,3525,False
+18100000_economical-v1_balanced-v1,1,balanced,3620,side1_9,2,1,reinforce,secure,0,3.25,0.7,0.88,0.08,0,4780,0,178,3755,,,,already present,400,superseded,0,3621,4020,True,secure,brace,,,4023,False
+18100000_economical-v1_balanced-v1,0,economical,4320,side0_1,0,1,reinforce,secure,0,3.25,0.95,0.85,0,0,1064,0,50,4335,,,,already present,400,superseded,0,4388,4720,True,secure,brace,,,4740,False
+18100000_economical-v1_balanced-v1,1,balanced,4920,side1_3,-1,1,reinforce,secure,0,3.25,0.95,0.7,0,0,3480,0,91,5025,,,,already present,400,superseded,0,5300,5320,True,secure,brace,,,5321,False
+18100001_balanced-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1492,1620,,True
+18100001_balanced-v1_economical-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.38,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1673,,True
+18100001_balanced-v1_economical-v1,1,economical,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,7560,0,0,830,913,1011,1045,arrived,2900,superseded,0,1333,3720,True,wing,anchor,,,,False
+18100001_balanced-v1_economical-v1,0,balanced,920,side0_10,-1,2,reinforce,wing,56.42,6.4,0.98,1,0,243,7460,0,0,930,1003,1097,,arrived,4130,routing,0,1322,,False,,,,,,False
+18100001_balanced-v1_economical-v1,1,economical,4220,side1_6,0,2,reinforce,wing,103.05,6.4,0.24,0.92,0.02,478,4180,0,0,4265,,,,missed,400,superseded,1,4221,4620,True,wing,screen,,,4621,False
+18100001_economical-v1_balanced-v1,1,balanced,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1492,1620,2266,True
+18100001_economical-v1_balanced-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.38,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1673,,True
+18100001_economical-v1_balanced-v1,1,balanced,820,side1_10,-1,2,reinforce,wing,56.41,6.4,0.82,1,0,250,7560,0,0,830,909,1008,1081,arrived,1200,superseded,0,1300,2020,True,wing,anchor,,,2040,False
+18100001_economical-v1_balanced-v1,0,economical,920,side0_10,-1,2,reinforce,wing,55.17,6.4,0.94,1,0,240,7460,0,0,930,996,1078,,arrived,1200,superseded,0,1340,2120,False,wing,sweep,,,2243,False
+18100001_economical-v1_balanced-v1,0,economical,2120,side0_10,2,1,reinforce,wing,38.05,6.4,0.68,0.55,0.11,206,1350,0,37,2160,,,,already present,2138,finish,0,2243,,False,,,,,,False
+18100001_economical-v1_balanced-v1,1,balanced,2620,side1_3,2,0,reinforce,secure,19.2,3.25,0.94,0.91,0,182,5780,0,152,2635,,,,already present,400,superseded,0,,3020,True,secure,brace,,,3124,False
+18100002_balanced-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1498,,,False
+18100002_balanced-v1_economical-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.45,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1674,,True
+18100002_balanced-v1_economical-v1,1,economical,820,side1_10,-1,2,reinforce,wing,55.1,6.4,0.77,0.99,0,248,7560,0,0,830,901,1014,1198,arrived,1100,superseded,0,1282,1920,True,wing,anchor,,,2099,False
+18100002_balanced-v1_economical-v1,0,balanced,920,side0_10,-1,2,reinforce,wing,56.44,6.4,0.98,1,0,243,7480,0,0,930,1003,1120,,arrived,2700,superseded,0,1212,3620,True,wing,sweep,,,3643,False
+18100002_balanced-v1_economical-v1,1,economical,2920,side1_3,2,0,reinforce,relieve,2.97,3.25,0.88,0.73,0,72,5480,0,157,2985,,,,already present,400,superseded,0,3013,3320,True,secure,brace,,,3322,False
+18100002_balanced-v1_economical-v1,0,balanced,3020,side0_9,-1,2,deploy,secure,11.63,3.25,0.64,0.71,0,138,1001,0,157,3060,,,,already present,400,superseded,0,,3420,True,secure,brace,,,3463,False
+18100002_balanced-v1_economical-v1,0,balanced,5220,side0_3,2,1,reinforce,secure,0,3.25,0.94,0.71,0,0,1668,0,79,5245,,,,already present,400,superseded,0,5326,5620,True,secure,push,,,5622,False
+18100002_balanced-v1_economical-v1,1,economical,5320,side1_1,-1,1,reinforce,secure,0,3.25,0.96,0.75,0,0,1576,0,95,5355,,,,already present,400,superseded,0,5503,5720,True,secure,push,,,5738,False
+18100002_economical-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.61,6.4,0.65,0.97,0,259,7660,0,0,730,830,975,1351,arrived,1300,superseded,0,1258,2020,True,wing,anchor,,,2194,False
+18100002_economical-v1_balanced-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.45,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1686,,True
+18100002_economical-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.79,3.25,0.64,0.7,0,801,7560,0,0,840,,,,missed,400,superseded,1,,1220,True,secure,push,1505,1601,,True
+18100002_economical-v1_balanced-v1,0,economical,920,side0_10,-1,2,reinforce,wing,55.17,6.4,0.95,0.99,0,240,7480,0,0,930,996,1081,,arrived,700,superseded,0,1196,1620,True,wing,anchor,,,1923,False
+18100002_economical-v1_balanced-v1,0,economical,2420,side0_7,2,0,reinforce,wing,99.42,6.4,0.36,0.88,0,448,5980,0,0,2455,,,,missed,400,superseded,1,2452,2820,True,wing,screen,,,2821,False
+18100002_economical-v1_balanced-v1,0,economical,5920,side0_1,0,1,reinforce,secure,0,3.25,0.51,0.89,0,0,2480,0,52,5940,,,,already present,700,superseded,0,6157,6620,True,secure,brace,,,7002,False
+18100002_economical-v1_balanced-v1,0,economical,6820,side0_2,1,0,reinforce,secure,0,3.25,0.79,0.92,0,0,1503,0,29,6855,,,,already present,242,routing,0,6880,,False,,,,,,False
+18100002_economical-v1_balanced-v1,0,economical,7720,side0_7,0,1,reinforce,wing,20.95,6.4,0.26,0.83,0,137,603,0,52,7740,,,,already present,680,finish,0,,,False,,,,,,False
+18100003_balanced-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1500,1600,,True
+18100003_balanced-v1_economical-v1,0,balanced,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7573,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1673,,True
+18100003_balanced-v1_economical-v1,0,balanced,920,side0_10,-1,2,reinforce,wing,56.41,6.4,0.98,1,0,243,7480,0,0,930,1003,1107,,arrived,3100,superseded,0,1295,4020,True,wing,anchor,,,4371,False
+18100003_balanced-v1_economical-v1,1,economical,920,side1_10,-1,2,reinforce,wing,55.12,6.4,0.94,0.99,0,240,7364,0,0,930,996,1100,1311,arrived,4500,superseded,0,1322,5420,True,wing,anchor,,,5464,False
+18100003_balanced-v1_economical-v1,0,balanced,2920,side0_9,-1,1,reinforce,secure,14.57,3.25,0.51,0.69,0,164,4542,0,191,2965,,,,already present,900,superseded,0,,3820,True,secure,push,,,3849,False
+18100003_balanced-v1_economical-v1,0,balanced,3720,side0_2,1,0,reinforce,secure,0,3.25,0.86,0.83,0,0,948,0,39,3735,,,,already present,400,superseded,0,4087,4120,True,secure,brace,,,4122,False
+18100003_balanced-v1_economical-v1,0,balanced,5020,side0_3,2,1,reinforce,secure,15.15,3.25,0.92,0.92,0.05,157,1883,0,57,5080,,,,already present,400,superseded,0,,5420,True,secure,push,,,5455,False
+18100003_balanced-v1_economical-v1,0,balanced,5520,side0_9,1,0,reinforce,secure,0,3.25,0.77,0.95,0.13,0,1383,0,110,5560,,,,already present,400,superseded,0,5522,5920,True,secure,brace,,,5961,False
+18100003_economical-v1_balanced-v1,1,balanced,720,side1_10,-1,2,reinforce,wing,56.58,6.4,0.65,0.98,0,259,7660,0,0,730,826,981,,arrived,710,routing,0,1197,,False,,,,,,False
+18100003_economical-v1_balanced-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7580,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1673,2161,True
+18100003_economical-v1_balanced-v1,1,balanced,820,side1_9,-1,2,reinforce,secure,99.84,3.25,0.64,0.7,0,801,2363,0,0,840,,,,missed,400,superseded,1,,1220,True,secure,brace,1503,1621,2910,True
+18100003_economical-v1_balanced-v1,0,economical,920,side0_10,-1,2,reinforce,wing,55.15,6.4,0.95,0.99,0,240,7480,0,0,930,996,1091,,arrived,3100,superseded,0,1324,4020,True,wing,anchor,,,4031,False
+18100003_economical-v1_balanced-v1,1,balanced,5220,side1_3,2,1,reinforce,secure,0,3.25,0.91,0.88,0,0,3180,0,66,5360,,,,already present,600,superseded,0,5221,5820,True,secure,brace,,,6065,False
+18100000_daring-v1_disciplined-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,725,807,823,arrived,3030,routing,0,943,,False,,,,,,False
+18100000_daring-v1_disciplined-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.78,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1547,1634,,True
+18100000_daring-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1494,1599,,True
+18100000_daring-v1_disciplined-v1,1,disciplined,1020,side1_10,-1,0,reinforce,wing,69.04,6.4,0.99,1,0,285,2171,0,0,1030,1061,1112,1717,arrived,1400,superseded,0,1377,2420,True,wing,anchor,,,2421,False
+18100000_daring-v1_disciplined-v1,1,disciplined,5020,side1_1,0,2,reinforce,secure,23.33,3.25,0.77,0.95,0,216,3380,0,78,5150,,,,already present,389,finish,0,5062,,False,,,,,,False
+18100000_disciplined-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,746,832,,arrived,1600,superseded,0,984,1620,True,wing,anchor,,,1635,False
+18100000_disciplined-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1493,1603,,True
+18100000_disciplined-v1_daring-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1672,2222,True
+18100000_disciplined-v1_daring-v1,0,disciplined,920,side0_10,-1,2,reinforce,wing,55.25,6.4,0.94,0.99,0,241,7460,0,0,930,996,1077,,arrived,3000,superseded,0,1253,3920,True,wing,sweep,,,4033,False
+18100000_disciplined-v1_daring-v1,0,disciplined,2220,side0_3,2,0,reinforce,secure,34.02,3.25,0.86,0.95,0,287,1858,0,116,2250,,,,already present,600,superseded,0,2225,2820,True,secure,push,,,2823,False
+18100000_disciplined-v1_daring-v1,0,disciplined,3120,side0_9,2,0,reinforce,secure,20.78,3.25,0.47,0.79,0,212,958,0,183,3185,,,,already present,400,superseded,0,3121,3520,True,secure,push,,,3524,False
+18100000_disciplined-v1_daring-v1,0,disciplined,3620,side0_3,0,2,reinforce,secure,0,3.25,0.99,0.8,0,0,458,0,71,3645,,,,already present,400,superseded,0,3748,4020,True,secure,brace,,,4032,False
+18100000_disciplined-v1_daring-v1,1,daring,3720,side1_2,1,2,reinforce,secure,4.98,3.25,0.84,0.8,0.14,88,4680,0,61,3735,,,,already present,500,superseded,0,3725,4220,True,secure,brace,,,4221,False
+18100000_disciplined-v1_daring-v1,0,disciplined,4120,side0_1,0,2,reinforce,secure,62.51,3.25,0.9,0.83,0,487,1880,0,6,4140,,,,already present,400,superseded,1,4134,4520,True,secure,brace,,,4671,False
+18100001_daring-v1_disciplined-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,713,819,880,arrived,2600,superseded,0,1127,2620,True,wing,anchor,,,2637,False
+18100001_daring-v1_disciplined-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.76,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1539,1635,,True
+18100001_daring-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1492,1619,2064,True
+18100001_daring-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,2377,0,0,830,908,999,,arrived,3200,superseded,0,1237,4020,True,wing,sweep,,,4035,False
+18100001_daring-v1_disciplined-v1,1,disciplined,2720,side1_1,0,2,reinforce,secure,38.63,3.25,0.91,0.88,0,318,1376,0,111,2785,,,,already present,800,superseded,0,2741,3520,True,secure,brace,,,3562,False
+18100001_daring-v1_disciplined-v1,0,daring,3720,side0_2,1,2,reinforce,secure,0,3.25,0.95,0.77,0.1,0,4680,0,71,3895,,,,already present,375,finish,0,4007,,False,,,,,,False
+18100001_disciplined-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,737,820,938,arrived,1600,superseded,0,1071,1620,True,wing,anchor,,,1631,False
+18100001_disciplined-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,1491,,,partial,800,superseded,1,,1520,True,secure,brace,,,2781,False
+18100001_disciplined-v1_daring-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.38,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1559,1708,,True
+18100001_disciplined-v1_daring-v1,0,disciplined,1020,side0_10,-1,1,reinforce,wing,57.96,6.4,1,1,0,248,2298,0,0,1030,1062,1113,,arrived,1200,superseded,0,1486,2220,True,wing,sweep,,,2242,False
+18100001_disciplined-v1_daring-v1,1,daring,1820,side1_3,2,0,reinforce,secure,36.84,3.25,0.49,0.94,0,330,6580,0,169,1835,,,,already present,600,superseded,0,1837,2420,True,secure,brace,,,2421,False
+18100001_disciplined-v1_daring-v1,0,disciplined,2320,side0_3,2,0,reinforce,relieve,26.09,3.25,0.79,0.91,0,235,5281,0,138,2370,,,,already present,400,superseded,0,,2720,True,secure,brace,,,,False
+18100001_disciplined-v1_daring-v1,1,daring,3520,side1_10,1,0,reinforce,wing,17.22,6.4,0.27,0.96,0,120,4880,0,57,3535,,,,already present,600,superseded,0,,4120,True,wing,anchor,,,,False
+18100002_daring-v1_disciplined-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,727,805,834,arrived,2000,superseded,0,941,2020,True,wing,sweep,,,2043,False
+18100002_daring-v1_disciplined-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.82,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1540,1640,2060,True
+18100002_daring-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,brace,1501,1634,,True
+18100002_daring-v1_disciplined-v1,1,disciplined,1020,side1_10,-1,0,reinforce,wing,69.06,6.4,0.99,0.99,0,286,2191,0,0,1030,1062,1112,1281,arrived,3600,routing,0,1391,,False,,,,,,False
+18100002_daring-v1_disciplined-v1,0,daring,3920,side0_1,0,2,reinforce,secure,43.72,3.25,0.9,0.87,0,354,4480,0,84,3950,,,,already present,700,superseded,0,3946,4620,True,secure,push,,,4621,False
+18100002_daring-v1_disciplined-v1,1,disciplined,7320,side1_1,0,1,reinforce,secure,26.26,3.25,0.78,0.87,0,238,1080,0,23,7335,,,,already present,111,routing,1,7353,,False,,,,,,False
+18100002_disciplined-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,743,827,974,arrived,1700,superseded,0,1071,1720,True,wing,anchor,,,1728,False
+18100002_disciplined-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1497,1605,,True
+18100002_disciplined-v1_daring-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.45,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1682,,True
+18100002_disciplined-v1_daring-v1,0,disciplined,920,side0_10,-1,2,reinforce,wing,55.17,6.4,0.95,0.99,0,240,7460,0,0,930,996,1077,,arrived,1000,superseded,0,1292,1920,True,wing,sweep,,,1978,False
+18100002_disciplined-v1_daring-v1,1,daring,3620,side1_6,0,2,reinforce,wing,93.09,6.4,0.25,0.89,0.1,454,4780,0,2,3630,,,,already present,400,superseded,1,3626,4020,True,wing,screen,,,4021,False
+18100002_disciplined-v1_daring-v1,1,daring,4420,side1_3,-1,2,reinforce,secure,0,3.25,0.96,0.63,0,0,3980,0,104,4580,,,,already present,400,superseded,0,4740,4820,True,secure,brace,,,4828,False
+18100002_disciplined-v1_daring-v1,0,disciplined,5920,side0_6,0,2,reinforce,wing,13.51,6.4,0.37,0.99,0,104,219,0,60,5940,,,,already present,400,superseded,0,,6320,True,wing,anchor,,,,False
+18100002_disciplined-v1_daring-v1,1,daring,7320,side1_3,-1,2,reinforce,secure,0,3.25,0.96,0.67,0,0,1080,0,90,7420,,,,already present,400,superseded,0,7492,7720,True,secure,push,,,7721,False
+18100003_daring-v1_disciplined-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,732,824,824,arrived,1240,routing,0,1081,,False,,,,,,False
+18100003_daring-v1_disciplined-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.78,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,brace,1542,1638,,True
+18100003_daring-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,brace,1497,,,False
+18100003_daring-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.1,6.4,0.77,0.99,0,248,2338,0,0,830,902,996,1987,arrived,2000,superseded,0,1135,2820,True,wing,anchor,,,3187,False
+18100003_disciplined-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.45,6.4,0.97,0.96,0,752,8360,0,0,30,754,832,1321,arrived,1820,routing,0,904,,False,,,,,,False
+18100003_disciplined-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1499,1602,,True
+18100003_disciplined-v1_daring-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7561,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1555,1688,1954,True
+18100003_disciplined-v1_daring-v1,0,disciplined,1020,side0_10,-1,1,reinforce,wing,57.94,6.4,1,0.99,0,247,7361,0,0,1030,1060,1117,3697,arrived,3100,superseded,0,1346,4120,True,wing,anchor,,,4153,False
+18100003_disciplined-v1_daring-v1,1,daring,3620,side1_7,2,0,reinforce,wing,92.4,6.4,0.31,0.9,0.13,450,4780,0,0,3665,,,,missed,400,superseded,1,3623,4020,True,wing,screen,,,4025,False
+18100000_daring-v1_maneuvering-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,725,817,817,arrived,2100,routing,0,936,,False,,,,,,False
+18100000_daring-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.87,6.4,0.68,0.94,0,274,7760,0,0,625,721,820,1817,arrived,1400,superseded,0,1056,2020,True,wing,anchor,,,,False
+18100000_daring-v1_maneuvering-v1,0,daring,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1552,1679,,True
+18100000_daring-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.17,3.25,0.6,0.69,0,766,2241,0,0,940,,,,missed,500,superseded,1,,1420,True,secure,push,1511,1605,,True
+18100000_daring-v1_maneuvering-v1,1,maneuvering,2720,side1_1,0,2,reinforce,relieve,42.73,3.25,0.89,0.75,0,352,5680,0,138,2735,,,,already present,400,superseded,0,2934,3120,True,secure,brace,,,3121,False
+18100000_daring-v1_maneuvering-v1,1,maneuvering,5120,side1_9,2,0,reinforce,secure,9.07,3.25,0.71,0.75,0.06,119,3280,0,137,5155,,,,already present,400,superseded,0,5121,5520,True,secure,brace,,,5524,False
+18100000_daring-v1_maneuvering-v1,0,daring,5320,side0_3,-1,2,reinforce,secure,0,3.25,0.9,0.66,0,0,2101,0,96,5355,,,,already present,400,superseded,0,5447,5720,True,secure,push,,,5724,False
+18100000_daring-v1_maneuvering-v1,1,maneuvering,5420,side1_1,2,1,reinforce,secure,1.98,3.25,0.81,0.93,0,64,2980,0,110,5450,,,,already present,600,superseded,0,5583,6020,True,secure,brace,,,6024,False
+18100000_daring-v1_maneuvering-v1,1,maneuvering,6820,side1_2,1,0,reinforce,secure,0,3.25,0.96,0.93,0,0,1580,0,60,6880,,,,already present,400,superseded,0,6874,7220,True,secure,push,,,7362,False
+18100000_daring-v1_maneuvering-v1,1,maneuvering,7520,side1_9,0,1,reinforce,secure,20.88,3.25,0.78,0.96,0,198,880,0,55,7575,,,,already present,400,superseded,0,7521,7920,True,secure,push,,,8086,False
+18100000_maneuvering-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,746,832,832,arrived,1400,superseded,0,1052,1420,True,wing,anchor,,,1442,False
+18100000_maneuvering-v1_daring-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.67,6.4,0.68,0.94,0,273,7760,0,0,625,722,832,2142,arrived,2230,routing,0,1056,,False,,,,,,False
+18100000_maneuvering-v1_daring-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1547,1656,,True
+18100000_maneuvering-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1493,1603,,True
+18100000_maneuvering-v1_daring-v1,0,maneuvering,2120,side0_9,2,0,reinforce,secure,25.78,3.25,0.3,0.95,0,255,5640,0,200,2135,,,,already present,600,superseded,0,,2720,True,secure,push,,,2859,False
+18100000_maneuvering-v1_daring-v1,1,daring,2920,side1_9,2,0,reinforce,secure,13.63,3.25,0.48,0.87,0.03,156,5480,0,194,2940,,,,already present,400,superseded,0,2921,3320,True,secure,brace,,,3338,False
+18100001_daring-v1_maneuvering-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,713,818,818,arrived,1370,routing,0,1047,,False,,,,,,False
+18100001_daring-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.79,6.4,0.68,0.94,0,274,7760,0,0,625,722,823,1628,arrived,1900,superseded,0,1010,2520,True,secure,anchor,,,2557,False
+18100001_daring-v1_maneuvering-v1,0,daring,820,side0_9,-1,2,reinforce,secure,105.38,3.25,0.64,0.71,0,843,7580,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1559,1686,,True
+18100001_daring-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.23,3.25,0.6,0.69,0,767,2234,0,0,940,1516,,,partial,600,superseded,1,,1520,True,secure,brace,,,2154,False
+18100001_daring-v1_maneuvering-v1,1,maneuvering,4020,side1_3,2,0,reinforce,secure,27.57,3.25,0.93,0.89,0,240,3313,0,90,4045,,,,already present,700,superseded,0,4023,4720,True,secure,brace,,,4740,False
+18100001_maneuvering-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,737,820,820,arrived,3600,superseded,0,1008,3620,True,secure,anchor,,,3625,False
+18100001_maneuvering-v1_daring-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.29,6.4,0.68,0.95,0,272,7760,0,0,625,720,828,,arrived,1900,superseded,0,1058,2520,True,wing,anchor,,,2796,False
+18100001_maneuvering-v1_daring-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.25,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1552,1646,,True
+18100001_maneuvering-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,1491,,,partial,800,superseded,1,,1520,False,secure,brace,,,,False
+18100001_maneuvering-v1_daring-v1,1,daring,1520,side1_9,2,0,reinforce,secure,49.44,3.25,0.35,0.83,0,445,6880,0,4,1535,,,,already present,700,superseded,0,,2220,True,secure,brace,,,2574,False
+18100001_maneuvering-v1_daring-v1,1,daring,2320,side1_2,1,0,reinforce,secure,0,3.25,0.98,0.85,0,0,6080,0,97,2390,,,,already present,1200,superseded,0,2530,3520,True,secure,brace,,,3521,False
+18100001_maneuvering-v1_daring-v1,1,daring,2520,side1_1,0,2,reinforce,secure,39.99,3.25,0.96,0.89,0,323,5880,0,124,2540,,,,already present,800,superseded,0,2559,3320,True,secure,brace,,,3324,False
+18100001_maneuvering-v1_daring-v1,1,daring,4920,side1_7,2,1,reinforce,wing,103.9,6.4,0.29,0.9,0,474,3480,0,0,4960,,,,missed,400,superseded,1,4921,5320,True,wing,screen,,,5321,False
+18100001_maneuvering-v1_daring-v1,0,maneuvering,6220,side0_1,0,2,reinforce,secure,48.99,3.25,0.93,0.75,0,393,1637,0,25,6250,,,,already present,400,superseded,0,,6620,True,secure,brace,,,6710,False
+18100001_maneuvering-v1_daring-v1,1,daring,6520,side1_8,0,1,reinforce,wing,2.5,6.4,0.28,0.93,0,61,984,0,31,6535,,,,already present,78,routing,0,6527,,False,,,,,,False
+18100002_daring-v1_maneuvering-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,727,805,805,arrived,4280,routing,0,941,,False,,,,,,False
+18100002_daring-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.81,6.4,0.68,0.94,0,274,7760,0,0,625,721,820,1604,arrived,1700,superseded,0,1029,2320,True,rally,rest,,,,False
+18100002_daring-v1_maneuvering-v1,0,daring,720,side0_9,-1,2,reinforce,secure,112.31,3.25,0.68,0.71,0,886,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1547,1684,,True
+18100002_daring-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.18,3.25,0.6,0.69,0,766,2237,0,0,940,,,,missed,400,superseded,1,,1320,True,secure,push,1515,1604,,True
+18100002_daring-v1_maneuvering-v1,0,daring,2920,side0_6,0,1,reinforce,wing,46.71,6.4,0.33,0.9,0.1,249,1279,0,7,2935,,,,already present,400,superseded,0,2927,3320,True,wing,screen,,,3323,False
+18100002_daring-v1_maneuvering-v1,1,maneuvering,3420,side1_10,-1,2,reinforce,relieve,0,6.4,0.61,1,0,0,4980,0,70,3440,,,,already present,600,superseded,0,3643,4020,True,secure,anchor,,,4021,False
+18100002_daring-v1_maneuvering-v1,1,maneuvering,4120,side1_9,-1,1,reinforce,secure,0,3.25,0.8,0.8,0,0,4280,0,166,4180,,,,already present,400,superseded,0,4131,4520,True,secure,brace,,,4521,False
+18100002_daring-v1_maneuvering-v1,1,maneuvering,4420,side1_1,0,2,reinforce,secure,48.32,3.25,0.87,0.99,0,384,3980,0,67,4445,,,,already present,400,superseded,0,4523,4820,True,secure,push,,,4821,False
+18100002_daring-v1_maneuvering-v1,0,daring,4620,side0_1,0,1,reinforce,secure,8.06,3.25,0.74,0.88,0.04,110,2560,0,64,4700,,,,already present,600,superseded,0,4628,5220,True,secure,brace,,,5249,False
+18100002_maneuvering-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,743,827,827,arrived,1940,routing,0,998,,False,,,,,,False
+18100002_maneuvering-v1_daring-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.35,6.4,0.68,0.95,0,272,7760,0,0,625,720,849,,arrived,600,superseded,0,1024,1220,True,wing,anchor,,,1221,False
+18100002_maneuvering-v1_daring-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.31,3.25,0.68,0.71,0,886,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1545,1645,,True
+18100002_maneuvering-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1497,1605,2130,True
+18100002_maneuvering-v1_daring-v1,0,maneuvering,2120,side0_3,2,1,reinforce,secure,9.81,3.25,0.84,0.8,0.1,124,5883,0,165,2135,,,,already present,400,superseded,0,2251,2520,True,secure,brace,,,2521,False
+18100002_maneuvering-v1_daring-v1,0,maneuvering,2220,side0_9,2,1,reinforce,secure,7.73,3.25,0.29,0.85,0,113,5783,0,200,2240,,,,already present,800,superseded,0,2703,3020,True,secure,brace,,,3021,False
+18100002_maneuvering-v1_daring-v1,1,daring,4020,side1_9,2,1,reinforce,secure,8.26,3.25,0.62,0.8,0,112,4380,0,181,4055,,,,already present,500,superseded,0,4039,4520,True,secure,brace,,,4521,False
+18100002_maneuvering-v1_daring-v1,1,daring,4320,side1_10,2,1,reinforce,secure,8.54,6.4,0.95,0.95,0,80,4080,0,49,4360,,,,already present,326,finish,0,4485,,False,,,,,,False
+18100003_daring-v1_maneuvering-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,732,824,824,arrived,2020,routing,0,1059,,False,,,,,,False
+18100003_daring-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.76,6.4,0.68,0.94,0,274,7760,0,0,625,721,838,2059,arrived,2200,superseded,0,969,2820,True,secure,anchor,,,3233,False
+18100003_daring-v1_maneuvering-v1,0,daring,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1545,1648,,True
+18100003_daring-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.25,3.25,0.6,0.69,0,767,2237,0,0,940,,,,missed,400,superseded,1,,1320,True,secure,push,1520,1607,,True
+18100003_daring-v1_maneuvering-v1,1,maneuvering,4020,side1_1,0,1,reinforce,secure,17.33,3.25,0.84,0.9,0,172,1077,0,48,4090,,,,already present,400,superseded,0,4126,4420,True,secure,brace,,,4421,False
+18100003_maneuvering-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.45,6.4,0.97,0.96,0,752,8360,0,0,30,754,832,832,arrived,1980,routing,0,857,,False,,,,,,False
+18100003_maneuvering-v1_daring-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.28,6.4,0.68,0.95,0,272,7760,0,0,625,720,821,1391,arrived,1300,superseded,0,1054,1920,True,wing,sweep,,,1928,False
+18100003_maneuvering-v1_daring-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1544,1643,,True
+18100003_maneuvering-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1499,1638,,True
+18100000_daring-v1_economical-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,725,807,823,arrived,3040,routing,0,943,,False,,,,,,False
+18100000_daring-v1_economical-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.78,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1547,1634,,True
+18100000_daring-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1494,1599,,True
+18100000_daring-v1_economical-v1,1,economical,1020,side1_10,-1,0,reinforce,wing,69.04,6.4,0.99,1,0,285,2171,0,0,1030,1061,1112,1717,arrived,1400,superseded,0,1377,2420,True,wing,anchor,,,2421,False
+18100000_daring-v1_economical-v1,1,economical,3320,side1_3,2,0,reinforce,secure,20.52,3.25,0.5,0.95,0,205,5069,0,146,3425,,,,already present,400,superseded,0,3321,3720,True,relieve,,,,3721,False
+18100000_economical-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,746,832,,arrived,1600,superseded,0,984,1620,True,wing,anchor,,,1635,False
+18100000_economical-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1493,1603,,True
+18100000_economical-v1_daring-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1672,2222,True
+18100000_economical-v1_daring-v1,0,economical,920,side0_10,-1,2,reinforce,wing,55.25,6.4,0.94,0.99,0,241,7460,0,0,930,996,1077,,arrived,4730,routing,0,1253,,False,,,,,,False
+18100000_economical-v1_daring-v1,0,economical,2220,side0_3,2,0,reinforce,secure,34.02,3.25,0.86,0.95,0,287,1858,0,116,2250,,,,already present,500,superseded,0,2225,2720,True,secure,brace,,,2721,False
+18100000_economical-v1_daring-v1,0,economical,3920,side0_3,0,2,reinforce,secure,0,3.25,0.97,0.78,0,0,158,0,75,3950,,,,already present,700,superseded,0,3922,4620,True,secure,brace,,,4668,False
+18100000_economical-v1_daring-v1,0,economical,4020,side0_1,0,1,reinforce,secure,7.62,3.25,0.91,0.94,0,103,2068,0,47,4070,,,,already present,400,superseded,0,4023,4420,True,secure,brace,,,4471,False
+18100000_economical-v1_daring-v1,0,economical,5420,side0_2,1,2,reinforce,secure,1.89,3.25,0.88,0.83,0,64,1266,0,45,5440,,,,already present,400,superseded,0,,5820,True,secure,brace,,,5828,False
+18100000_economical-v1_daring-v1,1,daring,5820,side1_6,0,1,reinforce,secure,7.54,6.4,0.31,0.95,0,81,2580,0,54,5845,,,,already present,280,finish,0,,,False,,,,,,False
+18100001_daring-v1_economical-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,713,819,880,arrived,2600,superseded,0,1127,2620,False,wing,sweep,,,2621,False
+18100001_daring-v1_economical-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.76,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1539,1635,,True
+18100001_daring-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1492,1619,2165,True
+18100001_daring-v1_economical-v1,1,economical,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,2377,0,0,830,908,999,,arrived,2800,superseded,0,1237,3620,True,secure,anchor,3802,,3706,False
+18100001_daring-v1_economical-v1,0,daring,2620,side0_10,1,2,reinforce,wing,0,6.4,0.26,0.91,0,0,5780,0,61,2630,,,,already present,1000,superseded,0,2621,3620,True,wing,anchor,,,4271,False
+18100001_economical-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,737,820,938,arrived,1600,superseded,0,1071,1620,True,wing,anchor,,,1631,False
+18100001_economical-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,1491,,,partial,800,superseded,1,,1520,True,secure,brace,,,2701,False
+18100001_economical-v1_daring-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.38,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1559,1708,2919,True
+18100001_economical-v1_daring-v1,0,economical,1020,side0_10,-1,1,reinforce,wing,57.96,6.4,1,1,0,248,2298,0,0,1030,1062,1113,2678,arrived,4200,superseded,0,1486,5220,True,wing,anchor,,,5250,False
+18100001_economical-v1_daring-v1,1,daring,1820,side1_3,2,0,reinforce,secure,37.32,3.25,0.49,0.93,0.04,341,6580,0,169,1835,,,,already present,600,superseded,0,1851,2420,True,secure,brace,,,2452,False
+18100001_economical-v1_daring-v1,0,economical,2220,side0_3,2,0,reinforce,secure,25.36,3.25,0.69,0.88,0,235,5279,0,136,2235,,,,already present,700,superseded,0,2253,2920,True,rally,rest,,,2921,False
+18100001_economical-v1_daring-v1,1,daring,2920,side1_1,0,1,reinforce,secure,13.79,3.25,0.95,0.78,0.07,150,2138,0,67,2975,,,,already present,400,superseded,0,3284,3320,True,secure,brace,,,3341,False
+18100001_economical-v1_daring-v1,0,economical,4520,side0_2,1,0,reinforce,secure,0,3.25,0.93,0.9,0,0,1503,0,56,4555,,,,already present,400,superseded,0,4529,4920,True,secure,brace,,,4922,False
+18100002_daring-v1_economical-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,727,805,834,arrived,2000,superseded,0,941,2020,True,wing,sweep,,,2043,False
+18100002_daring-v1_economical-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.82,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1540,1640,2060,True
+18100002_daring-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,brace,1501,1634,,True
+18100002_daring-v1_economical-v1,1,economical,1020,side1_10,-1,0,reinforce,wing,69.06,6.4,0.99,0.99,0,286,2191,0,0,1030,1062,1112,1281,arrived,6420,routing,0,1391,,False,,,,,,False
+18100002_daring-v1_economical-v1,1,economical,3520,side1_3,2,0,reinforce,secure,16.43,3.25,0.9,0.88,0,164,4578,0,136,3575,,,,already present,400,superseded,0,3521,3920,True,secure,brace,,,3921,False
+18100002_daring-v1_economical-v1,0,daring,3820,side0_1,0,2,reinforce,secure,43.52,3.25,0.9,0.76,0,356,4580,0,98,3845,,,,already present,600,superseded,0,4295,4420,True,secure,brace,,,4421,False
+18100002_daring-v1_economical-v1,0,daring,6320,side0_1,2,1,reinforce,secure,0,3.25,0.63,0.97,0.04,0,2080,0,94,6350,,,,already present,500,superseded,0,6321,6820,True,secure,brace,,,6830,False
+18100002_daring-v1_economical-v1,0,daring,7020,side0_9,0,2,reinforce,secure,10.6,3.25,0.74,0.85,0.01,127,1380,0,94,7040,,,,already present,400,superseded,0,7021,7420,True,secure,brace,,,7436,False
+18100002_economical-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.44,6.4,0.97,0.96,0,752,8360,0,0,30,743,827,974,arrived,1860,routing,0,1071,,False,,,,,,False
+18100002_economical-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1497,1605,,True
+18100002_economical-v1_daring-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.45,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1674,,True
+18100002_economical-v1_daring-v1,0,economical,920,side0_10,-1,2,reinforce,wing,55.17,6.4,0.95,0.99,0,240,7460,0,0,930,996,1077,,arrived,1800,superseded,0,1299,2720,True,wing,anchor,,,2722,False
+18100002_economical-v1_daring-v1,0,economical,3020,side0_6,0,1,reinforce,wing,36.83,6.4,0.31,0.89,0.11,209,5263,0,25,3035,,,,already present,500,superseded,0,3021,3520,True,wing,screen,,,3532,False
+18100002_economical-v1_daring-v1,0,economical,3320,side0_1,0,1,reinforce,secure,10.8,3.25,0.92,0.9,0,125,4963,0,102,3340,,,,already present,700,superseded,0,3333,4020,True,secure,brace,,,4023,False
+18100002_economical-v1_daring-v1,1,daring,3320,side1_9,2,0,reinforce,secure,25.57,3.25,0.37,0.64,0,258,5080,0,196,3345,,,,already present,400,superseded,0,3321,3720,True,secure,brace,,,3724,False
+18100003_daring-v1_economical-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.44,6.4,0.98,0.96,0,752,8360,0,0,30,732,824,824,arrived,1240,routing,0,1081,,False,,,,,,False
+18100003_daring-v1_economical-v1,0,daring,720,side0_9,-1,0,reinforce,secure,107.78,3.25,0.68,0.71,0,852,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,brace,1542,1638,,True
+18100003_daring-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,brace,1497,1624,,True
+18100003_daring-v1_economical-v1,1,economical,820,side1_10,-1,2,reinforce,wing,55.1,6.4,0.77,0.99,0,248,2338,0,0,830,902,996,1987,arrived,4696,finish,0,1135,,False,,,,,,False
+18100003_daring-v1_economical-v1,0,daring,2120,side0_9,0,1,reinforce,secure,0,3.25,0.26,0.93,0,0,2248,0,200,2160,,,,already present,700,superseded,0,2621,2820,True,secure,push,,,2821,False
+18100003_daring-v1_economical-v1,0,daring,2420,side0_7,2,0,reinforce,wing,102.91,6.4,0.33,0.92,0.14,495,1948,0,0,2440,,,,missed,500,superseded,0,2421,2920,True,wing,screen,,,2921,False
+18100003_daring-v1_economical-v1,0,daring,2520,side0_2,1,0,reinforce,secure,1.73,3.25,1,0.84,0.14,63,1848,0,106,2625,,,,already present,400,superseded,0,2535,2920,True,secure,push,,,2929,False
+18100003_economical-v1_daring-v1,1,daring,20,side1_10,-1,1,reinforce,wing,204.45,6.4,0.97,0.96,0,752,8360,0,0,30,754,832,1321,arrived,2600,superseded,0,904,2620,True,wing,anchor,,,2626,False
+18100003_economical-v1_daring-v1,1,daring,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1499,,,False
+18100003_economical-v1_daring-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7561,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1558,1693,2163,True
+18100003_economical-v1_daring-v1,0,economical,1320,side0_10,-1,0,reinforce,wing,69.12,6.4,1,0.99,0,286,2382,0,0,1335,1375,1414,3370,arrived,3300,superseded,0,1653,4620,True,wing,anchor,,,4705,False
+18100003_economical-v1_daring-v1,1,daring,3120,side1_7,2,0,reinforce,secure,86.3,6.4,0.27,0.99,0.02,402,5280,0,5,3135,,,,already present,900,superseded,0,3137,4020,False,secure,push,,,4025,False
+18100003_economical-v1_daring-v1,1,daring,4020,side1_7,0,1,reinforce,secure,49.39,6.4,0.28,0.97,0,250,1730,0,4,4030,,,,already present,700,superseded,0,4025,4720,True,secure,anchor,,,,False
+18100003_economical-v1_daring-v1,0,economical,5020,side0_3,-1,0,reinforce,secure,37.42,3.25,0.92,0.85,0,310,3380,0,93,5045,,,,already present,500,superseded,0,5441,5520,True,secure,brace,,,5523,False
+18100000_disciplined-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.87,6.4,0.68,0.94,0,274,7760,0,0,625,721,827,,arrived,400,superseded,0,,1020,True,wing,push,,,1111,False
+18100000_disciplined-v1_maneuvering-v1,0,disciplined,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1551,1700,2516,True
+18100000_disciplined-v1_maneuvering-v1,0,disciplined,820,side0_10,-1,2,reinforce,wing,55.24,6.4,0.78,0.99,0,248,7580,0,0,830,910,1013,,arrived,1400,superseded,0,1197,2220,True,wing,anchor,,,2278,False
+18100000_disciplined-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.17,3.25,0.6,0.69,0,766,2239,0,0,940,,,,missed,400,superseded,1,,1320,True,secure,push,1513,1605,,True
+18100000_maneuvering-v1_disciplined-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.67,6.4,0.68,0.94,0,273,7760,0,0,625,722,832,,arrived,400,superseded,0,,1020,True,wing,push,,,1106,False
+18100000_maneuvering-v1_disciplined-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1546,,,False
+18100000_maneuvering-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1496,1621,,True
+18100000_maneuvering-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,7580,0,0,830,902,1017,,arrived,3300,superseded,0,1219,4120,True,wing,anchor,,,4161,False
+18100000_maneuvering-v1_disciplined-v1,1,disciplined,2120,side1_3,2,0,reinforce,secure,34.16,3.25,0.95,0.81,0.15,305,6280,0,125,2185,,,,already present,600,superseded,0,2171,2720,True,secure,brace,,,2738,False
+18100000_maneuvering-v1_disciplined-v1,0,maneuvering,4220,side0_1,0,2,reinforce,secure,48.07,3.25,0.82,0.93,0,388,2211,0,66,4245,,,,already present,400,superseded,0,4246,4620,True,secure,brace,,,4622,False
+18100000_maneuvering-v1_disciplined-v1,1,disciplined,5820,side1_10,2,0,reinforce,wing,42.7,6.4,0.28,0.94,0,224,2580,0,35,5835,,,,already present,500,superseded,0,,6320,True,wing,anchor,,,,False
+18100001_disciplined-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.79,6.4,0.68,0.94,0,274,7760,0,0,625,722,835,1030,arrived,4240,routing,0,1119,,False,,,,,,False
+18100001_disciplined-v1_maneuvering-v1,0,disciplined,720,side0_9,-1,2,reinforce,secure,112.25,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1552,,,False
+18100001_disciplined-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.23,3.25,0.6,0.69,0,767,7297,0,0,940,1516,,,partial,600,superseded,1,,1520,True,secure,brace,,,,False
+18100001_disciplined-v1_maneuvering-v1,0,disciplined,1120,side0_10,-1,1,reinforce,wing,57.96,6.4,1,1,0,247,2291,0,0,1130,1162,1212,,arrived,1400,superseded,0,1431,2520,True,wing,anchor,,,2561,False
+18100001_disciplined-v1_maneuvering-v1,1,maneuvering,4420,side1_1,0,1,reinforce,secure,0,3.25,0.89,0.78,0,0,1485,0,98,4435,,,,already present,400,superseded,0,4422,4820,True,secure,push,,,4827,False
+18100001_disciplined-v1_maneuvering-v1,0,disciplined,4820,side0_1,0,1,reinforce,secure,0,3.25,0.39,0.85,0,0,3580,0,77,4840,,,,already present,1084,finish,0,4821,,False,,,,,,False
+18100001_maneuvering-v1_disciplined-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.29,6.4,0.68,0.95,0,272,7760,0,0,625,720,836,,arrived,400,superseded,0,,1020,True,wing,push,,,1142,False
+18100001_maneuvering-v1_disciplined-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.25,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1547,1664,,True
+18100001_maneuvering-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1492,1620,,True
+18100001_maneuvering-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,7580,0,0,830,913,1014,1224,arrived,800,superseded,0,1330,1620,True,wing,anchor,,,1658,False
+18100001_maneuvering-v1_disciplined-v1,0,maneuvering,2220,side0_3,2,0,reinforce,secure,38.33,3.25,0.54,0.89,0.06,347,5690,0,144,2240,,,,already present,2349,finish,0,2381,,False,,,,,,False
+18100001_maneuvering-v1_disciplined-v1,0,maneuvering,2720,side0_9,2,0,reinforce,secure,27.73,3.25,0.24,0.74,0,281,1812,0,200,2755,,,,already present,600,superseded,0,2865,3320,True,secure,push,,,3321,False
+18100002_disciplined-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.81,6.4,0.68,0.94,0,274,7760,0,0,625,721,822,,arrived,400,superseded,0,,1020,True,wing,push,,,1074,False
+18100002_disciplined-v1_maneuvering-v1,0,disciplined,720,side0_9,-1,2,reinforce,secure,112.31,3.25,0.68,0.71,0,886,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1545,1673,2248,True
+18100002_disciplined-v1_maneuvering-v1,0,disciplined,820,side0_10,-1,2,reinforce,wing,55.15,6.4,0.78,0.99,0,247,7580,0,0,830,907,1013,3791,arrived,5531,finish,0,1330,,False,,,,,,False
+18100002_disciplined-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.18,3.25,0.6,0.69,0,766,2239,0,0,940,,,,missed,400,superseded,1,,1320,True,secure,push,1515,1604,,True
+18100002_disciplined-v1_maneuvering-v1,1,maneuvering,3320,side1_1,0,2,reinforce,secure,39.76,3.25,0.89,0.78,0,330,4966,0,67,3345,,,,already present,900,superseded,0,3370,4220,True,secure,brace,,,4233,False
+18100002_disciplined-v1_maneuvering-v1,1,maneuvering,3620,side1_8,0,2,reinforce,wing,21.01,6.4,0.27,0.91,0,136,4666,0,38,3630,,,,already present,400,superseded,0,3939,4020,True,wing,sweep,,,4021,False
+18100002_disciplined-v1_maneuvering-v1,0,disciplined,3720,side0_7,2,0,reinforce,wing,78.64,6.4,0.26,0.96,0,370,4680,0,1,3740,,,,already present,400,superseded,0,3805,4120,True,wing,screen,,,4126,False
+18100002_maneuvering-v1_disciplined-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.35,6.4,0.68,0.95,0,272,7760,0,0,625,720,850,,arrived,400,superseded,0,,1020,True,wing,push,,,1149,False
+18100002_maneuvering-v1_disciplined-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.31,3.25,0.68,0.71,0,886,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1545,1647,,True
+18100002_maneuvering-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,1498,,,partial,800,superseded,1,,1520,True,secure,brace,,,2191,False
+18100002_maneuvering-v1_disciplined-v1,1,disciplined,920,side1_10,-1,0,reinforce,wing,69.06,6.4,0.94,0.99,0,288,7480,0,0,930,963,1013,,arrived,1300,superseded,0,1230,2220,True,wing,anchor,,,2320,False
+18100002_maneuvering-v1_disciplined-v1,1,disciplined,2920,side1_3,2,0,reinforce,relieve,33.25,3.25,0.87,0.85,0,283,5480,0,148,2940,,,,already present,400,superseded,0,2995,3320,True,secure,brace,,,3322,False
+18100002_maneuvering-v1_disciplined-v1,0,maneuvering,3020,side0_3,2,0,reinforce,secure,15.65,3.25,0.76,0.9,0,162,1919,0,114,3045,,,,already present,400,superseded,0,3028,3420,True,secure,push,,,3424,False
+18100003_disciplined-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.76,6.4,0.68,0.94,0,274,7760,0,0,625,721,812,1719,arrived,2710,routing,0,1085,,False,,,,,,False
+18100003_disciplined-v1_maneuvering-v1,0,disciplined,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1549,1678,2604,True
+18100003_disciplined-v1_maneuvering-v1,0,disciplined,920,side0_10,-1,0,reinforce,wing,69.12,6.4,0.95,1,0,288,7480,0,0,930,963,1013,1132,arrived,780,routing,0,1218,,False,,,,,,False
+18100003_disciplined-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.25,3.25,0.6,0.69,0,767,2236,0,0,940,,,,missed,400,superseded,1,,1320,True,secure,push,1520,1605,1992,True
+18100003_disciplined-v1_maneuvering-v1,0,disciplined,2020,side0_7,2,1,reinforce,wing,35.4,6.4,0.38,0.9,0.03,193,6380,0,34,2060,,,,already present,500,superseded,0,2023,2520,True,wing,screen,,,2521,False
+18100003_disciplined-v1_maneuvering-v1,0,disciplined,3920,side0_2,1,2,reinforce,secure,1.94,3.25,0.66,0.94,0,65,4480,0,41,3935,,,,already present,172,routing,0,3976,,False,,,,,,False
+18100003_disciplined-v1_maneuvering-v1,0,disciplined,4820,side0_1,0,1,reinforce,secure,12.26,3.25,0.81,0.92,0,137,2225,0,52,4850,,,,already present,600,superseded,0,4840,5420,True,secure,push,,,5469,False
+18100003_disciplined-v1_maneuvering-v1,1,maneuvering,6520,side1_7,-1,2,deploy,secure,0,6.4,0.46,0.98,0,0,1460,0,65,6585,,,,already present,524,finish,0,6522,,False,,,,,,False
+18100003_maneuvering-v1_disciplined-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.28,6.4,0.68,0.95,0,272,7760,0,0,625,720,834,,arrived,400,superseded,0,,1020,True,wing,push,,,1118,False
+18100003_maneuvering-v1_disciplined-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1544,1643,,True
+18100003_maneuvering-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1497,1623,,True
+18100003_maneuvering-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.1,6.4,0.77,0.99,0,248,7580,0,0,830,902,1016,,arrived,3560,routing,0,1217,,False,,,,,,False
+18100003_maneuvering-v1_disciplined-v1,0,maneuvering,2220,side0_10,2,0,reinforce,wing,30.37,6.4,0.26,0.74,0.1,184,6180,0,71,2235,,,,already present,1070,routing,0,2221,,False,,,,,,False
+18100003_maneuvering-v1_disciplined-v1,0,maneuvering,2820,side0_9,2,0,reinforce,secure,30.31,3.25,0.3,0.67,0,301,5580,0,200,2855,,,,already present,700,superseded,0,3142,3520,True,secure,brace,,,3521,False
+18100000_disciplined-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1494,1603,,True
+18100000_disciplined-v1_economical-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7573,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1702,,True
+18100000_disciplined-v1_economical-v1,0,disciplined,920,side0_10,-1,2,reinforce,wing,55.25,6.4,0.94,0.99,0,241,7480,0,0,930,996,1099,1162,arrived,400,superseded,0,1311,1320,True,wing,anchor,,,1321,False
+18100000_disciplined-v1_economical-v1,1,economical,1120,side1_10,-1,0,reinforce,wing,69.04,6.4,1,0.99,0,285,7060,0,0,1130,1161,1212,1651,arrived,1900,superseded,0,1355,3020,True,wing,anchor,,,3040,False
+18100000_disciplined-v1_economical-v1,1,economical,3120,side1_3,2,1,reinforce,secure,0,3.25,0.72,0.89,0,0,5280,0,110,3160,,,,already present,500,superseded,0,3359,3620,True,secure,brace,,,3621,False
+18100000_disciplined-v1_economical-v1,1,economical,3320,side1_2,1,2,reinforce,secure,5.33,3.25,0.95,0.78,0,87,5080,0,94,3335,,,,already present,400,superseded,0,3372,3720,True,secure,brace,,,3721,False
+18100000_economical-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1496,1599,,True
+18100000_economical-v1_disciplined-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7573,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,,,False
+18100000_economical-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,2387,0,0,830,902,1014,,arrived,620,routing,0,1252,,False,,,,,,False
+18100000_economical-v1_disciplined-v1,0,economical,920,side0_10,-1,2,reinforce,wing,55.25,6.4,0.94,0.99,0,241,7480,0,0,930,996,1118,,arrived,800,superseded,0,1227,1720,True,wing,anchor,,,1723,False
+18100000_economical-v1_disciplined-v1,0,economical,2220,side0_3,2,0,reinforce,secure,24.77,3.25,0.72,0.9,0.08,237,1860,0,149,2245,,,,already present,500,superseded,0,2326,2720,True,secure,brace,,,2795,False
+18100000_economical-v1_disciplined-v1,1,disciplined,4220,side1_1,0,2,reinforce,secure,15.7,3.25,0.78,0.95,0,161,4180,0,83,4245,,,,already present,400,superseded,0,4480,4620,True,secure,brace,,,4621,False
+18100000_economical-v1_disciplined-v1,1,disciplined,4320,side1_6,0,2,reinforce,wing,88.67,6.4,0.27,0.87,0,415,4080,0,6,4365,,,,already present,400,superseded,1,4321,4720,True,wing,screen,,,4756,False
+18100000_economical-v1_disciplined-v1,0,economical,4420,side0_3,0,2,reinforce,secure,0,3.25,0.95,0.87,0,0,2622,0,120,4495,,,,already present,400,superseded,0,4440,4820,True,secure,brace,,,4862,False
+18100000_economical-v1_disciplined-v1,0,economical,5620,side0_3,2,0,reinforce,secure,43.28,3.25,0.98,0.82,0,347,1798,0,117,5720,,,,already present,600,superseded,0,6189,6220,True,secure,brace,,,6226,False
+18100000_economical-v1_disciplined-v1,1,disciplined,6020,side1_9,2,0,reinforce,secure,64.63,3.25,0.95,0.89,0,493,1469,0,0,6060,6084,,,partial,1439,routing,0,6021,,False,,,,,,False
+18100000_economical-v1_disciplined-v1,0,economical,7220,side0_3,0,1,reinforce,secure,1.54,3.25,0.85,0.93,0,61,902,0,115,7240,,,,already present,400,superseded,0,7568,7620,True,secure,push,,,7628,False
+18100001_disciplined-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1492,1620,,True
+18100001_disciplined-v1_economical-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.38,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,1673,,True
+18100001_disciplined-v1_economical-v1,1,economical,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,7560,0,0,830,914,1009,1071,arrived,2100,superseded,0,1236,2920,True,wing,anchor,,,3236,False
+18100001_disciplined-v1_economical-v1,0,disciplined,920,side0_10,-1,2,reinforce,wing,55.17,6.4,0.94,1,0,240,7460,0,0,930,996,1078,,arrived,3359,finish,0,1310,,False,,,,,,False
+18100001_disciplined-v1_economical-v1,0,disciplined,3720,side0_9,2,1,reinforce,secure,8.48,3.25,0.76,0.81,0,112,560,0,152,3875,,,,already present,500,superseded,0,,4220,True,secure,push,,,,False
+18100001_disciplined-v1_economical-v1,1,economical,3720,side1_6,0,2,reinforce,wing,52.5,6.4,0.26,0.88,0,266,4680,0,36,3765,,,,already present,400,superseded,0,3736,4120,True,wing,screen,,,4137,False
+18100001_economical-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1492,1620,,True
+18100001_economical-v1_disciplined-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.38,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1557,,,False
+18100001_economical-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,7560,0,0,830,914,1009,1071,arrived,1500,superseded,0,1236,2320,True,wing,anchor,,,2586,False
+18100001_economical-v1_disciplined-v1,0,economical,920,side0_10,-1,2,reinforce,wing,55.17,6.4,0.94,1,0,240,7460,0,0,930,996,1078,,arrived,600,superseded,0,1338,1520,True,wing,anchor,,,1564,False
+18100002_disciplined-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1498,1600,,True
+18100002_disciplined-v1_economical-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.45,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1674,,True
+18100002_disciplined-v1_economical-v1,1,economical,820,side1_10,-1,2,reinforce,wing,55.09,6.4,0.77,0.99,0,248,7560,0,0,830,901,1012,1411,arrived,600,routing,0,1263,,False,,,,,,False
+18100002_disciplined-v1_economical-v1,0,disciplined,920,side0_10,-1,2,reinforce,wing,55.16,6.4,0.95,0.99,0,240,7480,0,0,930,996,1116,,arrived,700,superseded,0,1223,1620,True,wing,anchor,,,1623,False
+18100002_disciplined-v1_economical-v1,0,disciplined,3920,side0_3,2,0,reinforce,secure,31.36,3.25,0.89,0.91,0.16,286,1078,0,87,3935,,,,already present,400,superseded,0,3921,4320,True,secure,push,,,4326,False
+18100002_disciplined-v1_economical-v1,1,economical,4320,side1_6,0,1,reinforce,wing,25.96,6.4,0.28,0.96,0,155,4080,0,41,4360,,,,already present,400,superseded,0,4321,4720,True,wing,screen,,,4721,False
+18100002_disciplined-v1_economical-v1,1,economical,5320,side1_3,2,1,reinforce,secure,0,3.25,0.97,0.8,0,0,1387,0,73,5395,,,,already present,400,superseded,0,5321,5720,True,secure,brace,,,6393,False
+18100002_economical-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,push,1499,1601,,True
+18100002_economical-v1_disciplined-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.45,3.25,0.64,0.71,0,843,7560,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1674,,True
+18100002_economical-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.09,6.4,0.77,0.99,0,248,7560,0,0,830,901,1012,,arrived,640,routing,0,1259,,False,,,,,,False
+18100002_economical-v1_disciplined-v1,0,economical,920,side0_10,-1,2,reinforce,wing,55.16,6.4,0.95,0.99,0,240,7480,0,0,930,996,1095,,arrived,2800,superseded,0,1281,3720,True,wing,anchor,,,3737,False
+18100002_economical-v1_disciplined-v1,0,economical,2220,side0_9,2,0,reinforce,secure,30.38,3.25,0.28,0.98,0,292,6180,0,200,2260,,,,already present,900,superseded,0,2357,3120,True,secure,brace,,,3129,False
+18100002_economical-v1_disciplined-v1,1,disciplined,2920,side1_3,2,0,reinforce,secure,21.05,3.25,0.88,0.91,0,197,5480,0,132,3125,,,,already present,400,superseded,0,2921,3320,True,secure,brace,,,3321,False
+18100002_economical-v1_disciplined-v1,0,economical,7020,side0_9,0,2,reinforce,secure,0,3.25,0.7,0.98,0,0,1380,0,104,7080,,,,already present,89,finish,0,7021,,False,,,,,,False
+18100003_disciplined-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1500,1600,,True
+18100003_disciplined-v1_economical-v1,0,disciplined,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7580,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1673,,True
+18100003_disciplined-v1_economical-v1,0,disciplined,920,side0_10,-1,2,reinforce,wing,55.15,6.4,0.95,0.99,0,240,7480,0,0,930,996,1104,,arrived,1600,superseded,0,1347,2520,True,wing,sweep,,,2603,False
+18100003_disciplined-v1_economical-v1,1,economical,920,side1_10,-1,2,reinforce,wing,55.12,6.4,0.94,0.99,0,240,7357,0,0,930,996,1108,1571,arrived,1900,superseded,0,1311,2820,True,wing,anchor,,,2886,False
+18100003_disciplined-v1_economical-v1,1,economical,1820,side1_6,0,2,reinforce,wing,81.37,6.4,0.32,0.9,0,379,6580,0,16,1830,,,,already present,900,superseded,0,1821,2720,True,wing,screen,,,2721,False
+18100003_disciplined-v1_economical-v1,0,disciplined,2220,side0_7,2,1,reinforce,wing,43.93,6.4,0.37,0.93,0,225,2063,0,21,2230,,,,already present,500,superseded,0,2226,2720,True,wing,screen,,,2721,False
+18100003_disciplined-v1_economical-v1,0,disciplined,3420,side0_9,2,0,reinforce,secure,12.92,3.25,0.72,0.81,0,145,4299,0,187,3490,,,,already present,400,superseded,0,3424,3820,True,secure,brace,,,3826,False
+18100003_disciplined-v1_economical-v1,0,disciplined,4020,side0_2,1,0,reinforce,secure,0,3.25,0.84,0.9,0,0,4034,0,64,4045,,,,already present,400,superseded,0,4097,4420,True,secure,brace,,,4621,False
+18100003_disciplined-v1_economical-v1,1,economical,5220,side1_9,2,0,reinforce,secure,21.81,3.25,0.9,0.91,0.09,208,677,0,79,5270,,,,already present,400,superseded,0,5553,5620,True,secure,brace,,,5621,False
+18100003_economical-v1_disciplined-v1,1,disciplined,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1500,1600,,True
+18100003_economical-v1_disciplined-v1,0,economical,820,side0_9,-1,2,reinforce,secure,105.41,3.25,0.64,0.71,0,843,7580,0,0,835,,,,missed,400,superseded,1,,1220,True,secure,brace,1553,1673,,True
+18100003_economical-v1_disciplined-v1,1,disciplined,820,side1_10,-1,2,reinforce,wing,55.1,6.4,0.77,0.99,0,248,2378,0,0,830,901,1021,,arrived,900,superseded,0,1254,1720,True,wing,anchor,,,1723,False
+18100003_economical-v1_disciplined-v1,0,economical,920,side0_10,-1,2,reinforce,wing,55.15,6.4,0.95,0.99,0,240,7480,0,0,930,996,1089,1875,arrived,6000,superseded,0,1270,6920,False,secure,push,,,6994,False
+18100003_economical-v1_disciplined-v1,1,disciplined,2420,side1_6,0,1,reinforce,wing,101.31,6.4,0.34,0.9,0,458,1734,0,0,2435,,,,missed,400,superseded,1,2421,2820,True,wing,screen,,,2821,False
+18100003_economical-v1_disciplined-v1,0,economical,2520,side0_9,2,0,reinforce,secure,30.93,3.25,0.29,0.9,0,299,5880,0,200,2535,,,,already present,400,superseded,0,2856,2920,True,secure,brace,,,2936,False
+18100003_economical-v1_disciplined-v1,1,disciplined,3120,side1_2,1,2,reinforce,secure,8.93,3.25,0.98,0.78,0.03,113,1034,0,93,3175,,,,already present,500,superseded,0,3183,3620,True,secure,brace,,,3621,False
+18100003_economical-v1_disciplined-v1,1,disciplined,4520,side1_1,0,2,reinforce,secure,40.38,3.25,0.8,0.92,0.13,355,2425,0,52,4595,,,,already present,400,superseded,0,4863,4920,True,secure,push,,,4933,False
+18100003_economical-v1_disciplined-v1,0,economical,5420,side0_3,2,0,reinforce,secure,9.27,3.25,0.96,0.75,0,115,2980,0,45,5470,,,,already present,400,superseded,0,5761,5820,True,secure,brace,,,5842,False
+18100003_economical-v1_disciplined-v1,0,economical,6620,side0_3,0,1,reinforce,secure,0,3.25,0.74,0.93,0,0,1691,0,40,6675,,,,already present,500,superseded,0,6961,7120,True,secure,push,,,7393,False
+18100003_economical-v1_disciplined-v1,1,disciplined,6620,side1_9,2,1,reinforce,secure,0,3.25,0.51,0.76,0,0,137,0,90,6640,,,,already present,400,superseded,0,6624,7020,True,secure,brace,,,,False
+18100003_economical-v1_disciplined-v1,0,economical,6720,side0_9,0,2,reinforce,secure,0,3.25,0.49,0.88,0.13,0,1591,0,101,6755,,,,already present,500,superseded,0,6721,7220,True,secure,brace,,,7232,False
+18100003_economical-v1_disciplined-v1,0,economical,6920,side0_10,2,0,reinforce,secure,68.99,6.4,0.27,0.98,0,330,1391,0,0,6935,,,,missed,400,superseded,0,6994,7320,True,secure,anchor,7530,,7322,False
+18100003_economical-v1_disciplined-v1,0,economical,7020,side0_1,0,2,reinforce,secure,28.54,3.25,0.94,0.93,0,245,1291,0,34,7055,,,,already present,400,superseded,0,7059,7420,True,secure,brace,,,7425,False
+18100003_economical-v1_disciplined-v1,0,economical,7520,side0_6,0,1,reinforce,secure,64.39,6.4,0.6,0.97,0,291,791,0,0,7535,7872,,,partial,400,superseded,0,,7920,True,secure,anchor,,,7974,False
+18100000_maneuvering-v1_economical-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.67,6.4,0.68,0.94,0,273,7760,0,0,625,722,832,,arrived,400,superseded,0,,1020,True,wing,push,,,1106,False
+18100000_maneuvering-v1_economical-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1546,,,False
+18100000_maneuvering-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.09,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1496,1621,2368,True
+18100000_maneuvering-v1_economical-v1,1,economical,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,7580,0,0,830,902,1017,3962,arrived,5376,finish,0,1219,,False,,,,,,False
+18100000_maneuvering-v1_economical-v1,1,economical,2120,side1_3,2,0,reinforce,secure,34.16,3.25,0.95,0.81,0.15,305,6280,0,125,2185,,,,already present,700,superseded,0,2171,2820,True,secure,brace,,,2851,False
+18100000_maneuvering-v1_economical-v1,1,economical,3320,side1_6,0,1,reinforce,secure,47.15,6.4,0.29,0.96,0,241,4537,0,23,3345,,,,already present,500,superseded,0,3354,3820,True,secure,anchor,,,3826,False
+18100000_maneuvering-v1_economical-v1,1,economical,3720,side1_1,0,1,reinforce,secure,0,3.25,0.92,0.64,0,0,4137,0,124,3745,,,,already present,400,superseded,0,3726,4120,True,secure,brace,,,4124,False
+18100000_maneuvering-v1_economical-v1,0,maneuvering,4120,side0_1,0,2,reinforce,secure,34.76,3.25,0.85,0.8,0,296,2077,0,70,4135,,,,already present,400,superseded,0,4137,4520,True,secure,brace,,,4737,False
+18100000_maneuvering-v1_economical-v1,0,maneuvering,4320,side0_3,-1,0,reinforce,secure,45.05,3.25,0.89,0.77,0,367,1877,0,102,4360,,,,already present,500,superseded,0,4678,4820,True,secure,push,,,4821,False
+18100000_maneuvering-v1_economical-v1,0,maneuvering,5020,side0_6,0,2,reinforce,secure,30.37,6.4,0.26,0.95,0,174,1177,0,65,5055,,,,already present,500,superseded,0,,5520,True,secure,anchor,,,5593,False
+18100000_maneuvering-v1_economical-v1,1,economical,5420,side1_1,1,0,reinforce,secure,0,3.25,0.83,0.77,0,0,2980,0,123,5445,,,,already present,400,superseded,0,5422,5820,True,secure,brace,,,5890,False
+18100000_maneuvering-v1_economical-v1,1,economical,5520,side1_6,1,2,reinforce,secure,20.95,6.4,0.31,0.94,0.01,136,2880,0,37,5545,,,,already present,400,superseded,0,5521,5920,True,rally,rest,,,,False
+18100000_economical-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.87,6.4,0.68,0.94,0,274,7760,0,0,625,721,827,,arrived,400,superseded,0,,1020,True,wing,push,,,1111,False
+18100000_economical-v1_maneuvering-v1,0,economical,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1551,1700,,True
+18100000_economical-v1_maneuvering-v1,0,economical,820,side0_10,-1,2,reinforce,wing,55.24,6.4,0.78,0.99,0,248,7580,0,0,830,910,1013,,arrived,1400,superseded,0,1197,2220,True,wing,anchor,,,2319,False
+18100000_economical-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.17,3.25,0.6,0.69,0,766,2239,0,0,940,,,,missed,400,superseded,1,,1320,True,secure,push,1513,1605,2913,True
+18100000_economical-v1_maneuvering-v1,1,maneuvering,2720,side1_8,0,2,reinforce,wing,14.73,6.4,0.28,0.87,0,111,5680,0,68,2750,,,,already present,1500,superseded,0,2856,4220,True,secure,push,,,4335,False
+18100000_economical-v1_maneuvering-v1,0,economical,4020,side0_3,-1,1,reinforce,secure,1.65,3.25,0.98,0.65,0,62,3534,0,98,4095,,,,already present,400,superseded,0,4267,4420,True,secure,brace,,,4421,False
+18100001_maneuvering-v1_economical-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.29,6.4,0.68,0.95,0,272,7760,0,0,625,720,836,,arrived,400,superseded,0,,1020,True,wing,push,,,1142,False
+18100001_maneuvering-v1_economical-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.25,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1547,1664,,True
+18100001_maneuvering-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.17,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1492,1620,2258,True
+18100001_maneuvering-v1_economical-v1,1,economical,820,side1_10,-1,2,reinforce,wing,55.08,6.4,0.77,0.99,0,248,7580,0,0,830,913,1014,1224,arrived,800,superseded,0,1330,1620,True,wing,anchor,,,1658,False
+18100001_maneuvering-v1_economical-v1,0,maneuvering,2220,side0_3,2,0,reinforce,secure,38.33,3.25,0.54,0.89,0.06,347,5690,0,144,2240,,,,already present,800,superseded,0,2381,3020,True,secure,brace,,,3021,False
+18100001_maneuvering-v1_economical-v1,1,economical,3920,side1_9,2,0,reinforce,secure,24.05,3.25,0.83,0.89,0,220,4480,0,153,3980,,,,already present,400,superseded,0,3931,4320,True,secure,brace,,,4327,False
+18100001_economical-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.79,6.4,0.68,0.94,0,274,7760,0,0,625,722,835,1030,arrived,4320,routing,0,1119,,False,,,,,,False
+18100001_economical-v1_maneuvering-v1,0,economical,720,side0_9,-1,2,reinforce,secure,112.25,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1552,1684,2695,True
+18100001_economical-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.23,3.25,0.6,0.69,0,767,7297,0,0,940,1516,,,partial,600,superseded,1,,1520,True,secure,brace,,,,False
+18100001_economical-v1_maneuvering-v1,0,economical,1120,side0_10,-1,1,reinforce,wing,57.96,6.4,1,1,0,247,2291,0,0,1130,1162,1212,,arrived,1200,superseded,0,1431,2320,True,wing,anchor,,,2388,False
+18100001_economical-v1_maneuvering-v1,0,economical,2020,side0_3,2,1,reinforce,secure,11.32,3.25,0.42,0.9,0,138,5879,0,179,2040,,,,already present,700,superseded,0,2021,2720,True,secure,brace,,,2735,False
+18100001_economical-v1_maneuvering-v1,0,economical,3420,side0_1,0,1,reinforce,secure,11.04,3.25,0.84,0.93,0,128,4465,0,74,3440,,,,already present,891,routing,0,3466,,False,,,,,,False
+18100002_maneuvering-v1_economical-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.35,6.4,0.68,0.95,0,272,7760,0,0,625,720,850,,arrived,400,superseded,0,,1020,True,wing,push,,,1093,False
+18100002_maneuvering-v1_economical-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.31,3.25,0.68,0.71,0,886,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1545,1645,,True
+18100002_maneuvering-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.12,3.25,0.68,0.73,0,837,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1498,1622,,True
+18100002_maneuvering-v1_economical-v1,1,economical,820,side1_10,-1,2,reinforce,wing,55.09,6.4,0.77,0.99,0,248,7580,0,0,830,901,1010,,arrived,1180,routing,0,1330,,False,,,,,,False
+18100002_maneuvering-v1_economical-v1,1,economical,3320,side1_7,2,0,reinforce,wing,96.91,6.4,0.29,0.91,0,444,4674,0,0,3345,,,,missed,600,superseded,0,3381,3920,True,wing,screen,,,3926,False
+18100002_maneuvering-v1_economical-v1,0,maneuvering,5720,side0_9,2,0,reinforce,secure,32.75,3.25,0.93,0.89,0,276,890,0,114,5800,,,,already present,335,finish,0,5761,,False,,,,,,False
+18100002_economical-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.81,6.4,0.68,0.94,0,274,7760,0,0,625,721,822,,arrived,400,superseded,0,,1020,True,wing,push,,,1074,False
+18100002_economical-v1_maneuvering-v1,0,economical,720,side0_9,-1,2,reinforce,secure,112.31,3.25,0.68,0.71,0,886,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1545,1673,2379,True
+18100002_economical-v1_maneuvering-v1,0,economical,820,side0_10,-1,2,reinforce,wing,55.15,6.4,0.78,0.99,0,247,7580,0,0,830,907,1013,,arrived,1300,superseded,0,1330,2120,True,wing,anchor,,,2181,False
+18100002_economical-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.18,3.25,0.6,0.69,0,766,2239,0,0,940,,,,missed,400,superseded,1,,1320,True,secure,push,1515,1604,,True
+18100003_maneuvering-v1_economical-v1,0,maneuvering,620,side0_10,-1,2,reinforce,wing,60.28,6.4,0.68,0.95,0,272,7760,0,0,625,720,834,,arrived,400,superseded,0,,1020,True,wing,push,,,1118,False
+18100003_maneuvering-v1_economical-v1,0,maneuvering,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,400,superseded,1,,1120,True,secure,push,1544,1643,,True
+18100003_maneuvering-v1_economical-v1,1,economical,720,side1_9,-1,2,reinforce,secure,106.16,3.25,0.68,0.73,0,838,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1497,1623,2474,True
+18100003_maneuvering-v1_economical-v1,1,economical,820,side1_10,-1,2,reinforce,wing,55.1,6.4,0.77,0.99,0,248,7580,0,0,830,902,1016,,arrived,2800,superseded,0,1217,3620,True,wing,anchor,3627,3681,3643,True
+18100003_maneuvering-v1_economical-v1,0,maneuvering,2220,side0_10,2,0,reinforce,wing,30.37,6.4,0.26,0.74,0.1,184,6180,0,71,2235,,,,already present,600,superseded,0,2221,2820,True,wing,anchor,,,2831,False
+18100003_maneuvering-v1_economical-v1,0,maneuvering,3020,side0_9,2,0,reinforce,secure,25.65,3.25,0.33,0.81,0,256,5380,0,200,3050,,,,already present,400,superseded,0,3026,3420,True,secure,brace,,,3422,False
+18100003_economical-v1_maneuvering-v1,1,maneuvering,620,side1_10,-1,2,reinforce,wing,60.76,6.4,0.68,0.94,0,274,7760,0,0,625,721,812,1719,arrived,2710,routing,0,1085,,False,,,,,,False
+18100003_economical-v1_maneuvering-v1,0,economical,720,side0_9,-1,2,reinforce,secure,112.28,3.25,0.68,0.71,0,885,7660,0,0,735,,,,missed,500,superseded,1,,1220,True,secure,brace,1549,1678,2604,True
+18100003_economical-v1_maneuvering-v1,0,economical,920,side0_10,-1,0,reinforce,wing,69.12,6.4,0.95,1,0,288,7480,0,0,930,963,1013,1132,arrived,780,routing,0,1218,,False,,,,,,False
+18100003_economical-v1_maneuvering-v1,1,maneuvering,920,side1_9,-1,2,reinforce,secure,94.25,3.25,0.6,0.69,0,767,2236,0,0,940,,,,missed,400,superseded,1,,1320,True,secure,push,1520,1605,1992,True
+18100003_economical-v1_maneuvering-v1,0,economical,2020,side0_7,2,1,reinforce,wing,35.4,6.4,0.38,0.9,0.03,193,6380,0,34,2060,,,,already present,500,superseded,0,2023,2520,True,wing,screen,,,2521,False
+18100003_economical-v1_maneuvering-v1,0,economical,3920,side0_2,1,2,reinforce,secure,1.94,3.25,0.66,0.94,0,65,4480,0,41,3935,,,,already present,172,routing,0,3976,,False,,,,,,False
+18100003_economical-v1_maneuvering-v1,0,economical,6220,side0_3,-1,2,reinforce,secure,0,3.25,0.92,0.82,0,0,1270,0,103,6285,,,,already present,400,superseded,0,6343,6620,True,secure,brace,,,6622,False
+18100003_economical-v1_maneuvering-v1,1,maneuvering,7620,side1_8,0,2,reinforce,wing,14.68,6.4,0.27,0.91,0,110,723,0,36,7630,,,,already present,380,finish,0,7644,,False,,,,,,False

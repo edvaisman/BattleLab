@@ -231,11 +231,19 @@ export class BattleRenderer {
     inspectedAgentId: number,
     motion?: DisplayMotion,
     playing = true,
+    mapOnly = false,
   ): boolean {
     if (this.contextLost) return false;
     this.squadFollowView.sample(sim, alpha);
     this.cameraController.update(dt, sim.terrain, sim, motion, playing);
     this.camera.updateMatrixWorld();
+    // The map needs the live camera footprint for pan, selection and follow.
+    // Its opaque dialog obscures the whole 3D view. A return must redraw
+    // even while paused, after a camera jump or immediately after a seek.
+    if (mapOnly) {
+      this.lastRender = -Infinity;
+      return false;
+    }
     // Keep the camera responsive while limiting idle wind and water redraws.
     const now = performance.now();
     if (

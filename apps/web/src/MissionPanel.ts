@@ -1,3 +1,4 @@
+import { addProfiles, setGenerals } from './profileSetup.js';
 import { chainLabel, renderTree, unitCommand } from './command/commandTree.js';
 import { rallyReport, standingSummary } from './rallyReport.js';
 import { createOpenControlPair } from '@battlelab/renderer';
@@ -289,6 +290,7 @@ export class MissionPanel {
     options('drill', DRILLS);
     options('duty', assignments);
     options('rider', roles);
+    for (const id of ['gen-0','gen-1']) addProfiles(pick(id));
     options('preset', Object.fromEntries(missionCards.map((c) => [c.id, c.name])));
     options('opponent', opponents);
     pick('preset').onchange = () => this.loadOptions(false);
@@ -901,6 +903,17 @@ export class MissionPanel {
       const v = g.field,
         t = v.stats;
       stats['Assignment'] = taskNames[v.order.task];
+      if (v.movementReview && f.aliveCount) {
+        const { status, actions } = v.movementReview;
+        stats['Last movement check'] = {
+          waiting: g.preceding >= 0 ? 'Queued' : 'Waiting under orders',
+          'in-position': 'At local destination',
+          moving: 'Tracking movement',
+          engaged: 'In action · ' + count(actions) + ' attacks or blocks',
+          recovering: 'Regaining readiness',
+          blocked: 'Passage blocked',
+        }[status];
+      }
       if (v.order.issuer) {
         stats['Ordered destination'] = v.order.x.toFixed(1) + ', ' + v.order.z.toFixed(1);
         stats['Current leg'] = v.leg
@@ -1260,7 +1273,7 @@ export class MissionPanel {
     }
     const g0 = pick('gen-0').value as GeneralMode;
     const g1 = pick('gen-1').value as GeneralMode;
-    if (scenario.mission!.engine && (g0 !== 'legacy' || g1 !== 'legacy')) scenario.mission!.generals = [g0, g1];
+    setGenerals(scenario.mission!,g0,g1);
     return scenario;
   }
   private generalControls() {
@@ -1312,8 +1325,7 @@ export class MissionPanel {
       }
       const g0 = pick('gen-0').value as GeneralMode;
       const g1 = pick('gen-1').value as GeneralMode;
-      if (m.engine && (g0 !== 'legacy' || g1 !== 'legacy')) m.generals = [g0, g1];
-      else delete m.generals;
+      setGenerals(m,g0,g1);
       changeSetupGoal(s, pick('goal').value as Mission['kind']);
       if (m.engine && canAccumulate(m.kind) && pick('scoring').value === 'cumulative') m.scoring = 'cumulative';
       else if (m.engine && canAccumulate(m.kind) && m.scoring) m.scoring = 'continuous';

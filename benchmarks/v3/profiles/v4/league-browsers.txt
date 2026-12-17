@@ -1,0 +1,4 @@
+chromium-desktop 86 links and final reviews, next, back, copy, transfers, width, no external requests
+chromium-mobile 86 links and final reviews, next, back, copy, transfers, width, no external requests
+webkit-desktop 86 links and final reviews, next, back, copy, transfers, width, no external requests
+webkit-mobile 86 links and final reviews, next, back, copy, transfers, width, no external requests

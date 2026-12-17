@@ -353,6 +353,30 @@ async function run(browser, local) {
       await p.screenshot({ path: process.env.V3_CAPTURES + '/' + prefix + '-' + label + '.png' });
   };
   try {
+    if (process.argv.includes('--progress')) {
+      for (const field of ['profiles-motion-v1', 'profiles-v2']) {
+        const mission = local ? 'v3_banner_250' : 'v3_contested_ridge';
+        await p.goto(url + '?mission=' + mission + '&field=' + field + (local ? '&local' : ''));
+        await tap(p, '#step-btn');
+        await wait(p, 1);
+        await tap(p, '#mission-open');
+        await p.waitForSelector('#mission-panel[open]');
+        assert.equal(await p.textContent('#perf-backend'), local ? 'Local' : 'Worker');
+        await tap(p, '[data-page=groups]');
+        await p.selectOption('#m-group', '0');
+        await p.waitForSelector('#m-stats dt');
+        const stats = await p.textContent('#m-stats');
+        assert.equal(stats.includes('Last movement check'), field === 'profiles-motion-v1');
+        await fits(p, '#mission-panel');
+        if (field === 'profiles-motion-v1') await capture('progress');
+        const portable = await exportSetup(p);
+        assert.equal(portable.mission.commandRules, field);
+        assert.equal(portable.id, mission);
+        console.log(prefix, mission, field, 'stepped, inspected and exported');
+      }
+      assert.deepEqual(errors, []);
+      return;
+    }
     if (process.argv.includes('--map')) {
       await p.goto(url + '?mission=neon_salt_plain_standard&engine=command' + (local ? '&local' : ''));
       await tap(p, '#mission-open');

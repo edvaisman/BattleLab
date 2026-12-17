@@ -1,0 +1,2696 @@
+{
+  "field": "profiles-v4",
+  "game": "18100000_daring-v1_disciplined-v1",
+  "digest": "97d52e74ed6bef7f",
+  "waits": [],
+  "exposed": [
+    {
+      "tick": 1320,
+      "side": 0,
+      "i": 1,
+      "id": "side0_2",
+      "since": 1092,
+      "people": 123,
+      "stress": 0.992,
+      "energy": 0.5115188161532084,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "protect",
+          2
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          2
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 1320,
+      "side": 1,
+      "i": 11,
+      "id": "side1_2",
+      "since": 1112,
+      "people": 139,
+      "stress": 0.9503379780010754,
+      "energy": 0.5238185501355919,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 1520,
+      "side": 0,
+      "i": 1,
+      "id": "side0_2",
+      "since": 1092,
+      "people": 117,
+      "stress": 0.9892986856376812,
+      "energy": 0.772563321213437,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 1,
+          "observed": 1500,
+          "arrives": 1520,
+          "x": -4.551111111111111,
+          "z": -16,
+          "post": 0,
+          "cause": "losses",
+          "strength": 118,
+          "losses": 82,
+          "eventTick": 1484
+        }
+      ],
+      "original": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 1620,
+      "side": 0,
+      "i": 1,
+      "id": "side0_2",
+      "since": 1092,
+      "people": 110,
+      "stress": 0.992,
+      "energy": 0.8874124911698428,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 1,
+          "observed": 1500,
+          "arrives": 1520,
+          "x": -4.551111111111111,
+          "z": -16,
+          "post": 0,
+          "cause": "losses",
+          "strength": 118,
+          "losses": 82,
+          "eventTick": 1484
+        }
+      ],
+      "original": {
+        "goal": [
+          "press",
+          1
+        ],
+        "affected": [],
+        "slot": "drive"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          1
+        ],
+        "affected": [
+          {
+            "groupIndex": 4,
+            "groupId": "side0_5",
+            "task": "support",
+            "partner": 1,
+            "post": 0,
+            "x": 0,
+            "z": -0.6400000000000006,
+            "releaseReserve": false,
+            "reason": "Center · Press forward in ranged support",
+            "method": "cover",
+            "issuer": {
+              "slot": 1,
+              "duty": "press",
+              "tactic": "drive"
+            },
+            "handoff": false
+          }
+        ],
+        "slot": "drive"
+      }
+    },
+    {
+      "tick": 1720,
+      "side": 0,
+      "i": 0,
+      "id": "side0_1",
+      "since": 1471,
+      "people": 148,
+      "stress": 0.968,
+      "energy": 0.8702495788802972,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "drive"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [
+          {
+            "groupIndex": 3,
+            "groupId": "side0_4",
+            "task": "support",
+            "partner": 0,
+            "post": 0,
+            "x": -30.720000000000006,
+            "z": -0.6400000000000006,
+            "releaseReserve": false,
+            "reason": "Left · Press forward in ranged support",
+            "method": "cover",
+            "issuer": {
+              "slot": 0,
+              "duty": "press",
+              "tactic": "drive"
+            },
+            "handoff": false
+          }
+        ],
+        "slot": "drive"
+      }
+    },
+    {
+      "tick": 1720,
+      "side": 0,
+      "i": 1,
+      "id": "side0_2",
+      "since": 1092,
+      "people": 104,
+      "stress": 0.992,
+      "energy": 0.9343924505206255,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 1720,
+      "side": 1,
+      "i": 10,
+      "id": "side1_1",
+      "since": 1471,
+      "people": 150,
+      "stress": 0.992,
+      "energy": 0.8643899007638296,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "near"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [
+          {
+            "groupIndex": 13,
+            "groupId": "side1_4",
+            "task": "support",
+            "partner": 10,
+            "post": 0,
+            "x": -34.64533333333334,
+            "z": -48.64,
+            "releaseReserve": false,
+            "reason": "Left · Cover from behind the line",
+            "method": "cover",
+            "issuer": {
+              "slot": 0,
+              "duty": "protect",
+              "tactic": "near"
+            },
+            "handoff": false
+          },
+          {
+            "groupIndex": 15,
+            "groupId": "side1_6",
+            "task": "wing",
+            "partner": 10,
+            "post": 0,
+            "x": -29.01333333333334,
+            "z": -26.88,
+            "releaseReserve": false,
+            "reason": "Left · Screen the defensive flank with mounted fire",
+            "method": "screen",
+            "issuer": {
+              "slot": 0,
+              "duty": "protect",
+              "tactic": "near"
+            },
+            "handoff": false
+          }
+        ],
+        "slot": "near"
+      }
+    },
+    {
+      "tick": 1820,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 1543,
+      "people": 169,
+      "stress": 0.9612876410710969,
+      "energy": 0.8090785949893252,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 1920,
+      "side": 1,
+      "i": 10,
+      "id": "side1_1",
+      "since": 1471,
+      "people": 140,
+      "stress": 0.9871858356799552,
+      "energy": 0.9502871221729687,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 10,
+          "observed": 1820,
+          "arrives": 1840,
+          "x": -34.13333333333334,
+          "z": 16,
+          "post": 0,
+          "cause": "losses",
+          "strength": 146,
+          "losses": 54,
+          "eventTick": 1797
+        }
+      ],
+      "original": {
+        "goal": [
+          "protect",
+          2
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          2
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 2020,
+      "side": 1,
+      "i": 10,
+      "id": "side1_1",
+      "since": 1471,
+      "people": 138,
+      "stress": 0.9293136136147522,
+      "energy": 0.9658894111280856,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 2220,
+      "side": 1,
+      "i": 12,
+      "id": "side1_3",
+      "since": 1973,
+      "people": 154,
+      "stress": 0.9846459166775542,
+      "energy": 0.36006271958278563,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "protect",
+          2
+        ],
+        "affected": [],
+        "slot": "near"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          2
+        ],
+        "affected": [],
+        "slot": "near"
+      }
+    },
+    {
+      "tick": 2320,
+      "side": 0,
+      "i": 1,
+      "id": "side0_2",
+      "since": 2102,
+      "people": 87,
+      "stress": 0.9375528259942609,
+      "energy": 0.9864725861056097,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 1,
+          "observed": 2300,
+          "arrives": 2320,
+          "x": -4.551111111111111,
+          "z": -16,
+          "post": 0,
+          "cause": "losses",
+          "strength": 87,
+          "losses": 113,
+          "eventTick": 2237
+        }
+      ],
+      "original": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 2320,
+      "side": 1,
+      "i": 12,
+      "id": "side1_3",
+      "since": 1973,
+      "people": 152,
+      "stress": 0.9553642556287985,
+      "energy": 0.32394534067593905,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "press",
+          2
+        ],
+        "affected": [],
+        "slot": "drive"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          2
+        ],
+        "affected": [
+          {
+            "groupIndex": 16,
+            "groupId": "side1_7",
+            "task": "wing",
+            "partner": 12,
+            "post": 0,
+            "x": 29.01333333333334,
+            "z": 2.56,
+            "releaseReserve": false,
+            "reason": "Right · Harass the open flank with mounted fire",
+            "method": "screen",
+            "issuer": {
+              "slot": 2,
+              "duty": "press",
+              "tactic": "drive"
+            },
+            "handoff": false
+          }
+        ],
+        "slot": "drive"
+      }
+    },
+    {
+      "tick": 2420,
+      "side": 0,
+      "i": 0,
+      "id": "side0_1",
+      "since": 2181,
+      "people": 116,
+      "stress": 0.9694677276746241,
+      "energy": 0.9800474844102202,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "near"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [
+          {
+            "groupIndex": 7,
+            "groupId": "side0_8",
+            "task": "wing",
+            "partner": 0,
+            "post": 0,
+            "x": -22.01600000000001,
+            "z": 33.28,
+            "releaseReserve": false,
+            "reason": "Left · Hold flank for counter-charge",
+            "method": "anchor",
+            "issuer": {
+              "slot": 0,
+              "duty": "protect",
+              "tactic": "near"
+            },
+            "handoff": false
+          }
+        ],
+        "slot": "near"
+      }
+    },
+    {
+      "tick": 2520,
+      "side": 0,
+      "i": 0,
+      "id": "side0_1",
+      "since": 2181,
+      "people": 116,
+      "stress": 0.8508685719220133,
+      "energy": 0.9919935002409178,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 2920,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 130,
+      "stress": 0.9792693203511063,
+      "energy": 0.8309144714703927,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 3020,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 124,
+      "stress": 0.9853334868060916,
+      "energy": 0.8325735650235607,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 2,
+          "observed": 3000,
+          "arrives": 3020,
+          "x": 25.600000000000005,
+          "z": -16,
+          "post": 0,
+          "cause": "losses",
+          "strength": 124,
+          "losses": 76,
+          "eventTick": 2963
+        }
+      ],
+      "original": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 3120,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 111,
+      "stress": 0.992,
+      "energy": 0.825747085852666,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 2,
+          "observed": 3000,
+          "arrives": 3020,
+          "x": 25.600000000000005,
+          "z": -16,
+          "post": 0,
+          "cause": "losses",
+          "strength": 124,
+          "losses": 76,
+          "eventTick": 2963
+        }
+      ],
+      "original": {
+        "goal": [
+          "press",
+          2
+        ],
+        "affected": [],
+        "slot": "drive"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          2
+        ],
+        "affected": [
+          {
+            "groupIndex": 6,
+            "groupId": "side0_7",
+            "task": "wing",
+            "partner": 2,
+            "post": 0,
+            "x": 38.400000000000006,
+            "z": -2.56,
+            "releaseReserve": false,
+            "reason": "Right · Harass the open flank with mounted fire",
+            "method": "screen",
+            "issuer": {
+              "slot": 2,
+              "duty": "press",
+              "tactic": "drive"
+            },
+            "handoff": false
+          }
+        ],
+        "slot": "drive"
+      }
+    },
+    {
+      "tick": 3220,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 101,
+      "stress": 0.992,
+      "energy": 0.8943327420418805,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "press",
+          1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 3320,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 99,
+      "stress": 0.992,
+      "energy": 0.949045315234348,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "protect",
+          1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 3420,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 94,
+      "stress": 0.992,
+      "energy": 0.9624396616474111,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 2,
+          "observed": 3400,
+          "arrives": 3420,
+          "x": 25.600000000000005,
+          "z": -16,
+          "post": 0,
+          "cause": "losses",
+          "strength": 94,
+          "losses": 106,
+          "eventTick": 3387
+        }
+      ],
+      "original": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 3520,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 86,
+      "stress": 0.992,
+      "energy": 0.9614895343087441,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 2,
+          "observed": 3400,
+          "arrives": 3420,
+          "x": 25.600000000000005,
+          "z": -16,
+          "post": 0,
+          "cause": "losses",
+          "strength": 94,
+          "losses": 106,
+          "eventTick": 3387
+        }
+      ],
+      "original": {
+        "goal": [
+          "protect",
+          2
+        ],
+        "affected": [],
+        "slot": "near"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          2
+        ],
+        "affected": [
+          {
+            "groupIndex": 6,
+            "groupId": "side0_7",
+            "task": "wing",
+            "partner": 2,
+            "post": 0,
+            "x": 37.973333333333336,
+            "z": 26.88,
+            "releaseReserve": false,
+            "reason": "Right · Screen the defensive flank with mounted fire",
+            "method": "screen",
+            "issuer": {
+              "slot": 2,
+              "duty": "protect",
+              "tactic": "near"
+            },
+            "handoff": false
+          }
+        ],
+        "slot": "near"
+      }
+    },
+    {
+      "tick": 3620,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 77,
+      "stress": 0.992,
+      "energy": 0.9564749892655905,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 3720,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 69,
+      "stress": 0.984,
+      "energy": 0.962209262277769,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 3820,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 66,
+      "stress": 0.9604448819011028,
+      "energy": 0.9704352978504065,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 2,
+          "observed": 3800,
+          "arrives": 3820,
+          "x": 25.600000000000005,
+          "z": -16,
+          "post": 0,
+          "cause": "losses",
+          "strength": 66,
+          "losses": 134,
+          "eventTick": 3797
+        }
+      ],
+      "original": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 3920,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 66,
+      "stress": 0.9909090271448924,
+      "energy": 0.9702467688105323,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 2,
+          "observed": 3800,
+          "arrives": 3820,
+          "x": 25.600000000000005,
+          "z": -16,
+          "post": 0,
+          "cause": "losses",
+          "strength": 66,
+          "losses": 134,
+          "eventTick": 3797
+        }
+      ],
+      "original": {
+        "goal": [
+          "press",
+          2
+        ],
+        "affected": [],
+        "slot": "drive"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          2
+        ],
+        "affected": [
+          {
+            "groupIndex": 6,
+            "groupId": "side0_7",
+            "task": "wing",
+            "partner": 2,
+            "post": 0,
+            "x": 38.400000000000006,
+            "z": -2.56,
+            "releaseReserve": false,
+            "reason": "Right · Harass the open flank with mounted fire",
+            "method": "screen",
+            "issuer": {
+              "slot": 2,
+              "duty": "press",
+              "tactic": "drive"
+            },
+            "handoff": false
+          }
+        ],
+        "slot": "drive"
+      }
+    },
+    {
+      "tick": 4020,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 62,
+      "stress": 0.9692455072696521,
+      "energy": 0.9598979651927948,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "protect",
+          1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4120,
+      "side": 0,
+      "i": 1,
+      "id": "side0_2",
+      "since": 3862,
+      "people": 56,
+      "stress": 0.992,
+      "energy": 0.9864862465432712,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4120,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 60,
+      "stress": 0.9644582019380737,
+      "energy": 0.9545882274707158,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4220,
+      "side": 0,
+      "i": 1,
+      "id": "side0_2",
+      "since": 3862,
+      "people": 49,
+      "stress": 0.9899825531681166,
+      "energy": 0.978829944620327,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 1,
+          "observed": 4160,
+          "arrives": 4180,
+          "x": -7.04,
+          "z": 26.88,
+          "post": 0,
+          "cause": "losses",
+          "strength": 51,
+          "losses": 149,
+          "eventTick": 4151
+        }
+      ],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4220,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 58,
+      "stress": 0.992,
+      "energy": 0.9748220782855461,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 2,
+          "observed": 4200,
+          "arrives": 4220,
+          "x": 25.600000000000005,
+          "z": -16,
+          "post": 0,
+          "cause": "pressure",
+          "strength": 59,
+          "losses": 141,
+          "eventTick": 4199
+        }
+      ],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4220,
+      "side": 1,
+      "i": 10,
+      "id": "side1_1",
+      "since": 4011,
+      "people": 81,
+      "stress": 0.9883573374578777,
+      "energy": 0.8919194649766993,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4320,
+      "side": 0,
+      "i": 1,
+      "id": "side0_2",
+      "since": 3862,
+      "people": 46,
+      "stress": 0.9626753144105933,
+      "energy": 0.9665695752786554,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 1,
+          "observed": 4160,
+          "arrives": 4180,
+          "x": -7.04,
+          "z": 26.88,
+          "post": 0,
+          "cause": "losses",
+          "strength": 51,
+          "losses": 149,
+          "eventTick": 4151
+        }
+      ],
+      "original": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4320,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 52,
+      "stress": 0.992,
+      "energy": 0.9812610241082999,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 2,
+          "observed": 4200,
+          "arrives": 4220,
+          "x": 25.600000000000005,
+          "z": -16,
+          "post": 0,
+          "cause": "pressure",
+          "strength": 59,
+          "losses": 141,
+          "eventTick": 4199
+        }
+      ],
+      "original": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          0
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4320,
+      "side": 1,
+      "i": 10,
+      "id": "side1_1",
+      "since": 4011,
+      "people": 79,
+      "stress": 0.992,
+      "energy": 0.8588672121868858,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 10,
+          "observed": 4240,
+          "arrives": 4260,
+          "x": -40.27733333333334,
+          "z": 3.84,
+          "post": 0,
+          "cause": "pressure",
+          "strength": 81,
+          "losses": 119,
+          "eventTick": 4239
+        }
+      ],
+      "original": {
+        "goal": [
+          "protect",
+          1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "protect",
+          1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4420,
+      "side": 0,
+      "i": 1,
+      "id": "side0_2",
+      "since": 3862,
+      "people": 46,
+      "stress": 0.8553726447268207,
+      "energy": 0.9710558717665465,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "press",
+          1
+        ],
+        "affected": [],
+        "slot": "drive"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          1
+        ],
+        "affected": [],
+        "slot": "drive"
+      }
+    },
+    {
+      "tick": 4420,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 46,
+      "stress": 0.992,
+      "energy": 0.9842512892640155,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "press",
+          1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "press",
+          1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4420,
+      "side": 1,
+      "i": 10,
+      "id": "side1_1",
+      "since": 4011,
+      "people": 78,
+      "stress": 0.8849484219477515,
+      "energy": 0.8288872303106846,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 10,
+          "observed": 4240,
+          "arrives": 4260,
+          "x": -40.27733333333334,
+          "z": 3.84,
+          "post": 0,
+          "cause": "pressure",
+          "strength": 81,
+          "losses": 119,
+          "eventTick": 4239
+        }
+      ],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "sweep"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [
+          {
+            "groupIndex": 15,
+            "groupId": "side1_6",
+            "task": "wing",
+            "partner": 10,
+            "post": 0,
+            "x": -24.000000000000007,
+            "z": -8.96,
+            "releaseReserve": false,
+            "reason": "Left · Harass the open flank with mounted fire",
+            "method": "screen",
+            "issuer": {
+              "slot": 0,
+              "duty": "continue",
+              "tactic": "sweep"
+            },
+            "handoff": false
+          }
+        ],
+        "slot": "sweep"
+      }
+    },
+    {
+      "tick": 4520,
+      "side": 0,
+      "i": 1,
+      "id": "side0_2",
+      "since": 3862,
+      "people": 45,
+      "stress": 0.965336879892267,
+      "energy": 0.9860157953368293,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4520,
+      "side": 0,
+      "i": 2,
+      "id": "side0_3",
+      "since": 2703,
+      "people": 39,
+      "stress": 0.992,
+      "energy": 0.9981213838626177,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 4620,
+      "side": 0,
+      "i": 1,
+      "id": "side0_2",
+      "since": 3862,
+      "people": 40,
+      "stress": 0.992,
+      "energy": 0.995364585518837,
+      "protected": false,
+      "committed": true,
+      "messages": [
+        {
+          "source": 1,
+          "observed": 4560,
+          "arrives": 4580,
+          "x": -7.04,
+          "z": 26.88,
+          "post": 0,
+          "cause": "pressure",
+          "strength": 43,
+          "losses": 157,
+          "eventTick": 4558
+        }
+      ],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    },
+    {
+      "tick": 5320,
+      "side": 0,
+      "i": 8,
+      "id": "side0_9",
+      "since": 5069,
+      "people": 118,
+      "stress": 0.7076792092819091,
+      "energy": 0.8339581004643845,
+      "protected": false,
+      "committed": true,
+      "messages": [],
+      "original": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      },
+      "reconsider": {
+        "goal": [
+          "continue",
+          -1
+        ],
+        "affected": [],
+        "slot": "continue"
+      }
+    }
+  ],
+  "spans": [
+    {
+      "i": 6,
+      "id": "side0_7",
+      "side": 0,
+      "from": 807,
+      "end": 986,
+      "ticks": 180,
+      "underPressure": 162,
+      "x": 89.89164651300489,
+      "z": 20.13037450964918,
+      "metres": 18.636701234575952,
+      "initial": 97,
+      "living": 97,
+      "dealt": 27.241881638858217,
+      "received": 377.29553774752117,
+      "startDamage": 849.5022174647207,
+      "startTaken": 1205.786908126517,
+      "initialEnergy": 0.6057116423071045,
+      "energy": 0.5707760175171587,
+      "startStress": 0.7674356358836641,
+      "stress": 0.728886944000943,
+      "exit": "circle"
+    },
+    {
+      "i": 6,
+      "id": "side0_7",
+      "side": 0,
+      "from": 1077,
+      "end": 1316,
+      "ticks": 240,
+      "underPressure": 162,
+      "x": 85.03964440027873,
+      "z": 33.81421881914139,
+      "metres": 25.79714981181634,
+      "initial": 96,
+      "living": 91,
+      "dealt": 41.0024260998664,
+      "received": 505.4541594373827,
+      "startDamage": 1176.8001216095972,
+      "startTaken": 2022.2610797275247,
+      "initialEnergy": 0.5590577023103833,
+      "energy": 0.5380455871204753,
+      "startStress": 0.7799689021931805,
+      "stress": 0.35033781408262143,
+      "exit": "circle"
+    },
+    {
+      "i": 5,
+      "id": "side0_6",
+      "side": 0,
+      "from": 1016,
+      "end": 1375,
+      "ticks": 360,
+      "underPressure": 324,
+      "x": -83.73155967476441,
+      "z": 19.448173449211513,
+      "metres": 28.180100096832795,
+      "initial": 97,
+      "living": 95,
+      "dealt": 54.09134729757807,
+      "received": 651.2301701422562,
+      "startDamage": 1810.8288308641575,
+      "startTaken": 1348.826001810418,
+      "initialEnergy": 0.5294413481330135,
+      "energy": 0.5800669735983799,
+      "startStress": 0.7866971255594237,
+      "stress": 0.5740091367069822,
+      "exit": "circle"
+    },
+    {
+      "i": 7,
+      "id": "side0_8",
+      "side": 0,
+      "from": 1158,
+      "end": 1377,
+      "ticks": 220,
+      "underPressure": 220,
+      "x": -41.61793085993553,
+      "z": 11.623966189367431,
+      "metres": 5.680645074500743,
+      "initial": 98,
+      "living": 71,
+      "dealt": 0,
+      "received": 5832.816455392169,
+      "startDamage": 692.6804337219238,
+      "startTaken": 1072.165418932078,
+      "initialEnergy": 0.4343947409367075,
+      "energy": 0.4056403115391731,
+      "startStress": 0.6173297005685973,
+      "stress": 1,
+      "exit": "routing"
+    },
+    {
+      "i": 11,
+      "id": "side1_2",
+      "side": 1,
+      "from": 1112,
+      "end": 1411,
+      "ticks": 300,
+      "underPressure": 282,
+      "x": -5.957038704508348,
+      "z": -10.759288454833237,
+      "metres": 7.481146054558084,
+      "initial": 180,
+      "living": 137,
+      "dealt": 0,
+      "received": 6029.791258450212,
+      "startDamage": 747.2088246321379,
+      "startTaken": 3722.418135066415,
+      "initialEnergy": 0.5353128229794295,
+      "energy": 0.6618383422385167,
+      "startStress": 1,
+      "stress": 0.7673600364433496,
+      "exit": "contest"
+    },
+    {
+      "i": 15,
+      "id": "side1_6",
+      "side": 1,
+      "from": 1456,
+      "end": 1695,
+      "ticks": 240,
+      "underPressure": 184,
+      "x": -85.14274065545264,
+      "z": -3.4738941300422588,
+      "metres": 21.85981386036481,
+      "initial": 94,
+      "living": 87,
+      "dealt": 75.76266919583713,
+      "received": 1433.195233292709,
+      "startDamage": 3372.9383913180523,
+      "startTaken": 2458.664644833533,
+      "initialEnergy": 0.48732253790218777,
+      "energy": 0.49080181173209486,
+      "startStress": 0.9485132403230354,
+      "stress": 0.5159999999999996,
+      "exit": "circle"
+    },
+    {
+      "i": 0,
+      "id": "side0_1",
+      "side": 0,
+      "from": 1471,
+      "end": 1770,
+      "ticks": 300,
+      "underPressure": 273,
+      "x": -31.95891612800392,
+      "z": 17.84954672117491,
+      "metres": 5.212839286489408,
+      "initial": 184,
+      "living": 148,
+      "dealt": 0,
+      "received": 5457.5816635825495,
+      "startDamage": 0,
+      "startTaken": 2860.091961495992,
+      "initialEnergy": 0.6003370541173059,
+      "energy": 0.8874471525888186,
+      "startStress": 1,
+      "stress": 0.7259999999999998,
+      "exit": "contest"
+    },
+    {
+      "i": 1,
+      "id": "side0_2",
+      "side": 0,
+      "from": 1092,
+      "end": 1779,
+      "ticks": 688,
+      "underPressure": 675,
+      "x": -4.32060660778525,
+      "z": 1.9382312962081918,
+      "metres": 20.799229759148922,
+      "initial": 188,
+      "living": 104,
+      "dealt": 0,
+      "received": 11971.921977588756,
+      "startDamage": 749.296085724177,
+      "startTaken": 2844.912660460694,
+      "initialEnergy": 0.5309791338253529,
+      "energy": 0.9436680708940213,
+      "startStress": 1,
+      "stress": 0.8579999999999999,
+      "exit": "contest"
+    },
+    {
+      "i": 9,
+      "id": "side0_10",
+      "side": 0,
+      "from": 1100,
+      "end": 1799,
+      "ticks": 700,
+      "underPressure": 675,
+      "x": 49.47429337793467,
+      "z": 7.934932861534157,
+      "metres": 20.712191332773056,
+      "initial": 98,
+      "living": 83,
+      "dealt": 0,
+      "received": 3223.7091445416136,
+      "startDamage": 0,
+      "startTaken": 993.1535722015058,
+      "initialEnergy": 0.44611574922289166,
+      "energy": 0.5590319897396019,
+      "startStress": 0.6599625323175797,
+      "stress": 0.7609136244260591,
+      "exit": "join"
+    },
+    {
+      "i": 16,
+      "id": "side1_7",
+      "side": 1,
+      "from": 1697,
+      "end": 1876,
+      "ticks": 180,
+      "underPressure": 144,
+      "x": 80.0266176721324,
+      "z": -2.255711865287436,
+      "metres": 17.64594267128348,
+      "initial": 92,
+      "living": 90,
+      "dealt": 47.31838109711953,
+      "received": 287.86160093653825,
+      "startDamage": 6574.681271152504,
+      "startTaken": 2584.792693406434,
+      "initialEnergy": 0.3833228159346618,
+      "energy": 0.3587593801319599,
+      "startStress": 0.7905429596258481,
+      "stress": 0.5783395205401706,
+      "exit": "join"
+    },
+    {
+      "i": 2,
+      "id": "side0_3",
+      "side": 0,
+      "from": 1543,
+      "end": 1962,
+      "ticks": 420,
+      "underPressure": 385,
+      "x": 35.91120218579235,
+      "z": 16.099025468357272,
+      "metres": 13.30205672635221,
+      "initial": 182,
+      "living": 168,
+      "dealt": 0,
+      "received": 2124.0184249673757,
+      "startDamage": 174.23311083238156,
+      "startTaken": 2720.2267976923376,
+      "initialEnergy": 0.7855635739740778,
+      "energy": 0.82608891934866,
+      "startStress": 0.9153390555876398,
+      "stress": 0.613365115531077,
+      "exit": "contest"
+    },
+    {
+      "i": 7,
+      "id": "side0_8",
+      "side": 0,
+      "from": 1788,
+      "end": 1967,
+      "ticks": 180,
+      "underPressure": 180,
+      "x": -44.38277765530259,
+      "z": 17.81972822502478,
+      "metres": 4.437667878296886,
+      "initial": 67,
+      "living": 59,
+      "dealt": 0,
+      "received": 1358.594594717958,
+      "startDamage": 692.6804337219238,
+      "startTaken": 7889.263343748221,
+      "initialEnergy": 0.956215682314403,
+      "energy": 0.9609037344738588,
+      "startStress": 1,
+      "stress": 0.9330377618104808,
+      "exit": "join"
+    },
+    {
+      "i": 19,
+      "id": "side1_10",
+      "side": 1,
+      "from": 1840,
+      "end": 2019,
+      "ticks": 180,
+      "underPressure": 152,
+      "x": 17.675571940411096,
+      "z": -13.258270603743778,
+      "metres": 7.272845399905055,
+      "initial": 87,
+      "living": 77,
+      "dealt": 0,
+      "received": 1857.014747427293,
+      "startDamage": 35.386661936235804,
+      "startTaken": 2855.794037510181,
+      "initialEnergy": 0.6827518635097591,
+      "energy": 0.6523824318662866,
+      "startStress": 0.964320508822365,
+      "stress": 0.7529999999999998,
+      "exit": "join"
+    },
+    {
+      "i": 11,
+      "id": "side1_2",
+      "side": 1,
+      "from": 1792,
+      "end": 2031,
+      "ticks": 240,
+      "underPressure": 201,
+      "x": -3.257084215411872,
+      "z": -12.382776894907312,
+      "metres": 3.5464538954221654,
+      "initial": 127,
+      "living": 119,
+      "dealt": 0,
+      "received": 1269.8907053631483,
+      "startDamage": 747.2088246321379,
+      "startTaken": 11313.43673950805,
+      "initialEnergy": 0.9084514060358363,
+      "energy": 0.9503228669406987,
+      "startStress": 0.8959031074391273,
+      "stress": 0.6559999999999997,
+      "exit": "contest"
+    },
+    {
+      "i": 10,
+      "id": "side1_1",
+      "side": 1,
+      "from": 1471,
+      "end": 2070,
+      "ticks": 600,
+      "underPressure": 594,
+      "x": -36.53268908949756,
+      "z": -11.211116961701206,
+      "metres": 10.378010745102983,
+      "initial": 188,
+      "living": 138,
+      "dealt": 0,
+      "received": 7121.912390930316,
+      "startDamage": 0,
+      "startTaken": 2442.6984927146023,
+      "initialEnergy": 0.558890268600807,
+      "energy": 0.9649800703577374,
+      "startStress": 0.999748858803543,
+      "stress": 0.8131393318644717,
+      "exit": "contest"
+    },
+    {
+      "i": 9,
+      "id": "side0_10",
+      "side": 0,
+      "from": 1920,
+      "end": 2099,
+      "ticks": 180,
+      "underPressure": 174,
+      "x": 37.37659495916122,
+      "z": 24.0000067062867,
+      "metres": 8.362485605956518,
+      "initial": 78,
+      "living": 71,
+      "dealt": 0,
+      "received": 1208.5921563560305,
+      "startDamage": 248.77295170434428,
+      "startTaken": 5005.199669136545,
+      "initialEnergy": 0.5203566087935215,
+      "energy": 0.505158208966465,
+      "startStress": 1,
+      "stress": 0.8788357038124309,
+      "exit": "join"
+    },
+    {
+      "i": 17,
+      "id": "side1_8",
+      "side": 1,
+      "from": 1708,
+      "end": 2127,
+      "ticks": 420,
+      "underPressure": 381,
+      "x": -41.273497097734094,
+      "z": -17.580507603244506,
+      "metres": 14.104447656564245,
+      "initial": 67,
+      "living": 60,
+      "dealt": 0,
+      "received": 1466.7391780699245,
+      "startDamage": 1055.1067646318584,
+      "startTaken": 7477.031975110137,
+      "initialEnergy": 0.9793444854625757,
+      "energy": 0.9638603756825129,
+      "startStress": 1,
+      "stress": 0.6508534653791939,
+      "exit": "join"
+    },
+    {
+      "i": 3,
+      "id": "side0_4",
+      "side": 0,
+      "from": 1964,
+      "end": 2143,
+      "ticks": 180,
+      "underPressure": 138,
+      "x": -38.92429869102709,
+      "z": 20.732774597225767,
+      "metres": 4.374762271118153,
+      "initial": 129,
+      "living": 119,
+      "dealt": 105.25653477649212,
+      "received": 821.9678994883677,
+      "startDamage": 16055.318329276757,
+      "startTaken": 1962.9252375727121,
+      "initialEnergy": 0.9455107667229392,
+      "energy": 0.9615157837627315,
+      "startStress": 0.7664628548093616,
+      "stress": 0.6386097452854761,
+      "exit": "join"
+    },
+    {
+      "i": 15,
+      "id": "side1_6",
+      "side": 1,
+      "from": 1796,
+      "end": 2155,
+      "ticks": 360,
+      "underPressure": 295,
+      "x": -89.87616861277613,
+      "z": -21.202263092172558,
+      "metres": 37.64396749061484,
+      "initial": 86,
+      "living": 82,
+      "dealt": 105.60943379821492,
+      "received": 770.5957319700501,
+      "startDamage": 4022.0497154292643,
+      "startTaken": 4396.774303846007,
+      "initialEnergy": 0.4706674451115488,
+      "energy": 0.45327030665456974,
+      "startStress": 0.775979513746034,
+      "stress": 0.3690101213058653,
+      "exit": "join"
+    },
+    {
+      "i": 16,
+      "id": "side1_7",
+      "side": 1,
+      "from": 2067,
+      "end": 2246,
+      "ticks": 180,
+      "underPressure": 129,
+      "x": 85.09255336893015,
+      "z": -9.127416396106797,
+      "metres": 18.15596958559585,
+      "initial": 87,
+      "living": 87,
+      "dealt": 25.158460811013356,
+      "received": 182.09169498474512,
+      "startDamage": 7084.178007827726,
+      "startTaken": 3563.081298466404,
+      "initialEnergy": 0.34799828983565,
+      "energy": 0.32422923138258103,
+      "startStress": 0.7654101241353951,
+      "stress": 0.382899604011685,
+      "exit": "circle"
+    },
+    {
+      "i": 7,
+      "id": "side0_8",
+      "side": 0,
+      "from": 2008,
+      "end": 2247,
+      "ticks": 240,
+      "underPressure": 191,
+      "x": -42.088834568605584,
+      "z": 21.67137711735095,
+      "metres": 5.181556068199911,
+      "initial": 59,
+      "living": 56,
+      "dealt": 0,
+      "received": 503.2690391219967,
+      "startDamage": 692.6804337219238,
+      "startTaken": 9324.731821625397,
+      "initialEnergy": 0.9545036867513494,
+      "energy": 0.945889050407069,
+      "startStress": 0.9484054594030406,
+      "stress": 0.5859999999999996,
+      "exit": "join"
+    },
+    {
+      "i": 19,
+      "id": "side1_10",
+      "side": 1,
+      "from": 2140,
+      "end": 2319,
+      "ticks": 180,
+      "underPressure": 180,
+      "x": 12.53155372912685,
+      "z": -14.773327036864227,
+      "metres": 5.485898452934631,
+      "initial": 72,
+      "living": 64,
+      "dealt": 0,
+      "received": 1416.062579756027,
+      "startDamage": 35.386661936235804,
+      "startTaken": 5654.754892176755,
+      "initialEnergy": 0.6386945363548067,
+      "energy": 0.6511977412737906,
+      "startStress": 1,
+      "stress": 0.9282593121568695,
+      "exit": "join"
+    },
+    {
+      "i": 1,
+      "id": "side0_2",
+      "side": 0,
+      "from": 2102,
+      "end": 2341,
+      "ticks": 240,
+      "underPressure": 231,
+      "x": -5.467660242319107,
+      "z": 21.240004810534025,
+      "metres": 3.3187055686394507,
+      "initial": 95,
+      "living": 87,
+      "dealt": 0,
+      "received": 1367.4646650482337,
+      "startDamage": 749.296085724177,
+      "startTaken": 15598.852793399537,
+      "initialEnergy": 0.9618785293478714,
+      "energy": 0.9863954042566234,
+      "startStress": 0.9660260719902962,
+      "stress": 0.8515528259942609,
+      "exit": "contest"
+    },
+    {
+      "i": 12,
+      "id": "side1_3",
+      "side": 1,
+      "from": 1973,
+      "end": 2419,
+      "ticks": 447,
+      "underPressure": 438,
+      "x": 37.06896590009148,
+      "z": 1.2610584158726312,
+      "metres": 17.90983683188301,
+      "initial": 162,
+      "living": 152,
+      "dealt": 0,
+      "received": 1319.679519880955,
+      "startDamage": 1281.1273991198802,
+      "startTaken": 6320.083240896549,
+      "initialEnergy": 0.423760654427755,
+      "energy": 0.31022694531374756,
+      "startStress": 1,
+      "stress": 0.7978797644725323,
+      "exit": "contest"
+    },
+    {
+      "i": 17,
+      "id": "side1_8",
+      "side": 1,
+      "from": 2338,
+      "end": 2517,
+      "ticks": 180,
+      "underPressure": 127,
+      "x": -28.830066138300403,
+      "z": -22.589833933731605,
+      "metres": 6.298263171706157,
+      "initial": 57,
+      "living": 55,
+      "dealt": 0,
+      "received": 500.05174562719185,
+      "startDamage": 1055.1067646318584,
+      "startTaken": 9497.270842614347,
+      "initialEnergy": 0.9270116697097647,
+      "energy": 0.8839834982698614,
+      "startStress": 1,
+      "stress": 0.5509999999999996,
+      "exit": "join"
+    },
+    {
+      "i": 9,
+      "id": "side0_10",
+      "side": 0,
+      "from": 2290,
+      "end": 2529,
+      "ticks": 240,
+      "underPressure": 225,
+      "x": 27.72944189520443,
+      "z": 19.186162627795163,
+      "metres": 6.762108728911283,
+      "initial": 68,
+      "living": 61,
+      "dealt": 0,
+      "received": 1277.0365495441365,
+      "startDamage": 248.77295170434428,
+      "startTaken": 6840.527514030686,
+      "initialEnergy": 0.4692229778122376,
+      "energy": 0.46105955389221426,
+      "startStress": 0.9867764203818178,
+      "stress": 0.8309999999999998,
+      "exit": "join"
+    },
+    {
+      "i": 0,
+      "id": "side0_1",
+      "side": 0,
+      "from": 2181,
+      "end": 2540,
+      "ticks": 360,
+      "underPressure": 350,
+      "x": -29.259495518424295,
+      "z": 16.341314695098184,
+      "metres": 1.9467449317420558,
+      "initial": 132,
+      "living": 116,
+      "dealt": 0,
+      "received": 2301.983733152194,
+      "startDamage": 0,
+      "startTaken": 10024.522040811069,
+      "initialEnergy": 0.9013772712964,
+      "energy": 0.9926021242963856,
+      "startStress": 0.8634362106233978,
+      "stress": 0.7378685719220132,
+      "exit": "contest"
+    },
+    {
+      "i": 5,
+      "id": "side0_6",
+      "side": 0,
+      "from": 2446,
+      "end": 2625,
+      "ticks": 180,
+      "underPressure": 158,
+      "x": -78.20038609277634,
+      "z": 10.152474449060502,
+      "metres": 18.066345258963235,
+      "initial": 84,
+      "living": 84,
+      "dealt": 12.329691734004882,
+      "received": 326.2293930140513,
+      "startDamage": 4942.2414584195585,
+      "startTaken": 4521.486255295373,
+      "initialEnergy": 0.3807908336886959,
+      "energy": 0.3734670667354727,
+      "startStress": 0.7740471197436285,
+      "stress": 0.643597977469199,
+      "exit": "relay"
+    },
+    {
+      "i": 16,
+      "id": "side1_7",
+      "side": 1,
+      "from": 2447,
+      "end": 2626,
+      "ticks": 180,
+      "underPressure": 145,
+      "x": 76.89283164150744,
+      "z": -24.322857412588167,
+      "metres": 15.512239848602697,
+      "initial": 83,
+      "living": 81,
+      "dealt": 0,
+      "received": 232.7208782536345,
+      "startDamage": 7690.520176434624,
+      "startTaken": 4648.3720890076065,
+      "initialEnergy": 0.29357922225586575,
+      "energy": 0.26188372297465434,
+      "startStress": 0.763116146101222,
+      "stress": 0.5255591132212565,
+      "exit": "circle"
+    },
+    {
+      "i": 11,
+      "id": "side1_2",
+      "side": 1,
+      "from": 2532,
+      "end": 2771,
+      "ticks": 240,
+      "underPressure": 172,
+      "x": 6.175504489636449,
+      "z": -9.113272483103744,
+      "metres": 3.7837177508345645,
+      "initial": 107,
+      "living": 103,
+      "dealt": 0,
+      "received": 575.2074349709346,
+      "startDamage": 747.2088246321379,
+      "startTaken": 14221.136028078428,
+      "initialEnergy": 0.9670751281430788,
+      "energy": 0.9626059445362647,
+      "startStress": 0.8647215051004717,
+      "stress": 0.44560792199241095,
+      "exit": "guard"
+    },
+    {
+      "i": 7,
+      "id": "side0_8",
+      "side": 0,
+      "from": 2478,
+      "end": 2777,
+      "ticks": 300,
+      "underPressure": 300,
+      "x": -36.285387840271,
+      "z": 20.579089279174806,
+      "metres": 12.52156201251716,
+      "initial": 50,
+      "living": 45,
+      "dealt": 0,
+      "received": 803.9908280622494,
+      "startDamage": 692.6804337219238,
+      "startTaken": 10661.670500783574,
+      "initialEnergy": 0.9398843824863434,
+      "energy": 0.9374809318118625,
+      "startStress": 1,
+      "stress": 0.9359999999999999,
+      "exit": "join"
+    },
+    {
+      "i": 10,
+      "id": "side1_1",
+      "side": 1,
+      "from": 2611,
+      "end": 2790,
+      "ticks": 180,
+      "underPressure": 153,
+      "x": -36.688721541202426,
+      "z": -12.142799666433623,
+      "metres": 1.5849927950151732,
+      "initial": 132,
+      "living": 128,
+      "dealt": 0,
+      "received": 541.2419914335587,
+      "startDamage": 0,
+      "startTaken": 10794.864561478165,
+      "initialEnergy": 0.9554465392773802,
+      "energy": 0.9847644742112607,
+      "startStress": 0.884068382361074,
+      "stress": 0.669352774236203,
+      "exit": "contest"
+    },
+    {
+      "i": 5,
+      "id": "side0_6",
+      "side": 0,
+      "from": 2746,
+      "end": 2985,
+      "ticks": 240,
+      "underPressure": 178,
+      "x": -78.33053428744093,
+      "z": 21.26879291917071,
+      "metres": 23.66834409281571,
+      "initial": 81,
+      "living": 78,
+      "dealt": 38.04390491430877,
+      "received": 502.23778423040494,
+      "startDamage": 5321.536646922921,
+      "startTaken": 5423.5955747106245,
+      "initialEnergy": 0.3634052538129007,
+      "energy": 0.34597586032647926,
+      "startStress": 0.8476976452039806,
+      "stress": 0.45841524852163995,
+      "exit": "circle"
+    },
+    {
+      "i": 9,
+      "id": "side0_10",
+      "side": 0,
+      "from": 2800,
+      "end": 3049,
+      "ticks": 250,
+      "underPressure": 250,
+      "x": 19.592287548801355,
+      "z": 2.9171106293797493,
+      "metres": 8.16342185135711,
+      "initial": 57,
+      "living": 41,
+      "dealt": 0,
+      "received": 2818.138206085774,
+      "startDamage": 528.1689497680927,
+      "startTaken": 8865.560219883411,
+      "initialEnergy": 0.3842496129667811,
+      "energy": 0.3672908760732176,
+      "startStress": 0.992,
+      "stress": 1,
+      "exit": "routing"
+    },
+    {
+      "i": 10,
+      "id": "side1_1",
+      "side": 1,
+      "from": 2931,
+      "end": 3110,
+      "ticks": 180,
+      "underPressure": 147,
+      "x": -37.41593002060712,
+      "z": -13.845238196647774,
+      "metres": 3.2762064060450347,
+      "initial": 118,
+      "living": 106,
+      "dealt": 0,
+      "received": 1427.3844350469153,
+      "startDamage": 0,
+      "startTaken": 12416.89651720357,
+      "initialEnergy": 0.9794931015220739,
+      "energy": 0.9911200960852066,
+      "startStress": 1,
+      "stress": 0.6909999999999997,
+      "exit": "contest"
+    },
+    {
+      "i": 15,
+      "id": "side1_6",
+      "side": 1,
+      "from": 3096,
+      "end": 3275,
+      "ticks": 180,
+      "underPressure": 147,
+      "x": -82.55709065617742,
+      "z": -2.47135886388856,
+      "metres": 17.82735979854695,
+      "initial": 74,
+      "living": 72,
+      "dealt": 25.93365845945027,
+      "received": 398.0644784777369,
+      "startDamage": 6086.979480944894,
+      "startTaken": 6951.072983384968,
+      "initialEnergy": 0.28155516315805346,
+      "energy": 0.2773686529447635,
+      "startStress": 0.7688935857401744,
+      "stress": 0.6909999999999997,
+      "exit": "circle"
+    },
+    {
+      "i": 15,
+      "id": "side1_6",
+      "side": 1,
+      "from": 3356,
+      "end": 3535,
+      "ticks": 180,
+      "underPressure": 135,
+      "x": -84.98555760988047,
+      "z": -20.322084217843877,
+      "metres": 14.910232899535142,
+      "initial": 71,
+      "living": 68,
+      "dealt": 37.26455440985319,
+      "received": 329.84232768667425,
+      "startDamage": 6219.012765132806,
+      "startTaken": 7597.044320101073,
+      "initialEnergy": 0.27567232241460554,
+      "energy": 0.26549079055856806,
+      "startStress": 0.8087398178045406,
+      "stress": 0.5859999999999996,
+      "exit": "circle"
+    },
+    {
+      "i": 19,
+      "id": "side1_10",
+      "side": 1,
+      "from": 3260,
+      "end": 3539,
+      "ticks": 280,
+      "underPressure": 280,
+      "x": 5.031234720349312,
+      "z": 0.3014874870578448,
+      "metres": 11.603121233108025,
+      "initial": 60,
+      "living": 57,
+      "dealt": 0,
+      "received": 1014.4745125868067,
+      "startDamage": 436.6773792734769,
+      "startTaken": 8711.45000095325,
+      "initialEnergy": 0.5268617982665698,
+      "energy": 0.4802207597286293,
+      "startStress": 0.4163290122557767,
+      "stress": 0.944,
+      "exit": "join"
+    },
+    {
+      "i": 7,
+      "id": "side0_8",
+      "side": 0,
+      "from": 3318,
+      "end": 3597,
+      "ticks": 280,
+      "underPressure": 236,
+      "x": -25.7917989686478,
+      "z": 19.899752896885538,
+      "metres": 2.844183428564272,
+      "initial": 41,
+      "living": 38,
+      "dealt": 0,
+      "received": 427.2928318055692,
+      "startDamage": 692.6804337219238,
+      "startTaken": 12222.192795802708,
+      "initialEnergy": 0.9348011820815331,
+      "energy": 0.9288081840464943,
+      "startStress": 1,
+      "stress": 0.7167132853154108,
+      "exit": "join"
+    },
+    {
+      "i": 17,
+      "id": "side1_8",
+      "side": 1,
+      "from": 3528,
+      "end": 3807,
+      "ticks": 280,
+      "underPressure": 200,
+      "x": -33.82417424519857,
+      "z": -11.580739837426405,
+      "metres": 1.2157614250690552,
+      "initial": 39,
+      "living": 36,
+      "dealt": 0,
+      "received": 652.8521892014196,
+      "startDamage": 1172.3628875318261,
+      "startTaken": 13222.451736971714,
+      "initialEnergy": 0.9007368301733946,
+      "energy": 0.8640239503648546,
+      "startStress": 0.17102219330841578,
+      "stress": 0.39918827817783503,
+      "exit": "join"
+    },
+    {
+      "i": 17,
+      "id": "side1_8",
+      "side": 1,
+      "from": 4128,
+      "end": 4407,
+      "ticks": 280,
+      "underPressure": 235,
+      "x": -17.270715607537163,
+      "z": -5.294859453207916,
+      "metres": 12.977246347177276,
+      "initial": 36,
+      "living": 31,
+      "dealt": 0,
+      "received": 900.9962537350821,
+      "startDamage": 1456.2844924161698,
+      "startTaken": 14121.532640969972,
+      "initialEnergy": 0.7229167802466286,
+      "energy": 0.7066218910678741,
+      "startStress": 0.1642570102589734,
+      "stress": 0.6034634133900524,
+      "exit": "join"
+    },
+    {
+      "i": 10,
+      "id": "side1_1",
+      "side": 1,
+      "from": 4011,
+      "end": 4490,
+      "ticks": 480,
+      "underPressure": 453,
+      "x": -30.091466410776203,
+      "z": 3.342460535292702,
+      "metres": 21.179594692480784,
+      "initial": 89,
+      "living": 78,
+      "dealt": 0,
+      "received": 1255.7617154077143,
+      "startDamage": 980.3228708949714,
+      "startTaken": 16058.520272507043,
+      "initialEnergy": 0.9237351913130685,
+      "energy": 0.8007498108423673,
+      "startStress": 1,
+      "stress": 0.6268419897436531,
+      "exit": "contest"
+    },
+    {
+      "i": 2,
+      "id": "side0_3",
+      "side": 0,
+      "from": 2703,
+      "end": 4582,
+      "ticks": 1880,
+      "underPressure": 1880,
+      "x": 28.569781472082852,
+      "z": 1.8943165357376697,
+      "metres": 38.586702789942265,
+      "initial": 147,
+      "living": 34,
+      "dealt": 0,
+      "received": 13171.544849516555,
+      "startDamage": 836.7497184549435,
+      "startTaken": 8117.289773158092,
+      "initialEnergy": 0.786695063722377,
+      "energy": 0.9989377119961906,
+      "startStress": 1,
+      "stress": 1,
+      "exit": "routing"
+    },
+    {
+      "i": 1,
+      "id": "side0_2",
+      "side": 0,
+      "from": 3862,
+      "end": 4641,
+      "ticks": 780,
+      "underPressure": 780,
+      "x": 17.610121839186725,
+      "z": 17.757137838531943,
+      "metres": 19.27217175203096,
+      "initial": 68,
+      "living": 37,
+      "dealt": 0,
+      "received": 3529.3077241435894,
+      "startDamage": 3241.635703465131,
+      "startTaken": 19040.372844185742,
+      "initialEnergy": 0.9821247730185004,
+      "energy": 0.9949925783518199,
+      "startStress": 0.8877092383112906,
+      "stress": 1,
+      "exit": "routing"
+    },
+    {
+      "i": 8,
+      "id": "side0_9",
+      "side": 0,
+      "from": 5069,
+      "end": 5368,
+      "ticks": 300,
+      "underPressure": 287,
+      "x": -21.243928356776163,
+      "z": 13.031756511992878,
+      "metres": 11.016262493568878,
+      "initial": 126,
+      "living": 118,
+      "dealt": 0,
+      "received": 728.5250013110472,
+      "startDamage": 7840.259002855111,
+      "startTaken": 10607.654646855777,
+      "initialEnergy": 0.8598178769387896,
+      "energy": 0.8434420063839121,
+      "startStress": 0.970796034428462,
+      "stress": 0.6790737198204595,
+      "exit": "contest"
+    },
+    {
+      "i": 4,
+      "id": "side0_5",
+      "side": 0,
+      "from": 4695,
+      "end": 5404,
+      "ticks": 710,
+      "underPressure": 710,
+      "x": 5.277122784865229,
+      "z": 33.891497154758405,
+      "metres": 25.60764957589045,
+      "initial": 73,
+      "living": 26,
+      "dealt": 0,
+      "received": 3251.28489411168,
+      "startDamage": 34232.49005730558,
+      "startTaken": 6699.780517620077,
+      "initialEnergy": 0.9866463827760252,
+      "energy": 0.8804554916345156,
+      "startStress": 0.7708880949904657,
+      "stress": 1,
+      "exit": "routing"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import time
 
 import torch
 from torch import nn
-from schedule import fixture
+from schedule import field_manifest, fixture
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'neural'))
 from train import check_resume, digest, encode, improve, rollout
@@ -24,7 +24,7 @@ DISTRICT = 'v3_district'
 SMALL = [BELLS, SALT, 'v3_court', 'neon_lantern_relay', 'neon_long_orchard_clearing',
          'neon_north_market_peer_40v40', 'neon_league_games', SALT]
 MIXED = SMALL + [DISTRICT, BELLS, SALT, 'v3_bellstone']
-CURRICULA = {'mixed': MIXED, 'small': SMALL, 'quick': [SALT, 'v3_court'],
+CURRICULA = {'ridge': ['v3_contested_ridge'], 'mixed': MIXED, 'small': SMALL, 'quick': [SALT, 'v3_court'],
              'district': [DISTRICT], 'control': [SALT, BELLS, 'v3_bellstone', DISTRICT]}
 WIDTHS = {'general': 40, 'commander': 24}
 GROUP, PLAN, CONTEXT = 40, 56, 32
@@ -60,14 +60,14 @@ def bundle(actors):
     return dict(version=2, **{name: model.export()['layers'] for name, model in actors.items()})
 
 
-def batches(args, step, policy, schedule):
+def batches(args, step, policy, schedule, rivals=None):
     # Cost-aware scheduling, independent of model choices or game outcomes.
     jobs = []
     for i in range(step * args.batch, (step + 1) * args.batch):
         board = schedule[i % len(schedule)]
-        forced = (i + i // len(schedule)) % 3 == 0
+        forced = not rivals and (i + i // len(schedule)) % 3 == 0
         jobs.append(dict(id=board, seed=args.first + i, sampleSeed=args.seed + i, sameOpening=forced,
-                         feedback=args.feedback, **fixture(i, schedule, args.league)))
+                         feedback=args.feedback, **fixture(i, schedule, args.league, rivals, args.seed)))
     cost = {DISTRICT: 20, 'v3_bellstone': 5, 'neon_league_games': 2}
     chunks = [[] for _ in range(args.workers)]
     loads = [0] * len(chunks)
@@ -101,11 +101,13 @@ def train(args):
     optim = {k: torch.optim.Adam(m.parameters(), lr=args.lr) for k, m in actors.items()}
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
-    conf = {k: v for k, v in vars(args).items() if k not in ('steps', 'workers', 'out', 'resume', 'init', 'feedback', 'league')}
+    conf = {k: v for k, v in vars(args).items() if k not in ('steps', 'workers', 'out', 'resume', 'init', 'feedback', 'league', 'profiles')}
     if args.feedback != 'interval':
         conf['feedback'] = args.feedback
     if args.league:
         conf['league'] = True
+    if getattr(args, 'profiles', False):
+        conf['opponents'] = field_manifest()
     if args.init is not None:
         conf['init_sha256'] = initialize(actors, args.init)
     conf.update(widths=WIDTHS, schedule=CURRICULA[args.curriculum], version=2)
@@ -139,16 +141,19 @@ def train(args):
             if step == args.steps:
                 break
             tick = time.monotonic()
-            chunks = batches(args, step, policy, conf['schedule'])
+            chunks = batches(args, step, policy, conf['schedule'], conf.get('opponents'))
             games = sorted([g for batch in pool.map(rollout, runners, chunks) for g in batch],
                            key=lambda g: g['seed'])
             expected = args.first + step * args.batch
             assert [g['seed'] for g in games] == list(range(expected, expected + args.batch))
             for j, game in enumerate(games, step*args.batch):
-                scheduled = fixture(j, conf['schedule'], args.league)
+                scheduled = fixture(j, conf['schedule'], args.league, conf.get('opponents'), args.seed)
                 assert game['id'] == conf['schedule'][j % len(conf['schedule'])]
                 assert game.get('rival') == scheduled.get('rival')
                 assert game.get('rivalSeat') == scheduled.get('rivalSeat')
+                if conf.get('opponents'):
+                    assert not game['sameOpening'] and game['field'] == conf['opponents']['field']
+                    assert len(game['general']) <= 1
                 assert bool(game.get('common')) == bool(scheduled.get('matched'))
             stats = {k: improve(m, optim[k], [{'paths': g[k]} for g in games], args.epochs)
                      for k, m in actors.items()}
@@ -159,7 +164,7 @@ def train(args):
                          before=digest(payload), after=digest(encode(bundle(actors))), choices=choices,
                          matches=[[g['id'], g['seed'], g['ticks'], g['winner'], g['reason'],
                                    g['sameOpening']] for g in games])
-            if args.league:
+            if args.league or conf.get('opponents'):
                 stats['fixtures'] = [[g.get('rival'), g.get('rivalSeat'), g.get('common')] for g in games]
             line = encode(stats)
             torch.save(dict(step=step+1, weights=actors.state_dict(),
@@ -187,6 +192,8 @@ if __name__ == '__main__':
                    help='Use decision to close each reward interval immediately before the next choice')
     p.add_argument('--league', action='store_true',
                    help='Include active Fair, scripted commanders and common District releases')
+    p.add_argument('--profiles', action='store_true',
+                   help='Use each frozen profile in each seat per ten Ridge games')
     p.add_argument('--resume', action='store_true')
     cfg = p.parse_args()
     if min(cfg.workers, cfg.steps, cfg.batch, cfg.epochs, cfg.first) <= 0 or \
@@ -194,4 +201,7 @@ if __name__ == '__main__':
         p.error('Use positive sizes, a valid learning rate and the training seed interval')
     if cfg.league and (cfg.curriculum != 'mixed' or cfg.feedback != 'decision'):
         p.error('The opponent rotation uses --curriculum mixed --feedback decision')
+    if cfg.profiles != (cfg.curriculum == 'ridge') or (cfg.profiles and
+            (cfg.league or cfg.feedback != 'decision' or cfg.batch % 10 != 0)):
+        p.error('Use --profiles --curriculum ridge --feedback decision and a batch divisible by ten')
     train(cfg)

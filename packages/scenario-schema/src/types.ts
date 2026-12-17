@@ -230,7 +230,47 @@ export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs' | 'varia
 export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
 export type Rider = 'outrider' | 'warden';
 export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
-export const GENERAL_MODES = ['legacy', 'full-board', 'fair', 'neural-v1', 'command-rules'] as const;
+/** Replay IDs are immutable. v1 used file-order schedules outside the Ridge,
+ * v2 fixed army order, v3 fixed recovery. v4 adds movement review and relief.
+ * v5 records the stationary defence experiment. It remains playable by ID.
+ * New games retain v4 after the fixed-start tests showed higher losses in v5.
+ * Names and historical aliases are presentation only. */
+export const PROFILE_RULES = 'profiles-v4';
+// Separate motion experiment based on v2. Keep the exact rules for its replays.
+export const MOTION_RULES = 'profiles-motion-v1';
+export type ProfileRules = 'profiles-v1' | 'profiles-v2' | 'profiles-v3' | typeof PROFILE_RULES | 'profiles-v5' | typeof MOTION_RULES;
+export function isProfileRules(value: unknown): value is ProfileRules {
+  return value === 'profiles-v1' || revisedProfileField(value);
+}
+export function revisedProfileField(value: unknown): value is Exclude<ProfileRules, 'profiles-v1'> {
+  return value === 'profiles-v2' || value === MOTION_RULES || usesGuardRecovery(value);
+}
+export function usesGuardRecovery(value: unknown) {
+  return value === 'profiles-v3' || usesLocalRelief(value);
+}
+export function tracksFormationProgress(value: unknown) {
+  return value === MOTION_RULES || usesLocalRelief(value);
+}
+export function usesLocalRelief(value: unknown) {
+  return value === 'profiles-v4' || usesLocalDefence(value);
+}
+export function usesLocalDefence(value: unknown) {
+  return value === 'profiles-v5';
+}
+export function usesArmyOrder(m?: Mission) {
+  return !!m?.scoring || revisedProfileField(m?.commandRules);
+}
+
+export const PROFILE_MODES = [
+  'balanced-v1', 'daring-v1', 'disciplined-v1', 'maneuvering-v1', 'economical-v1',
+] as const;
+export type ProfileMode = (typeof PROFILE_MODES)[number];
+export function isProfile(mode: unknown): mode is ProfileMode {
+  return typeof mode === 'string' && PROFILE_MODES.some((p) => mode === p);
+}
+export const GENERAL_MODES = [
+  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', ...PROFILE_MODES,
+] as const;
 export type GeneralMode = (typeof GENERAL_MODES)[number];
 export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS] as const;
 export type Directive = (typeof DIRECTIVES)[number];
@@ -248,6 +288,8 @@ export interface Mission {
   policy: 1;
   /** Omitted for the original engineering fixture. */
   engine?: 'command-v1';
+  /** Opt in both sides to the same version of field execution. */
+  commandRules?: ProfileRules;
   /** Optional per-side army general mode (defaults to legacy commander). */
   generals?: [GeneralMode, GeneralMode];
   kind: 'control' | 'hold' | 'passage' | 'plazas' | 'withdraw' | 'escort' | 'reinforce' | 'occupation' | 'deathmatch';

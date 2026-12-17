@@ -1,0 +1,5 @@
+artifact,engine,version,viewport,width,height,driver,renderer,n,first,last,elapsed_ms,represented,individual,aggregate,alive_min,alive_max,rendered_min,rendered_med,rendered_max,sim_ms_med,frame_ms_med,playback
+9d5ab7d172c3ca1f2a6e080efffb705be9795333054c041205776a3afb94334d,chromium,156.0.8078.79,desktop,1280,800,Worker,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",12,177,1215,51856,3000,3000,0,2871,3000,2573,2987.0,3000,6.65,3190.55,1.001
+9d5ab7d172c3ca1f2a6e080efffb705be9795333054c041205776a3afb94334d,chromium,156.0.8078.79,mobile,390,844,Local,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",12,67,298,11379,3000,3000,0,3000,3000,1399,1488.0,1508,3.65,893.1,1.015
+9d5ab7d172c3ca1f2a6e080efffb705be9795333054c041205776a3afb94334d,webkit,26.0,desktop,1280,800,Worker,Apple GPU,12,30,237,10244,3000,3000,0,3000,3000,2394,2481.0,2719,8.0,575.75,1.01
+9d5ab7d172c3ca1f2a6e080efffb705be9795333054c041205776a3afb94334d,webkit,26.0,mobile,390,844,Local,Apple GPU,12,31,123,9458,3000,3000,0,3000,3000,1332,1403.0,1452,9.5,169.45,0.486

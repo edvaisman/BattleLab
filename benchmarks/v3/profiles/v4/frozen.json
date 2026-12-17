@@ -1,0 +1,374 @@
+{
+  "field": {
+    "source": "a9309874d707579bf7f49bd8cba162c8c553c0ee",
+    "field": "profiles-v4",
+    "rules": 12,
+    "sha256": "cd03944abff4a48bc8e584ed30a75b82320bc889a0a22fc96ccac18c76913bf3",
+    "profiles": [
+      "balanced-v1",
+      "daring-v1",
+      "disciplined-v1",
+      "maneuvering-v1",
+      "economical-v1"
+    ]
+  },
+  "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+  "seed": 8952000,
+  "fixture": "one uniform development block",
+  "games": [
+    {
+      "id": "v3_contested_ridge",
+      "seed": 8952000,
+      "rival": "daring-v1",
+      "rivalSeat": 0,
+      "field": "profiles-v4",
+      "referenceChoices": 93,
+      "choices": {
+        "general/deploy": 1,
+        "commander/sweep": 5,
+        "commander/combine": 15,
+        "general/protect": 36,
+        "commander/near": 10,
+        "general/press": 1,
+        "commander/spread": 7
+      },
+      "ticks": 4426,
+      "reason": "control-target",
+      "winner": 0,
+      "digest": "17f757d073afd01e",
+      "control": [
+        2400,
+        0
+      ],
+      "losses": [
+        540,
+        882
+      ],
+      "learner": {
+        "seat": 1,
+        "general": 38,
+        "commander": 37
+      }
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 8952000,
+      "rival": "balanced-v1",
+      "rivalSeat": 1,
+      "field": "profiles-v4",
+      "referenceChoices": 155,
+      "choices": {
+        "general/deploy": 1,
+        "commander/sweep": 4,
+        "commander/combine": 20,
+        "general/protect": 60,
+        "commander/near": 21,
+        "commander/drive": 2,
+        "commander/continue": 2,
+        "commander/spread": 2,
+        "general/press": 3,
+        "commander/rotate": 1
+      },
+      "ticks": 8400,
+      "reason": "control-time",
+      "winner": 1,
+      "digest": "18339d7098cb86a6",
+      "control": [
+        2232,
+        2277
+      ],
+      "losses": [
+        1028,
+        1061
+      ],
+      "learner": {
+        "seat": 0,
+        "general": 64,
+        "commander": 52
+      }
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 8952000,
+      "rival": "economical-v1",
+      "rivalSeat": 1,
+      "field": "profiles-v4",
+      "referenceChoices": 125,
+      "choices": {
+        "general/deploy": 1,
+        "commander/sweep": 6,
+        "commander/combine": 20,
+        "general/protect": 54,
+        "commander/near": 20,
+        "commander/drive": 3,
+        "commander/continue": 2,
+        "general/press": 6,
+        "commander/spread": 1
+      },
+      "ticks": 6720,
+      "reason": "control-target",
+      "winner": 1,
+      "digest": "272b51a08c5cbe69",
+      "control": [
+        1584,
+        2400
+      ],
+      "losses": [
+        966,
+        877
+      ],
+      "learner": {
+        "seat": 0,
+        "general": 61,
+        "commander": 52
+      }
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 8952000,
+      "rival": "economical-v1",
+      "rivalSeat": 0,
+      "field": "profiles-v4",
+      "referenceChoices": 106,
+      "choices": {
+        "general/deploy": 1,
+        "commander/sweep": 4,
+        "commander/combine": 20,
+        "general/protect": 52,
+        "commander/near": 21,
+        "commander/continue": 9,
+        "general/press": 2,
+        "commander/spread": 1,
+        "commander/drive": 1
+      },
+      "ticks": 5887,
+      "reason": "control-target",
+      "winner": 1,
+      "digest": "0796b72087a77bb4",
+      "control": [
+        0,
+        2400
+      ],
+      "losses": [
+        1035,
+        676
+      ],
+      "learner": {
+        "seat": 1,
+        "general": 55,
+        "commander": 56
+      }
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 8952000,
+      "rival": "disciplined-v1",
+      "rivalSeat": 1,
+      "field": "profiles-v4",
+      "referenceChoices": 134,
+      "choices": {
+        "general/deploy": 1,
+        "commander/sweep": 8,
+        "commander/combine": 19,
+        "general/protect": 61,
+        "commander/near": 25,
+        "commander/drive": 4,
+        "commander/continue": 2,
+        "general/press": 3,
+        "commander/spread": 1
+      },
+      "ticks": 7218,
+      "reason": "control-target",
+      "winner": 1,
+      "digest": "82a6bc4112dc43b5",
+      "control": [
+        1660,
+        2400
+      ],
+      "losses": [
+        1046,
+        856
+      ],
+      "learner": {
+        "seat": 0,
+        "general": 65,
+        "commander": 59
+      }
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 8952000,
+      "rival": "disciplined-v1",
+      "rivalSeat": 0,
+      "field": "profiles-v4",
+      "referenceChoices": 81,
+      "choices": {
+        "general/deploy": 1,
+        "commander/sweep": 6,
+        "commander/combine": 14,
+        "general/protect": 36,
+        "commander/near": 15,
+        "commander/continue": 4,
+        "general/press": 2,
+        "commander/drive": 2,
+        "commander/rotate": 1
+      },
+      "ticks": 4246,
+      "reason": "control-target",
+      "winner": 1,
+      "digest": "1ba700fed5c26990",
+      "control": [
+        131,
+        2400
+      ],
+      "losses": [
+        912,
+        515
+      ],
+      "learner": {
+        "seat": 1,
+        "general": 39,
+        "commander": 42
+      }
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 8952000,
+      "rival": "balanced-v1",
+      "rivalSeat": 0,
+      "field": "profiles-v4",
+      "referenceChoices": 123,
+      "choices": {
+        "general/deploy": 1,
+        "commander/sweep": 4,
+        "commander/combine": 26,
+        "general/protect": 57,
+        "commander/near": 22,
+        "general/press": 2,
+        "commander/spread": 1,
+        "commander/rotate": 1
+      },
+      "ticks": 6629,
+      "reason": "control-target",
+      "winner": 1,
+      "digest": "3a097ec0ab4b8f3d",
+      "control": [
+        79,
+        2400
+      ],
+      "losses": [
+        1000,
+        770
+      ],
+      "learner": {
+        "seat": 1,
+        "general": 60,
+        "commander": 54
+      }
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 8952000,
+      "rival": "maneuvering-v1",
+      "rivalSeat": 1,
+      "field": "profiles-v4",
+      "referenceChoices": 117,
+      "choices": {
+        "general/deploy": 1,
+        "commander/sweep": 6,
+        "commander/combine": 17,
+        "general/protect": 54,
+        "commander/near": 17,
+        "general/press": 2,
+        "commander/spread": 3,
+        "commander/continue": 3,
+        "commander/rotate": 1
+      },
+      "ticks": 6173,
+      "reason": "control-target",
+      "winner": 0,
+      "digest": "d1257f95d6eb3dec",
+      "control": [
+        2400,
+        2302
+      ],
+      "losses": [
+        687,
+        1027
+      ],
+      "learner": {
+        "seat": 0,
+        "general": 57,
+        "commander": 47
+      }
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 8952000,
+      "rival": "maneuvering-v1",
+      "rivalSeat": 0,
+      "field": "profiles-v4",
+      "referenceChoices": 142,
+      "choices": {
+        "general/deploy": 1,
+        "commander/sweep": 8,
+        "commander/combine": 21,
+        "general/protect": 63,
+        "commander/near": 20,
+        "commander/continue": 2,
+        "commander/rotate": 1
+      },
+      "ticks": 7504,
+      "reason": "control-target",
+      "winner": 0,
+      "digest": "7f21c49086a8036f",
+      "control": [
+        2400,
+        1075
+      ],
+      "losses": [
+        983,
+        848
+      ],
+      "learner": {
+        "seat": 1,
+        "general": 64,
+        "commander": 52
+      }
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 8952000,
+      "rival": "daring-v1",
+      "rivalSeat": 1,
+      "field": "profiles-v4",
+      "referenceChoices": 77,
+      "choices": {
+        "general/deploy": 1,
+        "commander/sweep": 8,
+        "commander/combine": 11,
+        "general/protect": 33,
+        "commander/near": 7,
+        "commander/spread": 6,
+        "general/press": 4
+      },
+      "ticks": 4141,
+      "reason": "control-target",
+      "winner": 1,
+      "digest": "f904f1c1e0171cf4",
+      "control": [
+        112,
+        2400
+      ],
+      "losses": [
+        719,
+        604
+      ],
+      "learner": {
+        "seat": 0,
+        "general": 38,
+        "commander": 32
+      }
+    }
+  ]
+}

@@ -4,6 +4,32 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added a comparison of orders and movement when only one General changes. Follow all 80 Ridge games and six transfer battles through the replay viewer. The records now separate direct transfers, returns through reserve and arrivals under a later order.
+
+- Restored v4 for new profile battles. A shield line keeps withdrawing at range. The v5 experiment and earlier replays retain their recorded behavior. Added two isolated checks of response range and duration.
+
+- Follow the delayed counter-response on the Ridge. The field book now compares a single screen order and a later archer order in separate copies, with a link to the affected formation in the live game.
+
+- Traced replacement orders through arrival and engagement. Added fixed-duration withdrawal comparisons with the new response enabled for both armies or just one formation. Kept the stationary shield response in review after it exposed moving infantry to extra losses at range.
+
+- Shield troops still under attack during a failed withdrawal can fight back, seek cover or defend their rally post. The new behavior applies to new profile games and respects player orders and exhaustion. Older battles keep their original rules.
+
+- Watch the selected formation on the live map, read its current order and pause or change speed. The 3D view stops drawing while covered, then resumes from the same battle.
+
+- Added a guided relief review and measured recovery under attack through checkpoint restarts on the Ridge and Crossing. The earlier complete comparison stays on its own field version.
+
+- In new profile games a fresh unit approaches its tired partner, who covers until support arrives and recovers locally when safe. Shield troops can finish close fighting and recovery. Retired partners leave the order immediately. Commanders check real movement and actions before declaring a route blocked. Earlier field IDs retain their own behavior.
+
+- Added an offline review of all 80 General matchups and six transfer trials, including replay setup, legal contacts, actual dispatches and measured movement. Added uniform sampling of the five frozen profiles to the existing offline learner.
+
+- Added opt-in [formation progress reports](docs/reviews/v3-formation-progress.md) for command games. Groups that are actively fighting or waiting in a queue no longer spend that time reporting a blocked path. Genuine stalls reach the General and trigger another route check. Saved games keep their field version.
+
+- Kept a fresh formation from reversing early on a neighbor's fatigue alone. The command panel now shows recipients, order age, release status, failed progress and the separation between an incumbent and its relief.
+
+- Fixed army-order-dependent starting offsets, review slots and route timing for continuous missions on field revision `profiles-v2`. The earlier profile rules remain readable. Staff time incoming support against the public capture or denial clock.
+
+- Added five optional General profiles, separate choices for both armies, a swap button and a mixed-force review field. Preferences rank permitted plans based on friendly capabilities, delivered reports and the public objective clock. Integrated Gemini's Contested Ridge and crossing, with separate behavior for braced shield ranks, bow support, mounted skirmishing and heavy cavalry. The front waits for a fit replacement in position before giving up a scoring post. Versioned the changes to mixed-cell observation and exact overlap resolution.
+
 - Added **Neural v1 · Reports only** as an optional General for either side. Mission shows the preferred plan, alternative and accepted changes. Neural play runs locally and retains player locks, replay and checkpoint recovery. Existing games keep their selected controllers.
 - Added CPU self-play training, versioned actor export and paired comparisons against Fair and Full board with untrained, memory and opening controls. Played the learned policy directly against the reserve-opening rule and against active Fair from an identical opening on separate sets of 200 seed pairs. Tested a deterministic release followed by Fair against the unchanged Fair opponent. Rechecked the selected training run after a resume and compared two additional initializations. The offline inspector replays each candidate assignment from the same review. See the [evaluation](benchmarks/v3/neural/README.md).
 

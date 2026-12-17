@@ -1,0 +1,2739 @@
+[
+  {
+    "seed": 18100000,
+    "rules": "profiles-v4",
+    "setup": "0790239e68f8bc43",
+    "ordinary": "1075d2b6cfc9a60f",
+    "limit": 2420,
+    "source": {
+      "missing": {
+        "tick": 720,
+        "side": 0,
+        "i": 5
+      },
+      "order": {
+        "i": 5,
+        "role": "outrider",
+        "slot": 0,
+        "duty": "protect",
+        "tactic": "near",
+        "task": "wing",
+        "method": "screen",
+        "mate": 0,
+        "target": [
+          -24.53333333333334,
+          26.88
+        ],
+        "reason": "Left · Screen the defensive flank with mounted fire",
+        "inside": 2
+      },
+      "stop": 1720,
+      "live": "c7d284e86e76c6ad",
+      "alternative": "f875f53f78309567",
+      "start": {
+        "tick": 720,
+        "metres": 0,
+        "delivered": {
+          "x": -80.0430924987793,
+          "z": 32.303384321331976,
+          "living": 100,
+          "inside": 2,
+          "kills": 0,
+          "shots": 8
+        },
+        "heldBack": {
+          "x": -80.0430924987793,
+          "z": 32.303384321331976,
+          "living": 100,
+          "inside": 2,
+          "kills": 0,
+          "shots": 8
+        }
+      },
+      "firstMotion": 725,
+      "firstMetre": 890,
+      "firstShotDifference": 806,
+      "firstKillDifference": 917,
+      "firstInsideDifference": 769,
+      "peak": {
+        "tick": 1715,
+        "metres": 12.36026545478957,
+        "delivered": {
+          "x": -81.3087465153184,
+          "z": 48.49991288296012,
+          "living": 86,
+          "inside": 2,
+          "kills": 5,
+          "shots": 320
+        },
+        "heldBack": {
+          "x": -69.75214953952366,
+          "z": 52.884115028381345,
+          "living": 90,
+          "inside": 14,
+          "kills": 6,
+          "shots": 323
+        }
+      },
+      "last": {
+        "tick": 1719,
+        "metres": 12.36026545478957,
+        "delivered": {
+          "x": -81.3087465153184,
+          "z": 48.49991288296012,
+          "living": 86,
+          "inside": 2,
+          "kills": 6,
+          "shots": 325
+        },
+        "heldBack": {
+          "x": -69.75214953952366,
+          "z": 52.884115028381345,
+          "living": 90,
+          "inside": 14,
+          "kills": 6,
+          "shots": 325
+        }
+      }
+    },
+    "contacts": [
+      {
+        "tick": 820,
+        "information": true,
+        "contact": true,
+        "messages": false,
+        "control": false,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 920,
+        "information": true,
+        "contact": true,
+        "messages": false,
+        "control": false,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 1020,
+        "information": true,
+        "contact": false,
+        "messages": true,
+        "control": false,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 1120,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": false,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 1220,
+        "information": true,
+        "contact": false,
+        "messages": true,
+        "control": true,
+        "plan": false,
+        "orders": true
+      },
+      {
+        "tick": 1320,
+        "information": true,
+        "contact": true,
+        "messages": false,
+        "control": true,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 1420,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": false,
+        "orders": true
+      },
+      {
+        "tick": 1520,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 1620,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 1720,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 1820,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 1920,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 2020,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 2120,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 2220,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 2320,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 2420,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      }
+    ],
+    "immediate": {
+      "delivered": {
+        "tick": 820,
+        "side": 1,
+        "plan": "protect",
+        "focus": 0,
+        "goal": "Left · Hold with support · contact seen at 796, received at 820",
+        "transfers": [],
+        "observed": {
+          "input": "cd1159aa89728ac4",
+          "contact": {
+            "observed": 796,
+            "received": 820,
+            "source": 15,
+            "engaged": true,
+            "x": -91.89,
+            "z": 7.8,
+            "role": "unknown",
+            "flag": 5
+          },
+          "messages": [
+            {
+              "source": 16,
+              "observed": 800,
+              "arrives": 820,
+              "x": 38.400000000000006,
+              "z": 2.56,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 100,
+              "losses": 0,
+              "eventTick": 797
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 7560,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "protect",
+            0,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "noDispatch": [
+            "protect",
+            0,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 10,
+            "role": "block",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "secure",
+            "method": "brace",
+            "mate": -1,
+            "target": [
+              -39.57333333333334,
+              -26.88
+            ],
+            "reason": "Left · Brace shield line on the near edge",
+            "inside": 35
+          },
+          {
+            "i": 13,
+            "role": "relay",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "support",
+            "method": "cover",
+            "mate": 10,
+            "target": [
+              -32.53333333333334,
+              -48.64
+            ],
+            "reason": "Left · Cover from behind the line",
+            "inside": 0
+          },
+          {
+            "i": 15,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "screen",
+            "mate": 10,
+            "target": [
+              -24.53333333333334,
+              -26.88
+            ],
+            "reason": "Left · Screen the defensive flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 17,
+            "role": "warden",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "anchor",
+            "mate": 10,
+            "target": [
+              -15.89333333333334,
+              -33.28
+            ],
+            "reason": "Left · Hold flank for counter-charge",
+            "inside": 8
+          }
+        ]
+      },
+      "heldBack": {
+        "tick": 820,
+        "side": 1,
+        "plan": "protect",
+        "focus": 0,
+        "goal": "Left · Hold with support · contact seen at 796, received at 820",
+        "transfers": [],
+        "observed": {
+          "input": "256c7616995de5f9",
+          "contact": {
+            "observed": 796,
+            "received": 820,
+            "source": 15,
+            "engaged": true,
+            "x": -91.76,
+            "z": 7.87,
+            "role": "unknown",
+            "flag": 5
+          },
+          "messages": [
+            {
+              "source": 16,
+              "observed": 800,
+              "arrives": 820,
+              "x": 38.400000000000006,
+              "z": 2.56,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 100,
+              "losses": 0,
+              "eventTick": 797
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 7560,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "protect",
+            0,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "noDispatch": [
+            "protect",
+            0,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 10,
+            "role": "block",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "secure",
+            "method": "brace",
+            "mate": -1,
+            "target": [
+              -39.57333333333334,
+              -26.88
+            ],
+            "reason": "Left · Brace shield line on the near edge",
+            "inside": 35
+          },
+          {
+            "i": 13,
+            "role": "relay",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "support",
+            "method": "cover",
+            "mate": 10,
+            "target": [
+              -32.53333333333334,
+              -48.64
+            ],
+            "reason": "Left · Cover from behind the line",
+            "inside": 0
+          },
+          {
+            "i": 15,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "screen",
+            "mate": 10,
+            "target": [
+              -24.53333333333334,
+              -26.88
+            ],
+            "reason": "Left · Screen the defensive flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 17,
+            "role": "warden",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "anchor",
+            "mate": 10,
+            "target": [
+              -15.89333333333334,
+              -33.28
+            ],
+            "reason": "Left · Hold flank for counter-charge",
+            "inside": 8
+          }
+        ]
+      }
+    },
+    "firstPlan": {
+      "delivered": {
+        "tick": 1620,
+        "side": 1,
+        "plan": "protect",
+        "focus": 1,
+        "goal": "Center · Shorten the exposed line · losses",
+        "transfers": [],
+        "observed": {
+          "input": "a6ce3d713da19b72",
+          "contact": {
+            "observed": 1590,
+            "received": 1620,
+            "source": 19,
+            "engaged": false,
+            "x": 31.6,
+            "z": 7.41,
+            "role": "unknown",
+            "flag": 2
+          },
+          "messages": [
+            {
+              "source": 10,
+              "observed": 1440,
+              "arrives": 1460,
+              "x": -39.57333333333334,
+              "z": -26.88,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 194,
+              "losses": 6,
+              "eventTick": 1439
+            },
+            {
+              "source": 17,
+              "observed": 1460,
+              "arrives": 1480,
+              "x": -15.89333333333334,
+              "z": -33.28,
+              "post": 0,
+              "cause": "withdrawal",
+              "strength": 71,
+              "losses": 29,
+              "eventTick": 1460
+            },
+            {
+              "source": 12,
+              "observed": 1480,
+              "arrives": 1500,
+              "x": 24.462222222222227,
+              "z": 16,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 191,
+              "losses": 9,
+              "eventTick": 1479
+            },
+            {
+              "source": 19,
+              "observed": 1580,
+              "arrives": 1600,
+              "x": 11.093333333333334,
+              "z": 11.52,
+              "post": 0,
+              "cause": "losses",
+              "strength": 81,
+              "losses": 19,
+              "eventTick": 1445
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 6760,
+              "minimum": 251
+            },
+            "held": 0
+          },
+          "choice": [
+            "protect",
+            1,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "protect",
+            1,
+            []
+          ],
+          "noDispatch": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 19,
+            "role": "warden",
+            "slot": 1,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "anchor",
+            "mate": 11,
+            "target": [
+              11.662222222222223,
+              -33.28
+            ],
+            "reason": "Center · Hold flank for counter-charge",
+            "inside": 81
+          },
+          {
+            "i": 16,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 18,
+            "target": [
+              29.01333333333334,
+              -8.96
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 19
+          }
+        ]
+      },
+      "heldBack": {
+        "tick": 1620,
+        "side": 1,
+        "plan": "protect",
+        "focus": 0,
+        "goal": "Left · Shorten the exposed line · contact seen at 1598, received at 1620",
+        "transfers": [],
+        "observed": {
+          "input": "19f3067291b2db58",
+          "contact": {
+            "observed": 1598,
+            "received": 1620,
+            "source": 17,
+            "engaged": true,
+            "x": -14.53,
+            "z": 12.99,
+            "role": "unknown",
+            "flag": 0
+          },
+          "messages": [
+            {
+              "source": 12,
+              "observed": 1520,
+              "arrives": 1540,
+              "x": 24.462222222222227,
+              "z": 16,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 191,
+              "losses": 9,
+              "eventTick": 1519
+            },
+            {
+              "source": 19,
+              "observed": 1580,
+              "arrives": 1600,
+              "x": 11.093333333333334,
+              "z": 11.52,
+              "post": 0,
+              "cause": "losses",
+              "strength": 79,
+              "losses": 21,
+              "eventTick": 1559
+            }
+          ],
+          "public": {
+            "leader": "own",
+            "claims": [
+              1,
+              0
+            ],
+            "contest": {
+              "own": 54,
+              "other": 0,
+              "arrivalWindow": 6780,
+              "minimum": 254
+            },
+            "held": 54
+          },
+          "choice": [
+            "protect",
+            0,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "noDispatch": [
+            "protect",
+            0,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 15,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "screen",
+            "mate": -1,
+            "target": [
+              -24.53333333333334,
+              -26.88
+            ],
+            "reason": "Left · Screen the defensive flank with mounted fire",
+            "inside": 19
+          },
+          {
+            "i": 16,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": 18,
+            "target": [
+              29.01333333333334,
+              -8.96
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 20
+          }
+        ]
+      }
+    },
+    "publicInputs": {
+      "delivered": {
+        "original": [
+          "protect",
+          1,
+          []
+        ],
+        "points": [
+          "protect",
+          1,
+          []
+        ],
+        "possession": [
+          "protect",
+          1,
+          []
+        ],
+        "both": [
+          "protect",
+          1,
+          []
+        ]
+      },
+      "heldBack": {
+        "original": [
+          "protect",
+          0,
+          []
+        ],
+        "points": [
+          "protect",
+          0,
+          []
+        ],
+        "possession": [
+          "protect",
+          0,
+          []
+        ],
+        "both": [
+          "protect",
+          0,
+          []
+        ]
+      }
+    },
+    "firstOrders": {
+      "delivered": {
+        "tick": 1220,
+        "side": 1,
+        "plan": "press",
+        "focus": 2,
+        "goal": "Right · Press the objective · contact seen at 1197, received at 1220",
+        "transfers": [],
+        "observed": {
+          "input": "20ea6464c5cf7525",
+          "contact": {
+            "observed": 1197,
+            "received": 1220,
+            "source": 16,
+            "engaged": false,
+            "x": 79.8,
+            "z": 32.61,
+            "role": "unknown",
+            "flag": 6
+          },
+          "messages": [
+            {
+              "source": 11,
+              "observed": 1100,
+              "arrives": 1120,
+              "x": -9.386666666666668,
+              "z": -26.88,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 190,
+              "losses": 10,
+              "eventTick": 1099
+            },
+            {
+              "source": 19,
+              "observed": 1180,
+              "arrives": 1200,
+              "x": 11.093333333333334,
+              "z": 11.52,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 98,
+              "losses": 2,
+              "eventTick": 1169
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 7160,
+              "minimum": 287
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            2,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "noDispatch": [
+            "press",
+            2,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 12,
+            "role": "block",
+            "slot": 2,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "secure",
+            "method": "push",
+            "mate": -1,
+            "target": [
+              24.462222222222227,
+              16
+            ],
+            "reason": "Right · Advance on the objective",
+            "inside": 175
+          },
+          {
+            "i": 16,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "wing",
+            "method": "screen",
+            "mate": 12,
+            "target": [
+              29.01333333333334,
+              2.56
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 10
+          },
+          {
+            "i": 18,
+            "role": "block",
+            "slot": 2,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "secure",
+            "method": "push",
+            "mate": -1,
+            "target": [
+              33.56444444444445,
+              16
+            ],
+            "reason": "Right · Advance on the objective",
+            "inside": 0
+          }
+        ]
+      },
+      "heldBack": {
+        "tick": 1220,
+        "side": 1,
+        "plan": "press",
+        "focus": 2,
+        "goal": "Right · Press the objective · contact seen at 1197, received at 1220",
+        "transfers": [],
+        "observed": {
+          "input": "d9d67c26f16ecb98",
+          "contact": {
+            "observed": 1197,
+            "received": 1220,
+            "source": 16,
+            "engaged": false,
+            "x": 79.8,
+            "z": 32.61,
+            "role": "unknown",
+            "flag": 6
+          },
+          "messages": [
+            {
+              "source": 15,
+              "observed": 1060,
+              "arrives": 1080,
+              "x": -24.53333333333334,
+              "z": -26.88,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 99,
+              "losses": 1,
+              "eventTick": 1053
+            },
+            {
+              "source": 11,
+              "observed": 1100,
+              "arrives": 1120,
+              "x": -9.386666666666668,
+              "z": -26.88,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 190,
+              "losses": 10,
+              "eventTick": 1099
+            },
+            {
+              "source": 19,
+              "observed": 1180,
+              "arrives": 1200,
+              "x": 11.093333333333334,
+              "z": 11.52,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 98,
+              "losses": 2,
+              "eventTick": 1169
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 7160,
+              "minimum": 289
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            2,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "noDispatch": [
+            "press",
+            2,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 15,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": -1,
+            "target": [
+              -24.000000000000007,
+              -8.96
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 6
+          },
+          {
+            "i": 12,
+            "role": "block",
+            "slot": 2,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "secure",
+            "method": "push",
+            "mate": -1,
+            "target": [
+              24.462222222222227,
+              16
+            ],
+            "reason": "Right · Advance on the objective",
+            "inside": 175
+          },
+          {
+            "i": 16,
+            "role": "outrider",
+            "slot": 2,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "wing",
+            "method": "screen",
+            "mate": 12,
+            "target": [
+              29.01333333333334,
+              2.56
+            ],
+            "reason": "Right · Harass the open flank with mounted fire",
+            "inside": 10
+          },
+          {
+            "i": 18,
+            "role": "block",
+            "slot": 2,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "secure",
+            "method": "push",
+            "mate": -1,
+            "target": [
+              33.56444444444445,
+              16
+            ],
+            "reason": "Right · Advance on the objective",
+            "inside": 0
+          }
+        ]
+      }
+    },
+    "independentlyRemovable": {
+      "delivered": {
+        "tick": 1420,
+        "side": 1,
+        "plan": "press",
+        "focus": 0,
+        "goal": "Left · Press the objective · losses",
+        "transfers": [],
+        "observed": {
+          "input": "8cb9dd42e83c15c8",
+          "contact": {
+            "observed": 1393,
+            "received": 1420,
+            "source": 12,
+            "engaged": true,
+            "x": 43.01,
+            "z": 2.37,
+            "role": "unknown",
+            "flag": 2
+          },
+          "messages": [
+            {
+              "source": 17,
+              "observed": 1400,
+              "arrives": 1420,
+              "x": -15.89333333333334,
+              "z": -33.28,
+              "post": 0,
+              "cause": "losses",
+              "strength": 77,
+              "losses": 23,
+              "eventTick": 1396
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 6960,
+              "minimum": 272
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            0,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "press",
+            0,
+            []
+          ],
+          "noDispatch": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 13,
+            "role": "relay",
+            "slot": 0,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "support",
+            "method": "cover",
+            "mate": -1,
+            "target": [
+              -30.720000000000006,
+              0.6400000000000006
+            ],
+            "reason": "Left · Press forward in ranged support",
+            "inside": 150
+          },
+          {
+            "i": 15,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "wing",
+            "method": "screen",
+            "mate": -1,
+            "target": [
+              -24.320000000000007,
+              2.56
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 3
+          }
+        ]
+      },
+      "heldBack": {
+        "tick": 1420,
+        "side": 1,
+        "plan": "press",
+        "focus": 0,
+        "goal": "Left · Press the objective · pressure",
+        "transfers": [],
+        "observed": {
+          "input": "9031efa0191384dd",
+          "contact": {
+            "observed": 1393,
+            "received": 1420,
+            "source": 12,
+            "engaged": true,
+            "x": 41.85,
+            "z": 2.11,
+            "role": "unknown",
+            "flag": 2
+          },
+          "messages": [
+            {
+              "source": 10,
+              "observed": 1380,
+              "arrives": 1400,
+              "x": -39.57333333333334,
+              "z": -26.88,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 194,
+              "losses": 6,
+              "eventTick": 1379
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 6960,
+              "minimum": 274
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            0,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "press",
+            0,
+            []
+          ],
+          "noDispatch": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 13,
+            "role": "relay",
+            "slot": 0,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "support",
+            "method": "cover",
+            "mate": 10,
+            "target": [
+              -30.720000000000006,
+              0.6400000000000006
+            ],
+            "reason": "Left · Press forward in ranged support",
+            "inside": 150
+          }
+        ]
+      }
+    },
+    "downstream": {
+      "missing": {
+        "tick": 1420,
+        "side": 1,
+        "i": 13
+      },
+      "order": {
+        "i": 13,
+        "role": "relay",
+        "slot": 0,
+        "duty": "press",
+        "tactic": "drive",
+        "task": "support",
+        "method": "cover",
+        "mate": -1,
+        "target": [
+          -30.720000000000006,
+          0.6400000000000006
+        ],
+        "reason": "Left · Press forward in ranged support",
+        "inside": 150
+      },
+      "stop": 2420,
+      "live": "c7d284e86e76c6ad",
+      "alternative": "a6f0b597805d37b5",
+      "start": {
+        "tick": 1420,
+        "metres": 0,
+        "delivered": {
+          "x": -26.63203182856242,
+          "z": -27.204907658894857,
+          "living": 150,
+          "inside": 150,
+          "kills": 21,
+          "shots": 316
+        },
+        "heldBack": {
+          "x": -26.63203182856242,
+          "z": -27.204907658894857,
+          "living": 150,
+          "inside": 150,
+          "kills": 21,
+          "shots": 316
+        }
+      },
+      "firstMotion": 1425,
+      "firstMetre": 1455,
+      "firstShotDifference": 1422,
+      "firstKillDifference": 1459,
+      "firstInsideDifference": 1742,
+      "peak": {
+        "tick": 2320,
+        "metres": 4.041779190763993,
+        "delivered": {
+          "x": -29.664716388561107,
+          "z": -0.9069886498429157,
+          "living": 135,
+          "inside": 135,
+          "kills": 186,
+          "shots": 1677
+        },
+        "heldBack": {
+          "x": -28.884112200291035,
+          "z": -4.8726709528203065,
+          "living": 139,
+          "inside": 139,
+          "kills": 193,
+          "shots": 1638
+        }
+      },
+      "last": {
+        "tick": 2419,
+        "metres": 1.5261463496808099,
+        "delivered": {
+          "x": -29.158829441776984,
+          "z": -3.351613545179781,
+          "living": 135,
+          "inside": 135,
+          "kills": 194,
+          "shots": 1805
+        },
+        "heldBack": {
+          "x": -30.617832212519826,
+          "z": -2.903915437512604,
+          "living": 133,
+          "inside": 133,
+          "kills": 203,
+          "shots": 1786
+        }
+      }
+    }
+  },
+  {
+    "seed": 18100002,
+    "rules": "profiles-v4",
+    "setup": "d1f54cbeda3606df",
+    "ordinary": "78ae98793b5b34ee",
+    "limit": 2420,
+    "source": {
+      "missing": {
+        "tick": 720,
+        "side": 0,
+        "i": 5
+      },
+      "order": {
+        "i": 5,
+        "role": "outrider",
+        "slot": 0,
+        "duty": "protect",
+        "tactic": "near",
+        "task": "wing",
+        "method": "screen",
+        "mate": 0,
+        "target": [
+          -24.53333333333334,
+          26.88
+        ],
+        "reason": "Left · Screen the defensive flank with mounted fire",
+        "inside": 0
+      },
+      "stop": 1320,
+      "live": "f3c55ca430eb07e8",
+      "alternative": "252514deee1a6a4b",
+      "start": {
+        "tick": 720,
+        "metres": 0,
+        "delivered": {
+          "x": -82.07510124206543,
+          "z": 33.42976662635803,
+          "living": 100,
+          "inside": 0,
+          "kills": 0,
+          "shots": 8
+        },
+        "heldBack": {
+          "x": -82.07510124206543,
+          "z": 33.42976662635803,
+          "living": 100,
+          "inside": 0,
+          "kills": 0,
+          "shots": 8
+        }
+      },
+      "firstMotion": 725,
+      "firstMetre": 1295,
+      "firstShotDifference": 960,
+      "firstKillDifference": 1100,
+      "firstInsideDifference": 846,
+      "peak": {
+        "tick": 1315,
+        "metres": 3.224104370350576,
+        "delivered": {
+          "x": -80.32345691680908,
+          "z": 12.128570069745184,
+          "living": 100,
+          "inside": 27,
+          "kills": 8,
+          "shots": 354
+        },
+        "heldBack": {
+          "x": -81.70966439295297,
+          "z": 15.0394595942714,
+          "living": 99,
+          "inside": 22,
+          "kills": 8,
+          "shots": 364
+        }
+      },
+      "last": {
+        "tick": 1319,
+        "metres": 3.224104370350576,
+        "delivered": {
+          "x": -80.32345691680908,
+          "z": 12.128570069745184,
+          "living": 100,
+          "inside": 26,
+          "kills": 8,
+          "shots": 356
+        },
+        "heldBack": {
+          "x": -81.70966439295297,
+          "z": 15.0394595942714,
+          "living": 99,
+          "inside": 22,
+          "kills": 8,
+          "shots": 366
+        }
+      }
+    },
+    "contacts": [
+      {
+        "tick": 820,
+        "information": true,
+        "contact": true,
+        "messages": false,
+        "control": false,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 920,
+        "information": true,
+        "contact": true,
+        "messages": false,
+        "control": false,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 1020,
+        "information": true,
+        "contact": false,
+        "messages": false,
+        "control": true,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 1120,
+        "information": true,
+        "contact": true,
+        "messages": false,
+        "control": false,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 1220,
+        "information": true,
+        "contact": false,
+        "messages": false,
+        "control": false,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 1320,
+        "information": true,
+        "contact": true,
+        "messages": false,
+        "control": true,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 1420,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": false,
+        "orders": true
+      },
+      {
+        "tick": 1520,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 1620,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 1720,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 1820,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 1920,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 2020,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 2120,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 2220,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": false,
+        "orders": false
+      },
+      {
+        "tick": 2320,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      },
+      {
+        "tick": 2420,
+        "information": true,
+        "contact": true,
+        "messages": true,
+        "control": true,
+        "plan": true,
+        "orders": true
+      }
+    ],
+    "immediate": {
+      "delivered": {
+        "tick": 820,
+        "side": 1,
+        "plan": "protect",
+        "focus": 0,
+        "goal": "Left · Hold with support · contact seen at 796, received at 820",
+        "transfers": [],
+        "observed": {
+          "input": "411e5a8475b05b56",
+          "contact": {
+            "observed": 796,
+            "received": 820,
+            "source": 15,
+            "engaged": true,
+            "x": -91.6,
+            "z": 11.11,
+            "role": "unknown",
+            "flag": 5
+          },
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 7560,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "protect",
+            0,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 10,
+            "role": "block",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "secure",
+            "method": "brace",
+            "mate": -1,
+            "target": [
+              -39.57333333333334,
+              -26.88
+            ],
+            "reason": "Left · Brace shield line on the near edge",
+            "inside": 41
+          },
+          {
+            "i": 13,
+            "role": "relay",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "support",
+            "method": "cover",
+            "mate": 10,
+            "target": [
+              -32.53333333333334,
+              -48.64
+            ],
+            "reason": "Left · Cover from behind the line",
+            "inside": 0
+          },
+          {
+            "i": 15,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "screen",
+            "mate": 10,
+            "target": [
+              -24.53333333333334,
+              -26.88
+            ],
+            "reason": "Left · Screen the defensive flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 17,
+            "role": "warden",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "anchor",
+            "mate": 10,
+            "target": [
+              -15.89333333333334,
+              -33.28
+            ],
+            "reason": "Left · Hold flank for counter-charge",
+            "inside": 25
+          }
+        ]
+      },
+      "heldBack": {
+        "tick": 820,
+        "side": 1,
+        "plan": "protect",
+        "focus": 0,
+        "goal": "Left · Hold with support · contact seen at 796, received at 820",
+        "transfers": [],
+        "observed": {
+          "input": "ddca0af0a7b053dd",
+          "contact": {
+            "observed": 796,
+            "received": 820,
+            "source": 15,
+            "engaged": true,
+            "x": -91.6,
+            "z": 11.09,
+            "role": "unknown",
+            "flag": 5
+          },
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 7560,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "protect",
+            0,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 10,
+            "role": "block",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "secure",
+            "method": "brace",
+            "mate": -1,
+            "target": [
+              -39.57333333333334,
+              -26.88
+            ],
+            "reason": "Left · Brace shield line on the near edge",
+            "inside": 41
+          },
+          {
+            "i": 13,
+            "role": "relay",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "support",
+            "method": "cover",
+            "mate": 10,
+            "target": [
+              -32.53333333333334,
+              -48.64
+            ],
+            "reason": "Left · Cover from behind the line",
+            "inside": 0
+          },
+          {
+            "i": 15,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "screen",
+            "mate": 10,
+            "target": [
+              -24.53333333333334,
+              -26.88
+            ],
+            "reason": "Left · Screen the defensive flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 17,
+            "role": "warden",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "anchor",
+            "mate": 10,
+            "target": [
+              -15.89333333333334,
+              -33.28
+            ],
+            "reason": "Left · Hold flank for counter-charge",
+            "inside": 25
+          }
+        ]
+      }
+    },
+    "firstPlan": {
+      "delivered": {
+        "tick": 1520,
+        "side": 1,
+        "plan": "press",
+        "focus": 1,
+        "goal": "Center · Press the objective · losses",
+        "transfers": [],
+        "observed": {
+          "input": "f570d438c43e8e40",
+          "contact": {
+            "observed": 1475,
+            "received": 1500,
+            "source": 14,
+            "engaged": true,
+            "x": -15.86,
+            "z": 5.11,
+            "role": "unknown",
+            "flag": 0
+          },
+          "messages": [
+            {
+              "source": 17,
+              "observed": 1380,
+              "arrives": 1400,
+              "x": -15.89333333333334,
+              "z": -33.28,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 93,
+              "losses": 7,
+              "eventTick": 1373
+            },
+            {
+              "source": 16,
+              "observed": 1400,
+              "arrives": 1420,
+              "x": 29.01333333333334,
+              "z": 2.56,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 98,
+              "losses": 2,
+              "eventTick": 1399
+            },
+            {
+              "source": 11,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": -9.386666666666668,
+              "z": -26.88,
+              "post": 0,
+              "cause": "losses",
+              "strength": 141,
+              "losses": 59,
+              "eventTick": 1497
+            },
+            {
+              "source": 15,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": -24.53333333333334,
+              "z": -26.88,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 95,
+              "losses": 5,
+              "eventTick": 1498
+            },
+            {
+              "source": 19,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": 11.093333333333334,
+              "z": 11.52,
+              "post": 0,
+              "cause": "losses",
+              "strength": 78,
+              "losses": 22,
+              "eventTick": 1498
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 97,
+              "other": 0,
+              "arrivalWindow": 6880,
+              "minimum": 275
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            1,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "press",
+            1,
+            []
+          ],
+          "noDispatch": [
+            "press",
+            1,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 14,
+            "role": "relay",
+            "slot": 1,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "support",
+            "method": "cover",
+            "mate": -1,
+            "target": [
+              0,
+              0.6400000000000006
+            ],
+            "reason": "Center · Press forward in ranged support",
+            "inside": 142
+          }
+        ]
+      },
+      "heldBack": {
+        "tick": 1520,
+        "side": 1,
+        "plan": "continue",
+        "focus": -1,
+        "goal": "Keep the current assignments",
+        "transfers": [],
+        "observed": {
+          "input": "1d79132ff16c8356",
+          "contact": {
+            "observed": 1475,
+            "received": 1500,
+            "source": 14,
+            "engaged": true,
+            "x": -9.49,
+            "z": 5.93,
+            "role": "unknown",
+            "flag": 4
+          },
+          "messages": [
+            {
+              "source": 17,
+              "observed": 1380,
+              "arrives": 1400,
+              "x": -15.89333333333334,
+              "z": -33.28,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 93,
+              "losses": 7,
+              "eventTick": 1371
+            },
+            {
+              "source": 16,
+              "observed": 1400,
+              "arrives": 1420,
+              "x": 29.01333333333334,
+              "z": 2.56,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 98,
+              "losses": 2,
+              "eventTick": 1399
+            },
+            {
+              "source": 11,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": -9.386666666666668,
+              "z": -26.88,
+              "post": 0,
+              "cause": "losses",
+              "strength": 143,
+              "losses": 57,
+              "eventTick": 1478
+            },
+            {
+              "source": 12,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": 24.462222222222227,
+              "z": 16,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 193,
+              "losses": 7,
+              "eventTick": 1499
+            },
+            {
+              "source": 19,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": 11.093333333333334,
+              "z": 11.52,
+              "post": 0,
+              "cause": "losses",
+              "strength": 83,
+              "losses": 17,
+              "eventTick": 1391
+            }
+          ],
+          "public": {
+            "leader": "own",
+            "claims": [
+              1,
+              0
+            ],
+            "contest": {
+              "own": 200,
+              "other": 0,
+              "arrivalWindow": 6880,
+              "minimum": 272
+            },
+            "held": 20
+          },
+          "choice": [
+            "continue",
+            -1,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "noDispatch": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "orders": []
+      }
+    },
+    "publicInputs": {
+      "delivered": {
+        "original": [
+          "press",
+          1,
+          []
+        ],
+        "points": [
+          "press",
+          1,
+          []
+        ],
+        "possession": [
+          "continue",
+          -1,
+          []
+        ],
+        "both": [
+          "continue",
+          -1,
+          []
+        ]
+      },
+      "heldBack": {
+        "original": [
+          "continue",
+          -1,
+          []
+        ],
+        "points": [
+          "continue",
+          -1,
+          []
+        ],
+        "possession": [
+          "press",
+          1,
+          []
+        ],
+        "both": [
+          "press",
+          1,
+          []
+        ]
+      }
+    },
+    "firstOrders": {
+      "delivered": {
+        "tick": 1420,
+        "side": 1,
+        "plan": "continue",
+        "focus": -1,
+        "goal": "Keep the current assignments",
+        "transfers": [],
+        "observed": {
+          "input": "75d737d864130e48",
+          "contact": {
+            "observed": 1393,
+            "received": 1420,
+            "source": 12,
+            "engaged": true,
+            "x": 40.36,
+            "z": 6.34,
+            "role": "unknown",
+            "flag": 9
+          },
+          "messages": [
+            {
+              "source": 17,
+              "observed": 1380,
+              "arrives": 1400,
+              "x": -15.89333333333334,
+              "z": -33.28,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 93,
+              "losses": 7,
+              "eventTick": 1373
+            },
+            {
+              "source": 16,
+              "observed": 1400,
+              "arrives": 1420,
+              "x": 29.01333333333334,
+              "z": 2.56,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 98,
+              "losses": 2,
+              "eventTick": 1399
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 97,
+              "other": 0,
+              "arrivalWindow": 6980,
+              "minimum": 280
+            },
+            "held": 0
+          },
+          "choice": [
+            "continue",
+            -1,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "noDispatch": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "orders": []
+      },
+      "heldBack": {
+        "tick": 1420,
+        "side": 1,
+        "plan": "continue",
+        "focus": -1,
+        "goal": "Keep the current assignments",
+        "transfers": [],
+        "observed": {
+          "input": "d93729e6d0ce96d2",
+          "contact": {
+            "observed": 1393,
+            "received": 1420,
+            "source": 12,
+            "engaged": true,
+            "x": 42.33,
+            "z": 4.45,
+            "role": "unknown",
+            "flag": 9
+          },
+          "messages": [
+            {
+              "source": 17,
+              "observed": 1380,
+              "arrives": 1400,
+              "x": -15.89333333333334,
+              "z": -33.28,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 93,
+              "losses": 7,
+              "eventTick": 1371
+            },
+            {
+              "source": 16,
+              "observed": 1400,
+              "arrives": 1420,
+              "x": 29.01333333333334,
+              "z": 2.56,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 98,
+              "losses": 2,
+              "eventTick": 1399
+            }
+          ],
+          "public": {
+            "leader": "own",
+            "claims": [
+              1,
+              0
+            ],
+            "contest": {
+              "own": 109,
+              "other": 0,
+              "arrivalWindow": 6980,
+              "minimum": 275
+            },
+            "held": 12
+          },
+          "choice": [
+            "continue",
+            -1,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "noDispatch": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 15,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "sweep",
+            "task": "wing",
+            "method": "screen",
+            "mate": -1,
+            "target": [
+              -24.000000000000007,
+              -8.96
+            ],
+            "reason": "Left · Harass the open flank with mounted fire",
+            "inside": 0
+          }
+        ]
+      }
+    },
+    "independentlyRemovable": {
+      "delivered": {
+        "tick": 1520,
+        "side": 1,
+        "plan": "press",
+        "focus": 1,
+        "goal": "Center · Press the objective · losses",
+        "transfers": [],
+        "observed": {
+          "input": "f570d438c43e8e40",
+          "contact": {
+            "observed": 1475,
+            "received": 1500,
+            "source": 14,
+            "engaged": true,
+            "x": -15.86,
+            "z": 5.11,
+            "role": "unknown",
+            "flag": 0
+          },
+          "messages": [
+            {
+              "source": 17,
+              "observed": 1380,
+              "arrives": 1400,
+              "x": -15.89333333333334,
+              "z": -33.28,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 93,
+              "losses": 7,
+              "eventTick": 1373
+            },
+            {
+              "source": 16,
+              "observed": 1400,
+              "arrives": 1420,
+              "x": 29.01333333333334,
+              "z": 2.56,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 98,
+              "losses": 2,
+              "eventTick": 1399
+            },
+            {
+              "source": 11,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": -9.386666666666668,
+              "z": -26.88,
+              "post": 0,
+              "cause": "losses",
+              "strength": 141,
+              "losses": 59,
+              "eventTick": 1497
+            },
+            {
+              "source": 15,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": -24.53333333333334,
+              "z": -26.88,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 95,
+              "losses": 5,
+              "eventTick": 1498
+            },
+            {
+              "source": 19,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": 11.093333333333334,
+              "z": 11.52,
+              "post": 0,
+              "cause": "losses",
+              "strength": 78,
+              "losses": 22,
+              "eventTick": 1498
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 97,
+              "other": 0,
+              "arrivalWindow": 6880,
+              "minimum": 275
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            1,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "press",
+            1,
+            []
+          ],
+          "noDispatch": [
+            "press",
+            1,
+            []
+          ],
+          "eta": []
+        },
+        "orders": [
+          {
+            "i": 14,
+            "role": "relay",
+            "slot": 1,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "support",
+            "method": "cover",
+            "mate": -1,
+            "target": [
+              0,
+              0.6400000000000006
+            ],
+            "reason": "Center · Press forward in ranged support",
+            "inside": 142
+          }
+        ]
+      },
+      "heldBack": {
+        "tick": 1520,
+        "side": 1,
+        "plan": "continue",
+        "focus": -1,
+        "goal": "Keep the current assignments",
+        "transfers": [],
+        "observed": {
+          "input": "1d79132ff16c8356",
+          "contact": {
+            "observed": 1475,
+            "received": 1500,
+            "source": 14,
+            "engaged": true,
+            "x": -9.49,
+            "z": 5.93,
+            "role": "unknown",
+            "flag": 4
+          },
+          "messages": [
+            {
+              "source": 17,
+              "observed": 1380,
+              "arrives": 1400,
+              "x": -15.89333333333334,
+              "z": -33.28,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 93,
+              "losses": 7,
+              "eventTick": 1371
+            },
+            {
+              "source": 16,
+              "observed": 1400,
+              "arrives": 1420,
+              "x": 29.01333333333334,
+              "z": 2.56,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 98,
+              "losses": 2,
+              "eventTick": 1399
+            },
+            {
+              "source": 11,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": -9.386666666666668,
+              "z": -26.88,
+              "post": 0,
+              "cause": "losses",
+              "strength": 143,
+              "losses": 57,
+              "eventTick": 1478
+            },
+            {
+              "source": 12,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": 24.462222222222227,
+              "z": 16,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 193,
+              "losses": 7,
+              "eventTick": 1499
+            },
+            {
+              "source": 19,
+              "observed": 1500,
+              "arrives": 1520,
+              "x": 11.093333333333334,
+              "z": 11.52,
+              "post": 0,
+              "cause": "losses",
+              "strength": 83,
+              "losses": 17,
+              "eventTick": 1391
+            }
+          ],
+          "public": {
+            "leader": "own",
+            "claims": [
+              1,
+              0
+            ],
+            "contest": {
+              "own": 200,
+              "other": 0,
+              "arrivalWindow": 6880,
+              "minimum": 272
+            },
+            "held": 20
+          },
+          "choice": [
+            "continue",
+            -1,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "noDispatch": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "orders": []
+      }
+    },
+    "downstream": {
+      "missing": {
+        "tick": 1520,
+        "side": 1,
+        "i": 14
+      },
+      "order": {
+        "i": 14,
+        "role": "relay",
+        "slot": 1,
+        "duty": "press",
+        "tactic": "drive",
+        "task": "support",
+        "method": "cover",
+        "mate": -1,
+        "target": [
+          0,
+          0.6400000000000006
+        ],
+        "reason": "Center · Press forward in ranged support",
+        "inside": 142
+      },
+      "stop": 2320,
+      "live": "f3c55ca430eb07e8",
+      "alternative": "16b80879eb86ef5b",
+      "start": {
+        "tick": 1520,
+        "metres": 0,
+        "delivered": {
+          "x": -7.921790686885262,
+          "z": -24.38829133208369,
+          "living": 142,
+          "inside": 142,
+          "kills": 88,
+          "shots": 871
+        },
+        "heldBack": {
+          "x": -7.921790686885262,
+          "z": -24.38829133208369,
+          "living": 142,
+          "inside": 142,
+          "kills": 88,
+          "shots": 871
+        }
+      },
+      "firstMotion": 1525,
+      "firstMetre": 1775,
+      "firstShotDifference": 1529,
+      "firstKillDifference": 1544,
+      "firstInsideDifference": 1617,
+      "peak": {
+        "tick": 2315,
+        "metres": 17.915542490251838,
+        "delivered": {
+          "x": -8.216017513426843,
+          "z": -27.13847811587222,
+          "living": 111,
+          "inside": 111,
+          "kills": 177,
+          "shots": 1521
+        },
+        "heldBack": {
+          "x": -13.013186654197835,
+          "z": -44.39981731521749,
+          "living": 107,
+          "inside": 107,
+          "kills": 131,
+          "shots": 1238
+        }
+      },
+      "last": {
+        "tick": 2319,
+        "metres": 17.915542490251838,
+        "delivered": {
+          "x": -8.216017513426843,
+          "z": -27.13847811587222,
+          "living": 111,
+          "inside": 111,
+          "kills": 179,
+          "shots": 1522
+        },
+        "heldBack": {
+          "x": -13.013186654197835,
+          "z": -44.39981731521749,
+          "living": 107,
+          "inside": 107,
+          "kills": 131,
+          "shots": 1244
+        }
+      }
+    }
+  }
+]

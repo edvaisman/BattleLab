@@ -10,6 +10,7 @@ import { MissionRules } from './v3/mission.js';
 import { resultText } from './v3/objective.js';
 import { digestState } from './digest.js';
 import {
+  usesArmyOrder, isProfileRules,
   FORMATION_TEMPLATES,
   validateScenario,
   UNIT_BY_NUMERIC_ID,
@@ -76,6 +77,8 @@ export class BattleSimulation {
 
   // --- Tier 2: Tactical Steering & Bit-Packed Identity ---
   readonly steeringMeta: Float32Array; // [goalX, goalZ, desiredSpeed, stateFlags]
+  /** A formation offset is sufficient to recover the team-stable person key. */
+  private readonly crowdOffsets?: Int32Array;
   readonly identityPacked: Uint32Array; // packed army/unit/formation/variant/lifecycle
 
   // --- Tier 3: Combat, Fatigue & AI ---
@@ -182,6 +185,18 @@ export class BattleSimulation {
     this.occupant = new Int32Array(Math.max(...this.deployment.formations.map((f) => f.count)));
 
     this.spawnFormations();
+    if (isProfileRules(this.scenario.mission?.commandRules)) {
+      // A then B, preserving within-team order. A different listing must
+      // not change the direction used to separate two coincident people.
+      this.crowdOffsets = new Int32Array(fCount);
+      let next = 0;
+      for (const side of [0, 1])
+        for (const f of this.formations) {
+          if (f.armyId !== side) continue;
+          this.crowdOffsets[f.index] = next - f.startAgentIdx;
+          next += f.initialCount;
+        }
+    }
     if (this.scenario.mission) this.mission = new MissionRules(this, this.scenario.mission);
     this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount, this.mission?.carried);
 
@@ -209,7 +224,7 @@ export class BattleSimulation {
         shape: fp.shape,
         stance: fp.stance,
         startAgentIdx: start,
-        ...(this.scenario.mission?.scoring ? { contest: { ordinal, drawStart } } : {}),
+        ...(usesArmyOrder(this.scenario.mission) ? { contest: { ordinal, drawStart } } : {}),
         initialCount: fp.count,
         aliveCount: fp.count,
         routingCount: 0,
@@ -1235,7 +1250,8 @@ export class BattleSimulation {
                 corrZ += dz * invD * overlap;
               } else {
                 // Deterministic micro-nudge to resolve exact overlap
-                const ang = (((i * 2654435761) >>> 0) % 360) * (Math.PI / 180);
+                const key = i + (this.crowdOffsets?.[fIdx] ?? 0);
+                const ang = (((key * 2654435761) >>> 0) % 360) * (Math.PI / 180);
                 corrX += Math.cos(ang) * 0.25;
                 corrZ += Math.sin(ang) * 0.25;
               }

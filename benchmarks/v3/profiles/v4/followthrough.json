@@ -1,0 +1,2285 @@
+{
+  "league": {
+    "field": "profiles-v4",
+    "stage": "league",
+    "groups": {
+      "balanced": {
+        "formations": 320,
+        "noAction": 0,
+        "idlePeak": 40,
+        "longWithdrawal": 31,
+        "withdrawalAtEnd": 0,
+        "wing": 736,
+        "wingNoContact": 2
+      },
+      "daring": {
+        "formations": 320,
+        "noAction": 0,
+        "idlePeak": 0,
+        "longWithdrawal": 25,
+        "withdrawalAtEnd": 0,
+        "wing": 664,
+        "wingNoContact": 1
+      },
+      "disciplined": {
+        "formations": 320,
+        "noAction": 0,
+        "idlePeak": 20,
+        "longWithdrawal": 34,
+        "withdrawalAtEnd": 1,
+        "wing": 747,
+        "wingNoContact": 2
+      },
+      "maneuvering": {
+        "formations": 320,
+        "noAction": 0,
+        "idlePeak": 0,
+        "longWithdrawal": 34,
+        "withdrawalAtEnd": 2,
+        "wing": 748,
+        "wingNoContact": 1
+      },
+      "economical": {
+        "formations": 320,
+        "noAction": 0,
+        "idlePeak": 20,
+        "longWithdrawal": 38,
+        "withdrawalAtEnd": 2,
+        "wing": 676,
+        "wingNoContact": 2
+      }
+    },
+    "membership": {
+      "openingReserves": 320,
+      "reassigned": 218,
+      "active": 213,
+      "fromRecovery": 17
+    },
+    "viaReserve": [
+      {
+        "game": "18100000_economical-v1_balanced-v1",
+        "side": 1,
+        "tick": 4920,
+        "prior": 2,
+        "unit": 12,
+        "from": -1,
+        "reserveSince": 4900,
+        "to": 1
+      },
+      {
+        "game": "18100002_balanced-v1_economical-v1",
+        "side": 1,
+        "tick": 5320,
+        "prior": 0,
+        "unit": 10,
+        "from": -1,
+        "reserveSince": 5240,
+        "to": 1
+      },
+      {
+        "game": "18100003_balanced-v1_economical-v1",
+        "side": 0,
+        "tick": 2920,
+        "prior": 2,
+        "unit": 8,
+        "from": -1,
+        "reserveSince": 2880,
+        "to": 1
+      },
+      {
+        "game": "18100000_maneuvering-v1_economical-v1",
+        "side": 0,
+        "tick": 4320,
+        "prior": 2,
+        "unit": 2,
+        "from": -1,
+        "reserveSince": 4220,
+        "to": 0
+      },
+      {
+        "game": "18100000_economical-v1_maneuvering-v1",
+        "side": 0,
+        "tick": 4020,
+        "prior": 2,
+        "unit": 2,
+        "from": -1,
+        "reserveSince": 4000,
+        "to": 1
+      }
+    ],
+    "moves": {
+      "active": {
+        "partial": 3,
+        "already present": 193,
+        "missed": 14,
+        "engagedDuringMiss": 14,
+        "nextTimelyArrival": 0,
+        "sameCommanderNextEntry": 2,
+        "nextOrder": 14,
+        "arrived": 3
+      },
+      "reserve": {
+        "arrived": 161,
+        "missed": 151,
+        "engagedDuringMiss": 0,
+        "nextTimelyArrival": 143,
+        "sameCommanderNextEntry": 151,
+        "nextOrder": 151,
+        "partial": 8,
+        "already present": 17
+      }
+    },
+    "longest": {
+      "balanced": {
+        "game": "18100000_balanced-v1_disciplined-v1",
+        "formation": "side0_9",
+        "ticks": 2100,
+        "start": 3199,
+        "end": 5298,
+        "samples": [
+          {
+            "tick": 3220,
+            "x": 16.65,
+            "z": 12.74,
+            "people": 178,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.79,
+            "stress": 0.88,
+            "inside": 178
+          },
+          {
+            "tick": 3320,
+            "x": 16.85,
+            "z": 15.45,
+            "people": 162,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.85,
+            "stress": 0.99,
+            "inside": 162
+          },
+          {
+            "tick": 3420,
+            "x": 16.26,
+            "z": 17.19,
+            "people": 153,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.88,
+            "stress": 0.99,
+            "inside": 153
+          },
+          {
+            "tick": 3520,
+            "x": 16.4,
+            "z": 19.61,
+            "people": 139,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.9,
+            "stress": 0.99,
+            "inside": 139
+          },
+          {
+            "tick": 3620,
+            "x": 17.86,
+            "z": 22.52,
+            "people": 128,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.89,
+            "stress": 0.99,
+            "inside": 128
+          },
+          {
+            "tick": 3720,
+            "x": 20.1,
+            "z": 25.61,
+            "people": 117,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.89,
+            "stress": 0.99,
+            "inside": 117
+          },
+          {
+            "tick": 3820,
+            "x": 22.42,
+            "z": 27.8,
+            "people": 113,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.92,
+            "stress": 0.99,
+            "inside": 113
+          },
+          {
+            "tick": 3920,
+            "x": 24.71,
+            "z": 29.43,
+            "people": 103,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.94,
+            "stress": 0.99,
+            "inside": 103
+          },
+          {
+            "tick": 4020,
+            "x": 26.11,
+            "z": 31.56,
+            "people": 98,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.96,
+            "stress": 0.99,
+            "inside": 98
+          },
+          {
+            "tick": 4120,
+            "x": 26.78,
+            "z": 33.52,
+            "people": 93,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.99,
+            "inside": 93
+          },
+          {
+            "tick": 4220,
+            "x": 26.95,
+            "z": 36.32,
+            "people": 86,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.98,
+            "stress": 0.99,
+            "inside": 86
+          },
+          {
+            "tick": 4320,
+            "x": 27.62,
+            "z": 39.13,
+            "people": 80,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.99,
+            "inside": 80
+          },
+          {
+            "tick": 4420,
+            "x": 28.59,
+            "z": 42.06,
+            "people": 75,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.98,
+            "stress": 0.99,
+            "inside": 75
+          },
+          {
+            "tick": 4520,
+            "x": 29.8,
+            "z": 45.44,
+            "people": 70,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.99,
+            "inside": 70
+          },
+          {
+            "tick": 4620,
+            "x": 31.65,
+            "z": 48.7,
+            "people": 69,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.96,
+            "stress": 0.99,
+            "inside": 65
+          },
+          {
+            "tick": 4720,
+            "x": 34.08,
+            "z": 52.6,
+            "people": 67,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.94,
+            "stress": 0.97,
+            "inside": 39
+          },
+          {
+            "tick": 4820,
+            "x": 34.84,
+            "z": 56.85,
+            "people": 66,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.92,
+            "stress": 0.86,
+            "inside": 12
+          },
+          {
+            "tick": 4920,
+            "x": 35.96,
+            "z": 61.51,
+            "people": 65,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.89,
+            "stress": 0.77,
+            "inside": 5
+          },
+          {
+            "tick": 5020,
+            "x": 35.41,
+            "z": 65.82,
+            "people": 65,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.86,
+            "stress": 0.81,
+            "inside": 5
+          },
+          {
+            "tick": 5120,
+            "x": 35.86,
+            "z": 71.91,
+            "people": 62,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.82,
+            "stress": 0.77,
+            "inside": 2
+          },
+          {
+            "tick": 5220,
+            "x": 35.04,
+            "z": 78.25,
+            "people": 61,
+            "intent": "recover",
+            "kills": 7,
+            "fired": 0,
+            "energy": 0.78,
+            "stress": 0.7,
+            "inside": 0
+          }
+        ],
+        "messages": [
+          [
+            3160,
+            3180,
+            "pressure"
+          ],
+          [
+            3560,
+            3580,
+            "losses"
+          ],
+          [
+            3960,
+            3980,
+            "losses"
+          ],
+          [
+            4360,
+            4380,
+            "losses"
+          ],
+          [
+            4760,
+            4780,
+            "pressure"
+          ],
+          [
+            5160,
+            5180,
+            "pressure"
+          ]
+        ],
+        "nextIntent": "contest",
+        "nextPopulation": 60,
+        "finalKills": 19
+      },
+      "daring": {
+        "game": "18100003_economical-v1_daring-v1",
+        "formation": "side1_3",
+        "ticks": 2440,
+        "start": 2863,
+        "end": 5302,
+        "samples": [
+          {
+            "tick": 2920,
+            "x": 36.12,
+            "z": 2.79,
+            "people": 122,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.66,
+            "stress": 0.99,
+            "inside": 122
+          },
+          {
+            "tick": 3020,
+            "x": 36.8,
+            "z": 1.67,
+            "people": 110,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.78,
+            "stress": 0.99,
+            "inside": 110
+          },
+          {
+            "tick": 3120,
+            "x": 37.16,
+            "z": 0.38,
+            "people": 105,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.87,
+            "stress": 0.99,
+            "inside": 105
+          },
+          {
+            "tick": 3220,
+            "x": 37.62,
+            "z": -1.19,
+            "people": 102,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.93,
+            "stress": 0.99,
+            "inside": 102
+          },
+          {
+            "tick": 3320,
+            "x": 36.94,
+            "z": -3.27,
+            "people": 100,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.95,
+            "stress": 0.9,
+            "inside": 100
+          },
+          {
+            "tick": 3420,
+            "x": 37.54,
+            "z": -6,
+            "people": 98,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.94,
+            "stress": 0.92,
+            "inside": 98
+          },
+          {
+            "tick": 3520,
+            "x": 40.01,
+            "z": -8.78,
+            "people": 95,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.94,
+            "stress": 0.92,
+            "inside": 95
+          },
+          {
+            "tick": 3620,
+            "x": 42.35,
+            "z": -11.99,
+            "people": 91,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.96,
+            "stress": 0.92,
+            "inside": 91
+          },
+          {
+            "tick": 3720,
+            "x": 45.25,
+            "z": -14.41,
+            "people": 86,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.96,
+            "stress": 0.95,
+            "inside": 86
+          },
+          {
+            "tick": 3820,
+            "x": 47.73,
+            "z": -16.81,
+            "people": 82,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.91,
+            "inside": 82
+          },
+          {
+            "tick": 3920,
+            "x": 48.29,
+            "z": -20.21,
+            "people": 81,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.94,
+            "inside": 81
+          },
+          {
+            "tick": 4020,
+            "x": 48.73,
+            "z": -23.72,
+            "people": 79,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.98,
+            "inside": 79
+          },
+          {
+            "tick": 4120,
+            "x": 49.7,
+            "z": -26.95,
+            "people": 76,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.99,
+            "inside": 75
+          },
+          {
+            "tick": 4220,
+            "x": 51.08,
+            "z": -29.87,
+            "people": 70,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.99,
+            "inside": 65
+          },
+          {
+            "tick": 4320,
+            "x": 53.95,
+            "z": -31.27,
+            "people": 65,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.99,
+            "inside": 41
+          },
+          {
+            "tick": 4420,
+            "x": 56.15,
+            "z": -32.42,
+            "people": 63,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.99,
+            "inside": 23
+          },
+          {
+            "tick": 4520,
+            "x": 56.9,
+            "z": -34.44,
+            "people": 59,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.99,
+            "inside": 16
+          },
+          {
+            "tick": 4620,
+            "x": 56.64,
+            "z": -37.8,
+            "people": 55,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.99,
+            "inside": 6
+          },
+          {
+            "tick": 4720,
+            "x": 56.02,
+            "z": -41.3,
+            "people": 55,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.98,
+            "stress": 0.99,
+            "inside": 1
+          },
+          {
+            "tick": 4820,
+            "x": 57.11,
+            "z": -44.42,
+            "people": 53,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.96,
+            "inside": 0
+          },
+          {
+            "tick": 4920,
+            "x": 58.91,
+            "z": -46.77,
+            "people": 52,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.98,
+            "inside": 0
+          },
+          {
+            "tick": 5020,
+            "x": 58.73,
+            "z": -50.06,
+            "people": 49,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 5120,
+            "x": 59.47,
+            "z": -53.84,
+            "people": 47,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.97,
+            "inside": 0
+          },
+          {
+            "tick": 5220,
+            "x": 59.41,
+            "z": -58.15,
+            "people": 47,
+            "intent": "recover",
+            "kills": 10,
+            "fired": 0,
+            "energy": 0.96,
+            "stress": 0.9,
+            "inside": 0
+          }
+        ],
+        "messages": [
+          [
+            3120,
+            3140,
+            "losses"
+          ],
+          [
+            3520,
+            3540,
+            "pressure"
+          ],
+          [
+            3920,
+            3940,
+            "pressure"
+          ],
+          [
+            4320,
+            4340,
+            "losses"
+          ],
+          [
+            4720,
+            4740,
+            "pressure"
+          ],
+          [
+            5120,
+            5140,
+            "pressure"
+          ]
+        ],
+        "nextIntent": "contest",
+        "nextPopulation": 46,
+        "finalKills": 17
+      },
+      "disciplined": {
+        "game": "18100002_maneuvering-v1_disciplined-v1",
+        "formation": "side1_1",
+        "ticks": 1740,
+        "start": 4191,
+        "end": 5930,
+        "samples": [
+          {
+            "tick": 4220,
+            "x": -30.65,
+            "z": -5.17,
+            "people": 85,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.95,
+            "stress": 0.99,
+            "inside": 85
+          },
+          {
+            "tick": 4320,
+            "x": -31.79,
+            "z": -7.86,
+            "people": 78,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.96,
+            "stress": 0.99,
+            "inside": 78
+          },
+          {
+            "tick": 4420,
+            "x": -34.48,
+            "z": -10.7,
+            "people": 74,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.95,
+            "stress": 0.99,
+            "inside": 74
+          },
+          {
+            "tick": 4520,
+            "x": -33.48,
+            "z": -13.14,
+            "people": 66,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.94,
+            "stress": 0.99,
+            "inside": 66
+          },
+          {
+            "tick": 4620,
+            "x": -35.28,
+            "z": -16.28,
+            "people": 60,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.99,
+            "inside": 60
+          },
+          {
+            "tick": 4720,
+            "x": -37.89,
+            "z": -19.25,
+            "people": 55,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.99,
+            "inside": 55
+          },
+          {
+            "tick": 4820,
+            "x": -39.34,
+            "z": -22.93,
+            "people": 53,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.96,
+            "stress": 0.99,
+            "inside": 53
+          },
+          {
+            "tick": 4920,
+            "x": -41.17,
+            "z": -26.51,
+            "people": 51,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.96,
+            "stress": 0.99,
+            "inside": 51
+          },
+          {
+            "tick": 5020,
+            "x": -43.53,
+            "z": -30.1,
+            "people": 47,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.94,
+            "stress": 0.96,
+            "inside": 47
+          },
+          {
+            "tick": 5120,
+            "x": -45.2,
+            "z": -33.9,
+            "people": 45,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.93,
+            "stress": 0.99,
+            "inside": 45
+          },
+          {
+            "tick": 5220,
+            "x": -47.27,
+            "z": -36.99,
+            "people": 44,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.93,
+            "stress": 0.98,
+            "inside": 41
+          },
+          {
+            "tick": 5320,
+            "x": -49.37,
+            "z": -39.8,
+            "people": 43,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.94,
+            "stress": 0.98,
+            "inside": 27
+          },
+          {
+            "tick": 5420,
+            "x": -51.9,
+            "z": -43.2,
+            "people": 42,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.91,
+            "stress": 0.95,
+            "inside": 3
+          },
+          {
+            "tick": 5520,
+            "x": -55.14,
+            "z": -46.23,
+            "people": 41,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.88,
+            "stress": 0.94,
+            "inside": 0
+          },
+          {
+            "tick": 5620,
+            "x": -59.23,
+            "z": -48.37,
+            "people": 40,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.84,
+            "stress": 0.93,
+            "inside": 0
+          },
+          {
+            "tick": 5720,
+            "x": -63.75,
+            "z": -49.6,
+            "people": 39,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.81,
+            "stress": 0.62,
+            "inside": 0
+          },
+          {
+            "tick": 5820,
+            "x": -67.28,
+            "z": -50.13,
+            "people": 39,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.84,
+            "stress": 0.5,
+            "inside": 0
+          },
+          {
+            "tick": 5920,
+            "x": -72.26,
+            "z": -49.37,
+            "people": 39,
+            "intent": "recover",
+            "kills": 18,
+            "fired": 0,
+            "energy": 0.83,
+            "stress": 0.13,
+            "inside": 0
+          }
+        ],
+        "messages": [
+          [
+            4140,
+            4160,
+            "losses"
+          ],
+          [
+            4540,
+            4560,
+            "losses"
+          ],
+          [
+            4940,
+            4960,
+            "pressure"
+          ],
+          [
+            5340,
+            5360,
+            "pressure"
+          ],
+          [
+            5740,
+            5760,
+            "pressure"
+          ]
+        ],
+        "nextIntent": "contest",
+        "nextPopulation": 39,
+        "finalKills": 20
+      },
+      "maneuvering": {
+        "game": "18100000_daring-v1_maneuvering-v1",
+        "formation": "side1_3",
+        "ticks": 1620,
+        "start": 2663,
+        "end": 4282,
+        "samples": [
+          {
+            "tick": 2720,
+            "x": 41.62,
+            "z": 19.85,
+            "people": 128,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.76,
+            "stress": 0.99,
+            "inside": 128
+          },
+          {
+            "tick": 2820,
+            "x": 41.97,
+            "z": 17.31,
+            "people": 115,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.82,
+            "stress": 0.99,
+            "inside": 115
+          },
+          {
+            "tick": 2920,
+            "x": 42.27,
+            "z": 16.74,
+            "people": 108,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.89,
+            "stress": 0.99,
+            "inside": 108
+          },
+          {
+            "tick": 3020,
+            "x": 42.59,
+            "z": 15.59,
+            "people": 93,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.92,
+            "stress": 0.99,
+            "inside": 93
+          },
+          {
+            "tick": 3120,
+            "x": 43.56,
+            "z": 13.94,
+            "people": 80,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.94,
+            "stress": 0.99,
+            "inside": 80
+          },
+          {
+            "tick": 3220,
+            "x": 43.62,
+            "z": 10.06,
+            "people": 70,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.92,
+            "stress": 0.99,
+            "inside": 70
+          },
+          {
+            "tick": 3320,
+            "x": 43.08,
+            "z": 7.49,
+            "people": 65,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.93,
+            "stress": 0.99,
+            "inside": 65
+          },
+          {
+            "tick": 3420,
+            "x": 41.38,
+            "z": 3.11,
+            "people": 57,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.9,
+            "stress": 0.99,
+            "inside": 57
+          },
+          {
+            "tick": 3520,
+            "x": 40.72,
+            "z": -0.36,
+            "people": 51,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.93,
+            "stress": 0.99,
+            "inside": 51
+          },
+          {
+            "tick": 3620,
+            "x": 40.2,
+            "z": -1.31,
+            "people": 47,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.96,
+            "stress": 0.99,
+            "inside": 47
+          },
+          {
+            "tick": 3720,
+            "x": 37.29,
+            "z": -4.63,
+            "people": 42,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.94,
+            "stress": 0.99,
+            "inside": 42
+          },
+          {
+            "tick": 3820,
+            "x": 34.26,
+            "z": -7.07,
+            "people": 41,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.95,
+            "stress": 0.99,
+            "inside": 41
+          },
+          {
+            "tick": 3920,
+            "x": 30.5,
+            "z": -9.56,
+            "people": 38,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.94,
+            "stress": 0.99,
+            "inside": 38
+          },
+          {
+            "tick": 4020,
+            "x": 27.69,
+            "z": -13.09,
+            "people": 37,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.92,
+            "stress": 0.98,
+            "inside": 37
+          },
+          {
+            "tick": 4120,
+            "x": 26,
+            "z": -14.31,
+            "people": 37,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.95,
+            "stress": 0.97,
+            "inside": 37
+          },
+          {
+            "tick": 4220,
+            "x": 25.69,
+            "z": -16.1,
+            "people": 37,
+            "intent": "recover",
+            "kills": 19,
+            "fired": 0,
+            "energy": 0.96,
+            "stress": 0.46,
+            "inside": 37
+          }
+        ],
+        "messages": [
+          [
+            2580,
+            2600,
+            "pressure"
+          ],
+          [
+            2980,
+            3000,
+            "losses"
+          ],
+          [
+            3380,
+            3400,
+            "losses"
+          ],
+          [
+            3780,
+            3800,
+            "losses"
+          ],
+          [
+            4180,
+            4200,
+            "pressure"
+          ]
+        ],
+        "nextIntent": "guard",
+        "nextPopulation": 37,
+        "finalKills": 38
+      },
+      "economical": {
+        "game": "18100003_balanced-v1_economical-v1",
+        "formation": "side1_9",
+        "ticks": 2133,
+        "start": 5769,
+        "end": 7901,
+        "samples": [
+          {
+            "tick": 5820,
+            "x": 8.33,
+            "z": 7.45,
+            "people": 130,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.85,
+            "stress": 0.86,
+            "inside": 130
+          },
+          {
+            "tick": 5920,
+            "x": 10.73,
+            "z": 5.74,
+            "people": 119,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.88,
+            "stress": 0.99,
+            "inside": 119
+          },
+          {
+            "tick": 6020,
+            "x": 14.11,
+            "z": 3.93,
+            "people": 108,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.9,
+            "stress": 0.99,
+            "inside": 108
+          },
+          {
+            "tick": 6120,
+            "x": 15.51,
+            "z": 0.76,
+            "people": 101,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.89,
+            "stress": 0.97,
+            "inside": 101
+          },
+          {
+            "tick": 6220,
+            "x": 16.7,
+            "z": -1.48,
+            "people": 98,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.91,
+            "stress": 0.99,
+            "inside": 98
+          },
+          {
+            "tick": 6320,
+            "x": 19.86,
+            "z": -3.73,
+            "people": 91,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.92,
+            "stress": 0.99,
+            "inside": 91
+          },
+          {
+            "tick": 6420,
+            "x": 21.01,
+            "z": -5.27,
+            "people": 86,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.96,
+            "stress": 0.98,
+            "inside": 86
+          },
+          {
+            "tick": 6520,
+            "x": 21.9,
+            "z": -7.37,
+            "people": 83,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.99,
+            "inside": 83
+          },
+          {
+            "tick": 6620,
+            "x": 22.97,
+            "z": -10.39,
+            "people": 77,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.99,
+            "inside": 77
+          },
+          {
+            "tick": 6720,
+            "x": 23.49,
+            "z": -12.66,
+            "people": 71,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.98,
+            "stress": 0.99,
+            "inside": 71
+          },
+          {
+            "tick": 6820,
+            "x": 23.08,
+            "z": -14.45,
+            "people": 66,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.99,
+            "inside": 66
+          },
+          {
+            "tick": 6920,
+            "x": 22.02,
+            "z": -18.46,
+            "people": 61,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.99,
+            "inside": 61
+          },
+          {
+            "tick": 7020,
+            "x": 19.93,
+            "z": -22.18,
+            "people": 59,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.95,
+            "inside": 59
+          },
+          {
+            "tick": 7120,
+            "x": 16.89,
+            "z": -24.89,
+            "people": 59,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.95,
+            "stress": 0.95,
+            "inside": 59
+          },
+          {
+            "tick": 7220,
+            "x": 15.48,
+            "z": -29.15,
+            "people": 57,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.95,
+            "stress": 0.93,
+            "inside": 57
+          },
+          {
+            "tick": 7320,
+            "x": 13.84,
+            "z": -30.2,
+            "people": 55,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.98,
+            "inside": 55
+          },
+          {
+            "tick": 7420,
+            "x": 12.3,
+            "z": -31.44,
+            "people": 51,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.99,
+            "stress": 0.97,
+            "inside": 51
+          },
+          {
+            "tick": 7520,
+            "x": 11.01,
+            "z": -33.73,
+            "people": 49,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.98,
+            "stress": 0.97,
+            "inside": 49
+          },
+          {
+            "tick": 7620,
+            "x": 11.1,
+            "z": -36.28,
+            "people": 49,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.98,
+            "stress": 0.99,
+            "inside": 49
+          },
+          {
+            "tick": 7720,
+            "x": 8.06,
+            "z": -36.56,
+            "people": 46,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.97,
+            "stress": 0.98,
+            "inside": 46
+          },
+          {
+            "tick": 7820,
+            "x": 3.58,
+            "z": -36.7,
+            "people": 45,
+            "intent": "recover",
+            "kills": 131,
+            "fired": 0,
+            "energy": 0.95,
+            "stress": 0.99,
+            "inside": 45
+          }
+        ],
+        "messages": [
+          [
+            5680,
+            5700,
+            "losses"
+          ],
+          [
+            6080,
+            6100,
+            "losses"
+          ],
+          [
+            6480,
+            6500,
+            "losses"
+          ],
+          [
+            6880,
+            6900,
+            "losses"
+          ],
+          [
+            7280,
+            7300,
+            "pressure"
+          ],
+          [
+            7680,
+            7700,
+            "pressure"
+          ]
+        ],
+        "nextIntent": "recover",
+        "nextPopulation": 39,
+        "finalKills": 131
+      }
+    },
+    "wingNoContact": [
+      {
+        "game": "18100000_balanced-v1_disciplined-v1",
+        "tick": 5920,
+        "unit": "side1_7",
+        "plan": "protect",
+        "order": "Right · Harass the open flank with mounted fire",
+        "public": {
+          "leader": "own",
+          "claims": [
+            1,
+            0
+          ],
+          "contest": {
+            "own": 2039,
+            "other": 190,
+            "arrivalWindow": 2480,
+            "minimum": 113
+          },
+          "held": 1988
+        },
+        "end": 6280,
+        "stop": "finish",
+        "metres": 44.74,
+        "initialStock": 4
+      },
+      {
+        "game": "18100001_disciplined-v1_balanced-v1",
+        "tick": 3820,
+        "unit": "side1_7",
+        "plan": "protect",
+        "order": "Left · Screen the defensive flank with mounted fire",
+        "public": {
+          "leader": "own",
+          "claims": [
+            1,
+            0
+          ],
+          "contest": {
+            "own": 2117,
+            "other": 0,
+            "arrivalWindow": 4580,
+            "minimum": 155
+          },
+          "held": 1282
+        },
+        "end": 4102,
+        "stop": "finish",
+        "metres": 19.47,
+        "initialStock": 43
+      },
+      {
+        "game": "18100002_balanced-v1_disciplined-v1",
+        "tick": 7520,
+        "unit": "side1_6",
+        "plan": "continue",
+        "order": "Left · Harass the open flank with mounted fire",
+        "public": {
+          "leader": "neither",
+          "claims": [
+            0,
+            0
+          ],
+          "contest": {
+            "own": 1795,
+            "other": 505,
+            "arrivalWindow": 880,
+            "minimum": 96
+          },
+          "held": 0
+        },
+        "end": 7920,
+        "stop": "superseded",
+        "metres": 4.82,
+        "initialStock": 4
+      },
+      {
+        "game": "18100001_economical-v1_balanced-v1",
+        "tick": 4220,
+        "unit": "side1_6",
+        "plan": "protect",
+        "order": "Left · Screen the defensive flank with mounted fire",
+        "public": {
+          "leader": "own",
+          "claims": [
+            1,
+            0
+          ],
+          "contest": {
+            "own": 2361,
+            "other": 0,
+            "arrivalWindow": 4180,
+            "minimum": 155
+          },
+          "held": 894
+        },
+        "end": 4258,
+        "stop": "finish",
+        "metres": 2.98,
+        "initialStock": 119
+      },
+      {
+        "game": "18100002_disciplined-v1_daring-v1",
+        "tick": 5920,
+        "unit": "side1_7",
+        "plan": "press",
+        "order": "Right · Harass the open flank with mounted fire",
+        "public": {
+          "leader": "other",
+          "claims": [
+            0,
+            1
+          ],
+          "contest": {
+            "own": 2302,
+            "other": 61,
+            "arrivalWindow": 2339,
+            "minimum": 113
+          },
+          "held": 10
+        },
+        "end": 6320,
+        "stop": "superseded",
+        "metres": 17.41,
+        "initialStock": 9
+      },
+      {
+        "game": "18100001_maneuvering-v1_daring-v1",
+        "tick": 6620,
+        "unit": "side0_7",
+        "plan": "protect",
+        "order": "Right · Screen the defensive flank with mounted fire",
+        "public": {
+          "leader": "own",
+          "claims": [
+            1,
+            0
+          ],
+          "contest": {
+            "own": 1516,
+            "other": 1639,
+            "arrivalWindow": 1637,
+            "minimum": 86
+          },
+          "held": 845
+        },
+        "end": 7503,
+        "stop": "finish",
+        "metres": 41.76,
+        "initialStock": 4
+      },
+      {
+        "game": "18100002_economical-v1_disciplined-v1",
+        "tick": 6720,
+        "unit": "side0_6",
+        "plan": "protect",
+        "order": "Left · Screen the defensive flank with mounted fire",
+        "public": {
+          "leader": "own",
+          "claims": [
+            1,
+            0
+          ],
+          "contest": {
+            "own": 2010,
+            "other": 529,
+            "arrivalWindow": 1680,
+            "minimum": 72
+          },
+          "held": 1173
+        },
+        "end": 7109,
+        "stop": "finish",
+        "metres": 5.37,
+        "initialStock": 1
+      },
+      {
+        "game": "18100003_economical-v1_maneuvering-v1",
+        "tick": 6820,
+        "unit": "side0_6",
+        "plan": "press",
+        "order": "Left · Harass the open flank with mounted fire",
+        "public": {
+          "leader": "other",
+          "claims": [
+            0,
+            1
+          ],
+          "contest": {
+            "own": 2354,
+            "other": 1730,
+            "arrivalWindow": 670,
+            "minimum": 98
+          },
+          "held": 1503
+        },
+        "end": 7220,
+        "stop": "superseded",
+        "metres": 7.13,
+        "initialStock": 13
+      }
+    ],
+    "belowOneMetre": [
+      {
+        "game": "18100000_maneuvering-v1_balanced-v1",
+        "tick": 6020,
+        "unit": "side1_10",
+        "plan": "protect",
+        "order": "Right · Hold the near edge",
+        "public": {
+          "leader": "other",
+          "claims": [
+            0,
+            1
+          ],
+          "contest": {
+            "own": 152,
+            "other": 2366,
+            "arrivalWindow": 34,
+            "minimum": 101
+          },
+          "held": 163
+        },
+        "end": 6053,
+        "stop": "finish",
+        "metres": 0.37,
+        "initialStock": 0
+      }
+    ],
+    "quiet": []
+  },
+  "transfer": {
+    "field": "profiles-v4",
+    "stage": "transfer",
+    "groups": {
+      "v3_mixed_crossing": {
+        "formations": 40,
+        "noAction": 0,
+        "idlePeak": 280,
+        "longWithdrawal": 5,
+        "withdrawalAtEnd": 0,
+        "wing": 20
+      },
+      "v3_banner_250": {
+        "formations": 14,
+        "noAction": 0,
+        "idlePeak": 20,
+        "longWithdrawal": 0,
+        "withdrawalAtEnd": 0,
+        "wing": 19
+      },
+      "v3_banner_1000": {
+        "formations": 24,
+        "noAction": 5,
+        "idlePeak": 0,
+        "longWithdrawal": 0,
+        "withdrawalAtEnd": 0,
+        "wing": 27,
+        "wingNoContact": 4
+      }
+    },
+    "membership": {
+      "openingReserves": 8,
+      "reassigned": 4,
+      "active": 4,
+      "fromRecovery": 1
+    },
+    "viaReserve": [],
+    "moves": {
+      "active": {
+        "missed": 2,
+        "engagedDuringMiss": 2,
+        "nextTimelyArrival": 0,
+        "sameCommanderNextEntry": 0,
+        "nextOrder": 1,
+        "already present": 2
+      },
+      "reserve": {
+        "missed": 2,
+        "engagedDuringMiss": 2,
+        "nextTimelyArrival": 0,
+        "sameCommanderNextEntry": 0,
+        "nextOrder": 0,
+        "partial": 2,
+        "arrived": 4,
+        "already present": 1
+      }
+    },
+    "longest": {
+      "v3_mixed_crossing": {
+        "game": "18110000_daring-v1_disciplined-v1",
+        "formation": "side1_6",
+        "ticks": 1680,
+        "start": 1116,
+        "end": 2795,
+        "samples": [
+          {
+            "tick": 1120,
+            "x": -137.74,
+            "z": 45.43,
+            "people": 95,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.47,
+            "stress": 0.91,
+            "inside": 0
+          },
+          {
+            "tick": 1220,
+            "x": -137.3,
+            "z": 51,
+            "people": 93,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.46,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 1320,
+            "x": -137.49,
+            "z": 52.65,
+            "people": 90,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.46,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 1420,
+            "x": -137.09,
+            "z": 53.1,
+            "people": 88,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.47,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 1520,
+            "x": -137.09,
+            "z": 53.47,
+            "people": 83,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.53,
+            "stress": 0.98,
+            "inside": 0
+          },
+          {
+            "tick": 1620,
+            "x": -136.88,
+            "z": 52.62,
+            "people": 79,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.58,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 1720,
+            "x": -137.44,
+            "z": 52.26,
+            "people": 77,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.62,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 1820,
+            "x": -137.22,
+            "z": 53.56,
+            "people": 69,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.64,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 1920,
+            "x": -136.75,
+            "z": 52.75,
+            "people": 63,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.65,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 2020,
+            "x": -136.18,
+            "z": 53.05,
+            "people": 60,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.67,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 2120,
+            "x": -136.91,
+            "z": 54.51,
+            "people": 56,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.69,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 2220,
+            "x": -138.18,
+            "z": 55.57,
+            "people": 55,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.7,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 2320,
+            "x": -137.82,
+            "z": 56.07,
+            "people": 53,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.72,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 2420,
+            "x": -138.61,
+            "z": 58.55,
+            "people": 46,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.75,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 2520,
+            "x": -138.19,
+            "z": 63.25,
+            "people": 45,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.76,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 2620,
+            "x": -137.29,
+            "z": 67.78,
+            "people": 43,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.74,
+            "stress": 0.99,
+            "inside": 0
+          },
+          {
+            "tick": 2720,
+            "x": -136.8,
+            "z": 65.99,
+            "people": 42,
+            "intent": "recover",
+            "kills": 45,
+            "fired": 780,
+            "energy": 0.72,
+            "stress": 0.95,
+            "inside": 0
+          }
+        ],
+        "messages": [
+          [
+            1080,
+            1100,
+            "pressure"
+          ],
+          [
+            1480,
+            1500,
+            "losses"
+          ],
+          [
+            1880,
+            1900,
+            "losses"
+          ]
+        ],
+        "nextIntent": "circle",
+        "nextPopulation": 42,
+        "finalKills": 53
+      },
+      "v3_banner_250": {
+        "game": "18120000_maneuvering-v1_disciplined-v1",
+        "formation": "side0_3",
+        "ticks": 280,
+        "start": 1543,
+        "end": 1822,
+        "samples": [
+          {
+            "tick": 1620,
+            "x": 18.06,
+            "z": -76.77,
+            "people": 41,
+            "intent": "recover",
+            "kills": 0,
+            "fired": 0,
+            "energy": 0.6,
+            "stress": 0.98,
+            "inside": 41
+          },
+          {
+            "tick": 1720,
+            "x": 17.57,
+            "z": -68.49,
+            "people": 41,
+            "intent": "recover",
+            "kills": 0,
+            "fired": 0,
+            "energy": 0.56,
+            "stress": 0.98,
+            "inside": 41
+          },
+          {
+            "tick": 1820,
+            "x": 18.86,
+            "z": -57.41,
+            "people": 41,
+            "intent": "recover",
+            "kills": 0,
+            "fired": 0,
+            "energy": 0.53,
+            "stress": 0.68,
+            "inside": 36
+          }
+        ],
+        "messages": [
+          [
+            1460,
+            1480,
+            "losses"
+          ]
+        ],
+        "nextIntent": "prepare",
+        "nextPopulation": 41,
+        "finalKills": 0
+      },
+      "v3_banner_1000": {
+        "game": "18130000_maneuvering-v1_disciplined-v1",
+        "formation": "side1_4",
+        "ticks": 300,
+        "start": 594,
+        "end": 893,
+        "samples": [
+          {
+            "tick": 620,
+            "x": 5.27,
+            "z": -99.59,
+            "people": 8,
+            "intent": "recover",
+            "kills": 3,
+            "fired": 53,
+            "energy": 0.99,
+            "stress": 0.9,
+            "inside": 8
+          },
+          {
+            "tick": 720,
+            "x": -2.37,
+            "z": -108.43,
+            "people": 6,
+            "intent": "recover",
+            "kills": 3,
+            "fired": 53,
+            "energy": 0.96,
+            "stress": 0.97,
+            "inside": 6
+          },
+          {
+            "tick": 820,
+            "x": -7.4,
+            "z": -110.91,
+            "people": 5,
+            "intent": "recover",
+            "kills": 3,
+            "fired": 53,
+            "energy": 0.97,
+            "stress": 0.59,
+            "inside": 5
+          }
+        ],
+        "messages": [],
+        "nextIntent": "leave",
+        "nextPopulation": 1,
+        "finalKills": 3
+      }
+    },
+    "wingNoContact": [
+      {
+        "game": "18130000_maneuvering-v1_disciplined-v1",
+        "tick": 20,
+        "unit": "side0_4",
+        "plan": "press",
+        "order": "Left · Harass the open flank with mounted fire",
+        "public": {
+          "leader": "other",
+          "claims": [
+            0,
+            1
+          ],
+          "held": 19
+        },
+        "end": 420,
+        "stop": "superseded",
+        "metres": 96.71,
+        "initialStock": 1392
+      },
+      {
+        "game": "18130000_maneuvering-v1_disciplined-v1",
+        "tick": 20,
+        "unit": "side0_6",
+        "plan": "press",
+        "order": "Left · Harass the open flank with mounted fire",
+        "public": {
+          "leader": "other",
+          "claims": [
+            0,
+            1
+          ],
+          "held": 19
+        },
+        "end": 420,
+        "stop": "superseded",
+        "metres": 94.35,
+        "initialStock": 1404
+      },
+      {
+        "game": "18130001_maneuvering-v1_disciplined-v1",
+        "tick": 20,
+        "unit": "side0_4",
+        "plan": "press",
+        "order": "Left · Harass the open flank with mounted fire",
+        "public": {
+          "leader": "other",
+          "claims": [
+            0,
+            1
+          ],
+          "held": 19
+        },
+        "end": 420,
+        "stop": "superseded",
+        "metres": 96.71,
+        "initialStock": 1392
+      },
+      {
+        "game": "18130001_maneuvering-v1_disciplined-v1",
+        "tick": 20,
+        "unit": "side0_6",
+        "plan": "press",
+        "order": "Left · Harass the open flank with mounted fire",
+        "public": {
+          "leader": "other",
+          "claims": [
+            0,
+            1
+          ],
+          "held": 19
+        },
+        "end": 420,
+        "stop": "superseded",
+        "metres": 94.43,
+        "initialStock": 1404
+      }
+    ],
+    "belowOneMetre": [],
+    "quiet": [
+      {
+        "game": "18110000_daring-v1_disciplined-v1",
+        "unit": "side0_6",
+        "idle": 280,
+        "end": 280,
+        "action": 958,
+        "entry": null
+      },
+      {
+        "game": "18110000_daring-v1_disciplined-v1",
+        "unit": "side1_7",
+        "idle": 220,
+        "end": 280,
+        "action": 797,
+        "entry": null
+      },
+      {
+        "game": "18110001_daring-v1_disciplined-v1",
+        "unit": "side0_6",
+        "idle": 280,
+        "end": 280,
+        "action": 862,
+        "entry": null
+      },
+      {
+        "game": "18110001_daring-v1_disciplined-v1",
+        "unit": "side1_7",
+        "idle": 220,
+        "end": 280,
+        "action": 797,
+        "entry": null
+      }
+    ]
+  }
+}

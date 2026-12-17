@@ -1,5 +1,5 @@
 import { taskNames, wardNames, type BattleSimulation, type MissionState } from '@battlelab/simulation-core';
-import { DRILLS, type ArmyId } from '@battlelab/scenario-schema';
+import { generalLabels, isProfile, DRILLS, type ArmyId } from '@battlelab/scenario-schema';
 
 type General = NonNullable<MissionState['generalDecision']>['sides'][number];
 type Chain = NonNullable<General['chain']>;
@@ -45,6 +45,7 @@ const tactics = {
 };
 const numberOf = (n: number, noun: string) => n + ' ' + noun + (n === 1 ? '' : 's');
 export function chainLabel(mode: string, fallback = false) {
+  if (isProfile(mode)) return generalLabels[mode].name + ' · ' + generalLabels[mode].alias;
   if (mode === 'command-rules') return 'Commanders · Rules';
   if (mode === 'neural-v2')
     return fallback ? 'Neural v2 unavailable · Command rules' : 'Neural v2 · Commanders';
@@ -59,6 +60,25 @@ export function sectorName(sim: BattleSimulation, side: ArmyId, slot: number) {
       : 'Square ' + String.fromCharCode(65 + slot);
   return n === 1 ? 'Main body' : slot === 0 ? 'Left' : slot === n - 1 ? 'Right' : 'Center';
 }
+/** A watch replay may inspect either command. A player sees only their own orders.
+ * Selection is local UI state and never changes who has authority. */
+export function mapOrder(sim: BattleSimulation, i: number, side: ArmyId | null): string {
+  const f = sim.formations[i],
+    s = sim.mission?.current;
+  if (!s || !f?.aliveCount || (side !== null && side !== f.armyId)) return '';
+  const g = s.groups[i],
+    o = g.field?.order;
+  if (!s.generalDecision?.sides[f.armyId].chain || !o) return '';
+  const status = 'Now ' + execution(sim, i);
+  if (g.lock) return 'Player control · ' + status;
+  if (f.isRouting || !g.released || !o.issuer) return status;
+  const group = sectorName(sim, f.armyId, o.issuer.slot);
+  const order = o.method ? methods[o.method] : taskNames[o.task];
+  return [duties[o.issuer.duty], group + ' · ' + order, status, orderStatus(sim, i)]
+    .filter(Boolean)
+    .join(' · ');
+}
+
 export function unitCommand(sim: BattleSimulation, j: number) {
   const s = sim.mission!.current,
     group = s.groups[j],
@@ -84,8 +104,63 @@ export function unitCommand(sim: BattleSimulation, j: number) {
         duties[issuer.duty] + ' → ' + tactics[issuer.tactic],
       ]
     : ['No active commander order'];
-  return [role + ' at review ' + rec.lastReviewTick, ...detail, 'Now ' + execution(sim, j)].join(' · ');
+  const status = orderStatus(sim, j);
+  return [role + ' at review ' + rec.lastReviewTick, ...detail, 'Now ' + execution(sim, j), status]
+    .filter(Boolean)
+    .join(' · ');
 }
+/** Read only the retained order trail and the current field. This works
+ * after rewinding, on a Worker mirror, and on the first frame of a reload. */
+export function orderStatus(sim: BattleSimulation, i: number): string {
+  const state = sim.mission!.current,
+    f = sim.formations[i],
+    g = state.groups[i],
+    field = g.field;
+  const chain = state.generalDecision?.sides[f.armyId].chain;
+  if (!chain || !field || g.lock || !f.aliveCount || f.isRouting || !g.released) return '';
+  const o = field.order;
+  const target = sim.formations[o.partner];
+  const recipient = target && target.armyId === f.armyId ? target : null;
+  if (o.task === 'rally') {
+    if (field.handedOver) return 'Relief arrived at tick ' + field.reliefArrived;
+    if (recipient) {
+      const metres = Math.round(
+        Math.hypot(recipient.centroidX - f.centroidX, recipient.centroidZ - f.centroidZ),
+      );
+      return 'Waiting for ' + recipient.name + ' · centers ' + metres + ' m apart';
+    }
+  }
+  if (o.task === 'relieve' && recipient) {
+    const front = state.groups[recipient.index].field;
+    if (front?.handedOver && front.order.partner === i) return 'Took over at tick ' + front.reliefArrived;
+    return 'Assigned to relieve ' + recipient.name;
+  }
+  const earlier = chain.lastOrders.filter((r) => r.groupIndex === i && r.tick < o.tick).at(-1);
+  if (!o.issuer && earlier?.task === 'rally' && o.task === 'secure') return o.reason;
+  if (f.movement.phase === 'blocked' || g.stuck)
+    return (
+      'Last progress check failed · ' +
+      Math.round(Math.hypot(g.goalX - f.centroidX, g.goalZ - f.centroidZ)) +
+      ' m to current target'
+    );
+  if (!o.issuer) return '';
+  if (
+    o.partner < 0 &&
+    state.command?.history.some(
+      (e) =>
+        e.group === i &&
+        e.kind === 'revision' &&
+        e.tick >= o.tick &&
+        e.counterpart !== undefined &&
+        e.text === o.reason,
+    )
+  )
+    return o.reason;
+  if (earlier) return 'Superseded the order from tick ' + earlier.tick;
+  if (recipient) return 'Linked to ' + recipient.name;
+  return '';
+}
+
 /** Assignment is an intention. Report current motion separately so a
  * bottleneck or a locally chosen response is visible during play. */
 export function execution(sim: BattleSimulation, j: number) {
@@ -122,12 +197,25 @@ function element<K extends keyof HTMLElementTagNameMap>(name: K, content: string
 function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: number) => void) {
   const s = sim.mission!.current,
     section = element('article', '', 'chain-army');
-  const heading = element('h4', sim.scenario.armies[side].name + ' · General');
+  const mode = sim.scenario.mission?.generals?.[side];
+  const heading = element(
+    'h4',
+    sim.scenario.armies[side].name + ' · ' + (isProfile(mode) ? generalLabels[mode].name : 'General'),
+  );
   heading.style.setProperty('--team', sim.scenario.armies[side].primaryColor);
   section.append(heading);
   const general = s.generalDecision!.sides[side];
   section.append(element('strong', c.goal));
-  const reason = c.report ? 'Report of ' + c.report.cause + ' at tick ' + c.report.observed + ' · ' : '';
+  const reason = c.report
+    ? sim.formations[c.report.source].name +
+      ' reported ' +
+      c.report.cause +
+      ' at tick ' +
+      c.report.observed +
+      ' · received ' +
+      c.report.arrives +
+      ' · '
+    : '';
   section.append(
     element('p', reason + (c.choices > 1 ? 'Also considered ' + c.alternative : 'Only available plan')),
   );
@@ -141,6 +229,22 @@ function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: numbe
       ].join(' · '),
     ),
   );
+  const recent = c.lastOrders.filter((o) => o.tick === general.lastChangeTick);
+  if (recent.length) {
+    const accepted = recent.map((r) => r.name);
+    const count =
+      general.lastChangeTick === general.lastReviewTick
+        ? general.recipients.filter((r) => r.accepted).length
+        : 0;
+    const label = count > accepted.length ? 'Latest recipients' : 'Last orders';
+    section.append(
+      element(
+        'p',
+        label + ' at tick ' + general.lastChangeTick + ' · ' + accepted.join(', '),
+        'chain-receipts',
+      ),
+    );
+  }
   function addUnits(ids: number[], el: HTMLElement) {
     const list = element('div', '', 'chain-members');
     for (const j of ids) {
@@ -167,11 +271,15 @@ function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: numbe
         element('span', role + ' · ' + DRILLS[g.profile.drill]),
         element(
           'span',
-          (o.issuer && !g.lock && g.released && f.aliveCount && !f.isRouting ? 'Order · ' : '') + task,
+          (o.issuer && !g.lock && g.released && f.aliveCount && !f.isRouting
+            ? 'Tick ' + o.tick + ' · '
+            : '') + task,
           'chain-order',
         ),
         element('span', 'Now · ' + execution(sim, j), 'chain-execution'),
       );
+      const status = orderStatus(sim, j);
+      if (status) btn.append(element('span', status, 'chain-status'));
       btn.onclick = () => choose(j);
       list.append(btn);
     }

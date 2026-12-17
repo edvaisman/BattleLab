@@ -1,4 +1,5 @@
-import { controlRule, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { addProfiles, aliasLabel, preferenceHint, setGenerals } from './profileSetup.js';
+import { controlRule, type GeneralMode, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
   boards,
   boardTemplate,
@@ -99,6 +100,23 @@ export class Launcher {
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;
     choices('map', new Map(boards.map((b) => [b.id, b.name])));
+    select('map').value = 'v3_contested_ridge';
+    for (const side of [0,1] as const) {
+      const key='general'+side;
+      const picker=select(key);
+      addProfiles(picker,true);
+      const controls=document.createElement('optgroup');
+      controls.label='Existing controls';
+      for (const [value,title] of [['fair','Fair'],['command-rules','Commanders'],['neural-v1','Neural v1'],['legacy','Local orders'],['full-board','Full board · diagnostic']])
+        controls.append(new Option(title,value));
+      picker.append(controls);
+      picker.onchange=()=>this.preview();
+    }
+    node('swap').onclick=()=>{
+      const a=select('general0'), b=select('general1');
+      [a.value,b.value]=[b.value,a.value];
+      this.preview();
+    };
     select('map').onchange = () => {
       if (this.replaceDeployment()) this.reset();
     };
@@ -203,12 +221,16 @@ export class Launcher {
     this.manual.clear();
     return true;
   }
-  private reset(mode = 'deathmatch') {
+  private reset(mode?: string) {
     const base = boardTemplate(this.board);
     for (const side of [0, 1] as const) choices('side' + side, sideOptions(base, side));
     node('name').textContent = this.board.name;
     node('terrain').textContent = this.board.detail;
-    this.rules(mode);
+    if(mode===undefined) {
+      for (const side of [0,1] as const)
+        select('general'+side).value=base.mission?.generals?.[side]??'fair';
+    }
+    this.rules(mode??(base.mission?.commandRules?'authored':'deathmatch'));
   }
   private rules(mode = select('mode').value) {
     const options = modeOptions(this.board, setupSides(this.board, this.sides));
@@ -219,6 +241,16 @@ export class Launcher {
   private preview() {
     const mode = select('mode').value as GameMode;
     const game = newGame(this.board, this.sides, mode);
+    const a=select('general0').value as GeneralMode,b=select('general1').value as GeneralMode;
+    setGenerals(game.mission!,a,b);
+    node('approaches').hidden=!preferenceHint(a)&&!preferenceHint(b);
+    for(const side of [0,1] as const) {
+      const name=game.armies[side].name;
+      const hint=preferenceHint(side===0?a:b);
+      node('label'+side).textContent=(side===0?'A · ':'B · ')+(aliasLabel(side===0?a:b)??name);
+      node('hint'+side).textContent=hint?name+' · '+hint:'';
+      select('general'+side).title=hint;
+    }
     if (this.manual.size) {
       // A new scoring mode can change the spawn sequence. Keep valid edits,
       // and ask before replacing a deployment which no longer fits.

@@ -1,4 +1,5 @@
 import {
+  usesArmyOrder,
   UNIT_CATALOG,
   type ScenarioV1,
   type FormationPlacement,
@@ -42,7 +43,7 @@ export function spawnOrder(s: ScenarioV1) {
     next += f.count;
     return { index, start, side: f.armyId, ordinal: ranks[f.armyId]++ };
   });
-  if (s.mission?.scoring) order.sort((a, b) => a.side - b.side);
+  if (usesArmyOrder(s.mission)) order.sort((a, b) => a.side - b.side);
   return order;
 }
 

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>BattleLab · The Generals' field book</title>
+<style>
+:root{--paper:#f2ecdf;--ink:#12191e;--dim:#b5c2c7;--gold:#eac37b;--slate:#1a252d;--line:#35434b;--red:#ff9980;--blue:#a4bdff;font:16px/1.5 system-ui, sans-serif;color:var(--paper);background:var(--ink)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{background:linear-gradient(110deg,#23323a 0,transparent 600px) no-repeat;background-size:100% 850px}main,nav{width:min(1200px,94%);margin:auto}
+nav,.spread,.buttons,.row,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,.spread{justify-content:space-between}nav{border-bottom:1px solid var(--line);padding:17px 0}
+a{color:var(--gold);text-underline-offset:3px}
+.logo, .kicker,th,label{font-weight:700;font-size:.73rem;text-transform:uppercase;letter-spacing:.11em}
+.logo{font-size:.85rem}.kicker,label{color:var(--gold)}small,.hint,.sub,figcaption,td small{color:var(--dim)}small,.hint,figcaption{font-size:.84rem}
+h1,h2{font:normal clamp(2rem,4.5vw,3.65rem)/1.04 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:clamp(1.6rem,3.1vw,2.3rem)}h3{font-size:1rem}
+header{padding:34px 0 22px}header p,.sub{margin-top:9px;max-width:78ch}
+button,select,.cta,.secondary{font:600 .9rem/1.25 system-ui,sans-serif;background:#233039;color:var(--paper);border:1px solid #53616a;padding:10px 14px;border-radius:7px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;max-width:100%;text-decoration:none}
+select{width:100%;margin-top:6px;padding-left:9px;display:block;overflow:hidden;text-overflow:ellipsis}
+.cta,button[aria-pressed=true]{color:#211b0c;background:var(--gold);border-color:var(--gold)}button:disabled{cursor:default;opacity:.45}
+button:hover:not(:disabled),.cta:hover,.secondary:hover,select:hover{border-color:var(--gold);filter:brightness(1.09)}
+:focus-visible{outline:3px solid #a9daf7;outline-offset:3px}
+.setups{display:grid;grid-template-columns:1fr 1.3fr auto;gap:15px;align-items:end;margin:24px 0 12px}.setups>*{min-width:0}
+.field,.paired{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+.paired{grid-template-columns:repeat(2,minmax(0,1fr))}.card,figure,.dispatch,.summary{min-width:0;background:var(--slate);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure{margin:0;background:#10191f;padding:12px}svg{width:100%;display:block;max-height:470px}svg text{font-family:system-ui,sans-serif;paint-order:stroke;stroke:#121f25;stroke-width:2.6px}
+.verm{color:var(--red)}.indigo{color:var(--blue)}
+.legend{font-size:.83rem;gap:5px 16px}.legend b{white-space:nowrap}.timeline{padding:14px 0;gap:10px;display:grid;grid-template-columns:46px 1fr 46px;align-items:center}.timeline input{width:100%;accent-color:var(--gold);min-width:0;cursor:pointer}.timeline button{font-size:1.25rem;padding:0}
+#when{font-weight:650;font-variant-numeric:tabular-nums}.buttons{gap:7px}.buttons button{flex:1 1 auto;padding:8px;font-size:.83rem}
+.dispatch{border-left:4px solid currentColor;padding:12px 14px}.dispatch+.dispatch{margin-top:12px}.dispatch>p,.dispatch details,.dispatch li{color:var(--paper)}
+.dispatch .hint{color:var(--dim);margin:.3rem 0}.dispatch ol{list-style:none;margin:5px 0;padding:0}
+.dispatch li{border-top:1px solid var(--line);padding:7px 0;font-size:.87rem}.dispatch small{display:block}
+details{margin-top:10px}summary{cursor:pointer;font-size:.9rem;color:var(--gold);padding:7px 0;font-weight:600}
+#copydata{width:100%;font:12px/1.4 monospace;min-height:88px;color:var(--dim);background:#121c21;resize:vertical}
+#event{font-size:.94rem;margin:14px 0 0;color:var(--paper)}#end{font-variant-numeric:tabular-nums}
+.section{padding:34px 0 0;margin-top:32px;border-top:1px solid var(--line)}.paired{margin-top:18px}.card p{margin-top:8px;font-size:.94rem}.gridwrap{overflow-x:auto;margin-top:15px}
+#compare-note div{margin:5px 0}#compare-note strong{color:var(--gold)}#jump-compare{margin-right:18px}#contrast-guide{scroll-margin-top:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.88rem}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--dim);font-size:.69rem;letter-spacing:.06em}td:first-child,th:first-child{text-align:left}
+#results button,.card button{min-height:38px;padding:7px 10px}
+tbody tr:hover{background:#202e36}footer{padding:36px 0;color:var(--dim);font-size:.84rem;overflow-wrap:anywhere}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.launches a{flex:1;white-space:nowrap}.launches{gap:8px}.launches a{text-align:center}
+@media(max-width:850px){.launches{grid-column:1/-1}.field,.paired{grid-template-columns:minmax(0,1fr)}.setups{grid-template-columns:1fr 1fr}.cta{grid-column:1/-1}.mainmap{max-width:100%}header{padding-top:22px}.card{padding:14px}.section{padding-top:22px;margin-top:22px}}
+@media(max-width:560px){.setups{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}.buttons button{font-size:.79rem}.legend{font-size:.78rem;gap:5px 11px}header p,.sub{font-size:.92rem}main,nav{width:93%}nav{gap:7px;font-size:.86rem}.dispatch{padding:10px 12px}svg{max-height:365px}#end{font-size:.9rem}.timeline{padding:10px 0}.spread{gap:6px}h1{font-size:2.23rem}select,button{font-size:.9rem}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav aria-label="Field book"><span class="logo">BattleLab &nbsp; / &nbsp; V3</span><div class="row"><a href="#test">Controls</a><a href="#league">Results</a><a href="#field-checks">Relief</a></div></nav>
+<main>
+<header>
+<h1>The Generals’ field book</h1>
+<p class="sub">Follow a mounted screen on the left flank. See when each General heard about it, which orders arrived and what the formations did next.</p>
+<p id="notice" class="hint" hidden></p>
+<div class="setups">
+<div><label for="field">Battle</label><select id="field"></select></div>
+<div><label for="game">Vermilion vs Indigo · Seed</label><select id="game"></select></div>
+<div class="buttons launches"><a class="cta" id="play" target="_blank" rel="noopener">Play in 3D</a><a class="secondary" id="live" target="_blank" rel="noopener">Watch on map</a></div>
+</div>
+<div class="spread"><span id="end"></span><span class="hint" id="losses"></span></div>
+</header>
+<section class="field" id="fieldbook" aria-label="Review the battle">
+<div class="mainmap">
+<figure>
+<div class="spread"><span id="when"></span><span id="public" class="hint"></span></div>
+<div id="jumps" class="buttons" style="margin:10px 0 4px"></div>
+<svg id="map" role="img" aria-label="Formation centers and movement between command reviews"></svg>
+<figcaption>
+<div class="legend"><b class="verm">● Vermilion</b><b class="indigo">◆ Indigo</b><span>Hollow · Reserve</span><span>× Routing</span></div>
+<p style="margin-top:6px" id="caption"></p>
+</figcaption>
+<div class="timeline"><button id="prev" aria-label="Previous command review">‹</button><input id="time" type="range" min="0" step="1" aria-label="Review tick"><button id="next" aria-label="Next command review">›</button></div>
+
+<p id="event"></p>
+<div id="compare-panel" hidden>
+  <div id="compare-note" style="margin:12px 0" aria-live="polite"></div>
+  <div class="buttons">
+    <button type="button" id="compare-swap"></button>
+    <button type="button" id="compare-time"></button>
+    <button type="button" id="compare-end">Close comparison</button>
+  </div>
+</div>
+<div style="margin-top:14px"><label for="unit">Follow one formation</label><select id="unit"></select></div><p id="unit-info" class="hint" style="margin:8px 0"></p>
+</figure>
+<details class="summary">
+<summary>Replay file and takeover controls</summary>
+<p class="hint">Both views start at the beginning. Press Start on the map or Play in 3D. The map follows your selected formation and shows its current order. Use Mission → Groups to take control. A hold locks that group to you until you release it. For a portable start, load the file or paste the text under Mission → Save. Run the replay to the end to reproduce the recorded outcome.</p>
+<div class="row" style="margin:12px 0"><a class="secondary" id="download">Save replay</a><button id="copy">Copy replay</button><span id="copied" role="status"></span></div>
+<textarea id="copydata" aria-label="Portable replay text" readonly></textarea>
+<p class="hint" id="digest"></p>
+</details>
+</div>
+<div><div id="orders"></div><p class="hint" style="margin:12px 0">This after-action view shows both armies. Each General saw only its own formations, public objectives, delivered dispatches and delayed sightings. Movement and combat totals cover the order’s lifetime. Several orders may change together.</p></div>
+</section>
+<section class="section" id="test">
+<span class="kicker">Same starting state</span><h2>What changed the answer?</h2>
+<div class="paired">
+<div class="card"><h3>The ordinary encounter</h3><p>On seeds 18100000 and 18100002 with Daring in Indigo, removing just its first mounted screen order changed Disciplined’s reply from protecting the left to sending reserves. Removing the answering screen order changed where the riders went. At the next review Daring still protected its left.</p><p>Without the delivered sighting, both army decisions changed to continuing the existing plan when the same view was scored again. This is a decision check only.</p></div>
+<div class="card"><h3>One reserve, then one response</h3><p id="stimulus"></p><p id="proof"></p></div>
+</div>
+</section>
+<section class="section" id="reaction" hidden>
+<span class="kicker">The later response</span><h2>When did the screen change the enemy’s orders?</h2>
+<p class="sub">We followed the same two battles for another 85 seconds after Vermilion answered. We withheld only the left mounted archers’ new order in a copy of each battle and let everyone else keep playing. The next decision stayed the same in both copies. Later decisions changed.</p>
+<div class="paired" id="responses"></div>
+</section>
+<section class="section" id="field-checks">
+<span class="kicker">Field execution</span><h2>Did help reach the line?</h2>
+<p id="relief-summary" class="sub"></p>
+<div class="paired" id="cases"></div>
+<p id="bridge" class="sub"></p>
+<p id="wing-audit" class="sub" hidden></p>
+</section>
+<section class="section" id="withdrawal" hidden>
+<span class="kicker">Replaying the same moments</span><h2>When a retreat comes under fire</h2>
+<p class="sub">We stopped eight earlier battles whenever a shield line was still taking hits after almost six seconds of recovery. We replayed those moments with the new defense available and compared the same troops over the same period.</p>
+<div class="row">
+  <label>Who can respond<select id="scope"></select></label>
+  <label>Contact at the start<select id="range"><option value="all">All distances</option><option value="near">Under 12 metres</option><option value="far">12 metres or more</option></select></label>
+  <label>Time after restart<select id="horizon"><option value="240">12 seconds</option><option value="480">24 seconds</option></select></label>
+</div>
+<p id="window-summary" class="sub" aria-live="polite"></p>
+<div class="gridwrap" id="window-stats"></div>
+<p class="hint">Averages per comparison. The distance split is exploratory. One formation can appear several times. Overlapping periods can include the same casualty. These are separate tests, so the battle selector above will show a different history.</p>
+<div class="paired" id="window-cases"></div>
+</section>
+<section class="section" id="league">
+<span class="kicker">The Contested Ridge</span><h2 id="league-title">Five General profiles</h2>
+<p class="sub" id="league-text"></p>
+<p id="archive" class="sub" hidden>Previous build · <a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles-v2-book.html#league" target="_blank" rel="noopener">All 80 league games and six transfers</a></p>
+<p class="sub"><a id="jump-compare" href="#contrast-guide" hidden>Switch Generals on the same side</a> <a href="#records">Open a replay</a></p>
+<div class="gridwrap" id="scorecard"></div>
+<p class="sub" id="revisions" hidden></p>
+<p class="sub" id="ownership" hidden></p>
+<div class="gridwrap" id="matches"></div>
+<p class="sub" id="contrast-guide" hidden>Choose a profile below to follow the same formation in both battles. Switch profiles to compare the orders, then check the two positions at the same later time. The opposing General, starting side and seed stay fixed.</p>
+<div class="paired" id="contrasts"></div>
+</section>
+<section class="section" id="records">
+<span class="kicker">All finishes</span><h2>Results by battle</h2>
+<p class="sub">The Ridge and Crossing award one point per second of control. The Banner requires a continuous hold. The same forty defenders carry 960 rounds in both Banner setups. No ammunition scales with the opposition.</p>
+<div class="gridwrap" id="results"></div>
+</section>
+<footer><p><a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html#commanders" target="_blank" rel="noopener">Compare trained and scripted commanders in a separate trial ↗</a></p><p id="stamp"></p><p>These are fictional command styles. Historical aliases have no effect on capability. Automated browser checks do not establish performance on a phone or iPad.</p></footer>
+</main>
+<script type="application/json" id="report"><!-- DATA --></script>
+<script type="module"><!-- SCRIPT --></script>
+</body></html>

@@ -114,6 +114,39 @@ class CommandLearning(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'inference drift'):
             describe([row])
 
+    def test_frozen_profiles(self):
+        """One development batch tests the real learner. No selected weights."""
+        from schedule import field_manifest, profile_fixture
+        pool = field_manifest()
+        expected = sorted((p, i) for p in pool['profiles'] for i in (0, 1))
+        for start in range(0, 100, 10):
+            block = [profile_fixture(i, pool, 299) for i in range(start, start + 10)]
+            self.assertEqual(sorted((q['rival'], q['rivalSeat']) for q in block), expected)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'profiles'
+            subprocess.run([sys.executable, '-B', 'tools/command-chain/learn.py', '--out', str(path),
+                            '--profiles', '--curriculum', 'ridge', '--feedback', 'decision',
+                            '--steps', '1', '--epochs', '1', '--batch', '10', '--seed', '299',
+                            '--first', '8951000', '--workers', '2'], check=True)
+            verify(path, 1)
+            cfg = path / 'config.json'
+            config = json.loads(cfg.read_bytes())
+            self.assertEqual(config['opponents'], pool)
+            log = path / 'progress.jsonl'
+            row = json.loads(log.read_bytes())
+            self.assertEqual(sorted((p, i) for p, i, _ in row['fixtures']), expected)
+            self.assertTrue(all(not m[-1] for m in row['matches']))
+            before = cfg.read_bytes()
+            config['opponents']['sha256'] = '0' * 64
+            cfg.write_text(json.dumps(config))
+            with self.assertRaisesRegex(ValueError, 'field revision'):
+                verify(path, 1)
+            cfg.write_bytes(before)
+            row['fixtures'][0][1] ^= 1
+            log.write_text(json.dumps(row))
+            with self.assertRaisesRegex(ValueError, 'opponent mismatch'):
+                verify(path, 1)
+
     def test_league_ledger(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'league'

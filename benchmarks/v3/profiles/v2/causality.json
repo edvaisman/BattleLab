@@ -1,0 +1,775 @@
+{
+  "game": "v3_contested_ridge",
+  "seed": 18100000,
+  "profiles": [
+    "disciplined-v1",
+    "daring-v1"
+  ],
+  "start": 420,
+  "origin": "e9cc6ad20f3c6697",
+  "stop": 1620,
+  "sender": 9,
+  "receiver": 13,
+  "response": 820,
+  "threat": {
+    "digest": "83fce3a8e8ce6af6",
+    "info": {
+      "input": "c11dcc06c5e45d90",
+      "contact": {
+        "observed": 796,
+        "received": 820,
+        "source": 15,
+        "engaged": true,
+        "x": -91.89,
+        "z": 7.8,
+        "role": "unknown",
+        "flag": 5
+      },
+      "messages": [
+        {
+          "source": 16,
+          "observed": 800,
+          "arrives": 820,
+          "x": 38.400000000000006,
+          "z": 2.56,
+          "post": 0,
+          "cause": "pressure",
+          "strength": 100,
+          "losses": 0,
+          "eventTick": 797
+        }
+      ],
+      "public": {
+        "leader": "neither",
+        "claims": [
+          0,
+          0
+        ],
+        "contest": {
+          "own": 0,
+          "other": 1,
+          "arrivalWindow": 7559,
+          "minimum": 300
+        },
+        "held": 0
+      },
+      "choice": [
+        "press",
+        0,
+        []
+      ],
+      "noReports": [
+        "press",
+        0,
+        []
+      ],
+      "noSight": [
+        "press",
+        0,
+        []
+      ],
+      "noDispatch": [
+        "press",
+        0,
+        []
+      ],
+      "eta": []
+    },
+    "recipients": [
+      {
+        "i": 10,
+        "role": "block",
+        "slot": 0,
+        "duty": "press",
+        "tactic": "drive",
+        "task": "secure",
+        "method": "push",
+        "mate": -1,
+        "target": [
+          -34.13333333333334,
+          16
+        ],
+        "reason": "Left · Advance on the objective",
+        "inside": 35
+      },
+      {
+        "i": 13,
+        "role": "relay",
+        "slot": 0,
+        "duty": "press",
+        "tactic": "drive",
+        "task": "support",
+        "method": "cover",
+        "mate": 10,
+        "target": [
+          -30.720000000000006,
+          0.6400000000000006
+        ],
+        "reason": "Left · Press forward in ranged support",
+        "inside": 0
+      },
+      {
+        "i": 15,
+        "role": "outrider",
+        "slot": 0,
+        "duty": "press",
+        "tactic": "drive",
+        "task": "wing",
+        "method": "screen",
+        "mate": 10,
+        "target": [
+          -24.320000000000007,
+          2.56
+        ],
+        "reason": "Left · Harass the open flank with mounted fire",
+        "inside": 0
+      },
+      {
+        "i": 17,
+        "role": "warden",
+        "slot": 0,
+        "duty": "press",
+        "tactic": "drive",
+        "task": "wing",
+        "method": "push",
+        "mate": 10,
+        "target": [
+          -16.53333333333334,
+          11.52
+        ],
+        "reason": "Left · Commit heavy cavalry on the open approach",
+        "inside": 8
+      }
+    ],
+    "openingScore": [
+      1,
+      0
+    ],
+    "inside": [
+      307,
+      277
+    ],
+    "cavalryInside": 0,
+    "firstLocalSight": 960,
+    "cavalryEntry": 795,
+    "cavalryReleased": 421,
+    "receiver": [
+      {
+        "tick": 820,
+        "order": 820,
+        "intent": "join",
+        "leg": "join",
+        "goal": [
+          -30.720000000000006,
+          0.6400000000000006
+        ],
+        "x": -43.309143714904785,
+        "z": -64.87411608378092,
+        "inside": 0,
+        "spent": 0,
+        "kills": 0,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 900,
+        "order": 820,
+        "intent": "join",
+        "leg": "join",
+        "goal": [
+          -30.720000000000006,
+          0.6400000000000006
+        ],
+        "x": -41.63635720570882,
+        "z": -58.50623926798502,
+        "inside": 15,
+        "spent": 0,
+        "kills": 0,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1100,
+        "order": 820,
+        "intent": "join",
+        "leg": "join",
+        "goal": [
+          -30.720000000000006,
+          0.6400000000000006
+        ],
+        "x": -42.12676239013672,
+        "z": -46.54464296976725,
+        "inside": 82,
+        "spent": 0,
+        "kills": 0,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1219,
+        "order": 820,
+        "intent": "relay",
+        "leg": "relay",
+        "goal": [
+          -30.720000000000006,
+          0.6400000000000006
+        ],
+        "x": -38.8090377553304,
+        "z": -32.53043896993001,
+        "inside": 148,
+        "spent": 176,
+        "kills": 4,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1400,
+        "order": 1220,
+        "intent": "relay",
+        "leg": "relay",
+        "goal": [
+          -33.49333333333334,
+          -28.16
+        ],
+        "x": -35.87682367960612,
+        "z": -21.95270450592041,
+        "inside": 150,
+        "spent": 402,
+        "kills": 25,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1620,
+        "order": 1620,
+        "intent": "relay",
+        "leg": "relay",
+        "goal": [
+          -32.53333333333334,
+          -48.64
+        ],
+        "x": -35.83287989298503,
+        "z": -21.679093379974365,
+        "inside": 150,
+        "spent": 919,
+        "kills": 77,
+        "living": 150,
+        "contacts": 0
+      }
+    ]
+  },
+  "hold": {
+    "digest": "23e561bc24182a06",
+    "info": {
+      "input": "1020b85452bc3430",
+      "contact": {
+        "observed": 796,
+        "received": 820,
+        "source": 15,
+        "engaged": true,
+        "x": -91.89,
+        "z": 7.8,
+        "role": "unknown",
+        "flag": 5
+      },
+      "messages": [
+        {
+          "source": 16,
+          "observed": 800,
+          "arrives": 820,
+          "x": 38.400000000000006,
+          "z": 2.56,
+          "post": 0,
+          "cause": "pressure",
+          "strength": 100,
+          "losses": 0,
+          "eventTick": 797
+        }
+      ],
+      "public": {
+        "leader": "neither",
+        "claims": [
+          0,
+          0
+        ],
+        "contest": {
+          "own": 0,
+          "other": 0,
+          "arrivalWindow": 7560,
+          "minimum": 300
+        },
+        "held": 0
+      },
+      "choice": [
+        "protect",
+        0,
+        []
+      ],
+      "noReports": [
+        "continue",
+        -1,
+        []
+      ],
+      "noSight": [
+        "continue",
+        -1,
+        []
+      ],
+      "noDispatch": [
+        "protect",
+        0,
+        []
+      ],
+      "eta": []
+    },
+    "recipients": [
+      {
+        "i": 10,
+        "role": "block",
+        "slot": 0,
+        "duty": "protect",
+        "tactic": "near",
+        "task": "secure",
+        "method": "brace",
+        "mate": -1,
+        "target": [
+          -39.57333333333334,
+          -26.88
+        ],
+        "reason": "Left · Brace shield line on the near edge",
+        "inside": 35
+      },
+      {
+        "i": 13,
+        "role": "relay",
+        "slot": 0,
+        "duty": "protect",
+        "tactic": "near",
+        "task": "support",
+        "method": "cover",
+        "mate": 10,
+        "target": [
+          -32.53333333333334,
+          -48.64
+        ],
+        "reason": "Left · Cover from behind the line",
+        "inside": 0
+      },
+      {
+        "i": 15,
+        "role": "outrider",
+        "slot": 0,
+        "duty": "protect",
+        "tactic": "near",
+        "task": "wing",
+        "method": "screen",
+        "mate": 10,
+        "target": [
+          -24.53333333333334,
+          -26.88
+        ],
+        "reason": "Left · Screen the defensive flank with mounted fire",
+        "inside": 0
+      },
+      {
+        "i": 17,
+        "role": "warden",
+        "slot": 0,
+        "duty": "protect",
+        "tactic": "near",
+        "task": "wing",
+        "method": "anchor",
+        "mate": 10,
+        "target": [
+          -15.89333333333334,
+          -33.28
+        ],
+        "reason": "Left · Hold flank for counter-charge",
+        "inside": 8
+      }
+    ],
+    "openingScore": [
+      0,
+      0
+    ],
+    "inside": [
+      296,
+      277
+    ],
+    "cavalryInside": 0,
+    "firstLocalSight": 1503,
+    "cavalryEntry": 996,
+    "cavalryReleased": 920,
+    "receiver": [
+      {
+        "tick": 820,
+        "order": 820,
+        "intent": "join",
+        "leg": "join",
+        "goal": [
+          -32.53333333333334,
+          -48.64
+        ],
+        "x": -43.309143714904785,
+        "z": -64.87411608378092,
+        "inside": 0,
+        "spent": 0,
+        "kills": 0,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 900,
+        "order": 820,
+        "intent": "join",
+        "leg": "join",
+        "goal": [
+          -32.53333333333334,
+          -48.64
+        ],
+        "x": -40.83212717692057,
+        "z": -59.20624727884928,
+        "inside": 15,
+        "spent": 0,
+        "kills": 0,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1100,
+        "order": 820,
+        "intent": "join",
+        "leg": "join",
+        "goal": [
+          -32.53333333333334,
+          -48.64
+        ],
+        "x": -38.612344334920245,
+        "z": -48.415097834269204,
+        "inside": 89,
+        "spent": 0,
+        "kills": 0,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1219,
+        "order": 820,
+        "intent": "relay",
+        "leg": "relay",
+        "goal": [
+          -32.53333333333334,
+          -48.64
+        ],
+        "x": -34.301149965922036,
+        "z": -37.61137659708659,
+        "inside": 150,
+        "spent": 63,
+        "kills": 3,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1400,
+        "order": 820,
+        "intent": "relay",
+        "leg": "relay",
+        "goal": [
+          -32.53333333333334,
+          -48.64
+        ],
+        "x": -32.53107711791992,
+        "z": -29.409182739257812,
+        "inside": 150,
+        "spent": 343,
+        "kills": 15,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1620,
+        "order": 820,
+        "intent": "relay",
+        "leg": "relay",
+        "goal": [
+          -32.53333333333334,
+          -48.64
+        ],
+        "x": -37.54522708892822,
+        "z": -21.00843256632487,
+        "inside": 150,
+        "spent": 674,
+        "kills": 34,
+        "living": 150,
+        "contacts": 0
+      }
+    ]
+  },
+  "suppressed": {
+    "digest": "6402d95e7001c0c8",
+    "info": {
+      "input": "c11dcc06c5e45d90",
+      "contact": {
+        "observed": 796,
+        "received": 820,
+        "source": 15,
+        "engaged": true,
+        "x": -91.89,
+        "z": 7.8,
+        "role": "unknown",
+        "flag": 5
+      },
+      "messages": [
+        {
+          "source": 16,
+          "observed": 800,
+          "arrives": 820,
+          "x": 38.400000000000006,
+          "z": 2.56,
+          "post": 0,
+          "cause": "pressure",
+          "strength": 100,
+          "losses": 0,
+          "eventTick": 797
+        }
+      ],
+      "public": {
+        "leader": "neither",
+        "claims": [
+          0,
+          0
+        ],
+        "contest": {
+          "own": 0,
+          "other": 1,
+          "arrivalWindow": 7559,
+          "minimum": 300
+        },
+        "held": 0
+      },
+      "choice": [
+        "press",
+        0,
+        []
+      ],
+      "noReports": [
+        "press",
+        0,
+        []
+      ],
+      "noSight": [
+        "press",
+        0,
+        []
+      ],
+      "noDispatch": [
+        "press",
+        0,
+        []
+      ],
+      "eta": []
+    },
+    "recipients": [
+      {
+        "i": 10,
+        "role": "block",
+        "slot": 0,
+        "duty": "press",
+        "tactic": "drive",
+        "task": "secure",
+        "method": "push",
+        "mate": -1,
+        "target": [
+          -34.13333333333334,
+          16
+        ],
+        "reason": "Left · Advance on the objective",
+        "inside": 35
+      },
+      {
+        "i": 15,
+        "role": "outrider",
+        "slot": 0,
+        "duty": "press",
+        "tactic": "drive",
+        "task": "wing",
+        "method": "screen",
+        "mate": 10,
+        "target": [
+          -24.320000000000007,
+          2.56
+        ],
+        "reason": "Left · Harass the open flank with mounted fire",
+        "inside": 0
+      },
+      {
+        "i": 17,
+        "role": "warden",
+        "slot": 0,
+        "duty": "press",
+        "tactic": "drive",
+        "task": "wing",
+        "method": "push",
+        "mate": 10,
+        "target": [
+          -16.53333333333334,
+          11.52
+        ],
+        "reason": "Left · Commit heavy cavalry on the open approach",
+        "inside": 8
+      }
+    ],
+    "openingScore": [
+      1,
+      0
+    ],
+    "inside": [
+      307,
+      277
+    ],
+    "cavalryInside": 0,
+    "firstLocalSight": 960,
+    "cavalryEntry": 795,
+    "cavalryReleased": 421,
+    "receiver": [
+      {
+        "tick": 820,
+        "order": 0,
+        "intent": "join",
+        "leg": "join",
+        "goal": [
+          -19.200000000000003,
+          -25.6
+        ],
+        "x": -43.309143714904785,
+        "z": -64.87411608378092,
+        "inside": 0,
+        "spent": 0,
+        "kills": 0,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 900,
+        "order": 0,
+        "intent": "join",
+        "leg": "join",
+        "goal": [
+          -19.200000000000003,
+          -25.6
+        ],
+        "x": -41.64003555297852,
+        "z": -58.50734283447266,
+        "inside": 15,
+        "spent": 0,
+        "kills": 0,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1100,
+        "order": 920,
+        "intent": "join",
+        "leg": "join",
+        "goal": [
+          -30.720000000000006,
+          0.6400000000000006
+        ],
+        "x": -43.30480559031169,
+        "z": -47.560606180826824,
+        "inside": 72,
+        "spent": 0,
+        "kills": 0,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1219,
+        "order": 920,
+        "intent": "relay",
+        "leg": "relay",
+        "goal": [
+          -30.720000000000006,
+          0.6400000000000006
+        ],
+        "x": -35.679110399882,
+        "z": -34.775882148742674,
+        "inside": 150,
+        "spent": 0,
+        "kills": 0,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1400,
+        "order": 920,
+        "intent": "join",
+        "leg": "join",
+        "goal": [
+          -30.720000000000006,
+          0.6400000000000006
+        ],
+        "x": -30.75636241277059,
+        "z": -23.31002377827962,
+        "inside": 150,
+        "spent": 330,
+        "kills": 23,
+        "living": 150,
+        "contacts": 0
+      },
+      {
+        "tick": 1620,
+        "order": 1420,
+        "intent": "relay",
+        "leg": "relay",
+        "goal": [
+          -32.53333333333334,
+          -48.64
+        ],
+        "x": -31.347443300882976,
+        "z": -21.858579928080243,
+        "inside": 150,
+        "spent": 838,
+        "kills": 69,
+        "living": 150,
+        "contacts": 0
+      }
+    ]
+  },
+  "nullDigest": "83fce3a8e8ce6af6",
+  "scoreEvent": 759,
+  "publicScoreSwap": [
+    [
+      "protect",
+      0,
+      []
+    ],
+    [
+      "press",
+      0,
+      []
+    ]
+  ],
+  "sameView": false,
+  "sameWithoutContest": false,
+  "firstMovement": 825,
+  "firstMetre": 935,
+  "peak": {
+    "t": 1215,
+    "metres": 3.8520722111170955,
+    "spent": [
+      104,
+      0
+    ],
+    "kills": [
+      4,
+      0
+    ],
+    "inside": [
+      148,
+      150
+    ]
+  },
+  "firstShotDifference": 1142,
+  "firstLossDifference": 1160
+}

@@ -1,3 +1,4 @@
+import { isProfileRules } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import {
   AnimClipId,
@@ -60,7 +61,7 @@ export function observeFront(w: BattleSimulation, s: MissionState, f: Group) {
       const point = { x: u, z: p, rank, group, d, firing: w.animLive[4 * i] === AnimClipId.SHOOT };
       bins[index] = point;
       if (!nearest || rank < nearest.rank) nearest = point;
-    });
+    }, isProfileRules(w.scenario.mission?.commandRules) ? w.identityPacked : undefined);
   scan(x, z, 68);
   // A long line can extend beyond the sight of its own center. Sample up
   // to two real observers on opposite files. Positions never authorize an
