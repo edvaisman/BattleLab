@@ -2,7 +2,7 @@
 
 In **Market District**, the prespecified primary test, Neural won **162 of 200** games. The score was **81.0%** with a paired 95% interval of **76–86%**. It won from both starting sides. It also won 171 of 200 on the unseen wooded Long Orchard. On Salt Plain the interval includes 50%. On both Four Bells layouts neither General issued an accepted change. These results depend on the game and opening. Keep Fair as the default.
 
-**A single opening explains most of the District advantage.** Sending all four eligible reserves immediately and then leaving the plan alone won 157 of 200. Against Fair the additional advantage from later decisions is uncertain. In a separate [direct match](#can-neural-beat-the-opening-rule-directly), Neural beat the fixed opening rule 112–88.
+**A single opening explains most of the District advantage.** Sending all four eligible reserves immediately and then leaving the plan alone won 157 of 200. Against Fair the additional advantage from later decisions is uncertain. In a separate [direct match](#can-neural-beat-the-opening-rule-directly), Neural beat the fixed opening rule 112–88. In a further [equal-opening comparison](#what-if-fair-takes-over-after-the-same-opening), active Fair beat Neural 113–87.
 
 **Training sensitivity.** The selected checkpoint won 39 of 48 on fresh District games. Two more 40-update starts won 28 and 25 against the same opponent. Only the original run opened by releasing the reserves. See [the additional starts](replication.md#results-on-the-two-additional-starts) for the initial actors, per-map results and limitations.
 
@@ -67,6 +67,24 @@ On Market District, Neural issued 439 additional orders across 151 games. The 12
 
 The [opening check](../../../tools/neural/direct.ts) replayed the first 20 ticks of all 200 seed pairs in both controller arrangements and with two ordinary Neural players. The assignments, goals and simulation state outside the controller records matched in every case. The simple player's complete order digest contained only the opening. This isolates later decisions while preserving movement, combat and scoring. Keep the ordinary listing fixed when reproducing these results. [The separate roster study](https://github.com/edvaisman/BattleLab/pull/110) found that reversing the team blocks can change the outcome on a development seed.
 
+## What if Fair takes over after the same opening?
+
+**Fair won 113–87 on District once both sides started with the reserve release.** On wooded Long Orchard the interval includes 50%. These [400 games](continuation/pairs.jsonl) use [100 fresh pairs per map](replication.md#after-the-same-opening-how-does-neural-compare-with-active-fair) starting at 23000000. Reported outcomes are from Neural’s perspective.
+
+| Game | Neural W–D–L | Score | 95% interval | Seat A | Seat B | Sweeps / splits / reverse |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Market District | 87–0–113 | 43.5% | 39.5–47.5% | 42–0–58 | 45–0–55 | 3 / 81 / 16 |
+| Long Orchard, wooded | 94–1–105 | 47.25% | 42.25–52.25% | 50–0–50 | 44–1–55 | 10 / 73 / 16 |
+
+Both sides used the ordinary deployed actor through tick 20. Every starting digest matched an independent self-match including positions, orders and recurrent states. After that review one side switched to Fair without clearing the field or shared decision history. The next review was at tick 120. Both players continued with their own proposals using reports only. This was an offline experiment. An ordinary replay cannot encode the switch.
+
+| Game | Opening orders each | Total orders Neural / Fair | Later orders Neural / Fair | Games with later orders Neural / Fair |
+| --- | ---: | ---: | ---: | ---: |
+| Market District | 800 | 1,264 / 1,498 | 464 / 698 | 151 / 152 |
+| Long Orchard, wooded | 200 | 1,423 / 1,477 | 1,223 / 1,277 | 199 / 200 |
+
+The District advantage in the original comparison depends on who can send reserves at the start. The later decisions beat a player that stopped issuing orders but lost to active Fair on these fresh pairs. The tests have different opponents and world seeds. They compare whole controllers and cannot attribute the difference to ranking, proposal generation or a particular order. The model and game rules were held fixed throughout.
+
 ## Did carrying memory forward help?
 
 The [reset-memory control](memory/pairs.jsonl) fed a zero vector into the trained GRU at each decision. The deployed controller used its actual previous memory. All 400 initial choices and final winners agreed. The paired score difference was zero on both boards. The changed orders show that the recurrence affected play. These games provide no evidence of a win-rate benefit from memory.
@@ -118,6 +136,8 @@ In the [24 large games](large/pairs.jsonl) the result followed the starting side
 ## Does roster order matter?
 
 In the separate [development study #102](https://github.com/edvaisman/BattleLab/tree/feat/neon-neural-visibility/tools/neon-visibility), both experimental sight queries eliminated all measured differences between team listings on two small boards. On Valley Seals, listing order had changed ten winners in 48 comparisons across three controller pairings. The experimental queries also changed eight winners with the original listing fixed. This is a potential engine change requiring separate validation. The benchmark here keeps the original engine and original roster in every game.
+
+A [separate District experiment](https://github.com/edvaisman/BattleLab/pull/113) traced a team-listing reversal on 15500001 to the handling of two nearly coincident people at tick 673. The isolated correction preserved the original end digest and accepted orders for six A-first games and removed the disagreement under reversal. Reordering within either team is outside that test. Neither correction is part of the deployed engine.
 
 ## Did Fair reproduce itself?
 
