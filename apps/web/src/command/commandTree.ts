@@ -60,6 +60,25 @@ export function sectorName(sim: BattleSimulation, side: ArmyId, slot: number) {
       : 'Square ' + String.fromCharCode(65 + slot);
   return n === 1 ? 'Main body' : slot === 0 ? 'Left' : slot === n - 1 ? 'Right' : 'Center';
 }
+/** A watch replay may inspect either command. A player sees only their own orders.
+ * Selection is local UI state and never changes who has authority. */
+export function mapOrder(sim: BattleSimulation, i: number, side: ArmyId | null): string {
+  const f = sim.formations[i],
+    s = sim.mission?.current;
+  if (!s || !f?.aliveCount || (side !== null && side !== f.armyId)) return '';
+  const g = s.groups[i],
+    o = g.field?.order;
+  if (!s.generalDecision?.sides[f.armyId].chain || !o) return '';
+  const status = 'Now ' + execution(sim, i);
+  if (g.lock) return 'Player control · ' + status;
+  if (f.isRouting || !g.released || !o.issuer) return status;
+  const group = sectorName(sim, f.armyId, o.issuer.slot);
+  const order = o.method ? methods[o.method] : taskNames[o.task];
+  return [duties[o.issuer.duty], group + ' · ' + order, status, orderStatus(sim, i)]
+    .filter(Boolean)
+    .join(' · ');
+}
+
 export function unitCommand(sim: BattleSimulation, j: number) {
   const s = sim.mission!.current,
     group = s.groups[j],

@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Play on the live map · 17 December 2026
+
+Pick a formation in the field book and choose **Watch on map** to start the same battle from the beginning with that formation selected. The live map keeps the ordinary simulation, camera controls and issued orders. It skips drawing the covered 3D scene. Use Start, Pause or the speed menu in the map. Choose Back to play or Follow for the 3D view. In player mode the order line only reads your own commands. The existing spectator map remains an overview. The 2D number counts submitted member markers and can differ from the number of individually simulated people, especially above 4,000. Chromium and WebKit checks are in `tools/profiles/map-play.mjs`. A WebGL2 context is still required.
+
 ## Field evidence · 17 December 2026
 
 [Review the results](benchmarks/v3/profiles/README.md#field-repairs-and-the-private-playtest) for `a930987`. The private version 10 field book includes the two ordinary exchanges, the single-order comparison, a replacement approaching and relieving a tired unit, the costly retreat and bridge queuing. Use the five portable starts in `benchmarks/v3/profiles/v4/replays`. Check the complete interval record on all six Ridge starts before calling a disengagement fix successful. Gemini has #138. Keep trained weights, published references and the field candidate separate.

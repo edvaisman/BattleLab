@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Watch the selected formation on the live map, read its current order and pause or change speed. The 3D view stops drawing while covered, then resumes from the same battle.
+
 - Added a guided relief review and measured recovery under attack through checkpoint restarts on the Ridge and Crossing. The earlier complete comparison stays on its own field version.
 
 - In new profile games a fresh unit approaches its tired partner, who covers until support arrives and recovers locally when safe. Shield troops can finish close fighting and recovery. Retired partners leave the order immediately. Commanders check real movement and actions before declaring a route blocked. Earlier field IDs retain their own behavior.

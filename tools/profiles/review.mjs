@@ -262,6 +262,10 @@ function army(r, side) {
 }
 function draw() {
   iUnit = +el('unit').value;
+  const live = new URL(game.link);
+  live.searchParams.set('view', 'map');
+  if (iUnit >= 0) live.searchParams.set('group', setup.formations[iUnit].id);
+  el('live').href = live.href;
   const { mission: m, formations } = setup,
     next = game.reviews[mark + 1],
     later = next?.positions ?? game.end;

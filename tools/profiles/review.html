@@ -39,7 +39,8 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 th{color:var(--dim);font-size:.69rem;letter-spacing:.06em}td:first-child,th:first-child{text-align:left}
 #results button,.card button{min-height:38px;padding:7px 10px}
 tbody tr:hover{background:#202e36}footer{padding:36px 0;color:var(--dim);font-size:.84rem;overflow-wrap:anywhere}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-@media(max-width:850px){.field,.paired{grid-template-columns:minmax(0,1fr)}.setups{grid-template-columns:1fr 1fr}.cta{grid-column:1/-1}.mainmap{max-width:100%}header{padding-top:22px}.card{padding:14px}.section{padding-top:22px;margin-top:22px}}
+.launches a{flex:1;white-space:nowrap}.launches{gap:8px}.launches a{text-align:center}
+@media(max-width:850px){.launches{grid-column:1/-1}.field,.paired{grid-template-columns:minmax(0,1fr)}.setups{grid-template-columns:1fr 1fr}.cta{grid-column:1/-1}.mainmap{max-width:100%}header{padding-top:22px}.card{padding:14px}.section{padding-top:22px;margin-top:22px}}
 @media(max-width:560px){.setups{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}.buttons button{font-size:.79rem}.legend{font-size:.78rem;gap:5px 11px}header p,.sub{font-size:.92rem}main,nav{width:93%}nav{gap:7px;font-size:.86rem}.dispatch{padding:10px 12px}svg{max-height:365px}#end{font-size:.9rem}.timeline{padding:10px 0}.spread{gap:6px}h1{font-size:2.23rem}select,button{font-size:.9rem}}
 [hidden]{display:none!important}
 </style>
@@ -54,7 +55,7 @@ tbody tr:hover{background:#202e36}footer{padding:36px 0;color:var(--dim);font-si
 <div class="setups">
 <div><label for="field">Battle</label><select id="field"></select></div>
 <div><label for="game">Vermilion vs Indigo · Seed</label><select id="game"></select></div>
-<a class="cta" id="play" target="_blank" rel="noopener">Play this battle</a>
+<div class="buttons launches"><a class="cta" id="play" target="_blank" rel="noopener">Play in 3D</a><a class="secondary" id="live" target="_blank" rel="noopener">Watch on map</a></div>
 </div>
 <div class="spread"><span id="end"></span><span class="hint" id="losses"></span></div>
 </header>
@@ -75,7 +76,7 @@ tbody tr:hover{background:#202e36}footer{padding:36px 0;color:var(--dim);font-si
 </figure>
 <details class="summary">
 <summary>Replay file and takeover controls</summary>
-<p class="hint">Open the battle, then press Play. Use Mission → Groups to take control. A hold locks that group to you until you release it. For a portable start, load the file or paste the text under Mission → Save. Run the replay to the end to reproduce the recorded outcome.</p>
+<p class="hint">Both views start at the beginning. Press Start on the map or Play in 3D. The map follows your selected formation and shows its current order. Use Mission → Groups to take control. A hold locks that group to you until you release it. For a portable start, load the file or paste the text under Mission → Save. Run the replay to the end to reproduce the recorded outcome.</p>
 <div class="row" style="margin:12px 0"><a class="secondary" id="download">Save replay</a><button id="copy">Copy replay</button><span id="copied" role="status"></span></div>
 <textarea id="copydata" aria-label="Portable replay text" readonly></textarea>
 <p class="hint" id="digest"></p>

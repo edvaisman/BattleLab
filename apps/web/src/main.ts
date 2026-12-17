@@ -1,3 +1,4 @@
+import { mapOrder } from './command/commandTree.js';
 import { sideReport } from './rallyReport.js';
 import { FormationRoster } from './FormationRoster';
 import { Sound } from './sound.js';
@@ -15,6 +16,8 @@ import { gameMenu, Launcher } from './Launcher.js';
 import { loadGame } from './battleSetup.js';
 import {
   ASSUMPTION_METADATA,
+  generalLabels,
+  isProfile,
   BATTLEFIELD_DIMENSIONS,
   DEFAULT_ASSUMPTIONS,
   FACTION_CATALOG,
@@ -93,6 +96,29 @@ class BattleLabApp {
       if (role !== 'watch') this.command.open(true);
     }
   }, downloadTextFile);
+  private showMapSides() {
+    const pair = this.sim.scenario.mission?.generals;
+    const names = el('live-map-sides');
+    names.hidden = !pair?.some(isProfile);
+    if (!names.hidden && pair) {
+      names.textContent = pair.map((mode, side) =>
+        (side === 0 ? '● ' : '◆ ') + (isProfile(mode) ? generalLabels[mode].name : this.sim.scenario.armies[side].name)
+      ).join('   vs   ');
+    }
+  }
+
+  openLiveMap(groupId: string | null) {
+    if (!this.sim.mission || this.minimap.liveMap.isExpanded) return;
+    const index = this.sim.formations.findIndex((f) => f.id === groupId);
+    if (index !== -1) {
+      this.selectedFormationIndex = index;
+      this.panel.setSelection(index);
+      this.syncFormationList();
+      this.syncSelectedFormationInspector();
+    }
+    this.minimap.liveMap.toggleExpanded();
+  }
+
   openSetup(archive = false) {
     if (this.isPlaying) this.setPlaying(false);
     const current = structuredClone(this.scenario);
@@ -360,7 +386,10 @@ class BattleLabApp {
         this.panel.setSelection(index);
         this.panel.open('groups');
       },
-      onToggleExpanded: () => { this.lastMap = -Infinity; },
+      onToggleExpanded: (open) => {
+        this.lastMap = -Infinity;
+        if (open) this.showMapSides();
+      },
     });
 
     this.populateStaticControls();
@@ -814,12 +843,18 @@ class BattleLabApp {
     });
 
     // Playback controls
+    el<HTMLButtonElement>('live-map-play').addEventListener('click', () => this.togglePlay());
     el<HTMLButtonElement>('play-pause-btn').addEventListener('click', () => this.togglePlay());
     el<HTMLButtonElement>('step-btn').addEventListener('click', () => this.stepOnce());
     el<HTMLButtonElement>('reset-btn').addEventListener('click', () => this.rebuildSimulation(false));
 
-    document.querySelectorAll<HTMLButtonElement>('.speed-btn').forEach((btn) => {
+    const mapSpeed = el<HTMLSelectElement>('live-map-speed');
+    const rates = Array.from(document.querySelectorAll<HTMLButtonElement>('.speed-btn'));
+    mapSpeed.onchange = () => rates.find((b) => b.dataset.speed === mapSpeed.value)?.click();
+    rates.forEach((btn) => {
+      mapSpeed.add(new Option(btn.textContent!, btn.dataset.speed, false, Number(btn.dataset.speed) === this.speed));
       btn.addEventListener('click', () => {
+        mapSpeed.value = btn.dataset.speed!;
         this.speed = Number(btn.dataset.speed) || 1;
         if (this.isPlaying) this.driver.action({ type: 'play', speed: this.speed });
         document.querySelectorAll('.speed-btn').forEach((b) => b.classList.toggle('active', b === btn));
@@ -1113,6 +1148,8 @@ class BattleLabApp {
     const step = el<HTMLButtonElement>('step-btn');
     step.disabled = this.sim?.winnerArmyId >= 0;
     step.textContent = this.sim && this.sim.tick < this.driver.history.last ? 'Branch + step' : 'Step';
+    el('live-map-play').textContent = playing ? 'Pause' : this.sim.winnerArmyId >= 0
+      ? 'Replay' : this.sim.tick < this.driver.history.last ? 'Branch here' : this.sim.tick ? 'Resume' : 'Start';
     if (playing) {
       btn.textContent = '⏸ Pause';
       this.renderer.effects.setGizmosVisible(false, this.selectedFormationIndex);
@@ -1557,7 +1594,8 @@ class BattleLabApp {
     el<HTMLElement>('acc-total').textContent = pop.totalRepresented.toLocaleString();
     el<HTMLElement>('acc-indiv').textContent = pop.individuallySimulated.toLocaleString();
     el<HTMLElement>('acc-agg').textContent = pop.aggregateSimulated.toLocaleString();
-    el<HTMLElement>('acc-rendered').textContent = rStats.renderedAgents.toLocaleString();
+    el<HTMLElement>('acc-rendered').textContent =
+      (this.minimap.liveMap.isExpanded ? 0 : rStats.renderedAgents).toLocaleString();
     el<HTMLElement>('acc-alive').textContent =
       `${pop.alive.toLocaleString()} / ${pop.routing.toLocaleString()}`;
     el<HTMLElement>('acc-withdrawn').textContent = pop.withdrawn.toLocaleString();
@@ -1579,6 +1617,7 @@ class BattleLabApp {
 
     if (
       this.isPlaying &&
+      !this.minimap.liveMap.isExpanded &&
       !this.autoShadowsTrimmed &&
       el('toggle-shadows-btn').classList.contains('active') &&
       this.fpsSmoothed < 22
@@ -1595,6 +1634,7 @@ class BattleLabApp {
     }
 
     const alpha = this.driver.sample();
+    const mapOnly = this.minimap.liveMap.isExpanded;
     const drew = this.renderer.renderFrame(
       Math.min(rawDt, 0.1),
       now * 0.001,
@@ -1604,20 +1644,32 @@ class BattleLabApp {
       this.inspectedAgentId,
       this.driver.motion,
       this.isPlaying,
+      mapOnly,
     );
 
+    if (mapOnly) this.lastDrawTs = now;
     if (drew) {
       this.frameMsSmoothed = this.frameMsSmoothed * 0.9 + (now - this.lastDrawTs) * 0.1;
       this.fpsSmoothed = 1000 / this.frameMsSmoothed;
       this.lastDrawTs = now;
     }
-    if (now - this.lastMap >= 100 && !document.body.classList.contains('clean') &&
-        (!this.compact.matches || this.minimap.liveMap.isExpanded)) {
+    if (now - this.lastMap >= 100 &&
+        (mapOnly || (!this.compact.matches && !document.body.classList.contains('clean')))) {
       const cam = this.renderer.cameraController;
       this.minimap.render(
         this.sim, this.scenario, this.renderer.camera, this.selectedFormationIndex,
         cam.mode === 'follow' ? cam.followFormationIdx : null,
       );
+      if (mapOnly) {
+        const points = this.sim.mission?.current.score.controlTicks;
+        const tally = points ? ' · Control ' + controlPoints(points).join('–') : '';
+        el('live-map-readout').textContent = formatTime(this.sim.time) + tally + ' · ' +
+          this.minimap.drawnPeople.toLocaleString() + ' on map';
+        const orders = el('live-map-orders');
+        const status = mapOrder(this.sim, this.selectedFormationIndex, this.command.controller.controlledSide);
+        orders.hidden = !status;
+        if (orders.textContent !== status) orders.textContent = status;
+      }
       this.lastMap = now;
     }
 
@@ -1674,6 +1726,8 @@ async function launch() {
     if (!document.createElement('canvas').getContext('webgl2')) throw new Error('Graphics unavailable');
     const app = new BattleLabApp(start, warning);
     if (showSetup) app.openSetup();
+    else if (!warning && url.searchParams.get('view') === 'map')
+      app.openLiveMap(url.searchParams.get('group'));
   } catch (error) {
     console.error('BattleLab initialization failed', error);
     const message = document.createElement('section');

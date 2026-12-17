@@ -17,6 +17,8 @@ import { resizeTerrain } from './livemap/terrainPixels.js';
 import { groundView } from './livemap/cameraView.js';
 
 export class MinimapCanvas {
+  /** Actual member markers in the current 2D projection, excluding group symbols. */
+  drawnPeople = 0;
   private readonly ctx: CanvasRenderingContext2D;
   private terrain?: ImageData;
   private background?: ImageData;
@@ -230,13 +232,18 @@ export class MinimapCanvas {
       c.stroke();
     }
     // Sample members for texture. Every group gets a marker independently.
+    this.drawnPeople = 0;
     const stride = sim.agentCount > 4000 ? 3 : 1;
     for (let i = 0; i < sim.agentCount; i += stride) {
       const id = sim.identityPacked[i],
         life = unpackLifecycle(id);
       if (life > LifecycleState.ROUTING || sim.mission?.carried[i]) continue;
       c.fillStyle = life === LifecycleState.ROUTING ? '#f0c869' : colors[unpackArmyId(id)];
-      c.fillRect(X(sim.kinematicsA[i * 4]) - 1, Z(sim.kinematicsA[i * 4 + 1]) - 1, 2, 2);
+      const x = X(sim.kinematicsA[i * 4]), y = Z(sim.kinematicsA[i * 4 + 1]);
+      if (x + 1 <= X(-t.halfW) || x - 1 >= X(t.halfW) || y + 1 <= Z(-t.halfD) || y - 1 >= Z(t.halfD))
+        continue;
+      c.fillRect(x - 1, y - 1, 2, 2);
+      this.drawnPeople++;
     }
     for (const g of snap.groups) {
       const x = X(g.x),

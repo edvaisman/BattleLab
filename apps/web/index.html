@@ -442,12 +442,18 @@
       <dialog id="live-map-dialog" aria-labelledby="live-map-title">
         <header>
           <h2 id="live-map-title">Live map</h2>
+          <button id="live-map-play" class="brass-btn" type="button">Start battle</button>
           <button id="live-map-close" class="ghost-btn" type="button">Back to play</button>
         </header>
+        <div class="live-map-clock">
+          <div><div id="live-map-readout"></div><div id="live-map-sides" hidden></div></div>
+          <select id="live-map-speed" aria-label="Battle speed"></select>
+        </div>
         <div id="live-map-stage"></div>
         <section>
           <select id="live-map-groups" aria-label="Active group"></select>
           <p id="live-map-selected"></p>
+          <p id="live-map-orders" hidden></p>
           <div class="live-map-actions">
             <button type="button" class="brass-btn" id="live-map-follow">Follow</button>
             <button type="button" class="ghost-btn" id="live-map-inspect">Inspect</button>

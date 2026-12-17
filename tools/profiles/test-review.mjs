@@ -62,6 +62,14 @@ for (const engine of [chromium, webkit]) {
               link.searchParams.get('generals') !== g.mission.generals.join('.')
             )
               throw Error('Launch mismatch');
+            const live = new URL(q('live').href);
+            if (live.searchParams.get('view') !== 'map') throw Error('Missing map option');
+            live.searchParams.delete('view');
+            const selected = +q('unit').value;
+            if (selected >= 0 && live.searchParams.get('group') !== g.formations[selected].id)
+              throw Error('Map did not select the same formation');
+            live.searchParams.delete('group');
+            if (live.href !== link.href) throw Error('Expected the same battle in both views');
             unique.add(q('play').href);
             q('time').value = q('time').max;
             q('time').dispatchEvent(new Event('input'));
