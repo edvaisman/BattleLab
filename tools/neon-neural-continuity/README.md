@@ -17,6 +17,13 @@ All four paths agreed for each game. The other controller stayed on Fair. A chec
 
 The Playwright script uses the production build, normal controls, the IndexedDB recovery record and portable text import. It uses the menu seeds, holds group 1 at tick 21 and hands back at 22. It first rewinds and replays, then reloads through the launcher. A separate Node world locates the next actual inference. The script checks the full snapshot through that update in the Worker and local runtimes. The browser experiment ends at a new decision even if it retains the existing plan. Its seed, hand-back tick and digest domain differ from the offline runs above.
 
+All 16 browser runs on 17 December matched the Node snapshot for the same setup. Each source row below was reproduced eight times across Chromium and WebKit, 1280 × 800 and 390 × 844 touch emulation, and the Worker and local runtimes. Salt Plain issued one accepted order. On District the neural state updated while the General kept its plan.
+
+| Game | Seed | Next choice | Snapshot digest | Memory digest | Accepted |
+| --- | ---: | ---: | --- | --- | ---: |
+| Salt Plain | 480601 | 320 | `1c37f5598233715d` | `2c18660e9eee235b` | 1 |
+| Market District | 1000001 | 620 | `a67bda3521048846` | `82cee407c7b80ef0` | 0 |
+
 ## Run locally
 
 ```sh
