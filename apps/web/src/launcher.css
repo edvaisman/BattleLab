@@ -665,3 +665,41 @@
   }
   #battle-launcher.deploying .launch-controls { max-height: calc(100dvh - 46px); overflow: auto; }
 }
+
+.launch-generals {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.launch-generals label {min-width:0}
+.launch-generals label span {
+  display:block;
+  margin-bottom:4px;
+  color:#c5cacf;
+  font-size:12px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#battle-launcher #launch-swap {
+  margin-left:auto;
+  color:#edc988;
+  border:0;
+  background:transparent;
+  min-height:24px;
+  padding:0;
+  font-size:13px;
+}
+
+#launch-command-trial p { color:#c2cad0; font-size:13px; line-height:1.4; margin:6px 0 0 }
+@media (min-height:461px) {
+  .command-trial .launch-controls .launch-line { margin-top:12px }
+}
+@media (max-width:790px) and (min-height:461px) {
+  .command-trial .launch-visual { height:clamp(126px,19dvh,210px) }
+  .command-trial .launch-controls { padding-block:10px }
+}
+@media (max-width:540px) {
+  .command-trial .launch-controls .launch-line { margin-top:8px }
+  .launch-generals { gap:7px }
+}

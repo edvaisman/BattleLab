@@ -12,6 +12,7 @@ import {
   validateScenario,
   type ArmyId,
   type FormationPlacement,
+  type GeneralMode,
   type Mission,
   type ScenarioV1,
   type UnitTypeId,
@@ -288,13 +289,19 @@ export function changeSetupGoal(game: ScenarioV1, kind: Mission['kind']) {
   if (!canAccumulate(kind)) delete mission.scoring;
 }
 
-export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV1 {
+export function newGame(
+  board: Board,
+  choices: Sides,
+  mode: GameMode,
+  generals?: [GeneralMode, GeneralMode],
+): ScenarioV1 {
   const game = setupSides(board, choices);
   if (!modeOptions(board, game).has(mode)) throw new Error('This roster cannot play that scenario.');
   const m = game.mission!;
   m.engine = 'command-v1';
   // New games use army command with delayed reports, including the default
   // rosters in optional scenarios. Imports and reference games bypass newGame.
+  if (generals) m.generals = [...generals];
   m.generals ??= ['fair', 'fair'];
   m.revision = RULES_REVISION;
   if (mode !== 'authored' || choices.some((c) => c !== 'default' && c !== 'host')) {

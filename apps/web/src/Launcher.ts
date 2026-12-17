@@ -1,4 +1,5 @@
-import { controlRule, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { commandTrial } from './storageKey.js';
+import { controlRule, type GeneralMode, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
   boards,
   boardTemplate,
@@ -99,6 +100,29 @@ export class Launcher {
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;
     choices('map', new Map(boards.map((b) => [b.id, b.name])));
+    if (commandTrial) {
+      this.dialog.classList.add('command-trial');
+      node('title').textContent = 'Command trial';
+      node('mode-number').textContent = '04';
+      node('command-trial').hidden = false;
+      select('map').value = 'v3_district';
+      const options = new Map<GeneralMode, string>([
+        ['neural-v2', 'Neural v2'],
+        ['command-rules', 'Rules team'],
+        ['fair', 'Fair'],
+        ['neural-v1', 'Neural v1'],
+      ]);
+      for (const id of ['general0', 'general1']) {
+        choices(id, options);
+        select(id).onchange = () => this.preview();
+      }
+      select('general1').value = 'command-rules';
+      node('swap').onclick = () => {
+        const a = select('general0'), b = select('general1');
+        [a.value, b.value] = [b.value, a.value];
+        this.preview();
+      };
+    }
     select('map').onchange = () => {
       if (this.replaceDeployment()) this.reset();
     };
@@ -203,7 +227,7 @@ export class Launcher {
     this.manual.clear();
     return true;
   }
-  private reset(mode = 'deathmatch') {
+  private reset(mode = commandTrial ? 'authored' : 'deathmatch') {
     const base = boardTemplate(this.board);
     for (const side of [0, 1] as const) choices('side' + side, sideOptions(base, side));
     node('name').textContent = this.board.name;
@@ -218,7 +242,13 @@ export class Launcher {
   }
   private preview() {
     const mode = select('mode').value as GameMode;
-    const game = newGame(this.board, this.sides, mode);
+    const game = newGame(this.board, this.sides, mode, commandTrial
+      ? [select('general0').value as GeneralMode, select('general1').value as GeneralMode]
+      : undefined);
+    if (commandTrial) {
+      node('label0').textContent = 'A · ' + game.armies[0].name;
+      node('label1').textContent = 'B · ' + game.armies[1].name;
+    }
     if (this.manual.size) {
       // A new scoring mode can change the spawn sequence. Keep valid edits,
       // and ask before replacing a deployment which no longer fits.

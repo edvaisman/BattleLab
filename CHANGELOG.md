@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Choose both opponents in the optional command trial. Swap them without changing the battlefield, and resume a trial without replacing a profile battle in the same browser.
+
 - Added the optional **Neural v2 · Commanders** pair, with separate memory per commander, replay checks and reproducible tests against active Fair after a shared reserve opening. The scripted hierarchy and prior General remain selectable.
 
 - Added **Neural v1 · Reports only** as an optional General for either side. Mission shows the preferred plan, alternative and accepted changes. Neural play runs locally and retains player locks, replay and checkpoint recovery. Existing games keep their selected controllers.

@@ -1,13 +1,35 @@
 // Production V3 build. Observe the public UI, exported replay and normal
 // IndexedDB checkpoint. No simulation hook is installed in the application.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
 import { loadGame } from '../../apps/web/src/battleSetup.ts';
 import { execution } from '../../apps/web/src/command/commandTree.ts';
 import { BattleSimulation, digestState, controlPoints } from '@battlelab/simulation-core';
 
+// Replay the same gestures against the bytes in a download. A missing
+// asset must fail here, even when a previous static build is available.
+const portable = process.env.BATTLELAB_PORTABLE && readFileSync(process.env.BATTLELAB_PORTABLE);
+if (portable) console.log('Portable SHA-256', createHash('sha256').update(portable).digest('hex'));
 const server = await preview({
+  plugins: portable
+    ? [
+        {
+          name: 'portable-only',
+          configurePreviewServer(vite) {
+            vite.middlewares.use((req, res) => {
+              if (req.url.split('?')[0] !== '/') {
+                res.writeHead(404).end();
+                return;
+              }
+              res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(portable);
+            });
+          },
+        },
+      ]
+    : [],
   configFile: false,
   root: 'apps/web',
   base: '/',
@@ -136,6 +158,19 @@ async function configure(browser, local) {
   const press = (s) => (local ? tap(p, s) : p.locator(s).click());
   try {
     await p.goto(url + '?setup' + (local ? '&local' : ''));
+    const trial = process.argv.includes('--trial');
+    assert.equal(await p.isVisible('#launch-command-trial'), trial);
+    if (trial) {
+      assert.equal(await p.inputValue('#launch-map'), 'v3_district');
+      assert.equal(await p.inputValue('#launch-mode'), 'authored');
+      assert.equal(await p.inputValue('#launch-general0'), 'neural-v2');
+      assert.equal(await p.inputValue('#launch-general1'), 'command-rules');
+      await press('#launch-swap');
+      assert.equal(await p.inputValue('#launch-general1'), 'neural-v2');
+      await press('#launch-swap');
+      for (const side of [0, 1]) await p.selectOption('#launch-general' + side, 'fair');
+      assert(await p.locator('#launch-config').evaluate((el) => el.scrollWidth <= el.clientWidth + 2));
+    }
     await p.selectOption('#launch-map', 'v3_district');
     await p.selectOption('#launch-mode', 'authored');
     await press('#launch-custom');
@@ -523,7 +558,10 @@ async function exercise(browser, local, fixture) {
     );
     if (browser.browserType().name() === 'chromium')
       assert.equal(
-        p.workers().filter((w) => w.url().includes('playback.worker')).length,
+        p
+          .workers()
+          .filter((w) => (portable ? /^(blob|data):/.test(w.url()) : w.url().includes('playback.worker')))
+          .length,
         local ? 0 : 1,
         'active playback workers',
       );
