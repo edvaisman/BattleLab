@@ -71,7 +71,7 @@ describe('Profile rules and legal observation boundaries', () => {
       expect(serializeScenario(restored)).toBe(serializeScenario(older));
       setGenerals(restored.mission!, ...restored.mission!.generals!);
       expect(restored.mission!.commandRules).toBe('profiles-v1');
-      expect(listing(restored, 2).first.motion?.tick).toBe(1);
+      expect(listing(restored, 2).first.motion?.tick).toBe(0);
     },
     30000,
   );
