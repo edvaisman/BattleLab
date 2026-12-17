@@ -46,6 +46,7 @@ assert.equal(training.initial_sha256, sha(initial), 'Incorrect initial actor');
 
 const series = [
   { name: 'fair', ids: maps, pairs: 100, candidate: 'neural-v1' },
+  { name: 'full', ids: maps, pairs: 100, candidate: 'neural-v1', opponent: 'full-board' },
   { name: 'initial', ids: maps, pairs: 100, candidate: initial },
   { name: 'opening', ids: [district], pairs: 100, candidate: 'release-only' },
   { name: 'memory', ids: [district, salt], pairs: 100, candidate: 'zero-memory' },
@@ -67,7 +68,7 @@ const selected = series.filter((s) => !values.run || values.run === 'all' || val
 assert(selected.length, 'Unknown evaluation series');
 const reference = new Map<string, PairResult[]>();
 let games = 0;
-for (const { name, ids, pairs, candidate } of selected) {
+for (const { name, ids, pairs, candidate, opponent = 'fair' } of selected) {
   const dir = join(out, name);
   if (values.run) {
     assert(values.out && !existsSync(dir), 'Provide --out with a fresh destination for each series');
@@ -84,7 +85,7 @@ for (const { name, ids, pairs, candidate } of selected) {
         '--candidate',
         candidate,
         '--opponent',
-        'fair',
+        opponent,
         '--workers',
         values.workers,
         '--out',
@@ -128,14 +129,16 @@ for (const { name, ids, pairs, candidate } of selected) {
     const stats = summarize(sample);
     if (name === 'fair') reference.set(id, sample);
     const baseline = reference.get(id);
-    if (name !== 'fair' && baseline?.length === pairs)
+    if (name === 'full' && baseline?.length === pairs)
+      console.log('Fair opponent minus full-board opponent', id, pairedDifference(baseline, sample));
+    else if (name !== 'fair' && baseline?.length === pairs)
       console.log('Trained minus', name, id, pairedDifference(baseline, sample));
     games += 2 * pairs;
     return stats;
   });
   const report = JSON.parse(readFileSync(join(dir, 'summary.json'), 'utf8'));
   assert.deepEqual(report, {
-    config: { first, pairs, ids, candidate: identity(candidate), opponent: 'fair' },
+    config: { first, pairs, ids, candidate: identity(candidate), opponent },
     results,
   });
   console.log('Verified', name, rows.length, 'pairs');

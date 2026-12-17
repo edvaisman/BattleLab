@@ -14,6 +14,14 @@ The initialization seeds differ. Each run uses the same training worlds in the s
 
 Run release-only and reset-memory controls on the 100 wooded Long Orchard pairs already used for the main comparison. Label these comparisons exploratory because the layout was chosen after observing its score. Keep this evidence separate from the District controls specified before testing. The original benchmark remains unchanged.
 
+## What if the deterministic General sees the entire board?
+
+As a secondary comparison, replace only the Fair opponent with the existing Full board General. Keep the five original layouts and the same 100 paired world seeds per layout. This means 1,000 additional games starting at seed 20000000. Run the frozen update-40 actor through the same reports-only interface and hold both army listings fixed. The deterministic opponent now sees additional information. Keep these results separate from the comparison with equal information. Record the difference between neural scores against Fair and against Full board, paired on layout, world and seat. Do not select a new actor.
+
+```sh
+pnpm v3:neural:evaluate --run full --out tmp/secondary --workers 4
+```
+
 ## Reproduction
 
 Complete the 100-update training run in `tmp/mixed` using the [training guide](../../../tools/neural/README.md). For the additional runs use the same interpreter and mixed curriculum.
