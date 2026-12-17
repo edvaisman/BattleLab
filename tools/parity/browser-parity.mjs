@@ -19,6 +19,19 @@ const step = async (page, tick) => {
   await tap(page, '#step-btn');
   await at(page, tick);
 };
+// Keep real taps for the first steps and for recovery. Advance to a later
+// review with the public Step button without waiting for every frame.
+async function through(page, from, to) {
+  if (to <= 3) {
+    for (let i = from + 1; i <= to; i++) await step(page, i);
+    return;
+  }
+  await at(page, from);
+  await page.locator('#step-btn').evaluate((button, n) => {
+    for (let i = 0; i < n; i++) button.click();
+  }, to - from);
+  await at(page, to);
+}
 
 async function checkpoint(page, tick, after = 0) {
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
@@ -141,7 +154,7 @@ async function exercise(browser, local, fixture) {
     assert.deepEqual(first.scenario.mission.orders, [{ tick: 2, group: actor, order: 'hold' }]);
     assert.equal(first.snapshot.mission.groups[1].lock, 'hold');
     await tap(p, '[data-cam=topdown]');
-    for (let i = 3; i <= review; i++) await step(p, i);
+    await through(p, 2, review);
     const next = await checkpoint(p, review);
     if (neural) {
       const [a, b] = next.snapshot.mission.generalDecision.sides;
@@ -188,7 +201,7 @@ async function exercise(browser, local, fixture) {
     await tap(p, '#m-load-text');
     await at(p, 0);
     await tap(p, '#mission-close');
-    for (let i = 1; i <= review; i++) await step(p, i);
+    await through(p, 0, review);
     const replay = await checkpoint(p, review, back.written);
     equalState(next, replay, name + ' portable replay');
     await checkBackend();
@@ -207,6 +220,7 @@ async function exercise(browser, local, fixture) {
     }
     const states = [first, next, resumed];
     assert.deepEqual(errors, []);
+    if (neural) assert.deepEqual(states.map((s) => s.digest), node, name + ' vs Node');
     console.log(
       name,
       'seed',
