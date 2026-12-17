@@ -12,6 +12,11 @@
   overflow: auto;
   overscroll-behavior: contain;
 }
+/* Keep the covered canvas sized for the live camera. Covered controls
+   need no painting, in particular their full-screen blur and shadows. */
+#app:has(> #live-map-dialog[open]) > :not(#live-map-dialog) {
+  visibility: hidden;
+}
 #live-map-dialog::backdrop {
   background: #080f15;
 }
