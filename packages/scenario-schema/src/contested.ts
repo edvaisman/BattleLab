@@ -39,6 +39,8 @@ function buildMixedRoster(): FormationPlacement[] {
         z: sign * z,
         facing,
         shape: 'line',
+        // Space the shield ranks for the full range of seeded spawn offsets.
+        ...(unitType === 'spear_phalanx' && { spacing: 1.2 }),
         stance: 'advance',
         duty: 'line',
         ...extra,
@@ -136,6 +138,8 @@ function buildBaseScenario(
     authored: CARD_DATE,
     policy: 1,
     engine: 'command-v1',
+    commandRules: 'profiles-v1',
+    generals: ['daring-v1', 'disciplined-v1'],
     kind: 'control',
     scoring: 'cumulative',
     seconds,
@@ -167,7 +171,7 @@ function buildBaseScenario(
       {
         id: 1 as ArmyId,
         name: 'Indigo',
-        factionId: 'classical_greece',
+        factionId: 'roman_republic',
         primaryColor: '#2754a2',
         secondaryColor: '#c2e8fd',
       },
@@ -196,7 +200,7 @@ function buildBaseScenario(
  * Horizon (420s / 8,400 ticks, sustain 120) allows approach (~25-50s), contact,
  * reserve commitment, counter-response, and redeployment or relief.
  */
-export function contestedRidge(seed = 1000001): ScenarioV1 {
+export function contestedRidge(seed = 18100000): ScenarioV1 {
   return buildBaseScenario(
     'v3_contested_ridge',
     'The Contested Ridge',
@@ -221,7 +225,7 @@ export function contestedRidge(seed = 1000001): ScenarioV1 {
  * Uses the exact same 1,500-vs-1,500 mixed roster and cumulative objective on
  * a river crossing with a central bridge and two flanking fords.
  */
-export function mixedCrossing(seed = 1000001): ScenarioV1 {
+export function mixedCrossing(seed = 18110000): ScenarioV1 {
   return buildBaseScenario(
     'v3_mixed_crossing',
     'The Mixed Crossing',
