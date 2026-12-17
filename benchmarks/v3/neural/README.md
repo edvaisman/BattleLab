@@ -2,7 +2,7 @@
 
 In **Market District**, the prespecified primary test, Neural won **162 of 200** games. The score was **81.0%** with a paired 95% interval of **76–86%**. It won from both starting sides. It also won 171 of 200 on the unseen wooded Long Orchard. On Salt Plain the interval includes 50%. On both Four Bells layouts neither General issued an accepted change. These results depend on the game and opening. Keep Fair as the default.
 
-**A single opening explains most of the District advantage.** Sending all four eligible reserves immediately and then leaving the plan alone won 157 of 200. The evidence for an additional advantage from later decisions is inconclusive.
+**A single opening explains most of the District advantage.** Sending all four eligible reserves immediately and then leaving the plan alone won 157 of 200. Against Fair the additional advantage from later decisions is uncertain. In a separate [direct match](#can-neural-beat-the-opening-rule-directly), Neural beat the fixed opening rule 112–88.
 
 **Training sensitivity.** The selected checkpoint won 39 of 48 on fresh District games. Two more 40-update starts won 28 and 25 against the same opponent. Only the original run opened by releasing the reserves. See [the additional starts](replication.md#results-on-the-two-additional-starts) for the initial actors, per-map results and limitations.
 
@@ -53,6 +53,19 @@ The trained General changed its order sequence relative to release-only in 159 o
 The [wooded follow-up](replication.md#wooded-opening-and-memory-checks) found similar results against Fair. Releasing one reserve and keeping the plan won 170 of 200. The trained policy won 171. The difference was +0.5 points with a paired interval from −4 to +5. Resetting memory changed two order sequences and no winners on that game.
 
 Two examples show the limits of that opening. On side A of seed 20000000, Neural dispatched four reserves at tick 20 and issued its next accepted order at tick 2120 with an 85–45 lead. It won 480–59. On the same side of seed 20000088 it sent the same four groups, issued its next order at 2220 while trailing 54–55 and lost 408–480. These are selected illustrations.
+
+## Can Neural beat the opening rule directly?
+
+In [400 fresh games](direct/pairs.jsonl), the two players used the same reserve opening for each side. After that opening only Neural could change its assignments. They faced each other directly on the [two selected maps](replication.md#can-neural-beat-the-opening-rule-directly). Each row uses 100 new seeds, starting at 22000000, and both seats. The intervals resample whole seed pairs.
+
+| Game | Neural W–D–L | Score | 95% interval | Seat A | Seat B | Sweeps / splits / reverse |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Market District | 112–0–88 | 56% | 52.5–59.5% | 50–0–50 | 62–0–38 | 13 / 86 / 1 |
+| Long Orchard, wooded | 102–1–97 | 51.25% | 46–56.25% | 56–0–44 | 46–1–53 | 15 / 72 / 12 |
+
+On Market District, Neural issued 439 additional orders across 151 games. The 12 more sweeps than reverse sweeps account for its advantage. On wooded Long Orchard, it issued 1,277 additional orders across all 200 games and the score interval includes parity. One pair there includes a draw. These exploratory results show a benefit from later decisions against the fixed opening on District. Against Fair the additional benefit remains uncertain.
+
+The [opening check](../../../tools/neural/direct.ts) replayed the first 20 ticks of all 200 seed pairs in both controller arrangements and with two ordinary Neural players. The assignments, goals and simulation state outside the controller records matched in every case. The simple player's complete order digest contained only the opening. This isolates later decisions while preserving movement, combat and scoring. Keep the ordinary listing fixed when reproducing these results. [The separate roster study](https://github.com/edvaisman/BattleLab/pull/110) found that reversing the team blocks can change the outcome on a development seed.
 
 ## Did carrying memory forward help?
 

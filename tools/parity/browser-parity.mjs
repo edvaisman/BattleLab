@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
-import { BattleSimulation, digestState } from '@battlelab/simulation-core';
+import { loadGame } from '../../apps/web/src/battleSetup.ts';
+import { BattleSimulation, digestState, controlPoints } from '@battlelab/simulation-core';
 
 const server = await preview({
   configFile: false,
@@ -191,6 +192,117 @@ async function configure(browser, local) {
   }
 }
 
+// Follow a close Salt Plain decision all the way to the official result.
+// The normal app saves only live games. Verify the final live tick through
+// IndexedDB, then compare the displayed winner and points to the Node finish.
+async function finishExample(browser, local) {
+  const name = browser.browserType().name() + ' ' + (local ? 'local' : 'Worker');
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.setDefaultTimeout(90000);
+  const suffix = local ? '&local' : '';
+  const backend = () =>
+    page.waitForFunction(
+      (value) => document.querySelector('#perf-backend')?.textContent === value,
+      local ? 'Local' : 'Worker',
+    );
+  try {
+    const game = loadGame('neon_salt_plain_standard');
+    game.seed = 15201003;
+    game.mission.generals = ['fair', 'neural-v1'];
+    const sim = new BattleSimulation(game, true);
+    let written = 0;
+    const check = async (tick) => {
+      const live = await checkpoint(page, tick, written);
+      written = live.written;
+      assert.equal(live.scenario.seed, game.seed);
+      assert.deepEqual(live.scenario.mission.generals, game.mission.generals);
+      while (sim.tick < tick && sim.winnerArmyId === -1) sim.step();
+      const snapshot = sim.captureSnapshot();
+      equalState(live, { snapshot, digest: digestState(snapshot) }, name);
+      return live;
+    };
+    const advance = async (from, to) => {
+      for (let i = from; i < to; i += 32) await through(page, i, Math.min(i + 32, to));
+    };
+    await page.goto(
+      url +
+        '?mission=neon_salt_plain_standard&engine=command&generals=fair.neural-v1&contest=points&layout=spaced' +
+        suffix,
+    );
+    await backend();
+    await tap(page, '#mission-open');
+    await tap(page, '[data-page=replay]');
+    await tap(page, '#m-paste');
+    await page.fill('#m-entry', JSON.stringify(game));
+    await tap(page, '#m-check-text');
+    await tap(page, '#m-load-text');
+    await at(page, 0);
+    await tap(page, '#mission-close');
+    await advance(0, 819);
+    const before = await check(819);
+    await page.goto(url + '?setup' + suffix);
+    await tap(page, '#launch-continue');
+    await at(page, 819);
+    await backend();
+    await step(page, 820);
+    const after = await check(820);
+    const choice = after.snapshot.mission.generalDecision.sides[1];
+    assert.equal(choice.neuralFallback, false);
+    assert.equal(choice.neuralProposal.count, 4);
+    assert.deepEqual(
+      choice.recipients.filter((r) => r.accepted).map((r) => r.groupId),
+      ['sp_b3'],
+    );
+    assert.notDeepEqual(before.snapshot.mission.generalDecision.sides[1].neuralMemory, choice.neuralMemory);
+    await tap(page, '#mission-open');
+    await page.waitForFunction(() =>
+      document.querySelector('#m-general-decisions')?.textContent.includes('Respond to Squad 3'),
+    );
+    await tap(page, '#mission-close');
+    await advance(820, 2060);
+    const last = await check(2060);
+    assert.equal(sim.winnerArmyId, -1);
+    await step(page, 2061);
+    sim.step();
+    assert.equal(sim.winnerArmyId, 0);
+    const score = controlPoints(sim.mission.current.score.controlTicks);
+    assert.deepEqual(score, [21, 57]);
+    await page.waitForSelector('#victory-banner:visible');
+    assert.equal(await page.textContent('#victory-title'), game.armies[0].name + ' wins');
+    assert.ok((await page.textContent('#victory-summary')).includes('Control points ' + score.join('–')));
+    assert.deepEqual(errors, []);
+    console.log(
+      name,
+      'Salt Plain',
+      game.seed,
+      'ticks 819/820/2060',
+      before.digest,
+      after.digest,
+      last.digest,
+      'winner A 21–57 at 2061',
+    );
+  } catch (e) {
+    console.error(
+      name,
+      errors,
+      await page
+        .locator('#rewind-slider')
+        .inputValue()
+        .catch(() => '?'),
+      (await page.locator('body').innerText()).slice(0, 350),
+    );
+    throw e;
+  } finally {
+    await page.close();
+  }
+}
+
 const neural = process.argv.includes('--neural');
 async function exercise(browser, local, fixture) {
   const review = neural ? 20 : 3;
@@ -248,7 +360,10 @@ async function exercise(browser, local, fixture) {
       await tap(p, '#mission-open');
       assert.equal(await p.inputValue('#m-gen-0'), 'neural-v1');
       assert.equal(await p.inputValue('#m-gen-1'), 'fair');
-      assert.match(await p.textContent('#m-general-decisions'), /Neural v1.*Considered .* plans.*Alternative/);
+      assert.match(
+        await p.textContent('#m-general-decisions'),
+        /Neural v1.*Considered .* plans.*Alternative/,
+      );
       if (fixture === 'district') assert(a.recipients.some((r) => r.accepted && r.groupIndex !== 1));
       await tap(p, '#mission-close');
     }
@@ -298,12 +413,18 @@ async function exercise(browser, local, fixture) {
     }
     const states = [first, next, resumed];
     assert.deepEqual(errors, []);
-    if (neural) assert.deepEqual(states.map((s) => s.digest), node, name + ' vs Node');
+    if (neural)
+      assert.deepEqual(
+        states.map((s) => s.digest),
+        node,
+        name + ' vs Node',
+      );
     console.log(
       name,
       'seed',
       portable.seed,
-      'ticks', [2, review, review + 1],
+      'ticks',
+      [2, review, review + 1],
       states.map((s) => s.digest).join(' '),
       'also match Node',
       states.every((s, i) => s.digest === node[i]),
@@ -331,13 +452,20 @@ try {
           },
     );
     try {
+      if (neural && process.argv.includes('--finish')) {
+        await finishExample(browser, false);
+        await finishExample(browser, true);
+        continue;
+      }
       if (neural && process.argv.includes('--setup')) {
         await configure(browser, false);
         await configure(browser, true);
         continue;
       }
       for (const fixture of process.argv.includes('--matrix')
-        ? (neural ? ['neon_salt_plain_standard', 'district'] : ['neon_salt_plain_standard', 'district', 'grand'])
+        ? neural
+          ? ['neon_salt_plain_standard', 'district']
+          : ['neon_salt_plain_standard', 'district', 'grand']
         : ['neon_salt_plain_standard']) {
         const worker = await exercise(browser, false, fixture);
         const local = await exercise(browser, true, fixture);

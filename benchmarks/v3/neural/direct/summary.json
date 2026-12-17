@@ -1,0 +1,109 @@
+{
+  "config": {
+    "first": 22000000,
+    "pairs": 100,
+    "ids": [
+      "v3_district",
+      "neon_long_orchard_wooded"
+    ],
+    "candidate": {
+      "mode": "neural-v1",
+      "sha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90"
+    },
+    "opponent": "release-only"
+  },
+  "results": [
+    {
+      "id": "v3_district",
+      "people": 2000,
+      "pairs": 100,
+      "win": 112,
+      "draw": 0,
+      "loss": 88,
+      "starts": [
+        {
+          "win": 50,
+          "draw": 0,
+          "loss": 50
+        },
+        {
+          "win": 62,
+          "draw": 0,
+          "loss": 38
+        }
+      ],
+      "sweeps": 13,
+      "swept": 1,
+      "splits": 86,
+      "score": 0.56,
+      "interval95": [
+        0.525,
+        0.595
+      ],
+      "candidate": {
+        "reviews": 9914,
+        "policyChoices": 5964,
+        "changed": 639,
+        "accepted": 1239,
+        "newOrders": 1236,
+        "arrived": 589,
+        "scoring": 555
+      },
+      "opponent": {
+        "reviews": 9914,
+        "policyChoices": 6129,
+        "changed": 200,
+        "accepted": 800,
+        "newOrders": 800,
+        "arrived": 503,
+        "scoring": 468
+      }
+    },
+    {
+      "id": "neon_long_orchard_wooded",
+      "people": 80,
+      "pairs": 100,
+      "win": 102,
+      "draw": 1,
+      "loss": 97,
+      "starts": [
+        {
+          "win": 56,
+          "draw": 0,
+          "loss": 44
+        },
+        {
+          "win": 46,
+          "draw": 1,
+          "loss": 53
+        }
+      ],
+      "sweeps": 15,
+      "swept": 12,
+      "splits": 72,
+      "score": 0.5125,
+      "interval95": [
+        0.46,
+        0.5625
+      ],
+      "candidate": {
+        "reviews": 3828,
+        "policyChoices": 2575,
+        "changed": 1295,
+        "accepted": 1477,
+        "newOrders": 626,
+        "arrived": 402,
+        "scoring": 250
+      },
+      "opponent": {
+        "reviews": 3828,
+        "policyChoices": 2650,
+        "changed": 200,
+        "accepted": 200,
+        "newOrders": 200,
+        "arrived": 200,
+        "scoring": 130
+      }
+    }
+  ]
+}

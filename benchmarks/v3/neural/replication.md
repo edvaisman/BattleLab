@@ -29,8 +29,11 @@ The existing controls ask how each player performs against Fair. A direct game a
 Check both starting seats against a copy using the release rule at tick 20. Compare the accepted recipients and goals, then check that the simple player issues exactly those orders and no more. Report any opening mismatch. The offline sampler returns the ordinary greedy result for Neural and the fixed rule for its opponent. The rule ranks the release plan first at tick 20 and keep first thereafter, independent of the learned weights. The shared engine still moves the groups, fights and scores the game.
 
 ```sh
-pnpm v3:neural:bench --candidate neural-v1 --opponent release-only --pairs 100 --first 22000000 --workers 4 --out tmp/head-to-head v3_district neon_long_orchard_wooded
+pnpm v3:neural:evaluate --run direct --out tmp/head-to-head --workers 4 --check-openings
+pnpm v3:neural:evaluate --check-openings
 ```
+
+The first command replays the head-to-head comparison into a new directory. The second verifies the published runs, including a fresh check of the openings. See [results by side](README.md#can-neural-beat-the-opening-rule-directly).
 
 ## Results on the two additional starts
 
