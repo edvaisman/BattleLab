@@ -1,3 +1,4 @@
+import type { Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../../BattleSimulation.js';
 import { assign, ready } from '../assignment.js';
 import { note, type Assignment } from '../fieldState.js';
@@ -25,8 +26,13 @@ function available(w: BattleSimulation, s: MissionState, i: number, a: Assignmen
     (other.issuer && other.issuer.slot !== a.issuer!.slot)
   )
     return false;
+  const profileRules =
+    (w.scenario.mission as (Mission & { commandRules?: string }) | undefined)?.commandRules === 'profiles-v1';
   if (a.task === 'rally' || a.task === 'relieve') {
+    const replacementReady =
+      !profileRules || a.task !== 'rally' || (p.avgStamina > 0.2 && (ally.field?.stress ?? 0) < 0.42);
     return (
+      replacementReady &&
       other.partner === i &&
       other.issuer?.slot === a.issuer!.slot &&
       other.task === (a.task === 'rally' ? 'relieve' : 'rally')
@@ -58,7 +64,15 @@ function continueAlone(w: BattleSimulation, s: MissionState, i: number) {
   if (a.task === 'rally' && v.handedOver) return;
   a.reason = 'Continue independently on the assigned ground';
   v.station = null;
-  if (g.intent === 'join' || g.intent === 'rotate' || g.intent === 'relay' || g.intent === 'hold')
+  const profileRules =
+    (w.scenario.mission as (Mission & { commandRules?: string }) | undefined)?.commandRules === 'profiles-v1';
+  if (
+    g.intent === 'join' ||
+    g.intent === 'rotate' ||
+    g.intent === 'relay' ||
+    g.intent === 'hold' ||
+    (profileRules && (g.intent === 'circle' || g.intent === 'guard'))
+  )
     v.leg = null;
   request(s.queue, i, w.tick);
   note(s, w.tick, i, 'revision', 'Partner unavailable · continue independently', undefined, former);
