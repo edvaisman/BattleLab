@@ -15,7 +15,7 @@ import {
   type Sampler,
 } from '../packages/simulation-core/src/v3/neural/network.js';
 import raw from '../packages/simulation-core/src/v3/neural/weights.json';
-import { playPair } from '../tools/neural/match.js';
+import { intervention, playPair } from '../tools/neural/match.js';
 import { summarize } from '../tools/neural/summary.js';
 
 const model = parseModel(raw);
@@ -86,7 +86,22 @@ describe('Neural v1 · reports only', () => {
       expect([...obs.context, ...obs.groups.flat(), ...obs.plans.flat()].every(Number.isFinite)).toBe(true);
       return { obs, review };
     };
-    expect(observe(true)).toEqual(observe(false));
+    const observed = observe(false);
+    expect(observe(true)).toEqual(observed);
+    const memory = Array(HIDDEN).fill(0);
+    const result = greedy(model, observed.obs, memory);
+    const reverse = greedy(
+      model,
+      {
+        ...observed.obs,
+        groups: [...observed.obs.groups].reverse(),
+        plans: [...observed.obs.plans].reverse(),
+      },
+      memory,
+    );
+    expect(reverse.memory).toEqual(result.memory);
+    expect(reverse.logits.reverse()).toEqual(result.logits);
+    expect(new Set(result.logits).size).toBeGreaterThan(1);
   });
 
   it('preserves the recurrent state and next decisions on seek, restore, reset and import', () => {
@@ -104,6 +119,15 @@ describe('Neural v1 · reports only', () => {
     w.seek(395);
     w.seek(745);
     expect(w.getStateDigest()).toEqual(digest);
+    const stale = structuredClone(saved);
+    stale.mission!.generalDecision!.sides[0].neuralFingerprint = 'old-checkpoint';
+    expect(() => new BattleSimulation(s).resumeMission(stale)).toThrow(/Incompatible neural/);
+    const damaged = structuredClone(saved);
+    damaged.mission!.generalDecision!.sides[0].neuralMemory = [NaN];
+    expect(() => new BattleSimulation(s).resumeMission(damaged)).toThrow(/Incompatible neural/);
+    const missing = structuredClone(saved);
+    delete missing.mission!.generalDecision;
+    expect(() => new BattleSimulation(s).resumeMission(missing)).toThrow(/Incompatible neural/);
     const resumed = new BattleSimulation(s);
     resumed.resumeMission(saved);
     const fresh = new BattleSimulation(parseScenarioJson(serializeScenario(s)).value!);
@@ -111,6 +135,63 @@ describe('Neural v1 · reports only', () => {
       expect(to(other, 745)).toEqual(finish);
       expect(other.getStateDigest()).toEqual(digest);
     }
+  });
+
+  it('changes its input only once the observation is delivered', () => {
+    const atReview = (received?: number) => {
+      const inputs: Observation[] = [];
+      const w = new BattleSimulation(setup(), false, undefined, (_i, _t, obs, previous) => {
+        inputs.push(obs);
+        return greedy(model, obs, previous);
+      });
+      if (received) {
+        w.mission!.current.pendingReports[0] = {
+          source: 0,
+          post: 0,
+          army: 0,
+          tick: 0,
+          received,
+          x: 4,
+          z: 8,
+          front: { x: 4, z: 8, span: 15, facing: 0, engaged: false },
+        };
+      }
+      const review = to(w, 20);
+      expect(inputs).toHaveLength(1);
+      return { input: inputs[0], memory: review.neuralMemory };
+    };
+    const none = atReview(),
+      pending = atReview(21),
+      delivered = atReview(20);
+    expect(pending).toEqual(none);
+    expect(delivered.input.context).not.toEqual(none.input.context);
+    expect(delivered.memory).not.toEqual(none.memory);
+  });
+
+  it('keeps offline controls separate from the deployed path and from player links', () => {
+    expect(intervention(0, 'neural-v1', 'fair')).toBeUndefined();
+    expect(intervention(1, 'fair', 'fair')).toBeUndefined();
+    const s = setup('v3_district');
+    for (const id of ['release-only', 'zero-memory']) {
+      expect(validateScenario({ ...s, mission: { ...s.mission, generals: [id, 'fair'] } }).ok).toBe(false);
+    }
+    const release = intervention(0, 'release-only', 'fair')!;
+    const w = new BattleSimulation(s, false, undefined, release);
+    const d = to(w, 20);
+    expect(d.planId).toBe('reinforce');
+    expect(d.recipients.some((r) => r.accepted)).toBe(true);
+    expect(to(w, 120).planId).toBe('keep');
+    const obs: Observation = {
+      context: Array(CONTEXT).fill(0),
+      groups: [Array(GROUP).fill(1)],
+      plans: [Array(PLAN).fill(0), Array(PLAN).fill(1)],
+    };
+    const reset = intervention(1, 'zero-memory', model)!;
+    const h = Array(HIDDEN).fill(0.5);
+    const ids = ['keep', 'ward'];
+    expect(reset(1, 120, obs, h, ids)).toEqual(greedy(model, obs, Array(HIDDEN).fill(0)));
+    expect(reset(0, 120, obs, h, ids)).toEqual(greedy(model, obs, h));
+    expect(reset(1, 120, obs, h, ids).memory).not.toEqual(reset(0, 120, obs, h, ids).memory);
   });
 
   it('uses actual assignments, respects player locks and preserves the dispatch-off control', () => {
