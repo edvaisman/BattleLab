@@ -111,6 +111,9 @@ describe('Neural v1 · reports only', () => {
     const first = to(w, 20);
     expect(first.neuralMemory).toHaveLength(HIDDEN);
     expect(w.mission!.current.generalDecision!.sides[1].neuralMemory).not.toBe(first.neuralMemory);
+    const truncated = w.captureSnapshot();
+    delete truncated.mission!.generalDecision!.sides[0].neuralMemory;
+    expect(() => new BattleSimulation(s).resumeMission(truncated)).toThrow(/Incompatible neural/);
     to(w, 395);
     const saved = w.captureSnapshot();
     const finish = structuredClone(to(w, 745)),
@@ -192,6 +195,37 @@ describe('Neural v1 · reports only', () => {
     expect(reset(1, 120, obs, h, ids)).toEqual(greedy(model, obs, Array(HIDDEN).fill(0)));
     expect(reset(0, 120, obs, h, ids)).toEqual(greedy(model, obs, h));
     expect(reset(1, 120, obs, h, ids).memory).not.toEqual(reset(0, 120, obs, h, ids).memory);
+  });
+
+  it('executes a different opening from Fair with the frozen actor on either seat', () => {
+    const source = loadGame('v3_district')!;
+    source.seed = 15_000_000;
+    const fair = new BattleSimulation(source, false);
+    to(fair, 20);
+    for (const seat of [0, 1] as const) {
+      const game = structuredClone(source);
+      game.mission!.generals![seat] = 'neural-v1';
+      const w = new BattleSimulation(game, false);
+      expect(w.trainingSampler).toBeUndefined();
+      to(w, 20);
+      const baseline = fair.mission!.current.generalDecision!.sides[seat];
+      const chosen = w.mission!.current.generalDecision!.sides[seat];
+      expect(baseline.planId).toBe('keep');
+      expect(chosen.planId).toBe('reinforce');
+      expect(chosen.neuralFallback).toBe(false);
+      expect(chosen.neuralProposal?.count).toBeGreaterThan(1);
+      expect(chosen.chosenScore).toBeGreaterThan(chosen.runnerUpScore);
+      const sent = chosen.recipients.filter((r) => r.accepted);
+      expect(sent).toHaveLength(4);
+      for (const r of sent) {
+        expect(fair.mission!.current.groups[r.groupIndex].released).toBe(false);
+        expect(w.mission!.current.groups[r.groupIndex]).toMatchObject({ released: true, assignedAt: 20 });
+      }
+      const rival = 1 - seat;
+      expect(w.mission!.current.generalDecision!.sides[rival]).toEqual(
+        fair.mission!.current.generalDecision!.sides[rival],
+      );
+    }
   });
 
   it('uses actual assignments, respects player locks and preserves the dispatch-off control', () => {

@@ -22,11 +22,12 @@ const fingerprint = deployed ? digestState(deployed) : 'fair-fallback';
 // stale development checkpoints rather than resuming with different weights.
 export function compatibleState(mem: SideGeneralMemory) {
   const h = mem.neuralMemory;
-  return (
-    (!mem.reviewCount || mem.neuralFingerprint === fingerprint) &&
-    (h === undefined ||
-      (Array.isArray(h) && h.length === HIDDEN && h.every((x) => Number.isFinite(x) && Math.abs(x) <= 1)))
-  );
+  if (!mem.reviewCount) return h === undefined && mem.neuralFingerprint === undefined;
+  if (mem.neuralFingerprint !== fingerprint) return false;
+  // A sequence of keep-only reviews may have no hidden state yet. If the
+  // record proves we ran inference, silently resetting it would change play.
+  if (h === undefined) return !deployed || (!mem.neuralProposal && mem.replanCount === 0);
+  return Array.isArray(h) && h.length === HIDDEN && h.every((x) => Number.isFinite(x) && Math.abs(x) <= 1);
 }
 
 /** The sampler is an offline-only seam. Browser and replay always choose
