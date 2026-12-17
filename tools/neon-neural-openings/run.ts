@@ -25,9 +25,17 @@ function arg(name: string, fallback: string): string {
 const firstSeed = Number(arg('--first-seed', '15450000'));
 const count = Number(arg('--count', '4'));
 const skipChecks = process.argv.includes('--skip-checks');
-assert(firstSeed >= 15_450_000 && firstSeed + count - 1 <= 15_999_999, 'Seeds must stay in development split');
+assert(
+  Number.isSafeInteger(firstSeed) &&
+    Number.isSafeInteger(count) &&
+    count > 0 &&
+    firstSeed >= 15_450_000 &&
+    firstSeed + count <= 15_450_004,
+  'Use only the four assigned development seeds',
+);
 
 const weightsSha256 = getOpeningsWeightsSha256();
+assert.equal(weightsSha256, '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90');
 const tapeChecks = [];
 let mutatedGuardCaught = false;
 let duplicateMatches = false;
@@ -68,6 +76,11 @@ for (let i = 0; i < count; i++) {
 
       const gFair = runOpeningGame(seed, seat, tapeId, 'fair', builtFair.scenario);
       const gNeural = runOpeningGame(seed, seat, tapeId, 'neural-v1', builtNeural.scenario);
+      assert.equal(
+        gFair.executionDigest,
+        gNeural.executionDigest,
+        'Delivered assignments diverged during opponent tape',
+      );
       games.push(gFair, gNeural);
 
       if (!skipChecks && i === 0 && seat === 0 && tapeId === 'spread-abcd') {

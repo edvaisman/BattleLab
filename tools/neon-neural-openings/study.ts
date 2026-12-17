@@ -62,6 +62,9 @@ export interface OpeningGameResult {
   reason: string;
   openingPlan: string;
   acceptedCount: number;
+  executionDigest: string;
+  firstOpponentOrderAfterHandBack: { tick: number; groupId: string; task: string; post: number } | null;
+  opponentOrdersAfterHandBack: number;
   firstAcceptedOrder: {
     tick: number;
     groupId: string;
@@ -120,7 +123,10 @@ export function buildOpponentTapeScenario(
 
 /** Guard ensuring two candidate scenarios share the exact same opponent tape, seed,
  *  and roster ordering (rejects mutated tapes). */
-export function checkMatchedOpponentTapeGuard(a: ScenarioV1, b: ScenarioV1): {
+export function checkMatchedOpponentTapeGuard(
+  a: ScenarioV1,
+  b: ScenarioV1,
+): {
   matched: boolean;
   reason: string | null;
 } {
@@ -134,6 +140,22 @@ export function checkMatchedOpponentTapeGuard(a: ScenarioV1, b: ScenarioV1): {
   ) {
     return { matched: false, reason: 'roster mismatch' };
   }
+  // Compare the entire validated setup with only the candidate mode normalized.
+  const mode = b.mission!.generals;
+  if (
+    !mode ||
+    mode.filter((m) => m === 'neural-v1').length !== 1 ||
+    mode.filter((m) => m === 'fair').length !== 1
+  ) {
+    return { matched: false, reason: 'opponent controller mismatch' };
+  }
+  const same = structuredClone(b);
+  same.mission!.generals = ['fair', 'fair'];
+  if (digestState(a) !== digestState(same)) return { matched: false, reason: 'scenario mismatch' };
+  const seat = mode.indexOf('neural-v1');
+  const permitted = new Set(a.formations.filter((f) => f.armyId !== seat).map((f) => f.id));
+  if (a.mission!.orders.some((o) => !permitted.has(o.group)))
+    return { matched: false, reason: 'tape touches candidate' };
   return { matched: true, reason: null };
 }
 
@@ -206,7 +228,10 @@ export function runOpeningGame(
   scenarioOverride?: ScenarioV1,
 ): OpeningGameResult {
   const built = scenarioOverride
-    ? { scenario: structuredClone(scenarioOverride), tapeDigest: digestState(scenarioOverride.mission!.orders) }
+    ? {
+        scenario: structuredClone(scenarioOverride),
+        tapeDigest: digestState(scenarioOverride.mission!.orders),
+      }
     : buildOpponentTapeScenario(seed, seat, tapeId, candidate);
 
   const w = new BattleSimulation(built.scenario, false);
@@ -214,6 +239,16 @@ export function runOpeningGame(
   const score = state.score;
   const limit = built.scenario.mission!.seconds * 20;
 
+  assert.equal(built.scenario.mission!.generals?.[seat], candidate);
+  assert.equal(built.scenario.mission!.generals?.[1 - seat], 'fair');
+  assert.equal(built.scenario.seed, seed);
+  const reserves = w.formations.filter((f) => f.armyId !== seat && !state.groups[f.index].released);
+  assert.equal(reserves.length, 4);
+  const execution: unknown[] = [];
+  const hasTape = tapeId !== 'none';
+  const posts = tapeId === 'spread-abcd' ? [0, 1, 2, 3] : [3, 2, 1, 0];
+  let firstOpponentOrderAfterHandBack: OpeningGameResult['firstOpponentOrderAfterHandBack'] = null;
+  let opponentOrdersAfterHandBack = 0;
   let openingPlan = 'none';
   let reviews = 0;
   let acceptedCount = 0;
@@ -221,6 +256,27 @@ export function runOpeningGame(
 
   while (w.winnerArmyId < 0 && w.tick < limit) {
     w.step();
+    if (w.tick <= 121) {
+      assert.equal(state.delivered, hasTape ? (w.tick < 121 ? 4 : 8) : 0);
+      const snapshot = reserves.map((f, i) => {
+        const g = state.groups[f.index];
+        if (hasTape) {
+          assert(g.released);
+          assert.equal(g.lock, w.tick < 121 ? 'join' : null);
+          if (w.tick < 121) assert.equal(g.post, posts[i]);
+        } else assert.equal(g.lock, null);
+        return [f.id, g.lock, g.released, g.post, g.field!.order.task, g.goalX, g.goalZ];
+      });
+      execution.push([w.tick, state.delivered, snapshot]);
+    }
+    const other = state.generalDecision?.sides[1 - seat];
+    if (w.tick > 121 && other?.lastReviewTick === w.tick) {
+      for (const { accepted, groupId, task, post } of other.recipients) {
+        if (!accepted) continue;
+        opponentOrdersAfterHandBack++;
+        firstOpponentOrderAfterHandBack ??= { tick: w.tick, groupId, task, post };
+      }
+    }
     const rec = state.generalDecision?.sides[seat];
     if (rec?.lastReviewTick === w.tick) {
       assert(!rec.neuralFallback, 'Unexpected neural fallback');
@@ -263,6 +319,9 @@ export function runOpeningGame(
     endTick: w.tick,
     reason: score.reason ?? '',
     openingPlan,
+    executionDigest: digestState(execution),
+    firstOpponentOrderAfterHandBack,
+    opponentOrdersAfterHandBack,
     acceptedCount,
     firstAcceptedOrder,
     digest: w.getStateDigest(),

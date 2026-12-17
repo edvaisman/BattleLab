@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { parseScenarioJson, serializeScenario } from '@battlelab/scenario-schema';
+import { BattleSimulation } from '@battlelab/simulation-core';
 import {
   buildOpponentTapeScenario,
   checkMatchedOpponentTapeGuard,
   getOpeningsWeightsSha256,
   OPENING_TAPES,
   verifyOpponentTapeExecution,
-  verifyPortabilityRoundTrip,
 } from '../tools/neon-neural-openings/study.js';
 
 describe('PR #109 Fair vs Neural against matching opponent openings', () => {
@@ -38,10 +39,27 @@ describe('PR #109 Fair vs Neural against matching opponent openings', () => {
     const check = checkMatchedOpponentTapeGuard(fair, mutated);
     expect(check.matched).toBe(false);
     expect(check.reason).toContain('tape');
+    const shorter = structuredClone(neural);
+    shorter.mission!.seconds -= 1;
+    expect(checkMatchedOpponentTapeGuard(fair, shorter).matched).toBe(false);
+    const wrongGeneral = structuredClone(neural);
+    wrongGeneral.mission!.generals = ['neural-v1', 'full-board'];
+    expect(checkMatchedOpponentTapeGuard(fair, wrongGeneral).matched).toBe(false);
+    const wrongSeat = structuredClone(neural);
+    wrongSeat.mission!.generals = ['fair', 'neural-v1'];
+    expect(checkMatchedOpponentTapeGuard(fair, wrongSeat).matched).toBe(false);
   });
 
-  it('preserves exact state digest across JSON serialization portability round-trip', () => {
-    const res = verifyPortabilityRoundTrip(15_450_000, 0, 'spread-abcd');
-    expect(res.portableDigestMatches).toBe(true);
-  }, 45_000);
+  it('restores the original opening and hand-back through portable JSON', () => {
+    const { scenario } = buildOpponentTapeScenario(15_450_000, 0, 'spread-abcd', 'neural-v1');
+    const parsed = parseScenarioJson(serializeScenario(scenario));
+    expect(parsed.ok).toBe(true);
+    const live = new BattleSimulation(scenario, false);
+    const portable = new BattleSimulation(parsed.value!, false);
+    for (let i = 1; i <= 121; i++) {
+      live.step();
+      portable.step();
+      if ([1, 20, 120, 121].includes(i)) expect(live.getStateDigest()).toBe(portable.getStateDigest());
+    }
+  }, 30_000);
 });
