@@ -50,6 +50,17 @@ The trained General changed its order sequence relative to release-only in 159 o
 
 Two examples show the limits of that opening. On side A of seed 20000000, Neural dispatched four reserves at tick 20 and issued its next accepted order at tick 2120 with an 85–45 lead. It won 480–59. On the same side of seed 20000088 it sent the same four groups, issued its next order at 2220 while trailing 54–55 and lost 408–480. These are selected illustrations.
 
+## Did carrying memory forward help?
+
+The [reset-memory control](memory/pairs.jsonl) fed a zero vector into the trained GRU at each decision. The deployed controller used its actual previous memory. All 400 initial choices and final winners agreed. The paired score difference was zero on both boards. The changed orders show that the recurrence affected play. These games provide no evidence of a win-rate benefit from memory.
+
+| Game | Reset W–D–L | Accepted orders with reset | Games with different orders | Different final points | Different end tick |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Market District | 162–0–38 | 1,228 | 13 | 7 | 10 |
+| Salt Plain | 108–2–90 | 1,409 | 5 | 4 | 5 |
+
+On side A of Market District seed 20000024, the deployed General won 480–414 at tick 6232. Resetting memory led to a 480–417 win at tick 6615. The [continuation test](https://github.com/edvaisman/BattleLab/pull/101) checks a different question, whether replay and recovery preserve the state needed to reproduce each decision.
+
 ## Design and evidence
 
 - [Protocol](protocol.md) was committed at `44b9e64` before training. Each pair uses one layout, fixed roster order and world seed, with controllers exchanged in a fresh world. Final seeds start at 20,000,000. The [per-seed results](fair/pairs.jsonl) and [summary](fair/summary.json) include both seats. Each interval resamples whole seed pairs 10,000 times with a fixed RNG. It describes variation across those seeds on that game. The degenerate Four Bells interval follows from every pair splitting evenly.
