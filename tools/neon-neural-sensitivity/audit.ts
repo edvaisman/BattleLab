@@ -31,7 +31,11 @@ export function getSensitivityWeightsSha256(): string {
   return createHash('sha256').update(readFileSync(WEIGHTS_PATH)).digest('hex');
 }
 
-export function checkInitialPoseParity(id: string, seed: number, neuralSide: ArmyId): {
+export function checkInitialPoseParity(
+  id: string,
+  seed: number,
+  neuralSide: ArmyId,
+): {
   poseMatched: boolean;
   normalDigest: string;
   reorderedDigest: string;
@@ -49,9 +53,7 @@ export function checkInitialPoseParity(id: string, seed: number, neuralSide: Arm
         id: f.id,
         side: f.armyId,
         count: f.initialCount,
-        start: digestState(
-          w.kinematicsA.slice(4 * f.startAgentIdx, 4 * (f.startAgentIdx + f.initialCount)),
-        ),
+        start: digestState(w.kinematicsA.slice(4 * f.startAgentIdx, 4 * (f.startAgentIdx + f.initialCount))),
       }))
       .sort((a, b) => a.id.localeCompare(b.id));
   };
@@ -95,9 +97,7 @@ export function runSensitivityRow(
   mode: SensitivityMode,
   duplicateControl = false,
 ): SensitivityRow {
-  const pose = duplicateControl
-    ? { poseMatched: true }
-    : checkInitialPoseParity(id, seed, neuralSide);
+  const pose = duplicateControl ? { poseMatched: true } : checkInitialPoseParity(id, seed, neuralSide);
   const pair = runPairCounterfactual(id, seed, mode, { neuralSide, duplicateControl });
   const { sight, ...summary } = compact(pair);
   return {
@@ -112,10 +112,7 @@ export function runSensitivityRow(
     group: summary.group,
     ticks: summary.ticks,
     winners: summary.winners,
-    neuralOutcomes: [
-      outcomeFor(summary.winners[0], neuralSide),
-      outcomeFor(summary.winners[1], neuralSide),
-    ],
+    neuralOutcomes: [outcomeFor(summary.winners[0], neuralSide), outcomeFor(summary.winners[1], neuralSide)],
     points: summary.points,
     reasons: summary.reasons,
     digests: summary.digests,

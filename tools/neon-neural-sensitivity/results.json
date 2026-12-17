@@ -1,0 +1,2905 @@
+{
+  "weightsSha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+  "boardArg": "all",
+  "firstSeed": 15500000,
+  "count": 6,
+  "controls": {
+    "duplicateControl": {
+      "identical": true,
+      "digests": [
+        "6deacce03bfade9b",
+        "6deacce03bfade9b"
+      ],
+      "orders": [
+        [
+          "698f47dac7a2347b",
+          "38db9aeb6b41eb8f"
+        ],
+        [
+          "698f47dac7a2347b",
+          "38db9aeb6b41eb8f"
+        ]
+      ]
+    },
+    "valleySealsPositiveControl": {
+      "current": {
+        "id": "neon_valley_seals",
+        "seed": 15000003,
+        "neuralSide": 1,
+        "mode": "current",
+        "poseMatched": true,
+        "identical": false,
+        "firstTick": 401,
+        "stage": "fieldSight",
+        "group": "cin_center",
+        "ticks": [
+          3000,
+          3000
+        ],
+        "winners": [
+          1,
+          0
+        ],
+        "neuralOutcomes": [
+          "win",
+          "loss"
+        ],
+        "points": [
+          [
+            34,
+            60
+          ],
+          [
+            77,
+            8
+          ]
+        ],
+        "reasons": [
+          "control-time",
+          "control-time"
+        ],
+        "digests": [
+          "1bfe758529aa63e6",
+          "65af426dac381689"
+        ],
+        "orders": [
+          [
+            "82334489adfe1f4b",
+            "23ae68c1dc42bc50"
+          ],
+          [
+            "82334489adfe1f4b",
+            "4fc156135b33c5f1"
+          ]
+        ],
+        "winnerChanged": true,
+        "scoreChanged": true,
+        "timingChanged": false,
+        "maxScan": 6
+      },
+      "twoList": {
+        "id": "neon_valley_seals",
+        "seed": 15000003,
+        "neuralSide": 1,
+        "mode": "two-list",
+        "poseMatched": true,
+        "identical": true,
+        "firstTick": null,
+        "stage": "none",
+        "group": null,
+        "ticks": [
+          3000,
+          3000
+        ],
+        "winners": [
+          0,
+          0
+        ],
+        "neuralOutcomes": [
+          "loss",
+          "loss"
+        ],
+        "points": [
+          [
+            99,
+            0
+          ],
+          [
+            99,
+            0
+          ]
+        ],
+        "reasons": [
+          "control-time",
+          "control-time"
+        ],
+        "digests": [
+          "e4baa377e930c7b2",
+          "c3de31b1d467e675"
+        ],
+        "orders": [
+          [
+            "82334489adfe1f4b",
+            "4fc156135b33c5f1"
+          ],
+          [
+            "82334489adfe1f4b",
+            "4fc156135b33c5f1"
+          ]
+        ],
+        "winnerChanged": false,
+        "scoreChanged": false,
+        "timingChanged": false,
+        "maxScan": 6
+      }
+    },
+    "openingRegressions": [
+      {
+        "id": "v3_district",
+        "seed": 15500000,
+        "neuralSide": 0,
+        "openingMatched": true,
+        "normal": {
+          "planId": "reinforce",
+          "accepted": [
+            [
+              "side0_17",
+              "secure",
+              2
+            ],
+            [
+              "side0_18",
+              "secure",
+              1
+            ],
+            [
+              "side0_19",
+              "secure",
+              3
+            ],
+            [
+              "side0_20",
+              "secure",
+              0
+            ]
+          ]
+        },
+        "reordered": {
+          "planId": "reinforce",
+          "accepted": [
+            [
+              "side0_17",
+              "secure",
+              2
+            ],
+            [
+              "side0_18",
+              "secure",
+              1
+            ],
+            [
+              "side0_19",
+              "secure",
+              3
+            ],
+            [
+              "side0_20",
+              "secure",
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "neon_salt_plain_standard",
+        "seed": 15500000,
+        "neuralSide": 0,
+        "openingMatched": true,
+        "normal": {
+          "planId": "keep",
+          "accepted": []
+        },
+        "reordered": {
+          "planId": "keep",
+          "accepted": []
+        }
+      }
+    ],
+    "playMatchChecks": [
+      {
+        "id": "v3_district",
+        "seed": 15500000,
+        "neuralSide": 0,
+        "matchesPlayMatch": true,
+        "playMatch": {
+          "winner": 0,
+          "tick": 4156,
+          "points": [
+            480,
+            60
+          ],
+          "digest": "963a7a9e190f1520",
+          "orders": "4bb68024182ce9bb"
+        },
+        "sensitivityCurrentNormal": {
+          "winner": 0,
+          "tick": 4156,
+          "points": [
+            480,
+            60
+          ],
+          "digest": "963a7a9e190f1520",
+          "orders": "4bb68024182ce9bb"
+        }
+      },
+      {
+        "id": "neon_salt_plain_standard",
+        "seed": 15500000,
+        "neuralSide": 0,
+        "matchesPlayMatch": true,
+        "playMatch": {
+          "winner": 1,
+          "tick": 1893,
+          "points": [
+            21,
+            53
+          ],
+          "digest": "6deacce03bfade9b",
+          "orders": "698f47dac7a2347b"
+        },
+        "sensitivityCurrentNormal": {
+          "winner": 1,
+          "tick": 1893,
+          "points": [
+            21,
+            53
+          ],
+          "digest": "6deacce03bfade9b",
+          "orders": "698f47dac7a2347b"
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "v3_district",
+      "seed": 15500000,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        4156,
+        4156
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          60
+        ],
+        [
+          480,
+          60
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "963a7a9e190f1520",
+        "2cad57fbe7e02042"
+      ],
+      "orders": [
+        [
+          "4bb68024182ce9bb",
+          "18af4881c311a77e"
+        ],
+        [
+          "4bb68024182ce9bb",
+          "18af4881c311a77e"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500000,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        4156,
+        4156
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          60
+        ],
+        [
+          480,
+          60
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "963a7a9e190f1520",
+        "2cad57fbe7e02042"
+      ],
+      "orders": [
+        [
+          "4bb68024182ce9bb",
+          "18af4881c311a77e"
+        ],
+        [
+          "4bb68024182ce9bb",
+          "18af4881c311a77e"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500000,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        3959,
+        3959
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          50,
+          480
+        ],
+        [
+          50,
+          480
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "069de921a96197bf",
+        "e1dd12cf502b6664"
+      ],
+      "orders": [
+        [
+          "a82055205cd034b3",
+          "040c380eaf740c0d"
+        ],
+        [
+          "a82055205cd034b3",
+          "040c380eaf740c0d"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500000,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        3959,
+        3959
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          50,
+          480
+        ],
+        [
+          50,
+          480
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "069de921a96197bf",
+        "e1dd12cf502b6664"
+      ],
+      "orders": [
+        [
+          "a82055205cd034b3",
+          "040c380eaf740c0d"
+        ],
+        [
+          "a82055205cd034b3",
+          "040c380eaf740c0d"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500001,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": false,
+      "firstTick": 682,
+      "stage": "fieldSight",
+      "group": "side0_2",
+      "ticks": [
+        4191,
+        4640
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          0
+        ],
+        [
+          378,
+          90
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "alone"
+      ],
+      "digests": [
+        "7020b2dbd52b5433",
+        "b672f7d0ebd3f950"
+      ],
+      "orders": [
+        [
+          "4bb68024182ce9bb",
+          "d86cf4646042ba79"
+        ],
+        [
+          "c9022443629bbccc",
+          "9f619bf2b13ab7ee"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": true,
+      "timingChanged": true,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500001,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": false,
+      "firstTick": 682,
+      "stage": "fieldSight",
+      "group": "side0_2",
+      "ticks": [
+        4191,
+        4640
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          0
+        ],
+        [
+          378,
+          90
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "alone"
+      ],
+      "digests": [
+        "7020b2dbd52b5433",
+        "b672f7d0ebd3f950"
+      ],
+      "orders": [
+        [
+          "4bb68024182ce9bb",
+          "d86cf4646042ba79"
+        ],
+        [
+          "c9022443629bbccc",
+          "9f619bf2b13ab7ee"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": true,
+      "timingChanged": true,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500001,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": false,
+      "firstTick": 682,
+      "stage": "fieldSight",
+      "group": "side0_2",
+      "ticks": [
+        7017,
+        6439
+      ],
+      "winners": [
+        0,
+        1
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          468
+        ],
+        [
+          392,
+          480
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "6469aa174e2cd1e1",
+        "1f29f11e62850a0e"
+      ],
+      "orders": [
+        [
+          "3381b4584ea2fe40",
+          "13ef8a938f43a784"
+        ],
+        [
+          "b6988b1c96be85bd",
+          "9f5d4f270a756697"
+        ]
+      ],
+      "winnerChanged": true,
+      "scoreChanged": true,
+      "timingChanged": true,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500001,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": false,
+      "firstTick": 682,
+      "stage": "fieldSight",
+      "group": "side0_2",
+      "ticks": [
+        7017,
+        6439
+      ],
+      "winners": [
+        0,
+        1
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          468
+        ],
+        [
+          392,
+          480
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "6469aa174e2cd1e1",
+        "1f29f11e62850a0e"
+      ],
+      "orders": [
+        [
+          "3381b4584ea2fe40",
+          "13ef8a938f43a784"
+        ],
+        [
+          "b6988b1c96be85bd",
+          "9f5d4f270a756697"
+        ]
+      ],
+      "winnerChanged": true,
+      "scoreChanged": true,
+      "timingChanged": true,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500002,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        6021,
+        6021
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          389
+        ],
+        [
+          480,
+          389
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "5477f77bcb0aae10",
+        "ed2e6fe9a7fea973"
+      ],
+      "orders": [
+        [
+          "ef2e4a2b6a7cfba7",
+          "22419a66d0d3c578"
+        ],
+        [
+          "ef2e4a2b6a7cfba7",
+          "22419a66d0d3c578"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500002,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        6021,
+        6021
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          389
+        ],
+        [
+          480,
+          389
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "5477f77bcb0aae10",
+        "ed2e6fe9a7fea973"
+      ],
+      "orders": [
+        [
+          "ef2e4a2b6a7cfba7",
+          "22419a66d0d3c578"
+        ],
+        [
+          "ef2e4a2b6a7cfba7",
+          "22419a66d0d3c578"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500002,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        4060,
+        4060
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          40,
+          434
+        ],
+        [
+          40,
+          434
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "1f9689ca2545aeb8",
+        "52f27477243c716b"
+      ],
+      "orders": [
+        [
+          "423fdc7c1046bb8f",
+          "7cc235869a5ba06d"
+        ],
+        [
+          "423fdc7c1046bb8f",
+          "7cc235869a5ba06d"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500002,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        4060,
+        4060
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          40,
+          434
+        ],
+        [
+          40,
+          434
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "1f9689ca2545aeb8",
+        "52f27477243c716b"
+      ],
+      "orders": [
+        [
+          "423fdc7c1046bb8f",
+          "7cc235869a5ba06d"
+        ],
+        [
+          "423fdc7c1046bb8f",
+          "7cc235869a5ba06d"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500003,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        6521,
+        6521
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          408
+        ],
+        [
+          480,
+          408
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "86dee6312618f4fa",
+        "9040d5139c5521c3"
+      ],
+      "orders": [
+        [
+          "3fe15325c27022b7",
+          "a40eaa4ded307b3a"
+        ],
+        [
+          "3fe15325c27022b7",
+          "a40eaa4ded307b3a"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500003,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        6521,
+        6521
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          408
+        ],
+        [
+          480,
+          408
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "86dee6312618f4fa",
+        "9040d5139c5521c3"
+      ],
+      "orders": [
+        [
+          "3fe15325c27022b7",
+          "a40eaa4ded307b3a"
+        ],
+        [
+          "3fe15325c27022b7",
+          "a40eaa4ded307b3a"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500003,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        4238,
+        4238
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          18,
+          479
+        ],
+        [
+          18,
+          479
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "5ff47b70b3a57006",
+        "b50f397f7de39e8e"
+      ],
+      "orders": [
+        [
+          "c96fe5b7f1937ea2",
+          "411108944bfecade"
+        ],
+        [
+          "c96fe5b7f1937ea2",
+          "411108944bfecade"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500003,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        4238,
+        4238
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          18,
+          479
+        ],
+        [
+          18,
+          479
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "5ff47b70b3a57006",
+        "b50f397f7de39e8e"
+      ],
+      "orders": [
+        [
+          "c96fe5b7f1937ea2",
+          "411108944bfecade"
+        ],
+        [
+          "c96fe5b7f1937ea2",
+          "411108944bfecade"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500004,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        5869,
+        5869
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          367
+        ],
+        [
+          480,
+          367
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "a124ea3017e33b1b",
+        "94a337258e0b70ce"
+      ],
+      "orders": [
+        [
+          "a36eda3cd909f283",
+          "6757884767b10aee"
+        ],
+        [
+          "a36eda3cd909f283",
+          "6757884767b10aee"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500004,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        5869,
+        5869
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          367
+        ],
+        [
+          480,
+          367
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "a124ea3017e33b1b",
+        "94a337258e0b70ce"
+      ],
+      "orders": [
+        [
+          "a36eda3cd909f283",
+          "6757884767b10aee"
+        ],
+        [
+          "a36eda3cd909f283",
+          "6757884767b10aee"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500004,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        6271,
+        6271
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          480,
+          441
+        ],
+        [
+          480,
+          441
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "c3b83e6aea52af39",
+        "fbef2d2d6217c706"
+      ],
+      "orders": [
+        [
+          "46675608681a0a30",
+          "2548adc518bd91b1"
+        ],
+        [
+          "46675608681a0a30",
+          "2548adc518bd91b1"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500004,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        6271,
+        6271
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          480,
+          441
+        ],
+        [
+          480,
+          441
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "c3b83e6aea52af39",
+        "fbef2d2d6217c706"
+      ],
+      "orders": [
+        [
+          "46675608681a0a30",
+          "2548adc518bd91b1"
+        ],
+        [
+          "46675608681a0a30",
+          "2548adc518bd91b1"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500005,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        4084,
+        4084
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          63
+        ],
+        [
+          480,
+          63
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "7bc28dfdabc1f3e4",
+        "c01fb0f108e7116a"
+      ],
+      "orders": [
+        [
+          "2edf1edcb909fb50",
+          "551be61075373fc3"
+        ],
+        [
+          "2edf1edcb909fb50",
+          "551be61075373fc3"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500005,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        4084,
+        4084
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          480,
+          63
+        ],
+        [
+          480,
+          63
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "7bc28dfdabc1f3e4",
+        "c01fb0f108e7116a"
+      ],
+      "orders": [
+        [
+          "2edf1edcb909fb50",
+          "551be61075373fc3"
+        ],
+        [
+          "2edf1edcb909fb50",
+          "551be61075373fc3"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500005,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        5115,
+        5115
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          129,
+          480
+        ],
+        [
+          129,
+          480
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "49496a68180249c2",
+        "736c6df7091e62b4"
+      ],
+      "orders": [
+        [
+          "7dceaebe03ebd1c3",
+          "e88a7e219df0c515"
+        ],
+        [
+          "7dceaebe03ebd1c3",
+          "e88a7e219df0c515"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "v3_district",
+      "seed": 15500005,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        5115,
+        5115
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          129,
+          480
+        ],
+        [
+          129,
+          480
+        ]
+      ],
+      "reasons": [
+        "control-target",
+        "control-target"
+      ],
+      "digests": [
+        "49496a68180249c2",
+        "736c6df7091e62b4"
+      ],
+      "orders": [
+        [
+          "7dceaebe03ebd1c3",
+          "e88a7e219df0c515"
+        ],
+        [
+          "7dceaebe03ebd1c3",
+          "e88a7e219df0c515"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 6
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500000,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1893,
+        1893
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          21,
+          53
+        ],
+        [
+          21,
+          53
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "6deacce03bfade9b",
+        "649a60956e8b5bac"
+      ],
+      "orders": [
+        [
+          "698f47dac7a2347b",
+          "38db9aeb6b41eb8f"
+        ],
+        [
+          "698f47dac7a2347b",
+          "38db9aeb6b41eb8f"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500000,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1893,
+        1893
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          21,
+          53
+        ],
+        [
+          21,
+          53
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "6deacce03bfade9b",
+        "649a60956e8b5bac"
+      ],
+      "orders": [
+        [
+          "698f47dac7a2347b",
+          "38db9aeb6b41eb8f"
+        ],
+        [
+          "698f47dac7a2347b",
+          "38db9aeb6b41eb8f"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500000,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1653,
+        1653
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          59,
+          6
+        ],
+        [
+          59,
+          6
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "8f9d909df9e76570",
+        "8e38d795c2ec50ad"
+      ],
+      "orders": [
+        [
+          "82e05b127d68b818",
+          "41ff18b79f3bf38e"
+        ],
+        [
+          "82e05b127d68b818",
+          "41ff18b79f3bf38e"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500000,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1653,
+        1653
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          59,
+          6
+        ],
+        [
+          59,
+          6
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "8f9d909df9e76570",
+        "8e38d795c2ec50ad"
+      ],
+      "orders": [
+        [
+          "82e05b127d68b818",
+          "41ff18b79f3bf38e"
+        ],
+        [
+          "82e05b127d68b818",
+          "41ff18b79f3bf38e"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500001,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        2072,
+        2072
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          0,
+          87
+        ],
+        [
+          0,
+          87
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "50502b04bb8843e2",
+        "fa83cbf9e78dc8a8"
+      ],
+      "orders": [
+        [
+          "ecf46923f831ddc6",
+          "0501d5d321298d30"
+        ],
+        [
+          "ecf46923f831ddc6",
+          "0501d5d321298d30"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500001,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        2072,
+        2072
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          0,
+          87
+        ],
+        [
+          0,
+          87
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "50502b04bb8843e2",
+        "fa83cbf9e78dc8a8"
+      ],
+      "orders": [
+        [
+          "ecf46923f831ddc6",
+          "0501d5d321298d30"
+        ],
+        [
+          "ecf46923f831ddc6",
+          "0501d5d321298d30"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500001,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1443,
+        1443
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "f2bef807f2ce5572",
+        "ea4fcb81efb30599"
+      ],
+      "orders": [
+        [
+          "395b72675ddeca56",
+          "a2303deaf096d775"
+        ],
+        [
+          "395b72675ddeca56",
+          "a2303deaf096d775"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500001,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1443,
+        1443
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "f2bef807f2ce5572",
+        "ea4fcb81efb30599"
+      ],
+      "orders": [
+        [
+          "395b72675ddeca56",
+          "a2303deaf096d775"
+        ],
+        [
+          "395b72675ddeca56",
+          "a2303deaf096d775"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500002,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1684,
+        1684
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          5,
+          58
+        ],
+        [
+          5,
+          58
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "8a2e0702994b6342",
+        "02bed227ee2cca70"
+      ],
+      "orders": [
+        [
+          "fabdaa6afe04a93c",
+          "978fffa36355079f"
+        ],
+        [
+          "fabdaa6afe04a93c",
+          "978fffa36355079f"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500002,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1684,
+        1684
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          5,
+          58
+        ],
+        [
+          5,
+          58
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "8a2e0702994b6342",
+        "02bed227ee2cca70"
+      ],
+      "orders": [
+        [
+          "fabdaa6afe04a93c",
+          "978fffa36355079f"
+        ],
+        [
+          "fabdaa6afe04a93c",
+          "978fffa36355079f"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500002,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1634,
+        1634
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          2,
+          56
+        ],
+        [
+          2,
+          56
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "d01b977d8aed0e66",
+        "b718c3fd180f3d2d"
+      ],
+      "orders": [
+        [
+          "c3f9500d88b54aa8",
+          "2994534b510e906b"
+        ],
+        [
+          "c3f9500d88b54aa8",
+          "2994534b510e906b"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500002,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1634,
+        1634
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          2,
+          56
+        ],
+        [
+          2,
+          56
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "d01b977d8aed0e66",
+        "b718c3fd180f3d2d"
+      ],
+      "orders": [
+        [
+          "c3f9500d88b54aa8",
+          "2994534b510e906b"
+        ],
+        [
+          "c3f9500d88b54aa8",
+          "2994534b510e906b"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500003,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        2163,
+        2163
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          60,
+          23
+        ],
+        [
+          60,
+          23
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "63cfd251a2542463",
+        "797b621f098e09bb"
+      ],
+      "orders": [
+        [
+          "05e6dfc8794da1d9",
+          "df649cf0560068d2"
+        ],
+        [
+          "05e6dfc8794da1d9",
+          "df649cf0560068d2"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500003,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        2163,
+        2163
+      ],
+      "winners": [
+        1,
+        1
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          60,
+          23
+        ],
+        [
+          60,
+          23
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "63cfd251a2542463",
+        "797b621f098e09bb"
+      ],
+      "orders": [
+        [
+          "05e6dfc8794da1d9",
+          "df649cf0560068d2"
+        ],
+        [
+          "05e6dfc8794da1d9",
+          "df649cf0560068d2"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500003,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1891,
+        1891
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          67,
+          8
+        ],
+        [
+          67,
+          8
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "f183bf7714b3cd3c",
+        "837a3a82cc6c1fa8"
+      ],
+      "orders": [
+        [
+          "34c570c86df07c4a",
+          "da445dc00ce9be63"
+        ],
+        [
+          "34c570c86df07c4a",
+          "da445dc00ce9be63"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500003,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1891,
+        1891
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          67,
+          8
+        ],
+        [
+          67,
+          8
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "f183bf7714b3cd3c",
+        "837a3a82cc6c1fa8"
+      ],
+      "orders": [
+        [
+          "34c570c86df07c4a",
+          "da445dc00ce9be63"
+        ],
+        [
+          "34c570c86df07c4a",
+          "da445dc00ce9be63"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500004,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1962,
+        1962
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          0
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "c5ace5a9bb1d810f",
+        "9379faabf4b22b59"
+      ],
+      "orders": [
+        [
+          "348426f2678887d2",
+          "dabfc3f2af63cd52"
+        ],
+        [
+          "348426f2678887d2",
+          "dabfc3f2af63cd52"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500004,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1962,
+        1962
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          0
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "c5ace5a9bb1d810f",
+        "9379faabf4b22b59"
+      ],
+      "orders": [
+        [
+          "348426f2678887d2",
+          "dabfc3f2af63cd52"
+        ],
+        [
+          "348426f2678887d2",
+          "dabfc3f2af63cd52"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500004,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1862,
+        1862
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          77,
+          0
+        ],
+        [
+          77,
+          0
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "fd9fd3dd922ad011",
+        "d806fedd0901358a"
+      ],
+      "orders": [
+        [
+          "f2f9d95c0b7c2847",
+          "c21cf779ff6f6eb3"
+        ],
+        [
+          "f2f9d95c0b7c2847",
+          "c21cf779ff6f6eb3"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500004,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1862,
+        1862
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          77,
+          0
+        ],
+        [
+          77,
+          0
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "fd9fd3dd922ad011",
+        "d806fedd0901358a"
+      ],
+      "orders": [
+        [
+          "f2f9d95c0b7c2847",
+          "c21cf779ff6f6eb3"
+        ],
+        [
+          "f2f9d95c0b7c2847",
+          "c21cf779ff6f6eb3"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500005,
+      "neuralSide": 0,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1961,
+        1961
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          81,
+          0
+        ],
+        [
+          81,
+          0
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "975173ba256ae588",
+        "ad9fad922dc4e946"
+      ],
+      "orders": [
+        [
+          "87ede12fdcfba309",
+          "4e68a598bcd38234"
+        ],
+        [
+          "87ede12fdcfba309",
+          "4e68a598bcd38234"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500005,
+      "neuralSide": 0,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1961,
+        1961
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "win",
+        "win"
+      ],
+      "points": [
+        [
+          81,
+          0
+        ],
+        [
+          81,
+          0
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "975173ba256ae588",
+        "ad9fad922dc4e946"
+      ],
+      "orders": [
+        [
+          "87ede12fdcfba309",
+          "4e68a598bcd38234"
+        ],
+        [
+          "87ede12fdcfba309",
+          "4e68a598bcd38234"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 5
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500005,
+      "neuralSide": 1,
+      "mode": "current",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1894,
+        1894
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          45,
+          30
+        ],
+        [
+          45,
+          30
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "901edbf3e8e8e379",
+        "5c3a4f5fbd6aaab2"
+      ],
+      "orders": [
+        [
+          "fd3d1c7d676e8f02",
+          "0c6950314a072edb"
+        ],
+        [
+          "fd3d1c7d676e8f02",
+          "0c6950314a072edb"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15500005,
+      "neuralSide": 1,
+      "mode": "two-list",
+      "poseMatched": true,
+      "identical": true,
+      "firstTick": null,
+      "stage": "none",
+      "group": null,
+      "ticks": [
+        1894,
+        1894
+      ],
+      "winners": [
+        0,
+        0
+      ],
+      "neuralOutcomes": [
+        "loss",
+        "loss"
+      ],
+      "points": [
+        [
+          45,
+          30
+        ],
+        [
+          45,
+          30
+        ]
+      ],
+      "reasons": [
+        "alone",
+        "alone"
+      ],
+      "digests": [
+        "901edbf3e8e8e379",
+        "5c3a4f5fbd6aaab2"
+      ],
+      "orders": [
+        [
+          "fd3d1c7d676e8f02",
+          "0c6950314a072edb"
+        ],
+        [
+          "fd3d1c7d676e8f02",
+          "0c6950314a072edb"
+        ]
+      ],
+      "winnerChanged": false,
+      "scoreChanged": false,
+      "timingChanged": false,
+      "maxScan": 4
+    }
+  ]
+}

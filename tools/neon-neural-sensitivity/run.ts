@@ -26,12 +26,21 @@ const boardArg = arg('--board', 'all');
 const firstSeed = Number(arg('--first-seed', '15500000'));
 const count = Number(arg('--count', '6'));
 const skipControls = process.argv.includes('--skip-controls');
-assert(firstSeed >= 15_500_000 && firstSeed + count - 1 <= 15_999_999, 'Seeds must stay in development split');
+assert(
+  boardArg === 'all' || SENSITIVITY_LAYOUTS.some((id) => id === boardArg),
+  'Expected District or Salt Plain',
+);
+assert(
+  Number.isSafeInteger(firstSeed) &&
+    Number.isSafeInteger(count) &&
+    count > 0 &&
+    firstSeed >= 15_500_000 &&
+    firstSeed + count - 1 <= 15_500_005,
+  'Seeds must stay in development split',
+);
 
 const layouts =
-  boardArg === 'all'
-    ? [...SENSITIVITY_LAYOUTS]
-    : [boardArg as (typeof SENSITIVITY_LAYOUTS)[number]];
+  boardArg === 'all' ? [...SENSITIVITY_LAYOUTS] : [boardArg as (typeof SENSITIVITY_LAYOUTS)[number]];
 
 const weightsSha256 = getSensitivityWeightsSha256();
 const controls: Record<string, unknown> = {};
@@ -45,7 +54,11 @@ if (!skipControls) {
   // 2. Positive reversing example: Valley Seals 15000003 with Neural on B (seat 1)
   const vsCurrent = runSensitivityRow('neon_valley_seals', 15_000_003, 1, 'current', false);
   const vsTwoList = runSensitivityRow('neon_valley_seals', 15_000_003, 1, 'two-list', false);
-  assert.equal(vsCurrent.winnerChanged, true, 'Expected winner reversal on Valley Seals 15000003 Neural on B');
+  assert.equal(
+    vsCurrent.winnerChanged,
+    true,
+    'Expected winner reversal on Valley Seals 15000003 Neural on B',
+  );
   assert.equal(vsTwoList.winnerChanged, false, 'Expected two-list to eliminate Valley Seals reversal');
   assert.equal(vsTwoList.identical, true);
 

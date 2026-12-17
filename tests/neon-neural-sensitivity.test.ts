@@ -1,3 +1,4 @@
+import { firstMovementDifference } from '../tools/neon-neural-sensitivity/geometry.js';
 import { describe, expect, it } from 'vitest';
 import {
   checkInitialPoseParity,
@@ -38,3 +39,20 @@ describe('PR #110 roster-order sensitivity on District and Salt Plain', () => {
     expect(two.identical).toBe(true);
   }, 45_000);
 });
+
+it('finds a crowd displacement nine ticks before the first sight discrepancy', () => {
+  const d = firstMovementDifference(1)!;
+  expect(d).toMatchObject({
+    tick: 673,
+    id: 'side0_2',
+    offset: 3,
+    normal: { index: 53, nearest: 56, other: 'side0_2', ordinal: 6, degrees: 261 },
+    reversed: { index: 1053, nearest: 1056, other: 'side0_2', ordinal: 6, degrees: 253 },
+  });
+  expect(d.normal.previous).toEqual(d.reversed.previous);
+  expect(d.normal.distance).toBeGreaterThan(0);
+  expect(d.normal.distance).toBeLessThanOrEqual(1e-4);
+  expect(d.normal.distance).toBe(d.reversed.distance);
+  for (const axis of [0, 1]) expect(Math.abs(d.displacement[axis] - d.predicted[axis])).toBeLessThan(8e-6);
+  expect(firstMovementDifference(1, true)).toBeNull();
+}, 45_000);
