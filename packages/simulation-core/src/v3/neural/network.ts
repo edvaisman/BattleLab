@@ -73,7 +73,7 @@ function linear(w: number[], x: number[], n: number) {
   }
   return y;
 }
-function attention(nodes: number[][], gate: number[]) {
+function attention(nodes: number[][], gate: number[], H: number) {
   const scores = nodes.map((node) => linear(gate, node, 1)[0]);
   const high = Math.max(...scores);
   const out = new Array<number>(H).fill(0);
@@ -90,10 +90,22 @@ const sigmoid = (x: number) => 1 / (1 + Math.exp(-x));
 const round = (x: number) => Math.round(x * 1e6) / 1e6;
 export const initialMemory = () => new Array<number>(H).fill(0);
 export function predict(model: Model, obs: Observation, previous: number[]): Prediction {
-  const w = model.layers;
+  return forward(model.layers, obs, previous, HIDDEN, false);
+}
+
+/** The original actor reads [proposal, state]. The chain actors also
+ * read each proposal's elementwise interaction with the recurrent state.
+ * All three use exactly the same gate ordering and review quantization. */
+export function forward(
+  w: Model['layers'],
+  obs: Observation,
+  previous: number[],
+  H: number,
+  interaction: boolean,
+): Prediction {
   const groups = obs.groups.map((g) => linear(w.group, g, H).map(Math.tanh));
   const plans = obs.plans.map((p) => linear(w.plan, p, H).map(Math.tanh));
-  const x = [...obs.context, ...attention(groups, w.groupGate), ...attention(plans, w.planGate)];
+  const x = [...obs.context, ...attention(groups, w.groupGate, H), ...attention(plans, w.planGate, H)];
   const a = linear(w.input, x, 3 * H),
     b = linear(w.recurrent, previous, 3 * H);
   // PyTorch GRU gate order r,z,n. Quantize the state crossing a review
@@ -105,7 +117,8 @@ export function predict(model: Model, obs: Observation, previous: number[]): Pre
     return round(retain * old + (1 - retain) * next);
   });
   const logits = plans.map((p) => {
-    const h = linear(w.actor, [...p, ...memory], 32).map(Math.tanh);
+    const inputs = interaction ? [...p, ...memory, ...p.map((x, i) => x * memory[i])] : [...p, ...memory];
+    const h = linear(w.actor, inputs, 2 * H).map(Math.tanh);
     return round(linear(w.logit, h, 1)[0]);
   });
   return { logits, memory };

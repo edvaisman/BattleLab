@@ -37,6 +37,9 @@ export function planTactic(
   const x = f.centroidX,
     z = f.centroidZ,
     tick = w.tick;
+  // A command can shape a legal response, never grant new capabilities
+  // or cancel a commitment, a relief handshake or a passage slot.
+  const method = a.method;
   const partner = a.partner >= 0 ? w.formations[a.partner] : undefined;
   const linked = partner && partner.aliveCount && !partner.isRouting;
   const behavior = doctrine[p.drill];
@@ -144,13 +147,13 @@ export function planTactic(
   if (g.intent === 'recover' && ongoing() && !v.urgent) return persist();
 
   // A relief is a handshake. Keep covering until someone actually arrives.
-  if (a.task === 'rally' && linked && !v.urgent) {
-    const arrived =
+  if (a.task === 'rally' && (linked || (a.issuer && v.handedOver)) && !v.urgent) {
+    const arrived = linked && (
       distToPartner < Math.max(12, (f.width + partner.width) * 0.54) ||
       distance2(
         partner.centroidX - s.groups[a.partner].goalX,
         partner.centroidZ - s.groups[a.partner].goalZ,
-      ) < 8;
+      ) < 8);
     if (arrived || v.handedOver) {
       if (!v.handedOver) {
         v.handedOver = true;
@@ -195,7 +198,9 @@ export function planTactic(
   if (
     legal(o, 'guard') &&
     (warned || mounted) &&
-    (behavior.protect + v.stress * 0.65 > (v.urgent ? 0.88 : 0.48) || (mounted && p.role === 'block'))
+    (method === 'brace' ||
+      behavior.protect + v.stress * 0.65 > (v.urgent ? 0.88 : 0.48) ||
+      (mounted && p.role === 'block'))
   ) {
     const step = !g.released || (contributing && o.defending) ? 0 : Math.min(5, Math.max(0, range - 1));
     return choose(
@@ -229,6 +234,28 @@ export function planTactic(
       60,
     );
   }
+  if (
+    method === 'anchor' &&
+    contributing &&
+    !v.urgent &&
+    front &&
+    edgeDistance(front.x, front.z) > zone.radius &&
+    range > f.depth * 0.5 + 5
+  ) {
+    if (legal(o, 'relay')) return choose('relay', 'Keep the objective in range', x, z, normal, 32);
+    return choose('hold', 'Anchor on the near edge', x, z, normal, 32);
+  }
+  if (
+    method === 'push' &&
+    !contributing &&
+    !o.pressured &&
+    front &&
+    range > Math.max(10, f.depth * 0.6) &&
+    !o.atGoal &&
+    !p.rider &&
+    !p.stock
+  )
+    return choose('join', 'Advance together to the objective');
   if (
     a.task === 'support' &&
     linked &&
@@ -324,11 +351,11 @@ export function planTactic(
     }
   }
   if (e.stock && o.hasTokens && (g.riding || !p.rider)) {
-    const band = e.reach * (0.56 + 0.2 * (1 - initiative)) * behavior.spacing;
+    const band = e.reach * (method === 'screen' ? 0.84 : 0.56 + 0.2 * (1 - initiative)) * behavior.spacing;
     if (p.role === 'outrider' && legal(o, 'circle') && !outside && range < e.reach * 1.45) {
       if (ongoing() && g.intent === 'circle' && range > 5) return persist();
       const hand = (g.turn % 2 === 0 ? 1 : -1) * side;
-      const lateral = clamp(f.width * 0.5, 9, 20);
+      const lateral = method === 'screen' ? clamp(f.width * 0.75, 13, 26) : clamp(f.width * 0.5, 9, 20);
       // A moving tangent with radial correction. Re-evaluate the free side
       // from known board limits at the end of each leg.
       const r = clamp(range - band, -14, 13);
@@ -358,12 +385,27 @@ export function planTactic(
         v.lastCycle = cycle;
         v.movingPair = cycle & 1;
       }
-      const go = o.defending && contributing;
-      const step = range < band * 0.52 ? -5 : go ? 0 : clamp(range - band * 0.6, 0, 9);
+      // A linked pair alternates the moving team as well as the moving
+      // members within each team. A missing partner never stops a unit.
+      const supporting =
+        method === 'paired' &&
+        linked &&
+        !s.groups[a.partner].lock &&
+        s.groups[a.partner].field!.order.method === 'paired' &&
+        (cycle & 1) === Number(f.index > partner.index) &&
+        distToPartner < e.reach &&
+        !v.urgent;
+      const go = (o.defending && contributing) || supporting;
+      const step =
+        range < band * 0.52 ? -5 : go ? 0 : clamp(range - band * (method === 'push' ? 0.4 : 0.6), 0, 9);
       const alt = step && o.pressured ? course(w, s, f, x + nx * step, z + nz * step, 'cover') : null;
       return choose(
         'rotate',
-        alt ? 'Pairs move toward cover and open space' : 'Alternate movement with a ready partner',
+        supporting
+          ? 'Cover the other team’s advance'
+          : alt
+            ? 'Pairs move toward cover and open space'
+            : 'Alternate movement with a ready partner',
         alt?.x ?? x + nx * step,
         alt?.z ?? z + nz * step,
       );
@@ -415,7 +457,10 @@ export function planTactic(
     const offset = (a.x - front.x) * nz - (a.z - front.z) * nx;
     const wing = a.task === 'wing' || (initiative > 0.55 && Math.abs(offset) > front.span * 0.4);
     along = clamp(offset, -front.span * 0.55, front.span * 0.55);
-    if (wing) along += (Math.sign(offset) || side) * Math.min(f.width * 0.3, 8);
+    if (wing)
+      along +=
+        (Math.sign(offset) || side) *
+        (method === 'sweep' ? Math.min(f.width * 0.45, 12) : Math.min(f.width * 0.3, 8));
   }
   const u = x + nx * advance + nz * along,
     b = z + nz * advance - nx * along;

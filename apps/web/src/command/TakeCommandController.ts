@@ -191,6 +191,31 @@ export class TakeCommandController {
     return true;
   }
 
+  /** Resolve the last reviewed roster against current availability. Between
+   * reviews a player can lock a unit, or a formation can be knocked out.
+   * Selection captures these IDs once. Later transfers never silently change
+   * the groups that the player is about to command. */
+  commandMembers(slot: number, sim: BattleSimulation): number[] {
+    const side = this.controlledSide;
+    const state = sim.mission?.current;
+    if (side === null || !state) return [];
+    const roster = state.generalDecision?.sides[side].chain?.commanders[slot];
+    if (!roster || roster.slot !== slot) return [];
+    return roster.members.filter((j) => {
+      const f = sim.formations[j], g = state.groups[j];
+      return f?.armyId === side && f.aliveCount > 0 && !f.isRouting && g.released &&
+        !g.lock && (!g.rally || g.rally.phase === 'none');
+    });
+  }
+
+  selectCommand(slot: number, sim: BattleSimulation): number | undefined {
+    const members = this.commandMembers(slot, sim);
+    if (!members.length) return;
+    this.clearSelection();
+    for (const j of members) this.selectedIds.add(sim.formations[j].id);
+    return members[0];
+  }
+
   clearSelection(): void {
     this.selectedIds.clear();
   }

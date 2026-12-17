@@ -1,0 +1,579 @@
+{
+  "id": "neon_salt_plain_standard",
+  "seed": 16100000,
+  "firstMove": 20,
+  "near": {
+    "tactic": "near",
+    "unit": "sp_a1",
+    "firstArrival": 247,
+    "firstHit": 277,
+    "decisions": [
+      {
+        "tick": 20,
+        "army": "continue",
+        "focus": -1,
+        "report": null,
+        "commander": "near",
+        "units": [
+          0,
+          1
+        ],
+        "orders": [
+          "sp_a1",
+          "sp_a2"
+        ]
+      },
+      {
+        "tick": 420,
+        "army": "protect",
+        "focus": 0,
+        "report": {
+          "source": 0,
+          "observed": 300,
+          "arrives": 320,
+          "x": -15.15,
+          "z": 15,
+          "post": 0,
+          "cause": "losses",
+          "strength": 9,
+          "losses": 1,
+          "eventTick": 289
+        },
+        "commander": "spread",
+        "units": [
+          0,
+          1
+        ],
+        "orders": [
+          "sp_a2"
+        ]
+      },
+      {
+        "tick": 620,
+        "army": "protect",
+        "focus": 0,
+        "report": {
+          "source": 1,
+          "observed": 580,
+          "arrives": 600,
+          "x": -3.1500000000000012,
+          "z": 15,
+          "post": 0,
+          "cause": "withdrawal",
+          "strength": 5,
+          "losses": 5,
+          "eventTick": 580
+        },
+        "commander": "near",
+        "units": [
+          0
+        ],
+        "orders": [
+          "sp_a1"
+        ]
+      },
+      {
+        "tick": 820,
+        "army": "protect",
+        "focus": 1,
+        "report": {
+          "source": 3,
+          "observed": 700,
+          "arrives": 720,
+          "x": 17.25,
+          "z": 2.4,
+          "post": 0,
+          "cause": "losses",
+          "strength": 7,
+          "losses": 3,
+          "eventTick": 597
+        },
+        "commander": "continue",
+        "units": [
+          0
+        ],
+        "orders": []
+      },
+      {
+        "tick": 1220,
+        "army": "reinforce",
+        "focus": 1,
+        "report": {
+          "source": 3,
+          "observed": 1100,
+          "arrives": 1120,
+          "x": 2.705584781510489,
+          "z": 13.434161049979073,
+          "post": 0,
+          "cause": "losses",
+          "strength": 5,
+          "losses": 5,
+          "eventTick": 995
+        },
+        "commander": "continue",
+        "units": [
+          1
+        ],
+        "orders": []
+      }
+    ],
+    "moments": [
+      {
+        "tick": 20,
+        "order": {
+          "method": "anchor",
+          "issuer": {
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "near"
+          },
+          "task": "secure",
+          "partner": -1,
+          "x": -15.15,
+          "z": 15,
+          "tick": 20,
+          "reason": "Left · Hold the near edge"
+        },
+        "leg": {
+          "intent": "join",
+          "x": -15.15,
+          "z": 15,
+          "facing": 2.977389982666598,
+          "expires": 50
+        },
+        "method": "join",
+        "firstMember": [
+          -17.05919075012207,
+          66.35063171386719
+        ],
+        "inside": 0,
+        "stock": 240,
+        "damage": 0,
+        "taken": 0
+      },
+      {
+        "tick": 110,
+        "order": {
+          "method": "anchor",
+          "issuer": {
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "near"
+          },
+          "task": "secure",
+          "partner": -1,
+          "x": -15.15,
+          "z": 15,
+          "tick": 20,
+          "reason": "Left · Hold the near edge"
+        },
+        "leg": {
+          "intent": "join",
+          "x": -15.15,
+          "z": 15,
+          "facing": 2.9768962507406815,
+          "expires": 111
+        },
+        "method": "join",
+        "firstMember": [
+          -14.532774925231934,
+          51.694252014160156
+        ],
+        "inside": 0,
+        "stock": 240,
+        "damage": 0,
+        "taken": 0
+      },
+      {
+        "tick": 247,
+        "order": {
+          "method": "anchor",
+          "issuer": {
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "near"
+          },
+          "task": "secure",
+          "partner": -1,
+          "x": -15.15,
+          "z": 15,
+          "tick": 20,
+          "reason": "Left · Hold the near edge"
+        },
+        "leg": {
+          "intent": "join",
+          "x": -16.41343554226955,
+          "z": 8.836204234275826,
+          "facing": 3.077385670631232,
+          "expires": 271
+        },
+        "method": "join",
+        "firstMember": [
+          -10.974050521850586,
+          27.8544921875
+        ],
+        "inside": 1,
+        "stock": 240,
+        "damage": 0,
+        "taken": 0
+      },
+      {
+        "tick": 277,
+        "order": {
+          "method": "anchor",
+          "issuer": {
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "near"
+          },
+          "task": "secure",
+          "partner": -1,
+          "x": -15.15,
+          "z": 15,
+          "tick": 20,
+          "reason": "Left · Hold the near edge"
+        },
+        "leg": {
+          "intent": "rotate",
+          "x": -16.69761108905077,
+          "z": 17.489264488220215,
+          "facing": 3.050274387097451,
+          "expires": 301
+        },
+        "method": "rotate",
+        "firstMember": [
+          -11.136384963989258,
+          26.84221076965332
+        ],
+        "inside": 3,
+        "stock": 237,
+        "damage": 44.529339334239125,
+        "taken": 0
+      }
+    ],
+    "tick": 1654,
+    "winner": 0,
+    "reason": "alone",
+    "points": [
+      49,
+      14
+    ],
+    "digest": "0341a0f163cd5a3e"
+  },
+  "drive": {
+    "tactic": "drive",
+    "unit": "sp_a1",
+    "firstArrival": 250,
+    "firstHit": 269,
+    "decisions": [
+      {
+        "tick": 20,
+        "army": "continue",
+        "focus": -1,
+        "report": null,
+        "commander": "drive",
+        "units": [
+          0,
+          1
+        ],
+        "orders": [
+          "sp_a1",
+          "sp_a2"
+        ]
+      },
+      {
+        "tick": 420,
+        "army": "protect",
+        "focus": 0,
+        "report": {
+          "source": 0,
+          "observed": 300,
+          "arrives": 320,
+          "x": -12.600000000000001,
+          "z": -7.5,
+          "post": 0,
+          "cause": "pressure",
+          "strength": 10,
+          "losses": 0,
+          "eventTick": 293
+        },
+        "commander": "near",
+        "units": [
+          0,
+          1
+        ],
+        "orders": [
+          "sp_a1"
+        ]
+      },
+      {
+        "tick": 520,
+        "army": "continue",
+        "focus": -1,
+        "report": null,
+        "commander": "spread",
+        "units": [
+          0,
+          1
+        ],
+        "orders": [
+          "sp_a2"
+        ]
+      },
+      {
+        "tick": 820,
+        "army": "protect",
+        "focus": 0,
+        "report": {
+          "source": 0,
+          "observed": 700,
+          "arrives": 720,
+          "x": -15.15,
+          "z": 15,
+          "post": 0,
+          "cause": "losses",
+          "strength": 8,
+          "losses": 2,
+          "eventTick": 498
+        },
+        "commander": "combine",
+        "units": [
+          0,
+          1
+        ],
+        "orders": [
+          "sp_a1"
+        ]
+      },
+      {
+        "tick": 1220,
+        "army": "reinforce",
+        "focus": 1,
+        "report": {
+          "source": 2,
+          "observed": 1080,
+          "arrives": 1100,
+          "x": 20.0799423456192,
+          "z": 14.693023562431335,
+          "post": 0,
+          "cause": "losses",
+          "strength": 7,
+          "losses": 3,
+          "eventTick": 938
+        },
+        "commander": "continue",
+        "units": [
+          0
+        ],
+        "orders": []
+      },
+      {
+        "tick": 1520,
+        "army": "protect",
+        "focus": 1,
+        "report": {
+          "source": 1,
+          "observed": 1480,
+          "arrives": 1500,
+          "x": 3.5999999999999996,
+          "z": -2.4,
+          "post": 0,
+          "cause": "losses",
+          "strength": 5,
+          "losses": 5,
+          "eventTick": 1291
+        },
+        "commander": "continue",
+        "units": [],
+        "orders": []
+      },
+      {
+        "tick": 1720,
+        "army": "protect",
+        "focus": 1,
+        "report": {
+          "source": 2,
+          "observed": 1620,
+          "arrives": 1640,
+          "x": 10.200000000000001,
+          "z": 9,
+          "post": 0,
+          "cause": "losses",
+          "strength": 5,
+          "losses": 5,
+          "eventTick": 1604
+        },
+        "commander": "continue",
+        "units": [],
+        "orders": []
+      },
+      {
+        "tick": 2120,
+        "army": "reinforce",
+        "focus": 0,
+        "report": {
+          "source": 0,
+          "observed": 1960,
+          "arrives": 1980,
+          "x": -10.125,
+          "z": 6,
+          "post": 0,
+          "cause": "losses",
+          "strength": 2,
+          "losses": 8,
+          "eventTick": 1959
+        },
+        "commander": "combine",
+        "units": [
+          0,
+          3
+        ],
+        "orders": [
+          "sp_a4"
+        ]
+      }
+    ],
+    "moments": [
+      {
+        "tick": 20,
+        "order": {
+          "method": "push",
+          "issuer": {
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "drive"
+          },
+          "task": "secure",
+          "partner": -1,
+          "x": -12.600000000000001,
+          "z": -7.5,
+          "tick": 20,
+          "reason": "Left · Advance on the objective"
+        },
+        "leg": {
+          "intent": "join",
+          "x": -12.600000000000001,
+          "z": -7.5,
+          "facing": 2.992826410432918,
+          "expires": 50
+        },
+        "method": "join",
+        "firstMember": [
+          -17.05940055847168,
+          66.35060119628906
+        ],
+        "inside": 0,
+        "stock": 240,
+        "damage": 0,
+        "taken": 0
+      },
+      {
+        "tick": 110,
+        "order": {
+          "method": "push",
+          "issuer": {
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "drive"
+          },
+          "task": "secure",
+          "partner": -1,
+          "x": -12.600000000000001,
+          "z": -7.5,
+          "tick": 20,
+          "reason": "Left · Advance on the objective"
+        },
+        "leg": {
+          "intent": "join",
+          "x": -12.600000000000001,
+          "z": -7.5,
+          "facing": 2.9925421157109016,
+          "expires": 111
+        },
+        "method": "join",
+        "firstMember": [
+          -14.774847030639648,
+          51.57122802734375
+        ],
+        "inside": 0,
+        "stock": 240,
+        "damage": 0,
+        "taken": 0
+      },
+      {
+        "tick": 250,
+        "order": {
+          "method": "push",
+          "issuer": {
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "drive"
+          },
+          "task": "secure",
+          "partner": -1,
+          "x": -12.600000000000001,
+          "z": -7.5,
+          "tick": 20,
+          "reason": "Left · Advance on the objective"
+        },
+        "leg": {
+          "intent": "join",
+          "x": -17.341447175816693,
+          "z": 8.86154128121694,
+          "facing": 3.0765553622169826,
+          "expires": 271
+        },
+        "method": "join",
+        "firstMember": [
+          -11.82928466796875,
+          27.468862533569336
+        ],
+        "inside": 1,
+        "stock": 240,
+        "damage": 0,
+        "taken": 0
+      },
+      {
+        "tick": 269,
+        "order": {
+          "method": "push",
+          "issuer": {
+            "slot": 0,
+            "duty": "continue",
+            "tactic": "drive"
+          },
+          "task": "secure",
+          "partner": -1,
+          "x": -12.600000000000001,
+          "z": -7.5,
+          "tick": 20,
+          "reason": "Left · Advance on the objective"
+        },
+        "leg": {
+          "intent": "rotate",
+          "x": -17.534039455652238,
+          "z": 18.138073337078094,
+          "facing": 3.0390067023931553,
+          "expires": 291
+        },
+        "method": "rotate",
+        "firstMember": [
+          -11.878546714782715,
+          26.72791290283203
+        ],
+        "inside": 2,
+        "stock": 238,
+        "damage": 44.3357749607252,
+        "taken": 0
+      }
+    ],
+    "tick": 2141,
+    "winner": 0,
+    "reason": "alone",
+    "points": [
+      86,
+      0
+    ],
+    "digest": "4c683007952e0f05"
+  }
+}

@@ -1,4 +1,6 @@
 import { dressFront } from './line.js';
+import { chainMode } from './chain/types.js';
+import { detachOpeningLinks, refreshLinks } from './chain/coordination.js';
 import { coordinate } from './commander.js';
 import { planTactic, adoptTactic } from './tactics.js';
 import { observeFront, hasFieldAction } from './sight.js';
@@ -215,6 +217,17 @@ function issue(
     g.released = true;
     g.retry = null;
     if (g.field) {
+      if (chainMode(w.scenario.mission?.generals?.[f.armyId])) detachOpeningLinks(w, s, f.index);
+      if (g.field.order.issuer) {
+        const order = g.field.order;
+        order.partner = -1;
+        if (order.task === 'rally' || order.task === 'relieve') {
+          order.task = 'secure';
+          g.field.handedOver = false;
+        }
+      }
+      delete g.field.order.method;
+      delete g.field.order.issuer;
       g.field.leg = null;
       g.field.maneuver = null;
       g.field.station = null;
@@ -368,7 +381,10 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     }
   }
   stepRally(w, m, s);
-  if (s.command) coordinate(w, s, m);
+  if (s.command) {
+    coordinate(w, s, m);
+    refreshLinks(w, s);
+  }
   if (m.opening === 'open' && s.stripNeeded) staffStrip(w, s);
   review(s.queue, w.tick, (i) => {
     const f = w.formations[i],

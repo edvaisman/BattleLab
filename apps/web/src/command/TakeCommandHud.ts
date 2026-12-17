@@ -1,3 +1,4 @@
+import { chainLabel, sectorName } from './commandTree.js';
 import { PLAZA_ORDERS, type Directive, type ScenarioV1 } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 import type { BatchMember, CommandNotice } from '../playback.js';
@@ -104,6 +105,20 @@ export class TakeCommandHud {
       this.additive = !this.additive;
       button('add').setAttribute('aria-pressed', String(this.additive));
       this.preview();
+    };
+    select('roster').onchange = () => {
+      const picker = select('roster');
+      if (!picker.value) return;
+      const index = this.controller.selectCommand(Number(picker.value), this.sim);
+      picker.value = '';
+      if (index === undefined) {
+        text('result', 'No groups available in that command.');
+        return;
+      }
+      this.focused = index;
+      this.host.focus(index);
+      this.persist();
+      this.update(true);
     };
     select('order').onchange = () => this.preview();
     button('send').onclick = () => this.issue();
@@ -407,6 +422,8 @@ export class TakeCommandHud {
     const plans = m.current.generalDecision?.sides;
     const mode = (i: number) => m.spec.generals?.[i] ?? 'legacy';
     const label = (i: number) => {
+      const chain = chainLabel(mode(i), plans?.[i].neuralFallback);
+      if (chain) return chain;
       if (mode(i) === 'neural-v1') return plans?.[i].neuralFallback ? 'Fair fallback' : 'Neural v1 · Reports only';
       return mode(i) === 'full-board' ? 'Full board' : mode(i) === 'fair' ? 'Reports only' : 'Local';
     };
@@ -416,6 +433,25 @@ export class TakeCommandHud {
       'plans',
       side === null ? 'A · ' + plan(0) + '\nB · ' + plan(1) : names[1 - side].name + ' · ' + plan(1 - side),
     );
+    const picker = select('roster');
+    const chain = side === null ? undefined : plans?.[side].chain;
+    picker.hidden = !chain;
+    if (side !== null && chain) {
+      const roster = chain.commanders.map((c) => {
+        const count = ctrl.commandMembers(c.slot, sim).length;
+        const label = sectorName(sim, side, c.slot) + ' · ' + count + (count === 1 ? ' group' : ' groups');
+        return { label, count, slot: c.slot };
+      });
+      const signature = side + '/' + roster.map((c) => c.label).join('/');
+      if (picker.dataset.roster !== signature) {
+        picker.dataset.roster = signature;
+        picker.replaceChildren(new Option('Select by commander…', ''), ...roster.map((c) => {
+          const option = new Option(c.label, String(c.slot));
+          option.disabled = !c.count;
+          return option;
+        }));
+      }
+    }
     if (!this.canvas.hidden) this.map.paint(sim, this.focused);
     for (const [index, badge] of this.badges) {
       const f = sim.formations[index];

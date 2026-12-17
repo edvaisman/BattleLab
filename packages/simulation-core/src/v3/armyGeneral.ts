@@ -1,3 +1,5 @@
+import { complete, prepare, scripted } from './chain/review.js';
+import { chainMode } from './chain/types.js';
 import { choosePlan } from './neural/controller.js';
 import { UNIT_CATALOG, type ArmyId, type GeneralMode, type Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
@@ -17,6 +19,9 @@ export const GENERAL_REVIEW_INTERVAL = 100; // 5.0 s
 export const GENERAL_INITIAL_REVIEW = 20; // 1.0 s
 
 export interface PlannedAssignment {
+  issuer?: import('./chain/types.js').Issuer;
+  handoff?: boolean;
+  method?: import('./chain/types.js').Method;
   groupIndex: number;
   groupId: string;
   task: Task;
@@ -31,6 +36,7 @@ export interface PlannedAssignment {
 export interface CandidatePlan {
   id:
     | 'keep'
+    | 'command'
     | 'focus-majority'
     | 'counter-shift'
     | 'reserve-surge'
@@ -59,6 +65,7 @@ export interface GeneralRecipientRecord {
 }
 
 export interface SideGeneralMemory {
+  chain?: import('./chain/types.js').CommandState;
   mode: GeneralMode;
   neuralMemory?: number[];
   neuralFingerprint?: string;
@@ -94,7 +101,7 @@ export function generalModeFor(m: Mission | undefined, side: ArmyId): GeneralMod
 
 export function isArmyGeneralActive(m: Mission | undefined, side: ArmyId): boolean {
   const mode = generalModeFor(m, side);
-  return mode === 'fair' || mode === 'full-board' || mode === 'neural-v1';
+  return chainMode(mode) || mode === 'fair' || mode === 'full-board' || mode === 'neural-v1';
 }
 
 export function createSideGeneralMemory(mode: GeneralMode): SideGeneralMemory {
@@ -572,12 +579,17 @@ function applyPlan(
     const f = w.formations[a.groupIndex];
     const g = s.groups[a.groupIndex];
     const changed =
+      (plan.id === 'command' && (a.handoff || a.method !== g.field!.order.method)) ||
       a.releaseReserve ||
       a.post !== g.post ||
       a.task !== g.field!.order.task ||
       a.partner !== g.field!.order.partner ||
       distance2(a.x - g.goalX, a.z - g.goalZ) >
-        (plan.id === 'respond' || plan.id === 'search' || plan.id === 'align' || plan.id === 'concentrate'
+        (plan.id === 'command' ||
+        plan.id === 'respond' ||
+        plan.id === 'search' ||
+        plan.id === 'align' ||
+        plan.id === 'concentrate'
           ? 0.1
           : 14);
     if (!changed) continue;
@@ -596,6 +608,8 @@ function applyPlan(
     }
 
     const accepted = assign(w, s, f, {
+      ...(a.method && { method: a.method }),
+      ...(a.issuer && { issuer: a.issuer }),
       task: a.task,
       partner: a.partner,
       x: a.x,
@@ -667,6 +681,7 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
   ];
 
   // 2. Plan both sides from their captured snapshots
+  const hierarchy: Array<{ side: ArmyId; result: ReturnType<typeof prepare> }> = [];
   const chosenPlans: Array<{
     side: ArmyId;
     candidates: CandidatePlan[];
@@ -684,6 +699,11 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
     mem.mode = mode;
     mem.vision = view.vision;
 
+    if (chainMode(mode)) {
+      const policy = w.commandPolicy ?? scripted;
+      hierarchy.push({ side, result: prepare(w, s, view, mem, policy) });
+      continue;
+    }
     const plans = buildCandidatePlans(w, s, view, side, mem.reviewCount === 0);
     const totalWork = plans.reduce((acc, p) => acc + p.workUnits, 0);
     const sorted = [...plans].sort((a, b) => b.score - a.score);
@@ -726,6 +746,10 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
   }
 
   // 3. Dispatch accepted orders for each active side
+  for (const { side, result } of hierarchy) {
+    const recipients = applyPlan(w, s, side, result.plan, decision.dispatchEnabled);
+    complete(s, decision.sides[side], side, w.tick, result, recipients, decision.dispatchEnabled);
+  }
   for (const { side, candidates, keep, alternative, totalWork, expectationMissed } of chosenPlans) {
     const mem = decision.sides[side];
     let chosen = keep,
@@ -796,4 +820,5 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
           : acceptedCount + ' of ' + recipients.length + ' orders accepted for ' + chosen.id;
     }
   }
+  w.afterCommandReview?.();
 }

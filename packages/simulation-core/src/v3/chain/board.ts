@@ -1,0 +1,91 @@
+import { UNIT_CATALOG } from '@battlelab/scenario-schema';
+import type { BattleSimulation } from '../../BattleSimulation.js';
+import { ready } from '../assignment.js';
+import type { GeneralView } from '../generalView.js';
+import type { MissionState } from '../state.js';
+import type { Board, CommandState, Formation } from './types.js';
+
+/** The only game adapter for the hierarchy. Join the filtered reports view
+ * to friendly capabilities and execution constraints, never to enemy groups.
+ * A formation stays intact even if its chain of command changes. */
+export function chainBoard(
+  w: BattleSimulation,
+  s: MissionState,
+  v: GeneralView,
+  prior?: CommandState,
+): Board {
+  if (v.vision !== 'fair-reports') throw Error('Command requires the reports view');
+  const own = v.groups.filter((g) => g.relation === 'own');
+  // Stable posts on multi-objective maps. Otherwise use the original frontage
+  // to form a few independent commands. Losses never renumber a command.
+  const multiple = v.zones.length > 1;
+  const sectors = multiple ? v.zones.length : Math.max(1, Math.min(3, Math.ceil(own.length / 3)));
+  const order = [...own].sort(
+    (a, b) => s.groups[a.index].homeX - s.groups[b.index].homeX || a.index - b.index,
+  );
+  const ranks = new Map(order.map((g, i) => [g.index, Math.floor((i * sectors) / order.length)]));
+  const priorSlots = new Map(prior?.commanders.flatMap((c) => c.members.map((i) => [i, c.slot] as const)));
+  const units: Formation[] = own.map((u) => {
+    const f = w.formations[u.index],
+      g = s.groups[u.index],
+      field = g.field!,
+      gear = field.gear;
+    if (f.armyId !== v.side || f.id !== u.id) throw Error('Foreign formation in command');
+    const old = priorSlots.get(u.index);
+    const sector = multiple ? u.post : (old ?? ranks.get(u.index)!);
+    if (sector < 0 || sector >= sectors) throw Error('Unknown command sector');
+    return {
+      ...u,
+      role: g.profile.role,
+      drill: g.profile.drill,
+      shield: gear.panel,
+      mounted: g.riding,
+      reach: gear.reach,
+      supplies: u.stock / Math.max(1, gear.stock * u.initial),
+      pace: gear.pace * UNIT_CATALOG[f.unitType].speed,
+      homeX: g.homeX,
+      homeZ: g.homeZ,
+      stress: field.stress,
+      sector,
+      // Do not attribute a returning group to its initial frontage. A
+      // player hold or a rout can vacate its seat for an entire review.
+      previous: old ?? (prior?.unavailable.includes(u.index) ? -2 : -1),
+      available: ready(f, g),
+      protected: !!(
+        field.passage ||
+        field.maneuver ||
+        g.courtyard ||
+        g.preceding >= 0 ||
+        f.movement.gateSide ||
+        u.assignment === 'rally' ||
+        u.id === v.objective.group
+      ),
+      committed:
+        g.intent === 'prepare' ||
+        g.intent === 'commit' ||
+        g.intent === 'recover' ||
+        g.intent === 'leave' ||
+        (u.assignment === 'relieve' && v.tick - u.lastAssigned < 300),
+      method: field.order.method,
+    };
+  });
+  const movable = ['plazas', 'control', 'hold', 'occupation', 'deathmatch'].includes(v.kind);
+  return { v, units, sectors, multiple, movable };
+}
+
+export const active = (u: Formation) => u.available && !u.heldBack;
+export const free = (u: Formation) => u.available && !u.protected && !u.committed;
+export const ranged = (u: Formation) => u.role === 'relay' || u.role === 'support';
+export function canTransfer(u: Formation) {
+  return free(u) && u.energy >= 0.24 && u.stress < 0.4 && (u.heldBack || !ranged(u));
+}
+
+export const postFor = (b: Board, slot: number) => (b.multiple ? slot : 0);
+export function label(b: Board, slot: number) {
+  if (b.multiple) return (b.v.kind === 'occupation' ? 'Ward ' : 'Square ') + String.fromCharCode(65 + slot);
+  return b.sectors === 1 ? 'Main body' : slot === 0 ? 'Left' : slot === b.sectors - 1 ? 'Right' : 'Center';
+}
+
+export function belongs(u: Formation, slot: number, changes: ReadonlyMap<number, number>) {
+  return u.available && (changes.get(u.index) ?? (u.heldBack ? -1 : u.sector)) === slot;
+}

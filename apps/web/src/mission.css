@@ -590,3 +590,78 @@
 }
 
 #mission-panel #m-rallies { white-space: pre-line; }
+
+#m-chain {
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid #3c4b53;
+  background: #161f27;
+}
+#m-chain summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 12px 14px;
+  min-height: 46px;
+  color: #f6d59b;
+}
+#m-chain :is(.chain-body, .chain-army, .chain-command) {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#m-chain .chain-body {
+  padding: 0 12px 12px;
+  gap: 16px;
+}
+#m-chain h4, #m-chain h5 {
+  margin: 0;
+  font-size: 14px;
+  color: #ecf1f6;
+  overflow-wrap: anywhere;
+}
+#m-chain h4 {
+  font-size: 16px;
+  padding-inline-start: 8px;
+  border-inline-start: 4px solid var(--team);
+}
+#m-chain :is(.chain-command, .chain-army > h5) {
+  border-top: 1px solid #39434d;
+  padding-top: 10px;
+  margin-top: 6px;
+}
+#m-chain .chain-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(144px, 100%), 1fr));
+  gap: 5px;
+}
+#mission-panel #m-chain button {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#m-chain button span {
+  color: #c8d0da;
+  font-weight: 400;
+  font-size: 12px;
+}
+#mission-panel #m-chain .chain-size {
+  color: #aec0cb;
+  font-variant-numeric: tabular-nums;
+}
+#mission-panel #m-chain .chain-command strong {
+  font-weight: 500;
+  color: #edf4f9;
+}
+#mission-panel #m-chain .chain-joined, #m-chain button .chain-order,
+#mission-panel #m-issuer {
+  color: #f3d5a1;
+}

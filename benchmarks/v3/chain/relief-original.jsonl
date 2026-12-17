@@ -1,0 +1,12 @@
+{"seed":16920000,"eligible":true,"prefix":"5dd3689bcbc72b7a","unit":"sp_b2","replacement":"sp_b1","start":420,"firstOrder":"rally","exit":700,"arrivalWhileHeld":482,"tick":1220,"finalTask":"secure","alive":6,"digest":"e7c46759878e8ca9"}
+{"seed":16920001,"eligible":true,"prefix":"98277db3cb5f4212","unit":"sp_b2","replacement":"sp_b1","start":420,"firstOrder":"rally","exit":780,"arrivalWhileHeld":452,"tick":1220,"finalTask":"secure","alive":4,"digest":"6ac1e455753d3997"}
+{"seed":16920002,"eligible":false}
+{"seed":16920003,"eligible":true,"prefix":"edfbd7d784df72be","unit":"sp_a3","replacement":"sp_a4","start":420,"firstOrder":"rally","exit":null,"arrivalWhileHeld":null,"tick":1220,"finalTask":"rally","alive":8,"digest":"7703355a744e413c"}
+{"seed":16920004,"eligible":true,"prefix":"948fddeee875c91b","unit":"sp_b3","replacement":"sp_b4","start":420,"firstOrder":"rally","exit":680,"arrivalWhileHeld":493,"tick":1220,"finalTask":"secure","alive":5,"digest":"fbd81bd73ceceb98"}
+{"seed":16920005,"eligible":false}
+{"seed":16920006,"eligible":false}
+{"seed":16920007,"eligible":true,"prefix":"91879339e5c4a0f3","unit":"sp_b1","replacement":"sp_b2","start":1420,"firstOrder":"rally","exit":1791,"arrivalWhileHeld":null,"tick":1851,"finalTask":"secure","alive":3,"digest":"eff872d226fff49d"}
+{"seed":16920008,"eligible":true,"prefix":"19e0c0a9e01267d2","unit":"sp_b4","replacement":"sp_b3","start":1220,"firstOrder":"rally","exit":null,"arrivalWhileHeld":null,"tick":1904,"finalTask":"rally","alive":1,"digest":"6d34241f54927e8d"}
+{"seed":16920009,"eligible":true,"prefix":"9a08677afce4d398","unit":"sp_a3","replacement":"sp_a4","start":420,"firstOrder":"rally","exit":860,"arrivalWhileHeld":673,"tick":1220,"finalTask":"secure","alive":4,"digest":"e94965cb77906455"}
+{"seed":16920010,"eligible":true,"prefix":"7f479d1b8d40e6ab","unit":"sp_b3","replacement":"sp_b1","start":1820,"firstOrder":"rally","exit":null,"arrivalWhileHeld":null,"tick":1925,"finalTask":"rally","alive":4,"digest":"b33b61084e92f2c4"}
+{"seed":16920011,"eligible":false}

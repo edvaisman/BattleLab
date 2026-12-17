@@ -1,3 +1,4 @@
+import { chainLabel, renderTree, unitCommand } from './command/commandTree.js';
 import { rallyReport, standingSummary } from './rallyReport.js';
 import { createOpenControlPair } from '@battlelab/renderer';
 import { changeSetupGoal, currentRulesCopy, prepareContest } from './battleSetup.js';
@@ -276,6 +277,10 @@ export class MissionPanel {
       this.hooks.focus(this.selected);
       this.dialog.close();
     };
+    const commands = node<HTMLDetailsElement>('chain');
+    commands.ontoggle = () => {
+      if (commands.open && this.sim?.mission) renderTree(commands, this.sim, (i) => this.choose(i));
+    };
     node('inspect').onclick = () => this.choose(this.selected);
     for (const b of this.dialog.querySelectorAll<HTMLButtonElement>('[data-order]'))
       b.onclick = () => this.order(b.dataset.order as Directive);
@@ -483,6 +488,8 @@ export class MissionPanel {
     }
     node('command').hidden = !trial;
     node('general-decisions').hidden = true;
+    node<HTMLDetailsElement>('chain').open = false;
+    node('chain').hidden = true;
     pick('engine').value = s.mission?.engine ?? 'fixture';
     pick('gen-0').value = s.mission?.generals?.[0] ?? 'legacy';
     pick('gen-1').value = s.mission?.generals?.[1] ?? 'legacy';
@@ -653,10 +660,18 @@ export class MissionPanel {
       const h = state.command;
       const gd = state.generalDecision;
       const gdEl = node('general-decisions');
+      renderTree(node<HTMLDetailsElement>('chain'), w, (i) => this.choose(i));
       if (gd && (gd.sides[0].mode !== 'legacy' || gd.sides[1].mode !== 'legacy')) {
         const lines = gd.sides
           .map((side, i) => {
             if (side.mode === 'legacy') return '';
+            const hierarchy = chainLabel(side.mode, side.neuralFallback);
+            if (hierarchy) {
+              const detail = side.chain
+                ? [side.chain.goal, side.chain.commanders.length + ' commanders', side.changedSummary]
+                : ['First review at 1 second'];
+              return [armies[i], hierarchy, ...detail].join(' · ');
+            }
             if (side.mode === 'neural-v1') {
               const label = side.neuralFallback ? 'Neural v1 unavailable · Fair fallback' : 'Neural v1 · Reports only';
               const choice = side.neuralProposal;
@@ -801,6 +816,9 @@ export class MissionPanel {
       c = g.contact;
     this.chart.refresh(w, this.selected, this.driver.history);
     const pending = m.spec.orders.slice(state.delivered).filter((o) => o.group === f.id);
+    const issuer = unitCommand(w, this.selected);
+    say('issuer', issuer);
+    node('issuer').hidden = !issuer;
     say('role', w.scenario.armies[f.armyId].name + ' / ' + g.profile.role + ' / ' + DRILLS[g.profile.drill]);
     say(
       'order',
@@ -883,6 +901,12 @@ export class MissionPanel {
       const v = g.field,
         t = v.stats;
       stats['Assignment'] = taskNames[v.order.task];
+      if (v.order.issuer) {
+        stats['Ordered destination'] = v.order.x.toFixed(1) + ', ' + v.order.z.toFixed(1);
+        stats['Current leg'] = v.leg
+          ? v.leg.x.toFixed(1) + ', ' + v.leg.z.toFixed(1)
+          : 'Waiting for review';
+      }
       const partner = v.maneuver?.partner ?? v.order.partner;
       if (partner >= 0) stats['Partner'] = w.formations[partner].name;
       if (!g.lock && !f.isRouting && f.aliveCount) {
