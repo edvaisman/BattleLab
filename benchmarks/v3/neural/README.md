@@ -61,6 +61,21 @@ The [reset-memory control](memory/pairs.jsonl) fed a zero vector into the traine
 
 On side A of Market District seed 20000024, the deployed General won 480–414 at tick 6232. Resetting memory led to a 480–417 win at tick 6615. The [continuation test](https://github.com/edvaisman/BattleLab/pull/101) checks a different question, whether replay and recovery preserve the state needed to reproduce each decision.
 
+## How much transferred to other games?
+
+The [additional comparisons](transfer/pairs.jsonl) did not show an advantage. In Reed Crossing side B won all 24 games. In Forty at the Banner side A won all 24. Swapping seats exposes that dependence. A 50% score on those boards says little about how good the General is. Seals of the Valley and Bellstone Watch both included one pair where Neural lost from both seats. Bellstone appeared during training. Other layouts here use fresh seeds and scenarios outside the five main comparisons.
+
+| Game | People | W–D–L | Score | 95% interval | Seat A | Seat B | Sweeps / splits / reverse | Accepted Neural / Fair |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Reed Crossing | 384 | 12–0–12 | 50% | 50–50% | 0–0–12 | 12–0–0 | 0 / 12 / 0 | 101 / 97 |
+| Seals of the Valley | 368 | 11–0–13 | 45.83% | 37.5–50% | 11–0–1 | 0–0–12 | 0 / 11 / 1 | 117 / 120 |
+| Forty at the Banner | 290 | 12–0–12 | 50% | 50–50% | 12–0–0 | 0–0–12 | 0 / 12 / 0 | 79 / 68 |
+| Bellstone Watch | 290 | 11–0–13 | 45.83% | 37.5–50% | 8–0–4 | 3–0–9 | 0 / 11 / 1 | 143 / 141 |
+
+## Did Fair reproduce itself?
+
+The [Fair vs Fair control](same/pairs.jsonl) repeated 12 worlds on each main layout. The two runs in every pair agreed on the exact end-state digest, accepted orders, game tick, score and result. Counting each seat as the candidate gave 12 wins and 12 losses on each layout by construction. On both Four Bells layouts, substituting the trained General in those same games also preserved both order sequences, end ticks, points and winners.
+
 ## Design and evidence
 
 - [Protocol](protocol.md) was committed at `44b9e64` before training. Each pair uses one layout, fixed roster order and world seed, with controllers exchanged in a fresh world. Final seeds start at 20,000,000. The [per-seed results](fair/pairs.jsonl) and [summary](fair/summary.json) include both seats. Each interval resamples whole seed pairs 10,000 times with a fixed RNG. It describes variation across those seeds on that game. The degenerate Four Bells interval follows from every pair splitting evenly.
