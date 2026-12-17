@@ -22,6 +22,12 @@ node tools/parity/trial-recovery.mjs /path/to/profile-build /path/to/trial-build
 
 The integration check used profile build `84f9f22` and trial `fdb4f56`. It saved separate seeded court games, resumed each through Continue and compared its seed, tick, controller and world digest to the original. Chromium with a Worker and phone-sized WebKit with local playback agreed on both digests. The test uses a custom seed because authored cards can fix the seed. These automated checks do not cover physical phones or embedded launches.
 
+### Replay and browser evidence
+
+The [replay viewer](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html) uses the results of six regular games. Try the opening example at 2∶11. Lumen 1 changes commander and sets out for Square D. It never gets closer than 80.2 m before the battle ends. [All six launch links](replay-links.json) were restored from their URLs in the real scenario loader and played to the recorded [final step, winner and world digest](replays.txt). The [viewer instructions](../../../../tools/command-chain/review/README.md) include the recording and packaging commands. Chromium and WebKit at 320, 390, 768 and 1280 pixels exercised all six examples, the selected-text copy fallback and time controls.
+
+The [web build](web.txt) passed all four launcher combinations, eight early parity checks and four full replay checks in Chromium and WebKit using Worker and local playback. The Salt Plain trial ended at tick 2164 in all four. [The two saves](save-recovery.txt) remained independent in each browser. The separate offline file has SHA-256 `05425ee5b06a857a89df19feed2fd5ddf25d142d57cf2c310a3f0239fa8b65f6`.
+
 ## Selection before the test
 
 The [training ledger](training.json) covers 300 updates in four runs with 14,400 complete games, 12,400 in self-play. The 11,520 distinct training worlds include the repeated schedule only once. The 7,406 full games used to construct the separate preference experiment and 6,586 selection games are outside that count.

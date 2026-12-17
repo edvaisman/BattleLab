@@ -1,0 +1,32 @@
+{
+  "live-district": {
+    "suffix": "?contest=points&mission=district&engine=command&generals=neural-v2.neural-v2&seed=17480000",
+    "sha256": "390b47eed5553e655b0abf7ace66c32e2293a6460a39f6c8e98d43eb3499d1d0",
+    "final": "5c2cf8071fb9d161"
+  },
+  "live-peer": {
+    "suffix": "?mission=relay&engine=command&generals=neural-v2.neural-v2&opponent=peer&seed=17450000",
+    "sha256": "3d26780ce643e8d09d542b306a78771baa88807c18877a88f0e222945006fd6b",
+    "final": "f4235cc7d8623f21"
+  },
+  "live-challenge": {
+    "suffix": "?mission=relay&engine=command&generals=neural-v2.neural-v2&seed=17450000",
+    "sha256": "db973030d434a9eeee6a1095135986dd57d388aa3784828f5f32d008561cab6d",
+    "final": "2ddea9a96644664b"
+  },
+  "live-mixed": {
+    "suffix": "?mission=ridge&engine=command&generals=neural-v2.neural-v2&outriders=1&seed=17450000",
+    "sha256": "1a95de5c1b5cd0c4d558be4984f8496f1c3873284a3a010755068eb02d512c84",
+    "final": "3402956bb147797b"
+  },
+  "rules-district": {
+    "suffix": "?contest=points&mission=district&engine=command&generals=command-rules.command-rules&seed=17480000",
+    "sha256": "15324cbab2d44f8235aadee533185543695ae981fe1ac00ee81e4fe2c4f1b2fc",
+    "final": "06cd34ac6e5a38fe"
+  },
+  "rules-peer": {
+    "suffix": "?mission=relay&engine=command&generals=command-rules.command-rules&opponent=peer&seed=17450000",
+    "sha256": "7c9fa849cb984074810d61178a183a0a23e65c07ac31ae67ddb5320d45ee819a",
+    "final": "cd71487f9ce4a05c"
+  }
+}

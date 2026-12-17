@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Follow the command hierarchy in six recorded battles. Select a formation, review a transfer or change of orders, copy the game file or play the recorded start in the separate command trial.
+
 - Choose both opponents in the optional command trial. Swap them without changing the battlefield, and resume a trial without replacing a profile battle in the same browser.
 
 - Added the optional **Neural v2 · Commanders** pair, with separate memory per commander, replay checks and reproducible tests against active Fair after a shared reserve opening. The scripted hierarchy and prior General remain selectable.

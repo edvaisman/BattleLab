@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Play the trial and its replay examples
+
+[Trial, Sites version 12](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command.html?setup) and [examples, version 13](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html) are separate from the five-profile field. Both are owner playtests. [Rebuild the recordings](tools/command-chain/review/README.md) using the original controller pair. Four games use the trained pair on both sides, two the scripted hierarchy on both sides. The action links reproduce the recorded starts. One failed transfer is visible at 2∶11 on District. It earns no arrival credit. The recordings reproduce the selected weights and ordinary scripted comparison.
+
 ## Optional command trial alongside the main playtest
 
 Use `VITE_BATTLELAB_TRIAL=command VITE_BUILD_REVISION=$(git rev-parse --short HEAD) pnpm v3:build` for the separate command archive or `node tools/profiles/offline.mjs /tmp/BattleLab-Command-Trial.html --command` for the portable version. The trial opens on Market District with Neural v2 against the rules hierarchy. Choose either army, swap the two controllers, or watch both. Ordinary game builds retain their original defaults. Replays and archived setups retain their recorded selections. The trial has its own local save, templates and branches because both previews use rules revision 12 and different command options. A URL cannot switch save slots. Use `tools/parity/trial-recovery.mjs` with the two package directories to exercise both Continue buttons at one origin. Keep simulation and training inputs pinned to #139 while evaluation runs.
