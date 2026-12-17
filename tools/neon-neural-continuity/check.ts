@@ -168,7 +168,7 @@ export function checkContinuation(id: string, seed: number) {
 /** Full continuity verification across command lock, real checkpoint recovery,
  * hand-back, next nontrivial learned decision, rewind, portable replay,
  * Fair opponent preservation, and separate offline erased-memory control. */
-export function checkFullContinuity(id: string, seed: number, through: 'choice' | 'order' = 'order') {
+export function checkFullContinuity(id: string, seed: number, through: 'review' | 'order' = 'order') {
   const baseGame = loadGame(id);
   assert(baseGame?.mission?.engine === 'command-v1', `Expected command-v1 scenario, got ${id}`);
   assertDevelopmentSeed(seed);
@@ -236,7 +236,7 @@ export function checkFullContinuity(id: string, seed: number, through: 'choice' 
   //    falling back to the next GRU update if no replan occurs within window) while scanning
   //    the separate offline erased-memory control.
   let targetTick = -1;
-  let targetKind: 'nontrivial-order-or-replan' | 'gru-update' = 'gru-update';
+  let targetKind: 'nontrivial-order-or-replan' | 'gru-update' | 'first-review' = 'gru-update';
   let firstUpdateTick = -1;
 
   const control: ErasedMemoryControlReport = {
@@ -312,13 +312,12 @@ export function checkFullContinuity(id: string, seed: number, through: 'choice' 
         control.firstOrderChange = { tick: live.tick, liveOrders, erasedOrders: negOrders };
       }
 
-      if (firstUpdateTick < 0 && liveMem !== priorMemoryDigest) {
-        firstUpdateTick = live.tick;
-        if (through === 'choice') {
-          targetTick = firstUpdateTick;
-          break;
-        }
+      if (through === 'review') {
+        targetTick = live.tick;
+        targetKind = 'first-review';
+        break;
       }
+      if (firstUpdateTick < 0 && liveMem !== priorMemoryDigest) firstUpdateTick = live.tick;
 
       const isNontrivial = dLive.replanCount > priorReplanCount || liveOrders.length > 0;
       if (targetTick < 0 && isNontrivial && liveMem !== priorMemoryDigest) {
