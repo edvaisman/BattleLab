@@ -60,11 +60,12 @@ pnpm v3:neural:bench --pairs 2 --workers 2 --out tmp/pairs neon_salt_plain_stand
 pnpm v3:neural:bench --candidate tmp/candidate.json --pairs 12 --first 10001000 --out tmp/dev v3_district
 pnpm v3:neural:profile
 pnpm v3:neural:evaluate
+pnpm v3:neural:replicate
 pnpm v3:neural:evaluate --run all --out tmp/reproduction --workers 4
 pnpm v3:build
 pnpm v3:neural:smoke --webkit --matrix
 ```
 
-Without `--run`, evaluation verifies the saved per-seed rows, side assignments, model hashes, control identities and aggregate reports. A full rerun plays thousands of games and needs a fresh output directory. Use `--run fair` for just the five-map comparison. See the [benchmark report](../../benchmarks/v3/neural/README.md) and [original protocol](../../benchmarks/v3/neural/protocol.md). Browser checks use Playwright with optional `CHROMIUM_PATH` and `WEBKIT_PATH`.
+Without `--run`, evaluation verifies the saved per-seed rows, side assignments, model hashes, control identities and aggregate reports. A full rerun plays thousands of games and needs a fresh output directory. Use `--run fair` for just the five-map comparison. The replication command checks the [additional training starts and wooded controls](../../benchmarks/v3/neural/replication.md) separately. See the [benchmark report](../../benchmarks/v3/neural/README.md) and [original protocol](../../benchmarks/v3/neural/protocol.md). Browser checks use Playwright with optional `CHROMIUM_PATH` and `WEBKIT_PATH`.
 
 The paired runner accepts `fair`, `full-board`, `neural-v1` or a local model JSON for either player. `release-only` releases the eligible reserves on the first review and then keeps the current plan. `zero-memory` supplies a zero vector to the bundled model at every choice. Both are offline controls. Benchmarks use fresh worlds and fixed team listing, exchange only controller seats, and require official results. The fair control receives the standard proposal set. The initial actor, zero-memory actor and deployed actor have identical proposal sets. Only the deployed-vs-Fair run measures the full new controller against the old one.

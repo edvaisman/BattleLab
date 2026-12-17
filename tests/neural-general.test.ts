@@ -16,7 +16,7 @@ import {
 } from '../packages/simulation-core/src/v3/neural/network.js';
 import raw from '../packages/simulation-core/src/v3/neural/weights.json';
 import { intervention, playPair } from '../tools/neural/match.js';
-import { summarize } from '../tools/neural/summary.js';
+import { pairedDifference, summarize } from '../tools/neural/summary.js';
 
 const model = parseModel(raw);
 const setup = (id = 'neon_salt_plain_standard') => {
@@ -266,9 +266,21 @@ describe('Neural v1 · reports only', () => {
     expect(result.win + result.draw + result.loss).toBe(2);
     expect(result.candidate.arrived).toBeLessThanOrEqual(result.candidate.newOrders);
     expect(() => summarize([pair, pair])).toThrow(/Duplicate/);
+    const broken = structuredClone(pair);
+    broken.games[1].opponent.arrived = broken.games[1].opponent.newOrders + 1;
+    expect(() => summarize([broken])).toThrow(/Invalid assignment counts/);
     const tie = structuredClone(pair);
     tie.seed++;
     for (const g of tie.games) g.winner = 2;
     expect(summarize([tie])).toMatchObject({ win: 0, draw: 2, loss: 0, score: 0.5, interval95: [0.5, 0.5] });
+    expect(() => pairedDifference([tie], [pair])).toThrow(/same game and seed/);
+    const sweep = structuredClone(tie);
+    for (const g of sweep.games) g.winner = g.side;
+    expect(pairedDifference([sweep], [tie])).toEqual({
+      delta: 0.5,
+      interval95: [0.5, 0.5],
+      ordersDiffer: 0,
+      winnerDiffers: 2,
+    });
   });
 });
