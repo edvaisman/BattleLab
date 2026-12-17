@@ -1,0 +1,1269 @@
+{
+  "seeds": [
+    16000000,
+    16000001,
+    16000002,
+    16000003
+  ],
+  "boards": [
+    "v3_district",
+    "neon_salt_plain_standard"
+  ],
+  "rows": [
+    {
+      "boardId": "v3_district",
+      "seed": 16000000,
+      "neuralSeat": 0,
+      "endTick": 6061,
+      "winnerArmyId": 0,
+      "neuralSummary": {
+        "accepted": 8,
+        "objectiveNewOrders": 8,
+        "arrived": 4,
+        "scoring": 4,
+        "withLegChange": 7,
+        "withPhysicalProgress": 8,
+        "byChangeKind": {
+          "initial": 6,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 2,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 4,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 4,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 10,
+        "objectiveNewOrders": 10,
+        "arrived": 2,
+        "scoring": 2,
+        "withLegChange": 9,
+        "withPhysicalProgress": 10,
+        "byChangeKind": {
+          "initial": 9,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 1,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 2,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 8,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 16000000,
+      "neuralSeat": 1,
+      "endTick": 4081,
+      "winnerArmyId": 1,
+      "neuralSummary": {
+        "accepted": 5,
+        "objectiveNewOrders": 5,
+        "arrived": 4,
+        "scoring": 4,
+        "withLegChange": 5,
+        "withPhysicalProgress": 5,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 1,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 4,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 1,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 4,
+        "objectiveNewOrders": 4,
+        "arrived": 0,
+        "scoring": 0,
+        "withLegChange": 4,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 4,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 16000001,
+      "neuralSeat": 0,
+      "endTick": 3808,
+      "winnerArmyId": 0,
+      "neuralSummary": {
+        "accepted": 4,
+        "objectiveNewOrders": 4,
+        "arrived": 4,
+        "scoring": 3,
+        "withLegChange": 4,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 3,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 1,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 4,
+        "objectiveNewOrders": 4,
+        "arrived": 1,
+        "scoring": 1,
+        "withLegChange": 4,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 1,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 3,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 16000001,
+      "neuralSeat": 1,
+      "endTick": 6264,
+      "winnerArmyId": 1,
+      "neuralSummary": {
+        "accepted": 7,
+        "objectiveNewOrders": 7,
+        "arrived": 4,
+        "scoring": 4,
+        "withLegChange": 7,
+        "withPhysicalProgress": 7,
+        "byChangeKind": {
+          "initial": 6,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 1,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 4,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 3,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 6,
+        "objectiveNewOrders": 6,
+        "arrived": 0,
+        "scoring": 0,
+        "withLegChange": 6,
+        "withPhysicalProgress": 6,
+        "byChangeKind": {
+          "initial": 6,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 6,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 16000002,
+      "neuralSeat": 0,
+      "endTick": 4412,
+      "winnerArmyId": 0,
+      "neuralSummary": {
+        "accepted": 5,
+        "objectiveNewOrders": 5,
+        "arrived": 4,
+        "scoring": 4,
+        "withLegChange": 5,
+        "withPhysicalProgress": 5,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 1,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 4,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 1,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 4,
+        "objectiveNewOrders": 4,
+        "arrived": 0,
+        "scoring": 0,
+        "withLegChange": 4,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 4,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 16000002,
+      "neuralSeat": 1,
+      "endTick": 4074,
+      "winnerArmyId": 1,
+      "neuralSummary": {
+        "accepted": 5,
+        "objectiveNewOrders": 5,
+        "arrived": 5,
+        "scoring": 5,
+        "withLegChange": 5,
+        "withPhysicalProgress": 5,
+        "byChangeKind": {
+          "initial": 5,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 5,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 0,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 4,
+        "objectiveNewOrders": 4,
+        "arrived": 0,
+        "scoring": 0,
+        "withLegChange": 4,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 4,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 16000003,
+      "neuralSeat": 0,
+      "endTick": 4131,
+      "winnerArmyId": 0,
+      "neuralSummary": {
+        "accepted": 5,
+        "objectiveNewOrders": 5,
+        "arrived": 4,
+        "scoring": 4,
+        "withLegChange": 5,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 5,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 4,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 1,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 3,
+        "objectiveNewOrders": 3,
+        "arrived": 0,
+        "scoring": 0,
+        "withLegChange": 3,
+        "withPhysicalProgress": 3,
+        "byChangeKind": {
+          "initial": 3,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 3,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 16000003,
+      "neuralSeat": 1,
+      "endTick": 4619,
+      "winnerArmyId": 1,
+      "neuralSummary": {
+        "accepted": 5,
+        "objectiveNewOrders": 5,
+        "arrived": 3,
+        "scoring": 2,
+        "withLegChange": 5,
+        "withPhysicalProgress": 5,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 1,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 2,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 3,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 4,
+        "objectiveNewOrders": 4,
+        "arrived": 0,
+        "scoring": 0,
+        "withLegChange": 4,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 4,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 16000000,
+      "neuralSeat": 0,
+      "endTick": 1990,
+      "winnerArmyId": 0,
+      "neuralSummary": {
+        "accepted": 8,
+        "objectiveNewOrders": 1,
+        "arrived": 1,
+        "scoring": 1,
+        "withLegChange": 8,
+        "withPhysicalProgress": 7,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 2,
+          "partner-changed": 1,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 1
+        },
+        "byOutcome": {
+          "sustained-scoring": 1,
+          "sustained-arrival": 2,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 2,
+          "interrupted-routing-or-rally": 3,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 5,
+        "objectiveNewOrders": 4,
+        "arrived": 1,
+        "scoring": 0,
+        "withLegChange": 4,
+        "withPhysicalProgress": 2,
+        "byChangeKind": {
+          "initial": 3,
+          "task-changed": 0,
+          "partner-changed": 2,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 4,
+          "interrupted-dead": 1,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 16000000,
+      "neuralSeat": 1,
+      "endTick": 1743,
+      "winnerArmyId": 0,
+      "neuralSummary": {
+        "accepted": 5,
+        "objectiveNewOrders": 4,
+        "arrived": 0,
+        "scoring": 0,
+        "withLegChange": 5,
+        "withPhysicalProgress": 3,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 1,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 5,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 11,
+        "objectiveNewOrders": 1,
+        "arrived": 1,
+        "scoring": 1,
+        "withLegChange": 11,
+        "withPhysicalProgress": 10,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 1,
+          "partner-changed": 0,
+          "task-and-partner-changed": 4,
+          "method-changed": 0,
+          "target-changed": 2,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 1,
+          "sustained-arrival": 4,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 4,
+          "interrupted-routing-or-rally": 1,
+          "interrupted-dead": 0,
+          "moved-away": 1,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 16000001,
+      "neuralSeat": 0,
+      "endTick": 1632,
+      "winnerArmyId": 0,
+      "neuralSummary": {
+        "accepted": 7,
+        "objectiveNewOrders": 2,
+        "arrived": 1,
+        "scoring": 1,
+        "withLegChange": 7,
+        "withPhysicalProgress": 5,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 2,
+          "method-changed": 0,
+          "target-changed": 1,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 1,
+          "sustained-arrival": 4,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 2,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 6,
+        "objectiveNewOrders": 3,
+        "arrived": 1,
+        "scoring": 1,
+        "withLegChange": 6,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 2,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 1,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 1,
+          "interrupted-routing-or-rally": 4,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 16000001,
+      "neuralSeat": 1,
+      "endTick": 1754,
+      "winnerArmyId": 1,
+      "neuralSummary": {
+        "accepted": 9,
+        "objectiveNewOrders": 1,
+        "arrived": 1,
+        "scoring": 1,
+        "withLegChange": 7,
+        "withPhysicalProgress": 6,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 2,
+          "partner-changed": 1,
+          "task-and-partner-changed": 2,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 1,
+          "sustained-arrival": 2,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 2,
+          "interrupted-routing-or-rally": 2,
+          "interrupted-dead": 0,
+          "moved-away": 1,
+          "abandoned-at-game-end": 1,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 6,
+        "objectiveNewOrders": 5,
+        "arrived": 0,
+        "scoring": 0,
+        "withLegChange": 6,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 1,
+          "method-changed": 0,
+          "target-changed": 1,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 1,
+          "interrupted-routing-or-rally": 5,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 16000002,
+      "neuralSeat": 0,
+      "endTick": 1543,
+      "winnerArmyId": 0,
+      "neuralSummary": {
+        "accepted": 5,
+        "objectiveNewOrders": 2,
+        "arrived": 2,
+        "scoring": 1,
+        "withLegChange": 5,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 3,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 1,
+          "method-changed": 0,
+          "target-changed": 1,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 1,
+          "sustained-arrival": 1,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 2,
+          "interrupted-routing-or-rally": 0,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 1,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 6,
+        "objectiveNewOrders": 4,
+        "arrived": 1,
+        "scoring": 1,
+        "withLegChange": 6,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 0,
+          "task-and-partner-changed": 1,
+          "method-changed": 0,
+          "target-changed": 1,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 1,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 5,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 16000002,
+      "neuralSeat": 1,
+      "endTick": 2044,
+      "winnerArmyId": 0,
+      "neuralSummary": {
+        "accepted": 7,
+        "objectiveNewOrders": 5,
+        "arrived": 1,
+        "scoring": 0,
+        "withLegChange": 7,
+        "withPhysicalProgress": 7,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 1,
+          "task-and-partner-changed": 1,
+          "method-changed": 0,
+          "target-changed": 1,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 7,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 13,
+        "objectiveNewOrders": 1,
+        "arrived": 1,
+        "scoring": 1,
+        "withLegChange": 12,
+        "withPhysicalProgress": 12,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 2,
+          "partner-changed": 0,
+          "task-and-partner-changed": 5,
+          "method-changed": 0,
+          "target-changed": 2,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 1,
+          "sustained-arrival": 3,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 4,
+          "interrupted-routing-or-rally": 3,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 2,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 16000003,
+      "neuralSeat": 0,
+      "endTick": 1831,
+      "winnerArmyId": 1,
+      "neuralSummary": {
+        "accepted": 6,
+        "objectiveNewOrders": 4,
+        "arrived": 0,
+        "scoring": 0,
+        "withLegChange": 6,
+        "withPhysicalProgress": 2,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 2,
+          "task-and-partner-changed": 0,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 5,
+          "interrupted-dead": 1,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 13,
+        "objectiveNewOrders": 0,
+        "arrived": 0,
+        "scoring": 0,
+        "withLegChange": 12,
+        "withPhysicalProgress": 11,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 3,
+          "partner-changed": 1,
+          "task-and-partner-changed": 5,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 6,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 5,
+          "interrupted-routing-or-rally": 1,
+          "interrupted-dead": 0,
+          "moved-away": 1,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 16000003,
+      "neuralSeat": 1,
+      "endTick": 1784,
+      "winnerArmyId": 0,
+      "neuralSummary": {
+        "accepted": 7,
+        "objectiveNewOrders": 5,
+        "arrived": 1,
+        "scoring": 0,
+        "withLegChange": 7,
+        "withPhysicalProgress": 4,
+        "byChangeKind": {
+          "initial": 4,
+          "task-changed": 0,
+          "partner-changed": 1,
+          "task-and-partner-changed": 2,
+          "method-changed": 0,
+          "target-changed": 0,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 0,
+          "sustained-arrival": 0,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 0,
+          "interrupted-routing-or-rally": 7,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      },
+      "fairSummary": {
+        "accepted": 8,
+        "objectiveNewOrders": 1,
+        "arrived": 1,
+        "scoring": 1,
+        "withLegChange": 8,
+        "withPhysicalProgress": 8,
+        "byChangeKind": {
+          "initial": 3,
+          "task-changed": 1,
+          "partner-changed": 0,
+          "task-and-partner-changed": 3,
+          "method-changed": 0,
+          "target-changed": 1,
+          "noop-repeat": 0
+        },
+        "byOutcome": {
+          "sustained-scoring": 1,
+          "sustained-arrival": 3,
+          "interrupted-manual-lock": 0,
+          "interrupted-reroute": 3,
+          "interrupted-routing-or-rally": 1,
+          "interrupted-dead": 0,
+          "moved-away": 0,
+          "abandoned-at-game-end": 0,
+          "noop-repeat": 0
+        }
+      }
+    }
+  ],
+  "crossChecks": [
+    {
+      "boardId": "v3_district",
+      "seed": 16000000,
+      "neuralSeat": 0,
+      "winnerMatches": true,
+      "countsMatch": true,
+      "tracker": {
+        "winner": 0,
+        "accepted": [
+          8,
+          10
+        ],
+        "newOrders": [
+          8,
+          10
+        ],
+        "arrived": [
+          4,
+          2
+        ],
+        "scoring": [
+          4,
+          2
+        ]
+      },
+      "matchRunner": {
+        "winner": 0,
+        "accepted": [
+          8,
+          10
+        ],
+        "newOrders": [
+          8,
+          10
+        ],
+        "arrived": [
+          4,
+          2
+        ],
+        "scoring": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 16000000,
+      "neuralSeat": 1,
+      "winnerMatches": true,
+      "countsMatch": true,
+      "tracker": {
+        "winner": 1,
+        "accepted": [
+          4,
+          5
+        ],
+        "newOrders": [
+          4,
+          5
+        ],
+        "arrived": [
+          0,
+          4
+        ],
+        "scoring": [
+          0,
+          4
+        ]
+      },
+      "matchRunner": {
+        "winner": 1,
+        "accepted": [
+          4,
+          5
+        ],
+        "newOrders": [
+          4,
+          5
+        ],
+        "arrived": [
+          0,
+          4
+        ],
+        "scoring": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 16000000,
+      "neuralSeat": 0,
+      "winnerMatches": true,
+      "countsMatch": true,
+      "tracker": {
+        "winner": 0,
+        "accepted": [
+          8,
+          5
+        ],
+        "newOrders": [
+          1,
+          4
+        ],
+        "arrived": [
+          1,
+          1
+        ],
+        "scoring": [
+          1,
+          0
+        ]
+      },
+      "matchRunner": {
+        "winner": 0,
+        "accepted": [
+          8,
+          5
+        ],
+        "newOrders": [
+          1,
+          4
+        ],
+        "arrived": [
+          1,
+          1
+        ],
+        "scoring": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 16000000,
+      "neuralSeat": 1,
+      "winnerMatches": true,
+      "countsMatch": true,
+      "tracker": {
+        "winner": 0,
+        "accepted": [
+          11,
+          5
+        ],
+        "newOrders": [
+          1,
+          4
+        ],
+        "arrived": [
+          1,
+          0
+        ],
+        "scoring": [
+          1,
+          0
+        ]
+      },
+      "matchRunner": {
+        "winner": 0,
+        "accepted": [
+          11,
+          5
+        ],
+        "newOrders": [
+          1,
+          4
+        ],
+        "arrived": [
+          1,
+          0
+        ],
+        "scoring": [
+          1,
+          0
+        ]
+      }
+    }
+  ],
+  "nullControl": {
+    "syntheticNoopOutcome": "noop-repeat",
+    "syntheticNoopArrived": 0,
+    "syntheticNoopProgress": 0,
+    "liveManualLockGroupId": "sp_a3",
+    "liveManualLockAcceptedTick": 320,
+    "liveManualLockOutcome": "interrupted-manual-lock",
+    "liveManualLockEndedTick": 321
+  },
+  "exampleWithEffect": {
+    "orderId": 2,
+    "acceptedTick": 20,
+    "side": 0,
+    "groupIndex": 17,
+    "groupId": "side0_18",
+    "issuer": "neural-v1",
+    "task": "secure",
+    "post": 1,
+    "partnerId": "",
+    "goalX": -54,
+    "goalZ": 8,
+    "isObjectiveOrder": true,
+    "changeKind": "initial",
+    "initialX": -120,
+    "initialZ": 202,
+    "initialDist": 204.92,
+    "firstChangedLegTick": 1098,
+    "firstProgressTick": 30,
+    "minDist": 18.55,
+    "finalDist": 18.55,
+    "netProgressMeters": 186.37,
+    "maxProgressMeters": 186.37,
+    "sustainedArrivalTick": 1793,
+    "sustainedScoringTick": 1793,
+    "endedTick": 1793,
+    "outcome": "sustained-scoring"
+  },
+  "exampleWithoutEffect": {
+    "orderId": 10,
+    "acceptedTick": 1520,
+    "side": 1,
+    "groupIndex": 4,
+    "groupId": "sp_b1",
+    "issuer": "fair",
+    "task": "secure",
+    "post": 0,
+    "partnerId": "",
+    "goalX": -1.32,
+    "goalZ": 3.6,
+    "isObjectiveOrder": true,
+    "changeKind": "partner-changed",
+    "initialX": -15.73,
+    "initialZ": -60.31,
+    "initialDist": 65.52,
+    "firstChangedLegTick": null,
+    "firstProgressTick": null,
+    "minDist": 65.52,
+    "finalDist": 65.52,
+    "netProgressMeters": 0,
+    "maxProgressMeters": 0,
+    "sustainedArrivalTick": null,
+    "sustainedScoringTick": null,
+    "endedTick": 1520,
+    "outcome": "interrupted-routing-or-rally"
+  }
+}
