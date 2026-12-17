@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { interval95 } from '../neural/summary.js';
 import type { Row } from './bench.js';
+import { movement } from './transfer.js';
 import { players, value, result, type Game } from './duel.js';
 
 const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -50,6 +51,20 @@ export function checkPairs(rows: Row[]) {
         assert(g.common && p.games[0].common === g.common, 'Shared opening changed');
       else assert(!g.common);
       assert.equal(g.margin, g.points ? g.points[g.seat] - g.points[1 - g.seat] : null);
+      // Some development screens predate the transfer observer.
+      if (g.membership) {
+        assert.equal(g.membership.moves.length, g.candidate.transfers);
+        for (const t of g.membership.moves) {
+          assert(t.id && t.from >= 0 && t.to >= 0 && t.from !== t.to);
+          assert(t.tick >= 20 && t.tick % 100 === 20 && t.tick <= t.end && t.end <= g.tick);
+          assert(t.startDistance >= t.bestDistance && t.bestDistance >= 0 && t.startInside >= 0);
+          for (const d of [t.entry, t.moved, t.revision, t.arrived, t.leading]) {
+            if (d !== undefined) assert(d > t.tick && d <= t.end);
+          }
+          if (t.arrived) assert(t.entry && t.arrived >= t.entry + 19);
+          if (t.leading) assert(t.arrived && t.leading >= t.arrived && g.points);
+        }
+      }
       for (const r of [g.candidate, g.opponent]) {
         assert(r.reviews === 1 + Math.floor((g.tick - 20) / 100) - Number(p.opening === 'release'));
         assert(
@@ -79,6 +94,12 @@ export function summarize(rows: Row[]) {
     ...record(g),
     interval95: interval95(rows.map(result)),
     seats: [0, 1].map((side) => record(g.filter((a) => a.seat === side))),
+    ...(g.every((game) => game.membership) && {
+      membership: {
+        sizes: combine(g.map((game) => game.membership.sizes)),
+        ...movement(g.flatMap((game) => game.membership.moves)),
+      },
+    }),
     candidateTotals: combine(g.map((a) => a.candidate)),
     opponentTotals: combine(g.map((a) => a.opponent)),
     directives: combine(g.map((a) => a.directives)),

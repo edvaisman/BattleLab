@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import type { ArmyId, GeneralMode } from '@battlelab/scenario-schema';
 import { BattleSimulation, controlPoints, digestState, zoneQuorum } from '@battlelab/simulation-core';
+import { TransferLedger } from './transfer.js';
 import { fieldSetup } from './field.js';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 import { scripted, type Council } from '../../packages/simulation-core/src/v3/chain/review.js';
@@ -120,6 +121,7 @@ export function match(job: Contest, seat: ArmyId, weights?: Council) {
   const history: unknown[][] = [[], []],
     opening = ['', ''];
   const stats = [counts(), counts()];
+  const ledger = new TransferLedger(seat);
   const pending = new Map<number, Pending>();
   const assignments: Record<string, number> = {},
     directives: Record<string, number> = {},
@@ -180,6 +182,7 @@ export function match(job: Contest, seat: ArmyId, weights?: Council) {
         }
       }
     }
+    ledger.watch(w);
     // Same one-second residence and leading criteria as the v1 evaluation.
     for (const [j, p] of pending) {
       const f = w.formations[j],
@@ -228,6 +231,7 @@ export function match(job: Contest, seat: ArmyId, weights?: Council) {
     opponentOrders: digestState(history[opp]),
     digest: w.getStateDigest(),
     candidate: stats[seat],
+    membership: ledger.summary(stats[seat].transfers),
     opponent: stats[opp],
     assignments,
     directives,
