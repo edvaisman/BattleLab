@@ -1,10 +1,26 @@
-import type { Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../../BattleSimulation.js';
 import { assign, ready } from '../assignment.js';
 import { note, type Assignment } from '../fieldState.js';
 import { inZone } from '../objective.js';
 import { request } from '../schedule.js';
 import type { MissionState } from '../state.js';
+
+/** Use the same readiness threshold when retaining a relief pair and when
+ * allowing the original formation to give up its position. */
+export function replacementReady(w: BattleSimulation, s: MissionState, j: number) {
+  const unit = w.formations[j],
+    ally = s.groups[j];
+  return (
+    ready(unit, ally) &&
+    ally.released &&
+    ally.intent !== 'recover' &&
+    ally.intent !== 'return' &&
+    ally.intent !== 'leave' &&
+    unit.avgStamina > 0.25 &&
+    unit.cohesion > 0.35 &&
+    ally.field!.stress < 0.35
+  );
+}
 
 /** A live order can survive many reviews. Its partner can leave between
  * them. Only delegated links are maintained here. Initial scenario orders,
@@ -26,18 +42,16 @@ function available(w: BattleSimulation, s: MissionState, i: number, a: Assignmen
     (other.issuer && other.issuer.slot !== a.issuer!.slot)
   )
     return false;
-  const profileRules =
-    (w.scenario.mission as (Mission & { commandRules?: string }) | undefined)?.commandRules === 'profiles-v1';
+  const profileRules = w.scenario.mission?.commandRules === 'profiles-v1';
   if (a.task === 'rally' || a.task === 'relieve') {
-    const replacementReady =
-      !profileRules || a.task !== 'rally' || (p.avgStamina > 0.2 && (ally.field?.stress ?? 0) < 0.42);
     return (
-      replacementReady &&
+      (!profileRules || a.task !== 'rally' || replacementReady(w, s, j)) &&
       other.partner === i &&
       other.issuer?.slot === a.issuer!.slot &&
       other.task === (a.task === 'rally' ? 'relieve' : 'rally')
     );
   }
+  if (profileRules && ally.intent === 'recover') return false;
   if (a.method === 'paired') {
     return (
       other.method === 'paired' &&
@@ -64,8 +78,7 @@ function continueAlone(w: BattleSimulation, s: MissionState, i: number) {
   if (a.task === 'rally' && v.handedOver) return;
   a.reason = 'Continue independently on the assigned ground';
   v.station = null;
-  const profileRules =
-    (w.scenario.mission as (Mission & { commandRules?: string }) | undefined)?.commandRules === 'profiles-v1';
+  const profileRules = w.scenario.mission?.commandRules === 'profiles-v1';
   if (
     g.intent === 'join' ||
     g.intent === 'rotate' ||

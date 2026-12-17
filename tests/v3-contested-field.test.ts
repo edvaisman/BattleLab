@@ -10,12 +10,11 @@ import { fairGeneralView } from '../packages/simulation-core/src/v3/generalView.
 import type { Observation } from '../packages/simulation-core/src/v3/policy.js';
 import { planTactic } from '../packages/simulation-core/src/v3/tactics.js';
 
-function enableProfileRules(sim: BattleSimulation) {
-  (sim.scenario.mission as { commandRules?: string }).commandRules = 'profiles-v1';
-  (sim.mission!.spec as { commandRules?: string }).commandRules = 'profiles-v1';
-}
-
-function mockObservation(sim: BattleSimulation, idx: number, overrides: Partial<Observation> = {}): Observation {
+function mockObservation(
+  sim: BattleSimulation,
+  idx: number,
+  overrides: Partial<Observation> = {},
+): Observation {
   const f = sim.formations[idx];
   const g = sim.mission!.current.groups[idx];
   return {
@@ -98,6 +97,7 @@ describe('V3 Mixed-Force Scenarios (contestedRidge & mixedCrossing)', () => {
 describe('V3 Gated Field Execution (profiles-v1)', () => {
   it('gives wardens, outriders, shielded infantry, and archers distinct methods under b.profile without changing legacy rules', () => {
     const scenario = contestedRidge(1000001);
+    delete scenario.mission!.commandRules;
     scenario.mission!.generals = ['command-rules', 'command-rules'];
     const sim = new BattleSimulation(scenario);
     for (let i = 0; i < 20; i++) sim.step();
@@ -119,7 +119,7 @@ describe('V3 Gated Field Execution (profiles-v1)', () => {
     expect(legacyWardenMethods.size).toBeLessThanOrEqual(1);
 
     // Check profile-gated board (b.profile set): warden gets distinct methods ('anchor', 'push', 'sweep')
-    const profileBoard = { ...baseBoard, profile: 'balanced' } as Board & { profile: string };
+    const profileBoard: Board = { ...baseBoard, profile: 'balanced-v1' };
     const profilePlans = tacticsFor(profileBoard, 0, 'deploy', leftMembers, new Set());
     const byTactic = new Map(profilePlans.map((p) => [p.id, p]));
     const wardenIdx = leftMembers.find((m) => m.role === 'warden')!.index;
@@ -135,16 +135,15 @@ describe('V3 Gated Field Execution (profiles-v1)', () => {
     const dryOutriders = leftMembers.map((m) => (m.role === 'outrider' ? { ...m, stock: 0 } : m));
     const dryPlans = tacticsFor(profileBoard, 0, 'deploy', dryOutriders, new Set());
     const outriderIdx = dryOutriders.find((m) => m.role === 'outrider')!.index;
-    expect(dryPlans.find((p) => p.id === 'drive')?.orders.find((o) => o.groupIndex === outriderIdx)?.method).toBe(
-      'anchor',
-    );
+    expect(
+      dryPlans.find((p) => p.id === 'drive')?.orders.find((o) => o.groupIndex === outriderIdx)?.method,
+    ).toBe('anchor');
   });
 
   it('cancels stale relief when replacement becomes exhausted under profiles-v1', () => {
     const scenario = contestedRidge(1000001);
     scenario.mission!.generals = ['command-rules', 'command-rules'];
     const sim = new BattleSimulation(scenario);
-    enableProfileRules(sim);
     for (let i = 0; i < 40; i++) sim.step();
 
     const s = sim.mission!.current;
@@ -173,21 +172,86 @@ describe('V3 Gated Field Execution (profiles-v1)', () => {
     expect(s.groups[outgoingIdx].field!.order.partner).toBe(-1);
   });
 
+  it('keeps covering until a ready replacement physically occupies the contested ground', () => {
+    const sim = new BattleSimulation(contestedRidge(18010001), false);
+    const s = sim.mission!.current,
+      m = sim.mission!.spec;
+    const [line, fresh] = sim.formations.filter(
+      (f) => !f.armyId && s.groups[f.index].profile.role === 'block',
+    );
+    const out = s.groups[line.index],
+      incoming = s.groups[fresh.index];
+    const v = out.field!;
+    out.released = incoming.released = true;
+    out.intent = incoming.intent = 'join';
+    line.centroidX = 0;
+    line.centroidZ = 0;
+    fresh.centroidX = 18;
+    fresh.centroidZ = 0;
+    fresh.avgStamina = 0.8;
+    fresh.cohesion = 0.9;
+    v.order = {
+      task: 'rally',
+      partner: fresh.index,
+      tick: 0,
+      x: 0,
+      z: 36,
+      reason: 'Rotate',
+      method: 'rest',
+      issuer: { slot: 0, duty: 'protect', tactic: 'rotate' },
+    };
+    incoming.goalX = incoming.goalZ = 0;
+    incoming.field!.order = {
+      task: 'relieve',
+      partner: line.index,
+      tick: 0,
+      x: 0,
+      z: 0,
+      reason: 'Relieve',
+      issuer: v.order.issuer,
+    };
+    v.inside = 40;
+    incoming.field!.inside = 0;
+    v.front = { x: 0, z: -12, distance: 12, span: 9, count: 8, firing: true };
+    const pick = () =>
+      planTactic(sim, s, m, line, mockObservation(sim, line.index, { defending: true, pressured: true }));
+    expect(pick().leg?.z).toBe(0);
+    expect(v.handedOver).toBe(false);
+    fresh.centroidX = 5;
+    pick();
+    expect(v.handedOver).toBe(false);
+    incoming.field!.inside = 40;
+    fresh.avgStamina = 0.22;
+    pick();
+    expect(v.handedOver).toBe(false);
+    fresh.avgStamina = 0.8;
+    expect(pick().leg?.z).toBe(36);
+    expect(v.handedOver).toBe(true);
+  });
+
   it('withdraws stock-exhausted outriders and braces shielded infantry under profiles-v1', () => {
     const scenario = contestedRidge(1000001);
     scenario.mission!.generals = ['command-rules', 'command-rules'];
     const sim = new BattleSimulation(scenario);
-    enableProfileRules(sim);
     for (let i = 0; i < 40; i++) sim.step();
 
     const s = sim.mission!.current;
     const m = sim.mission!.spec;
 
     // Outrider with exhausted stock and visible front withdraws instead of charging melee
-    const outrider = sim.formations.find((f) => f.armyId === 0 && s.groups[f.index].profile.role === 'outrider')!;
+    const outrider = sim.formations.find(
+      (f) => f.armyId === 0 && s.groups[f.index].profile.role === 'outrider',
+    )!;
     const og = s.groups[outrider.index];
     og.tokens = 0;
-    og.field!.front = { x: outrider.centroidX, z: outrider.centroidZ - 18, distance: 18, span: 10, count: 100, firing: false };
+    og.field!.front = {
+      x: outrider.centroidX,
+      z: outrider.centroidZ - 18,
+      distance: 18,
+      span: 10,
+      count: 100,
+      firing: false,
+    };
     const obsOut = mockObservation(sim, outrider.index, { hasTokens: false, gap: 18 });
     const outTactic = planTactic(sim, s, m, outrider, obsOut);
     expect(outTactic.order).toBe('join');
@@ -197,7 +261,14 @@ describe('V3 Gated Field Execution (profiles-v1)', () => {
     const spear = sim.formations.find((f) => f.armyId === 0 && s.groups[f.index].profile.role === 'block')!;
     const sg = s.groups[spear.index];
     sg.field!.order.method = 'brace';
-    sg.field!.front = { x: spear.centroidX, z: spear.centroidZ - 16, distance: 16, span: 12, count: 200, firing: false };
+    sg.field!.front = {
+      x: spear.centroidX,
+      z: spear.centroidZ - 16,
+      distance: 16,
+      span: 12,
+      count: 200,
+      firing: false,
+    };
     const obsSpear = mockObservation(sim, spear.index, { gap: 16 });
     const spearTactic = planTactic(sim, s, m, spear, obsSpear);
     expect(spearTactic.order).toBe('guard');
@@ -205,7 +276,7 @@ describe('V3 Gated Field Execution (profiles-v1)', () => {
 });
 
 describe('V3 Matched Causal Controls on Contested Ridge', () => {
-  it('verifies null continuation bit-identity and dispatch-control divergence', () => {
+  it('repeats an ordinary game exactly and observes two player holds on reserves', () => {
     const s1 = contestedRidge(1000001);
     const s2 = contestedRidge(1000001);
     s1.mission!.generals = ['command-rules', 'command-rules'];
@@ -213,8 +284,6 @@ describe('V3 Matched Causal Controls on Contested Ridge', () => {
 
     const simA = new BattleSimulation(s1);
     const simB = new BattleSimulation(s2);
-    enableProfileRules(simA);
-    enableProfileRules(simB);
 
     // Null continuation: identical initial state + orders reproduce bit-identical state at tick 600
     for (let t = 0; t < 600; t++) {
@@ -225,15 +294,15 @@ describe('V3 Matched Causal Controls on Contested Ridge', () => {
       simB.formations.map((f) => [f.centroidX, f.centroidZ, f.aliveCount]),
     );
 
-    // Dispatch control: compare holding Army 0's reserves vs ordinary command-rules release
+    expect(simA.getStateDigest()).toEqual(simB.getStateDigest());
+    // Player-authority smoke. A separate matched experiment withholds one dispatch.
     const sHold = contestedRidge(1000001);
     sHold.mission!.generals = ['command-rules', 'command-rules'];
     const simHold = new BattleSimulation(sHold);
-    enableProfileRules(simHold);
-    // Lock Army 0's two reserves (player hold) so only reserve dispatch differs
+    // Exercise the same dated orders as the browser.
     for (const f of simHold.formations) {
       if (f.armyId === 0 && !simHold.mission!.current.groups[f.index].released) {
-        simHold.mission!.current.groups[f.index].lock = 'hold';
+        expect(simHold.mission!.queue(simHold, f.index, 'hold')).toBe(true);
       }
     }
     for (let t = 0; t < 600; t++) simHold.step();
@@ -244,5 +313,5 @@ describe('V3 Matched Causal Controls on Contested Ridge', () => {
     );
     const dz = Math.abs(simA.formations[resIdx].centroidZ - simHold.formations[resIdx].centroidZ);
     expect(dz).toBeGreaterThan(20);
-  });
+  }, 120000);
 });

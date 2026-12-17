@@ -3,7 +3,8 @@ import { screen } from './support.js';
 import { turnLeg } from './turn.js';
 import { passageLeg } from './passage.js';
 import { doctrine, UNIT_CATALOG, type Mission } from '@battlelab/scenario-schema';
-import { movementArea } from './assignment.js';
+import { replacementReady } from './chain/coordination.js';
+import { movementArea, ready } from './assignment.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
 import { note, type FieldGroup } from './fieldState.js';
@@ -39,10 +40,11 @@ export function planTactic(
     tick = w.tick;
   // A command can shape a legal response, never grant new capabilities
   // or cancel a commitment, a relief handshake or a passage slot.
-  const profileRules = (m as Mission & { commandRules?: string }).commandRules === 'profiles-v1';
+  const profileRules = m.commandRules === 'profiles-v1';
   const method = a.method;
   const partner = a.partner >= 0 ? w.formations[a.partner] : undefined;
-  const linked = partner && partner.aliveCount && !partner.isRouting;
+  const linked = partner && partner.aliveCount && !partner.isRouting &&
+    (!profileRules || (ready(partner,s.groups[a.partner]) && s.groups[a.partner].released && s.groups[a.partner].intent !=='recover' && s.groups[a.partner].intent!=='return'&&s.groups[a.partner].intent!=='leave'));
   const behavior = doctrine[p.drill];
   const initiative = clamp(behavior.initiative * 0.8 + o.aggression * 0.002, 0, 1);
   const zone = movementArea(w, s, g.post);
@@ -148,21 +150,14 @@ export function planTactic(
   if (g.intent === 'recover' && ongoing() && !v.urgent) return persist();
 
   // A relief is a handshake. Keep covering until someone actually arrives.
-  if (a.task === 'rally' && (linked || (a.issuer && v.handedOver)) && !v.urgent) {
-    const partnerReady =
-      !profileRules ||
-      (linked &&
-        !partner.isRouting &&
-        partner.avgStamina > 0.25 &&
-        (s.groups[a.partner].field?.stress ?? 0) < 0.35);
-    const arrived =
-      linked &&
-      partnerReady &&
-      (distToPartner < Math.max(12, (f.width + partner.width) * 0.54) ||
-        distance2(
-          partner.centroidX - s.groups[a.partner].goalX,
-          partner.centroidZ - s.groups[a.partner].goalZ,
-        ) < 8);
+  if (a.task === 'rally' && (linked || (a.issuer && v.handedOver)) && (!v.urgent || (profileRules && !v.handedOver))) {
+    const atReliefPoint=linked&&distance2(partner.centroidX-s.groups[a.partner].goalX,partner.centroidZ-s.groups[a.partner].goalZ)<8;
+    // Touching the tips of two long lines does not mean the replacement
+    // occupies the ground. If the incumbent is scoring, require actual feet inside.
+    const arrived=linked&&(profileRules
+      ? replacementReady(w,s,a.partner) && (distToPartner<12 || atReliefPoint) &&
+        (!v.inside || (s.groups[a.partner].post===g.post && s.groups[a.partner].field!.inside>0))
+      : (distToPartner<Math.max(12,(f.width+partner.width)*0.54)||atReliefPoint));
     if (arrived || v.handedOver) {
       if (!v.handedOver) {
         v.handedOver = true;
@@ -172,7 +167,8 @@ export function planTactic(
       if (distance2(x - a.x, z - a.z) < 6 && !front) return choose('hold', 'Relieved · rebuilding readiness');
       return choose('join', 'Relief in position · fall back to assigned post');
     }
-    if (!front) return choose('hold', 'Cover until relief arrives', x, z);
+    if(profileRules && front && legal(o,'guard')) return choose('guard','Cover until relief arrives',x,z,normal,32);
+    if (!front||profileRules) return choose('hold', 'Cover until relief arrives', x, z);
   }
   if (zone.ward && g.released) {
     // Enter the assigned neighborhood before reacting to unrelated sightings.

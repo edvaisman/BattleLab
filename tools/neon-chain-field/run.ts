@@ -1,13 +1,8 @@
-/** Working contract example on the existing Ridge. Replace the diagnostic
- * input with the authored encounter as specified in the assignment. */
 import assert from 'node:assert/strict';
-import { createMission, parseScenarioJson, serializeScenario } from '@battlelab/scenario-schema';
+import { contestedRidge } from '../../packages/scenario-schema/src/contested.js';
+import { parseScenarioJson, serializeScenario } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
-const game = createMission('ridge', { outriders: true });
-game.seed = 18010000;
-game.mission!.engine = 'command-v1';
-game.mission!.commandRules = 'profiles-v1';
-game.mission!.generals = ['daring-v1', 'disciplined-v1'];
+const game = contestedRidge(18010000);
 const portable = parseScenarioJson(serializeScenario(game));
 assert(portable.value, portable.errors.join(', '));
 const w = new BattleSimulation(portable.value, false);
@@ -25,5 +20,28 @@ console.log(
       })),
       orders: m.recipients,
     })),
+  ),
+);
+
+while (w.tick < 2000 && w.winnerArmyId < 0) w.step();
+console.log(
+  JSON.stringify(
+    w.formations.map((f) => {
+      const g = s.groups[f.index],
+        v = g.field!;
+      return {
+        id: f.id,
+        role: g.profile.role,
+        issued: g.reassignments,
+        spent: g.stats.spent,
+        guard: g.stats.guarded,
+        travel: g.stats.guardTravel,
+        blocked: v.stats.deflected,
+        harrying: v.stats.harrying,
+        charges: v.stats.charges,
+        recovered: v.stats.recoveries,
+        supported: v.stats.supported,
+      };
+    }),
   ),
 );

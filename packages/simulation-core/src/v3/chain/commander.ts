@@ -21,7 +21,7 @@ export function tacticsFor(
     post = postFor(b, slot),
     zone = v.zones[post],
     name = label(b, slot),
-    profileRules = Boolean((b as Board & { profile?: unknown }).profile);
+    profileRules = !!b.profile;
   const updates = members.filter((u) => incoming.has(u.index));
   const required = updates.map((u) => u.index);
   const isNew = (u: Formation) => incoming.has(u.index);
@@ -29,7 +29,7 @@ export function tacticsFor(
   const offset = (u: Formation) => ((members.indexOf(u) + 0.5) / members.length - 0.5) * 2;
   const mate = (u: Formation) =>
     members
-      .filter((p) => p !== u && line(p) && !p.protected)
+      .filter((p) => p !== u && line(p) && !p.protected && (!profileRules || !p.committed))
       .sort(
         (p, q) => distance2(u.x - p.x, u.z - p.z) - distance2(u.x - q.x, u.z - q.z) || p.index - q.index,
       )[0];
@@ -100,13 +100,15 @@ export function tacticsFor(
         ? 'cover'
         : u.mounted && u.role === 'outrider' && u.stock
           ? 'screen'
-          : u.mounted && u.role === 'warden'
-            ? duty === 'protect'
-              ? 'anchor'
-              : 'sweep'
-            : u.shield && duty === 'protect'
-              ? 'brace'
-              : 'push';
+          : u.mounted && u.role === 'outrider'
+            ? 'anchor'
+            : u.mounted && u.role === 'warden'
+              ? duty === 'protect'
+                ? 'anchor'
+                : 'sweep'
+              : u.shield && duty === 'protect'
+                ? 'brace'
+                : 'push';
     return order(
       u,
       x,
@@ -280,10 +282,16 @@ export function tacticsFor(
     }
     if (u.mounted && unit === 'warden') {
       if (profileRules) {
-        if (hold)
-          return order(u, ...at(0.82, 0.52), 'Hold flank for counter-charge', 'anchor', ally, 'wing');
+        if (hold) return order(u, ...at(0.82, 0.52), 'Hold flank for counter-charge', 'anchor', ally, 'wing');
         if ((tactic === 'drive' || tactic === 'combine') && u.energy > 0.42 && u.stress < 0.24)
-          return order(u, ...at(0.78, -0.18), 'Commit heavy cavalry on the open approach', 'push', ally, 'wing');
+          return order(
+            u,
+            ...at(0.78, -0.18),
+            'Commit heavy cavalry on the open approach',
+            'push',
+            ally,
+            'wing',
+          );
         return order(u, ...at(0.94, -0.08), 'Turn the open edge', 'sweep', ally, 'wing');
       }
       return order(u, ...at(0.94, hold ? 0.54 : -0.12), 'Turn the open edge', 'sweep', ally, 'wing');
