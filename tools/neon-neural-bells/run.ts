@@ -5,6 +5,8 @@
  *   node --import tsx tools/neon-neural-bells/run.ts [--first-seed 15300000] [--count 12]
  */
 import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { parseArgs } from 'node:util';
 import {
   BELLS_LAYOUTS,
   getBellsWeightsSha256,
@@ -14,61 +16,102 @@ import {
   type BellsRunResult,
 } from './audit.js';
 
-function arg(name: string, fallback: string): string {
-  const i = process.argv.indexOf(name);
-  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
-}
-
-const firstSeed = Number(arg('--first-seed', '15300000'));
-const count = Number(arg('--count', '12'));
-assert(firstSeed >= 15000000 && firstSeed + count - 1 <= 15999999, 'Seeds must stay in development split 15000000..15999999');
+const { values } = parseArgs({
+  options: {
+    'first-seed': { type: 'string', default: '15300000' },
+    count: { type: 'string', default: '12' },
+    rows: { type: 'string' },
+  },
+});
+const firstSeed = Number(values['first-seed']);
+const count = Number(values.count);
+assert(
+  Number.isSafeInteger(firstSeed) &&
+    Number.isSafeInteger(count) &&
+    count > 0 &&
+    firstSeed >= 15300000 &&
+    firstSeed + count <= 15300012,
+  'Use only the assigned development seeds 15300000..15300011',
+);
 
 const weightsSha256 = getBellsWeightsSha256();
+assert.equal(weightsSha256, '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90');
 const optionIndices = [0, 1, 2, 3] as const; // keep, align-near, align-far, concentrate
 const optionLabels = ['keep', 'align-near', 'align-far', 'concentrate'] as const;
 
-// Verify unmodified deployed greedy play & exact duplicate on seed 15300000 (both layouts, seat 0).
-const parityChecks = BELLS_LAYOUTS.map((layout) => {
-  const deployed = runBellsMatch(layout, firstSeed, 0, null, { useSampler: false });
-  const sampled = runBellsMatch(layout, firstSeed, 0, null, { useSampler: true });
-  const duplicate = runBellsMatch(layout, firstSeed, 0, null, { useSampler: true });
-  assert.equal(deployed.winner, sampled.winner);
-  assert.deepEqual(deployed.points, sampled.points);
-  assert.equal(deployed.endTick, sampled.endTick);
-  assert.equal(deployed.acceptedOrdersDigest, sampled.acceptedOrdersDigest);
-  assert.equal(sampled.acceptedOrdersDigest, duplicate.acceptedOrdersDigest);
-  assert.equal(sampled.endTick, duplicate.endTick);
-  return {
-    layout,
-    seed: firstSeed,
-    deployedMatchesSampled: true,
-    duplicateMatchesSampled: true,
-    openingOptions: sampled.openingOptions,
-  };
-});
+const negativeControls = BELLS_LAYOUTS.flatMap((layout) =>
+  ([0, 1] as const).map((seat) => {
+    const result = runBellsNegativeControl(layout, firstSeed, seat);
+    assert(
+      result.lockedOneNeverAccepted &&
+        result.allLockedHadZeroAlternatives &&
+        result.allLockedAcceptedZeroOrders,
+    );
+    return result;
+  }),
+);
 
-// Negative control (locked single formation & all-locked unavailable options).
-const negativeControls = BELLS_LAYOUTS.map((layout) => {
-  const nc = runBellsNegativeControl(layout, firstSeed, 0);
-  assert.equal(nc.lockedOneNeverAccepted, true);
-  assert.equal(nc.allLockedHadZeroAlternatives, true);
-  assert.equal(nc.allLockedAcceptedZeroOrders, true);
-  return nc;
-});
-
-// Full 12-seed study: 2 layouts × 2 seats × 12 seeds × 4 forced options.
+// Keep the complete review schedule. The three alternative actions and keep
+// share the opening observation and ordinary memory transition.
 const rows: BellsRunResult[] = [];
+const parityChecks: {
+  layout: BellsLayout;
+  seed: number;
+  seat: 0 | 1;
+  deployedDigest: string;
+  duplicateDigest: string;
+}[] = [];
+const output: string[] = [];
 for (const layout of BELLS_LAYOUTS) {
-  for (let i = 0; i < count; i++) {
-    const seed = firstSeed + i;
+  for (let seed = firstSeed; seed < firstSeed + count; seed++) {
     for (const seat of [0, 1] as const) {
-      for (const optIdx of optionIndices) {
-        rows.push(runBellsMatch(layout, seed, seat, optIdx));
+      const deployed = runBellsMatch(layout, seed, seat, null, { useSampler: false });
+      const duplicate = runBellsMatch(layout, seed, seat);
+      const arms = optionIndices.map((idx) => runBellsMatch(layout, seed, seat, idx));
+      const keep = arms[0];
+      assert.deepEqual(
+        keep.openingOptions.map((o) => o.key),
+        optionLabels,
+      );
+      assert(keep.openingMemory);
+      assert.equal(keep.heldBackReservesAtStart, 0);
+      for (const [i, row] of arms.entries()) {
+        assert.equal(row.forcedOptionKey, optionLabels[i]);
+        assert.equal(row.openingMemory, keep.openingMemory);
+        assert.deepEqual(row.openingOptions, keep.openingOptions);
+        assert.equal(row.choices[0].greedy, 0);
+        assert.equal(row.choices[0].selected, i);
+        assert(row.choices.slice(1).every((c) => c.greedy === c.selected));
+        assert.equal(row.reviews, row.keepSoleOption + row.keepOverAlternatives + row.nonKeepChosen);
+        assert.equal(row.choices.length + row.keepSoleOption, row.reviews);
+        assert.equal(row.ordersAccepted + row.proposalsDeclined, row.openingOptions[i].assignments.length);
+        assert(row.openingOptions[i].assignments.every((a) => !a.locked));
+        rows.push(row);
       }
+      // Only the offline marker can differ between deployed play and sampled keep.
+      assert.equal(keep.digest, duplicate.digest);
+      assert.equal(keep.reviewDigest, duplicate.reviewDigest);
+      assert.equal(keep.comparisonDigest, deployed.comparisonDigest);
+      assert.equal(keep.reviewDigest, deployed.reviewDigest);
+      const proof = {
+        layout,
+        seed,
+        seat,
+        deployedDigest: deployed.digest,
+        duplicateDigest: duplicate.digest,
+      };
+      parityChecks.push(proof);
+      output.push(
+        JSON.stringify({
+          ...proof,
+          openingOptions: keep.openingOptions,
+          arms: arms.map(({ openingOptions, layout, seed, seat, ...row }) => row),
+        }),
+      );
     }
   }
 }
-
+if (values.rows) writeFileSync(values.rows, output.join('\n') + '\n');
 // Aggregate per layout × option × seat.
 const summary: Record<string, unknown> = {};
 const counterexamples: Array<{
@@ -121,7 +164,7 @@ for (const layout of BELLS_LAYOUTS) {
   }
   summary[layout] = layoutSummary;
 
-  // Find replayable counterexamples where forcing an alternative beats keep on winner or strongly on margin.
+  // Include all recorded changes in outcome, including draws in either direction.
   for (let i = 0; i < count; i++) {
     const seed = firstSeed + i;
     for (const seat of [0, 1] as const) {
@@ -132,10 +175,7 @@ for (const layout of BELLS_LAYOUTS) {
         const altRow = rows.find(
           (r) => r.layout === layout && r.seed === seed && r.seat === seat && r.forcedOptionIndex === oi,
         )!;
-        if (
-          (keepRow.outcome !== 'win' && altRow.outcome === 'win') ||
-          (keepRow.outcome === 'win' && altRow.outcome !== 'win')
-        ) {
+        if (keepRow.winner !== altRow.winner) {
           counterexamples.push({
             layout,
             seed,

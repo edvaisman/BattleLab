@@ -55,6 +55,21 @@ export interface BellsRunResult {
   openingOptions: OpeningOptionDetail[];
   zoneCount: number;
   heldBackReservesAtStart: number;
+  digest: string;
+  comparisonDigest: string;
+  reviewDigest: string;
+  reviewTicks: number[];
+  openingLocks: string[];
+  openingMemory: string | null;
+  choices: {
+    tick: number;
+    plans: readonly string[];
+    logits: number[];
+    greedy: number;
+    selected: number;
+    memory: string;
+  }[];
+  declined: { tick: number; group: string; reason: string }[];
   reviews: number;
   keepSoleOption: number;
   keepOverAlternatives: number;
@@ -63,7 +78,7 @@ export interface BellsRunResult {
   ordersAccepted: number;
   firstAcceptedTick: number | null;
   acceptedOrdersDigest: string;
-  sampleAcceptedOrders: Array<{
+  acceptedOrders: Array<{
     tick: number;
     groupId: string;
     task: string;
@@ -127,7 +142,13 @@ export function runBellsMatch(
   let scoring = 0;
   let firstSustainedPresenceTick: number | null = null;
 
-  const choiceTicks = new Set<number>();
+  const reviewsObserved: unknown[] = [];
+  const reviewTicks: number[] = [];
+  let openingLocks: string[] = [];
+  let openingMemory: string | null = null;
+  const choices: BellsRunResult['choices'] = [];
+  const declined: BellsRunResult['declined'] = [];
+  assert(useSampler || forcedOptionIndex === null, 'A deployed game cannot force a plan');
   const acceptedOrders: Array<{
     tick: number;
     groupId: string;
@@ -143,10 +164,24 @@ export function runBellsMatch(
 
   const sampler: Sampler = (side, tick, input, previous, plans) => {
     assert.equal(side, seat);
-    choiceTicks.add(tick);
+
     const decision = greedy(actor, input, previous);
 
-    if (tick === GENERAL_INITIAL_REVIEW && worldRef) {
+    const atOpening = tick === GENERAL_INITIAL_REVIEW;
+    const selected = atOpening && forcedOptionIndex !== null ? forcedOptionIndex : decision.index;
+    assert(
+      Number.isSafeInteger(selected) && selected >= 0 && selected < plans.length,
+      'Requested opening is unavailable',
+    );
+    choices.push({
+      tick,
+      plans,
+      logits: [...decision.logits],
+      greedy: decision.index,
+      selected,
+      memory: digestState(decision.memory),
+    });
+    if (atOpening && worldRef) {
       const state = worldRef.mission!.current;
       const view = fairGeneralView(worldRef, side);
       const extra = allocationOptions(worldRef, state, view, true);
@@ -160,7 +195,7 @@ export function runBellsMatch(
             optionIndex: i,
             id: 'keep',
             key: 'keep',
-            goal: 'Keep current assignments',
+            goal: 'Maintain current board allocation',
             logit: Number(decision.logits[i].toFixed(6)),
             assignments: [],
           });
@@ -194,11 +229,10 @@ export function runBellsMatch(
       }
 
       if (forcedOptionIndex !== null) {
-        const clampedIdx = forcedOptionIndex < plans.length ? forcedOptionIndex : plans.indexOf('keep');
-        forcedOptionKey = openingOptions[clampedIdx]?.key ?? `index-${clampedIdx}`;
+        forcedOptionKey = openingOptions[selected].key;
         // Preserve ordinary recurrent transition (decision.memory) and logits.
         return {
-          index: clampedIdx,
+          index: selected,
           memory: decision.memory,
           logits: decision.logits,
         };
@@ -235,12 +269,26 @@ export function runBellsMatch(
     if (rec?.lastReviewTick === world.tick) {
       assert(!rec.neuralFallback, 'Unexpected neural fallback');
       reviews++;
-      const hadChoices = useSampler
-        ? choiceTicks.has(world.tick)
-        : Boolean(rec.neuralProposal && rec.neuralProposal.count > 1);
+      reviewTicks.push(world.tick);
+      const { neuralFingerprint, ...review } = rec;
+      assert(neuralFingerprint && (neuralFingerprint === 'offline') === useSampler);
+      reviewsObserved.push(digestState(review));
+      const hadChoices = Boolean(rec.neuralProposal && rec.neuralProposal.count > 1);
+      if (useSampler) assert.equal(hadChoices, choices.at(-1)?.tick === world.tick);
+      if (world.tick === GENERAL_INITIAL_REVIEW) {
+        openingMemory = rec.neuralMemory ? digestState(rec.neuralMemory) : null;
+        openingLocks = world.formations
+          .filter((f) => f.armyId === seat && state.groups[f.index].lock)
+          .map((f) => f.id);
+        if (!hadChoices && forcedOptionIndex !== null) forcedOptionKey = 'unavailable';
+      }
       if (!hadChoices) {
         keepSoleOption++;
-      } else if (rec.planId === 'keep') {
+      } else if (
+        useSampler
+          ? choices.at(-1)!.plans[choices.at(-1)!.selected] === 'keep'
+          : rec.planId === 'keep' && rec.neuralProposal!.goal === rec.goal
+      ) {
         keepOverAlternatives++;
       } else {
         nonKeepChosen++;
@@ -248,6 +296,7 @@ export function runBellsMatch(
       for (const r of rec.recipients) {
         if (!r.accepted) {
           proposalsDeclined++;
+          declined.push({ tick: world.tick, group: r.groupId, reason: r.reason });
           continue;
         }
         ordersAccepted++;
@@ -260,11 +309,11 @@ export function runBellsMatch(
           groupIndex: r.groupIndex,
           task: r.task,
           post: r.post,
-          x: Number(g.goalX.toFixed(2)),
-          z: Number(g.goalZ.toFixed(2)),
+          x: g.goalX,
+          z: g.goalZ,
           startX: f.centroidX,
           startZ: f.centroidZ,
-          movedMeters: 0,
+          movedMeters: -1,
         });
         if (score.controlTicks && (r.task === 'secure' || r.task === 'relieve' || r.task === 'wing')) {
           if (!g.field!.inside) {
@@ -320,7 +369,7 @@ export function runBellsMatch(
 
   // Finalize movedMeters for any orders issued within 100 ticks of match end.
   for (const o of acceptedOrders) {
-    if (o.movedMeters === 0) {
+    if (o.movedMeters < 0) {
       const f = world.formations[o.groupIndex];
       o.movedMeters = Number(Math.hypot(f.centroidX - o.startX, f.centroidZ - o.startZ).toFixed(2));
     }
@@ -343,7 +392,27 @@ export function runBellsMatch(
     movedMeters,
   }));
 
+  // The offline marker is intentionally incompatible with a playable save.
+  // Only strip that tag in a copy. Compare the rest of the entire engine state.
+  const snapshot = world.captureSnapshot();
+  const side = snapshot.mission!.generalDecision!.sides[seat];
+  assert(side.neuralFingerprint && (side.neuralFingerprint === 'offline') === useSampler);
+  delete side.neuralFingerprint;
+  const comparisonDigest = digestState({
+    scenario: world.scenario,
+    maxHp: world.maxHp,
+    snapshot,
+    formations: world.formations,
+  });
   return {
+    digest: world.getStateDigest(),
+    comparisonDigest,
+    reviewDigest: digestState(reviewsObserved),
+    reviewTicks,
+    openingLocks,
+    openingMemory,
+    choices,
+    declined,
     layout,
     seed,
     seat,
@@ -359,8 +428,10 @@ export function runBellsMatch(
     proposalsDeclined,
     ordersAccepted,
     firstAcceptedTick,
-    acceptedOrdersDigest: digestState(compactOrders.map(({ tick, groupId, task, post, x, z }) => [tick, groupId, task, post, x, z])),
-    sampleAcceptedOrders: compactOrders.slice(0, 6),
+    acceptedOrdersDigest: digestState(
+      compactOrders.map(({ tick, groupId, task, post, x, z }) => [tick, groupId, task, post, x, z]),
+    ),
+    acceptedOrders: compactOrders,
     arrived,
     scoring,
     firstSustainedPresenceTick,
@@ -398,13 +469,20 @@ export function runBellsNegativeControl(
 
   // Control A: Lock one own formation, then force align-near (index 1).
   const oneLocked = runBellsMatch(layout, seed, seat, 1, { lockFormationIndices: [lockedOneIdx] });
-  const lockedOneNeverAccepted = !oneLocked.sampleAcceptedOrders.some(
-    (o) => o.groupId === lockedOneGroupId,
+  assert.deepEqual(oneLocked.openingLocks, [lockedOneGroupId]);
+  assert.equal(oneLocked.forcedOptionKey, 'align-near');
+  assert(oneLocked.ordersAccepted > 0);
+  assert(
+    oneLocked.openingOptions.every((opt) => opt.assignments.every((a) => a.groupId !== lockedOneGroupId)),
   );
+  const lockedOneNeverAccepted = !oneLocked.acceptedOrders.some((o) => o.groupId === lockedOneGroupId);
 
   // Control B: Lock ALL own formations before tick 20 -> zero legal opening alternatives exist.
   const allLocked = runBellsMatch(layout, seed, seat, 1, { lockFormationIndices: ownIndices });
 
+  assert.equal(allLocked.openingLocks.length, ownIndices.length);
+  assert.equal(allLocked.forcedOptionKey, 'unavailable');
+  assert.equal(allLocked.keepSoleOption, allLocked.reviews);
   return {
     layout,
     seed,
