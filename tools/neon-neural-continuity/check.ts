@@ -168,7 +168,7 @@ export function checkContinuation(id: string, seed: number) {
 /** Full continuity verification across command lock, real checkpoint recovery,
  * hand-back, next nontrivial learned decision, rewind, portable replay,
  * Fair opponent preservation, and separate offline erased-memory control. */
-export function checkFullContinuity(id: string, seed: number) {
+export function checkFullContinuity(id: string, seed: number, through: 'choice' | 'order' = 'order') {
   const baseGame = loadGame(id);
   assert(baseGame?.mission?.engine === 'command-v1', `Expected command-v1 scenario, got ${id}`);
   assertDevelopmentSeed(seed);
@@ -225,7 +225,11 @@ export function checkFullContinuity(id: string, seed: number) {
   negative.step();
   const handBackTick = live.tick;
   assert.equal(live.mission!.current.groups[lockGroupIdx].lock, null, 'Hand-back did not clear lock on live');
-  assert.equal(restored.mission!.current.groups[lockGroupIdx].lock, null, 'Hand-back did not clear lock on restored');
+  assert.equal(
+    restored.mission!.current.groups[lockGroupIdx].lock,
+    null,
+    'Hand-back did not clear lock on restored',
+  );
   assert.equal(restored.getStateDigest(), live.getStateDigest(), 'Diverged immediately after hand-back');
 
   // 6. Cross the next nontrivial learned choice (plan change or accepted order after hand-back,
@@ -259,7 +263,11 @@ export function checkFullContinuity(id: string, seed: number) {
     const dNeg = read0(negative)!;
 
     if (dLive.lastReviewTick === live.tick) {
-      assert.equal(restored.getStateDigest(), live.getStateDigest(), `Restored diverged at review tick ${live.tick}`);
+      assert.equal(
+        restored.getStateDigest(),
+        live.getStateDigest(),
+        `Restored diverged at review tick ${live.tick}`,
+      );
       assert.equal(
         digestState(dRest.neuralMemory),
         digestState(dLive.neuralMemory),
@@ -270,8 +278,12 @@ export function checkFullContinuity(id: string, seed: number) {
       control.reviewsCompared++;
       const liveMem = digestState(dLive.neuralMemory);
       const negMem = dNeg.neuralMemory ? digestState(dNeg.neuralMemory) : null;
-      const liveOrders = dLive.recipients.filter((r) => r.accepted).map((r) => [r.groupId, r.task, r.post] as [string, string, number]);
-      const negOrders = dNeg.recipients.filter((r) => r.accepted).map((r) => [r.groupId, r.task, r.post] as [string, string, number]);
+      const liveOrders = dLive.recipients
+        .filter((r) => r.accepted)
+        .map((r) => [r.groupId, r.task, r.post] as [string, string, number]);
+      const negOrders = dNeg.recipients
+        .filter((r) => r.accepted)
+        .map((r) => [r.groupId, r.task, r.post] as [string, string, number]);
       const ordersIdentical = JSON.stringify(liveOrders) === JSON.stringify(negOrders);
 
       if (!control.firstMemoryChange && liveMem !== negMem) {
@@ -302,6 +314,10 @@ export function checkFullContinuity(id: string, seed: number) {
 
       if (firstUpdateTick < 0 && liveMem !== priorMemoryDigest) {
         firstUpdateTick = live.tick;
+        if (through === 'choice') {
+          targetTick = firstUpdateTick;
+          break;
+        }
       }
 
       const isNontrivial = dLive.replanCount > priorReplanCount || liveOrders.length > 0;
@@ -317,12 +333,20 @@ export function checkFullContinuity(id: string, seed: number) {
     assert(firstUpdateTick > cutTick, 'No neural update observed after hand-back');
     targetTick = firstUpdateTick;
     targetKind = 'gru-update';
+    // A later scan with no replan must still report the selected tick.
+    live.seek(targetTick);
+    restored.seek(targetTick);
   }
 
   // Capture matched-tick summaries for live and restored at targetTick
+  assert.equal(live.tick, targetTick);
   const liveAtTarget = summarizeWorld(live);
   const restoredAtTarget = summarizeWorld(restored);
-  assert.deepEqual(restoredAtTarget, liveAtTarget, 'Restored world summary did not match live at target tick');
+  assert.deepEqual(
+    restoredAtTarget,
+    liveAtTarget,
+    'Restored world summary did not match live at target tick',
+  );
 
   // 7. Rewind live to an earlier tick (handBackTick), check non-destructive return,
   //    then branch and re-simulate forward to targetTick.

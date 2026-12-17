@@ -33,7 +33,9 @@ describe('neon neural continuity & recovery (#101)', () => {
   });
 
   it('proves continuity across lock, checkpoint, hand-back, rewind and portable replay on Market District', () => {
-    const res = checkFullContinuity('v3_district', 15_000_000);
+    // The full scan to the first accepted replan runs in the standalone CLI.
+    const res = checkFullContinuity('v3_district', 15_000_000, 'choice');
+    expect(res.parity.live.tick).toBe(res.timeline.targetTick);
     expect(res.timeline.targetTick).toBeGreaterThan(res.timeline.handBackTick);
     expect(res.parity.allMatched).toBe(true);
     expect(res.parity.fairOpponentPreserved).toBe(true);

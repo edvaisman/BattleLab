@@ -24,6 +24,20 @@ const step = async (page, tick, touch) => {
   await at(page, tick);
 };
 
+// Batch public Step clicks, wait for each authoritative tick, and never
+// infer how far the Worker has advanced from wall time.
+async function through(page, from, to) {
+  await at(page, from);
+  for (let t = from; t < to; ) {
+    const n = Math.min(32, to - t);
+    await page.locator('#step-btn').evaluate((button, count) => {
+      for (let j = 0; j < count; j++) button.click();
+    }, n);
+    t += n;
+    await at(page, t);
+  }
+}
+
 async function checkpoint(page, tick, after = 0) {
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
   const saved = await page.evaluateHandle(
@@ -117,7 +131,7 @@ async function exercise(browser, vp, local, fixture) {
   });
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
-  p.setDefaultTimeout(45000);
+  p.setDefaultTimeout(120000);
 
   const checkBackend = async () => {
     await p.waitForFunction(
@@ -135,12 +149,13 @@ async function exercise(browser, vp, local, fixture) {
 
   try {
     const query = `?mission=${fixture}&engine=command&generals=neural-v1.fair&contest=points&layout=spaced${local ? '&local' : ''}`;
-    await p.goto(url + query);
+    await p.goto(url + query, { waitUntil: 'domcontentloaded' });
     await p.waitForSelector('#mission-open:visible');
     await checkBackend();
 
     // Advance past initial neural decision (tick 20)
-    for (let t = 1; t <= 20; t++) await step(p, t, touch);
+    await step(p, 1, touch);
+    await through(p, 1, 20);
     const afterFirstChoice = await checkpoint(p, 20);
     const [s0, s1] = afterFirstChoice.snapshot.mission.generalDecision.sides;
     assert.equal(s0.mode, 'neural-v1');
@@ -182,6 +197,39 @@ async function exercise(browser, vp, local, fixture) {
     const rewound = await checkpoint(p, 22, handedBack.written);
     equalState(handedBack, rewound, name + ' rewind');
 
+    // Use an independent Node world to locate the next real recurrent update.
+    const sim = new BattleSimulation(structuredClone(handedBack.scenario), true);
+    while (sim.tick < 22) sim.step();
+    const previous = sim.mission.current.generalDecision.sides[0].neuralMemory;
+    while (
+      sim.tick < 2422 &&
+      sim.winnerArmyId < 0 &&
+      sim.mission.current.generalDecision.sides[0].neuralMemory === previous
+    )
+      sim.step();
+    const target = sim.tick;
+    assert.notEqual(
+      sim.mission.current.generalDecision.sides[0].neuralMemory,
+      previous,
+      'No subsequent inference',
+    );
+    const nodeDigest = digestState(sim.captureSnapshot());
+    await through(p, 22, target);
+    const live = await checkpoint(p, target, rewound.written);
+    const [learner, fair] = live.snapshot.mission.generalDecision.sides;
+    assert.equal(learner.lastReviewTick, target);
+    assert.equal(learner.neuralFallback, false);
+    assert.notDeepEqual(learner.neuralMemory, s0.neuralMemory);
+    assert.equal(fair.mode, 'fair');
+    assert.deepEqual(
+      live.scenario.mission.orders.map((o) => o.order),
+      ['hold', 'release'],
+    );
+    await seek(22);
+    await seek(target);
+    const back = await checkpoint(p, target, live.written);
+    equalState(live, back, name + ' learned decision after rewind');
+
     // Portable replay from exported JSON
     await press(p, '#mission-open', touch);
     await press(p, '[data-page=replay]', touch);
@@ -194,36 +242,52 @@ async function exercise(browser, vp, local, fixture) {
     await press(p, '#m-load-text', touch);
     await at(p, 0);
     await press(p, '#mission-close', touch);
-    for (let t = 1; t <= 22; t++) await step(p, t, touch);
-    const replayed = await checkpoint(p, 22, rewound.written);
+    await through(p, 0, 22);
+    const replayed = await checkpoint(p, 22, back.written);
     equalState(handedBack, replayed, name + ' portable replay');
 
     // Recovery via ?setup -> #launch-continue and step forward
-    await p.goto(url + '?setup' + (local ? '&local' : ''));
+    await p.goto(url + '?setup' + (local ? '&local' : ''), { waitUntil: 'domcontentloaded' });
     await press(p, '#launch-continue', touch);
     await at(p, 22);
-    await step(p, 23, touch);
-    const recovered = await checkpoint(p, 23);
+    await through(p, 22, target);
+    const recovered = await checkpoint(p, target, replayed.written);
+    equalState(live, recovered, name + ' next learned decision after portable replay and recovery');
     assert.deepEqual(recovered.scenario.mission.orders, portable.mission.orders);
     await checkBackend();
 
-    // Cross-check against Node BattleSimulation
-    const sim = new BattleSimulation(structuredClone(portable), true);
-    for (let t = 1; t <= 23; t++) sim.step();
-    const nodeDigest = digestState(sim.captureSnapshot());
     assert.deepEqual(errors, []);
-    console.log(name, 'seed', portable.seed, 'tick 23', recovered.digest, 'matches Node:', recovered.digest === nodeDigest);
-    return [afterFirstChoice, locked, handedBack, recovered];
+    assert.equal(recovered.digest, nodeDigest, name + ' disagreed with the Node replay');
+    console.log(
+      name,
+      'seed',
+      portable.seed,
+      'next choice',
+      target,
+      'state',
+      recovered.digest,
+      'memory',
+      digestState(learner.neuralMemory),
+      'accepted',
+      learner.recipients.filter((r) => r.accepted).length,
+    );
+    return [afterFirstChoice, locked, handedBack, live, recovered];
   } finally {
     await p.close();
   }
 }
 
 try {
-  const engines = process.argv.includes('--webkit') ? [chromium, webkit] : [chromium];
+  const engines = process.argv.includes('--webkit-only')
+    ? [webkit]
+    : process.argv.includes('--webkit')
+      ? [chromium, webkit]
+      : [chromium];
   const fixtures = process.argv.includes('--salt-only')
     ? ['neon_salt_plain_standard']
-    : ['neon_salt_plain_standard', 'district'];
+    : process.argv.includes('--district-only')
+      ? ['district']
+      : ['neon_salt_plain_standard', 'district'];
   const viewports = process.argv.includes('--phone-only')
     ? [VIEWPORTS[1]]
     : process.argv.includes('--desktop-only')
