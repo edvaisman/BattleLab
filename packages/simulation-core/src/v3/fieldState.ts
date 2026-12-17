@@ -27,6 +27,8 @@ export interface Situation {
 }
 
 export interface Assignment {
+  issuer?: import('./chain/types.js').Issuer;
+  method?: import('./chain/types.js').Method;
   task: Task;
   partner: number;
   x: number;

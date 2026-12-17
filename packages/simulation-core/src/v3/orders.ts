@@ -215,6 +215,8 @@ function issue(
     g.released = true;
     g.retry = null;
     if (g.field) {
+      delete g.field.order.method;
+      delete g.field.order.issuer;
       g.field.leg = null;
       g.field.maneuver = null;
       g.field.station = null;
