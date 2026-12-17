@@ -93,3 +93,9 @@ The switch experiment above found that active Fair beat Neural on Market Distric
 Reuse the 100 original paired seeds starting at 20000000 on each of Market District and wooded Long Orchard. These 400 games let us compare the same side against the same opponent under three alternatives. One uses the selected actor from the start. One releases reserves and then keeps. The new one selects a release by plan ID for the first review only and then passes the existing expectations, locks and executed assignments to active Fair. Only this side gets the opening intervention. Both use Fair at all later reviews. Independently verify that the first review matches the trained player's orders, destinations, plans and field state, apart from its private ranking and memory. Verify the opponent's first review in full.
 
 Report W–D–L by seat and map and the paired difference in score between Neural and that rule. Resample entire world seeds for the interval. This is a comparison with one specified rule on two selected games. There is no further training, model selection, game setting or automatic change of default.
+
+```sh
+pnpm v3:neural:evaluate --run assisted --out tmp/assisted --workers 4 --check-openings
+```
+
+For a full rerun use `--run all` instead of `--run assisted` with a fresh destination. Evaluating the recorded rows without `--run` uses the saved Fair baseline to report paired differences. The opening check compares both candidates' complete game states after normalizing the acting side's scores, score explanation, alternative, model marker and hidden state. Accepted orders, goals, expected claims and the opponent record must match without normalization.

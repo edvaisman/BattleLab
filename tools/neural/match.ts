@@ -23,6 +23,7 @@ export type Player =
   | 'release-only'
   | 'zero-memory'
   | 'fair-after-release'
+  | 'release-then-fair'
   | Model;
 const mode = (p: Player): GeneralMode => (p === 'fair' || p === 'full-board' ? p : 'neural-v1');
 const counts = () => ({
@@ -35,9 +36,24 @@ const counts = () => ({
   scoring: 0,
 });
 
+// Select by ID only. This control never computes a network score.
+function fixedRelease(tick: number, ids: readonly string[]) {
+  const release = tick === GENERAL_INITIAL_REVIEW ? ids.indexOf('reinforce') : -1;
+  const index = release < 0 ? ids.indexOf('keep') : release;
+  assert(index >= 0);
+  return { index, memory: initialMemory(), logits: ids.map((_, j) => Number(j === index)) };
+}
+
 // These interventions are exclusive to offline evaluation. Ordinary
 // neural-v1 vs Fair uses the exact in-game path, with no sampler.
 export function intervention(side: ArmyId, candidate: Player, opponent: Player): Sampler | undefined {
+  if (candidate === 'release-then-fair' || opponent === 'release-then-fair') {
+    assert(candidate === 'release-then-fair' && opponent === 'fair', 'Use the fixed opening against Fair');
+    return (team, tick, _obs, _previous, ids) => {
+      assert(team === side && tick === GENERAL_INITIAL_REVIEW, 'Only the first review is scripted');
+      return fixedRelease(tick, ids);
+    };
+  }
   if (candidate === 'fair-after-release' || opponent === 'fair-after-release') {
     assert(
       candidate === 'neural-v1' && opponent === 'fair-after-release',
@@ -49,42 +65,33 @@ export function intervention(side: ArmyId, candidate: Player, opponent: Player):
   const model = parseModel(shipped);
   return (i, tick, obs, previous, ids) => {
     const p = i === side ? candidate : opponent;
-    if (p === 'release-only') {
-      // The only "reinforce" proposal on the first review is a release.
-      const release = tick === GENERAL_INITIAL_REVIEW ? ids.indexOf('reinforce') : -1;
-      const index = release < 0 ? ids.indexOf('keep') : release;
-      assert(index >= 0);
-      return {
-        index,
-        memory: initialMemory(),
-        logits: ids.map((_, j) => Number(j === index)),
-      };
-    }
+    if (p === 'release-only') return fixedRelease(tick, ids);
     assert(mode(p) === 'neural-v1');
     return greedy(typeof p === 'object' ? p : model, obs, p === 'zero-memory' ? initialMemory() : previous);
   };
 }
 
-/** Experimental comparison only. Complete the first review with two deployed
- * actors, then hand one side to the real Fair planner without resetting the
- * field, common decision history or assignments. No portable setup encodes
- * this change of controller. */
-function continueWithFair(w: BattleSimulation, side: ArmyId, reserves: string[]) {
+/** Offline only. Preserve common decision history, assignments and field.
+ * Either both deployed actors opened, or only the candidate had the fixed rule.
+ * These handoffs are never encoded as a portable setup. */
+function continueWithFair(w: BattleSimulation, side: ArmyId, reserves: string[], scripted: boolean) {
   assert.equal(w.tick, GENERAL_INITIAL_REVIEW);
   const m = w.mission!,
     state = m.current;
-  assert.deepEqual(m.spec.generals, ['neural-v1', 'neural-v1']);
+  assert.equal(m.spec.generals![side], 'neural-v1');
+  assert.equal(m.spec.generals![1 - side], scripted ? 'fair' : 'neural-v1');
   const sides = state.generalDecision!.sides;
   const released: string[] = [];
-  for (const rec of sides) {
+  for (const rec of scripted ? [sides[side]] : sides) {
     assert(
       rec.mode === 'neural-v1' &&
         !rec.neuralFallback &&
         rec.neuralMemory &&
         rec.neuralFingerprint &&
-        rec.neuralFingerprint !== 'offline',
+        (rec.neuralFingerprint === 'offline') === scripted,
     );
-    assert(rec.planId === 'reinforce' && rec.recipients.length > 0, 'Both sides must release reserves');
+    if (scripted) assert.deepEqual(rec.neuralMemory, initialMemory());
+    assert(rec.planId === 'reinforce' && rec.recipients.length > 0, 'Opening must release reserves');
     for (const order of rec.recipients) {
       const g = state.groups[order.groupIndex];
       assert(order.accepted && !g.lock && g.released && g.assignedAt === w.tick);
@@ -113,10 +120,14 @@ export function playMatch(game: ScenarioV1, side: ArmyId, candidate: Player, opp
   const state = w.mission!.current,
     score = state.score;
   const matched = opponent === 'fair-after-release';
-  const reserves = matched
-    ? w.formations.filter((f) => !state.groups[f.index].released).map((f) => f.id)
-    : [];
-  let commonOpening: string | undefined;
+  const scripted = candidate === 'release-then-fair';
+  const reserves =
+    matched || scripted
+      ? w.formations
+          .filter((f) => (!scripted || f.armyId === side) && !state.groups[f.index].released)
+          .map((f) => f.id)
+      : [];
+  let commonOpening: string | undefined, fixedOpening: string | undefined;
   const stats = [counts(), counts()];
   const orders: (string | number)[][][] = [[], []];
   const openings = ['none', 'none'];
@@ -137,8 +148,10 @@ export function playMatch(game: ScenarioV1, side: ArmyId, candidate: Player, opp
       const record = state.generalDecision?.sides[team];
       if (record?.lastReviewTick !== w.tick) continue;
       assert(!record.neuralFallback, 'Cannot benchmark a missing model');
-      if (matched) {
-        const fair = team !== side && w.tick > GENERAL_INITIAL_REVIEW;
+      if (matched || scripted) {
+        const fair = scripted
+          ? team !== side || w.tick > GENERAL_INITIAL_REVIEW
+          : team !== side && w.tick > GENERAL_INITIAL_REVIEW;
         assert.equal(record.mode, fair ? 'fair' : 'neural-v1');
         assert.equal(record.vision, 'fair-reports');
         if (fair) assert(record.neuralMemory === undefined && record.neuralProposal === undefined);
@@ -175,8 +188,10 @@ export function playMatch(game: ScenarioV1, side: ArmyId, candidate: Player, opp
         });
       }
     }
-    if (matched && w.tick === GENERAL_INITIAL_REVIEW)
-      commonOpening = continueWithFair(w, side === 0 ? 1 : 0, reserves);
+    if (w.tick === GENERAL_INITIAL_REVIEW) {
+      if (matched) commonOpening = continueWithFair(w, side === 0 ? 1 : 0, reserves, false);
+      if (scripted) fixedOpening = continueWithFair(w, side, reserves, true);
+    }
     // Same one-second uninterrupted presence criterion as v3:contest:check.
     for (const [i, job] of pending) {
       const f = w.formations[i],
@@ -212,7 +227,16 @@ export function playMatch(game: ScenarioV1, side: ArmyId, candidate: Player, opp
       commonOpening && stats[1 - side].reviews > 1 && stats[1 - side].policyChoices === 1,
       'Missing switch to Fair',
     );
+  if (scripted)
+    assert(
+      fixedOpening &&
+        stats[side].reviews > 1 &&
+        stats[side].policyChoices === 1 &&
+        stats[1 - side].policyChoices === 0,
+      'Missing fixed release or handoff',
+    );
   return {
+    ...(fixedOpening ? { fixedOpening } : {}),
     ...(commonOpening ? { commonOpening } : {}),
     side,
     tick: w.tick,

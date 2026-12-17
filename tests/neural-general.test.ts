@@ -16,7 +16,12 @@ import {
 } from '../packages/simulation-core/src/v3/neural/network.js';
 import raw from '../packages/simulation-core/src/v3/neural/weights.json';
 import { intervention, playPair } from '../tools/neural/match.js';
-import { checkContinuationPair, checkDirectPair, directOpening } from '../tools/neural/direct.js';
+import {
+  checkContinuationPair,
+  checkDirectPair,
+  checkFixedPair,
+  directOpening,
+} from '../tools/neural/direct.js';
 import { pairedDifference, summarize } from '../tools/neural/summary.js';
 
 const model = parseModel(raw);
@@ -176,7 +181,7 @@ describe('Neural v1 · reports only', () => {
     expect(intervention(0, 'neural-v1', 'fair')).toBeUndefined();
     expect(intervention(1, 'fair', 'fair')).toBeUndefined();
     const s = setup('v3_district');
-    for (const id of ['release-only', 'zero-memory']) {
+    for (const id of ['release-only', 'zero-memory', 'fair-after-release', 'release-then-fair']) {
       expect(validateScenario({ ...s, mission: { ...s.mission, generals: [id, 'fair'] } }).ok).toBe(false);
     }
     const release = intervention(0, 'release-only', 'fair')!;
@@ -280,6 +285,19 @@ describe('Neural v1 · reports only', () => {
       /release reserves/,
     );
     expect(() => intervention(1, 'fair', 'fair-after-release')).toThrow(/matched opening/);
+  }, 30_000);
+
+  it('matches the fixed release to Neural while leaving the Fair opponent intact', () => {
+    const pair = playPair('neon_long_orchard_wooded', 15_780_000, 'release-then-fair', 'fair');
+    checkFixedPair(pair);
+    for (const game of pair.games) {
+      expect(game.candidate.policyChoices).toBe(1);
+      expect(game.candidate.reviews).toBeGreaterThan(1);
+      expect(game.opponent.policyChoices).toBe(0);
+    }
+    pair.games[0].fixedOpening = pair.games[1].fixedOpening;
+    expect(() => checkFixedPair(pair)).toThrow(/Fixed opening does not reproduce/);
+    expect(() => intervention(0, 'release-then-fair', 'full-board')).toThrow(/against Fair/);
   }, 30_000);
 
   it('benchmarks both starting sides through official results with independent fresh worlds', () => {

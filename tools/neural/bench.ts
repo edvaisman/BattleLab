@@ -30,6 +30,7 @@ function player(value: string) {
     value === 'fair' ||
     value === 'full-board' ||
     value === 'release-only' ||
+    value === 'release-then-fair' ||
     value === 'fair-after-release'
   )
     return { controller: value as Player, identity: value };

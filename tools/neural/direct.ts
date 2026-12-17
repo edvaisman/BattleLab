@@ -103,3 +103,53 @@ export function checkContinuationPair(row: PairResult) {
   for (const match of row.games)
     assert.equal(match.commonOpening, digest, 'Common opening differs from self-play');
 }
+
+/** Both players against ordinary Fair. Compare the scripted opening with the
+ * deployed one including the entire opposing review. The acting side's
+ * recurrent state, scores and alternative can differ even for the same plan. */
+export function checkFixedPair(row: PairResult) {
+  for (const { side, fixedOpening } of row.games) {
+    const setup = loadGame(row.id);
+    assert(setup?.mission?.engine === 'command-v1');
+    setup.seed = row.seed;
+    setup.mission.generals = side === 0 ? ['neural-v1', 'fair'] : ['fair', 'neural-v1'];
+    const live = new BattleSimulation(structuredClone(setup), false);
+    const test = new BattleSimulation(
+      setup,
+      false,
+      undefined,
+      intervention(side, 'release-then-fair', 'fair'),
+    );
+    for (let tick = 0; tick < GENERAL_INITIAL_REVIEW; tick++) {
+      live.step();
+      test.step();
+    }
+    assert.equal(fixedOpening, test.getStateDigest(), 'Fixed opening does not reproduce');
+    const snapshot = test.captureSnapshot();
+    const rule = snapshot.mission!.generalDecision!.sides[side];
+    const actual = live.mission!.current.generalDecision!.sides[side];
+    assert(rule.neuralFingerprint === 'offline' && rule.neuralMemory?.every((x) => x === 0));
+    assert(actual.neuralFingerprint && actual.neuralFingerprint !== 'offline' && !actual.neuralFallback);
+    assert.equal(actual.planId, 'reinforce');
+    assert(actual.recipients.length && actual.recipients.every((r) => r.accepted));
+    Object.assign(rule, {
+      neuralFingerprint: actual.neuralFingerprint,
+      neuralMemory: actual.neuralMemory,
+      chosenScore: actual.chosenScore,
+      runnerUpScore: actual.runnerUpScore,
+      runnerUp: actual.runnerUp,
+      reason: actual.reason,
+    });
+    const field = digestState({
+      scenario: test.scenario,
+      maxHp: test.maxHp,
+      snapshot,
+      formations: test.formations,
+    });
+    assert.equal(
+      field,
+      live.getStateDigest(),
+      'Fixed opening changed a field, dispatch or opposing decision',
+    );
+  }
+}
