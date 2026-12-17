@@ -1,0 +1,678 @@
+{
+  "seed": 15000000,
+  "results": [
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 15000000,
+      "weights": {
+        "sha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+        "bytes": 49470,
+        "path": "packages/simulation-core/src/v3/neural/weights.json"
+      },
+      "timeline": {
+        "firstChoiceTick": 20,
+        "lockGroupId": "sp_a1",
+        "lockTick": 21,
+        "cutTick": 21,
+        "handBackTick": 24,
+        "targetTick": 320,
+        "targetKind": "nontrivial-order-or-replan"
+      },
+      "parity": {
+        "allMatched": true,
+        "fairOpponentPreserved": true,
+        "live": {
+          "tick": 320,
+          "stateDigest": "5c0d61c907075d9e",
+          "winner": -1,
+          "controlTicks": [
+            13,
+            15
+          ],
+          "points": [
+            0,
+            0
+          ],
+          "setupDigest": "4e115e36b6b248bb",
+          "tape": [
+            {
+              "tick": 21,
+              "group": "sp_a1",
+              "order": "hold"
+            },
+            {
+              "tick": 24,
+              "group": "sp_a1",
+              "order": "release"
+            }
+          ],
+          "side0": {
+            "side": 0,
+            "mode": "neural-v1",
+            "vision": "fair-reports",
+            "tick": 320,
+            "lastReviewTick": 320,
+            "memory": "3e5d5bf5200c22ff",
+            "memoryLength": 16,
+            "neuralFallback": false,
+            "plan": "respond",
+            "logit": 4.037927,
+            "runnerUp": "Respond to Squad 2 · losses",
+            "runnerUpScore": 4.000784,
+            "replanCount": 1,
+            "orders": [
+              [
+                "sp_a4",
+                "secure",
+                0,
+                6,
+                3.5999999999999996,
+                "sp_a3"
+              ]
+            ]
+          },
+          "side1": {
+            "side": 1,
+            "mode": "fair",
+            "vision": "fair-reports",
+            "tick": 320,
+            "lastReviewTick": 320,
+            "memory": null,
+            "memoryLength": 0,
+            "neuralFallback": false,
+            "plan": "respond",
+            "logit": 66,
+            "runnerUp": "Respond to Squad 2 · pressure",
+            "runnerUpScore": 61,
+            "replanCount": 1,
+            "orders": [
+              [
+                "sp_b1",
+                "secure",
+                0,
+                -6,
+                3.5999999999999996,
+                "sp_b2"
+              ]
+            ]
+          }
+        },
+        "restored": {
+          "tick": 320,
+          "stateDigest": "5c0d61c907075d9e",
+          "winner": -1,
+          "controlTicks": [
+            13,
+            15
+          ],
+          "points": [
+            0,
+            0
+          ],
+          "setupDigest": "4e115e36b6b248bb",
+          "tape": [
+            {
+              "tick": 21,
+              "group": "sp_a1",
+              "order": "hold"
+            },
+            {
+              "tick": 24,
+              "group": "sp_a1",
+              "order": "release"
+            }
+          ],
+          "side0": {
+            "side": 0,
+            "mode": "neural-v1",
+            "vision": "fair-reports",
+            "tick": 320,
+            "lastReviewTick": 320,
+            "memory": "3e5d5bf5200c22ff",
+            "memoryLength": 16,
+            "neuralFallback": false,
+            "plan": "respond",
+            "logit": 4.037927,
+            "runnerUp": "Respond to Squad 2 · losses",
+            "runnerUpScore": 4.000784,
+            "replanCount": 1,
+            "orders": [
+              [
+                "sp_a4",
+                "secure",
+                0,
+                6,
+                3.5999999999999996,
+                "sp_a3"
+              ]
+            ]
+          },
+          "side1": {
+            "side": 1,
+            "mode": "fair",
+            "vision": "fair-reports",
+            "tick": 320,
+            "lastReviewTick": 320,
+            "memory": null,
+            "memoryLength": 0,
+            "neuralFallback": false,
+            "plan": "respond",
+            "logit": 66,
+            "runnerUp": "Respond to Squad 2 · pressure",
+            "runnerUpScore": 61,
+            "replanCount": 1,
+            "orders": [
+              [
+                "sp_b1",
+                "secure",
+                0,
+                -6,
+                3.5999999999999996,
+                "sp_b2"
+              ]
+            ]
+          }
+        },
+        "rewound": {
+          "tick": 320,
+          "stateDigest": "5c0d61c907075d9e",
+          "winner": -1,
+          "controlTicks": [
+            13,
+            15
+          ],
+          "points": [
+            0,
+            0
+          ],
+          "setupDigest": "4e115e36b6b248bb",
+          "tape": [
+            {
+              "tick": 21,
+              "group": "sp_a1",
+              "order": "hold"
+            },
+            {
+              "tick": 24,
+              "group": "sp_a1",
+              "order": "release"
+            }
+          ],
+          "side0": {
+            "side": 0,
+            "mode": "neural-v1",
+            "vision": "fair-reports",
+            "tick": 320,
+            "lastReviewTick": 320,
+            "memory": "3e5d5bf5200c22ff",
+            "memoryLength": 16,
+            "neuralFallback": false,
+            "plan": "respond",
+            "logit": 4.037927,
+            "runnerUp": "Respond to Squad 2 · losses",
+            "runnerUpScore": 4.000784,
+            "replanCount": 1,
+            "orders": [
+              [
+                "sp_a4",
+                "secure",
+                0,
+                6,
+                3.5999999999999996,
+                "sp_a3"
+              ]
+            ]
+          },
+          "side1": {
+            "side": 1,
+            "mode": "fair",
+            "vision": "fair-reports",
+            "tick": 320,
+            "lastReviewTick": 320,
+            "memory": null,
+            "memoryLength": 0,
+            "neuralFallback": false,
+            "plan": "respond",
+            "logit": 66,
+            "runnerUp": "Respond to Squad 2 · pressure",
+            "runnerUpScore": 61,
+            "replanCount": 1,
+            "orders": [
+              [
+                "sp_b1",
+                "secure",
+                0,
+                -6,
+                3.5999999999999996,
+                "sp_b2"
+              ]
+            ]
+          }
+        },
+        "portable": {
+          "tick": 320,
+          "stateDigest": "5c0d61c907075d9e",
+          "winner": -1,
+          "controlTicks": [
+            13,
+            15
+          ],
+          "points": [
+            0,
+            0
+          ],
+          "setupDigest": "4e115e36b6b248bb",
+          "tape": [
+            {
+              "tick": 21,
+              "group": "sp_a1",
+              "order": "hold"
+            },
+            {
+              "tick": 24,
+              "group": "sp_a1",
+              "order": "release"
+            }
+          ],
+          "side0": {
+            "side": 0,
+            "mode": "neural-v1",
+            "vision": "fair-reports",
+            "tick": 320,
+            "lastReviewTick": 320,
+            "memory": "3e5d5bf5200c22ff",
+            "memoryLength": 16,
+            "neuralFallback": false,
+            "plan": "respond",
+            "logit": 4.037927,
+            "runnerUp": "Respond to Squad 2 · losses",
+            "runnerUpScore": 4.000784,
+            "replanCount": 1,
+            "orders": [
+              [
+                "sp_a4",
+                "secure",
+                0,
+                6,
+                3.5999999999999996,
+                "sp_a3"
+              ]
+            ]
+          },
+          "side1": {
+            "side": 1,
+            "mode": "fair",
+            "vision": "fair-reports",
+            "tick": 320,
+            "lastReviewTick": 320,
+            "memory": null,
+            "memoryLength": 0,
+            "neuralFallback": false,
+            "plan": "respond",
+            "logit": 66,
+            "runnerUp": "Respond to Squad 2 · pressure",
+            "runnerUpScore": 61,
+            "replanCount": 1,
+            "orders": [
+              [
+                "sp_b1",
+                "secure",
+                0,
+                -6,
+                3.5999999999999996,
+                "sp_b2"
+              ]
+            ]
+          }
+        }
+      },
+      "erasedMemoryControl": {
+        "cutTick": 21,
+        "scannedUntilTick": 320,
+        "reviewsCompared": 3,
+        "firstMemoryChange": {
+          "tick": 120,
+          "liveMemory": "6ae0a3ce8f201069",
+          "erasedMemory": "fa310480e1bb86c2"
+        },
+        "firstScoreChange": {
+          "tick": 320,
+          "liveScore": 4.037927,
+          "erasedScore": 3.971439,
+          "livePlan": "respond",
+          "erasedPlan": "respond",
+          "ordersIdentical": true
+        },
+        "firstPlanChange": null,
+        "firstOrderChange": null,
+        "scoreChangedWithoutOrderChangeTicks": [
+          320
+        ],
+        "scoreChangedWithoutOrderChange": true
+      }
+    },
+    {
+      "id": "v3_district",
+      "seed": 15000000,
+      "weights": {
+        "sha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+        "bytes": 49470,
+        "path": "packages/simulation-core/src/v3/neural/weights.json"
+      },
+      "timeline": {
+        "firstChoiceTick": 20,
+        "lockGroupId": "side0_1",
+        "lockTick": 21,
+        "cutTick": 21,
+        "handBackTick": 24,
+        "targetTick": 1820,
+        "targetKind": "nontrivial-order-or-replan"
+      },
+      "parity": {
+        "allMatched": true,
+        "fairOpponentPreserved": true,
+        "live": {
+          "tick": 1820,
+          "stateDigest": "357f3dde32564588",
+          "winner": -1,
+          "controlTicks": [
+            621,
+            852
+          ],
+          "points": [
+            31,
+            42
+          ],
+          "setupDigest": "9eefeb2432821a70",
+          "tape": [
+            {
+              "tick": 21,
+              "group": "side0_1",
+              "order": "hold"
+            },
+            {
+              "tick": 24,
+              "group": "side0_1",
+              "order": "release"
+            }
+          ],
+          "side0": {
+            "side": 0,
+            "mode": "neural-v1",
+            "vision": "fair-reports",
+            "tick": 1820,
+            "lastReviewTick": 1820,
+            "memory": "34021bc465fd64b4",
+            "memoryLength": 16,
+            "neuralFallback": false,
+            "plan": "counter-shift",
+            "logit": 2.4989,
+            "runnerUp": "Keep current posts · +2 / +1 per second",
+            "runnerUpScore": 2.099979,
+            "replanCount": 2,
+            "orders": [
+              [
+                "side0_1",
+                "secure",
+                3,
+                120,
+                0,
+                ""
+              ]
+            ]
+          },
+          "side1": {
+            "side": 1,
+            "mode": "fair",
+            "vision": "fair-reports",
+            "tick": 1820,
+            "lastReviewTick": 1820,
+            "memory": null,
+            "memoryLength": 0,
+            "neuralFallback": false,
+            "plan": "keep",
+            "logit": 0,
+            "runnerUp": "Keep current posts · +1 / +2 per second",
+            "runnerUpScore": 0,
+            "replanCount": 2,
+            "orders": []
+          }
+        },
+        "restored": {
+          "tick": 1820,
+          "stateDigest": "357f3dde32564588",
+          "winner": -1,
+          "controlTicks": [
+            621,
+            852
+          ],
+          "points": [
+            31,
+            42
+          ],
+          "setupDigest": "9eefeb2432821a70",
+          "tape": [
+            {
+              "tick": 21,
+              "group": "side0_1",
+              "order": "hold"
+            },
+            {
+              "tick": 24,
+              "group": "side0_1",
+              "order": "release"
+            }
+          ],
+          "side0": {
+            "side": 0,
+            "mode": "neural-v1",
+            "vision": "fair-reports",
+            "tick": 1820,
+            "lastReviewTick": 1820,
+            "memory": "34021bc465fd64b4",
+            "memoryLength": 16,
+            "neuralFallback": false,
+            "plan": "counter-shift",
+            "logit": 2.4989,
+            "runnerUp": "Keep current posts · +2 / +1 per second",
+            "runnerUpScore": 2.099979,
+            "replanCount": 2,
+            "orders": [
+              [
+                "side0_1",
+                "secure",
+                3,
+                120,
+                0,
+                ""
+              ]
+            ]
+          },
+          "side1": {
+            "side": 1,
+            "mode": "fair",
+            "vision": "fair-reports",
+            "tick": 1820,
+            "lastReviewTick": 1820,
+            "memory": null,
+            "memoryLength": 0,
+            "neuralFallback": false,
+            "plan": "keep",
+            "logit": 0,
+            "runnerUp": "Keep current posts · +1 / +2 per second",
+            "runnerUpScore": 0,
+            "replanCount": 2,
+            "orders": []
+          }
+        },
+        "rewound": {
+          "tick": 1820,
+          "stateDigest": "357f3dde32564588",
+          "winner": -1,
+          "controlTicks": [
+            621,
+            852
+          ],
+          "points": [
+            31,
+            42
+          ],
+          "setupDigest": "9eefeb2432821a70",
+          "tape": [
+            {
+              "tick": 21,
+              "group": "side0_1",
+              "order": "hold"
+            },
+            {
+              "tick": 24,
+              "group": "side0_1",
+              "order": "release"
+            }
+          ],
+          "side0": {
+            "side": 0,
+            "mode": "neural-v1",
+            "vision": "fair-reports",
+            "tick": 1820,
+            "lastReviewTick": 1820,
+            "memory": "34021bc465fd64b4",
+            "memoryLength": 16,
+            "neuralFallback": false,
+            "plan": "counter-shift",
+            "logit": 2.4989,
+            "runnerUp": "Keep current posts · +2 / +1 per second",
+            "runnerUpScore": 2.099979,
+            "replanCount": 2,
+            "orders": [
+              [
+                "side0_1",
+                "secure",
+                3,
+                120,
+                0,
+                ""
+              ]
+            ]
+          },
+          "side1": {
+            "side": 1,
+            "mode": "fair",
+            "vision": "fair-reports",
+            "tick": 1820,
+            "lastReviewTick": 1820,
+            "memory": null,
+            "memoryLength": 0,
+            "neuralFallback": false,
+            "plan": "keep",
+            "logit": 0,
+            "runnerUp": "Keep current posts · +1 / +2 per second",
+            "runnerUpScore": 0,
+            "replanCount": 2,
+            "orders": []
+          }
+        },
+        "portable": {
+          "tick": 1820,
+          "stateDigest": "357f3dde32564588",
+          "winner": -1,
+          "controlTicks": [
+            621,
+            852
+          ],
+          "points": [
+            31,
+            42
+          ],
+          "setupDigest": "9eefeb2432821a70",
+          "tape": [
+            {
+              "tick": 21,
+              "group": "side0_1",
+              "order": "hold"
+            },
+            {
+              "tick": 24,
+              "group": "side0_1",
+              "order": "release"
+            }
+          ],
+          "side0": {
+            "side": 0,
+            "mode": "neural-v1",
+            "vision": "fair-reports",
+            "tick": 1820,
+            "lastReviewTick": 1820,
+            "memory": "34021bc465fd64b4",
+            "memoryLength": 16,
+            "neuralFallback": false,
+            "plan": "counter-shift",
+            "logit": 2.4989,
+            "runnerUp": "Keep current posts · +2 / +1 per second",
+            "runnerUpScore": 2.099979,
+            "replanCount": 2,
+            "orders": [
+              [
+                "side0_1",
+                "secure",
+                3,
+                120,
+                0,
+                ""
+              ]
+            ]
+          },
+          "side1": {
+            "side": 1,
+            "mode": "fair",
+            "vision": "fair-reports",
+            "tick": 1820,
+            "lastReviewTick": 1820,
+            "memory": null,
+            "memoryLength": 0,
+            "neuralFallback": false,
+            "plan": "keep",
+            "logit": 0,
+            "runnerUp": "Keep current posts · +1 / +2 per second",
+            "runnerUpScore": 0,
+            "replanCount": 2,
+            "orders": []
+          }
+        }
+      },
+      "erasedMemoryControl": {
+        "cutTick": 21,
+        "scannedUntilTick": 1820,
+        "reviewsCompared": 18,
+        "firstMemoryChange": {
+          "tick": 120,
+          "liveMemory": "c8c12c36ade3b6a2",
+          "erasedMemory": "fa310480e1bb86c2"
+        },
+        "firstScoreChange": {
+          "tick": 620,
+          "liveScore": 2.383634,
+          "erasedScore": 2.267716,
+          "livePlan": "keep",
+          "erasedPlan": "keep",
+          "ordersIdentical": true
+        },
+        "firstPlanChange": null,
+        "firstOrderChange": null,
+        "scoreChangedWithoutOrderChangeTicks": [
+          620,
+          720,
+          820,
+          920,
+          1020,
+          1120,
+          1220,
+          1320,
+          1420,
+          1820
+        ],
+        "scoreChangedWithoutOrderChange": true
+      }
+    }
+  ]
+}

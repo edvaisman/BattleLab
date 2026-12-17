@@ -10,7 +10,11 @@ import { loadGame } from '../../apps/web/src/battleSetup.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEIGHTS_PATH = path.resolve(HERE, '../../packages/simulation-core/src/v3/neural/weights.json');
 
-export function getWeightsFingerprint(): { sha256: string; bytes: number; path: string } {
+export function getWeightsFingerprint(): {
+  sha256: string;
+  bytes: number;
+  path: string;
+} {
   const buf = fs.readFileSync(WEIGHTS_PATH);
   return {
     sha256: crypto.createHash('sha256').update(buf).digest('hex'),
@@ -24,6 +28,20 @@ export function assertDevelopmentSeed(seed: number): void {
     Number.isInteger(seed) && seed >= 15_000_000 && seed <= 15_999_999,
     'Use a development seed in 15000000-15999999 (leave 20000000+ test split untouched)',
   );
+}
+
+// Orders with identical tasks and posts can still move to different places.
+type AcceptedOrder = [group: string, task: string, post: number, x: number, z: number, partner: string];
+
+function acceptedOrders(w: BattleSimulation, side: ArmyId): AcceptedOrder[] {
+  const current = w.mission!.current;
+  return current
+    .generalDecision!.sides[side].recipients.filter((r) => r.accepted)
+    .map((r) => {
+      const g = current.groups[r.groupIndex];
+      const partner = w.formations[g.field!.order.partner]?.id ?? '';
+      return [r.groupId, r.task, r.post, g.goalX, g.goalZ, partner];
+    });
 }
 
 export interface SideSnapshotSummary {
@@ -40,7 +58,7 @@ export interface SideSnapshotSummary {
   runnerUp: string;
   runnerUpScore: number;
   replanCount: number;
-  orders: [string, string, number][];
+  orders: AcceptedOrder[];
 }
 
 export interface MatchedTickReport {
@@ -59,7 +77,11 @@ export interface ErasedMemoryControlReport {
   cutTick: number;
   scannedUntilTick: number;
   reviewsCompared: number;
-  firstMemoryChange: { tick: number; liveMemory: string | null; erasedMemory: string | null } | null;
+  firstMemoryChange: {
+    tick: number;
+    liveMemory: string | null;
+    erasedMemory: string | null;
+  } | null;
   firstScoreChange: {
     tick: number;
     liveScore: number;
@@ -68,11 +90,15 @@ export interface ErasedMemoryControlReport {
     erasedPlan: string;
     ordersIdentical: boolean;
   } | null;
-  firstPlanChange: { tick: number; livePlan: string; erasedPlan: string } | null;
+  firstPlanChange: {
+    tick: number;
+    livePlan: string;
+    erasedPlan: string;
+  } | null;
   firstOrderChange: {
     tick: number;
-    liveOrders: [string, string, number][];
-    erasedOrders: [string, string, number][];
+    liveOrders: AcceptedOrder[];
+    erasedOrders: AcceptedOrder[];
   } | null;
   scoreChangedWithoutOrderChangeTicks: number[];
   scoreChangedWithoutOrderChange: boolean;
@@ -94,7 +120,7 @@ function summarizeSide(w: BattleSimulation, side: ArmyId): SideSnapshotSummary {
     runnerUp: d.runnerUp,
     runnerUpScore: d.runnerUpScore,
     replanCount: d.replanCount,
-    orders: d.recipients.filter((r) => r.accepted).map((r) => [r.groupId, r.task, r.post]),
+    orders: acceptedOrders(w, side),
   };
 }
 
@@ -109,7 +135,11 @@ function summarizeWorld(w: BattleSimulation): MatchedTickReport {
     controlTicks: ct,
     points: pts,
     setupDigest: digestState(w.scenario),
-    tape: (w.scenario.mission?.orders ?? []).map((o) => ({ tick: o.tick, group: o.group, order: o.order })),
+    tape: (w.scenario.mission?.orders ?? []).map((o) => ({
+      tick: o.tick,
+      group: o.group,
+      order: o.order,
+    })),
     side0: summarizeSide(w, 0),
     side1: summarizeSide(w, 1),
   };
@@ -135,6 +165,8 @@ export function checkContinuation(id: string, seed: number) {
   const restored = new BattleSimulation(game),
     negative = new BattleSimulation(game);
   restored.resumeMission(snap);
+  assert.throws(() => negative.resumeMission(erased), /Incompatible neural/);
+  erased.mission!.generalDecision!.sides[0].neuralMemory = prior.map(() => 0);
   negative.resumeMission(erased);
   while (live.tick < snap.tick + 2400 && live.winnerArmyId < 0) {
     live.step();
@@ -148,7 +180,7 @@ export function checkContinuation(id: string, seed: number) {
         memory: digestState(d.neuralMemory),
         plan: d.planId,
         logit: d.chosenScore,
-        orders: d.recipients.filter((r) => r.accepted).map((r) => [r.groupId, r.task, r.post]),
+        orders: acceptedOrders(w, 0),
       };
     };
     assert.equal(live.getStateDigest(), restored.getStateDigest(), 'Resume diverged');
@@ -207,7 +239,9 @@ export function checkFullContinuity(id: string, seed: number, through: 'review' 
   assert.equal(restored.getStateDigest(), live.getStateDigest(), 'Immediate resume diverged at cut');
 
   const erasedSnap = structuredClone(snap);
-  delete erasedSnap.mission!.generalDecision!.sides[0].neuralMemory;
+  // Zero an independent, correctly shaped copy. Missing memory is rejected
+  // on a real checkpoint with a known inference, as checked above.
+  erasedSnap.mission!.generalDecision!.sides[0].neuralMemory!.fill(0);
   const negative = new BattleSimulation(structuredClone(live.scenario), true);
   negative.resumeMission(erasedSnap);
 
@@ -278,16 +312,16 @@ export function checkFullContinuity(id: string, seed: number, through: 'review' 
       control.reviewsCompared++;
       const liveMem = digestState(dLive.neuralMemory);
       const negMem = dNeg.neuralMemory ? digestState(dNeg.neuralMemory) : null;
-      const liveOrders = dLive.recipients
-        .filter((r) => r.accepted)
-        .map((r) => [r.groupId, r.task, r.post] as [string, string, number]);
-      const negOrders = dNeg.recipients
-        .filter((r) => r.accepted)
-        .map((r) => [r.groupId, r.task, r.post] as [string, string, number]);
+      const liveOrders = acceptedOrders(live, 0);
+      const negOrders = acceptedOrders(negative, 0);
       const ordersIdentical = JSON.stringify(liveOrders) === JSON.stringify(negOrders);
 
       if (!control.firstMemoryChange && liveMem !== negMem) {
-        control.firstMemoryChange = { tick: live.tick, liveMemory: liveMem, erasedMemory: negMem };
+        control.firstMemoryChange = {
+          tick: live.tick,
+          liveMemory: liveMem,
+          erasedMemory: negMem,
+        };
       }
       if (dLive.chosenScore !== dNeg.chosenScore) {
         if (!control.firstScoreChange) {
@@ -306,10 +340,18 @@ export function checkFullContinuity(id: string, seed: number, through: 'review' 
         }
       }
       if (!control.firstPlanChange && dLive.planId !== dNeg.planId) {
-        control.firstPlanChange = { tick: live.tick, livePlan: dLive.planId, erasedPlan: dNeg.planId };
+        control.firstPlanChange = {
+          tick: live.tick,
+          livePlan: dLive.planId,
+          erasedPlan: dNeg.planId,
+        };
       }
       if (!control.firstOrderChange && !ordersIdentical) {
-        control.firstOrderChange = { tick: live.tick, liveOrders, erasedOrders: negOrders };
+        control.firstOrderChange = {
+          tick: live.tick,
+          liveOrders,
+          erasedOrders: negOrders,
+        };
       }
 
       if (through === 'review') {
