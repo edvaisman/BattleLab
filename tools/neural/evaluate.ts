@@ -99,6 +99,14 @@ for (const { name, ids, pairs, candidate } of selected) {
     .split('\n')
     .map((line) => JSON.parse(line));
   assert.equal(rows.length, ids.length * pairs);
+  if (name === 'same') {
+    const original = readFileSync(join(root, 'same/original.txt'), 'utf8').trimEnd().split('\n');
+    assert.deepEqual(
+      rows.map((r) => [r.id, r.seed, r.games[0].digest].join(' ')),
+      original,
+      'Fair must match the pre-neural #91 baseline',
+    );
+  }
   const results = ids.map((id) => {
     const sample = rows.filter((r) => r.id === id);
     assert.equal(sample.length, pairs);
