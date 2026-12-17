@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Nine continuations after the same opening
+
+[The nine completed tests](benchmarks/v3/chain/freeze/README.md#which-level-helped) cover 1,800 games from 100 Market District seeds in each seat. Both trained levels won 143 of 200 against Fair. A trained General with scripted commanders won 144. Fully scripted play won 119. Changing the General helped on both commander types. Neither commander comparison established a gain. Clearing memory changed the orders in 197 games with no clear overall benefit for either condition. Keep both trained actors optional. The ordinary, mixed and first-transfer comparisons are separate and cannot determine the chosen weights.
+
 ## Matched commander decisions
 
 [Compare two commanders under the same General](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html#commanders). At 26 seconds both copies protect Square A. One commander orders a sweep and the other secures the near edge. Follow formation 6 fifty seconds later and switch sides. These are complete recorded games from the locked test. The first six examples still use ordinary openings and have playable links. [Rebuild the comparison](tools/command-chain/review/README.md#replay-the-same-general-with-two-kinds-of-commander). Keep this offline observer separate from the production game and training inputs.

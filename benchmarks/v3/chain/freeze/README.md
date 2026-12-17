@@ -34,7 +34,34 @@ The [training ledger](training.json) covers 300 updates in four runs with 14,400
 
 The [confirmation](selection.json) ranked eligible self-play candidates on fresh development games. Update 100 of the mixed run, trained from scratch on the first 4,800 games of that run, scored 66.96%. The separate supervised control scored 68.99% and the scripted control 63.89%. Neither was eligible for the self-play slot. The chosen pair used the earlier 20-tick distribution of feedback. [The credit test](credit-impact.json) quantifies why the revised learner also supports feedback at the exact decision boundary. Later runs with that correction did not replace the selected pair. These observations cannot identify the effect of that correction in isolation.
 
-The primary comparison used 100 untouched Market District seeds in both directions with the exact same reserve opening. The pair won 143 of 200 against active Fair, with 69 wins on side A and 74 on B. Its mean point lead was 111.605. The 95% interval resampling complete seed pairs was 65.5% to 77.5%. This meets the declared threshold on this task. Keep conclusions about the two levels separately, the rules hierarchy and generalization open until the secondary controls finish.
+The primary comparison used 100 untouched Market District seeds in both directions with the exact same reserve opening. The pair won 143 of 200 against active Fair, with 69 wins on side A and 74 on B. Its mean point lead was 111.605. The 95% interval resampling complete seed pairs was 65.5% to 77.5%. This meets the declared threshold on this task. The ordinary openings and other boards are separate tests.
+
+## Which level helped?
+
+All [nine sets of game records](locked) use the same tick-20 reserve release and the same 100 seeds, each played from both sides. Both seats switched to the stated players before the next review. The opponent after that switch was active Fair in every game. Here **held** counts only transfers that began outside, then reached the required strength at the receiving objective for twenty consecutive ticks. A formation can do useful work without holding it. There were no draws.
+
+| After the opening | Wins / 200 | Wins on A / B | 95% score interval | Transfers | Held |
+| --- | --- | --- | --- | --- | --- |
+| [Both trained](locked/primary-both.jsonl.gz) | 143 | 69 / 74 | 65.5–77.5% | 669 | 107 |
+| [Trained General, scripted commanders](locked/primary-general.jsonl.gz) | 144 | 70 / 74 | 66.5–77.5% | 815 | 136 |
+| [Scripted General, trained commanders](locked/primary-commanders.jsonl.gz) | 111 | 50 / 61 | 49.5–62% | 754 | 157 |
+| [Both scripted](locked/primary-rules.jsonl.gz) | 119 | 54 / 65 | 52.5–66.5% | 1,182 | 257 |
+| [Imitation only](locked/primary-teacher.jsonl.gz) | 120 | 54 / 66 | 53.5–66% | 1,182 | 307 |
+| [Untrained pair](locked/primary-untrained.jsonl.gz) | 113 | 54 / 59 | 50–63% | 0 | 0 |
+| [Both trained, memory cleared on every decision](locked/primary-memoryless.jsonl.gz) | 138 | 69 / 69 | 62.5–75% | 592 | 81 |
+| [Neural v1](locked/primary-v1.jsonl.gz) | 94 | 45 / 49 | 43.5–50% | 0 | 0 |
+| [Fair mirror](locked/primary-fair.jsonl.gz) | 100 | 50 / 50 | 50–50% | 0 | 0 |
+
+Replacing the scripted General with the trained one gained 12.5 percentage points with scripted commanders (paired 95% interval +4.5 to +20.5) and 16 points with trained commanders (+8.5 to +23). Replacing the scripted commanders with trained ones cost four points with the scripted General (−12 to +4) and half a point with the learned General (−7.5 to +6.5). The evidence for improvement is at the army level on this task. Intervals compare full seed pairs. These secondary checks overlap.
+
+The trained pair scored 12 points above the scripted hierarchy against the common opponent (+3.5 to +20.5). Its advantage over imitation alone was 11.5 points (+4 to +19). Clearing memory changed the orders in 197 games, including 18 wins only with memory and 13 wins only without. The 2.5-point advantage (−3 to +8) is inconclusive. Retain the memory control.
+
+Run from the repository root to compare any two of these commanded starts.
+
+```sh
+cases=benchmarks/v3/chain/freeze/locked
+node --import tsx tools/command-chain/report.ts "$cases/primary-both.jsonl.gz" --compare "$cases/primary-general.jsonl.gz"
+```
 
 ## What the commanders changed
 
