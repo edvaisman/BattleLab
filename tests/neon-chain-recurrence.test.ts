@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  runIntervention,
-  scanGame,
-  syntheticMemoryControl,
-} from '../tools/neon-chain-recurrence/run.js';
+import { runIntervention, scanGame, syntheticMemoryControl } from '../tools/neon-chain-recurrence/run.js';
 
 describe('neon-chain-recurrence', () => {
   it('traces empty starts, nonzero shifts, single-option skips, and decision changes on v3_court 17800000', () => {
@@ -29,6 +25,10 @@ describe('neon-chain-recurrence', () => {
     expect(noop.prefixIdentical).toBe(true);
     expect(noop.digestChanged).toBe(false);
     expect(noop.playerVisible).toBe(false);
+    expect(noop.assignmentChanges).toEqual([]);
+    expect(noop.firstDifferentTick).toBeNull();
+    expect(iv.baseDigest).toBe(base.digest);
+    expect(() => runIntervention('v3_court', 17800000, 0, flip.tick, flip.slot, 99)).toThrow();
   }, 60_000);
 
   it('verifies commander memory flip on neon_lantern_relay 17800002 seat 1', () => {
@@ -46,6 +46,9 @@ describe('neon-chain-recurrence', () => {
     expect(iv.prefixIdentical).toBe(true);
     expect(iv.changedRecipients.length).toBeGreaterThan(0);
     expect(iv.playerVisible).toBe(true);
+    expect(iv.assignmentChanges.some((c) => c.physical && c.id === 'cob_shuttle')).toBe(true);
+    expect(iv.firstDifferentTick).not.toBeNull();
+    expect(iv.firstDifferentTick!).toBeLessThanOrEqual(iv.firstMotionTick!);
   }, 60_000);
 
   it('confirms synthetic known-positive memory shifts logits', () => {

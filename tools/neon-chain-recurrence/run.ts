@@ -7,6 +7,8 @@ import { loadGame } from '../../apps/web/src/battleSetup.js';
 import { guided, guidedSHA } from '../command-chain/guided.js';
 import type { Council } from '../../packages/simulation-core/src/v3/chain/review.js';
 
+import type { Assignment } from '../../packages/simulation-core/src/v3/fieldState.js';
+
 export const SCENARIOS = [
   'neon_salt_plain_standard',
   'neon_lantern_relay',
@@ -60,6 +62,8 @@ export interface InterventionResult {
   prefixDigestAlt: string;
   prefixIdentical: boolean;
   changedRecipients: string[];
+  assignmentChanges: { id: string; physical: boolean; before: Assignment; after: Assignment }[];
+  firstDifferentTick: number | null;
   firstMotionTick: number | null;
   firstMotionGroup: string | null;
   firstMotionDeltaM: number;
@@ -209,7 +213,8 @@ export function runIntervention(
     let normalIndex = -1;
     let normalGoal = '';
     let intervenedGoal = '';
-    let orderSnap: Map<string, string> = new Map();
+    let orderSnap = new Map<string, Assignment>();
+    let interventions = 0;
     const posByTick = new Map<number, Array<{ id: string; x: number; z: number }>>();
 
     const council: Council = {
@@ -217,6 +222,10 @@ export function runIntervention(
       pick(b, slot, duty, units, options, previous) {
         const normal = policy.pick(b, slot, duty, units, options, previous);
         if (b.v.tick === targetTick && slot === targetSlot) {
+          interventions++;
+          assert(
+            Number.isInteger(replacementIndex) && replacementIndex >= 0 && replacementIndex < options.length,
+          );
           normalIndex = normal.index;
           normalGoal = options[normal.index].goal;
           const idx = override ? replacementIndex : normal.index;
@@ -240,20 +249,19 @@ export function runIntervention(
             .filter((f) => f.armyId === seat)
             .map((f) => {
               const o = s.groups[f.index].field!.order;
-              return [
-                f.id,
-                `${o.task}|${o.partner}|${o.method ?? ''}|${o.x.toFixed(1)},${o.z.toFixed(1)}|${o.issuer?.duty ?? ''}|${o.issuer?.tactic ?? ''}`,
-              ];
+              return [f.id, structuredClone(o)];
             }),
         );
       }
-      if (w.tick >= targetTick && w.tick <= targetTick + 400 && (w.tick - targetTick) % 5 === 0) {
+      if (w.tick >= targetTick && w.tick <= targetTick + 400) {
         posByTick.set(
           w.tick,
           w.formations.map((f) => ({ id: f.id, x: f.centroidX, z: f.centroidZ })),
         );
       }
     }
+    assert.equal(interventions, 1, 'the requested choice must have happened once');
+    assert(w.winnerArmyId >= 0 && prefixDigest);
     return {
       prefixDigest,
       normalIndex,
@@ -271,11 +279,26 @@ export function runIntervention(
   const base = runWith(false);
   const alt = runWith(true);
 
-  const changedRecipients: string[] = [];
-  for (const [id, val] of base.orderSnap.entries()) {
-    if (alt.orderSnap.get(id) !== val) changedRecipients.push(id);
+  assert.equal(base.prefixDigest, alt.prefixDigest);
+  assert.equal(base.normalIndex, alt.normalIndex);
+  const assignmentChanges: InterventionResult['assignmentChanges'] = [];
+  for (const [id, before] of base.orderSnap) {
+    const after = alt.orderSnap.get(id)!;
+    const physical =
+      before.task !== after.task ||
+      before.method !== after.method ||
+      before.partner !== after.partner ||
+      before.x !== after.x ||
+      before.z !== after.z;
+    if (
+      physical ||
+      before.issuer?.duty !== after.issuer?.duty ||
+      before.issuer?.tactic !== after.issuer?.tactic
+    )
+      assignmentChanges.push({ id, physical, before, after });
   }
-
+  const changedRecipients = assignmentChanges.map((x) => x.id);
+  let firstDifferentTick: number | null = null;
   let firstMotionTick: number | null = null;
   let firstMotionGroup: string | null = null;
   let firstMotionDeltaM = 0;
@@ -291,6 +314,7 @@ export function runIntervention(
         bestId = bPos[k].id;
       }
     }
+    if (bestD > 0 && firstDifferentTick === null) firstDifferentTick = t;
     if (bestD > 0.05) {
       firstMotionTick = t;
       firstMotionGroup = bestId;
@@ -322,6 +346,8 @@ export function runIntervention(
     prefixDigestAlt: alt.prefixDigest,
     prefixIdentical: base.prefixDigest === alt.prefixDigest && base.prefixDigest.length > 0,
     changedRecipients,
+    assignmentChanges,
+    firstDifferentTick,
     firstMotionTick,
     firstMotionGroup,
     firstMotionDeltaM,
@@ -425,6 +451,15 @@ export function runAll() {
     runIntervention(f.scenario, f.seed, f.seat, f.tick, f.slot, f.freshIndex),
   );
 
+  for (const event of interventions) {
+    const ordinary = rows.find(
+      (r) => r.scenario === event.scenario && r.seat === event.seat && r.seed === event.seed,
+    )!;
+    assert.equal(event.baseDigest, ordinary.digest);
+    assert.notEqual(event.normalIndex, event.intervenedIndex);
+    assert(event.prefixIdentical);
+  }
+
   // Controls
   const first = chosen[0]!;
   const noopControl = runIntervention(
@@ -444,6 +479,15 @@ export function runAll() {
   // Unchanged example: a real decision where fresh.index === normal.index (e.g. tick 20 empty start)
   const unchangedExample = runIntervention('v3_district', 17800000, 0, 20, -1, 1);
 
+  assert(
+    duplicateIdentical &&
+      noopControl.prefixIdentical &&
+      !noopControl.digestChanged &&
+      !noopControl.playerVisible,
+  );
+  assert(
+    syntheticControl.choiceFlipped && unchangedExample.prefixIdentical && !unchangedExample.digestChanged,
+  );
   return {
     weights: guidedSHA,
     games: rows.length,
