@@ -1,0 +1,1829 @@
+{
+  "boards": [
+    "v3_ridge",
+    "neon_salt_plain_standard",
+    "neon_lantern_relay",
+    "v3_district"
+  ],
+  "seeds": [
+    17700000,
+    17700001,
+    17700002,
+    17700003
+  ],
+  "seats": [
+    0,
+    1
+  ],
+  "totals": {
+    "runs": 32,
+    "commanderReviewsTotal": 2622,
+    "oneOptionBypassReviews": 1987,
+    "bypassBreakdown": {
+      "empty": 185,
+      "occupiedKeep": 1789,
+      "occupiedOrders": 13
+    },
+    "multiOptionPickReviews": 635,
+    "multiOptionWithZeroRealChoice": 0,
+    "reviewsWithNoOpOption": 2214,
+    "reviewsSelectingNoOp": 2080,
+    "reviewsWithDuplicateCanonicalOptions": 0,
+    "acceptedRecipientOrdersTotal": 938,
+    "acceptedPeopleTotal": 58955,
+    "tacticsOffered": {
+      "drive": 389,
+      "spread": 588,
+      "combine": 490,
+      "sweep": 81,
+      "continue": 2214,
+      "near": 489,
+      "deploy": 158,
+      "rotate": 130
+    },
+    "tacticsSelected": {
+      "drive": 50,
+      "sweep": 24,
+      "combine": 115,
+      "continue": 2080,
+      "deploy": 59,
+      "spread": 41,
+      "near": 133,
+      "rotate": 120
+    },
+    "neverOfferedTactics": [
+      "search"
+    ],
+    "neverSelectedTactics": [
+      "search"
+    ],
+    "acceptedTasks": {
+      "secure": 538,
+      "wing": 126,
+      "support": 34,
+      "relieve": 120,
+      "rally": 120
+    },
+    "acceptedMethods": {
+      "push": 108,
+      "sweep": 112,
+      "cover": 34,
+      "brace": 42,
+      "none": 202,
+      "anchor": 234,
+      "rest": 120,
+      "paired": 86
+    },
+    "neverUsedMethods": [
+      "screen"
+    ],
+    "alternateOptionPairDiffs": {
+      "totalAlternatePairs": 1917,
+      "identicalCanonicalBundles": 0,
+      "pureMethodOnlyEquivalentTargetPairs": 0,
+      "pureTargetOnlySameMethodPairs": 63,
+      "coupledMethodAndTargetPairs": 1221,
+      "addedOrDroppedOrderOnlyPairs": 633
+    },
+    "byRole": {
+      "guard": {
+        "key": "guard",
+        "acceptedOrders": 99,
+        "peopleOrderedTotal": 19777,
+        "tasks": {
+          "secure": 85,
+          "wing": 10,
+          "relieve": 2,
+          "rally": 2
+        },
+        "methods": {
+          "push": 27,
+          "brace": 42,
+          "none": 11,
+          "sweep": 10,
+          "anchor": 7,
+          "rest": 2
+        },
+        "distinctMethodsOfferedInReviews": [
+          "anchor",
+          "brace",
+          "none",
+          "push",
+          "rest",
+          "sweep"
+        ],
+        "distinctTasksOfferedInReviews": [
+          "rally",
+          "relieve",
+          "secure",
+          "wing"
+        ],
+        "reviewsWherePresent": 284,
+        "reviewsWithMethodChoice": 157,
+        "reviewsWithEquivalentTargetMethodChoice": 2
+      },
+      "relay": {
+        "key": "relay",
+        "acceptedOrders": 34,
+        "peopleOrderedTotal": 6800,
+        "tasks": {
+          "support": 34
+        },
+        "methods": {
+          "cover": 34
+        },
+        "distinctMethodsOfferedInReviews": [
+          "cover",
+          "none"
+        ],
+        "distinctTasksOfferedInReviews": [
+          "support"
+        ],
+        "reviewsWherePresent": 108,
+        "reviewsWithMethodChoice": 4,
+        "reviewsWithEquivalentTargetMethodChoice": 0
+      },
+      "team": {
+        "key": "team",
+        "acceptedOrders": 772,
+        "peopleOrderedTotal": 29086,
+        "tasks": {
+          "secure": 453,
+          "wing": 83,
+          "relieve": 118,
+          "rally": 118
+        },
+        "methods": {
+          "anchor": 227,
+          "sweep": 69,
+          "none": 191,
+          "rest": 118,
+          "paired": 86,
+          "push": 81
+        },
+        "distinctMethodsOfferedInReviews": [
+          "anchor",
+          "none",
+          "paired",
+          "push",
+          "rest",
+          "sweep"
+        ],
+        "distinctTasksOfferedInReviews": [
+          "rally",
+          "relieve",
+          "secure",
+          "wing"
+        ],
+        "reviewsWherePresent": 2208,
+        "reviewsWithMethodChoice": 1017,
+        "reviewsWithEquivalentTargetMethodChoice": 111
+      },
+      "warden": {
+        "key": "warden",
+        "acceptedOrders": 33,
+        "peopleOrderedTotal": 3292,
+        "tasks": {
+          "wing": 33
+        },
+        "methods": {
+          "sweep": 33
+        },
+        "distinctMethodsOfferedInReviews": [
+          "sweep"
+        ],
+        "distinctTasksOfferedInReviews": [
+          "wing"
+        ],
+        "reviewsWherePresent": 112,
+        "reviewsWithMethodChoice": 0,
+        "reviewsWithEquivalentTargetMethodChoice": 0
+      }
+    },
+    "byDrill": {
+      "bold": {
+        "key": "bold",
+        "acceptedOrders": 16,
+        "peopleOrderedTotal": 710,
+        "tasks": {
+          "secure": 13,
+          "wing": 2,
+          "rally": 1
+        },
+        "methods": {
+          "push": 4,
+          "anchor": 8,
+          "none": 3,
+          "rest": 1
+        },
+        "distinctMethodsOfferedInReviews": [
+          "anchor",
+          "none",
+          "push",
+          "rest",
+          "sweep"
+        ],
+        "distinctTasksOfferedInReviews": [
+          "rally",
+          "secure",
+          "wing"
+        ],
+        "reviewsWherePresent": 27,
+        "reviewsWithMethodChoice": 21,
+        "reviewsWithEquivalentTargetMethodChoice": 0
+      },
+      "close": {
+        "key": "close",
+        "acceptedOrders": 69,
+        "peopleOrderedTotal": 11594,
+        "tasks": {
+          "secure": 53,
+          "wing": 9,
+          "relieve": 5,
+          "rally": 2
+        },
+        "methods": {
+          "none": 18,
+          "sweep": 6,
+          "brace": 21,
+          "push": 9,
+          "anchor": 13,
+          "rest": 2
+        },
+        "distinctMethodsOfferedInReviews": [
+          "anchor",
+          "brace",
+          "none",
+          "push",
+          "rest",
+          "sweep"
+        ],
+        "distinctTasksOfferedInReviews": [
+          "rally",
+          "relieve",
+          "secure",
+          "wing"
+        ],
+        "reviewsWherePresent": 161,
+        "reviewsWithMethodChoice": 102,
+        "reviewsWithEquivalentTargetMethodChoice": 11
+      },
+      "flexible": {
+        "key": "flexible",
+        "acceptedOrders": 111,
+        "peopleOrderedTotal": 18881,
+        "tasks": {
+          "secure": 40,
+          "wing": 37,
+          "support": 34
+        },
+        "methods": {
+          "push": 18,
+          "sweep": 37,
+          "cover": 34,
+          "brace": 21,
+          "anchor": 1
+        },
+        "distinctMethodsOfferedInReviews": [
+          "anchor",
+          "brace",
+          "cover",
+          "none",
+          "push",
+          "sweep"
+        ],
+        "distinctTasksOfferedInReviews": [
+          "secure",
+          "support",
+          "wing"
+        ],
+        "reviewsWherePresent": 370,
+        "reviewsWithMethodChoice": 76,
+        "reviewsWithEquivalentTargetMethodChoice": 4
+      },
+      "pairs": {
+        "key": "pairs",
+        "acceptedOrders": 742,
+        "peopleOrderedTotal": 27770,
+        "tasks": {
+          "secure": 432,
+          "wing": 78,
+          "relieve": 115,
+          "rally": 117
+        },
+        "methods": {
+          "anchor": 212,
+          "sweep": 69,
+          "none": 181,
+          "rest": 117,
+          "paired": 86,
+          "push": 77
+        },
+        "distinctMethodsOfferedInReviews": [
+          "anchor",
+          "none",
+          "paired",
+          "push",
+          "rest",
+          "sweep"
+        ],
+        "distinctTasksOfferedInReviews": [
+          "rally",
+          "relieve",
+          "secure",
+          "wing"
+        ],
+        "reviewsWherePresent": 2154,
+        "reviewsWithMethodChoice": 979,
+        "reviewsWithEquivalentTargetMethodChoice": 98
+      }
+    },
+    "byEquipment": {
+      "foot+shield+ranged": {
+        "key": "foot+shield+ranged",
+        "acceptedOrders": 99,
+        "peopleOrderedTotal": 19777,
+        "tasks": {
+          "secure": 85,
+          "wing": 10,
+          "relieve": 2,
+          "rally": 2
+        },
+        "methods": {
+          "push": 27,
+          "brace": 42,
+          "none": 11,
+          "sweep": 10,
+          "anchor": 7,
+          "rest": 2
+        },
+        "distinctMethodsOfferedInReviews": [
+          "anchor",
+          "brace",
+          "none",
+          "push",
+          "rest",
+          "sweep"
+        ],
+        "distinctTasksOfferedInReviews": [
+          "rally",
+          "relieve",
+          "secure",
+          "wing"
+        ],
+        "reviewsWherePresent": 284,
+        "reviewsWithMethodChoice": 157,
+        "reviewsWithEquivalentTargetMethodChoice": 2
+      },
+      "foot+unshielded+ranged": {
+        "key": "foot+unshielded+ranged",
+        "acceptedOrders": 806,
+        "peopleOrderedTotal": 35886,
+        "tasks": {
+          "support": 34,
+          "secure": 453,
+          "wing": 83,
+          "relieve": 118,
+          "rally": 118
+        },
+        "methods": {
+          "cover": 34,
+          "anchor": 227,
+          "sweep": 69,
+          "none": 191,
+          "rest": 118,
+          "paired": 86,
+          "push": 81
+        },
+        "distinctMethodsOfferedInReviews": [
+          "anchor",
+          "cover",
+          "none",
+          "paired",
+          "push",
+          "rest",
+          "sweep"
+        ],
+        "distinctTasksOfferedInReviews": [
+          "rally",
+          "relieve",
+          "secure",
+          "support",
+          "wing"
+        ],
+        "reviewsWherePresent": 2316,
+        "reviewsWithMethodChoice": 1021,
+        "reviewsWithEquivalentTargetMethodChoice": 111
+      },
+      "mounted+unshielded+ranged": {
+        "key": "mounted+unshielded+ranged",
+        "acceptedOrders": 33,
+        "peopleOrderedTotal": 3292,
+        "tasks": {
+          "wing": 33
+        },
+        "methods": {
+          "sweep": 33
+        },
+        "distinctMethodsOfferedInReviews": [
+          "sweep"
+        ],
+        "distinctTasksOfferedInReviews": [
+          "wing"
+        ],
+        "reviewsWherePresent": 112,
+        "reviewsWithMethodChoice": 0,
+        "reviewsWithEquivalentTargetMethodChoice": 0
+      }
+    }
+  },
+  "witnesses": {
+    "noOpChoiceExamples": [
+      {
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tick": 20,
+        "slot": 1,
+        "post": 0,
+        "duty": "continue",
+        "memberCount": 6,
+        "memberPeople": 1000,
+        "bypassedPick": false,
+        "choices": 6,
+        "distinctCanonicalChoices": 6,
+        "hasDuplicateCanonical": false,
+        "hasNoOpOption": true,
+        "selectedIndex": 5,
+        "selectedTactic": "sweep",
+        "selectedCanonicalKey": "8:6:wing:0:sweep:-4.1,-71.4:0|11:9:wing:0:sweep:20.4,-71.4:0",
+        "selectedIsNoOp": false,
+        "acceptedRecipients": 2,
+        "options": [
+          {
+            "index": 0,
+            "tactic": "continue",
+            "goal": "Continue current orders",
+            "score": 0,
+            "canonicalKey": "NOOP",
+            "isNoOp": true,
+            "orderCount": 0,
+            "methods": [],
+            "tasks": []
+          },
+          {
+            "index": 1,
+            "tactic": "near",
+            "goal": "Hold the near edge",
+            "score": -2,
+            "canonicalKey": "6:-1:secure:0:anchor:-14.3,-23:0|7:6:support:0:cover:-8.6,-5.8:0|8:6:wing:0:sweep:-4.1,-19.9:0|9:-1:secure:0:anchor:2.9,-23:0|10:9:support:0:cover:8.6,-5.8:0|11:9:wing:0:sweep:20.4,-19.9:0",
+            "isNoOp": false,
+            "orderCount": 6,
+            "methods": [
+              "anchor",
+              "cover",
+              "sweep"
+            ],
+            "tasks": [
+              "secure",
+              "support",
+              "wing"
+            ]
+          },
+          {
+            "index": 2,
+            "tactic": "drive",
+            "goal": "Drive through the center",
+            "score": -4,
+            "canonicalKey": "6:-1:secure:0:push:-6.9,-81.5:0|7:6:support:0:cover:-4.2,-51.9:0|8:6:wing:0:sweep:-4.1,-71.4:0|9:-1:secure:0:push:1.4,-81.5:0|10:9:support:0:cover:4.2,-51.9:0|11:9:wing:0:sweep:20.4,-71.4:0",
+            "isNoOp": false,
+            "orderCount": 6,
+            "methods": [
+              "cover",
+              "push",
+              "sweep"
+            ],
+            "tasks": [
+              "secure",
+              "support",
+              "wing"
+            ]
+          },
+          {
+            "index": 3,
+            "tactic": "spread",
+            "goal": "Use the full frontage",
+            "score": -7,
+            "canonicalKey": "6:9:wing:0:sweep:-20.4,-55.8:0|7:6:support:0:cover:-12.2,-26.1:0|8:6:wing:0:sweep:-4.1,-71.4:0|9:6:wing:0:sweep:4.1,-55.8:0|10:9:support:0:cover:12.2,-26.1:0|11:9:wing:0:sweep:20.4,-71.4:0",
+            "isNoOp": false,
+            "orderCount": 6,
+            "methods": [
+              "cover",
+              "sweep"
+            ],
+            "tasks": [
+              "support",
+              "wing"
+            ]
+          },
+          {
+            "index": 4,
+            "tactic": "combine",
+            "goal": "Coordinate by equipment",
+            "score": -1,
+            "canonicalKey": "6:-1:secure:0:brace:-14.3,-66.7:0|7:6:support:0:cover:-8.6,-26.1:0|8:6:wing:0:sweep:-4.1,-71.4:0|9:-1:secure:0:brace:2.9,-66.7:0|10:9:support:0:cover:8.6,-26.1:0|11:9:wing:0:sweep:20.4,-71.4:0",
+            "isNoOp": false,
+            "orderCount": 6,
+            "methods": [
+              "brace",
+              "cover",
+              "sweep"
+            ],
+            "tasks": [
+              "secure",
+              "support",
+              "wing"
+            ]
+          },
+          {
+            "index": 5,
+            "tactic": "sweep",
+            "goal": "Move the wing while the center holds",
+            "score": 7,
+            "canonicalKey": "8:6:wing:0:sweep:-4.1,-71.4:0|11:9:wing:0:sweep:20.4,-71.4:0",
+            "isNoOp": false,
+            "orderCount": 2,
+            "methods": [
+              "sweep"
+            ],
+            "tasks": [
+              "wing"
+            ]
+          }
+        ],
+        "runnerUpDiffKinds": {
+          "identical": 0,
+          "method_only_equivalent_target": 0,
+          "target_only_same_method": 0,
+          "coupled_method_and_target": 0,
+          "added_or_dropped_order": 2
+        }
+      },
+      {
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tick": 20,
+        "slot": 2,
+        "post": 0,
+        "duty": "continue",
+        "memberCount": 5,
+        "memberPeople": 800,
+        "bypassedPick": false,
+        "choices": 6,
+        "distinctCanonicalChoices": 6,
+        "hasDuplicateCanonical": false,
+        "hasNoOpOption": true,
+        "selectedIndex": 5,
+        "selectedTactic": "sweep",
+        "selectedCanonicalKey": "14:12:wing:0:sweep:35.4,-71.4:0|17:12:wing:0:sweep:54.9,-71.4:0",
+        "selectedIsNoOp": false,
+        "acceptedRecipients": 2,
+        "options": [
+          {
+            "index": 0,
+            "tactic": "continue",
+            "goal": "Continue current orders",
+            "score": 0,
+            "canonicalKey": "NOOP",
+            "isNoOp": true,
+            "orderCount": 0,
+            "methods": [],
+            "tasks": []
+          },
+          {
+            "index": 1,
+            "tactic": "near",
+            "goal": "Hold the near edge",
+            "score": -2,
+            "canonicalKey": "12:-1:secure:0:anchor:21.6,-23:0|13:12:support:0:cover:28.5,-5.8:0|14:12:wing:0:sweep:35.4,-19.9:0|16:12:support:0:cover:42.2,-5.8:0|17:12:wing:0:sweep:54.9,-19.9:0",
+            "isNoOp": false,
+            "orderCount": 5,
+            "methods": [
+              "anchor",
+              "cover",
+              "sweep"
+            ],
+            "tasks": [
+              "secure",
+              "support",
+              "wing"
+            ]
+          },
+          {
+            "index": 2,
+            "tactic": "drive",
+            "goal": "Drive through the center",
+            "score": -4,
+            "canonicalKey": "12:-1:secure:0:push:28.7,-81.5:0|13:12:support:0:cover:32,-51.9:0|14:12:wing:0:sweep:35.4,-71.4:0|16:12:support:0:cover:38.7,-51.9:0|17:12:wing:0:sweep:54.9,-71.4:0",
+            "isNoOp": false,
+            "orderCount": 5,
+            "methods": [
+              "cover",
+              "push",
+              "sweep"
+            ],
+            "tasks": [
+              "secure",
+              "support",
+              "wing"
+            ]
+          },
+          {
+            "index": 3,
+            "tactic": "spread",
+            "goal": "Use the full frontage",
+            "score": -7,
+            "canonicalKey": "12:-1:wing:0:sweep:15.8,-55.8:0|13:12:support:0:cover:25.6,-26.1:0|14:12:wing:0:sweep:35.4,-71.4:0|16:12:support:0:cover:45.1,-26.1:0|17:12:wing:0:sweep:54.9,-71.4:0",
+            "isNoOp": false,
+            "orderCount": 5,
+            "methods": [
+              "cover",
+              "sweep"
+            ],
+            "tasks": [
+              "support",
+              "wing"
+            ]
+          },
+          {
+            "index": 4,
+            "tactic": "combine",
+            "goal": "Coordinate by equipment",
+            "score": -1,
+            "canonicalKey": "12:-1:secure:0:brace:21.6,-66.7:0|13:12:support:0:cover:28.5,-26.1:0|14:12:wing:0:sweep:35.4,-71.4:0|16:12:support:0:cover:42.2,-26.1:0|17:12:wing:0:sweep:54.9,-71.4:0",
+            "isNoOp": false,
+            "orderCount": 5,
+            "methods": [
+              "brace",
+              "cover",
+              "sweep"
+            ],
+            "tasks": [
+              "secure",
+              "support",
+              "wing"
+            ]
+          },
+          {
+            "index": 5,
+            "tactic": "sweep",
+            "goal": "Move the wing while the center holds",
+            "score": 7,
+            "canonicalKey": "14:12:wing:0:sweep:35.4,-71.4:0|17:12:wing:0:sweep:54.9,-71.4:0",
+            "isNoOp": false,
+            "orderCount": 2,
+            "methods": [
+              "sweep"
+            ],
+            "tasks": [
+              "wing"
+            ]
+          }
+        ],
+        "runnerUpDiffKinds": {
+          "identical": 0,
+          "method_only_equivalent_target": 0,
+          "target_only_same_method": 0,
+          "coupled_method_and_target": 0,
+          "added_or_dropped_order": 2
+        }
+      },
+      {
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tick": 2020,
+        "slot": 0,
+        "post": 0,
+        "duty": "continue",
+        "memberCount": 6,
+        "memberPeople": 991,
+        "bypassedPick": false,
+        "choices": 5,
+        "distinctCanonicalChoices": 5,
+        "hasDuplicateCanonical": false,
+        "hasNoOpOption": true,
+        "selectedIndex": 0,
+        "selectedTactic": "continue",
+        "selectedCanonicalKey": "NOOP",
+        "selectedIsNoOp": true,
+        "acceptedRecipients": 0,
+        "options": [
+          {
+            "index": 0,
+            "tactic": "continue",
+            "goal": "Continue current orders",
+            "score": 0,
+            "canonicalKey": "NOOP",
+            "isNoOp": true,
+            "orderCount": 0,
+            "methods": [],
+            "tasks": []
+          },
+          {
+            "index": 1,
+            "tactic": "near",
+            "goal": "Hold the near edge",
+            "score": -2,
+            "canonicalKey": "1:0:support:0:cover:-43.9,-5.8:0|4:0:support:0:cover:-26.8,-5.8:0",
+            "isNoOp": false,
+            "orderCount": 2,
+            "methods": [
+              "cover"
+            ],
+            "tasks": [
+              "support"
+            ]
+          },
+          {
+            "index": 2,
+            "tactic": "drive",
+            "goal": "Drive through the center",
+            "score": -4,
+            "canonicalKey": "1:0:support:0:cover:-39.5,-51.9:0|4:0:support:0:cover:-31.2,-51.9:0",
+            "isNoOp": false,
+            "orderCount": 2,
+            "methods": [
+              "cover"
+            ],
+            "tasks": [
+              "support"
+            ]
+          },
+          {
+            "index": 3,
+            "tactic": "spread",
+            "goal": "Use the full frontage",
+            "score": -7,
+            "canonicalKey": "1:0:support:0:cover:-47.6,-26.1:0|4:0:support:0:cover:-23.1,-26.1:0",
+            "isNoOp": false,
+            "orderCount": 2,
+            "methods": [
+              "cover"
+            ],
+            "tasks": [
+              "support"
+            ]
+          },
+          {
+            "index": 4,
+            "tactic": "combine",
+            "goal": "Coordinate by equipment",
+            "score": -1,
+            "canonicalKey": "1:0:support:0:cover:-43.9,-26.1:0|4:0:support:0:cover:-26.8,-26.1:0",
+            "isNoOp": false,
+            "orderCount": 2,
+            "methods": [
+              "cover"
+            ],
+            "tasks": [
+              "support"
+            ]
+          }
+        ],
+        "runnerUpDiffKinds": {
+          "identical": 0,
+          "method_only_equivalent_target": 0,
+          "target_only_same_method": 0,
+          "coupled_method_and_target": 0,
+          "added_or_dropped_order": 2
+        }
+      },
+      {
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 1,
+        "tick": 20,
+        "slot": 1,
+        "post": 0,
+        "duty": "deploy",
+        "memberCount": 3,
+        "memberPeople": 600,
+        "bypassedPick": false,
+        "choices": 5,
+        "distinctCanonicalChoices": 5,
+        "hasDuplicateCanonical": false,
+        "hasNoOpOption": true,
+        "selectedIndex": 0,
+        "selectedTactic": "continue",
+        "selectedCanonicalKey": "NOOP",
+        "selectedIsNoOp": true,
+        "acceptedRecipients": 0,
+        "options": [
+          {
+            "index": 0,
+            "tactic": "continue",
+            "goal": "Continue current orders",
+            "score": 0,
+            "canonicalKey": "NOOP",
+            "isNoOp": true,
+            "orderCount": 0,
+            "methods": [],
+            "tasks": []
+          },
+          {
+            "index": 1,
+            "tactic": "near",
+            "goal": "Hold the near edge",
+            "score": -2,
+            "canonicalKey": "20:-1:secure:0:anchor:-11.4,-23:0|21:-1:secure:0:anchor:0,-23:0|22:-1:secure:0:anchor:11.4,-23:0",
+            "isNoOp": false,
+            "orderCount": 3,
+            "methods": [
+              "anchor"
+            ],
+            "tasks": [
+              "secure"
+            ]
+          },
+          {
+            "index": 2,
+            "tactic": "drive",
+            "goal": "Drive through the center",
+            "score": -4,
+            "canonicalKey": "20:-1:secure:0:push:-5.5,-81.5:0|21:-1:secure:0:push:0,-81.5:0|22:-1:secure:0:push:5.5,-81.5:0",
+            "isNoOp": false,
+            "orderCount": 3,
+            "methods": [
+              "push"
+            ],
+            "tasks": [
+              "secure"
+            ]
+          },
+          {
+            "index": 3,
+            "tactic": "spread",
+            "goal": "Use the full frontage",
+            "score": -7,
+            "canonicalKey": "20:21:wing:0:sweep:-16.3,-55.8:0|21:20:wing:0:sweep:0,-55.8:0|22:21:wing:0:sweep:16.3,-55.8:0",
+            "isNoOp": false,
+            "orderCount": 3,
+            "methods": [
+              "sweep"
+            ],
+            "tasks": [
+              "wing"
+            ]
+          },
+          {
+            "index": 4,
+            "tactic": "combine",
+            "goal": "Coordinate by equipment",
+            "score": -1,
+            "canonicalKey": "20:-1:secure:0:brace:-11.4,-66.7:0|21:-1:secure:0:brace:0,-66.7:0|22:-1:secure:0:brace:11.4,-66.7:0",
+            "isNoOp": false,
+            "orderCount": 3,
+            "methods": [
+              "brace"
+            ],
+            "tasks": [
+              "secure"
+            ]
+          }
+        ],
+        "runnerUpDiffKinds": {
+          "identical": 0,
+          "method_only_equivalent_target": 0,
+          "target_only_same_method": 0,
+          "coupled_method_and_target": 0,
+          "added_or_dropped_order": 3
+        }
+      },
+      {
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 1,
+        "tick": 20,
+        "slot": 2,
+        "post": 0,
+        "duty": "deploy",
+        "memberCount": 3,
+        "memberPeople": 600,
+        "bypassedPick": false,
+        "choices": 5,
+        "distinctCanonicalChoices": 5,
+        "hasDuplicateCanonical": false,
+        "hasNoOpOption": true,
+        "selectedIndex": 0,
+        "selectedTactic": "continue",
+        "selectedCanonicalKey": "NOOP",
+        "selectedIsNoOp": true,
+        "acceptedRecipients": 0,
+        "options": [
+          {
+            "index": 0,
+            "tactic": "continue",
+            "goal": "Continue current orders",
+            "score": 0,
+            "canonicalKey": "NOOP",
+            "isNoOp": true,
+            "orderCount": 0,
+            "methods": [],
+            "tasks": []
+          },
+          {
+            "index": 1,
+            "tactic": "near",
+            "goal": "Hold the near edge",
+            "score": -2,
+            "canonicalKey": "23:-1:secure:0:anchor:23.9,-23:0|24:-1:secure:0:anchor:35.4,-23:0|25:-1:secure:0:anchor:46.8,-23:0",
+            "isNoOp": false,
+            "orderCount": 3,
+            "methods": [
+              "anchor"
+            ],
+            "tasks": [
+              "secure"
+            ]
+          },
+          {
+            "index": 2,
+            "tactic": "drive",
+            "goal": "Drive through the center",
+            "score": -4,
+            "canonicalKey": "23:-1:secure:0:push:29.8,-81.5:0|24:-1:secure:0:push:35.4,-81.5:0|25:-1:secure:0:push:40.9,-81.5:0",
+            "isNoOp": false,
+            "orderCount": 3,
+            "methods": [
+              "push"
+            ],
+            "tasks": [
+              "secure"
+            ]
+          },
+          {
+            "index": 3,
+            "tactic": "spread",
+            "goal": "Use the full frontage",
+            "score": -7,
+            "canonicalKey": "23:24:wing:0:sweep:19.1,-55.8:0|24:23:wing:0:sweep:35.4,-55.8:0|25:24:wing:0:sweep:51.7,-55.8:0",
+            "isNoOp": false,
+            "orderCount": 3,
+            "methods": [
+              "sweep"
+            ],
+            "tasks": [
+              "wing"
+            ]
+          },
+          {
+            "index": 4,
+            "tactic": "combine",
+            "goal": "Coordinate by equipment",
+            "score": -1,
+            "canonicalKey": "23:-1:secure:0:brace:23.9,-66.7:0|24:-1:secure:0:brace:35.4,-66.7:0|25:-1:secure:0:brace:46.8,-66.7:0",
+            "isNoOp": false,
+            "orderCount": 3,
+            "methods": [
+              "brace"
+            ],
+            "tasks": [
+              "secure"
+            ]
+          }
+        ],
+        "runnerUpDiffKinds": {
+          "identical": 0,
+          "method_only_equivalent_target": 0,
+          "target_only_same_method": 0,
+          "coupled_method_and_target": 0,
+          "added_or_dropped_order": 3
+        }
+      }
+    ],
+    "oneOptionBypassExamples": [
+      {
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tick": 120,
+        "slot": 1,
+        "post": 0,
+        "duty": "continue",
+        "memberCount": 6,
+        "memberPeople": 1000,
+        "bypassedPick": true,
+        "choices": 1,
+        "distinctCanonicalChoices": 1,
+        "hasDuplicateCanonical": false,
+        "hasNoOpOption": true,
+        "selectedIndex": 0,
+        "selectedTactic": "continue",
+        "selectedCanonicalKey": "NOOP",
+        "selectedIsNoOp": true,
+        "acceptedRecipients": 0,
+        "options": [
+          {
+            "index": 0,
+            "tactic": "continue",
+            "goal": "Continue current orders",
+            "score": 0,
+            "canonicalKey": "NOOP",
+            "isNoOp": true,
+            "orderCount": 0,
+            "methods": [],
+            "tasks": []
+          }
+        ],
+        "runnerUpDiffKinds": {
+          "identical": 0,
+          "method_only_equivalent_target": 0,
+          "target_only_same_method": 0,
+          "coupled_method_and_target": 0,
+          "added_or_dropped_order": 0
+        }
+      },
+      {
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tick": 120,
+        "slot": 2,
+        "post": 0,
+        "duty": "continue",
+        "memberCount": 5,
+        "memberPeople": 800,
+        "bypassedPick": true,
+        "choices": 1,
+        "distinctCanonicalChoices": 1,
+        "hasDuplicateCanonical": false,
+        "hasNoOpOption": true,
+        "selectedIndex": 0,
+        "selectedTactic": "continue",
+        "selectedCanonicalKey": "NOOP",
+        "selectedIsNoOp": true,
+        "acceptedRecipients": 0,
+        "options": [
+          {
+            "index": 0,
+            "tactic": "continue",
+            "goal": "Continue current orders",
+            "score": 0,
+            "canonicalKey": "NOOP",
+            "isNoOp": true,
+            "orderCount": 0,
+            "methods": [],
+            "tasks": []
+          }
+        ],
+        "runnerUpDiffKinds": {
+          "identical": 0,
+          "method_only_equivalent_target": 0,
+          "target_only_same_method": 0,
+          "coupled_method_and_target": 0,
+          "added_or_dropped_order": 0
+        }
+      },
+      {
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tick": 220,
+        "slot": 1,
+        "post": 0,
+        "duty": "continue",
+        "memberCount": 6,
+        "memberPeople": 1000,
+        "bypassedPick": true,
+        "choices": 1,
+        "distinctCanonicalChoices": 1,
+        "hasDuplicateCanonical": false,
+        "hasNoOpOption": true,
+        "selectedIndex": 0,
+        "selectedTactic": "continue",
+        "selectedCanonicalKey": "NOOP",
+        "selectedIsNoOp": true,
+        "acceptedRecipients": 0,
+        "options": [
+          {
+            "index": 0,
+            "tactic": "continue",
+            "goal": "Continue current orders",
+            "score": 0,
+            "canonicalKey": "NOOP",
+            "isNoOp": true,
+            "orderCount": 0,
+            "methods": [],
+            "tasks": []
+          }
+        ],
+        "runnerUpDiffKinds": {
+          "identical": 0,
+          "method_only_equivalent_target": 0,
+          "target_only_same_method": 0,
+          "coupled_method_and_target": 0,
+          "added_or_dropped_order": 0
+        }
+      },
+      {
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tick": 220,
+        "slot": 2,
+        "post": 0,
+        "duty": "continue",
+        "memberCount": 5,
+        "memberPeople": 800,
+        "bypassedPick": true,
+        "choices": 1,
+        "distinctCanonicalChoices": 1,
+        "hasDuplicateCanonical": false,
+        "hasNoOpOption": true,
+        "selectedIndex": 0,
+        "selectedTactic": "continue",
+        "selectedCanonicalKey": "NOOP",
+        "selectedIsNoOp": true,
+        "acceptedRecipients": 0,
+        "options": [
+          {
+            "index": 0,
+            "tactic": "continue",
+            "goal": "Continue current orders",
+            "score": 0,
+            "canonicalKey": "NOOP",
+            "isNoOp": true,
+            "orderCount": 0,
+            "methods": [],
+            "tasks": []
+          }
+        ],
+        "runnerUpDiffKinds": {
+          "identical": 0,
+          "method_only_equivalent_target": 0,
+          "target_only_same_method": 0,
+          "coupled_method_and_target": 0,
+          "added_or_dropped_order": 0
+        }
+      },
+      {
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tick": 320,
+        "slot": 0,
+        "post": 0,
+        "duty": "continue",
+        "memberCount": 7,
+        "memberPeople": 1200,
+        "bypassedPick": true,
+        "choices": 1,
+        "distinctCanonicalChoices": 1,
+        "hasDuplicateCanonical": false,
+        "hasNoOpOption": true,
+        "selectedIndex": 0,
+        "selectedTactic": "continue",
+        "selectedCanonicalKey": "NOOP",
+        "selectedIsNoOp": true,
+        "acceptedRecipients": 0,
+        "options": [
+          {
+            "index": 0,
+            "tactic": "continue",
+            "goal": "Continue current orders",
+            "score": 0,
+            "canonicalKey": "NOOP",
+            "isNoOp": true,
+            "orderCount": 0,
+            "methods": [],
+            "tasks": []
+          }
+        ],
+        "runnerUpDiffKinds": {
+          "identical": 0,
+          "method_only_equivalent_target": 0,
+          "target_only_same_method": 0,
+          "coupled_method_and_target": 0,
+          "added_or_dropped_order": 0
+        }
+      }
+    ],
+    "duplicateCanonicalExamples": [],
+    "sameNameDifferentBundleExamples": [
+      {
+        "tactic": "drive",
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tickA": 20,
+        "keyA": "0:-1:secure:0:push:-42,-81.5:0|2:0:wing:0:sweep:-45.1,-71.4:0|3:-1:secure:0:push:-35.4,-81.5:0|4:3:support:0:cover:-32,-51.9:0|5:3:wing:0:sweep:-15.8,-71.4:0",
+        "tickB": 20,
+        "keyB": "6:-1:secure:0:push:-6.9,-81.5:0|7:6:support:0:cover:-4.2,-51.9:0|8:6:wing:0:sweep:-4.1,-71.4:0|9:-1:secure:0:push:1.4,-81.5:0|10:9:support:0:cover:4.2,-51.9:0|11:9:wing:0:sweep:20.4,-71.4:0"
+      },
+      {
+        "tactic": "spread",
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tickA": 20,
+        "keyA": "0:3:wing:0:sweep:-54.9,-55.8:0|2:0:wing:0:sweep:-45.1,-71.4:0|3:0:wing:0:sweep:-35.4,-55.8:0|4:3:support:0:cover:-25.6,-26.1:0|5:3:wing:0:sweep:-15.8,-71.4:0",
+        "tickB": 20,
+        "keyB": "6:9:wing:0:sweep:-20.4,-55.8:0|7:6:support:0:cover:-12.2,-26.1:0|8:6:wing:0:sweep:-4.1,-71.4:0|9:6:wing:0:sweep:4.1,-55.8:0|10:9:support:0:cover:12.2,-26.1:0|11:9:wing:0:sweep:20.4,-71.4:0"
+      },
+      {
+        "tactic": "combine",
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tickA": 20,
+        "keyA": "0:-1:secure:0:brace:-49.1,-66.7:0|2:0:wing:0:sweep:-45.1,-71.4:0|3:-1:secure:0:brace:-35.4,-66.7:0|4:3:support:0:cover:-28.5,-26.1:0|5:3:wing:0:sweep:-15.8,-71.4:0",
+        "tickB": 20,
+        "keyB": "6:-1:secure:0:brace:-14.3,-66.7:0|7:6:support:0:cover:-8.6,-26.1:0|8:6:wing:0:sweep:-4.1,-71.4:0|9:-1:secure:0:brace:2.9,-66.7:0|10:9:support:0:cover:8.6,-26.1:0|11:9:wing:0:sweep:20.4,-71.4:0"
+      },
+      {
+        "tactic": "sweep",
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tickA": 20,
+        "keyA": "2:0:wing:0:sweep:-45.1,-71.4:0|5:3:wing:0:sweep:-15.8,-71.4:0",
+        "tickB": 20,
+        "keyB": "8:6:wing:0:sweep:-4.1,-71.4:0|11:9:wing:0:sweep:20.4,-71.4:0"
+      },
+      {
+        "tactic": "near",
+        "board": "v3_ridge",
+        "seed": 17700000,
+        "seat": 0,
+        "tickA": 20,
+        "keyA": "6:-1:secure:0:anchor:-14.3,-23:0|7:6:support:0:cover:-8.6,-5.8:0|8:6:wing:0:sweep:-4.1,-19.9:0|9:-1:secure:0:anchor:2.9,-23:0|10:9:support:0:cover:8.6,-5.8:0|11:9:wing:0:sweep:20.4,-19.9:0",
+        "tickB": 20,
+        "keyB": "12:-1:secure:0:anchor:21.6,-23:0|13:12:support:0:cover:28.5,-5.8:0|14:12:wing:0:sweep:35.4,-19.9:0|16:12:support:0:cover:42.2,-5.8:0|17:12:wing:0:sweep:54.9,-19.9:0"
+      }
+    ]
+  },
+  "substitutions": [
+    {
+      "label": "v3_ridge: sweep -> near (tick 20, slot 1)",
+      "board": "v3_ridge",
+      "seed": 17700000,
+      "seat": 0,
+      "targetTick": 20,
+      "targetSlot": 1,
+      "duty": "continue",
+      "memberCount": 6,
+      "memberPeopleAtDecision": 1000,
+      "preDecisionVerifiedIdentical": true,
+      "baseTactic": "sweep",
+      "altTactic": "near",
+      "baseCanonicalKey": "8:6:wing:0:sweep:-4.1,-71.4:0|11:9:wing:0:sweep:20.4,-71.4:0",
+      "altCanonicalKey": "6:-1:secure:0:anchor:-14.3,-23:0|7:6:support:0:cover:-8.6,-5.8:0|8:6:wing:0:sweep:-4.1,-19.9:0|9:-1:secure:0:anchor:2.9,-23:0|10:9:support:0:cover:8.6,-5.8:0|11:9:wing:0:sweep:20.4,-19.9:0",
+      "baseIsNoOp": false,
+      "altIsNoOp": false,
+      "unitDiffs": [
+        {
+          "groupIndex": 6,
+          "groupId": "side0_7",
+          "role": "guard",
+          "drill": "flexible",
+          "equipmentKey": "foot+shield+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 7,
+          "groupId": "side0_8",
+          "role": "relay",
+          "drill": "flexible",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "support",
+          "baseMethod": null,
+          "altMethod": "cover",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 8,
+          "groupId": "side0_9",
+          "role": "warden",
+          "drill": "flexible",
+          "equipmentKey": "mounted+unshielded+ranged",
+          "kind": "target_only_same_method",
+          "baseTask": "wing",
+          "altTask": "wing",
+          "baseMethod": "sweep",
+          "altMethod": "sweep",
+          "targetShiftM": 51.48,
+          "postChanged": false,
+          "partnerChanged": false
+        },
+        {
+          "groupIndex": 9,
+          "groupId": "side0_10",
+          "role": "guard",
+          "drill": "flexible",
+          "equipmentKey": "foot+shield+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 10,
+          "groupId": "side0_11",
+          "role": "relay",
+          "drill": "flexible",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "support",
+          "baseMethod": null,
+          "altMethod": "cover",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 11,
+          "groupId": "side0_12",
+          "role": "warden",
+          "drill": "flexible",
+          "equipmentKey": "mounted+unshielded+ranged",
+          "kind": "target_only_same_method",
+          "baseTask": "wing",
+          "altTask": "wing",
+          "baseMethod": "sweep",
+          "altMethod": "sweep",
+          "targetShiftM": 51.48,
+          "postChanged": false,
+          "partnerChanged": false
+        }
+      ],
+      "diffSummary": {
+        "identical": 0,
+        "method_only_equivalent_target": 0,
+        "target_only_same_method": 2,
+        "coupled_method_and_target": 0,
+        "added_or_dropped_order": 4
+      },
+      "localWindowTicks": 400,
+      "localBehavior": {
+        "immediateAcceptedDiff": 4,
+        "maxCentroidDivergenceM": 9.94,
+        "meanCentroidDivergenceM": 2.3,
+        "firstMovementDivergenceTick": 35,
+        "baseAmmoSpent": 0,
+        "altAmmoSpent": 0,
+        "ammoSpentDelta": 0,
+        "basePeopleLost": 0,
+        "altPeopleLost": 0,
+        "peopleLostDelta": 0,
+        "baseInsideTicks": 0,
+        "altInsideTicks": 0,
+        "insideTicksDelta": 0,
+        "baseReliefOrRallyEvents": 0,
+        "altReliefOrRallyEvents": 0,
+        "anyLocalBehaviorChanged": true
+      },
+      "outcome": {
+        "baseEndTick": 2080,
+        "altEndTick": 2066,
+        "baseEndReason": "capture",
+        "altEndReason": "capture",
+        "baseWinner": 0,
+        "altWinner": 0,
+        "winnerChanged": false
+      }
+    },
+    {
+      "label": "neon_salt_plain_standard: continue -> near (tick 20, slot 0)",
+      "board": "neon_salt_plain_standard",
+      "seed": 17700000,
+      "seat": 0,
+      "targetTick": 20,
+      "targetSlot": 0,
+      "duty": "continue",
+      "memberCount": 2,
+      "memberPeopleAtDecision": 20,
+      "preDecisionVerifiedIdentical": true,
+      "baseTactic": "continue",
+      "altTactic": "near",
+      "baseCanonicalKey": "NOOP",
+      "altCanonicalKey": "0:-1:secure:0:anchor:-15.1,15:0|1:-1:secure:0:anchor:-5.3,15:0",
+      "baseIsNoOp": true,
+      "altIsNoOp": false,
+      "unitDiffs": [
+        {
+          "groupIndex": 0,
+          "groupId": "sp_a1",
+          "role": "team",
+          "drill": "pairs",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 1,
+          "groupId": "sp_a2",
+          "role": "team",
+          "drill": "pairs",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        }
+      ],
+      "diffSummary": {
+        "identical": 0,
+        "method_only_equivalent_target": 0,
+        "target_only_same_method": 0,
+        "coupled_method_and_target": 0,
+        "added_or_dropped_order": 2
+      },
+      "localWindowTicks": 400,
+      "localBehavior": {
+        "immediateAcceptedDiff": 2,
+        "maxCentroidDivergenceM": 4.63,
+        "meanCentroidDivergenceM": 1.55,
+        "firstMovementDivergenceTick": 40,
+        "baseAmmoSpent": 132,
+        "altAmmoSpent": 88,
+        "ammoSpentDelta": -44,
+        "basePeopleLost": 5,
+        "altPeopleLost": 3,
+        "peopleLostDelta": -2,
+        "baseInsideTicks": 189,
+        "altInsideTicks": 232,
+        "insideTicksDelta": 43,
+        "baseReliefOrRallyEvents": 0,
+        "altReliefOrRallyEvents": 0,
+        "anyLocalBehaviorChanged": true
+      },
+      "outcome": {
+        "baseEndTick": 1834,
+        "altEndTick": 1134,
+        "baseEndReason": "alone",
+        "altEndReason": "alone",
+        "baseWinner": 1,
+        "altWinner": 1,
+        "winnerChanged": false
+      }
+    },
+    {
+      "label": "neon_lantern_relay: sweep -> near (tick 20, slot 0)",
+      "board": "neon_lantern_relay",
+      "seed": 17700000,
+      "seat": 0,
+      "targetTick": 20,
+      "targetSlot": 0,
+      "duty": "continue",
+      "memberCount": 3,
+      "memberPeopleAtDecision": 120,
+      "preDecisionVerifiedIdentical": true,
+      "baseTactic": "sweep",
+      "altTactic": "near",
+      "baseCanonicalKey": "2:1:wing:0:sweep:22.6,2.9:0",
+      "altCanonicalKey": "0:-1:secure:0:anchor:-15.8,0:0|1:-1:secure:0:anchor:0,18:0|2:-1:secure:0:anchor:15.8,0:0",
+      "baseIsNoOp": false,
+      "altIsNoOp": false,
+      "unitDiffs": [
+        {
+          "groupIndex": 0,
+          "groupId": "lum_sprint",
+          "role": "team",
+          "drill": "bold",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 1,
+          "groupId": "lum_wardens",
+          "role": "team",
+          "drill": "flexible",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 2,
+          "groupId": "lum_shuttle",
+          "role": "team",
+          "drill": "pairs",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "coupled_method_and_target",
+          "baseTask": "wing",
+          "altTask": "secure",
+          "baseMethod": "sweep",
+          "altMethod": "anchor",
+          "targetShiftM": 7.31,
+          "postChanged": false,
+          "partnerChanged": true
+        }
+      ],
+      "diffSummary": {
+        "identical": 0,
+        "method_only_equivalent_target": 0,
+        "target_only_same_method": 0,
+        "coupled_method_and_target": 1,
+        "added_or_dropped_order": 2
+      },
+      "localWindowTicks": 400,
+      "localBehavior": {
+        "immediateAcceptedDiff": 2,
+        "maxCentroidDivergenceM": 55.09,
+        "meanCentroidDivergenceM": 12.17,
+        "firstMovementDivergenceTick": 30,
+        "baseAmmoSpent": 80,
+        "altAmmoSpent": 103,
+        "ammoSpentDelta": 23,
+        "basePeopleLost": 2,
+        "altPeopleLost": 3,
+        "peopleLostDelta": 1,
+        "baseInsideTicks": 247,
+        "altInsideTicks": 335,
+        "insideTicksDelta": 88,
+        "baseReliefOrRallyEvents": 0,
+        "altReliefOrRallyEvents": 0,
+        "anyLocalBehaviorChanged": true
+      },
+      "outcome": {
+        "baseEndTick": 1706,
+        "altEndTick": 1641,
+        "baseEndReason": "alone",
+        "altEndReason": "alone",
+        "baseWinner": 1,
+        "altWinner": 1,
+        "winnerChanged": false
+      }
+    },
+    {
+      "label": "v3_district: rotate -> near (tick 2820, slot 1)",
+      "board": "v3_district",
+      "seed": 17700000,
+      "seat": 0,
+      "targetTick": 2820,
+      "targetSlot": 1,
+      "duty": "continue",
+      "memberCount": 7,
+      "memberPeopleAtDecision": 234,
+      "preDecisionVerifiedIdentical": true,
+      "baseTactic": "rotate",
+      "altTactic": "near",
+      "baseCanonicalKey": "5:17:rally:1:rest:-60,14.4:0|17:5:relieve:1::-120,-26:0",
+      "altCanonicalKey": "0:-1:secure:1:anchor:-71.3,10:0|1:-1:secure:1:anchor:-67.5,10:0|5:-1:secure:1:anchor:-63.8,10:0|8:-1:secure:1:anchor:-56.2,10:0|17:-1:secure:1:anchor:-48.7,10:0",
+      "baseIsNoOp": false,
+      "altIsNoOp": false,
+      "unitDiffs": [
+        {
+          "groupIndex": 0,
+          "groupId": "side0_1",
+          "role": "team",
+          "drill": "pairs",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 1,
+          "groupId": "side0_2",
+          "role": "team",
+          "drill": "pairs",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 5,
+          "groupId": "side0_6",
+          "role": "team",
+          "drill": "pairs",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "coupled_method_and_target",
+          "baseTask": "rally",
+          "altTask": "secure",
+          "baseMethod": "rest",
+          "altMethod": "anchor",
+          "targetShiftM": 5.8,
+          "postChanged": false,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 8,
+          "groupId": "side0_9",
+          "role": "team",
+          "drill": "pairs",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 17,
+          "groupId": "side0_18",
+          "role": "team",
+          "drill": "pairs",
+          "equipmentKey": "foot+unshielded+ranged",
+          "kind": "coupled_method_and_target",
+          "baseTask": "relieve",
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": 79.83,
+          "postChanged": false,
+          "partnerChanged": true
+        }
+      ],
+      "diffSummary": {
+        "identical": 0,
+        "method_only_equivalent_target": 0,
+        "target_only_same_method": 0,
+        "coupled_method_and_target": 2,
+        "added_or_dropped_order": 3
+      },
+      "localWindowTicks": 400,
+      "localBehavior": {
+        "immediateAcceptedDiff": 3,
+        "maxCentroidDivergenceM": 49.39,
+        "meanCentroidDivergenceM": 6.07,
+        "firstMovementDivergenceTick": 2830,
+        "baseAmmoSpent": 131,
+        "altAmmoSpent": 167,
+        "ammoSpentDelta": 36,
+        "basePeopleLost": 11,
+        "altPeopleLost": 13,
+        "peopleLostDelta": 2,
+        "baseInsideTicks": 2096,
+        "altInsideTicks": 2067,
+        "insideTicksDelta": -29,
+        "baseReliefOrRallyEvents": 860,
+        "altReliefOrRallyEvents": 2,
+        "anyLocalBehaviorChanged": true
+      },
+      "outcome": {
+        "baseEndTick": 4070,
+        "altEndTick": 4281,
+        "baseEndReason": "alone",
+        "altEndReason": "control-target",
+        "baseWinner": 0,
+        "altWinner": 0,
+        "winnerChanged": false
+      }
+    },
+    {
+      "label": "noop-contrast (v3_ridge): continue -> near (tick 20, slot 1)",
+      "board": "v3_ridge",
+      "seed": 17700000,
+      "seat": 1,
+      "targetTick": 20,
+      "targetSlot": 1,
+      "duty": "deploy",
+      "memberCount": 3,
+      "memberPeopleAtDecision": 600,
+      "preDecisionVerifiedIdentical": true,
+      "baseTactic": "continue",
+      "altTactic": "near",
+      "baseCanonicalKey": "NOOP",
+      "altCanonicalKey": "20:-1:secure:0:anchor:-11.4,-23:0|21:-1:secure:0:anchor:0,-23:0|22:-1:secure:0:anchor:11.4,-23:0",
+      "baseIsNoOp": true,
+      "altIsNoOp": false,
+      "unitDiffs": [
+        {
+          "groupIndex": 20,
+          "groupId": "side1_3",
+          "role": "guard",
+          "drill": "close",
+          "equipmentKey": "foot+shield+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 21,
+          "groupId": "side1_4",
+          "role": "guard",
+          "drill": "close",
+          "equipmentKey": "foot+shield+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        },
+        {
+          "groupIndex": 22,
+          "groupId": "side1_5",
+          "role": "guard",
+          "drill": "close",
+          "equipmentKey": "foot+shield+ranged",
+          "kind": "added_or_dropped_order",
+          "baseTask": null,
+          "altTask": "secure",
+          "baseMethod": null,
+          "altMethod": "anchor",
+          "targetShiftM": null,
+          "postChanged": true,
+          "partnerChanged": true
+        }
+      ],
+      "diffSummary": {
+        "identical": 0,
+        "method_only_equivalent_target": 0,
+        "target_only_same_method": 0,
+        "coupled_method_and_target": 0,
+        "added_or_dropped_order": 3
+      },
+      "localWindowTicks": 400,
+      "localBehavior": {
+        "immediateAcceptedDiff": 3,
+        "maxCentroidDivergenceM": 30.57,
+        "meanCentroidDivergenceM": 12.51,
+        "firstMovementDivergenceTick": 35,
+        "baseAmmoSpent": 0,
+        "altAmmoSpent": 0,
+        "ammoSpentDelta": 0,
+        "basePeopleLost": 0,
+        "altPeopleLost": 0,
+        "peopleLostDelta": 0,
+        "baseInsideTicks": 1203,
+        "altInsideTicks": 1203,
+        "insideTicksDelta": 0,
+        "baseReliefOrRallyEvents": 0,
+        "altReliefOrRallyEvents": 0,
+        "anyLocalBehaviorChanged": true
+      },
+      "outcome": {
+        "baseEndTick": 2072,
+        "altEndTick": 2132,
+        "baseEndReason": "capture",
+        "altEndReason": "capture",
+        "baseWinner": 0,
+        "altWinner": 0,
+        "winnerChanged": false
+      }
+    }
+  ]
+}

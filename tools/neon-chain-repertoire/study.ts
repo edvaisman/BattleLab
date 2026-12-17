@@ -187,6 +187,7 @@ export interface RepertoireStudyReport {
     /** Strictly separated units of observation: reviews vs recipients vs people. */
     commanderReviewsTotal: number;
     oneOptionBypassReviews: number;
+    bypassBreakdown: { empty: number; occupiedKeep: number; occupiedOrders: number };
     multiOptionPickReviews: number;
     multiOptionWithZeroRealChoice: number;
     reviewsWithNoOpOption: number;
@@ -320,7 +321,13 @@ export function diffCanonicalPlans(
     const targetMoved = targetShiftM > EQUIVALENT_TARGET_TOLERANCE_M || postChanged;
 
     let kind: UnitDiffKind = 'identical';
-    if (!methodChanged && !targetMoved && !taskChanged && !partnerChanged && a.releaseReserve === b.releaseReserve) {
+    if (
+      !methodChanged &&
+      !targetMoved &&
+      !taskChanged &&
+      !partnerChanged &&
+      a.releaseReserve === b.releaseReserve
+    ) {
       kind = 'identical';
     } else if (methodChanged && !targetMoved && !taskChanged && !partnerChanged) {
       kind = 'method_only_equivalent_target';
@@ -537,8 +544,8 @@ export function runRepertoireEpisode(
     // Record EVERY commander review, INCLUDING 1-option reviews that bypassed Council.pick!
     for (const c of chain.commanders) {
       const multi =
-        multiByTickSlot.get(`${tickBefore}:${c.slot}`) ??
-        multiByTickSlot.get(`${tickNow}:${c.slot}`);
+        multiByTickSlot.get(`${tickBefore}:${c.slot}`) ?? multiByTickSlot.get(`${tickNow}:${c.slot}`);
+      if ((c.choices === 1) !== !multi) throw Error('Council and commander review disagree');
       const memberPeople = c.members.reduce((sum, idx) => sum + w.formations[idx].aliveCount, 0);
 
       if (!multi) {
@@ -813,7 +820,10 @@ function runSingleTrajectory(
         positions.set(idx, { x: f.centroidX, z: f.centroidZ });
         totalAmmo += g.tokens;
         totalPeople += f.aliveCount;
-        if (zone && (inZone(zone, f.centroidX, f.centroidZ) || (g.post === targetPost && g.field!.inside > 0))) {
+        if (
+          zone &&
+          (inZone(zone, f.centroidX, f.centroidZ) || (g.post === targetPost && g.field!.inside > 0))
+        ) {
           insideCount++;
         }
         const task = g.field!.order.task;
@@ -864,16 +874,11 @@ export function runControlledSubstitution(
   const alt = runSingleTrajectory(req, true, localWindowTicks, maxTicks);
 
   const preDecisionVerifiedIdentical =
-    base.preDecisionFingerprint !== '' &&
-    base.preDecisionFingerprint === alt.preDecisionFingerprint;
+    base.preDecisionFingerprint !== '' && base.preDecisionFingerprint === alt.preDecisionFingerprint;
 
   const baseBundle = canonicalizeOrders(base.basePlan.orders);
   const altBundle = canonicalizeOrders(alt.altPlan.orders);
-  const unitDiffs = diffCanonicalPlans(
-    base.basePlan.orders,
-    alt.altPlan.orders,
-    base.unitsByIndex,
-  );
+  const unitDiffs = diffCanonicalPlans(base.basePlan.orders, alt.altPlan.orders, base.unitsByIndex);
   const diffSummary = emptyDiffCounts();
   for (const d of unitDiffs) diffSummary[d.kind]++;
 
@@ -923,9 +928,7 @@ export function runControlledSubstitution(
   const altAmmoSpent =
     startSnapAlt && endSnapAlt ? Math.max(0, startSnapAlt.totalAmmo - endSnapAlt.totalAmmo) : 0;
   const basePeopleLost =
-    startSnapBase && endSnapBase
-      ? Math.max(0, startSnapBase.totalPeople - endSnapBase.totalPeople)
-      : 0;
+    startSnapBase && endSnapBase ? Math.max(0, startSnapBase.totalPeople - endSnapBase.totalPeople) : 0;
   const altPeopleLost =
     startSnapAlt && endSnapAlt ? Math.max(0, startSnapAlt.totalPeople - endSnapAlt.totalPeople) : 0;
 
@@ -987,10 +990,7 @@ export function runControlledSubstitution(
   };
 }
 
-function mergeCapabilityMaps(
-  dest: Map<string, CapabilityStats>,
-  src: Map<string, CapabilityStats>,
-) {
+function mergeCapabilityMaps(dest: Map<string, CapabilityStats>, src: Map<string, CapabilityStats>) {
   for (const [k, v] of src.entries()) {
     const cur = getOrCreateCap(dest, k);
     cur.acceptedOrders += v.acceptedOrders;
@@ -1000,10 +1000,8 @@ function mergeCapabilityMaps(
     cur.reviewsWithEquivalentTargetMethodChoice += v.reviewsWithEquivalentTargetMethodChoice;
     for (const [tk, tv] of Object.entries(v.tasks)) cur.tasks[tk] = (cur.tasks[tk] ?? 0) + tv;
     for (const [mk, mv] of Object.entries(v.methods)) cur.methods[mk] = (cur.methods[mk] ?? 0) + mv;
-    for (const m of v.distinctMethodsOfferedInReviews)
-      addUnique(cur.distinctMethodsOfferedInReviews, m);
-    for (const t of v.distinctTasksOfferedInReviews)
-      addUnique(cur.distinctTasksOfferedInReviews, t);
+    for (const m of v.distinctMethodsOfferedInReviews) addUnique(cur.distinctMethodsOfferedInReviews, m);
+    for (const t of v.distinctTasksOfferedInReviews) addUnique(cur.distinctTasksOfferedInReviews, t);
   }
 }
 
@@ -1057,8 +1055,7 @@ export function runRepertoireStudy(
 
         pairStats.totalAlternatePairs += ep.pairStats.totalAlternatePairs;
         pairStats.identicalCanonicalBundles += ep.pairStats.identicalCanonicalBundles;
-        pairStats.pureMethodOnlyEquivalentTargetPairs +=
-          ep.pairStats.pureMethodOnlyEquivalentTargetPairs;
+        pairStats.pureMethodOnlyEquivalentTargetPairs += ep.pairStats.pureMethodOnlyEquivalentTargetPairs;
         pairStats.pureTargetOnlySameMethodPairs += ep.pairStats.pureTargetOnlySameMethodPairs;
         pairStats.coupledMethodAndTargetPairs += ep.pairStats.coupledMethodAndTargetPairs;
         pairStats.addedOrDroppedOrderOnlyPairs += ep.pairStats.addedOrDroppedOrderOnlyPairs;
@@ -1086,17 +1083,19 @@ export function runRepertoireStudy(
   ).length;
   const reviewsWithNoOpOption = allReviews.filter((r) => r.hasNoOpOption).length;
   const reviewsSelectingNoOp = allReviews.filter((r) => r.selectedIsNoOp).length;
-  const reviewsWithDuplicateCanonicalOptions = allReviews.filter(
-    (r) => r.hasDuplicateCanonical,
-  ).length;
+  const reviewsWithDuplicateCanonicalOptions = allReviews.filter((r) => r.hasDuplicateCanonical).length;
 
   const neverOfferedTactics = ALL_TACTICS.filter((t) => !tacticsOffered[t]);
   const neverSelectedTactics = ALL_TACTICS.filter((t) => !tacticsSelected[t]);
   const neverUsedMethods = ALL_METHODS.filter((m) => !acceptedMethods[m]);
 
   // Same tactic name producing different canonical order bundles across reviews
-  const sameNameDifferentBundleExamples: RepertoireStudyReport['witnesses']['sameNameDifferentBundleExamples'] = [];
-  const seenByTactic = new Map<Tactic, { board: string; seed: number; seat: ArmyId; tick: number; key: string }>();
+  const sameNameDifferentBundleExamples: RepertoireStudyReport['witnesses']['sameNameDifferentBundleExamples'] =
+    [];
+  const seenByTactic = new Map<
+    Tactic,
+    { board: string; seed: number; seat: ArmyId; tick: number; key: string }
+  >();
   for (const r of allReviews) {
     if (r.bypassedPick) continue;
     for (const opt of r.options) {
@@ -1131,11 +1130,7 @@ export function runRepertoireStudy(
   // Select 4+ representative single-review substitutions (at least 1 per board, including mixed-unit Ridge)
   const subRequests: SubstitutionRequest[] = [];
   for (const board of boards) {
-    const ep = episodes.find(
-      (e) =>
-        e.board === board &&
-        e.multiCaptures.some((m) => m.options.length >= 2),
-    );
+    const ep = episodes.find((e) => e.board === board && e.multiCaptures.some((m) => m.options.length >= 2));
     if (!ep) continue;
     // Prefer a review with >= 3 options (e.g. combine/spread/drive/near) and mixed units if available
     const sorted = [...ep.multiCaptures].sort((a, b) => {
@@ -1147,12 +1142,8 @@ export function runRepertoireStudy(
     if (!pick) continue;
     // Pick a non-noop alternate if available, otherwise runnerUpIndex
     const altIdx =
-      pick.options.findIndex(
-        (o, idx) => idx !== pick.selectedIndex && o.orders.length > 0,
-      ) >= 0
-        ? pick.options.findIndex(
-            (o, idx) => idx !== pick.selectedIndex && o.orders.length > 0,
-          )
+      pick.options.findIndex((o, idx) => idx !== pick.selectedIndex && o.orders.length > 0) >= 0
+        ? pick.options.findIndex((o, idx) => idx !== pick.selectedIndex && o.orders.length > 0)
         : pick.runnerUpIndex;
     subRequests.push({
       board: ep.board,
@@ -1209,6 +1200,11 @@ export function runRepertoireStudy(
       runs: episodes.length,
       commanderReviewsTotal: allReviews.length,
       oneOptionBypassReviews,
+      bypassBreakdown: {
+        empty: allReviews.filter((r) => r.bypassedPick && !r.memberCount).length,
+        occupiedKeep: allReviews.filter((r) => r.bypassedPick && r.memberCount && r.selectedIsNoOp).length,
+        occupiedOrders: allReviews.filter((r) => r.bypassedPick && r.memberCount && !r.selectedIsNoOp).length,
+      },
       multiOptionPickReviews,
       multiOptionWithZeroRealChoice,
       reviewsWithNoOpOption,
