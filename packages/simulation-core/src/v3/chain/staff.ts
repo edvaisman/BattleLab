@@ -158,7 +158,7 @@ export function staffPlans(b: Board, transfer: (u: Formation, to: number) => Tra
       const opposite = to === 'protect' ? 'press' : 'protect';
       const reversing = open.filter((u) => u.lastDuty === opposite && v.tick - u.lastAssigned < p.commitment);
       const early = reversing.length > 0;
-      if (early && b.fieldRevision === 'profiles-v2') {
+      if (early && b.fieldRevision) {
         const interrupt = breakCommitment(to, reversing, {
           urgent,
           atRisk,

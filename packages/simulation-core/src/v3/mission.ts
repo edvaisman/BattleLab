@@ -1,3 +1,4 @@
+import { retireLostPartners } from './chain/coordination.js';
 import { sine, cosine } from './numeric.js';
 import {
   fieldProfile,
@@ -305,6 +306,7 @@ export class MissionRules {
       shareTokens(w, this.current, f, this.carried);
     }
     this.count(w, true);
+    retireLostPartners(w, this.current);
   }
   private count(w: BattleSimulation, advance: boolean) {
     const s = this.current,

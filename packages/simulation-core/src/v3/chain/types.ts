@@ -76,7 +76,7 @@ export interface Board {
   /** Only this side's active, versioned General. */
   profile?: ProfileMode;
   /** Shared timing and course-change rules. Omitted on older command games. */
-  fieldRevision?: 'profiles-v2';
+  fieldRevision?: 'profiles-v2' | 'profiles-v3';
   contact?: { observed: number; received: number; source: number; engaged: boolean };
   v: GeneralView;
   units: Formation[];
