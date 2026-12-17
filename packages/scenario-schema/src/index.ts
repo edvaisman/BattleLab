@@ -12,4 +12,4 @@ export * from './equipment.js';
 export * from './generalProfiles.js';
 
 export * from './profileGames.js';
-export * from './previewForces.js';
+export * from './contested.js';

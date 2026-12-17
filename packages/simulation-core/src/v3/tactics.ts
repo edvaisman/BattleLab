@@ -3,7 +3,8 @@ import { screen } from './support.js';
 import { turnLeg } from './turn.js';
 import { passageLeg } from './passage.js';
 import { doctrine, UNIT_CATALOG, type Mission } from '@battlelab/scenario-schema';
-import { movementArea } from './assignment.js';
+import { replacementReady } from './chain/coordination.js';
+import { movementArea, ready } from './assignment.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
 import { note, type FieldGroup } from './fieldState.js';
@@ -39,9 +40,11 @@ export function planTactic(
     tick = w.tick;
   // A command can shape a legal response, never grant new capabilities
   // or cancel a commitment, a relief handshake or a passage slot.
+  const profileRules = m.commandRules === 'profiles-v1';
   const method = a.method;
   const partner = a.partner >= 0 ? w.formations[a.partner] : undefined;
-  const linked = partner && partner.aliveCount && !partner.isRouting;
+  const linked = partner && partner.aliveCount && !partner.isRouting &&
+    (!profileRules || (ready(partner,s.groups[a.partner]) && s.groups[a.partner].released && s.groups[a.partner].intent !=='recover' && s.groups[a.partner].intent!=='return'&&s.groups[a.partner].intent!=='leave'));
   const behavior = doctrine[p.drill];
   const initiative = clamp(behavior.initiative * 0.8 + o.aggression * 0.002, 0, 1);
   const zone = movementArea(w, s, g.post);
@@ -147,13 +150,14 @@ export function planTactic(
   if (g.intent === 'recover' && ongoing() && !v.urgent) return persist();
 
   // A relief is a handshake. Keep covering until someone actually arrives.
-  if (a.task === 'rally' && (linked || (a.issuer && v.handedOver)) && !v.urgent) {
-    const arrived = linked && (
-      distToPartner < Math.max(12, (f.width + partner.width) * 0.54) ||
-      distance2(
-        partner.centroidX - s.groups[a.partner].goalX,
-        partner.centroidZ - s.groups[a.partner].goalZ,
-      ) < 8);
+  if (a.task === 'rally' && (linked || (a.issuer && v.handedOver)) && (!v.urgent || (profileRules && !v.handedOver))) {
+    const atReliefPoint=linked&&distance2(partner.centroidX-s.groups[a.partner].goalX,partner.centroidZ-s.groups[a.partner].goalZ)<8;
+    // Touching the tips of two long lines does not mean the replacement
+    // occupies the ground. If the incumbent is scoring, require actual feet inside.
+    const arrived=linked&&(profileRules
+      ? replacementReady(w,s,a.partner) && (distToPartner<12 || atReliefPoint) &&
+        (!v.inside || (s.groups[a.partner].post===g.post && s.groups[a.partner].field!.inside>0))
+      : (distToPartner<Math.max(12,(f.width+partner.width)*0.54)||atReliefPoint));
     if (arrived || v.handedOver) {
       if (!v.handedOver) {
         v.handedOver = true;
@@ -163,7 +167,8 @@ export function planTactic(
       if (distance2(x - a.x, z - a.z) < 6 && !front) return choose('hold', 'Relieved · rebuilding readiness');
       return choose('join', 'Relief in position · fall back to assigned post');
     }
-    if (!front) return choose('hold', 'Cover until relief arrives', x, z);
+    if(profileRules && front && legal(o,'guard')) return choose('guard','Cover until relief arrives',x,z,normal,32);
+    if (!front||profileRules) return choose('hold', 'Cover until relief arrives', x, z);
   }
   if (zone.ward && g.released) {
     // Enter the assigned neighborhood before reacting to unrelated sightings.
@@ -195,9 +200,11 @@ export function planTactic(
   if (role) return role;
   const warned = o.pressured || o.warned || !!(front?.firing && range < 50);
   const mounted = !!g.contact?.seen && g.contact.mounted && range < Math.max(20, f.depth * 0.65 + 9);
+  const braceContact =
+    profileRules && method === 'brace' && e.panel && !!front && range < Math.max(24, f.depth * 0.7 + 12);
   if (
     legal(o, 'guard') &&
-    (warned || mounted) &&
+    (warned || mounted || braceContact) &&
     (method === 'brace' ||
       behavior.protect + v.stress * 0.65 > (v.urgent ? 0.88 : 0.48) ||
       (mounted && p.role === 'block'))
@@ -334,9 +341,15 @@ export function planTactic(
   if (v.urgent && range > Math.max(5, f.depth * 0.5) && a.task !== 'support')
     return choose('join', 'Use remaining time to reach the objective');
   if (p.role === 'warden' && g.riding && !outside) {
-    if (o.tick < g.readyAt && !v.urgent) return choose('join', 'Recover spacing before the next run');
-    if (legal(o, 'prepare') && range < 35 + 10 * initiative) {
-      if (legal(o, 'commit') && tick - g.since >= 25 && range < 27 + 6 * initiative) {
+    if (profileRules && method === 'anchor' && o.defending && edge > 6 && range > f.depth * 0.6 + 10)
+      return choose('hold', 'Hold flank counter-charge position', x, z, normal, 32);
+    if ((o.tick < g.readyAt || (profileRules && (o.energy < 0.28 || v.stress > 0.34))) && !v.urgent)
+      return choose('join', 'Recover spacing before the next run');
+    const prepRange = profileRules && method === 'push' ? 40 + 10 * initiative : 35 + 10 * initiative;
+    const commitTicks = profileRules && method === 'push' ? 22 : 25;
+    const commitRange = profileRules && method === 'push' ? 30 + 6 * initiative : 27 + 6 * initiative;
+    if (legal(o, 'prepare') && range < prepRange) {
+      if (legal(o, 'commit') && tick - g.since >= commitTicks && range < commitRange) {
         const depth = Math.min(15, f.depth * 0.5 + 4);
         return choose(
           'commit',
@@ -358,7 +371,10 @@ export function planTactic(
       const lateral = method === 'screen' ? clamp(f.width * 0.75, 13, 26) : clamp(f.width * 0.5, 9, 20);
       // A moving tangent with radial correction. Re-evaluate the free side
       // from known board limits at the end of each leg.
-      const r = clamp(range - band, -14, 13);
+      const r =
+        profileRules && range < e.reach * 0.45
+          ? -16
+          : clamp(range - band, -14, 13);
       let u = x + nx * r + nz * hand * lateral,
         b = z + nz * r - nx * hand * lateral;
       if (
@@ -434,6 +450,16 @@ export function planTactic(
     if (range < band * 0.6 && !v.urgent)
       return choose('join', 'No clear action · regain working space', x - nx * 8, z - nz * 8);
     return choose('join', a.reason);
+  }
+  if (profileRules && p.role === 'outrider' && !o.hasTokens && !v.urgent) {
+    return choose(
+      'join',
+      'Mounted stock exhausted · withdraw to safe flank',
+      a.x,
+      a.z + home * Math.min(18, zone.radius * 0.35),
+      heading(0, -home),
+      44,
+    );
   }
   if ((p.role === 'support' || p.role === 'relay') && !o.hasTokens && !v.urgent) {
     if (p.role === 'support' || initiative < 0.68)

@@ -4,7 +4,7 @@
 
 Use [draft #132](https://github.com/edvaisman/BattleLab/pull/132), stacked on #119 at `88b37b4`. The owner review is provisional. `pnpm v3:build` selects the existing setup screen. Open The Contested Ridge with Daring and Disciplined and press Go to watch. Swap Generals keeps both armies in place. Choose Lead before Go to issue player orders. The profile preferences run in the existing rules hierarchy with versioned sight and overlap fixes. Keep the old Fair and neural-v1 comparisons on their original field.
 
-The [qualification protocol](benchmarks/v3/profiles/protocol.md) names the seeds and gates. The review data in `previewForces.ts` keeps the two mixed encounters usable while the #133 and #134 deliveries are pending. Their integration must be rechecked before preserving results as a final comparison. Do not publish this review over the released game.
+The [qualification protocol](benchmarks/v3/profiles/protocol.md) names the seeds and gates. Gemini supplied the mixed worlds and role execution in Neon bundle 129 (tip `12aa438`, distinct from the owner's plan PR). Drafts #133 and #134 preserve that code and the shared review corrections. Use `contested.ts` and the gated field tactics together. Retain the `fe8fcc8` preview for comparison only. Its six games split 3–3 on an earlier layout. None count toward qualification. Do not publish this review over the released game.
 
 ## Neural General · 17 December 2026
 

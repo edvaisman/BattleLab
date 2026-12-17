@@ -1,6 +1,6 @@
 import { validateScenario } from './validation.js';
 import { createMission } from './missions.js';
-import { contestedRidge, mixedCrossing } from './previewForces.js';
+import { contestedRidge, mixedCrossing } from './contested.js';
 import type { ScenarioV1 } from './types.js';
 
 /** Enlarge only the mounted team. The same four defending teams, their
