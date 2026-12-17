@@ -6,18 +6,22 @@ import fs from 'node:fs';
 import { BattleSimulation, digestState } from '@battlelab/simulation-core';
 import { unpackArmyId } from '../../packages/simulation-core/src/types.js';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
-import { reverseTeamBlocks } from './control.js';
+import { assertDevelopmentSeed, reverseTeamBlocks } from './control.js';
 import { runPerformanceSmoke, runVisibilityStudy } from '../neon-visibility/study.js';
 
 export function runOneTickControl(id = 'neon_reed_crossing', seed = 15_000_000) {
+  assertDevelopmentSeed(seed);
   const game = loadGame(id)!;
+  assert(game?.mission?.engine === 'command-v1');
   game.seed = seed;
   game.mission!.generals = ['fair', 'fair'];
 
   function probe(reversed: boolean, filterFirst: boolean) {
     const w = new BattleSimulation(reversed ? reverseTeamBlocks(game) : structuredClone(game), false);
-    while (w.tick < 351) w.step();
+    while (w.tick < 351 && w.winnerArmyId < 0) w.step();
+    assert.equal(w.tick, 351);
     const index = w.formations.findIndex((f) => f.id === 'nk_sundisk');
+    assert(index >= 0, 'Missing Reed Crossing sight probe group');
     const view = () => {
       const field = w.mission!.current.groups[index].field!;
       return digestState({
@@ -79,7 +83,13 @@ if (isMain) {
       fs.writeFileSync(outPath, json + '\n');
       console.log(
         JSON.stringify(
-          { outPath, weights: report.weights, summary: report.summary, duplicateControl: report.duplicateControl, smokes: report.smokes },
+          {
+            outPath,
+            weights: report.weights,
+            summary: report.summary,
+            duplicateControl: report.duplicateControl,
+            smokes: report.smokes,
+          },
           null,
           2,
         ),

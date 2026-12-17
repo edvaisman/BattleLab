@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
-import { BattleSimulation, controlPoints } from '@battlelab/simulation-core';
+import { BattleSimulation, controlPoints, digestState } from '@battlelab/simulation-core';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 import {
   assertDevelopmentSeed,
@@ -16,7 +16,7 @@ export interface SingleRunSummary {
   points: [number, number] | null;
   controlTicks: [number, number] | null;
   digest: string;
-  ms: number;
+  orders: string[];
   metrics: QueryMetrics;
 }
 
@@ -38,29 +38,58 @@ export interface PairCounterfactualResult {
 function semanticSightHash(w: BattleSimulation, formIdx: number): string {
   const g = w.mission!.current.groups[formIdx];
   const v = g.field!;
-  const aim = v.aim.map((p) => `${Math.round(p.x * 1e5)},${Math.round(p.z * 1e5)}`).join(';');
-  const front = v.front
-    ? `${Math.round(v.front.x * 1e5)},${Math.round(v.front.z * 1e5)},${v.front.count}`
-    : 'none';
-  return `${aim}|${front}`;
+  const aim = v.aim.map((p) => [p.x, p.z]);
+  const f = v.front,
+    c = g.contact;
+  const front = f && [f.x, f.z, f.count, f.firing, f.distance];
+  const contact = c && [w.formations[c.group]?.id, c.seen, c.tick, c.x, c.z];
+  return JSON.stringify([aim, front, contact]);
+}
+
+// Match the order identity used by #100, including destinations and partners.
+type History = (string | number)[][][];
+function accepted(w: BattleSimulation, history: History) {
+  const jobs: (string | number)[][] = [];
+  for (const side of [0, 1] as const) {
+    const review = w.mission!.current.generalDecision?.sides[side];
+    if (review?.lastReviewTick !== w.tick) continue;
+    assert(!review.neuralFallback);
+    for (const r of review.recipients) {
+      if (!r.accepted) continue;
+      const g = w.mission!.current.groups[r.groupIndex];
+      const job = [
+        w.tick,
+        r.groupId,
+        r.task,
+        r.post,
+        g.goalX,
+        g.goalZ,
+        w.formations[g.field!.order.partner]?.id ?? '',
+      ];
+      history[side].push(job);
+      jobs.push([side, ...job]);
+    }
+  }
+  return jobs;
 }
 
 export function runPairCounterfactual(
   id: string,
   seed: number,
   mode: VisibilityQueryMode,
-  options: { duplicateControl?: boolean } = {},
+  options: { duplicateControl?: boolean; neuralSide?: 0 | 1 | 'both' } = {},
 ): PairCounterfactualResult {
   const base = loadGame(id);
   assert(base?.mission?.engine === 'command-v1', `Expected command-v1 scenario: ${id}`);
   assertDevelopmentSeed(seed);
   base.seed = seed;
   base.mission.generals = ['fair', 'fair'];
+  if (options.neuralSide === 'both') base.mission.generals = ['neural-v1', 'neural-v1'];
+  else if (options.neuralSide !== undefined) base.mission.generals[options.neuralSide] = 'neural-v1';
 
   const setupA = structuredClone(base);
   const setupB = options.duplicateControl ? structuredClone(base) : reverseTeamBlocks(base);
 
-  const t0 = performance.now();
   const wA = new BattleSimulation(setupA, false);
   const wB = new BattleSimulation(setupB, false);
   const mA = installQueryMode(wA, mode);
@@ -74,11 +103,17 @@ export function runPairCounterfactual(
   let firstDivergenceStage: PairCounterfactualResult['firstDivergenceStage'] = 'none';
   let firstDivergenceGroupId: string | null = null;
 
+  const ordersA: History = [[], []],
+    ordersB: History = [[], []];
   const limit = base.mission.seconds * 20;
   while ((wA.winnerArmyId < 0 || wB.winnerArmyId < 0) && Math.max(wA.tick, wB.tick) < limit) {
-    const both = wA.winnerArmyId < 0 && wB.winnerArmyId < 0;
-    if (wA.winnerArmyId < 0) wA.step();
-    if (wB.winnerArmyId < 0) wB.step();
+    const advancingA = wA.winnerArmyId < 0,
+      advancingB = wB.winnerArmyId < 0;
+    const both = advancingA && advancingB;
+    if (advancingA) wA.step();
+    if (advancingB) wB.step();
+    const aJobs = advancingA ? accepted(wA, ordersA) : [];
+    const bJobs = advancingB ? accepted(wB, ordersB) : [];
     if (!both || firstDivergenceTick !== null) continue;
 
     // 1. Check field sight
@@ -123,24 +158,17 @@ export function runPairCounterfactual(
       continue;
     }
 
-    // 4. Check accepted orders
-    for (const side of [0, 1] as const) {
-      const rA = wA.mission!.current.generalDecision?.sides[side];
-      const rB = wB.mission!.current.generalDecision?.sides[side];
-      if (rA?.lastReviewTick === wA.tick || rB?.lastReviewTick === wB.tick) {
-        const aAcc = (rA?.recipients ?? []).filter((r) => r.accepted).map((r) => `${r.groupId}:${r.task}:${r.post}`).sort();
-        const bAcc = (rB?.recipients ?? []).filter((r) => r.accepted).map((r) => `${r.groupId}:${r.task}:${r.post}`).sort();
-        if (JSON.stringify(aAcc) !== JSON.stringify(bAcc)) {
-          firstDivergenceTick = wA.tick;
-          firstDivergenceStage = 'acceptedOrder';
-          break;
-        }
-      }
+    // 4. Compare all accepted jobs at the exact dispatch tick.
+    if (JSON.stringify(aJobs) !== JSON.stringify(bJobs)) {
+      firstDivergenceTick = wA.tick;
+      firstDivergenceStage = 'acceptedOrder';
     }
   }
-  const elapsed = Math.round((performance.now() - t0) * 100) / 100;
 
-  const summarize = (w: BattleSimulation, metrics: QueryMetrics): SingleRunSummary => {
+  const summarize = (w: BattleSimulation, metrics: QueryMetrics, orders: History): SingleRunSummary => {
+    assert(w.winnerArmyId >= 0 && w.mission!.current.score.reason, 'Missing official result');
+    assert.equal(metrics.entriesScanned, metrics.entriesDelivered + metrics.wastedScans);
+    if (mode !== 'filter-sight') assert(metrics.maxCellScans <= 6);
     const s = w.mission!.current.score;
     const ct = s.controlTicks ? ([s.controlTicks[0], s.controlTicks[1]] as [number, number]) : null;
     return {
@@ -150,17 +178,23 @@ export function runPairCounterfactual(
       points: ct ? (controlPoints(ct) as [number, number]) : null,
       controlTicks: ct,
       digest: w.getStateDigest(),
-      ms: Math.round((elapsed / 2) * 100) / 100,
+      orders: orders.map((jobs) => digestState(jobs)),
       metrics,
     };
   };
 
-  const normal = summarize(wA, mA);
-  const reordered = summarize(wB, mB);
+  const normal = summarize(wA, mA, ordersA);
+  const reordered = summarize(wB, mB, ordersB);
   const timingChanged = normal.tick !== reordered.tick;
   const scoreChanged = JSON.stringify(normal.controlTicks) !== JSON.stringify(reordered.controlTicks);
   const winnerChanged = normal.winner !== reordered.winner;
-  const identical = firstDivergenceTick === null && !timingChanged && !scoreChanged && !winnerChanged;
+  const identical =
+    firstDivergenceTick === null &&
+    normal.reason === reordered.reason &&
+    JSON.stringify(normal.orders) === JSON.stringify(reordered.orders) &&
+    !timingChanged &&
+    !scoreChanged &&
+    !winnerChanged;
 
   return {
     id,
@@ -181,6 +215,7 @@ export function runPairCounterfactual(
 export function runPerformanceSmoke(id: string, seed: number, ticks: number) {
   const base = loadGame(id);
   assert(base, `Unknown scenario: ${id}`);
+  assert(Number.isSafeInteger(ticks) && ticks > 0, 'Expected positive smoke tick count');
   assertDevelopmentSeed(seed);
   base.seed = seed;
   const agents = base.formations.reduce((s, f) => s + f.count, 0);
@@ -196,14 +231,36 @@ export function runPerformanceSmoke(id: string, seed: number, ticks: number) {
   return { id, seed, agents, ticksRequested: ticks, results };
 }
 
-export function runVisibilityStudy(options: {
-  maps?: string[];
-  startSeed?: number;
-  count?: number;
-} = {}) {
+export function compact(pair: PairCounterfactualResult) {
+  const worlds = [pair.normal, pair.reordered];
+  return {
+    firstTick: pair.firstDivergenceTick,
+    stage: pair.firstDivergenceStage,
+    group: pair.firstDivergenceGroupId,
+    ticks: worlds.map((w) => w.tick),
+    winners: worlds.map((w) => w.winner),
+    points: worlds.map((w) => w.points),
+    reasons: worlds.map((w) => w.reason),
+    digests: worlds.map((w) => w.digest),
+    orders: worlds.map((w) => w.orders),
+    sight: worlds.map((w) => w.metrics),
+  };
+}
+
+export function runVisibilityStudy(
+  options: {
+    maps?: string[];
+    startSeed?: number;
+    count?: number;
+  } = {},
+) {
   const maps = options.maps ?? ['neon_reed_crossing', 'neon_valley_seals'];
   const startSeed = options.startSeed ?? 15_000_000;
   const count = options.count ?? 12;
+  assert(maps.length > 0 && new Set(maps).size === maps.length);
+  assert(Number.isInteger(count) && count > 0 && count <= 1000000);
+  assertDevelopmentSeed(startSeed);
+  assertDevelopmentSeed(startSeed + count - 1);
   const seeds = Array.from({ length: count }, (_, i) => startSeed + i);
   for (const s of seeds) assertDevelopmentSeed(s);
 
@@ -239,6 +296,14 @@ export function runVisibilityStudy(options: {
       const current = runPairCounterfactual(mapId, seed, 'current');
       const filterSight = runPairCounterfactual(mapId, seed, 'filter-sight');
       const twoList = runPairCounterfactual(mapId, seed, 'two-list');
+      for (const key of ['normal', 'reordered'] as const) {
+        assert.equal(
+          filterSight[key].digest,
+          twoList[key].digest,
+          'Sight treatments disagree for the same roster',
+        );
+        assert.deepEqual(filterSight[key].orders, twoList[key].orders);
+      }
       rows.push({
         id: mapId,
         seed,
@@ -293,34 +358,9 @@ export function runVisibilityStudy(options: {
       seed: r.seed,
       filterSightEffect: r.filterSightEffect,
       twoListEffect: r.twoListEffect,
-      current: {
-        firstTick: r.current.firstDivergenceTick,
-        stage: r.current.firstDivergenceStage,
-        group: r.current.firstDivergenceGroupId,
-        ticks: [r.current.normal.tick, r.current.reordered.tick],
-        winners: [r.current.normal.winner, r.current.reordered.winner],
-        points: [r.current.normal.points, r.current.reordered.points],
-        wastedScans: r.current.normal.metrics.wastedScans,
-      },
-      filterSight: {
-        firstTick: r.filterSight.firstDivergenceTick,
-        stage: r.filterSight.firstDivergenceStage,
-        group: r.filterSight.firstDivergenceGroupId,
-        ticks: [r.filterSight.normal.tick, r.filterSight.reordered.tick],
-        winners: [r.filterSight.normal.winner, r.filterSight.reordered.winner],
-        points: [r.filterSight.normal.points, r.filterSight.reordered.points],
-        wastedScans: r.filterSight.normal.metrics.wastedScans,
-      },
-      twoList: {
-        firstTick: r.twoList.firstDivergenceTick,
-        stage: r.twoList.firstDivergenceStage,
-        group: r.twoList.firstDivergenceGroupId,
-        ticks: [r.twoList.normal.tick, r.twoList.reordered.tick],
-        winners: [r.twoList.normal.winner, r.twoList.reordered.winner],
-        points: [r.twoList.normal.points, r.twoList.reordered.points],
-        wastedScans: r.twoList.normal.metrics.wastedScans,
-        extraBytes: r.twoList.normal.metrics.extraBytes,
-      },
+      current: compact(r.current),
+      filterSight: compact(r.filterSight),
+      twoList: compact(r.twoList),
     })),
   };
 }
