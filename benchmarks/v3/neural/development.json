@@ -1,0 +1,171 @@
+{
+  "screen": [
+    {
+      "update": 0,
+      "sha256": "92237ea03a51972fe91a60d1384c39518dde011b82b74a6027d0ed2e82be97d8",
+      "first_seed": 10001000,
+      "pairs": 12,
+      "win_draw_loss": {
+        "neon_salt_plain_standard": [
+          4,
+          0,
+          20
+        ],
+        "neon_four_bells_standard": [
+          4,
+          0,
+          20
+        ],
+        "v3_district": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "update": 20,
+      "sha256": "23afade187254f145028eb369509ae50981d02eec0f05b895c76902f770b5557",
+      "first_seed": 10001000,
+      "pairs": 12,
+      "win_draw_loss": {
+        "neon_salt_plain_standard": [
+          15,
+          0,
+          9
+        ],
+        "neon_four_bells_standard": [
+          12,
+          0,
+          12
+        ],
+        "v3_district": [
+          11,
+          0,
+          13
+        ]
+      }
+    },
+    {
+      "update": 40,
+      "sha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+      "first_seed": 10001000,
+      "pairs": 12,
+      "win_draw_loss": {
+        "neon_salt_plain_standard": [
+          13,
+          0,
+          11
+        ],
+        "neon_four_bells_standard": [
+          12,
+          0,
+          12
+        ],
+        "v3_district": [
+          20,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "update": 60,
+      "sha256": "a299cc44de11d73c3ca2dd2bf4cfebf9e8c51e1550cbce808feb8c35c18d9a78",
+      "first_seed": 10001000,
+      "pairs": 12,
+      "win_draw_loss": {
+        "neon_salt_plain_standard": [
+          12,
+          0,
+          12
+        ],
+        "neon_four_bells_standard": [
+          12,
+          0,
+          12
+        ],
+        "v3_district": [
+          12,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "update": 80,
+      "sha256": "600d1ce06bad29f9ed57dff1ef1c78f85bbe2544004ac14f24da1aebcc5b8fd7",
+      "first_seed": 10001000,
+      "pairs": 12,
+      "win_draw_loss": {
+        "neon_salt_plain_standard": [
+          13,
+          0,
+          11
+        ],
+        "neon_four_bells_standard": [
+          12,
+          0,
+          12
+        ],
+        "v3_district": [
+          10,
+          0,
+          14
+        ]
+      }
+    },
+    {
+      "update": 100,
+      "sha256": "fbe31ec2edd42b7a97c0fc5a2f0fc2ec2355836e56ad73982ffb0b3929beb130",
+      "first_seed": 10001000,
+      "pairs": 12,
+      "win_draw_loss": {
+        "neon_salt_plain_standard": [
+          13,
+          0,
+          11
+        ],
+        "neon_four_bells_standard": [
+          12,
+          0,
+          12
+        ],
+        "v3_district": [
+          9,
+          0,
+          15
+        ]
+      }
+    }
+  ],
+  "finalists": [
+    {
+      "update": 40,
+      "sha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+      "first_seed": 11000000,
+      "pairs": 48,
+      "win_draw_loss": {
+        "v3_district": [
+          83,
+          0,
+          13
+        ]
+      }
+    },
+    {
+      "update": 60,
+      "sha256": "a299cc44de11d73c3ca2dd2bf4cfebf9e8c51e1550cbce808feb8c35c18d9a78",
+      "first_seed": 11000000,
+      "pairs": 48,
+      "win_draw_loss": {
+        "v3_district": [
+          47,
+          0,
+          49
+        ]
+      }
+    }
+  ],
+  "selected": 40
+}
