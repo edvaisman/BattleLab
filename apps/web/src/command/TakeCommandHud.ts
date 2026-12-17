@@ -407,7 +407,9 @@ export class TakeCommandHud {
     const plans = m.current.generalDecision?.sides;
     const mode = (i: number) => m.spec.generals?.[i] ?? 'legacy';
     const label = (i: number) =>
-      mode(i) === 'full-board' ? 'Full board' : mode(i) === 'fair' ? 'Reports only' : 'Local';
+      mode(i) === 'neural-v1'
+        ? plans?.[i].neuralFallback ? 'Fair fallback' : 'Neural v1 · Reports only'
+        : mode(i) === 'full-board' ? 'Full board' : mode(i) === 'fair' ? 'Reports only' : 'Local';
     const names = sim.scenario.armies;
     const plan = (i: number) => label(i) + (plans?.[i].reviewCount ? ' · ' + plans[i].goal : '');
     text(

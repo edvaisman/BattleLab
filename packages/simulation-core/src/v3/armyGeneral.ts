@@ -1,3 +1,4 @@
+import { choosePlan } from './neural/controller.js';
 import { UNIT_CATALOG, type ArmyId, type GeneralMode, type Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import { assign, line, ready } from './assignment.js';
@@ -28,7 +29,17 @@ export interface PlannedAssignment {
 }
 
 export interface CandidatePlan {
-  id: 'keep' | 'focus-majority' | 'counter-shift' | 'reserve-surge' | 'search' | 'respond' | 'ward';
+  id:
+    | 'keep'
+    | 'focus-majority'
+    | 'counter-shift'
+    | 'reserve-surge'
+    | 'search'
+    | 'respond'
+    | 'ward'
+    | 'align'
+    | 'concentrate'
+    | 'reinforce';
   goal: string;
   score: number;
   expectedClaims: number;
@@ -49,6 +60,8 @@ export interface GeneralRecipientRecord {
 
 export interface SideGeneralMemory {
   mode: GeneralMode;
+  neuralMemory?: number[];
+  neuralFallback?: boolean;
   vision: 'full-board' | 'fair-reports' | 'legacy';
   planId: string;
   goal: string;
@@ -79,13 +92,13 @@ export function generalModeFor(m: Mission | undefined, side: ArmyId): GeneralMod
 
 export function isArmyGeneralActive(m: Mission | undefined, side: ArmyId): boolean {
   const mode = generalModeFor(m, side);
-  return mode === 'full-board' || mode === 'fair';
+  return mode === 'fair' || mode === 'full-board' || mode === 'neural-v1';
 }
 
 export function createSideGeneralMemory(mode: GeneralMode): SideGeneralMemory {
   return {
     mode,
-    vision: mode === 'full-board' ? 'full-board' : mode === 'fair' ? 'fair-reports' : 'legacy',
+    vision: mode === 'full-board' ? 'full-board' : mode === 'legacy' ? 'legacy' : 'fair-reports',
     planId: 'none',
     goal: mode === 'legacy' ? 'Current commander' : 'Awaiting initial review',
     reason: 'No review yet',
@@ -561,7 +574,10 @@ function applyPlan(
       a.post !== g.post ||
       a.task !== g.field!.order.task ||
       a.partner !== g.field!.order.partner ||
-      distance2(a.x - g.goalX, a.z - g.goalZ) > (plan.id === 'respond' || plan.id === 'search' ? 0.1 : 14);
+      distance2(a.x - g.goalX, a.z - g.goalZ) >
+        (plan.id === 'respond' || plan.id === 'search' || plan.id === 'align' || plan.id === 'concentrate'
+          ? 0.1
+          : 14);
     if (!changed) continue;
 
     if (!dispatchEnabled) {
@@ -677,6 +693,22 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
       (view.own.claims < mem.expectedClaims ||
         view.groups.some((g) => g.relation === 'own' && g.stalled && !g.locked));
 
+    if (mode === 'neural-v1') {
+      const result = choosePlan(w, s, view, mem, plans, expectationMissed);
+      mem.neuralFallback = !result;
+      if (result) {
+        const { choice, alternative, work } = result;
+        chosenPlans.push({
+          side,
+          candidates: choice === keep ? [] : [choice],
+          keep,
+          alternative,
+          totalWork: totalWork + work,
+          expectationMissed,
+        });
+        continue;
+      }
+    }
     const switchMargin = expectationMissed || m.kind === 'deathmatch' ? 4 : 16;
     const candidates = sorted.filter(
       (p) => p !== keep && p.score > keep.score + (mem.reviewCount === 0 ? 0 : switchMargin),
@@ -703,7 +735,8 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
       // It must not starve a feasible lower-priority change on this review.
       if (recipients.some((r) => r.accepted)) {
         chosen = proposal;
-        runnerUp = candidates[i + 1] ?? keep;
+        runnerUp =
+          mem.mode === 'neural-v1' && !mem.neuralFallback ? alternative : (candidates[i + 1] ?? keep);
         break;
       }
       if (!decision.dispatchEnabled || !proposal.response) break;

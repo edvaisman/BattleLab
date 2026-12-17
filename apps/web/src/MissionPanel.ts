@@ -20,6 +20,7 @@ import {
   serializeScenario,
   parseScenarioJson,
   type Directive,
+  type GeneralMode,
   type Drill,
   type Duty,
   type Mission,
@@ -657,7 +658,9 @@ export class MissionPanel {
           .map((side, i) => {
             if (side.mode === 'legacy') return '';
             const label =
-              side.vision === 'full-board'
+              side.mode === 'neural-v1'
+                ? (side.neuralFallback ? 'Neural v1 unavailable · Fair fallback' : 'Neural v1 · Reports only')
+                : side.vision === 'full-board'
                 ? 'AI general · Full board (HQ)'
                 : 'AI general · Fair (reports only)';
             return [armies[i], label, side.goal, side.changedSummary].filter(Boolean).join(' · ');
@@ -1226,8 +1229,8 @@ export class MissionPanel {
       scenario.mission!.engine = 'command-v1';
       prepareContest(scenario.mission!);
     }
-    const g0 = pick('gen-0').value as 'legacy' | 'full-board' | 'fair';
-    const g1 = pick('gen-1').value as 'legacy' | 'full-board' | 'fair';
+    const g0 = pick('gen-0').value as GeneralMode;
+    const g1 = pick('gen-1').value as GeneralMode;
     if (scenario.mission!.engine && (g0 !== 'legacy' || g1 !== 'legacy')) scenario.mission!.generals = [g0, g1];
     return scenario;
   }
@@ -1278,8 +1281,8 @@ export class MissionPanel {
         delete m.engine;
         for (const f of s.formations) delete f.protection;
       }
-      const g0 = pick('gen-0').value as 'legacy' | 'full-board' | 'fair';
-      const g1 = pick('gen-1').value as 'legacy' | 'full-board' | 'fair';
+      const g0 = pick('gen-0').value as GeneralMode;
+      const g1 = pick('gen-1').value as GeneralMode;
       if (m.engine && (g0 !== 'legacy' || g1 !== 'legacy')) m.generals = [g0, g1];
       else delete m.generals;
       changeSetupGoal(s, pick('goal').value as Mission['kind']);

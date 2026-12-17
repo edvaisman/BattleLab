@@ -120,7 +120,9 @@ export class BattleSimulation {
     scenario: ScenarioV1,
     private readonly recordHistory = true,
     readonly historyBudget = DEFAULT_HISTORY_BYTES,
+    readonly trainingSampler?: import('./v3/neural/network.js').Sampler,
   ) {
+    if (recordHistory && trainingSampler) throw new Error('Offline policy sampling cannot record replays');
     const result = validateScenario(scenario);
     if (!result.ok || !result.value) throw new RangeError(result.errors.join(', '));
     this.scenario = result.value;
