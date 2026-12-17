@@ -19,6 +19,9 @@ describe('neon-chain-transfers deployed-unit transfer counterfactual', () => {
     });
     expect(pair.eligible).toBe(true);
     expect(pair.commonPrefixIdentical).toBe(true);
+    expect(pair.beforeDigest).toBeTruthy();
+    expect(pair.inputDigest).toBeTruthy();
+    expect(pair.movedUnitTracking!.persistenceEndTick).toBeLessThanOrEqual(pair.transferArm.tick);
     expect(pair.interventionTick).toBeGreaterThan(20);
     expect(pair.transfers!.every((t) => t.from >= 0 && t.to >= 0 && t.from !== t.to)).toBe(true);
     expect(pair.coupledChanges?.isPureSingleUnitEffect).toBe(false);
@@ -36,6 +39,8 @@ describe('neon-chain-transfers deployed-unit transfer counterfactual', () => {
       mode: 'null-continue',
     });
     expect(nul.deltas?.digestsIdentical).toBe(true);
+    expect(nul.movedUnitTracking).toBeUndefined();
+    expect(nul.inputDigest).toBe(pair.inputDigest);
     expect(nul.firstMotionDivergence).toBeNull();
   });
 });

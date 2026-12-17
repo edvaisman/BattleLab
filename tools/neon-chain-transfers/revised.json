@@ -1,0 +1,3253 @@
+{
+  "study": "neon-chain-transfers",
+  "totals": {
+    "worlds": 48,
+    "eligible": 21,
+    "ineligible": 27,
+    "transferWins": 17,
+    "continueWins": 18,
+    "transferOnlyWins": 0,
+    "continueOnlyWins": 1,
+    "pureSingleUnitEffects": 0
+  },
+  "duplicateCheck": {
+    "board": "neon_north_market_peer_40v40",
+    "seed": 17300000,
+    "side": 1,
+    "interventionTickIdentical": true,
+    "transferDigestIdentical": true,
+    "continueDigestIdentical": true
+  },
+  "nullControl": {
+    "board": "neon_north_market_peer_40v40",
+    "seed": 17300000,
+    "side": 1,
+    "digestsIdentical": true,
+    "firstMotionDivergence": null
+  },
+  "byBoard": [
+    {
+      "board": "neon_north_market_peer_40v40",
+      "worlds": 12,
+      "eligible": 5,
+      "ineligible": 7,
+      "transferWins": 4,
+      "continueWins": 4,
+      "transferOnlyWins": 0,
+      "continueOnlyWins": 0,
+      "sameWinner": 5,
+      "sameZone": 5,
+      "alreadyInside": 3,
+      "sustainedFromOutside": 1,
+      "meanPointMarginDelta": -2.4,
+      "meanPersistenceTicks": 760.2,
+      "reachedRecipientCount": 4,
+      "meanRecipientHeldDelta": -50.8,
+      "meanDonorHeldDelta": -50.8,
+      "pureSingleUnitCount": 0
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "worlds": 12,
+      "eligible": 4,
+      "ineligible": 8,
+      "transferWins": 4,
+      "continueWins": 4,
+      "transferOnlyWins": 0,
+      "continueOnlyWins": 0,
+      "sameWinner": 4,
+      "sameZone": 4,
+      "alreadyInside": 2,
+      "sustainedFromOutside": 2,
+      "meanPointMarginDelta": 12.5,
+      "meanPersistenceTicks": 672.25,
+      "reachedRecipientCount": 4,
+      "meanRecipientHeldDelta": 259.5,
+      "meanDonorHeldDelta": 259.5,
+      "pureSingleUnitCount": 0
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "worlds": 12,
+      "eligible": 0,
+      "ineligible": 12,
+      "transferWins": 0,
+      "continueWins": 0,
+      "transferOnlyWins": 0,
+      "continueOnlyWins": 0,
+      "sameWinner": 0,
+      "sameZone": 0,
+      "alreadyInside": 0,
+      "sustainedFromOutside": 0,
+      "meanPointMarginDelta": 0,
+      "meanPersistenceTicks": 0,
+      "reachedRecipientCount": 0,
+      "meanRecipientHeldDelta": 0,
+      "meanDonorHeldDelta": 0,
+      "pureSingleUnitCount": 0
+    },
+    {
+      "board": "v3_district",
+      "worlds": 12,
+      "eligible": 12,
+      "ineligible": 0,
+      "transferWins": 9,
+      "continueWins": 10,
+      "transferOnlyWins": 0,
+      "continueOnlyWins": 1,
+      "sameWinner": 11,
+      "sameZone": 0,
+      "alreadyInside": 0,
+      "sustainedFromOutside": 4,
+      "meanPointMarginDelta": -82,
+      "meanPersistenceTicks": 2019.58,
+      "reachedRecipientCount": 4,
+      "meanRecipientHeldDelta": 96,
+      "meanDonorHeldDelta": -224.25,
+      "pureSingleUnitCount": 0
+    }
+  ],
+  "highlights": {
+    "bestObserved": {
+      "board": "v3_district",
+      "seed": 17300003,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 1220,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "moved": [
+        "side1_11(modern_light_infantry):0->1"
+      ],
+      "commonPrefixOk": true,
+      "coupled": {
+        "dirChanged": true,
+        "focusChanged": true,
+        "tacticSlots": [
+          1
+        ],
+        "acceptedCount": 4,
+        "pureSingleUnit": false
+      },
+      "firstMotion": {
+        "tick": 1225,
+        "unitId": "side1_1",
+        "isMovedUnit": false,
+        "distMeters": 0.05726986524317617
+      },
+      "tracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": null,
+        "leadingAt": null,
+        "persistenceEndTick": 2460,
+        "overlapTicks": 2954,
+        "unitId": "side1_11",
+        "donorSlot": 0,
+        "recipientSlot": 1,
+        "donorPost": 0,
+        "recipientPost": 1,
+        "samePhysicalZone": false,
+        "persistenceTicks": 1240,
+        "persistenceOutcome": "unavailable",
+        "reachedRecipientZone": false,
+        "firstRecipientArrivalTick": null,
+        "recipientInsideTicks": 0,
+        "insideWhileLeadingTicks": 0
+      },
+      "objectives": {
+        "donorHeldTicksTransfer": 2561,
+        "donorHeldTicksContinue": 2895,
+        "donorHeldTicksDelta": -334,
+        "recipientHeldTicksTransfer": 1534,
+        "recipientHeldTicksContinue": 2772,
+        "recipientHeldTicksDelta": -1238
+      },
+      "transferWin": true,
+      "continueWin": true,
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 31,
+        "ownControlTicksDelta": 0,
+        "digestsIdentical": false
+      }
+    },
+    "worstObserved": {
+      "board": "v3_district",
+      "seed": 17300004,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 1220,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "moved": [
+        "side0_4(modern_heavy_infantry):0->1"
+      ],
+      "commonPrefixOk": true,
+      "coupled": {
+        "dirChanged": true,
+        "focusChanged": true,
+        "tacticSlots": [
+          1
+        ],
+        "acceptedCount": 4,
+        "pureSingleUnit": false
+      },
+      "firstMotion": {
+        "tick": 1225,
+        "unitId": "side0_1",
+        "isMovedUnit": false,
+        "distMeters": 0.07334617597620727
+      },
+      "tracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": 3658,
+        "leadingAt": 3658,
+        "persistenceEndTick": 5419,
+        "overlapTicks": 4616,
+        "unitId": "side0_4",
+        "donorSlot": 0,
+        "recipientSlot": 1,
+        "donorPost": 0,
+        "recipientPost": 1,
+        "samePhysicalZone": false,
+        "persistenceTicks": 4199,
+        "persistenceOutcome": "rerouted",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 3620,
+        "recipientInsideTicks": 1800,
+        "insideWhileLeadingTicks": 1800
+      },
+      "objectives": {
+        "donorHeldTicksTransfer": 3974,
+        "donorHeldTicksContinue": 4433,
+        "donorHeldTicksDelta": -459,
+        "recipientHeldTicksTransfer": 4085,
+        "recipientHeldTicksContinue": 4158,
+        "recipientHeldTicksDelta": -73
+      },
+      "transferWin": false,
+      "continueWin": true,
+      "deltas": {
+        "winDelta": -1,
+        "pointMarginDelta": -244,
+        "ownControlTicksDelta": -1542,
+        "digestsIdentical": false
+      }
+    }
+  },
+  "interpretation": "One change to the army decision. The new tactic, directive and roster are part of that change. Presence while leading does not establish individual credit. Leadership counts extend until each game ends. A single-zone map has the same donor and recipient ground.",
+  "rows": [
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300000,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1934,
+        "ownPoints": 4,
+        "enemyPoints": 72,
+        "pointMargin": -68,
+        "ownControlTicks": 96,
+        "digest": "05652af2f2272010"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1934,
+        "ownPoints": 4,
+        "enemyPoints": 72,
+        "pointMargin": -68,
+        "ownControlTicks": 96,
+        "digest": "05652af2f2272010"
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300000,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "a5dc92356132d84b",
+      "beforeDigest": "6aad19419669325a",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1020,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 5,
+          "unitId": "nm_d_2",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 1,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          1
+        ],
+        "changedAcceptedUnits": [
+          "nm_d_2",
+          "nm_d_3"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1025,
+        "unitId": "nm_d_1",
+        "isMovedUnit": false,
+        "distMeters": 0.0002252474643363071
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 9,
+        "sustainedAt": 1040,
+        "leadingAt": 1040,
+        "persistenceEndTick": 1751,
+        "overlapTicks": 731,
+        "unitId": "nm_d_2",
+        "donorSlot": 0,
+        "recipientSlot": 1,
+        "donorPost": 0,
+        "recipientPost": 0,
+        "samePhysicalZone": true,
+        "persistenceTicks": 731,
+        "persistenceOutcome": "held-to-end",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 1021,
+        "recipientInsideTicks": 731,
+        "insideWhileLeadingTicks": 731
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 731,
+        "donorHeldTicksContinue": 841,
+        "donorHeldTicksDelta": -110,
+        "recipientHeldTicksTransfer": 731,
+        "recipientHeldTicksContinue": 841,
+        "recipientHeldTicksDelta": -110
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1751,
+        "ownPoints": 63,
+        "enemyPoints": 4,
+        "pointMargin": 59,
+        "ownControlTicks": 1262,
+        "digest": "b960d99aa78fa596"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1861,
+        "ownPoints": 68,
+        "enemyPoints": 4,
+        "pointMargin": 64,
+        "ownControlTicks": 1372,
+        "digest": "09e246e57bbd7a4d"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -5,
+        "ownControlTicksDelta": -110,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300001,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1741,
+        "ownPoints": 2,
+        "enemyPoints": 62,
+        "pointMargin": -60,
+        "ownControlTicks": 41,
+        "digest": "cc06c775d8eceea3"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1741,
+        "ownPoints": 2,
+        "enemyPoints": 62,
+        "pointMargin": -60,
+        "ownControlTicks": 41,
+        "digest": "cc06c775d8eceea3"
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300001,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "ea9469cedf443559",
+      "beforeDigest": "f8f0d3836c5ef643",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 620,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 7,
+          "unitId": "nm_d_4",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 1,
+          "to": 0
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 0,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          0
+        ],
+        "changedAcceptedUnits": [
+          "nm_d_4"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 625,
+        "unitId": "nm_d_4",
+        "isMovedUnit": true,
+        "distMeters": 0.007235724375507721
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": null,
+        "leadingAt": null,
+        "persistenceEndTick": 1193,
+        "overlapTicks": 1141,
+        "unitId": "nm_d_4",
+        "donorSlot": 1,
+        "recipientSlot": 0,
+        "donorPost": 0,
+        "recipientPost": 0,
+        "samePhysicalZone": true,
+        "persistenceTicks": 573,
+        "persistenceOutcome": "unavailable",
+        "reachedRecipientZone": false,
+        "firstRecipientArrivalTick": null,
+        "recipientInsideTicks": 0,
+        "insideWhileLeadingTicks": 0
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 222,
+        "donorHeldTicksContinue": 222,
+        "donorHeldTicksDelta": 0,
+        "recipientHeldTicksTransfer": 222,
+        "recipientHeldTicksContinue": 222,
+        "recipientHeldTicksDelta": 0
+      },
+      "transferArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 1771,
+        "ownPoints": 16,
+        "enemyPoints": 45,
+        "pointMargin": -29,
+        "ownControlTicks": 333,
+        "digest": "e5765879d6231e28"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 1761,
+        "ownPoints": 16,
+        "enemyPoints": 45,
+        "pointMargin": -29,
+        "ownControlTicks": 333,
+        "digest": "6000941890864776"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 0,
+        "ownControlTicksDelta": 0,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300002,
+      "side": 0,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "bbcc987c3beb585d",
+      "beforeDigest": "f0364e6ea08baae3",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1520,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 0,
+          "unitId": "nm_v_1",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 1,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [],
+        "changedAcceptedUnits": [
+          "nm_v_1"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1525,
+        "unitId": "nm_v_1",
+        "isMovedUnit": true,
+        "distMeters": 0.5200394212692583
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": 1662,
+        "leadingAt": 1662,
+        "persistenceEndTick": 2471,
+        "overlapTicks": 951,
+        "unitId": "nm_v_1",
+        "donorSlot": 0,
+        "recipientSlot": 1,
+        "donorPost": 0,
+        "recipientPost": 0,
+        "samePhysicalZone": true,
+        "persistenceTicks": 951,
+        "persistenceOutcome": "held-to-end",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 1637,
+        "recipientInsideTicks": 835,
+        "insideWhileLeadingTicks": 835
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 951,
+        "donorHeldTicksContinue": 951,
+        "donorHeldTicksDelta": 0,
+        "recipientHeldTicksTransfer": 951,
+        "recipientHeldTicksContinue": 951,
+        "recipientHeldTicksDelta": 0
+      },
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 2471,
+        "ownPoints": 83,
+        "enemyPoints": 19,
+        "pointMargin": 64,
+        "ownControlTicks": 1664,
+        "digest": "2716823b267fa7d7"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 2471,
+        "ownPoints": 83,
+        "enemyPoints": 19,
+        "pointMargin": 64,
+        "ownControlTicks": 1664,
+        "digest": "92113cbbc515039a"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 0,
+        "ownControlTicksDelta": 0,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300002,
+      "side": 1,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 1716,
+        "ownPoints": 2,
+        "enemyPoints": 63,
+        "pointMargin": -61,
+        "ownControlTicks": 50,
+        "digest": "6eb9652985fc5fd1"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 1716,
+        "ownPoints": 2,
+        "enemyPoints": 63,
+        "pointMargin": -61,
+        "ownControlTicks": 50,
+        "digest": "6eb9652985fc5fd1"
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300003,
+      "side": 0,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "7b284bcc650c47d8",
+      "beforeDigest": "62ba76cef40fe0b9",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1620,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 3,
+          "unitId": "nm_v_4",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 1,
+          "to": 0
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 0,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          0
+        ],
+        "changedAcceptedUnits": [
+          "nm_v_4"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1645,
+        "unitId": "nm_v_4",
+        "isMovedUnit": true,
+        "distMeters": 0.04346376341639802
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 6,
+        "sustainedAt": 1640,
+        "leadingAt": 1640,
+        "persistenceEndTick": 2163,
+        "overlapTicks": 543,
+        "unitId": "nm_v_4",
+        "donorSlot": 1,
+        "recipientSlot": 0,
+        "donorPost": 0,
+        "recipientPost": 0,
+        "samePhysicalZone": true,
+        "persistenceTicks": 543,
+        "persistenceOutcome": "held-to-end",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 1621,
+        "recipientInsideTicks": 543,
+        "insideWhileLeadingTicks": 543
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 543,
+        "donorHeldTicksContinue": 677,
+        "donorHeldTicksDelta": -134,
+        "recipientHeldTicksTransfer": 543,
+        "recipientHeldTicksContinue": 677,
+        "recipientHeldTicksDelta": -134
+      },
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 2163,
+        "ownPoints": 70,
+        "enemyPoints": 12,
+        "pointMargin": 58,
+        "ownControlTicks": 1418,
+        "digest": "61fe5b0c216610b4"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 2297,
+        "ownPoints": 77,
+        "enemyPoints": 12,
+        "pointMargin": 65,
+        "ownControlTicks": 1552,
+        "digest": "b278694bd1a638b7"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -7,
+        "ownControlTicksDelta": -134,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300003,
+      "side": 1,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 1755,
+        "ownPoints": 1,
+        "enemyPoints": 66,
+        "pointMargin": -65,
+        "ownControlTicks": 21,
+        "digest": "29290042307f094a"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 1755,
+        "ownPoints": 1,
+        "enemyPoints": 66,
+        "pointMargin": -65,
+        "ownControlTicks": 21,
+        "digest": "29290042307f094a"
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300004,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1935,
+        "ownPoints": 11,
+        "enemyPoints": 67,
+        "pointMargin": -56,
+        "ownControlTicks": 225,
+        "digest": "1dcd7a96a59a4573"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1935,
+        "ownPoints": 11,
+        "enemyPoints": 67,
+        "pointMargin": -56,
+        "ownControlTicks": 225,
+        "digest": "1dcd7a96a59a4573"
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300004,
+      "side": 1,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1663,
+        "ownPoints": 55,
+        "enemyPoints": 9,
+        "pointMargin": 46,
+        "ownControlTicks": 1110,
+        "digest": "66a475643510431e"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1663,
+        "ownPoints": 55,
+        "enemyPoints": 9,
+        "pointMargin": 46,
+        "ownControlTicks": 1110,
+        "digest": "66a475643510431e"
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300005,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1953,
+        "ownPoints": 2,
+        "enemyPoints": 75,
+        "pointMargin": -73,
+        "ownControlTicks": 41,
+        "digest": "3c01093808790a02"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1953,
+        "ownPoints": 2,
+        "enemyPoints": 75,
+        "pointMargin": -73,
+        "ownControlTicks": 41,
+        "digest": "3c01093808790a02"
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17300005,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "2207b16b132f8767",
+      "beforeDigest": "6a87025ab4b90bb5",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1120,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 6,
+          "unitId": "nm_d_3",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 1,
+          "to": 0
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 0,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          0
+        ],
+        "changedAcceptedUnits": [
+          "nm_d_3"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1125,
+        "unitId": "nm_d_3",
+        "isMovedUnit": true,
+        "distMeters": 0.17645636077255517
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 9,
+        "sustainedAt": 1140,
+        "leadingAt": 1140,
+        "persistenceEndTick": 2123,
+        "overlapTicks": 1003,
+        "unitId": "nm_d_3",
+        "donorSlot": 1,
+        "recipientSlot": 0,
+        "donorPost": 0,
+        "recipientPost": 0,
+        "samePhysicalZone": true,
+        "persistenceTicks": 1003,
+        "persistenceOutcome": "held-to-end",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 1121,
+        "recipientInsideTicks": 1003,
+        "insideWhileLeadingTicks": 1003
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 1003,
+        "donorHeldTicksContinue": 1013,
+        "donorHeldTicksDelta": -10,
+        "recipientHeldTicksTransfer": 1003,
+        "recipientHeldTicksContinue": 1013,
+        "recipientHeldTicksDelta": -10
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 2123,
+        "ownPoints": 83,
+        "enemyPoints": 2,
+        "pointMargin": 81,
+        "ownControlTicks": 1661,
+        "digest": "3f582a1604b62dc1"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 2133,
+        "ownPoints": 83,
+        "enemyPoints": 2,
+        "pointMargin": 81,
+        "ownControlTicks": 1671,
+        "digest": "6540b62fd9c878ac"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 0,
+        "ownControlTicksDelta": -10,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300000,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1775,
+        "ownPoints": 14,
+        "enemyPoints": 58,
+        "pointMargin": -44,
+        "ownControlTicks": 297,
+        "digest": "226dae6f1348ee5a"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1775,
+        "ownPoints": 14,
+        "enemyPoints": 58,
+        "pointMargin": -44,
+        "ownControlTicks": 297,
+        "digest": "226dae6f1348ee5a"
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300000,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "59cb4876b731929c",
+      "beforeDigest": "81a39d3e74cb2405",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 920,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 7,
+          "unitId": "sp_b4",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 1,
+          "to": 0
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 0,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          0
+        ],
+        "changedAcceptedUnits": [
+          "sp_b4"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 925,
+        "unitId": "sp_b4",
+        "isMovedUnit": true,
+        "distMeters": 0.002223183731826969
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": 958,
+        "leadingAt": 958,
+        "persistenceEndTick": 1283,
+        "overlapTicks": 862,
+        "unitId": "sp_b4",
+        "donorSlot": 1,
+        "recipientSlot": 0,
+        "donorPost": 0,
+        "recipientPost": 0,
+        "samePhysicalZone": true,
+        "persistenceTicks": 363,
+        "persistenceOutcome": "unavailable",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 934,
+        "recipientInsideTicks": 310,
+        "insideWhileLeadingTicks": 310
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 1152,
+        "donorHeldTicksContinue": 862,
+        "donorHeldTicksDelta": 290,
+        "recipientHeldTicksTransfer": 1152,
+        "recipientHeldTicksContinue": 862,
+        "recipientHeldTicksDelta": 290
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 2072,
+        "ownPoints": 62,
+        "enemyPoints": 24,
+        "pointMargin": 38,
+        "ownControlTicks": 1250,
+        "digest": "46a9b744b1a80029"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1782,
+        "ownPoints": 48,
+        "enemyPoints": 24,
+        "pointMargin": 24,
+        "ownControlTicks": 960,
+        "digest": "a6db2f365ad97382"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 14,
+        "ownControlTicksDelta": 290,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300001,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1863,
+        "ownPoints": 0,
+        "enemyPoints": 76,
+        "pointMargin": -76,
+        "ownControlTicks": 0,
+        "digest": "3648c1afbacdc86d"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1863,
+        "ownPoints": 0,
+        "enemyPoints": 76,
+        "pointMargin": -76,
+        "ownControlTicks": 0,
+        "digest": "3648c1afbacdc86d"
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300001,
+      "side": 1,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1251,
+        "ownPoints": 46,
+        "enemyPoints": 0,
+        "pointMargin": 46,
+        "ownControlTicks": 925,
+        "digest": "1d19327005ef6d7c"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1251,
+        "ownPoints": 46,
+        "enemyPoints": 0,
+        "pointMargin": 46,
+        "ownControlTicks": 925,
+        "digest": "1d19327005ef6d7c"
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300002,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1523,
+        "ownPoints": 5,
+        "enemyPoints": 51,
+        "pointMargin": -46,
+        "ownControlTicks": 118,
+        "digest": "3a4dfb8536704d2d"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1523,
+        "ownPoints": 5,
+        "enemyPoints": 51,
+        "pointMargin": -46,
+        "ownControlTicks": 118,
+        "digest": "3a4dfb8536704d2d"
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300002,
+      "side": 1,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 2264,
+        "ownPoints": 82,
+        "enemyPoints": 10,
+        "pointMargin": 72,
+        "ownControlTicks": 1657,
+        "digest": "af1ff3d689f01ce1"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 2264,
+        "ownPoints": 82,
+        "enemyPoints": 10,
+        "pointMargin": 72,
+        "ownControlTicks": 1657,
+        "digest": "af1ff3d689f01ce1"
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300003,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1513,
+        "ownPoints": 0,
+        "enemyPoints": 61,
+        "pointMargin": -61,
+        "ownControlTicks": 0,
+        "digest": "a0f4664b8c0ecca1"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 1513,
+        "ownPoints": 0,
+        "enemyPoints": 61,
+        "pointMargin": -61,
+        "ownControlTicks": 0,
+        "digest": "a0f4664b8c0ecca1"
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300003,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "a3520dc1e890bc0e",
+      "beforeDigest": "ea7cb0d4cc9011cc",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1120,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 5,
+          "unitId": "sp_b2",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 1,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          1
+        ],
+        "changedAcceptedUnits": [
+          "sp_b2"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1125,
+        "unitId": "sp_b2",
+        "isMovedUnit": true,
+        "distMeters": 0.2271753576876581
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 7,
+        "sustainedAt": 1140,
+        "leadingAt": 1140,
+        "persistenceEndTick": 1719,
+        "overlapTicks": 324,
+        "unitId": "sp_b2",
+        "donorSlot": 0,
+        "recipientSlot": 1,
+        "donorPost": 0,
+        "recipientPost": 0,
+        "samePhysicalZone": true,
+        "persistenceTicks": 599,
+        "persistenceOutcome": "recalled",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 1121,
+        "recipientInsideTicks": 599,
+        "insideWhileLeadingTicks": 599
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 804,
+        "donorHeldTicksContinue": 324,
+        "donorHeldTicksDelta": 480,
+        "recipientHeldTicksTransfer": 804,
+        "recipientHeldTicksContinue": 324,
+        "recipientHeldTicksDelta": 480
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1924,
+        "ownPoints": 81,
+        "enemyPoints": 0,
+        "pointMargin": 81,
+        "ownControlTicks": 1636,
+        "digest": "4c1bc64411a86e7c"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1444,
+        "ownPoints": 57,
+        "enemyPoints": 0,
+        "pointMargin": 57,
+        "ownControlTicks": 1156,
+        "digest": "22badefb9be3d1a0"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 24,
+        "ownControlTicksDelta": 480,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300004,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 2082,
+        "ownPoints": 86,
+        "enemyPoints": 0,
+        "pointMargin": 86,
+        "ownControlTicks": 1732,
+        "digest": "88df39356e95130f"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 2082,
+        "ownPoints": 86,
+        "enemyPoints": 0,
+        "pointMargin": 86,
+        "ownControlTicks": 1732,
+        "digest": "88df39356e95130f"
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300004,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "0f19b0268a3d68c0",
+      "beforeDigest": "e369cd2a8d75cd80",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 720,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 7,
+          "unitId": "sp_b4",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 1,
+          "to": 0
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 0,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          0
+        ],
+        "changedAcceptedUnits": [
+          "sp_b4",
+          "sp_b2"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 725,
+        "unitId": "sp_b2",
+        "isMovedUnit": false,
+        "distMeters": 0.04509566796086957
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 4,
+        "sustainedAt": 740,
+        "leadingAt": 740,
+        "persistenceEndTick": 1983,
+        "overlapTicks": 852,
+        "unitId": "sp_b4",
+        "donorSlot": 1,
+        "recipientSlot": 0,
+        "donorPost": 0,
+        "recipientPost": 0,
+        "samePhysicalZone": true,
+        "persistenceTicks": 1263,
+        "persistenceOutcome": "unavailable",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 721,
+        "recipientInsideTicks": 1112,
+        "insideWhileLeadingTicks": 1112
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 1309,
+        "donorHeldTicksContinue": 852,
+        "donorHeldTicksDelta": 457,
+        "recipientHeldTicksTransfer": 1309,
+        "recipientHeldTicksContinue": 852,
+        "recipientHeldTicksDelta": 457
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 2029,
+        "ownPoints": 67,
+        "enemyPoints": 14,
+        "pointMargin": 53,
+        "ownControlTicks": 1358,
+        "digest": "cfd974f7725314cc"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1572,
+        "ownPoints": 45,
+        "enemyPoints": 14,
+        "pointMargin": 31,
+        "ownControlTicks": 901,
+        "digest": "79e53be277e766b0"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 22,
+        "ownControlTicksDelta": 457,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300005,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 2061,
+        "ownPoints": 0,
+        "enemyPoints": 82,
+        "pointMargin": -82,
+        "ownControlTicks": 6,
+        "digest": "1f25fb9524a12e42"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 2061,
+        "ownPoints": 0,
+        "enemyPoints": 82,
+        "pointMargin": -82,
+        "ownControlTicks": 6,
+        "digest": "1f25fb9524a12e42"
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17300005,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "7fe172552d72c2ec",
+      "beforeDigest": "8557805be4cddf64",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 820,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 4,
+          "unitId": "sp_b1",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 1,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          1
+        ],
+        "changedAcceptedUnits": [
+          "sp_b1",
+          "sp_b4"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 825,
+        "unitId": "sp_b1",
+        "isMovedUnit": true,
+        "distMeters": 0.2404597818940383
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": 886,
+        "leadingAt": 886,
+        "persistenceEndTick": 1284,
+        "overlapTicks": 464,
+        "unitId": "sp_b1",
+        "donorSlot": 0,
+        "recipientSlot": 1,
+        "donorPost": 0,
+        "recipientPost": 0,
+        "samePhysicalZone": true,
+        "persistenceTicks": 464,
+        "persistenceOutcome": "held-to-end",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 855,
+        "recipientInsideTicks": 430,
+        "insideWhileLeadingTicks": 430
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 464,
+        "donorHeldTicksContinue": 653,
+        "donorHeldTicksDelta": -189,
+        "recipientHeldTicksTransfer": 464,
+        "recipientHeldTicksContinue": 653,
+        "recipientHeldTicksDelta": -189
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1284,
+        "ownPoints": 31,
+        "enemyPoints": 10,
+        "pointMargin": 21,
+        "ownControlTicks": 638,
+        "digest": "7d6d178a50b6a875"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 1473,
+        "ownPoints": 41,
+        "enemyPoints": 10,
+        "pointMargin": 31,
+        "ownControlTicks": 827,
+        "digest": "3647e06585643b5e"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -10,
+        "ownControlTicksDelta": -189,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300000,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 5797,
+        "ownPoints": 480,
+        "enemyPoints": 287,
+        "pointMargin": 193,
+        "ownControlTicks": 9600,
+        "digest": "6e22ce8df794647f"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 5797,
+        "ownPoints": 480,
+        "enemyPoints": 287,
+        "pointMargin": 193,
+        "ownControlTicks": 9600,
+        "digest": "6e22ce8df794647f"
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300000,
+      "side": 1,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 5422,
+        "ownPoints": 480,
+        "enemyPoints": 246,
+        "pointMargin": 234,
+        "ownControlTicks": 9601,
+        "digest": "0674d51cc1532270"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 5422,
+        "ownPoints": 480,
+        "enemyPoints": 246,
+        "pointMargin": 234,
+        "ownControlTicks": 9601,
+        "digest": "0674d51cc1532270"
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300001,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 2461,
+        "ownPoints": 218,
+        "enemyPoints": 20,
+        "pointMargin": 198,
+        "ownControlTicks": 4376,
+        "digest": "0da8fca29edaa0f8"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 2461,
+        "ownPoints": 218,
+        "enemyPoints": 20,
+        "pointMargin": 198,
+        "ownControlTicks": 4376,
+        "digest": "0da8fca29edaa0f8"
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300001,
+      "side": 1,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 2421,
+        "ownPoints": 29,
+        "enemyPoints": 206,
+        "pointMargin": -177,
+        "ownControlTicks": 594,
+        "digest": "93a24a7a6bcd5837"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 2421,
+        "ownPoints": 29,
+        "enemyPoints": 206,
+        "pointMargin": -177,
+        "ownControlTicks": 594,
+        "digest": "93a24a7a6bcd5837"
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300002,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 5247,
+        "ownPoints": 480,
+        "enemyPoints": 374,
+        "pointMargin": 106,
+        "ownControlTicks": 9601,
+        "digest": "bab0ac977ae8d7dc"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 5247,
+        "ownPoints": 480,
+        "enemyPoints": 374,
+        "pointMargin": 106,
+        "ownControlTicks": 9601,
+        "digest": "bab0ac977ae8d7dc"
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300002,
+      "side": 1,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 5322,
+        "ownPoints": 381,
+        "enemyPoints": 480,
+        "pointMargin": -99,
+        "ownControlTicks": 7626,
+        "digest": "acae939ab0e8e994"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 5322,
+        "ownPoints": 381,
+        "enemyPoints": 480,
+        "pointMargin": -99,
+        "ownControlTicks": 7626,
+        "digest": "acae939ab0e8e994"
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300003,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 5706,
+        "ownPoints": 252,
+        "enemyPoints": 480,
+        "pointMargin": -228,
+        "ownControlTicks": 5049,
+        "digest": "a09021317a5f49b4"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 5706,
+        "ownPoints": 252,
+        "enemyPoints": 480,
+        "pointMargin": -228,
+        "ownControlTicks": 5049,
+        "digest": "a09021317a5f49b4"
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300003,
+      "side": 1,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 2642,
+        "ownPoints": 245,
+        "enemyPoints": 53,
+        "pointMargin": 192,
+        "ownControlTicks": 4909,
+        "digest": "ca94332a20ef4967"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 2642,
+        "ownPoints": 245,
+        "enemyPoints": 53,
+        "pointMargin": 192,
+        "ownControlTicks": 4909,
+        "digest": "ca94332a20ef4967"
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300004,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 1783,
+        "ownPoints": 193,
+        "enemyPoints": 0,
+        "pointMargin": 193,
+        "ownControlTicks": 3864,
+        "digest": "a18508f1634eca6c"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 1783,
+        "ownPoints": 193,
+        "enemyPoints": 0,
+        "pointMargin": 193,
+        "ownControlTicks": 3864,
+        "digest": "a18508f1634eca6c"
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300004,
+      "side": 1,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 1792,
+        "ownPoints": 6,
+        "enemyPoints": 180,
+        "pointMargin": -174,
+        "ownControlTicks": 122,
+        "digest": "b9fe96de3f156f44"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 1792,
+        "ownPoints": 6,
+        "enemyPoints": 180,
+        "pointMargin": -174,
+        "ownControlTicks": 122,
+        "digest": "b9fe96de3f156f44"
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300005,
+      "side": 0,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 2272,
+        "ownPoints": 257,
+        "enemyPoints": 20,
+        "pointMargin": 237,
+        "ownControlTicks": 5145,
+        "digest": "cebc0adf5da6500e"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 2272,
+        "ownPoints": 257,
+        "enemyPoints": 20,
+        "pointMargin": 237,
+        "ownControlTicks": 5145,
+        "digest": "cebc0adf5da6500e"
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17300005,
+      "side": 1,
+      "mode": "matched",
+      "eligible": false,
+      "ineligibleReason": "no-post-opening-deployed-unit-transfer-offered",
+      "completed": true,
+      "commonPrefixIdentical": true,
+      "transferArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 2384,
+        "ownPoints": 7,
+        "enemyPoints": 268,
+        "pointMargin": -261,
+        "ownControlTicks": 143,
+        "digest": "9df324540a3ede52"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 2384,
+        "ownPoints": 7,
+        "enemyPoints": 268,
+        "pointMargin": -261,
+        "ownControlTicks": 143,
+        "digest": "9df324540a3ede52"
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300000,
+      "side": 0,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "e1f2aea95ee2057a",
+      "beforeDigest": "f7b0d7a3efa02b40",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1720,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 3,
+          "unitId": "side0_4",
+          "unitType": "modern_heavy_infantry",
+          "role": "team",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 1,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          1
+        ],
+        "changedAcceptedUnits": [
+          "side0_4"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1725,
+        "unitId": "side0_4",
+        "isMovedUnit": true,
+        "distMeters": 0.10875677962474177
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": null,
+        "leadingAt": null,
+        "persistenceEndTick": 4190,
+        "overlapTicks": 2470,
+        "unitId": "side0_4",
+        "donorSlot": 0,
+        "recipientSlot": 1,
+        "donorPost": 0,
+        "recipientPost": 1,
+        "samePhysicalZone": false,
+        "persistenceTicks": 2470,
+        "persistenceOutcome": "held-to-end",
+        "reachedRecipientZone": false,
+        "firstRecipientArrivalTick": null,
+        "recipientInsideTicks": 0,
+        "insideWhileLeadingTicks": 0
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 2467,
+        "donorHeldTicksContinue": 2473,
+        "donorHeldTicksDelta": -6,
+        "recipientHeldTicksTransfer": 2470,
+        "recipientHeldTicksContinue": 2498,
+        "recipientHeldTicksDelta": -28
+      },
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 4190,
+        "ownPoints": 480,
+        "enemyPoints": 0,
+        "pointMargin": 480,
+        "ownControlTicks": 9601,
+        "digest": "7b132112c5feb226"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 4218,
+        "ownPoints": 480,
+        "enemyPoints": 0,
+        "pointMargin": 480,
+        "ownControlTicks": 9602,
+        "digest": "a55a6397e8186c3a"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 0,
+        "ownControlTicksDelta": -1,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300000,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "d7ebf7f003b3aab7",
+      "beforeDigest": "9d06bce378ca9eb3",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 2920,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 29,
+          "unitId": "side1_10",
+          "unitType": "modern_heavy_infantry",
+          "role": "team",
+          "from": 2,
+          "to": 0
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 0,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          2
+        ],
+        "changedTacticSlots": [
+          0
+        ],
+        "changedAcceptedUnits": [
+          "side1_10"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 2925,
+        "unitId": "side1_10",
+        "isMovedUnit": true,
+        "distMeters": 0.06042457123621039
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": null,
+        "leadingAt": null,
+        "persistenceEndTick": 4469,
+        "overlapTicks": 2480,
+        "unitId": "side1_10",
+        "donorSlot": 2,
+        "recipientSlot": 0,
+        "donorPost": 2,
+        "recipientPost": 0,
+        "samePhysicalZone": false,
+        "persistenceTicks": 1549,
+        "persistenceOutcome": "unavailable",
+        "reachedRecipientZone": false,
+        "firstRecipientArrivalTick": null,
+        "recipientInsideTicks": 0,
+        "insideWhileLeadingTicks": 0
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 2480,
+        "donorHeldTicksContinue": 2074,
+        "donorHeldTicksDelta": 406,
+        "recipientHeldTicksTransfer": 0,
+        "recipientHeldTicksContinue": 0,
+        "recipientHeldTicksDelta": 0
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 5400,
+        "ownPoints": 480,
+        "enemyPoints": 278,
+        "pointMargin": 202,
+        "ownControlTicks": 9600,
+        "digest": "fdadd54994dc2c03"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 5704,
+        "ownPoints": 480,
+        "enemyPoints": 303,
+        "pointMargin": 177,
+        "ownControlTicks": 9600,
+        "digest": "1c3a51e2f3f6f732"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 25,
+        "ownControlTicksDelta": 0,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300001,
+      "side": 0,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "370d00e38f379001",
+      "beforeDigest": "54f46f6390749f7e",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 3920,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 2,
+          "unitId": "side0_3",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 2,
+          "to": 0
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 0,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          2
+        ],
+        "changedTacticSlots": [
+          0
+        ],
+        "changedAcceptedUnits": [
+          "side0_3"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 3925,
+        "unitId": "side0_3",
+        "isMovedUnit": true,
+        "distMeters": 0.10764323633191919
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": null,
+        "leadingAt": null,
+        "persistenceEndTick": 4272,
+        "overlapTicks": 3025,
+        "unitId": "side0_3",
+        "donorSlot": 2,
+        "recipientSlot": 0,
+        "donorPost": 2,
+        "recipientPost": 0,
+        "samePhysicalZone": false,
+        "persistenceTicks": 352,
+        "persistenceOutcome": "unavailable",
+        "reachedRecipientZone": false,
+        "firstRecipientArrivalTick": null,
+        "recipientInsideTicks": 0,
+        "insideWhileLeadingTicks": 0
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 1735,
+        "donorHeldTicksContinue": 1776,
+        "donorHeldTicksDelta": -41,
+        "recipientHeldTicksTransfer": 0,
+        "recipientHeldTicksContinue": 0,
+        "recipientHeldTicksDelta": 0
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 7101,
+        "ownPoints": 479,
+        "enemyPoints": 480,
+        "pointMargin": -1,
+        "ownControlTicks": 9591,
+        "digest": "1bf461ff9e9e85a7"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 6945,
+        "ownPoints": 470,
+        "enemyPoints": 444,
+        "pointMargin": 26,
+        "ownControlTicks": 9418,
+        "digest": "93598dc2d97f6c49"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -27,
+        "ownControlTicksDelta": 173,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300001,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "b553a054edd3ec06",
+      "beforeDigest": "42388e2d3b719435",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1220,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 30,
+          "unitId": "side1_11",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 1,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          1
+        ],
+        "changedAcceptedUnits": [
+          "side1_11",
+          "side1_1",
+          "side1_16",
+          "side1_18"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1225,
+        "unitId": "side1_1",
+        "isMovedUnit": false,
+        "distMeters": 0.05179100564722429
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": 3829,
+        "leadingAt": 3829,
+        "persistenceEndTick": 5440,
+        "overlapTicks": 2833,
+        "unitId": "side1_11",
+        "donorSlot": 0,
+        "recipientSlot": 1,
+        "donorPost": 0,
+        "recipientPost": 1,
+        "samePhysicalZone": false,
+        "persistenceTicks": 4220,
+        "persistenceOutcome": "held-to-end",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 3794,
+        "recipientInsideTicks": 1647,
+        "insideWhileLeadingTicks": 1647
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 2741,
+        "donorHeldTicksContinue": 2663,
+        "donorHeldTicksDelta": 78,
+        "recipientHeldTicksTransfer": 3755,
+        "recipientHeldTicksContinue": 2311,
+        "recipientHeldTicksDelta": 1444
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 5440,
+        "ownPoints": 379,
+        "enemyPoints": 181,
+        "pointMargin": 198,
+        "ownControlTicks": 7598,
+        "digest": "5e648b18671dcb7f"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 4053,
+        "ownPoints": 480,
+        "enemyPoints": 19,
+        "pointMargin": 461,
+        "ownControlTicks": 9601,
+        "digest": "df88bc056060ea7d"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -263,
+        "ownControlTicksDelta": -2003,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300002,
+      "side": 0,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "d48af475a3c2d774",
+      "beforeDigest": "6db512be9f75fb65",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1220,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 3,
+          "unitId": "side0_4",
+          "unitType": "modern_heavy_infantry",
+          "role": "team",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 1,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          1
+        ],
+        "changedAcceptedUnits": [
+          "side0_4",
+          "side0_1",
+          "side0_16",
+          "side0_18"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1225,
+        "unitId": "side0_1",
+        "isMovedUnit": false,
+        "distMeters": 0.5109399861469829
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": null,
+        "leadingAt": null,
+        "persistenceEndTick": 1913,
+        "overlapTicks": 2918,
+        "unitId": "side0_4",
+        "donorSlot": 0,
+        "recipientSlot": 1,
+        "donorPost": 0,
+        "recipientPost": 1,
+        "samePhysicalZone": false,
+        "persistenceTicks": 693,
+        "persistenceOutcome": "unavailable",
+        "reachedRecipientZone": false,
+        "firstRecipientArrivalTick": null,
+        "recipientInsideTicks": 0,
+        "insideWhileLeadingTicks": 0
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 2820,
+        "donorHeldTicksContinue": 2921,
+        "donorHeldTicksDelta": -101,
+        "recipientHeldTicksTransfer": 2251,
+        "recipientHeldTicksContinue": 2416,
+        "recipientHeldTicksDelta": -165
+      },
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 4138,
+        "ownPoints": 480,
+        "enemyPoints": 29,
+        "pointMargin": 451,
+        "ownControlTicks": 9601,
+        "digest": "b443cc9100c96a56"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 4241,
+        "ownPoints": 480,
+        "enemyPoints": 47,
+        "pointMargin": 433,
+        "ownControlTicks": 9601,
+        "digest": "2782c93c5aa29bad"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 18,
+        "ownControlTicksDelta": 0,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300002,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "45efa8af5d15e89f",
+      "beforeDigest": "5b3dc233de219609",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1520,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 20,
+          "unitId": "side1_1",
+          "unitType": "modern_heavy_infantry",
+          "role": "team",
+          "from": 1,
+          "to": 0
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 0,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          0
+        ],
+        "changedAcceptedUnits": [
+          "side1_1"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1525,
+        "unitId": "side1_1",
+        "isMovedUnit": true,
+        "distMeters": 0.08577179938765676
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": null,
+        "leadingAt": null,
+        "persistenceEndTick": 2130,
+        "overlapTicks": 2189,
+        "unitId": "side1_1",
+        "donorSlot": 1,
+        "recipientSlot": 0,
+        "donorPost": 1,
+        "recipientPost": 0,
+        "samePhysicalZone": false,
+        "persistenceTicks": 610,
+        "persistenceOutcome": "unavailable",
+        "reachedRecipientZone": false,
+        "firstRecipientArrivalTick": null,
+        "recipientInsideTicks": 0,
+        "insideWhileLeadingTicks": 0
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 676,
+        "donorHeldTicksContinue": 959,
+        "donorHeldTicksDelta": -283,
+        "recipientHeldTicksTransfer": 0,
+        "recipientHeldTicksContinue": 0,
+        "recipientHeldTicksDelta": 0
+      },
+      "transferArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 4155,
+        "ownPoints": 139,
+        "enemyPoints": 402,
+        "pointMargin": -263,
+        "ownControlTicks": 2784,
+        "digest": "0fa02f55f2cf59a2"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": false,
+        "tick": 3709,
+        "ownPoints": 140,
+        "enemyPoints": 290,
+        "pointMargin": -150,
+        "ownControlTicks": 2819,
+        "digest": "266c7f9b5b096245"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -113,
+        "ownControlTicksDelta": -35,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300003,
+      "side": 0,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "59aa5ce687cf9edc",
+      "beforeDigest": "164c6d713093cf4a",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1220,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 3,
+          "unitId": "side0_4",
+          "unitType": "modern_heavy_infantry",
+          "role": "team",
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 3,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          3
+        ],
+        "changedTacticSlots": [
+          3
+        ],
+        "changedAcceptedUnits": [
+          "side0_4"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1225,
+        "unitId": "side0_3",
+        "isMovedUnit": false,
+        "distMeters": 0.00018776378817377272
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": null,
+        "leadingAt": null,
+        "persistenceEndTick": 4149,
+        "overlapTicks": 2885,
+        "unitId": "side0_4",
+        "donorSlot": 0,
+        "recipientSlot": 3,
+        "donorPost": 0,
+        "recipientPost": 3,
+        "samePhysicalZone": false,
+        "persistenceTicks": 2929,
+        "persistenceOutcome": "held-to-end",
+        "reachedRecipientZone": false,
+        "firstRecipientArrivalTick": null,
+        "recipientInsideTicks": 0,
+        "insideWhileLeadingTicks": 0
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 2815,
+        "donorHeldTicksContinue": 2770,
+        "donorHeldTicksDelta": 45,
+        "recipientHeldTicksTransfer": 1783,
+        "recipientHeldTicksContinue": 1880,
+        "recipientHeldTicksDelta": -97
+      },
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 4149,
+        "ownPoints": 480,
+        "enemyPoints": 44,
+        "pointMargin": 436,
+        "ownControlTicks": 9600,
+        "digest": "f80e08b6279df113"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 4105,
+        "ownPoints": 480,
+        "enemyPoints": 31,
+        "pointMargin": 449,
+        "ownControlTicks": 9602,
+        "digest": "f422022096d808dc"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -13,
+        "ownControlTicksDelta": -2,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300003,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "f85909df9c02392b",
+      "beforeDigest": "97f066de35c4f4b2",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1220,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 30,
+          "unitId": "side1_11",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 1,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          1
+        ],
+        "changedAcceptedUnits": [
+          "side1_11",
+          "side1_1",
+          "side1_16",
+          "side1_18"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1225,
+        "unitId": "side1_1",
+        "isMovedUnit": false,
+        "distMeters": 0.05726986524317617
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": null,
+        "leadingAt": null,
+        "persistenceEndTick": 2460,
+        "overlapTicks": 2954,
+        "unitId": "side1_11",
+        "donorSlot": 0,
+        "recipientSlot": 1,
+        "donorPost": 0,
+        "recipientPost": 1,
+        "samePhysicalZone": false,
+        "persistenceTicks": 1240,
+        "persistenceOutcome": "unavailable",
+        "reachedRecipientZone": false,
+        "firstRecipientArrivalTick": null,
+        "recipientInsideTicks": 0,
+        "insideWhileLeadingTicks": 0
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 2561,
+        "donorHeldTicksContinue": 2895,
+        "donorHeldTicksDelta": -334,
+        "recipientHeldTicksTransfer": 1534,
+        "recipientHeldTicksContinue": 2772,
+        "recipientHeldTicksDelta": -1238
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 4174,
+        "ownPoints": 480,
+        "enemyPoints": 24,
+        "pointMargin": 456,
+        "ownControlTicks": 9602,
+        "digest": "ef51a8bcafd860ab"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 4413,
+        "ownPoints": 480,
+        "enemyPoints": 55,
+        "pointMargin": 425,
+        "ownControlTicks": 9602,
+        "digest": "9cd194b9db71d331"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 31,
+        "ownControlTicksDelta": 0,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300004,
+      "side": 0,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "89b88134de4c03dc",
+      "beforeDigest": "3834f296c7ee8692",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1220,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 3,
+          "unitId": "side0_4",
+          "unitType": "modern_heavy_infantry",
+          "role": "team",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 1,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          1
+        ],
+        "changedAcceptedUnits": [
+          "side0_4",
+          "side0_1",
+          "side0_16",
+          "side0_18"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1225,
+        "unitId": "side0_1",
+        "isMovedUnit": false,
+        "distMeters": 0.07334617597620727
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": 3658,
+        "leadingAt": 3658,
+        "persistenceEndTick": 5419,
+        "overlapTicks": 4616,
+        "unitId": "side0_4",
+        "donorSlot": 0,
+        "recipientSlot": 1,
+        "donorPost": 0,
+        "recipientPost": 1,
+        "samePhysicalZone": false,
+        "persistenceTicks": 4199,
+        "persistenceOutcome": "rerouted",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 3620,
+        "recipientInsideTicks": 1800,
+        "insideWhileLeadingTicks": 1800
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 3974,
+        "donorHeldTicksContinue": 4433,
+        "donorHeldTicksDelta": -459,
+        "recipientHeldTicksTransfer": 4085,
+        "recipientHeldTicksContinue": 4158,
+        "recipientHeldTicksDelta": -73
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": false,
+        "tick": 5978,
+        "ownPoints": 402,
+        "enemyPoints": 480,
+        "pointMargin": -78,
+        "ownControlTicks": 8059,
+        "digest": "c99e878402fbe791"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 5836,
+        "ownPoints": 480,
+        "enemyPoints": 314,
+        "pointMargin": 166,
+        "ownControlTicks": 9601,
+        "digest": "b418c8fcf9fbb50a"
+      },
+      "deltas": {
+        "winDelta": -1,
+        "pointMarginDelta": -244,
+        "ownControlTicksDelta": -1542,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300004,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "e95c8f01aef493ca",
+      "beforeDigest": "c949741820333dc6",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1120,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 27,
+          "unitId": "side1_8",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 2,
+          "to": 0
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 0,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          2
+        ],
+        "changedTacticSlots": [
+          0
+        ],
+        "changedAcceptedUnits": [
+          "side1_8",
+          "side1_4",
+          "side1_13",
+          "side1_20"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1125,
+        "unitId": "side1_4",
+        "isMovedUnit": false,
+        "distMeters": 0.02394528935870455
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": null,
+        "leadingAt": null,
+        "persistenceEndTick": 1357,
+        "overlapTicks": 2656,
+        "unitId": "side1_8",
+        "donorSlot": 2,
+        "recipientSlot": 0,
+        "donorPost": 2,
+        "recipientPost": 0,
+        "samePhysicalZone": false,
+        "persistenceTicks": 237,
+        "persistenceOutcome": "unavailable",
+        "reachedRecipientZone": false,
+        "firstRecipientArrivalTick": null,
+        "recipientInsideTicks": 0,
+        "insideWhileLeadingTicks": 0
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 0,
+        "donorHeldTicksContinue": 2268,
+        "donorHeldTicksDelta": -2268,
+        "recipientHeldTicksTransfer": 4161,
+        "recipientHeldTicksContinue": 2371,
+        "recipientHeldTicksDelta": 1790
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 5561,
+        "ownPoints": 480,
+        "enemyPoints": 304,
+        "pointMargin": 176,
+        "ownControlTicks": 9601,
+        "digest": "ba21de353e885835"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 3776,
+        "ownPoints": 480,
+        "enemyPoints": 2,
+        "pointMargin": 478,
+        "ownControlTicks": 9600,
+        "digest": "63d37bd1666b4bae"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -302,
+        "ownControlTicksDelta": 1,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300005,
+      "side": 0,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "3816411737a5cf0c",
+      "beforeDigest": "f7499b0a6cad057b",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 2720,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 19,
+          "unitId": "side0_20",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 2,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          2
+        ],
+        "changedTacticSlots": [
+          2
+        ],
+        "changedAcceptedUnits": [
+          "side0_20"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 2735,
+        "unitId": "side0_11",
+        "isMovedUnit": false,
+        "distMeters": 0.004148195197317819
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": 5559,
+        "leadingAt": 5559,
+        "persistenceEndTick": 5857,
+        "overlapTicks": 3137,
+        "unitId": "side0_20",
+        "donorSlot": 0,
+        "recipientSlot": 2,
+        "donorPost": 0,
+        "recipientPost": 2,
+        "samePhysicalZone": false,
+        "persistenceTicks": 3137,
+        "persistenceOutcome": "held-to-end",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 5540,
+        "recipientInsideTicks": 318,
+        "insideWhileLeadingTicks": 318
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 3137,
+        "donorHeldTicksContinue": 3264,
+        "donorHeldTicksDelta": -127,
+        "recipientHeldTicksTransfer": 318,
+        "recipientHeldTicksContinue": 64,
+        "recipientHeldTicksDelta": 254
+      },
+      "transferArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 5857,
+        "ownPoints": 480,
+        "enemyPoints": 319,
+        "pointMargin": 161,
+        "ownControlTicks": 9602,
+        "digest": "8abe6497342ceda2"
+      },
+      "continueArm": {
+        "winner": 0,
+        "won": true,
+        "tick": 5984,
+        "ownPoints": 480,
+        "enemyPoints": 316,
+        "pointMargin": 164,
+        "ownControlTicks": 9602,
+        "digest": "11fa30a5c8d3a244"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -3,
+        "ownControlTicksDelta": 0,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17300005,
+      "side": 1,
+      "mode": "matched",
+      "eligible": true,
+      "inputDigest": "c877bda2fd5d4f27",
+      "beforeDigest": "198ad0246c0befa9",
+      "switched": true,
+      "completed": true,
+      "interventionTick": 1720,
+      "naturalPickId": "reinforce",
+      "transferPlanId": "reinforce",
+      "continuePlanId": "continue",
+      "transfers": [
+        {
+          "unit": 37,
+          "unitId": "side1_18",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "from": 1,
+          "to": 0
+        }
+      ],
+      "commonPrefixIdentical": true,
+      "coupledChanges": {
+        "directiveChanged": true,
+        "transferDirective": "reinforce",
+        "continueDirective": "continue",
+        "focusChanged": true,
+        "transferFocus": 0,
+        "continueFocus": -1,
+        "changedRosterSlots": [
+          0,
+          1
+        ],
+        "changedTacticSlots": [
+          0
+        ],
+        "changedAcceptedUnits": [
+          "side1_18"
+        ],
+        "isPureSingleUnitEffect": false
+      },
+      "firstMotionDivergence": {
+        "tick": 1725,
+        "unitId": "side1_9",
+        "isMovedUnit": false,
+        "distMeters": 0.00010506078701475203
+      },
+      "movedUnitTracking": {
+        "insideAtIssue": 0,
+        "sustainedAt": 3580,
+        "leadingAt": 3580,
+        "persistenceEndTick": 4319,
+        "overlapTicks": 4437,
+        "unitId": "side1_18",
+        "donorSlot": 1,
+        "recipientSlot": 0,
+        "donorPost": 1,
+        "recipientPost": 0,
+        "samePhysicalZone": false,
+        "persistenceTicks": 2599,
+        "persistenceOutcome": "rerouted",
+        "reachedRecipientZone": true,
+        "firstRecipientArrivalTick": 3477,
+        "recipientInsideTicks": 843,
+        "insideWhileLeadingTicks": 843
+      },
+      "objectiveEffects": {
+        "donorHeldTicksTransfer": 4836,
+        "donorHeldTicksContinue": 4437,
+        "donorHeldTicksDelta": 399,
+        "recipientHeldTicksTransfer": 3088,
+        "recipientHeldTicksContinue": 3823,
+        "recipientHeldTicksDelta": -735
+      },
+      "transferArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 6556,
+        "ownPoints": 480,
+        "enemyPoints": 440,
+        "pointMargin": 40,
+        "ownControlTicks": 9601,
+        "digest": "444c724c7d923914"
+      },
+      "continueArm": {
+        "winner": 1,
+        "won": true,
+        "tick": 6157,
+        "ownPoints": 480,
+        "enemyPoints": 347,
+        "pointMargin": 133,
+        "ownControlTicks": 9600,
+        "digest": "ecd93d885ad5a612"
+      },
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -93,
+        "ownControlTicksDelta": 1,
+        "digestsIdentical": false
+      }
+    }
+  ]
+}

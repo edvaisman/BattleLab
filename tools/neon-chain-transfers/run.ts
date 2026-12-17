@@ -48,6 +48,7 @@ function main() {
       for (const side of TRANSFER_SIDES) {
         const res = runTransferPair(board, seed, side, { mode: 'matched' });
         assert(res.commonPrefixIdentical, `Common prefix failed for ${board} ${seed} side ${side}`);
+        assert(res.completed, 'Both games must finish');
         rows.push(res);
       }
     }
@@ -61,6 +62,7 @@ function main() {
   if (eligible.length > 0) {
     const first = eligible[0];
     const dup = runTransferPair(first.board, first.seed, first.side, { mode: 'matched' });
+    assert.deepEqual(dup, first);
     duplicateCheck = {
       board: first.board,
       seed: first.seed,
@@ -103,7 +105,12 @@ function main() {
       continueWins: el.filter((r) => r.continueArm.won).length,
       transferOnlyWins: el.filter((r) => r.deltas!.winDelta === 1).length,
       continueOnlyWins: el.filter((r) => r.deltas!.winDelta === -1).length,
-      sameWinner: el.filter((r) => r.deltas!.winDelta === 0).length,
+      sameWinner: el.filter((r) => r.transferArm.winner === r.continueArm.winner).length,
+      sameZone: el.filter((r) => r.movedUnitTracking!.samePhysicalZone).length,
+      alreadyInside: el.filter((r) => r.movedUnitTracking!.insideAtIssue > 0).length,
+      sustainedFromOutside: el.filter(
+        (r) => !r.movedUnitTracking!.insideAtIssue && r.movedUnitTracking!.sustainedAt !== null,
+      ).length,
       meanPointMarginDelta: avg((r) => r.deltas!.pointMarginDelta),
       meanPersistenceTicks: avg((r) => r.movedUnitTracking!.persistenceTicks),
       reachedRecipientCount: el.filter((r) => r.movedUnitTracking!.reachedRecipientZone).length,
@@ -116,15 +123,13 @@ function main() {
   const usefulMove =
     [...eligible].sort(
       (a, b) =>
-        b.deltas!.winDelta - a.deltas!.winDelta ||
-        b.deltas!.pointMarginDelta - a.deltas!.pointMarginDelta,
+        b.deltas!.winDelta - a.deltas!.winDelta || b.deltas!.pointMarginDelta - a.deltas!.pointMarginDelta,
     )[0] ?? null;
 
   const wastefulMove =
     [...eligible].sort(
       (a, b) =>
-        a.deltas!.winDelta - b.deltas!.winDelta ||
-        a.deltas!.pointMarginDelta - b.deltas!.pointMarginDelta,
+        a.deltas!.winDelta - b.deltas!.winDelta || a.deltas!.pointMarginDelta - b.deltas!.pointMarginDelta,
     )[0] ?? null;
 
   console.log(
@@ -139,17 +144,18 @@ function main() {
           continueWins: eligible.filter((r) => r.continueArm.won).length,
           transferOnlyWins: eligible.filter((r) => r.deltas!.winDelta === 1).length,
           continueOnlyWins: eligible.filter((r) => r.deltas!.winDelta === -1).length,
-          pureSingleUnitEffects: eligible.filter((r) => r.coupledChanges!.isPureSingleUnitEffect)
-            .length,
+          pureSingleUnitEffects: eligible.filter((r) => r.coupledChanges!.isPureSingleUnitEffect).length,
         },
         duplicateCheck,
         nullControl,
         byBoard,
         highlights: {
-          usefulMove: usefulMove ? compactRow(usefulMove) : null,
-          wastefulMove: wastefulMove ? compactRow(wastefulMove) : null,
+          bestObserved: usefulMove ? compactRow(usefulMove) : null,
+          worstObserved: wastefulMove ? compactRow(wastefulMove) : null,
         },
-        rows: rows.map(compactRow),
+        interpretation:
+          'One change to the army decision. The new tactic, directive and roster are part of that change. Presence while leading does not establish individual credit. Leadership counts extend until each game ends. A single-zone map has the same donor and recipient ground.',
+        rows,
       },
       null,
       2,
