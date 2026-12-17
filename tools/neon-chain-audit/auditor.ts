@@ -51,6 +51,8 @@ export interface ChainAuditFrame {
   tick: number;
   seat: Side;
   isReviewTick: boolean;
+  /** Actual unreleased groups from the tick immediately before this review. */
+  heldBefore?: { unit: number; since: number }[];
   directive: string;
   reportJson: string | null;
   commanders: CommanderFrame[];
@@ -62,18 +64,18 @@ export interface ChainAuditFrame {
 }
 
 export type AuditDiscrepancyCode =
-  | "DUPLICATE_UNIT_ASSIGNMENT"
-  | "PARTITION_COVERAGE_MISMATCH"
-  | "CROSS_SIDE_UNIT_IN_CHAIN"
-  | "INELIGIBLE_UNIT_IN_COMMANDER"
-  | "ELIGIBLE_UNIT_MARKED_UNAVAILABLE"
-  | "RESERVE_CLASSIFICATION_MISMATCH"
-  | "TRANSFER_SOURCE_MISMATCH"
-  | "TRANSFER_DESTINATION_MISMATCH"
-  | "TRANSFER_OF_INELIGIBLE_UNIT"
-  | "STALE_ISSUER_OVERRIDES_LOCK"
-  | "ACCEPTED_ORDER_ISSUER_MISMATCH"
-  | "LOCKED_UNIT_NOT_REMOVED_AT_NEXT_REVIEW";
+  | 'DUPLICATE_UNIT_ASSIGNMENT'
+  | 'PARTITION_COVERAGE_MISMATCH'
+  | 'CROSS_SIDE_UNIT_IN_CHAIN'
+  | 'INELIGIBLE_UNIT_IN_COMMANDER'
+  | 'ELIGIBLE_UNIT_MARKED_UNAVAILABLE'
+  | 'RESERVE_CLASSIFICATION_MISMATCH'
+  | 'TRANSFER_SOURCE_MISMATCH'
+  | 'TRANSFER_DESTINATION_MISMATCH'
+  | 'TRANSFER_OF_INELIGIBLE_UNIT'
+  | 'STALE_ISSUER_OVERRIDES_LOCK'
+  | 'ACCEPTED_ORDER_ISSUER_MISMATCH'
+  | 'LOCKED_UNIT_NOT_REMOVED_AT_NEXT_REVIEW';
 
 export interface AuditDiscrepancy {
   code: AuditDiscrepancyCode;
@@ -91,14 +93,9 @@ export interface AuditResult {
   discrepancies: AuditDiscrepancy[];
 }
 
-const INELIGIBLE_RALLY_PHASES = new Set([
-  "falling-back",
-  "recovering",
-  "reforming",
-  "withdrawn",
-]);
+const INELIGIBLE_RALLY_PHASES = new Set(['retreating', 'recovering', 'reforming', 'withdrawn']);
 
-export type IndependentEligibility = "eligible" | "reserve" | "unavailable";
+export type IndependentEligibility = 'eligible' | 'reserve' | 'unavailable';
 
 /**
  * Pure independent eligibility classifier from raw simulation unit fields.
@@ -110,10 +107,10 @@ export function reconstructEligibility(u: RawUnitFrame): IndependentEligibility 
     (u.rallyPhase !== null && INELIGIBLE_RALLY_PHASES.has(u.rallyPhase)) ||
     u.locked
   ) {
-    return "unavailable";
+    return 'unavailable';
   }
-  if (!u.released) return "reserve";
-  return "eligible";
+  if (!u.released) return 'reserve';
+  return 'eligible';
 }
 
 export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult {
@@ -134,7 +131,7 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
       const u = ownUnits.get(ord.groupIndex);
       if (u && u.locked) {
         discrepancies.push({
-          code: "STALE_ISSUER_OVERRIDES_LOCK",
+          code: 'STALE_ISSUER_OVERRIDES_LOCK',
           tick: frame.tick,
           seat: frame.seat,
           unitIndex: u.index,
@@ -155,7 +152,7 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
       const u = ownUnits.get(unitIdx);
       if (!u) {
         discrepancies.push({
-          code: "CROSS_SIDE_UNIT_IN_CHAIN",
+          code: 'CROSS_SIDE_UNIT_IN_CHAIN',
           tick: frame.tick,
           seat: frame.seat,
           unitIndex: unitIdx,
@@ -165,7 +162,7 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
       }
       if (seenAny.has(unitIdx)) {
         discrepancies.push({
-          code: "DUPLICATE_UNIT_ASSIGNMENT",
+          code: 'DUPLICATE_UNIT_ASSIGNMENT',
           tick: frame.tick,
           seat: frame.seat,
           unitIndex: unitIdx,
@@ -184,11 +181,9 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
         const u = ownUnits.get(unitIdx);
         if (u) {
           const expected = reconstructEligibility(u);
-          if (expected !== "eligible") {
+          if (expected !== 'eligible') {
             discrepancies.push({
-              code: u.locked
-                ? "LOCKED_UNIT_NOT_REMOVED_AT_NEXT_REVIEW"
-                : "INELIGIBLE_UNIT_IN_COMMANDER",
+              code: u.locked ? 'LOCKED_UNIT_NOT_REMOVED_AT_NEXT_REVIEW' : 'INELIGIBLE_UNIT_IN_COMMANDER',
               tick: frame.tick,
               seat: frame.seat,
               unitIndex: u.index,
@@ -201,11 +196,11 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
     }
 
     for (const unitIdx of frame.reserves) {
-      registerBucket(unitIdx, "reserves", -1);
+      registerBucket(unitIdx, 'reserves', -1);
       const u = ownUnits.get(unitIdx);
-      if (u && reconstructEligibility(u) !== "reserve") {
+      if (u && reconstructEligibility(u) !== 'reserve') {
         discrepancies.push({
-          code: "RESERVE_CLASSIFICATION_MISMATCH",
+          code: 'RESERVE_CLASSIFICATION_MISMATCH',
           tick: frame.tick,
           seat: frame.seat,
           unitIndex: u.index,
@@ -216,11 +211,11 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
     }
 
     for (const unitIdx of frame.unavailable) {
-      registerBucket(unitIdx, "unavailable", -2);
+      registerBucket(unitIdx, 'unavailable', -2);
       const u = ownUnits.get(unitIdx);
-      if (u && reconstructEligibility(u) === "eligible") {
+      if (u && reconstructEligibility(u) === 'eligible') {
         discrepancies.push({
-          code: "ELIGIBLE_UNIT_MARKED_UNAVAILABLE",
+          code: 'ELIGIBLE_UNIT_MARKED_UNAVAILABLE',
           tick: frame.tick,
           seat: frame.seat,
           unitIndex: u.index,
@@ -234,7 +229,7 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
     for (const [unitIdx, u] of ownUnits) {
       if (!seenAny.has(unitIdx)) {
         discrepancies.push({
-          code: "PARTITION_COVERAGE_MISMATCH",
+          code: 'PARTITION_COVERAGE_MISMATCH',
           tick: frame.tick,
           seat: frame.seat,
           unitIndex: unitIdx,
@@ -249,7 +244,7 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
       const u = ownUnits.get(tr.unit);
       if (!u) {
         discrepancies.push({
-          code: "CROSS_SIDE_UNIT_IN_CHAIN",
+          code: 'CROSS_SIDE_UNIT_IN_CHAIN',
           tick: frame.tick,
           seat: frame.seat,
           unitIndex: tr.unit,
@@ -257,9 +252,9 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
         });
         continue;
       }
-      if (reconstructEligibility(u) !== "eligible") {
+      if (reconstructEligibility(u) !== 'eligible') {
         discrepancies.push({
-          code: "TRANSFER_OF_INELIGIBLE_UNIT",
+          code: 'TRANSFER_OF_INELIGIBLE_UNIT',
           tick: frame.tick,
           seat: frame.seat,
           unitIndex: u.index,
@@ -270,7 +265,7 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
       const curOwner = ownerAtReview.get(tr.unit);
       if (curOwner !== tr.to) {
         discrepancies.push({
-          code: "TRANSFER_DESTINATION_MISMATCH",
+          code: 'TRANSFER_DESTINATION_MISMATCH',
           tick: frame.tick,
           seat: frame.seat,
           unitIndex: u.index,
@@ -279,15 +274,19 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
         });
       }
       if (prevReviewOwner !== null && prevReviewTick >= 0) {
-        const prevOwner = prevReviewOwner.get(tr.unit);
+        // An automatic relief can complete between consecutive reviews.
+        // An alleged reserve must be independently observed, even if its
+        // former owner is unchanged in the two surrounding reviews.
+        const before = prevReviewOwner.get(tr.unit);
+        const prevOwner = frame.heldBefore?.some((r) => r.unit === tr.unit) ? -1 : before;
         if (prevOwner !== undefined && prevOwner !== tr.from) {
           discrepancies.push({
-            code: "TRANSFER_SOURCE_MISMATCH",
+            code: 'TRANSFER_SOURCE_MISMATCH',
             tick: frame.tick,
             seat: frame.seat,
             unitIndex: u.index,
             unitId: u.id,
-            detail: `Transfer claimed unit ${u.id} came from slot ${tr.from}, but at previous review (tick ${prevReviewTick}) owner was ${prevOwner}`,
+            detail: `Transfer claimed unit ${u.id} came from slot ${tr.from}, but tracking the previous review (tick ${prevReviewTick}) and last pre-review reserves gives ${prevOwner}`,
           });
         }
       }
@@ -296,9 +295,9 @@ export function auditChainTrace(frames: readonly ChainAuditFrame[]): AuditResult
     // 4. Accepted order issuer authority: issuer slot must match current owning commander slot.
     for (const ord of frame.acceptedOrders) {
       const curOwner = ownerAtReview.get(ord.groupIndex);
-      if (ord.issuerSlot !== null && curOwner !== undefined && curOwner >= 0 && ord.issuerSlot !== curOwner) {
+      if (ord.issuerSlot === null || curOwner === undefined || curOwner < 0 || ord.issuerSlot !== curOwner) {
         discrepancies.push({
-          code: "ACCEPTED_ORDER_ISSUER_MISMATCH",
+          code: 'ACCEPTED_ORDER_ISSUER_MISMATCH',
           tick: frame.tick,
           seat: frame.seat,
           unitIndex: ord.groupIndex,

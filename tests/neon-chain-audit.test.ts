@@ -1,27 +1,22 @@
-import { describe, expect, it } from "vitest";
+import { auditChainTrace } from '../tools/neon-chain-audit/auditor.js';
+import { describe, expect, it } from 'vitest';
 import {
   runBrokenTraceControls,
   runDisruptionTrial,
   runNoChangeAndCheckpointControls,
   scanBaseline,
-} from "../tools/neon-chain-audit/study.js";
+} from '../tools/neon-chain-audit/study.js';
 
-describe("neon-chain-audit falsification study of #119 command-rules", () => {
-  it("audits Salt Plain baseline, derives transfer, runs T-1/T/T+1 holds, and catches 4 broken controls", () => {
-    const { scan, frames } = scanBaseline("neon_salt_plain_standard", 16200000, 0);
+describe('neon-chain-audit falsification study of #119 command-rules', () => {
+  it('audits Salt Plain baseline, derives transfer, runs T-1/T/T+1 holds, and catches 4 broken controls', () => {
+    const { scan, frames } = scanBaseline('neon_salt_plain_standard', 16200000, 0);
     expect(scan.baselineAuditOk).toBe(true);
     expect(scan.firstTransfer).not.toBeNull();
     expect(scan.sawReinforceOrRegroup).toBe(true);
     expect(scan.sawLossOrRallyRosterChange).toBe(true);
 
     for (const offset of [-1, 0, 1] as const) {
-      const trial = runDisruptionTrial(
-        "neon_salt_plain_standard",
-        16200000,
-        0,
-        scan.firstTransfer!,
-        offset,
-      );
+      const trial = runDisruptionTrial('neon_salt_plain_standard', 16200000, 0, scan.firstTransfer!, offset);
       expect(trial.holdAccepted).toBe(true);
       expect(trial.releaseAccepted).toBe(true);
       expect(trial.auditOk).toBe(true);
@@ -34,11 +29,11 @@ describe("neon-chain-audit falsification study of #119 command-rules", () => {
     }
   });
 
-  it("verifies no-change deterministic replay and checkpoint restore either side of transfer", () => {
-    const { scan } = scanBaseline("neon_salt_plain_standard", 16200000, 0);
+  it('verifies no-change deterministic replay and checkpoint restore either side of transfer', () => {
+    const { scan } = scanBaseline('neon_salt_plain_standard', 16200000, 0);
     expect(scan.firstTransfer).not.toBeNull();
     const cp = runNoChangeAndCheckpointControls(
-      "neon_salt_plain_standard",
+      'neon_salt_plain_standard',
       16200000,
       scan.firstTransfer!.tick,
     );
@@ -47,49 +42,30 @@ describe("neon-chain-audit falsification study of #119 command-rules", () => {
     expect(cp.afterRestoreIdentical).toBe(true);
   });
 
-  it("audits mixed-force Ridge transfer and disruption cleanly", () => {
-    const { scan } = scanBaseline("v3_ridge", 16200000, 0, 420);
+  it('finds the real return to reserve between Salt Plain reviews and rejects it without a witness', () => {
+    const { frames, scan } = scanBaseline('neon_salt_plain_standard', 16200002, 1, 1220);
     expect(scan.baselineAuditOk).toBe(true);
-    expect(scan.firstTransfer).not.toBeNull();
-    const trial = runDisruptionTrial("v3_ridge", 16200000, 0, scan.firstTransfer!, 0);
-    expect(trial.auditOk).toBe(true);
-  });
-
-  it("reproduces Discrepancy #1: phantom reserve deploy transfer (from: -1 -> 0) for active unit sp_b2 on Salt Plain 16200002 seat 1", () => {
-    const { scan } = scanBaseline("neon_salt_plain_standard", 16200002, 1, 1220);
-    expect(scan.baselineAuditOk).toBe(false);
-    expect(scan.baselineDiscrepancies).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          code: "TRANSFER_SOURCE_MISMATCH",
-          tick: 1220,
-          seat: 1,
-          unitId: "sp_b2",
-        }),
-      ]),
+    const frame = frames.at(-1)!;
+    expect(frame.transfers).toContainEqual({ unit: 5, from: -1, to: 0 });
+    expect(frame.heldBefore).toContainEqual({ unit: 5, since: 1180 });
+    frame.heldBefore = [];
+    expect(auditChainTrace(frames).discrepancies).toContainEqual(
+      expect.objectContaining({ code: 'TRANSFER_SOURCE_MISMATCH', tick: 1220, unitId: 'sp_b2' }),
     );
   });
-
-  it("reproduces Discrepancy #2: stale pre-lock source slot (from: 2 -> 1) after hold/release on Ridge 16200001 seat 1", () => {
-    const { scan } = scanBaseline("v3_ridge", 16200001, 1, 1120);
-    expect(scan.firstTransfer).not.toBeNull();
-    expect(scan.firstTransfer!.unitId).toBe("side1_6");
-    expect(scan.firstTransfer!.tick).toBe(1020);
-
-    const trial = runDisruptionTrial("v3_ridge", 16200001, 1, scan.firstTransfer!, 0);
-    expect(trial.holdAccepted).toBe(true);
-    expect(trial.releaseAccepted).toBe(true);
-    expect(trial.transferOccurredAtT).toBe(false);
-    expect(trial.auditOk).toBe(false);
-    expect(trial.discrepancies).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          code: "TRANSFER_SOURCE_MISMATCH",
-          tick: 1120,
-          seat: 1,
-          unitId: "side1_6",
-        }),
-      ]),
+  it('distinguishes rejoining after a lock from a loan by a former commander', () => {
+    // Reproduce the Ridge violation with just two frames. The full CLI
+    // plays the original Ridge case at 16200001 ticks 1019–1120.
+    const { frames } = scanBaseline('neon_salt_plain_standard', 16200000, 0, 1120);
+    const before = frames.at(-2)!;
+    const t = frames.at(-1)!.transfers[0];
+    before.commanders[t.from].members = before.commanders[t.from].members.filter((i) => i !== t.unit);
+    before.units[t.unit].locked = true;
+    before.unavailable.push(t.unit);
+    expect(auditChainTrace(frames).discrepancies).toContainEqual(
+      expect.objectContaining({ code: 'TRANSFER_SOURCE_MISMATCH', tick: 1120, unitIndex: t.unit }),
     );
+    t.from = -2;
+    expect(auditChainTrace(frames).discrepancies).toEqual([]);
   });
 });

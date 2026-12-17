@@ -10,9 +10,9 @@
  *  - Includes no-change deterministic replay, checkpoint restore either side of event,
  *    and 4 deliberately broken trace controls caught by the independent auditor.
  */
-import assert from "node:assert/strict";
-import { BattleSimulation } from "@battlelab/simulation-core";
-import { loadGame } from "../../apps/web/src/battleSetup.js";
+import assert from 'node:assert/strict';
+import { BattleSimulation } from '@battlelab/simulation-core';
+import { loadGame } from '../../apps/web/src/battleSetup.js';
 import {
   auditChainTrace,
   type AuditDiscrepancy,
@@ -20,29 +20,31 @@ import {
   type ChainAuditFrame,
   type RawUnitFrame,
   type Side,
-} from "./auditor.js";
+} from './auditor.js';
 
 export const DEV_SEEDS = [16200000, 16200001, 16200002, 16200003] as const;
-export const AUDIT_BOARDS = [
-  "neon_salt_plain_standard",
-  "v3_district",
-  "v3_ridge",
-] as const;
+export const AUDIT_BOARDS = ['neon_salt_plain_standard', 'v3_district', 'v3_ridge'] as const;
 export type AuditBoardId = (typeof AUDIT_BOARDS)[number];
 
 function createCommandWorld(boardId: AuditBoardId, seed: number): BattleSimulation {
   const game = loadGame(boardId);
-  assert(game?.mission?.engine === "command-v1", `Expected command-v1 on ${boardId}`);
+  assert(game?.mission?.engine === 'command-v1', `Expected command-v1 on ${boardId}`);
   game.seed = seed;
-  game.mission.generals = ["command-rules", "command-rules"];
+  game.mission.generals = ['command-rules', 'command-rules'];
   return new BattleSimulation(game, false);
 }
 
+function heldBefore(world: BattleSimulation, seat: Side) {
+  if (world.tick % 100 !== 19) return undefined;
+  return world.formations
+    .filter((f) => f.armyId === seat && !world.mission!.current.groups[f.index].released)
+    .map((f) => ({ unit: f.index, since: world.mission!.current.groups[f.index].assignedAt }));
+}
 function captureFrame(world: BattleSimulation, seat: Side, isReviewTick: boolean): ChainAuditFrame {
   const state = world.mission!.current;
   const sideRec = state.generalDecision!.sides[seat];
   const chain = sideRec.chain!;
-  assert(chain && chain.fingerprint === "command-rules-1", "Expected command-rules-1 chain state");
+  assert(chain && chain.fingerprint === 'command-rules-1', 'Expected command-rules-1 chain state');
 
   const units: RawUnitFrame[] = world.formations.map((f) => {
     const g = state.groups[f.index];
@@ -60,7 +62,7 @@ function captureFrame(world: BattleSimulation, seat: Side, isReviewTick: boolean
       x: Math.round(f.centroidX * 100) / 100,
       z: Math.round(f.centroidZ * 100) / 100,
       issuerSlot: g.field?.order.issuer?.slot ?? null,
-      orderTask: g.field?.order.task ?? "",
+      orderTask: g.field?.order.task ?? '',
       assignedAt: g.assignedAt,
     };
   });
@@ -135,13 +137,15 @@ export function scanBaseline(
   let prevUnavailCount = 0;
 
   while (world.tick < maxTick && world.winnerArmyId === -1) {
+    const held = heldBefore(world, seat);
     world.step();
     const isReview = world.tick % 100 === 20;
     if (!isReview) continue;
     const frame = captureFrame(world, seat, true);
+    frame.heldBefore = held;
     frames.push(frame);
 
-    if (frame.directive === "reinforce" || frame.directive === "regroup") {
+    if (frame.directive === 'reinforce' || frame.directive === 'regroup') {
       sawReinforceOrRegroup = true;
     }
     if (frame.unavailable.length !== prevUnavailCount && frame.unavailable.length > 0) {
@@ -207,6 +211,7 @@ export interface DisruptionTrialResult {
   discrepancies: AuditDiscrepancy[];
   transferOccurredAtT: boolean;
   nextReviewMembershipUpdated: boolean;
+  nextTransferSource: number | null;
   reportChangedVsBaseline: boolean;
   maxMovementDeltaMeters: number;
 }
@@ -236,16 +241,18 @@ export function runDisruptionTrial(
   let reportChangedVsBaseline = false;
   let maxMovementDeltaMeters = 0;
   let transferOccurredAtT = false;
-  let nextReviewMembershipUpdated = true;
+  let nextReviewMembershipUpdated = false;
+  let nextTransferSource: number | null = null;
 
   while (modW.tick < endTick && modW.winnerArmyId === -1) {
     if (modW.tick === holdQueuedTick) {
-      holdAccepted = modW.mission!.queue(modW, event.unitIndex, "hold");
+      holdAccepted = modW.mission!.queue(modW, event.unitIndex, 'hold');
     }
     if (modW.tick === releaseQueuedTick) {
-      releaseAccepted = modW.mission!.queue(modW, event.unitIndex, "release");
+      releaseAccepted = modW.mission!.queue(modW, event.unitIndex, 'release');
     }
 
+    const held = heldBefore(modW, seat);
     modW.step();
     if (baseW.winnerArmyId === -1) baseW.step();
 
@@ -253,6 +260,7 @@ export function runDisruptionTrial(
     const inWindow = modW.tick >= 20 && modW.tick >= T - 5 && modW.tick <= T + 25;
     if (isReview || inWindow) {
       const f = captureFrame(modW, seat, isReview);
+      f.heldBefore = held;
       frames.push(f);
 
       if (modW.tick === T) {
@@ -260,8 +268,15 @@ export function runDisruptionTrial(
       }
 
       if (isReview && modW.tick === T + 100) {
+        nextTransferSource = f.transfers.find((t) => t.unit === event.unitIndex)?.from ?? null;
         const u = f.units.find((x) => x.index === event.unitIndex);
-        if (u && !u.locked && u.aliveCount > 0 && !u.routing && (u.rallyPhase === null || u.rallyPhase === "none")) {
+        if (
+          u &&
+          !u.locked &&
+          u.aliveCount > 0 &&
+          !u.routing &&
+          (u.rallyPhase === null || u.rallyPhase === 'none')
+        ) {
           const inCmd = f.commanders.some((c) => c.members.includes(event.unitIndex));
           nextReviewMembershipUpdated = inCmd && !f.unavailable.includes(event.unitIndex);
         }
@@ -305,6 +320,7 @@ export function runDisruptionTrial(
     discrepancies: audit.discrepancies,
     transferOccurredAtT,
     nextReviewMembershipUpdated,
+    nextTransferSource,
     reportChangedVsBaseline,
     maxMovementDeltaMeters: Math.round(maxMovementDeltaMeters * 1000) / 1000,
   };
@@ -332,8 +348,8 @@ export function runNoChangeAndCheckpointControls(
   const targetTick = transferTick + 120;
 
   const w1 = createCommandWorld(boardId, seed);
-  let snapBefore = null as ReturnType<BattleSimulation["captureSnapshot"]> | null;
-  let snapAfter = null as ReturnType<BattleSimulation["captureSnapshot"]> | null;
+  let snapBefore = null as ReturnType<BattleSimulation['captureSnapshot']> | null;
+  let snapAfter = null as ReturnType<BattleSimulation['captureSnapshot']> | null;
 
   while (w1.tick < targetTick && w1.winnerArmyId === -1) {
     w1.step();
@@ -348,14 +364,14 @@ export function runNoChangeAndCheckpointControls(
   const noChangeReplayIdentical = w2.getStateDigest() === refDigest;
 
   // 2. Restore from checkpoint BEFORE transfer
-  assert(snapBefore !== null, "Missing before-transfer checkpoint");
+  assert(snapBefore !== null, 'Missing before-transfer checkpoint');
   const wBefore = createCommandWorld(boardId, seed);
   wBefore.resumeMission(snapBefore);
   while (wBefore.tick < targetTick && wBefore.winnerArmyId === -1) wBefore.step();
   const beforeRestoreIdentical = wBefore.getStateDigest() === refDigest;
 
   // 3. Restore from checkpoint AFTER transfer
-  assert(snapAfter !== null, "Missing after-transfer checkpoint");
+  assert(snapAfter !== null, 'Missing after-transfer checkpoint');
   const wAfter = createCommandWorld(boardId, seed);
   wAfter.resumeMission(snapAfter);
   while (wAfter.tick < targetTick && wAfter.winnerArmyId === -1) wAfter.step();
@@ -382,7 +398,7 @@ export interface BrokenTraceControlResult {
 }
 
 export function runBrokenTraceControls(cleanFrames: readonly ChainAuditFrame[]): BrokenTraceControlResult[] {
-  assert(cleanFrames.length >= 2, "Need at least 2 clean frames for broken trace controls");
+  assert(cleanFrames.length >= 2, 'Need at least 2 clean frames for broken trace controls');
   const cloneFrames = () => structuredClone(cleanFrames) as ChainAuditFrame[];
   const results: BrokenTraceControlResult[] = [];
 
@@ -404,22 +420,22 @@ export function runBrokenTraceControls(cleanFrames: readonly ChainAuditFrame[]):
   };
 
   // Control 1: Stale issuer overrides a locked unit
-  testCorruption("stale-issuer-overrides-lock", "STALE_ISSUER_OVERRIDES_LOCK", (fs) => {
+  testCorruption('stale-issuer-overrides-lock', 'STALE_ISSUER_OVERRIDES_LOCK', (fs) => {
     const f = fs[0];
     const u = f.units.find((x) => x.side === f.seat)!;
     u.locked = true;
-    u.lockDirective = "hold";
+    u.lockDirective = 'hold';
     f.acceptedOrders.push({
       groupIndex: u.index,
       groupId: u.id,
-      task: "secure",
+      task: 'secure',
       post: 0,
       issuerSlot: 0,
     });
   });
 
   // Control 2: Transfer destination mismatch
-  testCorruption("transfer-destination-mismatch", "TRANSFER_DESTINATION_MISMATCH", (fs) => {
+  testCorruption('transfer-destination-mismatch', 'TRANSFER_DESTINATION_MISMATCH', (fs) => {
     const f = fs[1];
     const cmd = f.commanders.find((c) => c.members.length > 0)!;
     const unitIdx = cmd.members[0];
@@ -428,22 +444,22 @@ export function runBrokenTraceControls(cleanFrames: readonly ChainAuditFrame[]):
   });
 
   // Control 3: Locked unit remains inside commander slot at review
-  testCorruption("locked-unit-kept-in-commander", "LOCKED_UNIT_NOT_REMOVED_AT_NEXT_REVIEW", (fs) => {
+  testCorruption('locked-unit-kept-in-commander', 'LOCKED_UNIT_NOT_REMOVED_AT_NEXT_REVIEW', (fs) => {
     const f = fs[1];
     const cmd = f.commanders.find((c) => c.members.length > 0)!;
     const u = f.units.find((x) => x.index === cmd.members[0])!;
     u.locked = true;
-    u.lockDirective = "hold";
+    u.lockDirective = 'hold';
   });
 
   // Control 4: Duplicate membership across two commander slots
-  testCorruption("duplicate-membership-across-slots", "DUPLICATE_UNIT_ASSIGNMENT", (fs) => {
+  testCorruption('duplicate-membership-across-slots', 'DUPLICATE_UNIT_ASSIGNMENT', (fs) => {
     const f = fs[1];
     const cmd = f.commanders.find((c) => c.members.length > 0)!;
     const unitIdx = cmd.members[0];
     const other = f.commanders.find((c) => c.slot !== cmd.slot);
     if (other) other.members.push(unitIdx);
-    else f.commanders.push({ slot: cmd.slot + 1, duty: "continue", tactic: "continue", members: [unitIdx] });
+    else f.commanders.push({ slot: cmd.slot + 1, duty: 'continue', tactic: 'continue', members: [unitIdx] });
   });
 
   return results;
@@ -492,7 +508,6 @@ export function runFullAuditStudy(
             checkpointEvent = { boardId, seed, tick: scan.firstTransfer.tick };
           }
           for (const offset of [-1, 0, 1] as const) {
-            // Skip T-1 if transfer is at tick 20 and holdQueuedTick would be 18 (valid) — always valid for T>=20.
             const trial = runDisruptionTrial(boardId, seed, seat, scan.firstTransfer, offset);
             disruptions.push(trial);
             if (!trial.auditOk && firstDiscrepancy === null && trial.discrepancies[0]) {
@@ -508,15 +523,11 @@ export function runFullAuditStudy(
   }
 
   const cpTarget = checkpointEvent ?? {
-    boardId: "neon_salt_plain_standard" as AuditBoardId,
+    boardId: 'neon_salt_plain_standard' as AuditBoardId,
     seed: seeds[0] ?? 16200000,
     tick: 1120,
   };
-  const checkpointControl = runNoChangeAndCheckpointControls(
-    cpTarget.boardId,
-    cpTarget.seed,
-    cpTarget.tick,
-  );
+  const checkpointControl = runNoChangeAndCheckpointControls(cpTarget.boardId, cpTarget.seed, cpTarget.tick);
   const brokenControls = runBrokenTraceControls(sampleCleanFrames);
 
   return {
