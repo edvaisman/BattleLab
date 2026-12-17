@@ -155,7 +155,12 @@ export function generalsForSeat(matchup: MatchupKind, side: ArmyId): [GeneralMod
 
 /** Countercheck the assignment of a result to the proper player. Changing
  * the candidate seat and changing list order are independent operations. */
-export function runControl(id: string, seed: number, matchup: MatchupKind = 'neural-vs-fair') {
+export function runControl(
+  id: string,
+  seed: number,
+  matchup: MatchupKind = 'neural-vs-fair',
+  seats: ArmyId[] = [0, 1],
+) {
   const original = loadGame(id);
   assert(original?.mission?.scoring === 'cumulative', `Expected cumulative scoring map, got ${id}`);
   assertDevelopmentSeed(seed);
@@ -163,7 +168,7 @@ export function runControl(id: string, seed: number, matchup: MatchupKind = 'neu
   const reverse = reverseTeamBlocks(original);
   const [candidate, opponent] = playersForMatchup(matchup);
   const weights = getWeightsFingerprint();
-  const games = ([0, 1] as const).map((side) => {
+  const games = seats.map((side) => {
     const run = (s: typeof original) => playMatch(s, side, candidate, opponent);
     const a = run(original),
       b = run(reverse);
@@ -174,6 +179,8 @@ export function runControl(id: string, seed: number, matchup: MatchupKind = 'neu
       points: g.points,
       winner: g.winner,
       reason: g.reason,
+      orders: g.orders,
+      opponentOrders: g.opponentOrders,
       candidate: g.candidate,
       opponent: g.opponent,
     });
@@ -183,9 +190,8 @@ export function runControl(id: string, seed: number, matchup: MatchupKind = 'neu
       same: JSON.stringify(result(a)) === JSON.stringify(result(b)),
       timingChanged: a.tick !== b.tick,
       scoreChanged: JSON.stringify(a.points) !== JSON.stringify(b.points),
-      orderChanged:
-        JSON.stringify({ c: a.candidate.accepted, o: a.opponent.accepted, cn: a.candidate.newOrders, on: a.opponent.newOrders }) !==
-        JSON.stringify({ c: b.candidate.accepted, o: b.opponent.accepted, cn: b.candidate.newOrders, on: b.opponent.newOrders }),
+      // Counts alone miss a different recipient, post or dispatch tick.
+      orderChanged: a.orders !== b.orders || a.opponentOrders !== b.opponentOrders,
       winnerChanged: a.winner !== b.winner,
     };
   });
@@ -346,14 +352,16 @@ export function traceDivergence(
 
   const limit = aSetup.mission.seconds * 20;
   while ((wA.winnerArmyId === -1 || wB.winnerArmyId === -1) && Math.max(wA.tick, wB.tick) < limit) {
-    const bothActive = wA.winnerArmyId === -1 && wB.winnerArmyId === -1;
+    const activeA = wA.winnerArmyId === -1,
+      activeB = wB.winnerArmyId === -1;
+    const bothActive = activeA && activeB;
     if (wA.winnerArmyId === -1) wA.step();
     if (wB.winnerArmyId === -1) wB.step();
 
     // Collect accepted orders for both runs regardless of whether one finished earlier.
     for (const side of [0, 1] as const) {
       const recA = wA.mission!.current.generalDecision?.sides[side];
-      if (recA && recA.lastReviewTick === wA.tick) {
+      if (activeA && recA && recA.lastReviewTick === wA.tick) {
         for (const r of recA.recipients) {
           if (r.accepted) {
             normalAcceptedOrders.push({
@@ -368,7 +376,7 @@ export function traceDivergence(
         }
       }
       const recB = wB.mission!.current.generalDecision?.sides[side];
-      if (recB && recB.lastReviewTick === wB.tick) {
+      if (activeB && recB && recB.lastReviewTick === wB.tick) {
         for (const r of recB.recipients) {
           if (r.accepted) {
             reorderedAcceptedOrders.push({
@@ -397,7 +405,7 @@ export function traceDivergence(
             stage: 'fieldSight',
             tick,
             groupId: gid,
-            summary: `Group ${gid} observed front/aim diverged before any general order difference`,
+            summary: `Group ${gid} observed front or aim changed`,
             normal: sA,
             reordered: sB,
           });
@@ -454,7 +462,7 @@ export function traceDivergence(
             stage: 'observation',
             tick,
             side,
-            summary: `Side ${side} legal fair observation diverged at review tick ${tick}`,
+            summary: `Side ${side} post-step fair view diverged at review tick ${tick}`,
             normal: oA,
             reordered: oB,
           });
@@ -499,6 +507,7 @@ export function traceDivergence(
     }
   }
 
+  assert(wA.winnerArmyId >= 0 && wB.winnerArmyId >= 0, 'Both games need an official result');
   const sA = wA.mission!.current.score;
   const sB = wB.mission!.current.score;
   const pointsA = sA.controlTicks ? (controlPoints(sA.controlTicks) as [number, number]) : null;
@@ -507,7 +516,8 @@ export function traceDivergence(
   const ctB = sB.controlTicks ? ([sB.controlTicks[0], sB.controlTicks[1]] as [number, number]) : null;
 
   const timingChanged = wA.tick !== wB.tick;
-  const scoreChanged = JSON.stringify(pointsA) !== JSON.stringify(pointsB) || JSON.stringify(ctA) !== JSON.stringify(ctB);
+  const scoreChanged =
+    JSON.stringify(pointsA) !== JSON.stringify(pointsB) || JSON.stringify(ctA) !== JSON.stringify(ctB);
   const orderChanged = JSON.stringify(normalAcceptedOrders) !== JSON.stringify(reorderedAcceptedOrders);
   const winnerChanged = wA.winnerArmyId !== wB.winnerArmyId;
   const nullFinding = !earliest && !timingChanged && !scoreChanged && !orderChanged && !winnerChanged;
@@ -559,7 +569,7 @@ export function traceDivergence(
       reorderedAcceptedOrders,
     },
     reproducer: {
-      command: `node --import tsx tools/neon-neural-transfer/run.ts --trace ${mapId} ${seed} ${matchup}`,
+      command: `node --import tsx tools/neon-neural-transfer/run.ts --trace ${mapId} ${seed} ${matchup} ${label?.side ?? 0}`,
       note: precedesAcceptedOrder
         ? `Earliest divergence (${earliestStage?.stage} at tick ${earliestStage?.tick}) precedes any differing accepted order (${firstByStage.acceptedJob ? `tick ${firstByStage.acceptedJob.tick}` : 'none'}).`
         : earliestStage
@@ -588,19 +598,27 @@ export interface StudySeedRow {
   nullFinding: boolean;
   normalDigest: string;
   reorderedDigest: string;
+  normalOrders: string[];
+  reorderedOrders: string[];
 }
 
-export function runTransferStudy(options: {
-  maps?: string[];
-  startSeed?: number;
-  count?: number;
-  matchups?: MatchupKind[];
-} = {}) {
+export function runTransferStudy(
+  options: {
+    maps?: string[];
+    startSeed?: number;
+    count?: number;
+    matchups?: MatchupKind[];
+  } = {},
+) {
   const maps = options.maps ?? ['neon_reed_crossing', 'neon_valley_seals'];
   const startSeed = options.startSeed ?? 15_000_000;
   const count = options.count ?? 12;
   const matchups: MatchupKind[] = options.matchups ?? ['neural-vs-fair', 'fair-vs-fair', 'neural-vs-neural'];
-  assert(count >= 1, 'Study requires at least 1 seed');
+  assert(
+    Number.isSafeInteger(count) && count >= 1 && startSeed + count <= 16000000,
+    'Use a valid development range',
+  );
+  assert(maps.length && new Set(maps).size === maps.length, 'Study maps must be distinct');
 
   const seeds = Array.from({ length: count }, (_, i) => startSeed + i);
   for (const s of seeds) assertDevelopmentSeed(s);
@@ -625,14 +643,38 @@ export function runTransferStudy(options: {
 
   for (const mapId of maps) {
     summary[mapId] = {
-      'neural-vs-fair': { trials: 0, nullFindings: 0, timingChanges: 0, scoreChanges: 0, orderChanges: 0, winnerChanges: 0, maxAbsTickDelta: 0 },
-      'fair-vs-fair': { trials: 0, nullFindings: 0, timingChanges: 0, scoreChanges: 0, orderChanges: 0, winnerChanges: 0, maxAbsTickDelta: 0 },
-      'neural-vs-neural': { trials: 0, nullFindings: 0, timingChanges: 0, scoreChanges: 0, orderChanges: 0, winnerChanges: 0, maxAbsTickDelta: 0 },
+      'neural-vs-fair': {
+        trials: 0,
+        nullFindings: 0,
+        timingChanges: 0,
+        scoreChanges: 0,
+        orderChanges: 0,
+        winnerChanges: 0,
+        maxAbsTickDelta: 0,
+      },
+      'fair-vs-fair': {
+        trials: 0,
+        nullFindings: 0,
+        timingChanges: 0,
+        scoreChanges: 0,
+        orderChanges: 0,
+        winnerChanges: 0,
+        maxAbsTickDelta: 0,
+      },
+      'neural-vs-neural': {
+        trials: 0,
+        nullFindings: 0,
+        timingChanges: 0,
+        scoreChanges: 0,
+        orderChanges: 0,
+        winnerChanges: 0,
+        maxAbsTickDelta: 0,
+      },
     };
     for (const matchup of matchups) {
       const seats: ArmyId[] = matchup === 'neural-vs-fair' ? [0, 1] : [0];
       for (const seed of seeds) {
-        const res = runControl(mapId, seed, matchup);
+        const res = runControl(mapId, seed, matchup, seats);
         for (const seat of seats) {
           const g = res.games[seat];
           const nullFinding = !g.timingChanged && !g.scoreChanged && !g.orderChanged && !g.winnerChanged;
@@ -647,8 +689,12 @@ export function runTransferStudy(options: {
             tickDelta,
             normalWinner: g.normal.winner,
             reorderedWinner: g.reordered.winner,
-            normalPoints: g.normal.points ? ([g.normal.points[0], g.normal.points[1]] as [number, number]) : null,
-            reorderedPoints: g.reordered.points ? ([g.reordered.points[0], g.reordered.points[1]] as [number, number]) : null,
+            normalPoints: g.normal.points
+              ? ([g.normal.points[0], g.normal.points[1]] as [number, number])
+              : null,
+            reorderedPoints: g.reordered.points
+              ? ([g.reordered.points[0], g.reordered.points[1]] as [number, number])
+              : null,
             timingChanged: g.timingChanged,
             scoreChanged: g.scoreChanged,
             orderChanged: g.orderChanged,
@@ -656,6 +702,8 @@ export function runTransferStudy(options: {
             nullFinding,
             normalDigest: g.normal.digest,
             reorderedDigest: g.reordered.digest,
+            normalOrders: [g.normal.orders, g.normal.opponentOrders],
+            reorderedOrders: [g.reordered.orders, g.reordered.opponentOrders],
           });
           const bucket = summary[mapId][matchup];
           bucket.trials++;

@@ -657,10 +657,15 @@ export class MissionPanel {
         const lines = gd.sides
           .map((side, i) => {
             if (side.mode === 'legacy') return '';
-            const label =
-              side.mode === 'neural-v1'
-                ? (side.neuralFallback ? 'Neural v1 unavailable · Fair fallback' : 'Neural v1 · Reports only')
-                : side.vision === 'full-board'
+            if (side.mode === 'neural-v1') {
+              const label = side.neuralFallback ? 'Neural v1 unavailable · Fair fallback' : 'Neural v1 · Reports only';
+              const choice = side.neuralProposal;
+              const summary = choice
+                ? `Considered ${choice.count} plans · Preferred ${choice.goal} · Alternative ${side.runnerUp}`
+                : side.goal;
+              return [armies[i], label, summary, side.changedSummary].filter(Boolean).join(' · ');
+            }
+            const label = side.vision === 'full-board'
                 ? 'AI general · Full board (HQ)'
                 : 'AI general · Fair (reports only)';
             return [armies[i], label, side.goal, side.changedSummary].filter(Boolean).join(' · ');
