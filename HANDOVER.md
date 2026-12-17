@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Neural General · 17 December 2026
+
+[Draft #99](https://github.com/edvaisman/BattleLab/pull/99) is stacked on #91. The first trained actor is opt-in. Preserve Fair as the default and keep V2.1 and legacy games intact. A player can select Neural v1 in Mission → Setup or set one entry of the command game's general pair to `neural-v1`. The actor runs in the same local and Worker game loops. It ranks game plans. It receives the Fair view and the legal alternatives. Keep private observations, opponent internals, future commands, reward calculation and sampling out of the player inference path.
+
+- **Reproduce** with [the learner guide](tools/neural/README.md). The 100-update run contains 4,800 games. The selected checkpoint is update 40, from 1,920 games. The six-decimal actor at `58c0dff` and its feature and proposal interpretation define v1. Keep its fingerprint stable. A different actor needs a new version to preserve portable playback. Draft saves made before the freeze belong with their original build.
+- **Check** with `pnpm exec vitest run tests/neural-general.test.ts`, `pnpm v3:neural:evaluate` and, after `pnpm v3:build`, `pnpm v3:neural:smoke --webkit --matrix`. The [report](benchmarks/v3/neural/README.md) separates model selection, the five-map comparison and the extra controls. Preserve seed and roster order within each pair. Never use the final seed block to revise this model.
+- **Review** [#100](https://github.com/edvaisman/BattleLab/pull/100) for an existing sensitivity to team listing in mixed spatial cells and [#101](https://github.com/edvaisman/BattleLab/pull/101) for hand-back checks. The [Neon queue](https://github.com/edvaisman/BattleLab/issues/78#issuecomment-7801375846) also covers visibility, information isolation and attribution of opening moves. Keep those reviews and the December 16 compatibility trial separate. No change to the benchmark engine, main or publication sites is implied.
+
 ## Playtest tools · 16 December 2026
 
 `feat/astra-playtest-tools` builds on [#84](https://github.com/edvaisman/BattleLab/pull/84). It integrates the #63–67 handoffs plus additional coverage from #61. Keep the next handoffs separate until their actual play paths pass. This branch has no new scoring or command rules.

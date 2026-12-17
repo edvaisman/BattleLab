@@ -6,6 +6,8 @@ BattleLab is a browser-based historical sandbox. Build two armies on a 3D map, f
 
 ## V3 browser playtest on this branch
 
+Try **Mission → Setup → Neural v1 · Reports only** on one side of Market District. Leave the opponent on **Fair**. The on-device policy was trained in self-play and selects among legal group plans. Fair remains the default. See [how to play and train](tools/neural/README.md) and the [paired comparison](benchmarks/v3/neural/README.md).
+
 Choose **Market district** from the short list for a matched 2,000-person game. Each controlled square earns a point per second. Reach 480 or lead at the deadline. Both sides keep their scores during a tie. Choose **Mission → Setup** to switch clocks. [How to reproduce the comparison](benchmarks/v3/diagnostics/command12/control-games.md).
 
 Run `pnpm install --frozen-lockfile`, then `pnpm dev` and append `?mission=court` to the local address. For the dedicated build use `pnpm v3:build` and `pnpm preview`. The ordinary build still opens V2.1. This work is separate from the published game.

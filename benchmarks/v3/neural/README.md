@@ -1,0 +1,37 @@
+# Neural General v1 against Fair
+
+In **Market District**, the prespecified primary test, Neural won **162 of 200** games. The score was **81.0%** with a paired 95% interval of **76–86%**. It won from both starting sides. It also won 171 of 200 on the unseen wooded Long Orchard. On Salt Plain the interval includes 50%. On both Four Bells layouts neither General issued an accepted change. These results depend on the game and opening. Keep Fair as the default.
+
+## Main comparison
+
+Each row uses 100 seeds and two starting sides per seed. Scores count draws as half. A sweep wins both seats, a split wins one and loses one, and a reverse sweep loses both. Pairs with a draw belong to none of these three counts. Seat A and B show wins, draws and losses from the perspective of Neural. Asterisks mark layouts excluded from both training and selection.
+
+| Game | W–D–L | Score | 95% interval | Seat A | Seat B | Sweeps / splits / reverse |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Market District | 162–0–38 | 81% | 76–86% | 86–0–14 | 76–0–24 | 63 / 36 / 1 |
+| Four Bells | 100–0–100 | 50% | 50–50% | 53–0–47 | 47–0–53 | 0 / 100 / 0 |
+| Four Bells, mirrored * | 100–0–100 | 50% | 50–50% | 51–0–49 | 49–0–51 | 0 / 100 / 0 |
+| Salt Plain | 108–2–90 | 54.5% | 48.75–60.25% | 54–0–46 | 54–2–44 | 22 / 63 / 13 |
+| Long Orchard, wooded * | 171–0–29 | 85.5% | 81–90% | 90–0–10 | 81–0–19 | 71 / 29 / 0 |
+
+The two controllers see the same type of reports, public objectives and friendly status. Each uses its own legal plan selection. Neural also has extra allocation options. In every Market District and wooded Long Orchard game Neural opened by sending reserves. It kept the opening plan on the other three boards. All 200 wooded games ended with only one side remaining. Of the 200 Market District games, 172 reached the control target and 28 ended with one side remaining. The game engine supplies the official outcome.
+
+## Did the plans reach the ground?
+
+Each entry gives Neural / Fair totals in the same games. A review with an accepted change can send multiple orders. The final two columns track newly assigned secure and relieve jobs outside the objective on points games. An arrival needs the prescribed number inside for 20 consecutive ticks. Credit also requires the team's lead there for 20 consecutive ticks during that presence. Reassignment or routing ends that attempt. These are diagnostics, never the win criterion.
+
+| Game | Reviews with a choice for Neural | Reviews with changes | Accepted orders | New jobs | Sustained arrivals | Sustained with lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Market District | 6,340 | 638 / 1,170 | 1,238 / 1,170 | 1,233 / 1,169 | 756 / 242 | 733 / 235 |
+| Four Bells | 311 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Four Bells, mirrored | 316 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Salt Plain | 2,601 | 1,129 / 1,268 | 1,406 / 1,450 | 447 / 692 | 218 / 253 | 177 / 197 |
+| Long Orchard, wooded | 2,148 | 1,422 / 1,230 | 1,717 / 1,274 | 368 / 977 | 303 / 348 | 289 / 111 |
+
+## Design and evidence
+
+- [Protocol](protocol.md) was committed at `44b9e64` before training. Each pair uses one layout, fixed roster order and world seed, with controllers exchanged in a fresh world. Final seeds start at 20,000,000. The [per-seed results](fair/pairs.jsonl) and [summary](fair/summary.json) include both seats. Each interval resamples whole seed pairs 10,000 times with a fixed RNG. It describes variation across those seeds on that game. The degenerate Four Bells interval follows from every pair splitting evenly.
+- [Training](training.json) used 100 updates of 48 complete self-play games on eight layouts. The selected actor learned from the first 1,920 games and 45,437 sampled choices. The [development rule](selection.md) favored Market District. In the [second development round](development.json) update 40 won 83 of 96 games and update 60 won 47 of 96. The chosen actor was frozen in `58c0dff` before the held-out comparisons.
+- [Inference profile](profile.json) on the shared Linux CPU with Node 24.22.3 measured 26.4 µs median and 198.0 µs p95 for the Market District forward pass over 20 groups and five plans. These 2,000 calls exclude feature extraction, the rest of the simulation and rendering. There is no phone performance claim. The actor contains 5,251 parameters in 49,470 bytes of JSON or 18,830 bytes gzipped.
+- [Separate roster experiment](https://github.com/edvaisman/BattleLab/pull/100) on development seeds found that reversing the order of the team blocks changed 5 of 24 Neural against Fair winners on Valley Seals. It also changed 2 of 12 Fair against Fair winners there. Interpret results only for the listed setups. All comparisons concern the fictional game.
+- [Reproduction guide](../../../tools/neural/README.md) covers the inputs, offline training, inference and benchmark commands. [Model](../../../packages/simulation-core/src/v3/neural/weights.json) SHA-256 is `52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90`.
