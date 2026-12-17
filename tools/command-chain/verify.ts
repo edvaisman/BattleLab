@@ -11,6 +11,7 @@ import {
 } from '../neon-chain-roster/checker.js';
 import { inspectUnitCapabilities, assertCompatibleCommanderJob } from '../neon-chain-roles/capabilities.js';
 import { OrderExecutionTracker, type UnitTickState } from '../neon-chain-execution/tracker.js';
+import type { GeneralMode } from '@battlelab/scenario-schema';
 import { type Council } from '../../packages/simulation-core/src/v3/chain/review.js';
 import type { CommandMode } from '../../packages/simulation-core/src/v3/chain/types.js';
 
@@ -80,7 +81,7 @@ function positions(w: BattleSimulation) {
 export function audit(
   id: string,
   seed: number,
-  modes: [CommandMode, CommandMode],
+  modes: [CommandMode & GeneralMode, CommandMode & GeneralMode],
   options: { limit?: number; manual?: boolean; policy?: Council } = {},
 ) {
   const game = loadGame(id)!;
