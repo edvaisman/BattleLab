@@ -1,7 +1,7 @@
 import { MAX_DISPATCH_AGE } from './fieldState.js';
 import { MEMORY_TICKS } from './knowledge.js';
 import { controlWindow, inZone, zoneQuorum } from './objective.js';
-import type { ArmyId } from '@battlelab/scenario-schema';
+import { usesProfileV2, type ArmyId } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 
 /** Explicit full-board experiment for the army planner. Caller chooses the
@@ -55,7 +55,7 @@ function readBoard(world: BattleSimulation, side: ArmyId, fair: boolean) {
   // rough size estimate is a planning weight, never a live enemy count.
   const report = fair ? state.reports[side] : null;
   if (report && report.received <= tick && tick - report.tick < MEMORY_TICKS &&
-      (mission.commandRules !== 'profiles-v2' ||
+      (!usesProfileV2(mission.commandRules) ||
        (report.army === side && world.formations[report.source]?.armyId === side &&
         report.tick <= report.received))) {
     const point = report.front ?? report;

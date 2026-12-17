@@ -234,12 +234,18 @@ export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as cons
 /** Keep the first preview playable. Its non-cumulative fields used file-order
  * scheduling and spawn draws. New games have one shared army-stable order. */
 export const PROFILE_RULES = 'profiles-v2';
-export type ProfileRules = 'profiles-v1' | typeof PROFILE_RULES;
+// Opt in separately. Existing games and measured profile runs retain their
+// original scheduling, sensing and movement interpretation.
+export const MOTION_RULES = 'profiles-motion-v1';
+export type ProfileRules = 'profiles-v1' | typeof PROFILE_RULES | typeof MOTION_RULES;
+export function usesProfileV2(value: unknown) {
+  return value === 'profiles-v2' || value === MOTION_RULES;
+}
 export function isProfileRules(value: unknown): value is ProfileRules {
-  return value === 'profiles-v1' || value === PROFILE_RULES;
+  return value === 'profiles-v1' || usesProfileV2(value);
 }
 export function usesArmyOrder(m?: Mission) {
-  return !!m?.scoring || m?.commandRules === 'profiles-v2';
+  return !!m?.scoring || usesProfileV2(m?.commandRules);
 }
 
 export const PROFILE_MODES = [

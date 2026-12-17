@@ -65,6 +65,8 @@ export interface Maneuver {
   contact: { x: number; z: number };
 }
 export interface FieldGroup {
+  /** Last six-second interval. Absent in legacy rules and before the first sample. */
+  movementReview?: import('./movementReview.js').MovementReview;
   maneuver: Maneuver | null;
   nextManeuver: number;
   passage: Passage | null;

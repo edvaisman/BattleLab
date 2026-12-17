@@ -1,4 +1,4 @@
-import { UNIT_CATALOG, isProfile } from '@battlelab/scenario-schema';
+import { UNIT_CATALOG, isProfile, usesProfileV2 } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../../BattleSimulation.js';
 import { ready } from '../assignment.js';
 import type { GeneralView } from '../generalView.js';
@@ -75,7 +75,7 @@ export function chainBoard(
   const board: Board = { v, units, sectors, multiple, movable };
   if (isProfile(mode)) {
     board.profile = mode;
-    if (w.scenario.mission?.commandRules === 'profiles-v2') board.fieldRevision = 'profiles-v2';
+    if (usesProfileV2(w.scenario.mission?.commandRules)) board.fieldRevision = 'profiles-v2';
     // The detached view authorizes this sighting. Never follow its contact
     // back to a target or consult a report still in transit.
     const report = s.reports[v.side];

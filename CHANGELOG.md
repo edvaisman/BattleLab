@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added opt-in [formation progress reports](docs/reviews/v3-formation-progress.md) for command games. Groups that are actively fighting or waiting in a queue no longer spend that time reporting a blocked path. Genuine stalls reach the General and trigger another route check. Saved games keep their field version.
+
 - Kept a fresh formation from reversing early on a neighbor's fatigue alone. The command panel now shows recipients, order age, release status, failed progress and the separation between an incumbent and its relief.
 
 - Fixed army-order-dependent starting offsets, review slots and route timing for continuous missions on field revision `profiles-v2`. The earlier profile rules remain readable. Staff time incoming support against the public capture or denial clock.
