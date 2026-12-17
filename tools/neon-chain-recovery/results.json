@@ -1,0 +1,892 @@
+{
+  "study": "neon-chain-recovery",
+  "interpretation": "A triplet checks recovery before, at and after a review. Only ownerChanges and transfersAtTarget establish actual changes. A quiet review serves as a negative control.",
+  "recoveryTotals": {
+    "reviewsCompared": 261,
+    "targetsWithMovementBetweenCommands": 0,
+    "targetsWithChangedRoster": 2,
+    "triplets": 5,
+    "checks": 15,
+    "allDigestMatch": true,
+    "allOwnershipMatch": true,
+    "allTypedArraysSurvived": true,
+    "portableReplaysChecked": 2,
+    "portableReplaysMatched": 2
+  },
+  "mutationTotals": {
+    "cases": 14,
+    "falseAcceptances": [
+      "self-partnership",
+      "other-sector-issuer-claim",
+      "conflicting-player-lock-at-review",
+      "transfer-during-continue"
+    ],
+    "falseRejections": [],
+    "historyDependentBlindSpots": []
+  },
+  "recoveryRuns": [
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16920000,
+      "label": "known-control-salt-plain-16920000-full",
+      "targetTick": 1020,
+      "offset": -1,
+      "captureTick": 1019,
+      "horizonTicks": 995,
+      "reviewsCompared": 10,
+      "ownerChanges": [
+        {
+          "side": 0,
+          "unit": 0,
+          "from": "commander-0",
+          "to": "unavailable"
+        },
+        {
+          "side": 1,
+          "unit": 4,
+          "from": "unavailable",
+          "to": "commander-0"
+        },
+        {
+          "side": 1,
+          "unit": 5,
+          "from": "unavailable",
+          "to": "commander-0"
+        }
+      ],
+      "transfersAtTarget": [],
+      "fullCompletion": true,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 2014,
+      "winner": 0,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16920000,
+      "label": "known-control-salt-plain-16920000-full",
+      "targetTick": 1020,
+      "offset": 0,
+      "captureTick": 1020,
+      "horizonTicks": 994,
+      "reviewsCompared": 9,
+      "ownerChanges": [
+        {
+          "side": 0,
+          "unit": 0,
+          "from": "commander-0",
+          "to": "unavailable"
+        },
+        {
+          "side": 1,
+          "unit": 4,
+          "from": "unavailable",
+          "to": "commander-0"
+        },
+        {
+          "side": 1,
+          "unit": 5,
+          "from": "unavailable",
+          "to": "commander-0"
+        }
+      ],
+      "transfersAtTarget": [],
+      "fullCompletion": true,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 2014,
+      "winner": 0,
+      "portableReplayChecked": true,
+      "portableReplayMatch": true
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16920000,
+      "label": "known-control-salt-plain-16920000-full",
+      "targetTick": 1020,
+      "offset": 1,
+      "captureTick": 1021,
+      "horizonTicks": 993,
+      "reviewsCompared": 9,
+      "ownerChanges": [
+        {
+          "side": 0,
+          "unit": 0,
+          "from": "commander-0",
+          "to": "unavailable"
+        },
+        {
+          "side": 1,
+          "unit": 4,
+          "from": "unavailable",
+          "to": "commander-0"
+        },
+        {
+          "side": 1,
+          "unit": 5,
+          "from": "unavailable",
+          "to": "commander-0"
+        }
+      ],
+      "transfersAtTarget": [],
+      "fullCompletion": true,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 2014,
+      "winner": 0,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17200000,
+      "label": "small-full-world-four-bells",
+      "targetTick": 220,
+      "offset": -1,
+      "captureTick": 219,
+      "horizonTicks": 5391,
+      "reviewsCompared": 54,
+      "ownerChanges": [],
+      "transfersAtTarget": [],
+      "fullCompletion": true,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 5610,
+      "winner": 1,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17200000,
+      "label": "small-full-world-four-bells",
+      "targetTick": 220,
+      "offset": 0,
+      "captureTick": 220,
+      "horizonTicks": 5390,
+      "reviewsCompared": 53,
+      "ownerChanges": [],
+      "transfersAtTarget": [],
+      "fullCompletion": true,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 5610,
+      "winner": 1,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17200000,
+      "label": "small-full-world-four-bells",
+      "targetTick": 220,
+      "offset": 1,
+      "captureTick": 221,
+      "horizonTicks": 5389,
+      "reviewsCompared": 53,
+      "ownerChanges": [],
+      "transfersAtTarget": [],
+      "fullCompletion": true,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 5610,
+      "winner": 1,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "v3_ridge",
+      "seed": 17200000,
+      "label": "mixed-full-world-ridge-hold-release",
+      "targetTick": 220,
+      "offset": -1,
+      "captureTick": 219,
+      "horizonTicks": 1840,
+      "reviewsCompared": 19,
+      "ownerChanges": [
+        {
+          "side": 0,
+          "unit": 0,
+          "from": "unavailable",
+          "to": "commander-0"
+        },
+        {
+          "side": 0,
+          "unit": 15,
+          "from": "reserve",
+          "to": "commander-0"
+        }
+      ],
+      "transfersAtTarget": [
+        {
+          "side": 0,
+          "unit": 15,
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "fullCompletion": true,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 2059,
+      "winner": 0,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "v3_ridge",
+      "seed": 17200000,
+      "label": "mixed-full-world-ridge-hold-release",
+      "targetTick": 220,
+      "offset": 0,
+      "captureTick": 220,
+      "horizonTicks": 1839,
+      "reviewsCompared": 18,
+      "ownerChanges": [
+        {
+          "side": 0,
+          "unit": 0,
+          "from": "unavailable",
+          "to": "commander-0"
+        },
+        {
+          "side": 0,
+          "unit": 15,
+          "from": "reserve",
+          "to": "commander-0"
+        }
+      ],
+      "transfersAtTarget": [
+        {
+          "side": 0,
+          "unit": 15,
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "fullCompletion": true,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 2059,
+      "winner": 0,
+      "portableReplayChecked": true,
+      "portableReplayMatch": true
+    },
+    {
+      "board": "v3_ridge",
+      "seed": 17200000,
+      "label": "mixed-full-world-ridge-hold-release",
+      "targetTick": 220,
+      "offset": 1,
+      "captureTick": 221,
+      "horizonTicks": 1838,
+      "reviewsCompared": 18,
+      "ownerChanges": [
+        {
+          "side": 0,
+          "unit": 0,
+          "from": "unavailable",
+          "to": "commander-0"
+        },
+        {
+          "side": 0,
+          "unit": 15,
+          "from": "reserve",
+          "to": "commander-0"
+        }
+      ],
+      "transfersAtTarget": [
+        {
+          "side": 0,
+          "unit": 15,
+          "from": -1,
+          "to": 0
+        }
+      ],
+      "fullCompletion": true,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 2059,
+      "winner": 0,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17200000,
+      "label": "north-market-40v40-review",
+      "targetTick": 220,
+      "offset": -1,
+      "captureTick": 219,
+      "horizonTicks": 300,
+      "reviewsCompared": 3,
+      "ownerChanges": [],
+      "transfersAtTarget": [],
+      "fullCompletion": false,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 519,
+      "winner": -1,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17200000,
+      "label": "north-market-40v40-review",
+      "targetTick": 220,
+      "offset": 0,
+      "captureTick": 220,
+      "horizonTicks": 300,
+      "reviewsCompared": 3,
+      "ownerChanges": [],
+      "transfersAtTarget": [],
+      "fullCompletion": false,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 520,
+      "winner": -1,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17200000,
+      "label": "north-market-40v40-review",
+      "targetTick": 220,
+      "offset": 1,
+      "captureTick": 221,
+      "horizonTicks": 300,
+      "reviewsCompared": 3,
+      "ownerChanges": [],
+      "transfersAtTarget": [],
+      "fullCompletion": false,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 521,
+      "winner": -1,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "v3_district",
+      "seed": 17200000,
+      "label": "district-review",
+      "targetTick": 220,
+      "offset": -1,
+      "captureTick": 219,
+      "horizonTicks": 300,
+      "reviewsCompared": 3,
+      "ownerChanges": [],
+      "transfersAtTarget": [],
+      "fullCompletion": false,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 519,
+      "winner": -1,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "v3_district",
+      "seed": 17200000,
+      "label": "district-review",
+      "targetTick": 220,
+      "offset": 0,
+      "captureTick": 220,
+      "horizonTicks": 300,
+      "reviewsCompared": 3,
+      "ownerChanges": [],
+      "transfersAtTarget": [],
+      "fullCompletion": false,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 520,
+      "winner": -1,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    },
+    {
+      "board": "v3_district",
+      "seed": 17200000,
+      "label": "district-review",
+      "targetTick": 220,
+      "offset": 1,
+      "captureTick": 221,
+      "horizonTicks": 300,
+      "reviewsCompared": 3,
+      "ownerChanges": [],
+      "transfersAtTarget": [],
+      "fullCompletion": false,
+      "typedArraysSurvived": true,
+      "digestMatch": true,
+      "ownershipMatch": true,
+      "legsMatch": true,
+      "movementMatch": true,
+      "finalScoreMatch": true,
+      "finalTick": 521,
+      "winner": -1,
+      "portableReplayChecked": false,
+      "portableReplayMatch": null
+    }
+  ],
+  "mutations": [
+    {
+      "name": "unmodified-control",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": true,
+      "actuallyAccepted": true,
+      "classification": "expected-accept",
+      "errorMessage": null,
+      "detail": "Unchanged structuredClone snapshot at tick 1020 must be accepted."
+    },
+    {
+      "name": "self-partnership",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": true,
+      "classification": "false-acceptance",
+      "errorMessage": null,
+      "detail": "Set side 0 unit 0 order.partner = 0 (self-link). Single-snapshot verifiable."
+    },
+    {
+      "name": "cross-side-partner",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": false,
+      "classification": "expected-reject",
+      "errorMessage": "Incompatible chain of command checkpoint",
+      "detail": "Set side 0 unit 0 order.partner = 4 (enemy unit). Single-snapshot verifiable."
+    },
+    {
+      "name": "cross-side-roster-claim",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": false,
+      "classification": "expected-reject",
+      "errorMessage": "Incompatible chain of command checkpoint",
+      "detail": "Add enemy unit 4 to side 0 commander 0 members. Single-snapshot verifiable."
+    },
+    {
+      "name": "other-sector-issuer-claim",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": true,
+      "classification": "false-acceptance",
+      "errorMessage": null,
+      "detail": "Contradict issuer and roster at the review itself by assigning another valid slot."
+    },
+    {
+      "name": "invalid-sector-issuer-slot",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": false,
+      "classification": "expected-reject",
+      "errorMessage": "Incompatible chain of command checkpoint",
+      "detail": "Set unit order.issuer.slot = 99 (out of bounds). Single-snapshot verifiable."
+    },
+    {
+      "name": "impossible-reserve-timestamp-zero",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": false,
+      "classification": "expected-reject",
+      "errorMessage": "Incompatible chain of command checkpoint",
+      "detail": "Inject transfer with from=-1 and reserveSince=0. Single-snapshot verifiable."
+    },
+    {
+      "name": "impossible-reserve-timestamp-at-review",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": false,
+      "classification": "expected-reject",
+      "errorMessage": "Incompatible chain of command checkpoint",
+      "detail": "Inject transfer with from=-1 and reserveSince=lastReviewTick. Single-snapshot verifiable."
+    },
+    {
+      "name": "conflicting-player-lock-at-review",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": true,
+      "classification": "false-acceptance",
+      "errorMessage": null,
+      "detail": "Inject a hold at the review while the unit is still owned. This is invalid even with no delegated order. A hold after a review is legal."
+    },
+    {
+      "name": "missing-commander",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": false,
+      "classification": "expected-reject",
+      "errorMessage": "Incompatible chain of command checkpoint",
+      "detail": "Pop last commander from chain.commanders. Single-snapshot verifiable."
+    },
+    {
+      "name": "duplicate-roster-member",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": false,
+      "classification": "expected-reject",
+      "errorMessage": "Incompatible chain of command checkpoint",
+      "detail": "Duplicate a unit into both commander 0 members and chain.reserves. Single-snapshot verifiable."
+    },
+    {
+      "name": "duplicate-transfer-unit",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": false,
+      "classification": "expected-reject",
+      "errorMessage": "Incompatible chain of command checkpoint",
+      "detail": "Emit two transfer entries for the same unit in chain.transfers. Single-snapshot verifiable."
+    },
+    {
+      "name": "false-handoff-source-self",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": false,
+      "classification": "expected-reject",
+      "errorMessage": "Incompatible chain of command checkpoint",
+      "detail": "Inject transfer with from === to (0 -> 0). Single-snapshot verifiable."
+    },
+    {
+      "name": "transfer-during-continue",
+      "verifiableFromSingleSnapshot": true,
+      "expectedAccepted": false,
+      "actuallyAccepted": true,
+      "classification": "false-acceptance",
+      "errorMessage": null,
+      "detail": "Add a transfer to a continue directive. Its mere existence contradicts the directive even without a prior roster."
+    }
+  ],
+  "discoverySummary": [
+    {
+      "key": "control:neon_salt_plain_standard:16920000",
+      "totalTransfers": 1,
+      "handovers": 0,
+      "reserveReentries": 1,
+      "unavailableReentries": 0,
+      "firstPostOpening": {
+        "board": "neon_salt_plain_standard",
+        "seed": 16920000,
+        "side": 0,
+        "tick": 1120,
+        "kind": "reserve-reentry",
+        "unitIndex": 1,
+        "unitId": "sp_a2",
+        "from": -1,
+        "to": 0,
+        "reserveSince": 1020
+      }
+    },
+    {
+      "key": "neon_salt_plain_standard:17200000",
+      "totalTransfers": 1,
+      "handovers": 1,
+      "reserveReentries": 0,
+      "unavailableReentries": 0,
+      "firstPostOpening": {
+        "board": "neon_salt_plain_standard",
+        "seed": 17200000,
+        "side": 0,
+        "tick": 1120,
+        "kind": "handover",
+        "unitIndex": 0,
+        "unitId": "sp_a1",
+        "from": 0,
+        "to": 1
+      }
+    },
+    {
+      "key": "neon_salt_plain_standard:17200001",
+      "totalTransfers": 0,
+      "handovers": 0,
+      "reserveReentries": 0,
+      "unavailableReentries": 0,
+      "firstPostOpening": null
+    },
+    {
+      "key": "neon_salt_plain_standard:17200002",
+      "totalTransfers": 1,
+      "handovers": 0,
+      "reserveReentries": 1,
+      "unavailableReentries": 0,
+      "firstPostOpening": {
+        "board": "neon_salt_plain_standard",
+        "seed": 17200002,
+        "side": 1,
+        "tick": 720,
+        "kind": "reserve-reentry",
+        "unitIndex": 6,
+        "unitId": "sp_b3",
+        "from": -1,
+        "to": 1,
+        "reserveSince": 680
+      }
+    },
+    {
+      "key": "neon_salt_plain_standard:17200003",
+      "totalTransfers": 1,
+      "handovers": 0,
+      "reserveReentries": 1,
+      "unavailableReentries": 0,
+      "firstPostOpening": {
+        "board": "neon_salt_plain_standard",
+        "seed": 17200003,
+        "side": 1,
+        "tick": 1020,
+        "kind": "reserve-reentry",
+        "unitIndex": 7,
+        "unitId": "sp_b4",
+        "from": -1,
+        "to": 1,
+        "reserveSince": 980
+      }
+    },
+    {
+      "key": "neon_four_bells_standard:17200000",
+      "totalTransfers": 0,
+      "handovers": 0,
+      "reserveReentries": 0,
+      "unavailableReentries": 0,
+      "firstPostOpening": null
+    },
+    {
+      "key": "neon_four_bells_standard:17200001",
+      "totalTransfers": 0,
+      "handovers": 0,
+      "reserveReentries": 0,
+      "unavailableReentries": 0,
+      "firstPostOpening": null
+    },
+    {
+      "key": "neon_four_bells_standard:17200002",
+      "totalTransfers": 0,
+      "handovers": 0,
+      "reserveReentries": 0,
+      "unavailableReentries": 0,
+      "firstPostOpening": null
+    },
+    {
+      "key": "neon_four_bells_standard:17200003",
+      "totalTransfers": 0,
+      "handovers": 0,
+      "reserveReentries": 0,
+      "unavailableReentries": 0,
+      "firstPostOpening": null
+    },
+    {
+      "key": "neon_north_market_peer_40v40:17200000",
+      "totalTransfers": 2,
+      "handovers": 0,
+      "reserveReentries": 2,
+      "unavailableReentries": 0,
+      "firstPostOpening": null
+    },
+    {
+      "key": "neon_north_market_peer_40v40:17200001",
+      "totalTransfers": 2,
+      "handovers": 0,
+      "reserveReentries": 2,
+      "unavailableReentries": 0,
+      "firstPostOpening": null
+    },
+    {
+      "key": "neon_north_market_peer_40v40:17200002",
+      "totalTransfers": 3,
+      "handovers": 1,
+      "reserveReentries": 2,
+      "unavailableReentries": 0,
+      "firstPostOpening": {
+        "board": "neon_north_market_peer_40v40",
+        "seed": 17200002,
+        "side": 1,
+        "tick": 1020,
+        "kind": "handover",
+        "unitIndex": 4,
+        "unitId": "nm_d_1",
+        "from": 0,
+        "to": 1
+      }
+    },
+    {
+      "key": "neon_north_market_peer_40v40:17200003",
+      "totalTransfers": 3,
+      "handovers": 1,
+      "reserveReentries": 2,
+      "unavailableReentries": 0,
+      "firstPostOpening": {
+        "board": "neon_north_market_peer_40v40",
+        "seed": 17200003,
+        "side": 1,
+        "tick": 1120,
+        "kind": "handover",
+        "unitIndex": 6,
+        "unitId": "nm_d_3",
+        "from": 1,
+        "to": 0
+      }
+    },
+    {
+      "key": "v3_ridge:17200000",
+      "totalTransfers": 6,
+      "handovers": 2,
+      "reserveReentries": 4,
+      "unavailableReentries": 0,
+      "firstPostOpening": {
+        "board": "v3_ridge",
+        "seed": 17200000,
+        "side": 0,
+        "tick": 120,
+        "kind": "reserve-reentry",
+        "unitIndex": 1,
+        "unitId": "side0_2",
+        "from": -1,
+        "to": 0
+      }
+    },
+    {
+      "key": "v3_ridge:17200001",
+      "totalTransfers": 6,
+      "handovers": 2,
+      "reserveReentries": 4,
+      "unavailableReentries": 0,
+      "firstPostOpening": {
+        "board": "v3_ridge",
+        "seed": 17200001,
+        "side": 0,
+        "tick": 120,
+        "kind": "reserve-reentry",
+        "unitIndex": 1,
+        "unitId": "side0_2",
+        "from": -1,
+        "to": 0
+      }
+    },
+    {
+      "key": "v3_ridge:17200002",
+      "totalTransfers": 4,
+      "handovers": 0,
+      "reserveReentries": 4,
+      "unavailableReentries": 0,
+      "firstPostOpening": {
+        "board": "v3_ridge",
+        "seed": 17200002,
+        "side": 0,
+        "tick": 120,
+        "kind": "reserve-reentry",
+        "unitIndex": 1,
+        "unitId": "side0_2",
+        "from": -1,
+        "to": 0
+      }
+    },
+    {
+      "key": "v3_ridge:17200003",
+      "totalTransfers": 6,
+      "handovers": 2,
+      "reserveReentries": 4,
+      "unavailableReentries": 0,
+      "firstPostOpening": {
+        "board": "v3_ridge",
+        "seed": 17200003,
+        "side": 0,
+        "tick": 120,
+        "kind": "reserve-reentry",
+        "unitIndex": 1,
+        "unitId": "side0_2",
+        "from": -1,
+        "to": 0
+      }
+    },
+    {
+      "key": "v3_district:17200000",
+      "totalTransfers": 8,
+      "handovers": 0,
+      "reserveReentries": 8,
+      "unavailableReentries": 0,
+      "firstPostOpening": null
+    },
+    {
+      "key": "v3_district:17200001",
+      "totalTransfers": 8,
+      "handovers": 0,
+      "reserveReentries": 8,
+      "unavailableReentries": 0,
+      "firstPostOpening": null
+    },
+    {
+      "key": "v3_district:17200002",
+      "totalTransfers": 8,
+      "handovers": 0,
+      "reserveReentries": 8,
+      "unavailableReentries": 0,
+      "firstPostOpening": null
+    },
+    {
+      "key": "v3_district:17200003",
+      "totalTransfers": 8,
+      "handovers": 0,
+      "reserveReentries": 8,
+      "unavailableReentries": 0,
+      "firstPostOpening": null
+    }
+  ]
+}
