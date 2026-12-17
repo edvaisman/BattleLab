@@ -8,8 +8,7 @@ import {
   runThresholdRegressions,
 } from '../tools/neon-neural-overlap/study.js';
 
-const EXPECTED_WEIGHTS_SHA256 =
-  '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90';
+const EXPECTED_WEIGHTS_SHA256 = '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90';
 
 describe('PR #113: stable crowd-separation overlap key counterfactual', () => {
   it('pins the frozen update-40 weights.json SHA-256 hash', () => {
@@ -17,9 +16,7 @@ describe('PR #113: stable crowd-separation overlap key counterfactual', () => {
   });
 
   it('source guard rejects unexpected or mutated BattleSimulation.ts source', () => {
-    expect(() => patchOverlapSource('export class BattleSimulation {}')).toThrow(
-      /Source guard failed/,
-    );
+    expect(() => patchOverlapSource('export class BattleSimulation {}')).toThrow(/Source guard failed/);
   });
 
   it('fixes both the District 15500001 B tick-673 near-overlap and synthetic coincident-pair regressions while preserving normal listing', async () => {

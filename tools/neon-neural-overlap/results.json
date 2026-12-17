@@ -1,0 +1,626 @@
+{
+  "weightsSha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+  "engineSourceSha256": "5c1ad419766f1fda40cbe86dc38d4dded3f085f94cc772e8e76ec907691bd5d3",
+  "regressions": {
+    "districtTick673": {
+      "distance": 0.00009757351350729877,
+      "currentNormalVsSwappedEqual": false,
+      "counterfactualPreservesNormal": true,
+      "counterfactualNormalVsSwappedEqual": true,
+      "curNormEnd": [
+        -64.45587158203125,
+        29.764198303222656,
+        0,
+        0
+      ],
+      "curSwapEnd": [
+        -64.46096801757812,
+        29.7653751373291,
+        0,
+        0
+      ],
+      "cfNormEnd": [
+        -64.45587158203125,
+        29.764198303222656,
+        0,
+        0
+      ],
+      "cfSwapEnd": [
+        -64.45587158203125,
+        29.764198303222656,
+        0,
+        0
+      ]
+    },
+    "syntheticCoincidentPair": {
+      "currentNormalVsSwappedEqual": false,
+      "counterfactualPreservesNormal": true,
+      "counterfactualNormalVsSwappedEqual": true,
+      "counterfactualOverlapTriggers": 2
+    }
+  },
+  "noOverlapNegativeControl": {
+    "normalBitwisePreserved": true,
+    "duplicateMatches": true,
+    "overlapTriggersNormal": 0,
+    "overlapTriggersSwapped": 0,
+    "current": {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15500000,
+      "neuralSeat": 0,
+      "mode": "current",
+      "normal": {
+        "winner": 1,
+        "reason": "alone",
+        "endTick": 1893,
+        "points": [
+          21,
+          53
+        ],
+        "rawDigest": "6deacce03bfade9b",
+        "acceptedOrderCount": 13,
+        "ordersDigest": "9946299e9125b92a",
+        "overlapTriggerCount": null
+      },
+      "swapped": {
+        "winner": 1,
+        "reason": "alone",
+        "endTick": 1893,
+        "points": [
+          21,
+          53
+        ],
+        "rawDigest": "649a60956e8b5bac",
+        "acceptedOrderCount": 13,
+        "ordersDigest": "9946299e9125b92a",
+        "overlapTriggerCount": null
+      },
+      "winnerMatches": true,
+      "pointsMatch": true,
+      "endTickMatches": true,
+      "ordersMatch": true,
+      "posesMatchedThroughout": true,
+      "firstResidualDiscrepancy": null
+    },
+    "counterfactual": {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15500000,
+      "neuralSeat": 0,
+      "mode": "counterfactual",
+      "normal": {
+        "winner": 1,
+        "reason": "alone",
+        "endTick": 1893,
+        "points": [
+          21,
+          53
+        ],
+        "rawDigest": "6deacce03bfade9b",
+        "acceptedOrderCount": 13,
+        "ordersDigest": "9946299e9125b92a",
+        "overlapTriggerCount": 0
+      },
+      "swapped": {
+        "winner": 1,
+        "reason": "alone",
+        "endTick": 1893,
+        "points": [
+          21,
+          53
+        ],
+        "rawDigest": "649a60956e8b5bac",
+        "acceptedOrderCount": 13,
+        "ordersDigest": "9946299e9125b92a",
+        "overlapTriggerCount": 0
+      },
+      "winnerMatches": true,
+      "pointsMatch": true,
+      "endTickMatches": true,
+      "ordersMatch": true,
+      "posesMatchedThroughout": true,
+      "firstResidualDiscrepancy": null
+    }
+  },
+  "cases": [
+    {
+      "seed": 15500001,
+      "seat": 0,
+      "normalBitwisePreserved": true,
+      "current": {
+        "boardId": "v3_district",
+        "seed": 15500001,
+        "neuralSeat": 0,
+        "mode": "current",
+        "normal": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 4191,
+          "points": [
+            480,
+            0
+          ],
+          "rawDigest": "7020b2dbd52b5433",
+          "acceptedOrderCount": 7,
+          "ordersDigest": "3e70d2f75dc9afbe",
+          "overlapTriggerCount": null
+        },
+        "swapped": {
+          "winner": 0,
+          "reason": "alone",
+          "endTick": 4640,
+          "points": [
+            378,
+            90
+          ],
+          "rawDigest": "b672f7d0ebd3f950",
+          "acceptedOrderCount": 13,
+          "ordersDigest": "85a63f7d9e6d3204",
+          "overlapTriggerCount": null
+        },
+        "winnerMatches": true,
+        "pointsMatch": false,
+        "endTickMatches": false,
+        "ordersMatch": false,
+        "posesMatchedThroughout": false,
+        "firstResidualDiscrepancy": {
+          "tick": 673,
+          "kind": "pose",
+          "groupId": "side0_2",
+          "ordinal": 3,
+          "maxDelta": 0.005096435546875,
+          "detail": "kinematicsA[0] -64.45587158203125 vs -64.46096801757812"
+        }
+      },
+      "counterfactual": {
+        "boardId": "v3_district",
+        "seed": 15500001,
+        "neuralSeat": 0,
+        "mode": "counterfactual",
+        "normal": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 4191,
+          "points": [
+            480,
+            0
+          ],
+          "rawDigest": "7020b2dbd52b5433",
+          "acceptedOrderCount": 7,
+          "ordersDigest": "3e70d2f75dc9afbe",
+          "overlapTriggerCount": 2
+        },
+        "swapped": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 4191,
+          "points": [
+            480,
+            0
+          ],
+          "rawDigest": "a70e39ea3b4dc19f",
+          "acceptedOrderCount": 7,
+          "ordersDigest": "3e70d2f75dc9afbe",
+          "overlapTriggerCount": 2
+        },
+        "winnerMatches": true,
+        "pointsMatch": true,
+        "endTickMatches": true,
+        "ordersMatch": true,
+        "posesMatchedThroughout": true,
+        "firstResidualDiscrepancy": null
+      }
+    },
+    {
+      "seed": 15500001,
+      "seat": 1,
+      "normalBitwisePreserved": true,
+      "current": {
+        "boardId": "v3_district",
+        "seed": 15500001,
+        "neuralSeat": 1,
+        "mode": "current",
+        "normal": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 7017,
+          "points": [
+            480,
+            468
+          ],
+          "rawDigest": "6469aa174e2cd1e1",
+          "acceptedOrderCount": 16,
+          "ordersDigest": "539291c087a56428",
+          "overlapTriggerCount": null
+        },
+        "swapped": {
+          "winner": 1,
+          "reason": "control-target",
+          "endTick": 6439,
+          "points": [
+            392,
+            480
+          ],
+          "rawDigest": "1f29f11e62850a0e",
+          "acceptedOrderCount": 16,
+          "ordersDigest": "36599ab3e5b45aac",
+          "overlapTriggerCount": null
+        },
+        "winnerMatches": false,
+        "pointsMatch": false,
+        "endTickMatches": false,
+        "ordersMatch": false,
+        "posesMatchedThroughout": false,
+        "firstResidualDiscrepancy": {
+          "tick": 673,
+          "kind": "pose",
+          "groupId": "side0_2",
+          "ordinal": 3,
+          "maxDelta": 0.005096435546875,
+          "detail": "kinematicsA[0] -64.45587158203125 vs -64.46096801757812"
+        }
+      },
+      "counterfactual": {
+        "boardId": "v3_district",
+        "seed": 15500001,
+        "neuralSeat": 1,
+        "mode": "counterfactual",
+        "normal": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 7017,
+          "points": [
+            480,
+            468
+          ],
+          "rawDigest": "6469aa174e2cd1e1",
+          "acceptedOrderCount": 16,
+          "ordersDigest": "539291c087a56428",
+          "overlapTriggerCount": 2
+        },
+        "swapped": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 7017,
+          "points": [
+            480,
+            468
+          ],
+          "rawDigest": "bebd26105ab4b91e",
+          "acceptedOrderCount": 16,
+          "ordersDigest": "539291c087a56428",
+          "overlapTriggerCount": 2
+        },
+        "winnerMatches": true,
+        "pointsMatch": true,
+        "endTickMatches": true,
+        "ordersMatch": true,
+        "posesMatchedThroughout": true,
+        "firstResidualDiscrepancy": null
+      }
+    },
+    {
+      "seed": 15500000,
+      "seat": 0,
+      "normalBitwisePreserved": true,
+      "current": {
+        "boardId": "v3_district",
+        "seed": 15500000,
+        "neuralSeat": 0,
+        "mode": "current",
+        "normal": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 4156,
+          "points": [
+            480,
+            60
+          ],
+          "rawDigest": "963a7a9e190f1520",
+          "acceptedOrderCount": 8,
+          "ordersDigest": "8cd345996098cace",
+          "overlapTriggerCount": null
+        },
+        "swapped": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 4156,
+          "points": [
+            480,
+            60
+          ],
+          "rawDigest": "2cad57fbe7e02042",
+          "acceptedOrderCount": 8,
+          "ordersDigest": "8cd345996098cace",
+          "overlapTriggerCount": null
+        },
+        "winnerMatches": true,
+        "pointsMatch": true,
+        "endTickMatches": true,
+        "ordersMatch": true,
+        "posesMatchedThroughout": true,
+        "firstResidualDiscrepancy": null
+      },
+      "counterfactual": {
+        "boardId": "v3_district",
+        "seed": 15500000,
+        "neuralSeat": 0,
+        "mode": "counterfactual",
+        "normal": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 4156,
+          "points": [
+            480,
+            60
+          ],
+          "rawDigest": "963a7a9e190f1520",
+          "acceptedOrderCount": 8,
+          "ordersDigest": "8cd345996098cace",
+          "overlapTriggerCount": 0
+        },
+        "swapped": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 4156,
+          "points": [
+            480,
+            60
+          ],
+          "rawDigest": "2cad57fbe7e02042",
+          "acceptedOrderCount": 8,
+          "ordersDigest": "8cd345996098cace",
+          "overlapTriggerCount": 0
+        },
+        "winnerMatches": true,
+        "pointsMatch": true,
+        "endTickMatches": true,
+        "ordersMatch": true,
+        "posesMatchedThroughout": true,
+        "firstResidualDiscrepancy": null
+      }
+    },
+    {
+      "seed": 15500000,
+      "seat": 1,
+      "normalBitwisePreserved": true,
+      "current": {
+        "boardId": "v3_district",
+        "seed": 15500000,
+        "neuralSeat": 1,
+        "mode": "current",
+        "normal": {
+          "winner": 1,
+          "reason": "control-target",
+          "endTick": 3959,
+          "points": [
+            50,
+            480
+          ],
+          "rawDigest": "069de921a96197bf",
+          "acceptedOrderCount": 8,
+          "ordersDigest": "7ce344539882c339",
+          "overlapTriggerCount": null
+        },
+        "swapped": {
+          "winner": 1,
+          "reason": "control-target",
+          "endTick": 3959,
+          "points": [
+            50,
+            480
+          ],
+          "rawDigest": "e1dd12cf502b6664",
+          "acceptedOrderCount": 8,
+          "ordersDigest": "7ce344539882c339",
+          "overlapTriggerCount": null
+        },
+        "winnerMatches": true,
+        "pointsMatch": true,
+        "endTickMatches": true,
+        "ordersMatch": true,
+        "posesMatchedThroughout": true,
+        "firstResidualDiscrepancy": null
+      },
+      "counterfactual": {
+        "boardId": "v3_district",
+        "seed": 15500000,
+        "neuralSeat": 1,
+        "mode": "counterfactual",
+        "normal": {
+          "winner": 1,
+          "reason": "control-target",
+          "endTick": 3959,
+          "points": [
+            50,
+            480
+          ],
+          "rawDigest": "069de921a96197bf",
+          "acceptedOrderCount": 8,
+          "ordersDigest": "7ce344539882c339",
+          "overlapTriggerCount": 0
+        },
+        "swapped": {
+          "winner": 1,
+          "reason": "control-target",
+          "endTick": 3959,
+          "points": [
+            50,
+            480
+          ],
+          "rawDigest": "e1dd12cf502b6664",
+          "acceptedOrderCount": 8,
+          "ordersDigest": "7ce344539882c339",
+          "overlapTriggerCount": 0
+        },
+        "winnerMatches": true,
+        "pointsMatch": true,
+        "endTickMatches": true,
+        "ordersMatch": true,
+        "posesMatchedThroughout": true,
+        "firstResidualDiscrepancy": null
+      }
+    },
+    {
+      "seed": 15500002,
+      "seat": 0,
+      "normalBitwisePreserved": true,
+      "current": {
+        "boardId": "v3_district",
+        "seed": 15500002,
+        "neuralSeat": 0,
+        "mode": "current",
+        "normal": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 6021,
+          "points": [
+            480,
+            389
+          ],
+          "rawDigest": "5477f77bcb0aae10",
+          "acceptedOrderCount": 13,
+          "ordersDigest": "a4a99be17df3d49c",
+          "overlapTriggerCount": null
+        },
+        "swapped": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 6021,
+          "points": [
+            480,
+            389
+          ],
+          "rawDigest": "ed2e6fe9a7fea973",
+          "acceptedOrderCount": 13,
+          "ordersDigest": "a4a99be17df3d49c",
+          "overlapTriggerCount": null
+        },
+        "winnerMatches": true,
+        "pointsMatch": true,
+        "endTickMatches": true,
+        "ordersMatch": true,
+        "posesMatchedThroughout": true,
+        "firstResidualDiscrepancy": null
+      },
+      "counterfactual": {
+        "boardId": "v3_district",
+        "seed": 15500002,
+        "neuralSeat": 0,
+        "mode": "counterfactual",
+        "normal": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 6021,
+          "points": [
+            480,
+            389
+          ],
+          "rawDigest": "5477f77bcb0aae10",
+          "acceptedOrderCount": 13,
+          "ordersDigest": "a4a99be17df3d49c",
+          "overlapTriggerCount": 0
+        },
+        "swapped": {
+          "winner": 0,
+          "reason": "control-target",
+          "endTick": 6021,
+          "points": [
+            480,
+            389
+          ],
+          "rawDigest": "ed2e6fe9a7fea973",
+          "acceptedOrderCount": 13,
+          "ordersDigest": "a4a99be17df3d49c",
+          "overlapTriggerCount": 0
+        },
+        "winnerMatches": true,
+        "pointsMatch": true,
+        "endTickMatches": true,
+        "ordersMatch": true,
+        "posesMatchedThroughout": true,
+        "firstResidualDiscrepancy": null
+      }
+    },
+    {
+      "seed": 15500002,
+      "seat": 1,
+      "normalBitwisePreserved": true,
+      "current": {
+        "boardId": "v3_district",
+        "seed": 15500002,
+        "neuralSeat": 1,
+        "mode": "current",
+        "normal": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 4060,
+          "points": [
+            40,
+            434
+          ],
+          "rawDigest": "1f9689ca2545aeb8",
+          "acceptedOrderCount": 9,
+          "ordersDigest": "e05a0763aed20841",
+          "overlapTriggerCount": null
+        },
+        "swapped": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 4060,
+          "points": [
+            40,
+            434
+          ],
+          "rawDigest": "52f27477243c716b",
+          "acceptedOrderCount": 9,
+          "ordersDigest": "e05a0763aed20841",
+          "overlapTriggerCount": null
+        },
+        "winnerMatches": true,
+        "pointsMatch": true,
+        "endTickMatches": true,
+        "ordersMatch": true,
+        "posesMatchedThroughout": true,
+        "firstResidualDiscrepancy": null
+      },
+      "counterfactual": {
+        "boardId": "v3_district",
+        "seed": 15500002,
+        "neuralSeat": 1,
+        "mode": "counterfactual",
+        "normal": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 4060,
+          "points": [
+            40,
+            434
+          ],
+          "rawDigest": "1f9689ca2545aeb8",
+          "acceptedOrderCount": 9,
+          "ordersDigest": "e05a0763aed20841",
+          "overlapTriggerCount": 0
+        },
+        "swapped": {
+          "winner": 1,
+          "reason": "alone",
+          "endTick": 4060,
+          "points": [
+            40,
+            434
+          ],
+          "rawDigest": "52f27477243c716b",
+          "acceptedOrderCount": 9,
+          "ordersDigest": "e05a0763aed20841",
+          "overlapTriggerCount": 0
+        },
+        "winnerMatches": true,
+        "pointsMatch": true,
+        "endTickMatches": true,
+        "ordersMatch": true,
+        "posesMatchedThroughout": true,
+        "firstResidualDiscrepancy": null
+      }
+    }
+  ]
+}

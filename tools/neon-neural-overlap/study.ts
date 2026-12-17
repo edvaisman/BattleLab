@@ -13,15 +13,7 @@
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { ArmyId, ScenarioV1 } from '@battlelab/scenario-schema';
@@ -39,8 +31,7 @@ const WEIGHTS_PATH = join(SIM_SRC_DIR, 'v3/neural/weights.json');
 const FIELD_ANCHOR =
   '  readonly identityPacked: Uint32Array; // packed army/unit/formation/variant/lifecycle';
 const SPAWN_ANCHOR = '    this.spawnFormations();';
-const OVERLAP_ANCHOR =
-  '                const ang = (((i * 2654435761) >>> 0) % 360) * (Math.PI / 180);';
+const OVERLAP_ANCHOR = '                const ang = (((i * 2654435761) >>> 0) % 360) * (Math.PI / 180);';
 
 export type SimCtor = typeof CurrentBattleSimulation;
 
@@ -100,30 +91,53 @@ export function patchOverlapSource(source: string): string {
 
 /** Build and load an isolated throwaway copy of simulation-core with the overlap remedy. */
 export async function loadCounterfactualEngine(): Promise<IsolatedEngineHandle> {
-  const cacheBase = join(REPO_ROOT, 'node_modules/.cache');
+  // Stay inside this worktree for the Vite loader, even when dependencies
+  // are symlinked into a separate checkout. Reuse the package's own resolution.
+  const cacheBase = join(REPO_ROOT, 'packages/simulation-core/.vite');
   mkdirSync(cacheBase, { recursive: true });
   const tempDir = mkdtempSync(join(cacheBase, 'battlelab-neon-overlap-'));
-  const srcCopy = join(tempDir, 'src');
-  cpSync(SIM_SRC_DIR, srcCopy, { recursive: true });
-  symlinkSync(join(REPO_ROOT, 'packages/simulation-core/node_modules'), join(tempDir, 'node_modules'));
+  const cleanup = () => rmSync(tempDir, { recursive: true, force: true });
+  try {
+    const srcCopy = join(tempDir, 'src');
+    cpSync(SIM_SRC_DIR, srcCopy, { recursive: true });
 
-  const simPath = join(srcCopy, 'BattleSimulation.ts');
-  const originalSource = readFileSync(simPath, 'utf8');
-  const sourceSha256 = createHash('sha256').update(originalSource).digest('hex');
-  const patched = patchOverlapSource(originalSource);
-  writeFileSync(simPath, patched, 'utf8');
+    const simPath = join(srcCopy, 'BattleSimulation.ts');
+    const originalSource = readFileSync(simPath, 'utf8');
+    const sourceSha256 = createHash('sha256').update(originalSource).digest('hex');
+    assert.equal(
+      sourceSha256,
+      '5c1ad419766f1fda40cbe86dc38d4dded3f085f94cc772e8e76ec907691bd5d3',
+      'Unexpected BattleSimulation source',
+    );
+    const patched = patchOverlapSource(originalSource);
+    writeFileSync(simPath, patched, 'utf8');
 
-  const modUrl = pathToFileURL(simPath).href;
-  const mod = (await import(/* @vite-ignore */ modUrl)) as { BattleSimulation: SimCtor };
-  return {
-    BattleSimulation: mod.BattleSimulation,
-    sourceSha256,
-    tempDir,
-    cleanup: () => rmSync(tempDir, { recursive: true, force: true }),
-  };
+    const modUrl = pathToFileURL(simPath).href;
+    const mod = (await import(/* @vite-ignore */ modUrl)) as { BattleSimulation: SimCtor };
+    return {
+      BattleSimulation: mod.BattleSimulation,
+      sourceSha256,
+      tempDir,
+      cleanup,
+    };
+  } catch (err) {
+    cleanup();
+    throw err;
+  }
 }
 
-export function buildScenario(boardId: string, seed: number, neuralSeat: ArmyId, reversed: boolean): ScenarioV1 {
+export function buildScenario(
+  boardId: string,
+  seed: number,
+  neuralSeat: ArmyId,
+  reversed: boolean,
+): ScenarioV1 {
+  assert(
+    Number.isSafeInteger(seed) && seed >= 15_500_000 && seed <= 15_500_005,
+    'Expected a #110 development seed',
+  );
+  assert(boardId === 'v3_district' || boardId === 'neon_salt_plain_standard');
+  assert(neuralSeat === 0 || neuralSeat === 1);
   const setup = loadGame(boardId);
   assert(setup?.mission?.engine === 'command-v1', `Unknown board: ${boardId}`);
   setup.seed = seed;
@@ -178,15 +192,7 @@ function collectAcceptedOrders(w: CurrentBattleSimulation, out: (string | number
     for (const r of rec.recipients) {
       if (!r.accepted) continue;
       const g = state.groups[r.groupIndex];
-      out.push([
-        w.tick,
-        side,
-        r.groupId,
-        r.task,
-        r.post,
-        Number(g.goalX.toFixed(4)),
-        Number(g.goalZ.toFixed(4)),
-      ]);
+      out.push([w.tick, side, r.groupId, r.task, r.post, g.goalX, g.goalZ]);
     }
   }
 }
@@ -238,9 +244,11 @@ export function runPairedComparison(
   const normOrders: (string | number)[][] = [];
   const swapOrders: (string | number)[][] = [];
   const limit = sNorm.mission!.seconds * 20;
-  let firstResidual: ResidualDiscrepancy | null = null;
+  let firstResidual: ResidualDiscrepancy | null = comparePosesByStableGroup(wNorm, wSwap);
+  let posesAgree = firstResidual === null;
 
-  while ((wNorm.winnerArmyId < 0 || wSwap.winnerArmyId < 0) && Math.min(wNorm.tick, wSwap.tick) < limit) {
+  while ((wNorm.winnerArmyId < 0 && wNorm.tick < limit) || (wSwap.winnerArmyId < 0 && wSwap.tick < limit)) {
+    const priorCount = normOrders.length;
     if (wNorm.winnerArmyId < 0 && wNorm.tick < limit) {
       wNorm.step();
       collectAcceptedOrders(wNorm, normOrders);
@@ -249,22 +257,28 @@ export function runPairedComparison(
       wSwap.step();
       collectAcceptedOrders(wSwap, swapOrders);
     }
-    if (firstResidual === null && wNorm.tick === wSwap.tick) {
-      const poseDiff = comparePosesByStableGroup(wNorm, wSwap);
-      if (poseDiff) {
-        firstResidual = poseDiff;
-      } else if (normOrders.length !== swapOrders.length) {
-        firstResidual = {
-          tick: wNorm.tick,
-          kind: 'order',
-          detail: `accepted order count ${normOrders.length} vs ${swapOrders.length}`,
-        };
+    if (wNorm.tick === wSwap.tick) {
+      if (posesAgree) {
+        const mismatch = comparePosesByStableGroup(wNorm, wSwap);
+        if (mismatch) {
+          firstResidual ??= mismatch;
+          posesAgree = false;
+        }
+      }
+      if (
+        firstResidual === null &&
+        (normOrders.length !== swapOrders.length ||
+          (priorCount !== normOrders.length &&
+            digestState(normOrders.slice(priorCount)) !== digestState(swapOrders.slice(priorCount))))
+      ) {
+        firstResidual = { tick: wNorm.tick, kind: 'order', detail: 'Accepted recipients or targets differ' };
       }
     }
   }
 
   const summarize = (w: CurrentBattleSimulation, orders: (string | number)[][]): SingleRunSummary => {
     const score = w.mission!.current.score;
+    assert(w.winnerArmyId >= 0 && score.reason, 'Expected an official finish');
     const pts = score.controlTicks ? controlPoints(score.controlTicks) : null;
     const tc = (w as unknown as { overlapTriggerCount?: number }).overlapTriggerCount;
     return {
@@ -286,6 +300,7 @@ export function runPairedComparison(
     firstResidual === null &&
     (normal.winner !== swapped.winner ||
       normal.endTick !== swapped.endTick ||
+      normal.reason !== swapped.reason ||
       normal.ordersDigest !== swapped.ordersDigest ||
       JSON.stringify(normal.points) !== JSON.stringify(swapped.points))
   ) {
@@ -307,7 +322,7 @@ export function runPairedComparison(
     pointsMatch: JSON.stringify(normal.points) === JSON.stringify(swapped.points),
     endTickMatches: normal.endTick === swapped.endTick,
     ordersMatch: normal.ordersDigest === swapped.ordersDigest,
-    posesMatchedThroughout: firstResidual === null || firstResidual.kind !== 'pose',
+    posesMatchedThroughout: posesAgree && normal.endTick === swapped.endTick,
     firstResidualDiscrepancy: firstResidual,
   };
 }

@@ -25,8 +25,13 @@ function parseArgs(argv: string[]) {
       seeds = argv[++i].split(',').map((s) => Number(s.trim()));
     } else if (a === '--skip-controls') {
       skipControls = true;
-    }
+    } else throw new Error('Unknown or incomplete argument ' + a);
   }
+  assert(
+    seeds.every((s) => Number.isSafeInteger(s) && s >= 15_500_000 && s <= 15_500_005) &&
+      new Set(seeds).size === seeds.length,
+    'Expected distinct #110 seeds',
+  );
   return { seeds, skipControls };
 }
 
@@ -68,8 +73,7 @@ try {
         return {
           normalBitwisePreserved: cur.normal.rawDigest === cf.normal.rawDigest,
           duplicateMatches:
-            cf.normal.rawDigest === dup.normal.rawDigest &&
-            cf.swapped.rawDigest === dup.swapped.rawDigest,
+            cf.normal.rawDigest === dup.normal.rawDigest && cf.swapped.rawDigest === dup.swapped.rawDigest,
           overlapTriggersNormal: cf.normal.overlapTriggerCount,
           overlapTriggersSwapped: cf.swapped.overlapTriggerCount,
           current: cur,
@@ -86,7 +90,9 @@ try {
         cur.normal.rawDigest === cf.normal.rawDigest &&
         cur.normal.ordersDigest === cf.normal.ordersDigest &&
         cur.normal.winner === cf.normal.winner &&
-        cur.normal.endTick === cf.normal.endTick;
+        cur.normal.endTick === cf.normal.endTick &&
+        cur.normal.reason === cf.normal.reason &&
+        JSON.stringify(cur.normal.points) === JSON.stringify(cf.normal.points);
       assert(normalBitwisePreserved, `Normal listing not bitwise preserved for ${seed} s${seat}`);
       cases.push({
         seed,
