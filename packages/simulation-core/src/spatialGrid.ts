@@ -127,6 +127,9 @@ export class SpatialGrid {
     armyMaskFilter: number,
     maxPerCell: number,
     visitor: (agentIdx: number) => void,
+    // For a capped sight sample only, count eligible army members before
+    // applying the cap. All old calls retain their raw-entry limit.
+    eligibleArmy?: Uint32Array,
   ): void {
     const rCells = Math.ceil(radius * this.invCellSize);
     const cx = Math.floor((x + this.halfW) * this.invCellSize) + 1;
@@ -145,6 +148,16 @@ export class SpatialGrid {
         if (count === 0) continue;
         if ((this.cellArmyMask[cell] & armyMaskFilter) === 0) continue;
         const start = this.cellStart[cell];
+        if (eligibleArmy) {
+          let delivered = 0;
+          for (let k = 0; k < count && delivered < maxPerCell; k++) {
+            const i = this.sortedIdx[start + k];
+            if (!(armyMaskFilter & (1 << unpackArmyId(eligibleArmy[i])))) continue;
+            delivered++;
+            visitor(i);
+          }
+          continue;
+        }
         const limit = count < maxPerCell ? count : maxPerCell;
         for (let k = 0; k < limit; k++) {
           visitor(this.sortedIdx[start + k]);

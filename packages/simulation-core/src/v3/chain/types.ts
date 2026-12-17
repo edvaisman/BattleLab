@@ -70,10 +70,12 @@ export type Formation = Extract<GeneralView['groups'][number], { relation: 'own'
   protected: boolean;
   committed: boolean;
   method?: Method;
+  lastDuty?: Directive;
 };
 export interface Board {
   /** Only this side's active, versioned General. */
   profile?: ProfileMode;
+  contact?: { observed: number; received: number; source: number; engaged: boolean };
   v: GeneralView;
   units: Formation[];
   sectors: number;
