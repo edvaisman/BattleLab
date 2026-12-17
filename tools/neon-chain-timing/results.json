@@ -1,0 +1,3120 @@
+{
+  "boards": [
+    "v3_district",
+    "neon_lantern_relay",
+    "neon_north_market_peer_40v40",
+    "neon_four_bells_standard"
+  ],
+  "seeds": [
+    17600000,
+    17600001,
+    17600002,
+    17600003
+  ],
+  "seats": [
+    0,
+    1
+  ],
+  "runs": [
+    {
+      "board": "v3_district",
+      "seed": 17600000,
+      "seat": 0,
+      "endTick": 6146,
+      "endReason": "control-target",
+      "winner": 0,
+      "remainingAtEndTicks": 2254,
+      "endedEarly": true,
+      "totalReviews": 62,
+      "acceptedObjectiveOrders": 81,
+      "ineligibleCount": 23,
+      "byCategory": {
+        "already_there": 16,
+        "ordinary": 52,
+        "transfer": 13
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17600000,
+      "seat": 1,
+      "endTick": 6223,
+      "endReason": "control-target",
+      "winner": 1,
+      "remainingAtEndTicks": 2177,
+      "endedEarly": true,
+      "totalReviews": 63,
+      "acceptedObjectiveOrders": 60,
+      "ineligibleCount": 34,
+      "byCategory": {
+        "already_there": 26,
+        "ordinary": 22,
+        "transfer": 12
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17600001,
+      "seat": 0,
+      "endTick": 5774,
+      "endReason": "control-target",
+      "winner": 0,
+      "remainingAtEndTicks": 2626,
+      "endedEarly": true,
+      "totalReviews": 58,
+      "acceptedObjectiveOrders": 66,
+      "ineligibleCount": 38,
+      "byCategory": {
+        "already_there": 24,
+        "ordinary": 33,
+        "transfer": 9
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17600001,
+      "seat": 1,
+      "endTick": 3680,
+      "endReason": "alone",
+      "winner": 0,
+      "remainingAtEndTicks": 4720,
+      "endedEarly": true,
+      "totalReviews": 37,
+      "acceptedObjectiveOrders": 34,
+      "ineligibleCount": 21,
+      "byCategory": {
+        "already_there": 14,
+        "ordinary": 16,
+        "transfer": 4
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17600002,
+      "seat": 0,
+      "endTick": 4178,
+      "endReason": "control-target",
+      "winner": 0,
+      "remainingAtEndTicks": 4222,
+      "endedEarly": true,
+      "totalReviews": 42,
+      "acceptedObjectiveOrders": 71,
+      "ineligibleCount": 39,
+      "byCategory": {
+        "already_there": 20,
+        "ordinary": 35,
+        "transfer": 16
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17600002,
+      "seat": 1,
+      "endTick": 3686,
+      "endReason": "control-target",
+      "winner": 1,
+      "remainingAtEndTicks": 4714,
+      "endedEarly": true,
+      "totalReviews": 37,
+      "acceptedObjectiveOrders": 52,
+      "ineligibleCount": 38,
+      "byCategory": {
+        "already_there": 20,
+        "ordinary": 19,
+        "transfer": 13
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17600003,
+      "seat": 0,
+      "endTick": 3748,
+      "endReason": "alone",
+      "winner": 0,
+      "remainingAtEndTicks": 4652,
+      "endedEarly": true,
+      "totalReviews": 38,
+      "acceptedObjectiveOrders": 72,
+      "ineligibleCount": 45,
+      "byCategory": {
+        "already_there": 33,
+        "ordinary": 27,
+        "transfer": 12
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 17600003,
+      "seat": 1,
+      "endTick": 5904,
+      "endReason": "control-target",
+      "winner": 1,
+      "remainingAtEndTicks": 2496,
+      "endedEarly": true,
+      "totalReviews": 59,
+      "acceptedObjectiveOrders": 63,
+      "ineligibleCount": 29,
+      "byCategory": {
+        "already_there": 20,
+        "ordinary": 32,
+        "transfer": 11
+      }
+    },
+    {
+      "board": "neon_lantern_relay",
+      "seed": 17600000,
+      "seat": 0,
+      "endTick": 1411,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 1589,
+      "endedEarly": true,
+      "totalReviews": 14,
+      "acceptedObjectiveOrders": 3,
+      "ineligibleCount": 1,
+      "byCategory": {
+        "already_there": 1,
+        "ordinary": 2,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_lantern_relay",
+      "seed": 17600000,
+      "seat": 1,
+      "endTick": 1861,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 1139,
+      "endedEarly": true,
+      "totalReviews": 19,
+      "acceptedObjectiveOrders": 10,
+      "ineligibleCount": 10,
+      "byCategory": {
+        "already_there": 9,
+        "ordinary": 1,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_lantern_relay",
+      "seed": 17600001,
+      "seat": 0,
+      "endTick": 1783,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 1217,
+      "endedEarly": true,
+      "totalReviews": 18,
+      "acceptedObjectiveOrders": 3,
+      "ineligibleCount": 1,
+      "byCategory": {
+        "already_there": 1,
+        "ordinary": 2,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_lantern_relay",
+      "seed": 17600001,
+      "seat": 1,
+      "endTick": 2173,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 827,
+      "endedEarly": true,
+      "totalReviews": 22,
+      "acceptedObjectiveOrders": 11,
+      "ineligibleCount": 11,
+      "byCategory": {
+        "already_there": 10,
+        "ordinary": 1,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_lantern_relay",
+      "seed": 17600002,
+      "seat": 0,
+      "endTick": 1863,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 1137,
+      "endedEarly": true,
+      "totalReviews": 19,
+      "acceptedObjectiveOrders": 3,
+      "ineligibleCount": 1,
+      "byCategory": {
+        "already_there": 1,
+        "ordinary": 2,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_lantern_relay",
+      "seed": 17600002,
+      "seat": 1,
+      "endTick": 1731,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 1269,
+      "endedEarly": true,
+      "totalReviews": 18,
+      "acceptedObjectiveOrders": 8,
+      "ineligibleCount": 8,
+      "byCategory": {
+        "already_there": 7,
+        "ordinary": 1,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_lantern_relay",
+      "seed": 17600003,
+      "seat": 0,
+      "endTick": 1823,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 1177,
+      "endedEarly": true,
+      "totalReviews": 19,
+      "acceptedObjectiveOrders": 3,
+      "ineligibleCount": 1,
+      "byCategory": {
+        "already_there": 1,
+        "ordinary": 2,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_lantern_relay",
+      "seed": 17600003,
+      "seat": 1,
+      "endTick": 1801,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 1199,
+      "endedEarly": true,
+      "totalReviews": 18,
+      "acceptedObjectiveOrders": 5,
+      "ineligibleCount": 5,
+      "byCategory": {
+        "already_there": 4,
+        "ordinary": 1,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17600000,
+      "seat": 0,
+      "endTick": 1702,
+      "endReason": "alone",
+      "winner": 0,
+      "remainingAtEndTicks": 10298,
+      "endedEarly": true,
+      "totalReviews": 17,
+      "acceptedObjectiveOrders": 9,
+      "ineligibleCount": 3,
+      "byCategory": {
+        "already_there": 3,
+        "ordinary": 4,
+        "transfer": 2
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17600000,
+      "seat": 1,
+      "endTick": 1864,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 10136,
+      "endedEarly": true,
+      "totalReviews": 19,
+      "acceptedObjectiveOrders": 10,
+      "ineligibleCount": 7,
+      "byCategory": {
+        "already_there": 7,
+        "ordinary": 2,
+        "transfer": 1
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17600001,
+      "seat": 0,
+      "endTick": 2175,
+      "endReason": "alone",
+      "winner": 0,
+      "remainingAtEndTicks": 9825,
+      "endedEarly": true,
+      "totalReviews": 22,
+      "acceptedObjectiveOrders": 6,
+      "ineligibleCount": 2,
+      "byCategory": {
+        "already_there": 2,
+        "ordinary": 3,
+        "transfer": 1
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17600001,
+      "seat": 1,
+      "endTick": 1443,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 10557,
+      "endedEarly": true,
+      "totalReviews": 15,
+      "acceptedObjectiveOrders": 6,
+      "ineligibleCount": 5,
+      "byCategory": {
+        "already_there": 4,
+        "ordinary": 1,
+        "transfer": 1
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17600002,
+      "seat": 0,
+      "endTick": 2056,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 9944,
+      "endedEarly": true,
+      "totalReviews": 21,
+      "acceptedObjectiveOrders": 4,
+      "ineligibleCount": 1,
+      "byCategory": {
+        "already_there": 1,
+        "ordinary": 2,
+        "transfer": 1
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17600002,
+      "seat": 1,
+      "endTick": 1724,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 10276,
+      "endedEarly": true,
+      "totalReviews": 18,
+      "acceptedObjectiveOrders": 7,
+      "ineligibleCount": 8,
+      "byCategory": {
+        "already_there": 4,
+        "ordinary": 2,
+        "transfer": 1
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17600003,
+      "seat": 0,
+      "endTick": 1764,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 10236,
+      "endedEarly": true,
+      "totalReviews": 18,
+      "acceptedObjectiveOrders": 3,
+      "ineligibleCount": 1,
+      "byCategory": {
+        "already_there": 1,
+        "ordinary": 1,
+        "transfer": 1
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17600003,
+      "seat": 1,
+      "endTick": 1620,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 10380,
+      "endedEarly": true,
+      "totalReviews": 17,
+      "acceptedObjectiveOrders": 9,
+      "ineligibleCount": 8,
+      "byCategory": {
+        "already_there": 7,
+        "ordinary": 1,
+        "transfer": 1
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17600000,
+      "seat": 0,
+      "endTick": 2452,
+      "endReason": "alone",
+      "winner": 0,
+      "remainingAtEndTicks": 5948,
+      "endedEarly": true,
+      "totalReviews": 25,
+      "acceptedObjectiveOrders": 7,
+      "ineligibleCount": 4,
+      "byCategory": {
+        "already_there": 4,
+        "ordinary": 3,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17600000,
+      "seat": 1,
+      "endTick": 2811,
+      "endReason": "alone",
+      "winner": 0,
+      "remainingAtEndTicks": 5589,
+      "endedEarly": true,
+      "totalReviews": 28,
+      "acceptedObjectiveOrders": 0,
+      "ineligibleCount": 0,
+      "byCategory": {
+        "already_there": 0,
+        "ordinary": 0,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17600001,
+      "seat": 0,
+      "endTick": 2443,
+      "endReason": "alone",
+      "winner": 0,
+      "remainingAtEndTicks": 5957,
+      "endedEarly": true,
+      "totalReviews": 25,
+      "acceptedObjectiveOrders": 6,
+      "ineligibleCount": 5,
+      "byCategory": {
+        "already_there": 5,
+        "ordinary": 1,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17600001,
+      "seat": 1,
+      "endTick": 2776,
+      "endReason": "alone",
+      "winner": 0,
+      "remainingAtEndTicks": 5624,
+      "endedEarly": true,
+      "totalReviews": 28,
+      "acceptedObjectiveOrders": 3,
+      "ineligibleCount": 1,
+      "byCategory": {
+        "already_there": 1,
+        "ordinary": 2,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17600002,
+      "seat": 0,
+      "endTick": 4784,
+      "endReason": "control-target",
+      "winner": 0,
+      "remainingAtEndTicks": 3616,
+      "endedEarly": true,
+      "totalReviews": 48,
+      "acceptedObjectiveOrders": 6,
+      "ineligibleCount": 4,
+      "byCategory": {
+        "already_there": 4,
+        "ordinary": 2,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17600002,
+      "seat": 1,
+      "endTick": 5249,
+      "endReason": "control-target",
+      "winner": 0,
+      "remainingAtEndTicks": 3151,
+      "endedEarly": true,
+      "totalReviews": 53,
+      "acceptedObjectiveOrders": 4,
+      "ineligibleCount": 4,
+      "byCategory": {
+        "already_there": 4,
+        "ordinary": 0,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17600003,
+      "seat": 0,
+      "endTick": 2682,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 5718,
+      "endedEarly": true,
+      "totalReviews": 27,
+      "acceptedObjectiveOrders": 4,
+      "ineligibleCount": 2,
+      "byCategory": {
+        "already_there": 2,
+        "ordinary": 2,
+        "transfer": 0
+      }
+    },
+    {
+      "board": "neon_four_bells_standard",
+      "seed": 17600003,
+      "seat": 1,
+      "endTick": 2104,
+      "endReason": "alone",
+      "winner": 1,
+      "remainingAtEndTicks": 6296,
+      "endedEarly": true,
+      "totalReviews": 21,
+      "acceptedObjectiveOrders": 3,
+      "ineligibleCount": 0,
+      "byCategory": {
+        "already_there": 0,
+        "ordinary": 3,
+        "transfer": 0
+      }
+    }
+  ],
+  "totals": {
+    "runs": 32,
+    "endReasons": {
+      "control-target": 8,
+      "alone": 24
+    },
+    "earlyEndings": 32,
+    "clockExpiryEndings": 0,
+    "acceptedObjectiveOrders": 632,
+    "byCategory": {
+      "already_there": 256,
+      "ordinary": 277,
+      "transfer": 99
+    },
+    "ineligibleByReason": {
+      "non_objective_task": 104,
+      "already_inside_target": 256
+    },
+    "outcomes": {
+      "arrivedAtAll": 396,
+      "crossedBrieflyOnly": 7,
+      "stayed20Plus": 389,
+      "neverArrived": 236,
+      "earnedCaptureCredit": 365,
+      "arrivedWithoutCaptureCredit": 31,
+      "stayed20WithoutCaptureCredit": 27,
+      "flippedZoneToOwn": 99
+    },
+    "byTermination": {
+      "replaced": 398,
+      "transferred": 50,
+      "withdrawn": 107,
+      "interrupted": 0,
+      "match_end": 77
+    },
+    "screensOnEnRoute": {
+      "targetArrival": {
+        "clockOnlyOptimistic": {
+          "tp": 140,
+          "fp": 236,
+          "fn": 0,
+          "tn": 0,
+          "total": 376,
+          "precision": 0.372,
+          "recall": 1,
+          "accuracy": 0.372
+        },
+        "scoreGapOptimistic": {
+          "tp": 140,
+          "fp": 236,
+          "fn": 0,
+          "tn": 0,
+          "total": 376,
+          "precision": 0.372,
+          "recall": 1,
+          "accuracy": 0.372
+        },
+        "clockOnlyReadiness": {
+          "tp": 140,
+          "fp": 236,
+          "fn": 0,
+          "tn": 0,
+          "total": 376,
+          "precision": 0.372,
+          "recall": 1,
+          "accuracy": 0.372
+        },
+        "scoreGapReadiness": {
+          "tp": 140,
+          "fp": 236,
+          "fn": 0,
+          "tn": 0,
+          "total": 376,
+          "precision": 0.372,
+          "recall": 1,
+          "accuracy": 0.372
+        },
+        "symmetricRateOptimistic": {
+          "tp": 140,
+          "fp": 222,
+          "fn": 0,
+          "tn": 14,
+          "total": 376,
+          "precision": 0.387,
+          "recall": 1,
+          "accuracy": 0.41
+        },
+        "maxRateOptimistic": {
+          "tp": 139,
+          "fp": 204,
+          "fn": 1,
+          "tn": 32,
+          "total": 376,
+          "precision": 0.405,
+          "recall": 0.993,
+          "accuracy": 0.455
+        },
+        "maxRateReadiness": {
+          "tp": 138,
+          "fp": 202,
+          "fn": 2,
+          "tn": 34,
+          "total": 376,
+          "precision": 0.406,
+          "recall": 0.986,
+          "accuracy": 0.457
+        }
+      },
+      "targetStay20": {
+        "clockOnlyOptimistic": {
+          "tp": 135,
+          "fp": 241,
+          "fn": 0,
+          "tn": 0,
+          "total": 376,
+          "precision": 0.359,
+          "recall": 1,
+          "accuracy": 0.359
+        },
+        "scoreGapOptimistic": {
+          "tp": 135,
+          "fp": 241,
+          "fn": 0,
+          "tn": 0,
+          "total": 376,
+          "precision": 0.359,
+          "recall": 1,
+          "accuracy": 0.359
+        },
+        "clockOnlyReadiness": {
+          "tp": 135,
+          "fp": 241,
+          "fn": 0,
+          "tn": 0,
+          "total": 376,
+          "precision": 0.359,
+          "recall": 1,
+          "accuracy": 0.359
+        },
+        "scoreGapReadiness": {
+          "tp": 135,
+          "fp": 241,
+          "fn": 0,
+          "tn": 0,
+          "total": 376,
+          "precision": 0.359,
+          "recall": 1,
+          "accuracy": 0.359
+        },
+        "symmetricRateOptimistic": {
+          "tp": 135,
+          "fp": 227,
+          "fn": 0,
+          "tn": 14,
+          "total": 376,
+          "precision": 0.373,
+          "recall": 1,
+          "accuracy": 0.396
+        },
+        "maxRateOptimistic": {
+          "tp": 135,
+          "fp": 207,
+          "fn": 0,
+          "tn": 34,
+          "total": 376,
+          "precision": 0.395,
+          "recall": 1,
+          "accuracy": 0.449
+        },
+        "maxRateReadiness": {
+          "tp": 134,
+          "fp": 206,
+          "fn": 1,
+          "tn": 35,
+          "total": 376,
+          "precision": 0.394,
+          "recall": 0.993,
+          "accuracy": 0.449
+        }
+      }
+    },
+    "optimisticMissCauses": {
+      "clockOnlyStay20Fp": {
+        "replaced_before_stay20": 188,
+        "withdrawn_or_routed": 38,
+        "early_end_control_target": 13,
+        "early_end_alone": 2
+      },
+      "scoreGapStay20Fp": {
+        "replaced_before_stay20": 188,
+        "withdrawn_or_routed": 38,
+        "early_end_control_target": 13,
+        "early_end_alone": 2
+      }
+    },
+    "categoryOutcomes": {
+      "already_there": {
+        "count": 256,
+        "arrivedAtAll": 256,
+        "crossedBrieflyOnly": 2,
+        "stayed20Plus": 254,
+        "earnedCaptureCredit": 248,
+        "medianActualArrivalTicks": 0,
+        "medianLowerBoundTicks": 0,
+        "medianArrivalRatio": null
+      },
+      "ordinary": {
+        "count": 277,
+        "arrivedAtAll": 123,
+        "crossedBrieflyOnly": 4,
+        "stayed20Plus": 119,
+        "earnedCaptureCredit": 100,
+        "medianActualArrivalTicks": 184,
+        "medianLowerBoundTicks": 196,
+        "medianArrivalRatio": 1.58
+      },
+      "transfer": {
+        "count": 99,
+        "arrivedAtAll": 17,
+        "crossedBrieflyOnly": 1,
+        "stayed20Plus": 16,
+        "earnedCaptureCredit": 17,
+        "medianActualArrivalTicks": 386,
+        "medianLowerBoundTicks": 746,
+        "medianArrivalRatio": 1.56
+      }
+    }
+  },
+  "witnesses": {
+    "succeedsDespitePoorEstimate": [
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "orderSeq": 74,
+        "issueTick": 5320,
+        "groupIndex": 0,
+        "groupId": "side0_1",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": "push",
+        "targetPost": 2,
+        "category": "ordinary",
+        "reason": "Square C · Advance on the objective",
+        "estimate": {
+          "centerDistanceM": 79.43,
+          "edgeDistanceM": 59.43,
+          "goalDistanceM": 74.29,
+          "paceMps": 3,
+          "pacePerTick": 0.15,
+          "lowerBoundEdgeTicks": 397,
+          "optimisticGoalTicks": 496,
+          "readinessFactor": 0.917,
+          "readinessAdjustedEdgeTicks": 433,
+          "readinessAdjustedGoalTicks": 541
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 3080,
+          "requiredTicks": 9600,
+          "ownControlTicks": 7547,
+          "rivalControlTicks": 7934,
+          "ownClaims": 2,
+          "rivalClaims": 2,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 833,
+          "maxRateMinTargetTicks": 417,
+          "ownCurrentRateTicks": 1027,
+          "rivalCurrentRateTicks": 833,
+          "bothSidesCurrentRateTicks": 833
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2683,
+          "stay20SlackTicks": 2663
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 436,
+          "stay20SlackTicks": 416
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2647,
+          "stay20SlackTicks": 2627
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 400,
+          "stay20SlackTicks": 380
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 436,
+          "stay20SlackTicks": 416
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 20,
+          "stay20SlackTicks": 0
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -16,
+          "stay20SlackTicks": -36
+        },
+        "actualRemainingTicks": 826,
+        "matchEndTick": 6146,
+        "matchEndReason": "control-target",
+        "matchWinner": 0,
+        "terminationTick": 6020,
+        "terminationReason": "transferred",
+        "activeDurationTicks": 700,
+        "firstInsideTick": 5901,
+        "firstCentroidInsideTick": 6000,
+        "actualArrivalTicks": 581,
+        "actualCentroidArrivalTicks": 680,
+        "totalInsideTicks": 119,
+        "maxConsecutiveInsideTicks": 119,
+        "crossedBriefly": false,
+        "stayed20Plus": true,
+        "captureCreditTicks": 119,
+        "earnedCaptureCredit": true,
+        "flippedZoneToOwn": true
+      }
+    ],
+    "overlyOptimisticMisses": [
+      {
+        "board": "neon_north_market_peer_40v40",
+        "seed": 17600000,
+        "seat": 1,
+        "orderSeq": 1,
+        "issueTick": 20,
+        "groupIndex": 7,
+        "groupId": "nm_d_4",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": null,
+        "targetPost": 0,
+        "category": "transfer",
+        "reason": "Right · Commit to the assigned ground",
+        "estimate": {
+          "centerDistanceM": 59.76,
+          "edgeDistanceM": 31.76,
+          "goalDistanceM": 51.56,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 148,
+          "optimisticGoalTicks": 240,
+          "readinessFactor": 0.981,
+          "readinessAdjustedEdgeTicks": 151,
+          "readinessAdjustedGoalTicks": 245
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 11980,
+          "requiredTicks": 2400,
+          "ownControlTicks": 0,
+          "rivalControlTicks": 0,
+          "ownClaims": 0,
+          "rivalClaims": 0,
+          "zoneCount": 1,
+          "publicScoreGapWindowTicks": 11960,
+          "maxRateMinTargetTicks": 2400,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 11980
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11832,
+          "stay20SlackTicks": 11812
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11812,
+          "stay20SlackTicks": 11792
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11829,
+          "stay20SlackTicks": 11809
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11809,
+          "stay20SlackTicks": 11789
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11832,
+          "stay20SlackTicks": 11812
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2252,
+          "stay20SlackTicks": 2232
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2249,
+          "stay20SlackTicks": 2229
+        },
+        "actualRemainingTicks": 1844,
+        "matchEndTick": 1864,
+        "matchEndReason": "alone",
+        "matchWinner": 1,
+        "terminationTick": 554,
+        "terminationReason": "withdrawn",
+        "activeDurationTicks": 534,
+        "firstInsideTick": null,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": null,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 0,
+        "maxConsecutiveInsideTicks": 0,
+        "crossedBriefly": false,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "neon_north_market_peer_40v40",
+        "seed": 17600001,
+        "seat": 1,
+        "orderSeq": 1,
+        "issueTick": 20,
+        "groupIndex": 7,
+        "groupId": "nm_d_4",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": null,
+        "targetPost": 0,
+        "category": "transfer",
+        "reason": "Right · Commit to the assigned ground",
+        "estimate": {
+          "centerDistanceM": 59.76,
+          "edgeDistanceM": 31.76,
+          "goalDistanceM": 51.56,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 148,
+          "optimisticGoalTicks": 240,
+          "readinessFactor": 0.984,
+          "readinessAdjustedEdgeTicks": 151,
+          "readinessAdjustedGoalTicks": 244
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 11980,
+          "requiredTicks": 2400,
+          "ownControlTicks": 0,
+          "rivalControlTicks": 0,
+          "ownClaims": 0,
+          "rivalClaims": 0,
+          "zoneCount": 1,
+          "publicScoreGapWindowTicks": 11960,
+          "maxRateMinTargetTicks": 2400,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 11980
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11832,
+          "stay20SlackTicks": 11812
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11812,
+          "stay20SlackTicks": 11792
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11829,
+          "stay20SlackTicks": 11809
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11809,
+          "stay20SlackTicks": 11789
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11832,
+          "stay20SlackTicks": 11812
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2252,
+          "stay20SlackTicks": 2232
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2249,
+          "stay20SlackTicks": 2229
+        },
+        "actualRemainingTicks": 1423,
+        "matchEndTick": 1443,
+        "matchEndReason": "alone",
+        "matchWinner": 1,
+        "terminationTick": 820,
+        "terminationReason": "replaced",
+        "activeDurationTicks": 800,
+        "firstInsideTick": null,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": null,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 0,
+        "maxConsecutiveInsideTicks": 0,
+        "crossedBriefly": false,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "neon_north_market_peer_40v40",
+        "seed": 17600002,
+        "seat": 1,
+        "orderSeq": 1,
+        "issueTick": 20,
+        "groupIndex": 7,
+        "groupId": "nm_d_4",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": null,
+        "targetPost": 0,
+        "category": "transfer",
+        "reason": "Right · Commit to the assigned ground",
+        "estimate": {
+          "centerDistanceM": 59.76,
+          "edgeDistanceM": 31.76,
+          "goalDistanceM": 51.56,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 148,
+          "optimisticGoalTicks": 240,
+          "readinessFactor": 0.981,
+          "readinessAdjustedEdgeTicks": 151,
+          "readinessAdjustedGoalTicks": 245
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 11980,
+          "requiredTicks": 2400,
+          "ownControlTicks": 0,
+          "rivalControlTicks": 0,
+          "ownClaims": 0,
+          "rivalClaims": 0,
+          "zoneCount": 1,
+          "publicScoreGapWindowTicks": 11960,
+          "maxRateMinTargetTicks": 2400,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 11980
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11832,
+          "stay20SlackTicks": 11812
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11812,
+          "stay20SlackTicks": 11792
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11829,
+          "stay20SlackTicks": 11809
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11809,
+          "stay20SlackTicks": 11789
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11832,
+          "stay20SlackTicks": 11812
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2252,
+          "stay20SlackTicks": 2232
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2249,
+          "stay20SlackTicks": 2229
+        },
+        "actualRemainingTicks": 1704,
+        "matchEndTick": 1724,
+        "matchEndReason": "alone",
+        "matchWinner": 1,
+        "terminationTick": 420,
+        "terminationReason": "replaced",
+        "activeDurationTicks": 400,
+        "firstInsideTick": null,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": null,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 0,
+        "maxConsecutiveInsideTicks": 0,
+        "crossedBriefly": false,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "neon_north_market_peer_40v40",
+        "seed": 17600000,
+        "seat": 0,
+        "orderSeq": 1,
+        "issueTick": 20,
+        "groupIndex": 3,
+        "groupId": "nm_v_4",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": null,
+        "targetPost": 0,
+        "category": "transfer",
+        "reason": "Right · Commit to the assigned ground",
+        "estimate": {
+          "centerDistanceM": 118.6,
+          "edgeDistanceM": 90.6,
+          "goalDistanceM": 116.39,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 422,
+          "optimisticGoalTicks": 542,
+          "readinessFactor": 0.97,
+          "readinessAdjustedEdgeTicks": 435,
+          "readinessAdjustedGoalTicks": 558
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 11980,
+          "requiredTicks": 2400,
+          "ownControlTicks": 0,
+          "rivalControlTicks": 0,
+          "ownClaims": 0,
+          "rivalClaims": 0,
+          "zoneCount": 1,
+          "publicScoreGapWindowTicks": 11960,
+          "maxRateMinTargetTicks": 2400,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 11980
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11558,
+          "stay20SlackTicks": 11538
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11538,
+          "stay20SlackTicks": 11518
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11545,
+          "stay20SlackTicks": 11525
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11525,
+          "stay20SlackTicks": 11505
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11558,
+          "stay20SlackTicks": 11538
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 1978,
+          "stay20SlackTicks": 1958
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 1965,
+          "stay20SlackTicks": 1945
+        },
+        "actualRemainingTicks": 1682,
+        "matchEndTick": 1702,
+        "matchEndReason": "alone",
+        "matchWinner": 0,
+        "terminationTick": 520,
+        "terminationReason": "replaced",
+        "activeDurationTicks": 500,
+        "firstInsideTick": null,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": null,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 0,
+        "maxConsecutiveInsideTicks": 0,
+        "crossedBriefly": false,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "neon_north_market_peer_40v40",
+        "seed": 17600001,
+        "seat": 0,
+        "orderSeq": 1,
+        "issueTick": 20,
+        "groupIndex": 3,
+        "groupId": "nm_v_4",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": null,
+        "targetPost": 0,
+        "category": "transfer",
+        "reason": "Right · Commit to the assigned ground",
+        "estimate": {
+          "centerDistanceM": 118.59,
+          "edgeDistanceM": 90.59,
+          "goalDistanceM": 116.38,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 422,
+          "optimisticGoalTicks": 542,
+          "readinessFactor": 0.971,
+          "readinessAdjustedEdgeTicks": 434,
+          "readinessAdjustedGoalTicks": 558
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 11980,
+          "requiredTicks": 2400,
+          "ownControlTicks": 0,
+          "rivalControlTicks": 0,
+          "ownClaims": 0,
+          "rivalClaims": 0,
+          "zoneCount": 1,
+          "publicScoreGapWindowTicks": 11960,
+          "maxRateMinTargetTicks": 2400,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 11980
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11558,
+          "stay20SlackTicks": 11538
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11538,
+          "stay20SlackTicks": 11518
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11546,
+          "stay20SlackTicks": 11526
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11526,
+          "stay20SlackTicks": 11506
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 11558,
+          "stay20SlackTicks": 11538
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 1978,
+          "stay20SlackTicks": 1958
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 1966,
+          "stay20SlackTicks": 1946
+        },
+        "actualRemainingTicks": 2155,
+        "matchEndTick": 2175,
+        "matchEndReason": "alone",
+        "matchWinner": 0,
+        "terminationTick": 520,
+        "terminationReason": "replaced",
+        "activeDurationTicks": 500,
+        "firstInsideTick": null,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": null,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 0,
+        "maxConsecutiveInsideTicks": 0,
+        "crossedBriefly": false,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      }
+    ],
+    "clockMissedEarlyEndingCaughtByScoreGap": [
+      {
+        "board": "v3_district",
+        "seed": 17600002,
+        "seat": 1,
+        "orderSeq": 49,
+        "issueTick": 3220,
+        "groupIndex": 26,
+        "groupId": "side1_7",
+        "role": "team",
+        "drill": "pairs",
+        "task": "relieve",
+        "method": null,
+        "targetPost": 0,
+        "category": "transfer",
+        "reason": "Square A · Relieve the front",
+        "estimate": {
+          "centerDistanceM": 230.43,
+          "edgeDistanceM": 210.43,
+          "goalDistanceM": 239.29,
+          "paceMps": 3,
+          "pacePerTick": 0.15,
+          "lowerBoundEdgeTicks": 1403,
+          "optimisticGoalTicks": 1596,
+          "readinessFactor": 0.899,
+          "readinessAdjustedEdgeTicks": 1562,
+          "readinessAdjustedGoalTicks": 1776
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 5180,
+          "requiredTicks": 9600,
+          "ownControlTicks": 7734,
+          "rivalControlTicks": 0,
+          "ownClaims": 4,
+          "rivalClaims": 0,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 5180,
+          "maxRateMinTargetTicks": 467,
+          "ownCurrentRateTicks": 467,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 467
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3777,
+          "stay20SlackTicks": 3757
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3777,
+          "stay20SlackTicks": 3757
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3618,
+          "stay20SlackTicks": 3598
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3618,
+          "stay20SlackTicks": 3598
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -936,
+          "stay20SlackTicks": -956
+        },
+        "maxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -936,
+          "stay20SlackTicks": -956
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -1095,
+          "stay20SlackTicks": -1115
+        },
+        "actualRemainingTicks": 466,
+        "matchEndTick": 3686,
+        "matchEndReason": "control-target",
+        "matchWinner": 1,
+        "terminationTick": 3686,
+        "terminationReason": "match_end",
+        "activeDurationTicks": 466,
+        "firstInsideTick": null,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": null,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 0,
+        "maxConsecutiveInsideTicks": 0,
+        "crossedBriefly": false,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600003,
+        "seat": 0,
+        "orderSeq": 69,
+        "issueTick": 3720,
+        "groupIndex": 6,
+        "groupId": "side0_7",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": "paired",
+        "targetPost": 1,
+        "category": "transfer",
+        "reason": "Square B · Advance in alternating pairs",
+        "estimate": {
+          "centerDistanceM": 186.68,
+          "edgeDistanceM": 166.68,
+          "goalDistanceM": 186.85,
+          "paceMps": 3,
+          "pacePerTick": 0.15,
+          "lowerBoundEdgeTicks": 1112,
+          "optimisticGoalTicks": 1246,
+          "readinessFactor": 0.975,
+          "readinessAdjustedEdgeTicks": 1140,
+          "readinessAdjustedGoalTicks": 1278
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 4680,
+          "requiredTicks": 9600,
+          "ownControlTicks": 8212,
+          "rivalControlTicks": 515,
+          "ownClaims": 4,
+          "rivalClaims": 0,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 4680,
+          "maxRateMinTargetTicks": 347,
+          "ownCurrentRateTicks": 347,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 347
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3568,
+          "stay20SlackTicks": 3548
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3568,
+          "stay20SlackTicks": 3548
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3540,
+          "stay20SlackTicks": 3520
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3540,
+          "stay20SlackTicks": 3520
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -765,
+          "stay20SlackTicks": -785
+        },
+        "maxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -765,
+          "stay20SlackTicks": -785
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -793,
+          "stay20SlackTicks": -813
+        },
+        "actualRemainingTicks": 28,
+        "matchEndTick": 3748,
+        "matchEndReason": "alone",
+        "matchWinner": 0,
+        "terminationTick": 3748,
+        "terminationReason": "match_end",
+        "activeDurationTicks": 28,
+        "firstInsideTick": null,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": null,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 0,
+        "maxConsecutiveInsideTicks": 0,
+        "crossedBriefly": false,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600002,
+        "seat": 0,
+        "orderSeq": 63,
+        "issueTick": 3620,
+        "groupIndex": 6,
+        "groupId": "side0_7",
+        "role": "team",
+        "drill": "pairs",
+        "task": "relieve",
+        "method": null,
+        "targetPost": 0,
+        "category": "ordinary",
+        "reason": "Square A · Relieve the front",
+        "estimate": {
+          "centerDistanceM": 172.59,
+          "edgeDistanceM": 152.59,
+          "goalDistanceM": 16.87,
+          "paceMps": 3,
+          "pacePerTick": 0.15,
+          "lowerBoundEdgeTicks": 1018,
+          "optimisticGoalTicks": 113,
+          "readinessFactor": 0.869,
+          "readinessAdjustedEdgeTicks": 1171,
+          "readinessAdjustedGoalTicks": 130
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 4780,
+          "requiredTicks": 9600,
+          "ownControlTicks": 7366,
+          "rivalControlTicks": 1146,
+          "ownClaims": 4,
+          "rivalClaims": 0,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 4780,
+          "maxRateMinTargetTicks": 559,
+          "ownCurrentRateTicks": 559,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 559
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3762,
+          "stay20SlackTicks": 3742
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3762,
+          "stay20SlackTicks": 3742
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3609,
+          "stay20SlackTicks": 3589
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3609,
+          "stay20SlackTicks": 3589
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -459,
+          "stay20SlackTicks": -479
+        },
+        "maxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -459,
+          "stay20SlackTicks": -479
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -612,
+          "stay20SlackTicks": -632
+        },
+        "actualRemainingTicks": 558,
+        "matchEndTick": 4178,
+        "matchEndReason": "control-target",
+        "matchWinner": 0,
+        "terminationTick": 4178,
+        "terminationReason": "match_end",
+        "activeDurationTicks": 558,
+        "firstInsideTick": null,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": null,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 0,
+        "maxConsecutiveInsideTicks": 0,
+        "crossedBriefly": false,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600002,
+        "seat": 0,
+        "orderSeq": 69,
+        "issueTick": 3920,
+        "groupIndex": 0,
+        "groupId": "side0_1",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": "anchor",
+        "targetPost": 0,
+        "category": "ordinary",
+        "reason": "Square A · Hold the near edge",
+        "estimate": {
+          "centerDistanceM": 126.5,
+          "edgeDistanceM": 106.5,
+          "goalDistanceM": 138.03,
+          "paceMps": 3,
+          "pacePerTick": 0.15,
+          "lowerBoundEdgeTicks": 710,
+          "optimisticGoalTicks": 921,
+          "readinessFactor": 0.831,
+          "readinessAdjustedEdgeTicks": 854,
+          "readinessAdjustedGoalTicks": 1107
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 4480,
+          "requiredTicks": 9600,
+          "ownControlTicks": 8566,
+          "rivalControlTicks": 1146,
+          "ownClaims": 4,
+          "rivalClaims": 0,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 4480,
+          "maxRateMinTargetTicks": 259,
+          "ownCurrentRateTicks": 259,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 259
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3770,
+          "stay20SlackTicks": 3750
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3770,
+          "stay20SlackTicks": 3750
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3626,
+          "stay20SlackTicks": 3606
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 3626,
+          "stay20SlackTicks": 3606
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -451,
+          "stay20SlackTicks": -471
+        },
+        "maxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -451,
+          "stay20SlackTicks": -471
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -595,
+          "stay20SlackTicks": -615
+        },
+        "actualRemainingTicks": 258,
+        "matchEndTick": 4178,
+        "matchEndReason": "control-target",
+        "matchWinner": 0,
+        "terminationTick": 4178,
+        "terminationReason": "match_end",
+        "activeDurationTicks": 258,
+        "firstInsideTick": null,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": null,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 0,
+        "maxConsecutiveInsideTicks": 0,
+        "crossedBriefly": false,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600003,
+        "seat": 1,
+        "orderSeq": 62,
+        "issueTick": 5520,
+        "groupIndex": 32,
+        "groupId": "side1_13",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": "anchor",
+        "targetPost": 3,
+        "category": "ordinary",
+        "reason": "Square D · Hold the near edge",
+        "estimate": {
+          "centerDistanceM": 115.8,
+          "edgeDistanceM": 95.8,
+          "goalDistanceM": 122.56,
+          "paceMps": 3,
+          "pacePerTick": 0.15,
+          "lowerBoundEdgeTicks": 639,
+          "optimisticGoalTicks": 818,
+          "readinessFactor": 0.915,
+          "readinessAdjustedEdgeTicks": 699,
+          "readinessAdjustedGoalTicks": 894
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 2880,
+          "requiredTicks": 9600,
+          "ownControlTicks": 8831,
+          "rivalControlTicks": 5904,
+          "ownClaims": 2,
+          "rivalClaims": 1,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 2880,
+          "maxRateMinTargetTicks": 193,
+          "ownCurrentRateTicks": 385,
+          "rivalCurrentRateTicks": 3696,
+          "bothSidesCurrentRateTicks": 385
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2241,
+          "stay20SlackTicks": 2221
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2241,
+          "stay20SlackTicks": 2221
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2181,
+          "stay20SlackTicks": 2161
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2181,
+          "stay20SlackTicks": 2161
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -254,
+          "stay20SlackTicks": -274
+        },
+        "maxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -446,
+          "stay20SlackTicks": -466
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -506,
+          "stay20SlackTicks": -526
+        },
+        "actualRemainingTicks": 384,
+        "matchEndTick": 5904,
+        "matchEndReason": "control-target",
+        "matchWinner": 1,
+        "terminationTick": 5904,
+        "terminationReason": "match_end",
+        "activeDurationTicks": 384,
+        "firstInsideTick": null,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": null,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 0,
+        "maxConsecutiveInsideTicks": 0,
+        "crossedBriefly": false,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      }
+    ],
+    "presenceWithoutCaptureCredit": [
+      {
+        "board": "v3_district",
+        "seed": 17600003,
+        "seat": 1,
+        "orderSeq": 7,
+        "issueTick": 820,
+        "groupIndex": 33,
+        "groupId": "side1_14",
+        "role": "team",
+        "drill": "pairs",
+        "task": "relieve",
+        "method": null,
+        "targetPost": 3,
+        "category": "ordinary",
+        "reason": "Square D · Relieve the front",
+        "estimate": {
+          "centerDistanceM": 66.97,
+          "edgeDistanceM": 46.97,
+          "goalDistanceM": 44.12,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 219,
+          "optimisticGoalTicks": 206,
+          "readinessFactor": 0.897,
+          "readinessAdjustedEdgeTicks": 244,
+          "readinessAdjustedGoalTicks": 229
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 7580,
+          "requiredTicks": 9600,
+          "ownControlTicks": 0,
+          "rivalControlTicks": 0,
+          "ownClaims": 0,
+          "rivalClaims": 0,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 7575,
+          "maxRateMinTargetTicks": 2400,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 7580
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7361,
+          "stay20SlackTicks": 7341
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7356,
+          "stay20SlackTicks": 7336
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7336,
+          "stay20SlackTicks": 7316
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7331,
+          "stay20SlackTicks": 7311
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7361,
+          "stay20SlackTicks": 7341
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2181,
+          "stay20SlackTicks": 2161
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2156,
+          "stay20SlackTicks": 2136
+        },
+        "actualRemainingTicks": 5084,
+        "matchEndTick": 5904,
+        "matchEndReason": "control-target",
+        "matchWinner": 1,
+        "terminationTick": 1414,
+        "terminationReason": "withdrawn",
+        "activeDurationTicks": 594,
+        "firstInsideTick": 1248,
+        "firstCentroidInsideTick": 1335,
+        "actualArrivalTicks": 428,
+        "actualCentroidArrivalTicks": 515,
+        "totalInsideTicks": 167,
+        "maxConsecutiveInsideTicks": 167,
+        "crossedBriefly": false,
+        "stayed20Plus": true,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 1,
+        "orderSeq": 11,
+        "issueTick": 920,
+        "groupIndex": 25,
+        "groupId": "side1_6",
+        "role": "team",
+        "drill": "pairs",
+        "task": "relieve",
+        "method": null,
+        "targetPost": 0,
+        "category": "ordinary",
+        "reason": "Square A · Relieve the front",
+        "estimate": {
+          "centerDistanceM": 31.65,
+          "edgeDistanceM": 11.65,
+          "goalDistanceM": 10.23,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 55,
+          "optimisticGoalTicks": 48,
+          "readinessFactor": 0.879,
+          "readinessAdjustedEdgeTicks": 62,
+          "readinessAdjustedGoalTicks": 55
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 7480,
+          "requiredTicks": 9600,
+          "ownControlTicks": 0,
+          "rivalControlTicks": 0,
+          "ownClaims": 0,
+          "rivalClaims": 0,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 7475,
+          "maxRateMinTargetTicks": 2400,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 7480
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7425,
+          "stay20SlackTicks": 7405
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7420,
+          "stay20SlackTicks": 7400
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7418,
+          "stay20SlackTicks": 7398
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7413,
+          "stay20SlackTicks": 7393
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7425,
+          "stay20SlackTicks": 7405
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2345,
+          "stay20SlackTicks": 2325
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2338,
+          "stay20SlackTicks": 2318
+        },
+        "actualRemainingTicks": 5303,
+        "matchEndTick": 6223,
+        "matchEndReason": "control-target",
+        "matchWinner": 1,
+        "terminationTick": 1166,
+        "terminationReason": "withdrawn",
+        "activeDurationTicks": 246,
+        "firstInsideTick": 1008,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": 88,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 157,
+        "maxConsecutiveInsideTicks": 155,
+        "crossedBriefly": false,
+        "stayed20Plus": true,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600003,
+        "seat": 1,
+        "orderSeq": 8,
+        "issueTick": 920,
+        "groupIndex": 25,
+        "groupId": "side1_6",
+        "role": "team",
+        "drill": "pairs",
+        "task": "relieve",
+        "method": null,
+        "targetPost": 0,
+        "category": "ordinary",
+        "reason": "Square A · Relieve the front",
+        "estimate": {
+          "centerDistanceM": 31.65,
+          "edgeDistanceM": 11.65,
+          "goalDistanceM": 10.2,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 55,
+          "optimisticGoalTicks": 48,
+          "readinessFactor": 0.897,
+          "readinessAdjustedEdgeTicks": 61,
+          "readinessAdjustedGoalTicks": 53
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 7480,
+          "requiredTicks": 9600,
+          "ownControlTicks": 0,
+          "rivalControlTicks": 0,
+          "ownClaims": 0,
+          "rivalClaims": 0,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 7475,
+          "maxRateMinTargetTicks": 2400,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 7480
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7425,
+          "stay20SlackTicks": 7405
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7420,
+          "stay20SlackTicks": 7400
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7419,
+          "stay20SlackTicks": 7399
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7414,
+          "stay20SlackTicks": 7394
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7425,
+          "stay20SlackTicks": 7405
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2345,
+          "stay20SlackTicks": 2325
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2339,
+          "stay20SlackTicks": 2319
+        },
+        "actualRemainingTicks": 4984,
+        "matchEndTick": 5904,
+        "matchEndReason": "control-target",
+        "matchWinner": 1,
+        "terminationTick": 1146,
+        "terminationReason": "withdrawn",
+        "activeDurationTicks": 226,
+        "firstInsideTick": 1008,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": 88,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 138,
+        "maxConsecutiveInsideTicks": 138,
+        "crossedBriefly": false,
+        "stayed20Plus": true,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600001,
+        "seat": 0,
+        "orderSeq": 9,
+        "issueTick": 920,
+        "groupIndex": 11,
+        "groupId": "side0_12",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": "anchor",
+        "targetPost": 3,
+        "category": "ordinary",
+        "reason": "Square D · Hold the near edge",
+        "estimate": {
+          "centerDistanceM": 29.63,
+          "edgeDistanceM": 9.63,
+          "goalDistanceM": 19.67,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 45,
+          "optimisticGoalTicks": 92,
+          "readinessFactor": 0.887,
+          "readinessAdjustedEdgeTicks": 51,
+          "readinessAdjustedGoalTicks": 104
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 7480,
+          "requiredTicks": 9600,
+          "ownControlTicks": 0,
+          "rivalControlTicks": 0,
+          "ownClaims": 0,
+          "rivalClaims": 0,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 7475,
+          "maxRateMinTargetTicks": 2400,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 7480
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7435,
+          "stay20SlackTicks": 7415
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7430,
+          "stay20SlackTicks": 7410
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7429,
+          "stay20SlackTicks": 7409
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7424,
+          "stay20SlackTicks": 7404
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7435,
+          "stay20SlackTicks": 7415
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2355,
+          "stay20SlackTicks": 2335
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2349,
+          "stay20SlackTicks": 2329
+        },
+        "actualRemainingTicks": 4854,
+        "matchEndTick": 5774,
+        "matchEndReason": "control-target",
+        "matchWinner": 0,
+        "terminationTick": 1320,
+        "terminationReason": "replaced",
+        "activeDurationTicks": 400,
+        "firstInsideTick": 939,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": 19,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 119,
+        "maxConsecutiveInsideTicks": 119,
+        "crossedBriefly": false,
+        "stayed20Plus": true,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600003,
+        "seat": 0,
+        "orderSeq": 14,
+        "issueTick": 920,
+        "groupIndex": 13,
+        "groupId": "side0_14",
+        "role": "team",
+        "drill": "pairs",
+        "task": "wing",
+        "method": "sweep",
+        "targetPost": 3,
+        "category": "ordinary",
+        "reason": "Square D · Use the wide approach",
+        "estimate": {
+          "centerDistanceM": 55.17,
+          "edgeDistanceM": 35.17,
+          "goalDistanceM": 53.93,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 164,
+          "optimisticGoalTicks": 251,
+          "readinessFactor": 0.887,
+          "readinessAdjustedEdgeTicks": 185,
+          "readinessAdjustedGoalTicks": 283
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 7480,
+          "requiredTicks": 9600,
+          "ownControlTicks": 0,
+          "rivalControlTicks": 0,
+          "ownClaims": 0,
+          "rivalClaims": 0,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 7475,
+          "maxRateMinTargetTicks": 2400,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 7480
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7316,
+          "stay20SlackTicks": 7296
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7311,
+          "stay20SlackTicks": 7291
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7295,
+          "stay20SlackTicks": 7275
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7290,
+          "stay20SlackTicks": 7270
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7316,
+          "stay20SlackTicks": 7296
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2236,
+          "stay20SlackTicks": 2216
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2215,
+          "stay20SlackTicks": 2195
+        },
+        "actualRemainingTicks": 2828,
+        "matchEndTick": 3748,
+        "matchEndReason": "alone",
+        "matchWinner": 0,
+        "terminationTick": 1320,
+        "terminationReason": "replaced",
+        "activeDurationTicks": 400,
+        "firstInsideTick": 1208,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": 288,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 112,
+        "maxConsecutiveInsideTicks": 112,
+        "crossedBriefly": false,
+        "stayed20Plus": true,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      }
+    ],
+    "briefCrossingsUnder20Ticks": [
+      {
+        "board": "v3_district",
+        "seed": 17600001,
+        "seat": 0,
+        "orderSeq": 17,
+        "issueTick": 1320,
+        "groupIndex": 16,
+        "groupId": "side0_17",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": "anchor",
+        "targetPost": 2,
+        "category": "ordinary",
+        "reason": "Square C · Hold the near edge",
+        "estimate": {
+          "centerDistanceM": 35.19,
+          "edgeDistanceM": 15.19,
+          "goalDistanceM": 27.59,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 71,
+          "optimisticGoalTicks": 129,
+          "readinessFactor": 0.843,
+          "readinessAdjustedEdgeTicks": 84,
+          "readinessAdjustedGoalTicks": 153
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 7080,
+          "requiredTicks": 9600,
+          "ownControlTicks": 180,
+          "rivalControlTicks": 0,
+          "ownClaims": 1,
+          "rivalClaims": 0,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 7080,
+          "maxRateMinTargetTicks": 2355,
+          "ownCurrentRateTicks": 9420,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 7080
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7009,
+          "stay20SlackTicks": 6989
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7009,
+          "stay20SlackTicks": 6989
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 6996,
+          "stay20SlackTicks": 6976
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 6996,
+          "stay20SlackTicks": 6976
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7009,
+          "stay20SlackTicks": 6989
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2284,
+          "stay20SlackTicks": 2264
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2271,
+          "stay20SlackTicks": 2251
+        },
+        "actualRemainingTicks": 4454,
+        "matchEndTick": 5774,
+        "matchEndReason": "control-target",
+        "matchWinner": 0,
+        "terminationTick": 1737,
+        "terminationReason": "withdrawn",
+        "activeDurationTicks": 417,
+        "firstInsideTick": 1373,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": 53,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 33,
+        "maxConsecutiveInsideTicks": 18,
+        "crossedBriefly": true,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600003,
+        "seat": 0,
+        "orderSeq": 6,
+        "issueTick": 820,
+        "groupIndex": 8,
+        "groupId": "side0_9",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": "anchor",
+        "targetPost": 1,
+        "category": "ordinary",
+        "reason": "Square B · Hold the near edge",
+        "estimate": {
+          "centerDistanceM": 38.99,
+          "edgeDistanceM": 18.99,
+          "goalDistanceM": 29.04,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 89,
+          "optimisticGoalTicks": 136,
+          "readinessFactor": 0.904,
+          "readinessAdjustedEdgeTicks": 98,
+          "readinessAdjustedGoalTicks": 150
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 7580,
+          "requiredTicks": 9600,
+          "ownControlTicks": 0,
+          "rivalControlTicks": 0,
+          "ownClaims": 0,
+          "rivalClaims": 0,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 7575,
+          "maxRateMinTargetTicks": 2400,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": null,
+          "bothSidesCurrentRateTicks": 7580
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7491,
+          "stay20SlackTicks": 7471
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7486,
+          "stay20SlackTicks": 7466
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7482,
+          "stay20SlackTicks": 7462
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7477,
+          "stay20SlackTicks": 7457
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7491,
+          "stay20SlackTicks": 7471
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2311,
+          "stay20SlackTicks": 2291
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2302,
+          "stay20SlackTicks": 2282
+        },
+        "actualRemainingTicks": 2928,
+        "matchEndTick": 3748,
+        "matchEndReason": "alone",
+        "matchWinner": 0,
+        "terminationTick": 1139,
+        "terminationReason": "withdrawn",
+        "activeDurationTicks": 319,
+        "firstInsideTick": 1020,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": 200,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 9,
+        "maxConsecutiveInsideTicks": 3,
+        "crossedBriefly": true,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "orderSeq": 79,
+        "issueTick": 5820,
+        "groupIndex": 15,
+        "groupId": "side0_16",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": "push",
+        "targetPost": 1,
+        "category": "transfer",
+        "reason": "Square B · Advance on the objective",
+        "estimate": {
+          "centerDistanceM": 54.4,
+          "edgeDistanceM": 34.4,
+          "goalDistanceM": 62.84,
+          "paceMps": 3,
+          "pacePerTick": 0.15,
+          "lowerBoundEdgeTicks": 230,
+          "optimisticGoalTicks": 419,
+          "readinessFactor": 0.999,
+          "readinessAdjustedEdgeTicks": 230,
+          "readinessAdjustedGoalTicks": 420
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 2580,
+          "requiredTicks": 9600,
+          "ownControlTicks": 8619,
+          "rivalControlTicks": 8736,
+          "ownClaims": 3,
+          "rivalClaims": 1,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 864,
+          "maxRateMinTargetTicks": 216,
+          "ownCurrentRateTicks": 327,
+          "rivalCurrentRateTicks": 864,
+          "bothSidesCurrentRateTicks": 327
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2350,
+          "stay20SlackTicks": 2330
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 634,
+          "stay20SlackTicks": 614
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2350,
+          "stay20SlackTicks": 2330
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 634,
+          "stay20SlackTicks": 614
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 97,
+          "stay20SlackTicks": 77
+        },
+        "maxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -14,
+          "stay20SlackTicks": -34
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": false,
+          "stay20Reachable": false,
+          "arrivalSlackTicks": -14,
+          "stay20SlackTicks": -34
+        },
+        "actualRemainingTicks": 326,
+        "matchEndTick": 6146,
+        "matchEndReason": "control-target",
+        "matchWinner": 0,
+        "terminationTick": 6146,
+        "terminationReason": "match_end",
+        "activeDurationTicks": 326,
+        "firstInsideTick": 6139,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": 319,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 8,
+        "maxConsecutiveInsideTicks": 8,
+        "crossedBriefly": true,
+        "stayed20Plus": false,
+        "captureCreditTicks": 8,
+        "earnedCaptureCredit": true,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600003,
+        "seat": 0,
+        "orderSeq": 25,
+        "issueTick": 1420,
+        "groupIndex": 14,
+        "groupId": "side0_15",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": "anchor",
+        "targetPost": 2,
+        "category": "ordinary",
+        "reason": "Square C · Hold the near edge",
+        "estimate": {
+          "centerDistanceM": 44.75,
+          "edgeDistanceM": 24.75,
+          "goalDistanceM": 37.69,
+          "paceMps": 4.3,
+          "pacePerTick": 0.215,
+          "lowerBoundEdgeTicks": 116,
+          "optimisticGoalTicks": 176,
+          "readinessFactor": 0.792,
+          "readinessAdjustedEdgeTicks": 146,
+          "readinessAdjustedGoalTicks": 222
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 6980,
+          "requiredTicks": 9600,
+          "ownControlTicks": 69,
+          "rivalControlTicks": 144,
+          "ownClaims": 0,
+          "rivalClaims": 1,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 5565,
+          "maxRateMinTargetTicks": 2364,
+          "ownCurrentRateTicks": null,
+          "rivalCurrentRateTicks": 9456,
+          "bothSidesCurrentRateTicks": 6980
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 6864,
+          "stay20SlackTicks": 6844
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 5449,
+          "stay20SlackTicks": 5429
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 6834,
+          "stay20SlackTicks": 6814
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 5419,
+          "stay20SlackTicks": 5399
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 6864,
+          "stay20SlackTicks": 6844
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2248,
+          "stay20SlackTicks": 2228
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2218,
+          "stay20SlackTicks": 2198
+        },
+        "actualRemainingTicks": 2328,
+        "matchEndTick": 3748,
+        "matchEndReason": "alone",
+        "matchWinner": 0,
+        "terminationTick": 1820,
+        "terminationReason": "replaced",
+        "activeDurationTicks": 400,
+        "firstInsideTick": 1814,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": 394,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 6,
+        "maxConsecutiveInsideTicks": 6,
+        "crossedBriefly": true,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600001,
+        "seat": 1,
+        "orderSeq": 16,
+        "issueTick": 1220,
+        "groupIndex": 20,
+        "groupId": "side1_1",
+        "role": "team",
+        "drill": "pairs",
+        "task": "secure",
+        "method": "anchor",
+        "targetPost": 1,
+        "category": "ordinary",
+        "reason": "Square B · Hold the near edge",
+        "estimate": {
+          "centerDistanceM": 46.62,
+          "edgeDistanceM": 26.62,
+          "goalDistanceM": 40.94,
+          "paceMps": 3,
+          "pacePerTick": 0.15,
+          "lowerBoundEdgeTicks": 178,
+          "optimisticGoalTicks": 273,
+          "readinessFactor": 0.854,
+          "readinessAdjustedEdgeTicks": 208,
+          "readinessAdjustedGoalTicks": 320
+        },
+        "scoreWindow": {
+          "remainingClockTicks": 7180,
+          "requiredTicks": 9600,
+          "ownControlTicks": 1,
+          "rivalControlTicks": 218,
+          "ownClaims": 1,
+          "rivalClaims": 1,
+          "zoneCount": 4,
+          "publicScoreGapWindowTicks": 5696,
+          "maxRateMinTargetTicks": 2346,
+          "ownCurrentRateTicks": 9599,
+          "rivalCurrentRateTicks": 9382,
+          "bothSidesCurrentRateTicks": 7180
+        },
+        "clockOnlyScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7002,
+          "stay20SlackTicks": 6982
+        },
+        "scoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 5518,
+          "stay20SlackTicks": 5498
+        },
+        "readinessClockScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 6972,
+          "stay20SlackTicks": 6952
+        },
+        "readinessScoreGapScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 5488,
+          "stay20SlackTicks": 5468
+        },
+        "symmetricRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 7002,
+          "stay20SlackTicks": 6982
+        },
+        "maxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2168,
+          "stay20SlackTicks": 2148
+        },
+        "readinessMaxRateScreen": {
+          "arrivalReachable": true,
+          "stay20Reachable": true,
+          "arrivalSlackTicks": 2138,
+          "stay20SlackTicks": 2118
+        },
+        "actualRemainingTicks": 2460,
+        "matchEndTick": 3680,
+        "matchEndReason": "alone",
+        "matchWinner": 0,
+        "terminationTick": 1620,
+        "terminationReason": "replaced",
+        "activeDurationTicks": 400,
+        "firstInsideTick": 1618,
+        "firstCentroidInsideTick": null,
+        "actualArrivalTicks": 398,
+        "actualCentroidArrivalTicks": null,
+        "totalInsideTicks": 2,
+        "maxConsecutiveInsideTicks": 2,
+        "crossedBriefly": true,
+        "stayed20Plus": false,
+        "captureCreditTicks": 0,
+        "earnedCaptureCredit": false,
+        "flippedZoneToOwn": false
+      }
+    ],
+    "ineligibleExamples": [
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "tick": 1020,
+        "groupIndex": 10,
+        "groupId": "side0_11",
+        "role": "team",
+        "task": "rally",
+        "post": 0,
+        "accepted": true,
+        "ineligibleReason": "non_objective_task",
+        "reason": "Square A · Rebuild after the handover"
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "tick": 1120,
+        "groupIndex": 5,
+        "groupId": "side0_6",
+        "role": "team",
+        "task": "rally",
+        "post": 0,
+        "accepted": true,
+        "ineligibleReason": "non_objective_task",
+        "reason": "Square A · Rebuild after the handover"
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "tick": 1420,
+        "groupIndex": 5,
+        "groupId": "side0_6",
+        "role": "team",
+        "task": "secure",
+        "post": 0,
+        "accepted": true,
+        "ineligibleReason": "already_inside_target",
+        "reason": "Square A · Commit to the assigned ground"
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "tick": 1520,
+        "groupIndex": 3,
+        "groupId": "side0_4",
+        "role": "team",
+        "task": "secure",
+        "post": 0,
+        "accepted": true,
+        "ineligibleReason": "already_inside_target",
+        "reason": "Square A · Hold the near edge"
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "tick": 1720,
+        "groupIndex": 7,
+        "groupId": "side0_8",
+        "role": "team",
+        "task": "rally",
+        "post": 2,
+        "accepted": true,
+        "ineligibleReason": "non_objective_task",
+        "reason": "Square C · Rebuild after the handover"
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "tick": 1820,
+        "groupIndex": 8,
+        "groupId": "side0_9",
+        "role": "team",
+        "task": "rally",
+        "post": 1,
+        "accepted": true,
+        "ineligibleReason": "non_objective_task",
+        "reason": "Square B · Rebuild after the handover"
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "tick": 1920,
+        "groupIndex": 3,
+        "groupId": "side0_4",
+        "role": "team",
+        "task": "relieve",
+        "post": 0,
+        "accepted": true,
+        "ineligibleReason": "already_inside_target",
+        "reason": "Square A · Relieve the front"
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "tick": 1920,
+        "groupIndex": 5,
+        "groupId": "side0_6",
+        "role": "team",
+        "task": "rally",
+        "post": 0,
+        "accepted": true,
+        "ineligibleReason": "non_objective_task",
+        "reason": "Square A · Rebuild after the handover"
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "tick": 2020,
+        "groupIndex": 10,
+        "groupId": "side0_11",
+        "role": "team",
+        "task": "secure",
+        "post": 0,
+        "accepted": true,
+        "ineligibleReason": "already_inside_target",
+        "reason": "Square A · Hold the near edge"
+      },
+      {
+        "board": "v3_district",
+        "seed": 17600000,
+        "seat": 0,
+        "tick": 2020,
+        "groupIndex": 1,
+        "groupId": "side0_2",
+        "role": "team",
+        "task": "wing",
+        "post": 1,
+        "accepted": true,
+        "ineligibleReason": "already_inside_target",
+        "reason": "Square B · Use the wide approach"
+      }
+    ]
+  }
+}
