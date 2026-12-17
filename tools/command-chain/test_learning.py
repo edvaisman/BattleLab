@@ -45,6 +45,47 @@ class CommandLearning(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'checksum'):
                 initialize(actors, policy)
 
+    def test_calibration_keeps_the_encoder_and_rejects_misaligned_observations(self):
+        import copy
+        from learn import Actor, WIDTHS, bundle, encode
+        from preferences import decode, fit, prepare
+        import torch
+        torch.manual_seed(244)
+        torch.set_num_threads(1)
+        torch.set_default_dtype(torch.float64)
+        reference = {k: Actor(h) for k, h in WIDTHS.items()}
+        initial = bundle(reference)
+        actors = decode(encode(initial).encode())
+        self.assertEqual(bundle(actors), initial)
+        for name, actor in actors.items():
+            context, team = torch.zeros(1, 32), torch.zeros(1, 1, 40)
+            plans = torch.eye(56)[:3].unsqueeze(0)
+            memory = torch.zeros(1, WIDTHS[name])
+            with torch.no_grad():
+                logits, _, state = actor(context, team, torch.ones(1, 1, dtype=torch.bool),
+                                         plans, torch.ones(1, 3, dtype=torch.bool), memory)
+            best = int(logits.argmax())
+            row = dict(memory=memory[0].tolist(), next=state[0].tolist(),
+                       logits=logits[0].tolist(), advantage=.7,
+                       obs=dict(context=context[0].tolist(), groups=team[0].tolist(), plans=plans[0].tolist()),
+                       chosen=best, alternative=(best+1) % 3)
+            broken = copy.deepcopy(row)
+            broken['next'][0] += .04
+            with self.assertRaisesRegex(ValueError, 'inference mismatch'):
+                prepare(actor, [broken])
+            dataset, _ = prepare(actor, [row]*16)
+            trained = fit(actor, dataset, torch.arange(12), torch.arange(12, 16), 4)
+            self.assertGreater(trained['selected']['epoch'], 0)
+            self.assertLess(trained['selected']['validation_loss'], trained['history'][0]['validation_loss'])
+            layers = bundle(actors)[name]
+            self.assertNotEqual(initial[name]['actor'], layers['actor'])
+            for key in ('recurrent', 'input', 'group', 'groupGate', 'plan', 'planGate'):
+                self.assertEqual(initial[name][key], layers[key])
+            tie = dict(row, advantage=0)
+            dataset, _ = prepare(reference[name], [tie]*6)
+            with self.assertRaisesRegex(ValueError, 'No non-tied'):
+                fit(reference[name], dataset, torch.arange(3), torch.arange(3, 6))
+
     def test_league_ledger(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'league'
