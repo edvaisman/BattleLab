@@ -1,0 +1,342 @@
+[
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100000,
+    "modes": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 55,
+    "first": {},
+    "result": [
+      {
+        "tick": 5469,
+        "winner": 0,
+        "points": [
+          2400,
+          355
+        ],
+        "digest": "17b511d69fc19504"
+      },
+      {
+        "tick": 5469,
+        "winner": 0,
+        "points": [
+          2400,
+          355
+        ],
+        "digest": "ab446b88fcb613a9"
+      }
+    ]
+  },
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100000,
+    "modes": [
+      "disciplined-v1",
+      "daring-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 52,
+    "first": {},
+    "result": [
+      {
+        "tick": 5145,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "3afcd6695e8ea4f0"
+      },
+      {
+        "tick": 5145,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "1ccdc821b19275b1"
+      }
+    ]
+  },
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100001,
+    "modes": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 47,
+    "first": {},
+    "result": [
+      {
+        "tick": 4692,
+        "winner": 0,
+        "points": [
+          2400,
+          0
+        ],
+        "digest": "74218b37311fdc4b"
+      },
+      {
+        "tick": 4692,
+        "winner": 0,
+        "points": [
+          2400,
+          0
+        ],
+        "digest": "ba4f63ffb7510b17"
+      }
+    ]
+  },
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100001,
+    "modes": [
+      "disciplined-v1",
+      "daring-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 75,
+    "first": {},
+    "result": [
+      {
+        "tick": 7498,
+        "winner": 1,
+        "points": [
+          597,
+          2400
+        ],
+        "digest": "4787ab43059ae960"
+      },
+      {
+        "tick": 7498,
+        "winner": 1,
+        "points": [
+          597,
+          2400
+        ],
+        "digest": "1d4697da176c055b"
+      }
+    ]
+  },
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100002,
+    "modes": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 51,
+    "first": {},
+    "result": [
+      {
+        "tick": 5063,
+        "winner": 0,
+        "points": [
+          2400,
+          343
+        ],
+        "digest": "4ca5c4f8656255a8"
+      },
+      {
+        "tick": 5063,
+        "winner": 0,
+        "points": [
+          2400,
+          343
+        ],
+        "digest": "4d758c7634e1a48d"
+      }
+    ]
+  },
+  {
+    "id": "v3_contested_ridge",
+    "seed": 18100002,
+    "modes": [
+      "disciplined-v1",
+      "daring-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 59,
+    "first": {},
+    "result": [
+      {
+        "tick": 5905,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "acd2c5a70dfb1239"
+      },
+      {
+        "tick": 5905,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "90602c5209ac4081"
+      }
+    ]
+  },
+  {
+    "id": "v3_mixed_crossing",
+    "seed": 18110000,
+    "modes": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 32,
+    "first": {},
+    "result": [
+      {
+        "tick": 3188,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "2642657e04196605"
+      },
+      {
+        "tick": 3188,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "e44e2b55c17cac60"
+      }
+    ]
+  },
+  {
+    "id": "v3_mixed_crossing",
+    "seed": 18110001,
+    "modes": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 32,
+    "first": {},
+    "result": [
+      {
+        "tick": 3188,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "50e82ec069458289"
+      },
+      {
+        "tick": 3188,
+        "winner": 1,
+        "points": [
+          0,
+          2400
+        ],
+        "digest": "adf87f8fde3cef70"
+      }
+    ]
+  },
+  {
+    "id": "v3_banner_250",
+    "seed": 18120000,
+    "modes": [
+      "maneuvering-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 20,
+    "first": {},
+    "result": [
+      {
+        "tick": 2004,
+        "winner": 0,
+        "digest": "a2a3365d39b2df1c"
+      },
+      {
+        "tick": 2004,
+        "winner": 0,
+        "digest": "5ff39e9145d9757a"
+      }
+    ]
+  },
+  {
+    "id": "v3_banner_250",
+    "seed": 18120001,
+    "modes": [
+      "maneuvering-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 20,
+    "first": {},
+    "result": [
+      {
+        "tick": 1929,
+        "winner": 0,
+        "digest": "6f25415c15adb1f9"
+      },
+      {
+        "tick": 1929,
+        "winner": 0,
+        "digest": "7a6daf3c6fe4a78a"
+      }
+    ]
+  },
+  {
+    "id": "v3_banner_1000",
+    "seed": 18130000,
+    "modes": [
+      "maneuvering-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 12,
+    "first": {},
+    "result": [
+      {
+        "tick": 1123,
+        "winner": 0,
+        "digest": "8fa823e7f89578ec"
+      },
+      {
+        "tick": 1123,
+        "winner": 0,
+        "digest": "7d2c2745e73b6a64"
+      }
+    ]
+  },
+  {
+    "id": "v3_banner_1000",
+    "seed": 18130001,
+    "modes": [
+      "maneuvering-v1",
+      "disciplined-v1"
+    ],
+    "version": "profiles-v5",
+    "reviews": 12,
+    "first": {},
+    "result": [
+      {
+        "tick": 1124,
+        "winner": 0,
+        "digest": "5b4405ce3020e7e8"
+      },
+      {
+        "tick": 1124,
+        "winner": 0,
+        "digest": "7bb14a8149046b64"
+      }
+    ]
+  }
+]

@@ -46,6 +46,28 @@ def order_map(t):
     return {(r["tick"], o["i"]): o for r in t["reviews"] for o in r["orders"]}
 
 
+def follow_up(effects, orders, original, limit):
+    """Keep a superseded order's score intact. Trace the very next receipt."""
+    first = effects[original]
+    details = dict(engaged=first.get("engaged"), revised=None, same_command=False,
+                   next_task=None, next_method=None, next_entry=None, next_sustained=None,
+                   next_engaged=None, next_in_window=False)
+    if first["stop"] != "superseded":
+        return details
+    key = first["end"], first["i"]
+    assert key[0] > original[0] and key in orders and key in effects
+    a, b = orders[original], orders[key]
+    assert a["groupId"] == b["groupId"] and a["side"] == b["side"]
+    next_leg = effects[key]
+    stayed = a["issuer"] == b["issuer"] and a["post"] == b["post"]
+    sustained = next_leg.get("arrived")
+    details.update(revised=key[0], same_command=stayed, next_task=b["task"],
+                   next_method=b.get("method"), next_entry=next_leg.get("entry"),
+                   next_sustained=sustained, next_engaged=next_leg.get("engaged"),
+                   next_in_window=bool(stayed and sustained and sustained <= limit))
+    return details
+
+
 def arrivals(t, game):
     effects = {(e["tick"],e["i"]):e for e in t["effects"]}
     records = {(r["acceptedTick"],r["groupIndex"]):r for r in t["records"]}
@@ -85,7 +107,8 @@ def arrivals(t, game):
                        eta=a["eta"],window=a["window"],too_late=int(a["eta"]+20>a["window"]),
                        already_inside=e["inside"],moved=e.get("moved"),entry=e.get("entry"),
                        sustained=arrival,leading=e.get("led"),result=result,
-                       ticks_before_end=duration,reason=e["stop"],stopped_before_eta=int(duration<a["eta"]))
+                       ticks_before_end=duration,reason=e["stop"],stopped_before_eta=int(duration<a["eta"]),
+                       **follow_up(effects, records, key, limit))
 
 
 def motion_flags(t, side):
@@ -344,6 +367,13 @@ def report(root, phase, out):
     summary=dict(field=field,phase=phase,count=len(games),sides=Counter(r["winner"] for r in games),
                  outcomes=Counter(r["outcome"] for r in games),authority=authority,
                  units=Counter(r["kind"] for r in roles),counterplay=[r["seed"] for r in chains],styles=aggs)
+    missed=[r for r in shifts if r["result"]=="missed"]
+    summary["revisions"]=dict(missed=len(missed), engaged=sum(bool(x["engaged"]) for x in missed),
+        changed=sum(bool(x["revised"]) for x in missed),
+        prior_eta=sum(x["stopped_before_eta"] for x in missed if x["revised"]),
+        next_entry=sum(bool(x["same_command"] and x["next_entry"]) for x in missed),
+        next_sustained=sum(x["next_in_window"] for x in missed))
+    assert summary["revisions"]["next_sustained"] <= summary["revisions"]["next_entry"]
     if phase=="league":
         matrix=[]
         for a,b in itertools.combinations(STYLES,2):

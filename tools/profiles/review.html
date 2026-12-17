@@ -97,12 +97,26 @@ tbody tr:hover{background:#202e36}footer{padding:36px 0;color:var(--dim);font-si
 <div class="paired" id="cases"></div>
 <p id="bridge" class="sub"></p>
 </section>
+<section class="section" id="withdrawal" hidden>
+<span class="kicker">Replaying the same moments</span><h2>When a retreat comes under fire</h2>
+<p class="sub">We stopped eight earlier battles whenever a shield line was still taking hits after almost six seconds of recovery. We replayed those moments with the new defense available and compared the same troops over the same period.</p>
+<div class="row">
+  <label>Who can respond<select id="scope"></select></label>
+  <label>Contact at the start<select id="range"><option value="all">All distances</option><option value="near">Under 12 metres</option><option value="far">12 metres or more</option></select></label>
+  <label>Time after restart<select id="horizon"><option value="240">12 seconds</option><option value="480">24 seconds</option></select></label>
+</div>
+<p id="window-summary" class="sub" aria-live="polite"></p>
+<div class="gridwrap" id="window-stats"></div>
+<p class="hint">Averages per comparison. The distance split is exploratory. One formation can appear several times. Overlapping periods can include the same casualty. These are separate tests, so the battle selector above will show a different history.</p>
+<div class="paired" id="window-cases"></div>
+</section>
 <section class="section" id="league">
 <span class="kicker">The Contested Ridge</span><h2 id="league-title">Five General profiles</h2>
 <p class="sub" id="league-text"></p>
 <p id="archive" class="sub" hidden>Previous build · <a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles-v2-book.html#league" target="_blank" rel="noopener">All 80 league games and six transfers</a></p>
 <p class="sub"><a href="#records">See each match and open its replay</a></p>
 <div class="gridwrap" id="scorecard"></div>
+<p class="sub" id="revisions" hidden></p>
 <div class="gridwrap" id="matches"></div>
 <div class="paired" id="contrasts"></div>
 </section>

@@ -2,7 +2,7 @@
  * second simulation to guess what a commander ordered. All game links and
  * portable replays must reconstruct the precise recorded start. */
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   serializeScenario,
@@ -159,7 +159,26 @@ for (const g of games) {
   assert.equal(ex.records[1].ifOmitted.plan, 'protect');
 }
 assert.equal(aggregate.count + 6, games.length);
+const withdrawal = ['withdrawals', 'withdrawals-single']
+  .filter((k) => existsSync(join(out, 'results', k + '.json')))
+  .map(result);
+for (const [n, comparison] of withdrawal.entries()) {
+  assert.equal(comparison.scope, n ? 'single' : 'both');
+  assert.equal(comparison.field.sha256, field.sha256);
+  assert.equal(comparison.controls.length, 8);
+  assert.equal(comparison.cases.length, 4);
+  for (const t of [240, 480]) {
+    const row = comparison.at[t];
+    assert(row.matched > 0 && row.attempts === row.matched + row.shortened);
+    assert.equal(
+      row.attempts,
+      comparison.controls.reduce((count: number, g: { starts: number }) => count + g.starts, 0),
+    );
+    if (n) assert.equal(row.also_active, 0);
+  }
+}
 const data = {
+  withdrawal,
   field,
   phase,
   games,

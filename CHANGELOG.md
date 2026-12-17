@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Traced replacement orders through arrival and engagement. Added fixed-duration withdrawal comparisons with the new response enabled for both armies or just one formation. Kept the stationary shield response in review after it exposed moving infantry to extra losses at range.
+
 - Shield troops still under attack during a failed withdrawal can fight back, seek cover or defend their rally post. The new behavior applies to new profile games and respects player orders and exhaustion. Older battles keep their original rules.
 
 - Watch the selected formation on the live map, read its current order and pause or change speed. The 3D view stops drawing while covered, then resumes from the same battle.

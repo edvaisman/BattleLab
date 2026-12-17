@@ -1,0 +1,133 @@
+{
+  "field": {
+    "source": "7a71a4d14b2670ff14132909e8332fb0fd9d9bc6",
+    "field": "profiles-v5",
+    "rules": 12,
+    "sha256": "6aeebafdf4e4f3bef0ce1d903d17fe3ecdca4ecaae5849ea1868577f96333eee",
+    "profiles": [
+      "balanced-v1",
+      "daring-v1",
+      "disciplined-v1",
+      "maneuvering-v1",
+      "economical-v1"
+    ]
+  },
+  "phase": "initial",
+  "count": 6,
+  "sides": {
+    "A": 3,
+    "B": 3
+  },
+  "outcomes": {
+    "control-target": 6
+  },
+  "authority": {
+    "reviews": 339,
+    "empty": 2,
+    "transferred": 16,
+    "joined": 58,
+    "removed": 68,
+    "changes": 660,
+    "locked": 0
+  },
+  "units": {
+    "block": 48,
+    "relay": 24,
+    "outrider": 24,
+    "warden": 24
+  },
+  "counterplay": [
+    18100000,
+    18100002
+  ],
+  "styles": {
+    "daring": {
+      "n": 6,
+      "wins": 6,
+      "wins_as_A": 3,
+      "losses": 0,
+      "point_total": 720,
+      "opponent_points": 63,
+      "first_reserve": 20.0,
+      "last_reserve": 720.0,
+      "peak_idle": 0,
+      "peak_withdrawal": 660,
+      "repeat_receipts": 8,
+      "noop_outcome": 0,
+      "orders": 326,
+      "shifts": 9,
+      "releases_and_shifts": 21,
+      "still_held": 0,
+      "present": 8,
+      "arrivals": 6,
+      "partial": 1,
+      "missed": 6,
+      "late": 0,
+      "outside_window": 0,
+      "objective_orders": 26,
+      "objective_arrivals": 19,
+      "objective_scoring": 11,
+      "passive": 0,
+      "no_combat": 0,
+      "no_motion_or_fight": 0,
+      "superseded": 263,
+      "unfinished": 30,
+      "reroute": 193,
+      "routing": 15,
+      "moved_away": 44,
+      "died": 0,
+      "alternations": 21,
+      "under400": 0,
+      "reversals": 4,
+      "casualties": 4844
+    },
+    "disciplined": {
+      "n": 6,
+      "wins": 0,
+      "wins_as_A": 0,
+      "losses": 6,
+      "point_total": 63,
+      "opponent_points": 720,
+      "first_reserve": 770.0,
+      "last_reserve": 970.0,
+      "peak_idle": 20,
+      "peak_withdrawal": 543,
+      "repeat_receipts": 10,
+      "noop_outcome": 0,
+      "orders": 334,
+      "shifts": 6,
+      "releases_and_shifts": 19,
+      "still_held": 0,
+      "present": 5,
+      "arrivals": 6,
+      "partial": 1,
+      "missed": 7,
+      "late": 0,
+      "outside_window": 0,
+      "objective_orders": 27,
+      "objective_arrivals": 21,
+      "objective_scoring": 2,
+      "passive": 0,
+      "no_combat": 0,
+      "no_motion_or_fight": 0,
+      "superseded": 255,
+      "unfinished": 32,
+      "reroute": 199,
+      "routing": 36,
+      "moved_away": 25,
+      "died": 0,
+      "alternations": 23,
+      "under400": 0,
+      "reversals": 5,
+      "casualties": 5649
+    }
+  },
+  "revisions": {
+    "missed": 13,
+    "engaged": 2,
+    "changed": 13,
+    "prior_eta": 12,
+    "next_entry": 11,
+    "next_sustained": 10
+  }
+}

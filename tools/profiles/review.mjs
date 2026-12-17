@@ -590,7 +590,100 @@ function executionCases() {
       (h.firstAction ? 'It first fought at ' + clock(h.firstAction) + '.' : '');
   }
 }
+function recoveryComparison() {
+  if (!data.withdrawal.length) return;
+  el('withdrawal').hidden = false;
+  const scope = el('scope'),
+    horizon = el('horizon'),
+    range = el('range');
+  for (const x of data.withdrawal)
+    scope.add(option(x.scope, x.scope === 'single' ? 'One formation only' : 'Both armies'));
+  function update() {
+    const comp = data.withdrawal.find((x) => x.scope === scope.value);
+    const h = Number(horizon.value);
+    const d = range.value === 'all' ? comp.at[h] : comp.by_distance[h][range.value];
+    const equal = d.matched - d.fewer_lost - d.more_lost;
+    el('window-summary').textContent =
+      'Of ' +
+      d.attempts +
+      ' starts, ' +
+      d.matched +
+      ' ran the full ' +
+      h / 20 +
+      ' seconds in both copies. The shield line lost fewer people in ' +
+      d.fewer_lost +
+      ', more in ' +
+      d.more_lost +
+      ' and the same number in ' +
+      equal +
+      '. ' +
+      (scope.value === 'single'
+        ? 'Only the line under observation could use the new defense. Other troops could still react to it.'
+        : 'Another formation also used the new defense in ' +
+          d.also_active +
+          ' of the completed comparisons.');
+    table(
+      'window-stats',
+      ['Per formation', 'Earlier rules', 'With defense'],
+      [
+        ['People lost', 'losses'],
+        ['Opponents killed', 'kills'],
+        ['Distance from start', 'metres', 1, ' m'],
+        ['Time under pressure', 'pressure', 20, ' s'],
+        ['Changes of action', 'changes'],
+      ].map(([label, key, scale = 1, suffix = '']) => [
+        label,
+        ...['before', 'after'].map((a) => (d[a + '_' + key] / scale).toFixed(1) + suffix),
+      ]),
+    );
+    const cards = comp.cases
+      .filter(
+        (x) => x.horizon === h && (range.value === 'all' || x.distance < 12 === (range.value === 'near')),
+      )
+      .map((row) => {
+        const game = byKey(row.game),
+          setup = JSON.parse(game.setup);
+        const formation = setup.formations.find((f) => f.id === row.unit);
+        const card = node('article', null, 'card');
+        card.append(
+          node('h3', formation.name + ' · ' + clock(row.tick)),
+          node(
+            'p',
+            'The Contested Ridge · ' +
+              game.seed +
+              ' · ' +
+              row.living +
+              ' at the start · Contact at ' +
+              row.distance.toFixed(1) +
+              ' m',
+            'hint',
+          ),
+        );
+        for (const a of ['before', 'after']) {
+          const text =
+            (a === 'before' ? 'Earlier rules' : 'With defense') +
+            ' · ' +
+            row[a + '_losses'] +
+            ' lost, ' +
+            row[a + '_kills'] +
+            ' opponents killed, ' +
+            row[a + '_metres'].toFixed(1) +
+            ' m from the start.';
+          card.append(node('p', text));
+        }
+        return card;
+      });
+    el('window-cases').replaceChildren(...cards);
+  }
+  scope.onchange = horizon.onchange = range.onchange = update;
+  update();
+}
 function render() {
+  if (field.field === 'profiles-v5') {
+    el('notice').textContent =
+      'Field trial. Shield troops can now fight back when they cannot pull clear. A line that stops to defend itself can take more losses.';
+    el('notice').hidden = false;
+  }
   if (field.field === 'profiles-v4') {
     el('notice').textContent =
       'New field trial. Replacements can move up and take over. A shield line can still get stuck trying to recover under attack.';
@@ -635,9 +728,9 @@ function render() {
   el('proof').textContent =
     'Suppress only the answering cover order. At tick ' +
     p.t +
-    ' the two left archer formations are ' +
+    ', the archers’ positions in the two replays differ by ' +
     p.metres.toFixed(2) +
-    ' m apart. The ordered archers fired ' +
+    ' m. With the cover order they fired ' +
     p.spent[0] +
     ' shots for ' +
     p.kills[0] +
@@ -647,6 +740,7 @@ function render() {
     control.stop +
     '.';
   executionCases();
+  recoveryComparison();
   const league = data.phase === 'league';
   el('league-title').textContent = league ? 'Ten pairings, four seeds, both sides' : 'First six matches';
   el('league-text').textContent =
@@ -661,6 +755,21 @@ function render() {
     ' draws. ' +
     (league ? 'Each pairing played eight times. The first six games are included once. ' : '') +
     'Treat these as tests of behavior on one field. Reserve time is the median first release. Arrivals exclude formations already on the objective. A missed move never entered before its order ended.';
+  const revisions = scores.revisions;
+  if (revisions?.missed) {
+    el('revisions').hidden = false;
+    el('revisions').textContent =
+      'Of ' +
+      revisions.missed +
+      ' missed moves, ' +
+      revisions.changed +
+      ' were replaced by new orders. Under the very next order, ' +
+      revisions.next_entry +
+      ' formations entered the same objective with the same commander. ' +
+      revisions.next_sustained +
+      ' held enough people there for a full second within the original time limit. ' +
+      'These later arrivals stay separate from the original orders.';
+  }
   const entries = Object.entries(scores.styles);
   table(
     'scorecard',

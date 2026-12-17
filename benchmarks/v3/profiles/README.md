@@ -27,6 +27,33 @@ In [four automated map tests](v4/map-samples.jsonl), 3,000 individually simulate
 
 The optional `tools/profiles/frozen.py` runs one development block with the selected #139 weights on seed 8952000. All five opponents occupy each seat once. It calls the existing sampler and greedy learner evaluation. It cannot train or select weights. The [v4 development block](v4/frozen.json) with `mixed-100` SHA-256 `2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd` took 541 General and 483 commander choices. The pair won four of ten, splitting each matchup except Daring, which won both times. Daring ran up a 120–0 score in one seat. This is a failure to investigate. One seed cannot establish comparative strength. Keep these observations outside the 80-game schedule and sealed benchmarks.
 
+## Why the stationary defence stayed in review
+
+[Field v5](v5/field.json) at `7a71a4d` includes Gemini’s #138. It was tested separately from the published live map. Daring took [all six Ridge starts](v5/initial.csv), compared with three in v4. All twelve initial and transfer battles [reproduced after a restart](v5/verified.csv) and [with the army listings exchanged](v5/listings.json). The [equipment and drill controls](v5/roles.jsonl), [counterplay](v5/ordinary.json) and [dispatch intervention](v5/causality.json) still worked. Of 12 relief attempts, [six completed](v5/handover.json), four were superseded, one detached and one ran out of time. [Rapid switches between guarding and recovery](v5/fields.csv) across the eight mixed games rose from 128 to 174. No additional strength league ran on this rejected field.
+
+The [13 missed deployments and transfers](v5/initial-moves.csv) on the Ridge all received a revised order. Eleven subsequently entered the objective under the same commander and ten stayed for a second in time. The remaining two were already fighting. The original receipts retain their misses. The following order has its own entry, engagement and sustained presence fields.
+
+The [144 paired starts](v5/withdrawals.csv) come from the original six Ridge and two Crossing games. The instant of enrolment uses only current facts. A shielded infantry formation has been withdrawing for 119 ticks, still feels pressure and took a hit within 45 ticks. Resume the exact state on either field and follow it across changes of intent. [Both armies](v5/withdrawals.json) can respond in the first test. In a [separate control](v5/withdrawals-single.json), only the enrolled formation can use the new response. This uses a temporary copy of the source. Eight identical continuations per test reproduce the original result. Starts may overlap, so these means describe windows, not independent games or unique casualties.
+
+| Rules enabled after the fork | Full 24 seconds | Ended early | More lost | Fewer lost | Same | Mean losses v4 → v5 | Mean kills v4 → v5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Both armies | 134 | 10 | 92 | 30 | 12 | 15.14 → 21.66 | 1.30 → 5.76 |
+| Just this formation | 136 | 8 | 84 | 39 | 13 | 15.12 → 21.61 | 1.28 → 5.32 |
+
+Other formations also responded in 125 of the 134 full windows in the first test, zero in the second. In the [single-formation results](v5/withdrawals-single.csv), switching actions increased from 3.48 to 6.25 times per complete window. In an exploratory split by initial visible distance, the 64 starts at 12 m or farther lost 19.33 instead of 15.25 and averaged 0.47 kills instead of 0.64. In 72 closer starts the cost was 23.64 instead of 15.00, with 9.64 kills instead of 1.85.
+
+For example, on Ridge 18100000 with Daring on A, the centre spears at tick 1211 moved 7.64 m and lost 28 over the next twelve seconds in v4. With just their reply enabled they moved 1.57 m and lost 44. Neither dealt damage. At tick 2822 the next spear formation in close combat lost 27 instead of 18 but killed 16 instead of zero. The useful close response is worth preserving. At range the next candidate should keep moving out of danger.
+
+Recreate the fixed starts on the matching field after the twelve-game checks below. Use the same probe source for both runs. Keep separate output folders.
+
+```sh
+node --import tsx tools/profiles/withdrawal.ts "$out/windows"
+python3 -B tools/profiles/windows.py "$out/windows" "$out"
+python3 -B tools/profiles/isolate.py "$out/single"
+python3 -B tools/profiles/windows.py "$out/single" "$out" --reference "$out/windows"
+python3 -B tools/profiles/test_qualify.py
+```
+
 ## Reproduce
 
 Run from the revision containing the tools and matching runtime. Check `field.json` against the recorded rules hash before comparing. Use a fresh output directory per runtime. Reuse the initial six in that same directory. The `listing` phase runs the roster controls on all twelve fixtures. Inspect the initial gate and fix execution failures before running the remaining league fixtures.

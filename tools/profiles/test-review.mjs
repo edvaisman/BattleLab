@@ -91,6 +91,34 @@ for (const engine of [chromium, webkit]) {
           await press('#cases button >> nth=1');
           assert(!/undefined|NaN/.test(await p.textContent('#event')));
         }
+        const checks = await p.evaluate(() => {
+          const data = JSON.parse(document.getElementById('report').textContent);
+          return { scopes: data.withdrawal.map((x) => x.scope), missed: data.aggregate.revisions?.missed };
+        });
+        if (checks.missed) {
+          assert.match(await p.innerText('#revisions'), new RegExp('Of ' + checks.missed + ' missed moves'));
+        }
+        assert.equal(await p.isVisible('#withdrawal'), checks.scopes.length > 0);
+        for (const scope of checks.scopes) {
+          await p.selectOption('#scope', scope);
+          for (const horizon of ['480', '240']) {
+            await p.selectOption('#horizon', horizon);
+            assert.match(
+              await p.textContent('#window-summary'),
+              new RegExp('full ' + Number(horizon) / 20 + ' seconds'),
+            );
+            assert.equal(await p.locator('#window-cases article').count(), 2);
+            for (const k of ['far', 'near']) {
+              await p.selectOption('#range', k);
+              assert.equal(await p.locator('#window-cases article').count(), 1);
+              assert(!/undefined|NaN/.test(await p.textContent('#withdrawal')));
+            }
+            await p.selectOption('#range', 'all');
+            assert.equal(await p.locator('#window-stats tbody tr').count(), 5);
+            assert(!/undefined|NaN/.test(await p.textContent('#withdrawal')));
+            if (scope === 'single') assert.match(await p.innerText('#window-summary'), /Only the line/);
+          }
+        }
         if (count === 86) {
           assert.equal(await p.locator('#contrasts button').count(), 10);
           await press('#contrasts button:last-child >> nth=0');

@@ -1,0 +1,1270 @@
+{
+  "seed": 18100002,
+  "setup": "9f25844b73f03127",
+  "ordinary": "acd2c5a70dfb1239",
+  "through1300": "fd2368bd1d0b07f4",
+  "records": [
+    {
+      "tick": 20,
+      "side": 1,
+      "unit": "side1_6",
+      "plan": "reinforce",
+      "focus": 1,
+      "goal": "Center · Release warden reserve · initial deployment",
+      "orders": [
+        {
+          "i": 15,
+          "role": "outrider",
+          "slot": 0,
+          "duty": "continue",
+          "tactic": "sweep",
+          "task": "wing",
+          "method": "screen",
+          "mate": 10,
+          "target": [
+            -24.000000000000007,
+            -8.96
+          ],
+          "reason": "Left · Harass the open flank with mounted fire",
+          "inside": 0
+        },
+        {
+          "i": 17,
+          "role": "warden",
+          "slot": 0,
+          "duty": "continue",
+          "tactic": "sweep",
+          "task": "wing",
+          "method": "sweep",
+          "mate": 10,
+          "target": [
+            -13.97333333333334,
+            5.12
+          ],
+          "reason": "Left · Turn the open edge",
+          "inside": 0
+        },
+        {
+          "i": 19,
+          "role": "warden",
+          "slot": 1,
+          "duty": "reinforce",
+          "tactic": "combine",
+          "task": "wing",
+          "method": "push",
+          "mate": 11,
+          "target": [
+            11.093333333333334,
+            11.52
+          ],
+          "reason": "Center · Commit heavy cavalry on the open approach",
+          "inside": 0
+        },
+        {
+          "i": 11,
+          "role": "block",
+          "slot": 1,
+          "duty": "reinforce",
+          "tactic": "combine",
+          "task": "secure",
+          "method": "brace",
+          "mate": -1,
+          "target": [
+            -9.386666666666668,
+            3.84
+          ],
+          "reason": "Center · Shield the approach",
+          "inside": 0
+        },
+        {
+          "i": 14,
+          "role": "relay",
+          "slot": 1,
+          "duty": "reinforce",
+          "tactic": "combine",
+          "task": "support",
+          "method": "cover",
+          "mate": 11,
+          "target": [
+            0,
+            -28.16
+          ],
+          "reason": "Center · Cover from behind the line",
+          "inside": 0
+        },
+        {
+          "i": 16,
+          "role": "outrider",
+          "slot": 2,
+          "duty": "continue",
+          "tactic": "sweep",
+          "task": "wing",
+          "method": "screen",
+          "mate": 12,
+          "target": [
+            39.040000000000006,
+            -8.96
+          ],
+          "reason": "Right · Harass the open flank with mounted fire",
+          "inside": 0
+        }
+      ],
+      "receiver": {
+        "i": 15,
+        "role": "outrider",
+        "slot": 0,
+        "duty": "continue",
+        "tactic": "sweep",
+        "task": "wing",
+        "method": "screen",
+        "mate": 10,
+        "target": [
+          -24.000000000000007,
+          -8.96
+        ],
+        "reason": "Left · Harass the open flank with mounted fire",
+        "inside": 0
+      },
+      "commander": {
+        "slot": 0,
+        "duty": "continue",
+        "members": [
+          10,
+          13,
+          15,
+          17
+        ],
+        "tactic": "sweep",
+        "goal": "Move the wing while the center holds",
+        "accepted": 2,
+        "choices": 6
+      },
+      "first": 25,
+      "peak": {
+        "t": 750,
+        "gap": 32.82821424461417,
+        "fired": -45,
+        "lossesInflicted": 0,
+        "inside": 0
+      },
+      "samples": [
+        {
+          "tick": 20,
+          "delivered": {
+            "x": -167.3747509765625,
+            "z": -132.4739845275879,
+            "fired": 0,
+            "kills": 0,
+            "inside": 0
+          },
+          "omitted": {
+            "x": -167.3747509765625,
+            "z": -132.4739845275879,
+            "fired": 0,
+            "kills": 0,
+            "inside": 0
+          }
+        },
+        {
+          "tick": 676,
+          "delivered": {
+            "x": -94.83191352844239,
+            "z": -43.991873569488526,
+            "fired": 14,
+            "kills": 0,
+            "inside": 0
+          },
+          "omitted": {
+            "x": -107.5579898071289,
+            "z": -24.14843066215515,
+            "fired": 19,
+            "kills": 0,
+            "inside": 0
+          }
+        },
+        {
+          "tick": 720,
+          "delivered": {
+            "x": -95.43586986541749,
+            "z": -43.304574737548826,
+            "fired": 16,
+            "kills": 0,
+            "inside": 0
+          },
+          "omitted": {
+            "x": -108.71779022216796,
+            "z": -15.180441541671753,
+            "fired": 44,
+            "kills": 0,
+            "inside": 0
+          }
+        },
+        {
+          "tick": 1300,
+          "delivered": {
+            "x": -103.90660716577904,
+            "z": -38.596999001257196,
+            "fired": 247,
+            "kills": 1,
+            "inside": 0
+          },
+          "omitted": {
+            "x": -105.3028950546727,
+            "z": -17.997723372972974,
+            "fired": 366,
+            "kills": 7,
+            "inside": 0
+          }
+        }
+      ],
+      "gapAtObservation": 23.57361329681021,
+      "firstShotDifference": 536,
+      "firstKillDifference": 981,
+      "nextReview": {
+        "tick": 720,
+        "side": 0,
+        "plan": "protect",
+        "focus": 0,
+        "goal": "Left · Hold with support · contact seen at 676, received at 700",
+        "available": {
+          "input": "437c57a01d669d56",
+          "contact": {
+            "observed": 676,
+            "received": 700,
+            "source": 5,
+            "engaged": true,
+            "x": -85.2,
+            "z": -25.38,
+            "role": "unknown",
+            "flag": 15
+          },
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 7660,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "protect",
+            0,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "recipients": [
+          {
+            "i": 0,
+            "role": "block",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "secure",
+            "method": "brace",
+            "mate": -1,
+            "target": [
+              -39.57333333333334,
+              26.88
+            ],
+            "reason": "Left · Brace shield line on the near edge",
+            "inside": 0
+          },
+          {
+            "i": 3,
+            "role": "relay",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "support",
+            "method": "cover",
+            "mate": 0,
+            "target": [
+              -32.53333333333334,
+              48.64
+            ],
+            "reason": "Left · Cover from behind the line",
+            "inside": 0
+          },
+          {
+            "i": 5,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "screen",
+            "mate": 0,
+            "target": [
+              -24.53333333333334,
+              26.88
+            ],
+            "reason": "Left · Screen the defensive flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 7,
+            "role": "warden",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "anchor",
+            "mate": 0,
+            "target": [
+              -15.89333333333334,
+              33.28
+            ],
+            "reason": "Left · Hold flank for counter-charge",
+            "inside": 12
+          }
+        ]
+      },
+      "ifOmitted": {
+        "tick": 720,
+        "side": 0,
+        "plan": "reinforce",
+        "focus": 0,
+        "goal": "Left · Release block reserve · contact seen at 676, received at 700",
+        "available": {
+          "input": "76bea2a38c96dff7",
+          "contact": {
+            "observed": 676,
+            "received": 700,
+            "source": 5,
+            "engaged": true,
+            "x": -96.71,
+            "z": -11.11,
+            "role": "unknown",
+            "flag": 15
+          },
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 7660,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "reinforce",
+            0,
+            [
+              [
+                8,
+                0
+              ]
+            ]
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": [
+            {
+              "unit": 8,
+              "from": -1,
+              "to": 0,
+              "eta": 852,
+              "distance": 107.82,
+              "window": 7660,
+              "pace": 3.25,
+              "energy": 0.68,
+              "cohesion": 0.71,
+              "stress": 0
+            }
+          ]
+        },
+        "recipients": [
+          {
+            "i": 8,
+            "role": "block",
+            "slot": 0,
+            "duty": "reinforce",
+            "tactic": "combine",
+            "task": "secure",
+            "method": "brace",
+            "mate": -1,
+            "target": [
+              -17.74933333333334,
+              -3.84
+            ],
+            "reason": "Left · Shield the approach",
+            "inside": 0
+          }
+        ]
+      },
+      "alternativeDigest": "01bfdcf1db9cd1fe",
+      "effect": {
+        "tick": 20,
+        "i": 15,
+        "side": 1,
+        "inside": 0,
+        "x": -167.3747509765625,
+        "z": -132.4739845275879,
+        "initial": 100,
+        "stock": 1200,
+        "kills": 0,
+        "contacts": 0,
+        "end": 820,
+        "stop": "superseded",
+        "delta": 121.58282252707004,
+        "fired": 29,
+        "gains": 0,
+        "lost": 0,
+        "moved": 30,
+        "engaged": 536
+      }
+    },
+    {
+      "tick": 720,
+      "side": 0,
+      "unit": "side0_6",
+      "plan": "protect",
+      "focus": 0,
+      "goal": "Left · Hold with support · contact seen at 676, received at 700",
+      "orders": [
+        {
+          "i": 0,
+          "role": "block",
+          "slot": 0,
+          "duty": "protect",
+          "tactic": "near",
+          "task": "secure",
+          "method": "brace",
+          "mate": -1,
+          "target": [
+            -39.57333333333334,
+            26.88
+          ],
+          "reason": "Left · Brace shield line on the near edge",
+          "inside": 0
+        },
+        {
+          "i": 3,
+          "role": "relay",
+          "slot": 0,
+          "duty": "protect",
+          "tactic": "near",
+          "task": "support",
+          "method": "cover",
+          "mate": 0,
+          "target": [
+            -32.53333333333334,
+            48.64
+          ],
+          "reason": "Left · Cover from behind the line",
+          "inside": 0
+        },
+        {
+          "i": 5,
+          "role": "outrider",
+          "slot": 0,
+          "duty": "protect",
+          "tactic": "near",
+          "task": "wing",
+          "method": "screen",
+          "mate": 0,
+          "target": [
+            -24.53333333333334,
+            26.88
+          ],
+          "reason": "Left · Screen the defensive flank with mounted fire",
+          "inside": 0
+        },
+        {
+          "i": 7,
+          "role": "warden",
+          "slot": 0,
+          "duty": "protect",
+          "tactic": "near",
+          "task": "wing",
+          "method": "anchor",
+          "mate": 0,
+          "target": [
+            -15.89333333333334,
+            33.28
+          ],
+          "reason": "Left · Hold flank for counter-charge",
+          "inside": 12
+        }
+      ],
+      "receiver": {
+        "i": 5,
+        "role": "outrider",
+        "slot": 0,
+        "duty": "protect",
+        "tactic": "near",
+        "task": "wing",
+        "method": "screen",
+        "mate": 0,
+        "target": [
+          -24.53333333333334,
+          26.88
+        ],
+        "reason": "Left · Screen the defensive flank with mounted fire",
+        "inside": 0
+      },
+      "commander": {
+        "slot": 0,
+        "duty": "protect",
+        "members": [
+          0,
+          3,
+          5,
+          7
+        ],
+        "tactic": "near",
+        "goal": "Hold the near edge",
+        "accepted": 4,
+        "choices": 4
+      },
+      "first": 725,
+      "peak": {
+        "t": 1300,
+        "gap": 1.4917783878970114,
+        "fired": -10,
+        "lossesInflicted": 0,
+        "inside": 0
+      },
+      "samples": [
+        {
+          "tick": 720,
+          "delivered": {
+            "x": -82.07510124206543,
+            "z": 33.42976662635803,
+            "fired": 8,
+            "kills": 0,
+            "inside": 0
+          },
+          "omitted": {
+            "x": -82.07510124206543,
+            "z": 33.42976662635803,
+            "fired": 8,
+            "kills": 0,
+            "inside": 0
+          }
+        },
+        {
+          "tick": 796,
+          "delivered": {
+            "x": -84.06508995056153,
+            "z": 27.935269479751586,
+            "fired": 18,
+            "kills": 0,
+            "inside": 2
+          },
+          "omitted": {
+            "x": -84.06460521697998,
+            "z": 27.904831380844115,
+            "fired": 18,
+            "kills": 0,
+            "inside": 2
+          }
+        },
+        {
+          "tick": 820,
+          "delivered": {
+            "x": -84.68762218475342,
+            "z": 27.857712240219115,
+            "fired": 20,
+            "kills": 0,
+            "inside": 2
+          },
+          "omitted": {
+            "x": -84.68608211517333,
+            "z": 27.83696738243103,
+            "fired": 20,
+            "kills": 0,
+            "inside": 2
+          }
+        },
+        {
+          "tick": 1300,
+          "delivered": {
+            "x": -80.12502227783203,
+            "z": 14.322097758650779,
+            "fired": 350,
+            "kills": 8,
+            "inside": 24
+          },
+          "omitted": {
+            "x": -80.13699236783114,
+            "z": 15.813828121532094,
+            "fired": 360,
+            "kills": 8,
+            "inside": 24
+          }
+        }
+      ],
+      "gapAtObservation": 0.030441958408519883,
+      "firstShotDifference": 960,
+      "firstKillDifference": 1100,
+      "nextReview": {
+        "tick": 820,
+        "side": 1,
+        "plan": "protect",
+        "focus": 0,
+        "goal": "Left · Hold with support · contact seen at 796, received at 820",
+        "available": {
+          "input": "136923ed059926a2",
+          "contact": {
+            "observed": 796,
+            "received": 820,
+            "source": 15,
+            "engaged": true,
+            "x": -91.6,
+            "z": 11.11,
+            "role": "unknown",
+            "flag": 5
+          },
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 7560,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "protect",
+            0,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "recipients": [
+          {
+            "i": 10,
+            "role": "block",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "secure",
+            "method": "brace",
+            "mate": -1,
+            "target": [
+              -39.57333333333334,
+              -26.88
+            ],
+            "reason": "Left · Brace shield line on the near edge",
+            "inside": 41
+          },
+          {
+            "i": 13,
+            "role": "relay",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "support",
+            "method": "cover",
+            "mate": 10,
+            "target": [
+              -32.53333333333334,
+              -48.64
+            ],
+            "reason": "Left · Cover from behind the line",
+            "inside": 0
+          },
+          {
+            "i": 15,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "screen",
+            "mate": 10,
+            "target": [
+              -24.53333333333334,
+              -26.88
+            ],
+            "reason": "Left · Screen the defensive flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 17,
+            "role": "warden",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "anchor",
+            "mate": 10,
+            "target": [
+              -15.89333333333334,
+              -33.28
+            ],
+            "reason": "Left · Hold flank for counter-charge",
+            "inside": 25
+          }
+        ]
+      },
+      "ifOmitted": {
+        "tick": 820,
+        "side": 1,
+        "plan": "protect",
+        "focus": 0,
+        "goal": "Left · Hold with support · contact seen at 796, received at 820",
+        "available": {
+          "input": "a276a5798f82e5ad",
+          "contact": {
+            "observed": 796,
+            "received": 820,
+            "source": 15,
+            "engaged": true,
+            "x": -91.6,
+            "z": 11.09,
+            "role": "unknown",
+            "flag": 5
+          },
+          "messages": [],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 0,
+              "arrivalWindow": 7560,
+              "minimum": 300
+            },
+            "held": 0
+          },
+          "choice": [
+            "protect",
+            0,
+            []
+          ],
+          "noReports": [
+            "continue",
+            -1,
+            []
+          ],
+          "noSight": [
+            "continue",
+            -1,
+            []
+          ],
+          "eta": []
+        },
+        "recipients": [
+          {
+            "i": 10,
+            "role": "block",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "secure",
+            "method": "brace",
+            "mate": -1,
+            "target": [
+              -39.57333333333334,
+              -26.88
+            ],
+            "reason": "Left · Brace shield line on the near edge",
+            "inside": 41
+          },
+          {
+            "i": 13,
+            "role": "relay",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "support",
+            "method": "cover",
+            "mate": 10,
+            "target": [
+              -32.53333333333334,
+              -48.64
+            ],
+            "reason": "Left · Cover from behind the line",
+            "inside": 0
+          },
+          {
+            "i": 15,
+            "role": "outrider",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "screen",
+            "mate": 10,
+            "target": [
+              -24.53333333333334,
+              -26.88
+            ],
+            "reason": "Left · Screen the defensive flank with mounted fire",
+            "inside": 0
+          },
+          {
+            "i": 17,
+            "role": "warden",
+            "slot": 0,
+            "duty": "protect",
+            "tactic": "near",
+            "task": "wing",
+            "method": "anchor",
+            "mate": 10,
+            "target": [
+              -15.89333333333334,
+              -33.28
+            ],
+            "reason": "Left · Hold flank for counter-charge",
+            "inside": 25
+          }
+        ]
+      },
+      "alternativeDigest": "cd7392c6763d9946",
+      "effect": {
+        "tick": 720,
+        "i": 5,
+        "side": 0,
+        "inside": 0,
+        "x": -82.07510124206543,
+        "z": 33.42976662635803,
+        "initial": 100,
+        "stock": 1192,
+        "kills": 0,
+        "contacts": 8,
+        "end": 1420,
+        "stop": "superseded",
+        "delta": 31.051664111900028,
+        "fired": 405,
+        "gains": 11,
+        "lost": 0,
+        "entry": 723,
+        "moved": 730,
+        "engaged": 752,
+        "arrived": 1065
+      }
+    },
+    {
+      "tick": 820,
+      "side": 1,
+      "unit": "side1_8",
+      "plan": "protect",
+      "focus": 0,
+      "goal": "Left · Hold with support · contact seen at 796, received at 820",
+      "orders": [
+        {
+          "i": 10,
+          "role": "block",
+          "slot": 0,
+          "duty": "protect",
+          "tactic": "near",
+          "task": "secure",
+          "method": "brace",
+          "mate": -1,
+          "target": [
+            -39.57333333333334,
+            -26.88
+          ],
+          "reason": "Left · Brace shield line on the near edge",
+          "inside": 41
+        },
+        {
+          "i": 13,
+          "role": "relay",
+          "slot": 0,
+          "duty": "protect",
+          "tactic": "near",
+          "task": "support",
+          "method": "cover",
+          "mate": 10,
+          "target": [
+            -32.53333333333334,
+            -48.64
+          ],
+          "reason": "Left · Cover from behind the line",
+          "inside": 0
+        },
+        {
+          "i": 15,
+          "role": "outrider",
+          "slot": 0,
+          "duty": "protect",
+          "tactic": "near",
+          "task": "wing",
+          "method": "screen",
+          "mate": 10,
+          "target": [
+            -24.53333333333334,
+            -26.88
+          ],
+          "reason": "Left · Screen the defensive flank with mounted fire",
+          "inside": 0
+        },
+        {
+          "i": 17,
+          "role": "warden",
+          "slot": 0,
+          "duty": "protect",
+          "tactic": "near",
+          "task": "wing",
+          "method": "anchor",
+          "mate": 10,
+          "target": [
+            -15.89333333333334,
+            -33.28
+          ],
+          "reason": "Left · Hold flank for counter-charge",
+          "inside": 25
+        }
+      ],
+      "receiver": {
+        "i": 17,
+        "role": "warden",
+        "slot": 0,
+        "duty": "protect",
+        "tactic": "near",
+        "task": "wing",
+        "method": "anchor",
+        "mate": 10,
+        "target": [
+          -15.89333333333334,
+          -33.28
+        ],
+        "reason": "Left · Hold flank for counter-charge",
+        "inside": 25
+      },
+      "commander": {
+        "slot": 0,
+        "duty": "protect",
+        "members": [
+          10,
+          13,
+          15,
+          17
+        ],
+        "tactic": "near",
+        "goal": "Hold the near edge",
+        "accepted": 4,
+        "choices": 4
+      },
+      "first": 825,
+      "peak": {
+        "t": 1300,
+        "gap": 7.919796268677526,
+        "fired": 0,
+        "lossesInflicted": 0,
+        "inside": 13
+      },
+      "samples": [
+        {
+          "tick": 820,
+          "delivered": {
+            "x": -55.42961502075195,
+            "z": -42.056364917755126,
+            "fired": 0,
+            "kills": 0,
+            "inside": 27
+          },
+          "omitted": {
+            "x": -55.42961502075195,
+            "z": -42.056364917755126,
+            "fired": 0,
+            "kills": 0,
+            "inside": 27
+          }
+        },
+        {
+          "tick": 1074,
+          "delivered": {
+            "x": -46.6926018851144,
+            "z": -21.874563999321996,
+            "fired": 0,
+            "kills": 0,
+            "inside": 92
+          },
+          "omitted": {
+            "x": -45.905248602231346,
+            "z": -22.127393237625558,
+            "fired": 0,
+            "kills": 0,
+            "inside": 93
+          }
+        },
+        {
+          "tick": 1120,
+          "delivered": {
+            "x": -45.65040101607641,
+            "z": -22.45460706949234,
+            "fired": 0,
+            "kills": 0,
+            "inside": 87
+          },
+          "omitted": {
+            "x": -44.78282683523078,
+            "z": -24.00112973765323,
+            "fired": 0,
+            "kills": 0,
+            "inside": 93
+          }
+        },
+        {
+          "tick": 1300,
+          "delivered": {
+            "x": -39.913109170629625,
+            "z": -30.32797475571328,
+            "fired": 0,
+            "kills": 0,
+            "inside": 90
+          },
+          "omitted": {
+            "x": -47.514608563874894,
+            "z": -32.55067129637066,
+            "fired": 0,
+            "kills": 0,
+            "inside": 77
+          }
+        }
+      ],
+      "gapAtObservation": 0.826950914993073,
+      "nextReview": {
+        "tick": 1120,
+        "side": 0,
+        "plan": "press",
+        "focus": 2,
+        "goal": "Right · Press the objective · score deficit",
+        "available": {
+          "input": "57aa14e30b15346b",
+          "contact": {
+            "observed": 1074,
+            "received": 1100,
+            "source": 3,
+            "engaged": false,
+            "x": -23.02,
+            "z": -3.78,
+            "role": "unknown",
+            "flag": 17
+          },
+          "messages": [
+            {
+              "source": 7,
+              "observed": 1000,
+              "arrives": 1020,
+              "x": -15.89333333333334,
+              "z": 33.28,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 99,
+              "losses": 1,
+              "eventTick": 998
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 97,
+              "arrivalWindow": 7163,
+              "minimum": 296
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            2,
+            []
+          ],
+          "noReports": [
+            "press",
+            0,
+            []
+          ],
+          "noSight": [
+            "press",
+            2,
+            []
+          ],
+          "noDispatch": [
+            "press",
+            0,
+            []
+          ],
+          "eta": []
+        },
+        "recipients": [
+          {
+            "i": 2,
+            "role": "block",
+            "slot": 2,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "secure",
+            "method": "push",
+            "mate": -1,
+            "target": [
+              23.893333333333338,
+              -16
+            ],
+            "reason": "Right · Advance on the objective",
+            "inside": 183
+          }
+        ]
+      },
+      "ifOmitted": {
+        "tick": 1120,
+        "side": 0,
+        "plan": "press",
+        "focus": 2,
+        "goal": "Right · Press the objective · score deficit",
+        "available": {
+          "input": "9e1f344b94930758",
+          "contact": {
+            "observed": 1074,
+            "received": 1100,
+            "source": 3,
+            "engaged": false,
+            "x": -23.58,
+            "z": -2.84,
+            "role": "unknown",
+            "flag": 17
+          },
+          "messages": [
+            {
+              "source": 7,
+              "observed": 1000,
+              "arrives": 1020,
+              "x": -15.89333333333334,
+              "z": 33.28,
+              "post": 0,
+              "cause": "pressure",
+              "strength": 99,
+              "losses": 1,
+              "eventTick": 997
+            }
+          ],
+          "public": {
+            "leader": "neither",
+            "claims": [
+              0,
+              0
+            ],
+            "contest": {
+              "own": 0,
+              "other": 69,
+              "arrivalWindow": 7191,
+              "minimum": 296
+            },
+            "held": 0
+          },
+          "choice": [
+            "press",
+            2,
+            []
+          ],
+          "noReports": [
+            "press",
+            0,
+            []
+          ],
+          "noSight": [
+            "press",
+            2,
+            []
+          ],
+          "noDispatch": [
+            "press",
+            0,
+            []
+          ],
+          "eta": []
+        },
+        "recipients": [
+          {
+            "i": 2,
+            "role": "block",
+            "slot": 2,
+            "duty": "press",
+            "tactic": "drive",
+            "task": "secure",
+            "method": "push",
+            "mate": -1,
+            "target": [
+              23.893333333333338,
+              -16
+            ],
+            "reason": "Right · Advance on the objective",
+            "inside": 183
+          }
+        ]
+      },
+      "alternativeDigest": "8f80fe1c6d7f8bd5",
+      "effect": {
+        "tick": 820,
+        "i": 17,
+        "side": 1,
+        "inside": 25,
+        "x": -55.42961502075195,
+        "z": -42.056364917755126,
+        "initial": 100,
+        "stock": 0,
+        "kills": 0,
+        "contacts": 0,
+        "end": 2620,
+        "stop": "superseded",
+        "delta": 38.39624607103475,
+        "fired": 0,
+        "gains": 0,
+        "lost": 26,
+        "moved": 835,
+        "engaged": 838
+      }
+    }
+  ]
+}

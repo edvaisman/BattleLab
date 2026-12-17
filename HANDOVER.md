@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Decision after the fixed-window tests · 17 December 2026
+
+Keep the published profile battle on v4 while evaluating a moving withdrawal. [The v5 panel test](benchmarks/v3/profiles/README.md#why-the-stationary-defence-stayed-in-review) found a real close response and a harmful pause in the open. In the isolated test 84 of 136 complete windows lost more people. At 12 m or farther the mean loss rose from 15.25 to 19.33 with no gain in kills. The following order now has a separate travel record, so a revised order can no longer be mistaken for a formation that never arrived. All earlier receipts stay in the ledger. See #140 for the next comparison.
+
 ## Shielded formations under fire · 17 December 2026
 
 New profile games use `profiles-v5`. Older share links and replays retain their own version. Gemini’s #138 gives a shield line a local reply if it is still being hit after six seconds trying to recover. It can fight back at close range, seek cover or raise shields. A relieved unit facing an enemy can also defend its post. Astra bound the twelve-second response window to an accepted movement leg. Assignment changes cancel it. Energy, contact, recent hits, shield rest, player orders, cavalry and passage priorities still apply. No new equipment, command capacity or source of sight is granted.
