@@ -16,7 +16,7 @@ export const CREDIT_BOARDS = [
 
 export const CREDIT_SEEDS = [17100000, 17100001, 17100002, 17100003] as const;
 
-export interface SampledPickEvent {
+export interface ChoiceEvent {
   side: ArmyId;
   slot: number;
   duty: string;
@@ -29,7 +29,7 @@ export interface CreditTickRecord {
   prePotential: number;
   postPotential: number;
   winner: number;
-  picks: SampledPickEvent[];
+  picks: ChoiceEvent[];
   forcedOpeningPicks: number;
 }
 
@@ -91,6 +91,13 @@ export interface CreditReconstruction {
     duplicationFactorSide0: number;
     duplicationFactorSide1: number;
   };
+  boundaries: {
+    compared: number;
+    maxError: number;
+    preFirstChanges: number;
+    preFirstAbsolute: number;
+    finalPrizes: number;
+  };
   firstExactDiff: {
     side: ArmyId;
     slot: number;
@@ -110,13 +117,25 @@ function round(n: number, digits = 6): number {
 
 /** Pure offline reconstructor comparing exact `rollout.ts` 20-tick credit
  * against boundary-closed attribution on the exact same tick stream. */
-export function reconstructCredit(records: CreditTickRecord[]): CreditReconstruction {
+export type CreditProbe = (
+  side: ArmyId,
+  slot: number,
+  current: readonly CreditTransition[],
+  closed: readonly CreditTransition[],
+) => void;
+export function reconstructCredit(records: CreditTickRecord[], probe?: CreditProbe): CreditReconstruction {
+  assert(records.length > 0, 'No observations');
+  const end = records.at(-1)!;
+  assert(end.winner >= 0 || end.tick % 20 === 0, 'Truncated record must end on a scored tick');
+  const boundaries = { compared: 0, maxError: 0, preFirstChanges: 0, preFirstAbsolute: 0, finalPrizes: 0 };
   type StreamState = {
     side: ArmyId;
     slot: number;
     firstTick: number;
     lastPotentialBeforeFirstPick: number;
     prePotentialAtFirstPick: number;
+    starts: number[];
+    previousScore: number[];
     current: CreditTransition[];
     closed: CreditTransition[];
   };
@@ -131,6 +150,13 @@ export function reconstructCredit(records: CreditTickRecord[]): CreditReconstruc
   let finalPotential = 0;
 
   for (const rec of records) {
+    assert(Number.isSafeInteger(rec.tick) && rec.tick > lastTick, 'Expected increasing ticks');
+    assert.equal(finalWinner, -1, 'Record after terminal prize');
+    assert([-1, 0, 1, 2].includes(rec.winner), 'Invalid winner');
+    assert(Number.isFinite(rec.prePotential) && Number.isFinite(rec.postPotential), 'Non-finite potential');
+    assert(!rec.picks.length || rec.tick % 20 === 0, 'Pick outside scoring cadence');
+    assert(Number.isSafeInteger(rec.forcedOpeningPicks) && rec.forcedOpeningPicks >= 0);
+    assert(!rec.forcedOpeningPicks || (!rec.picks.length && rec.tick === 20), 'Invalid forced opening');
     lastTick = rec.tick;
     finalWinner = rec.winner;
     finalPotential = rec.postPotential;
@@ -141,6 +167,15 @@ export function reconstructCredit(records: CreditTickRecord[]): CreditReconstruc
     // Process picks that occurred during this tick's review
     for (const pick of rec.picks) {
       const k = keyOf(pick.side, pick.slot);
+      assert(
+        [0, 1].includes(pick.side) &&
+          Number.isSafeInteger(pick.slot) &&
+          pick.slot >= -1 &&
+          Number.isSafeInteger(pick.optionsCount) &&
+          pick.optionsCount >= 2,
+        'Invalid choice',
+      );
+      assert(!pickedKeysThisTick.has(k), 'Duplicate choice at one decision');
       pickedKeysThisTick.add(k);
       const sign = pick.side === 0 ? 1 : -1;
       let st = streams.get(k);
@@ -151,6 +186,8 @@ export function reconstructCredit(records: CreditTickRecord[]): CreditReconstruc
           firstTick: rec.tick,
           lastPotentialBeforeFirstPick: last,
           prePotentialAtFirstPick: rec.prePotential,
+          starts: [],
+          previousScore: [],
           current: [],
           closed: [],
         };
@@ -162,6 +199,8 @@ export function reconstructCredit(records: CreditTickRecord[]): CreditReconstruc
           prevClosed.reward += sign * (rec.prePotential - last);
         }
       }
+      st.starts.push(rec.prePotential);
+      st.previousScore.push(last);
       st.current.push({ tick: rec.tick, choice: pick.choice, reward: 0 });
       st.closed.push({ tick: rec.tick, choice: pick.choice, reward: 0 });
     }
@@ -171,10 +210,10 @@ export function reconstructCredit(records: CreditTickRecord[]): CreditReconstruc
       const prize = rec.winner === 0 ? 1 : rec.winner === 1 ? -1 : 0;
       for (const [k, st] of streams.entries()) {
         const sign = st.side === 0 ? 1 : -1;
-        // Current rollout.ts: credits full (postPotential - last + prize) to path.at(-1)
+        // Original interval mode: credits full (postPotential - last + prize) to path.at(-1)
         st.current.at(-1)!.reward += sign * (rec.postPotential - last + prize);
 
-        // Boundary-closed: if this slot sampled on this tick, previous action already got (prePotential - last),
+        // Boundary-closed: if this slot chose on this tick, previous action already got (prePotential - last),
         // so the newly pushed action gets only (postPotential - prePotential + prize).
         if (pickedKeysThisTick.has(k)) {
           st.closed.at(-1)!.reward += sign * (rec.postPotential - rec.prePotential + prize);
@@ -212,6 +251,18 @@ export function reconstructCredit(records: CreditTickRecord[]): CreditReconstruc
     for (let i = 0; i < n; i++) {
       const rc = st.current[i].reward;
       const rb = st.closed[i].reward;
+      // Independent identity. A role owns the change until its own next
+      // action, even when other commanders review in the interim. Award
+      // the prize once on the terminal action of each open stream.
+      const lastChoice = i + 1 === n;
+      const finish = finalPotential + finalPrize;
+      const wantClosed = sign * ((lastChoice ? finish : st.starts[i + 1]) - st.starts[i]);
+      const wantCurrent = sign * ((lastChoice ? finish : st.previousScore[i + 1]) - st.previousScore[i]);
+      const discrepancy = Math.max(Math.abs(wantClosed - rb), Math.abs(wantCurrent - rc));
+      assert(discrepancy < 1e-10, 'Wrong credit on an individual choice');
+      boundaries.compared++;
+      boundaries.maxError = Math.max(boundaries.maxError, discrepancy);
+      if (lastChoice && finalPrize !== 0) boundaries.finalPrizes++;
       currentSum += rc;
       closedSum += rb;
       const shift = rc - rb;
@@ -254,6 +305,10 @@ export function reconstructCredit(records: CreditTickRecord[]): CreditReconstruc
     const expectedClosedSum = sign * (finalPotential - st.prePotentialAtFirstPick + finalPrize);
     const preFirstActionBleed = sign * (st.prePotentialAtFirstPick - st.lastPotentialBeforeFirstPick);
 
+    if (Math.abs(preFirstActionBleed) > 1e-12) boundaries.preFirstChanges++;
+    boundaries.preFirstAbsolute += Math.abs(preFirstActionBleed);
+    assert(Math.abs(sumSignedShift - preFirstActionBleed) < 1e-9, 'Unexplained lifetime credit difference');
+    probe?.(st.side, st.slot, st.current, st.closed);
     paths.push({
       side: st.side,
       slot: st.slot,
@@ -283,6 +338,7 @@ export function reconstructCredit(records: CreditTickRecord[]): CreditReconstruc
 
   return {
     totalTicks: lastTick,
+    boundaries,
     winner: finalWinner,
     offCycleEnd: lastTick % 20 !== 0,
     forcedOpeningPicks,
@@ -320,7 +376,12 @@ export interface LiveCreditAuditResult {
 export function runLiveCreditAudit(
   board: string,
   seed: number,
-  opts: { sameOpening?: boolean; maxTicks?: number } = {},
+  opts: {
+    sameOpening?: boolean;
+    maxTicks?: number;
+    probe?: CreditProbe;
+    onTick?: (record: CreditTickRecord) => void;
+  } = {},
 ): LiveCreditAuditResult {
   const sameOpening = opts.sameOpening ?? false;
   const game = loadGame(board);
@@ -328,13 +389,15 @@ export function runLiveCreditAudit(
   game.seed = seed;
   game.mission!.generals = ['command-rules', 'command-rules'];
 
-  let tickPicks: SampledPickEvent[] = [];
+  let tickPicks: ChoiceEvent[] = [];
   let tickForced = 0;
+  let before = Number.NaN;
 
   const council: Council = {
     fingerprint: scripted.fingerprint,
     pick(b, slot, duty, units, options, memory) {
       const { tick, side } = b.v;
+      assert.equal(before, potential(), 'Score changed during a decision');
       if (sameOpening && tick === 20) {
         tickForced++;
         const index =
@@ -377,6 +440,7 @@ export function runLiveCreditAudit(
     tickPicks = [];
     tickForced = 0;
     const prePotential = potential();
+    before = prePotential;
     w.step();
     const postPotential = potential();
 
@@ -404,6 +468,7 @@ export function runLiveCreditAudit(
       picks: tickPicks,
       forcedOpeningPicks: tickForced,
     });
+    opts.onTick?.(records.at(-1)!);
   }
 
   return {
@@ -413,6 +478,6 @@ export function runLiveCreditAudit(
     completed: w.winnerArmyId >= 0,
     reason: s.score.reason ?? '',
     skippedSingleOptionReviews,
-    reconstruction: reconstructCredit(records),
+    reconstruction: reconstructCredit(records, opts.probe),
   };
 }

@@ -53,6 +53,10 @@ describe('neon-chain-credit temporal credit reconstruction and audit', () => {
     expect(s0.currentSum).toBeCloseTo(-s1.currentSum, 6);
     expect(s0.closedSum).toBeCloseTo(-s1.closedSum, 6);
     expect(rec.totals.nonzeroShifts).toBe(4);
+    expect(rec.boundaries.compared).toBe(4);
+    expect(rec.boundaries.finalPrizes).toBe(2);
+    expect(rec.boundaries.preFirstChanges).toBe(2);
+    expect(rec.boundaries.maxError).toBeLessThan(1e-12);
   });
 
   it('produces zero shifts on negative control when potential changes only on review ticks', () => {
@@ -92,5 +96,44 @@ describe('neon-chain-credit temporal credit reconstruction and audit', () => {
     expect(live.reconstruction.totals.commanderPaths).toBeGreaterThanOrEqual(2);
     expect(live.reconstruction.totals.nonzeroShifts).toBeGreaterThan(0);
     expect(live.reconstruction.firstExactDiff).not.toBeNull();
+  });
+  it('closes sparse and late paths at the next actual decision on that stream', () => {
+    const choose = (slot: number) => ({
+      side: 1 as const,
+      slot,
+      duty: 'press',
+      choice: 'drive',
+      optionsCount: 2,
+    });
+    const tick = (n: number, p: number, q: number, slots: number[], winner = -1) => ({
+      tick: n,
+      prePotential: p,
+      postPotential: q,
+      winner,
+      picks: slots.map(choose),
+      forcedOpeningPicks: 0,
+    });
+    const trace = [
+      tick(20, 0, 0.1, [-1]),
+      tick(120, 0.3, 0.4, [0]),
+      tick(220, 0.45, 0.5, [-1]),
+      tick(227, 0.5, 0.7, [], 2),
+    ];
+    const rec = reconstructCredit(trace, (_, slot, __, closed) => {
+      if (slot === 0) {
+        expect(closed.length).toBe(1);
+        expect(closed[0].reward).toBeCloseTo(-0.4, 12);
+      } else {
+        expect(closed[0].reward).toBeCloseTo(-0.45, 12);
+        expect(closed[1].reward).toBeCloseTo(-0.25, 12);
+      }
+    });
+    expect(rec.boundaries.finalPrizes).toBe(0);
+    expect(rec.totals.longGapPaths).toBe(1);
+    expect(rec.totals.lateStartPaths).toBe(1);
+    expect(() => reconstructCredit([tick(20, 0, 0.1, [0, 0])])).toThrow(/Duplicate/);
+    expect(() => reconstructCredit([tick(20, 0, Infinity, [0])])).toThrow(/finite/);
+    expect(() => reconstructCredit([...trace, tick(240, 0.7, 0.8, [])])).toThrow(/terminal/);
+    expect(() => reconstructCredit([trace[1], trace[0]])).toThrow(/increasing/);
   });
 });

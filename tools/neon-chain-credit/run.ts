@@ -25,6 +25,7 @@ function compactRun(r: LiveCreditAuditResult) {
     skippedSingleOptionReviews: r.skippedSingleOptionReviews,
     paths: t.pathCount,
     transitions: t.totalTransitions,
+    boundaries: r.reconstruction.boundaries,
     nonzeroShifts: t.nonzeroShifts,
     sumSignedShift: t.sumSignedShift,
     sumAbsShift: t.sumAbsShift,
@@ -38,7 +39,7 @@ function compactRun(r: LiveCreditAuditResult) {
 }
 
 function main() {
-  // 1. Live games across all 4 boards x 4 seeds (sampled opening) + 4 forced-opening (`sameOpening: true`) runs
+  // 1. Live games across all 4 boards x 4 seeds (scripted opening) + 4 forced-opening (`sameOpening: true`) runs
   const liveRuns: LiveCreditAuditResult[] = [];
   for (const board of CREDIT_BOARDS) {
     for (const seed of CREDIT_SEEDS) {
@@ -60,10 +61,30 @@ function main() {
 
   // 2. Synthetic positive & negative controls
   const synthPreStepBleed: CreditTickRecord[] = [
-    { tick: 20, prePotential: 0, postPotential: 0, winner: -1, picks: [{ side: 0, slot: -1, duty: 'deploy', choice: 'deploy', optionsCount: 2 }, { side: 1, slot: -1, duty: 'deploy', choice: 'deploy', optionsCount: 2 }], forcedOpeningPicks: 0 },
+    {
+      tick: 20,
+      prePotential: 0,
+      postPotential: 0,
+      winner: -1,
+      picks: [
+        { side: 0, slot: -1, duty: 'deploy', choice: 'deploy', optionsCount: 2 },
+        { side: 1, slot: -1, duty: 'deploy', choice: 'deploy', optionsCount: 2 },
+      ],
+      forcedOpeningPicks: 0,
+    },
     { tick: 100, prePotential: 0, postPotential: 0, winner: -1, picks: [], forcedOpeningPicks: 0 },
     // Potential rises to +0.50 BEFORE the tick 120 review!
-    { tick: 120, prePotential: 0.5, postPotential: 0.5, winner: -1, picks: [{ side: 0, slot: -1, duty: 'press', choice: 'drive', optionsCount: 2 }, { side: 1, slot: -1, duty: 'protect', choice: 'near', optionsCount: 2 }], forcedOpeningPicks: 0 },
+    {
+      tick: 120,
+      prePotential: 0.5,
+      postPotential: 0.5,
+      winner: -1,
+      picks: [
+        { side: 0, slot: -1, duty: 'press', choice: 'drive', optionsCount: 2 },
+        { side: 1, slot: -1, duty: 'protect', choice: 'near', optionsCount: 2 },
+      ],
+      forcedOpeningPicks: 0,
+    },
     // Match ends off-cycle at tick 137 with side 0 winning
     { tick: 137, prePotential: 0.6, postPotential: 0.6, winner: 0, picks: [], forcedOpeningPicks: 0 },
   ];
@@ -72,10 +93,24 @@ function main() {
   assert.equal(bleedRec.totals.nonzeroShifts, 4);
 
   const synthZeroBleed: CreditTickRecord[] = [
-    { tick: 20, prePotential: 0, postPotential: 0.1, winner: -1, picks: [{ side: 0, slot: -1, duty: 'deploy', choice: 'deploy', optionsCount: 2 }], forcedOpeningPicks: 0 },
+    {
+      tick: 20,
+      prePotential: 0,
+      postPotential: 0.1,
+      winner: -1,
+      picks: [{ side: 0, slot: -1, duty: 'deploy', choice: 'deploy', optionsCount: 2 }],
+      forcedOpeningPicks: 0,
+    },
     { tick: 100, prePotential: 0.1, postPotential: 0.1, winner: -1, picks: [], forcedOpeningPicks: 0 },
     // Zero change between 100 and pre-120; change happens only on tick 120 itself
-    { tick: 120, prePotential: 0.1, postPotential: 0.25, winner: 0, picks: [{ side: 0, slot: -1, duty: 'press', choice: 'drive', optionsCount: 2 }], forcedOpeningPicks: 0 },
+    {
+      tick: 120,
+      prePotential: 0.1,
+      postPotential: 0.25,
+      winner: 0,
+      picks: [{ side: 0, slot: -1, duty: 'press', choice: 'drive', optionsCount: 2 }],
+      forcedOpeningPicks: 0,
+    },
   ];
   const zeroBleedRec = reconstructCredit(synthZeroBleed);
   assert.equal(zeroBleedRec.totals.nonzeroShifts, 0);
@@ -104,12 +139,14 @@ function main() {
       {
         study: 'neon-chain-credit',
         summary: {
+          trajectory:
+            'Scripted choices on deterministic worlds. Each event represents an eligible decision. No gradients or sampled policies are used.',
           bookkeepingError:
-            'In rollout.ts, w.step() pushes the new review transition inside Council.pick at tick T (T % 100 === 20), and then line 95 credits (postPotential - last) to path.at(-1) — shifting the entire 19-tick pre-decision interval [T-20, T-1] from the previous decision onto the newly pushed decision (and leaking pre-first-action potential onto a path’s first decision).',
+            'The original interval mode assigns the change since the previous 20-tick score to the new action, including up to 19 ticks before the decision.',
           intendedDesignChoice:
-            'Crediting the full team reward (next - last + prize) to both General and every active commander path on side i is an intentional shared-team-reward duplication (CTDE), not a bookkeeping error.',
-          recommendation:
-            'Close each path’s previous transition with (preStepPotential - last) right before pushing a new transition in Council.pick (and credit the newly pushed transition only with postStepPotential - preStepPotential on tick T), leaving observations, action sampling, and shared team-reward duplication unchanged.',
+            'Each open stream receives the shared team change and any terminal prize. A commander can start later or skip reviews.',
+          boundary:
+            'Decision mode closes the prior action on the last available score before each choice. Each stream is independently checked at every transition.',
         },
         byBoard,
         syntheticControls: {

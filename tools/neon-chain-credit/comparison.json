@@ -1,0 +1,545 @@
+{
+  "method": "Compare each TeamCredit mode on the same scripted choices with independent reward arithmetic",
+  "games": [
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17100000,
+      "sameOpening": false,
+      "totalTicks": 1651,
+      "winner": 1,
+      "boundaries": {
+        "compared": 25,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 19,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 25,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 25,
+          "worstError": 2.7755575615628914e-17
+        }
+      ]
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17100001,
+      "sameOpening": false,
+      "totalTicks": 1841,
+      "winner": 1,
+      "boundaries": {
+        "compared": 29,
+        "maxError": 4.440892098500626e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 17,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 29,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 29,
+          "worstError": 2.220446049250313e-16
+        }
+      ]
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17100002,
+      "sameOpening": false,
+      "totalTicks": 1662,
+      "winner": 1,
+      "boundaries": {
+        "compared": 28,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 18,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 28,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 28,
+          "worstError": 0
+        }
+      ]
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17100003,
+      "sameOpening": false,
+      "totalTicks": 1492,
+      "winner": 1,
+      "boundaries": {
+        "compared": 22,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 14,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 22,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 22,
+          "worstError": 2.7755575615628914e-17
+        }
+      ]
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 17100000,
+      "sameOpening": true,
+      "totalTicks": 1651,
+      "winner": 1,
+      "boundaries": {
+        "compared": 19,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 5,
+        "preFirstAbsolute": 0.030520833333333407,
+        "finalPrizes": 5
+      },
+      "nonzeroShifts": 14,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 19,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 19,
+          "worstError": 2.7755575615628914e-17
+        }
+      ]
+    },
+    {
+      "board": "v3_court",
+      "seed": 17100000,
+      "sameOpening": false,
+      "totalTicks": 3600,
+      "winner": 1,
+      "boundaries": {
+        "compared": 57,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 10,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 57,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 57,
+          "worstError": 2.220446049250313e-16
+        }
+      ]
+    },
+    {
+      "board": "v3_court",
+      "seed": 17100001,
+      "sameOpening": false,
+      "totalTicks": 3600,
+      "winner": 1,
+      "boundaries": {
+        "compared": 43,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 10,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 43,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 43,
+          "worstError": 1.3877787807814457e-17
+        }
+      ]
+    },
+    {
+      "board": "v3_court",
+      "seed": 17100002,
+      "sameOpening": false,
+      "totalTicks": 3600,
+      "winner": 1,
+      "boundaries": {
+        "compared": 57,
+        "maxError": 1.1102230246251565e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 12,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 57,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 57,
+          "worstError": 1.1102230246251565e-16
+        }
+      ]
+    },
+    {
+      "board": "v3_court",
+      "seed": 17100003,
+      "sameOpening": false,
+      "totalTicks": 3600,
+      "winner": 1,
+      "boundaries": {
+        "compared": 49,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 8,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 49,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 49,
+          "worstError": 1.3877787807814457e-17
+        }
+      ]
+    },
+    {
+      "board": "v3_court",
+      "seed": 17100000,
+      "sameOpening": true,
+      "totalTicks": 3600,
+      "winner": 1,
+      "boundaries": {
+        "compared": 44,
+        "maxError": 1.3877787807814457e-17,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 12,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 44,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 44,
+          "worstError": 1.3877787807814457e-17
+        }
+      ]
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17100000,
+      "sameOpening": false,
+      "totalTicks": 1801,
+      "winner": 1,
+      "boundaries": {
+        "compared": 23,
+        "maxError": 5.551115123125783e-17,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 14,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 23,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 23,
+          "worstError": 0
+        }
+      ]
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17100001,
+      "sameOpening": false,
+      "totalTicks": 1953,
+      "winner": 1,
+      "boundaries": {
+        "compared": 25,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 21,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 25,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 25,
+          "worstError": 2.220446049250313e-16
+        }
+      ]
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17100002,
+      "sameOpening": false,
+      "totalTicks": 1953,
+      "winner": 0,
+      "boundaries": {
+        "compared": 25,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 21,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 25,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 25,
+          "worstError": 0
+        }
+      ]
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17100003,
+      "sameOpening": false,
+      "totalTicks": 2093,
+      "winner": 0,
+      "boundaries": {
+        "compared": 26,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 6
+      },
+      "nonzeroShifts": 15,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 26,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 26,
+          "worstError": 0
+        }
+      ]
+    },
+    {
+      "board": "neon_north_market_peer_40v40",
+      "seed": 17100000,
+      "sameOpening": true,
+      "totalTicks": 1801,
+      "winner": 1,
+      "boundaries": {
+        "compared": 17,
+        "maxError": 5.551115123125783e-17,
+        "preFirstChanges": 5,
+        "preFirstAbsolute": 0.025729166666666636,
+        "finalPrizes": 5
+      },
+      "nonzeroShifts": 9,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 17,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 17,
+          "worstError": 0
+        }
+      ]
+    },
+    {
+      "board": "v3_district",
+      "seed": 17100000,
+      "sameOpening": false,
+      "totalTicks": 6403,
+      "winner": 1,
+      "boundaries": {
+        "compared": 202,
+        "maxError": 4.163336342344337e-17,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 10
+      },
+      "nonzeroShifts": 185,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 202,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 202,
+          "worstError": 1.1102230246251565e-16
+        }
+      ]
+    },
+    {
+      "board": "v3_district",
+      "seed": 17100001,
+      "sameOpening": false,
+      "totalTicks": 4798,
+      "winner": 1,
+      "boundaries": {
+        "compared": 164,
+        "maxError": 2.220446049250313e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 10
+      },
+      "nonzeroShifts": 144,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 164,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 164,
+          "worstError": 2.220446049250313e-16
+        }
+      ]
+    },
+    {
+      "board": "v3_district",
+      "seed": 17100002,
+      "sameOpening": false,
+      "totalTicks": 4196,
+      "winner": 0,
+      "boundaries": {
+        "compared": 136,
+        "maxError": 4.440892098500626e-16,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 10
+      },
+      "nonzeroShifts": 107,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 136,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 136,
+          "worstError": 2.220446049250313e-16
+        }
+      ]
+    },
+    {
+      "board": "v3_district",
+      "seed": 17100003,
+      "sameOpening": false,
+      "totalTicks": 3868,
+      "winner": 1,
+      "boundaries": {
+        "compared": 137,
+        "maxError": 6.938893903907228e-18,
+        "preFirstChanges": 0,
+        "preFirstAbsolute": 0,
+        "finalPrizes": 10
+      },
+      "nonzeroShifts": 132,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 137,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 137,
+          "worstError": 2.220446049250313e-16
+        }
+      ]
+    },
+    {
+      "board": "v3_district",
+      "seed": 17100000,
+      "sameOpening": true,
+      "totalTicks": 6403,
+      "winner": 1,
+      "boundaries": {
+        "compared": 192,
+        "maxError": 4.163336342344337e-17,
+        "preFirstChanges": 8,
+        "preFirstAbsolute": 0.010349999999999911,
+        "finalPrizes": 10
+      },
+      "nonzeroShifts": 177,
+      "checks": [
+        {
+          "mode": "interval",
+          "checked": 192,
+          "worstError": 0
+        },
+        {
+          "mode": "decision",
+          "checked": 192,
+          "worstError": 1.1102230246251565e-16
+        }
+      ]
+    }
+  ]
+}
