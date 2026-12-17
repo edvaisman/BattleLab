@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import type { ArmyId, GeneralMode } from '@battlelab/scenario-schema';
 import { BattleSimulation, controlPoints, digestState, zoneQuorum } from '@battlelab/simulation-core';
+import { fieldSetup } from './field.js';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 import { scripted, type Council } from '../../packages/simulation-core/src/v3/chain/review.js';
 import { chainMode } from '../../packages/simulation-core/src/v3/chain/types.js';
@@ -103,7 +104,9 @@ export function handoff(w: BattleSimulation, seats: Player[], reserves: number[]
 }
 
 export function match(job: Contest, seat: ArmyId, weights?: Council) {
-  const game = loadGame(job.id);
+  const game = ['mixed', 'challenge', 'peer'].includes(job.id)
+    ? fieldSetup(job.id, job.seed, 'command-rules')
+    : loadGame(job.id);
   assert(game?.mission?.engine === 'command-v1' && Number.isSafeInteger(job.seed));
   const seats = seat === 0 ? [job.candidate, job.opponent] : [job.opponent, job.candidate];
   const matched = job.opening === 'release';

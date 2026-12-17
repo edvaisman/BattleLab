@@ -27,12 +27,17 @@ def generate(args):
         tasks = [(DISTRICT, 'release', 100)]
     elif args.plan == 'transfer':
         tasks = [(x, 'free', 100) for x in [DISTRICT, SALT, BELLS, MIRRORED, WOOD]]
+    elif args.plan == 'field':
+        tasks = [('mixed', 'free', 16), ('challenge', 'free', 40), ('peer', 'free', 40),
+                 ('neon_north_market_peer_40v40', 'free', 40)]
     else:
         tasks = [(i, args.opening, args.pairs) for i in args.game]
     jobs = []
     for board, opening, n in tasks:
         if args.plan in ['primary', 'transfer']:
             first = 30_000_000
+        elif args.plan == 'field':
+            first = 31_000_000
         else:
             first = args.first
         for seed in range(first, first + n):
@@ -109,7 +114,7 @@ def play(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--plan', choices=['screen', 'primary', 'transfer', 'custom'], default='screen')
+    parser.add_argument('--plan', choices=['screen', 'primary', 'transfer', 'field', 'custom'], default='screen')
     parser.add_argument('--weights', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--candidate', default='both')
