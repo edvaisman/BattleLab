@@ -1,0 +1,1358 @@
+{
+  "seeds": [
+    15900000,
+    15900001,
+    15900002,
+    15900003
+  ],
+  "boards": [
+    "v3_district",
+    "neon_salt_plain_standard"
+  ],
+  "demonstrations": {
+    "boardId": "v3_district",
+    "seed": 15900000,
+    "captureTick": 60,
+    "split": {
+      "ok": true,
+      "beforeTick": 60,
+      "afterTick": 61,
+      "before": {
+        "ok": true,
+        "tick": 60,
+        "violations": [],
+        "emptyCommanders": [
+          {
+            "commanderId": "cmd-s0-b",
+            "side": 0
+          }
+        ],
+        "eligibilityByUnit": {
+          "side0_1": "eligible",
+          "side0_2": "eligible",
+          "side0_3": "eligible",
+          "side0_4": "eligible",
+          "side0_5": "eligible",
+          "side0_6": "eligible",
+          "side0_7": "eligible",
+          "side0_8": "eligible",
+          "side0_9": "eligible",
+          "side0_10": "eligible",
+          "side0_11": "eligible",
+          "side0_12": "eligible",
+          "side0_13": "eligible",
+          "side0_14": "eligible",
+          "side0_15": "eligible",
+          "side0_16": "eligible",
+          "side0_17": "eligible",
+          "side0_18": "eligible",
+          "side0_19": "eligible",
+          "side0_20": "eligible",
+          "side1_1": "eligible",
+          "side1_2": "eligible",
+          "side1_3": "eligible",
+          "side1_4": "eligible",
+          "side1_5": "eligible",
+          "side1_6": "eligible",
+          "side1_7": "eligible",
+          "side1_8": "eligible",
+          "side1_9": "eligible",
+          "side1_10": "eligible",
+          "side1_11": "eligible",
+          "side1_12": "eligible",
+          "side1_13": "eligible",
+          "side1_14": "eligible",
+          "side1_15": "eligible",
+          "side1_16": "eligible",
+          "side1_17": "uncommitted-reserve",
+          "side1_18": "uncommitted-reserve",
+          "side1_19": "uncommitted-reserve",
+          "side1_20": "uncommitted-reserve"
+        },
+        "headcountBySide": {
+          "0": {
+            "totalAlive": 1000,
+            "eligibleAlive": 1000,
+            "assignedAlive": 1000
+          },
+          "1": {
+            "totalAlive": 1000,
+            "eligibleAlive": 800,
+            "assignedAlive": 800
+          }
+        }
+      },
+      "after": {
+        "ok": true,
+        "tick": 61,
+        "violations": [],
+        "emptyCommanders": [],
+        "eligibilityByUnit": {
+          "side0_1": "eligible",
+          "side0_2": "eligible",
+          "side0_3": "eligible",
+          "side0_4": "eligible",
+          "side0_5": "eligible",
+          "side0_6": "eligible",
+          "side0_7": "eligible",
+          "side0_8": "eligible",
+          "side0_9": "eligible",
+          "side0_10": "eligible",
+          "side0_11": "eligible",
+          "side0_12": "eligible",
+          "side0_13": "eligible",
+          "side0_14": "eligible",
+          "side0_15": "eligible",
+          "side0_16": "eligible",
+          "side0_17": "eligible",
+          "side0_18": "eligible",
+          "side0_19": "eligible",
+          "side0_20": "eligible",
+          "side1_1": "eligible",
+          "side1_2": "eligible",
+          "side1_3": "eligible",
+          "side1_4": "eligible",
+          "side1_5": "eligible",
+          "side1_6": "eligible",
+          "side1_7": "eligible",
+          "side1_8": "eligible",
+          "side1_9": "eligible",
+          "side1_10": "eligible",
+          "side1_11": "eligible",
+          "side1_12": "eligible",
+          "side1_13": "eligible",
+          "side1_14": "eligible",
+          "side1_15": "eligible",
+          "side1_16": "eligible",
+          "side1_17": "uncommitted-reserve",
+          "side1_18": "uncommitted-reserve",
+          "side1_19": "uncommitted-reserve",
+          "side1_20": "uncommitted-reserve"
+        },
+        "headcountBySide": {
+          "0": {
+            "totalAlive": 1000,
+            "eligibleAlive": 1000,
+            "assignedAlive": 1000
+          },
+          "1": {
+            "totalAlive": 1000,
+            "eligibleAlive": 800,
+            "assignedAlive": 800
+          }
+        }
+      },
+      "violations": [],
+      "transfers": [
+        {
+          "unitId": "side0_11",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-a",
+          "toCommanderId": "cmd-s0-b",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_12",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-a",
+          "toCommanderId": "cmd-s0-b",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_13",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-a",
+          "toCommanderId": "cmd-s0-b",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_14",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-a",
+          "toCommanderId": "cmd-s0-b",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_15",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-a",
+          "toCommanderId": "cmd-s0-b",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_16",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-a",
+          "toCommanderId": "cmd-s0-b",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_17",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-a",
+          "toCommanderId": "cmd-s0-b",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_18",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-a",
+          "toCommanderId": "cmd-s0-b",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_19",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-a",
+          "toCommanderId": "cmd-s0-b",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_20",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-a",
+          "toCommanderId": "cmd-s0-b",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        }
+      ],
+      "structuralChanges": [
+        {
+          "kind": "split",
+          "side": 0,
+          "commanderIds": [
+            "cmd-s0-a",
+            "cmd-s0-b"
+          ],
+          "movedUnitIds": [
+            "side0_11",
+            "side0_12",
+            "side0_13",
+            "side0_14",
+            "side0_15",
+            "side0_16",
+            "side0_17",
+            "side0_18",
+            "side0_19",
+            "side0_20"
+          ]
+        }
+      ],
+      "headcountDeltaBySide": {
+        "0": 0,
+        "1": 0
+      }
+    },
+    "join": {
+      "ok": true,
+      "beforeTick": 62,
+      "afterTick": 63,
+      "before": {
+        "ok": true,
+        "tick": 62,
+        "violations": [],
+        "emptyCommanders": [],
+        "eligibilityByUnit": {
+          "side0_1": "eligible",
+          "side0_2": "eligible",
+          "side0_3": "eligible",
+          "side0_4": "eligible",
+          "side0_5": "eligible",
+          "side0_6": "eligible",
+          "side0_7": "eligible",
+          "side0_8": "eligible",
+          "side0_9": "eligible",
+          "side0_10": "eligible",
+          "side0_11": "eligible",
+          "side0_12": "eligible",
+          "side0_13": "eligible",
+          "side0_14": "eligible",
+          "side0_15": "eligible",
+          "side0_16": "eligible",
+          "side0_17": "eligible",
+          "side0_18": "eligible",
+          "side0_19": "eligible",
+          "side0_20": "eligible",
+          "side1_1": "eligible",
+          "side1_2": "eligible",
+          "side1_3": "eligible",
+          "side1_4": "eligible",
+          "side1_5": "eligible",
+          "side1_6": "eligible",
+          "side1_7": "eligible",
+          "side1_8": "eligible",
+          "side1_9": "eligible",
+          "side1_10": "eligible",
+          "side1_11": "eligible",
+          "side1_12": "eligible",
+          "side1_13": "eligible",
+          "side1_14": "eligible",
+          "side1_15": "eligible",
+          "side1_16": "eligible",
+          "side1_17": "uncommitted-reserve",
+          "side1_18": "uncommitted-reserve",
+          "side1_19": "uncommitted-reserve",
+          "side1_20": "uncommitted-reserve"
+        },
+        "headcountBySide": {
+          "0": {
+            "totalAlive": 1000,
+            "eligibleAlive": 1000,
+            "assignedAlive": 1000
+          },
+          "1": {
+            "totalAlive": 1000,
+            "eligibleAlive": 800,
+            "assignedAlive": 800
+          }
+        }
+      },
+      "after": {
+        "ok": true,
+        "tick": 63,
+        "violations": [],
+        "emptyCommanders": [
+          {
+            "commanderId": "cmd-s0-b",
+            "side": 0
+          }
+        ],
+        "eligibilityByUnit": {
+          "side0_1": "eligible",
+          "side0_2": "eligible",
+          "side0_3": "eligible",
+          "side0_4": "eligible",
+          "side0_5": "eligible",
+          "side0_6": "eligible",
+          "side0_7": "eligible",
+          "side0_8": "eligible",
+          "side0_9": "eligible",
+          "side0_10": "eligible",
+          "side0_11": "eligible",
+          "side0_12": "eligible",
+          "side0_13": "eligible",
+          "side0_14": "eligible",
+          "side0_15": "eligible",
+          "side0_16": "eligible",
+          "side0_17": "eligible",
+          "side0_18": "eligible",
+          "side0_19": "eligible",
+          "side0_20": "eligible",
+          "side1_1": "eligible",
+          "side1_2": "eligible",
+          "side1_3": "eligible",
+          "side1_4": "eligible",
+          "side1_5": "eligible",
+          "side1_6": "eligible",
+          "side1_7": "eligible",
+          "side1_8": "eligible",
+          "side1_9": "eligible",
+          "side1_10": "eligible",
+          "side1_11": "eligible",
+          "side1_12": "eligible",
+          "side1_13": "eligible",
+          "side1_14": "eligible",
+          "side1_15": "eligible",
+          "side1_16": "eligible",
+          "side1_17": "uncommitted-reserve",
+          "side1_18": "uncommitted-reserve",
+          "side1_19": "uncommitted-reserve",
+          "side1_20": "uncommitted-reserve"
+        },
+        "headcountBySide": {
+          "0": {
+            "totalAlive": 1000,
+            "eligibleAlive": 1000,
+            "assignedAlive": 1000
+          },
+          "1": {
+            "totalAlive": 1000,
+            "eligibleAlive": 800,
+            "assignedAlive": 800
+          }
+        }
+      },
+      "violations": [],
+      "transfers": [
+        {
+          "unitId": "side0_13",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-b",
+          "toCommanderId": "cmd-s0-a",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_14",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-b",
+          "toCommanderId": "cmd-s0-a",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_15",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-b",
+          "toCommanderId": "cmd-s0-a",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_16",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-b",
+          "toCommanderId": "cmd-s0-a",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_17",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-b",
+          "toCommanderId": "cmd-s0-a",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_18",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-b",
+          "toCommanderId": "cmd-s0-a",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_19",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-b",
+          "toCommanderId": "cmd-s0-a",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_20",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-b",
+          "toCommanderId": "cmd-s0-a",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        }
+      ],
+      "structuralChanges": [
+        {
+          "kind": "join",
+          "side": 0,
+          "commanderIds": [
+            "cmd-s0-b",
+            "cmd-s0-a"
+          ],
+          "movedUnitIds": [
+            "side0_13",
+            "side0_14",
+            "side0_15",
+            "side0_16",
+            "side0_17",
+            "side0_18",
+            "side0_19",
+            "side0_20"
+          ]
+        }
+      ],
+      "headcountDeltaBySide": {
+        "0": 0,
+        "1": 0
+      }
+    },
+    "reassignment": {
+      "ok": true,
+      "beforeTick": 61,
+      "afterTick": 62,
+      "before": {
+        "ok": true,
+        "tick": 61,
+        "violations": [],
+        "emptyCommanders": [],
+        "eligibilityByUnit": {
+          "side0_1": "eligible",
+          "side0_2": "eligible",
+          "side0_3": "eligible",
+          "side0_4": "eligible",
+          "side0_5": "eligible",
+          "side0_6": "eligible",
+          "side0_7": "eligible",
+          "side0_8": "eligible",
+          "side0_9": "eligible",
+          "side0_10": "eligible",
+          "side0_11": "eligible",
+          "side0_12": "eligible",
+          "side0_13": "eligible",
+          "side0_14": "eligible",
+          "side0_15": "eligible",
+          "side0_16": "eligible",
+          "side0_17": "eligible",
+          "side0_18": "eligible",
+          "side0_19": "eligible",
+          "side0_20": "eligible",
+          "side1_1": "eligible",
+          "side1_2": "eligible",
+          "side1_3": "eligible",
+          "side1_4": "eligible",
+          "side1_5": "eligible",
+          "side1_6": "eligible",
+          "side1_7": "eligible",
+          "side1_8": "eligible",
+          "side1_9": "eligible",
+          "side1_10": "eligible",
+          "side1_11": "eligible",
+          "side1_12": "eligible",
+          "side1_13": "eligible",
+          "side1_14": "eligible",
+          "side1_15": "eligible",
+          "side1_16": "eligible",
+          "side1_17": "uncommitted-reserve",
+          "side1_18": "uncommitted-reserve",
+          "side1_19": "uncommitted-reserve",
+          "side1_20": "uncommitted-reserve"
+        },
+        "headcountBySide": {
+          "0": {
+            "totalAlive": 1000,
+            "eligibleAlive": 1000,
+            "assignedAlive": 1000
+          },
+          "1": {
+            "totalAlive": 1000,
+            "eligibleAlive": 800,
+            "assignedAlive": 800
+          }
+        }
+      },
+      "after": {
+        "ok": true,
+        "tick": 62,
+        "violations": [],
+        "emptyCommanders": [],
+        "eligibilityByUnit": {
+          "side0_1": "eligible",
+          "side0_2": "eligible",
+          "side0_3": "eligible",
+          "side0_4": "eligible",
+          "side0_5": "eligible",
+          "side0_6": "eligible",
+          "side0_7": "eligible",
+          "side0_8": "eligible",
+          "side0_9": "eligible",
+          "side0_10": "eligible",
+          "side0_11": "eligible",
+          "side0_12": "eligible",
+          "side0_13": "eligible",
+          "side0_14": "eligible",
+          "side0_15": "eligible",
+          "side0_16": "eligible",
+          "side0_17": "eligible",
+          "side0_18": "eligible",
+          "side0_19": "eligible",
+          "side0_20": "eligible",
+          "side1_1": "eligible",
+          "side1_2": "eligible",
+          "side1_3": "eligible",
+          "side1_4": "eligible",
+          "side1_5": "eligible",
+          "side1_6": "eligible",
+          "side1_7": "eligible",
+          "side1_8": "eligible",
+          "side1_9": "eligible",
+          "side1_10": "eligible",
+          "side1_11": "eligible",
+          "side1_12": "eligible",
+          "side1_13": "eligible",
+          "side1_14": "eligible",
+          "side1_15": "eligible",
+          "side1_16": "eligible",
+          "side1_17": "uncommitted-reserve",
+          "side1_18": "uncommitted-reserve",
+          "side1_19": "uncommitted-reserve",
+          "side1_20": "uncommitted-reserve"
+        },
+        "headcountBySide": {
+          "0": {
+            "totalAlive": 1000,
+            "eligibleAlive": 1000,
+            "assignedAlive": 1000
+          },
+          "1": {
+            "totalAlive": 1000,
+            "eligibleAlive": 800,
+            "assignedAlive": 800
+          }
+        }
+      },
+      "violations": [],
+      "transfers": [
+        {
+          "unitId": "side0_11",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-b",
+          "toCommanderId": "cmd-s0-a",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        },
+        {
+          "unitId": "side0_12",
+          "side": 0,
+          "fromCommanderId": "cmd-s0-b",
+          "toCommanderId": "cmd-s0-a",
+          "beforeEligibility": "eligible",
+          "afterEligibility": "eligible",
+          "kind": "reassigned"
+        }
+      ],
+      "structuralChanges": [
+        {
+          "kind": "reassignment",
+          "side": 0,
+          "commanderIds": [
+            "cmd-s0-b",
+            "cmd-s0-a"
+          ],
+          "movedUnitIds": [
+            "side0_11",
+            "side0_12"
+          ]
+        }
+      ],
+      "headcountDeltaBySide": {
+        "0": 0,
+        "1": 0
+      }
+    },
+    "zeroEligibleCommander": {
+      "ok": true,
+      "tick": 64,
+      "violations": [],
+      "emptyCommanders": [
+        {
+          "commanderId": "cmd-s0-a",
+          "side": 0
+        },
+        {
+          "commanderId": "cmd-s0-b",
+          "side": 0
+        }
+      ],
+      "eligibilityByUnit": {
+        "side0_1": "locked",
+        "side0_2": "locked",
+        "side0_3": "locked",
+        "side0_4": "locked",
+        "side0_5": "locked",
+        "side0_6": "locked",
+        "side0_7": "locked",
+        "side0_8": "locked",
+        "side0_9": "locked",
+        "side0_10": "locked",
+        "side0_11": "locked",
+        "side0_12": "locked",
+        "side0_13": "locked",
+        "side0_14": "locked",
+        "side0_15": "locked",
+        "side0_16": "locked",
+        "side0_17": "locked",
+        "side0_18": "locked",
+        "side0_19": "locked",
+        "side0_20": "locked",
+        "side1_1": "eligible",
+        "side1_2": "eligible",
+        "side1_3": "eligible",
+        "side1_4": "eligible",
+        "side1_5": "eligible",
+        "side1_6": "eligible",
+        "side1_7": "eligible",
+        "side1_8": "eligible",
+        "side1_9": "eligible",
+        "side1_10": "eligible",
+        "side1_11": "eligible",
+        "side1_12": "eligible",
+        "side1_13": "eligible",
+        "side1_14": "eligible",
+        "side1_15": "eligible",
+        "side1_16": "eligible",
+        "side1_17": "uncommitted-reserve",
+        "side1_18": "uncommitted-reserve",
+        "side1_19": "uncommitted-reserve",
+        "side1_20": "uncommitted-reserve"
+      },
+      "headcountBySide": {
+        "0": {
+          "totalAlive": 1000,
+          "eligibleAlive": 0,
+          "assignedAlive": 0
+        },
+        "1": {
+          "totalAlive": 1000,
+          "eligibleAlive": 800,
+          "assignedAlive": 800
+        }
+      }
+    },
+    "corruptions": [
+      {
+        "name": "duplicate-membership",
+        "expectedCode": "DUPLICATE_MEMBERSHIP",
+        "detected": true,
+        "violationCodes": [
+          "DUPLICATE_MEMBERSHIP"
+        ],
+        "message": "Formation \"side0_11\" assigned more than once (first \"cmd-s0-a\", again \"cmd-s0-b\")"
+      },
+      {
+        "name": "missing-eligible-coverage",
+        "expectedCode": "MISSING_ELIGIBLE_COVERAGE",
+        "detected": true,
+        "violationCodes": [
+          "MISSING_ELIGIBLE_COVERAGE"
+        ],
+        "message": "Eligible formation \"side0_1\" (side 0) is not covered by any commander group"
+      },
+      {
+        "name": "cross-side-ownership",
+        "expectedCode": "CROSS_SIDE_OWNERSHIP",
+        "detected": true,
+        "violationCodes": [
+          "CROSS_SIDE_OWNERSHIP"
+        ],
+        "message": "Commander \"cmd-s0-a\" (side 0) owns formation \"side1_1\" from side 1"
+      },
+      {
+        "name": "unknown-formation-id",
+        "expectedCode": "UNKNOWN_FORMATION_ID",
+        "detected": true,
+        "violationCodes": [
+          "UNKNOWN_FORMATION_ID"
+        ],
+        "message": "Commander \"cmd-s0-a\" references unknown formation \"ghost_unit_999\""
+      },
+      {
+        "name": "locked-unit-assigned",
+        "expectedCode": "INELIGIBLE_MEMBER_ASSIGNED",
+        "detected": true,
+        "violationCodes": [
+          "INELIGIBLE_MEMBER_ASSIGNED"
+        ],
+        "message": "Ineligible formation \"side0_1\" (locked) is assigned to commander \"cmd-s0-a\""
+      },
+      {
+        "name": "rally-unit-assigned",
+        "expectedCode": "INELIGIBLE_MEMBER_ASSIGNED",
+        "detected": true,
+        "violationCodes": [
+          "INELIGIBLE_MEMBER_ASSIGNED"
+        ],
+        "message": "Ineligible formation \"side0_1\" (rally) is assigned to commander \"cmd-s0-a\""
+      },
+      {
+        "name": "uncommitted-reserve-assigned",
+        "expectedCode": "UNCOMMITTED_RESERVE_ASSIGNED",
+        "detected": true,
+        "violationCodes": [
+          "UNCOMMITTED_RESERVE_ASSIGNED"
+        ],
+        "message": "Uncommitted reserve \"side0_1\" is assigned to active commander \"cmd-s0-a\""
+      },
+      {
+        "name": "headcount-resurrection",
+        "expectedCode": "HEADCOUNT_INCREASED",
+        "detected": true,
+        "violationCodes": [
+          "HEADCOUNT_OUT_OF_BOUNDS",
+          "HEADCOUNT_INCREASED"
+        ],
+        "message": "Formation \"side0_1\" headcount increased from 48 to 51 (resurrection)"
+      },
+      {
+        "name": "formation-dropped",
+        "expectedCode": "FORMATION_SET_CHANGED",
+        "detected": true,
+        "violationCodes": [
+          "FORMATION_SET_CHANGED"
+        ],
+        "message": "Formation \"side0_1\" disappeared between tick 60 and 61"
+      }
+    ]
+  },
+  "replays": [
+    {
+      "boardId": "v3_district",
+      "seed": 15900000,
+      "seat": 0,
+      "holdRelease": {
+        "targetUnitId": "side0_1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.113
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 4,
+        "activatedUnitId": "side0_17",
+        "activationTick": 20,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": 40
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 730,
+        "firstCasualtyUnitId": "side0_5",
+        "totalCasualtiesOnSeat": 26,
+        "firstRallyOrRouteTick": null,
+        "firstRallyUnitId": null,
+        "firstRallyPhase": null,
+        "rejoinedCount": 0,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 15900000,
+      "seat": 1,
+      "holdRelease": {
+        "targetUnitId": "side1_1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.113
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 4,
+        "activatedUnitId": "side1_17",
+        "activationTick": 20,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": 40
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 750,
+        "firstCasualtyUnitId": "side1_2",
+        "totalCasualtiesOnSeat": 24,
+        "firstRallyOrRouteTick": null,
+        "firstRallyUnitId": null,
+        "firstRallyPhase": null,
+        "rejoinedCount": 0,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 15900001,
+      "seat": 0,
+      "holdRelease": {
+        "targetUnitId": "side0_1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.11
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 4,
+        "activatedUnitId": "side0_17",
+        "activationTick": 20,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": 40
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 740,
+        "firstCasualtyUnitId": "side0_2",
+        "totalCasualtiesOnSeat": 35,
+        "firstRallyOrRouteTick": null,
+        "firstRallyUnitId": null,
+        "firstRallyPhase": null,
+        "rejoinedCount": 0,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 15900001,
+      "seat": 1,
+      "holdRelease": {
+        "targetUnitId": "side1_1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.112
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 4,
+        "activatedUnitId": "side1_17",
+        "activationTick": 20,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": 40
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 750,
+        "firstCasualtyUnitId": "side1_2",
+        "totalCasualtiesOnSeat": 20,
+        "firstRallyOrRouteTick": null,
+        "firstRallyUnitId": null,
+        "firstRallyPhase": null,
+        "rejoinedCount": 0,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 15900002,
+      "seat": 0,
+      "holdRelease": {
+        "targetUnitId": "side0_1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.112
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 4,
+        "activatedUnitId": "side0_17",
+        "activationTick": 20,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": 30
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 730,
+        "firstCasualtyUnitId": "side0_5",
+        "totalCasualtiesOnSeat": 28,
+        "firstRallyOrRouteTick": null,
+        "firstRallyUnitId": null,
+        "firstRallyPhase": null,
+        "rejoinedCount": 0,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 15900002,
+      "seat": 1,
+      "holdRelease": {
+        "targetUnitId": "side1_1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.113
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 4,
+        "activatedUnitId": "side1_17",
+        "activationTick": 20,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": 40
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 760,
+        "firstCasualtyUnitId": "side1_2",
+        "totalCasualtiesOnSeat": 25,
+        "firstRallyOrRouteTick": null,
+        "firstRallyUnitId": null,
+        "firstRallyPhase": null,
+        "rejoinedCount": 0,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 15900003,
+      "seat": 0,
+      "holdRelease": {
+        "targetUnitId": "side0_1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.109
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 4,
+        "activatedUnitId": "side0_17",
+        "activationTick": 20,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": 30
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 710,
+        "firstCasualtyUnitId": "side0_2",
+        "totalCasualtiesOnSeat": 19,
+        "firstRallyOrRouteTick": null,
+        "firstRallyUnitId": null,
+        "firstRallyPhase": null,
+        "rejoinedCount": 0,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 15900003,
+      "seat": 1,
+      "holdRelease": {
+        "targetUnitId": "side1_1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.113
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 4,
+        "activatedUnitId": "side1_17",
+        "activationTick": 20,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": 40
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 740,
+        "firstCasualtyUnitId": "side1_2",
+        "totalCasualtiesOnSeat": 42,
+        "firstRallyOrRouteTick": null,
+        "firstRallyUnitId": null,
+        "firstRallyPhase": null,
+        "rejoinedCount": 0,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15900000,
+      "seat": 0,
+      "holdRelease": {
+        "targetUnitId": "sp_a1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.209
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 0,
+        "activatedUnitId": null,
+        "activationTick": null,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": null
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 270,
+        "firstCasualtyUnitId": "sp_a1",
+        "totalCasualtiesOnSeat": 22,
+        "firstRallyOrRouteTick": 510,
+        "firstRallyUnitId": "sp_a3",
+        "firstRallyPhase": "routing",
+        "rejoinedCount": 1,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15900000,
+      "seat": 1,
+      "holdRelease": {
+        "targetUnitId": "sp_b1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.209
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 0,
+        "activatedUnitId": null,
+        "activationTick": null,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": null
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 270,
+        "firstCasualtyUnitId": "sp_b2",
+        "totalCasualtiesOnSeat": 20,
+        "firstRallyOrRouteTick": 730,
+        "firstRallyUnitId": "sp_b4",
+        "firstRallyPhase": "routing",
+        "rejoinedCount": 0,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15900001,
+      "seat": 0,
+      "holdRelease": {
+        "targetUnitId": "sp_a1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.208
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 0,
+        "activatedUnitId": null,
+        "activationTick": null,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": null
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 280,
+        "firstCasualtyUnitId": "sp_a2",
+        "totalCasualtiesOnSeat": 17,
+        "firstRallyOrRouteTick": 510,
+        "firstRallyUnitId": "sp_a3",
+        "firstRallyPhase": "routing",
+        "rejoinedCount": 1,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15900001,
+      "seat": 1,
+      "holdRelease": {
+        "targetUnitId": "sp_b1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.209
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 0,
+        "activatedUnitId": null,
+        "activationTick": null,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": null
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 290,
+        "firstCasualtyUnitId": "sp_b1",
+        "totalCasualtiesOnSeat": 21,
+        "firstRallyOrRouteTick": 750,
+        "firstRallyUnitId": "sp_b1",
+        "firstRallyPhase": "routing",
+        "rejoinedCount": 0,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15900002,
+      "seat": 0,
+      "holdRelease": {
+        "targetUnitId": "sp_a1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.209
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 0,
+        "activatedUnitId": null,
+        "activationTick": null,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": null
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 280,
+        "firstCasualtyUnitId": "sp_a1",
+        "totalCasualtiesOnSeat": 15,
+        "firstRallyOrRouteTick": 410,
+        "firstRallyUnitId": "sp_a1",
+        "firstRallyPhase": "routing",
+        "rejoinedCount": 2,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15900002,
+      "seat": 1,
+      "holdRelease": {
+        "targetUnitId": "sp_b1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.209
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 0,
+        "activatedUnitId": null,
+        "activationTick": null,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": null
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 280,
+        "firstCasualtyUnitId": "sp_b2",
+        "totalCasualtiesOnSeat": 9,
+        "firstRallyOrRouteTick": null,
+        "firstRallyUnitId": null,
+        "firstRallyPhase": null,
+        "rejoinedCount": 0,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15900003,
+      "seat": 0,
+      "holdRelease": {
+        "targetUnitId": "sp_a1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.209
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 0,
+        "activatedUnitId": null,
+        "activationTick": null,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": null
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 290,
+        "firstCasualtyUnitId": "sp_a2",
+        "totalCasualtiesOnSeat": 12,
+        "firstRallyOrRouteTick": 520,
+        "firstRallyUnitId": "sp_a3",
+        "firstRallyPhase": "routing",
+        "rejoinedCount": 1,
+        "transitionOk": true
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15900003,
+      "seat": 1,
+      "holdRelease": {
+        "targetUnitId": "sp_b1",
+        "holdQueuedTick": 25,
+        "holdConfirmedTick": 26,
+        "releaseQueuedTick": 70,
+        "releaseConfirmedTick": 71,
+        "holdTransitionOk": true,
+        "releaseTransitionOk": true,
+        "firstPhysicalConsequenceTick": 30,
+        "firstPhysicalDeltaDist": 0.209
+      },
+      "reserveActivation": {
+        "initialHeldBackCount": 0,
+        "activatedUnitId": null,
+        "activationTick": null,
+        "transitionOk": true,
+        "firstMoveAfterActivationTick": null
+      },
+      "lossesAndRally": {
+        "horizonTick": 900,
+        "firstCasualtyTick": 280,
+        "firstCasualtyUnitId": "sp_b4",
+        "totalCasualtiesOnSeat": 20,
+        "firstRallyOrRouteTick": 510,
+        "firstRallyUnitId": "sp_b3",
+        "firstRallyPhase": "routing",
+        "rejoinedCount": 1,
+        "transitionOk": true
+      }
+    }
+  ]
+}
