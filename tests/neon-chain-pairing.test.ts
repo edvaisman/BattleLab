@@ -14,10 +14,17 @@ describe('neon-chain-pairing partner tracking and hold disruption audit', () => 
       searchLimit: 200,
     });
     expect(res.eligible).toBe(true);
-    // Player command itself is respected (not violated), while uncommanded partner wastes time relying on locked partner
+    // Player command itself is respected (not violated), while the uncommanded partner continues to plan joint legs
     expect(res.playerCommandViolated).toBe(false);
     expect(res.staleMetadataTicks).toBeGreaterThan(0);
     expect(res.activeStaleRelianceTicks).toBeGreaterThan(0);
+    expect(res.originalOrders).toEqual([{ unit: 'side0_3', issuedBy: 0, tick: 20, method: 'sweep' }]);
+    expect(res.freshLegs?.map((a) => [a.tick, a.reliance, a.issuedBy])).toEqual([
+      [73, 'wing-offset', 0],
+      [123, 'wing-offset', 0],
+    ]);
+    expect(res.matchedBeforeHold).toBeTruthy();
+    expect(res.reacquiredAt).toBe(220);
     expect(res.findings.some((f) => f.code === 'ACTIVE_RELIANCE_ON_LOCKED_PARTNER')).toBe(true);
   });
 
@@ -32,6 +39,7 @@ describe('neon-chain-pairing partner tracking and hold disruption audit', () => 
     expect(salt.playerCommandViolated).toBe(false);
     // tactics.ts:374 checks !s.groups[a.partner].lock for paired teams, so active paired-cover reliance on a locked partner is 0
     expect(salt.activeStaleRelianceTicks).toBe(0);
+    expect(salt.freshLegs).toEqual([]);
 
     // Odd group size (3 units on Relay) under forced combine leaves 1 unpartnered unit
     const relay = runPairingBaseline('neon_lantern_relay', 17000000, 0, {

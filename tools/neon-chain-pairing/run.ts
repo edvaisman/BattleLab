@@ -43,7 +43,7 @@ function main() {
     }),
   ];
 
-  // 3. Single-partner player hold/release disruptions across all 5 boards (both seats on seed 17000000 + Ridge/Salt Plain seeds 17000001)
+  // 3. Single-partner player hold/release disruptions across all 5 boards (9 probes)
   const disruptions = [
     // Ridge: natural one-sided links from ranged (relay) and mounted (warden) to guard partner
     runPlayerHoldPartnerDisruption('v3_ridge', 17000000, 0),
@@ -51,6 +51,7 @@ function main() {
     runPlayerHoldPartnerDisruption('v3_ridge', 17000001, 0),
     // Ridge: hold after tick 125 when relay archers actively have support-gap behind side0_1
     runPlayerHoldPartnerDisruption('v3_ridge', 17000000, 0, {
+      startTick: 125,
       intervention: { side: 0, tactic: 'combine', minTick: 120 },
     }),
     // Team boards with forced `combine` so mutual `paired` links are active right at tick 20
@@ -176,8 +177,7 @@ function main() {
   // Aggregate baselines by board
   const byBoard = PAIRING_BOARDS.map((board) => {
     const group = baselines.filter((b) => b.board === board);
-    const sum = (fn: (b: (typeof baselines)[number]) => number) =>
-      group.reduce((acc, b) => acc + fn(b), 0);
+    const sum = (fn: (b: (typeof baselines)[number]) => number) => group.reduce((acc, b) => acc + fn(b), 0);
     return {
       board,
       runs: group.length,
@@ -190,6 +190,8 @@ function main() {
       betweenFormationSupportedTicks: sum((b) => b.betweenFormationSupportedTicks),
       staleMetadataSamples: sum((b) => b.staleMetadataSamples),
       activeStaleRelianceSamples: sum((b) => b.activeStaleRelianceSamples),
+      delegatedStaleSamples: sum((b) => b.delegatedStaleSamples),
+      delegatedStaleReasons: sum((b) => b.delegatedStaleReasons),
       findingsCount: sum((b) => b.findingsCount),
       sampleActiveStale: group.find((b) => b.firstActiveStale)?.firstActiveStale ?? null,
     };
@@ -201,6 +203,8 @@ function main() {
         study: 'neon-chain-pairing',
         distinction:
           'Within-formation pair drills (team + drill=pairs + intent=rotate) alternate individual soldiers inside one formation even with partner=-1; between-formation coordination uses order.partner for paired advance, support gap/screen, wing offset, and relief handoff.',
+        units:
+          'Natural samples are taken every fifth tick. Active reliance means a matching reason with a link. During holds freshLegs also requires a newly adopted leg. Orders with null issuedBy were not delegated. Matches by seat on the same board and seed repeat a world.',
         byBoard,
         interventions,
         disruptions: disruptions.map((d) => ({

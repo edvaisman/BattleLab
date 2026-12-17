@@ -19,13 +19,7 @@ export const PAIRING_BOARDS = [
 export const PAIRING_SEEDS = [17000000, 17000001, 17000002, 17000003] as const;
 export const PAIRING_SIDES: readonly ArmyId[] = [0, 1];
 
-export type PartnerDefect =
-  | 'dead'
-  | 'routing'
-  | 'locked'
-  | 'recovering'
-  | 'reassigned'
-  | 'detached';
+export type PartnerDefect = 'dead' | 'routing' | 'locked' | 'recovering' | 'reassigned' | 'detached';
 
 export type ActiveRelianceKind =
   | 'support-gap'
@@ -45,6 +39,8 @@ export interface PairingTraceEntry {
   unitLock: string | null;
   unitIntent: string;
   unitReason: string;
+  issuedBy?: number | null;
+  orderAt?: number;
   task: string;
   method: string | null;
   partnerId: string | null;
@@ -98,6 +94,17 @@ export interface HoldDisruptionResult {
   heldPartnerRole?: string;
   dependentIds?: string[];
   dependentRoles?: string[];
+  originalOrders?: Array<{ unit: string; issuedBy: number | null; tick: number; method: string | null }>;
+  matchedBeforeHold?: string;
+  freshLegs?: Array<{
+    tick: number;
+    unit: string;
+    task: string;
+    issuedBy: number | null;
+    orderAt: number;
+    reliance: ActiveRelianceKind;
+  }>;
+  reacquiredAt?: number | null;
   playerCommandViolated: boolean;
   staleMetadataTicks: number;
   activeStaleRelianceTicks: number;
@@ -141,6 +148,8 @@ export interface BaselinePairingResult {
   betweenFormationSupportedTicks: number;
   staleMetadataSamples: number;
   activeStaleRelianceSamples: number;
+  delegatedStaleSamples: number;
+  delegatedStaleReasons: number;
   staleByDefect: Record<PartnerDefect, number>;
   activeStaleByRole: Record<string, number>;
   firstActiveStale: {
@@ -149,6 +158,8 @@ export interface BaselinePairingResult {
     role: string;
     partnerId: string;
     defects: PartnerDefect[];
+    issuedBy: number | null;
+    orderAt: number;
     reliance: ActiveRelianceKind;
     reason: string;
   } | null;
@@ -246,11 +257,7 @@ function ownerSlotMap(w: BattleSimulation, side: ArmyId): Map<number, number> {
   return map;
 }
 
-function snapshotEntry(
-  w: BattleSimulation,
-  idx: number,
-  owners: Map<number, number>,
-): PairingTraceEntry {
+function snapshotEntry(w: BattleSimulation, idx: number, owners: Map<number, number>): PairingTraceEntry {
   const s = w.mission!.current;
   const f = w.formations[idx];
   const g = s.groups[idx];
@@ -262,17 +269,22 @@ function snapshotEntry(
   const pSlot = pIdx >= 0 ? (owners.get(pIdx) ?? null) : null;
 
   const defects: PartnerDefect[] = [];
+  const recovering =
+    !!pg && ['retreating', 'recovering', 'reforming', 'withdrawn'].includes(pg.rally?.phase ?? '');
   if (pf && pg) {
     if (pf.aliveCount <= 0) defects.push('dead');
     if (pf.isRouting) defects.push('routing');
     if (pg.lock !== null) defects.push('locked');
-    if (pg.intent === 'recover' || pg.intent === 'reform' || pg.rally?.phase === 'reforming') {
+    if (recovering) {
       defects.push('recovering');
     }
-    if (uSlot !== null && pSlot === null && pf.aliveCount > 0 && !pf.isRouting && pg.lock === null) {
+    if (
+      !pg.released ||
+      (a.issuer && pSlot === null && pf.aliveCount > 0 && !pf.isRouting && pg.lock === null && !recovering)
+    ) {
       defects.push('detached');
     }
-    if (uSlot !== null && pSlot !== null && uSlot !== pSlot) {
+    if (a.issuer && pSlot !== null && a.issuer.slot !== pSlot) {
       defects.push('reassigned');
     }
   }
@@ -287,6 +299,8 @@ function snapshotEntry(
     unitLock: g.lock,
     unitIntent: g.intent,
     unitReason: g.reason,
+    issuedBy: a.issuer?.slot ?? null,
+    orderAt: a.tick,
     task: a.task,
     method: a.method ?? null,
     partnerId: pf?.id ?? null,
@@ -294,9 +308,7 @@ function snapshotEntry(
     partnerAlive: pf ? pf.aliveCount > 0 : false,
     partnerRouting: pf ? pf.isRouting : false,
     partnerLock: pg ? pg.lock : null,
-    partnerRecovering: pg
-      ? pg.intent === 'recover' || pg.intent === 'reform' || pg.rally?.phase === 'reforming'
-      : false,
+    partnerRecovering: recovering,
     partnerOwnerSlot: pSlot,
     partnerDefects: defects,
     activeReliance: classifyActiveReliance(g.reason, g.intent),
@@ -306,6 +318,7 @@ function snapshotEntry(
 }
 
 function makeCouncil(
+  side: ArmyId,
   intervention: PairingIntervention | undefined,
   onMeta: {
     offeredCombine: () => void;
@@ -317,7 +330,7 @@ function makeCouncil(
     fingerprint: scripted.fingerprint,
     pick(b, slot, duty, units, options, memory) {
       const normal = scripted.pick(b, slot, duty, units, options, memory);
-      if (slot >= 0 && options.some((o) => o.id === 'combine')) {
+      if (b.v.side === side && slot >= 0 && options.some((o) => o.id === 'combine')) {
         onMeta.offeredCombine();
       }
       if (
@@ -355,7 +368,7 @@ export function runPairingBaseline(
   let interventionTick: number | null = null;
   let interventionSlot: number | null = null;
 
-  const council = makeCouncil(opts.intervention, {
+  const council = makeCouncil(side, opts.intervention, {
     offeredCombine: () => {
       offeredCombineReviews++;
     },
@@ -377,6 +390,8 @@ export function runPairingBaseline(
   let withinFormationPairedTicks = 0;
   let staleMetadataSamples = 0;
   let activeStaleRelianceSamples = 0;
+  let delegatedStaleSamples = 0,
+    delegatedStaleReasons = 0;
   const staleByDefect: Record<PartnerDefect, number> = {
     dead: 0,
     routing: 0,
@@ -429,9 +444,11 @@ export function runPairingBaseline(
       }
       if (entry.partnerId && entry.partnerDefects.length > 0) {
         staleMetadataSamples++;
+        if (a.issuer) delegatedStaleSamples++;
         for (const d of entry.partnerDefects) staleByDefect[d]++;
         if (entry.activeReliance !== 'none') {
           activeStaleRelianceSamples++;
+          if (a.issuer) delegatedStaleReasons++;
           activeStaleByRole[entry.unitRole] = (activeStaleByRole[entry.unitRole] ?? 0) + 1;
           if (!firstActiveStale) {
             firstActiveStale = {
@@ -440,6 +457,8 @@ export function runPairingBaseline(
               role: entry.unitRole,
               partnerId: entry.partnerId,
               defects: [...entry.partnerDefects],
+              issuedBy: a.issuer?.slot ?? null,
+              orderAt: a.tick,
               reliance: entry.activeReliance,
               reason: entry.unitReason,
             };
@@ -477,6 +496,8 @@ export function runPairingBaseline(
     betweenFormationSupportedTicks,
     staleMetadataSamples,
     activeStaleRelianceSamples,
+    delegatedStaleSamples,
+    delegatedStaleReasons,
     staleByDefect,
     activeStaleByRole,
     firstActiveStale,
@@ -493,6 +514,7 @@ export function runPlayerHoldPartnerDisruption(
     holdDuration?: number;
     postReleaseTicks?: number;
     searchLimit?: number;
+    startTick?: number;
   } = {},
 ): HoldDisruptionResult {
   const holdDuration = opts.holdDuration ?? 120;
@@ -505,7 +527,7 @@ export function runPlayerHoldPartnerDisruption(
     assert(game, `Unknown board: ${board}`);
     game.seed = seed;
     game.mission!.generals = ['command-rules', 'command-rules'];
-    const council = makeCouncil(opts.intervention, {
+    const council = makeCouncil(side, opts.intervention, {
       offeredCombine: () => {},
       onApplied: () => {},
     });
@@ -518,12 +540,13 @@ export function runPlayerHoldPartnerDisruption(
   let partnerIdx = -1;
   let dependentIndices: number[] = [];
   let holdTick = -1;
+  let matchedBeforeHold = '';
 
   // Step both identically until we find a live unit on `side` that is actively referenced as partner by >=1 live ally
   while (held.winnerArmyId < 0 && held.tick < searchLimit && partnerIdx < 0) {
     held.step();
     base.step();
-    if (held.tick < 25) continue;
+    if (held.tick < (opts.startTick ?? 25)) continue;
     const s = held.mission!.current;
     const refCounts = new Map<number, number[]>();
     for (let i = 0; i < held.formations.length; i++) {
@@ -538,6 +561,8 @@ export function runPlayerHoldPartnerDisruption(
       }
     }
     if (refCounts.size > 0) {
+      matchedBeforeHold = held.getStateDigest();
+      assert.equal(matchedBeforeHold, base.getStateDigest(), 'Diverged before the hold');
       // Pick the first partner that can legally accept a player 'hold'
       for (const [p, deps] of refCounts.entries()) {
         if (held.mission!.queue(held, p, 'hold')) {
@@ -579,6 +604,17 @@ export function runPlayerHoldPartnerDisruption(
   const dependentIds = dependentIndices.map((i) => held.formations[i].id);
   const dependentRoles = dependentIndices.map((i) => held.mission!.current.groups[i].profile.role);
 
+  const originalOrders = dependentIndices.map((i) => {
+    const a = held.mission!.current.groups[i].field!.order;
+    return {
+      unit: held.formations[i].id,
+      issuedBy: a.issuer?.slot ?? null,
+      tick: a.tick,
+      method: a.method ?? null,
+    };
+  });
+  const freshLegs: NonNullable<HoldDisruptionResult['freshLegs']> = [];
+  let reacquiredAt: number | null = null;
   let playerCommandViolated = false;
   let staleMetadataTicks = 0;
   let activeStaleRelianceTicks = 0;
@@ -593,8 +629,9 @@ export function runPlayerHoldPartnerDisruption(
 
   while (held.winnerArmyId < 0 && base.winnerArmyId < 0 && held.tick < endTick) {
     if (held.tick === releaseTick - 1) {
-      held.mission!.queue(held, partnerIdx, 'release');
+      assert(held.mission!.queue(held, partnerIdx, 'release'), 'Release failed');
     }
+    const priorLegs = dependentIndices.map((i) => held.mission!.current.groups[i].field!.leg);
     held.step();
     base.step();
 
@@ -610,14 +647,22 @@ export function runPlayerHoldPartnerDisruption(
       }
     }
 
-    if (held.tick >= releaseTick && pg.lock === null && owners.has(partnerIdx)) {
+    if (held.tick === holdTick) assert.equal(pg.lock, 'hold');
+    if (held.tick === releaseTick) assert.equal(pg.lock, null);
+    if (
+      held.tick >= releaseTick &&
+      pg.lock === null &&
+      owners.has(partnerIdx) &&
+      (sH.generalDecision?.sides[side].lastReviewTick ?? -1) >= releaseTick
+    ) {
+      reacquiredAt ??= held.tick;
       postReleaseReacquired = true;
     }
 
     let anyStaleMetaThisTick = false;
     let anyActiveStaleThisTick = false;
 
-    for (const depIdx of dependentIndices) {
+    for (const [ordinal, depIdx] of dependentIndices.entries()) {
       const fH = held.formations[depIdx];
       const fB = base.formations[depIdx];
       if (fH.aliveCount <= 0) continue;
@@ -630,6 +675,20 @@ export function runPlayerHoldPartnerDisruption(
           anyStaleMetaThisTick = true;
           if (entry.activeReliance !== 'none') {
             anyActiveStaleThisTick = true;
+            // A remembered string can persist across many ticks. A new leg
+            // is stronger evidence of a local plan than a stored label alone.
+            const leg = gH.field!.leg;
+            const order = gH.field!.order;
+            if (leg && leg !== priorLegs[ordinal] && leg.intent === gH.intent && !gH.lock) {
+              freshLegs.push({
+                tick: held.tick,
+                unit: fH.id,
+                task: order.task,
+                issuedBy: order.issuer?.slot ?? null,
+                orderAt: order.tick,
+                reliance: entry.activeReliance,
+              });
+            }
             if (firstStaleRelianceTick === null) {
               firstStaleRelianceTick = held.tick;
               firstStaleRelianceUnit = entry.unitId;
@@ -644,10 +703,10 @@ export function runPlayerHoldPartnerDisruption(
 
       if (!firstPhysicalLegDivergence && held.tick >= holdTick) {
         const legH = gH.field!.leg
-          ? [Number(gH.field!.leg.x.toFixed(2)), Number(gH.field!.leg.z.toFixed(2)), gH.field!.leg.intent]
+          ? [gH.field!.leg.x, gH.field!.leg.z, gH.field!.leg.intent, gH.field!.leg.facing]
           : null;
         const legB = gB.field!.leg
-          ? [Number(gB.field!.leg.x.toFixed(2)), Number(gB.field!.leg.z.toFixed(2)), gB.field!.leg.intent]
+          ? [gB.field!.leg.x, gB.field!.leg.z, gB.field!.leg.intent, gB.field!.leg.facing]
           : null;
         if (JSON.stringify(legH) !== JSON.stringify(legB)) {
           firstPhysicalLegDivergence = {
@@ -662,12 +721,12 @@ export function runPlayerHoldPartnerDisruption(
 
       if (!firstPhysicalMotionDivergence && held.tick >= holdTick) {
         const dist = Math.hypot(fH.centroidX - fB.centroidX, fH.centroidZ - fB.centroidZ);
-        if (dist > 1e-3) {
+        if (dist > 0) {
           firstPhysicalMotionDivergence = {
             tick: held.tick,
             unitId: fH.id,
             role: gH.profile.role,
-            distMeters: Number(dist.toFixed(4)),
+            distMeters: dist,
           };
         }
       }
@@ -689,6 +748,10 @@ export function runPlayerHoldPartnerDisruption(
     heldPartnerRole,
     dependentIds,
     dependentRoles,
+    matchedBeforeHold,
+    originalOrders,
+    freshLegs,
+    reacquiredAt,
     playerCommandViolated,
     staleMetadataTicks,
     activeStaleRelianceTicks,
