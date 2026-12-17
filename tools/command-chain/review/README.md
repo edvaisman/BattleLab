@@ -26,3 +26,21 @@ node tools/command-chain/review/test.mjs "$out/replays.html"
 The launch check creates each link using the shell’s own serializer, reads it back and requires the same setup, controllers, seed, final tick, winner and full world digest. The browser check uses Chromium and WebKit at 320, 390, 768 and 1280 pixels. It exercises time controls, the unit picker, every example, the copy fallback and a file download. Set `V3_CAPTURES` for screenshots. `CHROMIUM_PATH` and `WEBKIT_PATH` override Playwright’s installed executables. Mobile sizes do not cover physical phones, tablets or embedded launches.
 
 The separate scorecard takes the full matching evaluation and control files. `report.py` checks the selection, weights, trial rows, event totals, replay digests and training ledger before including any results. The map-only page needs none of the tournament files.
+
+## Replay the same General with two kinds of commander
+
+[Compare the command orders](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html#commanders). These four recorded runs are offline substitutions, so a normal game link cannot reproduce them. Choose **First change**, **50 s later**, then **Finish**. Switch sides to keep following the corresponding formation. The dots show the centres of live formations and a cross marks a lost formation. Each arm keeps its own final time. Cumulative shots and kills include the earlier actions of fallen members.
+
+To add this section to the replay page, start from the six examples above. Complete `locked/primary-both.jsonl` and `locked/primary-general.jsonl` under the [frozen protocol](../../../benchmarks/v3/chain/freeze/README.md) in the same output directory. Keep the matching schedule and weights.
+
+```sh
+node --import tsx tools/command-chain/review/commanders.ts "$out"
+python3 -B tools/command-chain/review/assemble.py "$out" "$out/comparison.html" --replays-only --pairs
+node tools/command-chain/review/test.mjs "$out/comparison.html"
+```
+
+All 100 seeds switch starting sides. The first 20 ticks, delivered reserve orders, General weights, scoring, legal actions and Fair opponent match in each comparison. The trained commanders and scripted commanders control **all** subsequent field decisions in their respective arms. We report the first seed on which each won on just one side and their results reversed with the side swap. This selection uses the observed results to illustrate a contrast. It cannot estimate the effect of one order on victory.
+
+The observer reads after each step, before the tick-20 controller change. It checks the complete returned game object against each frozen record. The inspection verifies the same army choice and private memory, the same rosters, and identical prior one-second samples at the first change to a recipient or an order. At tick 520 the trained commander sends formations 6 and 13 on a sweep. The scripted one orders formations 4, 6, 11, 13 and 20 to hold near the edge. At tick 1520 on side A, formation 6 had fired 122 shots with the trained commander and 73 with the scripted one. In both copies 24 people remained. On side B, formation 6 had fired 59 and 183 shots, with 21 and 29 left. The two controllers continued to issue different orders later.
+
+The JSON output includes all 200 pairs and four full recorded continuations. Each position entry lists x and z (metres rounded to a tenth), survivors, shots, kills, members inside, order tick, issuing slot (−1 for no commander), task, method, current action, target x and target z. Records come from the simulation once a second plus the last tick. The observer never feeds these positions to either player.

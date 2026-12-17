@@ -36,6 +36,14 @@ The [confirmation](selection.json) ranked eligible self-play candidates on fresh
 
 The primary comparison used 100 untouched Market District seeds in both directions with the exact same reserve opening. The pair won 143 of 200 against active Fair, with 69 wins on side A and 74 on B. Its mean point lead was 111.605. The 95% interval resampling complete seed pairs was 65.5% to 77.5%. This meets the declared threshold on this task. Keep conclusions about the two levels separately, the rules hierarchy and generalization open until the secondary controls finish.
 
+## What the commanders changed
+
+[All 200 paired starts and the first reversal on both seats](commander-pairs.json.gz) use the two locked Market District arms. The [interactive comparison](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html#commanders) includes the match log, each recorded order, the active task and position samples. [Reproduction instructions](../../../../tools/command-chain/review/README.md#replay-the-same-general-with-two-kinds-of-commander) explain how we chose the example and checked the records.
+
+With the trained General, the trained commanders changed the accepted order sequence in 200 of 200 starts. They won 33 games the scripted commanders lost and lost 34 the scripted commanders won. The remaining 133 had the same winner. The total was 143–57 with learned commanders and 144–56 with scripted ones. The difference of −0.5 percentage points has a paired 95% interval from −7.5 to +6.5. This comparison cannot establish a net gain from training the lower level.
+
+At 26 seconds on seed 30000003, the General chose to protect Square A in all four games. Both starting sides reproduced the same contrast between a sweep and holding near the edge. From side A the trained-commanders team won 480–295 while the scripted-commanders team lost 168–480. From side B it lost 298–437 while the scripted-commanders team won 480–415. Later orders diverged too. The order example describes how play changed, without attributing the match result to a single decision.
+
 ## Repeat the comparisons
 
 Use Node 24, pnpm and Python 3.10 or newer with the dependencies in the learner instructions. The command uses a fresh directory and checks the selection hash and all three weight files. Add `--resume` to recover an interrupted run with the same inputs.

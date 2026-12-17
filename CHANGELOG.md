@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Compare both commander choices on the same 200 starts. Follow five formations on synchronized maps of four complete runs, with starting sides reversed.
+
 - Verified the standalone command trial against the web build through setup, early orders, save and resume, and a full Salt Plain replay.
 - Follow the command hierarchy in six recorded battles. Select a formation, review a transfer or change of orders, copy the game file or play the recorded start in the separate command trial.
 

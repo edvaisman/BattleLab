@@ -114,6 +114,7 @@ export function match(
   seat: ArmyId,
   weights?: Council,
   preReview?: (w: BattleSimulation) => void,
+  afterStep?: (w: BattleSimulation) => void,
 ) {
   const game = ['mixed', 'challenge', 'peer'].includes(job.id)
     ? fieldSetup(job.id, job.seed, 'command-rules')
@@ -144,6 +145,7 @@ export function match(
   while (w.tick < limit && w.winnerArmyId < 0) {
     if (preReview && w.tick % 100 === 19) preReview(w);
     w.step();
+    afterStep?.(w);
     if (matched && w.tick === 20) {
       common = handoff(w, seats, reserves);
       continue;

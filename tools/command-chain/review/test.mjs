@@ -134,6 +134,85 @@ for (const engine of draft ? [chromium] : [chromium, webkit]) {
           assert.equal(data.toString(), await page.inputValue('#manual'));
           console.log('Saved', dl.suggestedFilename(), createHash('sha256').update(data).digest('hex'));
         }
+        if (await page.locator('#commanders').count()) {
+          await page.waitForFunction(
+            () =>
+              document.querySelector('#switchClock').textContent.length > 0 ||
+              document.querySelector('#failure').textContent,
+          );
+          await check();
+          const at = async (id, expected) => assert.equal(await page.textContent('#' + id), expected);
+          const select = async (id, value) => page.selectOption('#' + id, value);
+          const position = async (id) =>
+            page.locator('#' + id).evaluate((el) => el.scrollIntoView({ block: 'start' }));
+          await at('switchClock', '0:26');
+          await at('switchCount', '200 of 200 starts');
+          assert.equal(await page.locator('#switchUnit option').count(), 5);
+          assert.equal(await page.inputValue('#switchUnit'), '5');
+          assert.equal(await page.locator('#trainedStatus .duelOrder').textContent(), 'Sweep');
+          assert.equal(await page.locator('#scriptedStatus .duelOrder').textContent(), 'Hold near edge');
+          await position('commanders');
+          await image('comparison');
+          await press('switchLater');
+          await at('switchClock', '1:16');
+          const stats = async (version) =>
+            page.locator('#' + version + 'Status .duelStats b').allTextContents();
+          assert.deepEqual(await stats('trained'), ['24', '122', '31']);
+          assert.deepEqual(await stats('scripted'), ['24', '73', '19']);
+          const pictures = () =>
+            page.evaluate(() =>
+              ['trainedMap', 'scriptedMap'].map((k) => document.querySelector('#' + k).toDataURL()),
+            );
+          const [left, right] = await pictures();
+          assert(left.length > 300 && right.length > 300 && left !== right);
+          await select('switchSeat', '1');
+          await at('switchClock', '1:16');
+          assert.equal(await page.inputValue('#switchUnit'), '25');
+          assert.deepEqual(await stats('trained'), ['21', '59', '10']);
+          assert.deepEqual(await stats('scripted'), ['29', '183', '42']);
+          await position('commanders');
+          await image('comparison-later');
+          await press('switchEnd');
+          await at('trainedPoints', 'Loss 298–437');
+          await at('scriptedPoints', 'Win 480–415');
+          await select('switchSeat', '0');
+          await at('trainedPoints', 'Win 480–295');
+          await at('scriptedPoints', 'Loss 168–480');
+          await select('switchUnit', '19');
+          await press('switchFirst');
+          assert.equal(await page.locator('#trainedStatus .duelOrder').textContent(), 'Take ground');
+          await page.locator('#switchTime').evaluate((el) => {
+            el.value = '10';
+            el.dispatchEvent(new Event('input'));
+          });
+          await at('switchClock', '0:10');
+          await page.locator('#switchTime').evaluate((el) => {
+            el.value = '1';
+            el.dispatchEvent(new Event('input'));
+          });
+          await select('switchSeat', '1');
+          await at('switchClock', '0:01');
+          await page.locator('.duelRows summary').click();
+          for (const [value, n] of [
+            ['trained', 33],
+            ['scripted', 34],
+            ['same', 133],
+            ['all', 200],
+          ]) {
+            await select('switchFilter', value);
+            assert.equal(await page.locator('#switchTable tr').count(), n);
+            await at('switchCount', n + ' of 200 starts');
+          }
+          await page.fill('#switchSeed', '30000003');
+          await at('switchCount', '2 of 200 starts');
+          assert.equal(await page.locator('.duelFocus').count(), 2);
+          await select('switchFilter', 'scripted');
+          assert((await page.textContent('#switchTable')).includes('480–415'));
+          await select('switchFilter', 'same');
+          await at('switchCount', '0 of 200 starts');
+          await page.locator('.duelRows summary').click();
+          await check();
+        }
         if (hasData) {
           for (const id of ['score', 'boards', 'learning', 'games']) {
             await page.locator('#' + id).evaluate((e) => e.scrollIntoView({ block: 'start' }));

@@ -70,6 +70,7 @@
 <div id="eventProof"></div>
 </section>
 <div id="failure" hidden></div>
+<!--COMPARE-->
 <div class="reportOnly" id="evaluation">
 <section id="score" class="chapter">
 <div class="eyebrow">01 &nbsp; / &nbsp; Same opponent</div>
@@ -137,6 +138,7 @@ const safe=t=>String(t).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;
 const escapeFailure=e=>{console.error(e);$('failure').hidden=false;set('failure','Unable to open this part of the report. '+e.message)};
 if(!dataset.report)document.querySelectorAll('.reportOnly').forEach(el=>el.remove());
 /*MAP*/
+/*COMPARE_JS*/
 if(dataset.report){
 /*SCORES*/
 }

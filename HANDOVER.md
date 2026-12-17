@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Matched commander decisions
+
+[Compare two commanders under the same General](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html#commanders). At 26 seconds both copies protect Square A. One commander orders a sweep and the other secures the near edge. Follow formation 6 fifty seconds later and switch sides. These are complete recorded games from the locked test. The first six examples still use ordinary openings and have playable links. [Rebuild the comparison](tools/command-chain/review/README.md#replay-the-same-general-with-two-kinds-of-commander). Keep this offline observer separate from the production game and training inputs.
+
 ## Play the trial and its replay examples
 
 [Trial, Sites version 12](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command.html?setup) and [examples, version 13](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html) are separate from the five-profile field. Both are owner playtests. [Rebuild the recordings](tools/command-chain/review/README.md) using the original controller pair. Four games use the trained pair on both sides, two the scripted hierarchy on both sides. The action links reproduce the recorded starts. One failed transfer is visible at 2∶11 on District. It earns no arrival credit. The recordings reproduce the selected weights and ordinary scripted comparison.
