@@ -76,7 +76,7 @@ function issue(w: BattleSimulation) {
   };
 }
 
-function sample(w: BattleSimulation, review: number) {
+export function sample(w: BattleSimulation, review: number) {
   const { groups, score } = w.mission!.current;
   // Group soldiers by immutable formation index. Preserve actual, potentially
   // noncompact positions. Include routing people, exclude the dead or withdrawn.

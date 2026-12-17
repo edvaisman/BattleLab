@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One order, two outcomes · BattleLab</title><style>/*CSS*/</style></head>
+<body>
+<main>
+<header>
+  <div class="word"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 4l18 10L38 4M2 16l18 10 18-10" fill="none" stroke="currentColor" stroke-width="5"/></svg> BattleLab <i>/</i> <span>Command study</span></div>
+  <div class="tag">Development games</div>
+</header>
+<section class="intro">
+  <div><h1>One order, two outcomes</h1>
+  <p>Watch the same battle twice. We change one order at a single review and let both armies play on. These six pairs were chosen because the winner changed.</p></div>
+  <div class="choose"><label for="case">Compare a decision</label><select id="case">
+    <optgroup label="General · League Games">
+     <option value="37">01 &nbsp; Press the center · Carthage</option><option value="38">02 &nbsp; Press the center · Athens</option></optgroup>
+    <optgroup label="General · Courtyard">
+     <option value="61">03 &nbsp; Reinforce or advance</option><option value="188">04 &nbsp; Reinforce or protect</option></optgroup>
+    <optgroup label="Commander · Market District">
+     <option value="101">05 &nbsp; Rotate · ordinary opening</option><option value="123">06 &nbsp; Rotate · shared opening</option></optgroup>
+  </select></div>
+</section>
+<p id="problem" role="alert"></p>
+<section id="viewer" aria-busy="true">
+ <div class="bar"><div><span class="eyebrow" id="context">Loading recorded games…</span><h2 id="title"></h2></div>
+ <div class="key"><span id="own"></span><span id="fair"></span></div></div>
+ <div class="pair" id="panels">
+   <article><div class="panelHead"><div><label>Policy choice</label><h3 id="heading0"></h3></div><b class="result" id="result0"></b></div><div class="arena"><canvas id="a0" aria-label="Recorded motion under the trained choice"></canvas><div id="clock0" class="clock"></div></div>
+   <div id="score0" class="foot"></div><p class="orders" id="orders0"></p></article>
+   <article><div class="panelHead"><div><label>Alternate choice</label><h3 id="heading1"></h3></div><b class="result" id="result1"></b></div><div class="arena"><canvas id="a1" aria-label="Recorded motion under the alternate choice"></canvas><div id="clock1" class="clock"></div></div>
+   <div class="foot" id="score1"></div><p class="orders" id="orders1"></p></article>
+ </div>
+ <div class="transport">
+  <div class="playRow"><button id="play">Play</button><div class="track">
+   <input type="range" id="time" min="0" value="0" aria-label="Time in both games"><span id="mark"></span></div>
+   <output for="time" id="now"></output>
+   <select id="speed" aria-label="Playback speed"><option value="2">2×</option><option value="5">5×</option><option value="10" selected>10×</option><option value="20">20×</option></select></div>
+  <div class="jumps"><button id="start">Start</button><button id="before">Before</button><button id="order">Decision</button><button id="first">First motion change</button><button id="gap">1 m apart</button><button id="fire">First fire difference</button><button id="battle">First casualty difference</button><button id="lead">Objective lead</button><button id="finish">Finish</button></div>
+  <div class="follow"><label for="formation">Follow a formation</label><select id="formation"></select>
+  <label class="toggle"><input type="checkbox" id="zoom">Zoom in</label><label class="toggle"><input type="checkbox" id="target" checked>Target</label></div>
+  <div class="detail"><div id="unit0"></div><div id="unit1"></div></div>
+ </div>
+</section>
+<section class="explain">
+ <div><label>What changed</label><p id="explanation"></p><p id="fact"></p></div>
+ <div><label>What stayed the same</label><p id="scope"></p><p id="stamp"></p></div>
+</section>
+<details id="receipt"><summary>Decision scores, orders and verification</summary><div id="decisions"></div></details>
+<section class="population">
+  <div class="bar"><div><label>Context for the six examples</label><h2 id="populationHeading"></h2></div><button id="csv">Download all choices</button></div>
+  <p id="summary"></p><div id="counts"></div>
+  <p class="note">“Better” means the alternate choice improved the result for the tested side. Wins count as one, draws as half. The two roles can share the same reference game. These are correlated training examples from the first fixed block of development seeds, so they cannot establish the final policy’s win rate.</p>
+</section>
+<footer>BattleLab · General and commander research &nbsp; / &nbsp; Guided training, update 20 &nbsp; / &nbsp; Offline, 20 simulation ticks per second</footer>
+</main>
+<script id="payload" type="application/json">/*DATA*/</script><script>/*JS*/</script></body></html>

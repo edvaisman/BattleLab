@@ -28,7 +28,7 @@ interface Opportunity {
   chosen: number;
   labels: string[];
 }
-interface Intervention extends Opportunity {
+export interface Intervention extends Opportunity {
   alternative: number;
   prefix: string;
   otherChoices: string;
@@ -63,7 +63,12 @@ const choose = <T>(items: T[], rng: SeededRng) => items[Math.floor(rng.next() * 
 type Role = 'general' | 'commander';
 const role = (slot: number): Role => (slot < 0 ? 'general' : 'commander');
 
-function game(job: World, model: Council, change?: Intervention) {
+export function branchGame(
+  job: World,
+  model: Council,
+  change?: Intervention,
+  afterTick?: (w: BattleSimulation) => void,
+) {
   const { id, seat, seed, opening } = job;
   const key = [id, seed, seat, opening].join('/');
   const schedule = (label: string) => new SeededRng('paired/' + key + '/' + label);
@@ -117,6 +122,7 @@ function game(job: World, model: Council, change?: Intervention) {
   const w = new BattleSimulation(setup, false, undefined, undefined, control);
   const state = w.mission!.current,
     reserves = w.formations.filter((f) => !state.groups[f.index].released).map((f) => f.index);
+  afterTick?.(w);
   let common: string | undefined;
   const roles: Role[] = ['general', 'commander'];
   const other = (slot: number) =>
@@ -130,8 +136,10 @@ function game(job: World, model: Council, change?: Intervention) {
     w.step();
     if (matched && w.tick === 20) {
       common = handoff(w, [...players], reserves);
+      afterTick?.(w);
       continue;
     }
+    afterTick?.(w);
     if (!watch) continue;
     const r = state.generalDecision!.sides[seat],
       chain = r.chain!;
@@ -172,15 +180,15 @@ function game(job: World, model: Council, change?: Intervention) {
 }
 
 export function contrast(job: World, model: Council, duplicate = false) {
-  const base = game(job, model);
+  const base = branchGame(job, model);
   const branches = [];
   for (const role of ['general', 'commander'] as const) {
     const p = base.targets[role];
     if (!p) continue;
-    const branch = game(job, model, p);
+    const branch = branchGame(job, model, p);
     assert.equal(base.common, branch.common);
     if (duplicate) {
-      const same = game(job, model, { ...p, alternative: p.chosen });
+      const same = branchGame(job, model, { ...p, alternative: p.chosen });
       assert.equal(same.changedOrders, false);
       assert.deepEqual(same.result, base.result);
     }
