@@ -4,9 +4,9 @@
  * v3_district and neon_salt_plain_standard across both seats of 15900000-15900003,
  * plus recorded split/join/reassignment, zero-eligible commander, and corruption demos.
  */
-import assert from "node:assert/strict";
-import { BattleSimulation } from "@battlelab/simulation-core";
-import { loadGame } from "../../apps/web/src/battleSetup.js";
+import assert from 'node:assert/strict';
+import { BattleSimulation } from '@battlelab/simulation-core';
+import { loadGame } from '../../apps/web/src/battleSetup.js';
 import {
   checkSnapshot,
   checkTransition,
@@ -18,10 +18,10 @@ import {
   type TransitionCheckResult,
   type UnitSnapshot,
   type ViolationCode,
-} from "./checker.js";
+} from './checker.js';
 
 export const DEV_SEEDS = [15900000, 15900001, 15900002, 15900003] as const;
-export const STUDY_BOARDS = ["v3_district", "neon_salt_plain_standard"] as const;
+export const STUDY_BOARDS = ['v3_district', 'neon_salt_plain_standard'] as const;
 export type StudyBoardId = (typeof STUDY_BOARDS)[number];
 
 export function captureUnitSnapshots(world: BattleSimulation): UnitSnapshot[] {
@@ -58,12 +58,12 @@ export function buildSingleCommanderSnapshot(
   const reserves: Record<Side, string[]> = { 0: [], 1: [] };
   for (const u of units) {
     const status = classifyUnitEligibility(u);
-    if (status === "eligible") members[u.side].push(u.id);
-    else if (status === "uncommitted-reserve") reserves[u.side].push(u.id);
+    if (status === 'eligible') members[u.side].push(u.id);
+    else if (status === 'uncommitted-reserve') reserves[u.side].push(u.id);
   }
   const commanders: CommanderGroup[] = [
-    { commanderId: "cmd-s0-main", side: 0, memberIds: members[0] },
-    { commanderId: "cmd-s1-main", side: 1, memberIds: members[1] },
+    { commanderId: 'cmd-s0-main', side: 0, memberIds: members[0] },
+    { commanderId: 'cmd-s1-main', side: 1, memberIds: members[1] },
     ...extraEmptyCommanders.map((c) => ({
       commanderId: c.commanderId,
       side: c.side,
@@ -75,9 +75,9 @@ export function buildSingleCommanderSnapshot(
 
 function createWorld(boardId: StudyBoardId, seed: number, neuralSeat: Side): BattleSimulation {
   const game = loadGame(boardId);
-  assert(game?.mission?.engine === "command-v1", `Expected command-v1 on ${boardId}`);
+  assert(game?.mission?.engine === 'command-v1', `Expected command-v1 on ${boardId}`);
   game.seed = seed;
-  game.mission.generals = neuralSeat === 0 ? ["neural-v1", "fair"] : ["fair", "neural-v1"];
+  game.mission.generals = neuralSeat === 0 ? ['neural-v1', 'fair'] : ['fair', 'neural-v1'];
   return new BattleSimulation(game, false);
 }
 
@@ -101,16 +101,20 @@ export interface RecordedDemonstrations {
 }
 
 export function runRecordedDemonstrations(seed = 15900000): RecordedDemonstrations {
-  const world = createWorld("v3_district", seed, 0);
+  const world = createWorld('v3_district', seed, 0);
   while (world.tick < 60) world.step();
   const units = captureUnitSnapshots(world);
-  const s0Eligible = units.filter((u) => u.side === 0 && classifyUnitEligibility(u) === "eligible");
-  const s1Eligible = units.filter((u) => u.side === 1 && classifyUnitEligibility(u) === "eligible");
-  assert(s0Eligible.length >= 4 && s1Eligible.length >= 2, "Need >=4 eligible units on side 0");
+  const s0Eligible = units.filter((u) => u.side === 0 && classifyUnitEligibility(u) === 'eligible');
+  const s1Eligible = units.filter((u) => u.side === 1 && classifyUnitEligibility(u) === 'eligible');
+  assert(s0Eligible.length >= 4 && s1Eligible.length >= 2, 'Need >=4 eligible units on side 0');
 
   const reserves: Record<Side, string[]> = {
-    0: units.filter((u) => u.side === 0 && classifyUnitEligibility(u) === "uncommitted-reserve").map((u) => u.id),
-    1: units.filter((u) => u.side === 1 && classifyUnitEligibility(u) === "uncommitted-reserve").map((u) => u.id),
+    0: units
+      .filter((u) => u.side === 0 && classifyUnitEligibility(u) === 'uncommitted-reserve')
+      .map((u) => u.id),
+    1: units
+      .filter((u) => u.side === 1 && classifyUnitEligibility(u) === 'uncommitted-reserve')
+      .map((u) => u.id),
   };
 
   // 1. Split: side 0 splits one commander into main + flank.
@@ -118,9 +122,9 @@ export function runRecordedDemonstrations(seed = 15900000): RecordedDemonstratio
     tick: world.tick,
     units,
     commanders: [
-      { commanderId: "cmd-s0-a", side: 0, memberIds: s0Eligible.map((u) => u.id) },
-      { commanderId: "cmd-s0-b", side: 0, memberIds: [] },
-      { commanderId: "cmd-s1-a", side: 1, memberIds: s1Eligible.map((u) => u.id) },
+      { commanderId: 'cmd-s0-a', side: 0, memberIds: s0Eligible.map((u) => u.id) },
+      { commanderId: 'cmd-s0-b', side: 0, memberIds: [] },
+      { commanderId: 'cmd-s1-a', side: 1, memberIds: s1Eligible.map((u) => u.id) },
     ],
     reserves,
   };
@@ -129,9 +133,9 @@ export function runRecordedDemonstrations(seed = 15900000): RecordedDemonstratio
     tick: world.tick + 1,
     units,
     commanders: [
-      { commanderId: "cmd-s0-a", side: 0, memberIds: s0Eligible.slice(0, half).map((u) => u.id) },
-      { commanderId: "cmd-s0-b", side: 0, memberIds: s0Eligible.slice(half).map((u) => u.id) },
-      { commanderId: "cmd-s1-a", side: 1, memberIds: s1Eligible.map((u) => u.id) },
+      { commanderId: 'cmd-s0-a', side: 0, memberIds: s0Eligible.slice(0, half).map((u) => u.id) },
+      { commanderId: 'cmd-s0-b', side: 0, memberIds: s0Eligible.slice(half).map((u) => u.id) },
+      { commanderId: 'cmd-s1-a', side: 1, memberIds: s1Eligible.map((u) => u.id) },
     ],
     reserves,
   };
@@ -144,16 +148,16 @@ export function runRecordedDemonstrations(seed = 15900000): RecordedDemonstratio
     units,
     commanders: [
       {
-        commanderId: "cmd-s0-a",
+        commanderId: 'cmd-s0-a',
         side: 0,
         memberIds: s0Eligible.slice(0, half + moveCount).map((u) => u.id),
       },
       {
-        commanderId: "cmd-s0-b",
+        commanderId: 'cmd-s0-b',
         side: 0,
         memberIds: s0Eligible.slice(half + moveCount).map((u) => u.id),
       },
-      { commanderId: "cmd-s1-a", side: 1, memberIds: s1Eligible.map((u) => u.id) },
+      { commanderId: 'cmd-s1-a', side: 1, memberIds: s1Eligible.map((u) => u.id) },
     ],
     reserves,
   };
@@ -164,25 +168,23 @@ export function runRecordedDemonstrations(seed = 15900000): RecordedDemonstratio
     tick: world.tick + 3,
     units,
     commanders: [
-      { commanderId: "cmd-s0-a", side: 0, memberIds: s0Eligible.map((u) => u.id) },
-      { commanderId: "cmd-s0-b", side: 0, memberIds: [] },
-      { commanderId: "cmd-s1-a", side: 1, memberIds: s1Eligible.map((u) => u.id) },
+      { commanderId: 'cmd-s0-a', side: 0, memberIds: s0Eligible.map((u) => u.id) },
+      { commanderId: 'cmd-s0-b', side: 0, memberIds: [] },
+      { commanderId: 'cmd-s1-a', side: 1, memberIds: s1Eligible.map((u) => u.id) },
     ],
     reserves,
   };
   const join = checkTransition(afterReassign, afterJoin);
 
   // 4. Same-side commander with zero eligible units (all side-0 units locked or held back).
-  const lockedSide0Units = units.map((u) =>
-    u.side === 0 ? { ...u, locked: true } : u,
-  );
+  const lockedSide0Units = units.map((u) => (u.side === 0 ? { ...u, locked: true } : u));
   const zeroEligibleSnap: RosterSnapshot = {
     tick: world.tick + 4,
     units: lockedSide0Units,
     commanders: [
-      { commanderId: "cmd-s0-a", side: 0, memberIds: [] },
-      { commanderId: "cmd-s0-b", side: 0, memberIds: [] },
-      { commanderId: "cmd-s1-a", side: 1, memberIds: s1Eligible.map((u) => u.id) },
+      { commanderId: 'cmd-s0-a', side: 0, memberIds: [] },
+      { commanderId: 'cmd-s0-b', side: 0, memberIds: [] },
+      { commanderId: 'cmd-s1-a', side: 1, memberIds: s1Eligible.map((u) => u.id) },
     ],
     reserves: { 0: [], 1: reserves[1] },
   };
@@ -190,11 +192,7 @@ export function runRecordedDemonstrations(seed = 15900000): RecordedDemonstratio
 
   // 5. Corruptions caught by the checker.
   const corruptions: CorruptionDemo[] = [];
-  const pushSnapCorruption = (
-    name: string,
-    expectedCode: ViolationCode,
-    snap: RosterSnapshot,
-  ) => {
+  const pushSnapCorruption = (name: string, expectedCode: ViolationCode, snap: RosterSnapshot) => {
     const res = checkSnapshot(snap);
     const codes = res.violations.map((v) => v.code);
     corruptions.push({
@@ -202,7 +200,7 @@ export function runRecordedDemonstrations(seed = 15900000): RecordedDemonstratio
       expectedCode,
       detected: !res.ok && codes.includes(expectedCode),
       violationCodes: codes,
-      message: res.violations.find((v) => v.code === expectedCode)?.message ?? "",
+      message: res.violations.find((v) => v.code === expectedCode)?.message ?? '',
     });
   };
   const pushTransCorruption = (
@@ -218,45 +216,57 @@ export function runRecordedDemonstrations(seed = 15900000): RecordedDemonstratio
       expectedCode,
       detected: !res.ok && codes.includes(expectedCode),
       violationCodes: codes,
-      message: res.violations.find((v) => v.code === expectedCode)?.message ?? "",
+      message: res.violations.find((v) => v.code === expectedCode)?.message ?? '',
     });
   };
 
   // (a) Duplicate membership across two commanders
-  pushSnapCorruption("duplicate-membership", "DUPLICATE_MEMBERSHIP", {
+  pushSnapCorruption('duplicate-membership', 'DUPLICATE_MEMBERSHIP', {
     ...afterSplit,
     commanders: [
-      { commanderId: "cmd-s0-a", side: 0, memberIds: [...afterSplit.commanders[0].memberIds, afterSplit.commanders[1].memberIds[0]] },
+      {
+        commanderId: 'cmd-s0-a',
+        side: 0,
+        memberIds: [...afterSplit.commanders[0].memberIds, afterSplit.commanders[1].memberIds[0]],
+      },
       afterSplit.commanders[1],
       afterSplit.commanders[2],
     ],
   });
 
   // (b) Missing eligible coverage
-  pushSnapCorruption("missing-eligible-coverage", "MISSING_ELIGIBLE_COVERAGE", {
+  pushSnapCorruption('missing-eligible-coverage', 'MISSING_ELIGIBLE_COVERAGE', {
     ...afterSplit,
     commanders: [
-      { commanderId: "cmd-s0-a", side: 0, memberIds: afterSplit.commanders[0].memberIds.slice(1) },
+      { commanderId: 'cmd-s0-a', side: 0, memberIds: afterSplit.commanders[0].memberIds.slice(1) },
       afterSplit.commanders[1],
       afterSplit.commanders[2],
     ],
   });
 
   // (c) Cross-side ownership
-  pushSnapCorruption("cross-side-ownership", "CROSS_SIDE_OWNERSHIP", {
+  pushSnapCorruption('cross-side-ownership', 'CROSS_SIDE_OWNERSHIP', {
     ...afterSplit,
     commanders: [
-      { commanderId: "cmd-s0-a", side: 0, memberIds: [...afterSplit.commanders[0].memberIds, s1Eligible[0].id] },
+      {
+        commanderId: 'cmd-s0-a',
+        side: 0,
+        memberIds: [...afterSplit.commanders[0].memberIds, s1Eligible[0].id],
+      },
       afterSplit.commanders[1],
-      { commanderId: "cmd-s1-a", side: 1, memberIds: s1Eligible.slice(1).map((u) => u.id) },
+      { commanderId: 'cmd-s1-a', side: 1, memberIds: s1Eligible.slice(1).map((u) => u.id) },
     ],
   });
 
   // (d) Unknown formation ID
-  pushSnapCorruption("unknown-formation-id", "UNKNOWN_FORMATION_ID", {
+  pushSnapCorruption('unknown-formation-id', 'UNKNOWN_FORMATION_ID', {
     ...afterSplit,
     commanders: [
-      { commanderId: "cmd-s0-a", side: 0, memberIds: [...afterSplit.commanders[0].memberIds, "ghost_unit_999"] },
+      {
+        commanderId: 'cmd-s0-a',
+        side: 0,
+        memberIds: [...afterSplit.commanders[0].memberIds, 'ghost_unit_999'],
+      },
       afterSplit.commanders[1],
       afterSplit.commanders[2],
     ],
@@ -264,16 +274,14 @@ export function runRecordedDemonstrations(seed = 15900000): RecordedDemonstratio
 
   // (e) Locked unit assigned to active commander
   const lockedUnits = units.map((u) => (u.id === s0Eligible[0].id ? { ...u, locked: true } : u));
-  pushSnapCorruption("locked-unit-assigned", "INELIGIBLE_MEMBER_ASSIGNED", {
+  pushSnapCorruption('locked-unit-assigned', 'INELIGIBLE_MEMBER_ASSIGNED', {
     ...afterSplit,
     units: lockedUnits,
   });
 
   // (f) Routing / rally unit assigned to active commander
-  const rallyUnits = units.map((u) =>
-    u.id === s0Eligible[0].id ? { ...u, rallyPhase: "recovering" } : u,
-  );
-  pushSnapCorruption("rally-unit-assigned", "INELIGIBLE_MEMBER_ASSIGNED", {
+  const rallyUnits = units.map((u) => (u.id === s0Eligible[0].id ? { ...u, rallyPhase: 'recovering' } : u));
+  pushSnapCorruption('rally-unit-assigned', 'INELIGIBLE_MEMBER_ASSIGNED', {
     ...afterSplit,
     units: rallyUnits,
   });
@@ -283,12 +291,12 @@ export function runRecordedDemonstrations(seed = 15900000): RecordedDemonstratio
   const reserveUnits = reserves[0].length
     ? units
     : units.map((u) => (u.id === reserveId ? { ...u, heldBack: true } : u));
-  pushSnapCorruption("uncommitted-reserve-assigned", "UNCOMMITTED_RESERVE_ASSIGNED", {
+  pushSnapCorruption('uncommitted-reserve-assigned', 'UNCOMMITTED_RESERVE_ASSIGNED', {
     tick: world.tick,
     units: reserveUnits,
     commanders: [
       {
-        commanderId: "cmd-s0-a",
+        commanderId: 'cmd-s0-a',
         side: 0,
         memberIds: [...new Set([...afterSplit.commanders[0].memberIds, reserveId])],
       },
@@ -299,30 +307,31 @@ export function runRecordedDemonstrations(seed = 15900000): RecordedDemonstratio
 
   // (h) Headcount resurrection across transition
   const resurrectedUnits = units.map((u) =>
-    u.id === s0Eligible[0].id
-      ? { ...u, aliveCount: u.aliveCount + 1, initialCount: u.initialCount }
-      : u,
+    u.id === s0Eligible[0].id ? { ...u, aliveCount: u.aliveCount + 1, initialCount: u.initialCount } : u,
   );
   const weakenedUnits = units.map((u) =>
     u.id === s0Eligible[0].id ? { ...u, aliveCount: Math.max(1, u.aliveCount - 2) } : u,
   );
   pushTransCorruption(
-    "headcount-resurrection",
-    "HEADCOUNT_INCREASED",
+    'headcount-resurrection',
+    'HEADCOUNT_INCREASED',
     buildSingleCommanderSnapshot(world.tick, weakenedUnits),
     buildSingleCommanderSnapshot(world.tick + 1, resurrectedUnits),
   );
 
   // (i) Formation ID dropped across transition
   pushTransCorruption(
-    "formation-dropped",
-    "FORMATION_SET_CHANGED",
+    'formation-dropped',
+    'FORMATION_SET_CHANGED',
     buildSingleCommanderSnapshot(world.tick, units),
-    buildSingleCommanderSnapshot(world.tick + 1, units.filter((u) => u.id !== s0Eligible[0].id)),
+    buildSingleCommanderSnapshot(
+      world.tick + 1,
+      units.filter((u) => u.id !== s0Eligible[0].id),
+    ),
   );
 
   return {
-    boardId: "v3_district",
+    boardId: 'v3_district',
     seed,
     captureTick: world.tick,
     split,
@@ -377,15 +386,13 @@ export function runSingleReplay(boardId: StudyBoardId, seed: number, seat: Side)
     ctrlWorld.step();
   }
   const preHoldUnits = captureUnitSnapshots(heldWorld);
-  const target = preHoldUnits.find(
-    (u) => u.side === seat && classifyUnitEligibility(u) === "eligible",
-  );
+  const target = preHoldUnits.find((u) => u.side === seat && classifyUnitEligibility(u) === 'eligible');
   assert(target, `No eligible unit found for ${boardId} seed=${seed} seat=${seat} at tick 25`);
   const targetIdx = heldWorld.formations.findIndex((f) => f.id === target.id);
   const beforeHoldSnap = buildSingleCommanderSnapshot(heldWorld.tick, preHoldUnits);
 
   const holdQueuedTick = heldWorld.tick;
-  assert(heldWorld.mission!.queue(heldWorld, targetIdx, "hold"), "Failed to queue hold");
+  assert(heldWorld.mission!.queue(heldWorld, targetIdx, 'hold'), 'Failed to queue hold');
 
   let holdConfirmedTick = -1;
   let heldSnap: RosterSnapshot | null = null;
@@ -407,11 +414,11 @@ export function runSingleReplay(boardId: StudyBoardId, seed: number, seat: Side)
       heldSnap = buildSingleCommanderSnapshot(heldWorld.tick, captureUnitSnapshots(heldWorld));
     }
   }
-  assert(heldSnap !== null, "Hold was never confirmed");
+  assert(heldSnap !== null, 'Hold was never confirmed');
   const holdTrans = checkTransition(beforeHoldSnap, heldSnap);
 
   const releaseQueuedTick = heldWorld.tick;
-  assert(heldWorld.mission!.queue(heldWorld, targetIdx, "release"), "Failed to queue release");
+  assert(heldWorld.mission!.queue(heldWorld, targetIdx, 'release'), 'Failed to queue release');
   let releaseConfirmedTick = -1;
   let releasedSnap: RosterSnapshot | null = null;
   while (heldWorld.tick < 110) {
@@ -429,7 +436,7 @@ export function runSingleReplay(boardId: StudyBoardId, seed: number, seat: Side)
       releasedSnap = buildSingleCommanderSnapshot(heldWorld.tick, captureUnitSnapshots(heldWorld));
     }
   }
-  assert(releasedSnap !== null, "Release was never confirmed");
+  assert(releasedSnap !== null, 'Release was never confirmed');
   const releaseTrans = checkTransition(heldSnap, releasedSnap);
 
   // --- 2 & 3. Unmodified battle replay: reserve activation + losses / routing / rally ---
@@ -438,12 +445,10 @@ export function runSingleReplay(boardId: StudyBoardId, seed: number, seat: Side)
   const initUnits = captureUnitSnapshots(sim);
   const initialReserves = new Set(
     initUnits
-      .filter((u) => u.side === seat && classifyUnitEligibility(u) === "uncommitted-reserve")
+      .filter((u) => u.side === seat && classifyUnitEligibility(u) === 'uncommitted-reserve')
       .map((u) => u.id),
   );
-  const initSeatAlive = initUnits
-    .filter((u) => u.side === seat)
-    .reduce((acc, u) => acc + u.aliveCount, 0);
+  const initSeatAlive = initUnits.filter((u) => u.side === seat).reduce((acc, u) => acc + u.aliveCount, 0);
 
   let prevUnits = initUnits;
   let prevTick = sim.tick;
@@ -513,17 +518,14 @@ export function runSingleReplay(boardId: StudyBoardId, seed: number, seat: Side)
         triggeredLossOrRally = true;
       }
       const isCurrentlyRallyOrRoute =
-        cu.routing ||
-        (cu.rallyPhase !== null &&
-          cu.rallyPhase !== "steady" &&
-          cu.rallyPhase !== "none");
+        cu.routing || (cu.rallyPhase !== null && cu.rallyPhase !== 'steady' && cu.rallyPhase !== 'none');
       if (isCurrentlyRallyOrRoute) {
         if (!inRally.has(cu.id)) {
           inRally.add(cu.id);
           if (firstRallyOrRouteTick === null) {
             firstRallyOrRouteTick = sim.tick;
             firstRallyUnitId = cu.id;
-            firstRallyPhase = cu.routing ? "routing" : cu.rallyPhase;
+            firstRallyPhase = cu.routing ? 'routing' : cu.rallyPhase;
             triggeredLossOrRally = true;
           }
         }
@@ -551,9 +553,7 @@ export function runSingleReplay(boardId: StudyBoardId, seed: number, seat: Side)
     prevTick = sim.tick;
   }
 
-  const finalSeatAlive = prevUnits
-    .filter((u) => u.side === seat)
-    .reduce((acc, u) => acc + u.aliveCount, 0);
+  const finalSeatAlive = prevUnits.filter((u) => u.side === seat).reduce((acc, u) => acc + u.aliveCount, 0);
 
   return {
     boardId,

@@ -8,13 +8,7 @@
 
 export type Side = 0 | 1;
 
-export type EligibilityReason =
-  | "eligible"
-  | "dead"
-  | "routing"
-  | "rally"
-  | "locked"
-  | "uncommitted-reserve";
+export type EligibilityReason = 'eligible' | 'dead' | 'routing' | 'rally' | 'locked' | 'uncommitted-reserve';
 
 export interface UnitSnapshot {
   id: string;
@@ -44,22 +38,22 @@ export interface RosterSnapshot {
 }
 
 export type ViolationCode =
-  | "DUPLICATE_UNIT_IN_SNAPSHOT"
-  | "DUPLICATE_COMMANDER_ID"
-  | "UNKNOWN_FORMATION_ID"
-  | "CROSS_SIDE_OWNERSHIP"
-  | "DUPLICATE_MEMBERSHIP"
-  | "INELIGIBLE_MEMBER_ASSIGNED"
-  | "UNCOMMITTED_RESERVE_ASSIGNED"
-  | "MISSING_ELIGIBLE_COVERAGE"
-  | "INVALID_RESERVE_ENTRY"
-  | "HEADCOUNT_OUT_OF_BOUNDS"
-  | "FORMATION_SET_CHANGED"
-  | "SIDE_CHANGED"
-  | "HEADCOUNT_INCREASED"
-  | "INITIAL_COUNT_CHANGED"
-  | "LOCKED_UNIT_TRANSFERRED"
-  | "CROSS_SIDE_TRANSFER";
+  | 'DUPLICATE_UNIT_IN_SNAPSHOT'
+  | 'DUPLICATE_COMMANDER_ID'
+  | 'UNKNOWN_FORMATION_ID'
+  | 'CROSS_SIDE_OWNERSHIP'
+  | 'DUPLICATE_MEMBERSHIP'
+  | 'INELIGIBLE_MEMBER_ASSIGNED'
+  | 'UNCOMMITTED_RESERVE_ASSIGNED'
+  | 'MISSING_ELIGIBLE_COVERAGE'
+  | 'INVALID_RESERVE_ENTRY'
+  | 'HEADCOUNT_OUT_OF_BOUNDS'
+  | 'FORMATION_SET_CHANGED'
+  | 'SIDE_CHANGED'
+  | 'HEADCOUNT_INCREASED'
+  | 'INITIAL_COUNT_CHANGED'
+  | 'LOCKED_UNIT_TRANSFERRED'
+  | 'CROSS_SIDE_TRANSFER';
 
 export interface CheckerViolation {
   code: ViolationCode;
@@ -78,11 +72,7 @@ export interface SnapshotCheckResult {
   headcountBySide: Record<Side, { totalAlive: number; eligibleAlive: number; assignedAlive: number }>;
 }
 
-export type MembershipEventKind =
-  | "reassigned"
-  | "assigned-new"
-  | "removed-ineligible"
-  | "removed-other";
+export type MembershipEventKind = 'reassigned' | 'assigned-new' | 'removed-ineligible' | 'removed-other';
 
 export interface MembershipTransfer {
   unitId: string;
@@ -94,7 +84,7 @@ export interface MembershipTransfer {
   kind: MembershipEventKind;
 }
 
-export type StructuralChangeKind = "split" | "join" | "reassignment";
+export type StructuralChangeKind = 'split' | 'join' | 'reassignment';
 
 export interface StructuralChange {
   kind: StructuralChangeKind;
@@ -115,53 +105,51 @@ export interface TransitionCheckResult {
   headcountDeltaBySide: Record<Side, number>;
 }
 
-const INELIGIBLE_RALLY_PHASES = new Set([
-  "falling-back",
-  "recovering",
-  "reforming",
-  "withdrawn",
-]);
+const INELIGIBLE_RALLY_PHASES = new Set(['retreating', 'recovering', 'reforming', 'withdrawn']);
 
 /**
  * Pure, independent eligibility classifier derived solely from snapshot fields.
  * Order of precedence: dead > routing > rally > locked > uncommitted-reserve > eligible.
  */
 export function classifyUnitEligibility(unit: UnitSnapshot): EligibilityReason {
-  if (unit.aliveCount <= 0) return "dead";
-  if (unit.routing) return "routing";
+  if (unit.aliveCount <= 0) return 'dead';
+  if (unit.routing) return 'routing';
   if (unit.rallyPhase !== null && INELIGIBLE_RALLY_PHASES.has(unit.rallyPhase)) {
-    return "rally";
+    return 'rally';
   }
-  if (unit.locked) return "locked";
-  if (unit.heldBack) return "uncommitted-reserve";
-  return "eligible";
+  if (unit.locked) return 'locked';
+  if (unit.heldBack) return 'uncommitted-reserve';
+  return 'eligible';
 }
 
 export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
   const violations: CheckerViolation[] = [];
   const unitById = new Map<string, UnitSnapshot>();
-  const eligibilityByUnit: Record<string, EligibilityReason> = {};
-  const headcountBySide: Record<
-    Side,
-    { totalAlive: number; eligibleAlive: number; assignedAlive: number }
-  > = {
-    0: { totalAlive: 0, eligibleAlive: 0, assignedAlive: 0 },
-    1: { totalAlive: 0, eligibleAlive: 0, assignedAlive: 0 },
-  };
+  const eligibilityByUnit: Record<string, EligibilityReason> = Object.create(null);
+  const headcountBySide: Record<Side, { totalAlive: number; eligibleAlive: number; assignedAlive: number }> =
+    {
+      0: { totalAlive: 0, eligibleAlive: 0, assignedAlive: 0 },
+      1: { totalAlive: 0, eligibleAlive: 0, assignedAlive: 0 },
+    };
 
   for (const u of snapshot.units) {
     if (unitById.has(u.id)) {
       violations.push({
-        code: "DUPLICATE_UNIT_IN_SNAPSHOT",
+        code: 'DUPLICATE_UNIT_IN_SNAPSHOT',
         side: u.side,
         unitId: u.id,
         message: `Formation "${u.id}" appears more than once in snapshot units`,
       });
       continue;
     }
-    if (u.aliveCount < 0 || u.aliveCount > u.initialCount) {
+    if (
+      !Number.isSafeInteger(u.aliveCount) ||
+      !Number.isSafeInteger(u.initialCount) ||
+      u.aliveCount < 0 ||
+      u.aliveCount > u.initialCount
+    ) {
       violations.push({
-        code: "HEADCOUNT_OUT_OF_BOUNDS",
+        code: 'HEADCOUNT_OUT_OF_BOUNDS',
         side: u.side,
         unitId: u.id,
         message: `Formation "${u.id}" has invalid headcount ${u.aliveCount}/${u.initialCount}`,
@@ -171,7 +159,7 @@ export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
     const reason = classifyUnitEligibility(u);
     eligibilityByUnit[u.id] = reason;
     headcountBySide[u.side].totalAlive += Math.max(0, u.aliveCount);
-    if (reason === "eligible") {
+    if (reason === 'eligible') {
       headcountBySide[u.side].eligibleAlive += Math.max(0, u.aliveCount);
     }
   }
@@ -183,7 +171,7 @@ export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
   for (const cmd of snapshot.commanders) {
     if (commanderIdsSeen.has(cmd.commanderId)) {
       violations.push({
-        code: "DUPLICATE_COMMANDER_ID",
+        code: 'DUPLICATE_COMMANDER_ID',
         side: cmd.side,
         commanderId: cmd.commanderId,
         message: `Commander "${cmd.commanderId}" appears more than once`,
@@ -200,7 +188,7 @@ export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
       const u = unitById.get(unitId);
       if (!u) {
         violations.push({
-          code: "UNKNOWN_FORMATION_ID",
+          code: 'UNKNOWN_FORMATION_ID',
           side: cmd.side,
           commanderId: cmd.commanderId,
           unitId,
@@ -211,7 +199,7 @@ export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
 
       if (u.side !== cmd.side) {
         violations.push({
-          code: "CROSS_SIDE_OWNERSHIP",
+          code: 'CROSS_SIDE_OWNERSHIP',
           side: cmd.side,
           commanderId: cmd.commanderId,
           unitId,
@@ -222,7 +210,7 @@ export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
       if (seenInCommander.has(unitId) || assignedTo.has(unitId)) {
         const prev = assignedTo.get(unitId) ?? cmd.commanderId;
         violations.push({
-          code: "DUPLICATE_MEMBERSHIP",
+          code: 'DUPLICATE_MEMBERSHIP',
           side: cmd.side,
           commanderId: cmd.commanderId,
           unitId,
@@ -237,17 +225,17 @@ export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
       }
 
       const reason = eligibilityByUnit[unitId];
-      if (reason === "uncommitted-reserve") {
+      if (reason === 'uncommitted-reserve') {
         violations.push({
-          code: "UNCOMMITTED_RESERVE_ASSIGNED",
+          code: 'UNCOMMITTED_RESERVE_ASSIGNED',
           side: cmd.side,
           commanderId: cmd.commanderId,
           unitId,
           message: `Uncommitted reserve "${unitId}" is assigned to active commander "${cmd.commanderId}"`,
         });
-      } else if (reason !== "eligible") {
+      } else if (reason !== 'eligible') {
         violations.push({
-          code: "INELIGIBLE_MEMBER_ASSIGNED",
+          code: 'INELIGIBLE_MEMBER_ASSIGNED',
           side: cmd.side,
           commanderId: cmd.commanderId,
           unitId,
@@ -259,9 +247,9 @@ export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
 
   // Coverage check: every eligible formation must be assigned to a friendly commander.
   for (const u of snapshot.units) {
-    if (eligibilityByUnit[u.id] === "eligible" && !assignedTo.has(u.id)) {
+    if (eligibilityByUnit[u.id] === 'eligible' && !assignedTo.has(u.id)) {
       violations.push({
-        code: "MISSING_ELIGIBLE_COVERAGE",
+        code: 'MISSING_ELIGIBLE_COVERAGE',
         side: u.side,
         unitId: u.id,
         message: `Eligible formation "${u.id}" (side ${u.side}) is not covered by any commander group`,
@@ -279,7 +267,7 @@ export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
         const u = unitById.get(unitId);
         if (!u) {
           violations.push({
-            code: "UNKNOWN_FORMATION_ID",
+            code: 'UNKNOWN_FORMATION_ID',
             side,
             unitId,
             message: `Reserve list for side ${side} references unknown formation "${unitId}"`,
@@ -288,7 +276,7 @@ export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
         }
         if (u.side !== side) {
           violations.push({
-            code: "CROSS_SIDE_OWNERSHIP",
+            code: 'CROSS_SIDE_OWNERSHIP',
             side,
             unitId,
             message: `Reserve list for side ${side} contains formation "${unitId}" from side ${u.side}`,
@@ -296,7 +284,7 @@ export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
         }
         if (seen.has(unitId)) {
           violations.push({
-            code: "INVALID_RESERVE_ENTRY",
+            code: 'INVALID_RESERVE_ENTRY',
             side,
             unitId,
             message: `Reserve list for side ${side} duplicates formation "${unitId}"`,
@@ -304,12 +292,26 @@ export function checkSnapshot(snapshot: RosterSnapshot): SnapshotCheckResult {
         }
         seen.add(unitId);
         const reason = eligibilityByUnit[unitId];
-        if (reason !== "uncommitted-reserve") {
+        if (reason !== 'uncommitted-reserve') {
           violations.push({
-            code: "INVALID_RESERVE_ENTRY",
+            code: 'INVALID_RESERVE_ENTRY',
             side,
             unitId,
             message: `Formation "${unitId}" listed in uncommitted reserves has eligibility "${reason}"`,
+          });
+        }
+      }
+      for (const unit of snapshot.units) {
+        if (
+          unit.side === side &&
+          eligibilityByUnit[unit.id] === 'uncommitted-reserve' &&
+          !seen.has(unit.id)
+        ) {
+          violations.push({
+            code: 'INVALID_RESERVE_ENTRY',
+            side,
+            unitId: unit.id,
+            message: 'Uncommitted formation missing from reserve list: ' + unit.id,
           });
         }
       }
@@ -336,16 +338,10 @@ function ownerMap(snapshot: RosterSnapshot): Map<string, { commanderId: string; 
   return map;
 }
 
-export function checkTransition(
-  before: RosterSnapshot,
-  after: RosterSnapshot,
-): TransitionCheckResult {
+export function checkTransition(before: RosterSnapshot, after: RosterSnapshot): TransitionCheckResult {
   const beforeRes = checkSnapshot(before);
   const afterRes = checkSnapshot(after);
-  const violations: CheckerViolation[] = [
-    ...beforeRes.violations,
-    ...afterRes.violations,
-  ];
+  const violations: CheckerViolation[] = [...beforeRes.violations, ...afterRes.violations];
 
   const beforeUnits = new Map(before.units.map((u) => [u.id, u]));
   const afterUnits = new Map(after.units.map((u) => [u.id, u]));
@@ -355,7 +351,7 @@ export function checkTransition(
     const au = afterUnits.get(id);
     if (!au) {
       violations.push({
-        code: "FORMATION_SET_CHANGED",
+        code: 'FORMATION_SET_CHANGED',
         side: bu.side,
         unitId: id,
         message: `Formation "${id}" disappeared between tick ${before.tick} and ${after.tick}`,
@@ -364,7 +360,7 @@ export function checkTransition(
     }
     if (bu.side !== au.side) {
       violations.push({
-        code: "SIDE_CHANGED",
+        code: 'SIDE_CHANGED',
         side: au.side,
         unitId: id,
         message: `Formation "${id}" changed side from ${bu.side} to ${au.side}`,
@@ -372,7 +368,7 @@ export function checkTransition(
     }
     if (bu.initialCount !== au.initialCount) {
       violations.push({
-        code: "INITIAL_COUNT_CHANGED",
+        code: 'INITIAL_COUNT_CHANGED',
         side: au.side,
         unitId: id,
         message: `Formation "${id}" initialCount changed from ${bu.initialCount} to ${au.initialCount}`,
@@ -380,7 +376,7 @@ export function checkTransition(
     }
     if (au.aliveCount > bu.aliveCount) {
       violations.push({
-        code: "HEADCOUNT_INCREASED",
+        code: 'HEADCOUNT_INCREASED',
         side: au.side,
         unitId: id,
         message: `Formation "${id}" headcount increased from ${bu.aliveCount} to ${au.aliveCount} (resurrection)`,
@@ -390,7 +386,7 @@ export function checkTransition(
   for (const [id, au] of afterUnits) {
     if (!beforeUnits.has(id)) {
       violations.push({
-        code: "FORMATION_SET_CHANGED",
+        code: 'FORMATION_SET_CHANGED',
         side: au.side,
         unitId: id,
         message: `Unexpected new formation "${id}" appeared at tick ${after.tick}`,
@@ -413,7 +409,7 @@ export function checkTransition(
     if (bo?.commanderId !== ao?.commanderId) {
       if (bo && ao && bo.side !== ao.side) {
         violations.push({
-          code: "CROSS_SIDE_TRANSFER",
+          code: 'CROSS_SIDE_TRANSFER',
           side: au.side,
           unitId: id,
           message: `Formation "${id}" transferred across sides (${bo.commanderId} -> ${ao.commanderId})`,
@@ -421,7 +417,7 @@ export function checkTransition(
       }
       if (bu.locked && au.locked && ao !== null) {
         violations.push({
-          code: "LOCKED_UNIT_TRANSFERRED",
+          code: 'LOCKED_UNIT_TRANSFERRED',
           side: au.side,
           commanderId: ao.commanderId,
           unitId: id,
@@ -429,10 +425,10 @@ export function checkTransition(
         });
       }
       let kind: MembershipEventKind;
-      if (bo && ao) kind = "reassigned";
-      else if (!bo && ao) kind = "assigned-new";
-      else if (bo && !ao && aElig !== "eligible") kind = "removed-ineligible";
-      else kind = "removed-other";
+      if (bo && ao) kind = 'reassigned';
+      else if (!bo && ao) kind = 'assigned-new';
+      else if (bo && !ao && aElig !== 'eligible') kind = 'removed-ineligible';
+      else kind = 'removed-other';
 
       transfers.push({
         unitId: id,
@@ -449,7 +445,7 @@ export function checkTransition(
   // Classify structural changes per side (split, join, reassignment) among reassigned eligible units.
   const structuralChanges: StructuralChange[] = [];
   for (const side of [0, 1] as const) {
-    const sideMoves = transfers.filter((t) => t.side === side && t.kind === "reassigned");
+    const sideMoves = transfers.filter((t) => t.side === side && t.kind === 'reassigned');
     if (sideMoves.length === 0) continue;
 
     const beforeByCmd = new Map<string, Set<string>>();
@@ -473,21 +469,21 @@ export function checkTransition(
 
     if (sources.size === 1 && openedNewOrEmptyDest && !emptiedSource) {
       structuralChanges.push({
-        kind: "split",
+        kind: 'split',
         side,
         commanderIds: [...new Set([...sources, ...dests])],
         movedUnitIds: sideMoves.map((m) => m.unitId),
       });
     } else if (emptiedSource && dests.size === 1 && !openedNewOrEmptyDest) {
       structuralChanges.push({
-        kind: "join",
+        kind: 'join',
         side,
         commanderIds: [...new Set([...sources, ...dests])],
         movedUnitIds: sideMoves.map((m) => m.unitId),
       });
     } else {
       structuralChanges.push({
-        kind: "reassignment",
+        kind: 'reassignment',
         side,
         commanderIds: [...new Set([...sources, ...dests])],
         movedUnitIds: sideMoves.map((m) => m.unitId),
