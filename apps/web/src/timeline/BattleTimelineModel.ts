@@ -1,3 +1,4 @@
+import { chainLabel } from '../command/commandTree.js';
 import type { TelemetrySample } from '@battlelab/analytics';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 
@@ -261,6 +262,19 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
         const text = isStay
           ? `General review (${mem.vision}): stay — no accepted recipients (latest review only; ${mem.reviewCount} total).`
           : `General review (${mem.vision}): ${mem.planId} with ${acceptedCount} accepted recipient(s) — ${mem.goal} (latest review only; ${mem.reviewCount} total).`;
+        if (mem.chain) {
+          const c = mem.chain;
+          const actions = c.commanders.filter(k => k.accepted).map(k => k.goal + ' (' + k.accepted + ')');
+          const message = [
+            chainLabel(mem.mode, mem.neuralFallback), c.goal,
+            c.transfers.length + ' transfers', actions.join(', ') || 'No new unit orders',
+          ].join(' · ');
+          push(mem.lastReviewTick, side, -1, 'plan', message, {
+            deliveryTick: mem.lastReviewTick,
+            isLatestOnly: true,
+          });
+          continue;
+        }
         const controller = mem.mode !== 'neural-v1' ? '' : mem.neuralFallback ? 'Fair fallback · ' : 'Neural v1 · ';
         push(mem.lastReviewTick, side, -1, 'plan', controller + text, {
           deliveryTick: mem.lastReviewTick,

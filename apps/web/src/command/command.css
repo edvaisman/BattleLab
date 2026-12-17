@@ -160,3 +160,10 @@
     width: min(424px, calc(50vw - 24px));
   }
 }
+#take-command-hud #cmd-roster {
+  width: 100%;
+  margin-bottom: 6px;
+}
+#take-command-hud #cmd-roster[hidden] {
+  display: none;
+}

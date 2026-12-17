@@ -18,6 +18,10 @@
     <a id="m-pair" target="_blank" rel="noopener" hidden></a>
     <p id="m-command" class="m-caption" hidden></p>
     <div id="m-general-decisions" class="m-caption" hidden></div>
+    <details id="m-chain" hidden>
+      <summary>Commanders and groups</summary>
+      <div class="chain-body"></div>
+    </details>
     <p id="m-rallies" class="m-caption" hidden></p>
     <label id="m-cast-field" hidden>
       Unit appearance
@@ -104,6 +108,7 @@
       <span id="m-role"></span>
       <h3 id="m-order"></h3>
       <p id="m-why"></p>
+      <p id="m-issuer" hidden></p>
     </div>
     <details id="m-chart-panel">
       <summary>Formation positions</summary>
@@ -180,12 +185,14 @@
           <option value="full-board">AI general · Full board</option>
           <option value="fair">AI general · Fair (reports only)</option>
           <option value="neural-v1">Neural v1 · Reports only</option>
+          <option value="command-rules">Commanders · Rules</option>
         </select></label>
         <label>Side B general<select id="m-gen-1">
           <option value="legacy">Current commander</option>
           <option value="full-board">AI general · Full board</option>
           <option value="fair">AI general · Fair (reports only)</option>
           <option value="neural-v1">Neural v1 · Reports only</option>
+          <option value="command-rules">Commanders · Rules</option>
         </select></label>
         <label>Win condition<select id="m-goal"></select></label>
         <label>Scoring<select id="m-scoring">
