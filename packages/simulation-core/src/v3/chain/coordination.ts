@@ -1,0 +1,95 @@
+import type { BattleSimulation } from '../../BattleSimulation.js';
+import { assign, ready } from '../assignment.js';
+import { note, type Assignment } from '../fieldState.js';
+import { inZone } from '../objective.js';
+import { request } from '../schedule.js';
+import type { MissionState } from '../state.js';
+
+/** A live order can survive many reviews. Its partner can leave between
+ * them. Only delegated links are maintained here. Initial scenario orders,
+ * independent drills and individual movement rules keep their own semantics. */
+function available(w: BattleSimulation, s: MissionState, i: number, a: Assignment, members: number[]) {
+  const j = a.partner;
+  if (i === j || !members.includes(j)) return false;
+  const f = w.formations[i],
+    p = w.formations[j],
+    g = s.groups[i],
+    ally = s.groups[j],
+    other = ally.field!.order;
+  if (
+    p.armyId !== f.armyId ||
+    !ally.released ||
+    !ready(p, ally) ||
+    ally.intent === 'leave' ||
+    ally.intent === 'return' ||
+    (other.issuer && other.issuer.slot !== a.issuer!.slot)
+  )
+    return false;
+  if (a.task === 'rally' || a.task === 'relieve') {
+    return (
+      other.partner === i &&
+      other.issuer?.slot === a.issuer!.slot &&
+      other.task === (a.task === 'rally' ? 'relieve' : 'rally')
+    );
+  }
+  if (a.method === 'paired') {
+    return (
+      other.method === 'paired' &&
+      other.partner === i &&
+      g.tokens > 0 &&
+      ally.tokens > 0 &&
+      f.aliveCount >= 2 &&
+      p.aliveCount >= 2 &&
+      g.profile.drill === 'pairs' &&
+      ally.profile.drill === 'pairs'
+    );
+  }
+  return other.task !== 'rally';
+}
+
+/** Run after player orders and command dispatch, before anyone reacts.
+ * Do not let a stale slot, replacement or cached support leg direct play. */
+export function refreshLinks(w: BattleSimulation, s: MissionState) {
+  const decisions = s.generalDecision;
+  if (!decisions) return;
+  for (const mem of decisions.sides) {
+    if (!mem.chain) continue;
+    for (const c of mem.chain.commanders)
+      for (const i of c.members) {
+        const f = w.formations[i],
+          g = s.groups[i],
+          v = g.field!,
+          a = v.order;
+        if (!a.issuer || a.partner < 0 || !g.released || !ready(f, g) || available(w, s, i, a, c.members))
+          continue;
+        const former = a.partner;
+        if (a.task === 'rally' && !v.handedOver) {
+          // A replacement that never arrived cannot free the outgoing unit.
+          // Keep the existing ground until its commander gives a new order.
+          const z = s.score.zones[g.post];
+          const here = z && inZone(z, f.centroidX, f.centroidZ);
+          const reason = 'Relief interrupted · keep the assigned ground';
+          assign(w, s, f, {
+            task: 'secure',
+            partner: -1,
+            tick: w.tick,
+            reason,
+            x: here ? f.centroidX : (z?.x ?? g.goalX),
+            z: here ? f.centroidZ : (z?.z ?? g.goalZ),
+          });
+          note(s, w.tick, i, 'revision', reason, undefined, former);
+          continue;
+        }
+        a.partner = -1;
+        if (a.method === 'paired') delete a.method;
+        if (a.task === 'relieve') a.task = 'secure';
+        if (a.task === 'rally' && v.handedOver) continue;
+        a.reason = 'Continue independently on the assigned ground';
+        v.station = null;
+        if (g.intent === 'join' || g.intent === 'rotate' || g.intent === 'relay' || g.intent === 'hold')
+          v.leg = null;
+        request(s.queue, i, w.tick);
+        note(s, w.tick, i, 'revision', 'Partner unavailable · continue independently', undefined, former);
+      }
+  }
+}

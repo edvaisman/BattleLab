@@ -180,7 +180,16 @@ export function tacticsFor(
   // reports. The same movement leg is never restarted as a fresh order.
   if (duty === 'continue' && !trouble && !initial && !now.some((u) => u.stalled)) return planned;
   const teams = now
-    .filter((u) => u.role === 'team' && u.stock && u.people >= 2 && u.energy > 0.22 && u.stress < 0.42)
+    .filter(
+      (u) =>
+        u.role === 'team' &&
+        u.drill === 'pairs' &&
+        !u.shield &&
+        u.stock &&
+        u.people >= 2 &&
+        u.energy > 0.22 &&
+        u.stress < 0.42,
+    )
     .sort((a, b) => a.x - b.x || a.index - b.index);
   const radius = zone.radius;
   const mid = b.multiple ? 0 : ((slot + 0.5) / b.sectors - 0.5) * 1.36;
@@ -213,13 +222,14 @@ export function tacticsFor(
       return order(u, ...at(0.94, hold ? 0.54 : -0.12), 'Turn the open edge', 'sweep', ally, 'wing');
     if (tactic === 'combine' && u.shield)
       return order(u, ...at(width, -0.06), 'Shield the approach', 'brace', undefined);
-    if (tactic === 'combine' && unit === 'team' && u.stock && u.people >= 2)
+    const paired = teams.indexOf(u);
+    if (tactic === 'combine' && paired >= 0 && teams[paired ^ 1])
       return order(
         u,
         ...at(width, offset(u) < 0 ? -0.08 : 0.3),
         'Advance in alternating pairs',
         'paired',
-        teams[teams.indexOf(u) ^ 1],
+        teams[paired ^ 1],
       );
     if (tactic === 'spread' && !ranged(u))
       return order(u, ...at(width, depth), 'Use the wide approach', 'sweep', ally, 'wing');

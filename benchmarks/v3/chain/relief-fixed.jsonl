@@ -1,0 +1,12 @@
+{"seed":16920000,"eligible":true,"prefix":"5dd3689bcbc72b7a","unit":"sp_b2","replacement":"sp_b1","start":420,"firstOrder":"secure","exit":421,"arrivalWhileHeld":null,"tick":1220,"finalTask":"secure","alive":5,"digest":"6e90ca9fac4494cc"}
+{"seed":16920001,"eligible":true,"prefix":"98277db3cb5f4212","unit":"sp_b2","replacement":"sp_b1","start":420,"firstOrder":"secure","exit":421,"arrivalWhileHeld":null,"tick":1220,"finalTask":"secure","alive":3,"digest":"3c129cee89dae85d"}
+{"seed":16920002,"eligible":false}
+{"seed":16920003,"eligible":true,"prefix":"edfbd7d784df72be","unit":"sp_a3","replacement":"sp_a4","start":420,"firstOrder":"secure","exit":421,"arrivalWhileHeld":null,"tick":1220,"finalTask":"secure","alive":8,"digest":"df8f4de2c698c163"}
+{"seed":16920004,"eligible":true,"prefix":"948fddeee875c91b","unit":"sp_b3","replacement":"sp_b4","start":420,"firstOrder":"secure","exit":421,"arrivalWhileHeld":null,"tick":1220,"finalTask":"secure","alive":4,"digest":"8ebc6313559104f6"}
+{"seed":16920005,"eligible":false}
+{"seed":16920006,"eligible":false}
+{"seed":16920007,"eligible":true,"prefix":"91879339e5c4a0f3","unit":"sp_b1","replacement":"sp_b2","start":1420,"firstOrder":"secure","exit":1421,"arrivalWhileHeld":null,"tick":1851,"finalTask":"secure","alive":3,"digest":"b298e9e6b6d1149e"}
+{"seed":16920008,"eligible":true,"prefix":"19e0c0a9e01267d2","unit":"sp_b4","replacement":"sp_b3","start":1220,"firstOrder":"secure","exit":1221,"arrivalWhileHeld":null,"tick":2020,"finalTask":"secure","alive":3,"digest":"525b5ad7c4ccacd4"}
+{"seed":16920009,"eligible":true,"prefix":"9a08677afce4d398","unit":"sp_a3","replacement":"sp_a4","start":420,"firstOrder":"secure","exit":421,"arrivalWhileHeld":null,"tick":1220,"finalTask":"secure","alive":7,"digest":"75baa5ecb8ef2524"}
+{"seed":16920010,"eligible":true,"prefix":"7f479d1b8d40e6ab","unit":"sp_b3","replacement":"sp_b1","start":1820,"firstOrder":"secure","exit":1821,"arrivalWhileHeld":null,"tick":1925,"finalTask":"secure","alive":4,"digest":"757b748f8efac5a6"}
+{"seed":16920011,"eligible":false}

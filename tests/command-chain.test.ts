@@ -224,6 +224,63 @@ describe('Army, commander and formation execution', () => {
     expect(free(team)).toBe(false);
     expect(pick()).toBeUndefined();
   });
+  it('keeps only reciprocal teams of two and adapts when a player takes one of them', () => {
+    const w = new BattleSimulation(setup(district), false, undefined, undefined, force('deploy', 'combine'));
+    step(w, 20);
+    const current = w.mission!.current;
+    const first = read(w).chain!.commanders[0];
+    expect(first.members.length).toBe(5);
+    const order = (j: number) => current.groups[j].field!.order;
+    const paired = first.members.filter((j) => order(j).method === 'paired');
+    expect(paired).toHaveLength(4);
+    for (const j of paired) {
+      const other = order(j).partner;
+      expect(other).not.toBe(j);
+      expect(paired).toContain(other);
+      expect(order(other).partner).toBe(j);
+    }
+    const i = paired[0],
+      j = order(i).partner;
+    const unaffected = paired.filter((k) => k !== i && k !== j);
+    expect(w.mission!.queue(w, j, 'hold')).toBe(true);
+    step(w, 21);
+    expect(current.groups[j].lock).toBe('hold');
+    expect(order(j).issuer).toBeUndefined();
+    expect(order(i).partner).toBe(-1);
+    expect(order(i).method).not.toBe('paired');
+    expect(order(unaffected[0]).partner).toBe(unaffected[1]);
+    expect(w.mission!.queue(w, j, 'release')).toBe(true);
+    step(w, 22);
+    expect(current.groups[j].lock).toBeNull();
+    expect(order(i).partner).toBe(-1);
+    expect(order(j).partner).toBe(-1);
+  });
+  it.each([16920000, 16920003])(
+    'cancels a missing replacement and releases the front from waiting on seed %i',
+    (seed) => {
+      const game = setup();
+      game.seed = seed;
+      game.mission!.generals = ['command-rules', 'command-rules'];
+      const w = new BattleSimulation(game, false);
+      step(w, 420);
+      const s = w.mission!.current,
+        outgoing = s.groups.find((g) => g.field!.order.task === 'rally' && !g.field!.handedOver)!;
+      const j = outgoing.field!.order.partner;
+      expect(s.groups[j].field!.order.task).toBe('relieve');
+      expect(w.mission!.queue(w, j, 'hold')).toBe(true);
+      step(w, 421);
+      expect(outgoing.field!.order).toMatchObject({ partner: -1, task: 'secure', tick: 421 });
+      expect(outgoing.field!.order.issuer).toBeUndefined();
+      expect(s.groups[j].lock).toBe('hold');
+      const clone = new BattleSimulation(w.scenario, false);
+      clone.resumeMission(w.captureSnapshot());
+      step(w, 520);
+      step(clone, 520);
+      expect(outgoing.field!.handedOver).toBe(false);
+      expect(s.groups[j].lock).toBe('hold');
+      expect(w.getStateDigest()).toBe(clone.getStateDigest());
+    },
+  );
   it('keeps unobserved movement and events in transit out of both choices', () => {
     const build = (shift: boolean) => {
       const game = setup(district);

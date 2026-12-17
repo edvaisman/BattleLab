@@ -124,6 +124,7 @@ export function audit(
       }
     }
     prior = now;
+    const units = positions(w);
     for (const side of sides) {
       const record = s.generalDecision!.sides[side];
       const roster = record.chain!;
@@ -152,6 +153,27 @@ export function audit(
         if (order.method === 'paired') assert(cap.role === 'team' && cap.aliveCount >= 2);
         if (order.method === 'screen') assertCompatibleCommanderJob(cap, 'mounted-skirmish');
         if (order.partner >= 0) assert(chief.members.includes(order.partner));
+        const u = units.get(job.groupIndex)!;
+        tracker.recordAccepted(
+          {
+            tick: w.tick,
+            side,
+            groupIndex: job.groupIndex,
+            groupId: job.groupId,
+            task: job.task,
+            method: order.method,
+            post: job.post,
+            partnerId: u.partnerId,
+            goalX: unit.goalX,
+            goalZ: unit.goalZ,
+            issuer: side + '/' + issuer.slot,
+            isObjectiveOrder:
+              !!s.score.controlTicks &&
+              (job.task === 'secure' || job.task === 'relieve') &&
+              !unit.field!.inside,
+          },
+          u,
+        );
         counts.changes++;
       }
     }
@@ -166,36 +188,6 @@ export function audit(
     }
     w.step();
     const units = positions(w);
-    if (w.tick % 100 === 20) {
-      for (const side of sides) {
-        const record = s.generalDecision!.sides[side];
-        for (const job of record.recipients) {
-          const j = job.groupIndex,
-            g = s.groups[j],
-            field = g.field!,
-            a = field.order,
-            u = units.get(j)!;
-          tracker.recordAccepted(
-            {
-              tick: w.tick,
-              side,
-              groupIndex: j,
-              groupId: job.groupId,
-              task: job.task,
-              method: a.method,
-              post: job.post,
-              partnerId: u.partnerId,
-              goalX: g.goalX,
-              goalZ: g.goalZ,
-              issuer: side + '/' + a.issuer!.slot,
-              isObjectiveOrder:
-                !!s.score.controlTicks && (job.task === 'secure' || job.task === 'relieve') && !field.inside,
-            },
-            u,
-          );
-        }
-      }
-    }
     tracker.stepTick(w.tick, units, zoneQuorum(s.score));
   }
   if (!options.limit) assert(w.winnerArmyId >= 0 && s.score.reason);
