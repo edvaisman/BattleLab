@@ -45,7 +45,7 @@ tbody tr:hover{background:#202e36}footer{padding:36px 0;color:var(--dim);font-si
 </style>
 </head>
 <body>
-<nav aria-label="Field book"><span class="logo">BattleLab &nbsp; / &nbsp; V3</span><div class="row"><a href="#test">Controls</a><a href="#league">League</a><a href="#records">Matches</a></div></nav>
+<nav aria-label="Field book"><span class="logo">BattleLab &nbsp; / &nbsp; V3</span><div class="row"><a href="#test">Controls</a><a href="#league">Results</a><a href="#field-checks">Relief</a></div></nav>
 <main>
 <header>
 <h1>The Generals’ field book</h1>
@@ -90,9 +90,17 @@ tbody tr:hover{background:#202e36}footer{padding:36px 0;color:var(--dim);font-si
 <div class="card"><h3>One reserve, then one response</h3><p id="stimulus"></p><p id="proof"></p></div>
 </div>
 </section>
+<section class="section" id="field-checks">
+<span class="kicker">Field execution</span><h2>Did help reach the line?</h2>
+<p id="relief-summary" class="sub"></p>
+<div class="paired" id="cases"></div>
+<p id="bridge" class="sub"></p>
+</section>
 <section class="section" id="league">
 <span class="kicker">The Contested Ridge</span><h2 id="league-title">Five General profiles</h2>
 <p class="sub" id="league-text"></p>
+<p id="archive" class="sub" hidden>Previous build · <a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles-v2-book.html#league" target="_blank" rel="noopener">All 80 league games and six transfers</a></p>
+<p class="sub"><a href="#records">See each match and open its replay</a></p>
 <div class="gridwrap" id="scorecard"></div>
 <div class="gridwrap" id="matches"></div>
 <div class="paired" id="contrasts"></div>

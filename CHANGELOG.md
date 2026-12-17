@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added a guided relief review and measured recovery under attack through checkpoint restarts on the Ridge and Crossing. The earlier complete comparison stays on its own field version.
+
 - In new profile games a fresh unit approaches its tired partner, who covers until support arrives and recovers locally when safe. Shield troops can finish close fighting and recovery. Retired partners leave the order immediately. Commanders check real movement and actions before declaring a route blocked. Earlier field IDs retain their own behavior.
 
 - Added an offline review of all 80 General matchups and six transfer trials, including replay setup, legal contacts, actual dispatches and measured movement. Added uniform sampling of the five frozen profiles to the existing offline learner.

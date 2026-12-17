@@ -108,14 +108,64 @@ async function unpack(game: ScenarioV1) {
   };
 }
 
-const games = [];
+const games: Awaited<ReturnType<typeof unpack>>[] = [];
 for (const game of [...schedule(phase), ...schedule('transfer')]) games.push(await unpack(game));
 const aggregate = result(phase);
+const verified = result('recovery');
+assert.equal(verified.source.sha256, field.sha256);
+assert.equal(verified.replays, games.length);
+const probes = schedule('listing')
+  .filter(
+    (g) => g.id === 'v3_mixed_crossing' || (g.seed === 18100000 && g.mission!.generals![0] === 'daring-v1'),
+  )
+  .map((g) => {
+    const key = name(g);
+    const checked = read(key + '.pressure');
+    assert.equal(checked.digest, games.find((g) => g.key === key)!.digest);
+    return { game: key, waits: checked.waits, spans: checked.spans };
+  });
+const relief = result('handover');
+for (const g of games) {
+  const board = JSON.parse(g.setup);
+  if (
+    g.board !== 'v3_contested_ridge' ||
+    g.modes.join() !== 'disciplined,daring' ||
+    ![18100000, 18100002].includes(g.seed)
+  )
+    continue;
+  const ex = read('exchange-' + g.seed);
+  assert.equal(ex.ordinary, g.digest);
+  // Pin only the facts used in the two guided narratives. All other
+  // coordinates, forms of execution and timings come directly from the ledger.
+  const start = g.reviews.find((r) => r.tick === 20)!.sides[1],
+    answer = g.reviews.find((r) => r.tick === 720)!.sides[0],
+    counter = g.reviews.find((r) => r.tick === 820)!.sides[1];
+  assert.deepEqual(answer.contact!.slice(0, 3), [5, 676, 700]);
+  assert.deepEqual(counter.contact!.slice(0, 3), [15, 796, 820]);
+  assert.equal(board.formations[19].duty, 'reserve');
+  assert(start.transfers.some(([i]) => i === 19));
+  for (const [index, method] of [
+    [0, 'brace'],
+    [3, 'cover'],
+    [5, 'screen'],
+    [7, 'anchor'],
+  ] as const)
+    assert.equal(answer.orders.find((o) => o.i === index)?.method, method);
+  assert.equal(start.orders.find((o) => o.i === 17)?.method, 'sweep');
+  assert.equal(counter.orders.find((o) => o.i === 17)?.method, 'anchor');
+  assert.equal(counter.orders.find((o) => o.i === 13)?.method, 'cover');
+  assert.equal(ex.records[0].nextReview.plan, 'protect');
+  assert.equal(ex.records[0].ifOmitted.plan, 'reinforce');
+  assert.equal(ex.records[1].ifOmitted.plan, 'protect');
+}
 assert.equal(aggregate.count + 6, games.length);
 const data = {
   field,
   phase,
   games,
+  verified,
+  relief,
+  probes,
   aggregate,
   site,
   control: read('control/summary'),

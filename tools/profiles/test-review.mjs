@@ -57,6 +57,7 @@ for (const engine of [chromium, webkit]) {
               link = new URL(q('play').href);
             if (
               link.searchParams.get('mission') !== g.id ||
+              link.searchParams.get('field') !== g.mission.commandRules ||
               +link.searchParams.get('seed') !== g.seed ||
               link.searchParams.get('generals') !== g.mission.generals.join('.')
             )
@@ -75,6 +76,13 @@ for (const engine of [chromium, webkit]) {
         assert.match(await p.textContent('#losses'), /1,500/);
         await p.selectOption('#field', 'v3_banner_250');
         assert.match(await p.textContent('#losses'), /250 vs 40/);
+        if (await p.locator('#cases button').count()) {
+          await press('#cases button >> nth=0');
+          assert.equal(await p.inputValue('#field'), 'v3_contested_ridge');
+          assert.notEqual(await p.inputValue('#unit'), '-1');
+          await press('#cases button >> nth=1');
+          assert(!/undefined|NaN/.test(await p.textContent('#event')));
+        }
         if (count === 86) {
           assert.equal(await p.locator('#contrasts button').count(), 10);
           await press('#contrasts button:last-child >> nth=0');

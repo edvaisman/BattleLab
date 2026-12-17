@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { parseScenarioJson, serializeScenario, type ScenarioV1 } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { replacementReady } from '../../packages/simulation-core/src/v3/chain/coordination.js';
+import { RecoveryLog } from './strain.js';
 import { name, readTrace, schedule } from './league.js';
 
 function current(w: BattleSimulation, i: number) {
@@ -33,7 +34,7 @@ function replay(root: string, game: ScenarioV1, spot: number) {
   mkdirSync(out, { recursive: true });
   const data = serializeScenario(game),
     file = join(out, id + '.battlelab.json');
-  if (existsSync(log) && JSON.parse(readFileSync(log, 'utf8')).version === 4) {
+  if (existsSync(log) && JSON.parse(readFileSync(log, 'utf8')).version === 5) {
     assert.equal(JSON.parse(readFileSync(log, 'utf8')).digest, s.digest);
     assert.equal(readFileSync(file, 'utf8'), data);
     return;
@@ -100,6 +101,7 @@ function replay(root: string, game: ScenarioV1, spot: number) {
   // Follow the original body for ten seconds even when the order has ended.
   // Do not attribute stamina after reassignment solely to this handover.
   const follow = new Map<number, Handoff[]>();
+  const recovery = new RecoveryLog();
   let checked = 0;
   while (w.tick < s.tick && w.winnerArmyId < 0) {
     if (w.tick === suspension) {
@@ -115,6 +117,7 @@ function replay(root: string, game: ScenarioV1, spot: number) {
     const before = orders?.map((r) => current(w, r.groupIndex));
     const positions = [...open.values()].map((h) => w.mission!.current.groups[h.i].intent);
     w.step();
+    recovery.step(w);
     const state = w.mission!.current;
     for (const h of follow.get(w.tick) ?? []) h.after200 = condition(h.i);
     follow.delete(w.tick);
@@ -214,8 +217,9 @@ function replay(root: string, game: ScenarioV1, spot: number) {
   assert.equal(w.getStateDigest(), s.digest);
   assert.equal(restores.length, 1);
   const result = {
-    version: 4,
+    version: 5,
     handoffs,
+    spans: recovery.complete(),
     game: id,
     checked,
     restores,

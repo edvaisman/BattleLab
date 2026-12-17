@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Field evidence · 17 December 2026
+
+[Review the results](benchmarks/v3/profiles/README.md#field-repairs-and-the-private-playtest) for `a930987`. The private version 10 field book includes the two ordinary exchanges, the single-order comparison, a replacement approaching and relieving a tired unit, the costly retreat and bridge queuing. Use the five portable starts in `benchmarks/v3/profiles/v4/replays`. Check the complete interval record on all six Ridge starts before calling a disengagement fix successful. Gemini has #138. Keep trained weights, published references and the field candidate separate.
+
 ## Combined field · 17 December 2026
 
 Field `profiles-v4` combines #135 local relief, #136 movement evidence and #137 shield recovery and partner cleanup. Each change affects all five profiles. The old preview, stable scheduling, guard-only and movement-only fields are selectable by saved setup. Gemini’s raw candidate was verified on its starter before integration. The test switch is now local to the field version so separate simulations cannot affect one another. Use `tools/neon-chain-relief/run.ts --candidate` for the combined field. The independent replay checker follows a relieved unit for another 200 ticks even if it is retasked. Compare its recorded assignment before attributing any stamina change to the relief order.

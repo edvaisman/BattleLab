@@ -143,6 +143,7 @@ function show(k, preset = false) {
   for (const button of el('jumps').children)
     button.setAttribute('aria-pressed', String(+button.dataset.at === mark));
   const { tick } = review;
+  const archer = game.reviews.find((r) => r.tick === 820)?.sides[1]?.orders.find((o) => o.i === 13);
   const moments = {
     20: [
       15,
@@ -154,15 +155,21 @@ function show(k, preset = false) {
     ],
     820: [
       13,
-      'Indigo sees the answering screen at 796. The report arrives at 820. The heavy cavalry switch from sweep to anchor. The left foot archers move a metre by 830 and first enter at tick ' +
-        (game.seed === 18100000 ? 842 : 827) +
+      'Indigo sees the answering screen at 796. The report arrives at 820. The heavy cavalry switch from sweep to anchor. The left foot archers move a metre by tick ' +
+        archer?.moved +
+        ' and first enter at tick ' +
+        archer?.entry +
         '.',
     ],
     1120: [
       13,
-      game.seed === 18100000
-        ? 'Indigo’s left archers entered at 842 and met the sustained arrival test at 950. They first engage at 1129.'
-        : 'Indigo’s left archers entered at 827, met the sustained arrival test at 1050 and engaged at 1100.',
+      'Indigo’s left archers entered at ' +
+        archer?.entry +
+        ', met the sustained arrival test at ' +
+        archer?.arrived +
+        ' and first engaged at ' +
+        archer?.engaged +
+        '.',
     ],
   };
   const event = isExample(game) && moments[tick];
@@ -467,10 +474,129 @@ function openGame(g, tick) {
   choose(g, tick);
   el('field').scrollIntoView({ block: 'start' });
 }
+function executionCases() {
+  const ridge = data.relief.filter((h) => byKey(h.game)?.board === 'v3_contested_ridge');
+  const done = ridge.filter((h) => h.completed);
+  const traveled = done.filter((h) => h.completed > h.tick && h.start >= 12);
+  const announced = data.verified;
+  el('relief-summary').textContent =
+    'On the Ridge, ' +
+    done.length +
+    ' of ' +
+    ridge.length +
+    ' relief orders ended in a handover. ' +
+    traveled.length +
+    ' began at least 12 metres apart and took time to complete. All ' +
+    announced.replays +
+    ' saved battles matched after a restart.';
+  const example = traveled.filter((h) => h.atHandover && h.after200).sort((a, b) => b.start - a.start)[0];
+  const unit = (g, i) => JSON.parse(g.setup).formations[i].name;
+  function highlight(g, i, tick, message) {
+    const closest = g.reviews.find((r) => r.tick >= tick) ?? g.reviews.at(-1);
+    openGame(g, closest.tick);
+    el('unit').value = String(i);
+    el('event').hidden = false;
+    el('event').textContent = message;
+    draw();
+  }
+  function add(title, g, i, message, jumps) {
+    const panel = node('article', null, 'card'),
+      buttons = node('div', null, 'row');
+    buttons.style.marginTop = '14px';
+    panel.append(
+      node('h3', title),
+      node('p', unit(g, i) + ' · ' + g.seed, 'hint'),
+      node('p', message),
+      buttons,
+    );
+    for (const [title, at] of jumps) {
+      const button = node('button', title);
+      button.onclick = () => highlight(g, i, at, message);
+      buttons.append(button);
+    }
+    el('cases').append(panel);
+  }
+  if (example) {
+    const h = example,
+      g = byKey(h.game);
+    const same = h.after200.assignment === h.tick;
+    const note =
+      unit(g, h.partner) +
+      ' closed from ' +
+      h.start.toFixed(1) +
+      ' m to ' +
+      h.formationDistance.toFixed(1) +
+      ' m. At ' +
+      clock(h.completed) +
+      ', ' +
+      h.replacementInside +
+      ' members of the relief force were on the objective. ' +
+      (h.feetAbsent === 0 && h.from > 0 ? 'The line kept people on the objective throughout. ' : '') +
+      'The outgoing unit’s stamina went from ' +
+      Math.round(h.atHandover.stamina * 100) +
+      '% to ' +
+      Math.round(h.after200.stamina * 100) +
+      '% over the next ten seconds.' +
+      (same ? '' : ' Its orders also changed.');
+    add('A replacement arrives', g, h.i, note, [
+      ['See the order', h.tick],
+      ['After handover', h.completed],
+    ]);
+  }
+  const probe = data.probes.find((p) => byKey(p.game).board === 'v3_contested_ridge');
+  const costly = probe.spans
+    .filter((s) => s.received > 0 && s.dealt === 0)
+    .sort((a, b) => b.ticks - a.ticks)[0];
+  if (costly) {
+    const h = costly,
+      g = byKey(probe.game);
+    const note =
+      'From ' +
+      clock(h.from) +
+      ' to ' +
+      clock(h.end) +
+      ', this formation tried to recover. It came under pressure for ' +
+      (h.underPressure / 20).toFixed(1) +
+      ' seconds and lost ' +
+      (h.initial - h.living) +
+      ' of ' +
+      h.initial +
+      ' people without dealing damage. Its center moved ' +
+      h.metres.toFixed(1) +
+      ' metres.';
+    add('Recovery under attack', g, h.i, note, [
+      ['See the start', h.from],
+      ['See the result', h.end],
+    ]);
+  }
+  const pauses = data.probes
+    .flatMap((p) => p.waits.map((w) => ({ ...w, game: p.game })))
+    .filter((w) => byKey(w.game).board === 'v3_mixed_crossing');
+  if (pauses.length) {
+    const h = pauses.sort((a, b) => b.to - b.from - (a.to - a.from))[0];
+    el('bridge').textContent =
+      'At the Crossing, ' +
+      unit(byKey(h.game), h.i) +
+      ' spent ' +
+      (h.queued / 20).toFixed(2) +
+      ' seconds queuing during a ' +
+      (h.to - h.from + 1) / 20 +
+      '-second pause. ' +
+      (h.nextMotion ? 'It moved a metre by ' + clock(h.nextMotion) + '. ' : '') +
+      (h.firstAction ? 'It first fought at ' + clock(h.firstAction) + '.' : '');
+  }
+}
 function render() {
-  if(field.field==='profiles-v2'){
-    el('notice').textContent='Early field trial. Shield troops can switch too quickly between guarding and recovery. Some replacements fail to reach their partners. Treat the scores as a record of this build.';
-    el('notice').hidden=false;
+  if (field.field === 'profiles-v4') {
+    el('notice').textContent =
+      'New field trial. Replacements can move up and take over. A shield line can still get stuck trying to recover under attack.';
+    el('notice').hidden = false;
+  }
+  el('archive').hidden = data.phase === 'league';
+  if (field.field === 'profiles-v2') {
+    el('notice').textContent =
+      'Early field trial. Shield troops can switch too quickly between guarding and recovery. Some replacements fail to reach their partners. Treat the scores as a record of this build.';
+    el('notice').hidden = false;
   }
   el('field').replaceChildren(...Object.entries(boards).map(([k, v]) => option(k, v)));
   el('field').onchange = () => choose(games.find((g) => g.board === el('field').value));
@@ -516,6 +642,7 @@ function render() {
     '. Repeating all orders reproduced the original continuation through ' +
     control.stop +
     '.';
+  executionCases();
   const league = data.phase === 'league';
   el('league-title').textContent = league ? 'Ten pairings, four seeds, both sides' : 'First six matches';
   el('league-text').textContent =

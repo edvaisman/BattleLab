@@ -13,6 +13,7 @@ def check(root, complete=True):
         return json.loads((root / p).read_text())
     source = read("field.json")
     rows, handovers, listing, repeated = [], [], [], Counter()
+    intervals, strain = [], []
     checks = set(scenario_paths(root, "initial") + scenario_paths(root, "transfer"))
     phases = ("league" if complete else "initial", "transfer")
     for phase in phases:
@@ -48,6 +49,26 @@ def check(root, complete=True):
                            record["prior"][k] != record["after"].get(k)]
                 assert changed, (key, record)
                 repeated["+".join(sorted(changed))] += 1
+            # Version 5 added long recovery intervals to the independent replay.
+            # With earlier reports, an absent count is unknown rather than zero.
+            if inspection["version"] >= 5:
+                spans = inspection["spans"]
+                probe = root / (key + ".pressure.json")
+                if probe.exists():
+                    observed = json.loads(probe.read_text())
+                    assert observed["digest"] == s["digest"] and observed["spans"] == spans
+                for x in spans:
+                    assert 180 <= x["ticks"] == x["end"] - x["from"] + 1
+                    assert 0 <= x["underPressure"] <= x["ticks"] and x["end"] <= s["tick"]
+                    assert 0 <= x["living"] <= x["initial"] and x["exit"]
+                    assert (x["id"], x["side"]) == (g["formations"][x["i"]]["id"],
+                                                    g["formations"][x["i"]]["side"])
+                    intervals.append(dict(game=key, **x))
+                hot = [x for x in spans if x["underPressure"] >= 180 and x["received"] > 0]
+                strain.append(dict(game=key, intervals=len(spans), pressured=len(hot),
+                                   losses=sum(x["initial"] - x["living"] for x in hot),
+                                   unreplied=sum(x["dealt"] == 0 for x in hot),
+                                   longest=max((x["ticks"] for x in hot), default=0)))
             for h in inspection["handoffs"]:
                 assert (h["stop"] == "handover") == ("completed" in h)
                 handovers.append(dict(game=key, **h))
@@ -73,6 +94,10 @@ def check(root, complete=True):
                   relief=Counter(h["stop"] for h in handovers),
                   ready_at_end_of_step=sum(h.get("readyAfterStep",False) for h in handovers))
     folder = root / "results"
+    if strain:
+        assert len(strain) == len(rows), "Recheck all games using the same replay auditor"
+        table(folder / "exposure.csv", strain)
+        save(folder / "intervals.json", intervals)
     table(folder / "verified.csv", rows)
     save(folder / "recovery.json", result)
     save(folder / "handover.json", handovers)

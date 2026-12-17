@@ -1,0 +1,164 @@
+[
+  {
+    "game": "18110000_daring-v1_disciplined-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 5,
+        "id": "side0_6",
+        "role": "outrider",
+        "idle": 280,
+        "idleEnd": 280,
+        "retreat": 0,
+        "retreatEnd": 0,
+        "blocked": 0,
+        "insideTicks": 0,
+        "metres": 217.16,
+        "firstAction": 958,
+        "firstEntry": null
+      },
+      {
+        "i": 6,
+        "id": "side0_7",
+        "role": "outrider",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 822,
+        "retreatEnd": 2516,
+        "blocked": 15,
+        "insideTicks": 0,
+        "metres": 293.92,
+        "firstAction": 662,
+        "firstEntry": null
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18110000_daring-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 15,
+        "id": "side1_6",
+        "role": "outrider",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1680,
+        "retreatEnd": 2795,
+        "blocked": 165,
+        "insideTicks": 0,
+        "metres": 255.51,
+        "firstAction": 496,
+        "firstEntry": null
+      },
+      {
+        "i": 16,
+        "id": "side1_7",
+        "role": "outrider",
+        "idle": 220,
+        "idleEnd": 280,
+        "retreat": 0,
+        "retreatEnd": 0,
+        "blocked": 0,
+        "insideTicks": 0,
+        "metres": 204.76,
+        "firstAction": 797,
+        "firstEntry": null
+      },
+      {
+        "i": 17,
+        "id": "side1_8",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1300,
+        "retreatEnd": 2517,
+        "blocked": 185,
+        "insideTicks": 0,
+        "metres": 263.58,
+        "firstAction": 1036,
+        "firstEntry": null
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18110001_daring-v1_disciplined-v1",
+    "side": 0,
+    "profile": "daring",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 5,
+        "id": "side0_6",
+        "role": "outrider",
+        "idle": 280,
+        "idleEnd": 280,
+        "retreat": 0,
+        "retreatEnd": 0,
+        "blocked": 0,
+        "insideTicks": 0,
+        "metres": 229.64,
+        "firstAction": 862,
+        "firstEntry": null
+      }
+    ],
+    "unproductive": []
+  },
+  {
+    "game": "18110001_daring-v1_disciplined-v1",
+    "side": 1,
+    "profile": "disciplined",
+    "physical": [],
+    "inspect": [
+      {
+        "i": 15,
+        "id": "side1_6",
+        "role": "outrider",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 1050,
+        "retreatEnd": 2085,
+        "blocked": 95,
+        "insideTicks": 0,
+        "metres": 233.89,
+        "firstAction": 496,
+        "firstEntry": null
+      },
+      {
+        "i": 16,
+        "id": "side1_7",
+        "role": "outrider",
+        "idle": 220,
+        "idleEnd": 280,
+        "retreat": 0,
+        "retreatEnd": 0,
+        "blocked": 0,
+        "insideTicks": 0,
+        "metres": 222.82,
+        "firstAction": 797,
+        "firstEntry": null
+      },
+      {
+        "i": 17,
+        "id": "side1_8",
+        "role": "warden",
+        "idle": 0,
+        "idleEnd": 0,
+        "retreat": 848,
+        "retreatEnd": 2797,
+        "blocked": 160,
+        "insideTicks": 0,
+        "metres": 263.81,
+        "firstAction": 1053,
+        "firstEntry": null
+      }
+    ],
+    "unproductive": []
+  }
+]

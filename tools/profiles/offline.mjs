@@ -8,6 +8,7 @@ import { resolve } from 'node:path';
 import { build, loadConfigFromFile } from 'vite';
 
 const [, , target] = process.argv;
+const heading = process.argv.includes('--command') ? 'Neural command trial' : 'General profiles';
 assert(target, 'Pass the output .html path');
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const version = process.env.VITE_BUILD_REVISION ?? revision.slice(0, 7);
@@ -80,7 +81,7 @@ for (const file of ['LICENSE', 'ATTRIBUTIONS.md', 'apps/web/node_modules/three/L
 let html = types('.html')[0]
   .source.replace(/<script type="module"[^>]*src="[^"]+"[^>]*><\/script>/, '')
   .replace(/<link rel="stylesheet"[^>]*>/, () => '<style>' + css + '</style>')
-  .replace(/<title>[^<]+<\/title>/, '<title>BattleLab · General profiles · ' + version + '</title>');
+  .replace(/<title>[^<]+<\/title>/, '<title>BattleLab · ' + heading + ' · ' + version + '</title>');
 assert(html.includes('<style>') && !html.includes('<script type="module" crossorigin src'));
 html = html.replace(
   '</body>',

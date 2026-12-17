@@ -1,0 +1,14 @@
+game,side,style,tick,unit,source,destination,action,task,distance,pace,energy,cohesion,stress,eta,window,too_late,already_inside,moved,entry,sustained,leading,result,ticks_before_end,reason,stopped_before_eta
+18110000_daring-v1_disciplined-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.57,6.4,0.97,0.96,0,843,9560,0,0,30,,,,missed,1750,routing,0
+18110000_daring-v1_disciplined-v1,0,daring,620,side0_9,-1,0,reinforce,secure,133.11,3.25,0.72,0.85,0,1105,8960,0,0,630,2019,,,partial,1600,superseded,0
+18110000_daring-v1_disciplined-v1,1,disciplined,720,side1_9,-1,0,reinforce,secure,124.53,3.25,0.68,0.85,0,1052,8860,0,0,730,1287,1354,1354,arrived,2468,finish,0
+18110000_daring-v1_disciplined-v1,1,disciplined,920,side1_10,-1,2,reinforce,wing,88.75,6.4,0.99,1,0,443,8680,0,0,930,973,1057,1057,arrived,2268,finish,0
+18110000_daring-v1_disciplined-v1,1,disciplined,1920,side1_7,2,1,reinforce,wing,124.94,6.4,0.4,0.93,0,632,7680,0,0,1935,,,,missed,1268,finish,0
+18110001_daring-v1_disciplined-v1,0,daring,20,side0_10,-1,1,reinforce,wing,204.57,6.4,0.97,0.96,0,842,9560,0,0,30,,,,missed,1680,routing,0
+18110001_daring-v1_disciplined-v1,0,daring,620,side0_9,-1,0,reinforce,secure,132.99,3.25,0.73,0.85,0,1103,8960,0,0,630,2294,,,partial,1700,superseded,0
+18110001_daring-v1_disciplined-v1,1,disciplined,720,side1_9,-1,0,reinforce,secure,124.45,3.25,0.68,0.85,0,1051,8860,0,0,730,1288,1353,1353,arrived,2468,finish,0
+18110001_daring-v1_disciplined-v1,1,disciplined,920,side1_10,-1,2,reinforce,wing,88.56,6.4,0.98,1,0,442,8680,0,0,930,972,1056,1056,arrived,2268,finish,0
+18110001_daring-v1_disciplined-v1,1,disciplined,1920,side1_7,2,0,reinforce,wing,158.23,6.4,0.46,0.92,0,755,7680,0,0,1930,,,,missed,400,superseded,1
+18120001_maneuvering-v1_disciplined-v1,1,disciplined,1720,side1_1,-1,0,deploy,secure,4.44,4.3,1,0.99,0,73,210,0,10,,,,,already present,209,finish,0
+18130000_maneuvering-v1_disciplined-v1,0,maneuvering,820,side0_2,0,2,reinforce,wing,20.57,6.4,0.68,0.77,0,128,304,0,88,830,,,,already present,303,finish,0
+18130001_maneuvering-v1_disciplined-v1,0,maneuvering,820,side0_5,1,2,reinforce,wing,0,6.4,0.62,0.83,0.03,0,305,0,84,845,,,,already present,304,finish,0
