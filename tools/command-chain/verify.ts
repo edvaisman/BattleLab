@@ -87,20 +87,17 @@ export function audit(
   const game = loadGame(id)!;
   game.seed = seed;
   game.mission!.generals = modes;
-  const w = new BattleSimulation(game, false, undefined, undefined, options.policy);
+  const w = new BattleSimulation(game, false, undefined, undefined, options.policy, checkReview);
   const m = w.mission!,
     s = m.current;
-  const tracker = new OrderExecutionTracker(),
-    prepare = m.prepare.bind(m);
+  const tracker = new OrderExecutionTracker();
   const counts = { reviews: 0, empty: 0, transferred: 0, joined: 0, removed: 0, changes: 0, locked: 0 };
   const methods: Record<string, number> = {},
     sizes = new Set<number>();
   let prior: RosterSnapshot | undefined;
-  // Sample between issuing orders and simulating movement/combat. A unit
-  // can route or die during the same tick as the General's review.
-  m.prepare = (world, move) => {
-    prepare(world, move);
-    if (w.tick % 100 !== 20) return;
+  // Sample immediately after dispatch. The local relief controller can
+  // finish a rotation later in the same tick and return a unit to reserve.
+  function checkReview() {
     const now = snapshot(w);
     const result = checkSnapshot(now);
     assert.deepEqual(
@@ -158,7 +155,7 @@ export function audit(
         counts.changes++;
       }
     }
-  };
+  }
   const limit = options.limit ?? m.spec.seconds * 20;
   while (w.winnerArmyId < 0 && w.tick < limit) {
     if (options.manual && (w.tick === 119 || w.tick === 219)) {

@@ -16,6 +16,31 @@ describe('Independent formation and physical execution checks', () => {
     expect(row.counts.removed).toBeGreaterThanOrEqual(2);
     expect(row.counts.joined).toBeGreaterThanOrEqual(2);
   });
+  it('separates the roster at dispatch from an automatic recall on the same tick', () => {
+    const game = loadGame('neon_salt_plain_standard')!;
+    game.seed = 16920000;
+    game.mission!.generals = ['command-rules', 'command-rules'];
+    const atReview = () => {
+      if (w.tick === 1020) {
+        const now = snapshot(w);
+        expect(now.units[1]).toMatchObject({ id: 'sp_a2', heldBack: false });
+        expect(checkSnapshot(now).ok).toBe(true);
+      }
+    };
+    expect(() => new BattleSimulation(game, true, undefined, undefined, undefined, atReview)).toThrow(
+      /Offline/,
+    );
+    const w: BattleSimulation = new BattleSimulation(game, false, undefined, undefined, undefined, atReview);
+    while (w.tick < 1020) w.step();
+    const u = w.mission!.current.groups[1];
+    expect(u.released).toBe(false);
+    expect(u.field!.order).toMatchObject({ task: 'reserve', tick: 1020 });
+    expect(u.field!.order.issuer).toBeUndefined();
+    expect(
+      audit('neon_salt_plain_standard', game.seed, ['command-rules', 'command-rules'], { limit: 1020 }).counts
+        .reviews,
+    ).toBe(11);
+  });
   it('detects ownership corruption on actual commander rosters', () => {
     const game = loadGame('v3_district')!;
     game.mission!.generals = ['command-rules', 'command-rules'];

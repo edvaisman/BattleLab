@@ -126,8 +126,11 @@ export class BattleSimulation {
     readonly historyBudget = DEFAULT_HISTORY_BYTES,
     readonly trainingSampler?: import('./v3/neural/network.js').Sampler,
     readonly commandPolicy?: import('./v3/chain/review.js').Council,
+    /** Headless diagnostics only. Called after both sides dispatch, before local responses. */
+    readonly afterCommandReview?: () => void,
   ) {
-    if (recordHistory && (trainingSampler || commandPolicy)) throw new Error('Offline policy sampling cannot record replays');
+    if (recordHistory && (trainingSampler || commandPolicy || afterCommandReview))
+      throw new Error('Offline policy sampling cannot record replays');
     const result = validateScenario(scenario);
     if (!result.ok || !result.value) throw new RangeError(result.errors.join(', '));
     this.scenario = result.value;
@@ -375,12 +378,14 @@ export class BattleSimulation {
     for (const team of [0, 1] as const) {
       const mem = snap.mission.generalDecision?.sides[team];
       const mode = this.mission.spec.generals?.[team];
-      const own = this.formations.filter(f=>f.armyId===team).map(f=>f.index);
-      if (chainMode(mode) ? !compatibleCommand(mode,mem,own,snap.mission,snap.tick) :
-           mem?.chain!==undefined || chainMode(mem?.mode) || own.some(i=>{
-            const order=snap.mission!.groups[i]?.field?.order;
-            return order?.method!==undefined||order?.issuer!==undefined;
-           })) throw Error('Incompatible chain of command checkpoint');
+      const own = this.formations.filter((f) => f.armyId === team).map((f) => f.index);
+      const compatible = chainMode(mode)
+        ? compatibleCommand(mode, mem, own, snap.mission, snap.tick)
+        : !mem?.chain && !chainMode(mem?.mode) && own.every((i) => {
+            const order = snap.mission!.groups[i]?.field?.order;
+            return order?.issuer === undefined && order?.method === undefined;
+          });
+      if (!compatible) throw Error('Incompatible chain of command checkpoint');
       const neural = mode === 'neural-v1';
       if (
         (neural && snap.tick >= GENERAL_INITIAL_REVIEW && !mem?.reviewCount) ||
