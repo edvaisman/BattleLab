@@ -86,6 +86,9 @@ describe('neon neural transfer & roster-order control (#100)', () => {
     expect(trace.firstByStage.presence?.tick).toBe(396);
     expect(trace.firstByStage.publicPoints?.tick).toBe(537);
     expect(trace.precedesAcceptedOrder).toBe(true);
+    expect(trace.firstByStage.acceptedJob?.tick).toBe(1220);
+    expect(trace.outcome.normal.acceptedOrders).toBe(9);
+    expect(trace.outcome.reordered.acceptedOrders).toBe(8);
     if (trace.firstByStage.acceptedJob) {
       expect(trace.earliest!.tick).toBeLessThan(trace.firstByStage.acceptedJob.tick);
     }

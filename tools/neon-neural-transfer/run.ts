@@ -43,7 +43,13 @@ if (args[0] === '--trace') {
   const json = JSON.stringify(report, null, 2);
   if (outPath) {
     fs.writeFileSync(outPath, json + '\n');
-    console.log(JSON.stringify({ outPath, weights: report.weights, summary: report.summary, controls: report.controls }, null, 2));
+    console.log(
+      JSON.stringify(
+        { outPath, weights: report.weights, summary: report.summary, controls: report.controls },
+        null,
+        2,
+      ),
+    );
   } else {
     console.log(json);
   }
