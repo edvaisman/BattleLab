@@ -1,0 +1,34 @@
+# The two frozen actors
+
+This is the independent learning branch above [#119](https://github.com/edvaisman/BattleLab/pull/119). [The protocol](../protocol.md) fixes the candidate rule, primary test and controls. This branch uses its own command engine. Do not mix profile-field scores or training seeds into this comparison.
+
+## What runs
+
+Open a command mission in the V3 build and select **Neural v2 · Commanders** for either side. Keep Fair as the ordinary default. The General decides where to focus and which formations go to each commander. Each commander chooses among feasible packages of concrete orders for its current formations. Existing rules handle the bodies, equipment, fatigue, combat and player overrides. A malformed model falls back to the scripted hierarchy for the whole pair. A saved learned battle must match the policy fingerprint and memory dimensions.
+
+The [General and commander](../../../../packages/simulation-core/src/v3/chain/network.ts) use separate parameters and private recurrent state. The army has 32,243 parameters and a 40-value memory. The field actor has 13,587 parameters and a 24-value memory for each commander. Commanders share weights. The observations contain 32 context inputs, 40 values per friendly formation and 56 per legal proposal. The actors pool the variable numbers of groups and proposals by learned attention. A gated recurrent unit updates memory. A shared scoring layer ranks each proposal against the same state. There is no network per historical alias or individual soldier.
+
+The [deployed pair](../../../../packages/simulation-core/src/v3/chain/weights.json) contains 45,830 parameters, 431,117 JSON bytes and 158,654 bytes when compressed. The [live parity sample](profile-live-parity.json) covers 21 army and 35 commander decisions on both sides. Python and TypeScript chose the same options before rounding and matched exactly after rounding. [The local timing sample](profile-live.json) excludes observation construction, physics and rendering. It ran under concurrent simulation load.
+
+## Selection before the test
+
+The [training ledger](training.json) covers 300 updates in four runs with 14,400 complete games, 12,400 in self-play. The 11,520 distinct training worlds include the repeated schedule only once. The 7,406 full games used to construct the separate preference experiment and 6,586 selection games are outside that count.
+
+The [confirmation](selection.json) ranked eligible self-play candidates on fresh development games. Update 100 of the mixed run, trained from scratch on the first 4,800 games of that run, scored 66.96%. The separate supervised control scored 68.99% and the scripted control 63.89%. Neither was eligible for the self-play slot. The chosen pair used the earlier 20-tick distribution of feedback. [The credit test](credit-impact.json) quantifies why the revised learner also supports feedback at the exact decision boundary. Later runs with that correction did not replace the selected pair. These observations cannot identify the effect of that correction in isolation.
+
+The primary comparison used 100 untouched Market District seeds in both directions with the exact same reserve opening. The pair won 143 of 200 against active Fair, with 69 wins on side A and 74 on B. Its mean point lead was 111.605. The 95% interval resampling complete seed pairs was 65.5% to 77.5%. This meets the declared threshold on this task. Keep conclusions about the two levels separately, the rules hierarchy and generalization open until the secondary controls finish.
+
+## Repeat the comparisons
+
+Use Node 24, pnpm and Python 3.10 or newer with the dependencies in the learner instructions. The command uses a fresh directory and checks the selection hash and all three weight files. Add `--resume` to recover an interrupted run with the same inputs.
+
+```sh
+pins=benchmarks/v3/chain/freeze
+out=/tmp/battlelab-command-check
+python3 -B tools/command-chain/suite.py --selection "$pins/selection.json" --frozen "$pins/frozen" --out "$out/locked" --workers 2
+python3 -B tools/command-chain/retask.py --selection "$pins/selection.json" --out "$out/retask" --workers 2
+node --import tsx tools/command-chain/profile.ts --samples "$out/observations.jsonl" > "$out/profile.json"
+python3 -B tools/command-chain/parity.py --profile "$out/profile.json" --samples "$out/observations.jsonl"
+```
+
+[The manifest](schedule.json) pins the installed policy and both weight controls. The same opening runs the original Neural v1 release at tick 20 for both seats, then hands control to the contestants. The ordinary-opening series lets each policy choose its own opening. Use the raw tables for the paired analysis. The player never sees these offline interventions.

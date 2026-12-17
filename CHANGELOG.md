@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added the optional **Neural v2 · Commanders** pair, with separate memory per commander, replay checks and reproducible tests against active Fair after a shared reserve opening. The scripted hierarchy and prior General remain selectable.
+
 - Added **Neural v1 · Reports only** as an optional General for either side. Mission shows the preferred plan, alternative and accepted changes. Neural play runs locally and retains player locks, replay and checkpoint recovery. Existing games keep their selected controllers.
 - Added CPU self-play training, versioned actor export and paired comparisons against Fair and Full board with untrained, memory and opening controls. Played the learned policy directly against the reserve-opening rule and against active Fair from an identical opening on separate sets of 200 seed pairs. Tested a deterministic release followed by Fair against the unchanged Fair opponent. Rechecked the selected training run after a resume and compared two additional initializations. The offline inspector replays each candidate assignment from the same review. See the [evaluation](benchmarks/v3/neural/README.md).
 

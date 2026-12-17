@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Two learned command levels · 17 December 2026
+
+The [selected pair and verification](benchmarks/v3/chain/freeze/README.md) branch from #119 at `88b37b4`. Use a command mission and choose **Neural v2 · Commanders**. Preserve the five-profile integration on its own field in #132. Its later sight, scheduling and tactical changes require separate measurement. This pair passed the primary Market District test against Fair. Complete the remaining scripted, isolated actor, memory, transfer and generalization checks before interpreting that as an advantage elsewhere.
+
 ## Neural General · 17 December 2026
 
 [Draft #99](https://github.com/edvaisman/BattleLab/pull/99) is stacked on #91. The first trained actor is opt-in. Preserve Fair as the default and keep V2.1 and legacy games intact. A player can select Neural v1 in Mission → Setup or set one entry of the command game's general pair to `neural-v1`. The actor runs in the same local and Worker game loops. It ranks game plans. It receives the Fair view and the legal alternatives. Keep private observations, opponent internals, future commands, reward calculation and sampling out of the player inference path.

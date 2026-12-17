@@ -1,0 +1,41 @@
+{
+  "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+  "streams": 30,
+  "sample_count": 56,
+  "roles": {
+    "general": {
+      "decisions": 21,
+      "scores": 148,
+      "states": 840,
+      "seats": [
+        11,
+        10
+      ],
+      "repeated": 13,
+      "ties": 1,
+      "before_rounding": {
+        "score_error": 2.7287211192827954e-06,
+        "state_error": 4.998851118043213e-07,
+        "different_picks": 0
+      },
+      "exact_after_rounding": true
+    },
+    "commander": {
+      "decisions": 35,
+      "scores": 151,
+      "states": 840,
+      "seats": [
+        19,
+        16
+      ],
+      "repeated": 13,
+      "ties": 0,
+      "before_rounding": {
+        "score_error": 2.09209661550247e-06,
+        "state_error": 4.995376950076014e-07,
+        "different_picks": 0
+      },
+      "exact_after_rounding": true
+    }
+  }
+}

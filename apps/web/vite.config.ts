@@ -21,6 +21,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (id.endsWith('/v3/chain/weights.json')) return 'command-policies';
           if (id.includes('/node_modules/three/')) return 'three';
           if (id.includes('/content/scenarios/') && id.endsWith('.battlelab.json')) return 'catalog';
         },
