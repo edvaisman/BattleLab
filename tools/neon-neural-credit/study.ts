@@ -36,6 +36,9 @@ export interface AcceptedOrderRecord {
   groupId: string;
   task: string;
   post: number;
+  x: number;
+  z: number;
+  partner: string;
 }
 
 export interface CreditMatchResult {
@@ -44,7 +47,7 @@ export interface CreditMatchResult {
   seat: ArmyId;
   arm: CreditArm;
   winner: number;
-  outcome: 'win' | 'draw' | 'loss';
+  outcome: 'win' | 'draw' | 'loss' | 'unfinished';
   points: [number, number] | null;
   ownPoints: number;
   otherPoints: number;
@@ -52,6 +55,7 @@ export interface CreditMatchResult {
   endTick: number;
   reason: string;
   digest: string;
+  comparisonDigest: string;
   firstMemoryDigest: string;
   openingPlan: string;
   openingReleaseAvailable: boolean;
@@ -77,6 +81,8 @@ export interface SeedSeatComparison {
   seat: ArmyId;
   openingReleaseAvailable: boolean;
   firstMemoryMatchedAllArms: boolean;
+  naturalTwin: CreditArm | null;
+  naturalDigest: string | null;
   arms: Record<CreditArm, CreditMatchResult>;
   firstDiffReleasePolicyVsReleaseKeep: FirstDiffOrder | null;
   firstDiffKeepPolicyVsKeepKeep: FirstDiffOrder | null;
@@ -134,7 +140,10 @@ export function runCreditMatch(
   seat: ArmyId,
   arm: CreditArm,
   maxTicks?: number,
+  deployed = false,
 ): CreditMatchResult {
+  assert(Number.isSafeInteger(seed) && seed >= 15000000 && seed < 16000000, 'Expected development seed');
+  assert(maxTicks === undefined || (Number.isSafeInteger(maxTicks) && maxTicks >= GENERAL_INITIAL_REVIEW));
   const game = loadGame(boardId);
   assert(game?.mission?.engine === 'command-v1', `Unknown command-v1 board: ${boardId}`);
   game.seed = seed;
@@ -145,7 +154,12 @@ export function runCreditMatch(
     openingReleaseAvailable: false,
     policyPreferredOpening: 'none',
   };
-  const w = new BattleSimulation(game, false, undefined, makeCreditSampler(seat, arm, meta));
+  const w = new BattleSimulation(
+    game,
+    false,
+    undefined,
+    deployed ? undefined : makeCreditSampler(seat, arm, meta),
+  );
   const state = w.mission!.current;
   const score = state.score;
 
@@ -159,10 +173,17 @@ export function runCreditMatch(
   const acceptedOrders: AcceptedOrderRecord[] = [];
   const pending = new Map<
     number,
-    { tick: number; post: number; present: number; leading: number; arrived: boolean }
+    {
+      tick: number;
+      post: number;
+      present: number;
+      leading: number;
+      arrived: boolean;
+    }
   >();
 
-  const limit = maxTicks !== undefined ? Math.min(maxTicks, game.mission.seconds * 20) : game.mission.seconds * 20;
+  const limit =
+    maxTicks !== undefined ? Math.min(maxTicks, game.mission.seconds * 20) : game.mission.seconds * 20;
   while (w.winnerArmyId === -1 && w.tick < limit) {
     w.step();
     const record = state.generalDecision?.sides[seat];
@@ -170,7 +191,10 @@ export function runCreditMatch(
       assert(!record.neuralFallback, 'Unexpected neural fallback');
       reviews++;
       if (record.neuralProposal) policyChoices++;
-      if (reviews === 1) openingPlan = record.planId;
+      if (reviews === 1) {
+        openingPlan = record.planId;
+        if (deployed && record.neuralMemory) meta.firstMemoryDigest = digestState(record.neuralMemory);
+      }
       for (const order of record.recipients) {
         if (!order.accepted) continue;
         accepted++;
@@ -179,6 +203,9 @@ export function runCreditMatch(
           groupId: order.groupId,
           task: order.task,
           post: order.post,
+          x: state.groups[order.groupIndex].goalX,
+          z: state.groups[order.groupIndex].goalZ,
+          partner: w.formations[state.groups[order.groupIndex].field!.order.partner]?.id ?? '',
         });
         if (!score.controlTicks || (order.task !== 'secure' && order.task !== 'relieve')) continue;
         const idx = order.groupIndex;
@@ -228,8 +255,26 @@ export function runCreditMatch(
   const pts = score.controlTicks ? (controlPoints(score.controlTicks) as [number, number]) : null;
   const ownPoints = pts ? pts[seat] : w.winnerArmyId === seat ? 1 : 0;
   const otherPoints = pts ? pts[1 - seat] : w.winnerArmyId === 1 - seat ? 1 : 0;
-  const outcome: 'win' | 'draw' | 'loss' =
-    w.winnerArmyId === seat ? 'win' : w.winnerArmyId === 1 - seat ? 'loss' : 'draw';
+  // Fingerprints separate offline sampling from shipped saves. Normalize only
+  // that tag in a copy so the deployed comparison includes the entire snapshot.
+  const snapshot = w.captureSnapshot();
+  const controller = snapshot.mission!.generalDecision!.sides[seat];
+  assert.equal(controller.neuralFingerprint === 'offline', !deployed);
+  if (deployed) assert(controller.neuralFingerprint && !controller.neuralFallback);
+  delete controller.neuralFingerprint;
+  const comparisonDigest = digestState({
+    snapshot,
+    scenario: w.scenario,
+    formations: w.formations,
+  });
+  const outcome: CreditMatchResult['outcome'] =
+    w.winnerArmyId < 0
+      ? 'unfinished'
+      : w.winnerArmyId === seat
+        ? 'win'
+        : w.winnerArmyId === 1 - seat
+          ? 'loss'
+          : 'draw';
 
   return {
     boardId,
@@ -245,6 +290,7 @@ export function runCreditMatch(
     endTick: w.tick,
     reason: score.reason || 'truncated',
     digest: w.getStateDigest(),
+    comparisonDigest,
     firstMemoryDigest: meta.firstMemoryDigest,
     openingPlan,
     openingReleaseAvailable: meta.openingReleaseAvailable,
@@ -273,7 +319,10 @@ function findFirstDifferentOrder(
       a.tick !== b.tick ||
       a.groupId !== b.groupId ||
       a.task !== b.task ||
-      a.post !== b.post
+      a.post !== b.post ||
+      a.x !== b.x ||
+      a.z !== b.z ||
+      a.partner !== b.partner
     ) {
       return {
         tick: Math.min(a?.tick ?? Infinity, b?.tick ?? Infinity),
@@ -285,7 +334,12 @@ function findFirstDifferentOrder(
   return null;
 }
 
-export function compareSeedSeat(boardId: string, seed: number, seat: ArmyId, maxTicks?: number): SeedSeatComparison {
+export function compareSeedSeat(
+  boardId: string,
+  seed: number,
+  seat: ArmyId,
+  maxTicks?: number,
+): SeedSeatComparison {
   const arms = {} as Record<CreditArm, CreditMatchResult>;
   for (const arm of CREDIT_ARMS) {
     arms[arm] = runCreditMatch(boardId, seed, seat, arm, maxTicks);
@@ -295,7 +349,22 @@ export function compareSeedSeat(boardId: string, seed: number, seat: ArmyId, max
   const firstMemoryMatchedAllArms = CREDIT_ARMS.every(
     (arm) => arms[arm].firstMemoryDigest === mem0 && mem0.length > 0,
   );
-  const winNum = (arm: CreditArm) => (arms[arm].outcome === 'win' ? 1 : arms[arm].outcome === 'draw' ? 0.5 : 0);
+  // A separate, non-sampled runtime should follow the matching intervention
+  // throughout play. A third opening would have no matching arm here.
+  const preferred = arms.keep_keep.policyPreferredOpening;
+  const naturalTwin =
+    preferred === 'reinforce' ? 'release_policy' : preferred === 'keep' ? 'keep_policy' : null;
+  let naturalDigest: string | null = null;
+  if (naturalTwin) {
+    const natural = runCreditMatch(boardId, seed, seat, naturalTwin, maxTicks, true);
+    const twin = arms[naturalTwin];
+    assert.equal(natural.comparisonDigest, twin.comparisonDigest, 'Deployed state diverged from forced twin');
+    assert.equal(natural.firstMemoryDigest, mem0);
+    assert.deepEqual(natural.acceptedOrders, twin.acceptedOrders);
+    naturalDigest = natural.digest;
+  }
+  const winNum = (arm: CreditArm) =>
+    arms[arm].outcome === 'win' ? 1 : arms[arm].outcome === 'draw' ? 0.5 : 0;
 
   const followUpMarginDeltaAfterRelease = arms.release_policy.margin - arms.release_keep.margin;
   const followUpMarginDeltaAfterKeep = arms.keep_policy.margin - arms.keep_keep.margin;
@@ -308,6 +377,8 @@ export function compareSeedSeat(boardId: string, seed: number, seat: ArmyId, max
     seat,
     openingReleaseAvailable: arms.release_keep.openingReleaseAvailable,
     firstMemoryMatchedAllArms,
+    naturalTwin,
+    naturalDigest,
     arms,
     firstDiffReleasePolicyVsReleaseKeep: findFirstDifferentOrder(
       arms.release_keep.acceptedOrders,
@@ -317,8 +388,7 @@ export function compareSeedSeat(boardId: string, seed: number, seat: ArmyId, max
       arms.keep_keep.acceptedOrders,
       arms.keep_policy.acceptedOrders,
     ),
-    winnerChangedReleasePolicyVsReleaseKeep:
-      arms.release_policy.winner !== arms.release_keep.winner,
+    winnerChangedReleasePolicyVsReleaseKeep: arms.release_policy.winner !== arms.release_keep.winner,
     winnerChangedKeepPolicyVsKeepKeep: arms.keep_policy.winner !== arms.keep_keep.winner,
     winnerChangedReleaseKeepVsKeepKeep: arms.release_keep.winner !== arms.keep_keep.winner,
     followUpMarginDeltaAfterRelease,
@@ -341,10 +411,7 @@ export interface LockRegressionResult {
   reviewsObserved: number;
 }
 
-export function runLockRegression(
-  boardId = 'v3_district',
-  seed = 15100000,
-): LockRegressionResult[] {
+export function runLockRegression(boardId = 'v3_district', seed = 15100000): LockRegressionResult[] {
   const results: LockRegressionResult[] = [];
   for (const seat of [0, 1] as const) {
     for (const arm of ['release_keep', 'release_policy'] as const) {
@@ -359,9 +426,7 @@ export function runLockRegression(
       const w = new BattleSimulation(game, false, undefined, makeCreditSampler(seat, arm, meta));
       const state = w.mission!.current;
       // Pick a reserve formation (heldBack = !released) on this seat and player-lock it before tick 20.
-      const reserve = w.formations.find(
-        (f) => f.armyId === seat && !state.groups[f.index].released,
-      );
+      const reserve = w.formations.find((f) => f.armyId === seat && !state.groups[f.index].released);
       assert(reserve, `No reserve formation found for seat ${seat} on ${boardId}`);
       const queued = w.mission!.queue(w, reserve.index, 'hold');
       assert.equal(queued, true, `Failed to queue hold lock on ${reserve.id}`);
@@ -372,7 +437,7 @@ export function runLockRegression(
 
       while (w.tick < 500 && w.winnerArmyId === -1) {
         w.step();
-        if (w.tick >= 2 && state.groups[reserve.index].lock === null) {
+        if (w.tick >= 1 && state.groups[reserve.index].lock !== 'hold') {
           lockRemainedIntact = false;
         }
         const rec = state.generalDecision?.sides[seat];
@@ -409,9 +474,7 @@ export interface NullControlResult {
   policyArmsBitwiseIdentical: boolean;
 }
 
-export function runNullInterventionControl(
-  seeds = [15100000, 15100001],
-): NullControlResult[] {
+export function runNullInterventionControl(seeds = [15100000, 15100001]): NullControlResult[] {
   const out: NullControlResult[] = [];
   for (const seed of seeds) {
     for (const seat of [0, 1] as const) {
@@ -452,12 +515,23 @@ export function summarizeComparisons(comparisons: SeedSeatComparison[]) {
       meanAccepted: number;
       bySeat: Record<
         0 | 1,
-        { wins: number; draws: number; losses: number; meanMargin: number; meanArrived: number; meanScoring: number }
+        {
+          wins: number;
+          draws: number;
+          losses: number;
+          meanMargin: number;
+          meanArrived: number;
+          meanScoring: number;
+        }
       >;
     }
   >;
 
-  const n = Math.max(1, comparisons.length);
+  assert(
+    comparisons.length > 0 && comparisons.every((c) => CREDIT_ARMS.every((arm) => c.arms[arm].winner >= 0)),
+    'Only complete games can be summarized',
+  );
+  const n = comparisons.length;
   for (const arm of CREDIT_ARMS) {
     const rows = comparisons.map((c) => c.arms[arm]);
     const wins = rows.filter((r) => r.outcome === 'win').length;
@@ -490,32 +564,18 @@ export function summarizeComparisons(comparisons: SeedSeatComparison[]) {
     };
   }
 
-  const openingEffectMargin = Number(
-    (
-      ((byArm.release_keep.meanMargin - byArm.keep_keep.meanMargin) +
-        (byArm.release_policy.meanMargin - byArm.keep_policy.meanMargin)) /
-      2
-    ).toFixed(2),
+  // Average the seat-level contrasts before any display rounding.
+  const mean = (f: (c: SeedSeatComparison) => number, precision = 2) =>
+    Number((comparisons.reduce((sum, c) => sum + f(c), 0) / n).toFixed(precision));
+  const openingEffectMargin = mean(
+    ({ arms: a }) =>
+      (a.release_keep.margin - a.keep_keep.margin + (a.release_policy.margin - a.keep_policy.margin)) / 2,
   );
-  const followUpEffectMargin = Number(
-    (
-      ((byArm.keep_policy.meanMargin - byArm.keep_keep.meanMargin) +
-        (byArm.release_policy.meanMargin - byArm.release_keep.meanMargin)) /
-      2
-    ).toFixed(2),
+  const followUpEffectMargin = mean(
+    (c) => (c.followUpMarginDeltaAfterKeep + c.followUpMarginDeltaAfterRelease) / 2,
   );
-  const interactionMargin = Number(
-    (
-      (byArm.release_policy.meanMargin - byArm.release_keep.meanMargin) -
-      (byArm.keep_policy.meanMargin - byArm.keep_keep.meanMargin)
-    ).toFixed(2),
-  );
-  const interactionWinRate = Number(
-    (
-      (byArm.release_policy.winRate - byArm.release_keep.winRate) -
-      (byArm.keep_policy.winRate - byArm.keep_keep.winRate)
-    ).toFixed(4),
-  );
+  const interactionMargin = mean((c) => c.interactionMargin);
+  const interactionWinRate = mean((c) => c.interactionWin, 4);
 
   const changedWinners = comparisons
     .filter(
@@ -570,18 +630,10 @@ export function summarizeComparisons(comparisons: SeedSeatComparison[]) {
       followUpEffectMargin,
       interactionMargin,
       interactionWinRate,
-      followUpGivenKeepMargin: Number(
-        (byArm.keep_policy.meanMargin - byArm.keep_keep.meanMargin).toFixed(2),
-      ),
-      followUpGivenReleaseMargin: Number(
-        (byArm.release_policy.meanMargin - byArm.release_keep.meanMargin).toFixed(2),
-      ),
-      followUpGivenKeepWinRate: Number(
-        (byArm.keep_policy.winRate - byArm.keep_keep.winRate).toFixed(4),
-      ),
-      followUpGivenReleaseWinRate: Number(
-        (byArm.release_policy.winRate - byArm.release_keep.winRate).toFixed(4),
-      ),
+      followUpGivenKeepMargin: mean((c) => c.followUpMarginDeltaAfterKeep),
+      followUpGivenReleaseMargin: mean((c) => c.followUpMarginDeltaAfterRelease),
+      followUpGivenKeepWinRate: mean((c) => c.followUpWinDeltaAfterKeep, 4),
+      followUpGivenReleaseWinRate: mean((c) => c.followUpWinDeltaAfterRelease, 4),
     },
     changedWinners,
     falsifyingSeeds,
