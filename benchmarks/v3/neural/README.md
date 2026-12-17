@@ -4,6 +4,8 @@ In **Market District**, the prespecified primary test, Neural won **162 of 200**
 
 **A single opening explains most of the District advantage.** Sending all four eligible reserves immediately and then leaving the plan alone won 157 of 200. The evidence for an additional advantage from later decisions is inconclusive.
 
+**Training sensitivity.** The selected checkpoint won 39 of 48 on fresh District games. Two more 40-update starts won 28 and 25 against the same opponent. Only the original run opened by releasing the reserves. See [the additional starts](replication.md#results-on-the-two-additional-starts) for the initial actors, per-map results and limitations.
+
 ## Main comparison
 
 Each row uses 100 seeds and two starting sides per seed. Scores count draws as half. A sweep wins both seats, a split wins one and loses one, and a reverse sweep loses both. Pairs with a draw belong to none of these three counts. Seat A and B show wins, draws and losses from the perspective of Neural. Asterisks mark layouts excluded from both training and selection.
@@ -48,6 +50,8 @@ The [release-only control](opening/pairs.jsonl) used the same reserve proposal t
 
 The trained General changed its order sequence relative to release-only in 159 of 200 games. Of these games 19 had a different winner. The trained policy turned 12 losses into wins and 7 wins into losses. Its net gain was **2.5 percentage points** with a paired 95% interval of **−2 to +7 points**. The data support the opening's usefulness. They leave room for a small benefit or cost from later choices.
 
+The [wooded follow-up](replication.md#wooded-opening-and-memory-checks) found similar results against Fair. Releasing one reserve and keeping the plan won 170 of 200. The trained policy won 171. The difference was +0.5 points with a paired interval from −4 to +5. Resetting memory changed two order sequences and no winners on that game.
+
 Two examples show the limits of that opening. On side A of seed 20000000, Neural dispatched four reserves at tick 20 and issued its next accepted order at tick 2120 with an 85–45 lead. It won 480–59. On the same side of seed 20000088 it sent the same four groups, issued its next order at 2220 while trailing 54–55 and lost 408–480. These are selected illustrations.
 
 ## Did carrying memory forward help?
@@ -58,6 +62,8 @@ The [reset-memory control](memory/pairs.jsonl) fed a zero vector into the traine
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Market District | 162–0–38 | 1,228 | 13 | 7 | 10 |
 | Salt Plain | 108–2–90 | 1,409 | 5 | 4 | 5 |
+
+One change of winner occurred on a **separate development seed** in [#107](https://github.com/edvaisman/BattleLab/pull/107). On Salt Plain 15201003 B, a single reset at tick 820 replaced an accepted change for Squad 3 with a response to Squad 4 that issued no order. It turned a loss into a win. Delaying the reset to 920 restored the loss. This example shows how memory can influence an outcome. It is outside the held-out estimates above.
 
 On side A of Market District seed 20000024, the deployed General won 480–414 at tick 6232. Resetting memory led to a 480–417 win at tick 6615. The [continuation test](https://github.com/edvaisman/BattleLab/pull/101) checks a different question, whether replay and recovery preserve the state needed to reproduce each decision.
 

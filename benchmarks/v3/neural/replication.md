@@ -4,7 +4,7 @@ This is a follow-up prompted by the large gaps between the initial and trained p
 
 ## Is a second training run likely to give the same result?
 
-Keep all training games, batches, optimizer settings and the 40-update budget of the deployed checkpoint fixed. Vary only the random seed for initialization and action sampling. Compare the original run (173) and two independent starts (174 and 175). Do not screen new checkpoints. For every start, compare both the untrained actor and update 40 with the same Fair opponent using the same six-decimal export.
+Keep all training games, batches, optimizer settings and the 40-update budget of the deployed checkpoint fixed. Vary only the random seed for initialization and action sampling. Compare the original run (173) and two other starts (174 and 175). Do not screen new checkpoints. For every start, compare both the untrained actor and update 40 with the same Fair opponent using the same six-decimal export.
 
 Use both controller seats of **24 new seeds starting at 21000000** on Market District, Salt Plain and wooded Long Orchard. Preserve the ordinary setup and team listing. Report each start separately, including negative results. Three starts provide a check on reproducibility and cannot establish a population estimate. The original start was selected using development games, so it has an advantage over the two unscreened runs.
 
@@ -31,6 +31,32 @@ Check both starting seats against a copy using the release rule at tick 20. Comp
 ```sh
 pnpm v3:neural:bench --candidate neural-v1 --opponent release-only --pairs 100 --first 22000000 --workers 4 --out tmp/head-to-head v3_district neon_long_orchard_wooded
 ```
+
+## Results on the two additional starts
+
+The selected model's District score reproduced on fresh game seeds. Changing the **training seed** had a much larger effect. Neither of the other starts learned the same opening by update 40. Keep the selected model fixed for testing. These results give no assurance that rerunning training from another initialization will produce another 81% General.
+
+Each cell shows wins, draws and losses in 48 games against Fair. The change in score is in percentage points, with a paired 95% interval that resamples the 24 world seeds. Those intervals describe variability across worlds within one run. They do not measure uncertainty over training runs.
+
+| Start | Game | Before training | Update 40 | Score change (95% interval) | Initial → trained opening |
+| --- | --- | ---: | ---: | ---: | --- |
+| 173 | Market District | 22–0–26 | 39–0–9 | +35.4 (+16.7 to +52.1) | Center → release |
+| 173 | Salt Plain | 9–0–39 | 30–0–18 | +43.8 (+31.3 to +56.3) | Center → keep |
+| 173 | Long Orchard, wooded | 7–0–41 | 44–1–3 | +78.1 (+66.7 to +88.5) | Center → release |
+| 174 | Market District | 13–0–35 | 28–0–20 | +31.3 (+12.5 to +50.0) | Keep → keep |
+| 174 | Salt Plain | 22–0–26 | 26–0–22 | +8.3 (−8.3 to +25.0) | Keep → keep |
+| 174 | Long Orchard, wooded | 20–0–28 | 28–0–20 | +16.7 (−4.2 to +37.5) | Keep → keep |
+| 175 | Market District | 31–0–17 | 25–0–23 | −12.5 (−25.0 to 0) | Align → keep |
+| 175 | Salt Plain | 12–0–36 | 30–0–18 | +37.5 (+22.9 to +52.1) | Center → keep |
+| 175 | Long Orchard, wooded | 20–0–28 | 19–0–29 | −2.1 (−16.7 to +12.5) | Center → keep |
+
+All 48 games used the listed first plan ID per model and map. Align has two possible edges. The recorded plan ID alone cannot distinguish them. The original model also benefited from the development selection process. Starts 174 and 175 used the same number of updates without that screening. The two new runs used 1,920 self-play games each, bringing the total across the three trajectories to 8,640 games. The exact repeat and resume checks are excluded from that count.
+
+## Wooded opening and memory checks
+
+On the original 100 world seeds, releasing the one reserve and holding orders won 170 of 200 against Fair. The deployed policy won 171. The command sequence changed in all 200 games. Fourteen losses became wins and 13 wins became losses. The difference was +0.5 percentage points, with a paired 95% interval of −4 to +5. Resetting memory affected orders in two games and no winners. This shares the District pattern. A simple opening accounts for most of the observed advantage against Fair.
+
+The [per-seed data](replication.jsonl) cover all 1,264 supplemental games, with [aggregates and model hashes](replication.json), plus the training ledgers for [174](ledger-174.json) and [175](ledger-175.json). Run `pnpm v3:neural:replicate` to check the archived rows and ledgers.
 
 ## Reproduction
 
