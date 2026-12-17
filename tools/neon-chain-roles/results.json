@@ -1,0 +1,1492 @@
+{
+  "inventory": [
+    {
+      "boardId": "v3_ridge",
+      "seed": 15800000,
+      "sides": [
+        {
+          "side": 0,
+          "groupCount": 18,
+          "roleCounts": {
+            "guard": 6,
+            "relay": 6,
+            "warden": 6
+          },
+          "drillCounts": {
+            "flexible": 18
+          },
+          "capabilityCounts": {
+            "hold-ground": 18,
+            "close-engage": 18,
+            "hold-shield": 6,
+            "sprint-advance": 18,
+            "volley-support": 6,
+            "shock-charge": 6
+          }
+        },
+        {
+          "side": 1,
+          "groupCount": 10,
+          "roleCounts": {
+            "guard": 10
+          },
+          "drillCounts": {
+            "close": 10
+          },
+          "capabilityCounts": {
+            "hold-ground": 10,
+            "close-engage": 10,
+            "hold-shield": 10,
+            "tight-line": 10,
+            "sprint-advance": 10
+          }
+        }
+      ]
+    },
+    {
+      "boardId": "v3_district",
+      "seed": 15800000,
+      "sides": [
+        {
+          "side": 0,
+          "groupCount": 20,
+          "roleCounts": {
+            "team": 20
+          },
+          "drillCounts": {
+            "pairs": 20
+          },
+          "capabilityCounts": {
+            "hold-ground": 20,
+            "close-engage": 20,
+            "volley-support": 20,
+            "transport-push": 20,
+            "sprint-advance": 20
+          }
+        },
+        {
+          "side": 1,
+          "groupCount": 20,
+          "roleCounts": {
+            "team": 20
+          },
+          "drillCounts": {
+            "pairs": 20
+          },
+          "capabilityCounts": {
+            "hold-ground": 20,
+            "close-engage": 20,
+            "volley-support": 20,
+            "transport-push": 20,
+            "sprint-advance": 20
+          }
+        }
+      ]
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800000,
+      "sides": [
+        {
+          "side": 0,
+          "groupCount": 4,
+          "roleCounts": {
+            "team": 4
+          },
+          "drillCounts": {
+            "pairs": 4
+          },
+          "capabilityCounts": {
+            "hold-ground": 4,
+            "close-engage": 4,
+            "volley-support": 4,
+            "sprint-advance": 4
+          }
+        },
+        {
+          "side": 1,
+          "groupCount": 4,
+          "roleCounts": {
+            "team": 4
+          },
+          "drillCounts": {
+            "pairs": 4
+          },
+          "capabilityCounts": {
+            "hold-ground": 4,
+            "close-engage": 4,
+            "volley-support": 4,
+            "sprint-advance": 4
+          }
+        }
+      ]
+    },
+    {
+      "boardId": "v3_relay",
+      "seed": 15800000,
+      "sides": [
+        {
+          "side": 0,
+          "groupCount": 3,
+          "roleCounts": {
+            "outrider": 2,
+            "warden": 1
+          },
+          "drillCounts": {
+            "flexible": 3
+          },
+          "capabilityCounts": {
+            "hold-ground": 3,
+            "close-engage": 3,
+            "volley-support": 2,
+            "mounted-skirmish": 2,
+            "shock-charge": 3,
+            "sprint-advance": 3
+          }
+        },
+        {
+          "side": 1,
+          "groupCount": 4,
+          "roleCounts": {
+            "team": 4
+          },
+          "drillCounts": {
+            "pairs": 4
+          },
+          "capabilityCounts": {
+            "hold-ground": 4,
+            "close-engage": 4,
+            "volley-support": 4,
+            "sprint-advance": 4
+          }
+        }
+      ]
+    }
+  ],
+  "trialCount": 40,
+  "trials": [
+    {
+      "trial": "equipment-change-fixed-drill",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800000,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [
+        "hold-shield"
+      ],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_a1\": requires ranged weapon with remaining stock (volley=none, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.86375m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "drill-change-fixed-equipment",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800000,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "tight-line",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "tight-line"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "tight-line",
+        "error": "Incompatible commander job \"tight-line\" for unit \"sp_a1\": requires close-drill foot shield unit (drill=flexible, panel=true)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 241,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.00034m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "exhausted-stock",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800000,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_a1\": requires ranged weapon with remaining stock (volley=pulse, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 211,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.00961m"
+      },
+      "endTick": 700,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "spent-stamina",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800000,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support"
+      ],
+      "removedJobs": [
+        "sprint-advance"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "sprint-advance",
+        "error": "Incompatible commander job \"sprint-advance\" for unit \"sp_a1\": requires avgStamina > 0.15 (avgStamina=0.05)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.01360m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "name-only-negative-control",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800000,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "removedJobs": [],
+      "addedJobs": [],
+      "incompatibleJobRejected": null,
+      "firstPhysicalDiff": null,
+      "endTick": 420,
+      "finalDigestsEqual": true
+    },
+    {
+      "trial": "equipment-change-fixed-drill",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800000,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [
+        "hold-shield"
+      ],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_b1\": requires ranged weapon with remaining stock (volley=none, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.85937m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "drill-change-fixed-equipment",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800000,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "tight-line",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "tight-line"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "tight-line",
+        "error": "Incompatible commander job \"tight-line\" for unit \"sp_b1\": requires close-drill foot shield unit (drill=flexible, panel=true)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 241,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.00035m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "exhausted-stock",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800000,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_b1\": requires ranged weapon with remaining stock (volley=pulse, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 211,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.02140m"
+      },
+      "endTick": 700,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "spent-stamina",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800000,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support"
+      ],
+      "removedJobs": [
+        "sprint-advance"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "sprint-advance",
+        "error": "Incompatible commander job \"sprint-advance\" for unit \"sp_b1\": requires avgStamina > 0.15 (avgStamina=0.05)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.01362m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "name-only-negative-control",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800000,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "removedJobs": [],
+      "addedJobs": [],
+      "incompatibleJobRejected": null,
+      "firstPhysicalDiff": null,
+      "endTick": 420,
+      "finalDigestsEqual": true
+    },
+    {
+      "trial": "equipment-change-fixed-drill",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800001,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [
+        "hold-shield"
+      ],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_a1\": requires ranged weapon with remaining stock (volley=none, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.86461m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "drill-change-fixed-equipment",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800001,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "tight-line",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "tight-line"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "tight-line",
+        "error": "Incompatible commander job \"tight-line\" for unit \"sp_a1\": requires close-drill foot shield unit (drill=flexible, panel=true)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 241,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.00035m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "exhausted-stock",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800001,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_a1\": requires ranged weapon with remaining stock (volley=pulse, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 211,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.00959m"
+      },
+      "endTick": 700,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "spent-stamina",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800001,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support"
+      ],
+      "removedJobs": [
+        "sprint-advance"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "sprint-advance",
+        "error": "Incompatible commander job \"sprint-advance\" for unit \"sp_a1\": requires avgStamina > 0.15 (avgStamina=0.05)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.01363m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "name-only-negative-control",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800001,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "removedJobs": [],
+      "addedJobs": [],
+      "incompatibleJobRejected": null,
+      "firstPhysicalDiff": null,
+      "endTick": 420,
+      "finalDigestsEqual": true
+    },
+    {
+      "trial": "equipment-change-fixed-drill",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800001,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [
+        "hold-shield"
+      ],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_b1\": requires ranged weapon with remaining stock (volley=none, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.85799m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "drill-change-fixed-equipment",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800001,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "tight-line",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "tight-line"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "tight-line",
+        "error": "Incompatible commander job \"tight-line\" for unit \"sp_b1\": requires close-drill foot shield unit (drill=flexible, panel=true)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 241,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.00035m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "exhausted-stock",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800001,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_b1\": requires ranged weapon with remaining stock (volley=pulse, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 211,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.02141m"
+      },
+      "endTick": 700,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "spent-stamina",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800001,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support"
+      ],
+      "removedJobs": [
+        "sprint-advance"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "sprint-advance",
+        "error": "Incompatible commander job \"sprint-advance\" for unit \"sp_b1\": requires avgStamina > 0.15 (avgStamina=0.05)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.01365m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "name-only-negative-control",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800001,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "removedJobs": [],
+      "addedJobs": [],
+      "incompatibleJobRejected": null,
+      "firstPhysicalDiff": null,
+      "endTick": 420,
+      "finalDigestsEqual": true
+    },
+    {
+      "trial": "equipment-change-fixed-drill",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800002,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [
+        "hold-shield"
+      ],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_a1\": requires ranged weapon with remaining stock (volley=none, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.86610m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "drill-change-fixed-equipment",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800002,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "tight-line",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "tight-line"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "tight-line",
+        "error": "Incompatible commander job \"tight-line\" for unit \"sp_a1\": requires close-drill foot shield unit (drill=flexible, panel=true)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 241,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.00035m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "exhausted-stock",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800002,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_a1\": requires ranged weapon with remaining stock (volley=pulse, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 211,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.00960m"
+      },
+      "endTick": 700,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "spent-stamina",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800002,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support"
+      ],
+      "removedJobs": [
+        "sprint-advance"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "sprint-advance",
+        "error": "Incompatible commander job \"sprint-advance\" for unit \"sp_a1\": requires avgStamina > 0.15 (avgStamina=0.05)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.01362m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "name-only-negative-control",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800002,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "removedJobs": [],
+      "addedJobs": [],
+      "incompatibleJobRejected": null,
+      "firstPhysicalDiff": null,
+      "endTick": 420,
+      "finalDigestsEqual": true
+    },
+    {
+      "trial": "equipment-change-fixed-drill",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800002,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [
+        "hold-shield"
+      ],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_b1\": requires ranged weapon with remaining stock (volley=none, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.85551m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "drill-change-fixed-equipment",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800002,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "tight-line",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "tight-line"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "tight-line",
+        "error": "Incompatible commander job \"tight-line\" for unit \"sp_b1\": requires close-drill foot shield unit (drill=flexible, panel=true)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 241,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.00035m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "exhausted-stock",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800002,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_b1\": requires ranged weapon with remaining stock (volley=pulse, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 211,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.02140m"
+      },
+      "endTick": 700,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "spent-stamina",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800002,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support"
+      ],
+      "removedJobs": [
+        "sprint-advance"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "sprint-advance",
+        "error": "Incompatible commander job \"sprint-advance\" for unit \"sp_b1\": requires avgStamina > 0.15 (avgStamina=0.05)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.01364m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "name-only-negative-control",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800002,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "removedJobs": [],
+      "addedJobs": [],
+      "incompatibleJobRejected": null,
+      "firstPhysicalDiff": null,
+      "endTick": 420,
+      "finalDigestsEqual": true
+    },
+    {
+      "trial": "equipment-change-fixed-drill",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800003,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [
+        "hold-shield"
+      ],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_a1\": requires ranged weapon with remaining stock (volley=none, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.86247m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "drill-change-fixed-equipment",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800003,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "tight-line",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "tight-line"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "tight-line",
+        "error": "Incompatible commander job \"tight-line\" for unit \"sp_a1\": requires close-drill foot shield unit (drill=flexible, panel=true)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 241,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.00034m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "exhausted-stock",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800003,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_a1\": requires ranged weapon with remaining stock (volley=pulse, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 211,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.00961m"
+      },
+      "endTick": 700,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "spent-stamina",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800003,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support"
+      ],
+      "removedJobs": [
+        "sprint-advance"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "sprint-advance",
+        "error": "Incompatible commander job \"sprint-advance\" for unit \"sp_a1\": requires avgStamina > 0.15 (avgStamina=0.05)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_a1",
+        "detail": "member #0 posDelta=0.01359m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "name-only-negative-control",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800003,
+      "side": 0,
+      "targetGroupId": "sp_a1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "removedJobs": [],
+      "addedJobs": [],
+      "incompatibleJobRejected": null,
+      "firstPhysicalDiff": null,
+      "endTick": 420,
+      "finalDigestsEqual": true
+    },
+    {
+      "trial": "equipment-change-fixed-drill",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800003,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [
+        "hold-shield"
+      ],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_b1\": requires ranged weapon with remaining stock (volley=none, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.86641m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "drill-change-fixed-equipment",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800003,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "tight-line",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "hold-shield",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "tight-line"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "tight-line",
+        "error": "Incompatible commander job \"tight-line\" for unit \"sp_b1\": requires close-drill foot shield unit (drill=flexible, panel=true)"
+      },
+      "firstPhysicalDiff": null,
+      "endTick": 420,
+      "finalDigestsEqual": true
+    },
+    {
+      "trial": "exhausted-stock",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800003,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "sprint-advance"
+      ],
+      "removedJobs": [
+        "volley-support"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "volley-support",
+        "error": "Incompatible commander job \"volley-support\" for unit \"sp_b1\": requires ranged weapon with remaining stock (volley=pulse, stockRemaining=0)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 211,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.02135m"
+      },
+      "endTick": 700,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "spent-stamina",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800003,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support"
+      ],
+      "removedJobs": [
+        "sprint-advance"
+      ],
+      "addedJobs": [],
+      "incompatibleJobRejected": {
+        "job": "sprint-advance",
+        "error": "Incompatible commander job \"sprint-advance\" for unit \"sp_b1\": requires avgStamina > 0.15 (avgStamina=0.05)"
+      },
+      "firstPhysicalDiff": {
+        "tick": 21,
+        "kind": "position",
+        "groupId": "sp_b1",
+        "detail": "member #0 posDelta=0.01361m"
+      },
+      "endTick": 420,
+      "finalDigestsEqual": false
+    },
+    {
+      "trial": "name-only-negative-control",
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15800003,
+      "side": 1,
+      "targetGroupId": "sp_b1",
+      "baselineJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "variantJobs": [
+        "hold-ground",
+        "close-engage",
+        "volley-support",
+        "sprint-advance"
+      ],
+      "removedJobs": [],
+      "addedJobs": [],
+      "incompatibleJobRejected": null,
+      "firstPhysicalDiff": null,
+      "endTick": 420,
+      "finalDigestsEqual": true
+    }
+  ]
+}

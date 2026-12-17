@@ -20,162 +20,18 @@ import type { ArmyId, ScenarioV1 } from '@battlelab/scenario-schema';
 import { BattleSimulation, digestState } from '@battlelab/simulation-core';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 import { GENERAL_INITIAL_REVIEW } from '../../packages/simulation-core/src/v3/armyGeneral.js';
-import { fairGeneralView } from '../../packages/simulation-core/src/v3/generalView.js';
+import {
+  inspectUnitCapabilities,
+  assertCompatibleCommanderJob,
+  IncompatibleJobError,
+  type CommanderJobVerb,
+} from './capabilities.js';
+export * from './capabilities.js';
 
-export const ROLE_BOARDS = [
-  'v3_ridge',
-  'v3_district',
-  'neon_salt_plain_standard',
-  'v3_relay',
-] as const;
+export const ROLE_BOARDS = ['v3_ridge', 'v3_district', 'neon_salt_plain_standard', 'v3_relay'] as const;
 export type RoleBoard = (typeof ROLE_BOARDS)[number];
 
 export const ROLE_SEEDS = [15_800_000, 15_800_001, 15_800_002, 15_800_003] as const;
-
-export type CommanderJobVerb =
-  | 'hold-ground'
-  | 'close-engage'
-  | 'hold-shield'
-  | 'tight-line'
-  | 'volley-support'
-  | 'mounted-skirmish'
-  | 'shock-charge'
-  | 'transport-push'
-  | 'sprint-advance';
-
-export interface UnitCapabilitySnapshot {
-  id: string;
-  side: ArmyId;
-  role: string;
-  drill: string;
-  rider: boolean;
-  panel: boolean;
-  block: number;
-  volley: string;
-  stockPerPerson: number;
-  stockRemaining: number;
-  reach: number;
-  close: number;
-  momentum: number;
-  crew: boolean;
-  avgStamina: number;
-  aliveCount: number;
-  canBraceShield: boolean;
-  canTightPhalanx: boolean;
-  canVolley: boolean;
-  canMountedSkirmish: boolean;
-  canShockCharge: boolean;
-  canSupportCrew: boolean;
-  canSprintEngage: boolean;
-  availableJobs: CommanderJobVerb[];
-}
-
-export class IncompatibleJobError extends Error {
-  readonly unitId: string;
-  readonly job: CommanderJobVerb;
-  readonly reason: string;
-
-  constructor(unitId: string, job: CommanderJobVerb, reason: string) {
-    super(`Incompatible commander job "${job}" for unit "${unitId}": ${reason}`);
-    this.name = 'IncompatibleJobError';
-    this.unitId = unitId;
-    this.job = job;
-    this.reason = reason;
-  }
-}
-
-/** Build a pure capability snapshot from `field.gear`, `profile`, live stock, and stamina. */
-export function inspectUnitCapabilities(
-  world: BattleSimulation,
-  side: ArmyId,
-): UnitCapabilitySnapshot[] {
-  const state = world.mission!.current;
-  const view = fairGeneralView(world, side);
-  const out: UnitCapabilitySnapshot[] = [];
-
-  for (const vg of view.groups) {
-    if (vg.relation !== 'own') continue;
-    const f = world.formations[vg.index];
-    const g = state.groups[vg.index];
-    const gear = g.field!.gear;
-    const prof = g.profile;
-    const stockRemaining = vg.stock;
-    const avgStamina = Number(f.avgStamina.toFixed(4));
-    const alive = f.aliveCount > 0;
-
-    const canBraceShield = alive && !prof.rider && gear.panel && gear.block > 0;
-    const canTightPhalanx = alive && !prof.rider && prof.drill === 'close' && gear.panel;
-    const canVolley = alive && gear.volley !== 'none' && gear.reach > gear.close && stockRemaining > 0;
-    const canMountedSkirmish = alive && Boolean(prof.rider) && gear.volley === 'mounted' && stockRemaining > 0;
-    const canShockCharge = alive && Boolean(prof.rider) && gear.momentum >= 2.0 && avgStamina > 0.25;
-    const canSupportCrew = alive && Boolean(gear.crew);
-    const canSprintEngage = alive && avgStamina > 0.15;
-
-    const availableJobs: CommanderJobVerb[] = [];
-    if (alive) {
-      availableJobs.push('hold-ground', 'close-engage');
-      if (canBraceShield) availableJobs.push('hold-shield');
-      if (canTightPhalanx) availableJobs.push('tight-line');
-      if (canVolley) availableJobs.push('volley-support');
-      if (canMountedSkirmish) availableJobs.push('mounted-skirmish');
-      if (canShockCharge) availableJobs.push('shock-charge');
-      if (canSupportCrew) availableJobs.push('transport-push');
-      if (canSprintEngage) availableJobs.push('sprint-advance');
-    }
-
-    out.push({
-      id: vg.id,
-      side,
-      role: prof.role,
-      drill: prof.drill,
-      rider: Boolean(prof.rider),
-      panel: gear.panel,
-      block: gear.block,
-      volley: gear.volley,
-      stockPerPerson: gear.stock,
-      stockRemaining,
-      reach: gear.reach,
-      close: gear.close,
-      momentum: gear.momentum,
-      crew: Boolean(gear.crew),
-      avgStamina,
-      aliveCount: f.aliveCount,
-      canBraceShield,
-      canTightPhalanx,
-      canVolley,
-      canMountedSkirmish,
-      canShockCharge,
-      canSupportCrew,
-      canSprintEngage,
-      availableJobs,
-    });
-  }
-  return out;
-}
-
-/** Reusable offline assertion for future commanders assigning a job to a unit. */
-export function assertCompatibleCommanderJob(
-  cap: UnitCapabilitySnapshot,
-  job: CommanderJobVerb,
-): void {
-  if (cap.aliveCount <= 0) {
-    throw new IncompatibleJobError(cap.id, job, 'unit has no living members');
-  }
-  if (cap.availableJobs.includes(job)) return;
-
-  const reasons: Record<CommanderJobVerb, string> = {
-    'hold-ground': 'unit not alive',
-    'close-engage': 'unit not alive',
-    'hold-shield': `requires foot unit with shield panel (rider=${cap.rider}, panel=${cap.panel}, block=${cap.block})`,
-    'tight-line': `requires close-drill foot shield unit (drill=${cap.drill}, panel=${cap.panel})`,
-    'volley-support': `requires ranged weapon with remaining stock (volley=${cap.volley}, stockRemaining=${cap.stockRemaining})`,
-    'mounted-skirmish': `requires mounted ranged unit with stock (rider=${cap.rider}, volley=${cap.volley}, stockRemaining=${cap.stockRemaining})`,
-    'shock-charge': `requires mounted high-momentum unit with stamina > 0.25 (rider=${cap.rider}, momentum=${cap.momentum}, avgStamina=${cap.avgStamina})`,
-    'transport-push': `requires crewed transport capability (crew=${cap.crew})`,
-    'sprint-advance': `requires avgStamina > 0.15 (avgStamina=${cap.avgStamina})`,
-  };
-  throw new IncompatibleJobError(cap.id, job, reasons[job]);
-}
 
 /** Inventory which roles and capabilities actually occur on each side across the 4 scenarios. */
 export function inventoryBoardRoles(seed = 15_800_000) {
@@ -209,7 +65,7 @@ export function inventoryBoardRoles(seed = 15_800_000) {
 
 export interface FirstPhysicalDiff {
   tick: number;
-  kind: 'projectile' | 'position' | 'velocity' | 'stamina' | 'casualty';
+  kind: 'projectile' | 'position' | 'velocity' | 'casualty';
   groupId: string;
   detail: string;
 }
@@ -254,7 +110,7 @@ function findFirstPhysicalDiff(
       diff = {
         tick: base.tick,
         kind: 'projectile',
-        groupId: targetGroupId,
+        groupId: 'battlefield',
         detail: `projCount ${base.projCount} vs ${variant.projCount}`,
       };
       continue;
@@ -268,15 +124,8 @@ function findFirstPhysicalDiff(
       };
       continue;
     }
-    if (Math.abs(bf.avgStamina - vf.avgStamina) > 1e-4) {
-      diff = {
-        tick: base.tick,
-        kind: 'stamina',
-        groupId: targetGroupId,
-        detail: `avgStamina ${bf.avgStamina.toFixed(4)} vs ${vf.avgStamina.toFixed(4)}`,
-      };
-      continue;
-    }
+    // Stamina and stock themselves are interventions. They do not count as
+    // movement, a casualty or a change in projectile count.
     const n = Math.min(bf.initialCount, vf.initialCount);
     for (let s = 0; s < n; s++) {
       const bi = (bf.startAgentIdx + s) * 4;
@@ -367,6 +216,7 @@ export function runPairedCapabilityTrials(seed: number, side: ArmyId): PairedTri
     } catch (e) {
       if (e instanceof IncompatibleJobError) rejected = { job: e.job, error: e.message };
     }
+    assert.equal(cBase.drill, cVar.drill);
     const phys = findFirstPhysicalDiff(wBase, wVar, targetF.id, horizon);
     results.push({
       trial: 'equipment-change-fixed-drill',
@@ -409,6 +259,10 @@ export function runPairedCapabilityTrials(seed: number, side: ArmyId): PairedTri
     } catch (e) {
       if (e instanceof IncompatibleJobError) rejected = { job: e.job, error: e.message };
     }
+    assert.equal(
+      wBase.formations.find((f) => f.id === baseTarget.id)!.unitType,
+      wVar.formations.find((f) => f.id === baseTarget.id)!.unitType,
+    );
     const phys = findFirstPhysicalDiff(wBase, wVar, baseTarget.id, horizon);
     results.push({
       trial: 'drill-change-fixed-equipment',

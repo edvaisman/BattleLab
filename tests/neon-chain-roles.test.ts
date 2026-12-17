@@ -1,3 +1,6 @@
+import { BattleSimulation } from '@battlelab/simulation-core';
+import { loadGame } from '../apps/web/src/battleSetup.js';
+import { inspectUnitCapabilities } from '../tools/neon-chain-roles/capabilities.js';
 import { describe, expect, it } from 'vitest';
 import {
   assertCompatibleCommanderJob,
@@ -53,6 +56,21 @@ describe('PR #116: unit capability model and paired physical-action trials', () 
       expect(neg.firstPhysicalDiff).toBeNull();
       expect(neg.finalDigestsEqual).toBe(true);
     }
+  });
+
+  it('drops mounted jobs after dismount even if the formation keeps its original rider profile', () => {
+    const w = new BattleSimulation(loadGame('v3_relay')!, false);
+    const read = () => inspectUnitCapabilities(w, 0);
+    const rider = read().find((c) => c.canMountedSkirmish)!;
+    expect(rider.rider).toBe(true);
+    const g = w.mission!.current.groups[w.formations.find((f) => f.id === rider.id)!.index];
+    g.riding = false;
+    expect(g.profile.rider).toBe(true);
+    expect(read().find((c) => c.id === rider.id)).toMatchObject({
+      rider: false,
+      canMountedSkirmish: false,
+      canShockCharge: false,
+    });
   });
 
   it('throws IncompatibleJobError when a dead unit is assigned any job', () => {
