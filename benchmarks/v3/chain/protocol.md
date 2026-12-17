@@ -85,3 +85,17 @@ The evaluation observer records each change between two active commands on the c
 * Count one sustained arrival per transfer after 20 consecutive **subsequent** ticks above the presence threshold. That threshold is the smaller of the current zone quorum and one fifth of the formation's initial size rounded up. Show separately how many of those transfers began with nobody on the objective. Check for continuous leadership during those 20 ticks only on cumulative scoring boards. These diagnostics do not grant any game points.
 * Keep the v1 order-level metric separate. That count stops on a replacement order and covers eligible secure and relieve orders with nobody present at issue. It includes orders without any change of commander.
 * A transfer tagged with a report accompanied a directive using a delivered report. Establish causation separately by removing one delivered dispatch from a copy of the same world and checking actual jobs, movement and combat.
+
+## Secondary test of changing commanders
+
+The untrained controller in development won 18 of 20 ordinary District games and transferred no formations between active commanders there. All 20 games started by releasing four reserves. This illustrates why counting orders and beating passive openings are insufficient. After model selection, run this additional intervention on fresh games. It has no role in model selection, the original 5,888 test games or the decision threshold.
+
+Use Market District seeds 32000000–32000099 with the same common Neural v1 release, plus 40 ordinary peer Relay seeds starting at 32000000 as a small single-objective comparison. For both learned and scripted hierarchies, play active Fair in both seats under three conditions.
+
+1. Play the normal top-ranked legal actions.
+2. At the first General choice that would transfer an intact formation between active commands, take its highest-ranked alternative without a direct transfer. Play normally thereafter.
+3. Apply the same substitution at every such choice. Reserve releases, returns from unavailability, changing orders within one command and all other legal proposals remain available.
+
+Preserve the full menu and evaluate the original scores and recurrent update **before** choosing a different index. Check the state digest at the tick preceding the first substitution, the entire observed input, scores and next army memory. The new directive can change recipients, local orders and all later decisions. If the original policy never attempts a transfer, require identical outcomes, orders and final digests in all three complete games.
+
+These 1,680 diagnostic games estimate the effect of allowing a direct-transfer plan over its best available substitute, including downstream consequences. They cannot separate the physical move from the associated mission change. Report normal minus each substitute with 10,000 paired bootstrap samples, using all seeds including unchanged games. Also show changed winners in both directions. The number of games with no attempt and the number of delayed moves after the single substitution are important parts of the result.
