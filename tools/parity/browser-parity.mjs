@@ -35,7 +35,14 @@ async function through(page, from, to) {
 }
 
 async function checkpoint(page, tick, after = 0) {
-  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  // A seek and a portable replay can reach exactly the same tick while
+  // inspecting different groups. A pause can also write another entry after
+  // our last read. Wait for the save requested here, not an older same-tick one.
+  const requested = await page.evaluate(() => {
+    const start = Date.now();
+    window.dispatchEvent(new Event('pagehide'));
+    return start;
+  });
   // The write request and the rendered frame arrive independently.
   const saved = await page.evaluateHandle(
     async ({ tick, after }) => {
@@ -61,7 +68,7 @@ async function checkpoint(page, tick, after = 0) {
       } while (performance.now() < until);
       throw Error('Checkpoint was not written at tick ' + tick);
     },
-    { tick, after },
+    { tick, after: Math.max(after, requested - 1) },
   );
   // Transport typed views with their exact bytes, including signed zero.
   const raw = await saved.evaluate((entry) =>
@@ -378,6 +385,8 @@ async function exercise(browser, local, fixture) {
     await seek(review);
     const back = await checkpoint(p, review, next.written);
     equalState(next, back, name + ' seek');
+    assert.equal(next.ui.selectedGroupId, actor, name + ' held group focus');
+    assert.deepEqual(back.ui, next.ui, name + ' seek selection');
     await tap(p, '#mission-open');
     await tap(p, '[data-page=replay]');
     await tap(p, '#m-export');
@@ -397,6 +406,7 @@ async function exercise(browser, local, fixture) {
     await through(p, 0, review);
     const replay = await checkpoint(p, review, back.written);
     equalState(next, replay, name + ' portable replay');
+    assert.equal(replay.ui.selectedGroupId, portable.formations[0].id, name + ' fresh import selection');
     await checkBackend();
     await p.goto(url + '?setup' + (local ? '&local' : ''));
     await tap(p, '#launch-continue');
@@ -404,6 +414,7 @@ async function exercise(browser, local, fixture) {
     await step(p, review + 1);
     const resumed = await checkpoint(p, review + 1);
     assert.deepEqual(resumed.scenario.mission.orders, portable.mission.orders);
+    assert.deepEqual(resumed.ui, replay.ui, name + ' continued selection');
     await checkBackend();
     const sim = new BattleSimulation(structuredClone(portable), true);
     const node = [];
@@ -471,7 +482,7 @@ try {
         const local = await exercise(browser, true, fixture);
         for (const [i, game] of worker.entries()) {
           equalState(game, local[i], fixture + ' production Worker and fallback');
-          assert.deepEqual(game.ui, local[i].ui);
+          assert.deepEqual(game.ui, local[i].ui, fixture + ' selection at ' + game.snapshot.tick);
           assert.deepEqual(game.scenario, local[i].scenario);
         }
       }
