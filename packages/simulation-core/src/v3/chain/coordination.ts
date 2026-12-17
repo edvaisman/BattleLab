@@ -106,66 +106,71 @@ export function detachOpeningLinks(w: BattleSimulation, s: MissionState, unit: n
   }
 }
 
-/** Run after player orders and command dispatch, before anyone reacts.
- * Do not let a stale slot, replacement or cached support leg direct play. */
+function interrupt(w: BattleSimulation, s: MissionState, i: number) {
+  const g = s.groups[i],
+    f = w.formations[i],
+    v = g.field!,
+    a = v.order;
+  const former = a.partner;
+  if (a.task === 'rally' && !v.handedOver) {
+    // A replacement that never arrived cannot free the outgoing unit.
+    // Keep the existing ground until its commander gives a new order.
+    const z = s.score.zones[g.post];
+    const here = z && inZone(z, f.centroidX, f.centroidZ);
+    const reason = 'Relief interrupted · keep the assigned ground';
+    assign(w, s, f, {
+      task: 'secure',
+      partner: -1,
+      tick: w.tick,
+      reason,
+      x: here ? f.centroidX : (z?.x ?? g.goalX),
+      z: here ? f.centroidZ : (z?.z ?? g.goalZ),
+    });
+    note(s, w.tick, i, 'revision', reason, undefined, former);
+    return;
+  }
+
+  continueAlone(w, s, i);
+}
+
+/** A routing partner can disappear during combat, after command has run.
+ * Retire the link before a snapshot or another headquarters review sees it.
+ * Include authored links and temporarily unavailable members. Never restart
+ * a player's locked leg or interrupt a rally to fix bookkeeping. */
+export function retireLostPartners(w: BattleSimulation, s: MissionState) {
+  if (w.scenario.mission?.commandRules !== 'profiles-v3') return;
+  for (const f of w.formations) {
+    const i = f.index,
+      g = s.groups[i],
+      a = g.field?.order;
+    if (!a || a.partner < 0 || !f.aliveCount || f.isRouting) continue;
+    const partner = w.formations[a.partner],
+      ally = s.groups[a.partner];
+    if (partner && ally.released && ready(partner, ally)) continue;
+    if (!g.released || !ready(f, g)) {
+      a.partner = -1;
+      if (a.method === 'paired') delete a.method;
+      continue;
+    }
+    interrupt(w, s, i);
+  }
+}
+
+/** Run after player orders and command dispatch, before anyone reacts. */
 export function refreshLinks(w: BattleSimulation, s: MissionState) {
+  retireLostPartners(w, s);
   const decisions = s.generalDecision;
   if (!decisions) return;
-  const profileRules = w.scenario.mission?.commandRules === 'profiles-v1';
   for (const mem of decisions.sides) {
     if (!mem.chain) continue;
-    if (profileRules) {
-      for (const i of mem.chain.unavailable) {
-        const f = w.formations[i],
-          g = s.groups[i],
-          a = g.field?.order;
-        if (!f.aliveCount || f.isRouting || !a?.issuer || a.partner < 0) continue;
-        const pf = w.formations[a.partner],
-          pg = s.groups[a.partner];
-        if (!pf?.aliveCount || pf.isRouting || !pg.released) {
-          a.partner = -1;
-          if (a.method === 'paired') delete a.method;
-        }
-      }
-    }
     for (const c of mem.chain.commanders)
       for (const i of c.members) {
         const f = w.formations[i],
           g = s.groups[i],
-          v = g.field!,
-          a = v.order;
-        if (!a.issuer || a.partner < 0 || !g.released) continue;
-        if (!ready(f, g)) {
-          if (profileRules && f.aliveCount && !f.isRouting) {
-            const pf = w.formations[a.partner],
-              pg = s.groups[a.partner];
-            if (!pf?.aliveCount || pf.isRouting || !pg.released) {
-              a.partner = -1;
-              if (a.method === 'paired') delete a.method;
-            }
-          }
+          a = g.field!.order;
+        if (!a.issuer || a.partner < 0 || !g.released || !ready(f, g) || available(w, s, i, a, c.members))
           continue;
-        }
-        if (available(w, s, i, a, c.members)) continue;
-        const former = a.partner;
-        if (a.task === 'rally' && !v.handedOver) {
-          // A replacement that never arrived cannot free the outgoing unit.
-          // Keep the existing ground until its commander gives a new order.
-          const z = s.score.zones[g.post];
-          const here = z && inZone(z, f.centroidX, f.centroidZ);
-          const reason = 'Relief interrupted · keep the assigned ground';
-          assign(w, s, f, {
-            task: 'secure',
-            partner: -1,
-            tick: w.tick,
-            reason,
-            x: here ? f.centroidX : (z?.x ?? g.goalX),
-            z: here ? f.centroidZ : (z?.z ?? g.goalZ),
-          });
-          note(s, w.tick, i, 'revision', reason, undefined, former);
-          continue;
-        }
-        continueAlone(w, s, i);
+        interrupt(w, s, i);
       }
   }
 }

@@ -233,13 +233,16 @@ export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as cons
 /** Stable replay IDs. Names and aliases are presentation only. */
 /** Keep the first preview playable. Its non-cumulative fields used file-order
  * scheduling and spawn draws. New games have one shared army-stable order. */
-export const PROFILE_RULES = 'profiles-v2';
-export type ProfileRules = 'profiles-v1' | typeof PROFILE_RULES;
+export const PROFILE_RULES = 'profiles-v3';
+export type ProfileRules = 'profiles-v1' | 'profiles-v2' | typeof PROFILE_RULES;
 export function isProfileRules(value: unknown): value is ProfileRules {
-  return value === 'profiles-v1' || value === PROFILE_RULES;
+  return value === 'profiles-v1' || revisedProfileField(value);
+}
+export function revisedProfileField(value: unknown): value is Exclude<ProfileRules, 'profiles-v1'> {
+  return value === 'profiles-v2' || value === 'profiles-v3';
 }
 export function usesArmyOrder(m?: Mission) {
-  return !!m?.scoring || m?.commandRules === 'profiles-v2';
+  return !!m?.scoring || revisedProfileField(m?.commandRules);
 }
 
 export const PROFILE_MODES = [

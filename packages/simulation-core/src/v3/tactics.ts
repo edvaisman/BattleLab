@@ -201,13 +201,14 @@ export function planTactic(
   if (role) return role;
   const warned = o.pressured || o.warned || !!(front?.firing && range < 50);
   const mounted = !!g.contact?.seen && g.contact.mounted && range < Math.max(20, f.depth * 0.65 + 9);
+  const recoveryRules = m.commandRules === 'profiles-v3';
   const needsRecover =
     !v.urgent &&
     (v.stress > behavior.resolve + (recentlyCovered ? 0.29 : 0.18) ||
       o.energy < 0.17 ||
       (f.morale < -3 && v.stress > 0.2));
   const closeMelee =
-    profileRules &&
+    recoveryRules &&
     g.intent === 'contest' &&
     range < Math.max(12, f.depth * 0.6 + 5) &&
     tick - g.since < 55;
@@ -218,7 +219,7 @@ export function planTactic(
     !!front &&
     range < Math.max(24, f.depth * 0.7 + 12);
   const recoverBlocksGuard =
-    profileRules &&
+    recoveryRules &&
     (needsRecover || (g.intent === 'recover' && v.stress > behavior.resolve * 0.85)) &&
     !(mounted && range < f.depth * 0.55 + 6);
   const meleeBlocksGuard = closeMelee && !mounted;
@@ -242,12 +243,7 @@ export function planTactic(
     );
   }
   if (!g.released) return choose('hold', 'Respond in place while held in reserve', x, z);
-  if (
-    !v.urgent &&
-    (v.stress > behavior.resolve + (recentlyCovered ? 0.29 : 0.18) ||
-      o.energy < 0.17 ||
-      (f.morale < -3 && v.stress > 0.2))
-  ) {
+  if (needsRecover) {
     // Rest is a stationary leg, distinct from yielding under pressure.
     // Walking home every review costs energy until the map boundary stops
     // the group. Retain its anchor and facing so the slots can settle.

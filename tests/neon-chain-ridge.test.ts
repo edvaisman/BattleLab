@@ -21,7 +21,7 @@ it('keeps every deployed body clear of other people and deep water on the declar
       }
       expect({ wet, overlap }).toEqual({ wet: 0, overlap: 0 });
       expect(game.mission?.generals).toEqual(['daring-v1', 'disciplined-v1']);
-      expect(game.mission?.commandRules).toBe('profiles-v2');
+      expect(game.mission?.commandRules).toBe('profiles-v3');
       for (const side of [0, 1]) {
         const held = w.formations.filter(
           (f) => f.armyId === side && !w.mission!.current.groups[f.index].released,

@@ -385,6 +385,7 @@ describe('V3 Field Qualification Regressions (anti-oscillation & stale-partner c
     const [unitIdx, partnerIdx] = slot0.members;
 
     // Move unitIdx into unavailable while it still holds a delegated partner pointing at partnerIdx
+    slot0.members = slot0.members.filter(i=>i!==unitIdx);
     chain.unavailable.push(unitIdx);
     const uOrder = s.groups[unitIdx].field!.order;
     uOrder.partner = partnerIdx;
