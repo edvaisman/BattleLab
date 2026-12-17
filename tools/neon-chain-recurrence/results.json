@@ -1,0 +1,2345 @@
+{
+  "weights": "89f00783e781d3bcd96eaea600789e1e873f37b4236959823f79439192cdaa5a",
+  "games": 32,
+  "totals": {
+    "general": {
+      "multiOptionInferences": 455,
+      "emptyStarts": 32,
+      "nonzeroStates": 423,
+      "singleOptionSkips": 471,
+      "outputShifts": 423,
+      "decisionChanges": 23,
+      "postRosterReviews": 0,
+      "postRosterOutputShifts": 0,
+      "postRosterDecisionChanges": 0,
+      "maxAbsLogitShift": 4.343217
+    },
+    "commander": {
+      "multiOptionInferences": 524,
+      "emptyStarts": 70,
+      "nonzeroStates": 454,
+      "singleOptionSkips": 1895,
+      "outputShifts": 454,
+      "decisionChanges": 2,
+      "postRosterReviews": 209,
+      "postRosterOutputShifts": 209,
+      "postRosterDecisionChanges": 1,
+      "maxAbsLogitShift": 2.3074269999999997
+    }
+  },
+  "rows": [
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800000,
+      "seat": 0,
+      "tick": 1621,
+      "winner": 1,
+      "score": [
+        201,
+        1074
+      ],
+      "digest": "fab4c0c187974789",
+      "general": {
+        "multiOptionInferences": 2,
+        "emptyStarts": 1,
+        "nonzeroStates": 1,
+        "singleOptionSkips": 15,
+        "outputShifts": 1,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.1123489999999996
+      },
+      "commander": {
+        "multiOptionInferences": 4,
+        "emptyStarts": 2,
+        "nonzeroStates": 2,
+        "singleOptionSkips": 30,
+        "outputShifts": 2,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.3644609999999999
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800000,
+      "seat": 1,
+      "tick": 1920,
+      "winner": 1,
+      "score": [
+        1007,
+        430
+      ],
+      "digest": "a32f496e0bac5514",
+      "general": {
+        "multiOptionInferences": 7,
+        "emptyStarts": 1,
+        "nonzeroStates": 6,
+        "singleOptionSkips": 13,
+        "outputShifts": 6,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.895449
+      },
+      "commander": {
+        "multiOptionInferences": 6,
+        "emptyStarts": 2,
+        "nonzeroStates": 4,
+        "singleOptionSkips": 34,
+        "outputShifts": 4,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.640624
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800001,
+      "seat": 0,
+      "tick": 1444,
+      "winner": 0,
+      "score": [
+        1134,
+        1
+      ],
+      "digest": "59336345e67b67eb",
+      "general": {
+        "multiOptionInferences": 9,
+        "emptyStarts": 1,
+        "nonzeroStates": 8,
+        "singleOptionSkips": 6,
+        "outputShifts": 8,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.5762929999999997
+      },
+      "commander": {
+        "multiOptionInferences": 10,
+        "emptyStarts": 2,
+        "nonzeroStates": 8,
+        "singleOptionSkips": 20,
+        "outputShifts": 8,
+        "decisionChanges": 0,
+        "postRosterReviews": 1,
+        "postRosterOutputShifts": 1,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.248005
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800001,
+      "seat": 1,
+      "tick": 2273,
+      "winner": 0,
+      "score": [
+        1932,
+        5
+      ],
+      "digest": "a9c993d5134b2f05",
+      "general": {
+        "multiOptionInferences": 5,
+        "emptyStarts": 1,
+        "nonzeroStates": 4,
+        "singleOptionSkips": 18,
+        "outputShifts": 4,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 3.561798
+      },
+      "commander": {
+        "multiOptionInferences": 5,
+        "emptyStarts": 2,
+        "nonzeroStates": 3,
+        "singleOptionSkips": 41,
+        "outputShifts": 3,
+        "decisionChanges": 0,
+        "postRosterReviews": 1,
+        "postRosterOutputShifts": 1,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.67357
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800002,
+      "seat": 0,
+      "tick": 2156,
+      "winner": 0,
+      "score": [
+        1831,
+        32
+      ],
+      "digest": "372f71dea9a67339",
+      "general": {
+        "multiOptionInferences": 12,
+        "emptyStarts": 1,
+        "nonzeroStates": 11,
+        "singleOptionSkips": 10,
+        "outputShifts": 11,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.6866959999999995
+      },
+      "commander": {
+        "multiOptionInferences": 9,
+        "emptyStarts": 2,
+        "nonzeroStates": 7,
+        "singleOptionSkips": 35,
+        "outputShifts": 7,
+        "decisionChanges": 0,
+        "postRosterReviews": 4,
+        "postRosterOutputShifts": 4,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.1516899999999999
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800002,
+      "seat": 1,
+      "tick": 1591,
+      "winner": 1,
+      "score": [
+        913,
+        377
+      ],
+      "digest": "21da56b55dd7c933",
+      "general": {
+        "multiOptionInferences": 6,
+        "emptyStarts": 1,
+        "nonzeroStates": 5,
+        "singleOptionSkips": 10,
+        "outputShifts": 5,
+        "decisionChanges": 1,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.597054
+      },
+      "commander": {
+        "multiOptionInferences": 6,
+        "emptyStarts": 2,
+        "nonzeroStates": 4,
+        "singleOptionSkips": 26,
+        "outputShifts": 4,
+        "decisionChanges": 0,
+        "postRosterReviews": 1,
+        "postRosterOutputShifts": 1,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.6515600000000001
+      },
+      "flipCount": 1
+    },
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800003,
+      "seat": 0,
+      "tick": 1822,
+      "winner": 1,
+      "score": [
+        81,
+        1339
+      ],
+      "digest": "021b0da815c367ef",
+      "general": {
+        "multiOptionInferences": 2,
+        "emptyStarts": 1,
+        "nonzeroStates": 1,
+        "singleOptionSkips": 17,
+        "outputShifts": 1,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.7102369999999993
+      },
+      "commander": {
+        "multiOptionInferences": 4,
+        "emptyStarts": 2,
+        "nonzeroStates": 2,
+        "singleOptionSkips": 34,
+        "outputShifts": 2,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.36792599999999975
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800003,
+      "seat": 1,
+      "tick": 1893,
+      "winner": 1,
+      "score": [
+        120,
+        1304
+      ],
+      "digest": "02aa4ed2807a50d3",
+      "general": {
+        "multiOptionInferences": 9,
+        "emptyStarts": 1,
+        "nonzeroStates": 8,
+        "singleOptionSkips": 10,
+        "outputShifts": 8,
+        "decisionChanges": 1,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.548397
+      },
+      "commander": {
+        "multiOptionInferences": 8,
+        "emptyStarts": 2,
+        "nonzeroStates": 6,
+        "singleOptionSkips": 30,
+        "outputShifts": 6,
+        "decisionChanges": 0,
+        "postRosterReviews": 3,
+        "postRosterOutputShifts": 3,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.7920260000000008
+      },
+      "flipCount": 1
+    },
+    {
+      "scenario": "neon_lantern_relay",
+      "seed": 17800000,
+      "seat": 0,
+      "tick": 1773,
+      "winner": 1,
+      "score": [
+        0,
+        1476
+      ],
+      "digest": "d61202fedd2079a3",
+      "general": {
+        "multiOptionInferences": 2,
+        "emptyStarts": 1,
+        "nonzeroStates": 1,
+        "singleOptionSkips": 16,
+        "outputShifts": 1,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.966521
+      },
+      "commander": {
+        "multiOptionInferences": 2,
+        "emptyStarts": 1,
+        "nonzeroStates": 1,
+        "singleOptionSkips": 16,
+        "outputShifts": 1,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.3513820000000001
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_lantern_relay",
+      "seed": 17800000,
+      "seat": 1,
+      "tick": 1521,
+      "winner": 1,
+      "score": [
+        0,
+        1164
+      ],
+      "digest": "99df56e9712897f5",
+      "general": {
+        "multiOptionInferences": 6,
+        "emptyStarts": 1,
+        "nonzeroStates": 5,
+        "singleOptionSkips": 10,
+        "outputShifts": 5,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.4083910000000004
+      },
+      "commander": {
+        "multiOptionInferences": 4,
+        "emptyStarts": 1,
+        "nonzeroStates": 3,
+        "singleOptionSkips": 12,
+        "outputShifts": 3,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.5356940000000003
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_lantern_relay",
+      "seed": 17800001,
+      "seat": 0,
+      "tick": 1953,
+      "winner": 1,
+      "score": [
+        0,
+        1655
+      ],
+      "digest": "d9cadbd1fedddab8",
+      "general": {
+        "multiOptionInferences": 2,
+        "emptyStarts": 1,
+        "nonzeroStates": 1,
+        "singleOptionSkips": 18,
+        "outputShifts": 1,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.963514
+      },
+      "commander": {
+        "multiOptionInferences": 2,
+        "emptyStarts": 1,
+        "nonzeroStates": 1,
+        "singleOptionSkips": 18,
+        "outputShifts": 1,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.3500700000000001
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_lantern_relay",
+      "seed": 17800001,
+      "seat": 1,
+      "tick": 1661,
+      "winner": 1,
+      "score": [
+        0,
+        1297
+      ],
+      "digest": "252e98eb22086156",
+      "general": {
+        "multiOptionInferences": 7,
+        "emptyStarts": 1,
+        "nonzeroStates": 6,
+        "singleOptionSkips": 10,
+        "outputShifts": 6,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.3001160000000005
+      },
+      "commander": {
+        "multiOptionInferences": 4,
+        "emptyStarts": 1,
+        "nonzeroStates": 3,
+        "singleOptionSkips": 13,
+        "outputShifts": 3,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.6769569999999998
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_lantern_relay",
+      "seed": 17800002,
+      "seat": 0,
+      "tick": 1883,
+      "winner": 1,
+      "score": [
+        0,
+        1586
+      ],
+      "digest": "57440b36cb5c4c7f",
+      "general": {
+        "multiOptionInferences": 2,
+        "emptyStarts": 1,
+        "nonzeroStates": 1,
+        "singleOptionSkips": 17,
+        "outputShifts": 1,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.962856
+      },
+      "commander": {
+        "multiOptionInferences": 2,
+        "emptyStarts": 1,
+        "nonzeroStates": 1,
+        "singleOptionSkips": 17,
+        "outputShifts": 1,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.3515579999999998
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_lantern_relay",
+      "seed": 17800002,
+      "seat": 1,
+      "tick": 1773,
+      "winner": 1,
+      "score": [
+        0,
+        1440
+      ],
+      "digest": "f74bd7790abb5274",
+      "general": {
+        "multiOptionInferences": 8,
+        "emptyStarts": 1,
+        "nonzeroStates": 7,
+        "singleOptionSkips": 10,
+        "outputShifts": 7,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.5789479999999996
+      },
+      "commander": {
+        "multiOptionInferences": 4,
+        "emptyStarts": 1,
+        "nonzeroStates": 3,
+        "singleOptionSkips": 14,
+        "outputShifts": 3,
+        "decisionChanges": 1,
+        "postRosterReviews": 1,
+        "postRosterOutputShifts": 1,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.1687060000000002
+      },
+      "flipCount": 1
+    },
+    {
+      "scenario": "neon_lantern_relay",
+      "seed": 17800003,
+      "seat": 0,
+      "tick": 1863,
+      "winner": 1,
+      "score": [
+        0,
+        1566
+      ],
+      "digest": "3064408fffc6aa56",
+      "general": {
+        "multiOptionInferences": 2,
+        "emptyStarts": 1,
+        "nonzeroStates": 1,
+        "singleOptionSkips": 17,
+        "outputShifts": 1,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.9757230000000003
+      },
+      "commander": {
+        "multiOptionInferences": 2,
+        "emptyStarts": 1,
+        "nonzeroStates": 1,
+        "singleOptionSkips": 17,
+        "outputShifts": 1,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.584584
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "neon_lantern_relay",
+      "seed": 17800003,
+      "seat": 1,
+      "tick": 1581,
+      "winner": 1,
+      "score": [
+        0,
+        1250
+      ],
+      "digest": "9035307336b00c29",
+      "general": {
+        "multiOptionInferences": 6,
+        "emptyStarts": 1,
+        "nonzeroStates": 5,
+        "singleOptionSkips": 10,
+        "outputShifts": 5,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.3098360000000002
+      },
+      "commander": {
+        "multiOptionInferences": 5,
+        "emptyStarts": 1,
+        "nonzeroStates": 4,
+        "singleOptionSkips": 11,
+        "outputShifts": 4,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.6641659999999998
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800000,
+      "seat": 0,
+      "tick": 2790,
+      "winner": 0,
+      "score": [
+        14,
+        10
+      ],
+      "digest": "5560a4bbb52e0ca7",
+      "general": {
+        "multiOptionInferences": 11,
+        "emptyStarts": 1,
+        "nonzeroStates": 10,
+        "singleOptionSkips": 17,
+        "outputShifts": 10,
+        "decisionChanges": 2,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 3.0537389999999998
+      },
+      "commander": {
+        "multiOptionInferences": 5,
+        "emptyStarts": 2,
+        "nonzeroStates": 3,
+        "singleOptionSkips": 51,
+        "outputShifts": 3,
+        "decisionChanges": 0,
+        "postRosterReviews": 1,
+        "postRosterOutputShifts": 1,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.8079290000000001
+      },
+      "flipCount": 2
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800000,
+      "seat": 1,
+      "tick": 3600,
+      "winner": 1,
+      "score": [
+        4,
+        15
+      ],
+      "digest": "1f5eba8cccca0b53",
+      "general": {
+        "multiOptionInferences": 25,
+        "emptyStarts": 1,
+        "nonzeroStates": 24,
+        "singleOptionSkips": 11,
+        "outputShifts": 24,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 3.621552
+      },
+      "commander": {
+        "multiOptionInferences": 7,
+        "emptyStarts": 2,
+        "nonzeroStates": 5,
+        "singleOptionSkips": 65,
+        "outputShifts": 5,
+        "decisionChanges": 0,
+        "postRosterReviews": 2,
+        "postRosterOutputShifts": 2,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.6385399999999999
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800001,
+      "seat": 0,
+      "tick": 3600,
+      "winner": 1,
+      "score": [
+        1,
+        14
+      ],
+      "digest": "5999c8199c91df28",
+      "general": {
+        "multiOptionInferences": 10,
+        "emptyStarts": 1,
+        "nonzeroStates": 9,
+        "singleOptionSkips": 26,
+        "outputShifts": 9,
+        "decisionChanges": 1,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 4.343217
+      },
+      "commander": {
+        "multiOptionInferences": 6,
+        "emptyStarts": 1,
+        "nonzeroStates": 5,
+        "singleOptionSkips": 66,
+        "outputShifts": 5,
+        "decisionChanges": 0,
+        "postRosterReviews": 2,
+        "postRosterOutputShifts": 2,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.7557810000000003
+      },
+      "flipCount": 1
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800001,
+      "seat": 1,
+      "tick": 3600,
+      "winner": 1,
+      "score": [
+        3,
+        15
+      ],
+      "digest": "4280447127200046",
+      "general": {
+        "multiOptionInferences": 19,
+        "emptyStarts": 1,
+        "nonzeroStates": 18,
+        "singleOptionSkips": 17,
+        "outputShifts": 18,
+        "decisionChanges": 1,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 3.7814680000000003
+      },
+      "commander": {
+        "multiOptionInferences": 12,
+        "emptyStarts": 2,
+        "nonzeroStates": 10,
+        "singleOptionSkips": 60,
+        "outputShifts": 10,
+        "decisionChanges": 0,
+        "postRosterReviews": 1,
+        "postRosterOutputShifts": 1,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.376797
+      },
+      "flipCount": 1
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800002,
+      "seat": 0,
+      "tick": 3600,
+      "winner": 1,
+      "score": [
+        3,
+        19
+      ],
+      "digest": "2799897bdb8bf44f",
+      "general": {
+        "multiOptionInferences": 5,
+        "emptyStarts": 1,
+        "nonzeroStates": 4,
+        "singleOptionSkips": 31,
+        "outputShifts": 4,
+        "decisionChanges": 2,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.651157
+      },
+      "commander": {
+        "multiOptionInferences": 4,
+        "emptyStarts": 2,
+        "nonzeroStates": 2,
+        "singleOptionSkips": 68,
+        "outputShifts": 2,
+        "decisionChanges": 0,
+        "postRosterReviews": 1,
+        "postRosterOutputShifts": 1,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.3743979999999998
+      },
+      "flipCount": 2
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800002,
+      "seat": 1,
+      "tick": 3319,
+      "winner": 0,
+      "score": [
+        13,
+        6
+      ],
+      "digest": "16af11303cc31554",
+      "general": {
+        "multiOptionInferences": 20,
+        "emptyStarts": 1,
+        "nonzeroStates": 19,
+        "singleOptionSkips": 13,
+        "outputShifts": 19,
+        "decisionChanges": 1,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 3.3997200000000003
+      },
+      "commander": {
+        "multiOptionInferences": 10,
+        "emptyStarts": 2,
+        "nonzeroStates": 8,
+        "singleOptionSkips": 56,
+        "outputShifts": 8,
+        "decisionChanges": 0,
+        "postRosterReviews": 3,
+        "postRosterOutputShifts": 3,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.567022
+      },
+      "flipCount": 1
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800003,
+      "seat": 0,
+      "tick": 3600,
+      "winner": 1,
+      "score": [
+        6,
+        15
+      ],
+      "digest": "f48b36b283e2489a",
+      "general": {
+        "multiOptionInferences": 7,
+        "emptyStarts": 1,
+        "nonzeroStates": 6,
+        "singleOptionSkips": 29,
+        "outputShifts": 6,
+        "decisionChanges": 1,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.829186
+      },
+      "commander": {
+        "multiOptionInferences": 3,
+        "emptyStarts": 1,
+        "nonzeroStates": 2,
+        "singleOptionSkips": 69,
+        "outputShifts": 2,
+        "decisionChanges": 0,
+        "postRosterReviews": 2,
+        "postRosterOutputShifts": 2,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.823828
+      },
+      "flipCount": 1
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800003,
+      "seat": 1,
+      "tick": 3600,
+      "winner": 1,
+      "score": [
+        4,
+        17
+      ],
+      "digest": "5b744d7e90be2ed4",
+      "general": {
+        "multiOptionInferences": 18,
+        "emptyStarts": 1,
+        "nonzeroStates": 17,
+        "singleOptionSkips": 18,
+        "outputShifts": 17,
+        "decisionChanges": 1,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.928299
+      },
+      "commander": {
+        "multiOptionInferences": 8,
+        "emptyStarts": 2,
+        "nonzeroStates": 6,
+        "singleOptionSkips": 64,
+        "outputShifts": 6,
+        "decisionChanges": 0,
+        "postRosterReviews": 3,
+        "postRosterOutputShifts": 3,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.8849039999999999
+      },
+      "flipCount": 1
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800000,
+      "seat": 0,
+      "tick": 4074,
+      "winner": 0,
+      "score": [
+        9601,
+        561
+      ],
+      "digest": "b2f3763f21189cf2",
+      "general": {
+        "multiOptionInferences": 34,
+        "emptyStarts": 1,
+        "nonzeroStates": 33,
+        "singleOptionSkips": 7,
+        "outputShifts": 33,
+        "decisionChanges": 1,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 3.3793509999999998
+      },
+      "commander": {
+        "multiOptionInferences": 53,
+        "emptyStarts": 4,
+        "nonzeroStates": 49,
+        "singleOptionSkips": 111,
+        "outputShifts": 49,
+        "decisionChanges": 0,
+        "postRosterReviews": 29,
+        "postRosterOutputShifts": 29,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.836852
+      },
+      "flipCount": 1
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800000,
+      "seat": 1,
+      "tick": 3499,
+      "winner": 0,
+      "score": [
+        6294,
+        1409
+      ],
+      "digest": "7aa52907e38afd4b",
+      "general": {
+        "multiOptionInferences": 13,
+        "emptyStarts": 1,
+        "nonzeroStates": 12,
+        "singleOptionSkips": 22,
+        "outputShifts": 12,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.019316
+      },
+      "commander": {
+        "multiOptionInferences": 20,
+        "emptyStarts": 4,
+        "nonzeroStates": 16,
+        "singleOptionSkips": 120,
+        "outputShifts": 16,
+        "decisionChanges": 0,
+        "postRosterReviews": 9,
+        "postRosterOutputShifts": 9,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 0.8959379999999999
+      },
+      "flipCount": 0
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800001,
+      "seat": 0,
+      "tick": 5615,
+      "winner": 0,
+      "score": [
+        9601,
+        6469
+      ],
+      "digest": "75cda1bdc09a36f8",
+      "general": {
+        "multiOptionInferences": 44,
+        "emptyStarts": 1,
+        "nonzeroStates": 43,
+        "singleOptionSkips": 12,
+        "outputShifts": 43,
+        "decisionChanges": 2,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 3.853449
+      },
+      "commander": {
+        "multiOptionInferences": 65,
+        "emptyStarts": 4,
+        "nonzeroStates": 61,
+        "singleOptionSkips": 159,
+        "outputShifts": 61,
+        "decisionChanges": 0,
+        "postRosterReviews": 29,
+        "postRosterOutputShifts": 29,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.355856
+      },
+      "flipCount": 2
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800001,
+      "seat": 1,
+      "tick": 6413,
+      "winner": 1,
+      "score": [
+        8849,
+        9601
+      ],
+      "digest": "aedb809d439c4052",
+      "general": {
+        "multiOptionInferences": 43,
+        "emptyStarts": 1,
+        "nonzeroStates": 42,
+        "singleOptionSkips": 21,
+        "outputShifts": 42,
+        "decisionChanges": 1,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.76695
+      },
+      "commander": {
+        "multiOptionInferences": 58,
+        "emptyStarts": 4,
+        "nonzeroStates": 54,
+        "singleOptionSkips": 198,
+        "outputShifts": 54,
+        "decisionChanges": 0,
+        "postRosterReviews": 26,
+        "postRosterOutputShifts": 26,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.4778119999999997
+      },
+      "flipCount": 1
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800002,
+      "seat": 0,
+      "tick": 4224,
+      "winner": 0,
+      "score": [
+        9601,
+        615
+      ],
+      "digest": "1c5ce431d8cb46b7",
+      "general": {
+        "multiOptionInferences": 36,
+        "emptyStarts": 1,
+        "nonzeroStates": 35,
+        "singleOptionSkips": 7,
+        "outputShifts": 35,
+        "decisionChanges": 3,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 3.189232
+      },
+      "commander": {
+        "multiOptionInferences": 60,
+        "emptyStarts": 4,
+        "nonzeroStates": 56,
+        "singleOptionSkips": 112,
+        "outputShifts": 56,
+        "decisionChanges": 0,
+        "postRosterReviews": 25,
+        "postRosterOutputShifts": 25,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.9173680000000002
+      },
+      "flipCount": 3
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800002,
+      "seat": 1,
+      "tick": 3994,
+      "winner": 1,
+      "score": [
+        401,
+        9601
+      ],
+      "digest": "add22226cd999318",
+      "general": {
+        "multiOptionInferences": 33,
+        "emptyStarts": 1,
+        "nonzeroStates": 32,
+        "singleOptionSkips": 7,
+        "outputShifts": 32,
+        "decisionChanges": 2,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 4.010676999999999
+      },
+      "commander": {
+        "multiOptionInferences": 56,
+        "emptyStarts": 4,
+        "nonzeroStates": 52,
+        "singleOptionSkips": 104,
+        "outputShifts": 52,
+        "decisionChanges": 0,
+        "postRosterReviews": 26,
+        "postRosterOutputShifts": 26,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.3074269999999997
+      },
+      "flipCount": 2
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800003,
+      "seat": 0,
+      "tick": 4278,
+      "winner": 0,
+      "score": [
+        9602,
+        870
+      ],
+      "digest": "b153e5555b6669f8",
+      "general": {
+        "multiOptionInferences": 34,
+        "emptyStarts": 1,
+        "nonzeroStates": 33,
+        "singleOptionSkips": 9,
+        "outputShifts": 33,
+        "decisionChanges": 3,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 3.630194
+      },
+      "commander": {
+        "multiOptionInferences": 58,
+        "emptyStarts": 4,
+        "nonzeroStates": 54,
+        "singleOptionSkips": 114,
+        "outputShifts": 54,
+        "decisionChanges": 1,
+        "postRosterReviews": 30,
+        "postRosterOutputShifts": 30,
+        "postRosterDecisionChanges": 1,
+        "maxAbsLogitShift": 1.937865
+      },
+      "flipCount": 4
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800003,
+      "seat": 1,
+      "tick": 3295,
+      "winner": 0,
+      "score": [
+        5121,
+        1865
+      ],
+      "digest": "7e5ddb57500c65a9",
+      "general": {
+        "multiOptionInferences": 16,
+        "emptyStarts": 1,
+        "nonzeroStates": 15,
+        "singleOptionSkips": 17,
+        "outputShifts": 15,
+        "decisionChanges": 0,
+        "postRosterReviews": 0,
+        "postRosterOutputShifts": 0,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 2.474196
+      },
+      "commander": {
+        "multiOptionInferences": 22,
+        "emptyStarts": 4,
+        "nonzeroStates": 18,
+        "singleOptionSkips": 110,
+        "outputShifts": 18,
+        "decisionChanges": 0,
+        "postRosterReviews": 9,
+        "postRosterOutputShifts": 9,
+        "postRosterDecisionChanges": 0,
+        "maxAbsLogitShift": 1.0702340000000001
+      },
+      "flipCount": 0
+    }
+  ],
+  "flips": [
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800002,
+      "seat": 1,
+      "tick": 420,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 5,
+      "normalIndex": 2,
+      "freshIndex": 4,
+      "normalGoal": "Protect · Left",
+      "freshGoal": "Protect · Right",
+      "maxAbsLogitShift": 1.1466310000000002,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800003,
+      "seat": 1,
+      "tick": 820,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 5,
+      "normalIndex": 2,
+      "freshIndex": 4,
+      "normalGoal": "Protect · Left",
+      "freshGoal": "Protect · Right",
+      "maxAbsLogitShift": 1.5695890000000001,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "neon_lantern_relay",
+      "seed": 17800002,
+      "seat": 1,
+      "tick": 820,
+      "slot": 0,
+      "role": "commander",
+      "duty": "protect",
+      "choices": 3,
+      "normalIndex": 0,
+      "freshIndex": 2,
+      "normalGoal": "Hold the near edge",
+      "freshGoal": "Move the wing while the center holds",
+      "maxAbsLogitShift": 1.1687060000000002,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800000,
+      "seat": 0,
+      "tick": 120,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 3,
+      "normalIndex": 2,
+      "freshIndex": 0,
+      "normalGoal": "Reinforce Left · opposing claim",
+      "freshGoal": "Maintain current responsibilities",
+      "maxAbsLogitShift": 2.4106389999999998,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800000,
+      "seat": 0,
+      "tick": 2320,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 5,
+      "normalIndex": 4,
+      "freshIndex": 3,
+      "normalGoal": "Protect · Right",
+      "freshGoal": "Advance · Right",
+      "maxAbsLogitShift": 3.0537389999999998,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800001,
+      "seat": 0,
+      "tick": 120,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 3,
+      "normalIndex": 2,
+      "freshIndex": 0,
+      "normalGoal": "Reinforce Left · opposing claim",
+      "freshGoal": "Maintain current responsibilities",
+      "maxAbsLogitShift": 2.4195849999999997,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800001,
+      "seat": 1,
+      "tick": 1420,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 6,
+      "normalIndex": 0,
+      "freshIndex": 3,
+      "normalGoal": "Maintain current responsibilities",
+      "freshGoal": "Reinforce Left · thin roster",
+      "maxAbsLogitShift": 1.0311220000000008,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800002,
+      "seat": 0,
+      "tick": 120,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 3,
+      "normalIndex": 2,
+      "freshIndex": 0,
+      "normalGoal": "Reinforce Left · opposing claim",
+      "freshGoal": "Maintain current responsibilities",
+      "maxAbsLogitShift": 2.413441,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800002,
+      "seat": 0,
+      "tick": 2920,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 4,
+      "normalIndex": 3,
+      "freshIndex": 1,
+      "normalGoal": "Reinforce Right · thin roster",
+      "freshGoal": "Advance · Left",
+      "maxAbsLogitShift": 2.391342,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800002,
+      "seat": 1,
+      "tick": 1920,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 4,
+      "normalIndex": 3,
+      "freshIndex": 1,
+      "normalGoal": "Reinforce Left · thin roster",
+      "freshGoal": "Advance · Left",
+      "maxAbsLogitShift": 1.4731370000000004,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800003,
+      "seat": 0,
+      "tick": 120,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 3,
+      "normalIndex": 2,
+      "freshIndex": 0,
+      "normalGoal": "Reinforce Left · opposing claim",
+      "freshGoal": "Maintain current responsibilities",
+      "maxAbsLogitShift": 2.4143790000000003,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800003,
+      "seat": 1,
+      "tick": 2220,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 4,
+      "normalIndex": 0,
+      "freshIndex": 3,
+      "normalGoal": "Maintain current responsibilities",
+      "freshGoal": "Reinforce Right · withdrawal",
+      "maxAbsLogitShift": 1.651554,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800000,
+      "seat": 0,
+      "tick": 1820,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 7,
+      "normalIndex": 4,
+      "freshIndex": 6,
+      "normalGoal": "Protect · Square C",
+      "freshGoal": "Protect · Square D",
+      "maxAbsLogitShift": 1.5534719999999997,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800001,
+      "seat": 0,
+      "tick": 1620,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 9,
+      "normalIndex": 2,
+      "freshIndex": 6,
+      "normalGoal": "Protect · Square A",
+      "freshGoal": "Protect · Square C",
+      "maxAbsLogitShift": 1.582799,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800001,
+      "seat": 0,
+      "tick": 2320,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 6,
+      "normalIndex": 5,
+      "freshIndex": 2,
+      "normalGoal": "Reinforce Square D · withdrawal",
+      "freshGoal": "Reinforce Square C · pressure",
+      "maxAbsLogitShift": 1.8472289999999996,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800001,
+      "seat": 1,
+      "tick": 1320,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 7,
+      "normalIndex": 2,
+      "freshIndex": 4,
+      "normalGoal": "Protect · Square B",
+      "freshGoal": "Protect · Square C",
+      "maxAbsLogitShift": 1.1652080000000002,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800002,
+      "seat": 0,
+      "tick": 1620,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 9,
+      "normalIndex": 6,
+      "freshIndex": 3,
+      "normalGoal": "Reinforce Square C · losses",
+      "freshGoal": "Reinforce Square B · withdrawal",
+      "maxAbsLogitShift": 1.2206989999999998,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800002,
+      "seat": 0,
+      "tick": 1720,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 6,
+      "normalIndex": 1,
+      "freshIndex": 4,
+      "normalGoal": "Reinforce Square B · withdrawal",
+      "freshGoal": "Reinforce Square C · pressure",
+      "maxAbsLogitShift": 2.1446979999999995,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800002,
+      "seat": 0,
+      "tick": 2620,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 7,
+      "normalIndex": 5,
+      "freshIndex": 6,
+      "normalGoal": "Reinforce Square B · losses",
+      "freshGoal": "Reinforce Square D · losses",
+      "maxAbsLogitShift": 0.8315039999999998,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800002,
+      "seat": 1,
+      "tick": 1520,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 5,
+      "normalIndex": 2,
+      "freshIndex": 4,
+      "normalGoal": "Protect · Square A",
+      "freshGoal": "Protect · Square D",
+      "maxAbsLogitShift": 0.9487369999999995,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800002,
+      "seat": 1,
+      "tick": 3320,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 7,
+      "normalIndex": 6,
+      "freshIndex": 1,
+      "normalGoal": "Reinforce Square C · losses",
+      "freshGoal": "Reinforce Square A · losses",
+      "maxAbsLogitShift": 0.9144290000000002,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800003,
+      "seat": 0,
+      "tick": 1420,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 10,
+      "normalIndex": 6,
+      "freshIndex": 3,
+      "normalGoal": "Reinforce Square C · losses",
+      "freshGoal": "Reinforce Square B · losses",
+      "maxAbsLogitShift": 1.4324179999999993,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800003,
+      "seat": 0,
+      "tick": 1820,
+      "slot": 3,
+      "role": "commander",
+      "duty": "deploy",
+      "choices": 5,
+      "normalIndex": 0,
+      "freshIndex": 3,
+      "normalGoal": "Put reinforcements in place",
+      "freshGoal": "Use the full frontage",
+      "maxAbsLogitShift": 1.003317,
+      "rosterChanged": true
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800003,
+      "seat": 0,
+      "tick": 2320,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 10,
+      "normalIndex": 6,
+      "freshIndex": 9,
+      "normalGoal": "Reinforce Square C · withdrawal",
+      "freshGoal": "Reinforce Square D · pressure",
+      "maxAbsLogitShift": 2.597947,
+      "rosterChanged": false
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800003,
+      "seat": 0,
+      "tick": 2720,
+      "slot": -1,
+      "role": "general",
+      "duty": "continue",
+      "choices": 9,
+      "normalIndex": 8,
+      "freshIndex": 6,
+      "normalGoal": "Protect · Square D",
+      "freshGoal": "Protect · Square C",
+      "maxAbsLogitShift": 1.6175559999999995,
+      "rosterChanged": false
+    }
+  ],
+  "interventions": [
+    {
+      "scenario": "neon_lantern_relay",
+      "seed": 17800002,
+      "seat": 1,
+      "tick": 820,
+      "slot": 0,
+      "role": "commander",
+      "normalIndex": 0,
+      "intervenedIndex": 2,
+      "normalGoal": "Hold the near edge",
+      "intervenedGoal": "Move the wing while the center holds",
+      "prefixDigestBase": "91869e10e13b4ed6",
+      "prefixDigestAlt": "91869e10e13b4ed6",
+      "prefixIdentical": true,
+      "changedRecipients": [
+        "cob_shuttle"
+      ],
+      "assignmentChanges": [
+        {
+          "id": "cob_shuttle",
+          "physical": true,
+          "before": {
+            "method": "anchor",
+            "issuer": {
+              "slot": 0,
+              "duty": "protect",
+              "tactic": "near"
+            },
+            "task": "secure",
+            "partner": -1,
+            "x": 15.840000000000002,
+            "z": 0,
+            "tick": 820,
+            "reason": "Main body · Hold the near edge"
+          },
+          "after": {
+            "method": "sweep",
+            "issuer": {
+              "slot": 0,
+              "duty": "protect",
+              "tactic": "sweep"
+            },
+            "task": "wing",
+            "partner": 4,
+            "x": 22.560000000000002,
+            "z": 0,
+            "tick": 820,
+            "reason": "Main body · Use the wide approach"
+          }
+        }
+      ],
+      "firstDifferentTick": 825,
+      "firstMotionTick": 830,
+      "firstMotionGroup": "cob_shuttle",
+      "firstMotionDeltaM": 0.055,
+      "baseWinner": 1,
+      "altWinner": 1,
+      "baseTick": 1773,
+      "altTick": 2101,
+      "baseScore": [
+        0,
+        1440
+      ],
+      "altScore": [
+        0,
+        1768
+      ],
+      "baseDigest": "f74bd7790abb5274",
+      "altDigest": "07757be6c524c055",
+      "digestChanged": true,
+      "playerVisible": true
+    },
+    {
+      "scenario": "v3_district",
+      "seed": 17800003,
+      "seat": 0,
+      "tick": 1820,
+      "slot": 3,
+      "role": "commander",
+      "normalIndex": 0,
+      "intervenedIndex": 3,
+      "normalGoal": "Put reinforcements in place",
+      "intervenedGoal": "Use the full frontage",
+      "prefixDigestBase": "d1edce77b48c4694",
+      "prefixDigestAlt": "d1edce77b48c4694",
+      "prefixIdentical": true,
+      "changedRecipients": [
+        "side0_5",
+        "side0_12",
+        "side0_19"
+      ],
+      "assignmentChanges": [
+        {
+          "id": "side0_5",
+          "physical": true,
+          "before": {
+            "task": "secure",
+            "partner": -1,
+            "x": 124.95,
+            "z": 4,
+            "tick": 1295,
+            "reason": "Rejoined play after rally"
+          },
+          "after": {
+            "method": "sweep",
+            "issuer": {
+              "slot": 3,
+              "duty": "deploy",
+              "tactic": "spread"
+            },
+            "task": "wing",
+            "partner": 11,
+            "x": 105.9,
+            "z": 1.6,
+            "tick": 1820,
+            "reason": "Square D · Use the wide approach"
+          }
+        },
+        {
+          "id": "side0_12",
+          "physical": true,
+          "before": {
+            "issuer": {
+              "slot": 3,
+              "duty": "protect",
+              "tactic": "rotate"
+            },
+            "task": "secure",
+            "partner": -1,
+            "x": 125.90698798497517,
+            "z": 20.666053652763367,
+            "tick": 1320,
+            "reason": "Continue independently on the assigned ground"
+          },
+          "after": {
+            "method": "sweep",
+            "issuer": {
+              "slot": 3,
+              "duty": "deploy",
+              "tactic": "spread"
+            },
+            "task": "wing",
+            "partner": 4,
+            "x": 115.3,
+            "z": 1.6,
+            "tick": 1820,
+            "reason": "Square D · Use the wide approach"
+          }
+        },
+        {
+          "id": "side0_19",
+          "physical": true,
+          "before": {
+            "issuer": {
+              "slot": 3,
+              "duty": "deploy",
+              "tactic": "deploy"
+            },
+            "task": "secure",
+            "partner": -1,
+            "x": 120,
+            "z": 14.399999999999999,
+            "tick": 1820,
+            "reason": "Square D · Commit to the assigned ground"
+          },
+          "after": {
+            "method": "sweep",
+            "issuer": {
+              "slot": 3,
+              "duty": "deploy",
+              "tactic": "spread"
+            },
+            "task": "wing",
+            "partner": 13,
+            "x": 134.1,
+            "z": 1.6,
+            "tick": 1820,
+            "reason": "Square D · Use the wide approach"
+          }
+        }
+      ],
+      "firstDifferentTick": 1825,
+      "firstMotionTick": 1835,
+      "firstMotionGroup": "side0_19",
+      "firstMotionDeltaM": 0.204,
+      "baseWinner": 0,
+      "altWinner": 0,
+      "baseTick": 4278,
+      "altTick": 4101,
+      "baseScore": [
+        9602,
+        870
+      ],
+      "altScore": [
+        9601,
+        540
+      ],
+      "baseDigest": "b153e5555b6669f8",
+      "altDigest": "4796248267680aac",
+      "digestChanged": true,
+      "playerVisible": true
+    },
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800002,
+      "seat": 1,
+      "tick": 420,
+      "slot": -1,
+      "role": "general",
+      "normalIndex": 2,
+      "intervenedIndex": 4,
+      "normalGoal": "Protect · Left",
+      "intervenedGoal": "Protect · Right",
+      "prefixDigestBase": "6af9586cc712b600",
+      "prefixDigestAlt": "6af9586cc712b600",
+      "prefixIdentical": true,
+      "changedRecipients": [
+        "sp_b1",
+        "sp_b2",
+        "sp_b4"
+      ],
+      "assignmentChanges": [
+        {
+          "id": "sp_b1",
+          "physical": true,
+          "before": {
+            "method": "anchor",
+            "issuer": {
+              "slot": 0,
+              "duty": "protect",
+              "tactic": "near"
+            },
+            "task": "secure",
+            "partner": -1,
+            "x": -15.15,
+            "z": -15,
+            "tick": 420,
+            "reason": "Left · Hold the near edge"
+          },
+          "after": {
+            "method": "sweep",
+            "issuer": {
+              "slot": 0,
+              "duty": "continue",
+              "tactic": "spread"
+            },
+            "task": "wing",
+            "partner": 5,
+            "x": -17.25,
+            "z": -2.4,
+            "tick": 420,
+            "reason": "Left · Use the wide approach"
+          }
+        },
+        {
+          "id": "sp_b2",
+          "physical": true,
+          "before": {
+            "method": "anchor",
+            "issuer": {
+              "slot": 0,
+              "duty": "protect",
+              "tactic": "near"
+            },
+            "task": "secure",
+            "partner": -1,
+            "x": -5.250000000000001,
+            "z": -15,
+            "tick": 420,
+            "reason": "Left · Hold the near edge"
+          },
+          "after": {
+            "method": "sweep",
+            "issuer": {
+              "slot": 0,
+              "duty": "continue",
+              "tactic": "spread"
+            },
+            "task": "wing",
+            "partner": 4,
+            "x": -3.1500000000000012,
+            "z": -2.4,
+            "tick": 420,
+            "reason": "Left · Use the wide approach"
+          }
+        },
+        {
+          "id": "sp_b4",
+          "physical": true,
+          "before": {
+            "task": "secure",
+            "partner": 6,
+            "x": 19.575,
+            "z": -13.8,
+            "tick": 0,
+            "reason": "Secure and keep the assigned ground"
+          },
+          "after": {
+            "method": "anchor",
+            "issuer": {
+              "slot": 1,
+              "duty": "protect",
+              "tactic": "near"
+            },
+            "task": "secure",
+            "partner": -1,
+            "x": 15.15,
+            "z": -15,
+            "tick": 420,
+            "reason": "Right · Hold the near edge"
+          }
+        }
+      ],
+      "firstDifferentTick": 425,
+      "firstMotionTick": null,
+      "firstMotionGroup": null,
+      "firstMotionDeltaM": 0,
+      "baseWinner": 1,
+      "altWinner": 1,
+      "baseTick": 1591,
+      "altTick": 1591,
+      "baseScore": [
+        913,
+        377
+      ],
+      "altScore": [
+        913,
+        377
+      ],
+      "baseDigest": "21da56b55dd7c933",
+      "altDigest": "130bf87691e3014e",
+      "digestChanged": true,
+      "playerVisible": true
+    },
+    {
+      "scenario": "neon_salt_plain_standard",
+      "seed": 17800003,
+      "seat": 1,
+      "tick": 820,
+      "slot": -1,
+      "role": "general",
+      "normalIndex": 2,
+      "intervenedIndex": 4,
+      "normalGoal": "Protect · Left",
+      "intervenedGoal": "Protect · Right",
+      "prefixDigestBase": "ebe3c587f12563f4",
+      "prefixDigestAlt": "ebe3c587f12563f4",
+      "prefixIdentical": true,
+      "changedRecipients": [
+        "sp_b2",
+        "sp_b4"
+      ],
+      "assignmentChanges": [
+        {
+          "id": "sp_b2",
+          "physical": true,
+          "before": {
+            "method": "sweep",
+            "issuer": {
+              "slot": 0,
+              "duty": "protect",
+              "tactic": "spread"
+            },
+            "task": "wing",
+            "partner": 4,
+            "x": -3.1500000000000012,
+            "z": -15,
+            "tick": 820,
+            "reason": "Left · Use the wide approach"
+          },
+          "after": {
+            "method": "anchor",
+            "issuer": {
+              "slot": 0,
+              "duty": "protect",
+              "tactic": "near"
+            },
+            "task": "secure",
+            "partner": -1,
+            "x": -5.250000000000001,
+            "z": -15,
+            "tick": 420,
+            "reason": "Left · Hold the near edge"
+          }
+        },
+        {
+          "id": "sp_b4",
+          "physical": true,
+          "before": {
+            "task": "secure",
+            "partner": 6,
+            "x": 19.575,
+            "z": -13.8,
+            "tick": 0,
+            "reason": "Secure and keep the assigned ground"
+          },
+          "after": {
+            "method": "anchor",
+            "issuer": {
+              "slot": 1,
+              "duty": "protect",
+              "tactic": "near"
+            },
+            "task": "secure",
+            "partner": -1,
+            "x": 10.200000000000001,
+            "z": -15,
+            "tick": 820,
+            "reason": "Right · Hold the near edge"
+          }
+        }
+      ],
+      "firstDifferentTick": 825,
+      "firstMotionTick": 825,
+      "firstMotionGroup": "sp_b2",
+      "firstMotionDeltaM": 0.304,
+      "baseWinner": 1,
+      "altWinner": 1,
+      "baseTick": 1893,
+      "altTick": 1974,
+      "baseScore": [
+        120,
+        1304
+      ],
+      "altScore": [
+        120,
+        1385
+      ],
+      "baseDigest": "02aa4ed2807a50d3",
+      "altDigest": "f67f85317e7d86ae",
+      "digestChanged": true,
+      "playerVisible": true
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800000,
+      "seat": 0,
+      "tick": 120,
+      "slot": -1,
+      "role": "general",
+      "normalIndex": 2,
+      "intervenedIndex": 0,
+      "normalGoal": "Reinforce Left · opposing claim",
+      "intervenedGoal": "Maintain current responsibilities",
+      "prefixDigestBase": "926de47456dba1fd",
+      "prefixDigestAlt": "926de47456dba1fd",
+      "prefixIdentical": true,
+      "changedRecipients": [
+        "side0_4"
+      ],
+      "assignmentChanges": [
+        {
+          "id": "side0_4",
+          "physical": true,
+          "before": {
+            "method": "cover",
+            "issuer": {
+              "slot": 0,
+              "duty": "reinforce",
+              "tactic": "combine"
+            },
+            "task": "support",
+            "partner": -1,
+            "x": -2.76,
+            "z": -45.42,
+            "tick": 120,
+            "reason": "Left · Cover from behind the line"
+          },
+          "after": {
+            "task": "reserve",
+            "partner": -1,
+            "x": 5.0025,
+            "z": -54.16,
+            "tick": 0,
+            "reason": "Await a report or a closing objective window"
+          }
+        }
+      ],
+      "firstDifferentTick": null,
+      "firstMotionTick": null,
+      "firstMotionGroup": null,
+      "firstMotionDeltaM": 0,
+      "baseWinner": 0,
+      "altWinner": 0,
+      "baseTick": 2790,
+      "altTick": 2790,
+      "baseScore": [
+        14,
+        10
+      ],
+      "altScore": [
+        14,
+        10
+      ],
+      "baseDigest": "5560a4bbb52e0ca7",
+      "altDigest": "f2a0612f24275bb7",
+      "digestChanged": true,
+      "playerVisible": true
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800001,
+      "seat": 0,
+      "tick": 120,
+      "slot": -1,
+      "role": "general",
+      "normalIndex": 2,
+      "intervenedIndex": 0,
+      "normalGoal": "Reinforce Left · opposing claim",
+      "intervenedGoal": "Maintain current responsibilities",
+      "prefixDigestBase": "61d0065b6bebbada",
+      "prefixDigestAlt": "61d0065b6bebbada",
+      "prefixIdentical": true,
+      "changedRecipients": [
+        "side0_4"
+      ],
+      "assignmentChanges": [
+        {
+          "id": "side0_4",
+          "physical": true,
+          "before": {
+            "method": "cover",
+            "issuer": {
+              "slot": 0,
+              "duty": "reinforce",
+              "tactic": "combine"
+            },
+            "task": "support",
+            "partner": -1,
+            "x": -2.76,
+            "z": -45.42,
+            "tick": 120,
+            "reason": "Left · Cover from behind the line"
+          },
+          "after": {
+            "task": "reserve",
+            "partner": -1,
+            "x": 5.0025,
+            "z": -54.16,
+            "tick": 0,
+            "reason": "Await a report or a closing objective window"
+          }
+        }
+      ],
+      "firstDifferentTick": null,
+      "firstMotionTick": null,
+      "firstMotionGroup": null,
+      "firstMotionDeltaM": 0,
+      "baseWinner": 1,
+      "altWinner": 1,
+      "baseTick": 3600,
+      "altTick": 3600,
+      "baseScore": [
+        1,
+        14
+      ],
+      "altScore": [
+        1,
+        14
+      ],
+      "baseDigest": "5999c8199c91df28",
+      "altDigest": "db282327781b25c9",
+      "digestChanged": true,
+      "playerVisible": true
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800001,
+      "seat": 1,
+      "tick": 1420,
+      "slot": -1,
+      "role": "general",
+      "normalIndex": 0,
+      "intervenedIndex": 3,
+      "normalGoal": "Maintain current responsibilities",
+      "intervenedGoal": "Reinforce Left · thin roster",
+      "prefixDigestBase": "a7e508aaf46a696b",
+      "prefixDigestAlt": "a7e508aaf46a696b",
+      "prefixIdentical": true,
+      "changedRecipients": [
+        "side1_3"
+      ],
+      "assignmentChanges": [
+        {
+          "id": "side1_3",
+          "physical": true,
+          "before": {
+            "task": "wing",
+            "partner": 4,
+            "x": 15.0075,
+            "z": -57.84,
+            "tick": 0,
+            "reason": "Use open ground alongside the main group"
+          },
+          "after": {
+            "issuer": {
+              "slot": 0,
+              "duty": "reinforce",
+              "tactic": "deploy"
+            },
+            "task": "wing",
+            "partner": 4,
+            "x": 5,
+            "z": -56,
+            "tick": 1420,
+            "reason": "Left · Join this command"
+          }
+        }
+      ],
+      "firstDifferentTick": 1425,
+      "firstMotionTick": 1425,
+      "firstMotionGroup": "side1_3",
+      "firstMotionDeltaM": 0.191,
+      "baseWinner": 1,
+      "altWinner": 1,
+      "baseTick": 3600,
+      "altTick": 3600,
+      "baseScore": [
+        3,
+        15
+      ],
+      "altScore": [
+        8,
+        10
+      ],
+      "baseDigest": "4280447127200046",
+      "altDigest": "632c74eb75797137",
+      "digestChanged": true,
+      "playerVisible": true
+    },
+    {
+      "scenario": "v3_court",
+      "seed": 17800002,
+      "seat": 0,
+      "tick": 120,
+      "slot": -1,
+      "role": "general",
+      "normalIndex": 2,
+      "intervenedIndex": 0,
+      "normalGoal": "Reinforce Left · opposing claim",
+      "intervenedGoal": "Maintain current responsibilities",
+      "prefixDigestBase": "5cf420333cd8c2dd",
+      "prefixDigestAlt": "5cf420333cd8c2dd",
+      "prefixIdentical": true,
+      "changedRecipients": [
+        "side0_4"
+      ],
+      "assignmentChanges": [
+        {
+          "id": "side0_4",
+          "physical": true,
+          "before": {
+            "method": "cover",
+            "issuer": {
+              "slot": 0,
+              "duty": "reinforce",
+              "tactic": "combine"
+            },
+            "task": "support",
+            "partner": -1,
+            "x": -2.76,
+            "z": -45.42,
+            "tick": 120,
+            "reason": "Left · Cover from behind the line"
+          },
+          "after": {
+            "task": "reserve",
+            "partner": -1,
+            "x": 5.0025,
+            "z": -54.16,
+            "tick": 0,
+            "reason": "Await a report or a closing objective window"
+          }
+        }
+      ],
+      "firstDifferentTick": null,
+      "firstMotionTick": null,
+      "firstMotionGroup": null,
+      "firstMotionDeltaM": 0,
+      "baseWinner": 1,
+      "altWinner": 1,
+      "baseTick": 3600,
+      "altTick": 3600,
+      "baseScore": [
+        3,
+        19
+      ],
+      "altScore": [
+        3,
+        19
+      ],
+      "baseDigest": "2799897bdb8bf44f",
+      "altDigest": "e90d5a6b8b0d6486",
+      "digestChanged": true,
+      "playerVisible": true
+    }
+  ],
+  "controls": {
+    "noopSubstitution": {
+      "prefixIdentical": true,
+      "digestChanged": false,
+      "playerVisible": false
+    },
+    "duplicateRecoveryFromStart": {
+      "scenario": "neon_lantern_relay",
+      "seed": 17800002,
+      "seat": 1,
+      "identical": true,
+      "digest": "f74bd7790abb5274"
+    },
+    "syntheticKnownPositiveMemory": {
+      "slot": -1,
+      "memoryWidth": 40,
+      "maxAbsLogitShift": 18.283072,
+      "choiceFlipped": true
+    },
+    "unchangedExample": {
+      "scenario": "v3_district",
+      "seed": 17800000,
+      "seat": 0,
+      "tick": 20,
+      "slot": -1,
+      "digestChanged": false,
+      "playerVisible": false
+    }
+  }
+}
