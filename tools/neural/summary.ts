@@ -37,7 +37,16 @@ export function summarize(rows: PairResult[]) {
     );
     let score = 0;
     for (const g of r.games) {
+      assert(
+        Number.isSafeInteger(g.tick) && g.tick > 0 && g.reason && g.digest && g.orders && g.opponentOrders,
+      );
       assert([0, 1, 2].includes(g.winner));
+      for (const c of [g.candidate, g.opponent]) {
+        assert(Object.values(c).every((n) => Number.isSafeInteger(n) && n >= 0));
+        assert(c.reviews >= c.changed && c.accepted >= c.changed && c.accepted >= c.newOrders);
+        assert(c.policyChoices <= c.reviews);
+        assert(c.newOrders >= c.arrived && c.arrived >= c.scoring, 'Invalid assignment counts');
+      }
       const result = g.winner === 2 ? 'draw' : g.winner === g.side ? 'win' : 'loss';
       total[result]++;
       starts[g.side][result]++;
@@ -72,4 +81,37 @@ export function interval95(scores: number[]) {
     return n / scores.length;
   }).sort((a, b) => a - b);
   return [boots[249], boots[9749]];
+}
+
+function score(pair: PairResult) {
+  return pair.games.reduce((sum, g) => sum + (g.side === g.winner ? 1 : g.winner === 2 ? 0.5 : 0), 0) / 2;
+}
+export function pairedDifference(target: PairResult[], control: PairResult[]) {
+  assert(target.length && target.length === control.length, 'Expected two equal nonempty samples');
+  for (const [i, pair] of target.entries()) {
+    assert(
+      pair.id === control[i].id && pair.seed === control[i].seed && pair.people === control[i].people,
+      'Expected the same game and seed order',
+    );
+    assert.deepEqual(
+      pair.games.map((g) => g.side),
+      [0, 1],
+    );
+    assert.deepEqual(
+      control[i].games.map((g) => g.side),
+      [0, 1],
+    );
+  }
+  const diff = target.map((r, i) => score(r) - score(control[i]));
+  const changed = (field: 'orders' | 'winner') =>
+    target.reduce(
+      (sum, r, i) => sum + r.games.filter((g, j) => g[field] !== control[i].games[j][field]).length,
+      0,
+    );
+  return {
+    delta: diff.reduce((a, b) => a + b, 0) / diff.length,
+    interval95: interval95(diff),
+    ordersDiffer: changed('orders'),
+    winnerDiffers: changed('winner'),
+  };
 }

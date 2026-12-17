@@ -1,0 +1,41 @@
+{
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "weights": 5251,
+  "numericBytes": 42008,
+  "jsonBytes": 49470,
+  "gzipBytes": 18830,
+  "sha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+  "results": [
+    {
+      "id": "neon_salt_plain_standard",
+      "tick": 20,
+      "people": 80,
+      "groups": 4,
+      "proposals": 4,
+      "iterations": 2000,
+      "medianUs": 18.888000000060856,
+      "p95Us": 100.01699999997982
+    },
+    {
+      "id": "v3_district",
+      "tick": 20,
+      "people": 2000,
+      "groups": 20,
+      "proposals": 5,
+      "iterations": 2000,
+      "medianUs": 26.398999999855732,
+      "p95Us": 197.9910000000018
+    },
+    {
+      "id": "v3_crossroads",
+      "tick": 20,
+      "people": 4000,
+      "groups": 10,
+      "proposals": 5,
+      "iterations": 2000,
+      "medianUs": 20.939999999882275,
+      "p95Us": 41.281000000026324
+    }
+  ]
+}
