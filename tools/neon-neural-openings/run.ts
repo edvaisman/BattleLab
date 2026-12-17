@@ -1,47 +1,97 @@
-/** Compare both candidates against one predeclared opponent opening. */
+/**
+ * PR #109 CLI runner — Fair vs Neural against matching opponent openings
+ * (none, spread-abcd, spread-dcba) on Market District, seeds 15450000..15450003.
+ *
+ * Usage:
+ *   node --import tsx tools/neon-neural-openings/run.ts [--first-seed 15450000] [--count 4] [--skip-checks]
+ */
 import assert from 'node:assert/strict';
-import { BattleSimulation, digestState } from '@battlelab/simulation-core';
-import { PLAZA_ORDERS, validateScenario } from '@battlelab/scenario-schema';
-import { loadGame } from '../../apps/web/src/battleSetup.js';
-import { playMatch } from '../neural/match.js';
+import {
+  buildOpponentTapeScenario,
+  checkMatchedOpponentTapeGuard,
+  getOpeningsWeightsSha256,
+  OPENING_TAPES,
+  runOpeningGame,
+  verifyOpponentTapeExecution,
+  verifyPortabilityRoundTrip,
+  type OpeningGameResult,
+} from './study.js';
 
-const base = loadGame('v3_district')!;
-base.seed = 15_450_000;
-base.mission!.generals = ['neural-v1', 'fair'];
-assert.equal(base.mission!.orders.length, 0);
-const probe = new BattleSimulation(base, false);
-const reserves = probe.formations.filter(
-  (f) => f.armyId === 1 && !probe.mission!.current.groups[f.index].released,
-);
-assert.equal(reserves.length, 4);
-const opening = structuredClone(base);
-for (const [i, f] of reserves.entries())
-  opening.mission!.orders.push({ tick: 1, group: f.id, order: PLAZA_ORDERS[i] });
-for (const f of reserves) opening.mission!.orders.push({ tick: 121, group: f.id, order: 'release' });
-assert(validateScenario(opening).ok);
-const check = new BattleSimulation(opening, false);
-while (check.tick < 121 && check.winnerArmyId === -1) {
-  check.step();
-  for (const [i, f] of reserves.entries()) {
-    const g = check.mission!.current.groups[f.index];
-    assert(g.released);
-    assert.equal(g.lock, check.tick < 121 ? 'join' : null);
-    if (check.tick === 20) assert.equal(g.post, i);
+function arg(name: string, fallback: string): string {
+  const i = process.argv.indexOf(name);
+  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
+}
+
+const firstSeed = Number(arg('--first-seed', '15450000'));
+const count = Number(arg('--count', '4'));
+const skipChecks = process.argv.includes('--skip-checks');
+assert(firstSeed >= 15_450_000 && firstSeed + count - 1 <= 15_999_999, 'Seeds must stay in development split');
+
+const weightsSha256 = getOpeningsWeightsSha256();
+const tapeChecks = [];
+let mutatedGuardCaught = false;
+let duplicateMatches = false;
+let portability: ReturnType<typeof verifyPortabilityRoundTrip> | null = null;
+
+if (!skipChecks) {
+  for (const seat of [0, 1] as const) {
+    for (const tapeId of OPENING_TAPES) {
+      const chk = verifyOpponentTapeExecution(firstSeed, seat, tapeId);
+      assert.equal(chk.deliveredAt121, tapeId === 'none' ? 0 : 8);
+      assert.equal(chk.allReleasedDuringLock, true);
+      assert.equal(chk.allJoinLockedThrough120, true);
+      assert.equal(chk.allReleasedAt121, true);
+      assert.equal(chk.postsMatchedAtTick20, true);
+      tapeChecks.push(chk);
+    }
+  }
+  const a = buildOpponentTapeScenario(firstSeed, 0, 'spread-abcd', 'fair').scenario;
+  const b = buildOpponentTapeScenario(firstSeed, 0, 'spread-abcd', 'neural-v1').scenario;
+  assert.equal(checkMatchedOpponentTapeGuard(a, b).matched, true);
+  const mutated = structuredClone(b);
+  mutated.mission!.orders[0].order = 'plaza-d';
+  mutatedGuardCaught = !checkMatchedOpponentTapeGuard(a, mutated).matched;
+  assert.equal(mutatedGuardCaught, true);
+
+  portability = verifyPortabilityRoundTrip(firstSeed, 0, 'spread-abcd');
+  assert.equal(portability.portableDigestMatches, true);
+}
+
+const games: OpeningGameResult[] = [];
+for (let i = 0; i < count; i++) {
+  const seed = firstSeed + i;
+  for (const seat of [0, 1] as const) {
+    for (const tapeId of OPENING_TAPES) {
+      const builtFair = buildOpponentTapeScenario(seed, seat, tapeId, 'fair');
+      const builtNeural = buildOpponentTapeScenario(seed, seat, tapeId, 'neural-v1');
+      assert.equal(checkMatchedOpponentTapeGuard(builtFair.scenario, builtNeural.scenario).matched, true);
+
+      const gFair = runOpeningGame(seed, seat, tapeId, 'fair', builtFair.scenario);
+      const gNeural = runOpeningGame(seed, seat, tapeId, 'neural-v1', builtNeural.scenario);
+      games.push(gFair, gNeural);
+
+      if (!skipChecks && i === 0 && seat === 0 && tapeId === 'spread-abcd') {
+        const dup = runOpeningGame(seed, seat, tapeId, 'neural-v1', builtNeural.scenario);
+        duplicateMatches = dup.digest === gNeural.digest;
+        assert.equal(duplicateMatches, true);
+      }
+    }
   }
 }
-assert.equal(check.mission!.current.delivered, 8);
-for (const candidate of ['fair', 'neural-v1'] as const) {
-  const game = playMatch(opening, 0, candidate, 'fair');
-  console.log(
-    JSON.stringify({
-      candidate,
-      tape: digestState(opening.mission!.orders),
-      winner: game.winner,
-      points: game.points,
-      tick: game.tick,
-      opening: game.opening,
-      accepted: game.candidate.accepted,
-      digest: game.digest,
-    }),
-  );
-}
+
+console.log(
+  JSON.stringify(
+    {
+      weightsSha256,
+      firstSeed,
+      count,
+      tapeChecks,
+      mutatedGuardCaught,
+      duplicateMatches,
+      portability,
+      games,
+    },
+    null,
+    2,
+  ),
+);
