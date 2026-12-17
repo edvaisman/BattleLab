@@ -35,23 +35,29 @@ const results = runStartsStudy(args.firstSeed, args.count);
 
 // Capture first differing dispatches on the first seed in this slice (seat 0) for 174 vs 173 and 175 vs 173.
 const findRun = (start: 173 | 174 | 175, opening: 'keep' | 'reinforce') =>
-  results.find((r) => r.seed === args.firstSeed && r.side === 0 && r.start === start && r.forcedOpening === opening);
+  results.find(
+    (r) => r.seed === args.firstSeed && r.side === 0 && r.start === start && r.forcedOpening === opening,
+  );
 
 const firstDiffs = {
   seed: args.firstSeed,
   side: 0,
-  reinforce_174_vs_173: findRun(174, 'reinforce') && findRun(173, 'reinforce')
-    ? findFirstDifferingDispatch(findRun(173, 'reinforce')!, findRun(174, 'reinforce')!)
-    : null,
-  reinforce_175_vs_173: findRun(175, 'reinforce') && findRun(173, 'reinforce')
-    ? findFirstDifferingDispatch(findRun(173, 'reinforce')!, findRun(175, 'reinforce')!)
-    : null,
-  keep_174_vs_173: findRun(174, 'keep') && findRun(173, 'keep')
-    ? findFirstDifferingDispatch(findRun(173, 'keep')!, findRun(174, 'keep')!)
-    : null,
-  keep_175_vs_173: findRun(175, 'keep') && findRun(173, 'keep')
-    ? findFirstDifferingDispatch(findRun(173, 'keep')!, findRun(175, 'keep')!)
-    : null,
+  reinforce_174_vs_173:
+    findRun(174, 'reinforce') && findRun(173, 'reinforce')
+      ? findFirstDifferingDispatch(findRun(173, 'reinforce')!, findRun(174, 'reinforce')!)
+      : null,
+  reinforce_175_vs_173:
+    findRun(175, 'reinforce') && findRun(173, 'reinforce')
+      ? findFirstDifferingDispatch(findRun(173, 'reinforce')!, findRun(175, 'reinforce')!)
+      : null,
+  keep_174_vs_173:
+    findRun(174, 'keep') && findRun(173, 'keep')
+      ? findFirstDifferingDispatch(findRun(173, 'keep')!, findRun(174, 'keep')!)
+      : null,
+  keep_175_vs_173:
+    findRun(175, 'keep') && findRun(173, 'keep')
+      ? findFirstDifferingDispatch(findRun(173, 'keep')!, findRun(175, 'keep')!)
+      : null,
 };
 
 console.log(

@@ -93,13 +93,23 @@ export interface StartGameResult {
   neuralPointDiff: number;
   acceptedOrders: number;
   fairAcceptedOrders: number;
-  tick20Accepted: Array<{ groupId: string; task: string; post: number; x: number; z: number; lock: string | null }>;
+  tick20Accepted: Array<{
+    groupId: string;
+    task: string;
+    post: number;
+    x: number;
+    z: number;
+    lock: string | null;
+  }>;
   digest: string;
   normalizedDigest: string;
   dispatches: DispatchEvent[];
 }
 
-function normalizedSnapshotDigest(w: BattleSimulation, side: ArmyId): {
+function normalizedSnapshotDigest(
+  w: BattleSimulation,
+  side: ArmyId,
+): {
   rawDigest: string;
   normalizedDigest: string;
   fingerprint: string;
@@ -169,8 +179,8 @@ export function runForcedOpeningGame(
               groupId: r.groupId,
               task: r.task,
               post: r.post,
-              x: Number(g.goalX.toFixed(2)),
-              z: Number(g.goalZ.toFixed(2)),
+              x: g.goalX,
+              z: g.goalZ,
             };
           });
         acceptedOrders += acc.length;
@@ -182,12 +192,12 @@ export function runForcedOpeningGame(
               groupId: r.groupId,
               task: r.task,
               post: r.post,
-              x: Number(g.goalX.toFixed(2)),
-              z: Number(g.goalZ.toFixed(2)),
+              x: g.goalX,
+              z: g.goalZ,
               lock: g.lock ?? null,
             });
           }
-        } else if (acc.length > 0 || rec.planId !== 'keep') {
+        } else if (acc.length > 0) {
           dispatches.push({
             tick: w.tick,
             planId: rec.planId,
@@ -259,8 +269,7 @@ export function runStartsVerificationControls(seeds: number[] = [15_700_000, 15_
         const run = runForcedOpeningGame(STARTS_BOARD, seed, side, start, nativeArm);
         const pm = playMatch(baseGame, side, actors[start].model, 'fair');
         const matchesPlayMatch = run.digest === pm.digest && run.winner === pm.winner;
-        const matchesDeployment =
-          start === 173 ? run.normalizedDigest === depFin.normalizedDigest : null;
+        const matchesDeployment = start === 173 ? run.normalizedDigest === depFin.normalizedDigest : null;
         nativeChecks.push({
           seed,
           side,
@@ -306,7 +315,8 @@ export function findFirstDifferingDispatch(a: StartGameResult, b: StartGameResul
   for (let i = 0; i < maxLen; i++) {
     const da = a.dispatches[i] ?? null;
     const db = b.dispatches[i] ?? null;
-    if (digestState(da) !== digestState(db)) {
+    const key = (d: DispatchEvent | null) => d && [d.tick, d.accepted];
+    if (digestState(key(da)) !== digestState(key(db))) {
       return { index: i, a: da, b: db };
     }
   }
@@ -320,9 +330,13 @@ export function runStartsStudy(firstSeed = STARTS_FIRST_SEED, count = STARTS_SEE
     const seed = firstSeed + i;
     for (const side of [0, 1] as const) {
       for (const opening of OPENINGS) {
-        for (const start of START_IDS) {
-          results.push(runForcedOpeningGame(STARTS_BOARD, seed, side, start, opening));
+        const rows = START_IDS.map((start) => runForcedOpeningGame(STARTS_BOARD, seed, side, start, opening));
+        for (const row of rows) {
+          assert(!row.missingForcedOption && row.tick20Accepted.every((a) => a.lock === null));
+          assert.equal(row.tick20Accepted.length, opening === 'reinforce' ? 4 : 0);
+          assert.deepEqual(row.tick20Accepted, rows[0].tick20Accepted);
         }
+        results.push(...rows);
       }
     }
   }
@@ -364,8 +378,8 @@ export function verifyTick20Openings(seed: number) {
               groupId: r.groupId,
               task: r.task,
               post: r.post,
-              x: Number(g.goalX.toFixed(2)),
-              z: Number(g.goalZ.toFixed(2)),
+              x: g.goalX,
+              z: g.goalZ,
               lock: g.lock ?? null,
             };
           });

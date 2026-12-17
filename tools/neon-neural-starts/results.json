@@ -1,0 +1,4013 @@
+{
+  "checksums": {
+    "173": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+    "174": "502417bc1cb619f99ef2adb81f9606696bd2096f882da0ff5664c51180eeb51b",
+    "175": "10aa66dd69588a61426b6f98d5969d95770b10622779acb2ec48781fd1d328cf"
+  },
+  "controls": {
+    "checksums": {
+      "173": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+      "174": "502417bc1cb619f99ef2adb81f9606696bd2096f882da0ff5664c51180eeb51b",
+      "175": "10aa66dd69588a61426b6f98d5969d95770b10622779acb2ec48781fd1d328cf"
+    },
+    "allNativeMatchPlayMatch": true,
+    "all173MatchDeployment": true,
+    "allTick20Unlocked": true,
+    "nativeChecks": [
+      {
+        "seed": 15700000,
+        "side": 0,
+        "start": 173,
+        "nativeArm": "reinforce",
+        "observedNativeOpening": "reinforce",
+        "matchesPlayMatch": true,
+        "matchesDeployment": true,
+        "tick20AcceptedCount": 4,
+        "allTick20Unlocked": true
+      },
+      {
+        "seed": 15700000,
+        "side": 0,
+        "start": 174,
+        "nativeArm": "keep",
+        "observedNativeOpening": "keep",
+        "matchesPlayMatch": true,
+        "matchesDeployment": null,
+        "tick20AcceptedCount": 0,
+        "allTick20Unlocked": true
+      },
+      {
+        "seed": 15700000,
+        "side": 0,
+        "start": 175,
+        "nativeArm": "keep",
+        "observedNativeOpening": "keep",
+        "matchesPlayMatch": true,
+        "matchesDeployment": null,
+        "tick20AcceptedCount": 0,
+        "allTick20Unlocked": true
+      },
+      {
+        "seed": 15700000,
+        "side": 1,
+        "start": 173,
+        "nativeArm": "reinforce",
+        "observedNativeOpening": "reinforce",
+        "matchesPlayMatch": true,
+        "matchesDeployment": true,
+        "tick20AcceptedCount": 4,
+        "allTick20Unlocked": true
+      },
+      {
+        "seed": 15700000,
+        "side": 1,
+        "start": 174,
+        "nativeArm": "keep",
+        "observedNativeOpening": "keep",
+        "matchesPlayMatch": true,
+        "matchesDeployment": null,
+        "tick20AcceptedCount": 0,
+        "allTick20Unlocked": true
+      },
+      {
+        "seed": 15700000,
+        "side": 1,
+        "start": 175,
+        "nativeArm": "keep",
+        "observedNativeOpening": "keep",
+        "matchesPlayMatch": true,
+        "matchesDeployment": null,
+        "tick20AcceptedCount": 0,
+        "allTick20Unlocked": true
+      },
+      {
+        "seed": 15700001,
+        "side": 0,
+        "start": 173,
+        "nativeArm": "reinforce",
+        "observedNativeOpening": "reinforce",
+        "matchesPlayMatch": true,
+        "matchesDeployment": true,
+        "tick20AcceptedCount": 4,
+        "allTick20Unlocked": true
+      },
+      {
+        "seed": 15700001,
+        "side": 0,
+        "start": 174,
+        "nativeArm": "keep",
+        "observedNativeOpening": "keep",
+        "matchesPlayMatch": true,
+        "matchesDeployment": null,
+        "tick20AcceptedCount": 0,
+        "allTick20Unlocked": true
+      },
+      {
+        "seed": 15700001,
+        "side": 0,
+        "start": 175,
+        "nativeArm": "keep",
+        "observedNativeOpening": "keep",
+        "matchesPlayMatch": true,
+        "matchesDeployment": null,
+        "tick20AcceptedCount": 0,
+        "allTick20Unlocked": true
+      },
+      {
+        "seed": 15700001,
+        "side": 1,
+        "start": 173,
+        "nativeArm": "reinforce",
+        "observedNativeOpening": "reinforce",
+        "matchesPlayMatch": true,
+        "matchesDeployment": true,
+        "tick20AcceptedCount": 4,
+        "allTick20Unlocked": true
+      },
+      {
+        "seed": 15700001,
+        "side": 1,
+        "start": 174,
+        "nativeArm": "keep",
+        "observedNativeOpening": "keep",
+        "matchesPlayMatch": true,
+        "matchesDeployment": null,
+        "tick20AcceptedCount": 0,
+        "allTick20Unlocked": true
+      },
+      {
+        "seed": 15700001,
+        "side": 1,
+        "start": 175,
+        "nativeArm": "keep",
+        "observedNativeOpening": "keep",
+        "matchesPlayMatch": true,
+        "matchesDeployment": null,
+        "tick20AcceptedCount": 0,
+        "allTick20Unlocked": true
+      }
+    ],
+    "saltPlainNoReleaseControl": {
+      "boardId": "neon_salt_plain_standard",
+      "seed": 15700000,
+      "missingForcedOption": true,
+      "nativeOpening": "keep",
+      "tick20AcceptedCount": 0
+    }
+  },
+  "firstDiffs": {
+    "seed": 15700000,
+    "side": 0,
+    "reinforce_174_vs_173": {
+      "index": 0,
+      "a": {
+        "tick": 2420,
+        "planId": "counter-shift",
+        "goal": "Stop rival scoring at square A · about 13s away",
+        "accepted": [
+          {
+            "groupId": "side0_9",
+            "task": "secure",
+            "post": 0,
+            "x": -120,
+            "z": 0
+          }
+        ]
+      },
+      "b": {
+        "tick": 1820,
+        "planId": "reinforce",
+        "goal": "Reinforce square A",
+        "accepted": [
+          {
+            "groupId": "side0_18",
+            "task": "secure",
+            "post": 0,
+            "x": -120,
+            "z": 0
+          }
+        ]
+      }
+    },
+    "reinforce_175_vs_173": {
+      "index": 0,
+      "a": {
+        "tick": 2420,
+        "planId": "counter-shift",
+        "goal": "Stop rival scoring at square A · about 13s away",
+        "accepted": [
+          {
+            "groupId": "side0_9",
+            "task": "secure",
+            "post": 0,
+            "x": -120,
+            "z": 0
+          }
+        ]
+      },
+      "b": null
+    },
+    "keep_174_vs_173": {
+      "index": 0,
+      "a": {
+        "tick": 120,
+        "planId": "reinforce",
+        "goal": "Send remaining reserves to their assigned ground",
+        "accepted": [
+          {
+            "groupId": "side0_17",
+            "task": "secure",
+            "post": 2,
+            "x": 66,
+            "z": 8
+          },
+          {
+            "groupId": "side0_18",
+            "task": "secure",
+            "post": 1,
+            "x": -54,
+            "z": 8
+          },
+          {
+            "groupId": "side0_19",
+            "task": "secure",
+            "post": 3,
+            "x": 126,
+            "z": 8
+          },
+          {
+            "groupId": "side0_20",
+            "task": "secure",
+            "post": 0,
+            "x": -114,
+            "z": 8
+          }
+        ]
+      },
+      "b": {
+        "tick": 1120,
+        "planId": "reinforce",
+        "goal": "Reinforce square D",
+        "accepted": [
+          {
+            "groupId": "side0_17",
+            "task": "secure",
+            "post": 3,
+            "x": 120,
+            "z": 0
+          }
+        ]
+      }
+    },
+    "keep_175_vs_173": {
+      "index": 0,
+      "a": {
+        "tick": 120,
+        "planId": "reinforce",
+        "goal": "Send remaining reserves to their assigned ground",
+        "accepted": [
+          {
+            "groupId": "side0_17",
+            "task": "secure",
+            "post": 2,
+            "x": 66,
+            "z": 8
+          },
+          {
+            "groupId": "side0_18",
+            "task": "secure",
+            "post": 1,
+            "x": -54,
+            "z": 8
+          },
+          {
+            "groupId": "side0_19",
+            "task": "secure",
+            "post": 3,
+            "x": 126,
+            "z": 8
+          },
+          {
+            "groupId": "side0_20",
+            "task": "secure",
+            "post": 0,
+            "x": -114,
+            "z": 8
+          }
+        ]
+      },
+      "b": {
+        "tick": 1220,
+        "planId": "reserve-surge",
+        "goal": "Stop rival scoring at square B · about 45s away",
+        "accepted": [
+          {
+            "groupId": "side0_17",
+            "task": "secure",
+            "post": 1,
+            "x": -60,
+            "z": 0
+          }
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "seed": 15700000,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4523,
+      "points": [
+        480,
+        90
+      ],
+      "neuralPointDiff": 390,
+      "acceptedOrders": 5,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [],
+      "digest": "6d22e0f8c295338a",
+      "normalizedDigest": "7391be6ef4999552"
+    },
+    {
+      "seed": 15700000,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 5687,
+      "points": [
+        480,
+        175
+      ],
+      "neuralPointDiff": 305,
+      "acceptedOrders": 17,
+      "fairAcceptedOrders": 6,
+      "tick20Accepted": [],
+      "digest": "ea5bed139242f980",
+      "normalizedDigest": "e6619d4e2315e615"
+    },
+    {
+      "seed": 15700000,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 6274,
+      "points": [
+        406,
+        480
+      ],
+      "neuralPointDiff": -74,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 8,
+      "tick20Accepted": [],
+      "digest": "c153fa94852f2b3c",
+      "normalizedDigest": "5734ef3022025d7f"
+    },
+    {
+      "seed": 15700000,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4422,
+      "points": [
+        480,
+        71
+      ],
+      "neuralPointDiff": 409,
+      "acceptedOrders": 5,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "c2ec6656508af987",
+      "normalizedDigest": "c92fb5f4dcfbbe71"
+    },
+    {
+      "seed": 15700000,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4336,
+      "points": [
+        480,
+        39
+      ],
+      "neuralPointDiff": 441,
+      "acceptedOrders": 6,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "33c6d8d5bed15f7f",
+      "normalizedDigest": "79d5a6223124499a"
+    },
+    {
+      "seed": 15700000,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4533,
+      "points": [
+        480,
+        75
+      ],
+      "neuralPointDiff": 405,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "3ded4c9d8fe31900",
+      "normalizedDigest": "c17b7d03c1b7916a"
+    },
+    {
+      "seed": 15700000,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "alone",
+      "endTick": 3840,
+      "points": [
+        0,
+        447
+      ],
+      "neuralPointDiff": 447,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [],
+      "digest": "5a018873bf9a549a",
+      "normalizedDigest": "8436c660787b6a3e"
+    },
+    {
+      "seed": 15700000,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 6878,
+      "points": [
+        480,
+        423
+      ],
+      "neuralPointDiff": -57,
+      "acceptedOrders": 18,
+      "fairAcceptedOrders": 10,
+      "tick20Accepted": [],
+      "digest": "f27f5de9e5619130",
+      "normalizedDigest": "bf60d6cf0d0b3f62"
+    },
+    {
+      "seed": 15700000,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 6185,
+      "points": [
+        427,
+        480
+      ],
+      "neuralPointDiff": 53,
+      "acceptedOrders": 3,
+      "fairAcceptedOrders": 7,
+      "tick20Accepted": [],
+      "digest": "c357b1382994d969",
+      "normalizedDigest": "8ecf320209dbeef8"
+    },
+    {
+      "seed": 15700000,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 6161,
+      "points": [
+        407,
+        480
+      ],
+      "neuralPointDiff": 73,
+      "acceptedOrders": 6,
+      "fairAcceptedOrders": 7,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "0638ef4dbca9efd0",
+      "normalizedDigest": "a5aece3d0deeff46"
+    },
+    {
+      "seed": 15700000,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 6853,
+      "points": [
+        303,
+        480
+      ],
+      "neuralPointDiff": 177,
+      "acceptedOrders": 26,
+      "fairAcceptedOrders": 8,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "38ac74ed2e74f35c",
+      "normalizedDigest": "ffd1b94e50777c9b"
+    },
+    {
+      "seed": 15700000,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 5965,
+      "points": [
+        387,
+        480
+      ],
+      "neuralPointDiff": 93,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 7,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "189a426f86532ff9",
+      "normalizedDigest": "2a7d4c4342f32c23"
+    },
+    {
+      "seed": 15700001,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 6288,
+      "points": [
+        426,
+        480
+      ],
+      "neuralPointDiff": -54,
+      "acceptedOrders": 7,
+      "fairAcceptedOrders": 11,
+      "tick20Accepted": [],
+      "digest": "923dc0f9cf900727",
+      "normalizedDigest": "11674082c34a1ff2"
+    },
+    {
+      "seed": 15700001,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 5574,
+      "points": [
+        220,
+        480
+      ],
+      "neuralPointDiff": -260,
+      "acceptedOrders": 11,
+      "fairAcceptedOrders": 8,
+      "tick20Accepted": [],
+      "digest": "937ff82a4d71d0b9",
+      "normalizedDigest": "0b4f735c355ee734"
+    },
+    {
+      "seed": 15700001,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 6684,
+      "points": [
+        465,
+        480
+      ],
+      "neuralPointDiff": -15,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 10,
+      "tick20Accepted": [],
+      "digest": "b82f41bffe3d0551",
+      "normalizedDigest": "e6af1f3b7a72c7be"
+    },
+    {
+      "seed": 15700001,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 7074,
+      "points": [
+        475,
+        480
+      ],
+      "neuralPointDiff": -5,
+      "acceptedOrders": 9,
+      "fairAcceptedOrders": 12,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "11a8e4b96b1ce3ab",
+      "normalizedDigest": "bc0945a33b57ef37"
+    },
+    {
+      "seed": 15700001,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "alone",
+      "endTick": 5930,
+      "points": [
+        273,
+        435
+      ],
+      "neuralPointDiff": -162,
+      "acceptedOrders": 22,
+      "fairAcceptedOrders": 9,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "3fc8443c5188d3ce",
+      "normalizedDigest": "091346c6323d525b"
+    },
+    {
+      "seed": 15700001,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 6315,
+      "points": [
+        409,
+        480
+      ],
+      "neuralPointDiff": -71,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 13,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "14e261d7a7d4aed7",
+      "normalizedDigest": "89eb27c9bd331777"
+    },
+    {
+      "seed": 15700001,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3864,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [],
+      "digest": "dad1679c9e56c8d8",
+      "normalizedDigest": "f329334ef04fb717"
+    },
+    {
+      "seed": 15700001,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4254,
+      "points": [
+        50,
+        480
+      ],
+      "neuralPointDiff": 430,
+      "acceptedOrders": 6,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [],
+      "digest": "c7a949b418f97d2d",
+      "normalizedDigest": "9901d1dcc50b0743"
+    },
+    {
+      "seed": 15700001,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 6293,
+      "points": [
+        480,
+        390
+      ],
+      "neuralPointDiff": -90,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 9,
+      "tick20Accepted": [],
+      "digest": "76120370696d53f8",
+      "normalizedDigest": "d4e761863ae63d40"
+    },
+    {
+      "seed": 15700001,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3893,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "0525b90aa6f38f87",
+      "normalizedDigest": "f36c0321542aa9f6"
+    },
+    {
+      "seed": 15700001,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3893,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "a1b708ab0017e6cc",
+      "normalizedDigest": "83093c7428012fa0"
+    },
+    {
+      "seed": 15700001,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3893,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "be49875c2fc17902",
+      "normalizedDigest": "d601160762a0d0d3"
+    },
+    {
+      "seed": 15700002,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4022,
+      "points": [
+        480,
+        8
+      ],
+      "neuralPointDiff": 472,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 2,
+      "tick20Accepted": [],
+      "digest": "1e7622b39924706b",
+      "normalizedDigest": "9137c982b4968b88"
+    },
+    {
+      "seed": 15700002,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4700,
+      "points": [
+        480,
+        68
+      ],
+      "neuralPointDiff": 412,
+      "acceptedOrders": 10,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [],
+      "digest": "6ed32ff9cea1f059",
+      "normalizedDigest": "c61d6d2604f4fa5e"
+    },
+    {
+      "seed": 15700002,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4345,
+      "points": [
+        480,
+        40
+      ],
+      "neuralPointDiff": 440,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [],
+      "digest": "b401bba981b8cf43",
+      "normalizedDigest": "0a45e5aaf12bd4be"
+    },
+    {
+      "seed": 15700002,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 6829,
+      "points": [
+        480,
+        417
+      ],
+      "neuralPointDiff": 63,
+      "acceptedOrders": 9,
+      "fairAcceptedOrders": 7,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "2a12d60591c7358f",
+      "normalizedDigest": "39be074ce145de9f"
+    },
+    {
+      "seed": 15700002,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 7080,
+      "points": [
+        446,
+        480
+      ],
+      "neuralPointDiff": -34,
+      "acceptedOrders": 28,
+      "fairAcceptedOrders": 10,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "1b18c1616a0600ce",
+      "normalizedDigest": "e37ce9c8c77ee8a4"
+    },
+    {
+      "seed": 15700002,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 6165,
+      "points": [
+        480,
+        415
+      ],
+      "neuralPointDiff": 65,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 8,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "e0c823cca54e9876",
+      "normalizedDigest": "69260a41f9dafa16"
+    },
+    {
+      "seed": 15700002,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4323,
+      "points": [
+        21,
+        480
+      ],
+      "neuralPointDiff": 459,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [],
+      "digest": "6cac73de4ab11f67",
+      "normalizedDigest": "452dfd87adf8e7cd"
+    },
+    {
+      "seed": 15700002,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "fair",
+      "reason": "alone",
+      "endTick": 3543,
+      "points": [
+        321,
+        60
+      ],
+      "neuralPointDiff": -261,
+      "acceptedOrders": 6,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [],
+      "digest": "e38b0ec2a7e7eb91",
+      "normalizedDigest": "239382fe6c121630"
+    },
+    {
+      "seed": 15700002,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 4623,
+      "points": [
+        480,
+        82
+      ],
+      "neuralPointDiff": -398,
+      "acceptedOrders": 3,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [],
+      "digest": "5efd603e35df3cc0",
+      "normalizedDigest": "438c7634c696427a"
+    },
+    {
+      "seed": 15700002,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4229,
+      "points": [
+        17,
+        480
+      ],
+      "neuralPointDiff": 463,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "90fefc143d8aacd5",
+      "normalizedDigest": "f4adf716e5cffbff"
+    },
+    {
+      "seed": 15700002,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4229,
+      "points": [
+        17,
+        480
+      ],
+      "neuralPointDiff": 463,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "26258bf6023199f0",
+      "normalizedDigest": "6cb9fa5cad03bcbc"
+    },
+    {
+      "seed": 15700002,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4229,
+      "points": [
+        17,
+        480
+      ],
+      "neuralPointDiff": 463,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "f4610845db19840c",
+      "normalizedDigest": "39cf8167d0778724"
+    },
+    {
+      "seed": 15700003,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4116,
+      "points": [
+        480,
+        53
+      ],
+      "neuralPointDiff": 427,
+      "acceptedOrders": 5,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [],
+      "digest": "0e7e065f972645ad",
+      "normalizedDigest": "d7ab1d5c6d5cd7dd"
+    },
+    {
+      "seed": 15700003,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 7035,
+      "points": [
+        480,
+        352
+      ],
+      "neuralPointDiff": 128,
+      "acceptedOrders": 20,
+      "fairAcceptedOrders": 7,
+      "tick20Accepted": [],
+      "digest": "ac75d132641766bf",
+      "normalizedDigest": "150798eab5bc628a"
+    },
+    {
+      "seed": 15700003,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4644,
+      "points": [
+        480,
+        113
+      ],
+      "neuralPointDiff": 367,
+      "acceptedOrders": 2,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [],
+      "digest": "43565e22d1107db0",
+      "normalizedDigest": "58ba57908fe7821e"
+    },
+    {
+      "seed": 15700003,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4256,
+      "points": [
+        480,
+        38
+      ],
+      "neuralPointDiff": 442,
+      "acceptedOrders": 6,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "c42479d2d2e00ded",
+      "normalizedDigest": "0d806804dd854d21"
+    },
+    {
+      "seed": 15700003,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4208,
+      "points": [
+        480,
+        32
+      ],
+      "neuralPointDiff": 448,
+      "acceptedOrders": 7,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "ab517d10232d1b01",
+      "normalizedDigest": "38acdc4aa868609f"
+    },
+    {
+      "seed": 15700003,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4229,
+      "points": [
+        480,
+        33
+      ],
+      "neuralPointDiff": 447,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "c22e98380c791d2a",
+      "normalizedDigest": "86c85abc577e554f"
+    },
+    {
+      "seed": 15700003,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "fair",
+      "reason": "alone",
+      "endTick": 4925,
+      "points": [
+        422,
+        236
+      ],
+      "neuralPointDiff": -186,
+      "acceptedOrders": 7,
+      "fairAcceptedOrders": 6,
+      "tick20Accepted": [],
+      "digest": "9c216600243ce806",
+      "normalizedDigest": "e8ec30cd9f5b6b15"
+    },
+    {
+      "seed": 15700003,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 6052,
+      "points": [
+        480,
+        352
+      ],
+      "neuralPointDiff": -128,
+      "acceptedOrders": 18,
+      "fairAcceptedOrders": 6,
+      "tick20Accepted": [],
+      "digest": "7836a40ca1b0f289",
+      "normalizedDigest": "683e1c6c2313b9c3"
+    },
+    {
+      "seed": 15700003,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 4644,
+      "points": [
+        480,
+        113
+      ],
+      "neuralPointDiff": -367,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 2,
+      "tick20Accepted": [],
+      "digest": "13f0282c896e2491",
+      "normalizedDigest": "e1bc000ed1df0973"
+    },
+    {
+      "seed": 15700003,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "fair",
+      "reason": "alone",
+      "endTick": 3126,
+      "points": [
+        245,
+        79
+      ],
+      "neuralPointDiff": -166,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 2,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "84aa4f9fc971fb60",
+      "normalizedDigest": "436f0864f3675cb6"
+    },
+    {
+      "seed": 15700003,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 6204,
+      "points": [
+        480,
+        344
+      ],
+      "neuralPointDiff": -136,
+      "acceptedOrders": 18,
+      "fairAcceptedOrders": 12,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "50947cf0436ecacc",
+      "normalizedDigest": "480bb2fd498b799e"
+    },
+    {
+      "seed": 15700003,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "fair",
+      "reason": "alone",
+      "endTick": 3126,
+      "points": [
+        245,
+        79
+      ],
+      "neuralPointDiff": -166,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 2,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "75c85b97b23283df",
+      "normalizedDigest": "0912ad0c2676e57c"
+    },
+    {
+      "seed": 15700004,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "alone",
+      "endTick": 3480,
+      "points": [
+        76,
+        306
+      ],
+      "neuralPointDiff": -230,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 1,
+      "tick20Accepted": [],
+      "digest": "de88dde5ab39b5dc",
+      "normalizedDigest": "f4de4cc6b7d39bbb"
+    },
+    {
+      "seed": 15700004,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 4011,
+      "points": [
+        23,
+        480
+      ],
+      "neuralPointDiff": -457,
+      "acceptedOrders": 8,
+      "fairAcceptedOrders": 2,
+      "tick20Accepted": [],
+      "digest": "39f69d22b9237b16",
+      "normalizedDigest": "12a576e0af49b324"
+    },
+    {
+      "seed": 15700004,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 3927,
+      "points": [
+        14,
+        480
+      ],
+      "neuralPointDiff": -466,
+      "acceptedOrders": 3,
+      "fairAcceptedOrders": 1,
+      "tick20Accepted": [],
+      "digest": "461d4ce77494b588",
+      "normalizedDigest": "6651402d3d5b469e"
+    },
+    {
+      "seed": 15700004,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "alone",
+      "endTick": 4990,
+      "points": [
+        172,
+        459
+      ],
+      "neuralPointDiff": -287,
+      "acceptedOrders": 7,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "b02b9e15f14345f7",
+      "normalizedDigest": "4492e7202b4d6e94"
+    },
+    {
+      "seed": 15700004,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 5549,
+      "points": [
+        228,
+        480
+      ],
+      "neuralPointDiff": -252,
+      "acceptedOrders": 22,
+      "fairAcceptedOrders": 5,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "69c04cb1ad886ac1",
+      "normalizedDigest": "422f7cdfae8574d1"
+    },
+    {
+      "seed": 15700004,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 5487,
+      "points": [
+        212,
+        480
+      ],
+      "neuralPointDiff": -268,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 5,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "e5133d513827f59f",
+      "normalizedDigest": "494b763b7c1f4f7d"
+    },
+    {
+      "seed": 15700004,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3850,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 2,
+      "tick20Accepted": [],
+      "digest": "e994451bdb646d92",
+      "normalizedDigest": "f6bb3649f7b60677"
+    },
+    {
+      "seed": 15700004,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4116,
+      "points": [
+        46,
+        480
+      ],
+      "neuralPointDiff": 434,
+      "acceptedOrders": 8,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [],
+      "digest": "36b2bd17f5ea1978",
+      "normalizedDigest": "bd7f748dcc4f2053"
+    },
+    {
+      "seed": 15700004,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3927,
+      "points": [
+        14,
+        480
+      ],
+      "neuralPointDiff": 466,
+      "acceptedOrders": 1,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [],
+      "digest": "7df768f5347f1d9a",
+      "normalizedDigest": "4d39edfbe54fc403"
+    },
+    {
+      "seed": 15700004,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3822,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 1,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "f73ee5647f883678",
+      "normalizedDigest": "4b4635155b51db09"
+    },
+    {
+      "seed": 15700004,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3822,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 1,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "36f564e39b7120cb",
+      "normalizedDigest": "6018cd5efbe33ea9"
+    },
+    {
+      "seed": 15700004,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3822,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 1,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "ffd061dcc84cbcb9",
+      "normalizedDigest": "92575b5529904d9a"
+    },
+    {
+      "seed": 15700005,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 5629,
+      "points": [
+        348,
+        480
+      ],
+      "neuralPointDiff": -132,
+      "acceptedOrders": 7,
+      "fairAcceptedOrders": 6,
+      "tick20Accepted": [],
+      "digest": "cbb4fe6a280d98c6",
+      "normalizedDigest": "0c3f9689ca876bcb"
+    },
+    {
+      "seed": 15700005,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 3712,
+      "points": [
+        1,
+        480
+      ],
+      "neuralPointDiff": -479,
+      "acceptedOrders": 8,
+      "fairAcceptedOrders": 2,
+      "tick20Accepted": [],
+      "digest": "2653fcabf3d54d3a",
+      "normalizedDigest": "da012ce6dcf99a74"
+    },
+    {
+      "seed": 15700005,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 3872,
+      "points": [
+        15,
+        480
+      ],
+      "neuralPointDiff": -465,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 2,
+      "tick20Accepted": [],
+      "digest": "446202f5f0cf1132",
+      "normalizedDigest": "fd86aad754b0bd7b"
+    },
+    {
+      "seed": 15700005,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 4998,
+      "points": [
+        193,
+        480
+      ],
+      "neuralPointDiff": -287,
+      "acceptedOrders": 5,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "0cd2abb23695593d",
+      "normalizedDigest": "e38bc5902d7865b0"
+    },
+    {
+      "seed": 15700005,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 5518,
+      "points": [
+        231,
+        480
+      ],
+      "neuralPointDiff": -249,
+      "acceptedOrders": 21,
+      "fairAcceptedOrders": 10,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "b6ead5f750a5c3c9",
+      "normalizedDigest": "0b45f7d883c00a98"
+    },
+    {
+      "seed": 15700005,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 4606,
+      "points": [
+        130,
+        480
+      ],
+      "neuralPointDiff": -350,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "b96608f6ad7a795d",
+      "normalizedDigest": "160a7ee585b0cff4"
+    },
+    {
+      "seed": 15700005,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3731,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [],
+      "digest": "feecd11d17fb65de",
+      "normalizedDigest": "6a16cbf56a52dae6"
+    },
+    {
+      "seed": 15700005,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3798,
+      "points": [
+        8,
+        480
+      ],
+      "neuralPointDiff": 472,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [],
+      "digest": "84c0c8c89efd40b6",
+      "normalizedDigest": "99cc574878a04004"
+    },
+    {
+      "seed": 15700005,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3872,
+      "points": [
+        15,
+        480
+      ],
+      "neuralPointDiff": 465,
+      "acceptedOrders": 2,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [],
+      "digest": "3e530cecb5d51a7c",
+      "normalizedDigest": "1a2d7f027d9cc322"
+    },
+    {
+      "seed": 15700005,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3762,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 5,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "7cbee80940d9968d",
+      "normalizedDigest": "f4f6eb1902678fde"
+    },
+    {
+      "seed": 15700005,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3762,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 5,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "a36b37a662d7c84d",
+      "normalizedDigest": "6e9b6636b63219fd"
+    },
+    {
+      "seed": 15700005,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 3762,
+      "points": [
+        0,
+        480
+      ],
+      "neuralPointDiff": 480,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 3,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "54984ecc769b1cff",
+      "normalizedDigest": "2b83807111e18fee"
+    },
+    {
+      "seed": 15700006,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 5753,
+      "points": [
+        237,
+        480
+      ],
+      "neuralPointDiff": -243,
+      "acceptedOrders": 7,
+      "fairAcceptedOrders": 6,
+      "tick20Accepted": [],
+      "digest": "a5e2c5ac5d79d048",
+      "normalizedDigest": "d99d7de6f04ca661"
+    },
+    {
+      "seed": 15700006,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 5557,
+      "points": [
+        246,
+        480
+      ],
+      "neuralPointDiff": -234,
+      "acceptedOrders": 18,
+      "fairAcceptedOrders": 6,
+      "tick20Accepted": [],
+      "digest": "5873e209595c48c0",
+      "normalizedDigest": "61139cc5c1d0e1f8"
+    },
+    {
+      "seed": 15700006,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 4692,
+      "points": [
+        117,
+        480
+      ],
+      "neuralPointDiff": -363,
+      "acceptedOrders": 3,
+      "fairAcceptedOrders": 5,
+      "tick20Accepted": [],
+      "digest": "1605679e17351460",
+      "normalizedDigest": "9f103a6990402070"
+    },
+    {
+      "seed": 15700006,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 6175,
+      "points": [
+        480,
+        397
+      ],
+      "neuralPointDiff": 83,
+      "acceptedOrders": 7,
+      "fairAcceptedOrders": 7,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "8be4974429f88b4a",
+      "normalizedDigest": "12ae7793c16122c7"
+    },
+    {
+      "seed": 15700006,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 7251,
+      "points": [
+        452,
+        480
+      ],
+      "neuralPointDiff": -28,
+      "acceptedOrders": 13,
+      "fairAcceptedOrders": 11,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "cbf9816c7cb264c2",
+      "normalizedDigest": "02cd63e1f947dbd8"
+    },
+    {
+      "seed": 15700006,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 6172,
+      "points": [
+        480,
+        391
+      ],
+      "neuralPointDiff": 89,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 9,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "46e7f661c7a04a75",
+      "normalizedDigest": "501672a6e62f3a1d"
+    },
+    {
+      "seed": 15700006,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "alone",
+      "endTick": 4460,
+      "points": [
+        41,
+        477
+      ],
+      "neuralPointDiff": 436,
+      "acceptedOrders": 5,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [],
+      "digest": "1ebb560c7efa3826",
+      "normalizedDigest": "5754c8679305dcef"
+    },
+    {
+      "seed": 15700006,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4577,
+      "points": [
+        49,
+        480
+      ],
+      "neuralPointDiff": 431,
+      "acceptedOrders": 12,
+      "fairAcceptedOrders": 5,
+      "tick20Accepted": [],
+      "digest": "60fe99c65bfe8156",
+      "normalizedDigest": "48ba4c00fbf751da"
+    },
+    {
+      "seed": 15700006,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4724,
+      "points": [
+        125,
+        480
+      ],
+      "neuralPointDiff": 355,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 5,
+      "tick20Accepted": [],
+      "digest": "6f640e7a9d3bcdb1",
+      "normalizedDigest": "f7ae2796ee307190"
+    },
+    {
+      "seed": 15700006,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4341,
+      "points": [
+        32,
+        480
+      ],
+      "neuralPointDiff": 448,
+      "acceptedOrders": 6,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "acb0f2ff199c6c65",
+      "normalizedDigest": "daa44f0b431cd258"
+    },
+    {
+      "seed": 15700006,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4018,
+      "points": [
+        24,
+        480
+      ],
+      "neuralPointDiff": 456,
+      "acceptedOrders": 9,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "7707b206797426ac",
+      "normalizedDigest": "a383b0e1bb3637dc"
+    },
+    {
+      "seed": 15700006,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "alone",
+      "endTick": 4108,
+      "points": [
+        38,
+        426
+      ],
+      "neuralPointDiff": 388,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "ed944262fdbcd3d7",
+      "normalizedDigest": "9889282d0a51b8e6"
+    },
+    {
+      "seed": 15700007,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 6032,
+      "points": [
+        410,
+        480
+      ],
+      "neuralPointDiff": -70,
+      "acceptedOrders": 9,
+      "fairAcceptedOrders": 8,
+      "tick20Accepted": [],
+      "digest": "bb5ffa3d252173fc",
+      "normalizedDigest": "a28d1ebdf439c423"
+    },
+    {
+      "seed": 15700007,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 6952,
+      "points": [
+        460,
+        480
+      ],
+      "neuralPointDiff": -20,
+      "acceptedOrders": 23,
+      "fairAcceptedOrders": 14,
+      "tick20Accepted": [],
+      "digest": "4d2815a8543f1da0",
+      "normalizedDigest": "19c2b077e02a5b43"
+    },
+    {
+      "seed": 15700007,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "fair",
+      "reason": "control-target",
+      "endTick": 5990,
+      "points": [
+        382,
+        480
+      ],
+      "neuralPointDiff": -98,
+      "acceptedOrders": 3,
+      "fairAcceptedOrders": 9,
+      "tick20Accepted": [],
+      "digest": "78c808539dd457e0",
+      "normalizedDigest": "0fd6760c1720960b"
+    },
+    {
+      "seed": 15700007,
+      "side": 0,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 6267,
+      "points": [
+        480,
+        413
+      ],
+      "neuralPointDiff": 67,
+      "acceptedOrders": 6,
+      "fairAcceptedOrders": 11,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "9f82c8a2513d73aa",
+      "normalizedDigest": "828756513c8bc62c"
+    },
+    {
+      "seed": 15700007,
+      "side": 0,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "alone",
+      "endTick": 6370,
+      "points": [
+        458,
+        344
+      ],
+      "neuralPointDiff": 114,
+      "acceptedOrders": 25,
+      "fairAcceptedOrders": 8,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "632e857da97065bc",
+      "normalizedDigest": "959e1a51beab63f2"
+    },
+    {
+      "seed": 15700007,
+      "side": 0,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 0,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 6471,
+      "points": [
+        480,
+        456
+      ],
+      "neuralPointDiff": 24,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 9,
+      "tick20Accepted": [
+        {
+          "groupId": "side0_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": 8,
+          "lock": null
+        },
+        {
+          "groupId": "side0_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": 8,
+          "lock": null
+        }
+      ],
+      "digest": "65e39975d28cad98",
+      "normalizedDigest": "2dcf4df5396278c4"
+    },
+    {
+      "seed": 15700007,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "keep",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 6254,
+      "points": [
+        429,
+        480
+      ],
+      "neuralPointDiff": 51,
+      "acceptedOrders": 9,
+      "fairAcceptedOrders": 7,
+      "tick20Accepted": [],
+      "digest": "e71c32f4032944e1",
+      "normalizedDigest": "95c917f6ae95bd60"
+    },
+    {
+      "seed": 15700007,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4946,
+      "points": [
+        155,
+        480
+      ],
+      "neuralPointDiff": 325,
+      "acceptedOrders": 20,
+      "fairAcceptedOrders": 7,
+      "tick20Accepted": [],
+      "digest": "8055e89b7d8d3662",
+      "normalizedDigest": "b94f4e8e9a57c200"
+    },
+    {
+      "seed": 15700007,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "keep",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 5839,
+      "points": [
+        301,
+        480
+      ],
+      "neuralPointDiff": 179,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 10,
+      "tick20Accepted": [],
+      "digest": "1638aaac6b7e074e",
+      "normalizedDigest": "4d6d51d6eea6249d"
+    },
+    {
+      "seed": 15700007,
+      "side": 1,
+      "start": 173,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "reinforce",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4221,
+      "points": [
+        61,
+        480
+      ],
+      "neuralPointDiff": 419,
+      "acceptedOrders": 5,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "2fe7c2081f820f62",
+      "normalizedDigest": "f584e6c6a4b4f261"
+    },
+    {
+      "seed": 15700007,
+      "side": 1,
+      "start": 174,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4178,
+      "points": [
+        63,
+        480
+      ],
+      "neuralPointDiff": 417,
+      "acceptedOrders": 6,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "26ddb6d83431c043",
+      "normalizedDigest": "39729f70bf934e18"
+    },
+    {
+      "seed": 15700007,
+      "side": 1,
+      "start": 175,
+      "forcedOpening": "reinforce",
+      "nativeOpening": "keep",
+      "missingForcedOption": false,
+      "winner": 1,
+      "outcome": "neural",
+      "reason": "control-target",
+      "endTick": 4623,
+      "points": [
+        61,
+        480
+      ],
+      "neuralPointDiff": 419,
+      "acceptedOrders": 4,
+      "fairAcceptedOrders": 4,
+      "tick20Accepted": [
+        {
+          "groupId": "side1_17",
+          "task": "secure",
+          "post": 2,
+          "x": 66,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_18",
+          "task": "secure",
+          "post": 1,
+          "x": -54,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_19",
+          "task": "secure",
+          "post": 3,
+          "x": 126,
+          "z": -8,
+          "lock": null
+        },
+        {
+          "groupId": "side1_20",
+          "task": "secure",
+          "post": 0,
+          "x": -114,
+          "z": -8,
+          "lock": null
+        }
+      ],
+      "digest": "ad224a4056312b37",
+      "normalizedDigest": "4866f53c93958c61"
+    }
+  ]
+}
