@@ -1,9 +1,10 @@
+import { isProfileRules, usesGuardRecovery, usesLocalRelief } from '@battlelab/scenario-schema';
 import { controlWindow, inZone, townQuorum, wardNames } from './objective.js';
 import { screen } from './support.js';
 import { turnLeg } from './turn.js';
 import { passageLeg } from './passage.js';
 import { doctrine, UNIT_CATALOG, type Mission } from '@battlelab/scenario-schema';
-import { reliefCandidate, replacementReady } from './chain/coordination.js';
+import { replacementReady } from './chain/coordination.js';
 import { movementArea, ready } from './assignment.js';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
@@ -40,7 +41,7 @@ export function planTactic(
     tick = w.tick;
   // A command can shape a legal response, never grant new capabilities
   // or cancel a commitment, a relief handshake or a passage slot.
-  const profileRules = m.commandRules === 'profiles-v1';
+  const profileRules = isProfileRules(m.commandRules);
   const method = a.method;
   const partner = a.partner >= 0 ? w.formations[a.partner] : undefined;
   const linked = partner && partner.aliveCount && !partner.isRouting &&
@@ -149,6 +150,7 @@ export function planTactic(
   }
   if (g.intent === 'recover' && ongoing() && !v.urgent) return persist();
 
+  const localRelief = usesLocalRelief(m.commandRules);
   // A relief is a handshake. Keep covering until someone actually arrives.
   if (a.task === 'rally' && (linked || (a.issuer && v.handedOver)) && (!v.urgent || (profileRules && !v.handedOver))) {
     const atReliefPoint=linked&&distance2(partner.centroidX-s.groups[a.partner].goalX,partner.centroidZ-s.groups[a.partner].goalZ)<8;
@@ -164,7 +166,7 @@ export function planTactic(
         v.reliefArrived = tick;
         note(s, tick, f.index, 'revision', 'Relief reached the line · handing over', undefined, a.partner);
       }
-      if (reliefCandidate && profileRules) {
+      if (localRelief) {
         const atPost = distance2(x - a.x, z - a.z) < 8;
         const clearAndTired = !o.pressured && range > 12 && o.energy < 0.45;
         if (atPost || clearAndTired) {
@@ -181,15 +183,16 @@ export function planTactic(
     if (!front||profileRules) return choose('hold', 'Cover until relief arrives', x, z);
   }
   if (
-    reliefCandidate &&
-    profileRules &&
+    localRelief &&
     a.task === 'relieve' &&
     linked &&
     !v.urgent &&
     s.groups[a.partner].field!.order.task === 'rally' &&
+    s.groups[a.partner].field!.order.partner === f.index &&
     !s.groups[a.partner].field!.handedOver &&
     replacementReady(w, s, f.index)
   ) {
+    // The partner may have moved since dispatch. Aim just behind its current line.
     const tx = partner.centroidX;
     const tz = clamp(partner.centroidZ + home * 4, zone.z - zone.radius * 0.88, zone.z + zone.radius * 0.88);
     const atRelief = distToPartner < 11.5 || distance2(x - a.x, z - a.z) < 7.5;
@@ -227,9 +230,31 @@ export function planTactic(
   if (role) return role;
   const warned = o.pressured || o.warned || !!(front?.firing && range < 50);
   const mounted = !!g.contact?.seen && g.contact.mounted && range < Math.max(20, f.depth * 0.65 + 9);
+  const recoveryRules = usesGuardRecovery(m.commandRules);
+  const needsRecover =
+    !v.urgent &&
+    (v.stress > behavior.resolve + (recentlyCovered ? 0.29 : 0.18) ||
+      o.energy < 0.17 ||
+      (f.morale < -3 && v.stress > 0.2));
+  const closeMelee =
+    recoveryRules &&
+    g.intent === 'contest' &&
+    range < Math.max(12, f.depth * 0.6 + 5) &&
+    tick - g.since < 55;
   const braceContact =
-    profileRules && method === 'brace' && e.panel && !!front && range < Math.max(24, f.depth * 0.7 + 12);
+    profileRules &&
+    method === 'brace' &&
+    e.panel &&
+    !!front &&
+    range < Math.max(24, f.depth * 0.7 + 12);
+  const recoverBlocksGuard =
+    recoveryRules &&
+    (needsRecover || (g.intent === 'recover' && v.stress > behavior.resolve * 0.85)) &&
+    !(mounted && range < f.depth * 0.55 + 6);
+  const meleeBlocksGuard = closeMelee && !mounted;
   if (
+    !recoverBlocksGuard &&
+    !meleeBlocksGuard &&
     legal(o, 'guard') &&
     (warned || mounted || braceContact) &&
     (method === 'brace' ||
@@ -247,12 +272,7 @@ export function planTactic(
     );
   }
   if (!g.released) return choose('hold', 'Respond in place while held in reserve', x, z);
-  if (
-    !v.urgent &&
-    (v.stress > behavior.resolve + (recentlyCovered ? 0.29 : 0.18) ||
-      o.energy < 0.17 ||
-      (f.morale < -3 && v.stress > 0.2))
-  ) {
+  if (needsRecover) {
     // Rest is a stationary leg, distinct from yielding under pressure.
     // Walking home every review costs energy until the map boundary stops
     // the group. Retain its anchor and facing so the slots can settle.

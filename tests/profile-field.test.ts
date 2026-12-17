@@ -7,7 +7,7 @@ import { loadGame } from '../apps/web/src/battleSetup.js';
 import { fairGeneralView } from '../packages/simulation-core/src/v3/generalView.js';
 import { chainBoard } from '../packages/simulation-core/src/v3/chain/board.js';
 import { directivesFor } from '../packages/simulation-core/src/v3/chain/general.js';
-import { travel } from '../packages/simulation-core/src/v3/chain/staff.js';
+import { breakCommitment, travel } from '../packages/simulation-core/src/v3/chain/staff.js';
 import { listing } from '../tools/profiles/listing.js';
 
 describe('Shared field corrections, scoped to profiles-v1', () => {
@@ -78,4 +78,19 @@ describe('Staff constraints', () => {
     for (const profile of PROFILE_MODES)
       expect(directivesFor({ ...b, profile }).every((d) => !d.transfers.length)).toBe(true);
   });
+});
+
+it('links an early about-face to the recipients of a change rather than unrelated fatigue', () => {
+  const game = loadGame('v3_contested_ridge')!,
+    w = new BattleSimulation(game, false);
+  const b = chainBoard(w, w.mission!.current, fairGeneralView(w, 0));
+  const u = b.units.find((u) => u.role === 'relay')!;
+  const closing = { urgent: true, atRisk: true, winning: false, exposed: false, peril: false };
+  expect(breakCommitment('protect', [u], closing)).toBe(false);
+  expect(breakCommitment('protect', [u], { ...closing, lossSource: b.units[0].index })).toBe(false);
+  expect(breakCommitment('protect', [u], { ...closing, lossSource: u.index })).toBe(true);
+  expect(breakCommitment('protect', [u], { ...closing, exposed: true })).toBe(true);
+  expect(breakCommitment('press', [u], closing)).toBe(true);
+  expect(breakCommitment('protect', [{ ...u, energy: 0.26 }], closing)).toBe(true);
+  expect(breakCommitment('protect', [{ ...u, stalled: true }], closing)).toBe(true);
 });

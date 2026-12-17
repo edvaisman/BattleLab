@@ -9,6 +9,7 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 import { digestState } from '@battlelab/simulation-core';
 import {
   PROFILE_MODES,
+  PROFILE_RULES,
   profileGame,
   RULES_REVISION,
   type ProfileMode,
@@ -25,7 +26,7 @@ export function schedule(phase: Phase): ScenarioV1[] {
   function add(id: string, seed: number, pair?: Pair) {
     const board = profileGame(id, seed)!;
     if (pair) board.mission!.generals = pair;
-    assert(board.mission!.commandRules === 'profiles-v1' && board.mission!.revision === RULES_REVISION);
+    assert(board.mission!.commandRules === PROFILE_RULES && board.mission!.revision === RULES_REVISION);
     result.push(board);
   }
   if (phase === 'transfer') {
@@ -100,7 +101,7 @@ export function run() {
   assert(Number.isInteger(worker) && Number.isInteger(workers) && worker >= 0 && worker < workers);
   const version = {
     source: values.version,
-    field: 'profiles-v1',
+    field: PROFILE_RULES,
     rules: RULES_REVISION,
     sha256: rulesKey(),
     profiles: PROFILE_MODES,

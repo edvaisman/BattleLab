@@ -1,7 +1,7 @@
 import { generalPreferences } from '@battlelab/scenario-schema';
 import { tacticsFor } from './commander.js';
 import { distance2 } from '../numeric.js';
-import { active, canTransfer, free, label, postFor } from './board.js';
+import { active, arrivalWindow, canTransfer, free, label, postFor } from './board.js';
 import type { Board, DirectivePlan, Formation, Transfer } from './types.js';
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
@@ -9,6 +9,33 @@ const strength = (u: Formation) =>
   u.people * (0.38 + 0.3 * u.energy + 0.32 * u.cohesion) * (1 - clamp(u.stress));
 const total = (units: Formation[]) => units.reduce((s, u) => s + strength(u), 0);
 const fresh = (u: Formation) => free(u) && u.energy > 0.22 && u.stress < 0.42;
+
+const tiredUnit = (u: Formation) => u.stress > 0.24 || u.energy < 0.3 || u.people < u.initial * 0.62;
+
+/** Interrupt a recent move for a change affecting its recipient. A shortage
+ * elsewhere is a reason to send support, not to turn a healthy line around.
+ * A closing clock favors the direction that can still win or save ground. */
+export function breakCommitment(
+  to: 'press' | 'protect',
+  reversing: Formation[],
+  situation: {
+    urgent: boolean;
+    atRisk: boolean;
+    winning: boolean;
+    exposed: boolean;
+    peril: boolean;
+    lossSource?: number;
+  },
+) {
+  const { urgent, atRisk, winning, exposed, peril, lossSource } = situation;
+  if (reversing.some((u) => u.stalled)) return true;
+  if (to === 'press') return (atRisk && !peril) || (urgent && !winning && !exposed);
+  return (
+    (urgent && winning) ||
+    exposed ||
+    reversing.some((u) => u.index === lossSource || u.energy < 0.3 || u.stress > 0.24)
+  );
+}
 
 /** Public geometry and the moving formation's own condition only.
  * The estimate is for useful ground near the sector, not its center. It
@@ -48,7 +75,7 @@ export function staffPlans(b: Board, transfer: (u: Formation, to: number) => Tra
   const plans: DirectivePlan[] = [
     { id: 'continue', focus: -1, transfers: [], goal: 'Keep the current assignments', score: 6 },
   ];
-  const horizon = Math.min(v.remaining, v.contest?.arrivalWindow ?? v.remaining);
+  const horizon = arrivalWindow(b);
   if (!b.movable || horizon <= 0 || !v.zones.length) return plans;
   const field = units.filter(active);
   const local = Array.from({ length: sectors }, (_, i) => field.filter((u) => u.sector === i));
@@ -116,7 +143,7 @@ export function staffPlans(b: Board, transfer: (u: Formation, to: number) => Tra
     const mobile = team.some((u) => u.mounted && fresh(u));
     const accessible = team.some((u) => fresh(u) && travel(b, u, slot).ticks + 80 < horizon);
     const thin = clamp(1 - total(team) / average);
-    const tired = team.some((u) => u.stress > 0.24 || u.energy < 0.3 || u.people < u.initial * 0.62);
+    const tired = team.some(tiredUnit);
     const blocked = team.some((u) => u.stalled);
     const underFire = !!report && ['losses', 'pressure', 'withdrawal', 'partner'].includes(report.cause);
     const exposed = !supported && (attention || underFire);
@@ -129,7 +156,19 @@ export function staffPlans(b: Board, transfer: (u: Formation, to: number) => Tra
     // stance only for a material change or after the commitment interval.
     const reversal = (to: 'press' | 'protect') => {
       const opposite = to === 'protect' ? 'press' : 'protect';
-      const early = open.some((u) => u.lastDuty === opposite && v.tick - u.lastAssigned < p.commitment);
+      const reversing = open.filter((u) => u.lastDuty === opposite && v.tick - u.lastAssigned < p.commitment);
+      const early = reversing.length > 0;
+      if (early && b.fieldRevision) {
+        const interrupt = breakCommitment(to, reversing, {
+          urgent,
+          atRisk,
+          winning,
+          exposed,
+          peril: !!peril,
+          lossSource: report?.cause === 'losses' ? report.source : undefined,
+        });
+        return interrupt ? 0 : 100;
+      }
       if (!early || urgent || blocked) return 0;
       if (to === 'press') return atRisk && !peril ? 0 : 58;
       return exposed || tired || report?.cause === 'losses' ? 0 : 58;

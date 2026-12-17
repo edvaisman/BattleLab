@@ -1,4 +1,4 @@
-import { isProfile, type ProfileMode, type Profile } from '@battlelab/scenario-schema';
+import { isProfile, type ProfileMode, type ProfileRules, type Profile } from '@battlelab/scenario-schema';
 import type { PlannedAssignment, GeneralRecipientRecord } from '../armyGeneral.js';
 import type { Situation } from '../fieldState.js';
 import type { GeneralView } from '../generalView.js';
@@ -75,6 +75,8 @@ export type Formation = Extract<GeneralView['groups'][number], { relation: 'own'
 export interface Board {
   /** Only this side's active, versioned General. */
   profile?: ProfileMode;
+  /** Shared timing and course-change rules. Omitted on older command games. */
+  fieldRevision?: Exclude<ProfileRules, 'profiles-v1'>;
   contact?: { observed: number; received: number; source: number; engaged: boolean };
   v: GeneralView;
   units: Formation[];

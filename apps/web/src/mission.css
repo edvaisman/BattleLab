@@ -665,3 +665,16 @@
 #mission-panel #m-issuer {
   color: #f3d5a1;
 }
+
+#mission-panel #m-chain .chain-receipts {
+  border-inline-start: 2px solid #9bb7cb;
+  padding-inline-start: 8px;
+  color: #c7dfea;
+  overflow-wrap: anywhere;
+}
+#mission-panel #m-chain .chain-status {
+  color: #b7d8d2;
+  border-top: 1px solid #465564;
+  margin-top: 4px;
+  padding-top: 4px;
+}

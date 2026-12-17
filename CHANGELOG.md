@@ -4,6 +4,16 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- In new profile games a fresh unit approaches its tired partner, who covers until support arrives and recovers locally when safe. Shield troops can finish close fighting and recovery. Retired partners leave the order immediately. Commanders check real movement and actions before declaring a route blocked. Earlier field IDs retain their own behavior.
+
+- Added an offline review of all 80 General matchups and six transfer trials, including replay setup, legal contacts, actual dispatches and measured movement. Added uniform sampling of the five frozen profiles to the existing offline learner.
+
+- Added opt-in [formation progress reports](docs/reviews/v3-formation-progress.md) for command games. Groups that are actively fighting or waiting in a queue no longer spend that time reporting a blocked path. Genuine stalls reach the General and trigger another route check. Saved games keep their field version.
+
+- Kept a fresh formation from reversing early on a neighbor's fatigue alone. The command panel now shows recipients, order age, release status, failed progress and the separation between an incumbent and its relief.
+
+- Fixed army-order-dependent starting offsets, review slots and route timing for continuous missions on field revision `profiles-v2`. The earlier profile rules remain readable. Staff time incoming support against the public capture or denial clock.
+
 - Added five optional General profiles, separate choices for both armies, a swap button and a mixed-force review field. Preferences rank permitted plans based on friendly capabilities, delivered reports and the public objective clock. Integrated Gemini's Contested Ridge and crossing, with separate behavior for braced shield ranks, bow support, mounted skirmishing and heavy cavalry. The front waits for a fit replacement in position before giving up a scoring post. Versioned the changes to mixed-cell observation and exact overlap resolution.
 
 - Added **Neural v1 · Reports only** as an optional General for either side. Mission shows the preferred plan, alternative and accepted changes. Neural play runs locally and retains player locks, replay and checkpoint recovery. Existing games keep their selected controllers.

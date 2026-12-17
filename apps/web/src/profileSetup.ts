@@ -2,6 +2,7 @@ import {
   generalLabels,
   isProfile,
   PROFILE_MODES,
+  PROFILE_RULES,
   type GeneralMode,
   type Mission,
 } from '@battlelab/scenario-schema';
@@ -26,7 +27,7 @@ export function setGenerals(m: Mission, a: GeneralMode, b: GeneralMode) {
   }
   if (a === 'legacy' && b === 'legacy') delete m.generals;
   else m.generals = [a, b];
-  if (isProfile(a) || isProfile(b)) m.commandRules = 'profiles-v1';
+  if (isProfile(a) || isProfile(b)) m.commandRules ??= PROFILE_RULES;
 }
 
 export function aliasLabel(mode: string) {

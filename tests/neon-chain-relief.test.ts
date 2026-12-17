@@ -1,190 +1,117 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { profileGame } from '@battlelab/scenario-schema';
+import { describe, expect, it } from 'vitest';
+import { PROFILE_RULES, profileGame, type ProfileRules } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
-import {
-  refreshLinks,
-  setReliefCandidate,
-} from '../packages/simulation-core/src/v3/chain/coordination.js';
+import { refreshLinks } from '../packages/simulation-core/src/v3/chain/coordination.js';
+import { planTactic } from '../packages/simulation-core/src/v3/tactics.js';
+import { mockObservation } from './profile-observation.js';
 
-interface TracePair {
-  old: number;
-  relief: number;
-  start: number;
-  startDist: number;
-  near: number;
-  first?: number;
-  end?: number;
-  reliefMovedM: number;
-  oldEnergyStart: number;
-  oldEnergyPeakAfter: number | null;
-  oldEnergyEnd: number;
-  oldStressStart: number;
-  oldStressEnd: number;
-  incumbentCoveredTicks: number;
-  lossOfContactTicks: number;
+// Exercise the two sides of a real field order separately. The full matched
+// Ridge games, including the unchanged old cases, use tools/neon-chain-relief.
+function pair(rule: ProfileRules = PROFILE_RULES) {
+  const board = profileGame('v3_contested_ridge', 18100002)!;
+  board.mission!.commandRules = rule;
+  const w = new BattleSimulation(board, false);
+  const s = w.mission!.current,
+    m = w.mission!.spec;
+  const [old, relief] = w.formations.filter(
+    (f) => f.armyId === 0 && s.groups[f.index].profile.role === 'block',
+  );
+  const g = s.groups[old.index],
+    r = s.groups[relief.index],
+    v = g.field!,
+    p = r.field!;
+  const issuer = { slot: 0, duty: 'protect', tactic: 'rotate' } as const;
+  g.released = r.released = true;
+  g.intent = r.intent = 'join';
+  v.order = {
+    task: 'rally',
+    partner: relief.index,
+    issuer,
+    tick: 0,
+    x: 0,
+    z: 15,
+    reason: 'Rotate',
+    method: 'rest',
+  };
+  p.order = { task: 'relieve', partner: old.index, issuer, tick: 0, x: 0, z: 4, reason: 'Relieve the front' };
+  r.goalX = 0;
+  r.goalZ = 4;
+  old.centroidX = old.centroidZ = 0;
+  old.avgStamina = 0.26;
+  relief.centroidX = 36;
+  relief.centroidZ = 2;
+  relief.cohesion = 0.9;
+  relief.avgStamina = 0.8;
+  v.inside = 40;
+  p.inside = 20;
+  const react = (incoming: boolean, pressured = false) => {
+    const f = incoming ? relief : old;
+    return planTactic(w, s, m, f, mockObservation(w, f.index, { pressured }));
+  };
+  return { w, s, g, r, v, p, old, relief, react };
 }
 
-async function traceRelief(scenarioId: 'v3_contested_ridge' | 'v3_mixed_crossing', seed: number, swap: boolean, candidate: boolean) {
-  setReliefCandidate(candidate);
-  const board = profileGame(scenarioId, seed)!;
-  if (swap) board.mission!.generals!.reverse();
-  const w = new BattleSimulation(board, false);
-  const s = w.mission!.current;
-  const active = new Map<number, TracePair & { rx0: number; rz0: number }>();
-  const finished: TracePair[] = [];
-
-  while (w.winnerArmyId < 0 && w.tick < board.mission!.seconds * 20) {
-    w.step();
-    if (w.tick % 400 === 0) await new Promise((r) => setImmediate(r));
-    for (const f of w.formations) {
-      const i = f.index,
-        g = s.groups[i],
-        v = g.field!,
-        o = v.order;
-      const earlier = active.get(i);
-      if (earlier && (o.tick !== earlier.start || o.task !== 'rally' || o.partner !== earlier.relief)) {
-        earlier.end = w.tick;
-        earlier.oldEnergyEnd = f.avgStamina;
-        earlier.oldStressEnd = v.stress;
-        const { rx0, rz0, ...clean } = earlier;
-        finished.push(clean);
-        active.delete(i);
-      }
-      if (o.task !== 'rally' || !o.issuer || o.partner < 0) continue;
-      const j = o.partner,
-        p = w.formations[j];
-      const d = Math.hypot(p.centroidX - f.centroidX, p.centroidZ - f.centroidZ);
-      if (!active.has(i)) {
-        active.set(i, {
-          old: i,
-          relief: j,
-          start: o.tick,
-          startDist: d,
-          near: d,
-          reliefMovedM: 0,
-          oldEnergyStart: f.avgStamina,
-          oldEnergyPeakAfter: null,
-          oldEnergyEnd: f.avgStamina,
-          oldStressStart: v.stress,
-          oldStressEnd: v.stress,
-          incumbentCoveredTicks: 0,
-          lossOfContactTicks: 0,
-          rx0: p.centroidX,
-          rz0: p.centroidZ,
-        });
-      }
-      const rec = active.get(i)!;
-      rec.near = Math.min(rec.near, d);
-      rec.reliefMovedM = Math.max(rec.reliefMovedM, Math.hypot(p.centroidX - rec.rx0, p.centroidZ - rec.rz0));
-      if (!v.handedOver) {
-        if (v.inside > 0 || g.intent === 'guard' || g.intent === 'hold' || g.intent === 'contest') {
-          rec.incumbentCoveredTicks++;
-        } else {
-          rec.lossOfContactTicks++;
-        }
-      } else {
-        if (rec.first === undefined) rec.first = w.tick;
-        rec.oldEnergyPeakAfter = Math.max(rec.oldEnergyPeakAfter ?? 0, f.avgStamina);
+describe('Gemini relief approach, readiness and local recovery', () => {
+  it('walks to the incumbent and keeps the old field independent even in the same process', () => {
+    const before = pair('profiles-v3'),
+      after = pair();
+    for (const x of [after, before, after]) {
+      const leg = x.react(true);
+      if (x === before) expect(leg.reason).not.toMatch(/^Move to relieve/);
+      else {
+        expect(leg.order).toBe('join');
+        expect(leg.reason).toMatch(/^Move to relieve/);
+        expect(Math.hypot(leg.leg.x - x.old.centroidX, leg.leg.z - x.old.centroidZ)).toBeLessThan(8);
       }
     }
-  }
-  return {
-    tick: w.tick,
-    winner: w.winnerArmyId,
-    score: [...s.score.controlTicks!],
-    digest: w.getStateDigest(),
-    pairs: finished,
-  };
-}
-
-describe('neon-chain-relief', () => {
-  afterEach(() => {
-    setReliefCandidate(false);
   });
-
-  it('reproduces the 52295ed baseline on Ridge 18100000 and demonstrates candidate recovery', async () => {
-    const base = await traceRelief('v3_contested_ridge', 18100000, false, false);
-    expect(base.digest).toBe('944f0e5a5a5caa6f');
-    expect(base.pairs.length).toBe(2);
-    // Immediate handover at 2620 drains stamina in baseline
-    expect(base.pairs[0].first).toBe(2620);
-    expect(base.pairs[0].oldEnergyEnd).toBeLessThan(0.2);
-    // Tick 4220 pair stays > 20 m apart without handover in baseline
-    expect(base.pairs[1].start).toBe(4220);
-    expect(base.pairs[1].first).toBeUndefined();
-    expect(base.pairs[1].near).toBeGreaterThan(20);
-
-    const cand = await traceRelief('v3_contested_ridge', 18100000, false, true);
-    expect(cand.pairs[0].first).toBe(2620);
-    expect(cand.pairs[0].oldEnergyPeakAfter!).toBeGreaterThan(0.5);
-    expect(cand.pairs[0].oldEnergyEnd).toBeGreaterThan(0.45);
-  }, 120_000);
-
-  it('completes a physical travel handover under pressure on Ridge 18100002 --swap', async () => {
-    const base = await traceRelief('v3_contested_ridge', 18100002, true, false);
-    expect(base.digest).toBe('a9a23eeaafd61f55');
-    expect(base.pairs[0].first).toBeUndefined();
-    expect(base.pairs[0].near).toBeGreaterThan(12);
-
-    const cand = await traceRelief('v3_contested_ridge', 18100002, true, true);
-    expect(cand.pairs.length).toBe(1);
-    expect(cand.pairs[0].startDist).toBeGreaterThan(12);
-    expect(cand.pairs[0].first).toBeDefined();
-    expect(cand.pairs[0].first!).toBeGreaterThan(cand.pairs[0].start);
-    expect(cand.pairs[0].near).toBeLessThan(12);
-    expect(cand.pairs[0].reliefMovedM).toBeGreaterThan(10);
-    expect(cand.pairs[0].lossOfContactTicks).toBe(0);
-    expect(cand.pairs[0].oldStressEnd).toBeLessThan(0.05);
-  }, 120_000);
-
-  it('preserves matched null reproducibility when no relief is ordered (Ridge 18100001)', async () => {
-    const base = await traceRelief('v3_contested_ridge', 18100001, false, false);
-    const cand = await traceRelief('v3_contested_ridge', 18100001, false, true);
-    expect(base.pairs).toHaveLength(0);
-    expect(cand.pairs).toHaveLength(0);
-    expect(cand.digest).toBe(base.digest);
-    expect(base.digest).toBe('d5b380aecc9e4c74');
-  }, 120_000);
-
-  it('preserves safe holding on an unreachable 66m relief pair (executable failure case, Ridge 18100001 --swap)', async () => {
-    const cand = await traceRelief('v3_contested_ridge', 18100001, true, true);
-    expect(cand.pairs.length).toBeGreaterThanOrEqual(1);
-    const farPair = cand.pairs[0];
-    expect(farPair.startDist).toBeGreaterThan(60);
-    expect(farPair.first).toBeUndefined();
-    expect(farPair.incumbentCoveredTicks).toBeGreaterThan(300);
-    expect(farPair.lossOfContactTicks).toBe(0);
-  }, 120_000);
-
-  it('handles lock/release interruption safely without prematurely releasing the incumbent', async () => {
-    setReliefCandidate(true);
-    const board = profileGame('v3_contested_ridge', 18100002)!;
-    board.mission!.generals!.reverse();
-    const w = new BattleSimulation(board, false);
-    const s = w.mission!.current;
-    // Step until tick 5220 when (old=12, relief=18) relief order is active and not yet handed over
-    while (w.tick < 5225 && w.winnerArmyId < 0) { w.step(); if (w.tick % 400 === 0) await new Promise((r) => setImmediate(r)); }
-    const oldGroup = s.groups[12];
-    const relGroup = s.groups[18];
-    expect(oldGroup.field!.order.task).toBe('rally');
-    expect(oldGroup.field!.order.partner).toBe(18);
-    expect(oldGroup.field!.handedOver).toBe(false);
-
-    // Simulate player lock / partner unavailability interrupting the replacement before arrival
-    relGroup.released = false;
+  it('covers a distant formation for as long as it cannot reach the line', () => {
+    const { v, relief, react } = pair();
+    relief.centroidX = 66;
+    expect(react(false).order).toBe('hold');
+    expect(v.handedOver).toBe(false);
+  });
+  it('rests near the handover after the replacement arrives ready', () => {
+    const { relief, p, v, old, react } = pair();
+    relief.centroidX = 6;
+    p.inside = 0;
+    react(false);
+    expect(v.handedOver).toBe(false);
+    p.inside = 20;
+    relief.avgStamina = 0.2;
+    react(false);
+    expect(v.handedOver).toBe(false);
+    relief.avgStamina = 0.8;
+    const rest = react(false);
+    expect(v.handedOver).toBe(true);
+    expect(rest.order).toBe('recover');
+    expect([rest.leg.x, rest.leg.z]).toEqual([old.centroidX, old.centroidZ]);
+    expect(react(true).reason).not.toMatch(/^Move to relieve/);
+  });
+  it('honors a player takeover before the replacement arrives', () => {
+    const { w, s, v, r, react } = pair();
+    r.lock = 'hold';
     refreshLinks(w, s);
-
-    expect(oldGroup.field!.handedOver).toBe(false);
-    expect(oldGroup.field!.order.task).toBe('secure');
-    expect(oldGroup.field!.order.partner).toBe(-1);
-    expect(oldGroup.field!.order.reason).toContain('Relief interrupted');
-  }, 120_000);
-
-  it('runs cleanly on constrained crossing (v3_mixed_crossing 18100000) under both baseline and candidate', async () => {
-    const base = await traceRelief('v3_mixed_crossing', 18100000, false, false);
-    const cand = await traceRelief('v3_mixed_crossing', 18100000, false, true);
-    expect(base.winner).toBeGreaterThanOrEqual(0);
-    expect(cand.winner).toBe(base.winner);
-    expect(cand.digest).toBe(base.digest);
-  }, 120_000);
+    expect(r.lock).toBe('hold');
+    expect(v.order).toMatchObject({ task: 'secure', partner: -1 });
+    react(false);
+    expect(v.handedOver).toBe(false);
+  });
+  it('does not pursue a broken link or abandon a pinned close fight', () => {
+    const { p, v, react } = pair();
+    p.front = { x: 35, z: 3, distance: 2, span: 9, count: 8, firing: true };
+    p.stress = 0.3;
+    expect(react(true, true).reason).not.toMatch(/^Move to relieve/);
+    p.stress = 0;
+    v.order.partner = -1;
+    expect(react(true).reason).not.toMatch(/^Move to relieve/);
+  });
+  it('moves back toward its supporting position when the front is still under pressure', () => {
+    const { relief, v, react } = pair();
+    relief.centroidX = 4;
+    const step = react(false, true);
+    expect(v.handedOver).toBe(true);
+    expect(step.order).toBe('join');
+    expect(step.leg.z).toBe(v.order.z);
+  });
 });

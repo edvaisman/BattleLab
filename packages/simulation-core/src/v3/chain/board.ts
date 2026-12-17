@@ -1,4 +1,4 @@
-import { UNIT_CATALOG, isProfile } from '@battlelab/scenario-schema';
+import { UNIT_CATALOG, isProfile, revisedProfileField } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../../BattleSimulation.js';
 import { ready } from '../assignment.js';
 import type { GeneralView } from '../generalView.js';
@@ -75,6 +75,8 @@ export function chainBoard(
   const board: Board = { v, units, sectors, multiple, movable };
   if (isProfile(mode)) {
     board.profile = mode;
+    const revision = w.scenario.mission?.commandRules;
+    if (revisedProfileField(revision)) board.fieldRevision = revision;
     // The detached view authorizes this sighting. Never follow its contact
     // back to a target or consult a report still in transit.
     const report = s.reports[v.side];
@@ -92,6 +94,23 @@ export function chainBoard(
     }
   }
   return board;
+}
+
+/** The public clock sets the last useful arrival. At a banner only side A
+ * captures by continuous possession. A defender can still deny at time. */
+export function arrivalWindow(b: Board) {
+  const { v } = b;
+  if (!b.fieldRevision || v.contest || (v.kind !== 'hold' && v.kind !== 'control'))
+    return Math.min(v.remaining, v.contest?.arrivalWindow ?? v.remaining);
+  const defending = v.kind === 'hold' && v.side === 1;
+  const secure = v.leader === 'own' && !defending;
+  const threatened = v.leader === 'other' && (defending || v.kind === 'control');
+  const toCapture = v.requiredTicks - v.heldTicks;
+  const last = defending || secure ? v.remaining : v.remaining - v.requiredTicks;
+  // When denying an imminent capture a timely intervention still matters
+  // even if there is no longer time to start a full capture of our own.
+  if (threatened || secure) return Math.max(0, Math.min(v.remaining, toCapture));
+  return Math.max(0, last);
 }
 
 export const active = (u: Formation) => u.available && !u.heldBack;

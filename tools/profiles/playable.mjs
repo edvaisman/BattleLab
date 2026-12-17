@@ -100,10 +100,20 @@ for (const engine of [chromium, webkit]) {
           return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
         });
         const rows = [];
+        // Multiple reads of an unrefreshed HUD are a single observation.
+        // Include wall time so slow software rendering stays visible.
         for (let i = 0; i < (once ? 2 : 12); i++) {
-          await p.waitForTimeout(650);
+          const last = rows.at(-1);
+          if (last) {
+            await p.waitForTimeout(650);
+            await p.waitForFunction(
+              (tick) => document.getElementById('rewind-slider').valueAsNumber > tick,
+              last.tick,
+            );
+          }
           rows.push(await samples(p));
         }
+        assert.equal(new Set(rows.map((r) => r.tick)).size, rows.length);
         if (note) await p.screenshot({ path: note + '-' + id + '-field.png' });
         console.log(
           JSON.stringify({

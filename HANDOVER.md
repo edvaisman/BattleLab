@@ -1,10 +1,20 @@
 # BattleLab handover
 
+## Combined field · 17 December 2026
+
+Field `profiles-v4` combines #135 local relief, #136 movement evidence and #137 shield recovery and partner cleanup. Each change affects all five profiles. The old preview, stable scheduling, guard-only and movement-only fields are selectable by saved setup. Gemini’s raw candidate was verified on its starter before integration. The test switch is now local to the field version so separate simulations cannot affect one another. Use `tools/neon-chain-relief/run.ts --candidate` for the combined field. The independent replay checker follows a relieved unit for another 200 ticks even if it is retasked. Compare its recorded assignment before attributing any stamina change to the relief order.
+
+## Formation progress · 17 December 2026
+
+`feat/astra-objective-execution` stacks on #132 at `1f4539c`. Use `?mission=v3_contested_ridge&field=profiles-motion-v1` and inspect **Mission → Groups**. The [field comparison and reproduction steps](docs/reviews/v3-formation-progress.md) cover the Ridge, Mixed Crossing and Banner 250, including seat swaps. The catalog test now follows per-army spawn order where the game does. Existing links, the league and published builds retain their own field versions. Keep the queue and movement evidence separate from General strength claims. This branch does not change Gemini's commander or tactical planner files.
+
 ## General profiles · 17 December 2026
 
 Use [draft #132](https://github.com/edvaisman/BattleLab/pull/132), stacked on #119 at `88b37b4`. The owner review is provisional. `pnpm v3:build` selects the existing setup screen. Open The Contested Ridge with Daring and Disciplined and press Go to watch. Swap Generals keeps both armies in place. Choose Lead before Go to issue player orders. The profile preferences run in the existing rules hierarchy with versioned sight and overlap fixes. Keep the old Fair and neural-v1 comparisons on their original field.
 
-The [qualification protocol](benchmarks/v3/profiles/protocol.md) names the seeds and gates. Gemini supplied the mixed worlds and role execution in Neon bundle 129 (tip `12aa438`, distinct from the owner's plan PR). Drafts #133 and #134 preserve that code and the shared review corrections. Use `contested.ts` and the gated field tactics together. Retain the `fe8fcc8` preview for comparison only. Its six games split 3–3 on an earlier layout. None count toward qualification. Do not publish this review over the released game.
+The [qualification protocol](benchmarks/v3/profiles/protocol.md) names the seeds and gates. Gemini supplied the mixed worlds and role execution in Neon bundle 129 (tip `12aa438`, distinct from the owner's plan PR). Drafts #133 and #134 preserve that code and the shared review corrections. Use `contested.ts` and the gated field tactics together. Retain the `fe8fcc8` preview for comparison only. Its six games split 3–3 on an earlier layout. None count toward qualification. The owner authorized the private Sites playtest and retained the public release. Sites version 8 at `52295ed` is archived as the first integrated preview. `profiles-v2` extends paired scheduling to the Banner. Use the new revision for qualification. See #135 for Gemini's separate relief candidate.
+
+See [the verified first complete trial](benchmarks/v3/profiles/README.md) for all 86 results, receipts, recovery checks and portable games from Sites version 9. The completed round robin exposed poor relief and false reports of stalled groups. Keep that field available to replay the originals. Integrate #135, #136 and #137 before repeating affected matches. Only the two specified seed pairs passed the complete ordinary exchange test.
 
 ## Neural General · 17 December 2026
 

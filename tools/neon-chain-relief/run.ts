@@ -2,12 +2,9 @@
  * Default runs the 52295ed baseline; pass --candidate to test the gated relief
  * rendezvous & recovery candidate, --swap to swap generals, --crossing for
  * v3_mixed_crossing. */
-import { profileGame } from '@battlelab/scenario-schema';
+import { PROFILE_RULES, profileGame } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
-import {
-  replacementReady,
-  setReliefCandidate,
-} from '../../packages/simulation-core/src/v3/chain/coordination.js';
+import { replacementReady } from '../../packages/simulation-core/src/v3/chain/coordination.js';
 import assert from 'node:assert/strict';
 
 interface ReliefRecord {
@@ -52,8 +49,8 @@ const candidate = args.includes('--candidate');
 const crossing = args.includes('--crossing');
 const scenarioId = crossing ? 'v3_mixed_crossing' : 'v3_contested_ridge';
 
-setReliefCandidate(candidate);
 const board = profileGame(scenarioId, seed)!;
+board.mission!.commandRules = candidate ? PROFILE_RULES : 'profiles-v1';
 if (swap) board.mission!.generals!.reverse();
 const w = new BattleSimulation(board, false),
   s = w.mission!.current;
@@ -80,13 +77,14 @@ while (w.winnerArmyId < 0 && w.tick < board.mission!.seconds * 20) {
       const interrupted =
         !earlier.first &&
         (o.reason.includes('Relief interrupted') || !replacementReady(w, s, earlier.relief));
-      earlier.outcome = earlier.first !== undefined
-        ? earlier.alreadyThere
-          ? 'handed_over_already_there'
-          : 'handed_over_after_travel'
-        : interrupted
-          ? 'interrupted_partner'
-          : 'superseded_unreachable';
+      earlier.outcome =
+        earlier.first !== undefined
+          ? earlier.alreadyThere
+            ? 'handed_over_already_there'
+            : 'handed_over_after_travel'
+          : interrupted
+            ? 'interrupted_partner'
+            : 'superseded_unreachable';
       console.log(JSON.stringify(stripInternal(earlier)));
       pairs.delete(i);
     }
@@ -148,6 +146,7 @@ console.log(
   JSON.stringify({
     scenario: scenarioId,
     candidate,
+    field: board.mission!.commandRules,
     seed,
     modes: board.mission!.generals,
     unfinished: [...pairs.values()].map(stripInternal),
@@ -156,4 +155,3 @@ console.log(
     digest: w.getStateDigest(),
   }),
 );
-setReliefCandidate(false);
