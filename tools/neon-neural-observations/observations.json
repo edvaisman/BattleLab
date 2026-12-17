@@ -1,0 +1,902 @@
+{
+  "weightsSha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+  "seed": 15000000,
+  "boardPeople": {
+    "neon_salt_plain_standard": 80,
+    "v3_district": 2000
+  },
+  "reportLifecycle": [
+    {
+      "boardId": "neon_salt_plain_standard",
+      "side": 0,
+      "firstReviewTick": 20,
+      "expiryReviewTick": 320,
+      "cleanMatchesInTransit": true,
+      "deliveredChangesFeatures": true,
+      "deliveredChangesLogits": true,
+      "deliveredChangesMemory": true,
+      "expiredMatchesCleanAtBoundary": true,
+      "almostExpiredStillDelivered": true,
+      "clean": {
+        "side": 0,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate"
+        ],
+        "groupRowCount": 4,
+        "planRowCount": 4,
+        "featuresDigest": "5793dc0dd1cbbd8c",
+        "contextDigest": "a1c53d79d79a5924",
+        "groupsDigest": "693e7fd9974288bd",
+        "plansDigest": "e38acf0778fb49c9",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "6ae0a3ce8f201069",
+        "logitsDigest": "14133e71b4f7690b",
+        "chosenIndex": 0,
+        "chosenPlanId": "keep",
+        "chosenScore": 1.970878,
+        "acceptedRecipients": [],
+        "acceptedOrders": [],
+        "executedPlan": "keep"
+      },
+      "inTransit": {
+        "side": 0,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate"
+        ],
+        "groupRowCount": 4,
+        "planRowCount": 4,
+        "featuresDigest": "5793dc0dd1cbbd8c",
+        "contextDigest": "a1c53d79d79a5924",
+        "groupsDigest": "693e7fd9974288bd",
+        "plansDigest": "e38acf0778fb49c9",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "6ae0a3ce8f201069",
+        "logitsDigest": "14133e71b4f7690b",
+        "chosenIndex": 0,
+        "chosenPlanId": "keep",
+        "chosenScore": 1.970878,
+        "acceptedRecipients": [],
+        "acceptedOrders": [],
+        "executedPlan": "keep"
+      },
+      "delivered": {
+        "side": 0,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate"
+        ],
+        "groupRowCount": 4,
+        "planRowCount": 4,
+        "featuresDigest": "6939ba2554120111",
+        "contextDigest": "5adb9bbc3c827894",
+        "groupsDigest": "693e7fd9974288bd",
+        "plansDigest": "b2b41a566b2a8db2",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "0dea4f0d627bcdda",
+        "logitsDigest": "618b8c1fc2778c57",
+        "chosenIndex": 0,
+        "chosenPlanId": "keep",
+        "chosenScore": 1.902256,
+        "acceptedRecipients": [],
+        "acceptedOrders": [],
+        "executedPlan": "keep"
+      }
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "side": 1,
+      "firstReviewTick": 20,
+      "expiryReviewTick": 320,
+      "cleanMatchesInTransit": true,
+      "deliveredChangesFeatures": true,
+      "deliveredChangesLogits": true,
+      "deliveredChangesMemory": true,
+      "expiredMatchesCleanAtBoundary": true,
+      "almostExpiredStillDelivered": true,
+      "clean": {
+        "side": 1,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate"
+        ],
+        "groupRowCount": 4,
+        "planRowCount": 4,
+        "featuresDigest": "b8a2891dd708d035",
+        "contextDigest": "a1c53d79d79a5924",
+        "groupsDigest": "6c9cc6a61ee8dfc6",
+        "plansDigest": "e67a1f905c12faa6",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "a0cd08979d67c818",
+        "logitsDigest": "87e66faa201a5889",
+        "chosenIndex": 0,
+        "chosenPlanId": "keep",
+        "chosenScore": 1.970853,
+        "acceptedRecipients": [],
+        "acceptedOrders": [],
+        "executedPlan": "keep"
+      },
+      "inTransit": {
+        "side": 1,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate"
+        ],
+        "groupRowCount": 4,
+        "planRowCount": 4,
+        "featuresDigest": "b8a2891dd708d035",
+        "contextDigest": "a1c53d79d79a5924",
+        "groupsDigest": "6c9cc6a61ee8dfc6",
+        "plansDigest": "e67a1f905c12faa6",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "a0cd08979d67c818",
+        "logitsDigest": "87e66faa201a5889",
+        "chosenIndex": 0,
+        "chosenPlanId": "keep",
+        "chosenScore": 1.970853,
+        "acceptedRecipients": [],
+        "acceptedOrders": [],
+        "executedPlan": "keep"
+      },
+      "delivered": {
+        "side": 1,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate"
+        ],
+        "groupRowCount": 4,
+        "planRowCount": 4,
+        "featuresDigest": "369071b942f3de86",
+        "contextDigest": "5adb9bbc3c827894",
+        "groupsDigest": "6c9cc6a61ee8dfc6",
+        "plansDigest": "e65ddb89e4fbc8c9",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "3958f3364b52e3fc",
+        "logitsDigest": "3c40584426a0285f",
+        "chosenIndex": 0,
+        "chosenPlanId": "keep",
+        "chosenScore": 1.902238,
+        "acceptedRecipients": [],
+        "acceptedOrders": [],
+        "executedPlan": "keep"
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "side": 0,
+      "firstReviewTick": 20,
+      "expiryReviewTick": 620,
+      "cleanMatchesInTransit": true,
+      "deliveredChangesFeatures": true,
+      "deliveredChangesLogits": true,
+      "deliveredChangesMemory": true,
+      "expiredMatchesCleanAtBoundary": true,
+      "almostExpiredStillDelivered": true,
+      "clean": {
+        "side": 0,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate",
+          "reinforce"
+        ],
+        "groupRowCount": 20,
+        "planRowCount": 5,
+        "featuresDigest": "29e46fa32b60f845",
+        "contextDigest": "6ffdb52398b06dbd",
+        "groupsDigest": "0fc7bf451c7bd289",
+        "plansDigest": "71aae88b1fdb5e16",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "c8c12c36ade3b6a2",
+        "logitsDigest": "7d9e91af43fafe5c",
+        "chosenIndex": 4,
+        "chosenPlanId": "reinforce",
+        "chosenScore": 2.495878,
+        "acceptedRecipients": [
+          "side0_17",
+          "side0_18",
+          "side0_19",
+          "side0_20"
+        ],
+        "acceptedOrders": [
+          [
+            "side0_17",
+            "secure",
+            2,
+            66,
+            8,
+            ""
+          ],
+          [
+            "side0_18",
+            "secure",
+            1,
+            -54,
+            8,
+            ""
+          ],
+          [
+            "side0_19",
+            "secure",
+            3,
+            126,
+            8,
+            ""
+          ],
+          [
+            "side0_20",
+            "secure",
+            0,
+            -114,
+            8,
+            ""
+          ]
+        ],
+        "executedPlan": "reinforce"
+      },
+      "inTransit": {
+        "side": 0,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate",
+          "reinforce"
+        ],
+        "groupRowCount": 20,
+        "planRowCount": 5,
+        "featuresDigest": "29e46fa32b60f845",
+        "contextDigest": "6ffdb52398b06dbd",
+        "groupsDigest": "0fc7bf451c7bd289",
+        "plansDigest": "71aae88b1fdb5e16",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "c8c12c36ade3b6a2",
+        "logitsDigest": "7d9e91af43fafe5c",
+        "chosenIndex": 4,
+        "chosenPlanId": "reinforce",
+        "chosenScore": 2.495878,
+        "acceptedRecipients": [
+          "side0_17",
+          "side0_18",
+          "side0_19",
+          "side0_20"
+        ],
+        "acceptedOrders": [
+          [
+            "side0_17",
+            "secure",
+            2,
+            66,
+            8,
+            ""
+          ],
+          [
+            "side0_18",
+            "secure",
+            1,
+            -54,
+            8,
+            ""
+          ],
+          [
+            "side0_19",
+            "secure",
+            3,
+            126,
+            8,
+            ""
+          ],
+          [
+            "side0_20",
+            "secure",
+            0,
+            -114,
+            8,
+            ""
+          ]
+        ],
+        "executedPlan": "reinforce"
+      },
+      "delivered": {
+        "side": 0,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate",
+          "reinforce"
+        ],
+        "groupRowCount": 20,
+        "planRowCount": 5,
+        "featuresDigest": "8614e4e3d0570ac0",
+        "contextDigest": "cd6f5f3372080e06",
+        "groupsDigest": "0fc7bf451c7bd289",
+        "plansDigest": "71aae88b1fdb5e16",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "052c6d38ddff65b0",
+        "logitsDigest": "48a0d0b4c2244430",
+        "chosenIndex": 4,
+        "chosenPlanId": "reinforce",
+        "chosenScore": 2.493181,
+        "acceptedRecipients": [
+          "side0_17",
+          "side0_18",
+          "side0_19",
+          "side0_20"
+        ],
+        "acceptedOrders": [
+          [
+            "side0_17",
+            "secure",
+            2,
+            66,
+            8,
+            ""
+          ],
+          [
+            "side0_18",
+            "secure",
+            1,
+            -54,
+            8,
+            ""
+          ],
+          [
+            "side0_19",
+            "secure",
+            3,
+            126,
+            8,
+            ""
+          ],
+          [
+            "side0_20",
+            "secure",
+            0,
+            -114,
+            8,
+            ""
+          ]
+        ],
+        "executedPlan": "reinforce"
+      }
+    },
+    {
+      "boardId": "v3_district",
+      "side": 1,
+      "firstReviewTick": 20,
+      "expiryReviewTick": 620,
+      "cleanMatchesInTransit": true,
+      "deliveredChangesFeatures": true,
+      "deliveredChangesLogits": true,
+      "deliveredChangesMemory": true,
+      "expiredMatchesCleanAtBoundary": true,
+      "almostExpiredStillDelivered": true,
+      "clean": {
+        "side": 1,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate",
+          "reinforce"
+        ],
+        "groupRowCount": 20,
+        "planRowCount": 5,
+        "featuresDigest": "ede28e578b4cf25a",
+        "contextDigest": "6ffdb52398b06dbd",
+        "groupsDigest": "f42aee52c371eea5",
+        "plansDigest": "6a2623d4ac2a5bff",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "2534615c53838735",
+        "logitsDigest": "e59f99e95364f4f8",
+        "chosenIndex": 4,
+        "chosenPlanId": "reinforce",
+        "chosenScore": 2.495976,
+        "acceptedRecipients": [
+          "side1_17",
+          "side1_18",
+          "side1_19",
+          "side1_20"
+        ],
+        "acceptedOrders": [
+          [
+            "side1_17",
+            "secure",
+            2,
+            66,
+            -8,
+            ""
+          ],
+          [
+            "side1_18",
+            "secure",
+            1,
+            -54,
+            -8,
+            ""
+          ],
+          [
+            "side1_19",
+            "secure",
+            3,
+            126,
+            -8,
+            ""
+          ],
+          [
+            "side1_20",
+            "secure",
+            0,
+            -114,
+            -8,
+            ""
+          ]
+        ],
+        "executedPlan": "reinforce"
+      },
+      "inTransit": {
+        "side": 1,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate",
+          "reinforce"
+        ],
+        "groupRowCount": 20,
+        "planRowCount": 5,
+        "featuresDigest": "ede28e578b4cf25a",
+        "contextDigest": "6ffdb52398b06dbd",
+        "groupsDigest": "f42aee52c371eea5",
+        "plansDigest": "6a2623d4ac2a5bff",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "2534615c53838735",
+        "logitsDigest": "e59f99e95364f4f8",
+        "chosenIndex": 4,
+        "chosenPlanId": "reinforce",
+        "chosenScore": 2.495976,
+        "acceptedRecipients": [
+          "side1_17",
+          "side1_18",
+          "side1_19",
+          "side1_20"
+        ],
+        "acceptedOrders": [
+          [
+            "side1_17",
+            "secure",
+            2,
+            66,
+            -8,
+            ""
+          ],
+          [
+            "side1_18",
+            "secure",
+            1,
+            -54,
+            -8,
+            ""
+          ],
+          [
+            "side1_19",
+            "secure",
+            3,
+            126,
+            -8,
+            ""
+          ],
+          [
+            "side1_20",
+            "secure",
+            0,
+            -114,
+            -8,
+            ""
+          ]
+        ],
+        "executedPlan": "reinforce"
+      },
+      "delivered": {
+        "side": 1,
+        "tick": 20,
+        "plans": [
+          "keep",
+          "align",
+          "align",
+          "concentrate",
+          "reinforce"
+        ],
+        "groupRowCount": 20,
+        "planRowCount": 5,
+        "featuresDigest": "0c0af597d2c12e47",
+        "contextDigest": "cd6f5f3372080e06",
+        "groupsDigest": "f42aee52c371eea5",
+        "plansDigest": "6a2623d4ac2a5bff",
+        "memoryInDigest": "fa310480e1bb86c2",
+        "memoryOutDigest": "a744ce8a8dd00fab",
+        "logitsDigest": "a058195a72a1ee66",
+        "chosenIndex": 4,
+        "chosenPlanId": "reinforce",
+        "chosenScore": 2.49328,
+        "acceptedRecipients": [
+          "side1_17",
+          "side1_18",
+          "side1_19",
+          "side1_20"
+        ],
+        "acceptedOrders": [
+          [
+            "side1_17",
+            "secure",
+            2,
+            66,
+            -8,
+            ""
+          ],
+          [
+            "side1_18",
+            "secure",
+            1,
+            -54,
+            -8,
+            ""
+          ],
+          [
+            "side1_19",
+            "secure",
+            3,
+            126,
+            -8,
+            ""
+          ],
+          [
+            "side1_20",
+            "secure",
+            0,
+            -114,
+            -8,
+            ""
+          ]
+        ],
+        "executedPlan": "reinforce"
+      }
+    }
+  ],
+  "dispatchStaleness": [
+    {
+      "boardId": "neon_salt_plain_standard",
+      "side": 0,
+      "reviewTick": 320,
+      "inTransitMatchesClean": true,
+      "deliveredChangesFeatures": true,
+      "atLimitChangesFeatures": true,
+      "expiredMatchesClean": true,
+      "staleAfterLockMatchesLockedClean": true,
+      "staleAfterReassignmentMatchesClean": true,
+      "otherSideDispatchMatchesClean": true
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "side": 1,
+      "reviewTick": 320,
+      "inTransitMatchesClean": true,
+      "deliveredChangesFeatures": true,
+      "atLimitChangesFeatures": true,
+      "expiredMatchesClean": true,
+      "staleAfterLockMatchesLockedClean": true,
+      "staleAfterReassignmentMatchesClean": true,
+      "otherSideDispatchMatchesClean": true
+    },
+    {
+      "boardId": "v3_district",
+      "side": 0,
+      "reviewTick": 620,
+      "inTransitMatchesClean": true,
+      "deliveredChangesFeatures": true,
+      "atLimitChangesFeatures": true,
+      "expiredMatchesClean": true,
+      "staleAfterLockMatchesLockedClean": true,
+      "staleAfterReassignmentMatchesClean": true,
+      "otherSideDispatchMatchesClean": true
+    },
+    {
+      "boardId": "v3_district",
+      "side": 1,
+      "reviewTick": 620,
+      "inTransitMatchesClean": true,
+      "deliveredChangesFeatures": true,
+      "atLimitChangesFeatures": true,
+      "expiredMatchesClean": true,
+      "staleAfterLockMatchesLockedClean": true,
+      "staleAfterReassignmentMatchesClean": true,
+      "otherSideDispatchMatchesClean": true
+    }
+  ],
+  "hiddenEnemyMovement": [
+    {
+      "boardId": "neon_salt_plain_standard",
+      "side": 0,
+      "reviewTick": 20,
+      "movedFormationId": "sp_b4",
+      "minFriendlyDistance": 129.97,
+      "policyInvariant": true,
+      "leakyObserverCaughtLeak": true,
+      "baselineDigest": "2c81c81b1ce109f6",
+      "perturbedDigest": "2c81c81b1ce109f6"
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "side": 1,
+      "reviewTick": 20,
+      "movedFormationId": "sp_a4",
+      "minFriendlyDistance": 129.97,
+      "policyInvariant": true,
+      "leakyObserverCaughtLeak": true,
+      "baselineDigest": "b0de13014b5ee6d5",
+      "perturbedDigest": "b0de13014b5ee6d5"
+    },
+    {
+      "boardId": "v3_district",
+      "side": 0,
+      "reviewTick": 20,
+      "movedFormationId": "side1_20",
+      "minFriendlyDistance": 328.5,
+      "policyInvariant": true,
+      "leakyObserverCaughtLeak": true,
+      "baselineDigest": "031cace955dd1218",
+      "perturbedDigest": "031cace955dd1218"
+    },
+    {
+      "boardId": "v3_district",
+      "side": 1,
+      "reviewTick": 20,
+      "movedFormationId": "side0_20",
+      "minFriendlyDistance": 328.5,
+      "policyInvariant": true,
+      "leakyObserverCaughtLeak": true,
+      "baselineDigest": "fd9db060fe36b55a",
+      "perturbedDigest": "fd9db060fe36b55a"
+    }
+  ],
+  "recoveryAndReplay": [
+    {
+      "boardId": "neon_salt_plain_standard",
+      "side": 0,
+      "checkpointTick": 100,
+      "endTick": 340,
+      "choiceTick": 320,
+      "reviewCount": 4,
+      "postRecoveryHiddenMoveTick": 20,
+      "hidden": {
+        "movedFormationId": "sp_b4",
+        "dx": -4,
+        "dz": 2,
+        "minFriendlyDistance": 129.97
+      },
+      "firstAfterLock": {
+        "side": 0,
+        "tick": 320,
+        "plans": [
+          "keep",
+          "respond",
+          "respond",
+          "respond"
+        ],
+        "groupRowCount": 4,
+        "planRowCount": 4,
+        "featuresDigest": "f06ead027414263d",
+        "contextDigest": "4778af6419c532e2",
+        "groupsDigest": "b1da93c8dfe21d94",
+        "plansDigest": "39252d287f7b8b83",
+        "memoryInDigest": "6ae0a3ce8f201069",
+        "memoryOutDigest": "99cc40d4c1f48ade",
+        "logitsDigest": "0fab3f97a36364e2",
+        "chosenIndex": 3,
+        "chosenPlanId": "respond",
+        "chosenScore": 3.258236,
+        "acceptedRecipients": [
+          "sp_a4"
+        ],
+        "acceptedOrders": [
+          [
+            "sp_a4",
+            "secure",
+            0,
+            6,
+            3.5999999999999996,
+            "sp_a3"
+          ]
+        ],
+        "executedPlan": "respond"
+      },
+      "duplicateControlIdentical": true,
+      "checkpointRecoveryIdentical": true,
+      "portableReplayIdentical": true,
+      "rewindIdentical": true,
+      "postRecoveryHiddenMoveInvariant": true,
+      "finalStateDigest": "a0671a1ba96c86c5",
+      "finalStateDigestMatch": true
+    },
+    {
+      "boardId": "neon_salt_plain_standard",
+      "side": 1,
+      "checkpointTick": 100,
+      "endTick": 340,
+      "choiceTick": 320,
+      "reviewCount": 4,
+      "postRecoveryHiddenMoveTick": 20,
+      "hidden": {
+        "movedFormationId": "sp_a4",
+        "dx": -4,
+        "dz": -2,
+        "minFriendlyDistance": 129.97
+      },
+      "firstAfterLock": {
+        "side": 1,
+        "tick": 320,
+        "plans": [
+          "keep",
+          "respond",
+          "respond",
+          "respond"
+        ],
+        "groupRowCount": 4,
+        "planRowCount": 4,
+        "featuresDigest": "44f753a4ac016511",
+        "contextDigest": "66a1de2aee06be71",
+        "groupsDigest": "a136975074798c9e",
+        "plansDigest": "e1eebf8cd5839464",
+        "memoryInDigest": "a0cd08979d67c818",
+        "memoryOutDigest": "d07746364fd3ed3d",
+        "logitsDigest": "34818bed3dbc868b",
+        "chosenIndex": 2,
+        "chosenPlanId": "respond",
+        "chosenScore": 3.440522,
+        "acceptedRecipients": [
+          "sp_b3"
+        ],
+        "acceptedOrders": [
+          [
+            "sp_b3",
+            "secure",
+            0,
+            6,
+            3.5999999999999996,
+            "sp_b4"
+          ]
+        ],
+        "executedPlan": "respond"
+      },
+      "duplicateControlIdentical": true,
+      "checkpointRecoveryIdentical": true,
+      "portableReplayIdentical": true,
+      "rewindIdentical": true,
+      "postRecoveryHiddenMoveInvariant": true,
+      "finalStateDigest": "17d4c11173c0c119",
+      "finalStateDigestMatch": true
+    },
+    {
+      "boardId": "v3_district",
+      "side": 0,
+      "checkpointTick": 100,
+      "endTick": 640,
+      "choiceTick": 620,
+      "reviewCount": 7,
+      "postRecoveryHiddenMoveTick": 20,
+      "hidden": {
+        "movedFormationId": "side1_20",
+        "dx": 4,
+        "dz": 2,
+        "minFriendlyDistance": 328.5
+      },
+      "firstAfterLock": {
+        "side": 0,
+        "tick": 620,
+        "plans": [
+          "keep",
+          "reinforce",
+          "reinforce",
+          "reinforce",
+          "reinforce"
+        ],
+        "groupRowCount": 20,
+        "planRowCount": 5,
+        "featuresDigest": "3a255db1ac9fd12d",
+        "contextDigest": "e3ad312ba4fdaeee",
+        "groupsDigest": "e64f828f6f9ed3a9",
+        "plansDigest": "84bebf4bba79bf22",
+        "memoryInDigest": "c8c12c36ade3b6a2",
+        "memoryOutDigest": "46c80bd152ac1dc9",
+        "logitsDigest": "3aaff3c2a8392124",
+        "chosenIndex": 0,
+        "chosenPlanId": "keep",
+        "chosenScore": 2.388086,
+        "acceptedRecipients": [],
+        "acceptedOrders": [],
+        "executedPlan": "keep"
+      },
+      "duplicateControlIdentical": true,
+      "checkpointRecoveryIdentical": true,
+      "portableReplayIdentical": true,
+      "rewindIdentical": true,
+      "postRecoveryHiddenMoveInvariant": true,
+      "finalStateDigest": "f57509fb42d7325b",
+      "finalStateDigestMatch": true
+    },
+    {
+      "boardId": "v3_district",
+      "side": 1,
+      "checkpointTick": 100,
+      "endTick": 640,
+      "choiceTick": 620,
+      "reviewCount": 7,
+      "postRecoveryHiddenMoveTick": 20,
+      "hidden": {
+        "movedFormationId": "side0_20",
+        "dx": 4,
+        "dz": -2,
+        "minFriendlyDistance": 328.5
+      },
+      "firstAfterLock": {
+        "side": 1,
+        "tick": 620,
+        "plans": [
+          "keep",
+          "reinforce",
+          "reinforce",
+          "reinforce",
+          "reinforce"
+        ],
+        "groupRowCount": 20,
+        "planRowCount": 5,
+        "featuresDigest": "4dc4f5b24d7a8f0b",
+        "contextDigest": "e3ad312ba4fdaeee",
+        "groupsDigest": "6a7b942fa2f2ac36",
+        "plansDigest": "ac6fdd484ec97d28",
+        "memoryInDigest": "2534615c53838735",
+        "memoryOutDigest": "10dd776a236161ac",
+        "logitsDigest": "baab8f540fb6f453",
+        "chosenIndex": 0,
+        "chosenPlanId": "keep",
+        "chosenScore": 2.387684,
+        "acceptedRecipients": [],
+        "acceptedOrders": [],
+        "executedPlan": "keep"
+      },
+      "duplicateControlIdentical": true,
+      "checkpointRecoveryIdentical": true,
+      "portableReplayIdentical": true,
+      "rewindIdentical": true,
+      "postRecoveryHiddenMoveInvariant": true,
+      "finalStateDigest": "67d4c870baa335cb",
+      "finalStateDigestMatch": true
+    }
+  ]
+}

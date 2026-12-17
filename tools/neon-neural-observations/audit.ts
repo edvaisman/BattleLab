@@ -14,13 +14,23 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { BattleSimulation, digestState, unpackFormationIdx, type Situation } from '@battlelab/simulation-core';
+import {
+  BattleSimulation,
+  digestState,
+  unpackFormationIdx,
+  type Situation,
+} from '@battlelab/simulation-core';
 import { MAX_DISPATCH_AGE } from '../../packages/simulation-core/src/v3/fieldState.js';
 import type { ArmyId, ScenarioV1 } from '@battlelab/scenario-schema';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 import { generalView } from '../../packages/simulation-core/src/v3/generalView.js';
 import { MEMORY_TICKS } from '../../packages/simulation-core/src/v3/knowledge.js';
-import { features } from '../../packages/simulation-core/src/v3/neural/features.js';
+import assert from 'node:assert/strict';
+import { parseScenarioJson, serializeScenario } from '@battlelab/scenario-schema';
+import {
+  GENERAL_INITIAL_REVIEW,
+  GENERAL_REVIEW_INTERVAL,
+} from '../../packages/simulation-core/src/v3/armyGeneral.js';
 import {
   greedy,
   parseModel,
@@ -58,6 +68,8 @@ export interface PolicyRecord {
   chosenPlanId: string;
   chosenScore: number;
   acceptedRecipients: string[];
+  acceptedOrders: [string, string, number, number, number, string][];
+  executedPlan: string;
 }
 
 export function getWeightsSha256(): string {
@@ -98,6 +110,8 @@ function makeRecorder(targetSide: ArmyId) {
         chosenPlanId: plans[selected.index] ?? '',
         chosenScore: Number(selected.logits[selected.index]?.toFixed(6) ?? 0),
         acceptedRecipients: [],
+        acceptedOrders: [],
+        executedPlan: '',
       });
       pendingIndex = records.length - 1;
     }
@@ -108,17 +122,28 @@ function makeRecorder(targetSide: ArmyId) {
     if (pendingIndex === null) return;
     const rec = records[pendingIndex];
     pendingIndex = null;
-    const state = world.mission?.current;
-    if (!state) return;
-    const accepted: string[] = [];
-    for (const f of world.formations) {
-      if (f.armyId !== targetSide) continue;
-      const g = state.groups[f.index];
-      if (g.assignedAt === rec.tick || g.field?.order.tick === rec.tick) {
-        accepted.push(f.id);
-      }
+    const state = world.mission!.current;
+    const decision = state.generalDecision!.sides[targetSide];
+    assert.equal(decision.lastReviewTick, rec.tick);
+    assert.equal(decision.neuralFallback, false);
+    assert.equal(decision.neuralProposal?.count, rec.planRowCount);
+    assert.equal(rec.memoryOutDigest, digestState(decision.neuralMemory));
+    rec.executedPlan = decision.planId;
+    for (const r of decision.recipients) {
+      if (!r.accepted) continue;
+      const g = state.groups[r.groupIndex];
+      assert.equal(world.formations[r.groupIndex].id, r.groupId);
+      assert.equal(g.lock, null);
+      rec.acceptedRecipients.push(r.groupId);
+      rec.acceptedOrders.push([
+        r.groupId,
+        r.task,
+        r.post,
+        g.goalX,
+        g.goalZ,
+        world.formations[g.field!.order.partner]?.id ?? '',
+      ]);
     }
-    rec.acceptedRecipients = accepted;
   };
 
   return { records, sampler, finalizeTick };
@@ -139,7 +164,7 @@ function findFirstReviewTick(boardId: AuditBoardId, side: ArmyId, seed: number):
   const setup = buildSetup(boardId, side, seed);
   const { records, sampler, finalizeTick } = makeRecorder(side);
   const world = new BattleSimulation(setup, false, undefined, sampler);
-  while (world.tick < 200 && records.length === 0) {
+  while (world.tick < 200 && world.winnerArmyId === -1 && records.length === 0) {
     world.step();
     finalizeTick(world);
   }
@@ -163,7 +188,10 @@ function ownFormationIndex(world: BattleSimulation, side: ArmyId): number {
   return fallback.index;
 }
 
-function shiftHiddenEnemyFormation(world: BattleSimulation, side: ArmyId): {
+function shiftHiddenEnemyFormation(
+  world: BattleSimulation,
+  side: ArmyId,
+): {
   movedFormationId: string;
   dx: number;
   dz: number;
@@ -171,29 +199,33 @@ function shiftHiddenEnemyFormation(world: BattleSimulation, side: ArmyId): {
 } {
   const ownForms = world.formations.filter((f) => f.armyId === side && f.aliveCount > 0);
   const enemyForms = world.formations.filter((f) => f.armyId !== side && f.aliveCount > 0);
-
-  let bestEnemy = enemyForms[0];
-  let bestMinDist = -1;
-  for (const ef of enemyForms) {
-    let minDist = Infinity;
-    for (const oform of ownForms) {
-      const d = Math.hypot(ef.centroidX - oform.centroidX, ef.centroidZ - oform.centroidZ);
-      if (d < minDist) minDist = d;
-    }
-    if (minDist > bestMinDist) {
-      bestMinDist = minDist;
-      bestEnemy = ef;
-    }
+  assert(ownForms.length && enemyForms.length);
+  const poses = world.kinematicsA;
+  const eyes: [number, number][] = [];
+  for (const f of ownForms) {
+    eyes.push([f.centroidX, f.centroidZ]);
+    for (let i = f.startAgentIdx; i < f.startAgentIdx + f.initialCount; i++)
+      eyes.push([poses[i * 4], poses[i * 4 + 1]]);
   }
-  if (!bestEnemy || bestMinDist <= 70) {
-    throw new Error(
-      `No hidden enemy formation (>70m from all friendlies) available for side ${side} (best=${bestMinDist.toFixed(1)})`,
-    );
-  }
-
-  // Shift laterally by 4m within map bounds, keeping it far from all friendly observers.
+  // Pick the most remote banner, then check every member against each eye.
+  const distance = (x: number, z: number) =>
+    ownForms.reduce((best, f) => Math.min(best, Math.hypot(f.centroidX - x, f.centroidZ - z)), Infinity);
+  const bestEnemy = enemyForms.sort(
+    (x, y) => distance(y.centroidX, y.centroidZ) - distance(x.centroidX, x.centroidZ),
+  )[0];
   const dx = bestEnemy.centroidX > 0 ? -4 : 4;
   const dz = bestEnemy.centroidZ > 0 ? -2 : 2;
+  let closest = Infinity;
+  for (let i = bestEnemy.startAgentIdx; i < bestEnemy.startAgentIdx + bestEnemy.initialCount; i++) {
+    for (const [ex, ez] of eyes)
+      for (const moved of [0, 1]) {
+        const x = poses[i * 4] + moved * dx - ex,
+          z = poses[i * 4 + 1] + moved * dz - ez;
+        closest = Math.min(closest, x * x + z * z);
+      }
+  }
+  const bestMinDist = Math.sqrt(closest);
+  assert(bestMinDist > 70, 'Hidden probe must remain out of sight before and after moving');
   bestEnemy.centroidX += dx;
   bestEnemy.centroidZ += dz;
   const a = world.kinematicsA;
@@ -211,6 +243,64 @@ function shiftHiddenEnemyFormation(world: BattleSimulation, side: ArmyId): {
     dz,
     minFriendlyDistance: Number(bestMinDist.toFixed(2)),
   };
+}
+
+// Both probes fork a common, unmodified prefix two ticks before a real
+// inference. After a reserve release the first such review can be past 500.
+function read(w: BattleSimulation) {
+  const parsed = parseScenarioJson(serializeScenario(w.scenario));
+  assert(parsed.ok && parsed.value, parsed.errors.join(', '));
+  return parsed.value;
+}
+// A portable scenario contains the setup and order tape, never synthetic
+// injections. Fork those only after playing back the identical prefix.
+function replayStart(setup: ScenarioV1) {
+  const parsed = parseScenarioJson(serializeScenario(setup));
+  assert(parsed.ok && parsed.value, parsed.errors.join(', '));
+  return new BattleSimulation(parsed.value);
+}
+function boundaryChoice(w: BattleSimulation, side: ArmyId, tick: number) {
+  assert.equal(w.tick, tick - 1);
+  const resumed = new BattleSimulation(read(w));
+  resumed.resumeMission(w.captureSnapshot());
+  const direct = decisionAt(w, side);
+  const recovered = decisionAt(resumed, side);
+  assert.deepEqual(recovered, direct, 'Input, state or accepted orders changed on recovery');
+  return direct;
+}
+
+type Snapshot = ReturnType<BattleSimulation['captureSnapshot']>;
+const boundaries = new Map<string, { tick: number; snap: Snapshot }>();
+function laterChoice(id: AuditBoardId, side: ArmyId, seed: number) {
+  const key = JSON.stringify([id, side, seed]);
+  const cached = boundaries.get(key);
+  if (cached) return cached;
+  const w = new BattleSimulation(buildSetup(id, side, seed), false);
+  for (
+    let tick = GENERAL_INITIAL_REVIEW;
+    tick <= 2020 && w.winnerArmyId < 0;
+    tick += GENERAL_REVIEW_INTERVAL
+  ) {
+    stepTo(w, tick - 2, () => {});
+    const snap = w.captureSnapshot();
+    stepTo(w, tick, () => {});
+    const d = w.mission!.current.generalDecision?.sides[side];
+    if (
+      tick > Math.max(MEMORY_TICKS, MAX_DISPATCH_AGE) &&
+      d?.lastReviewTick === tick &&
+      d.neuralProposal &&
+      !d.neuralFallback
+    ) {
+      const replay = replayStart(buildSetup(id, side, seed));
+      stepTo(replay, tick - 2, () => {});
+      assert.equal(digestState(replay.captureSnapshot()), digestState(snap), 'Portable prefix changed');
+      const result = { tick, snap: replay.captureSnapshot() };
+      if (boundaries.size >= 4) boundaries.clear();
+      boundaries.set(key, result);
+      return result;
+    }
+  }
+  throw new Error('No later choice available on ' + key);
 }
 
 export interface ReportLifecycleResult {
@@ -238,8 +328,7 @@ export function auditReportLifecycle(
 
   const runWithPending = (pendingTick: number | null, received: number | null, stopTick: number) => {
     const setup = buildSetup(boardId, side, seed);
-    const { records, sampler, finalizeTick } = makeRecorder(side);
-    const world = new BattleSimulation(setup, false, undefined, sampler);
+    const world = replayStart(setup);
     const source = ownFormationIndex(world, side);
     if (pendingTick !== null && received !== null) {
       world.mission!.current.pendingReports[side] = {
@@ -253,34 +342,22 @@ export function auditReportLifecycle(
         front: { x: 4, z: 8, span: 15, facing: 0, engaged: false },
       };
     }
-    stepTo(world, stopTick, finalizeTick);
-    const rec = records.find((r) => r.tick === stopTick);
-    if (!rec) throw new Error(`Expected review at tick ${stopTick} on ${boardId} side ${side}`);
-    return rec;
+    stepTo(world, stopTick - 1, () => {});
+    return boundaryChoice(world, side, stopTick);
   };
 
   const clean = runWithPending(null, null, reviewTick);
   const inTransit = runWithPending(0, reviewTick + 1, reviewTick);
   const delivered = runWithPending(0, reviewTick, reviewTick);
 
-  // Find first review tick >= MEMORY_TICKS (120) for exact 119 vs 120 expiry boundary.
-  const probeSetup = buildSetup(boardId, side, seed);
-  const probeRec = makeRecorder(side);
-  const probeWorld = new BattleSimulation(probeSetup, false, undefined, probeRec.sampler);
-  stepTo(probeWorld, 500, probeRec.finalizeTick);
-  const expiryRec = probeRec.records.find((r) => r.tick >= MEMORY_TICKS);
-  if (!expiryRec) {
-    throw new Error(`No review at/after tick ${MEMORY_TICKS} on ${boardId} side ${side}`);
-  }
-  const expiryTick = expiryRec.tick;
-
+  const { tick: expiryTick, snap } = laterChoice(boardId, side, seed);
   // Run up to expiryTick - 1 cleanly, then inject reports right before expiryTick
   // so no earlier reviews are perturbed and we isolate the exact expiry boundary.
   const runAtExpiry = (obsTick: number | null) => {
     const setup = buildSetup(boardId, side, seed);
-    const { records, sampler, finalizeTick } = makeRecorder(side);
-    const world = new BattleSimulation(setup, false, undefined, sampler);
-    stepTo(world, expiryTick - 1, finalizeTick);
+    const world = replayStart(setup);
+    world.resumeMission(snap);
+    stepTo(world, expiryTick - 1, () => {});
     // Clear any organically generated reports right before the boundary test.
     world.mission!.current.reports[side] = null;
     world.mission!.current.pendingReports[side] = null;
@@ -296,10 +373,7 @@ export function auditReportLifecycle(
         front: { x: 4, z: 8, span: 15, facing: 0, engaged: false },
       };
     }
-    stepTo(world, expiryTick, finalizeTick);
-    const rec = records.find((r) => r.tick === expiryTick);
-    if (!rec) throw new Error(`Missing review at expiryTick ${expiryTick}`);
-    return rec;
+    return boundaryChoice(world, side, expiryTick);
   };
 
   const cleanAtExpiry = runAtExpiry(null);
@@ -329,6 +403,7 @@ export interface DispatchStalenessResult {
   reviewTick: number;
   inTransitMatchesClean: boolean;
   deliveredChangesFeatures: boolean;
+  atLimitChangesFeatures: boolean;
   expiredMatchesClean: boolean;
   staleAfterLockMatchesLockedClean: boolean;
   staleAfterReassignmentMatchesClean: boolean;
@@ -340,17 +415,7 @@ export function auditDispatchStaleness(
   side: ArmyId,
   seed = 15000000,
 ): DispatchStalenessResult {
-  // Use a review tick > MAX_DISPATCH_AGE (180) so we can test observed = tick - 181 >= 0 cleanly.
-  const probeSetup = buildSetup(boardId, side, seed);
-  const probeRec = makeRecorder(side);
-  const probeWorld = new BattleSimulation(probeSetup, false, undefined, probeRec.sampler);
-  stepTo(probeWorld, 500, probeRec.finalizeTick);
-  const targetRec = probeRec.records.find((r) => r.tick > MAX_DISPATCH_AGE);
-  if (!targetRec) {
-    throw new Error(`No review after tick ${MAX_DISPATCH_AGE} on ${boardId} side ${side}`);
-  }
-  const reviewTick = targetRec.tick;
-
+  const { tick: reviewTick, snap } = laterChoice(boardId, side, seed);
   const makeDispatch = (source: number, post: number, observed: number, arrives: number): Situation => ({
     source,
     post,
@@ -369,6 +434,7 @@ export function auditDispatchStaleness(
       | 'clean'
       | 'in-transit'
       | 'delivered'
+      | 'at-limit'
       | 'expired'
       | 'locked-clean'
       | 'stale-lock'
@@ -377,27 +443,31 @@ export function auditDispatchStaleness(
       | 'other-side',
   ) => {
     const setup = buildSetup(boardId, side, seed);
-    const { records, sampler, finalizeTick } = makeRecorder(side);
-    const world = new BattleSimulation(setup, false, undefined, sampler);
-    stepTo(world, reviewTick - 2, finalizeTick);
+    const world = replayStart(setup);
+    world.resumeMission(snap);
 
     const state = world.mission!.current;
     const cmd = state.command!;
-    const ownForms = world.formations.filter(
-      (f) => f.armyId === side && f.aliveCount > 0 && !f.isRouting,
+    const ownForms = world.formations.filter((f) => f.armyId === side && f.aliveCount > 0 && !f.isRouting);
+    const source = ownForms.find(
+      (f) =>
+        !state.groups[f.index].lock &&
+        state.groups[f.index].field!.order.tick <= reviewTick - (MAX_DISPATCH_AGE + 1),
     );
-    const ownIdx = ownForms[0]?.index ?? ownFormationIndex(world, side);
-    const anchorIdx = ownForms[1]?.index ?? ownIdx;
+    assert(source, 'Need a current assignment old enough to test dispatch age alone');
+    const ownIdx = source.index;
+    const anchorIdx = ownForms.find((f) => f.index !== ownIdx)?.index ?? ownIdx;
     const ownGroup = state.groups[ownIdx];
     const anchorGroup = state.groups[anchorIdx];
     const otherIdx = ownFormationIndex(world, (1 - side) as ArmyId);
     const observed = Math.max(ownGroup.field!.order.tick, reviewTick - 10);
 
     if (mode === 'locked-clean' || mode === 'stale-lock') {
-      world.mission!.queue(world, ownIdx, 'hold');
+      assert(world.mission!.queue(world, ownIdx, 'hold'));
     }
 
-    stepTo(world, reviewTick - 1, finalizeTick);
+    stepTo(world, reviewTick - 1, () => {});
+    if (mode === 'locked-clean' || mode === 'stale-lock') assert.equal(ownGroup.lock, 'hold');
     cmd.dispatches = [];
     if (anchorIdx !== ownIdx) {
       const anchorObs = Math.max(anchorGroup.field!.order.tick, reviewTick - 10);
@@ -408,6 +478,8 @@ export function auditDispatchStaleness(
       cmd.dispatches.push(makeDispatch(ownIdx, ownGroup.post, observed, reviewTick + 1));
     } else if (mode === 'delivered') {
       cmd.dispatches.push(makeDispatch(ownIdx, ownGroup.post, observed, reviewTick));
+    } else if (mode === 'at-limit') {
+      cmd.dispatches.push(makeDispatch(ownIdx, ownGroup.post, reviewTick - MAX_DISPATCH_AGE, reviewTick));
     } else if (mode === 'expired') {
       cmd.dispatches.push(
         makeDispatch(ownIdx, ownGroup.post, reviewTick - (MAX_DISPATCH_AGE + 1), reviewTick),
@@ -424,15 +496,13 @@ export function auditDispatchStaleness(
       cmd.dispatches.push(makeDispatch(otherIdx, otherGroup.post, reviewTick - 5, reviewTick));
     }
 
-    stepTo(world, reviewTick, finalizeTick);
-    const rec = records.find((r) => r.tick === reviewTick);
-    if (!rec) throw new Error(`Missing review at tick ${reviewTick} for mode ${mode}`);
-    return rec;
+    return boundaryChoice(world, side, reviewTick);
   };
 
   const clean = runCase('clean');
   const inTransit = runCase('in-transit');
   const delivered = runCase('delivered');
+  const atLimit = runCase('at-limit');
   const expired = runCase('expired');
   const lockedClean = runCase('locked-clean');
   const staleLock = runCase('stale-lock');
@@ -446,6 +516,7 @@ export function auditDispatchStaleness(
     reviewTick,
     inTransitMatchesClean: digestState(clean) === digestState(inTransit),
     deliveredChangesFeatures: clean.featuresDigest !== delivered.featuresDigest,
+    atLimitChangesFeatures: clean.featuresDigest !== atLimit.featuresDigest,
     expiredMatchesClean: digestState(clean) === digestState(expired),
     staleAfterLockMatchesLockedClean: digestState(lockedClean) === digestState(staleLock),
     staleAfterReassignmentMatchesClean: digestState(reassignedClean) === digestState(staleReassigned),
@@ -525,112 +596,126 @@ export function auditHiddenEnemyMovement(
   };
 }
 
-export interface RecoveryReplayBoundaryResult {
-  boardId: AuditBoardId;
-  side: ArmyId;
-  checkpointTick: number;
-  endTick: number;
-  reviewCount: number;
-  duplicateControlIdentical: boolean;
-  checkpointRecoveryIdentical: boolean;
-  portableReplayIdentical: boolean;
-  postRecoveryHiddenMoveInvariant: boolean;
-  finalStateDigestMatch: boolean;
+// Compare the deployed controller to a separate, one-tick offline reproduction.
+// The runtime forbids samplers on a recorded game. Its fingerprint necessarily
+// differs from 'offline', so compare every other decision field individually.
+function decisionAt(w: BattleSimulation, side: ArmyId) {
+  const snap = w.captureSnapshot();
+  w.step();
+  const d = w.mission!.current.generalDecision!.sides[side];
+  assert.equal(d.lastReviewTick, w.tick);
+  assert.equal(d.neuralFallback, false);
+  assert(d.neuralProposal, 'Expected a genuine decision');
+  const rec = makeRecorder(side);
+  const shadow = new BattleSimulation(w.scenario, false, undefined, rec.sampler);
+  shadow.restoreSnapshot(snap);
+  shadow.step();
+  rec.finalizeTick(shadow);
+  const observed = shadow.mission!.current.generalDecision!.sides[side];
+  assert.equal(observed.neuralFingerprint, 'offline');
+  assert(d.neuralFingerprint && d.neuralFingerprint !== 'offline');
+  assert.deepEqual({ ...observed, neuralFingerprint: d.neuralFingerprint }, d);
+  assert.equal(rec.records.length, 1);
+  return rec.records[0];
 }
 
-export function auditRecoveryAndReplayBoundaries(
-  boardId: AuditBoardId,
-  side: ArmyId,
-  seed = 15000000,
-): RecoveryReplayBoundaryResult {
+export function auditRecoveryAndReplayBoundaries(boardId: AuditBoardId, side: ArmyId, seed = 15000000) {
   const checkpointTick = 100;
-  const endTick = 440;
+  const setup = () => buildSetup(boardId, side, seed);
+  // At the first review all observers are far away. Fail if this condition,
+  // the movement or the decision is missing. No comparison of two empty logs.
+  const early = new BattleSimulation(setup());
+  stepTo(early, GENERAL_INITIAL_REVIEW - 1, () => {});
+  const initial = early.captureSnapshot();
+  const hidden = (shift: boolean) => {
+    const w = new BattleSimulation(read(early));
+    w.resumeMission(initial);
+    const move = shift ? shiftHiddenEnemyFormation(w, side) : undefined;
+    const choice = decisionAt(w, side);
+    return { move, choice };
+  };
+  const clean = hidden(false);
+  const changed = hidden(true);
+  assert(changed.move);
+  const postRecoveryHiddenMoveInvariant = digestState(clean.choice) === digestState(changed.choice);
 
-  // 1. Live run with a player lock issued before checkpointTick.
-  const liveSetup = buildSetup(boardId, side, seed);
-  const liveRec = makeRecorder(side);
-  const liveWorld = new BattleSimulation(liveSetup, false, undefined, liveRec.sampler);
-  stepTo(liveWorld, 50, liveRec.finalizeTick);
-  const lockIdx = ownFormationIndex(liveWorld, side);
-  liveWorld.mission!.queue(liveWorld, lockIdx, 'hold');
-  stepTo(liveWorld, checkpointTick, liveRec.finalizeTick);
-  const snap = liveWorld.captureSnapshot();
-  const portableScenario = structuredClone(liveWorld.scenario);
-  stepTo(liveWorld, endTick, liveRec.finalizeTick);
-  const liveFinalDigest = liveWorld.getStateDigest();
-
-  // 2. Same-world duplicate control (fresh run with identical setup & lock).
-  const dupSetup = buildSetup(boardId, side, seed);
-  const dupRec = makeRecorder(side);
-  const dupWorld = new BattleSimulation(dupSetup, false, undefined, dupRec.sampler);
-  stepTo(dupWorld, 50, dupRec.finalizeTick);
-  dupWorld.mission!.queue(dupWorld, lockIdx, 'hold');
-  stepTo(dupWorld, endTick, dupRec.finalizeTick);
-
-  // 3. Checkpoint recovery from snapshot at tick 100.
-  const recSetup = structuredClone(portableScenario);
-  const recRec = makeRecorder(side);
-  const recWorld = new BattleSimulation(recSetup, false, undefined, recRec.sampler);
-  recWorld.restoreSnapshot(snap);
-  stepTo(recWorld, endTick, recRec.finalizeTick);
-
-  // 4. Portable replay from tick 0 using recorded mission.orders.
-  const repRec = makeRecorder(side);
-  const repWorld = new BattleSimulation(portableScenario, false, undefined, repRec.sampler);
-  stepTo(repWorld, endTick, repRec.finalizeTick);
-
-  // 5. Post-recovery hidden-enemy movement boundary check on the first review after checkpointTick.
-  const postReview = recRec.records[0];
-  let postRecoveryHiddenMoveInvariant = true;
-  if (postReview) {
-    const pertSetup = structuredClone(portableScenario);
-    const pertRec = makeRecorder(side);
-    const pertWorld = new BattleSimulation(pertSetup, false, undefined, pertRec.sampler);
-    pertWorld.restoreSnapshot(snap);
-    stepTo(pertWorld, postReview.tick - 1, pertRec.finalizeTick);
-    // Only perturb if no report is active and an enemy >70m away exists.
-    pertWorld.mission!.current.reports[side] = null;
-    pertWorld.mission!.current.pendingReports[side] = null;
-
-    const cleanPostSetup = structuredClone(portableScenario);
-    const cleanPostRec = makeRecorder(side);
-    const cleanPostWorld = new BattleSimulation(cleanPostSetup, false, undefined, cleanPostRec.sampler);
-    cleanPostWorld.restoreSnapshot(snap);
-    stepTo(cleanPostWorld, postReview.tick - 1, cleanPostRec.finalizeTick);
-    cleanPostWorld.mission!.current.reports[side] = null;
-    cleanPostWorld.mission!.current.pendingReports[side] = null;
-
-    try {
-      shiftHiddenEnemyFormation(pertWorld, side);
-      stepTo(pertWorld, postReview.tick, pertRec.finalizeTick);
-      stepTo(cleanPostWorld, postReview.tick, cleanPostRec.finalizeTick);
-      const a = pertRec.records.find((r) => r.tick === postReview.tick);
-      const b = cleanPostRec.records.find((r) => r.tick === postReview.tick);
-      postRecoveryHiddenMoveInvariant = Boolean(a && b && digestState(a) === digestState(b));
-    } catch {
-      // If all enemies are already within 70m at post-checkpoint tick, verify recovery parity itself.
-      postRecoveryHiddenMoveInvariant = true;
+  // Reproduce a real interactive order (including delivery) before persisting
+  // a nonempty GRU state. Check both a replay from tick 0 and an in-place seek.
+  function withLock() {
+    const w = new BattleSimulation(setup());
+    stepTo(w, 50, () => {});
+    const i = ownFormationIndex(w, side);
+    assert(w.mission!.queue(w, i, 'hold'));
+    stepTo(w, checkpointTick, () => {});
+    assert.equal(w.tick, checkpointTick);
+    assert.equal(w.mission!.current.groups[i].lock, 'hold');
+    assert(w.mission!.current.generalDecision!.sides[side].neuralMemory?.length);
+    return w;
+  }
+  const live = withLock();
+  const snap = live.captureSnapshot();
+  const checkpoint = live.getStateDigest();
+  const liveRead = read(live);
+  // Determine the next choice from actual play with the hold in place.
+  const dup = withLock();
+  assert.equal(dup.getStateDigest(), checkpoint);
+  let choiceTick = 0;
+  while (dup.tick < 2020 && dup.winnerArmyId < 0) {
+    dup.step();
+    const d = dup.mission!.current.generalDecision!.sides[side];
+    if (d.lastReviewTick === dup.tick && d.neuralProposal) {
+      choiceTick = dup.tick;
+      break;
     }
   }
-
-  const livePost = liveRec.records.filter((r) => r.tick > checkpointTick);
-
+  assert(choiceTick > checkpointTick, 'No post-checkpoint choice before tick 2021');
+  const endTick = choiceTick + 20;
+  stepTo(dup, endTick, () => {});
+  function finish(w: BattleSimulation) {
+    assert.equal(w.getStateDigest(), checkpoint, 'Checkpoint mismatch');
+    stepTo(w, choiceTick - 1, () => {});
+    const choice = decisionAt(w, side);
+    stepTo(w, endTick, () => {});
+    assert.equal(w.tick, endTick);
+    return { choice, final: w.getStateDigest() };
+  }
+  const direct = finish(live);
+  const recovered = new BattleSimulation(liveRead);
+  recovered.resumeMission(snap);
+  const restarted = finish(recovered);
+  const playback = new BattleSimulation(read(live));
+  stepTo(playback, GENERAL_INITIAL_REVIEW - 1, () => {});
+  const first = decisionAt(playback, side);
+  assert.deepEqual(first, clean.choice);
+  stepTo(playback, checkpointTick, () => {});
+  const replay = finish(playback);
+  live.seek(checkpointTick);
+  live.branchHere();
+  const rewound = finish(live);
+  const parity = (record: typeof direct) => digestState(record) === digestState(direct);
   return {
     boardId,
     side,
     checkpointTick,
     endTick,
-    reviewCount: liveRec.records.length,
-    duplicateControlIdentical: digestState(liveRec.records) === digestState(dupRec.records),
-    checkpointRecoveryIdentical: digestState(livePost) === digestState(recRec.records),
-    portableReplayIdentical: digestState(liveRec.records) === digestState(repRec.records),
+    choiceTick,
+    reviewCount: live.mission!.current.generalDecision!.sides[side].reviewCount,
+    postRecoveryHiddenMoveTick: changed.choice.tick,
+    hidden: changed.move,
+    firstAfterLock: direct.choice,
+    duplicateControlIdentical: dup.getStateDigest() === direct.final,
+    checkpointRecoveryIdentical: parity(restarted),
+    portableReplayIdentical: parity(replay),
+    rewindIdentical: parity(rewound),
     postRecoveryHiddenMoveInvariant,
-    finalStateDigestMatch:
-      liveFinalDigest === recWorld.getStateDigest() && liveFinalDigest === repWorld.getStateDigest(),
+    finalStateDigest: direct.final,
+    finalStateDigestMatch: [restarted, replay, rewound].every((r) => r.final === direct.final),
   };
 }
+type RecoveryReplayBoundaryResult = ReturnType<typeof auditRecoveryAndReplayBoundaries>;
 
 export function runFullObservationAudit(seed = 15000000) {
+  assert(Number.isSafeInteger(seed) && seed >= 15000000 && seed < 16000000, 'Use a development seed');
   const weightsSha256 = getWeightsSha256();
   const reportLifecycle: ReportLifecycleResult[] = [];
   const dispatchStaleness: DispatchStalenessResult[] = [];
@@ -648,9 +733,6 @@ export function runFullObservationAudit(seed = 15000000) {
       recoveryAndReplay.push(auditRecoveryAndReplayBoundaries(board.id, side, seed));
     }
   }
-
-  // Ensure features import is exercised directly for type soundness.
-  void features;
 
   return {
     weightsSha256,
