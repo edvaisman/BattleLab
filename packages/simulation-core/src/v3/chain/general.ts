@@ -3,7 +3,15 @@ import type { Board, DirectivePlan, Formation, Transfer } from './types.js';
 import { distance2 } from '../numeric.js';
 
 function move(u: Formation, to: number): Transfer {
-  return { unit: u.index, from: u.heldBack ? -1 : u.sector, to };
+  // A recovered group can return to reserve between army reviews. Record
+  // that fact instead of inferring continuous ownership from two rosters.
+  const reserve = u.heldBack && u.assignment === 'reserve' && u.lastAssigned > 0;
+  return {
+    unit: u.index,
+    from: u.heldBack ? -1 : u.previous === -2 ? -2 : u.sector,
+    ...(reserve && { reserveSince: u.lastAssigned }),
+    to,
+  };
 }
 
 /** Issue a mission and a budget of whole units. No individual destinations

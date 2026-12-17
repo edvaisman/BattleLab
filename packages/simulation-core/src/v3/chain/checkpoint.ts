@@ -53,7 +53,13 @@ export function compatibleCommand(
     if (
       !t ||
       !valid(t.to) ||
-      (t.from !== -1 && !valid(t.from)) ||
+      (t.from !== -1 && t.from !== -2 && !valid(t.from)) ||
+      (t.from === -2 && mem.reviewCount < 2) ||
+      (t.reserveSince !== undefined &&
+        (t.from !== -1 ||
+          !Number.isSafeInteger(t.reserveSince) ||
+          t.reserveSince <= 0 ||
+          t.reserveSince >= mem.lastReviewTick)) ||
       t.from === t.to ||
       !chain.commanders[t.to].members.includes(t.unit) ||
       transferred.has(t.unit)

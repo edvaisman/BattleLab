@@ -160,10 +160,15 @@ function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: numbe
     if (k.choices > 1) block.append(element('p', 'Alternative · ' + k.alternative));
     const moved = c.transfers
       .filter((t) => t.to === k.slot)
-      .map(
-        (t) =>
-          sim.formations[t.unit].name + ' from ' + (t.from < 0 ? 'reserve' : sectorName(sim, side, t.from)),
-      );
+      .map((t) => {
+        const unit = sim.formations[t.unit].name;
+        if (t.from === -2) return unit + ' back under army control';
+        if (t.from === -1)
+          return (
+            unit + ' from reserve' + (t.reserveSince ? ' (reformed at tick ' + t.reserveSince + ')' : '')
+          );
+        return unit + ' from ' + sectorName(sim, side, t.from);
+      });
     if (moved.length) block.append(element('p', 'Joined · ' + moved.join(', '), 'chain-joined'));
     addUnits(k.members, block);
     section.append(block);

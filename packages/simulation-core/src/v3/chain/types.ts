@@ -34,7 +34,8 @@ export interface Issuer {
 }
 export interface Transfer {
   unit: number;
-  from: number; // -1 for a held reserve
+  from: number; // source at issue. -1 reserve, -2 rejoining after being unavailable
+  reserveSince?: number; // actual time of a return to reserve between reviews
   to: number;
 }
 export interface DirectivePlan {

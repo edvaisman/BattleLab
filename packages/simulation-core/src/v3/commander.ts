@@ -264,8 +264,13 @@ export function coordinate(w: BattleSimulation, s: MissionState, m: Mission) {
       f.cohesion > 0.64 &&
       distance2(f.centroidX - v.order.x, f.centroidZ - v.order.z) < 12
     ) {
+      // The old commander's relief order has ended. The army owns this
+      // reserve until a commander receives it again.
+      const reserve = { ...v.order };
+      delete reserve.issuer;
+      delete reserve.method;
       assign(w, s, f, {
-        ...v.order,
+        ...reserve,
         task: 'reserve',
         partner: -1,
         tick: w.tick,

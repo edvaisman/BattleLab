@@ -47,7 +47,9 @@ export function chainBoard(
       homeZ: g.homeZ,
       stress: field.stress,
       sector,
-      previous: old ?? -1,
+      // Do not attribute a returning group to its initial frontage. A
+      // player hold or a rout can vacate its seat for an entire review.
+      previous: old ?? (prior?.unavailable.includes(u.index) ? -2 : -1),
       available: ready(f, g),
       protected: !!(
         field.passage ||

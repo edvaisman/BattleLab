@@ -91,6 +91,52 @@ describe('Army, commander and formation execution', () => {
     expect(read(w).chain!.commanders.flatMap((c) => c.members)).toContain(idx);
     expect(w.mission!.current.groups[idx].lock).toBeNull();
   });
+  it('records a reserve that reformed between two General reviews, then redeploys with a fresh order', () => {
+    const g = setup();
+    g.seed = 16200002;
+    g.mission!.generals = ['command-rules', 'command-rules'];
+    const w = new BattleSimulation(g, false);
+    const s = w.mission!.current;
+    const unit = w.formations.find((f) => f.id === 'sp_b2')!.index;
+    const live = s.groups[unit];
+    step(w, 1120);
+    const record = s.generalDecision!.sides[1];
+    expect(record.chain!.commanders[0].members).toContain(unit);
+    expect(live.released).toBe(true);
+    step(w, 1180);
+    expect(live.released).toBe(false);
+    expect(live.field!.order.task).toBe('reserve');
+    expect(live.field!.order.issuer).toBeUndefined();
+    expect(live.field!.order.method).toBeUndefined();
+    step(w, 1220);
+    expect(record.chain!.transfers).toContainEqual({ unit, from: -1, to: 0, reserveSince: 1180 });
+    expect(live.release?.tick).toBe(1220);
+    const snap = w.captureSnapshot();
+    new BattleSimulation(g, false).resumeMission(snap);
+    snap.mission!.generalDecision!.sides[1].chain!.transfers[0].reserveSince = 1220;
+    expect(() => new BattleSimulation(g, false).resumeMission(snap)).toThrow(/chain of command/);
+  });
+  it('does not credit a returning formation to a commander who did not control it last review', () => {
+    const g = setup();
+    g.seed = 16200000;
+    g.mission!.generals = ['command-rules', 'command-rules'];
+    const w = new BattleSimulation(g, false);
+    step(w, 1119);
+    const s = w.mission!.current;
+    const prior = structuredClone(read(w).chain!);
+    const v = fairGeneralView(w, 0);
+    v.tick = 1120;
+    const next = () => planCommand(chainBoard(w, s, v, prior), prior, scripted).chain;
+    // Use a live reinforcement. Change only the preceding roster, as if
+    // a player had held this group through the last review and released it.
+    const unit = w.formations.find((f) => f.id === 'sp_a2')!.index;
+    expect(next().transfers).toEqual([{ unit, from: 0, to: 1 }]);
+    prior.commanders[0].members = prior.commanders[0].members.filter((i) => i !== unit);
+    prior.unavailable.push(unit);
+    const back = next();
+    expect(back.transfers).toEqual([{ unit, from: -2, to: 1 }]);
+    expect(back.commanders[1].members).toContain(unit);
+  });
   it('checks who actually owns a unit after a report and a two-unit transfer', () => {
     const b = first(district);
     const old = planCommand(b, undefined, force('continue', 'continue'));
