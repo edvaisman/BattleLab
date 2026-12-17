@@ -82,6 +82,10 @@ In the [24 large games](large/pairs.jsonl) the result followed the starting side
 | The Ridge | 5,000 | 4–0–4 | A | Capture | 66 / 174 | 43 / 47 |
 | Hilltop Fortress | 10,000 | 4–0–4 | B | Denied | 596 / 1,152 | 102 / 115 |
 
+## Does roster order matter?
+
+In the separate [development study #102](https://github.com/edvaisman/BattleLab/tree/feat/neon-neural-visibility/tools/neon-visibility), both experimental sight queries eliminated all measured differences between team listings on two small boards. On Valley Seals, listing order had changed ten winners in 48 comparisons across three controller pairings. The experimental queries also changed eight winners with the original listing fixed. This is a potential engine change requiring separate validation. The benchmark here keeps the original engine and original roster in every game.
+
 ## Did Fair reproduce itself?
 
 The [Fair vs Fair control](same/pairs.jsonl) repeated 12 worlds on each main layout. The two runs in every pair agreed on the exact end-state digest, accepted orders, game tick, score and result. I also [replayed all 60 worlds in the original #91 checkout](same/README.md). All 60 digests, outcomes, scores and end ticks matched both runs. Counting each seat as the candidate gave 12 wins and 12 losses on each layout by construction. On both Four Bells layouts, substituting the trained General in those same games also preserved both order sequences, end ticks, points and winners.

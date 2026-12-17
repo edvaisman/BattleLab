@@ -27,6 +27,21 @@ The actor uses one round of graph attention. Friendly formations and possible pl
 
 Inputs describe public progress, clocks, friendly size and readiness, current commitments, travel, delivered reports and estimates for the alternatives. Group IDs associate proposals with legal recipients. They do not become features. The model receives neither the scenario ID nor the seed, side label, future orders or live hidden enemy roster. Plan scores are logits. They do not estimate victory probabilities.
 
+## Inspect a real decision
+
+Run `pnpm v3:neural:inspect` to replay Salt Plain seed 15200030, side A at tick 1220. The deployed actor preferred the response to Squad 4 with a score of 4.020859. The response to Squad 1 scored 4.018010. Zeroing just the previous memory swapped those two options. Both could issue an order, while the response to Squad 2 had no eligible change. The untrained actor, with zero memory, chose to keep. These numbers describe a selected close decision on a development seed.
+
+The output uses **zero-based** proposal indices. Separate options can have the same plan name. The inspector checks the normal game's full snapshot against an offline copy, allowing only the different offline model tag. It then runs each alternative for one tick in a disposable world so you can distinguish the proposal from the assignments the engine accepts. The scores all use the same observation. This procedure measures immediate orders and leaves later outcomes untested. Reviews with no alternatives return `keep-only` and skip inference.
+
+```sh
+pnpm v3:neural:inspect --features
+pnpm v3:neural:inspect --game v3_district --seed 15000000 --side 0 --tick 20
+pnpm v3:neural:inspect --game v3_district --seed 15000000 --side 0 --tick 2020
+pnpm v3:neural:inspect --game neon_four_bells_standard --seed 15300000 --side 0 --tick 20
+```
+
+Use `--side 1` for B and `--features` for the actual numeric rows. The scenario, player side and seed choose the game to replay. Only the observation and prior state reach the network.
+
 ## Train offline
 
 The full run used Python 3.12 and CPU PyTorch on Linux x86-64. From the repository root run
