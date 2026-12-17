@@ -14,6 +14,7 @@ import {
 import { chainMode } from '../../packages/simulation-core/src/v3/chain/types.js';
 import { fairGeneralView } from '../../packages/simulation-core/src/v3/generalView.js';
 import { execution, sectorName } from '../../apps/web/src/command/commandTree.js';
+import { TransferLedger } from './transfer.js';
 
 const round = (x: number) => Math.round(x * 10) / 10;
 const sides = [0, 1] as const;
@@ -132,10 +133,7 @@ function sample(w: BattleSimulation, review: number) {
 }
 
 export function journal(setup: ScenarioV1, stride = 20, limit?: number) {
-  assert(
-    setup.mission?.engine === 'command-v1' &&
-      setup.mission.generals?.every(chainMode),
-  );
+  assert(setup.mission?.engine === 'command-v1' && setup.mission.generals?.every(chainMode));
   assert(Number.isSafeInteger(stride) && stride > 0);
   const game = structuredClone(setup);
   const reviews: ReturnType<typeof issue>[] = [];
@@ -164,10 +162,12 @@ export function journal(setup: ScenarioV1, stride = 20, limit?: number) {
       protection: gear.protection,
     };
   });
+  const ledgers = sides.map((side) => new TransferLedger(side));
   const horizon = limit ?? setup.mission.seconds * 20;
   frames.push(sample(w, -1));
   while (w.tick < horizon && w.winnerArmyId < 0) {
     w.step();
+    for (const l of ledgers) l.watch(w);
     if (w.tick % stride === 0 || w.tick % 100 === 20 || w.tick === horizon || w.winnerArmyId >= 0)
       frames.push(sample(w, reviews.length - 1));
   }
@@ -186,6 +186,9 @@ export function journal(setup: ScenarioV1, stride = 20, limit?: number) {
     zones: zones.map(({ x, z, radius }) => ({ x, z, radius })),
     units,
     reviews,
+    membership: ledgers.map((l, i) =>
+      l.summary(reviews.reduce((n, r) => n + r.sides[i].transfer.filter((t) => t.from >= 0).length, 0)),
+    ),
     frames,
     tick: w.tick,
     winner: w.winnerArmyId,

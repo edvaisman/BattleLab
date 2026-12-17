@@ -45,3 +45,15 @@ it('maps each live person, commander and actual order to a replay without affect
   }
   expect(log.digest).toEqual(w.getStateDigest());
 });
+
+it('ties the follow-up of a transfer to its receiving commander across sparse frames', () => {
+  const log = journal(fieldSetup('peer', 17450000, 'command-rules'), 500);
+  expect(log.digest).toBe('cd71487f9ce4a05c');
+  const movement = log.membership[1].moves[0];
+  expect(movement).toMatchObject({ tick: 1420, moved: 1435, arrived: 1440, startInside: 7 });
+  const j = log.units.findIndex((u) => u.id === movement.id);
+  const r = log.reviews.find((r) => r.tick === movement.tick)!.sides[1];
+  expect(r.commanders[movement.to].members).toContain(j);
+  expect(r.issued).toContainEqual(expect.objectContaining({ j, slot: movement.to }));
+  expect(log.frames.some((f) => f.tick === movement.moved)).toBe(false);
+}, 60000);
