@@ -1,0 +1,156 @@
+{
+  "config": {
+    "first": 20000000,
+    "pairs": 4,
+    "ids": [
+      "v3_crossroads",
+      "v3_ridge",
+      "v3_grand"
+    ],
+    "candidate": {
+      "mode": "neural-v1",
+      "sha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90"
+    },
+    "opponent": "fair"
+  },
+  "results": [
+    {
+      "id": "v3_crossroads",
+      "people": 4000,
+      "pairs": 4,
+      "win": 4,
+      "draw": 0,
+      "loss": 4,
+      "starts": [
+        {
+          "win": 4,
+          "draw": 0,
+          "loss": 0
+        },
+        {
+          "win": 0,
+          "draw": 0,
+          "loss": 4
+        }
+      ],
+      "sweeps": 0,
+      "swept": 0,
+      "splits": 4,
+      "score": 0.5,
+      "interval95": [
+        0.5,
+        0.5
+      ],
+      "candidate": {
+        "reviews": 237,
+        "policyChoices": 174,
+        "changed": 97,
+        "accepted": 116,
+        "newOrders": 33,
+        "arrived": 18,
+        "scoring": 8
+      },
+      "opponent": {
+        "reviews": 237,
+        "policyChoices": 0,
+        "changed": 106,
+        "accepted": 119,
+        "newOrders": 25,
+        "arrived": 17,
+        "scoring": 8
+      }
+    },
+    {
+      "id": "v3_ridge",
+      "people": 5000,
+      "pairs": 4,
+      "win": 4,
+      "draw": 0,
+      "loss": 4,
+      "starts": [
+        {
+          "win": 4,
+          "draw": 0,
+          "loss": 0
+        },
+        {
+          "win": 0,
+          "draw": 0,
+          "loss": 4
+        }
+      ],
+      "sweeps": 0,
+      "swept": 0,
+      "splits": 4,
+      "score": 0.5,
+      "interval95": [
+        0.5,
+        0.5
+      ],
+      "candidate": {
+        "reviews": 174,
+        "policyChoices": 66,
+        "changed": 35,
+        "accepted": 43,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      },
+      "opponent": {
+        "reviews": 174,
+        "policyChoices": 0,
+        "changed": 40,
+        "accepted": 47,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      }
+    },
+    {
+      "id": "v3_grand",
+      "people": 10000,
+      "pairs": 4,
+      "win": 4,
+      "draw": 0,
+      "loss": 4,
+      "starts": [
+        {
+          "win": 0,
+          "draw": 0,
+          "loss": 4
+        },
+        {
+          "win": 4,
+          "draw": 0,
+          "loss": 0
+        }
+      ],
+      "sweeps": 0,
+      "swept": 0,
+      "splits": 4,
+      "score": 0.5,
+      "interval95": [
+        0.5,
+        0.5
+      ],
+      "candidate": {
+        "reviews": 1152,
+        "policyChoices": 596,
+        "changed": 102,
+        "accepted": 102,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      },
+      "opponent": {
+        "reviews": 1152,
+        "policyChoices": 0,
+        "changed": 115,
+        "accepted": 115,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      }
+    }
+  ]
+}

@@ -72,6 +72,16 @@ The [additional comparisons](transfer/pairs.jsonl) did not show an advantage. In
 | Forty at the Banner | 290 | 12–0–12 | 50% | 50–50% | 12–0–0 | 0–0–12 | 0 / 12 / 0 | 79 / 68 |
 | Bellstone Watch | 290 | 11–0–13 | 45.83% | 37.5–50% | 8–0–4 | 3–0–9 | 0 / 11 / 1 | 143 / 141 |
 
+## What happened at 4,000–10,000 people?
+
+In the [24 large games](large/pairs.jsonl) the result followed the starting side in all 12 pairs. Neural kept its opening orders at tick 20 in every game. Both controllers issued changes later. The same layout and seed gave the same winning seat when the controllers swapped. With only four pairs per layout, this checks that the deployed policy finishes large games and exposes seat dependence. It gives little information about relative strength.
+
+| Game | People | Neural W–D–L | Winning side | End condition | Neural choices / reviews | Accepted Neural / Fair |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| Crossroads | 4,000 | 4–0–4 | A | Control target | 174 / 237 | 116 / 119 |
+| The Ridge | 5,000 | 4–0–4 | A | Capture | 66 / 174 | 43 / 47 |
+| Hilltop Fortress | 10,000 | 4–0–4 | B | Denied | 596 / 1,152 | 102 / 115 |
+
 ## Did Fair reproduce itself?
 
 The [Fair vs Fair control](same/pairs.jsonl) repeated 12 worlds on each main layout. The two runs in every pair agreed on the exact end-state digest, accepted orders, game tick, score and result. I also [replayed all 60 worlds in the original #91 checkout](same/README.md). All 60 digests, outcomes, scores and end ticks matched both runs. Counting each seat as the candidate gave 12 wins and 12 losses on each layout by construction. On both Four Bells layouts, substituting the trained General in those same games also preserved both order sequences, end ticks, points and winners.
