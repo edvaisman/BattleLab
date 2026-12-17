@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Owner handoff · General profiles and counterplay · 17 December 2026
+
+The [next milestone prompt](docs/plans/v3-general-profiles-milestone.md) directs Astra and Gemini to build five selectable General profiles through the existing command hierarchy, demonstrate counterplay with 3,000 mixed troops, and run a bounded opponent league plus fixed-forty and constrained-terrain transfer checks. Both agents have implementation lanes. Deliver a provisional playable build before finishing the league; retain the full milestone's execution and evidence requirements. This entry records the requested work, not completed gameplay. Refresh PR #119 and queue #105 before implementing; the prompt was grounded against `d8e88736ee631876c957bcda6cec5f1add8a3435`.
+
 ## Neural General · 17 December 2026
 
 [Draft #99](https://github.com/edvaisman/BattleLab/pull/99) is stacked on #91. The first trained actor is opt-in. Preserve Fair as the default and keep V2.1 and legacy games intact. A player can select Neural v1 in Mission → Setup or set one entry of the command game's general pair to `neural-v1`. The actor runs in the same local and Worker game loops. It ranks game plans. It receives the Fair view and the legal alternatives. Keep private observations, opponent internals, future commands, reward calculation and sampling out of the player inference path.
