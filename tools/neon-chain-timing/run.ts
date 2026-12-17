@@ -1,9 +1,4 @@
-import {
-  runTimingStudy,
-  TIMING_BOARDS,
-  TIMING_SEATS,
-  TIMING_SEEDS,
-} from './study.js';
+import { runTimingStudy, TIMING_BOARDS, TIMING_SEATS, TIMING_SEEDS } from './study.js';
 
 const includeOrders = process.argv.includes('--orders');
 const report = runTimingStudy(TIMING_BOARDS, TIMING_SEEDS, TIMING_SEATS);

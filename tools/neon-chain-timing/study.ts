@@ -20,12 +20,7 @@ export const TICKS_PER_SECOND = 20;
 export const STAY_THRESHOLD_TICKS = 20;
 
 export type OrderCategory = 'already_there' | 'ordinary' | 'transfer';
-export type TerminationReason =
-  | 'replaced'
-  | 'transferred'
-  | 'withdrawn'
-  | 'interrupted'
-  | 'match_end';
+export type TerminationReason = 'replaced' | 'transferred' | 'withdrawn' | 'interrupted' | 'match_end';
 
 export interface PreDecisionUnitInput {
   x: number;
@@ -274,22 +269,15 @@ function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
-export function computeTimingEstimates(
-  unit: PreDecisionUnitInput,
-  target: TargetZoneInput,
-): TimingEstimate {
+export function computeTimingEstimates(unit: PreDecisionUnitInput, target: TargetZoneInput): TimingEstimate {
   const centerDistanceM = Math.hypot(unit.x - target.x, unit.z - target.z);
-  const edgeDistanceM = unit.alreadyInsideTarget
-    ? 0
-    : Math.max(0, centerDistanceM - target.radius);
+  const edgeDistanceM = unit.alreadyInsideTarget ? 0 : Math.max(0, centerDistanceM - target.radius);
   const goalDistanceM = Math.hypot(unit.x - target.goalX, unit.z - target.goalZ);
   const paceMps = Math.max(0.01, unit.pace);
   const pacePerTick = paceMps / TICKS_PER_SECOND;
 
-  const lowerBoundEdgeTicks =
-    edgeDistanceM <= 0 ? 0 : Math.ceil(edgeDistanceM / pacePerTick);
-  const optimisticGoalTicks =
-    goalDistanceM <= 0 ? 0 : Math.ceil(goalDistanceM / pacePerTick);
+  const lowerBoundEdgeTicks = edgeDistanceM <= 0 ? 0 : Math.ceil(edgeDistanceM / pacePerTick);
+  const optimisticGoalTicks = goalDistanceM <= 0 ? 0 : Math.ceil(goalDistanceM / pacePerTick);
 
   const readinessFactor = clamp(
     (0.65 + 0.35 * clamp(unit.energy, 0, 1)) *
@@ -301,10 +289,8 @@ export function computeTimingEstimates(
     1.0,
   );
   const effectivePacePerTick = pacePerTick * readinessFactor;
-  const readinessAdjustedEdgeTicks =
-    edgeDistanceM <= 0 ? 0 : Math.ceil(edgeDistanceM / effectivePacePerTick);
-  const readinessAdjustedGoalTicks =
-    goalDistanceM <= 0 ? 0 : Math.ceil(goalDistanceM / effectivePacePerTick);
+  const readinessAdjustedEdgeTicks = edgeDistanceM <= 0 ? 0 : Math.ceil(edgeDistanceM / effectivePacePerTick);
+  const readinessAdjustedGoalTicks = goalDistanceM <= 0 ? 0 : Math.ceil(goalDistanceM / effectivePacePerTick);
 
   return {
     centerDistanceM: round2(centerDistanceM),
@@ -463,19 +449,13 @@ export function runTimingEpisode(
   let lastSeenReviewTick = -1;
   let totalReviews = 0;
 
-  const finalizeTracker = (
-    tracker: ActiveTracker,
-    tick: number,
-    reason: TerminationReason,
-  ) => {
+  const finalizeTracker = (tracker: ActiveTracker, tick: number, reason: TerminationReason) => {
     tracker.order.terminationTick = tick;
     tracker.order.terminationReason = reason;
     tracker.order.activeDurationTicks = Math.max(0, tick - tracker.order.issueTick);
     tracker.order.crossedBriefly =
-      tracker.order.totalInsideTicks > 0 &&
-      tracker.order.maxConsecutiveInsideTicks < STAY_THRESHOLD_TICKS;
-    tracker.order.stayed20Plus =
-      tracker.order.maxConsecutiveInsideTicks >= STAY_THRESHOLD_TICKS;
+      tracker.order.totalInsideTicks > 0 && tracker.order.maxConsecutiveInsideTicks < STAY_THRESHOLD_TICKS;
+    tracker.order.stayed20Plus = tracker.order.maxConsecutiveInsideTicks >= STAY_THRESHOLD_TICKS;
     tracker.order.earnedCaptureCredit = tracker.order.captureCreditTicks > 0;
     completedOrders.push(tracker.order);
   };
@@ -484,7 +464,8 @@ export function runTimingEpisode(
     const stateBefore = w.mission!.current;
     const scoreBefore = stateBefore.score;
     const missionSpec = w.scenario.mission!;
-    const tickBefore = w.tick;
+    // The command council sees the incremented clock, before this tick moves anybody.
+    const decisionTick = w.tick + 1;
 
     // Lightweight pre-step snapshot for own-side units and public score state.
     const preUnits = new Map<number, PreStepUnitSnap>();
@@ -511,25 +492,20 @@ export function runTimingEpisode(
     }
 
     const preRemaining =
-      missionSpec.kind === 'deathmatch' ? 0 : missionSpec.seconds * TICKS_PER_SECOND - tickBefore;
+      missionSpec.kind === 'deathmatch' ? 0 : missionSpec.seconds * TICKS_PER_SECOND - decisionTick;
     const preRequired = missionSpec.sustain * TICKS_PER_SECOND;
     const preOwnControl = scoreBefore.controlTicks ? scoreBefore.controlTicks[seat] : scoreBefore.held;
-    const preRivalControl = scoreBefore.controlTicks
-      ? scoreBefore.controlTicks[1 - seat]
-      : 0;
+    const preRivalControl = scoreBefore.controlTicks ? scoreBefore.controlTicks[1 - seat] : 0;
     const preOwnClaims = scoreBefore.claims[seat];
     const preRivalClaims = scoreBefore.claims[1 - seat];
     const preZoneCount = scoreBefore.zones.length;
     const preScoreGapWindow = scoreBefore.controlTicks
-      ? controlWindow(scoreBefore, missionSpec, seat, tickBefore)
+      ? controlWindow(scoreBefore, missionSpec, seat, decisionTick)
       : preRemaining;
     const preMaxRateMinTarget = scoreBefore.controlTicks
       ? Math.max(
           0,
-          Math.ceil(
-            (preRequired - Math.max(preOwnControl, preRivalControl)) /
-              Math.max(1, preZoneCount),
-          ),
+          Math.ceil((preRequired - Math.max(preOwnControl, preRivalControl)) / Math.max(1, preZoneCount)),
         )
       : preRemaining;
     const preOwnCurrentRate =
@@ -549,6 +525,7 @@ export function runTimingEpisode(
     w.step();
 
     const tickNow = w.tick;
+    if (tickNow !== decisionTick) throw Error('Unexpected step size');
     const stateNow = w.mission!.current;
     const scoreNow = stateNow.score;
     const mem = stateNow.generalDecision?.sides[seat];
@@ -557,19 +534,11 @@ export function runTimingEpisode(
     if (mem && mem.lastReviewTick === tickNow && mem.lastReviewTick !== lastSeenReviewTick) {
       lastSeenReviewTick = tickNow;
       totalReviews++;
-      const chainTransfers = new Set<number>(
-        (mem.chain?.transfers ?? []).map((t) => t.unit),
-      );
-      const pickedTransfers =
-        pickedTransfersByTick.get(tickBefore) ??
-        pickedTransfersByTick.get(tickNow) ??
-        new Set<number>();
+      const chainTransfers = new Set<number>((mem.chain?.transfers ?? []).map((t) => t.unit));
+      const pickedTransfers = pickedTransfersByTick.get(tickNow) ?? new Set<number>();
       for (const u of pickedTransfers) chainTransfers.add(u);
 
-      const pickedOrders =
-        pickedOrdersByTick.get(tickBefore) ??
-        pickedOrdersByTick.get(tickNow) ??
-        new Map();
+      const pickedOrders = pickedOrdersByTick.get(tickNow) ?? new Map();
 
       for (const r of mem.recipients) {
         const pre = preUnits.get(r.groupIndex);
@@ -593,15 +562,13 @@ export function runTimingEpisode(
 
         // If this group already has an active tracked order, close it first.
         const existing = activeByGroup.get(r.groupIndex);
-        const isTransfer =
-          chainTransfers.has(r.groupIndex) || !!pickedOrders.get(r.groupIndex)?.handoff;
+        const isTransfer = chainTransfers.has(r.groupIndex) || !!pickedOrders.get(r.groupIndex)?.handoff;
         if (existing) {
           finalizeTracker(existing, tickNow, isTransfer ? 'transferred' : 'replaced');
           activeByGroup.delete(r.groupIndex);
         }
 
-        const targetZone =
-          r.post >= 0 && r.post < scoreNow.zones.length ? scoreNow.zones[r.post] : null;
+        const targetZone = r.post >= 0 && r.post < scoreNow.zones.length ? scoreNow.zones[r.post] : null;
         if (!targetZone) {
           ineligible.push({
             board,
@@ -637,25 +604,10 @@ export function runTimingEpisode(
           continue;
         }
 
-        const fNow = w.formations[r.groupIndex];
         const gNow = stateNow.groups[r.groupIndex];
         const picked = pickedOrders.get(r.groupIndex);
-        const unitSnap = pre ?? {
-          x: fNow.centroidX,
-          z: fNow.centroidZ,
-          pace: gNow.field!.gear.pace * UNIT_CATALOG[fNow.unitType].speed,
-          energy: fNow.avgStamina,
-          stress: gNow.field!.stress,
-          cohesion: fNow.cohesion,
-          stalled: gNow.stuck,
-          traffic: gNow.crowded > 0,
-          inside: gNow.field!.inside,
-          post: gNow.post,
-          role: gNow.profile.role,
-          drill: gNow.profile.drill,
-          aliveCount: fNow.aliveCount,
-          isRouting: fNow.isRouting,
-        };
+        if (!pre) throw Error('Accepted a non-friendly or unknown formation');
+        const unitSnap = pre;
 
         const centroidAlreadyIn = inZone(targetZone, unitSnap.x, unitSnap.z);
         const soldiersAlreadyIn = unitSnap.post === r.post && unitSnap.inside > 0;
@@ -1080,9 +1032,7 @@ export function runTimingStudy(
   const categoryOutcomes = (['already_there', 'ordinary', 'transfer'] as const).reduce(
     (acc, cat) => {
       const subset = allOrders.filter((o) => o.category === cat);
-      const arrivalTimes = subset
-        .map((o) => o.actualArrivalTicks)
-        .filter((v): v is number => v !== null);
+      const arrivalTimes = subset.map((o) => o.actualArrivalTicks).filter((v): v is number => v !== null);
       const lbTimes = subset.map((o) => o.estimate.lowerBoundEdgeTicks);
       const ratios = subset
         .filter((o) => o.actualArrivalTicks !== null && o.estimate.lowerBoundEdgeTicks > 0)
@@ -1111,10 +1061,7 @@ export function runTimingStudy(
           !o.readinessMaxRateScreen.stay20Reachable) &&
         o.stayed20Plus,
     )
-    .sort(
-      (a, b) =>
-        a.readinessMaxRateScreen.stay20SlackTicks - b.readinessMaxRateScreen.stay20SlackTicks,
-    )
+    .sort((a, b) => a.readinessMaxRateScreen.stay20SlackTicks - b.readinessMaxRateScreen.stay20SlackTicks)
     .slice(0, 5);
 
   const overlyOptimisticMisses = enRoute

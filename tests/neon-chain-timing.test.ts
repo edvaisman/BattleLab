@@ -102,9 +102,7 @@ describe('neon-chain-timing study', () => {
     expect(first.summary.acceptedObjectiveOrders).toBeGreaterThan(0);
     for (const o of first.orders) {
       expect(o.estimate.lowerBoundEdgeTicks).toBeGreaterThanOrEqual(0);
-      expect(o.estimate.readinessAdjustedEdgeTicks).toBeGreaterThanOrEqual(
-        o.estimate.lowerBoundEdgeTicks,
-      );
+      expect(o.estimate.readinessAdjustedEdgeTicks).toBeGreaterThanOrEqual(o.estimate.lowerBoundEdgeTicks);
       expect(o.crossedBriefly && o.stayed20Plus).toBe(false);
       if (o.earnedCaptureCredit) {
         expect(o.totalInsideTicks).toBeGreaterThan(0);
