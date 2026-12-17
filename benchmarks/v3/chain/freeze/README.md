@@ -10,6 +10,18 @@ The [General and commander](../../../../packages/simulation-core/src/v3/chain/ne
 
 The [deployed pair](../../../../packages/simulation-core/src/v3/chain/weights.json) contains 45,830 parameters, 431,117 JSON bytes and 158,654 bytes when compressed. The [live parity sample](profile-live-parity.json) covers 21 army and 35 commander decisions on both sides. Python and TypeScript chose the same options before rounding and matched exactly after rounding. [The local timing sample](profile-live.json) excludes observation construction, physics and rendering. It ran under concurrent simulation load.
 
+## Play the separate build
+
+Use the optional command trial to compare both controllers through the same browser shell. Open Market District with **Neural v2 · Commanders** and the rules team, press **Go** and pause once the first second has elapsed. In the Mission panel, inspect the General's reserve decision and a commander’s recipients. The setup allows another opponent or a seat swap. This is an ordinary game. The common-opening intervention belongs only to the offline comparison.
+
+The trial has its own storage prefix even if it shares a browser origin and rules revision with the profile game. The two archives can coexist without replacing a saved battle. For the regression, build each package with its manifest and supply both static directories in order.
+
+```sh
+node tools/parity/trial-recovery.mjs /path/to/profile-build /path/to/trial-build
+```
+
+The integration check used profile build `84f9f22` and trial `fdb4f56`. It saved separate seeded court games, resumed each through Continue and compared its seed, tick, controller and world digest to the original. Chromium with a Worker and phone-sized WebKit with local playback agreed on both digests. The test uses a custom seed because authored cards can fix the seed. These automated checks do not cover physical phones or embedded launches.
+
 ## Selection before the test
 
 The [training ledger](training.json) covers 300 updates in four runs with 14,400 complete games, 12,400 in self-play. The 11,520 distinct training worlds include the repeated schedule only once. The 7,406 full games used to construct the separate preference experiment and 6,586 selection games are outside that count.

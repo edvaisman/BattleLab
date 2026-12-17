@@ -125,10 +125,11 @@ for (const engine of [chromium, webkit]) {
       }
       throw Error('No matching save ' + key + ' ' + tick);
     };
+    // "court" is a seeded preset. Authored archive cards can have a fixed seed.
     const enter = async (path, seed, mode, n, key) => {
       await go(
         path,
-        'mission=neon_salt_plain_standard&engine=command&seed=' + seed + '&generals=' + mode + '.fair',
+        'mission=court&engine=command&seed=' + seed + '&generals=' + mode + '.fair',
       );
       await page.waitForSelector('#mission-open:visible');
       await waitTick(0);
