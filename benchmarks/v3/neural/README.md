@@ -85,6 +85,8 @@ Both sides used the ordinary deployed actor through tick 20. Every starting dige
 
 The District advantage in the original comparison depends on who can send reserves at the start. The later decisions beat a player that stopped issuing orders but lost to active Fair on these fresh pairs. The tests have different opponents and world seeds. They compare whole controllers and cannot attribute the difference to ranking, proposal generation or a particular order. The model and game rules were held fixed throughout.
 
+[Four example pairs](continuation/README.md) trace the first command difference through movement and public scores. On Market District 23000006, the first differing order occurred at tick 4320. Positions or velocities already differed on that tick. Scores first differed at 5028. Fair won both games. On 23000029, Neural won both.
+
 ## Did carrying memory forward help?
 
 The [reset-memory control](memory/pairs.jsonl) fed a zero vector into the trained GRU at each decision. The deployed controller used its actual previous memory. All 400 initial choices and final winners agreed. The paired score difference was zero on both boards. The changed orders show that the recurrence affected play. These games provide no evidence of a win-rate benefit from memory.
