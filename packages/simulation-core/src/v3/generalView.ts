@@ -54,7 +54,10 @@ function readBoard(world: BattleSimulation, side: ArmyId, fair: boolean) {
   // Never "resolve" an old coordinate against today's hidden world. The
   // rough size estimate is a planning weight, never a live enemy count.
   const report = fair ? state.reports[side] : null;
-  if (report && report.received <= tick && tick - report.tick < MEMORY_TICKS) {
+  if (report && report.received <= tick && tick - report.tick < MEMORY_TICKS &&
+      (mission.commandRules !== 'profiles-v2' ||
+       (report.army === side && world.formations[report.source]?.armyId === side &&
+        report.tick <= report.received))) {
     const point = report.front ?? report;
     groups.push({
       relation: 'other',

@@ -1,3 +1,4 @@
+import { isProfileRules } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../../BattleSimulation.js';
 import { assign, ready } from '../assignment.js';
 import { note, type Assignment } from '../fieldState.js';
@@ -42,7 +43,7 @@ function available(w: BattleSimulation, s: MissionState, i: number, a: Assignmen
     (other.issuer && other.issuer.slot !== a.issuer!.slot)
   )
     return false;
-  const profileRules = w.scenario.mission?.commandRules === 'profiles-v1';
+  const profileRules = isProfileRules(w.scenario.mission?.commandRules);
   if (a.task === 'rally' || a.task === 'relieve') {
     return (
       (!profileRules || a.task !== 'rally' || replacementReady(w, s, j)) &&
@@ -78,7 +79,7 @@ function continueAlone(w: BattleSimulation, s: MissionState, i: number) {
   if (a.task === 'rally' && v.handedOver) return;
   a.reason = 'Continue independently on the assigned ground';
   v.station = null;
-  const profileRules = w.scenario.mission?.commandRules === 'profiles-v1';
+  const profileRules = isProfileRules(w.scenario.mission?.commandRules);
   if (
     g.intent === 'join' ||
     g.intent === 'rotate' ||

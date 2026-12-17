@@ -1,3 +1,4 @@
+import { isProfileRules } from '@battlelab/scenario-schema';
 import { controlWindow, inZone, townQuorum, wardNames } from './objective.js';
 import { screen } from './support.js';
 import { turnLeg } from './turn.js';
@@ -40,7 +41,7 @@ export function planTactic(
     tick = w.tick;
   // A command can shape a legal response, never grant new capabilities
   // or cancel a commitment, a relief handshake or a passage slot.
-  const profileRules = m.commandRules === 'profiles-v1';
+  const profileRules = isProfileRules(m.commandRules);
   const method = a.method;
   const partner = a.partner >= 0 ? w.formations[a.partner] : undefined;
   const linked = partner && partner.aliveCount && !partner.isRouting &&

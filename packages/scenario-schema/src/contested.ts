@@ -1,3 +1,4 @@
+import { PROFILE_RULES } from './types.js';
 import { CARD_DATE, RULES_REVISION } from './capabilities.js';
 import { DEFAULT_ASSUMPTIONS } from './catalog.js';
 import { controlTarget } from './missions.js';
@@ -138,7 +139,7 @@ function buildBaseScenario(
     authored: CARD_DATE,
     policy: 1,
     engine: 'command-v1',
-    commandRules: 'profiles-v1',
+    commandRules: PROFILE_RULES,
     generals: ['daring-v1', 'disciplined-v1'],
     kind: 'control',
     scoring: 'cumulative',

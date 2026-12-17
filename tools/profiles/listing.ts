@@ -25,21 +25,42 @@ export function listing(s: ScenarioV1, limit = s.mission!.seconds * 20) {
       r = g.field!.order;
     return [g.post, g.released, r.task, r.tick, r.method, r.issuer, r.x, r.z, target(w, r.partner)];
   }
-  let reviews = 0;
-  while (a.winnerArmyId < 0 && b.winnerArmyId < 0 && a.tick < limit) {
-    a.step();
-    b.step();
-    const tick = a.tick;
-    if (tick % 100 === 20) reviews++;
+  const compareBodies = (tick: number) => {
     for (const { f, g, x, y } of pairs) {
-      const u = a.mission!.current.groups[f.index],
-        v = b.mission!.current.groups[g.index];
+      assert.equal(f.initialCount, g.initialCount);
       if (!first.motion)
         for (let j = 0; j < x.length; j++)
           if (x[j] !== y[j]) {
             first.motion = { tick, unit: f.id };
             break;
           }
+      if (!first.condition)
+        for (let j = 0; j < f.initialCount; j++) {
+          const l = f.startAgentIdx + j,
+            r = g.startAgentIdx + j;
+          if (
+            a.hp[l] !== b.hp[r] ||
+            a.ammo[l] !== b.ammo[r] ||
+            a.stamina[l] !== b.stamina[r] ||
+            a.attackCooldown[l] !== b.attackCooldown[r]
+          ) {
+            first.condition = { tick, unit: f.id };
+            break;
+          }
+        }
+    }
+  };
+  compareBodies(0);
+  let reviews = 0;
+  while (a.winnerArmyId < 0 && b.winnerArmyId < 0 && a.tick < limit) {
+    a.step();
+    b.step();
+    const tick = a.tick;
+    if (tick % 100 === 20) reviews++;
+    compareBodies(tick);
+    for (const { f, g } of pairs) {
+      const u = a.mission!.current.groups[f.index],
+        v = b.mission!.current.groups[g.index];
       if (!first.sight && u.field!.aim !== v.field!.aim) {
         const ua = u.field!.aim,
           va = v.field!.aim;
@@ -55,6 +76,12 @@ export function listing(s: ScenarioV1, limit = s.mission!.seconds * 20) {
       )
         first.order = { tick, unit: f.id };
     }
+    if (
+      !first.objective &&
+      (a.mission!.current.score.held !== b.mission!.current.score.held ||
+        a.mission!.current.score.leader !== b.mission!.current.score.leader)
+    )
+      first.objective = { tick };
     if (
       !first.points &&
       a.mission!.current.score.controlTicks?.some((p, j) => p !== b.mission!.current.score.controlTicks?.[j])

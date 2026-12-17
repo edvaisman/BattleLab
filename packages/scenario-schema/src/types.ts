@@ -231,6 +231,17 @@ export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
 export type Rider = 'outrider' | 'warden';
 export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
 /** Stable replay IDs. Names and aliases are presentation only. */
+/** Keep the first preview playable. Its non-cumulative fields used file-order
+ * scheduling and spawn draws. New games have one shared army-stable order. */
+export const PROFILE_RULES = 'profiles-v2';
+export type ProfileRules = 'profiles-v1' | typeof PROFILE_RULES;
+export function isProfileRules(value: unknown): value is ProfileRules {
+  return value === 'profiles-v1' || value === PROFILE_RULES;
+}
+export function usesArmyOrder(m?: Mission) {
+  return !!m?.scoring || m?.commandRules === 'profiles-v2';
+}
+
 export const PROFILE_MODES = [
   'balanced-v1', 'daring-v1', 'disciplined-v1', 'maneuvering-v1', 'economical-v1',
 ] as const;
@@ -259,7 +270,7 @@ export interface Mission {
   /** Omitted for the original engineering fixture. */
   engine?: 'command-v1';
   /** Opt in both sides to the same version of field execution. */
-  commandRules?: 'profiles-v1';
+  commandRules?: ProfileRules;
   /** Optional per-side army general mode (defaults to legacy commander). */
   generals?: [GeneralMode, GeneralMode];
   kind: 'control' | 'hold' | 'passage' | 'plazas' | 'withdraw' | 'escort' | 'reinforce' | 'occupation' | 'deathmatch';

@@ -10,6 +10,7 @@ import { MissionRules } from './v3/mission.js';
 import { resultText } from './v3/objective.js';
 import { digestState } from './digest.js';
 import {
+  usesArmyOrder, isProfileRules,
   FORMATION_TEMPLATES,
   validateScenario,
   UNIT_BY_NUMERIC_ID,
@@ -184,7 +185,7 @@ export class BattleSimulation {
     this.occupant = new Int32Array(Math.max(...this.deployment.formations.map((f) => f.count)));
 
     this.spawnFormations();
-    if (this.scenario.mission?.commandRules === 'profiles-v1') {
+    if (isProfileRules(this.scenario.mission?.commandRules)) {
       // A then B, preserving within-team order. A different listing must
       // not change the direction used to separate two coincident people.
       this.crowdOffsets = new Int32Array(fCount);
@@ -223,7 +224,7 @@ export class BattleSimulation {
         shape: fp.shape,
         stance: fp.stance,
         startAgentIdx: start,
-        ...(this.scenario.mission?.scoring ? { contest: { ordinal, drawStart } } : {}),
+        ...(usesArmyOrder(this.scenario.mission) ? { contest: { ordinal, drawStart } } : {}),
         initialCount: fp.count,
         aliveCount: fp.count,
         routingCount: 0,

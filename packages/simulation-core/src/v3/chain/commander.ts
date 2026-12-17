@@ -1,7 +1,7 @@
 import { blockAt } from '@battlelab/terrain';
 import type { PlannedAssignment } from '../armyGeneral.js';
 import { distance2 } from '../numeric.js';
-import { free, label, postFor, ranged } from './board.js';
+import { arrivalWindow, free, label, postFor, ranged } from './board.js';
 import type { Board, Directive, Formation, Method, Tactic, TacticPlan } from './types.js';
 
 const line = (u: Formation) => !u.mounted && !ranged(u);
@@ -178,7 +178,7 @@ export function tacticsFor(
     !fresh ||
     !fatigued ||
     (distance2(fresh.x - fatigued.x, fresh.z - fatigued.z) / Math.max(1, fresh.pace)) * 20 <
-      (v.contest?.arrivalWindow ?? v.remaining) * 0.75;
+      arrivalWindow(b) * 0.75;
   if (
     fresh &&
     fatigued &&

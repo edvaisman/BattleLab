@@ -1,3 +1,4 @@
+import { usesArmyOrder } from '@battlelab/scenario-schema';
 import { dressFront } from './line.js';
 import { chainMode } from './chain/types.js';
 import { detachOpeningLinks, refreshLinks } from './chain/coordination.js';
@@ -413,7 +414,7 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     }
     if (p) issue(w, s, f, o, p, 'policy');
     if (tactic) adoptTactic(w, s, f, tactic, old);
-  }, 8, m.scoring ? w.formations : undefined);
+  }, 8, usesArmyOrder(m) ? w.formations : undefined);
 }
 
 // Only the posted "one, then two" game needs someone to leave the main

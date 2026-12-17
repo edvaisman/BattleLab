@@ -1,3 +1,4 @@
+import { PROFILE_RULES } from './types.js';
 import { validateScenario } from './validation.js';
 import { createMission } from './missions.js';
 import { contestedRidge, mixedCrossing } from './contested.js';
@@ -10,7 +11,7 @@ export function atTheBanner(n: 250 | 1000, seed = n === 250 ? 18120000 : 1813000
   game.id = 'v3_banner_' + n;
   game.seed = seed;
   game.mission!.engine = 'command-v1';
-  game.mission!.commandRules = 'profiles-v1';
+  game.mission!.commandRules = PROFILE_RULES;
   game.mission!.generals = ['maneuvering-v1', 'disciplined-v1'];
   return game;
 }

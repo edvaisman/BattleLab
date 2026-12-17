@@ -66,6 +66,16 @@ export function variation(
   const ref = setup.formations[j];
   ref.drill = 'pairs';
   if (variant === 'protection') ref.protection = 'light';
+  return comparePlacement(setup, j, variant, limit);
+}
+
+/** A matched control can target one placement on any existing command field.
+ * Do not normalise its army, equipment or doctrine before making the edit. */
+export function comparePlacement(setup: ScenarioV1, j: number, variant: Variant, limit: number) {
+  const ref = setup.formations[j];
+  const side = ref.armyId,
+    seed = setup.seed,
+    mode = setup.mission!.generals![side];
   const test = structuredClone(setup),
     alt = test.formations[j];
   if (variant === 'drill') alt.drill = 'bold';
@@ -82,7 +92,7 @@ export function variation(
     b = other.mission!.current.groups[k];
   if (variant !== 'drill') assert.equal(a.profile.drill, b.profile.drill);
   if (variant === 'drill' || variant === 'label') assert.deepEqual(a.field!.gear, b.field!.gear);
-  const first: Partial<Record<keyof ReturnType<typeof read> | 'motion' | 'combat', number>> = {};
+  const first: Partial<Record<keyof ReturnType<typeof read> | 'motion' | 'combat' | 'posture', number>> = {};
   const evidence: Partial<Record<'orders' | 'plan' | 'local' | 'own', unknown>> = {};
   const relations = ['army', 'commander', 'plan', 'local', 'orders', 'own'] as const;
   let choices = 0;
@@ -114,6 +124,7 @@ export function variation(
           if (key !== 'army' && key !== 'commander') evidence[key] = [original[key], changed[key]];
         }
     }
+    if (a.intent !== b.intent || a.field!.leg?.intent !== b.field!.leg?.intent) first.posture ??= w.tick;
     if (f.centroidX !== h.centroidX || f.centroidZ !== h.centroidZ) first.motion ??= w.tick;
     // Initial ammunition and nominal protection are treatments. Count
     // actual use, received damage, death, or damage dealt as responses.
@@ -143,5 +154,24 @@ export function variation(
     first,
     evidence,
     digests,
+    outcomes: [w, other].map((world) => {
+      const u = world.formations[k],
+        g = world.mission!.current.groups[k],
+        f = g.field!;
+      return {
+        guardTicks: g.stats.guarded,
+        guardTravel: g.stats.guardTravel,
+        saved: f.stats.deflected,
+        damage: f.stats.damage,
+        taken: f.stats.taken,
+        ammo: g.stats.spent,
+        losses: u.deaths,
+        cohort: u.cohesion,
+        energy: u.avgStamina,
+        inside: f.inside,
+        x: u.centroidX,
+        z: u.centroidZ,
+      };
+    }),
   };
 }

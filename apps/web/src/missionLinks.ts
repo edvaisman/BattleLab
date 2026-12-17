@@ -5,6 +5,8 @@ import {
   COMMAND_STYLES,
   GENERAL_MODES,
   isProfile,
+  isProfileRules,
+  PROFILE_RULES,
   profileGame,
   profileBoards,
   RULES_REVISION,
@@ -90,8 +92,8 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   }
   const field = url.searchParams.get('field');
   if (field !== null) {
-    if (game?.mission?.engine !== 'command-v1' || field !== 'profiles-v1') throw new Error('Unknown field rules');
-    game.mission.commandRules=field;
+    if (game?.mission?.engine !== 'command-v1' || !isProfileRules(field)) throw new Error('Unknown field rules');
+    game.mission.commandRules = field;
   }
   const modes = url.searchParams.get('generals');
   if (modes === null) return game;
@@ -100,7 +102,7 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   if (game?.mission?.engine !== 'command-v1' || parts.length !== 2 || !valid(parts[0]) || !valid(parts[1]))
     throw new Error('Expected two general modes for a command game');
   game.mission.generals = [parts[0], parts[1]];
-  if(parts.some(isProfile))game.mission.commandRules='profiles-v1';
+  if (parts.some(isProfile)) game.mission.commandRules ??= PROFILE_RULES;
   return game;
 }
 

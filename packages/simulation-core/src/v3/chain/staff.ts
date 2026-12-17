@@ -1,7 +1,7 @@
 import { generalPreferences } from '@battlelab/scenario-schema';
 import { tacticsFor } from './commander.js';
 import { distance2 } from '../numeric.js';
-import { active, canTransfer, free, label, postFor } from './board.js';
+import { active, arrivalWindow, canTransfer, free, label, postFor } from './board.js';
 import type { Board, DirectivePlan, Formation, Transfer } from './types.js';
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
@@ -48,7 +48,7 @@ export function staffPlans(b: Board, transfer: (u: Formation, to: number) => Tra
   const plans: DirectivePlan[] = [
     { id: 'continue', focus: -1, transfers: [], goal: 'Keep the current assignments', score: 6 },
   ];
-  const horizon = Math.min(v.remaining, v.contest?.arrivalWindow ?? v.remaining);
+  const horizon = arrivalWindow(b);
   if (!b.movable || horizon <= 0 || !v.zones.length) return plans;
   const field = units.filter(active);
   const local = Array.from({ length: sectors }, (_, i) => field.filter((u) => u.sector === i));

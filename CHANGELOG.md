@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Fixed army-order-dependent starting offsets, review slots and route timing for continuous missions on field revision `profiles-v2`. The earlier profile rules remain readable. Staff time incoming support against the public capture or denial clock.
+
 - Added five optional General profiles, separate choices for both armies, a swap button and a mixed-force review field. Preferences rank permitted plans based on friendly capabilities, delivered reports and the public objective clock. Integrated Gemini's Contested Ridge and crossing, with separate behavior for braced shield ranks, bow support, mounted skirmishing and heavy cavalry. The front waits for a fit replacement in position before giving up a scoring post. Versioned the changes to mixed-cell observation and exact overlap resolution.
 
 - Added **Neural v1 · Reports only** as an optional General for either side. Mission shows the preferred plan, alternative and accepted changes. Neural play runs locally and retains player locks, replay and checkpoint recovery. Existing games keep their selected controllers.

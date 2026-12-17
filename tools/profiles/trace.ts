@@ -5,6 +5,7 @@ import type { ArmyId, ScenarioV1 } from '@battlelab/scenario-schema';
 import { scripted, type Council } from '../../packages/simulation-core/src/v3/chain/review.js';
 import type { Board, DirectivePlan } from '../../packages/simulation-core/src/v3/chain/types.js';
 import { directivesFor } from '../../packages/simulation-core/src/v3/chain/general.js';
+import { arrivalWindow } from '../../packages/simulation-core/src/v3/chain/board.js';
 import { travel } from '../../packages/simulation-core/src/v3/chain/staff.js';
 import { observeCommand } from '../command-chain/verify.js';
 import { TransferLedger } from '../command-chain/transfer.js';
@@ -53,7 +54,7 @@ function observe(b: Board, seen: Map<string, number>) {
       to: t.to,
       eta: ticks,
       distance: r(distance),
-      window: Math.min(v.remaining, v.contest?.arrivalWindow ?? v.remaining),
+      window: arrivalWindow(b),
       pace: r(u.pace),
       energy: r(u.energy),
       cohesion: r(u.cohesion),
@@ -211,6 +212,7 @@ interface Effect {
 export type Withhold = { tick: number; side: ArmyId; i: number };
 export interface RunOptions {
   start?: ReturnType<BattleSimulation['captureSnapshot']>;
+  onView?: (input: Board) => void;
   before?: (w: BattleSimulation) => void;
   after?: (w: BattleSimulation) => void;
   omit?: Withhold;
@@ -227,7 +229,10 @@ export function play(game: ScenarioV1, options: RunOptions = {}) {
     fingerprint: scripted.fingerprint,
     pick(b, slot, duty, units, choices, memory) {
       const answer = scripted.pick(b, slot, duty, units, choices, memory);
-      if (!inputs.has(b.v.side)) inputs.set(b.v.side, observe(b, seen));
+      if (!inputs.has(b.v.side)) {
+        options.onView?.(structuredClone(b));
+        inputs.set(b.v.side, observe(b, seen));
+      }
       const skip = options.omit;
       if (skip && skip.tick === b.v.tick && skip.side === b.v.side && slot >= 0) {
         const choice = choices[answer.index];
