@@ -232,11 +232,12 @@ export type Rider = 'outrider' | 'warden';
 export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
 /** Replay IDs are immutable. v1 used file-order schedules outside the Ridge,
  * v2 fixed army order, v3 fixed recovery. v4 adds movement review and relief.
+ * v5 adds local defense when withdrawal fails.
  * Names and historical aliases are presentation only. */
-export const PROFILE_RULES = 'profiles-v4';
+export const PROFILE_RULES = 'profiles-v5';
 // Separate motion experiment based on v2. Keep the exact rules for its replays.
 export const MOTION_RULES = 'profiles-motion-v1';
-export type ProfileRules = 'profiles-v1' | 'profiles-v2' | 'profiles-v3' | typeof MOTION_RULES | typeof PROFILE_RULES;
+export type ProfileRules = 'profiles-v1' | 'profiles-v2' | 'profiles-v3' | 'profiles-v4' | typeof MOTION_RULES | typeof PROFILE_RULES;
 export function isProfileRules(value: unknown): value is ProfileRules {
   return value === 'profiles-v1' || revisedProfileField(value);
 }
@@ -244,13 +245,16 @@ export function revisedProfileField(value: unknown): value is Exclude<ProfileRul
   return value === 'profiles-v2' || value === MOTION_RULES || usesGuardRecovery(value);
 }
 export function usesGuardRecovery(value: unknown) {
-  return value === 'profiles-v3' || value === 'profiles-v4';
+  return value === 'profiles-v3' || usesLocalRelief(value);
 }
 export function tracksFormationProgress(value: unknown) {
-  return value === MOTION_RULES || value === 'profiles-v4';
+  return value === MOTION_RULES || usesLocalRelief(value);
 }
 export function usesLocalRelief(value: unknown) {
-  return value === 'profiles-v4';
+  return value === 'profiles-v4' || usesLocalDefence(value);
+}
+export function usesLocalDefence(value: unknown) {
+  return value === 'profiles-v5';
 }
 export function usesArmyOrder(m?: Mission) {
   return !!m?.scoring || revisedProfileField(m?.commandRules);

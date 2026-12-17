@@ -315,7 +315,7 @@ const profiles = process.argv.includes('--profiles');
 async function exercise(browser, local, fixture) {
   const review = profiles ? 20 : neural ? 20 : 3;
   const controllers = profiles
-    ? 'disciplined-v1.daring-v1&field=profiles-v4'
+    ? 'disciplined-v1.daring-v1&field=profiles-v5'
     : neural
       ? 'neural-v1.fair&contest=points&layout=spaced'
       : 'fair.fair';
@@ -361,7 +361,7 @@ async function exercise(browser, local, fixture) {
     const next = await checkpoint(p, review);
     if (profiles) {
       console.log(name, 'review', review, next.digest);
-      assert.equal(next.scenario.mission.commandRules, 'profiles-v4');
+      assert.equal(next.scenario.mission.commandRules, 'profiles-v5');
       const pair = ['disciplined-v1', 'daring-v1'];
       assert.deepEqual(next.scenario.mission.generals, pair);
       const { groups, generalDecision } = next.snapshot.mission;

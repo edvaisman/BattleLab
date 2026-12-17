@@ -1,4 +1,4 @@
-import { isProfileRules, usesGuardRecovery, usesLocalRelief } from '@battlelab/scenario-schema';
+import { isProfileRules, usesGuardRecovery, usesLocalRelief, usesLocalDefence } from '@battlelab/scenario-schema';
 import { controlWindow, inZone, townQuorum, wardNames } from './objective.js';
 import { screen } from './support.js';
 import { turnLeg } from './turn.js';
@@ -151,6 +151,7 @@ export function planTactic(
   if (g.intent === 'recover' && ongoing() && !v.urgent) return persist();
 
   const localRelief = usesLocalRelief(m.commandRules);
+  const shieldLine = usesLocalDefence(m.commandRules) && e.panel && !p.rider && !p.stock;
   // A relief is a handshake. Keep covering until someone actually arrives.
   if (a.task === 'rally' && (linked || (a.issuer && v.handedOver)) && (!v.urgent || (profileRules && !v.handedOver))) {
     const atReliefPoint=linked&&distance2(partner.centroidX-s.groups[a.partner].goalX,partner.centroidZ-s.groups[a.partner].goalZ)<8;
@@ -170,8 +171,12 @@ export function planTactic(
         const atPost = distance2(x - a.x, z - a.z) < 8;
         const clearAndTired = !o.pressured && range > 12 && o.energy < 0.45;
         if (atPost || clearAndTired) {
-          if (legal(o, 'recover') && (o.energy < 0.65 || v.stress > 0.15))
+          const safeToRest = !(shieldLine && o.energy >= 0.24 && o.pressured && front &&
+            range < Math.max(12, f.depth * 0.6 + 5));
+          if (safeToRest && legal(o, 'recover') && (o.energy < 0.65 || v.stress > 0.15))
             return choose('recover', 'Relieved · recover readiness', x, z, f.facing, 60);
+          if (!safeToRest && legal(o, 'guard'))
+            return choose('guard', 'Relieved · defend rally post under pressure', x, z, normal, 48);
           return choose('hold', 'Relieved · rebuilding readiness', x, z, normal, 32);
         }
         return choose('join', 'Relief in position · fall back to assigned post', a.x, a.z, heading(a.x - x, a.z - z), 28);
@@ -231,6 +236,38 @@ export function planTactic(
   const warned = o.pressured || o.warned || !!(front?.firing && range < 50);
   const mounted = !!g.contact?.seen && g.contact.mounted && range < Math.max(20, f.depth * 0.65 + 9);
   const recoveryRules = usesGuardRecovery(m.commandRules);
+  // The field can respond to a failed recovery with ordinary actions.
+  // Do not carry a speculative decision into the next review. Only an
+  // accepted leg can retain the twelve-second window, without extending it.
+  const melee = range < Math.max(12, f.depth * 0.6 + 5);
+  if (
+    shieldLine &&
+    g.released && !g.lock && !v.urgent && !mounted && !o.passage &&
+    o.energy >= 0.24 && o.pressured && front && v.lastImpact >= tick - 45
+  ) {
+    const exposed = g.intent === 'recover' && tick - g.since >= 120;
+    const deadline = exposed ? tick + 240
+      : v.leg?.intent === g.intent ? v.leg.standUntil : undefined;
+    if (deadline !== undefined && deadline > tick && deadline <= tick + 240) {
+      const defend = (plan: Tactic) => {
+        plan.leg.standUntil = deadline;
+        return plan;
+      };
+      if (melee && legal(o, 'contest'))
+        return defend(choose('contest', 'Withdrawal exposed · stand and fight back', front.x, front.z, normal, 48));
+      if (legal(o, 'guard')) {
+        const cov = course(w, s, f, a.x, a.z, 'cover');
+        const step = cov && distance2(x - cov.x, z - cov.z) > 4 ? cov : null;
+        return defend(choose(
+          'guard',
+          step ? 'Withdrawal exposed · move toward cover' : 'Withdrawal exposed · raise shields under fire',
+          step?.x ?? x, step?.z ?? z, normal, 60,
+        ));
+      }
+      // A shield must still rest on its regular schedule.
+      return defend(choose('hold', 'Withdrawal exposed · hold while shields rest', x, z, normal, 30));
+    }
+  }
   const needsRecover =
     !v.urgent &&
     (v.stress > behavior.resolve + (recentlyCovered ? 0.29 : 0.18) ||

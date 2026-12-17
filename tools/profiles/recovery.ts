@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { type ScenarioV1, type ProfileRules } from '@battlelab/scenario-schema';
 import { name, schedule, readTrace } from './league.js';
-const versions: ProfileRules[] = ['profiles-v1', 'profiles-v2', 'profiles-v3', 'profiles-v4'];
+const versions: ProfileRules[] = ['profiles-v1', 'profiles-v2', 'profiles-v3', 'profiles-v4', 'profiles-v5'];
 const roles = ['guard', 'recover', 'contest'];
 function inspect(setup: ScenarioV1, version: ProfileRules) {
   const game = structuredClone(setup);

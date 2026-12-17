@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## Shielded formations under fire · 17 December 2026
+
+New profile games use `profiles-v5`. Older share links and replays retain their own version. Gemini’s #138 gives a shield line a local reply if it is still being hit after six seconds trying to recover. It can fight back at close range, seek cover or raise shields. A relieved unit facing an enemy can also defend its post. Astra bound the twelve-second response window to an accepted movement leg. Assignment changes cancel it. Energy, contact, recent hits, shield rest, player orders, cavalry and passage priorities still apply. No new equipment, command capacity or source of sight is granted.
+
+A shorter time in recovery alone proves little. `tools/profiles/withdrawal.ts` restores the same state one tick before six seconds of recovery with pressure and recent impact in the eight earlier mixed battles. Compare survival, return damage and orders twelve and twenty-four seconds later across all activities. Windows can overlap. Keep the archived v4 digests, ordinary full matches and no-change replays as controls.
+
 ## Play on the live map · 17 December 2026
 
 Pick a formation in the field book and choose **Watch on map** to start the same battle from the beginning with that formation selected. The live map keeps the ordinary simulation, camera controls and issued orders. It skips drawing the covered 3D scene. Use Start, Pause or the speed menu in the map. Choose Back to play or Follow for the 3D view. In player mode the order line only reads your own commands. The existing spectator map remains an overview. The 2D number counts submitted member markers and can differ from the number of individually simulated people, especially above 4,000. Chromium and WebKit checks are in `tools/profiles/map-play.mjs`. A WebGL2 context is still required.

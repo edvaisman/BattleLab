@@ -77,7 +77,15 @@ export interface FieldGroup {
   /** Observations are values only. No target IDs for the movement solver. */
   front: { x: number; z: number; span: number; count: number; firing: boolean; distance: number } | null;
   /** Current short movement leg, updated only on a scheduled group review. */
-  leg: { x: number; z: number; facing: number; intent: Intent; expires: number } | null;
+  leg: {
+    x: number;
+    z: number;
+    facing: number;
+    intent: Intent;
+    expires: number;
+    /** Only the accepted leg owns the stand. A lock, transfer or new assignment drops it. */
+    standUntil?: number;
+  } | null;
   stress: number;
   inside: number;
   lastImpact: number;
