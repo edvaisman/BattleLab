@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { loadGame } from '../apps/web/src/battleSetup.js';
 import { TakeCommandController } from '../apps/web/src/command/TakeCommandController.js';
-import { execution, sectorName, unitCommand } from '../apps/web/src/command/commandTree.js';
+import { execution, orderStatus, sectorName, unitCommand } from '../apps/web/src/command/commandTree.js';
 import { buildBattleTimeline } from '../apps/web/src/timeline/BattleTimelineModel.js';
 
 function district() {
@@ -82,4 +82,31 @@ describe('Review and take over a command', () => {
     expect(ctrl.selectedIds.size).toBe(0);
     expect(ctrl.commandMembers(9, sim)).toEqual([]);
   });
+});
+
+it('reads relief, replacement and failed progress from the current frame without changing decisions', () => {
+  const sim = district();
+  const side = sim.mission!.current.generalDecision!.sides[0].chain!;
+  const r = side.lastOrders[0],
+    i = r.groupIndex,
+    other = side.lastOrders[1].groupIndex;
+  const g = sim.mission!.current.groups[i],
+    field = g.field!;
+  const before = sim.getStateDigest();
+  orderStatus(sim, i);
+  expect(sim.getStateDigest()).toBe(before);
+  g.stuck = true;
+  expect(orderStatus(sim, i)).toContain('progress check failed');
+  g.stuck = false;
+  field.order.partner = other;
+  field.order.task = 'rally';
+  expect(orderStatus(sim, i)).toContain('Waiting for ' + sim.formations[other].name);
+  field.handedOver = true;
+  field.reliefArrived = sim.tick;
+  expect(orderStatus(sim, i)).toBe('Relief arrived at tick 20');
+  field.order.task = 'secure';
+  field.order.tick = 120;
+  expect(orderStatus(sim, i)).toContain('Superseded the order from tick 20');
+  g.lock = 'hold';
+  expect(orderStatus(sim, i)).toBe('');
 });

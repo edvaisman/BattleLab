@@ -145,7 +145,7 @@ describe('Profile rules and legal observation boundaries', () => {
   it('does not count a reinforcement after the uninterrupted hold would finish', () => {
     const w = new BattleSimulation(profileGame('v3_banner_250')!, false);
     const b = chainBoard(w, w.mission!.current, fairGeneralView(w, 1));
-    expect(b.continuousClock).toBe(true);
+    expect(b.fieldRevision).toBe('profiles-v2');
     b.v.leader = 'other';
     b.v.heldTicks = 585;
     expect(arrivalWindow(b)).toBe(15);

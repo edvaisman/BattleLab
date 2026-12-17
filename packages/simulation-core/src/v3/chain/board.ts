@@ -75,12 +75,7 @@ export function chainBoard(
   const board: Board = { v, units, sectors, multiple, movable };
   if (isProfile(mode)) {
     board.profile = mode;
-    if (
-      w.scenario.mission?.commandRules === 'profiles-v2' &&
-      !v.contest &&
-      (v.kind === 'hold' || v.kind === 'control')
-    )
-      board.continuousClock = true;
+    if (w.scenario.mission?.commandRules === 'profiles-v2') board.fieldRevision = 'profiles-v2';
     // The detached view authorizes this sighting. Never follow its contact
     // back to a target or consult a report still in transit.
     const report = s.reports[v.side];
@@ -104,7 +99,8 @@ export function chainBoard(
  * captures by continuous possession. A defender can still deny at time. */
 export function arrivalWindow(b: Board) {
   const { v } = b;
-  if (!b.continuousClock) return Math.min(v.remaining, v.contest?.arrivalWindow ?? v.remaining);
+  if (b.fieldRevision !== 'profiles-v2' || v.contest || (v.kind !== 'hold' && v.kind !== 'control'))
+    return Math.min(v.remaining, v.contest?.arrivalWindow ?? v.remaining);
   const defending = v.kind === 'hold' && v.side === 1;
   const secure = v.leader === 'own' && !defending;
   const threatened = v.leader === 'other' && (defending || v.kind === 'control');
