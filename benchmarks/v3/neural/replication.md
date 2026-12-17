@@ -85,3 +85,11 @@ Use the official match result with a half point per draw. Report paired interval
 ```sh
 pnpm v3:neural:evaluate --run continuation --out tmp/continuation --workers 4 --check-openings
 ```
+
+## How much does a fixed release followed by Fair achieve against ordinary Fair?
+
+The switch experiment above found that active Fair beat Neural on Market District once both sides released reserves. This motivates one further **exploratory comparison on already examined worlds**. Test a fixed release followed by the ordinary Fair planner against an unmodified Fair General. It is an offline control. It uses no learned scores, hidden information or sampling.
+
+Reuse the 100 original paired seeds starting at 20000000 on each of Market District and wooded Long Orchard. These 400 games let us compare the same side against the same opponent under three alternatives. One uses the selected actor from the start. One releases reserves and then keeps. The new one selects a release by plan ID for the first review only and then passes the existing expectations, locks and executed assignments to active Fair. Only this side gets the opening intervention. Both use Fair at all later reviews. Independently verify that the first review matches the trained player's orders, destinations, plans and field state, apart from its private ranking and memory. Verify the opponent's first review in full.
+
+Report W–D–L by seat and map and the paired difference in score between Neural and that rule. Resample entire world seeds for the interval. This is a comparison with one specified rule on two selected games. There is no further training, model selection, game setting or automatic change of default.
