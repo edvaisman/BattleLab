@@ -1,36 +1,116 @@
-/** Reproduce the first positional discrepancy in #110 without patching the game. */
+/**
+ * CLI runner for PR #113 — Stable Crowd-Separation Overlap Key Counterfactual.
+ *
+ * Usage:
+ *   node --import tsx tools/neon-neural-overlap/run.ts
+ *   node --import tsx tools/neon-neural-overlap/run.ts --seeds 15500001
+ *   node --import tsx tools/neon-neural-overlap/run.ts --seeds 15500000,15500002 --skip-controls
+ */
 import assert from 'node:assert/strict';
-import { BattleSimulation } from '@battlelab/simulation-core';
-import { loadGame } from '../../apps/web/src/battleSetup.js';
+import type { ArmyId } from '@battlelab/scenario-schema';
+import { BattleSimulation as CurrentBattleSimulation } from '@battlelab/simulation-core';
+import {
+  getOverlapWeightsSha256,
+  loadCounterfactualEngine,
+  runPairedComparison,
+  runThresholdRegressions,
+} from './study.js';
 
-function inspect(reversed: boolean) {
-  const setup = loadGame('v3_district')!;
-  setup.seed = 15_500_001;
-  setup.mission!.generals = ['fair', 'neural-v1'];
-  if (reversed) setup.formations.sort((a, b) => b.armyId - a.armyId);
-  const w = new BattleSimulation(setup, false);
-  const f = w.formations.find((g) => g.id === 'side0_2')!;
-  const i = f.startAgentIdx + 3;
-  const j = f.startAgentIdx + 6;
-  const pose = (m: number) => [...w.kinematicsA.slice(m * 4, m * 4 + 4)];
-  while (w.tick < 672) w.step();
-  const start = pose(i);
-  const other = pose(j);
-  const distance = Math.hypot(start[0] - other[0], start[1] - other[1]);
-  assert(distance <= 1e-4);
-  w.step();
-  assert.equal(w.tick, 673);
-  return { i, j, start, other, distance, degrees: ((i * 2654435761) >>> 0) % 360, end: pose(i) };
+function parseArgs(argv: string[]) {
+  let seeds = [15_500_001, 15_500_000, 15_500_002];
+  let skipControls = false;
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--seeds' && argv[i + 1]) {
+      seeds = argv[++i].split(',').map((s) => Number(s.trim()));
+    } else if (a === '--skip-controls') {
+      skipControls = true;
+    }
+  }
+  return { seeds, skipControls };
 }
-const normal = inspect(false),
-  reversed = inspect(true);
-assert.deepEqual(normal.start, reversed.start);
-assert.deepEqual(normal.other, reversed.other);
-assert.notEqual(normal.i, reversed.i);
-assert.notDeepEqual(normal.end, reversed.end);
-for (const [axis, trig] of [Math.cos, Math.sin].entries()) {
-  const delta =
-    0.15 * 0.25 * (trig((normal.degrees * Math.PI) / 180) - trig((reversed.degrees * Math.PI) / 180));
-  assert(Math.abs(normal.end[axis] - reversed.end[axis] - delta) < 8e-6);
+
+const args = parseArgs(process.argv.slice(2));
+const weightsSha256 = getOverlapWeightsSha256();
+const handle = await loadCounterfactualEngine();
+
+try {
+  const regressions = args.skipControls ? null : runThresholdRegressions(handle.BattleSimulation);
+
+  // Duplicate and no-overlap negative control on Salt Plain 15500000 seat 0.
+  const noOverlapNegativeControl = args.skipControls
+    ? null
+    : (() => {
+        const cur = runPairedComparison(
+          CurrentBattleSimulation,
+          'current',
+          'neon_salt_plain_standard',
+          15_500_000,
+          0,
+        );
+        const cf = runPairedComparison(
+          handle.BattleSimulation,
+          'counterfactual',
+          'neon_salt_plain_standard',
+          15_500_000,
+          0,
+        );
+        const dup = runPairedComparison(
+          handle.BattleSimulation,
+          'counterfactual',
+          'neon_salt_plain_standard',
+          15_500_000,
+          0,
+        );
+        assert.equal(cur.normal.rawDigest, cf.normal.rawDigest);
+        assert.equal(cf.normal.rawDigest, dup.normal.rawDigest);
+        assert.equal(cf.swapped.rawDigest, dup.swapped.rawDigest);
+        return {
+          normalBitwisePreserved: cur.normal.rawDigest === cf.normal.rawDigest,
+          duplicateMatches:
+            cf.normal.rawDigest === dup.normal.rawDigest &&
+            cf.swapped.rawDigest === dup.swapped.rawDigest,
+          overlapTriggersNormal: cf.normal.overlapTriggerCount,
+          overlapTriggersSwapped: cf.swapped.overlapTriggerCount,
+          current: cur,
+          counterfactual: cf,
+        };
+      })();
+
+  const cases = [];
+  for (const seed of args.seeds) {
+    for (const seat of [0, 1] as ArmyId[]) {
+      const cur = runPairedComparison(CurrentBattleSimulation, 'current', 'v3_district', seed, seat);
+      const cf = runPairedComparison(handle.BattleSimulation, 'counterfactual', 'v3_district', seed, seat);
+      const normalBitwisePreserved =
+        cur.normal.rawDigest === cf.normal.rawDigest &&
+        cur.normal.ordersDigest === cf.normal.ordersDigest &&
+        cur.normal.winner === cf.normal.winner &&
+        cur.normal.endTick === cf.normal.endTick;
+      assert(normalBitwisePreserved, `Normal listing not bitwise preserved for ${seed} s${seat}`);
+      cases.push({
+        seed,
+        seat,
+        normalBitwisePreserved,
+        current: cur,
+        counterfactual: cf,
+      });
+    }
+  }
+
+  console.log(
+    JSON.stringify(
+      {
+        weightsSha256,
+        engineSourceSha256: handle.sourceSha256,
+        regressions,
+        noOverlapNegativeControl,
+        cases,
+      },
+      null,
+      2,
+    ),
+  );
+} finally {
+  handle.cleanup();
 }
-console.log({ normal, reversed });
