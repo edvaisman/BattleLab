@@ -44,6 +44,13 @@ describe('neon-chain-spacing matched-pair diagnostic', () => {
 
     const byBoard = summarizeByBoard([district, salt]);
     expect(byBoard).toHaveLength(2);
+    const draw = structuredClone(salt);
+    draw.spread.winner = 2;
+    draw.combine.winner = 1;
+    draw.spread.won = draw.combine.won = false;
+    expect(summarizeByBoard([draw])[0]).toMatchObject({ sameWinner: 0, spreadDraws: 1, combineDraws: 0 });
+    const firstMove = district.events?.motion;
+    expect(firstMove?.spread).not.toEqual(firstMove?.combine);
     const byRole = summarizeByRole([district, salt]);
     expect(byRole.length).toBeGreaterThanOrEqual(1);
   });

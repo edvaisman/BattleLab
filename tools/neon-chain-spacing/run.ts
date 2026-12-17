@@ -23,9 +23,7 @@ function compactRow(r: SpacingPairResult) {
     slot: r.slot,
     duty: r.duty,
     naturalPick: r.naturalPick,
-    invarianceOk: r.invariance
-      ? Object.values(r.invariance).every(Boolean)
-      : undefined,
+    invarianceOk: r.invariance ? Object.values(r.invariance).every(Boolean) : undefined,
     changedDims: r.frontage?.changedDimensions,
     spanX: r.frontage ? [r.frontage.spreadSpanX, r.frontage.combineSpanX] : undefined,
     spanZ: r.frontage ? [r.frontage.spreadSpanZ, r.frontage.combineSpanZ] : undefined,
@@ -46,6 +44,13 @@ function compactRow(r: SpacingPairResult) {
           casualties: r.events.casualties?.tick ?? null,
         }
       : undefined,
+    outcome: [r.spread, r.combine].map(({ winner, tick, reason, digest }) => ({
+      winner,
+      tick,
+      reason,
+      digest,
+    })),
+    preDigest: r.preDigest,
     spreadWin: r.spread.won,
     combineWin: r.combine.won,
     spreadPts: [r.spread.ownPoints, r.spread.enemyPoints],
@@ -127,7 +132,7 @@ function main() {
 
   const spreadWinFlips = eligibleRows.filter((r) => r.deltas!.winDelta === 1);
   const combineWinFlips = eligibleRows.filter((r) => r.deltas!.winDelta === -1);
-  const noWinnerFlip = eligibleRows.filter((r) => r.deltas!.winDelta === 0);
+  const noWinnerFlip = eligibleRows.filter((r) => r.spread.winner === r.combine.winner);
   const smallestScoreEffect = [...noWinnerFlip].sort(
     (a, b) =>
       Math.abs(a.deltas!.pointMarginDelta) +
@@ -143,9 +148,8 @@ function main() {
       pairs: rows.length,
       eligible: eligibleRows.length,
       ineligible: rows.length - eligibleRows.length,
-      invariancePassed: eligibleRows.filter(
-        (r) => r.invariance && Object.values(r.invariance).every(Boolean),
-      ).length,
+      invariancePassed: eligibleRows.filter((r) => r.invariance && Object.values(r.invariance).every(Boolean))
+        .length,
       spreadWins: eligibleRows.filter((r) => r.spread.won).length,
       combineWins: eligibleRows.filter((r) => r.combine.won).length,
       spreadOnlyWins: spreadWinFlips.length,
@@ -164,6 +168,7 @@ function main() {
             side: eligibleRows[0].side,
             interventionTick: eligibleRows[0].interventionTick,
             frontage: eligibleRows[0].frontage,
+            orders: eligibleRows[0].orderDiffs,
             earliestDivergence: eligibleRows[0].earliestDivergence,
             events: eligibleRows[0].events,
           }

@@ -1,0 +1,4373 @@
+{
+  "study": "neon-chain-spacing",
+  "policy": "command-rules vs fair (both seats)",
+  "note": "A single tactic choice changes multiple order dimensions simultaneously (frontage width, echelon depth, task, method, and on 5-unit District slots partner assignment).",
+  "totals": {
+    "pairs": 36,
+    "eligible": 36,
+    "ineligible": 0,
+    "invariancePassed": 36,
+    "spreadWins": 26,
+    "combineWins": 24,
+    "spreadOnlyWins": 6,
+    "combineOnlyWins": 4,
+    "sameWinner": 26
+  },
+  "duplicateCheck": {
+    "board": "v3_district",
+    "seed": 16800000,
+    "side": 0,
+    "interventionTickIdentical": true,
+    "spreadDigestIdentical": true,
+    "combineDigestIdentical": true,
+    "earliestIdentical": true
+  },
+  "nullControls": [
+    {
+      "board": "v3_district",
+      "seed": 16800000,
+      "side": 0,
+      "mode": "null-spread",
+      "interventionTick": 20,
+      "digestsIdentical": true,
+      "orderDiffCount": 0,
+      "earliestDivergence": null
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800000,
+      "side": 0,
+      "mode": "null-combine",
+      "interventionTick": 20,
+      "digestsIdentical": true,
+      "orderDiffCount": 0,
+      "earliestDivergence": null
+    }
+  ],
+  "byBoard": [
+    {
+      "board": "v3_district",
+      "trials": 12,
+      "eligible": 12,
+      "ineligible": 0,
+      "spreadWins": 9,
+      "combineWins": 7,
+      "spreadOnlyWins": 3,
+      "combineOnlyWins": 1,
+      "sameWinner": 8,
+      "spreadDraws": 0,
+      "combineDraws": 0,
+      "bothArrived": 11,
+      "meanPointMarginDelta": 94.33,
+      "meanOwnControlTicksDelta": 1012.58,
+      "meanSlotAmmoSpentDelta": -648.83,
+      "meanArmyAmmoSpentDelta": -1681.58,
+      "meanSlotCasualtiesDelta": -33.75,
+      "meanArmyCasualtiesDelta": -85.83,
+      "meanSlotPairedDelta": 54.5,
+      "meanSlotBracedDelta": 0,
+      "meanSlotHarryingDelta": 0,
+      "meanSlotSupportedDelta": 0,
+      "meanFirstArrivalTickDelta": 191.27,
+      "meanProgressDelta": 0.85,
+      "minEarliestDivergenceTick": 20,
+      "partnerChangedPairs": 12
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "trials": 12,
+      "eligible": 12,
+      "ineligible": 0,
+      "spreadWins": 6,
+      "combineWins": 5,
+      "spreadOnlyWins": 3,
+      "combineOnlyWins": 2,
+      "sameWinner": 7,
+      "spreadDraws": 0,
+      "combineDraws": 0,
+      "bothArrived": 12,
+      "meanPointMarginDelta": -1.17,
+      "meanOwnControlTicksDelta": -19.92,
+      "meanSlotAmmoSpentDelta": -50,
+      "meanArmyAmmoSpentDelta": -75.17,
+      "meanSlotCasualtiesDelta": -3.08,
+      "meanArmyCasualtiesDelta": -4.42,
+      "meanSlotPairedDelta": 1.67,
+      "meanSlotBracedDelta": 0,
+      "meanSlotHarryingDelta": 0,
+      "meanSlotSupportedDelta": 0,
+      "meanFirstArrivalTickDelta": 6.17,
+      "meanProgressDelta": -0.74,
+      "minEarliestDivergenceTick": 20,
+      "partnerChangedPairs": 0
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "trials": 12,
+      "eligible": 12,
+      "ineligible": 0,
+      "spreadWins": 11,
+      "combineWins": 12,
+      "spreadOnlyWins": 0,
+      "combineOnlyWins": 1,
+      "sameWinner": 11,
+      "spreadDraws": 0,
+      "combineDraws": 0,
+      "bothArrived": 12,
+      "meanPointMarginDelta": -11.92,
+      "meanOwnControlTicksDelta": -109.08,
+      "meanSlotAmmoSpentDelta": 30.25,
+      "meanArmyAmmoSpentDelta": 66.67,
+      "meanSlotCasualtiesDelta": 1.08,
+      "meanArmyCasualtiesDelta": 2.83,
+      "meanSlotPairedDelta": -4,
+      "meanSlotBracedDelta": 0,
+      "meanSlotHarryingDelta": 0,
+      "meanSlotSupportedDelta": 0,
+      "meanFirstArrivalTickDelta": 6.42,
+      "meanProgressDelta": -2.76,
+      "minEarliestDivergenceTick": 20,
+      "partnerChangedPairs": 0
+    }
+  ],
+  "byRole": [
+    {
+      "role": "team",
+      "unitType": "modern_heavy_infantry",
+      "unitTrials": 24,
+      "widthChangedCount": 24,
+      "depthChangedCount": 24,
+      "taskChangedCount": 24,
+      "methodChangedCount": 24,
+      "partnerChangedCount": 24,
+      "meanProgressDelta": 0.12,
+      "meanAmmoSpentDelta": -176.96,
+      "meanPairedDelta": 26.92,
+      "meanBracedDelta": 0,
+      "meanHarryingDelta": 0,
+      "meanSupportedDelta": 0,
+      "meanCasualtiesDelta": -9.04,
+      "meanDamageDelta": 1231.1
+    },
+    {
+      "role": "team",
+      "unitType": "modern_light_infantry",
+      "unitTrials": 84,
+      "widthChangedCount": 72,
+      "depthChangedCount": 84,
+      "taskChangedCount": 84,
+      "methodChangedCount": 84,
+      "partnerChangedCount": 30,
+      "meanProgressDelta": -0.43,
+      "meanAmmoSpentDelta": -44.95,
+      "meanPairedDelta": -0.24,
+      "meanBracedDelta": 0,
+      "meanHarryingDelta": 0,
+      "meanSupportedDelta": 0,
+      "meanCasualtiesDelta": -2.52,
+      "meanDamageDelta": 226.55
+    }
+  ],
+  "highlights": {
+    "earliestExample": {
+      "board": "v3_district",
+      "seed": 16800000,
+      "side": 0,
+      "interventionTick": 20,
+      "frontage": {
+        "spreadSpanX": 30.08,
+        "combineSpanX": 21.12,
+        "spreadSpanZ": 0,
+        "combineSpanZ": 7.6,
+        "anyWidthChanged": true,
+        "anyDepthChanged": true,
+        "anyTaskChanged": true,
+        "anyMethodChanged": true,
+        "anyPartnerChanged": true,
+        "changedDimensions": [
+          "width",
+          "depth",
+          "task",
+          "method",
+          "partner"
+        ]
+      },
+      "orders": [
+        {
+          "id": "side0_4",
+          "unitType": "modern_heavy_infantry",
+          "role": "team",
+          "spreadTask": "wing",
+          "combineTask": "secure",
+          "spreadMethod": "sweep",
+          "combineMethod": "paired",
+          "spreadPartner": "side0_11",
+          "combinePartner": "side0_13",
+          "spreadPost": 0,
+          "combinePost": 0,
+          "spreadX": -135.04,
+          "combineX": -130.56,
+          "spreadZ": 1.6,
+          "combineZ": -1.6,
+          "widthDeltaX": 4.48,
+          "depthDeltaZ": 3.2,
+          "taskChanged": true,
+          "methodChanged": true,
+          "partnerChanged": true,
+          "postChanged": false,
+          "changedDimensions": [
+            "width",
+            "depth",
+            "task",
+            "method",
+            "partner"
+          ]
+        },
+        {
+          "id": "side0_6",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "spreadTask": "wing",
+          "combineTask": "secure",
+          "spreadMethod": "sweep",
+          "combineMethod": "paired",
+          "spreadPartner": "side0_13",
+          "combinePartner": "side0_20",
+          "spreadPost": 0,
+          "combinePost": 0,
+          "spreadX": -127.52,
+          "combineX": -125.28,
+          "spreadZ": 1.6,
+          "combineZ": -1.6,
+          "widthDeltaX": 2.24,
+          "depthDeltaZ": 3.2,
+          "taskChanged": true,
+          "methodChanged": true,
+          "partnerChanged": true,
+          "postChanged": false,
+          "changedDimensions": [
+            "width",
+            "depth",
+            "task",
+            "method",
+            "partner"
+          ]
+        },
+        {
+          "id": "side0_11",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "spreadTask": "wing",
+          "combineTask": "secure",
+          "spreadMethod": "sweep",
+          "combineMethod": "paired",
+          "spreadPartner": "side0_4",
+          "combinePartner": null,
+          "spreadPost": 0,
+          "combinePost": 0,
+          "spreadX": -120,
+          "combineX": -120,
+          "spreadZ": 1.6,
+          "combineZ": 6,
+          "widthDeltaX": 0,
+          "depthDeltaZ": 4.4,
+          "taskChanged": true,
+          "methodChanged": true,
+          "partnerChanged": true,
+          "postChanged": false,
+          "changedDimensions": [
+            "depth",
+            "task",
+            "method",
+            "partner"
+          ]
+        },
+        {
+          "id": "side0_13",
+          "unitType": "modern_heavy_infantry",
+          "role": "team",
+          "spreadTask": "wing",
+          "combineTask": "secure",
+          "spreadMethod": "sweep",
+          "combineMethod": "paired",
+          "spreadPartner": "side0_6",
+          "combinePartner": "side0_4",
+          "spreadPost": 0,
+          "combinePost": 0,
+          "spreadX": -112.48,
+          "combineX": -114.72,
+          "spreadZ": 1.6,
+          "combineZ": 6,
+          "widthDeltaX": 2.24,
+          "depthDeltaZ": 4.4,
+          "taskChanged": true,
+          "methodChanged": true,
+          "partnerChanged": true,
+          "postChanged": false,
+          "changedDimensions": [
+            "width",
+            "depth",
+            "task",
+            "method",
+            "partner"
+          ]
+        },
+        {
+          "id": "side0_20",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "spreadTask": "wing",
+          "combineTask": "secure",
+          "spreadMethod": "sweep",
+          "combineMethod": "paired",
+          "spreadPartner": "side0_13",
+          "combinePartner": "side0_6",
+          "spreadPost": 0,
+          "combinePost": 0,
+          "spreadX": -104.96,
+          "combineX": -109.44,
+          "spreadZ": 1.6,
+          "combineZ": 6,
+          "widthDeltaX": 4.48,
+          "depthDeltaZ": 4.4,
+          "taskChanged": true,
+          "methodChanged": true,
+          "partnerChanged": true,
+          "postChanged": false,
+          "changedDimensions": [
+            "width",
+            "depth",
+            "task",
+            "method",
+            "partner"
+          ]
+        }
+      ],
+      "earliestDivergence": {
+        "tick": 20,
+        "unit": "side0_4",
+        "unitType": "modern_heavy_infantry",
+        "role": "team",
+        "category": "leg",
+        "explanation": "Field leg diverged on side0_4 (modern_heavy_infantry): spread=[-139.4,1.6,\"join\"] vs combine=[-130.56,-1.6,\"join\"]."
+      },
+      "events": {
+        "leg": {
+          "tick": 20,
+          "unit": "side0_4",
+          "unitType": "modern_heavy_infantry",
+          "role": "team",
+          "spread": [
+            -139.4,
+            1.6,
+            "join"
+          ],
+          "combine": [
+            -130.56,
+            -1.6,
+            "join"
+          ]
+        },
+        "motion": {
+          "tick": 25,
+          "unit": "side0_4",
+          "unitType": "modern_heavy_infantry",
+          "role": "team",
+          "spread": [
+            -120.61054656982422,
+            143.29631286621094
+          ],
+          "combine": [
+            -120.60535781860352,
+            143.30166931152343
+          ]
+        },
+        "ammo": {
+          "tick": 867,
+          "unit": "side0_6",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "spread": 1199,
+          "combine": 1200
+        },
+        "bracePair": {
+          "tick": 891,
+          "unit": "side0_11",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "spread": {
+            "braced": 0,
+            "paired": 0,
+            "harrying": 0,
+            "supported": 0
+          },
+          "combine": {
+            "braced": 0,
+            "paired": 1,
+            "harrying": 0,
+            "supported": 0
+          }
+        },
+        "arrival": {
+          "tick": 856,
+          "unit": "side0_11",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "spread": 0,
+          "combine": 1
+        },
+        "casualties": {
+          "tick": 890,
+          "unit": "side0_11",
+          "unitType": "modern_light_infantry",
+          "role": "team",
+          "spread": 50,
+          "combine": 49
+        }
+      }
+    },
+    "spreadWinFlips": [
+      {
+        "board": "v3_district",
+        "seed": 16800001,
+        "side": 0,
+        "eligible": true,
+        "completed": true,
+        "tick": 20,
+        "slot": 0,
+        "duty": "deploy",
+        "naturalPick": "deploy",
+        "invarianceOk": true,
+        "changedDims": [
+          "width",
+          "depth",
+          "task",
+          "method",
+          "partner"
+        ],
+        "spanX": [
+          30.08,
+          21.12
+        ],
+        "spanZ": [
+          0,
+          7.6
+        ],
+        "earliest": {
+          "tick": 20,
+          "unit": "side0_4",
+          "category": "leg"
+        },
+        "firstEvents": {
+          "leg": 20,
+          "motion": 25,
+          "ammo": 867,
+          "bracePair": 915,
+          "arrival": 856,
+          "casualties": 883
+        },
+        "outcome": [
+          {
+            "winner": 0,
+            "tick": 5128,
+            "reason": "control-target",
+            "digest": "a72e087396cfa0bc"
+          },
+          {
+            "winner": 1,
+            "tick": 6434,
+            "reason": "control-target",
+            "digest": "7fbdb36e5f58eeee"
+          }
+        ],
+        "preDigest": "809c70793f0886b1",
+        "spreadWin": true,
+        "combineWin": false,
+        "spreadPts": [
+          480,
+          184
+        ],
+        "combinePts": [
+          443,
+          480
+        ],
+        "deltas": {
+          "winDelta": 1,
+          "pointMarginDelta": 333,
+          "ownPointsDelta": 37,
+          "ownControlTicksDelta": 735,
+          "slotAmmoSpentDelta": -506,
+          "armyAmmoSpentDelta": -3784,
+          "slotCasualtiesDelta": -22,
+          "armyCasualtiesDelta": -201,
+          "slotPairedDelta": 27,
+          "slotBracedDelta": 0,
+          "slotHarryingDelta": 0,
+          "slotSupportedDelta": 0,
+          "firstArrivalTickDelta": 192,
+          "meanProgressDelta": -3.23,
+          "digestsIdentical": false
+        }
+      },
+      {
+        "board": "v3_district",
+        "seed": 16800001,
+        "side": 1,
+        "eligible": true,
+        "completed": true,
+        "tick": 20,
+        "slot": 0,
+        "duty": "deploy",
+        "naturalPick": "deploy",
+        "invarianceOk": true,
+        "changedDims": [
+          "width",
+          "depth",
+          "task",
+          "method",
+          "partner"
+        ],
+        "spanX": [
+          30.08,
+          21.12
+        ],
+        "spanZ": [
+          0,
+          7.6
+        ],
+        "earliest": {
+          "tick": 20,
+          "unit": "side1_4",
+          "category": "leg"
+        },
+        "firstEvents": {
+          "leg": 20,
+          "motion": 25,
+          "ammo": 859,
+          "bracePair": 916,
+          "arrival": 857,
+          "casualties": 891
+        },
+        "outcome": [
+          {
+            "winner": 1,
+            "tick": 3897,
+            "reason": "control-target",
+            "digest": "1d873bc1ff7274cf"
+          },
+          {
+            "winner": 0,
+            "tick": 5601,
+            "reason": "control-target",
+            "digest": "d56a547716362bd6"
+          }
+        ],
+        "preDigest": "ddd496c1bf4863b5",
+        "spreadWin": true,
+        "combineWin": false,
+        "spreadPts": [
+          480,
+          23
+        ],
+        "combinePts": [
+          285,
+          480
+        ],
+        "deltas": {
+          "winDelta": 1,
+          "pointMarginDelta": 652,
+          "ownPointsDelta": 195,
+          "ownControlTicksDelta": 3883,
+          "slotAmmoSpentDelta": -2631,
+          "armyAmmoSpentDelta": -10639,
+          "slotCasualtiesDelta": -129,
+          "armyCasualtiesDelta": -527,
+          "slotPairedDelta": 233,
+          "slotBracedDelta": 0,
+          "slotHarryingDelta": 0,
+          "slotSupportedDelta": 0,
+          "firstArrivalTickDelta": 204,
+          "meanProgressDelta": 12.59,
+          "digestsIdentical": false
+        }
+      },
+      {
+        "board": "v3_district",
+        "seed": 16800002,
+        "side": 1,
+        "eligible": true,
+        "completed": true,
+        "tick": 20,
+        "slot": 0,
+        "duty": "deploy",
+        "naturalPick": "deploy",
+        "invarianceOk": true,
+        "changedDims": [
+          "width",
+          "depth",
+          "task",
+          "method",
+          "partner"
+        ],
+        "spanX": [
+          30.08,
+          21.12
+        ],
+        "spanZ": [
+          0,
+          7.6
+        ],
+        "earliest": {
+          "tick": 20,
+          "unit": "side1_4",
+          "category": "leg"
+        },
+        "firstEvents": {
+          "leg": 20,
+          "motion": 25,
+          "ammo": 859,
+          "bracePair": 916,
+          "arrival": 864,
+          "casualties": 872
+        },
+        "outcome": [
+          {
+            "winner": 1,
+            "tick": 3906,
+            "reason": "control-target",
+            "digest": "e4904646c97fe804"
+          },
+          {
+            "winner": 0,
+            "tick": 5735,
+            "reason": "control-target",
+            "digest": "3d6daab46f70cf84"
+          }
+        ],
+        "preDigest": "9bff7e680c31d6b9",
+        "spreadWin": true,
+        "combineWin": false,
+        "spreadPts": [
+          480,
+          0
+        ],
+        "combinePts": [
+          297,
+          480
+        ],
+        "deltas": {
+          "winDelta": 1,
+          "pointMarginDelta": 663,
+          "ownPointsDelta": 183,
+          "ownControlTicksDelta": 3651,
+          "slotAmmoSpentDelta": -3621,
+          "armyAmmoSpentDelta": -10791,
+          "slotCasualtiesDelta": -180,
+          "armyCasualtiesDelta": -533,
+          "slotPairedDelta": 431,
+          "slotBracedDelta": 0,
+          "slotHarryingDelta": 0,
+          "slotSupportedDelta": 0,
+          "firstArrivalTickDelta": 178,
+          "meanProgressDelta": 25.24,
+          "digestsIdentical": false
+        }
+      }
+    ],
+    "combineWinFlips": [
+      {
+        "board": "v3_district",
+        "seed": 16800000,
+        "side": 1,
+        "eligible": true,
+        "completed": true,
+        "tick": 20,
+        "slot": 0,
+        "duty": "deploy",
+        "naturalPick": "deploy",
+        "invarianceOk": true,
+        "changedDims": [
+          "width",
+          "depth",
+          "task",
+          "method",
+          "partner"
+        ],
+        "spanX": [
+          30.08,
+          21.12
+        ],
+        "spanZ": [
+          0,
+          7.6
+        ],
+        "earliest": {
+          "tick": 20,
+          "unit": "side1_4",
+          "category": "leg"
+        },
+        "firstEvents": {
+          "leg": 20,
+          "motion": 25,
+          "ammo": 859,
+          "bracePair": 918,
+          "arrival": 864,
+          "casualties": 887
+        },
+        "outcome": [
+          {
+            "winner": 0,
+            "tick": 6595,
+            "reason": "control-target",
+            "digest": "db67bf763a62cdaa"
+          },
+          {
+            "winner": 1,
+            "tick": 5116,
+            "reason": "control-target",
+            "digest": "a821123480c55021"
+          }
+        ],
+        "preDigest": "282e9e61140b4c08",
+        "spreadWin": false,
+        "combineWin": true,
+        "spreadPts": [
+          473,
+          480
+        ],
+        "combinePts": [
+          480,
+          228
+        ],
+        "deltas": {
+          "winDelta": -1,
+          "pointMarginDelta": -259,
+          "ownPointsDelta": -7,
+          "ownControlTicksDelta": -137,
+          "slotAmmoSpentDelta": -987,
+          "armyAmmoSpentDelta": 1937,
+          "slotCasualtiesDelta": -48,
+          "armyCasualtiesDelta": 118,
+          "slotPairedDelta": 342,
+          "slotBracedDelta": 0,
+          "slotHarryingDelta": 0,
+          "slotSupportedDelta": 0,
+          "firstArrivalTickDelta": 180,
+          "meanProgressDelta": 24.84,
+          "digestsIdentical": false
+        }
+      },
+      {
+        "board": "neon_salt_plain_standard",
+        "seed": 16800001,
+        "side": 0,
+        "eligible": true,
+        "completed": true,
+        "tick": 20,
+        "slot": 0,
+        "duty": "continue",
+        "naturalPick": "continue",
+        "invarianceOk": true,
+        "changedDims": [
+          "width",
+          "depth",
+          "task",
+          "method"
+        ],
+        "spanX": [
+          14.1,
+          9.9
+        ],
+        "spanZ": [
+          0,
+          11.4
+        ],
+        "earliest": {
+          "tick": 20,
+          "unit": "sp_a1",
+          "category": "leg"
+        },
+        "firstEvents": {
+          "leg": 20,
+          "motion": 25,
+          "ammo": 255,
+          "bracePair": 255,
+          "arrival": 228,
+          "casualties": 267
+        },
+        "outcome": [
+          {
+            "winner": 1,
+            "tick": 1501,
+            "reason": "alone",
+            "digest": "a934482dd76eff35"
+          },
+          {
+            "winner": 0,
+            "tick": 1904,
+            "reason": "alone",
+            "digest": "6127f45fe8efc3b0"
+          }
+        ],
+        "preDigest": "91e589ff2efea5e0",
+        "spreadWin": false,
+        "combineWin": true,
+        "spreadPts": [
+          0,
+          63
+        ],
+        "combinePts": [
+          74,
+          4
+        ],
+        "deltas": {
+          "winDelta": -1,
+          "pointMarginDelta": -133,
+          "ownPointsDelta": -74,
+          "ownControlTicksDelta": -1481,
+          "slotAmmoSpentDelta": 110,
+          "armyAmmoSpentDelta": 258,
+          "slotCasualtiesDelta": 7,
+          "armyCasualtiesDelta": 16,
+          "slotPairedDelta": -17,
+          "slotBracedDelta": 0,
+          "slotHarryingDelta": 0,
+          "slotSupportedDelta": 0,
+          "firstArrivalTickDelta": 7,
+          "meanProgressDelta": -26.17,
+          "digestsIdentical": false
+        }
+      },
+      {
+        "board": "neon_salt_plain_standard",
+        "seed": 16800005,
+        "side": 1,
+        "eligible": true,
+        "completed": true,
+        "tick": 20,
+        "slot": 0,
+        "duty": "continue",
+        "naturalPick": "continue",
+        "invarianceOk": true,
+        "changedDims": [
+          "width",
+          "depth",
+          "task",
+          "method"
+        ],
+        "spanX": [
+          14.1,
+          9.9
+        ],
+        "spanZ": [
+          0,
+          11.4
+        ],
+        "earliest": {
+          "tick": 20,
+          "unit": "sp_b1",
+          "category": "leg"
+        },
+        "firstEvents": {
+          "leg": 20,
+          "motion": 25,
+          "ammo": 252,
+          "bracePair": 252,
+          "arrival": 230,
+          "casualties": 289
+        },
+        "outcome": [
+          {
+            "winner": 0,
+            "tick": 1942,
+            "reason": "alone",
+            "digest": "7ea2f15b3d983cb5"
+          },
+          {
+            "winner": 1,
+            "tick": 1834,
+            "reason": "alone",
+            "digest": "3f5f110d33e99086"
+          }
+        ],
+        "preDigest": "415bd0e33f6e60e7",
+        "spreadWin": false,
+        "combineWin": true,
+        "spreadPts": [
+          36,
+          44
+        ],
+        "combinePts": [
+          63,
+          5
+        ],
+        "deltas": {
+          "winDelta": -1,
+          "pointMarginDelta": -66,
+          "ownPointsDelta": -27,
+          "ownControlTicksDelta": -530,
+          "slotAmmoSpentDelta": 77,
+          "armyAmmoSpentDelta": 141,
+          "slotCasualtiesDelta": 6,
+          "armyCasualtiesDelta": 9,
+          "slotPairedDelta": -23,
+          "slotBracedDelta": 0,
+          "slotHarryingDelta": 0,
+          "slotSupportedDelta": 0,
+          "firstArrivalTickDelta": 6,
+          "meanProgressDelta": -8.09,
+          "digestsIdentical": false
+        }
+      }
+    ],
+    "smallestScoreEffect": {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800004,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "v_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 281,
+        "bracePair": 281,
+        "arrival": 249,
+        "casualties": 301
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 2014,
+          "reason": "alone",
+          "digest": "daa36115922d15b9"
+        },
+        {
+          "winner": 0,
+          "tick": 2004,
+          "reason": "alone",
+          "digest": "93b736be6f9b01f5"
+        }
+      ],
+      "preDigest": "ac985b1c438dd43f",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        85,
+        1
+      ],
+      "combinePts": [
+        83,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 1,
+        "ownPointsDelta": 2,
+        "ownControlTicksDelta": 21,
+        "slotAmmoSpentDelta": -177,
+        "armyAmmoSpentDelta": -165,
+        "slotCasualtiesDelta": -8,
+        "armyCasualtiesDelta": -8,
+        "slotPairedDelta": -19,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 7,
+        "meanProgressDelta": -0.86,
+        "digestsIdentical": false
+      }
+    },
+    "naturalFlipCheck": [
+      {
+        "board": "v3_district",
+        "seed": 16800000,
+        "side": 0,
+        "eligible": true,
+        "completed": true,
+        "tick": 1220,
+        "slot": 1,
+        "duty": "protect",
+        "naturalPick": "combine",
+        "invarianceOk": true,
+        "changedDims": [
+          "width",
+          "depth",
+          "task",
+          "method",
+          "partner"
+        ],
+        "spanX": [
+          30.08,
+          21.12
+        ],
+        "spanZ": [
+          10,
+          11.6
+        ],
+        "earliest": {
+          "tick": 1220,
+          "unit": "side0_16",
+          "category": "leg"
+        },
+        "firstEvents": {
+          "leg": 1220,
+          "motion": 1225,
+          "ammo": 1225,
+          "bracePair": 1225,
+          "arrival": 1655,
+          "casualties": 1310
+        },
+        "outcome": [
+          {
+            "winner": 0,
+            "tick": 4323,
+            "reason": "control-target",
+            "digest": "d177c8e919342e96"
+          },
+          {
+            "winner": 0,
+            "tick": 4306,
+            "reason": "control-target",
+            "digest": "44817721d9db016c"
+          }
+        ],
+        "preDigest": "72d9e6bffb9ddc29",
+        "spreadWin": true,
+        "combineWin": true,
+        "spreadPts": [
+          480,
+          20
+        ],
+        "combinePts": [
+          480,
+          23
+        ],
+        "deltas": {
+          "winDelta": 0,
+          "pointMarginDelta": 3,
+          "ownPointsDelta": 0,
+          "ownControlTicksDelta": 1,
+          "slotAmmoSpentDelta": -305,
+          "armyAmmoSpentDelta": 46,
+          "slotCasualtiesDelta": -14,
+          "armyCasualtiesDelta": 1,
+          "slotPairedDelta": -113,
+          "slotBracedDelta": 0,
+          "slotHarryingDelta": 0,
+          "slotSupportedDelta": 0,
+          "firstArrivalTickDelta": 156,
+          "meanProgressDelta": -2.53,
+          "digestsIdentical": false
+        }
+      },
+      {
+        "board": "v3_district",
+        "seed": 16800001,
+        "side": 0,
+        "eligible": true,
+        "completed": true,
+        "tick": 1120,
+        "slot": 1,
+        "duty": "reinforce",
+        "naturalPick": "combine",
+        "invarianceOk": true,
+        "changedDims": [
+          "width",
+          "depth",
+          "task",
+          "method",
+          "partner"
+        ],
+        "spanX": [
+          21.12,
+          21.12
+        ],
+        "spanZ": [
+          10,
+          11.6
+        ],
+        "earliest": null,
+        "firstEvents": {
+          "leg": null,
+          "motion": null,
+          "ammo": null,
+          "bracePair": null,
+          "arrival": null,
+          "casualties": null
+        },
+        "outcome": [
+          {
+            "winner": 0,
+            "tick": 4278,
+            "reason": "control-target",
+            "digest": "14702b1ec2348b63"
+          },
+          {
+            "winner": 0,
+            "tick": 4278,
+            "reason": "control-target",
+            "digest": "38a89d574f6e4ecd"
+          }
+        ],
+        "preDigest": "f4ef7edcb6014a4f",
+        "spreadWin": true,
+        "combineWin": true,
+        "spreadPts": [
+          480,
+          55
+        ],
+        "combinePts": [
+          480,
+          55
+        ],
+        "deltas": {
+          "winDelta": 0,
+          "pointMarginDelta": 0,
+          "ownPointsDelta": 0,
+          "ownControlTicksDelta": 0,
+          "slotAmmoSpentDelta": 0,
+          "armyAmmoSpentDelta": 0,
+          "slotCasualtiesDelta": 0,
+          "armyCasualtiesDelta": 0,
+          "slotPairedDelta": 0,
+          "slotBracedDelta": 0,
+          "slotHarryingDelta": 0,
+          "slotSupportedDelta": 0,
+          "firstArrivalTickDelta": 0,
+          "meanProgressDelta": 0,
+          "digestsIdentical": false
+        }
+      },
+      {
+        "board": "neon_salt_plain_standard",
+        "seed": 16800000,
+        "side": 0,
+        "eligible": true,
+        "completed": true,
+        "tick": 420,
+        "slot": 1,
+        "duty": "continue",
+        "naturalPick": "spread",
+        "invarianceOk": true,
+        "changedDims": [
+          "width",
+          "depth",
+          "task",
+          "method"
+        ],
+        "spanX": [
+          14.1,
+          9.9
+        ],
+        "spanZ": [
+          0,
+          11.4
+        ],
+        "earliest": {
+          "tick": 464,
+          "unit": "sp_a4",
+          "category": "leg"
+        },
+        "firstEvents": {
+          "leg": 464,
+          "motion": 465,
+          "ammo": 475,
+          "bracePair": 486,
+          "arrival": 504,
+          "casualties": 494
+        },
+        "outcome": [
+          {
+            "winner": 0,
+            "tick": 1823,
+            "reason": "alone",
+            "digest": "5cc0c65d9ebddf6f"
+          },
+          {
+            "winner": 1,
+            "tick": 2293,
+            "reason": "alone",
+            "digest": "d04d4c3573d14e94"
+          }
+        ],
+        "preDigest": "c1a2cb9d668e696c",
+        "spreadWin": true,
+        "combineWin": false,
+        "spreadPts": [
+          66,
+          6
+        ],
+        "combinePts": [
+          6,
+          87
+        ],
+        "deltas": {
+          "winDelta": 1,
+          "pointMarginDelta": 141,
+          "ownPointsDelta": 60,
+          "ownControlTicksDelta": 1202,
+          "slotAmmoSpentDelta": -130,
+          "armyAmmoSpentDelta": -308,
+          "slotCasualtiesDelta": -6,
+          "armyCasualtiesDelta": -18,
+          "slotPairedDelta": 0,
+          "slotBracedDelta": 0,
+          "slotHarryingDelta": 0,
+          "slotSupportedDelta": 0,
+          "firstArrivalTickDelta": 0,
+          "meanProgressDelta": 16.13,
+          "digestsIdentical": false
+        }
+      },
+      {
+        "board": "neon_salt_plain_standard",
+        "seed": 16800001,
+        "side": 0,
+        "eligible": false,
+        "ineligibleReason": "no-natural-spread-or-combine-pick",
+        "completed": true,
+        "earliest": null,
+        "outcome": [
+          {
+            "winner": 1,
+            "tick": 2063,
+            "reason": "alone",
+            "digest": "68932720d6217371"
+          },
+          {
+            "winner": 1,
+            "tick": 2063,
+            "reason": "alone",
+            "digest": "68932720d6217371"
+          }
+        ],
+        "spreadWin": false,
+        "combineWin": false,
+        "spreadPts": [
+          0,
+          88
+        ],
+        "combinePts": [
+          0,
+          88
+        ]
+      },
+      {
+        "board": "neon_long_orchard_clearing",
+        "seed": 16800000,
+        "side": 0,
+        "eligible": true,
+        "completed": true,
+        "tick": 620,
+        "slot": 1,
+        "duty": "reinforce",
+        "naturalPick": "combine",
+        "invarianceOk": true,
+        "changedDims": [
+          "width",
+          "depth",
+          "task",
+          "method",
+          "partner"
+        ],
+        "spanX": [
+          7.52,
+          5.28
+        ],
+        "spanZ": [
+          13.44,
+          18.56
+        ],
+        "earliest": {
+          "tick": 620,
+          "unit": "v_2",
+          "category": "leg"
+        },
+        "firstEvents": {
+          "leg": 620,
+          "motion": 625,
+          "ammo": 822,
+          "bracePair": 822,
+          "arrival": 1002,
+          "casualties": 833
+        },
+        "outcome": [
+          {
+            "winner": 0,
+            "tick": 1883,
+            "reason": "alone",
+            "digest": "90b016758ee3cb3c"
+          },
+          {
+            "winner": 0,
+            "tick": 1933,
+            "reason": "alone",
+            "digest": "3b8ce11c0b7410db"
+          }
+        ],
+        "preDigest": "ec68f72c08262e49",
+        "spreadWin": true,
+        "combineWin": true,
+        "spreadPts": [
+          78,
+          0
+        ],
+        "combinePts": [
+          80,
+          0
+        ],
+        "deltas": {
+          "winDelta": 0,
+          "pointMarginDelta": -2,
+          "ownPointsDelta": -2,
+          "ownControlTicksDelta": -50,
+          "slotAmmoSpentDelta": 62,
+          "armyAmmoSpentDelta": 6,
+          "slotCasualtiesDelta": 3,
+          "armyCasualtiesDelta": 0,
+          "slotPairedDelta": 8,
+          "slotBracedDelta": 0,
+          "slotHarryingDelta": 0,
+          "slotSupportedDelta": 0,
+          "firstArrivalTickDelta": 0,
+          "meanProgressDelta": -4.03,
+          "digestsIdentical": false
+        }
+      },
+      {
+        "board": "neon_long_orchard_clearing",
+        "seed": 16800001,
+        "side": 0,
+        "eligible": true,
+        "completed": true,
+        "tick": 720,
+        "slot": 0,
+        "duty": "reinforce",
+        "naturalPick": "combine",
+        "invarianceOk": true,
+        "changedDims": [
+          "depth",
+          "task",
+          "method"
+        ],
+        "spanX": [
+          0,
+          0
+        ],
+        "spanZ": [
+          0,
+          0
+        ],
+        "earliest": {
+          "tick": 984,
+          "unit": "v_4",
+          "category": "leg"
+        },
+        "firstEvents": {
+          "leg": 984,
+          "motion": 985,
+          "ammo": 1106,
+          "bracePair": 1535,
+          "arrival": 1025,
+          "casualties": 1518
+        },
+        "outcome": [
+          {
+            "winner": 1,
+            "tick": 1984,
+            "reason": "alone",
+            "digest": "39bbad9983b07bce"
+          },
+          {
+            "winner": 1,
+            "tick": 2144,
+            "reason": "alone",
+            "digest": "adfea9a5bf0740ef"
+          }
+        ],
+        "preDigest": "35a0ff71b16a6ae1",
+        "spreadWin": false,
+        "combineWin": false,
+        "spreadPts": [
+          50,
+          29
+        ],
+        "combinePts": [
+          56,
+          25
+        ],
+        "deltas": {
+          "winDelta": 0,
+          "pointMarginDelta": -10,
+          "ownPointsDelta": -6,
+          "ownControlTicksDelta": -119,
+          "slotAmmoSpentDelta": -5,
+          "armyAmmoSpentDelta": -19,
+          "slotCasualtiesDelta": 0,
+          "armyCasualtiesDelta": 0,
+          "slotPairedDelta": 2,
+          "slotBracedDelta": 0,
+          "slotHarryingDelta": 0,
+          "slotSupportedDelta": 0,
+          "firstArrivalTickDelta": 0,
+          "meanProgressDelta": -2.27,
+          "digestsIdentical": false
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "board": "v3_district",
+      "seed": 16800000,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side0_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 867,
+        "bracePair": 891,
+        "arrival": 856,
+        "casualties": 890
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 5565,
+          "reason": "alone",
+          "digest": "ca6d581d8f8aef46"
+        },
+        {
+          "winner": 0,
+          "tick": 4457,
+          "reason": "control-target",
+          "digest": "5c6c35276e755abf"
+        }
+      ],
+      "preDigest": "cd10d4f9a28be2db",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        449,
+        226
+      ],
+      "combinePts": [
+        480,
+        55
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -202,
+        "ownPointsDelta": -31,
+        "ownControlTicksDelta": -609,
+        "slotAmmoSpentDelta": 1163,
+        "armyAmmoSpentDelta": 4511,
+        "slotCasualtiesDelta": 56,
+        "armyCasualtiesDelta": 222,
+        "slotPairedDelta": -259,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 185,
+        "meanProgressDelta": -20.68,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 16800000,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side1_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 859,
+        "bracePair": 918,
+        "arrival": 864,
+        "casualties": 887
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 6595,
+          "reason": "control-target",
+          "digest": "db67bf763a62cdaa"
+        },
+        {
+          "winner": 1,
+          "tick": 5116,
+          "reason": "control-target",
+          "digest": "a821123480c55021"
+        }
+      ],
+      "preDigest": "282e9e61140b4c08",
+      "spreadWin": false,
+      "combineWin": true,
+      "spreadPts": [
+        473,
+        480
+      ],
+      "combinePts": [
+        480,
+        228
+      ],
+      "deltas": {
+        "winDelta": -1,
+        "pointMarginDelta": -259,
+        "ownPointsDelta": -7,
+        "ownControlTicksDelta": -137,
+        "slotAmmoSpentDelta": -987,
+        "armyAmmoSpentDelta": 1937,
+        "slotCasualtiesDelta": -48,
+        "armyCasualtiesDelta": 118,
+        "slotPairedDelta": 342,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 180,
+        "meanProgressDelta": 24.84,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 16800001,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side0_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 867,
+        "bracePair": 915,
+        "arrival": 856,
+        "casualties": 883
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 5128,
+          "reason": "control-target",
+          "digest": "a72e087396cfa0bc"
+        },
+        {
+          "winner": 1,
+          "tick": 6434,
+          "reason": "control-target",
+          "digest": "7fbdb36e5f58eeee"
+        }
+      ],
+      "preDigest": "809c70793f0886b1",
+      "spreadWin": true,
+      "combineWin": false,
+      "spreadPts": [
+        480,
+        184
+      ],
+      "combinePts": [
+        443,
+        480
+      ],
+      "deltas": {
+        "winDelta": 1,
+        "pointMarginDelta": 333,
+        "ownPointsDelta": 37,
+        "ownControlTicksDelta": 735,
+        "slotAmmoSpentDelta": -506,
+        "armyAmmoSpentDelta": -3784,
+        "slotCasualtiesDelta": -22,
+        "armyCasualtiesDelta": -201,
+        "slotPairedDelta": 27,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 192,
+        "meanProgressDelta": -3.23,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 16800001,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side1_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 859,
+        "bracePair": 916,
+        "arrival": 857,
+        "casualties": 891
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 3897,
+          "reason": "control-target",
+          "digest": "1d873bc1ff7274cf"
+        },
+        {
+          "winner": 0,
+          "tick": 5601,
+          "reason": "control-target",
+          "digest": "d56a547716362bd6"
+        }
+      ],
+      "preDigest": "ddd496c1bf4863b5",
+      "spreadWin": true,
+      "combineWin": false,
+      "spreadPts": [
+        480,
+        23
+      ],
+      "combinePts": [
+        285,
+        480
+      ],
+      "deltas": {
+        "winDelta": 1,
+        "pointMarginDelta": 652,
+        "ownPointsDelta": 195,
+        "ownControlTicksDelta": 3883,
+        "slotAmmoSpentDelta": -2631,
+        "armyAmmoSpentDelta": -10639,
+        "slotCasualtiesDelta": -129,
+        "armyCasualtiesDelta": -527,
+        "slotPairedDelta": 233,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 204,
+        "meanProgressDelta": 12.59,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 16800002,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side0_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 867,
+        "bracePair": 899,
+        "arrival": 857,
+        "casualties": 895
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 4086,
+          "reason": "control-target",
+          "digest": "3042f7d3cf92264d"
+        },
+        {
+          "winner": 0,
+          "tick": 4190,
+          "reason": "control-target",
+          "digest": "3dd427670ea804d9"
+        }
+      ],
+      "preDigest": "f1dcb2801df2f4ad",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        480,
+        36
+      ],
+      "combinePts": [
+        480,
+        33
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -3,
+        "ownPointsDelta": 0,
+        "ownControlTicksDelta": 0,
+        "slotAmmoSpentDelta": -331,
+        "armyAmmoSpentDelta": -2345,
+        "slotCasualtiesDelta": -33,
+        "armyCasualtiesDelta": -121,
+        "slotPairedDelta": 160,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 191,
+        "meanProgressDelta": 1.14,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 16800002,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side1_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 859,
+        "bracePair": 916,
+        "arrival": 864,
+        "casualties": 872
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 3906,
+          "reason": "control-target",
+          "digest": "e4904646c97fe804"
+        },
+        {
+          "winner": 0,
+          "tick": 5735,
+          "reason": "control-target",
+          "digest": "3d6daab46f70cf84"
+        }
+      ],
+      "preDigest": "9bff7e680c31d6b9",
+      "spreadWin": true,
+      "combineWin": false,
+      "spreadPts": [
+        480,
+        0
+      ],
+      "combinePts": [
+        297,
+        480
+      ],
+      "deltas": {
+        "winDelta": 1,
+        "pointMarginDelta": 663,
+        "ownPointsDelta": 183,
+        "ownControlTicksDelta": 3651,
+        "slotAmmoSpentDelta": -3621,
+        "armyAmmoSpentDelta": -10791,
+        "slotCasualtiesDelta": -180,
+        "armyCasualtiesDelta": -533,
+        "slotPairedDelta": 431,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 178,
+        "meanProgressDelta": 25.24,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 16800003,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side0_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 859,
+        "bracePair": 907,
+        "arrival": 856,
+        "casualties": 904
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 4767,
+          "reason": "control-target",
+          "digest": "57aae4a8decc30f9"
+        },
+        {
+          "winner": 0,
+          "tick": 4982,
+          "reason": "control-target",
+          "digest": "bad7a21fe086511f"
+        }
+      ],
+      "preDigest": "93aa027d421beae8",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        480,
+        132
+      ],
+      "combinePts": [
+        480,
+        147
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 15,
+        "ownPointsDelta": 0,
+        "ownControlTicksDelta": -1,
+        "slotAmmoSpentDelta": -222,
+        "armyAmmoSpentDelta": -1540,
+        "slotCasualtiesDelta": -9,
+        "armyCasualtiesDelta": -85,
+        "slotPairedDelta": -93,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 204,
+        "meanProgressDelta": -4.3,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 16800003,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side1_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 859,
+        "bracePair": 883,
+        "arrival": 857,
+        "casualties": 872
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 5843,
+          "reason": "control-target",
+          "digest": "c1f0de66a749772d"
+        },
+        {
+          "winner": 0,
+          "tick": 4069,
+          "reason": "alone",
+          "digest": "8fefb6048c2d2089"
+        }
+      ],
+      "preDigest": "8682a7859424c572",
+      "spreadWin": false,
+      "combineWin": false,
+      "spreadPts": [
+        363,
+        480
+      ],
+      "combinePts": [
+        144,
+        321
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 60,
+        "ownPointsDelta": 219,
+        "ownControlTicksDelta": 4369,
+        "slotAmmoSpentDelta": 212,
+        "armyAmmoSpentDelta": 835,
+        "slotCasualtiesDelta": 9,
+        "armyCasualtiesDelta": 20,
+        "slotPairedDelta": 37,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": null,
+        "meanProgressDelta": -6.68,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 16800004,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side0_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 863,
+        "bracePair": 891,
+        "arrival": 856,
+        "casualties": 890
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 6083,
+          "reason": "control-target",
+          "digest": "5e0d155bd3548946"
+        },
+        {
+          "winner": 0,
+          "tick": 4398,
+          "reason": "alone",
+          "digest": "1975da90123141af"
+        }
+      ],
+      "preDigest": "fca5c2b5a5f530a6",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        480,
+        345
+      ],
+      "combinePts": [
+        463,
+        54
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -274,
+        "ownPointsDelta": 17,
+        "ownControlTicksDelta": 328,
+        "slotAmmoSpentDelta": -392,
+        "armyAmmoSpentDelta": 4801,
+        "slotCasualtiesDelta": -38,
+        "armyCasualtiesDelta": 245,
+        "slotPairedDelta": 143,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 165,
+        "meanProgressDelta": 2.67,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 16800004,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side1_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 859,
+        "bracePair": 900,
+        "arrival": 858,
+        "casualties": 890
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 4695,
+          "reason": "control-target",
+          "digest": "cd84367859e9b14e"
+        },
+        {
+          "winner": 1,
+          "tick": 4236,
+          "reason": "control-target",
+          "digest": "fcd45c5e492a54b6"
+        }
+      ],
+      "preDigest": "00bbe95dface02e0",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        480,
+        96
+      ],
+      "combinePts": [
+        480,
+        11
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -85,
+        "ownPointsDelta": 0,
+        "ownControlTicksDelta": -2,
+        "slotAmmoSpentDelta": 1972,
+        "armyAmmoSpentDelta": 4275,
+        "slotCasualtiesDelta": 101,
+        "armyCasualtiesDelta": 206,
+        "slotPairedDelta": -306,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 203,
+        "meanProgressDelta": -13,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 16800005,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side0_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 867,
+        "bracePair": 911,
+        "arrival": 857,
+        "casualties": 933
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 4089,
+          "reason": "control-target",
+          "digest": "1b6e7ebfddb3f342"
+        },
+        {
+          "winner": 0,
+          "tick": 5772,
+          "reason": "control-target",
+          "digest": "3fa2b672fcadef3f"
+        }
+      ],
+      "preDigest": "7715f7e2a4dc5d04",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        480,
+        25
+      ],
+      "combinePts": [
+        480,
+        326
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 301,
+        "ownPointsDelta": 0,
+        "ownControlTicksDelta": 1,
+        "slotAmmoSpentDelta": -2681,
+        "armyAmmoSpentDelta": -8075,
+        "slotCasualtiesDelta": -123,
+        "armyCasualtiesDelta": -400,
+        "slotPairedDelta": 42,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 183,
+        "meanProgressDelta": -1.33,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "v3_district",
+      "seed": 16800005,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "deploy",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method",
+        "partner"
+      ],
+      "spanX": [
+        30.08,
+        21.12
+      ],
+      "spanZ": [
+        0,
+        7.6
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "side1_4",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 859,
+        "bracePair": 904,
+        "arrival": 864,
+        "casualties": 896
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 4266,
+          "reason": "alone",
+          "digest": "782ed6b2dc733d89"
+        },
+        {
+          "winner": 0,
+          "tick": 3964,
+          "reason": "alone",
+          "digest": "1093aa421af48e90"
+        }
+      ],
+      "preDigest": "0d18e38a074de4cb",
+      "spreadWin": false,
+      "combineWin": false,
+      "spreadPts": [
+        169,
+        419
+      ],
+      "combinePts": [
+        172,
+        353
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -69,
+        "ownPointsDelta": -3,
+        "ownControlTicksDelta": -67,
+        "slotAmmoSpentDelta": 238,
+        "armyAmmoSpentDelta": 636,
+        "slotCasualtiesDelta": 11,
+        "armyCasualtiesDelta": 26,
+        "slotPairedDelta": -103,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 219,
+        "meanProgressDelta": -7.11,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800000,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_a1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 255,
+        "bracePair": 255,
+        "arrival": 231,
+        "casualties": 267
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1931,
+          "reason": "alone",
+          "digest": "d12538bc3e254a8b"
+        },
+        {
+          "winner": 1,
+          "tick": 1992,
+          "reason": "alone",
+          "digest": "ec5cc724e2f9b846"
+        }
+      ],
+      "preDigest": "c80d91e2ef314bd9",
+      "spreadWin": false,
+      "combineWin": false,
+      "spreadPts": [
+        2,
+        73
+      ],
+      "combinePts": [
+        1,
+        79
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 7,
+        "ownPointsDelta": 1,
+        "ownControlTicksDelta": 17,
+        "slotAmmoSpentDelta": 0,
+        "armyAmmoSpentDelta": 1,
+        "slotCasualtiesDelta": 0,
+        "armyCasualtiesDelta": 0,
+        "slotPairedDelta": 3,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 5,
+        "meanProgressDelta": 3.89,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800000,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_b1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 252,
+        "bracePair": 252,
+        "arrival": 229,
+        "casualties": 275
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1592,
+          "reason": "alone",
+          "digest": "632d821075868127"
+        },
+        {
+          "winner": 1,
+          "tick": 2139,
+          "reason": "alone",
+          "digest": "184f385ec549b13d"
+        }
+      ],
+      "preDigest": "37354e9a19281020",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        49,
+        9
+      ],
+      "combinePts": [
+        92,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -52,
+        "ownPointsDelta": -43,
+        "ownControlTicksDelta": -865,
+        "slotAmmoSpentDelta": -82,
+        "armyAmmoSpentDelta": -49,
+        "slotCasualtiesDelta": -7,
+        "armyCasualtiesDelta": -3,
+        "slotPairedDelta": 47,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 7,
+        "meanProgressDelta": -5,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800001,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_a1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 255,
+        "bracePair": 255,
+        "arrival": 228,
+        "casualties": 267
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1501,
+          "reason": "alone",
+          "digest": "a934482dd76eff35"
+        },
+        {
+          "winner": 0,
+          "tick": 1904,
+          "reason": "alone",
+          "digest": "6127f45fe8efc3b0"
+        }
+      ],
+      "preDigest": "91e589ff2efea5e0",
+      "spreadWin": false,
+      "combineWin": true,
+      "spreadPts": [
+        0,
+        63
+      ],
+      "combinePts": [
+        74,
+        4
+      ],
+      "deltas": {
+        "winDelta": -1,
+        "pointMarginDelta": -133,
+        "ownPointsDelta": -74,
+        "ownControlTicksDelta": -1481,
+        "slotAmmoSpentDelta": 110,
+        "armyAmmoSpentDelta": 258,
+        "slotCasualtiesDelta": 7,
+        "armyCasualtiesDelta": 16,
+        "slotPairedDelta": -17,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 7,
+        "meanProgressDelta": -26.17,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800001,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_b1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 253,
+        "bracePair": 253,
+        "arrival": 230,
+        "casualties": 275
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1942,
+          "reason": "alone",
+          "digest": "8fbcccfc26081b31"
+        },
+        {
+          "winner": 0,
+          "tick": 2184,
+          "reason": "alone",
+          "digest": "db305a62933e06a2"
+        }
+      ],
+      "preDigest": "5a486ee7e1b88892",
+      "spreadWin": true,
+      "combineWin": false,
+      "spreadPts": [
+        58,
+        18
+      ],
+      "combinePts": [
+        21,
+        68
+      ],
+      "deltas": {
+        "winDelta": 1,
+        "pointMarginDelta": 87,
+        "ownPointsDelta": 37,
+        "ownControlTicksDelta": 756,
+        "slotAmmoSpentDelta": -183,
+        "armyAmmoSpentDelta": -250,
+        "slotCasualtiesDelta": -10,
+        "armyCasualtiesDelta": -15,
+        "slotPairedDelta": 2,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 6,
+        "meanProgressDelta": 13.36,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800002,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_a1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 253,
+        "bracePair": 253,
+        "arrival": 229,
+        "casualties": 271
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1973,
+          "reason": "alone",
+          "digest": "7867b8010e7d782b"
+        },
+        {
+          "winner": 1,
+          "tick": 1312,
+          "reason": "alone",
+          "digest": "f372db8f71a7d875"
+        }
+      ],
+      "preDigest": "a079f16b85d03ad5",
+      "spreadWin": false,
+      "combineWin": false,
+      "spreadPts": [
+        1,
+        78
+      ],
+      "combinePts": [
+        10,
+        39
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -48,
+        "ownPointsDelta": -9,
+        "ownControlTicksDelta": -183,
+        "slotAmmoSpentDelta": 25,
+        "armyAmmoSpentDelta": 27,
+        "slotCasualtiesDelta": 1,
+        "armyCasualtiesDelta": 1,
+        "slotPairedDelta": 2,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 7,
+        "meanProgressDelta": -4.11,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800002,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_b1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 253,
+        "bracePair": 253,
+        "arrival": 229,
+        "casualties": 279
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1254,
+          "reason": "alone",
+          "digest": "709d676b8cfcf693"
+        },
+        {
+          "winner": 0,
+          "tick": 1761,
+          "reason": "alone",
+          "digest": "1fe30e29a567a3f2"
+        }
+      ],
+      "preDigest": "294805a347e293ec",
+      "spreadWin": true,
+      "combineWin": false,
+      "spreadPts": [
+        34,
+        6
+      ],
+      "combinePts": [
+        15,
+        57
+      ],
+      "deltas": {
+        "winDelta": 1,
+        "pointMarginDelta": 70,
+        "ownPointsDelta": 19,
+        "ownControlTicksDelta": 382,
+        "slotAmmoSpentDelta": -221,
+        "armyAmmoSpentDelta": -432,
+        "slotCasualtiesDelta": -14,
+        "armyCasualtiesDelta": -25,
+        "slotPairedDelta": 52,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 7,
+        "meanProgressDelta": 10.82,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800003,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_a1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 255,
+        "bracePair": 255,
+        "arrival": 231,
+        "casualties": 267
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 1820,
+          "reason": "alone",
+          "digest": "a181a2347c9607f5"
+        },
+        {
+          "winner": 0,
+          "tick": 1544,
+          "reason": "alone",
+          "digest": "8aa57dc1e8c0dd85"
+        }
+      ],
+      "preDigest": "5f6b01b08d753ab8",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        75,
+        2
+      ],
+      "combinePts": [
+        54,
+        4
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 23,
+        "ownPointsDelta": 21,
+        "ownControlTicksDelta": 431,
+        "slotAmmoSpentDelta": -121,
+        "armyAmmoSpentDelta": -109,
+        "slotCasualtiesDelta": -5,
+        "armyCasualtiesDelta": -6,
+        "slotPairedDelta": -3,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 5,
+        "meanProgressDelta": -5.28,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800003,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_b1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 253,
+        "bracePair": 253,
+        "arrival": 229,
+        "casualties": 275
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 1953,
+          "reason": "alone",
+          "digest": "e080de7138a12728"
+        },
+        {
+          "winner": 0,
+          "tick": 1684,
+          "reason": "alone",
+          "digest": "a239989ad08dd4ed"
+        }
+      ],
+      "preDigest": "29aadae8ba95c909",
+      "spreadWin": false,
+      "combineWin": false,
+      "spreadPts": [
+        0,
+        84
+      ],
+      "combinePts": [
+        0,
+        68
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -16,
+        "ownPointsDelta": 0,
+        "ownControlTicksDelta": -12,
+        "slotAmmoSpentDelta": 2,
+        "armyAmmoSpentDelta": -19,
+        "slotCasualtiesDelta": 0,
+        "armyCasualtiesDelta": -1,
+        "slotPairedDelta": -19,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 6,
+        "meanProgressDelta": -1.68,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800004,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_a1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 255,
+        "bracePair": 255,
+        "arrival": 230,
+        "casualties": 267
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 1944,
+          "reason": "alone",
+          "digest": "c9f5672356db9ecd"
+        },
+        {
+          "winner": 1,
+          "tick": 2096,
+          "reason": "alone",
+          "digest": "af93a8dd5e2a785b"
+        }
+      ],
+      "preDigest": "81fa5ea487b6797c",
+      "spreadWin": true,
+      "combineWin": false,
+      "spreadPts": [
+        81,
+        3
+      ],
+      "combinePts": [
+        15,
+        69
+      ],
+      "deltas": {
+        "winDelta": 1,
+        "pointMarginDelta": 132,
+        "ownPointsDelta": 66,
+        "ownControlTicksDelta": 1325,
+        "slotAmmoSpentDelta": -131,
+        "armyAmmoSpentDelta": -317,
+        "slotCasualtiesDelta": -10,
+        "armyCasualtiesDelta": -20,
+        "slotPairedDelta": -2,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 6,
+        "meanProgressDelta": 17.42,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800004,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_b1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 256,
+        "bracePair": 256,
+        "arrival": 231,
+        "casualties": 275
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 1744,
+          "reason": "alone",
+          "digest": "b84103d005adb921"
+        },
+        {
+          "winner": 0,
+          "tick": 1484,
+          "reason": "alone",
+          "digest": "95b996f895101de3"
+        }
+      ],
+      "preDigest": "b8d25c4c8c2484a9",
+      "spreadWin": false,
+      "combineWin": false,
+      "spreadPts": [
+        0,
+        74
+      ],
+      "combinePts": [
+        0,
+        58
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -16,
+        "ownPointsDelta": 0,
+        "ownControlTicksDelta": -1,
+        "slotAmmoSpentDelta": -20,
+        "armyAmmoSpentDelta": 24,
+        "slotCasualtiesDelta": -1,
+        "armyCasualtiesDelta": 1,
+        "slotPairedDelta": -6,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 5,
+        "meanProgressDelta": -1.59,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800005,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_a1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 252,
+        "bracePair": 252,
+        "arrival": 229,
+        "casualties": 277
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 1820,
+          "reason": "alone",
+          "digest": "c3059c77765b327d"
+        },
+        {
+          "winner": 0,
+          "tick": 2014,
+          "reason": "alone",
+          "digest": "fa9a31b8549f48c5"
+        }
+      ],
+      "preDigest": "edb6bc4b652a3606",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        72,
+        3
+      ],
+      "combinePts": [
+        76,
+        5
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -2,
+        "ownPointsDelta": -4,
+        "ownControlTicksDelta": -78,
+        "slotAmmoSpentDelta": -56,
+        "armyAmmoSpentDelta": -177,
+        "slotCasualtiesDelta": -4,
+        "armyCasualtiesDelta": -10,
+        "slotPairedDelta": -16,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 7,
+        "meanProgressDelta": -2.41,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_salt_plain_standard",
+      "seed": 16800005,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "continue",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        14.1,
+        9.9
+      ],
+      "spanZ": [
+        0,
+        11.4
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "sp_b1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 252,
+        "bracePair": 252,
+        "arrival": 230,
+        "casualties": 289
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 1942,
+          "reason": "alone",
+          "digest": "7ea2f15b3d983cb5"
+        },
+        {
+          "winner": 1,
+          "tick": 1834,
+          "reason": "alone",
+          "digest": "3f5f110d33e99086"
+        }
+      ],
+      "preDigest": "415bd0e33f6e60e7",
+      "spreadWin": false,
+      "combineWin": true,
+      "spreadPts": [
+        36,
+        44
+      ],
+      "combinePts": [
+        63,
+        5
+      ],
+      "deltas": {
+        "winDelta": -1,
+        "pointMarginDelta": -66,
+        "ownPointsDelta": -27,
+        "ownControlTicksDelta": -530,
+        "slotAmmoSpentDelta": 77,
+        "armyAmmoSpentDelta": 141,
+        "slotCasualtiesDelta": 6,
+        "armyCasualtiesDelta": 9,
+        "slotPairedDelta": -23,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 6,
+        "meanProgressDelta": -8.09,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800000,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "v_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 281,
+        "bracePair": 281,
+        "arrival": 250,
+        "casualties": 307
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 1642,
+          "reason": "alone",
+          "digest": "b86433f12dea2b3d"
+        },
+        {
+          "winner": 0,
+          "tick": 1506,
+          "reason": "alone",
+          "digest": "da201cd39953dbc1"
+        }
+      ],
+      "preDigest": "5ee4047356e753f4",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        65,
+        2
+      ],
+      "combinePts": [
+        58,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 5,
+        "ownPointsDelta": 7,
+        "ownControlTicksDelta": 147,
+        "slotAmmoSpentDelta": -26,
+        "armyAmmoSpentDelta": -100,
+        "slotCasualtiesDelta": 0,
+        "armyCasualtiesDelta": -5,
+        "slotPairedDelta": 38,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 6,
+        "meanProgressDelta": -2.01,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800000,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "m_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 285,
+        "bracePair": 285,
+        "arrival": 249,
+        "casualties": 306
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1624,
+          "reason": "alone",
+          "digest": "f9788bc0c32314a1"
+        },
+        {
+          "winner": 1,
+          "tick": 2064,
+          "reason": "alone",
+          "digest": "251e6b17e8d8265a"
+        }
+      ],
+      "preDigest": "ce2dcdbb374ce36b",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        63,
+        1
+      ],
+      "combinePts": [
+        86,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -24,
+        "ownPointsDelta": -23,
+        "ownControlTicksDelta": -454,
+        "slotAmmoSpentDelta": 48,
+        "armyAmmoSpentDelta": 4,
+        "slotCasualtiesDelta": 1,
+        "armyCasualtiesDelta": -1,
+        "slotPairedDelta": -24,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 7,
+        "meanProgressDelta": -8.91,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800001,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "v_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 283,
+        "bracePair": 283,
+        "arrival": 249,
+        "casualties": 317
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1793,
+          "reason": "alone",
+          "digest": "62398a48add53d13"
+        },
+        {
+          "winner": 0,
+          "tick": 2064,
+          "reason": "alone",
+          "digest": "03908e587ed676b4"
+        }
+      ],
+      "preDigest": "27fca813b74b13da",
+      "spreadWin": false,
+      "combineWin": true,
+      "spreadPts": [
+        10,
+        59
+      ],
+      "combinePts": [
+        86,
+        0
+      ],
+      "deltas": {
+        "winDelta": -1,
+        "pointMarginDelta": -135,
+        "ownPointsDelta": -76,
+        "ownControlTicksDelta": -1519,
+        "slotAmmoSpentDelta": 98,
+        "armyAmmoSpentDelta": 226,
+        "slotCasualtiesDelta": 6,
+        "armyCasualtiesDelta": 13,
+        "slotPairedDelta": -5,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 6,
+        "meanProgressDelta": -21.88,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800001,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "m_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 281,
+        "bracePair": 281,
+        "arrival": 250,
+        "casualties": 300
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1983,
+          "reason": "alone",
+          "digest": "2882e602159e50d3"
+        },
+        {
+          "winner": 1,
+          "tick": 1921,
+          "reason": "alone",
+          "digest": "024d22efe578c511"
+        }
+      ],
+      "preDigest": "5ceccfbb385ae2f8",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        82,
+        1
+      ],
+      "combinePts": [
+        79,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 2,
+        "ownPointsDelta": 3,
+        "ownControlTicksDelta": 56,
+        "slotAmmoSpentDelta": 81,
+        "armyAmmoSpentDelta": 200,
+        "slotCasualtiesDelta": 4,
+        "armyCasualtiesDelta": 10,
+        "slotPairedDelta": -5,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 6,
+        "meanProgressDelta": -1.06,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800002,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "v_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 281,
+        "bracePair": 281,
+        "arrival": 249,
+        "casualties": 322
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 1924,
+          "reason": "alone",
+          "digest": "7375efd401ede1b9"
+        },
+        {
+          "winner": 0,
+          "tick": 1474,
+          "reason": "alone",
+          "digest": "13b506a679ec906b"
+        }
+      ],
+      "preDigest": "0e9775327cd589b3",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        75,
+        5
+      ],
+      "combinePts": [
+        57,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 13,
+        "ownPointsDelta": 18,
+        "ownControlTicksDelta": 351,
+        "slotAmmoSpentDelta": 158,
+        "armyAmmoSpentDelta": 241,
+        "slotCasualtiesDelta": 7,
+        "armyCasualtiesDelta": 11,
+        "slotPairedDelta": 1,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 7,
+        "meanProgressDelta": 0.99,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800002,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "m_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 284,
+        "bracePair": 284,
+        "arrival": 249,
+        "casualties": 306
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1551,
+          "reason": "alone",
+          "digest": "39aee14b718c9093"
+        },
+        {
+          "winner": 1,
+          "tick": 2053,
+          "reason": "alone",
+          "digest": "00a2a96727c8227f"
+        }
+      ],
+      "preDigest": "23460e2a3a0ef221",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        61,
+        1
+      ],
+      "combinePts": [
+        86,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -26,
+        "ownPointsDelta": -25,
+        "ownControlTicksDelta": -512,
+        "slotAmmoSpentDelta": -207,
+        "armyAmmoSpentDelta": -234,
+        "slotCasualtiesDelta": -11,
+        "armyCasualtiesDelta": -13,
+        "slotPairedDelta": 8,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 7,
+        "meanProgressDelta": -4.94,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800003,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "v_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 281,
+        "bracePair": 281,
+        "arrival": 250,
+        "casualties": 307
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 1792,
+          "reason": "alone",
+          "digest": "97906c0587406fbb"
+        },
+        {
+          "winner": 0,
+          "tick": 1893,
+          "reason": "alone",
+          "digest": "f08b2f96f0b44ed7"
+        }
+      ],
+      "preDigest": "92bb98c71c978c00",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        73,
+        1
+      ],
+      "combinePts": [
+        79,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -7,
+        "ownPointsDelta": -6,
+        "ownControlTicksDelta": -111,
+        "slotAmmoSpentDelta": 70,
+        "armyAmmoSpentDelta": 107,
+        "slotCasualtiesDelta": 4,
+        "armyCasualtiesDelta": 6,
+        "slotPairedDelta": 18,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 6,
+        "meanProgressDelta": 1.84,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800003,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "m_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 285,
+        "bracePair": 285,
+        "arrival": 249,
+        "casualties": 306
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1904,
+          "reason": "alone",
+          "digest": "836d95f192fb6c92"
+        },
+        {
+          "winner": 1,
+          "tick": 1484,
+          "reason": "alone",
+          "digest": "334b962bdf6a09d8"
+        }
+      ],
+      "preDigest": "62dfc10f473816c0",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        77,
+        2
+      ],
+      "combinePts": [
+        57,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 18,
+        "ownPointsDelta": 20,
+        "ownControlTicksDelta": 394,
+        "slotAmmoSpentDelta": 81,
+        "armyAmmoSpentDelta": 147,
+        "slotCasualtiesDelta": 2,
+        "armyCasualtiesDelta": 7,
+        "slotPairedDelta": 4,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 6,
+        "meanProgressDelta": 6.43,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800004,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "v_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 281,
+        "bracePair": 281,
+        "arrival": 249,
+        "casualties": 301
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 2014,
+          "reason": "alone",
+          "digest": "daa36115922d15b9"
+        },
+        {
+          "winner": 0,
+          "tick": 2004,
+          "reason": "alone",
+          "digest": "93b736be6f9b01f5"
+        }
+      ],
+      "preDigest": "ac985b1c438dd43f",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        85,
+        1
+      ],
+      "combinePts": [
+        83,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 1,
+        "ownPointsDelta": 2,
+        "ownControlTicksDelta": 21,
+        "slotAmmoSpentDelta": -177,
+        "armyAmmoSpentDelta": -165,
+        "slotCasualtiesDelta": -8,
+        "armyCasualtiesDelta": -8,
+        "slotPairedDelta": -19,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 7,
+        "meanProgressDelta": -0.86,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800004,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "m_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 281,
+        "bracePair": 281,
+        "arrival": 250,
+        "casualties": 307
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 2301,
+          "reason": "alone",
+          "digest": "d6bfe54094cf683f"
+        },
+        {
+          "winner": 1,
+          "tick": 1671,
+          "reason": "alone",
+          "digest": "6b0f6498eba92d40"
+        }
+      ],
+      "preDigest": "3a7808843706db6b",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        97,
+        2
+      ],
+      "combinePts": [
+        67,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": 28,
+        "ownPointsDelta": 30,
+        "ownControlTicksDelta": 600,
+        "slotAmmoSpentDelta": 204,
+        "armyAmmoSpentDelta": 312,
+        "slotCasualtiesDelta": 9,
+        "armyCasualtiesDelta": 14,
+        "slotPairedDelta": -24,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 6,
+        "meanProgressDelta": -4.17,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800005,
+      "side": 0,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "v_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 281,
+        "bracePair": 281,
+        "arrival": 249,
+        "casualties": 306
+      },
+      "outcome": [
+        {
+          "winner": 0,
+          "tick": 1882,
+          "reason": "alone",
+          "digest": "7211f69c15986d2a"
+        },
+        {
+          "winner": 0,
+          "tick": 2001,
+          "reason": "alone",
+          "digest": "1e6150bdfd232458"
+        }
+      ],
+      "preDigest": "fbb946b98ae6617b",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        78,
+        2
+      ],
+      "combinePts": [
+        83,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -7,
+        "ownPointsDelta": -5,
+        "ownControlTicksDelta": -111,
+        "slotAmmoSpentDelta": 9,
+        "armyAmmoSpentDelta": 24,
+        "slotCasualtiesDelta": -1,
+        "armyCasualtiesDelta": -1,
+        "slotPairedDelta": 3,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 7,
+        "meanProgressDelta": 3.07,
+        "digestsIdentical": false
+      }
+    },
+    {
+      "board": "neon_long_orchard_clearing",
+      "seed": 16800005,
+      "side": 1,
+      "eligible": true,
+      "completed": true,
+      "tick": 20,
+      "slot": 0,
+      "duty": "deploy",
+      "naturalPick": "continue",
+      "invarianceOk": true,
+      "changedDims": [
+        "width",
+        "depth",
+        "task",
+        "method"
+      ],
+      "spanX": [
+        15.04,
+        10.56
+      ],
+      "spanZ": [
+        0,
+        12.16
+      ],
+      "earliest": {
+        "tick": 20,
+        "unit": "m_1",
+        "category": "leg"
+      },
+      "firstEvents": {
+        "leg": 20,
+        "motion": 25,
+        "ammo": 281,
+        "bracePair": 281,
+        "arrival": 250,
+        "casualties": 300
+      },
+      "outcome": [
+        {
+          "winner": 1,
+          "tick": 1862,
+          "reason": "alone",
+          "digest": "a09504aa30427e7f"
+        },
+        {
+          "winner": 1,
+          "tick": 2021,
+          "reason": "alone",
+          "digest": "541172b7673e3905"
+        }
+      ],
+      "preDigest": "fc14910184d62995",
+      "spreadWin": true,
+      "combineWin": true,
+      "spreadPts": [
+        75,
+        2
+      ],
+      "combinePts": [
+        84,
+        0
+      ],
+      "deltas": {
+        "winDelta": 0,
+        "pointMarginDelta": -11,
+        "ownPointsDelta": -9,
+        "ownControlTicksDelta": -171,
+        "slotAmmoSpentDelta": 24,
+        "armyAmmoSpentDelta": 38,
+        "slotCasualtiesDelta": 0,
+        "armyCasualtiesDelta": 1,
+        "slotPairedDelta": -43,
+        "slotBracedDelta": 0,
+        "slotHarryingDelta": 0,
+        "slotSupportedDelta": 0,
+        "firstArrivalTickDelta": 6,
+        "meanProgressDelta": -1.62,
+        "digestsIdentical": false
+      }
+    }
+  ]
+}

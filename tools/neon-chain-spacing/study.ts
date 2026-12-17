@@ -13,9 +13,7 @@ export const SPACING_BOARDS = [
   'neon_long_orchard_clearing',
 ] as const;
 
-export const SPACING_SEEDS = [
-  16800000, 16800001, 16800002, 16800003, 16800004, 16800005,
-] as const;
+export const SPACING_SEEDS = [16800000, 16800001, 16800002, 16800003, 16800004, 16800005] as const;
 
 export const SPACING_SIDES: readonly ArmyId[] = [0, 1];
 
@@ -218,8 +216,7 @@ export interface SpacingPairResult {
   };
 }
 
-const chainOf = (w: BattleSimulation, side: ArmyId) =>
-  w.mission!.current.generalDecision!.sides[side].chain!;
+const chainOf = (w: BattleSimulation, side: ArmyId) => w.mission!.current.generalDecision!.sides[side].chain!;
 
 function setupSim(board: string, seed: number, side: ArmyId, policy: Council): BattleSimulation {
   const game = loadGame(board);
@@ -383,6 +380,10 @@ export function runSpacingPair(
         targetDuty = duty;
         naturalPick = natId;
       } else {
+        assert.equal(b.v.tick, targetTick);
+        assert.equal(slot, targetSlot);
+        assert.equal(duty, targetDuty);
+        assert.equal(natId, naturalPick);
         triggeredB = true;
       }
 
@@ -412,9 +413,11 @@ export function runSpacingPair(
 
   const initialStocks = simA.mission!.current.groups.map((g) => g.tokens);
   let preDigest = simA.getStateDigest();
+  let before = simA.formations.map((f) => [f.centroidX, f.centroidZ]);
 
   while (!triggeredA && simA.winnerArmyId < 0 && simA.tick < limit) {
-    if (simA.tick % 100 === 19 || simA.tick === 19) {
+    if (simA.tick % 100 === 19) {
+      before = simA.formations.map((f) => [f.centroidX, f.centroidZ]);
       preDigest = simA.getStateDigest();
       assert.equal(preDigest, simB.getStateDigest(), 'Pre-intervention state diverged');
     }
@@ -448,14 +451,11 @@ export function runSpacingPair(
 
   const chainA = chainOf(simA, side);
   const chainB = chainOf(simB, side);
-  const generalFocusIdentical =
-    chainA.directive === chainB.directive &&
-    chainA.focus === chainB.focus;
+  const generalFocusIdentical = chainA.directive === chainB.directive && chainA.focus === chainB.focus;
   const rostersIdentical =
     digestState(chainA.commanders.map((c) => c.members)) ===
     digestState(chainB.commanders.map((c) => c.members));
-  const transfersIdentical =
-    digestState(chainA.transfers) === digestState(chainB.transfers);
+  const transfersIdentical = digestState(chainA.transfers) === digestState(chainB.transfers);
 
   let otherCommandersIdentical = true;
   for (let k = 0; k < chainA.commanders.length; k++) {
@@ -523,8 +523,7 @@ export function runSpacingPair(
   const xsB = orderDiffs.map((d) => d.combineX);
   const zsA = orderDiffs.map((d) => d.spreadZ);
   const zsB = orderDiffs.map((d) => d.combineZ);
-  const span = (vals: number[]) =>
-    vals.length ? round(Math.max(...vals) - Math.min(...vals), 3) : 0;
+  const span = (vals: number[]) => (vals.length ? round(Math.max(...vals) - Math.min(...vals), 3) : 0);
   const anyWidthChanged = orderDiffs.some((d) => d.widthDeltaX > 1e-3);
   const anyDepthChanged = orderDiffs.some((d) => d.depthDeltaZ > 1e-3);
   const anyTaskChanged = orderDiffs.some((d) => d.taskChanged);
@@ -545,11 +544,10 @@ export function runSpacingPair(
 
   for (const j of slotMembers) {
     const g = simA.mission!.current.groups[j];
-    const f = simA.formations[j];
     const zone = zonesA[g.post] ?? zonesA[0];
     const target = zone ? { x: zone.x, z: zone.z } : { x: g.goalX, z: g.goalZ };
     unitZoneTarget.set(j, target);
-    const d0 = Math.hypot(f.centroidX - target.x, f.centroidZ - target.z);
+    const d0 = Math.hypot(before[j][0] - target.x, before[j][1] - target.z);
     startDist.set(j, d0);
     minDistA.set(j, d0);
     minDistB.set(j, d0);
@@ -610,14 +608,17 @@ export function runSpacingPair(
       }
 
       if (!events.leg) {
-        const legA = gA.field!.leg
-          ? [round(gA.field!.leg.x, 2), round(gA.field!.leg.z, 2), gA.field!.leg.intent]
-          : null;
-        const legB = gB.field!.leg
-          ? [round(gB.field!.leg.x, 2), round(gB.field!.leg.z, 2), gB.field!.leg.intent]
-          : null;
+        const legA = gA.field!.leg ? [gA.field!.leg.x, gA.field!.leg.z, gA.field!.leg.intent] : null;
+        const legB = gB.field!.leg ? [gB.field!.leg.x, gB.field!.leg.z, gB.field!.leg.intent] : null;
         if (JSON.stringify(legA) !== JSON.stringify(legB)) {
-          events.leg = { tick, unit: fA.id, unitType: fA.unitType, role: gA.profile.role, spread: legA, combine: legB };
+          events.leg = {
+            tick,
+            unit: fA.id,
+            unitType: fA.unitType,
+            role: gA.profile.role,
+            spread: legA,
+            combine: legB,
+          };
           recordEarliest(
             'leg',
             tick,
@@ -631,9 +632,9 @@ export function runSpacingPair(
 
       if (!events.motion) {
         const distDiff = Math.hypot(fA.centroidX - fB.centroidX, fA.centroidZ - fB.centroidZ);
-        if (distDiff > 1e-4) {
-          const spPos = [round(fA.centroidX, 3), round(fA.centroidZ, 3)];
-          const cbPos = [round(fB.centroidX, 3), round(fB.centroidZ, 3)];
+        if (distDiff > 0) {
+          const spPos = [fA.centroidX, fA.centroidZ];
+          const cbPos = [fB.centroidX, fB.centroidZ];
           events.motion = {
             tick,
             unit: fA.id,
@@ -648,7 +649,7 @@ export function runSpacingPair(
             fA.id,
             fA.unitType,
             gA.profile.role,
-            `Centroid position diverged on ${fA.id} by ${round(distDiff, 3)}m: spread=${JSON.stringify(spPos)} vs combine=${JSON.stringify(cbPos)}.`,
+            `Centroid position diverged on ${fA.id} by ${distDiff}m: spread=${JSON.stringify(spPos)} vs combine=${JSON.stringify(cbPos)}.`,
           );
         }
       }
@@ -705,7 +706,7 @@ export function runSpacingPair(
         }
       }
 
-      if (!events.arrival && (gA.field!.inside > 0) !== (gB.field!.inside > 0)) {
+      if (!events.arrival && gA.field!.inside > 0 !== gB.field!.inside > 0) {
         events.arrival = {
           tick,
           unit: fA.id,
@@ -840,10 +841,7 @@ export function runSpacingPair(
   const combineSummary = summarizeArm(simB, side, slotMembers, initialStocks, firstSlotArrivalB);
   const meanProgressDelta =
     unitOutcomes.length > 0
-      ? round(
-          unitOutcomes.reduce((s, u) => s + u.progressDelta, 0) / unitOutcomes.length,
-          2,
-        )
+      ? round(unitOutcomes.reduce((s, u) => s + u.progressDelta, 0) / unitOutcomes.length, 2)
       : 0;
 
   return {
@@ -932,7 +930,10 @@ export function summarizeByBoard(rows: SpacingPairResult[]) {
       combineWins: eligible.filter((r) => r.combine.won).length,
       spreadOnlyWins: eligible.filter((r) => r.deltas!.winDelta === 1).length,
       combineOnlyWins: eligible.filter((r) => r.deltas!.winDelta === -1).length,
-      sameWinner: eligible.filter((r) => r.deltas!.winDelta === 0).length,
+      sameWinner: eligible.filter((r) => r.spread.winner === r.combine.winner).length,
+      spreadDraws: eligible.filter((r) => r.spread.winner === 2).length,
+      combineDraws: eligible.filter((r) => r.combine.winner === 2).length,
+      bothArrived: arrivalDeltas.length,
       meanPointMarginDelta: avg((r) => r.deltas!.pointMarginDelta),
       meanOwnControlTicksDelta: avg((r) => r.deltas!.ownControlTicksDelta),
       meanSlotAmmoSpentDelta: avg((r) => r.deltas!.slotAmmoSpentDelta),
