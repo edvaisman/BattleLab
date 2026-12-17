@@ -63,7 +63,7 @@ def check(job, data, weights):
         raise ValueError('Unexpected opening control')
 
 
-def play(args):
+def play(args, worker_file='tools/command-chain/bench.ts'):
     jobs = generate(args)
     if not jobs:
         raise ValueError('No games selected')
@@ -80,7 +80,7 @@ def play(args):
             done[index] = row
     if len(done) == len(jobs):
         return
-    command = ['node', '--import', 'tsx', 'tools/command-chain/bench.ts']
+    command = ['node', '--import', 'tsx', worker_file]
     if args.weights:
         command += ['--weights', str(args.weights)]
     start = time.monotonic()

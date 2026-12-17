@@ -104,7 +104,12 @@ export function handoff(w: BattleSimulation, seats: Player[], reserves: number[]
   return digest;
 }
 
-export function match(job: Contest, seat: ArmyId, weights?: Council) {
+export function match(
+  job: Contest,
+  seat: ArmyId,
+  weights?: Council,
+  preReview?: (w: BattleSimulation) => void,
+) {
   const game = ['mixed', 'challenge', 'peer'].includes(job.id)
     ? fieldSetup(job.id, job.seed, 'command-rules')
     : loadGame(job.id);
@@ -132,6 +137,7 @@ export function match(job: Contest, seat: ArmyId, weights?: Council) {
   const limit = game.mission.seconds * 20;
   let common: string | undefined;
   while (w.tick < limit && w.winnerArmyId < 0) {
+    if (preReview && w.tick % 100 === 19) preReview(w);
     w.step();
     if (matched && w.tick === 20) {
       common = handoff(w, seats, reserves);
