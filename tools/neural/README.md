@@ -27,6 +27,21 @@ The actor uses one round of graph attention. Friendly formations and possible pl
 
 Inputs describe public progress, clocks, friendly size and readiness, current commitments, travel, delivered reports and estimates for the alternatives. Group IDs associate proposals with legal recipients. They do not become features. The model receives neither the scenario ID nor the seed, side label, future orders or live hidden enemy roster. Plan scores are logits. They do not estimate victory probabilities.
 
+## Inspect a real decision
+
+Run `pnpm v3:neural:inspect` to replay Salt Plain seed 15200030, side A at tick 1220. The deployed actor preferred the response to Squad 4 with a score of 4.020859. The response to Squad 1 scored 4.018010. Zeroing just the previous memory swapped those two options. Both could issue an order, while the response to Squad 2 had no eligible change. The untrained actor, with zero memory, chose to keep. These numbers describe a selected close decision on a development seed.
+
+The output uses **zero-based** proposal indices. Separate options can have the same plan name. The inspector checks the normal game's full snapshot against an offline copy, allowing only the different offline model tag. It then runs each alternative for one tick in a disposable world so you can distinguish the proposal from the assignments the engine accepts. The scores all use the same observation. This procedure measures immediate orders and leaves later outcomes untested. Reviews with no alternatives return `keep-only` and skip inference.
+
+```sh
+pnpm v3:neural:inspect --features
+pnpm v3:neural:inspect --game v3_district --seed 15000000 --side 0 --tick 20
+pnpm v3:neural:inspect --game v3_district --seed 15000000 --side 0 --tick 2020
+pnpm v3:neural:inspect --game neon_four_bells_standard --seed 15300000 --side 0 --tick 20
+```
+
+Use `--side 1` for B and `--features` for the actual numeric rows. The scenario, player side and seed choose the game to replay. Only the observation and prior state reach the network.
+
 ## Train offline
 
 The full run used Python 3.12 and CPU PyTorch on Linux x86-64. From the repository root run
@@ -56,6 +71,7 @@ Training uses generalized advantage estimation with λ = 0.96 and γ = 0.995 per
 
 ```sh
 pnpm exec vitest run tests/neural-general.test.ts
+pnpm v3:neural:catalog
 pnpm v3:neural:bench --pairs 2 --workers 2 --out tmp/pairs neon_salt_plain_standard
 pnpm v3:neural:bench --candidate tmp/candidate.json --pairs 12 --first 10001000 --out tmp/dev v3_district
 pnpm v3:neural:profile
@@ -65,6 +81,8 @@ pnpm v3:neural:evaluate --run all --out tmp/reproduction --workers 4
 pnpm v3:build
 pnpm v3:neural:smoke --webkit --matrix
 ```
+
+The catalog check runs two Neural controllers on each V3 menu setup. It starts from JSON, checkpoints just after the first review, recovers into the linked version of the same game and compares the next review. It checks compatibility and makes no estimate of playing strength.
 
 Without `--run`, evaluation verifies the saved per-seed rows, side assignments, model hashes, control identities and aggregate reports. A full rerun plays thousands of games and needs a fresh output directory. Use `--run fair` for just the five-map comparison. The replication command checks the [additional training starts and wooded controls](../../benchmarks/v3/neural/replication.md) separately. See the [benchmark report](../../benchmarks/v3/neural/README.md) and [original protocol](../../benchmarks/v3/neural/protocol.md). Browser checks use Playwright with optional `CHROMIUM_PATH` and `WEBKIT_PATH`.
 
