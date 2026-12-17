@@ -1,0 +1,1748 @@
+{
+  "weightsSha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+  "firstSeed": 15450000,
+  "count": 4,
+  "tapeChecks": [
+    {
+      "tapeId": "none",
+      "opponentSeat": 1,
+      "reserveIds": [
+        "side1_17",
+        "side1_18",
+        "side1_19",
+        "side1_20"
+      ],
+      "deliveredAt121": 0,
+      "allReleasedDuringLock": true,
+      "allJoinLockedThrough120": true,
+      "allReleasedAt121": true,
+      "postsMatchedAtTick20": true,
+      "opponentAcceptedAfterHandBack": 0,
+      "tapeDigest": "08a03d70bacc2b7d"
+    },
+    {
+      "tapeId": "spread-abcd",
+      "opponentSeat": 1,
+      "reserveIds": [
+        "side1_17",
+        "side1_18",
+        "side1_19",
+        "side1_20"
+      ],
+      "deliveredAt121": 8,
+      "allReleasedDuringLock": true,
+      "allJoinLockedThrough120": true,
+      "allReleasedAt121": true,
+      "postsMatchedAtTick20": true,
+      "opponentAcceptedAfterHandBack": 0,
+      "tapeDigest": "fe69a77ce9722ed3"
+    },
+    {
+      "tapeId": "spread-dcba",
+      "opponentSeat": 1,
+      "reserveIds": [
+        "side1_17",
+        "side1_18",
+        "side1_19",
+        "side1_20"
+      ],
+      "deliveredAt121": 8,
+      "allReleasedDuringLock": true,
+      "allJoinLockedThrough120": true,
+      "allReleasedAt121": true,
+      "postsMatchedAtTick20": true,
+      "opponentAcceptedAfterHandBack": 0,
+      "tapeDigest": "2dbc05fc689018b3"
+    },
+    {
+      "tapeId": "none",
+      "opponentSeat": 0,
+      "reserveIds": [
+        "side0_17",
+        "side0_18",
+        "side0_19",
+        "side0_20"
+      ],
+      "deliveredAt121": 0,
+      "allReleasedDuringLock": true,
+      "allJoinLockedThrough120": true,
+      "allReleasedAt121": true,
+      "postsMatchedAtTick20": true,
+      "opponentAcceptedAfterHandBack": 0,
+      "tapeDigest": "08a03d70bacc2b7d"
+    },
+    {
+      "tapeId": "spread-abcd",
+      "opponentSeat": 0,
+      "reserveIds": [
+        "side0_17",
+        "side0_18",
+        "side0_19",
+        "side0_20"
+      ],
+      "deliveredAt121": 8,
+      "allReleasedDuringLock": true,
+      "allJoinLockedThrough120": true,
+      "allReleasedAt121": true,
+      "postsMatchedAtTick20": true,
+      "opponentAcceptedAfterHandBack": 0,
+      "tapeDigest": "b03cc54c98016ea1"
+    },
+    {
+      "tapeId": "spread-dcba",
+      "opponentSeat": 0,
+      "reserveIds": [
+        "side0_17",
+        "side0_18",
+        "side0_19",
+        "side0_20"
+      ],
+      "deliveredAt121": 8,
+      "allReleasedDuringLock": true,
+      "allJoinLockedThrough120": true,
+      "allReleasedAt121": true,
+      "postsMatchedAtTick20": true,
+      "opponentAcceptedAfterHandBack": 0,
+      "tapeDigest": "ef5326cc8dcd9ba1"
+    }
+  ],
+  "mutatedGuardCaught": true,
+  "duplicateMatches": true,
+  "portability": {
+    "portableDigestMatches": true,
+    "directDigest": "3e11f5f3e6ff882d",
+    "portableDigest": "3e11f5f3e6ff882d",
+    "points": [
+      382,
+      22
+    ],
+    "endTick": 3630
+  },
+  "games": [
+    {
+      "seed": 15450000,
+      "seat": 0,
+      "tapeId": "none",
+      "candidate": "fair",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        480,
+        31
+      ],
+      "ownPoints": 480,
+      "otherPoints": 31,
+      "margin": 449,
+      "endTick": 3986,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "cfced0dfa505b5e2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1120,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 1
+      },
+      "opponentOrdersAfterHandBack": 4,
+      "acceptedCount": 2,
+      "firstAcceptedOrder": {
+        "tick": 1220,
+        "groupId": "side0_19",
+        "task": "secure",
+        "post": 3
+      },
+      "digest": "38aa46c0bc3d6dee"
+    },
+    {
+      "seed": 15450000,
+      "seat": 0,
+      "tapeId": "none",
+      "candidate": "neural-v1",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        480,
+        61
+      ],
+      "ownPoints": 480,
+      "otherPoints": 61,
+      "margin": 419,
+      "endTick": 4016,
+      "reason": "control-target",
+      "openingPlan": "reinforce",
+      "executionDigest": "cfced0dfa505b5e2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1120,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 1
+      },
+      "opponentOrdersAfterHandBack": 4,
+      "acceptedCount": 4,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "5e80069558da8a4f"
+    },
+    {
+      "seed": 15450000,
+      "seat": 0,
+      "tapeId": "spread-abcd",
+      "candidate": "fair",
+      "tapeDigest": "fe69a77ce9722ed3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        330,
+        86
+      ],
+      "ownPoints": 330,
+      "otherPoints": 86,
+      "margin": 244,
+      "endTick": 3754,
+      "reason": "alone",
+      "openingPlan": "keep",
+      "executionDigest": "dea77863b51f1a66",
+      "firstOpponentOrderAfterHandBack": null,
+      "opponentOrdersAfterHandBack": 0,
+      "acceptedCount": 2,
+      "firstAcceptedOrder": {
+        "tick": 1320,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 1
+      },
+      "digest": "f3ee804b55b060d2"
+    },
+    {
+      "seed": 15450000,
+      "seat": 0,
+      "tapeId": "spread-abcd",
+      "candidate": "neural-v1",
+      "tapeDigest": "fe69a77ce9722ed3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        382,
+        22
+      ],
+      "ownPoints": 382,
+      "otherPoints": 22,
+      "margin": 360,
+      "endTick": 3630,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "dea77863b51f1a66",
+      "firstOpponentOrderAfterHandBack": null,
+      "opponentOrdersAfterHandBack": 0,
+      "acceptedCount": 4,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "3e11f5f3e6ff882d"
+    },
+    {
+      "seed": 15450000,
+      "seat": 0,
+      "tapeId": "spread-dcba",
+      "candidate": "fair",
+      "tapeDigest": "2dbc05fc689018b3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        334,
+        72
+      ],
+      "ownPoints": 334,
+      "otherPoints": 72,
+      "margin": 262,
+      "endTick": 3469,
+      "reason": "alone",
+      "openingPlan": "keep",
+      "executionDigest": "996dea5549dbc26b",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1920,
+        "groupId": "side1_8",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 2,
+      "acceptedCount": 2,
+      "firstAcceptedOrder": {
+        "tick": 1320,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 1
+      },
+      "digest": "a0af10c06cceba7d"
+    },
+    {
+      "seed": 15450000,
+      "seat": 0,
+      "tapeId": "spread-dcba",
+      "candidate": "neural-v1",
+      "tapeDigest": "2dbc05fc689018b3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        480,
+        266
+      ],
+      "ownPoints": 480,
+      "otherPoints": 266,
+      "margin": 214,
+      "endTick": 5314,
+      "reason": "control-target",
+      "openingPlan": "reinforce",
+      "executionDigest": "996dea5549dbc26b",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2420,
+        "groupId": "side1_8",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 3,
+      "acceptedCount": 5,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "d651c2cf9b6c580b"
+    },
+    {
+      "seed": 15450000,
+      "seat": 1,
+      "tapeId": "none",
+      "candidate": "fair",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 0,
+      "outcome": "loss",
+      "points": [
+        480,
+        31
+      ],
+      "ownPoints": 31,
+      "otherPoints": 480,
+      "margin": -449,
+      "endTick": 3986,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "e2b596df395d250a",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1220,
+        "groupId": "side0_19",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 2,
+      "acceptedCount": 4,
+      "firstAcceptedOrder": {
+        "tick": 1120,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 1
+      },
+      "digest": "38aa46c0bc3d6dee"
+    },
+    {
+      "seed": 15450000,
+      "seat": 1,
+      "tapeId": "none",
+      "candidate": "neural-v1",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 0,
+      "outcome": "loss",
+      "points": [
+        480,
+        400
+      ],
+      "ownPoints": 400,
+      "otherPoints": 480,
+      "margin": -80,
+      "endTick": 5815,
+      "reason": "control-target",
+      "openingPlan": "reinforce",
+      "executionDigest": "e2b596df395d250a",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1220,
+        "groupId": "side0_19",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 8,
+      "acceptedCount": 9,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "38510b9df6140930"
+    },
+    {
+      "seed": 15450000,
+      "seat": 1,
+      "tapeId": "spread-abcd",
+      "candidate": "fair",
+      "tapeDigest": "b03cc54c98016ea1",
+      "winner": 0,
+      "outcome": "loss",
+      "points": [
+        480,
+        403
+      ],
+      "ownPoints": 403,
+      "otherPoints": 480,
+      "margin": -77,
+      "endTick": 6021,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "91662f83cc31cbe2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2920,
+        "groupId": "side0_11",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 3,
+      "acceptedCount": 10,
+      "firstAcceptedOrder": {
+        "tick": 1520,
+        "groupId": "side1_19",
+        "task": "secure",
+        "post": 3
+      },
+      "digest": "204297da5d84c14a"
+    },
+    {
+      "seed": 15450000,
+      "seat": 1,
+      "tapeId": "spread-abcd",
+      "candidate": "neural-v1",
+      "tapeDigest": "b03cc54c98016ea1",
+      "winner": 0,
+      "outcome": "loss",
+      "points": [
+        480,
+        467
+      ],
+      "ownPoints": 467,
+      "otherPoints": 480,
+      "margin": -13,
+      "endTick": 6614,
+      "reason": "control-target",
+      "openingPlan": "reinforce",
+      "executionDigest": "91662f83cc31cbe2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2120,
+        "groupId": "side0_4",
+        "task": "secure",
+        "post": 2
+      },
+      "opponentOrdersAfterHandBack": 5,
+      "acceptedCount": 10,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "034dfa097bf986bd"
+    },
+    {
+      "seed": 15450000,
+      "seat": 1,
+      "tapeId": "spread-dcba",
+      "candidate": "fair",
+      "tapeDigest": "ef5326cc8dcd9ba1",
+      "winner": 0,
+      "outcome": "loss",
+      "points": [
+        480,
+        416
+      ],
+      "ownPoints": 416,
+      "otherPoints": 480,
+      "margin": -64,
+      "endTick": 6196,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "5e5b74b57418718e",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2020,
+        "groupId": "side0_20",
+        "task": "secure",
+        "post": 2
+      },
+      "opponentOrdersAfterHandBack": 6,
+      "acceptedCount": 9,
+      "firstAcceptedOrder": {
+        "tick": 1620,
+        "groupId": "side1_19",
+        "task": "secure",
+        "post": 3
+      },
+      "digest": "4341bfe133732857"
+    },
+    {
+      "seed": 15450000,
+      "seat": 1,
+      "tapeId": "spread-dcba",
+      "candidate": "neural-v1",
+      "tapeDigest": "ef5326cc8dcd9ba1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        44,
+        413
+      ],
+      "ownPoints": 413,
+      "otherPoints": 44,
+      "margin": 369,
+      "endTick": 3929,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "5e5b74b57418718e",
+      "firstOpponentOrderAfterHandBack": null,
+      "opponentOrdersAfterHandBack": 0,
+      "acceptedCount": 5,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "96a0b996319124e9"
+    },
+    {
+      "seed": 15450001,
+      "seat": 0,
+      "tapeId": "none",
+      "candidate": "fair",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 1,
+      "outcome": "loss",
+      "points": [
+        29,
+        462
+      ],
+      "ownPoints": 29,
+      "otherPoints": 462,
+      "margin": -433,
+      "endTick": 4348,
+      "reason": "alone",
+      "openingPlan": "keep",
+      "executionDigest": "cfced0dfa505b5e2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1620,
+        "groupId": "side1_19",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 4,
+      "acceptedCount": 3,
+      "firstAcceptedOrder": {
+        "tick": 1820,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 3
+      },
+      "digest": "69da31ccbe61d623"
+    },
+    {
+      "seed": 15450001,
+      "seat": 0,
+      "tapeId": "none",
+      "candidate": "neural-v1",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        480,
+        54
+      ],
+      "ownPoints": 480,
+      "otherPoints": 54,
+      "margin": 426,
+      "endTick": 4816,
+      "reason": "control-target",
+      "openingPlan": "reinforce",
+      "executionDigest": "cfced0dfa505b5e2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1820,
+        "groupId": "side1_19",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 4,
+      "acceptedCount": 6,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "349033d27849aaa0"
+    },
+    {
+      "seed": 15450001,
+      "seat": 0,
+      "tapeId": "spread-abcd",
+      "candidate": "fair",
+      "tapeDigest": "fe69a77ce9722ed3",
+      "winner": 1,
+      "outcome": "loss",
+      "points": [
+        247,
+        480
+      ],
+      "ownPoints": 247,
+      "otherPoints": 480,
+      "margin": -233,
+      "endTick": 5282,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "dea77863b51f1a66",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2020,
+        "groupId": "side1_9",
+        "task": "secure",
+        "post": 2
+      },
+      "opponentOrdersAfterHandBack": 4,
+      "acceptedCount": 7,
+      "firstAcceptedOrder": {
+        "tick": 1220,
+        "groupId": "side0_18",
+        "task": "secure",
+        "post": 1
+      },
+      "digest": "62da33c6f8245235"
+    },
+    {
+      "seed": 15450001,
+      "seat": 0,
+      "tapeId": "spread-abcd",
+      "candidate": "neural-v1",
+      "tapeDigest": "fe69a77ce9722ed3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        326,
+        115
+      ],
+      "ownPoints": 326,
+      "otherPoints": 115,
+      "margin": 211,
+      "endTick": 3771,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "dea77863b51f1a66",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1620,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 1
+      },
+      "opponentOrdersAfterHandBack": 1,
+      "acceptedCount": 4,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "c90f4ffcc8db89a6"
+    },
+    {
+      "seed": 15450001,
+      "seat": 0,
+      "tapeId": "spread-dcba",
+      "candidate": "fair",
+      "tapeDigest": "2dbc05fc689018b3",
+      "winner": 1,
+      "outcome": "loss",
+      "points": [
+        289,
+        480
+      ],
+      "ownPoints": 289,
+      "otherPoints": 480,
+      "margin": -191,
+      "endTick": 5354,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "996dea5549dbc26b",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2420,
+        "groupId": "side1_9",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 4,
+      "acceptedCount": 7,
+      "firstAcceptedOrder": {
+        "tick": 1220,
+        "groupId": "side0_18",
+        "task": "secure",
+        "post": 1
+      },
+      "digest": "6e3878418c875538"
+    },
+    {
+      "seed": 15450001,
+      "seat": 0,
+      "tapeId": "spread-dcba",
+      "candidate": "neural-v1",
+      "tapeDigest": "2dbc05fc689018b3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        280,
+        106
+      ],
+      "ownPoints": 280,
+      "otherPoints": 106,
+      "margin": 174,
+      "endTick": 3499,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "996dea5549dbc26b",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1820,
+        "groupId": "side1_5",
+        "task": "secure",
+        "post": 0
+      },
+      "opponentOrdersAfterHandBack": 1,
+      "acceptedCount": 5,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "f5348f69cb4f6c51"
+    },
+    {
+      "seed": 15450001,
+      "seat": 1,
+      "tapeId": "none",
+      "candidate": "fair",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        29,
+        462
+      ],
+      "ownPoints": 462,
+      "otherPoints": 29,
+      "margin": 433,
+      "endTick": 4348,
+      "reason": "alone",
+      "openingPlan": "keep",
+      "executionDigest": "e2b596df395d250a",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1820,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 3,
+      "acceptedCount": 4,
+      "firstAcceptedOrder": {
+        "tick": 1620,
+        "groupId": "side1_19",
+        "task": "secure",
+        "post": 3
+      },
+      "digest": "69da31ccbe61d623"
+    },
+    {
+      "seed": 15450001,
+      "seat": 1,
+      "tapeId": "none",
+      "candidate": "neural-v1",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        0,
+        480
+      ],
+      "ownPoints": 480,
+      "otherPoints": 0,
+      "margin": 480,
+      "endTick": 4404,
+      "reason": "control-target",
+      "openingPlan": "reinforce",
+      "executionDigest": "e2b596df395d250a",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1720,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 3,
+      "acceptedCount": 6,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "cc85fc2678d0f1c8"
+    },
+    {
+      "seed": 15450001,
+      "seat": 1,
+      "tapeId": "spread-abcd",
+      "candidate": "fair",
+      "tapeDigest": "b03cc54c98016ea1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        306,
+        480
+      ],
+      "ownPoints": 480,
+      "otherPoints": 306,
+      "margin": 174,
+      "endTick": 5561,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "91662f83cc31cbe2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2420,
+        "groupId": "side0_18",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 6,
+      "acceptedCount": 6,
+      "firstAcceptedOrder": {
+        "tick": 1320,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "d1de031a90ef7e60"
+    },
+    {
+      "seed": 15450001,
+      "seat": 1,
+      "tapeId": "spread-abcd",
+      "candidate": "neural-v1",
+      "tapeDigest": "b03cc54c98016ea1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        0,
+        399
+      ],
+      "ownPoints": 399,
+      "otherPoints": 0,
+      "margin": 399,
+      "endTick": 3275,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "91662f83cc31cbe2",
+      "firstOpponentOrderAfterHandBack": null,
+      "opponentOrdersAfterHandBack": 0,
+      "acceptedCount": 6,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "fb4fe4bd55978bad"
+    },
+    {
+      "seed": 15450001,
+      "seat": 1,
+      "tapeId": "spread-dcba",
+      "candidate": "fair",
+      "tapeDigest": "ef5326cc8dcd9ba1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        263,
+        480
+      ],
+      "ownPoints": 480,
+      "otherPoints": 263,
+      "margin": 217,
+      "endTick": 5212,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "5e5b74b57418718e",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2020,
+        "groupId": "side0_11",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 4,
+      "acceptedCount": 8,
+      "firstAcceptedOrder": {
+        "tick": 1320,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "0f8d49bbc3f25c2b"
+    },
+    {
+      "seed": 15450001,
+      "seat": 1,
+      "tapeId": "spread-dcba",
+      "candidate": "neural-v1",
+      "tapeDigest": "ef5326cc8dcd9ba1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        76,
+        387
+      ],
+      "ownPoints": 387,
+      "otherPoints": 76,
+      "margin": 311,
+      "endTick": 3812,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "5e5b74b57418718e",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2020,
+        "groupId": "side0_8",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 2,
+      "acceptedCount": 6,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "ddca22285e43f881"
+    },
+    {
+      "seed": 15450002,
+      "seat": 0,
+      "tapeId": "none",
+      "candidate": "fair",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        480,
+        181
+      ],
+      "ownPoints": 480,
+      "otherPoints": 181,
+      "margin": 299,
+      "endTick": 4921,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "cfced0dfa505b5e2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1120,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 1
+      },
+      "opponentOrdersAfterHandBack": 7,
+      "acceptedCount": 5,
+      "firstAcceptedOrder": {
+        "tick": 2120,
+        "groupId": "side0_11",
+        "task": "secure",
+        "post": 1
+      },
+      "digest": "46c38a0173895ce0"
+    },
+    {
+      "seed": 15450002,
+      "seat": 0,
+      "tapeId": "none",
+      "candidate": "neural-v1",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        480,
+        13
+      ],
+      "ownPoints": 480,
+      "otherPoints": 13,
+      "margin": 467,
+      "endTick": 3917,
+      "reason": "control-target",
+      "openingPlan": "reinforce",
+      "executionDigest": "cfced0dfa505b5e2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1120,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 1
+      },
+      "opponentOrdersAfterHandBack": 4,
+      "acceptedCount": 4,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "bb673e7f4c4bcc5d"
+    },
+    {
+      "seed": 15450002,
+      "seat": 0,
+      "tapeId": "spread-abcd",
+      "candidate": "fair",
+      "tapeDigest": "fe69a77ce9722ed3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        431,
+        228
+      ],
+      "ownPoints": 431,
+      "otherPoints": 228,
+      "margin": 203,
+      "endTick": 5053,
+      "reason": "alone",
+      "openingPlan": "keep",
+      "executionDigest": "dea77863b51f1a66",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2420,
+        "groupId": "side1_11",
+        "task": "secure",
+        "post": 1
+      },
+      "opponentOrdersAfterHandBack": 4,
+      "acceptedCount": 6,
+      "firstAcceptedOrder": {
+        "tick": 1320,
+        "groupId": "side0_19",
+        "task": "secure",
+        "post": 3
+      },
+      "digest": "442bb1cd20d7e598"
+    },
+    {
+      "seed": 15450002,
+      "seat": 0,
+      "tapeId": "spread-abcd",
+      "candidate": "neural-v1",
+      "tapeDigest": "fe69a77ce9722ed3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        313,
+        54
+      ],
+      "ownPoints": 313,
+      "otherPoints": 54,
+      "margin": 259,
+      "endTick": 3360,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "dea77863b51f1a66",
+      "firstOpponentOrderAfterHandBack": null,
+      "opponentOrdersAfterHandBack": 0,
+      "acceptedCount": 4,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "af35df7132c7fcee"
+    },
+    {
+      "seed": 15450002,
+      "seat": 0,
+      "tapeId": "spread-dcba",
+      "candidate": "fair",
+      "tapeDigest": "2dbc05fc689018b3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        243,
+        105
+      ],
+      "ownPoints": 243,
+      "otherPoints": 105,
+      "margin": 138,
+      "endTick": 3307,
+      "reason": "alone",
+      "openingPlan": "keep",
+      "executionDigest": "996dea5549dbc26b",
+      "firstOpponentOrderAfterHandBack": null,
+      "opponentOrdersAfterHandBack": 0,
+      "acceptedCount": 3,
+      "firstAcceptedOrder": {
+        "tick": 1320,
+        "groupId": "side0_19",
+        "task": "secure",
+        "post": 3
+      },
+      "digest": "5ad59ad3672efa3c"
+    },
+    {
+      "seed": 15450002,
+      "seat": 0,
+      "tapeId": "spread-dcba",
+      "candidate": "neural-v1",
+      "tapeDigest": "2dbc05fc689018b3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        480,
+        409
+      ],
+      "ownPoints": 480,
+      "otherPoints": 409,
+      "margin": 71,
+      "endTick": 6051,
+      "reason": "control-target",
+      "openingPlan": "reinforce",
+      "executionDigest": "996dea5549dbc26b",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2020,
+        "groupId": "side1_14",
+        "task": "secure",
+        "post": 2
+      },
+      "opponentOrdersAfterHandBack": 5,
+      "acceptedCount": 6,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "b75b2dcf7c2413c6"
+    },
+    {
+      "seed": 15450002,
+      "seat": 1,
+      "tapeId": "none",
+      "candidate": "fair",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 0,
+      "outcome": "loss",
+      "points": [
+        480,
+        181
+      ],
+      "ownPoints": 181,
+      "otherPoints": 480,
+      "margin": -299,
+      "endTick": 4921,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "e2b596df395d250a",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2120,
+        "groupId": "side0_11",
+        "task": "secure",
+        "post": 1
+      },
+      "opponentOrdersAfterHandBack": 5,
+      "acceptedCount": 7,
+      "firstAcceptedOrder": {
+        "tick": 1120,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 1
+      },
+      "digest": "46c38a0173895ce0"
+    },
+    {
+      "seed": 15450002,
+      "seat": 1,
+      "tapeId": "none",
+      "candidate": "neural-v1",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 0,
+      "outcome": "loss",
+      "points": [
+        289,
+        60
+      ],
+      "ownPoints": 60,
+      "otherPoints": 289,
+      "margin": -229,
+      "endTick": 3492,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "e2b596df395d250a",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1720,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 1
+      },
+      "opponentOrdersAfterHandBack": 2,
+      "acceptedCount": 6,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "eca0d38649820d91"
+    },
+    {
+      "seed": 15450002,
+      "seat": 1,
+      "tapeId": "spread-abcd",
+      "candidate": "fair",
+      "tapeDigest": "b03cc54c98016ea1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        425,
+        480
+      ],
+      "ownPoints": 480,
+      "otherPoints": 425,
+      "margin": 55,
+      "endTick": 6383,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "91662f83cc31cbe2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2120,
+        "groupId": "side0_1",
+        "task": "secure",
+        "post": 2
+      },
+      "opponentOrdersAfterHandBack": 8,
+      "acceptedCount": 7,
+      "firstAcceptedOrder": {
+        "tick": 1420,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "365d81a28cd10aa8"
+    },
+    {
+      "seed": 15450002,
+      "seat": 1,
+      "tapeId": "spread-abcd",
+      "candidate": "neural-v1",
+      "tapeDigest": "b03cc54c98016ea1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        73,
+        434
+      ],
+      "ownPoints": 434,
+      "otherPoints": 73,
+      "margin": 361,
+      "endTick": 3953,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "91662f83cc31cbe2",
+      "firstOpponentOrderAfterHandBack": null,
+      "opponentOrdersAfterHandBack": 0,
+      "acceptedCount": 4,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "51a518211925ad96"
+    },
+    {
+      "seed": 15450002,
+      "seat": 1,
+      "tapeId": "spread-dcba",
+      "candidate": "fair",
+      "tapeDigest": "ef5326cc8dcd9ba1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        425,
+        480
+      ],
+      "ownPoints": 480,
+      "otherPoints": 425,
+      "margin": 55,
+      "endTick": 6132,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "5e5b74b57418718e",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2020,
+        "groupId": "side0_7",
+        "task": "secure",
+        "post": 2
+      },
+      "opponentOrdersAfterHandBack": 5,
+      "acceptedCount": 10,
+      "firstAcceptedOrder": {
+        "tick": 1320,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "1e487ee55f6c44fc"
+    },
+    {
+      "seed": 15450002,
+      "seat": 1,
+      "tapeId": "spread-dcba",
+      "candidate": "neural-v1",
+      "tapeDigest": "ef5326cc8dcd9ba1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        62,
+        379
+      ],
+      "ownPoints": 379,
+      "otherPoints": 62,
+      "margin": 317,
+      "endTick": 3579,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "5e5b74b57418718e",
+      "firstOpponentOrderAfterHandBack": null,
+      "opponentOrdersAfterHandBack": 0,
+      "acceptedCount": 6,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "c25eaa51e8d30baa"
+    },
+    {
+      "seed": 15450003,
+      "seat": 0,
+      "tapeId": "none",
+      "candidate": "fair",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 1,
+      "outcome": "loss",
+      "points": [
+        302,
+        480
+      ],
+      "ownPoints": 302,
+      "otherPoints": 480,
+      "margin": -178,
+      "endTick": 6682,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "cfced0dfa505b5e2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1320,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "opponentOrdersAfterHandBack": 11,
+      "acceptedCount": 6,
+      "firstAcceptedOrder": {
+        "tick": 1220,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 1
+      },
+      "digest": "703cc3cd7ab80fc9"
+    },
+    {
+      "seed": 15450003,
+      "seat": 0,
+      "tapeId": "none",
+      "candidate": "neural-v1",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 1,
+      "outcome": "loss",
+      "points": [
+        469,
+        480
+      ],
+      "ownPoints": 469,
+      "otherPoints": 480,
+      "margin": -11,
+      "endTick": 6849,
+      "reason": "control-target",
+      "openingPlan": "reinforce",
+      "executionDigest": "cfced0dfa505b5e2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1320,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "opponentOrdersAfterHandBack": 14,
+      "acceptedCount": 10,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "113a5d31b7a125da"
+    },
+    {
+      "seed": 15450003,
+      "seat": 0,
+      "tapeId": "spread-abcd",
+      "candidate": "fair",
+      "tapeDigest": "fe69a77ce9722ed3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        480,
+        419
+      ],
+      "ownPoints": 480,
+      "otherPoints": 419,
+      "margin": 61,
+      "endTick": 6098,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "dea77863b51f1a66",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2320,
+        "groupId": "side1_18",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 6,
+      "acceptedCount": 11,
+      "firstAcceptedOrder": {
+        "tick": 1320,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "87d619844931b77a"
+    },
+    {
+      "seed": 15450003,
+      "seat": 0,
+      "tapeId": "spread-abcd",
+      "candidate": "neural-v1",
+      "tapeDigest": "fe69a77ce9722ed3",
+      "winner": 1,
+      "outcome": "loss",
+      "points": [
+        153,
+        235
+      ],
+      "ownPoints": 153,
+      "otherPoints": 235,
+      "margin": -82,
+      "endTick": 3780,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "dea77863b51f1a66",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2620,
+        "groupId": "side1_8",
+        "task": "secure",
+        "post": 0
+      },
+      "opponentOrdersAfterHandBack": 1,
+      "acceptedCount": 5,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "cee254b1e2d510b4"
+    },
+    {
+      "seed": 15450003,
+      "seat": 0,
+      "tapeId": "spread-dcba",
+      "candidate": "fair",
+      "tapeDigest": "2dbc05fc689018b3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        480,
+        123
+      ],
+      "ownPoints": 480,
+      "otherPoints": 123,
+      "margin": 357,
+      "endTick": 4865,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "996dea5549dbc26b",
+      "firstOpponentOrderAfterHandBack": null,
+      "opponentOrdersAfterHandBack": 0,
+      "acceptedCount": 5,
+      "firstAcceptedOrder": {
+        "tick": 1320,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "52dfff4dd7eac3ad"
+    },
+    {
+      "seed": 15450003,
+      "seat": 0,
+      "tapeId": "spread-dcba",
+      "candidate": "neural-v1",
+      "tapeDigest": "2dbc05fc689018b3",
+      "winner": 0,
+      "outcome": "win",
+      "points": [
+        419,
+        16
+      ],
+      "ownPoints": 419,
+      "otherPoints": 16,
+      "margin": 403,
+      "endTick": 3749,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "996dea5549dbc26b",
+      "firstOpponentOrderAfterHandBack": null,
+      "opponentOrdersAfterHandBack": 0,
+      "acceptedCount": 6,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "5adef18870dc81e6"
+    },
+    {
+      "seed": 15450003,
+      "seat": 1,
+      "tapeId": "none",
+      "candidate": "fair",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        302,
+        480
+      ],
+      "ownPoints": 480,
+      "otherPoints": 302,
+      "margin": 178,
+      "endTick": 6682,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "e2b596df395d250a",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1220,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 1
+      },
+      "opponentOrdersAfterHandBack": 6,
+      "acceptedCount": 11,
+      "firstAcceptedOrder": {
+        "tick": 1320,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "703cc3cd7ab80fc9"
+    },
+    {
+      "seed": 15450003,
+      "seat": 1,
+      "tapeId": "none",
+      "candidate": "neural-v1",
+      "tapeDigest": "08a03d70bacc2b7d",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        37,
+        480
+      ],
+      "ownPoints": 480,
+      "otherPoints": 37,
+      "margin": 443,
+      "endTick": 4002,
+      "reason": "control-target",
+      "openingPlan": "reinforce",
+      "executionDigest": "e2b596df395d250a",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 1220,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 1
+      },
+      "opponentOrdersAfterHandBack": 4,
+      "acceptedCount": 5,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "ff438983e53d06bb"
+    },
+    {
+      "seed": 15450003,
+      "seat": 1,
+      "tapeId": "spread-abcd",
+      "candidate": "fair",
+      "tapeDigest": "b03cc54c98016ea1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        461,
+        480
+      ],
+      "ownPoints": 480,
+      "otherPoints": 461,
+      "margin": 19,
+      "endTick": 6704,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "91662f83cc31cbe2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2320,
+        "groupId": "side0_18",
+        "task": "secure",
+        "post": 3
+      },
+      "opponentOrdersAfterHandBack": 9,
+      "acceptedCount": 10,
+      "firstAcceptedOrder": {
+        "tick": 1720,
+        "groupId": "side1_19",
+        "task": "secure",
+        "post": 3
+      },
+      "digest": "3e298c9e5fc183f2"
+    },
+    {
+      "seed": 15450003,
+      "seat": 1,
+      "tapeId": "spread-abcd",
+      "candidate": "neural-v1",
+      "tapeDigest": "b03cc54c98016ea1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        418,
+        480
+      ],
+      "ownPoints": 480,
+      "otherPoints": 418,
+      "margin": 62,
+      "endTick": 6055,
+      "reason": "control-target",
+      "openingPlan": "reinforce",
+      "executionDigest": "91662f83cc31cbe2",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2520,
+        "groupId": "side0_17",
+        "task": "secure",
+        "post": 2
+      },
+      "opponentOrdersAfterHandBack": 6,
+      "acceptedCount": 7,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "b77a2802e398a06c"
+    },
+    {
+      "seed": 15450003,
+      "seat": 1,
+      "tapeId": "spread-dcba",
+      "candidate": "fair",
+      "tapeDigest": "ef5326cc8dcd9ba1",
+      "winner": 0,
+      "outcome": "loss",
+      "points": [
+        480,
+        430
+      ],
+      "ownPoints": 430,
+      "otherPoints": 480,
+      "margin": -50,
+      "endTick": 6420,
+      "reason": "control-target",
+      "openingPlan": "keep",
+      "executionDigest": "5e5b74b57418718e",
+      "firstOpponentOrderAfterHandBack": {
+        "tick": 2120,
+        "groupId": "side0_20",
+        "task": "secure",
+        "post": 2
+      },
+      "opponentOrdersAfterHandBack": 5,
+      "acceptedCount": 10,
+      "firstAcceptedOrder": {
+        "tick": 1720,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 3
+      },
+      "digest": "4b81b7aea945b47e"
+    },
+    {
+      "seed": 15450003,
+      "seat": 1,
+      "tapeId": "spread-dcba",
+      "candidate": "neural-v1",
+      "tapeDigest": "ef5326cc8dcd9ba1",
+      "winner": 1,
+      "outcome": "win",
+      "points": [
+        89,
+        307
+      ],
+      "ownPoints": 307,
+      "otherPoints": 89,
+      "margin": 218,
+      "endTick": 3659,
+      "reason": "alone",
+      "openingPlan": "reinforce",
+      "executionDigest": "5e5b74b57418718e",
+      "firstOpponentOrderAfterHandBack": null,
+      "opponentOrdersAfterHandBack": 0,
+      "acceptedCount": 5,
+      "firstAcceptedOrder": {
+        "tick": 20,
+        "groupId": "side1_17",
+        "task": "secure",
+        "post": 2
+      },
+      "digest": "a19728cfeff47497"
+    }
+  ]
+}
