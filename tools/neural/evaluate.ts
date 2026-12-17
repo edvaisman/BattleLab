@@ -7,18 +7,20 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { readLedger } from './ledger.js';
 import { pairedDifference, summarize } from './summary.js';
+import { checkDirectPair } from './direct.js';
 import type { PairResult } from './match.js';
 
 const { values } = parseArgs({
   options: {
     out: { type: 'string' },
     run: { type: 'string' },
+    'check-openings': { type: 'boolean', default: false },
     workers: { type: 'string', default: '4' },
   },
 });
 const root = 'benchmarks/v3/neural',
   out = values.out ?? root;
-const first = 20000000;
+const primaryFirst = 20000000;
 const district = 'v3_district',
   salt = 'neon_salt_plain_standard';
 const maps = [
@@ -47,6 +49,14 @@ assert.equal(training.initial_sha256, sha(initial), 'Incorrect initial actor');
 const series = [
   { name: 'fair', ids: maps, pairs: 100, candidate: 'neural-v1' },
   { name: 'full', ids: maps, pairs: 100, candidate: 'neural-v1', opponent: 'full-board' },
+  {
+    name: 'direct',
+    ids: [district, 'neon_long_orchard_wooded'],
+    pairs: 100,
+    candidate: 'neural-v1',
+    opponent: 'release-only',
+    first: 22000000,
+  },
   { name: 'initial', ids: maps, pairs: 100, candidate: initial },
   { name: 'opening', ids: [district], pairs: 100, candidate: 'release-only' },
   { name: 'memory', ids: [district, salt], pairs: 100, candidate: 'zero-memory' },
@@ -66,9 +76,14 @@ function identity(id: string) {
 }
 const selected = series.filter((s) => !values.run || values.run === 'all' || values.run === s.name);
 assert(selected.length, 'Unknown evaluation series');
+if (values['check-openings'])
+  assert(
+    selected.some((s) => s.name === 'direct'),
+    'Use --check-openings with the direct comparison',
+  );
 const reference = new Map<string, PairResult[]>();
 let games = 0;
-for (const { name, ids, pairs, candidate, opponent = 'fair' } of selected) {
+for (const { name, ids, pairs, candidate, opponent = 'fair', first = primaryFirst } of selected) {
   const dir = join(out, name);
   if (values.run) {
     assert(values.out && !existsSync(dir), 'Provide --out with a fresh destination for each series');
@@ -113,6 +128,16 @@ for (const { name, ids, pairs, candidate, opponent = 'fair' } of selected) {
     assert.equal(sample.length, pairs);
     for (const [i, r] of sample.entries()) {
       assert.equal(r.seed, first + i);
+      if (name === 'direct') {
+        const released = id === district ? 4 : 1;
+        for (const game of r.games) {
+          assert.equal(game.opening, 'reinforce');
+          assert.equal(game.opponent.accepted, released);
+          assert.equal(game.opponent.changed, 1);
+          assert(game.candidate.accepted >= released);
+        }
+        if (values['check-openings']) checkDirectPair(r);
+      }
       if (candidate === 'fair') {
         const [a, b] = r.games;
         assert.equal(a.digest, b.digest, 'Fair self-match diverged');
@@ -128,7 +153,7 @@ for (const { name, ids, pairs, candidate, opponent = 'fair' } of selected) {
     }
     const stats = summarize(sample);
     if (name === 'fair') reference.set(id, sample);
-    const baseline = reference.get(id);
+    const baseline = first === primaryFirst ? reference.get(id) : undefined;
     if (name === 'full' && baseline?.length === pairs)
       console.log('Fair opponent minus full-board opponent', id, pairedDifference(baseline, sample));
     else if (name !== 'fair' && baseline?.length === pairs)
@@ -142,5 +167,7 @@ for (const { name, ids, pairs, candidate, opponent = 'fair' } of selected) {
     results,
   });
   console.log('Verified', name, rows.length, 'pairs');
+  if (name === 'direct' && values['check-openings'])
+    console.log('Verified identical openings and opponent order digests for', 2 * rows.length, 'games');
 }
 console.log('Verified', games, 'games. Actor SHA-256', frozen);

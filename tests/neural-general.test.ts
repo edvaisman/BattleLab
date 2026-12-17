@@ -16,6 +16,7 @@ import {
 } from '../packages/simulation-core/src/v3/neural/network.js';
 import raw from '../packages/simulation-core/src/v3/neural/weights.json';
 import { intervention, playPair } from '../tools/neural/match.js';
+import { checkDirectPair, directOpening } from '../tools/neural/direct.js';
 import { pairedDifference, summarize } from '../tools/neural/summary.js';
 
 const model = parseModel(raw);
@@ -255,6 +256,15 @@ describe('Neural v1 · reports only', () => {
       ),
     ).toBe(true);
   });
+
+  it('compares later choices after a common opening and detects a changed order history', () => {
+    const board = 'neon_long_orchard_wooded';
+    const pair = playPair(board, 15_600_001, 'neural-v1', 'release-only');
+    checkDirectPair(pair);
+    pair.games[0].opponentOrders = 'different';
+    expect(() => checkDirectPair(pair)).toThrow(/different orders/);
+    expect(() => directOpening('neon_four_bells_standard', 15_600_001)).toThrow(/reserve release/);
+  }, 30_000);
 
   it('benchmarks both starting sides through official results with independent fresh worlds', () => {
     const pair = playPair('neon_salt_plain_standard', 10_003_123, 'neural-v1', 'fair');
