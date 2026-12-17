@@ -6,10 +6,10 @@ import {
   summarizeDuelPairs,
   traceDuelMatch,
   verifyOpeningMatchAgainstSelfPlay,
+  verifyDuelPair,
 } from '../tools/neon-neural-duel/study.js';
 
-const EXPECTED_WEIGHTS_SHA256 =
-  '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90';
+const EXPECTED_WEIGHTS_SHA256 = '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90';
 
 describe('PR #111: neural-v1 vs release-only head-to-head duel', () => {
   it('pins the frozen update-40 weights.json SHA-256 hash', () => {
@@ -47,9 +47,24 @@ describe('PR #111: neural-v1 vs release-only head-to-head duel', () => {
     expect(seat0Game.releaseAccepted).toBe(1);
     expect(seat0Game.neuralPointDiff).toBeGreaterThan(0);
 
-    const trace = traceDuelMatch('neon_long_orchard_wooded', 15_600_000, 0, 'neural-v1', 'release-only');
+    const [trace, otherSeat] = verifyDuelPair(pairs[0]);
+    expect(otherSeat.matchesPlayMatchDigest).toBe(true);
+    const withDraw = structuredClone(pairs);
+    withDraw[0].games[0].winner = 2;
+    expect(summarizeDuelPairs('neon_long_orchard_wooded', withDraw)).toMatchObject({
+      draws: 1,
+      pairsWithDraw: 1,
+      splits: 0,
+    });
     expect(trace.matchesPlayMatchDigest).toBe(true);
     expect(trace.sides[0].subsequentAcceptedCount).toBe(7);
     expect(trace.sides[1].subsequentAcceptedCount).toBe(0);
   });
+});
+
+it('rejects unrelated seeds, empty studies and invalid seats before starting a game', () => {
+  expect(() => runDuelPairs('v3_district', 15600011, 2)).toThrow();
+  expect(() => runDuelPairs('v3_district', 15600000, 0)).toThrow();
+  expect(() => traceDuelMatch('v3_district', 20000000, 0)).toThrow();
+  expect(() => traceDuelMatch('v3_district', 15600000, 2 as 0)).toThrow();
 });

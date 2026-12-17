@@ -15,6 +15,7 @@ import {
   summarizeDuelPairs,
   traceDuelMatch,
   verifyOpeningMatchAgainstSelfPlay,
+  verifyDuelPair,
   type DuelLayout,
 } from './study.js';
 
@@ -41,8 +42,9 @@ function parseArgs(argv: string[]) {
         seed: Number(argv[++i]),
         neuralSeat: Number(argv[++i]) as ArmyId,
       };
-    }
+    } else throw new Error('Unknown or incomplete argument ' + a);
   }
+  if (boards.some((b) => !DUEL_LAYOUTS.includes(b))) throw new Error('Expected a #111 layout');
   return { boards, firstSeed, count, skipControls, traceSpec };
 }
 
@@ -53,21 +55,20 @@ if (args.traceSpec) {
   const { boardId, seed, neuralSeat } = args.traceSpec;
   const trace = traceDuelMatch(boardId, seed, neuralSeat, 'neural-v1', 'release-only');
   console.log(JSON.stringify({ weightsSha256, trace }, null, 2));
-  process.exit(0);
+} else {
+  const controls = args.skipControls
+    ? null
+    : {
+        noReserveNegativeControl: runNoReserveNegativeControl(15_600_000),
+        openingMatchChecks: args.boards.flatMap((boardId) =>
+          [15_600_000, 15_600_001].map((seed) => verifyOpeningMatchAgainstSelfPlay(boardId, seed)),
+        ),
+      };
+
+  const summaries = args.boards.map((boardId) => {
+    const pairs = runDuelPairs(boardId, args.firstSeed, args.count);
+    return { ...summarizeDuelPairs(boardId, pairs), traces: pairs.flatMap(verifyDuelPair) };
+  });
+
+  console.log(JSON.stringify({ weightsSha256, controls, summaries }, null, 2));
 }
-
-const controls = args.skipControls
-  ? null
-  : {
-      noReserveNegativeControl: runNoReserveNegativeControl(15_600_000),
-      openingMatchChecks: args.boards.flatMap((boardId) =>
-        [15_600_000, 15_600_001].map((seed) => verifyOpeningMatchAgainstSelfPlay(boardId, seed)),
-      ),
-    };
-
-const summaries = args.boards.map((boardId) => {
-  const pairs = runDuelPairs(boardId, args.firstSeed, args.count);
-  return summarizeDuelPairs(boardId, pairs);
-});
-
-console.log(JSON.stringify({ weightsSha256, controls, summaries }, null, 2));

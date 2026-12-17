@@ -80,12 +80,19 @@ export function traceDuelMatch(
   neuralSeat: ArmyId,
   candidate: Player = 'neural-v1',
   opponent: Player = 'release-only',
+  recorded?: PairResult['games'][number],
 ): DuelTraceResult {
+  assert(neuralSeat === 0 || neuralSeat === 1);
+  assert(
+    Number.isSafeInteger(seed) && seed >= 15_600_000 && seed <= 15_600_011,
+    'Expected a #111 development seed',
+  );
+  assert([...DUEL_LAYOUTS, 'neon_salt_plain_standard'].includes(boardId));
   const game = loadGame(boardId);
   assert(game?.mission?.engine === 'command-v1', `Unknown board: ${boardId}`);
   game.seed = seed;
 
-  const pm = playMatch(game, neuralSeat, candidate, opponent);
+  const pm = recorded ?? playMatch(game, neuralSeat, candidate, opponent);
 
   const setup = structuredClone(game);
   setup.mission!.generals = ['neural-v1', 'neural-v1'];
@@ -118,8 +125,8 @@ export function traceDuelMatch(
             groupId: r.groupId,
             task: r.task,
             post: r.post,
-            x: Number(g.goalX.toFixed(2)),
-            z: Number(g.goalZ.toFixed(2)),
+            x: g.goalX,
+            z: g.goalZ,
             accepted: r.accepted,
           });
         }
@@ -133,8 +140,8 @@ export function traceDuelMatch(
             groupId: r.groupId,
             task: r.task,
             post: r.post,
-            x: Number(g.goalX.toFixed(2)),
-            z: Number(g.goalZ.toFixed(2)),
+            x: g.goalX,
+            z: g.goalZ,
             accepted: r.accepted,
           });
         }
@@ -143,6 +150,23 @@ export function traceDuelMatch(
   }
 
   const digest = w.getStateDigest();
+  assert.equal(pm.side, neuralSeat);
+  assert.equal(w.tick, pm.tick);
+  assert.equal(state.score.reason, pm.reason);
+  assert.equal(w.winnerArmyId, pm.winner);
+  assert.equal(digest, pm.digest);
+  for (const side of [0, 1] as const) {
+    const first = tick20Recipients[side].filter((o) => o.accepted);
+    const player = side === neuralSeat ? candidate : opponent;
+    if (boardId !== 'neon_salt_plain_standard') {
+      assert.equal(tick20Plan[side], 'reinforce');
+      assert(heldBack[side].length > 0);
+      assert.deepEqual(first.map((o) => o.groupId).sort(), [...heldBack[side]].sort());
+    }
+    if (player === 'release-only') assert.equal(subsequentOrders[side].length, 0);
+    const stats = side === neuralSeat ? pm.candidate : pm.opponent;
+    assert.equal(first.length + subsequentOrders[side].length, stats.accepted);
+  }
   return {
     boardId,
     seed,
@@ -190,9 +214,7 @@ export function verifyOpeningMatchAgainstSelfPlay(boardId: DuelLayout, seed: num
     boardId,
     seed,
     allMatchPlayMatchDigest:
-      selfPlay.matchesPlayMatchDigest &&
-      duelA.matchesPlayMatchDigest &&
-      duelB.matchesPlayMatchDigest,
+      selfPlay.matchesPlayMatchDigest && duelA.matchesPlayMatchDigest && duelB.matchesPlayMatchDigest,
     seat0OpeningMatched: sig(duelA.sides[0]) === selfSig0 && sig(duelB.sides[0]) === selfSig0,
     seat1OpeningMatched: sig(duelA.sides[1]) === selfSig1 && sig(duelB.sides[1]) === selfSig1,
     selfPlayWinner: selfPlay.winner,
@@ -217,13 +239,20 @@ export function runNoReserveNegativeControl(seed = 15_600_000) {
     seat1Reserves: tr.sides[1].initialHeldBackReserves.length,
     seat1ReleaseOnlyTick20Plan: tr.sides[1].tick20Plan,
     seat1ReleaseOnlyAcceptedTotal:
-      tr.sides[1].tick20Recipients.filter((r) => r.accepted).length +
-      tr.sides[1].subsequentAcceptedCount,
+      tr.sides[1].tick20Recipients.filter((r) => r.accepted).length + tr.sides[1].subsequentAcceptedCount,
   };
 }
 
 export function runDuelPairs(boardId: DuelLayout, firstSeed: number, count: number): PairResult[] {
-  assert(firstSeed >= 15_600_000 && firstSeed + count - 1 <= 15_999_999, 'Seeds outside dev split');
+  assert(DUEL_LAYOUTS.includes(boardId), 'Expected a #111 layout');
+  assert(
+    Number.isSafeInteger(firstSeed) &&
+      Number.isSafeInteger(count) &&
+      count > 0 &&
+      firstSeed >= 15_600_000 &&
+      firstSeed + count - 1 <= 15_600_011,
+    'Seeds outside dev split',
+  );
   const pairs: PairResult[] = [];
   for (let i = 0; i < count; i++) {
     const seed = firstSeed + i;
@@ -239,6 +268,7 @@ export function summarizeDuelPairs(boardId: DuelLayout, pairs: PairResult[]) {
   let neuralSweeps = 0;
   let releaseSweeps = 0;
   let splits = 0;
+  let pairsWithDraw = 0;
   let seat0Wins = 0;
   let seat1Wins = 0;
   let neuralSeat0Wins = 0;
@@ -308,7 +338,8 @@ export function summarizeDuelPairs(boardId: DuelLayout, pairs: PairResult[]) {
     }
     if (pairNeuralWins === 2) neuralSweeps++;
     else if (pairReleaseWins === 2) releaseSweeps++;
-    else splits++;
+    else if (pairNeuralWins === 1 && pairReleaseWins === 1) splits++;
+    else pairsWithDraw++;
   }
 
   const totalGames = rows.length;
@@ -322,6 +353,7 @@ export function summarizeDuelPairs(boardId: DuelLayout, pairs: PairResult[]) {
     neuralSweeps,
     releaseSweeps,
     splits,
+    pairsWithDraw,
     seat0Wins,
     seat1Wins,
     neuralSeat0Wins,
@@ -337,4 +369,23 @@ export function summarizeDuelPairs(boardId: DuelLayout, pairs: PairResult[]) {
     finishReasons,
     rows,
   };
+}
+
+/** Replay both games through the independent observer and retain all dispatches. */
+export function verifyDuelPair(pair: PairResult) {
+  const traces = pair.games.map((g) =>
+    traceDuelMatch(pair.id, pair.seed, g.side, 'neural-v1', 'release-only', g),
+  );
+  assert.deepEqual(
+    traces.map((t) => t.neuralSeat),
+    [0, 1],
+  );
+  for (const side of [0, 1] as const) {
+    const a = traces[0].sides[side],
+      b = traces[1].sides[side];
+    assert.deepEqual(a.initialHeldBackReserves, b.initialHeldBackReserves);
+    assert.equal(a.tick20Plan, b.tick20Plan);
+    assert.deepEqual(a.tick20Recipients, b.tick20Recipients);
+  }
+  return traces;
 }
