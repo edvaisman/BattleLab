@@ -30,8 +30,7 @@ function main() {
   //    - Small full-world case: Four Bells standard 17200000 (full completion)
   //    - Mixed full-world case: Ridge 17200000 with player hold+release + portable replay
   //    - Large case: North Market 40v40 17200000 & District 17200000
-  const controlEvents = discovered['control:neon_salt_plain_standard:16920000'];
-  const controlTick = controlEvents.find((e) => e.tick >= 1020)?.tick ?? 1020;
+  const controlTick = 1020;
 
   const bellsEvents = discovered['neon_four_bells_standard:17200000'];
   const bellsTick = bellsEvents.find((e) => e.tick > 20)?.tick ?? 220;
@@ -59,11 +58,11 @@ function main() {
       checkPortableReplay: true,
     }),
     ...runRecoveryTriplet('neon_north_market_peer_40v40', 17200000, nmTick, {
-      label: 'north-market-40v40-handover',
+      label: 'north-market-40v40-review',
       horizonTicks: 300,
     }),
     ...runRecoveryTriplet('v3_district', 17200000, districtTick, {
-      label: 'district-handover',
+      label: 'district-review',
       horizonTicks: 300,
     }),
   ];
@@ -99,7 +98,15 @@ function main() {
     JSON.stringify(
       {
         study: 'neon-chain-recovery',
+        interpretation:
+          'A triplet checks recovery before, at and after a review. Only ownerChanges and transfersAtTarget establish actual changes. A quiet review serves as a negative control.',
         recoveryTotals: {
+          reviewsCompared: recoveryRuns.reduce((a, r) => a + r.reviewsCompared, 0),
+          targetsWithMovementBetweenCommands: recoveryRuns.filter(
+            (r) => r.offset === 0 && r.transfersAtTarget.some((t) => t.from >= 0),
+          ).length,
+          targetsWithChangedRoster: recoveryRuns.filter((r) => r.offset === 0 && r.ownerChanges.length)
+            .length,
           triplets: recoveryRuns.length / 3,
           checks: recoveryRuns.length,
           allDigestMatch: recoveryRuns.every((r) => r.digestMatch),

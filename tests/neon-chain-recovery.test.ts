@@ -1,3 +1,4 @@
+import { setImmediate as yieldToRunner } from 'node:timers/promises';
 import { describe, expect, it } from 'vitest';
 import {
   KNOWN_CONTROL_BOARD,
@@ -23,25 +24,32 @@ describe('neon-chain-recovery snapshot round-trip and validator audit', () => {
       expect(r.finalScoreMatch).toBe(true);
     }
     const atT = runs.find((r) => r.offset === 0)!;
+    expect(atT.reviewsCompared).toBeGreaterThan(0);
+    expect(atT.ownerChanges).toEqual(runs[0].ownerChanges);
+    expect(atT.transfersAtTarget).toEqual(runs[2].transfersAtTarget);
     expect(atT.portableReplayChecked).toBe(true);
     expect(atT.portableReplayMatch).toBe(true);
   });
 
-  it('round-trips across a real player hold and release re-entry boundary on Ridge', () => {
+  it.each([-1, 0, 1] as const)('round-trips Ridge at hold and release re-entry offset %i', async (offset) => {
+    await yieldToRunner();
     const runs = runRecoveryTriplet('v3_ridge', 17200000, 220, {
       label: 'ridge-hold-release-regression',
+      offsets: [offset],
       horizonTicks: 120,
       playerHold: { unitIndex: 0, holdAt: 60, releaseAt: 160 },
     });
-    expect(runs).toHaveLength(3);
+    expect(runs).toHaveLength(1);
     for (const r of runs) {
       expect(r.typedArraysSurvived).toBe(true);
       expect(r.digestMatch).toBe(true);
       expect(r.ownershipMatch).toBe(true);
+      expect(r.captureTick).toBe(220 + offset);
     }
+    await yieldToRunner();
   });
 
-  it('audits compatibleCommand mutations, catching real false acceptances and separating history-only blind spots', () => {
+  it('audits compatibleCommand mutations, catching real false acceptances and using the current directive and roster', () => {
     const mutations = runValidatorMutationBattery(KNOWN_CONTROL_BOARD, KNOWN_CONTROL_SEED, 1020);
     const byName = new Map(mutations.map((m) => [m.name, m]));
 
@@ -61,13 +69,10 @@ describe('neon-chain-recovery snapshot round-trip and validator audit', () => {
 
     // Real single-snapshot false acceptances discovered in checkpoint.ts
     expect(byName.get('self-partnership')?.classification).toBe('false-acceptance');
-    expect(byName.get('conflicting-player-lock-with-active-roster-and-issuer')?.classification).toBe(
-      'false-acceptance',
-    );
+    expect(byName.get('conflicting-player-lock-at-review')?.classification).toBe('false-acceptance');
 
-    // History-dependent facts cannot be falsified from a single snapshot alone
-    expect(byName.get('false-handoff-source-history-only')?.classification).toBe(
-      'history-dependent-accept',
-    );
+    // The actual review is in the snapshot. Both contradictions are visible.
+    expect(byName.get('transfer-during-continue')?.classification).toBe('false-acceptance');
+    expect(byName.get('other-sector-issuer-claim')?.classification).toBe('false-acceptance');
   });
 });

@@ -1,0 +1,346 @@
+{
+  "examples": [
+    {
+      "change": {
+        "board": "neon_north_market_peer_40v40",
+        "seed": 17200002,
+        "side": 1,
+        "tick": 1020,
+        "kind": "handover",
+        "unitIndex": 4,
+        "unitId": "nm_d_1",
+        "from": 0,
+        "to": 1
+      },
+      "runs": [
+        {
+          "board": "neon_north_market_peer_40v40",
+          "seed": 17200002,
+          "label": "active-transfer-17200002",
+          "targetTick": 1020,
+          "offset": -1,
+          "captureTick": 1019,
+          "horizonTicks": 1015,
+          "reviewsCompared": 11,
+          "ownerChanges": [
+            {
+              "side": 0,
+              "unit": 0,
+              "from": "unavailable",
+              "to": "commander-0"
+            },
+            {
+              "side": 0,
+              "unit": 1,
+              "from": "unavailable",
+              "to": "commander-0"
+            },
+            {
+              "side": 1,
+              "unit": 5,
+              "from": "unavailable",
+              "to": "commander-0"
+            },
+            {
+              "side": 1,
+              "unit": 4,
+              "from": "commander-0",
+              "to": "commander-1"
+            }
+          ],
+          "transfersAtTarget": [
+            {
+              "side": 1,
+              "unit": 4,
+              "from": 0,
+              "to": 1
+            }
+          ],
+          "fullCompletion": true,
+          "typedArraysSurvived": true,
+          "digestMatch": true,
+          "ownershipMatch": true,
+          "legsMatch": true,
+          "movementMatch": true,
+          "finalScoreMatch": true,
+          "finalTick": 2034,
+          "winner": 1,
+          "portableReplayChecked": false,
+          "portableReplayMatch": null
+        },
+        {
+          "board": "neon_north_market_peer_40v40",
+          "seed": 17200002,
+          "label": "active-transfer-17200002",
+          "targetTick": 1020,
+          "offset": 0,
+          "captureTick": 1020,
+          "horizonTicks": 1014,
+          "reviewsCompared": 10,
+          "ownerChanges": [
+            {
+              "side": 0,
+              "unit": 0,
+              "from": "unavailable",
+              "to": "commander-0"
+            },
+            {
+              "side": 0,
+              "unit": 1,
+              "from": "unavailable",
+              "to": "commander-0"
+            },
+            {
+              "side": 1,
+              "unit": 5,
+              "from": "unavailable",
+              "to": "commander-0"
+            },
+            {
+              "side": 1,
+              "unit": 4,
+              "from": "commander-0",
+              "to": "commander-1"
+            }
+          ],
+          "transfersAtTarget": [
+            {
+              "side": 1,
+              "unit": 4,
+              "from": 0,
+              "to": 1
+            }
+          ],
+          "fullCompletion": true,
+          "typedArraysSurvived": true,
+          "digestMatch": true,
+          "ownershipMatch": true,
+          "legsMatch": true,
+          "movementMatch": true,
+          "finalScoreMatch": true,
+          "finalTick": 2034,
+          "winner": 1,
+          "portableReplayChecked": true,
+          "portableReplayMatch": true
+        },
+        {
+          "board": "neon_north_market_peer_40v40",
+          "seed": 17200002,
+          "label": "active-transfer-17200002",
+          "targetTick": 1020,
+          "offset": 1,
+          "captureTick": 1021,
+          "horizonTicks": 1013,
+          "reviewsCompared": 10,
+          "ownerChanges": [
+            {
+              "side": 0,
+              "unit": 0,
+              "from": "unavailable",
+              "to": "commander-0"
+            },
+            {
+              "side": 0,
+              "unit": 1,
+              "from": "unavailable",
+              "to": "commander-0"
+            },
+            {
+              "side": 1,
+              "unit": 5,
+              "from": "unavailable",
+              "to": "commander-0"
+            },
+            {
+              "side": 1,
+              "unit": 4,
+              "from": "commander-0",
+              "to": "commander-1"
+            }
+          ],
+          "transfersAtTarget": [
+            {
+              "side": 1,
+              "unit": 4,
+              "from": 0,
+              "to": 1
+            }
+          ],
+          "fullCompletion": true,
+          "typedArraysSurvived": true,
+          "digestMatch": true,
+          "ownershipMatch": true,
+          "legsMatch": true,
+          "movementMatch": true,
+          "finalScoreMatch": true,
+          "finalTick": 2034,
+          "winner": 1,
+          "portableReplayChecked": false,
+          "portableReplayMatch": null
+        }
+      ]
+    },
+    {
+      "change": {
+        "board": "neon_north_market_peer_40v40",
+        "seed": 17200003,
+        "side": 1,
+        "tick": 1120,
+        "kind": "handover",
+        "unitIndex": 6,
+        "unitId": "nm_d_3",
+        "from": 1,
+        "to": 0
+      },
+      "runs": [
+        {
+          "board": "neon_north_market_peer_40v40",
+          "seed": 17200003,
+          "label": "active-transfer-17200003",
+          "targetTick": 1120,
+          "offset": -1,
+          "captureTick": 1119,
+          "horizonTicks": 804,
+          "reviewsCompared": 9,
+          "ownerChanges": [
+            {
+              "side": 0,
+              "unit": 2,
+              "from": "unavailable",
+              "to": "commander-1"
+            },
+            {
+              "side": 0,
+              "unit": 3,
+              "from": "commander-1",
+              "to": "unavailable"
+            },
+            {
+              "side": 1,
+              "unit": 6,
+              "from": "commander-1",
+              "to": "commander-0"
+            }
+          ],
+          "transfersAtTarget": [
+            {
+              "side": 1,
+              "unit": 6,
+              "from": 1,
+              "to": 0
+            }
+          ],
+          "fullCompletion": true,
+          "typedArraysSurvived": true,
+          "digestMatch": true,
+          "ownershipMatch": true,
+          "legsMatch": true,
+          "movementMatch": true,
+          "finalScoreMatch": true,
+          "finalTick": 1923,
+          "winner": 1,
+          "portableReplayChecked": false,
+          "portableReplayMatch": null
+        },
+        {
+          "board": "neon_north_market_peer_40v40",
+          "seed": 17200003,
+          "label": "active-transfer-17200003",
+          "targetTick": 1120,
+          "offset": 0,
+          "captureTick": 1120,
+          "horizonTicks": 803,
+          "reviewsCompared": 8,
+          "ownerChanges": [
+            {
+              "side": 0,
+              "unit": 2,
+              "from": "unavailable",
+              "to": "commander-1"
+            },
+            {
+              "side": 0,
+              "unit": 3,
+              "from": "commander-1",
+              "to": "unavailable"
+            },
+            {
+              "side": 1,
+              "unit": 6,
+              "from": "commander-1",
+              "to": "commander-0"
+            }
+          ],
+          "transfersAtTarget": [
+            {
+              "side": 1,
+              "unit": 6,
+              "from": 1,
+              "to": 0
+            }
+          ],
+          "fullCompletion": true,
+          "typedArraysSurvived": true,
+          "digestMatch": true,
+          "ownershipMatch": true,
+          "legsMatch": true,
+          "movementMatch": true,
+          "finalScoreMatch": true,
+          "finalTick": 1923,
+          "winner": 1,
+          "portableReplayChecked": true,
+          "portableReplayMatch": true
+        },
+        {
+          "board": "neon_north_market_peer_40v40",
+          "seed": 17200003,
+          "label": "active-transfer-17200003",
+          "targetTick": 1120,
+          "offset": 1,
+          "captureTick": 1121,
+          "horizonTicks": 802,
+          "reviewsCompared": 8,
+          "ownerChanges": [
+            {
+              "side": 0,
+              "unit": 2,
+              "from": "unavailable",
+              "to": "commander-1"
+            },
+            {
+              "side": 0,
+              "unit": 3,
+              "from": "commander-1",
+              "to": "unavailable"
+            },
+            {
+              "side": 1,
+              "unit": 6,
+              "from": "commander-1",
+              "to": "commander-0"
+            }
+          ],
+          "transfersAtTarget": [
+            {
+              "side": 1,
+              "unit": 6,
+              "from": 1,
+              "to": 0
+            }
+          ],
+          "fullCompletion": true,
+          "typedArraysSurvived": true,
+          "digestMatch": true,
+          "ownershipMatch": true,
+          "legsMatch": true,
+          "movementMatch": true,
+          "finalScoreMatch": true,
+          "finalTick": 1923,
+          "winner": 1,
+          "portableReplayChecked": false,
+          "portableReplayMatch": null
+        }
+      ]
+    }
+  ]
+}
