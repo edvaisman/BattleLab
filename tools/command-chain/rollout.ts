@@ -1,0 +1,123 @@
+/** One worker keeps both frozen actors for a batch. Ordinary game state,
+ * RNG, trajectories and GRU state are private to each fresh game. */
+import { createInterface } from 'node:readline';
+import assert from 'node:assert/strict';
+import { BattleSimulation } from '@battlelab/simulation-core';
+import { loadGame } from '../../apps/web/src/battleSetup.js';
+import { SeededRng } from '../../packages/simulation-core/src/rng.js';
+import type { Observation } from '../../packages/simulation-core/src/v3/neural/network.js';
+import type { Council } from '../../packages/simulation-core/src/v3/chain/review.js';
+import { observe } from '../../packages/simulation-core/src/v3/chain/features.js';
+import {
+  initial,
+  infer,
+  parseBundle,
+  type Bundle,
+} from '../../packages/simulation-core/src/v3/chain/network.js';
+
+interface Transition {
+  tick: number;
+  obs: Observation;
+  memory: number[];
+  logits: number[];
+  action: number;
+  reward: number;
+}
+interface Request {
+  id: string;
+  seed: number;
+  sampleSeed: number;
+  sameOpening: boolean;
+  model?: Bundle;
+}
+function play({ id, seed, sampleSeed, sameOpening }: Request, model: Bundle) {
+  const setup = loadGame(id);
+  assert(setup?.mission?.engine === 'command-v1');
+  setup.mission.generals = ['command-rules', 'command-rules'];
+  setup.seed = seed;
+  const seats = [0, 1].map(() => new Map<number, { rng: SeededRng; path: Transition[] }>());
+  const choices: Record<string, number> = {};
+  const sample: Council = {
+    fingerprint: 'offline-training',
+    pick(b, slot, duty, units, options, previous) {
+      const { tick, side } = b.v;
+      // Remove the easy opening advantage in part of the curriculum. A
+      // forced order is neither a policy gradient example nor a GRU update.
+      if (sameOpening && tick === 20) {
+        const index =
+          slot < 0
+            ? Math.max(
+                0,
+                options.findIndex((p) => p.id === 'deploy'),
+              )
+            : 0;
+        return { index, logits: options.map(() => 0) };
+      }
+      let stream = seats[side].get(slot);
+      if (!stream) {
+        stream = { rng: new SeededRng('council/' + sampleSeed + '/' + side + '/' + slot), path: [] };
+        seats[side].set(slot, stream);
+      }
+      const obs = observe(b, slot, duty, units, options),
+        memory = previous ?? initial(slot);
+      const result = infer(model, slot, obs, memory);
+      const high = Math.max(...result.logits);
+      const exps = result.logits.map((x) => Math.exp(x - high));
+      let u = stream.rng.next() * exps.reduce((a, b) => a + b, 0);
+      let action = 0;
+      while (action < exps.length - 1 && (u -= exps[action]) > 0) action++;
+      assert(Number.isFinite(u), 'Non-finite action distribution');
+      stream.path.push({ tick, obs, memory, logits: result.logits, action, reward: 0 });
+      const id = (slot < 0 ? 'general/' : 'commander/') + options[action].id;
+      choices[id] = (choices[id] ?? 0) + 1;
+      return { ...result, index: action };
+    },
+  };
+  const w = new BattleSimulation(setup, false, undefined, undefined, sample);
+  const state = w.mission!.current,
+    score = state.score;
+  function potential() {
+    const points = score.controlTicks;
+    const margin = points ? (points[0] - points[1]) / (setup!.mission!.sustain * 20) : 0;
+    return 0.65 * margin + 0.45 * (score.present[0] / state.initial[0] - score.present[1] / state.initial[1]);
+  }
+  let last = 0;
+  const limit = setup.mission.seconds * 20;
+  while (w.winnerArmyId < 0 && w.tick < limit) {
+    w.step();
+    if (w.tick % 20 === 0 || w.winnerArmyId >= 0) {
+      const next = potential();
+      const prize = w.winnerArmyId === 0 ? 1 : w.winnerArmyId === 1 ? -1 : 0;
+      // Both levels receive team rewards. Never reveal privileged attrition
+      // to either actor. Credit only the last sampled action for that slot.
+      for (const [i, streams] of seats.entries())
+        for (const { path } of streams.values())
+          path.at(-1)!.reward += (i === 0 ? 1 : -1) * (next - last + prize);
+      last = next;
+    }
+  }
+  assert(w.winnerArmyId >= 0 && score.reason, 'Training requires a completed game');
+  const general: Transition[][] = [],
+    commander: Transition[][] = [];
+  for (const streams of seats)
+    for (const [slot, { path }] of streams) (slot < 0 ? general : commander).push(path);
+  return {
+    id,
+    seed,
+    general,
+    commander,
+    choices,
+    sameOpening,
+    ticks: w.tick,
+    winner: w.winnerArmyId,
+    reason: score.reason,
+  };
+}
+
+let frozen: Bundle | undefined;
+for await (const line of createInterface({ input: process.stdin })) {
+  const request: Request = JSON.parse(line);
+  if (request.model) frozen = parseBundle(request.model);
+  assert(frozen, 'Batch must begin with frozen actors');
+  console.log(JSON.stringify(play(request, frozen)));
+}
