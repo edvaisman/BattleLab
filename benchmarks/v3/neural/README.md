@@ -61,6 +61,20 @@ The [reset-memory control](memory/pairs.jsonl) fed a zero vector into the traine
 
 On side A of Market District seed 20000024, the deployed General won 480–414 at tick 6232. Resetting memory led to a 480–417 win at tick 6615. The [continuation test](https://github.com/edvaisman/BattleLab/pull/101) checks a different question, whether replay and recovery preserve the state needed to reproduce each decision.
 
+## What if the deterministic opponent sees the whole board?
+
+For this [secondary check](replication.md) the frozen Neural General still receives reports. Only its opponent changes from Fair to the existing Full board General. We repeated the same 100 seed pairs on each game. The difference column subtracts Neural's score against Full board from its score against Fair. The last two columns compare each seed and seat directly.
+
+| Map | Neural W–D–L vs Full board | Score | 95% interval | Fair minus Full board in percentage points (95% interval) | Different Neural orders | Different winners |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Market District | 149–0–51 | 74.5% | 69–80% | +6.5 (+3 to +10.5) | 97 | 17 |
+| Four Bells | 100–0–100 | 50% | 50–50% | 0 (0 to 0) | 0 | 0 |
+| Four Bells, mirrored | 100–0–100 | 50% | 50–50% | 0 (0 to 0) | 0 | 0 |
+| Salt Plain | 108–2–90 | 54.5% | 48.75–60.25% | 0 (0 to 0) | 0 | 0 |
+| Long Orchard, wooded | 176–0–24 | 88% | 83.5–92% | −2.5 (−8 to +3) | 200 | 27 |
+
+Giving the opponent additional information reduced Neural's District score. It still won 78 games on A and 71 on B there. Results on wooded Long Orchard do not show a clear difference. [Raw games](full/pairs.jsonl) and [summary](full/summary.json) are separate from the equal-information comparison.
+
 ## How much transferred to other games?
 
 The [additional comparisons](transfer/pairs.jsonl) did not show an advantage. In Reed Crossing side B won all 24 games. In Forty at the Banner side A won all 24. Swapping seats exposes that dependence. A 50% score on those boards says little about how good the General is. Seals of the Valley and Bellstone Watch both included one pair where Neural lost from both seats. Bellstone appeared during training. Other layouts here use fresh seeds and scenarios outside the five main comparisons.
