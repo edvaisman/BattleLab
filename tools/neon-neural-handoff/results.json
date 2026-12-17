@@ -1,0 +1,1121 @@
+{
+  "weightsSha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90",
+  "noReserveControl": {
+    "boardId": "neon_salt_plain_standard",
+    "seed": 15750000,
+    "initialHeldBackCounts": [
+      0,
+      0
+    ],
+    "tick20AcceptedCounts": [
+      0,
+      0
+    ],
+    "allReservesReleasedAt20": false,
+    "fairRetainedReportsVision": true,
+    "activeNeuralNormalInference": true,
+    "staleMetadataIdentical": true,
+    "winner": 0,
+    "endTick": 1854,
+    "points": [
+      65,
+      3
+    ]
+  },
+  "perBoard": [
+    {
+      "boardId": "v3_district",
+      "controls": [
+        {
+          "boardId": "v3_district",
+          "seed": 15750000,
+          "openingSnapshotDigest": "64aae8612bfeba5e",
+          "allOpeningsIdentical": true,
+          "allReservesReleasedAt20": true,
+          "duplicateMatches": true,
+          "staleMetadataFalsification": {
+            "fairSeat0": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            },
+            "fairSeat1": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            },
+            "bothFair": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            }
+          },
+          "selfPlay": {
+            "winner": 1,
+            "reason": "control-target",
+            "endTick": 6044,
+            "points": [
+              399,
+              480
+            ],
+            "acceptedBySide": [
+              7,
+              7
+            ]
+          },
+          "bothFair": {
+            "winner": 1,
+            "reason": "control-target",
+            "endTick": 5945,
+            "points": [
+              369,
+              480
+            ],
+            "acceptedBySide": [
+              9,
+              10
+            ]
+          },
+          "firstDiffFairSeat0VsSelfPlay": {
+            "index": 2,
+            "a": {
+              "tick": 2820,
+              "side": 0,
+              "mode": "neural-v1",
+              "planId": "counter-shift",
+              "groupId": "side0_12",
+              "task": "secure",
+              "post": 1,
+              "x": -60,
+              "z": 0,
+              "lockAfter": null
+            },
+            "b": {
+              "tick": 2720,
+              "side": 0,
+              "mode": "fair",
+              "planId": "counter-shift",
+              "groupId": "side0_12",
+              "task": "secure",
+              "post": 1,
+              "x": -60,
+              "z": 0,
+              "lockAfter": null
+            }
+          },
+          "firstDiffFairSeat1VsSelfPlay": {
+            "index": 1,
+            "a": {
+              "tick": 2620,
+              "side": 1,
+              "mode": "neural-v1",
+              "planId": "counter-shift",
+              "groupId": "side1_18",
+              "task": "secure",
+              "post": 2,
+              "x": 60,
+              "z": 0,
+              "lockAfter": null
+            },
+            "b": {
+              "tick": 2520,
+              "side": 1,
+              "mode": "fair",
+              "planId": "counter-shift",
+              "groupId": "side1_18",
+              "task": "secure",
+              "post": 3,
+              "x": 120,
+              "z": 0,
+              "lockAfter": null
+            }
+          }
+        },
+        {
+          "boardId": "v3_district",
+          "seed": 15750001,
+          "openingSnapshotDigest": "408039072018f3f9",
+          "allOpeningsIdentical": true,
+          "allReservesReleasedAt20": true,
+          "duplicateMatches": true,
+          "staleMetadataFalsification": {
+            "fairSeat0": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            },
+            "fairSeat1": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            },
+            "bothFair": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            }
+          },
+          "selfPlay": {
+            "winner": 0,
+            "reason": "control-target",
+            "endTick": 5717,
+            "points": [
+              480,
+              323
+            ],
+            "acceptedBySide": [
+              6,
+              7
+            ]
+          },
+          "bothFair": {
+            "winner": 0,
+            "reason": "control-target",
+            "endTick": 5717,
+            "points": [
+              480,
+              278
+            ],
+            "acceptedBySide": [
+              10,
+              8
+            ]
+          },
+          "firstDiffFairSeat0VsSelfPlay": {
+            "index": 2,
+            "a": {
+              "tick": 3020,
+              "side": 1,
+              "mode": "neural-v1",
+              "planId": "counter-shift",
+              "groupId": "side1_18",
+              "task": "secure",
+              "post": 2,
+              "x": 60,
+              "z": 0,
+              "lockAfter": null
+            },
+            "b": {
+              "tick": 3020,
+              "side": 0,
+              "mode": "fair",
+              "planId": "counter-shift",
+              "groupId": "side0_3",
+              "task": "secure",
+              "post": 0,
+              "x": -120,
+              "z": 0,
+              "lockAfter": null
+            }
+          },
+          "firstDiffFairSeat1VsSelfPlay": {
+            "index": 2,
+            "a": {
+              "tick": 3020,
+              "side": 1,
+              "mode": "neural-v1",
+              "planId": "counter-shift",
+              "groupId": "side1_18",
+              "task": "secure",
+              "post": 2,
+              "x": 60,
+              "z": 0,
+              "lockAfter": null
+            },
+            "b": {
+              "tick": 2920,
+              "side": 1,
+              "mode": "fair",
+              "planId": "counter-shift",
+              "groupId": "side1_18",
+              "task": "secure",
+              "post": 3,
+              "x": 120,
+              "z": 0,
+              "lockAfter": null
+            }
+          }
+        }
+      ],
+      "runs": [
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750000,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "64aae8612bfeba5e",
+          "allReservesReleasedAt20": true,
+          "winner": 1,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "control-target",
+          "endTick": 6044,
+          "points": [
+            399,
+            480
+          ],
+          "neuralPointDiff": 81,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            9,
+            7
+          ],
+          "finalStateDigest": "824fef02e401f00c"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750000,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "64aae8612bfeba5e",
+          "allReservesReleasedAt20": true,
+          "winner": 1,
+          "outcomeForNeural": "fair",
+          "isDraw": false,
+          "reason": "control-target",
+          "endTick": 5912,
+          "points": [
+            363,
+            480
+          ],
+          "neuralPointDiff": -117,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            8,
+            10
+          ],
+          "finalStateDigest": "b90caba068214732"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750001,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "408039072018f3f9",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "fair",
+          "isDraw": false,
+          "reason": "control-target",
+          "endTick": 5747,
+          "points": [
+            480,
+            289
+          ],
+          "neuralPointDiff": -191,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            12,
+            7
+          ],
+          "finalStateDigest": "80b14b0ea8e9c922"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750001,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "408039072018f3f9",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "control-target",
+          "endTick": 5717,
+          "points": [
+            480,
+            323
+          ],
+          "neuralPointDiff": 157,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            6,
+            8
+          ],
+          "finalStateDigest": "f809c8205d006ec0"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750002,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "e43441b6db8c549f",
+          "allReservesReleasedAt20": true,
+          "winner": 1,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 3593,
+          "points": [
+            0,
+            444
+          ],
+          "neuralPointDiff": 444,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            4,
+            5
+          ],
+          "finalStateDigest": "2b07769ce6ef8185"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750002,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "e43441b6db8c549f",
+          "allReservesReleasedAt20": true,
+          "winner": 1,
+          "outcomeForNeural": "fair",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 3593,
+          "points": [
+            0,
+            444
+          ],
+          "neuralPointDiff": -444,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            4,
+            5
+          ],
+          "finalStateDigest": "48f168a6be39c3f7"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750003,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "45ad655b066fb1ed",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "fair",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 3380,
+          "points": [
+            317,
+            24
+          ],
+          "neuralPointDiff": -293,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            5,
+            4
+          ],
+          "finalStateDigest": "86eb63bc258c059c"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750003,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "45ad655b066fb1ed",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 3380,
+          "points": [
+            317,
+            24
+          ],
+          "neuralPointDiff": 293,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            5,
+            4
+          ],
+          "finalStateDigest": "604a29ccf9768a62"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750004,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "003c477efc68df32",
+          "allReservesReleasedAt20": true,
+          "winner": 1,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 3564,
+          "points": [
+            22,
+            374
+          ],
+          "neuralPointDiff": 352,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            5,
+            5
+          ],
+          "finalStateDigest": "bf731c1f1cbed630"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750004,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "003c477efc68df32",
+          "allReservesReleasedAt20": true,
+          "winner": 1,
+          "outcomeForNeural": "fair",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 3564,
+          "points": [
+            22,
+            374
+          ],
+          "neuralPointDiff": -352,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            5,
+            5
+          ],
+          "finalStateDigest": "89c6c44ed2733c56"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750005,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "9cdc196caaf666eb",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "fair",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 4100,
+          "points": [
+            335,
+            113
+          ],
+          "neuralPointDiff": -222,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            5,
+            4
+          ],
+          "finalStateDigest": "8b6ba3c75e947207"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750005,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "9cdc196caaf666eb",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 4591,
+          "points": [
+            403,
+            138
+          ],
+          "neuralPointDiff": 265,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            6,
+            6
+          ],
+          "finalStateDigest": "3252d6aa145845f9"
+        }
+      ]
+    },
+    {
+      "boardId": "neon_long_orchard_wooded",
+      "controls": [
+        {
+          "boardId": "neon_long_orchard_wooded",
+          "seed": 15750000,
+          "openingSnapshotDigest": "7517707222b6b68d",
+          "allOpeningsIdentical": true,
+          "allReservesReleasedAt20": true,
+          "duplicateMatches": true,
+          "staleMetadataFalsification": {
+            "fairSeat0": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            },
+            "fairSeat1": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            },
+            "bothFair": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            }
+          },
+          "selfPlay": {
+            "winner": 0,
+            "reason": "alone",
+            "endTick": 1722,
+            "points": [
+              61,
+              4
+            ],
+            "acceptedBySide": [
+              7,
+              5
+            ]
+          },
+          "bothFair": {
+            "winner": 1,
+            "reason": "alone",
+            "endTick": 1633,
+            "points": [
+              6,
+              57
+            ],
+            "acceptedBySide": [
+              5,
+              5
+            ]
+          },
+          "firstDiffFairSeat0VsSelfPlay": {
+            "index": 0,
+            "a": {
+              "tick": 420,
+              "side": 0,
+              "mode": "neural-v1",
+              "planId": "respond",
+              "groupId": "v_2",
+              "task": "secure",
+              "post": 0,
+              "x": -6,
+              "z": 3.84,
+              "lockAfter": null
+            },
+            "b": {
+              "tick": 420,
+              "side": 0,
+              "mode": "fair",
+              "planId": "respond",
+              "groupId": "v_4",
+              "task": "secure",
+              "post": 0,
+              "x": 6,
+              "z": 3.84,
+              "lockAfter": null
+            }
+          },
+          "firstDiffFairSeat1VsSelfPlay": {
+            "index": 1,
+            "a": {
+              "tick": 420,
+              "side": 1,
+              "mode": "neural-v1",
+              "planId": "respond",
+              "groupId": "m_1",
+              "task": "secure",
+              "post": 0,
+              "x": -6,
+              "z": 3.84,
+              "lockAfter": null
+            },
+            "b": {
+              "tick": 420,
+              "side": 1,
+              "mode": "fair",
+              "planId": "respond",
+              "groupId": "m_3",
+              "task": "secure",
+              "post": 0,
+              "x": 6,
+              "z": 3.84,
+              "lockAfter": null
+            }
+          }
+        },
+        {
+          "boardId": "neon_long_orchard_wooded",
+          "seed": 15750001,
+          "openingSnapshotDigest": "0040dd28cc0ef626",
+          "allOpeningsIdentical": true,
+          "allReservesReleasedAt20": true,
+          "duplicateMatches": true,
+          "staleMetadataFalsification": {
+            "fairSeat0": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            },
+            "fairSeat1": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            },
+            "bothFair": {
+              "decisionsIdentical": true,
+              "ordersIdentical": true,
+              "motionIdentical": true,
+              "winnerIdentical": true,
+              "tickIdentical": true,
+              "pointsIdentical": true
+            }
+          },
+          "selfPlay": {
+            "winner": 0,
+            "reason": "alone",
+            "endTick": 1844,
+            "points": [
+              76,
+              0
+            ],
+            "acceptedBySide": [
+              9,
+              2
+            ]
+          },
+          "bothFair": {
+            "winner": 0,
+            "reason": "alone",
+            "endTick": 1924,
+            "points": [
+              80,
+              0
+            ],
+            "acceptedBySide": [
+              12,
+              8
+            ]
+          },
+          "firstDiffFairSeat0VsSelfPlay": {
+            "index": 0,
+            "a": {
+              "tick": 420,
+              "side": 0,
+              "mode": "neural-v1",
+              "planId": "respond",
+              "groupId": "v_1",
+              "task": "secure",
+              "post": 0,
+              "x": -6,
+              "z": 3.84,
+              "lockAfter": null
+            },
+            "b": {
+              "tick": 420,
+              "side": 0,
+              "mode": "fair",
+              "planId": "respond",
+              "groupId": "v_4",
+              "task": "secure",
+              "post": 0,
+              "x": 6,
+              "z": 3.84,
+              "lockAfter": null
+            }
+          },
+          "firstDiffFairSeat1VsSelfPlay": {
+            "index": 1,
+            "a": {
+              "tick": 520,
+              "side": 0,
+              "mode": "neural-v1",
+              "planId": "respond",
+              "groupId": "v_2",
+              "task": "secure",
+              "post": 0,
+              "x": -6,
+              "z": 3.84,
+              "lockAfter": null
+            },
+            "b": {
+              "tick": 420,
+              "side": 1,
+              "mode": "fair",
+              "planId": "respond",
+              "groupId": "m_3",
+              "task": "secure",
+              "post": 0,
+              "x": 6,
+              "z": 3.84,
+              "lockAfter": null
+            }
+          }
+        }
+      ],
+      "runs": [
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750000,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "7517707222b6b68d",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "fair",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 1881,
+          "points": [
+            69,
+            4
+          ],
+          "neuralPointDiff": -65,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            11,
+            6
+          ],
+          "finalStateDigest": "c06f20553d9ab551"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750000,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "7517707222b6b68d",
+          "allReservesReleasedAt20": true,
+          "winner": 2,
+          "outcomeForNeural": "draw",
+          "isDraw": true,
+          "reason": "disengaged",
+          "endTick": 2134,
+          "points": [
+            25,
+            55
+          ],
+          "neuralPointDiff": -30,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            7,
+            7
+          ],
+          "finalStateDigest": "62c4ed2ac26deb0a"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750001,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "0040dd28cc0ef626",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "fair",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 2063,
+          "points": [
+            87,
+            0
+          ],
+          "neuralPointDiff": -87,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            8,
+            4
+          ],
+          "finalStateDigest": "663920fa2fe44464"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750001,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "0040dd28cc0ef626",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 1211,
+          "points": [
+            44,
+            0
+          ],
+          "neuralPointDiff": 44,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            6,
+            5
+          ],
+          "finalStateDigest": "116f9cc495367b00"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750002,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "fce492c8745d1bcd",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "fair",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 1521,
+          "points": [
+            59,
+            0
+          ],
+          "neuralPointDiff": -59,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            9,
+            3
+          ],
+          "finalStateDigest": "19ff5a86b4c9701d"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750002,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "fce492c8745d1bcd",
+          "allReservesReleasedAt20": true,
+          "winner": 1,
+          "outcomeForNeural": "fair",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 1971,
+          "points": [
+            51,
+            30
+          ],
+          "neuralPointDiff": 21,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            7,
+            8
+          ],
+          "finalStateDigest": "6ae4b9d335524db6"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750003,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "2386e5a9545a6c37",
+          "allReservesReleasedAt20": true,
+          "winner": 1,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 2341,
+          "points": [
+            13,
+            85
+          ],
+          "neuralPointDiff": 72,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            7,
+            9
+          ],
+          "finalStateDigest": "d74cfff7f851abc0"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750003,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "2386e5a9545a6c37",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 1893,
+          "points": [
+            54,
+            22
+          ],
+          "neuralPointDiff": 32,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            9,
+            5
+          ],
+          "finalStateDigest": "080d6b0524b195a7"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750004,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "16d619f53bb2ec2b",
+          "allReservesReleasedAt20": true,
+          "winner": 1,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 1801,
+          "points": [
+            4,
+            64
+          ],
+          "neuralPointDiff": 60,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            4,
+            10
+          ],
+          "finalStateDigest": "e25cb87c0e9cfd09"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750004,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "16d619f53bb2ec2b",
+          "allReservesReleasedAt20": true,
+          "winner": 1,
+          "outcomeForNeural": "fair",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 1661,
+          "points": [
+            4,
+            56
+          ],
+          "neuralPointDiff": -52,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            5,
+            10
+          ],
+          "finalStateDigest": "baa7d9d4424b8944"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat0",
+          "seed": 15750005,
+          "fairSide": 0,
+          "neuralSide": 1,
+          "openingSnapshotDigest": "bd28a184e123b7f4",
+          "allReservesReleasedAt20": true,
+          "winner": 1,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 1914,
+          "points": [
+            5,
+            71
+          ],
+          "neuralPointDiff": 66,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            9,
+            8
+          ],
+          "finalStateDigest": "a7c076b0ccd83063"
+        },
+        {
+          "treatment": "offline-handoff-fair-seat1",
+          "seed": 15750005,
+          "fairSide": 1,
+          "neuralSide": 0,
+          "openingSnapshotDigest": "bd28a184e123b7f4",
+          "allReservesReleasedAt20": true,
+          "winner": 0,
+          "outcomeForNeural": "neural",
+          "isDraw": false,
+          "reason": "alone",
+          "endTick": 1931,
+          "points": [
+            70,
+            3
+          ],
+          "neuralPointDiff": 67,
+          "fairRetainedReportsVision": true,
+          "fairObservedLock": false,
+          "activeNeuralNormalInference": true,
+          "acceptedBySide": [
+            9,
+            9
+          ],
+          "finalStateDigest": "f8153098a5632969"
+        }
+      ]
+    }
+  ]
+}

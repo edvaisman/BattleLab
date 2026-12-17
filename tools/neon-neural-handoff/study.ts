@@ -114,6 +114,7 @@ export function runHandoffMatch(
 
   const w = new BattleSimulation(structuredClone(game), false);
   const state = w.mission!.current;
+  const initialIds = w.formations.filter((f) => !state.groups[f.index].released).map((f) => f.index);
   const initialHeldBack: [number, number] = [0, 0];
   for (const f of w.formations) {
     if (!state.groups[f.index].released) initialHeldBack[f.armyId]++;
@@ -150,8 +151,8 @@ export function runHandoffMatch(
         groupId: r.groupId,
         task: r.task,
         post: r.post,
-        x: Number(g.goalX.toFixed(2)),
-        z: Number(g.goalZ.toFixed(2)),
+        x: g.goalX,
+        z: g.goalZ,
         lockAfter: g.lock ?? null,
       });
     }
@@ -163,7 +164,12 @@ export function runHandoffMatch(
     reviews[0].planId === 'reinforce' &&
     reviews[1].planId === 'reinforce' &&
     tick20AcceptedCounts[0] === initialHeldBack[0] &&
-    tick20AcceptedCounts[1] === initialHeldBack[1];
+    tick20AcceptedCounts[1] === initialHeldBack[1] &&
+    initialIds.every(
+      (i) =>
+        state.groups[i].released &&
+        reviews[w.formations[i].armyId].recipients.some((r) => r.groupIndex === i && r.accepted),
+    );
 
   // Offline treatment switch at end of tick 20 in this disposable world only.
   for (const fairSide of fairSides) {
@@ -198,7 +204,12 @@ export function runHandoffMatch(
           }
         }
       } else {
-        if (rec.mode !== 'neural-v1' || rec.neuralFallback || !rec.neuralFingerprint || rec.neuralFingerprint === 'offline') {
+        if (
+          rec.mode !== 'neural-v1' ||
+          rec.neuralFallback ||
+          !rec.neuralFingerprint ||
+          rec.neuralFingerprint === 'offline'
+        ) {
           activeNeuralNormalInference = false;
         }
       }
@@ -222,8 +233,8 @@ export function runHandoffMatch(
           groupId: r.groupId,
           task: r.task,
           post: r.post,
-          x: Number(g.goalX.toFixed(2)),
-          z: Number(g.goalZ.toFixed(2)),
+          x: g.goalX,
+          z: g.goalZ,
           lockAfter: g.lock ?? null,
         });
       }
@@ -285,7 +296,9 @@ export function findFirstDifferingCommand(a: HandoffRunResult, b: HandoffRunResu
   for (let i = 0; i < maxLen; i++) {
     const x = ja[i] ?? null;
     const y = jb[i] ?? null;
-    if (digestState(x) !== digestState(y)) {
+    // A controller label can change while its order is identical.
+    const order = (j: AcceptedJobRecord | null) => j && [j.tick, j.side, j.groupId, j.task, j.post, j.x, j.z];
+    if (digestState(order(x)) !== digestState(order(y))) {
       return { index: i, a: x, b: y };
     }
   }
@@ -324,6 +337,7 @@ export function runHandoffControlsForSeed(boardId: HandoffLayout, seed: number) 
       bothFairStripped.openingSnapshotDigest,
       fair0Keep.openingSnapshotDigest,
       fair0Strip.openingSnapshotDigest,
+      fair0Dup.openingSnapshotDigest,
       fair1Keep.openingSnapshotDigest,
       fair1Strip.openingSnapshotDigest,
     ]).size === 1;

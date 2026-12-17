@@ -39,17 +39,12 @@ const noReserveControl = args.skipControls ? null : runNoReserveHandoffControl(H
 const perBoard = args.boards.map((boardId) => {
   const controls = args.skipControls
     ? []
-    : [HANDOFF_FIRST_SEED, HANDOFF_FIRST_SEED + 1].map((seed) =>
-        runHandoffControlsForSeed(boardId, seed),
-      );
+    : [HANDOFF_FIRST_SEED, HANDOFF_FIRST_SEED + 1].map((seed) => runHandoffControlsForSeed(boardId, seed));
 
   const runs = [];
   for (let i = 0; i < args.count; i++) {
     const seed = args.firstSeed + i;
-    for (const treatment of [
-      'offline-handoff-fair-seat0',
-      'offline-handoff-fair-seat1',
-    ] as const) {
+    for (const treatment of ['offline-handoff-fair-seat0', 'offline-handoff-fair-seat1'] as const) {
       const r = runHandoffMatch(boardId, seed, treatment);
       runs.push({
         treatment: r.treatment,

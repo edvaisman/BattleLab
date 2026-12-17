@@ -5,8 +5,7 @@ import {
   runNoReserveHandoffControl,
 } from '../tools/neon-neural-handoff/study.js';
 
-const EXPECTED_WEIGHTS_SHA256 =
-  '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90';
+const EXPECTED_WEIGHTS_SHA256 = '52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90';
 
 describe('PR #115: offline matched-opening handoff to Fair General', () => {
   it('pins the frozen update-40 weights.json SHA-256 hash', () => {
