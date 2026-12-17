@@ -4,6 +4,9 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added **Neural v1 · Reports only** as an optional General for either side. Mission shows the preferred plan, alternative and accepted changes. Neural play runs locally and retains player locks, replay and checkpoint recovery. Existing games keep their selected controllers.
+- Added CPU self-play training, versioned actor export and paired comparisons against Fair with untrained, memory and opening controls. See the [evaluation](benchmarks/v3/neural/README.md).
+
 - Adjust starting positions with **Deploy**, then save, compare and export custom setups in **More battles**. A rejected placement preserves the previous draft.
 - Open **Map** to follow or inspect a group on a phone. Use **Review timeline** at the result to visit recorded events and return to the finish.
 - Fixed a WebKit crash copying the terrain into the small map. Reopening the large map and changing screen size keep the terrain and group markers aligned.

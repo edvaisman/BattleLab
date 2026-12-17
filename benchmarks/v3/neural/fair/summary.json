@@ -1,0 +1,250 @@
+{
+  "config": {
+    "first": 20000000,
+    "pairs": 100,
+    "ids": [
+      "v3_district",
+      "neon_four_bells_standard",
+      "neon_four_bells_mirrored",
+      "neon_salt_plain_standard",
+      "neon_long_orchard_wooded"
+    ],
+    "candidate": {
+      "mode": "neural-v1",
+      "sha256": "52859f59085928388e1e73e505dc60cbbea1093cf18dec0c735510d755386f90"
+    },
+    "opponent": "fair"
+  },
+  "results": [
+    {
+      "id": "v3_district",
+      "people": 2000,
+      "pairs": 100,
+      "win": 162,
+      "draw": 0,
+      "loss": 38,
+      "starts": [
+        {
+          "win": 86,
+          "draw": 0,
+          "loss": 14
+        },
+        {
+          "win": 76,
+          "draw": 0,
+          "loss": 24
+        }
+      ],
+      "sweeps": 63,
+      "swept": 1,
+      "splits": 36,
+      "score": 0.81,
+      "interval95": [
+        0.76,
+        0.86
+      ],
+      "candidate": {
+        "reviews": 10343,
+        "policyChoices": 6340,
+        "changed": 638,
+        "accepted": 1238,
+        "newOrders": 1233,
+        "arrived": 756,
+        "scoring": 733
+      },
+      "opponent": {
+        "reviews": 10343,
+        "policyChoices": 0,
+        "changed": 1170,
+        "accepted": 1170,
+        "newOrders": 1169,
+        "arrived": 242,
+        "scoring": 235
+      }
+    },
+    {
+      "id": "neon_four_bells_standard",
+      "people": 80,
+      "pairs": 100,
+      "win": 100,
+      "draw": 0,
+      "loss": 100,
+      "starts": [
+        {
+          "win": 53,
+          "draw": 0,
+          "loss": 47
+        },
+        {
+          "win": 47,
+          "draw": 0,
+          "loss": 53
+        }
+      ],
+      "sweeps": 0,
+      "swept": 0,
+      "splits": 100,
+      "score": 0.5,
+      "interval95": [
+        0.5,
+        0.5
+      ],
+      "candidate": {
+        "reviews": 8528,
+        "policyChoices": 311,
+        "changed": 0,
+        "accepted": 0,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      },
+      "opponent": {
+        "reviews": 8528,
+        "policyChoices": 0,
+        "changed": 0,
+        "accepted": 0,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      }
+    },
+    {
+      "id": "neon_four_bells_mirrored",
+      "people": 80,
+      "pairs": 100,
+      "win": 100,
+      "draw": 0,
+      "loss": 100,
+      "starts": [
+        {
+          "win": 51,
+          "draw": 0,
+          "loss": 49
+        },
+        {
+          "win": 49,
+          "draw": 0,
+          "loss": 51
+        }
+      ],
+      "sweeps": 0,
+      "swept": 0,
+      "splits": 100,
+      "score": 0.5,
+      "interval95": [
+        0.5,
+        0.5
+      ],
+      "candidate": {
+        "reviews": 8264,
+        "policyChoices": 316,
+        "changed": 0,
+        "accepted": 0,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      },
+      "opponent": {
+        "reviews": 8264,
+        "policyChoices": 0,
+        "changed": 0,
+        "accepted": 0,
+        "newOrders": 0,
+        "arrived": 0,
+        "scoring": 0
+      }
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "people": 80,
+      "pairs": 100,
+      "win": 108,
+      "draw": 2,
+      "loss": 90,
+      "starts": [
+        {
+          "win": 54,
+          "draw": 0,
+          "loss": 46
+        },
+        {
+          "win": 54,
+          "draw": 2,
+          "loss": 44
+        }
+      ],
+      "sweeps": 22,
+      "swept": 13,
+      "splits": 63,
+      "score": 0.545,
+      "interval95": [
+        0.4875,
+        0.6025
+      ],
+      "candidate": {
+        "reviews": 3700,
+        "policyChoices": 2601,
+        "changed": 1129,
+        "accepted": 1406,
+        "newOrders": 447,
+        "arrived": 218,
+        "scoring": 177
+      },
+      "opponent": {
+        "reviews": 3700,
+        "policyChoices": 0,
+        "changed": 1268,
+        "accepted": 1450,
+        "newOrders": 692,
+        "arrived": 253,
+        "scoring": 197
+      }
+    },
+    {
+      "id": "neon_long_orchard_wooded",
+      "people": 80,
+      "pairs": 100,
+      "win": 171,
+      "draw": 0,
+      "loss": 29,
+      "starts": [
+        {
+          "win": 90,
+          "draw": 0,
+          "loss": 10
+        },
+        {
+          "win": 81,
+          "draw": 0,
+          "loss": 19
+        }
+      ],
+      "sweeps": 71,
+      "swept": 0,
+      "splits": 29,
+      "score": 0.855,
+      "interval95": [
+        0.81,
+        0.9
+      ],
+      "candidate": {
+        "reviews": 3569,
+        "policyChoices": 2148,
+        "changed": 1422,
+        "accepted": 1717,
+        "newOrders": 368,
+        "arrived": 303,
+        "scoring": 289
+      },
+      "opponent": {
+        "reviews": 3569,
+        "policyChoices": 0,
+        "changed": 1230,
+        "accepted": 1274,
+        "newOrders": 977,
+        "arrived": 348,
+        "scoring": 111
+      }
+    }
+  ]
+}

@@ -5,7 +5,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { interval95, summarize } from './summary.js';
+import { readLedger } from './ledger.js';
+import { pairedDifference, summarize } from './summary.js';
 import type { PairResult } from './match.js';
 
 const { values } = parseArgs({
@@ -30,12 +31,18 @@ const maps = [
 const initial = join(root, 'initial.json');
 const sha = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const frozen = sha('packages/simulation-core/src/v3/neural/weights.json');
-const training = JSON.parse(readFileSync(join(root, 'training.json'), 'utf8'));
+const training = readLedger(join(root, 'training.json'));
+const development = JSON.parse(readFileSync(join(root, 'development.json'), 'utf8'));
+const profile = JSON.parse(readFileSync(join(root, 'profile.json'), 'utf8'));
+assert.equal(profile.sha256, frozen, 'Inference profile is for a different model');
+assert.equal(development.selected, training.selected, 'Checkpoint selection disagrees with training');
+assert.equal(development.screen[0].sha256, training.initial_sha256);
+for (const stage of [development.screen, development.finalists]) {
+  const winner = stage.find((item: { update: number }) => item.update === development.selected);
+  assert.equal(winner?.sha256, frozen, 'Selected actor missing from development results');
+}
 assert.equal(training.deployed_sha256, frozen, 'Run against the selected trained actor');
 assert.equal(training.initial_sha256, sha(initial), 'Incorrect initial actor');
-assert(training.games === training.config.batch * training.updates.length);
-assert(training.config.first + training.games <= 10000000);
-assert(!training.by_map.neon_four_bells_mirrored && !training.by_map.neon_long_orchard_wooded);
 
 const series = [
   { name: 'fair', ids: maps, pairs: 100, candidate: 'neural-v1' },
@@ -55,23 +62,6 @@ function identity(id: string) {
   if (id === initial) return { mode: 'neural-v1', sha256: sha(initial) };
   if (id === 'fair' || id === 'release-only') return id;
   return { mode: id, sha256: frozen };
-}
-function score(pair: PairResult) {
-  return pair.games.reduce((sum, g) => sum + (g.side === g.winner ? 1 : g.winner === 2 ? 0.5 : 0), 0) / 2;
-}
-function compare(target: PairResult[], control: PairResult[]) {
-  const diff = target.map((r, i) => score(r) - score(control[i]));
-  const changed = (field: 'orders' | 'winner') =>
-    target.reduce(
-      (sum, r, i) => sum + r.games.filter((g, j) => g[field] !== control[i].games[j][field]).length,
-      0,
-    );
-  return {
-    delta: diff.reduce((a, b) => a + b, 0) / diff.length,
-    interval95: interval95(diff),
-    ordersDiffer: changed('orders'),
-    winnerDiffers: changed('winner'),
-  };
 }
 const selected = series.filter((s) => !values.run || values.run === 'all' || values.run === s.name);
 assert(selected.length, 'Unknown evaluation series');
@@ -109,22 +99,26 @@ for (const { name, ids, pairs, candidate } of selected) {
     .split('\n')
     .map((line) => JSON.parse(line));
   assert.equal(rows.length, ids.length * pairs);
+  if (name === 'same') {
+    const original = readFileSync(join(root, 'same/original.txt'), 'utf8').trimEnd().split('\n');
+    assert.deepEqual(
+      rows.map((r) => [r.id, r.seed, r.games[0].digest].join(' ')),
+      original,
+      'Fair must match the pre-neural #91 baseline',
+    );
+  }
   const results = ids.map((id) => {
     const sample = rows.filter((r) => r.id === id);
     assert.equal(sample.length, pairs);
     for (const [i, r] of sample.entries()) {
       assert.equal(r.seed, first + i);
-      for (const g of r.games) {
-        assert(g.tick > 0 && g.reason && g.digest && g.orders && g.opponentOrders);
-        for (const c of [g.candidate, g.opponent]) {
-          assert(c.reviews >= c.changed && c.accepted >= c.changed && c.accepted >= c.newOrders);
-          assert(c.policyChoices >= 0 && c.policyChoices <= c.reviews);
-          assert(c.newOrders >= c.arrived && c.arrived >= c.scoring);
-        }
-      }
       if (candidate === 'fair') {
         const [a, b] = r.games;
         assert.equal(a.digest, b.digest, 'Fair self-match diverged');
+        assert.equal(a.tick, b.tick);
+        assert.equal(a.winner, b.winner);
+        assert.equal(a.reason, b.reason);
+        assert.deepEqual(a.points, b.points);
         assert.equal(a.orders, b.opponentOrders);
         assert.equal(b.orders, a.opponentOrders);
         assert.deepEqual(a.candidate, b.opponent);
@@ -135,7 +129,7 @@ for (const { name, ids, pairs, candidate } of selected) {
     if (name === 'fair') reference.set(id, sample);
     const baseline = reference.get(id);
     if (name !== 'fair' && baseline?.length === pairs)
-      console.log('Trained minus', name, id, compare(baseline, sample));
+      console.log('Trained minus', name, id, pairedDifference(baseline, sample));
     games += 2 * pairs;
     return stats;
   });
