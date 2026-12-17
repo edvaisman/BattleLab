@@ -48,7 +48,7 @@ export function chainLabel(mode: string, fallback = false) {
   if (isProfile(mode)) return generalLabels[mode].name + ' · ' + generalLabels[mode].alias;
   if (mode === 'command-rules') return 'Commanders · Rules';
   if (mode === 'neural-v2')
-    return fallback ? 'Neural v2 unavailable · Command rules' : 'Neural v2 · Commanders';
+    return fallback ? 'Neural v2 unavailable · Command rules' : 'Trained General · Trained commanders';
   return '';
 }
 export function sectorName(sim: BattleSimulation, side: ArmyId, slot: number) {
@@ -200,7 +200,9 @@ function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: numbe
   const mode = sim.scenario.mission?.generals?.[side];
   const heading = element(
     'h4',
-    sim.scenario.armies[side].name + ' · ' + (isProfile(mode) ? generalLabels[mode].name : 'General'),
+    sim.scenario.armies[side].name + ' · ' +
+      (isProfile(mode) ? generalLabels[mode].name : mode === 'neural-v2' ?
+        (s.generalDecision!.sides[side].neuralFallback ? 'Command rules' : 'Trained pair') : 'General'),
   );
   heading.style.setProperty('--team', sim.scenario.armies[side].primaryColor);
   section.append(heading);

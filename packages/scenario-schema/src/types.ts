@@ -269,7 +269,7 @@ export function isProfile(mode: unknown): mode is ProfileMode {
   return typeof mode === 'string' && PROFILE_MODES.some((p) => mode === p);
 }
 export const GENERAL_MODES = [
-  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', ...PROFILE_MODES,
+  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES,
 ] as const;
 export type GeneralMode = (typeof GENERAL_MODES)[number];
 export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS] as const;

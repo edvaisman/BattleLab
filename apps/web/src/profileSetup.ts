@@ -16,7 +16,12 @@ export function addProfiles(select: HTMLSelectElement, compact = false) {
     option.title = alias + ' · ' + summary;
     group.append(option);
   }
-  select.append(group);
+  const trial = document.createElement('optgroup');
+  trial.label = 'Trained team · reports only';
+  const trained = new Option(compact ? 'Trained pair' : 'Trained General and commanders', 'neural-v2');
+  trained.title = preferenceHint(trained.value);
+  trial.append(trained);
+  select.append(group, trial);
 }
 
 export function setGenerals(m: Mission, a: GeneralMode, b: GeneralMode) {
@@ -35,6 +40,8 @@ export function aliasLabel(mode: string) {
 }
 
 export function preferenceHint(mode: string) {
+  if (mode === 'neural-v2')
+    return 'Two trained networks choose orders locally. Each commander remembers its own sector. This team is experimental.';
   if (!isProfile(mode)) return '';
   return generalLabels[mode].summary;
 }

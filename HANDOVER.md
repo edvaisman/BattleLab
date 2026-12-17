@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Play the frozen team against the five profiles · 17 December 2026
+
+This optional build combines [the five styles](benchmarks/v3/profiles/README.md) with the frozen General and field network from #139. It changes no qualified league game. The trial opens the close Ridge game from the development block with the trained team on A and Balanced on B. Choose a different style or swap Generals to keep the same terrain, armies and seed 8952000. Watch map follows the first reserve of the trained side. Watch 3D and both player roles remain available.
+
+The neutral menu on a versioned field matches the sampler. Trained actors rank it with their own weights. An earlier command game with no field tag still uses the #139 menu. To build this isolated archive use `VITE_BATTLELAB_TRIAL=matchups pnpm v3:build` or `node tools/profiles/offline.mjs /tmp/matchups.html --matchups`. The main game, earlier command trial and this trial keep separate recovery, library, branch and shelf keys.
+
+Run `node --import tsx tools/profiles/matchups.ts` to reproduce all ten [recorded starts](benchmarks/v3/profiles/v4/frozen.json) across both seats. All restored around the 820 review and reproduced the recorded choices, scores, casualties and final state after accounting for the controller names. The trained side lost 2232 to 2277 on the default start and won four of ten overall. These ten games use one seed. They do not support a promotion.
+
 ## The repaired Ridge and follow-up orders · 17 December 2026
 
 Use the [compact milestone report](benchmarks/v3/profiles/README.md) for the full results, replays, earlier failures and reproduction instructions. The six initial games and 74 additional games share the v4 engine. The Crossing and Banner tests add six. We checked all 86 after recovery on the restored default, 9,808 actual acceptances and all 12 original team permutations. The two browsers exercised each saved setup and the paired profile controls. Nine offline tests cover replacement orders and authority. No learned weights are selected by this league. The separate training and comparison work is in #139.

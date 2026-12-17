@@ -24,6 +24,18 @@ for await (const line of createInterface({ input: process.stdin })) {
   assert(job.opening === 'release' || job.opening === 'free');
   assert(job.seed > 0 && Number.isSafeInteger(job.seed));
   assert.equal(needs(job.candidate) || needs(job.opponent), !!network, 'Unexpected weight configuration');
-  const row: Row = { version: 1, weights: data ? sha(data) : null, v1: base, ...duel(job, network) };
+  const deployed = [job.candidate, job.opponent].includes('neural-v2');
+  if (deployed) {
+    const installed = readFileSync(
+      new URL('../../packages/simulation-core/src/v3/chain/weights.json', import.meta.url),
+    );
+    assert(data && installed.equals(data), 'Bench weights differ from deployed v2');
+  }
+  const row: Row = {
+    version: 1,
+    weights: data ? sha(data) : null,
+    v1: base,
+    ...duel(job, deployed ? undefined : network),
+  };
   console.log(JSON.stringify(row));
 }

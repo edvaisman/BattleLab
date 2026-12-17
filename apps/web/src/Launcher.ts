@@ -1,3 +1,4 @@
+import { matchupTrial } from './storageKey.js';
 import { addProfiles, aliasLabel, preferenceHint, setGenerals } from './profileSetup.js';
 import { controlRule, type GeneralMode, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
@@ -91,7 +92,7 @@ export class Launcher {
   private shelfView?: SetupShelfView;
   private current?: ScenarioV1;
   constructor(
-    private launch: (game: ScenarioV1, action: 'go' | 'edit' | 'load', role: PlayControlMode) => void,
+    private launch: (game: ScenarioV1, action: 'go' | 'edit' | 'load', role: PlayControlMode, showMap: boolean) => void,
     download: (filename: string, body: string, mime: string) => void,
   ) {
     this.dialog.id = 'battle-launcher';
@@ -101,6 +102,15 @@ export class Launcher {
     this.more = node('more').innerHTML;
     choices('map', new Map(boards.map((b) => [b.id, b.name])));
     select('map').value = 'v3_contested_ridge';
+    if (matchupTrial) {
+      node('title').textContent = 'Team trial';
+      const role = select('role');
+      role.options[0].textContent = 'Watch map';
+      role.append(new Option('Watch 3D', 'watch-3d'));
+      node('approaches').querySelector('summary')!.textContent = 'Team choices and saves';
+      node('approaches').querySelector('small')!.textContent =
+        'Trial saves stay separate. Swap Generals to replay the same start from the other side.';
+    }
     for (const side of [0,1] as const) {
       const key='general'+side;
       const picker=select(key);
@@ -230,6 +240,10 @@ export class Launcher {
       for (const side of [0,1] as const)
         select('general'+side).value=base.mission?.generals?.[side]??'fair';
     }
+    if (matchupTrial && mode === undefined && this.board.id === 'v3_contested_ridge') {
+      select('general0').value = 'neural-v2';
+      select('general1').value = 'balanced-v1';
+    }
     this.rules(mode??(base.mission?.commandRules?'authored':'deathmatch'));
   }
   private rules(mode = select('mode').value) {
@@ -241,6 +255,8 @@ export class Launcher {
   private preview() {
     const mode = select('mode').value as GameMode;
     const game = newGame(this.board, this.sides, mode);
+    // Only this trial's fresh Ridge setup uses the frozen development start.
+    if (matchupTrial && this.board.id === 'v3_contested_ridge') game.seed = 8_952_000;
     const a=select('general0').value as GeneralMode,b=select('general1').value as GeneralMode;
     setGenerals(game.mission!,a,b);
     node('approaches').hidden=!preferenceHint(a)&&!preferenceHint(b);
@@ -322,7 +338,13 @@ export class Launcher {
   private choose(game: ScenarioV1, action: 'go' | 'edit' | 'load') {
     if (this.deployView) return;
     this.dialog.close();
-    this.launch(game, action, action === 'load' ? 'watch' : (select('role').value as PlayControlMode));
+    const role = select('role').value as PlayControlMode | 'watch-3d';
+    this.launch(
+      game,
+      action,
+      action === 'load' || role === 'watch-3d' ? 'watch' : role,
+      matchupTrial && role === 'watch' && action === 'go',
+    );
   }
   private browse() {
     const query = node<HTMLInputElement>('search').value.trim().toLowerCase();

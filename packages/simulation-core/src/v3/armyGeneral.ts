@@ -1,3 +1,4 @@
+import { policyFor } from './chain/controller.js';
 import { complete, prepare, scripted } from './chain/review.js';
 import { chainMode } from './chain/types.js';
 import { choosePlan } from './neural/controller.js';
@@ -700,7 +701,8 @@ export function stepArmyGenerals(w: BattleSimulation, s: MissionState, m: Missio
     mem.vision = view.vision;
 
     if (chainMode(mode)) {
-      const policy = w.commandPolicy ?? scripted;
+      const policy = w.commandPolicy ?? policyFor(mode);
+      if (mode === 'neural-v2') mem.neuralFallback = policy === scripted;
       hierarchy.push({ side, result: prepare(w, s, view, mem, policy) });
       continue;
     }

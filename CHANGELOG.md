@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Combined the frozen General and its commanders with all five styles in an optional matchup build. Keep the same Ridge start when changing sides. Watch a reserve receive orders on the live map or take command. Each playtest retains its saves.
+
 - Added a comparison of orders and movement when only one General changes. Follow all 80 Ridge games and six transfer battles through the replay viewer. The records now separate direct transfers, returns through reserve and arrivals under a later order.
 
 - Restored v4 for new profile battles. A shield line keeps withdrawing at range. The v5 experiment and earlier replays retain their recorded behavior. Added two isolated checks of response range and duration.

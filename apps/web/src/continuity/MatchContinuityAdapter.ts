@@ -1,3 +1,4 @@
+import { storageKey } from '../storageKey.js';
 import {
   DIRECTIVES,
   PLAZA_ORDERS,
@@ -395,7 +396,7 @@ export class MatchContinuityAdapter {
   safeWriteStorage(key: string, value: string): boolean {
     try {
       if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis && globalThis.localStorage) {
-        globalThis.localStorage.setItem(key, value);
+        globalThis.localStorage.setItem(storageKey(key), value);
         this.memoryFallback.delete(key);
         return true;
       }
@@ -413,7 +414,7 @@ export class MatchContinuityAdapter {
     if (this.memoryFallback.has(key)) return this.memoryFallback.get(key)!;
     try {
       if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis && globalThis.localStorage) {
-        const v = globalThis.localStorage.getItem(key);
+        const v = globalThis.localStorage.getItem(storageKey(key));
         if (v !== null) return v;
       }
     } catch {
