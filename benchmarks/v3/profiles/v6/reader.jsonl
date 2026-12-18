@@ -1,0 +1,8 @@
+{"engine":"chromium","width":390,"local":false,"pass":true}
+{"engine":"chromium","width":1280,"local":false,"pass":true}
+{"engine":"chromium","width":320,"local":false,"pass":true}
+{"engine":"chromium","width":768,"local":false,"pass":true}
+{"engine":"webkit","width":390,"local":false,"pass":true}
+{"engine":"webkit","width":1280,"local":true,"pass":true}
+{"engine":"webkit","width":320,"local":true,"pass":true}
+{"engine":"webkit","width":768,"local":false,"pass":true}

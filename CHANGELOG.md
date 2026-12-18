@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Compare two recorded 40-on-40 defences at the same instant. The 40 paired results include 13 cases where sending both squads forward cost a win. Verify recovery timing on all four controller combinations. Existing game builds and saves are unchanged.
+
 - Reproduce an order dependence when two groups recover simultaneously. Add an opt-in field where both sides see a re-forming threat on the following recovery step. Preserve the five-profile release and its replays.
 
 - Replayed the three affected hold missions in both army orders, including one former winner reversal. Verified the six corrected player links and the riders’ unchanged attack orders.

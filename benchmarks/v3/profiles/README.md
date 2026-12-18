@@ -125,6 +125,25 @@ cmp "$d/holds-stays.jsonl" benchmarks/v3/profiles/v4/trained/holds-stays.jsonl
 node --import tsx tools/parity/matchup-check.mjs "$trial" "$d/browser" --hold-links="$d/links.jsonl"
 ```
 
+### Can the same command help and hurt?
+
+[Compare the two defences on a common clock](https://battlelab-v3-playtest.edvaisman.chatgpt.site/relay-review.html). Both have a scripted General and trained commanders against Fair. Before contact the General calls for a push. On every Equal Relay start the first commander chooses to pair two squads at different depths. At the first disagreement with the scripted choice we sent both squads forward in a copy. Both accepted their orders at 1 s. Their centres first moved differently at 2.25 s in all 40 cases. This intervention changes spacing **and** coordination. It leaves the scores and memory calculated for that decision intact. All later decisions remain live.
+
+* On the first loss, 31000003, the attackers held a 15–13 advantage inside at 52.40 s. They captured the objective at 82.35 s with 26 attackers and no eligible defenders inside. In the copy, four attackers faced 13 defenders there at that moment. The defence won at 233.40 s.
+* On the first harmful change, 31000002, the original defence won. The change instead let the attackers sustain control for 30 seconds and win at 83.65 s. Across [the same starts](v6/relay.csv) the change rescued ten losses and one draw and cost 13 wins. Keep both tactical options.
+
+| Equal Relay defence over 40 starts | Wins | Draws | Losses |
+| --- | ---: | ---: | ---: |
+| Scripted General and commanders | 40 | 0 | 0 |
+| Trained General only | 39 | 0 | 1 |
+| Trained commanders only | 24 | 1 | 15 |
+| Both trained | 39 | 0 | 1 |
+| Trained commanders only, first differing choice replaced | 22 | 0 | 18 |
+
+This is an inspection of existing starts. The two hybrid teams are offline controls. The [hold records](v6/fields.json) and [verification procedure](v6/README.md) cover four teams on all three earlier hold boards. They stay separate from the profile league and the frozen training results. Reversing army order on v4 passed 767/768, including all 192 with both networks. On the failed hybrid defence, one group could notice an enemy recovering a tick early. The [explicit recovery test](v6/README.md#simultaneous-recovery) held the active groups fixed within that step. All 768 corrected starts matched across listings. The other 767 retained the same recorded decisions, accepted orders and finishes across versions. The published players keep v4.
+
+On a separate set of 80 Equal Relay starts the trained pair never proposed a direct transfer. For the scripted team, three were eligible and all three defences won under all interventions. This board gives no estimate of the value of the trained General's transfers.
+
 ## A delayed counter-response
 
 [Open the later order](https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles.html#counterplay) on the v4 map. On both ordinary exchange seeds the first Indigo screen at tick 20 made Vermilion protect the left instead of sending a reserve at 720. Both sides received a delayed sighting before they changed their orders. Taking out only the answering mounted screen at 720 made no difference to Indigo’s immediate decision at 820.

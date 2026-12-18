@@ -10,7 +10,11 @@ export function listing(
   s: ScenarioV1,
   limit = s.mission!.seconds * 20,
   observeReview?: (a: BattleSimulation, b: BattleSimulation) => void,
-  observers?: readonly { policy: Council; before?: (w: BattleSimulation) => void }[],
+  observers?: readonly {
+    policy: Council;
+    before?: (w: BattleSimulation) => void;
+    after?: (w: BattleSimulation) => void;
+  }[],
 ) {
   const t = structuredClone(s);
   t.formations.sort((a, b) => b.armyId - a.armyId);
@@ -66,6 +70,8 @@ export function listing(
     }
     a.step();
     b.step();
+    observers?.[0].after?.(a);
+    observers?.[1].after?.(b);
     const tick = a.tick;
     if (tick % 100 === 20) {
       reviews++;
