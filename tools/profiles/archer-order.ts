@@ -123,7 +123,7 @@ while (live.winnerArmyId < 0 && live.tick < cfg.mission!.seconds * 20) {
     if (
       positionsFile &&
       frames[a.id] &&
-      (w.tick % 20 === 0 || samples.has(w.tick) || w.tick === 5983 || w.tick === 6001)
+      (w.tick % 20 === 0 || samples.has(w.tick) || w.tick === 5983 || w.tick === 6001 || w.tick === 6532)
     )
       frames[a.id].push(frame(w));
     if (a.through === w.tick) {

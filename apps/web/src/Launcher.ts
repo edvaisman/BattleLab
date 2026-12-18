@@ -1,4 +1,4 @@
-import { fieldRelease, matchupTrial } from './storageKey.js';
+import { archerTrial, fieldRelease, matchupTrial } from './storageKey.js';
 import { addProfiles, aliasLabel, preferenceHint, setGenerals } from './profileSetup.js';
 import { controlRule, type GeneralMode, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
@@ -100,6 +100,17 @@ export class Launcher {
     this.dialog.id = 'battle-launcher';
     this.dialog.innerHTML = markup;
     document.body.append(this.dialog);
+    if (archerTrial || import.meta.env?.VITE_ARCHER_REPORT === '1') {
+      const link = document.createElement('a');
+      link.href = './archers.html';
+      link.textContent = archerTrial ? 'Back to the archer comparison' : 'Compare the archers on Contested Ridge';
+      link.style.cssText = 'display:block;color:#edc988;font-size:13px;padding:6px 0;text-underline-offset:3px';
+      node('rule').after(link);
+      if (archerTrial) {
+        document.title = 'BattleLab · Archer comparison';
+        node('title').textContent = 'New standard battle';
+      }
+    }
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;
     const list = fieldRelease

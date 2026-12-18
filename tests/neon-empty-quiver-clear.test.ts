@@ -12,7 +12,7 @@ function context(formation: string, contributing = false, zoneZ = 0) {
     formation,
     contributing,
     zoneZ,
-    order: { task: 'secure', method: 'push', issuer: { slot: 1, duty: 'press', tactic: 'drive' } },
+    order: { tick: 20, task: 'secure', method: 'push', issuer: { slot: 1, duty: 'press', tactic: 'drive' } },
   } as const;
 }
 

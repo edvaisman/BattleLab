@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { BattleSimulation } from '@battlelab/simulation-core';
-import { enableEmptyQuiverClear } from '../packages/simulation-core/src/v3/emptyQuiverClear.js';
+import {
+  enableEmptyQuiverClear,
+  firstEntryStudy,
+  emptyQuiverClearZ,
+} from '../packages/simulation-core/src/v3/emptyQuiverClear.js';
 import { planTactic } from '../packages/simulation-core/src/v3/tactics.js';
 import { mockObservation } from './profile-observation.js';
 import { FIELD_RULES, PROFILE_MODES } from '@battlelab/scenario-schema';
@@ -81,6 +85,43 @@ describe('paired archer comparisons', () => {
 });
 
 describe('accepted orders under the offline alternatives', () => {
+  it('remembers fulfilled orders only for that formation, order and continuous study', () => {
+    const cfg = startConfig(schedule()[14]);
+    const w = new BattleSimulation(cfg, false),
+      log = firstEntryStudy(w);
+    for (let step = 0; step < 22; step++) log.step();
+    const f = w.formations.find((f) => f.id === 'side0_4')!,
+      g = w.mission!.current.groups[f.index],
+      v = g.field!;
+    g.tokens = 0;
+    v.order = {
+      ...v.order,
+      tick: w.tick,
+      method: 'push',
+      task: 'secure',
+      issuer: { slot: 0, duty: 'press', tactic: 'drive' },
+    };
+    const order = v.order;
+    const point = (formation: string, tick: number) =>
+      emptyQuiverClearZ(w, 'bow', 60, -16, 1, 64, {
+        formation,
+        zoneZ: 0,
+        contributing: false,
+        order: { ...order, tick },
+      });
+    expect(point(f.id, order.tick)).toBe(-4);
+    // Include the whole test group for one ordinary occupancy calculation.
+    const zone = w.mission!.current.score.zones[0];
+    zone.radius = 2000;
+    log.step();
+    expect(v.inside).toBeGreaterThanOrEqual(requiredInside(g.active));
+    expect(log.reached(f.id)).toBe(order.tick);
+    expect(point(f.id, order.tick)).toBe(60);
+    expect(point('side0_5', order.tick)).toBe(-4);
+    expect(point(f.id, order.tick + 100)).toBe(-4);
+    w.step();
+    expect(() => log.step()).toThrow(/continuously/);
+  }, 30000);
   it('uses a push only until the local planner considers this group in position', () => {
     const cfg = startConfig(schedule()[14]);
     const plan = (mode: 'ordinary' | 'hold' | 'press-entry' | 'outside') => {
