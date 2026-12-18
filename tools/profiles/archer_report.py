@@ -328,9 +328,9 @@ def check_game(r):
                 assert t["t"] <= f["entry"] <= t["last"]
 
 
-def validate(games, refs, order):
+def validate(games, refs, order, *, starts=320):
     data = index(games)
-    assert len(data) == 320
+    assert starts in (80, 320) and set(data) == set(range(starts))
     for row in games:
         check_game(row)
     # The published Ridge league predates the study helper.
@@ -507,9 +507,9 @@ def verify_positions(path, order):
     return trail
 
 
-def make_html(games, refs, order, trail, path, variants=None):
+def make_html(games, refs, order, trail, path, variants=None, depth=None):
     def pack(g):
-        return dict(i=g["i"], m=MAPS[g["map"]], s=g["seed"],
+        return dict(i=g["i"], m=MAPS[g["map"]], board=g["map"], generals=g["generals"], s=g["seed"],
                     names=[x.removesuffix("-v1").title() for x in g["generals"]],
                     changed=g["first"] is not None,
                     wins=[g[k]["winner"] for k in ENDS],
@@ -525,9 +525,27 @@ def make_html(games, refs, order, trail, path, variants=None):
     data = dict(trail=trail, variants=variants, games=[pack(g) for g in games],
                 masks={r["mask"]: dict(score=points(r["end"]), winner=r["end"]["winner"],
                                       t=r["end"]["tick"]/20, bows=r["end"]["archers"]) for r in refs})
+    if depth is not None:
+        assert [f["t"] for f in depth["trail"]] == [f["t"] for f in trail["frames"]["unchanged"]]
+        assert 6532 in [f["t"] for f in depth["trail"]]
+        data["trail"] = {**trail, "frames": {**trail["frames"], "entry": depth["trail"]}}
+        labels = {"first-71": "71 inside", "first-113": "113 inside",
+                  **{f"review-{n}": f"{5*n} seconds" for n in range(1, 5)}}
+        data["stops"] = [dict(label=labels[a["id"]], points=points(a["final"]), winner=a["winner"])
+                         for a in sorted(depth["results"], key=lambda x: x["restored"]) if a["id"] in labels]
     template = Path(__file__).with_name("archer-view.html").read_text()
     assert template.count("__BATTLE_DATA__") == 1
     path.write_text(template.replace("__BATTLE_DATA__", dump(data).replace("<", "\\u003c")))
+
+
+def load_depth(order, trail):
+    # The initial Ridge-only evidence also works without the later trials.
+    if not (PROOF/"depth.json").is_file():
+        return None
+    from archer_controls import check_depth
+    depth = read_json(PROOF/"depth.json")
+    check_depth(depth, order, trail)
+    return depth
 
 
 def main():
@@ -547,7 +565,7 @@ def main():
         check_exchange(refs, lines(PROOF / "exchange.jsonl"))
         assert len(refs) == 16 and {g["mask"] for g in refs if g["end"]["winner"] == 1} == {11, 15}
         trail = verify_positions(PROOF / "positions.json", order)
-        make_html([], refs, order, trail, args.case_html)
+        make_html([], refs, order, trail, args.case_html, depth=load_depth(order, trail))
         print("Ridge replay verified")
         return
     if args.collect:
@@ -568,7 +586,7 @@ def main():
         (PROOF / "summary.json").write_text(json.dumps(stats, indent=2)+"\n")
     assert read_json(PROOF / "summary.json") == stats
     if args.html:
-        make_html(games, refs, order, trail, args.html, stats["variants"])
+        make_html(games, refs, order, trail, args.html, stats["variants"], load_depth(order, trail))
     if args.csv:
         table(games, args.csv)
     if args.variants_csv:

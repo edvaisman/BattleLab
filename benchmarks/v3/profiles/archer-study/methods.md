@@ -2,6 +2,8 @@
 
 Start with [the Ridge replay](ridge.md) and the [four-rule comparison plan](protocol.md). Gemini Neon supplied the first change on `e454ef0` and the separate withdrawal alternative on `24165c6`. The common baseline for the two teams is [db46c03](https://github.com/edvaisman/BattleLab/commit/db46c034a302789571fb5d578d6a41ea703573b8). Its default game is the ordinary `profiles-v8` simulation. A study setting belongs to a single simulation and has to be selected at tick zero, including before restoring a checkpoint. Browser options, missions and saved games cannot switch it on.
 
+For the [first 80 completed starts](evening.md), run `python3 -B tools/profiles/archer_evening.py /tmp/battlelab-evening`. This verifies the checked-in data and writes a replay and two tables. The remaining instructions describe the full planned study.
+
 ## Scope and unit of comparison
 
 The main schedule contains 320 different starts. One start specifies map, seed, first General and second General. Use ten different pairs from the five profiles, both sides, on each of four seeds per map. In order, the maps are Ridge (18100000–03), Crossing (18110000–03), Valley (18120000–03) and Steppe (18130000–03). A map's terrain stays fixed. Each army has 1,500 soldiers including two foot archer formations. Movement is resolved in the existing simulation at 20 ticks per second. All games specify the field rules explicitly.
@@ -41,6 +43,7 @@ do
   node --import tsx tools/profiles/archer-sides.ts "$worker" 4 320 > "$d/side$worker.jsonl"
   node --import tsx tools/profiles/archer-entry.ts "$worker" 4 320 > "$d/entry$worker.jsonl"
   node --import tsx tools/profiles/archer-variants.ts "$worker" 4 160 > "$d/variant$worker.jsonl"
+  node --import tsx tools/profiles/archer-renewal.ts "$worker" 4 160 > "$d/renewal$worker.jsonl"
 done
 node --import tsx tools/profiles/archer-subsets.ts "$d/run2.jsonl" 14 > "$d/ridge.jsonl"
 for m in 0 3 7 11 12 13 14 15
@@ -48,6 +51,17 @@ do
   node --import tsx tools/profiles/archer-exchange.ts "$d/ridge.jsonl" "$m" > "$d/exchange-$m.json"
 done
 node --import tsx tools/profiles/archer-order.ts "$d/positions.json" > "$d/order.json"
+node --import tsx tools/profiles/archer-depth.ts > "$d/depth.json"
+node --import tsx tools/profiles/archer-episodes.ts > "$d/episodes.jsonl"
+node --import tsx tools/profiles/archer-replication.ts > "$d/independent.jsonl"
+for i in 46 38 69
+do
+  node --import tsx tools/profiles/archer-subsets.ts "$d/run$((i%4)).jsonl" "$i" > "$d/reversal-$i.jsonl"
+done
+for i in 94 174 254
+do
+  node --import tsx tools/profiles/archer-subsets.ts "$d/run2.jsonl" "$i" > "$d/pair-$i.jsonl"
+done
 ```
 
 For the independent withdrawal check use a clean detached checkout of the pinned base. The [runtime delta](gemini-outside.diff) reproduces Gemini's two source files byte for byte. The original zip `neon-empty-quiver-outside-ring-24165c6.zip` has SHA-256 `2a42b0e4ad19aa6313c96037547c237309bf83a0d73667d69324d570b861dd3c`. The integrated switch is tested against this independent implementation. For each start we require both state digests and all recorded final counters to match.
@@ -71,9 +85,19 @@ The evidence builder uses Python 3.10 or newer and only the standard library. Us
 
 ```sh
 python3 -B tools/profiles/archer_report.py --collect "$d"
+python3 -B tools/profiles/archer_controls.py --collect "$d"
+python3 -B tools/profiles/archer_controls.py
 python3 -B tools/profiles/archer_report.py --html "$d/study.html" --csv "$d/battles.csv" --variants-csv "$d/orders.csv"
 REPORT_PDF="$d/study.pdf" node tools/profiles/archer-view-check.mjs "$d/study.html"
 ```
+
+## Additional checks
+
+The runs numbered 94, 174 and 254 use the same two Generals and starting sides as the Ridge example on the other three seeds. We separately chose 46, 38 and 69 after seeing winner changes on Ridge, Steppe and Valley. Those are case studies, including an adverse survival result. Each uses all 16 formation selections. In the control file, winning selections mean those giving the same result as protection for both armies. If the unchanged game already has that result, an empty set suffices. A smaller successful selection need not remain successful after another group is added.
+
+The three-way window comparison requires the same formation, newly issued push, starting tick, ending tick, initial state and untreated trace. It excludes simultaneous changes on other groups at the first movement decision. Later responses can differ. The full-order branch exempts one group. The entry branch changes the rule for the whole game. This is why we separately report how often the initial instructions and observation windows match.
+
+The renewal experiment compares two versions of a direct push. One may repeat the advance whenever its formation drops below the normal local threshold. The other remembers that the current order already reached that threshold. A genuinely new order can advance again. The small record of completed orders belongs to one forward-only study and is never written to player saves. The two detailed episodes compare a third intervention that restores protection for both armies after the selected group reaches its target once. That reset has a different scope from the per-order rule.
 
 ## Independent sample
 

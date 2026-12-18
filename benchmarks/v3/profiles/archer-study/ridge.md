@@ -1,6 +1,6 @@
 # Why the winner changed on The Contested Ridge
 
-[Open the original battle on the private playtest](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?field=profiles-v8&contest=points&mission=v3_contested_ridge&seed=18100000&generals=disciplined-v1.balanced-v1&view=map&group=side0_5). Wellington is the alias for Disciplined. The experimental rule is available only in offline simulations. The command below builds a comparison you can play, pause and inspect locally.
+[Open the original battle on the private playtest](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?field=profiles-v8&contest=points&mission=v3_contested_ridge&seed=18100000&generals=disciplined-v1.balanced-v1&view=map&group=side0_5). Wellington is the alias for Disciplined. [Play both movement rules](https://battlelab-v3-playtest.edvaisman.chatgpt.site/archers.html) in an isolated comparison. The single-order interventions remain offline. The command below builds a comparison you can play, pause and inspect locally.
 
 **Wellington won the original battle 120–41. Balanced won 104–62 with the new rule.** Holding back saved archers who could still hold ground. But it also stopped a fresh order to take ground. Letting one formation carry out one 20-second order, with everything else free to react, gave Wellington a 116–84 win. The test measures whether commands reach the field. Restoring a particular winner is not a success criterion.
 
@@ -32,6 +32,28 @@ In the full-order test at 307.45 seconds **all 113** are inside compared with **
 
 Two restores with no changes, one after the first decision and one after the last tick of the order, both reproduce the uninterrupted final state. The [replay samples](positions.json) contain measured centers and live headcounts. Marker positions are rounded to centimetres for display. No interpolation or saved input is fed back into the game.
 
+## Getting in and staying in are different
+
+We replayed the same checkpoint and changed when protection resumed. All the advances below had identical state through the first 71 inside, at 300.05 seconds. The timeline counts time from the command at 296 seconds. The fixed times span full five-second planning intervals. The earlier one-decision test lasted a single movement decision.
+
+| Restore protection | Wellington | Balanced | Finish |
+| --- | ---: | ---: | ---: |
+| First 71 inside, 4.05 s | 77 | 90 | 420.00 s |
+| 5 s | 120 | 83 | 401.65 s |
+| First 113 inside, 7.35 s | 79 | 88 | 420.00 s |
+| 10 s | 104 | 87 | 420.00 s |
+| 15 s | 99 | 102 | 420.00 s |
+| Entire 20 s order | 116 | 84 | 420.00 s |
+
+The [extra runs](depth.json) show why reaching 71 once was insufficient. The first 71 and full-order versions both got all 113 inside at some point. The longer advance put the formation center 33.52 metres farther along the direction of travel at 315.95 seconds. Both commanders then instructed the group to hold the near edge. At 326.6 seconds the short advance still had 83 archers inside. The longer one had 112. This was the first difference in who earned control since those two advances began.
+
+| At 326.60 seconds | Wellington inside | Balanced inside | Required for Balanced | Control tick |
+| --- | ---: | ---: | ---: | --- |
+| Shorter advance | 469 | 545 | 516 | Balanced |
+| Full advance | 503 | 553 | 554 | Neither |
+
+A single extra person would have given Balanced that tick in the second case. The rest of the battle still mattered. From 316 seconds onward Wellington earned 437 ticks after the shorter advance and 1,222 after the full one. Balanced earned 341 and 212. The five-second and fifteen-second trials point in opposite directions. These results explain sensitivity to where people stop. They give no basis for choosing one fixed duration for every order.
+
 ## Which groups mattered?
 
 We restored the same state at tick 2919 and tried [all 16 combinations](subsets.jsonl) of the four foot archer formations. The first two bits select Wellington’s left and right formations. The next two select Balanced’s left and right. The unrestricted and unchanged runs reproduced the full games from tick zero.
@@ -54,7 +76,7 @@ python3 -B tools/profiles/archer_report.py --case-html /tmp/ridge.html
 PARTIAL=1 node tools/profiles/archer-view-check.mjs /tmp/ridge.html
 ```
 
-To generate the underlying evidence again, use the pinned dependencies and run the following. The scripts assert equality at the unchanged endpoints, including the full-state digests. The final two files from the command experiment are compared as parsed JSON.
+To generate the underlying evidence again, use the pinned dependencies and run the following. The scripts assert equality at the unchanged endpoints, including the full-state digests. The three replay files from the command experiments are compared as parsed JSON.
 
 ```sh
 d=$(mktemp -d)
@@ -65,6 +87,7 @@ do
   node --import tsx tools/profiles/archer-exchange.ts "$d/ridge.jsonl" "$mask" > "$d/exchange-$mask.json"
 done
 node --import tsx tools/profiles/archer-order.ts "$d/positions.json" > "$d/order.json"
+node --import tsx tools/profiles/archer-depth.ts > "$d/depth.json"
 python3 -B - "$d" <<'PY'
 from pathlib import Path
 import sys
@@ -72,7 +95,7 @@ sys.path.insert(0, 'tools/profiles')
 import archer_report as audit
 run = Path(sys.argv[1])
 assert audit.lines(run/'ridge.jsonl') == audit.lines(audit.PROOF/'subsets.jsonl')
-for name in ('positions.json', 'order.json'):
+for name in ('positions.json', 'order.json', 'depth.json'):
     assert audit.read_json(run/name) == audit.read_json(audit.PROOF/name)
 PY
 ```

@@ -37,6 +37,22 @@ for (const [engine, browserType, executablePath] of [
         await page.pdf({ path: process.env.REPORT_PDF, printBackground: true, preferCSSPageSize: true });
       }
       if (shots) await page.screenshot({ path: join(shots, engine + '-' + width + '.png'), fullPage: true });
+      if (await page.locator('#showDepth').count()) {
+        await page.locator('#showDepth').click();
+        assert.equal(await value('#time'), '326.6 s');
+        assert.equal(await value('#count0'), '83 of 113 inside');
+        assert.equal(await value('#count1'), '112 of 112 inside');
+        assert.match(await value('#takeaway'), /554/);
+        assert.equal(await page.locator('#depthRows tr').count(), 6);
+        await page.locator('[data-t="8400"]').click();
+        assert.equal(await value('#score0'), 'Score 77–90');
+        await page.locator('#keyTime').click();
+        assert.equal(await value('#time'), '326.6 s');
+        await check();
+        if (shots) await page.screenshot({ path: join(shots, engine + '-' + width + '-depth.png') });
+        await page.locator('#showHold').click();
+        assert.equal(await value('#time'), '307.45 s');
+      } else assert.equal(process.env.PARTIAL, '1');
       await page.locator('#play').click();
       assert.equal(await page.locator('#play').getAttribute('aria-pressed'), 'true');
       if (width === 1280) {
@@ -85,7 +101,24 @@ for (const [engine, browserType, executablePath] of [
       if (process.env.PARTIAL !== '1') assert.equal(starts, 320);
       await page.locator('#terrain').selectOption('Ridge');
       await page.locator('#general').selectOption('Balanced');
-      await page.locator('#batch').selectOption('first');
+      if (await page.locator('#batch').isVisible()) await page.locator('#batch').selectOption('first');
+      if (starts === 80) {
+        assert.equal(await page.locator('#result-list tr').count(), 8);
+        assert.equal(await page.locator('#result-list a').count(), 16);
+        assert.equal(await page.locator('#maps-summary tr').count(), 1);
+        assert.match(await value('#which-set'), /^20 starts/);
+        assert.equal(await page.locator('#policy-rows tr').count(), 4);
+        assert.equal(await page.locator('#batch').isVisible(), false);
+        for (const [id, rule] of [
+          ['hold-game', 'profiles-archers-v1'],
+          ['original-game', 'profiles-v8'],
+        ]) {
+          const url = new URL(await page.locator('#' + id).getAttribute('href'));
+          assert.equal(url.pathname, '/archer-game.html');
+          assert.equal(url.searchParams.get('field'), rule);
+          assert.equal(url.searchParams.get('seed'), '18100000');
+        }
+      }
       if (process.env.PARTIAL !== '1') assert.equal(await page.locator('#result-list tr').count(), 8);
       await check();
       console.log(engine, width, starts, 'starts, order, score, subsets, filters and page width passed');

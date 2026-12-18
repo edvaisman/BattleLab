@@ -165,6 +165,45 @@
         max-width: 80ch;
         font-size: 17px;
       }
+      .battle-links {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 16px 0 7px;
+      }
+      .battle-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 15px;
+        border: 1px solid var(--green);
+        color: var(--green);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 8px;
+      }
+      .battle-links a:first-child {
+        background: var(--green);
+        color: white;
+      }
+      .battle-links a:hover {
+        box-shadow: 0 0 0 2px #14685145;
+      }
+      .intro .game-note {
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      #result-list a {
+        text-underline-offset: 3px;
+      }
+      @media print {
+        .battle-links,
+        .game-note {
+          display: none;
+        }
+      }
       .strong {
         font-weight: 700;
       }
@@ -980,8 +1019,26 @@
           meant to keep them safe held them near the edge of the objective instead. Only <b>9 of 113</b> were
           inside when the order arrived. Letting them follow that one order changed who won.
         </p>
+        <div class="battle-links">
+          <a id="hold-game" href="./archer-game.html">Play with archers held back</a>
+          <a id="original-game" href="./archer-game.html">Play the original</a>
+        </div>
+        <p class="game-note">
+          Both games start from the beginning and share a separate trial save. The replay below changes just
+          one order in the protected game.
+        </p>
       </section>
       <div class="timeline">
+        <div
+          id="comparison"
+          class="switches"
+          role="group"
+          aria-label="Compare two versions of this order"
+          style="margin-bottom: 12px"
+        >
+          <button id="showHold" aria-pressed="true">Hold back vs full advance</button>
+          <button id="showDepth" aria-pressed="false">Short vs full advance</button>
+        </div>
         <div class="rail">
           <output id="time" class="clock" for="timeRange"></output
           ><button class="arrow" id="prev" aria-label="Previous sample">‹</button
@@ -996,7 +1053,7 @@
         <div class="stops">
           <button id="play" aria-pressed="false">Play order · 4×</button
           ><button data-t="5920">Order issued</button><button data-t="6001">71 archers inside</button
-          ><button data-t="6149">Original finish</button><button data-t="6319">Order ends</button
+          ><button data-t="6149" id="keyTime">Original finish</button><button data-t="6319">Order ends</button
           ><button data-t="8400">Final score</button>
         </div>
       </div>
@@ -1020,6 +1077,35 @@
         advance for 20 seconds. Both armies then use the same rule again. In the original game Wellington won
         120–41 at 307.45 seconds. With the new rule, Balanced already led 66–55 at that point.
       </p>
+      <div id="depthNote">
+        <p class="small notes">
+          Even a shorter advance got all 113 inside briefly. They stayed closer to the edge. When both groups
+          received the same order to hold at 316 seconds, the deeper formation kept more archers inside. At
+          326.6 seconds, that denied Balanced control by a single person.
+        </p>
+        <details>
+          <summary>What if protection resumed earlier?</summary>
+          <p>
+            Every version reached 71 inside after 4.05 seconds. These are separate runs from the same save.
+            Only the left archers can advance under the original order. Protection resumes at the event shown.
+            The scores include the later responses by both armies.
+          </p>
+          <div class="tablewrap" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th>Protection resumes</th>
+                  <th>Wellington</th>
+                  <th>Balanced</th>
+                  <th>Winner</th>
+                </tr>
+              </thead>
+              <tbody id="depthRows"></tbody>
+            </table>
+          </div>
+          <p>A longer advance can win or lose. These timings describe one starting position.</p>
+        </details>
+      </div>
       <section class="section" id="groups">
         <div class="kicker">The same battle &nbsp; / &nbsp; 16 combinations</div>
         <h2>Which archers made the difference?</h2>
@@ -1096,7 +1182,7 @@
           An archer can hold ground after firing the last arrow. Each eligible soldier inside counts. The
           movement planner considers a formation in position when 62% of its active members are inside. That
           was 71 of 113 for Wellington’s left archers. The scoring rules and weapons are the same in both
-          runs. The experiment is off in the published game.
+          runs. The standard playtest keeps its original rules.
         </p>
       </section>
       <section class="section" id="trials">
@@ -1177,6 +1263,9 @@
             <tbody id="result-list"></tbody>
           </table>
         </div>
+        <p class="small">
+          Choose a score to play that map with the same Generals, starting positions and movement rule.
+        </p>
         <p id="table-note" class="den"></p>
         <details>
           <summary>How to read the evidence</summary>
@@ -1198,9 +1287,9 @@
             order. It does not give archers extra attack power or points.
           </p>
           <p>
-            Each map uses four battle seeds and its authored terrain. The same pair of Generals plays in both
-            starting positions. Results describe those matchups. “Disciplined” is Wellington’s profile. The
-            experimental movement rule is off in the published playtest.
+            <span id="coverage">Each map uses four battle seeds and its authored terrain.</span> The same pair
+            of Generals plays in both starting positions. Results describe those matchups. “Disciplined” is
+            Wellington’s profile. The experimental movement rule is available in the comparison games.
           </p>
         </details>
       </section>
@@ -1246,7 +1335,7 @@
             <p id="press-toll"></p>
           </div>
         </div>
-        <h3 style="margin: 12px 0">Did the pattern repeat?</h3>
+        <h3 id="repeat-title" style="margin: 12px 0">Did the pattern repeat?</h3>
         <div class="tablewrap" tabindex="0" role="region" aria-label="Entry checks by batch">
           <table>
             <thead>
@@ -1276,7 +1365,7 @@
       </section>
     </main>
     <footer class="wrap row bottom">
-      <span>BattleLab · Offline experiment · profiles-v8</span><a href="#top">Back to top ↑</a>
+      <span>BattleLab · Archer comparison</span><a href="#top">Back to top ↑</a>
     </footer>
     <!-- prettier-ignore -->
     <script type="application/json" id="data">__BATTLE_DATA__</script>
@@ -1285,20 +1374,42 @@
       const data = JSON.parse(document.getElementById('data').textContent);
       const $ = (id) => document.getElementById(id);
       const { trail, games, masks } = data;
+      const gameLink = (game, hold) => {
+        const parameters = new URLSearchParams({
+          field: hold ? 'profiles-archers-v1' : 'profiles-v8',
+          contest: 'points',
+          mission: game.board,
+          seed: String(game.s),
+          generals: game.generals.join('.'),
+          view: 'map',
+          group: 'side0_4',
+        });
+        const base =
+          location.protocol === 'https:' ? './' : 'https://battlelab-v3-playtest.edvaisman.chatgpt.site/';
+        return base + 'archer-game.html?' + parameters;
+      };
+      const example = {
+        board: 'v3_contested_ridge',
+        s: 18100000,
+        generals: ['disciplined-v1', 'balanced-v1'],
+      };
+      $('hold-game').href = gameLink(example, true);
+      $('original-game').href = gameLink(example, false);
       const times = trail.frames.unchanged.map((f) => f.t);
       const format = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
       const signed = (n) => (n > 0 ? '+' : '') + format(n);
       const points = (a) => a.map((v) => Math.floor(v / 20)).join('–');
       const keys = ['unchanged', 'one-assignment'];
+      const shorter = () => keys[0] === 'entry';
       const who = ['Wellington', 'Balanced', 'Draw'];
       const canvas = (name, j) => {
         const end = trail.frames[name].at(-1);
         const winner = end.score[0] > end.score[1] ? 0 : 1;
         return (
           '<article class="panel"><header><span class="tag">' +
-          ['New rule throughout', 'One order allowed'][j] +
+          [shorter() ? 'Protect on entry' : 'New rule throughout', 'Full 20-second order'][j] +
           '</span><h3>' +
-          ['Archers hold back', 'Archers advance'][j] +
+          [shorter() ? 'Shorter advance' : 'Archers hold back', 'Full advance'][j] +
           '</h3><div class="row"><div class="inside" id="count' +
           j +
           '"></div><div class="score" id="score' +
@@ -1449,7 +1560,17 @@
             : t <= 6319
               ? 'When allowed to advance, the archers reached the movement planner’s target of 71 inside in 4.05 seconds. Under the new rule the most they got inside during this order was 31. All 113 survived those 20 seconds in both runs.'
               : 'The exception is over. Both armies use the new rule again. The earlier headcounts and fighting have changed the situation, so later orders and scoring can differ.';
-        $('takeaway').textContent = caption;
+        const afterEntry =
+          t <= 6001
+            ? 'Both formations reach 71 archers inside after 4.05 seconds. Then the shorter advance stops aiming farther forward.'
+            : t < 6320
+              ? 'Both eventually get all 113 inside. At the end of the order the full advance is 33.52 metres farther in along the direction of travel.'
+              : t < 6532
+                ? 'Both commanders now issue the same instruction to hold the near edge. Watch the short advance lose ground at the boundary.'
+                : t === 6532
+                  ? 'Balanced keeps scoring against the short advance, with 545 inside against 469. Against the full advance it has 553 against 503. It needs 554 for a lead above 10%. The score displays whole points and will take another moment to change.'
+                  : 'The deeper formation still has more archers inside. Different numbers on the ground change who can earn control and how the armies respond.';
+        $('takeaway').textContent = shorter() ? afterEntry : caption;
       }
       let playing;
       function stop() {
@@ -1472,7 +1593,7 @@
         const start = performance.now();
         function advance(n) {
           selectFrame(n);
-          if (times[n] >= 6319) {
+          if (times[n] >= (shorter() ? 6532 : 6319)) {
             stop();
             return;
           }
@@ -1487,6 +1608,40 @@
       document
         .querySelectorAll('[data-t]')
         .forEach((b) => (b.onclick = () => jump(times.indexOf(+b.dataset.t))));
+      if (trail.frames.entry) {
+        const textHold = $('case-caption').textContent;
+        function compareOrder(brief) {
+          keys[0] = brief ? 'entry' : 'unchanged';
+          $('showHold').setAttribute('aria-pressed', !brief);
+          $('showDepth').setAttribute('aria-pressed', brief);
+          $('map-cards').innerHTML = keys.map(canvas).join('');
+          $('keyTime').dataset.t = brief ? '6532' : '6149';
+          $('keyTime').textContent = brief ? 'First scoring split' : 'Original finish';
+          $('case-caption').textContent = brief
+            ? 'The shorter advance restores protection once 71 archers are in position. The full advance allows movement under this one assignment until 316 seconds. Later orders are free to change.'
+            : textHold;
+          jump(times.indexOf(+$('keyTime').dataset.t));
+        }
+        $('showDepth').onclick = () => compareOrder(true);
+        $('showHold').onclick = () => compareOrder(false);
+        $('depthRows').innerHTML = data.stops
+          .map(
+            (row) =>
+              '<tr><td>' +
+              row.label +
+              '</td><td>' +
+              row.points[0] +
+              '</td><td>' +
+              row.points[1] +
+              '</td><td>' +
+              who[row.winner] +
+              '</td></tr>',
+          )
+          .join('');
+      } else {
+        $('comparison').remove();
+        $('depthNote').remove();
+      }
       selectFrame(times.indexOf(6149));
 
       $('groups-controls').innerHTML = who
@@ -1563,6 +1718,11 @@
         $('trials').remove();
         document.querySelector('a[href="#trials"]').remove();
       } else {
+        if (games.length === 80) {
+          $('batch').closest('label').style.display = 'none';
+          $('coverage').textContent =
+            'This first set uses one starting seed per map. Further seeds are outside this report.';
+        }
         $('study-title').textContent = 'Across ' + format(games.length) + ' starting positions';
         for (const [id, source] of [
           ['terrain', games.map((g) => g.m)],
@@ -1694,9 +1854,11 @@
                       (s, i) =>
                         '<td class="' +
                         (g.wins[i] === 0 ? 'red' : g.wins[i] === 1 ? 'blue' : '') +
+                        '"><a href="' +
+                        gameLink(g, i === 1) +
                         '"><b>' +
                         s.join('–') +
-                        '</b> · ' +
+                        '</b></a> · ' +
                         format(g.seconds[i]) +
                         ' s</td>',
                     )
@@ -1797,6 +1959,15 @@
           })
           .join('');
         policySummary('all');
+        if (!data.variants.repeat) {
+          $('choose-block').style.display = 'none';
+          $('which-set').textContent =
+            data.variants.all.starts +
+            ' starts · ' +
+            data.variants.all.starts * 4 +
+            ' plays · First five starts on each map. This smaller sample excludes the planned repeat.';
+          $('repeat-title').textContent = 'First changed push in each battle';
+        }
       } else $('policies').remove();
     </script>
   </body>
