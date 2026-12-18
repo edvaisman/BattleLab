@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Reproduce an order dependence when two groups recover simultaneously. Add an opt-in field where both sides see a re-forming threat on the following recovery step. Preserve the five-profile release and its replays.
+
 - Replayed the three affected hold missions in both army orders, including one former winner reversal. Verified the six corrected player links and the riders’ unchanged attack orders.
 
 - Added two synchronized comparisons of the trained team's first chance to move a deployed formation. Inspect the actual reports, commander orders, paths and final scores. Verified the three independent browser save slots and replay after the relevant orders.

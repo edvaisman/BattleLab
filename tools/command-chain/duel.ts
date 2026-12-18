@@ -30,7 +30,7 @@ export interface Contest {
 const offline = (p: Player) =>
   p === 'both' || p === 'general' || p === 'commanders' || p === 'memoryless' || p === 'skip-spread';
 const mode = (p: Player): GeneralMode => (offline(p) ? 'command-rules' : (p as GeneralMode));
-function control(seats: Player[], learned?: Council): Council | undefined {
+export function control(seats: Player[], learned?: Council): Council | undefined {
   if (seats.includes('neural-v2')) {
     assert(!seats.some(offline) && !learned, 'Deployed v2 must run without controller injection');
     return;

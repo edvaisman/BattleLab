@@ -2,6 +2,7 @@
  * Compare at equal ticks, not raw replay hashes (which include array ordinals). */
 import assert from 'node:assert/strict';
 import { BattleSimulation } from '@battlelab/simulation-core';
+import type { Council } from '../../packages/simulation-core/src/v3/chain/review.js';
 import type { ScenarioV1 } from '@battlelab/scenario-schema';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 
@@ -9,13 +10,15 @@ export function listing(
   s: ScenarioV1,
   limit = s.mission!.seconds * 20,
   observeReview?: (a: BattleSimulation, b: BattleSimulation) => void,
+  observers?: readonly { policy: Council; before?: (w: BattleSimulation) => void }[],
 ) {
   const t = structuredClone(s);
   t.formations.sort((a, b) => b.armyId - a.armyId);
   const x = structuredClone(s);
   x.formations.sort((a, b) => a.armyId - b.armyId);
-  const a = new BattleSimulation(x, false),
-    b = new BattleSimulation(t, false);
+  if (observers) assert.equal(observers.length, 2);
+  const a = new BattleSimulation(x, false, undefined, undefined, observers?.[0].policy),
+    b = new BattleSimulation(t, false, undefined, undefined, observers?.[1].policy);
   const pairs = a.formations.map((f) => {
     const g = b.formations.find((y) => y.id === f.id)!;
     const view = (w: BattleSimulation, i: number) =>
@@ -57,6 +60,10 @@ export function listing(
   compareBodies(0);
   let reviews = 0;
   while (a.winnerArmyId < 0 && b.winnerArmyId < 0 && a.tick < limit) {
+    if (observers && a.tick % 100 === 19) {
+      observers[0].before?.(a);
+      observers[1].before?.(b);
+    }
     a.step();
     b.step();
     const tick = a.tick;

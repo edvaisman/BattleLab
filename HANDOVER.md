@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## Hold missions · simultaneous recovery test · 18 December 2026
+
+The first additional offline control on Equal Relay found a second listing dependency. On 31000000 with Fair attacking, a scripted General and trained commanders, side1_3 re-forms at tick 1224. When listed first it interrupts side0_4 one tick earlier. The defence wins at 224.60 or 239.75 seconds. This is a different team from the dual-network player below.
+
+Keep `profiles-v4` as the default. Explicit `profiles-v6` uses v4 movement and one set of active enemies throughout each recovery step. Both runs now finish at 224.60 s. No additional sight, model change or v5 stationary defence. Run `node --import tsx tools/profiles/rally-order.ts --recovery-race` for the boundary, `field-roles-cli.ts` for the full comparisons and `field-order-links.ts --rally` for the six new player controls. The scripted General plus trained commanders is a diagnostic combination. Never label it as a playable mode.
+
 ## Recheck the hold missions · 18 December 2026
 
 On [the matchup build](benchmarks/v3/profiles/README.md#does-the-order-of-listing-the-armies-change-the-winner) all 192 starts against Fair reached the same outcome under both orders of listing the armies. Listing the attackers first had previously flipped an Equal Relay win. The original engine and its replays are preserved. This check changes no game code. The older Ridge with outriders and the two Relay setups are strongly biased by starting side. On the 250-rider attacks the starting plan won all 40 games for Fair without a single accepted revision. Treat these as execution checks only.

@@ -1,4 +1,4 @@
-import { RALLY_RULES_REVISION, type Mission } from '@battlelab/scenario-schema';
+import { RALLY_FIELD, RALLY_RULES_REVISION, type Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import {
   LifecycleState,
@@ -206,10 +206,11 @@ export function findRallyPoint(
   );
 }
 
-function nearestActiveEnemyDistance(w: BattleSimulation, f: Group): number {
+function nearestActiveEnemyDistance(w: BattleSimulation, f: Group, active?: readonly boolean[]): number {
   let best = Infinity;
   for (const other of w.formations) {
-    if (other.armyId === f.armyId || !other.aliveCount || other.isRouting) continue;
+    if (other.armyId === f.armyId) continue;
+    if (active ? !active[other.index] : !other.aliveCount || other.isRouting) continue;
     const d = distance2(other.centroidX - f.centroidX, other.centroidZ - f.centroidZ);
     if (d < best) best = d;
   }
@@ -400,6 +401,14 @@ function reassignRejoinedGroup(w: BattleSimulation, s: MissionState, m: Mission,
 export function stepRally(w: BattleSimulation, m: Mission, s: MissionState): void {
   if (!rallyEnabled(m) || w.winnerArmyId >= 0) return;
 
+  // Reforming can turn a routing enemy into an active threat within this loop.
+  // On the new field a change takes effect for both armies on the next tick.
+  // No positions, targets or hidden information are added to command views.
+  const active =
+    m.commandRules === RALLY_FIELD &&
+    s.groups.some((g) => g.rally?.phase === 'retreating' || g.rally?.phase === 'recovering')
+      ? w.formations.map((other) => other.aliveCount > 0 && !other.isRouting)
+      : undefined;
   for (const f of w.formations) {
     const g = s.groups[f.index];
     const r = g.rally;
@@ -426,7 +435,7 @@ export function stepRally(w: BattleSimulation, m: Mission, s: MissionState): voi
 
     const elapsed = w.tick - r.brokenAt;
     const pressured = g.pressureUntil > w.tick;
-    const enemyGap = nearestActiveEnemyDistance(w, f);
+    const enemyGap = nearestActiveEnemyDistance(w, f, active);
 
     if (r.phase === 'retreating') {
       if (elapsed >= RETREAT_TIMEOUT_TICKS) {

@@ -238,7 +238,17 @@ export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as cons
 export const PROFILE_RULES = 'profiles-v4';
 // Separate motion experiment based on v2. Keep the exact rules for its replays.
 export const MOTION_RULES = 'profiles-motion-v1';
-export type ProfileRules = 'profiles-v1' | 'profiles-v2' | 'profiles-v3' | typeof PROFILE_RULES | 'profiles-v5' | typeof MOTION_RULES;
+// Opt-in v4 derivative. During simultaneous recovery both sides see the
+// same active groups for the whole rally step. No stationary v5 response.
+export const RALLY_FIELD = 'profiles-v6';
+export type ProfileRules =
+  | 'profiles-v1'
+  | 'profiles-v2'
+  | 'profiles-v3'
+  | typeof PROFILE_RULES
+  | 'profiles-v5'
+  | typeof RALLY_FIELD
+  | typeof MOTION_RULES;
 export function isProfileRules(value: unknown): value is ProfileRules {
   return value === 'profiles-v1' || revisedProfileField(value);
 }
@@ -252,7 +262,7 @@ export function tracksFormationProgress(value: unknown) {
   return value === MOTION_RULES || usesLocalRelief(value);
 }
 export function usesLocalRelief(value: unknown) {
-  return value === 'profiles-v4' || usesLocalDefence(value);
+  return value === 'profiles-v4' || value === RALLY_FIELD || usesLocalDefence(value);
 }
 export function usesLocalDefence(value: unknown) {
   return value === 'profiles-v5';

@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium, webkit } from 'playwright';
 import { BattleSimulation, digestState } from '@battlelab/simulation-core';
-import { PROFILE_MODES } from '@battlelab/scenario-schema';
+import { PROFILE_MODES, PROFILE_RULES, RALLY_FIELD } from '@battlelab/scenario-schema';
 import { readLaunch } from '../../apps/web/src/missionLinks.js';
 import { mapOrder } from '../../apps/web/src/command/commandTree.js';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
@@ -100,6 +100,8 @@ async function inspect(engine, browser, mobile, offline, hold) {
     if (hold) {
       assert(launch.origin === origin && launch.pathname === '/matchups.html' && field?.mission);
       assert.equal(hold.seed, 31000000);
+      assert.equal(hold.field ?? PROFILE_RULES, flags.has('--rally') ? RALLY_FIELD : PROFILE_RULES);
+      assert.equal(field.mission.commandRules, hold.field ?? PROFILE_RULES);
       await p.goto(url + launch.search + suffix);
       await p.waitForSelector('#live-map-dialog[open]');
       await p.waitForFunction(
@@ -195,7 +197,7 @@ async function inspect(engine, browser, mobile, offline, hold) {
     assert.equal(+(await p.inputValue('#rewind-slider')), tick);
     const saved = await checkpoint(p, tick);
     assert.equal(saved.scenario.seed, hold?.seed ?? 8952000);
-    assert.equal(saved.scenario.mission.commandRules, 'profiles-v4');
+    assert.equal(saved.scenario.mission.commandRules, hold?.field ?? PROFILE_RULES);
     assert.deepEqual(saved.scenario.mission.generals, opts);
     const mem = saved.snapshot.mission.generalDecision.sides[side];
     assert.equal(mem.neuralFallback, false);
@@ -233,6 +235,7 @@ async function inspect(engine, browser, mobile, offline, hold) {
         backend,
         transport: rawFile ? 'file' : 'http',
         seed: saved.scenario.seed,
+        ...(hold?.field ? { field: hold.field } : {}),
         digest: saved.digest,
         restored: true,
         people: sim.agentCount,
