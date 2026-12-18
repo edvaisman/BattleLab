@@ -1,0 +1,745 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "gate": "G1_LEGACY_INVARIANCE",
+      "pass": true,
+      "detail": "profiles-v4 tick-1800 digest=94724280d21a2ad0 (expected 94724280d21a2ad0)"
+    },
+    {
+      "gate": "G2_RESUME_DETERMINISM",
+      "pass": true,
+      "detail": "Ridge=PASS, MixedCrossing=PASS"
+    },
+    {
+      "gate": "G3_RELIEF_SAFETY_AND_LIFT",
+      "pass": true,
+      "detail": "completed 1->4, coverageGaps=0"
+    },
+    {
+      "gate": "G4_GUARD_AND_FLANK_LIFT",
+      "pass": true,
+      "detail": "gcSwitches 604->340 (-44%), flankTurns 7->17"
+    },
+    {
+      "gate": "G5_TRANSFER_6_PARITY",
+      "pass": true,
+      "detail": "sameWin=6/6, gaps=0, crossingWardenKills=73->79 | v3_mixed_crossing(18110000_daring-v1_disciplined-v1): win 1->1, wKills 18->21, gc 75->49 ; v3_mixed_crossing(18110001_daring-v1_disciplined-v1): win 1->1, wKills 55->58, gc 56->43 ; v3_banner_250(18120000_maneuvering-v1_disciplined-v1): win 0->0, wKills 0->0, gc 0->0 ; v3_banner_250(18120001_maneuvering-v1_disciplined-v1): win 0->0, wKills 0->0, gc 0->0 ; v3_banner_1000(18130000_maneuvering-v1_disciplined-v1): win 0->0, wKills 0->0, gc 0->0 ; v3_banner_1000(18130001_maneuvering-v1_disciplined-v1): win 0->0, wKills 0->0, gc 0->0"
+    },
+    {
+      "gate": "G6_V4_BIOME_TRANSFER",
+      "pass": true,
+      "detail": "WoodedValley(errs=0, resume=true, win=1->1, gc=187->110, wKills=31->35, gaps=0) ; OpenSteppe(errs=0, resume=true, win=1->1, gc=93->87, wKills=36->49, gaps=0)"
+    },
+    {
+      "gate": "G7_PHYSICAL_WITHDRAWAL",
+      "pass": true,
+      "detail": "Shielded intervals averaging at least 1 m=69, unshielded intervals while panels rest=17"
+    }
+  ],
+  "cases": [
+    {
+      "id": "v3_contested_ridge",
+      "seed": 18100000,
+      "generals": [
+        "maneuvering-v1",
+        "balanced-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 0,
+      "tick": 6053,
+      "alive": 1220,
+      "kills": 1780,
+      "wardenKills": 41,
+      "gcSwitches": 161,
+      "reliefOffered": 2,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 2,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "573b7d757c878122"
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 18100000,
+      "generals": [
+        "maneuvering-v1",
+        "balanced-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 1,
+      "tick": 5213,
+      "alive": 1307,
+      "kills": 1693,
+      "wardenKills": 60,
+      "gcSwitches": 70,
+      "reliefOffered": 1,
+      "reliefCompleted": 1,
+      "coverageGaps": 0,
+      "flankTurns": 3,
+      "guardRuns": 18,
+      "guardsMoved": 4,
+      "restRuns": 10,
+      "restsMoved": 1,
+      "examples": [
+        {
+          "formation": "side1_2",
+          "order": "guard",
+          "from": 1952,
+          "to": 1999,
+          "people": 93,
+          "meanMetres": 1.004268519385547
+        },
+        {
+          "formation": "side1_3",
+          "order": "join",
+          "from": 2323,
+          "to": 2351,
+          "people": 133,
+          "meanMetres": 1.0028004005266855
+        }
+      ],
+      "digest": "163b1d3429c85c65"
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 18100000,
+      "generals": [
+        "daring-v1",
+        "balanced-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 0,
+      "tick": 6677,
+      "alive": 1093,
+      "kills": 1907,
+      "wardenKills": 61,
+      "gcSwitches": 179,
+      "reliefOffered": 2,
+      "reliefCompleted": 1,
+      "coverageGaps": 0,
+      "flankTurns": 1,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "cfb4fcf7ed985c26"
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 18100000,
+      "generals": [
+        "daring-v1",
+        "balanced-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 0,
+      "tick": 5607,
+      "alive": 1201,
+      "kills": 1760,
+      "wardenKills": 44,
+      "gcSwitches": 76,
+      "reliefOffered": 1,
+      "reliefCompleted": 1,
+      "coverageGaps": 0,
+      "flankTurns": 2,
+      "guardRuns": 22,
+      "guardsMoved": 10,
+      "restRuns": 11,
+      "restsMoved": 3,
+      "examples": [
+        {
+          "formation": "side1_2",
+          "order": "guard",
+          "from": 1232,
+          "to": 1260,
+          "people": 144,
+          "meanMetres": 1.0330544407966449
+        },
+        {
+          "formation": "side1_2",
+          "order": "join",
+          "from": 1292,
+          "to": 1315,
+          "people": 133,
+          "meanMetres": 1.0170201024273398
+        }
+      ],
+      "digest": "5af93edee09754cf"
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 18100000,
+      "generals": [
+        "disciplined-v1",
+        "economical-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 1,
+      "tick": 4077,
+      "alive": 1624,
+      "kills": 1376,
+      "wardenKills": 18,
+      "gcSwitches": 108,
+      "reliefOffered": 0,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 3,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "e36eba7f55c87c6f"
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 18100000,
+      "generals": [
+        "disciplined-v1",
+        "economical-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 0,
+      "tick": 4905,
+      "alive": 1338,
+      "kills": 1662,
+      "wardenKills": 30,
+      "gcSwitches": 112,
+      "reliefOffered": 0,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 4,
+      "guardRuns": 31,
+      "guardsMoved": 17,
+      "restRuns": 20,
+      "restsMoved": 0,
+      "examples": [
+        {
+          "formation": "side0_2",
+          "order": "guard",
+          "from": 1272,
+          "to": 1300,
+          "people": 135,
+          "meanMetres": 1.0253553869156005
+        }
+      ],
+      "digest": "5bf74c36dd222e68"
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 18100000,
+      "generals": [
+        "balanced-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 1,
+      "tick": 6280,
+      "alive": 1284,
+      "kills": 1716,
+      "wardenKills": 36,
+      "gcSwitches": 156,
+      "reliefOffered": 2,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 1,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "7839261a6c6bdf25"
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 18100000,
+      "generals": [
+        "balanced-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 1,
+      "tick": 5264,
+      "alive": 1252,
+      "kills": 1748,
+      "wardenKills": 28,
+      "gcSwitches": 82,
+      "reliefOffered": 2,
+      "reliefCompleted": 2,
+      "coverageGaps": 0,
+      "flankTurns": 8,
+      "guardRuns": 29,
+      "guardsMoved": 14,
+      "restRuns": 18,
+      "restsMoved": 4,
+      "examples": [
+        {
+          "formation": "side1_2",
+          "order": "guard",
+          "from": 1272,
+          "to": 1297,
+          "people": 140,
+          "meanMetres": 1.0183212738786642
+        },
+        {
+          "formation": "side1_2",
+          "order": "join",
+          "from": 1332,
+          "to": 1361,
+          "people": 138,
+          "meanMetres": 1.0014129095525928
+        }
+      ],
+      "digest": "1bde4edb25880095"
+    },
+    {
+      "id": "v3_mixed_crossing",
+      "seed": 18110000,
+      "generals": [
+        "daring-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 1,
+      "tick": 3188,
+      "alive": 1742,
+      "kills": 1188,
+      "wardenKills": 18,
+      "gcSwitches": 75,
+      "reliefOffered": 0,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "a03bb83464039e7c"
+    },
+    {
+      "id": "v3_mixed_crossing",
+      "seed": 18110000,
+      "generals": [
+        "daring-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 1,
+      "tick": 3188,
+      "alive": 1755,
+      "kills": 1175,
+      "wardenKills": 21,
+      "gcSwitches": 49,
+      "reliefOffered": 0,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 3,
+      "guardsMoved": 2,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [
+        {
+          "formation": "side0_2",
+          "order": "guard",
+          "from": 2462,
+          "to": 2485,
+          "people": 39,
+          "meanMetres": 1.0018128048952808
+        }
+      ],
+      "digest": "844d3302034320a7"
+    },
+    {
+      "id": "v3_mixed_crossing",
+      "seed": 18110001,
+      "generals": [
+        "daring-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 1,
+      "tick": 3188,
+      "alive": 1894,
+      "kills": 1106,
+      "wardenKills": 55,
+      "gcSwitches": 56,
+      "reliefOffered": 0,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "df175934baebfdd0"
+    },
+    {
+      "id": "v3_mixed_crossing",
+      "seed": 18110001,
+      "generals": [
+        "daring-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 1,
+      "tick": 3188,
+      "alive": 1914,
+      "kills": 1086,
+      "wardenKills": 58,
+      "gcSwitches": 43,
+      "reliefOffered": 0,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 2,
+      "guardsMoved": 0,
+      "restRuns": 2,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "b68c3438cc6c58b8"
+    },
+    {
+      "id": "v3_banner_250",
+      "seed": 18120000,
+      "generals": [
+        "maneuvering-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 0,
+      "tick": 2004,
+      "alive": 166,
+      "kills": 124,
+      "wardenKills": 0,
+      "gcSwitches": 0,
+      "reliefOffered": 0,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "d1e5f47c4127453d"
+    },
+    {
+      "id": "v3_banner_250",
+      "seed": 18120000,
+      "generals": [
+        "maneuvering-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 0,
+      "tick": 2223,
+      "alive": 159,
+      "kills": 131,
+      "wardenKills": 0,
+      "gcSwitches": 0,
+      "reliefOffered": 2,
+      "reliefCompleted": 2,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "49afce2c41feb021"
+    },
+    {
+      "id": "v3_banner_250",
+      "seed": 18120001,
+      "generals": [
+        "maneuvering-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 0,
+      "tick": 1929,
+      "alive": 177,
+      "kills": 113,
+      "wardenKills": 0,
+      "gcSwitches": 0,
+      "reliefOffered": 2,
+      "reliefCompleted": 2,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "546b8965d70a8035"
+    },
+    {
+      "id": "v3_banner_250",
+      "seed": 18120001,
+      "generals": [
+        "maneuvering-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 0,
+      "tick": 1902,
+      "alive": 177,
+      "kills": 113,
+      "wardenKills": 0,
+      "gcSwitches": 0,
+      "reliefOffered": 1,
+      "reliefCompleted": 1,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "42d19c5e044e18e5"
+    },
+    {
+      "id": "v3_banner_1000",
+      "seed": 18130000,
+      "generals": [
+        "maneuvering-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 0,
+      "tick": 1123,
+      "alive": 995,
+      "kills": 45,
+      "wardenKills": 0,
+      "gcSwitches": 0,
+      "reliefOffered": 0,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "17b7fc38b9dc3c12"
+    },
+    {
+      "id": "v3_banner_1000",
+      "seed": 18130000,
+      "generals": [
+        "maneuvering-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 0,
+      "tick": 1123,
+      "alive": 995,
+      "kills": 45,
+      "wardenKills": 0,
+      "gcSwitches": 0,
+      "reliefOffered": 0,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "13130cac1fe05891"
+    },
+    {
+      "id": "v3_banner_1000",
+      "seed": 18130001,
+      "generals": [
+        "maneuvering-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 0,
+      "tick": 1124,
+      "alive": 990,
+      "kills": 50,
+      "wardenKills": 0,
+      "gcSwitches": 0,
+      "reliefOffered": 0,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "c59149f4d9ad5774"
+    },
+    {
+      "id": "v3_banner_1000",
+      "seed": 18130001,
+      "generals": [
+        "maneuvering-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 0,
+      "tick": 1124,
+      "alive": 990,
+      "kills": 50,
+      "wardenKills": 0,
+      "gcSwitches": 0,
+      "reliefOffered": 0,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 0,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "da812e50a3163466"
+    },
+    {
+      "id": "v4_wooded_valley",
+      "seed": 18120000,
+      "generals": [
+        "daring-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 1,
+      "tick": 6579,
+      "alive": 1080,
+      "kills": 1920,
+      "wardenKills": 31,
+      "gcSwitches": 187,
+      "reliefOffered": 1,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 5,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "c1cbccfa7be3c88a"
+    },
+    {
+      "id": "v4_wooded_valley",
+      "seed": 18120000,
+      "generals": [
+        "daring-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 1,
+      "tick": 5938,
+      "alive": 1407,
+      "kills": 1593,
+      "wardenKills": 35,
+      "gcSwitches": 110,
+      "reliefOffered": 5,
+      "reliefCompleted": 1,
+      "coverageGaps": 0,
+      "flankTurns": 4,
+      "guardRuns": 25,
+      "guardsMoved": 15,
+      "restRuns": 13,
+      "restsMoved": 5,
+      "examples": [
+        {
+          "formation": "side0_2",
+          "order": "guard",
+          "from": 1192,
+          "to": 1224,
+          "people": 152,
+          "meanMetres": 1.0326342912464355
+        },
+        {
+          "formation": "side0_2",
+          "order": "join",
+          "from": 1252,
+          "to": 1275,
+          "people": 148,
+          "meanMetres": 1.0162449950952195
+        }
+      ],
+      "digest": "b9f64fc7baba107f"
+    },
+    {
+      "id": "v4_open_steppe",
+      "seed": 18130000,
+      "generals": [
+        "daring-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v4",
+      "win": 1,
+      "tick": 4549,
+      "alive": 1496,
+      "kills": 1504,
+      "wardenKills": 36,
+      "gcSwitches": 93,
+      "reliefOffered": 2,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 3,
+      "guardRuns": 0,
+      "guardsMoved": 0,
+      "restRuns": 0,
+      "restsMoved": 0,
+      "examples": [],
+      "digest": "bc68809c44809492"
+    },
+    {
+      "id": "v4_open_steppe",
+      "seed": 18130000,
+      "generals": [
+        "daring-v1",
+        "disciplined-v1"
+      ],
+      "field": "profiles-v8",
+      "win": 1,
+      "tick": 5869,
+      "alive": 1137,
+      "kills": 1863,
+      "wardenKills": 49,
+      "gcSwitches": 87,
+      "reliefOffered": 2,
+      "reliefCompleted": 0,
+      "coverageGaps": 0,
+      "flankTurns": 5,
+      "guardRuns": 24,
+      "guardsMoved": 7,
+      "restRuns": 15,
+      "restsMoved": 4,
+      "examples": [
+        {
+          "formation": "side0_2",
+          "order": "guard",
+          "from": 1412,
+          "to": 1455,
+          "people": 117,
+          "meanMetres": 1.0020156049956381
+        },
+        {
+          "formation": "side0_1",
+          "order": "join",
+          "from": 1621,
+          "to": 1647,
+          "people": 150,
+          "meanMetres": 1.0217410205507498
+        }
+      ],
+      "digest": "c5bdaaaa7c993b2f"
+    }
+  ]
+}

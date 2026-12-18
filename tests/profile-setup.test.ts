@@ -16,7 +16,7 @@ import { readLaunch, presetLink } from '../apps/web/src/missionLinks.js';
 import { play } from '../tools/profiles/trace.js';
 
 describe('Profile setups', () => {
-  it('recovers the same four authored games through launcher, preset link and headless runner', async () => {
+  it('recovers all six authored games through launcher, preset link and headless runner', async () => {
     for (const { id } of profileBoards) {
       const authored = profileGame(id)!;
       const setup = newGame(boards.find((a) => a.id === id)!, ['default', 'default'], 'authored');
@@ -37,8 +37,8 @@ describe('Profile setups', () => {
       expect(presetLink('https://example.org/', setup)).toBeNull();
     }
   });
-  it('keeps the same kit and real reserves on both mixed boards, and exactly the same forty on both ladders', () => {
-    const [a, b, c, d] = profileBoards.map((board) => profileGame(board.id)!);
+  it('keeps the same kit and real reserves on all mixed boards, and exactly the same forty on both ladders', () => {
+    const [a, b, c, d, e, f] = profileBoards.map((board) => profileGame(board.id)!);
     const basis = (f: (typeof a.formations)[number]) => [
       f.count,
       f.duty,
@@ -47,7 +47,7 @@ describe('Profile setups', () => {
       f.x,
       Math.abs(f.z),
     ];
-    for (const s of [a, b]) {
+    for (const s of [a, b, e, f]) {
       const sides = [0, 1].map((i) => s.formations.filter((f) => f.armyId === i));
       expect(sides[0].map(basis)).toEqual(sides[1].map(basis));
       for (const units of sides) {

@@ -10,6 +10,7 @@ import { approachCost, needsRoom, stageEntrance } from './courtyard.js';
 import { assignedBridge, crowded, hasNearbyReturnee, riverFront } from './traffic.js';
 import { coverVacancy, specialist, seekSpace, reviewSpace } from './roles.js';
 import { recoveryHeading } from './alignment.js';
+import { isCavalryCanterAllowed } from './cavalryCycle.js';
 import { squareAmount } from './shape.js';
 import { distance2, heading } from './numeric.js';
 import { PLAZA_ORDERS, UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
@@ -799,7 +800,9 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
         ? base.sprintSpeed
         : order === 'leave' && g.rally?.phase === 'recovering'
           ? base.speed * 0.45
-          : order === 'leave' && f.avgStamina > 0.25
+          : (order === 'leave' ||
+                (order === 'recover' && isCavalryCanterAllowed(w) && p.role === 'warden' && g.riding)) &&
+              f.avgStamina > 0.25
             ? Math.min(base.sprintSpeed, base.speed * 1.22)
             : base.speed;
   let leash = clamp(1 - route.mismatch / Math.max(10, Math.min(f.depth + 6, 25)), 0.22, 1);

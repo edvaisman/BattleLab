@@ -1,0 +1,263 @@
+{
+  "id": "v4_wooded_valley",
+  "seed": 18120000,
+  "field": "profiles-v8",
+  "saveAt": 1200,
+  "limit": 2620,
+  "attack": {
+    "tick": 520,
+    "formation": "side0_2",
+    "plan": [
+      "press",
+      1,
+      []
+    ],
+    "order": {
+      "i": 1,
+      "role": "block",
+      "slot": 1,
+      "duty": "press",
+      "tactic": "drive",
+      "task": "secure",
+      "method": "push",
+      "mate": -1,
+      "target": [
+        -4.551111111111111,
+        -16
+      ],
+      "reason": "Center · Advance on the objective",
+      "inside": 189
+    },
+    "action": {
+      "tick": 520,
+      "i": 1,
+      "side": 0,
+      "inside": 189,
+      "x": -4.380771816875786,
+      "z": 56.631048107147215,
+      "initial": 200,
+      "stock": 0,
+      "kills": 0,
+      "contacts": 0,
+      "end": 2320,
+      "stop": "superseded",
+      "delta": 46.315516362904134,
+      "fired": 0,
+      "gains": 0,
+      "lost": 84,
+      "moved": 530,
+      "engaged": 1018
+    }
+  },
+  "reply": {
+    "tick": 1320,
+    "formation": "side1_5",
+    "report": {
+      "observed": 1272,
+      "received": 1300,
+      "source": 11,
+      "engaged": true,
+      "x": -8.32,
+      "z": 10.49,
+      "role": "unknown",
+      "flag": 1
+    },
+    "plan": [
+      "protect",
+      1,
+      []
+    ],
+    "withoutSight": [
+      "continue",
+      -1,
+      []
+    ],
+    "order": {
+      "i": 14,
+      "role": "relay",
+      "slot": 1,
+      "duty": "protect",
+      "tactic": "near",
+      "task": "support",
+      "method": "cover",
+      "mate": 11,
+      "target": [
+        7.04,
+        -48.64
+      ],
+      "reason": "Center · Cover from behind the line",
+      "inside": 150
+    },
+    "action": {
+      "tick": 1320,
+      "i": 14,
+      "side": 1,
+      "inside": 150,
+      "x": 6.8840112026035785,
+      "z": -24.986608734130858,
+      "initial": 150,
+      "stock": 1706,
+      "kills": 66,
+      "contacts": 0,
+      "end": 2520,
+      "stop": "superseded",
+      "delta": 11.20972269705128,
+      "fired": 1654,
+      "gains": 150,
+      "lost": 36,
+      "engaged": 1321,
+      "moved": 1335
+    }
+  },
+  "answer": {
+    "tick": 2220,
+    "formation": "side0_5",
+    "report": {
+      "observed": 2192,
+      "received": 2220,
+      "source": 1,
+      "engaged": true,
+      "x": 2.71,
+      "z": -14.08,
+      "role": "unknown",
+      "flag": 14
+    },
+    "plan": [
+      "protect",
+      1,
+      []
+    ],
+    "withoutSight": [
+      "press",
+      0,
+      []
+    ],
+    "order": {
+      "i": 4,
+      "role": "relay",
+      "slot": 1,
+      "duty": "protect",
+      "tactic": "near",
+      "task": "support",
+      "method": "cover",
+      "mate": 1,
+      "target": [
+        7.04,
+        48.64
+      ],
+      "reason": "Center · Cover from behind the line",
+      "inside": 119
+    },
+    "action": {
+      "tick": 2220,
+      "i": 4,
+      "side": 0,
+      "inside": 119,
+      "x": -7.580649975922053,
+      "z": 14.27722278863442,
+      "initial": 119,
+      "stock": 699,
+      "kills": 147,
+      "contacts": 127,
+      "end": 2620,
+      "stop": "superseded",
+      "delta": 7.0024537024025015,
+      "fired": 307,
+      "gains": 32,
+      "lost": 2,
+      "engaged": 2221,
+      "moved": 2255
+    }
+  },
+  "finalDigest": "d40aee3ac7654512",
+  "living": [
+    1076,
+    1132
+  ],
+  "noReply": {
+    "omit": {
+      "tick": 1320,
+      "side": 1,
+      "i": 14
+    },
+    "commonThrough": 1319,
+    "digest": "e1fcf101c44b20ce",
+    "motion": 1325,
+    "metre": 1335,
+    "fire": 1322,
+    "losses": 1367,
+    "at111s": {
+      "contact": {
+        "observed": 2191,
+        "received": 2220,
+        "source": 0,
+        "engaged": true,
+        "x": -59.62,
+        "z": -18.75,
+        "role": "unknown",
+        "flag": 10
+      },
+      "plan": [
+        "protect",
+        2,
+        []
+      ],
+      "orders": [
+        [
+          "side0_2",
+          "sweep"
+        ],
+        [
+          "side0_3",
+          "brace"
+        ]
+      ]
+    },
+    "finalDigest": "50a3ade063156ca1",
+    "living": [
+      1071,
+      1145
+    ]
+  },
+  "noCounter": {
+    "omit": {
+      "tick": 2220,
+      "side": 0,
+      "i": 4
+    },
+    "commonThrough": 2219,
+    "digest": "571269703c22a9c7",
+    "motion": 2225,
+    "metre": 2250,
+    "fire": 2220,
+    "losses": 2228,
+    "at111s": {
+      "contact": {
+        "observed": 2192,
+        "received": 2220,
+        "source": 1,
+        "engaged": true,
+        "x": 2.71,
+        "z": -14.08,
+        "role": "unknown",
+        "flag": 14
+      },
+      "plan": [
+        "protect",
+        1,
+        []
+      ],
+      "orders": [
+        [
+          "side0_6",
+          "screen"
+        ]
+      ]
+    },
+    "finalDigest": "8a3186a92d724e88",
+    "living": [
+      1069,
+      1127
+    ]
+  }
+}

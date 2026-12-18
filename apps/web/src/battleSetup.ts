@@ -1,4 +1,5 @@
 import {
+  FIELD_RULES,
   profileBoards,
   profileGame,
   canAccumulate,
@@ -19,11 +20,15 @@ import {
   type UnitTypeId,
 } from '@battlelab/scenario-schema';
 import { blockAt, districtBlocks } from '@battlelab/terrain';
+import { fieldRelease } from './storageKey.js';
 import { extraGame, extraGames } from './extraGames.js';
 
 /** The short menu is deliberately independent of registry size. Every item
  * in the archive and every quick pick resolves through the same loader. */
-export const quickPicks = ['v3_contested_ridge', 'v3_bellstone', 'v3_grand', 'v3_ridge', 'v3_district'] as const;
+export const firstBoard = fieldRelease ? 'v4_wooded_valley' : 'v3_contested_ridge';
+export const quickPicks = fieldRelease
+  ? (['v4_wooded_valley', 'v4_open_steppe', 'v3_contested_ridge', 'v3_mixed_crossing', 'v3_district'] as const)
+  : ['v3_contested_ridge', 'v3_bellstone', 'v3_grand', 'v3_ridge', 'v3_district'] as const;
 export const catalog = [
   ...profileBoards.map(c=>({...c,section:'BattleLab'})),
   ...missionCards.map((c) => ({ id: 'v3_' + c.id, name: c.name, section: 'BattleLab', detail: c.era })),
@@ -47,7 +52,12 @@ export const catalog = [
  * and recovery read the exact authored setup through their own decoders. */
 export function loadGame(id: string) {
   const authored = profileGame(id);
-  if (authored) return authored;
+  if (authored) {
+    // Fresh menu games use this release. Old links, replay files and recovered
+    // games have their own decoders and retain the rules they were made with.
+    if (fieldRelease) authored.mission!.commandRules = FIELD_RULES;
+    return authored;
+  }
   const key = id.slice(3);
   const game =
     id.startsWith('v3_') && isMissionId(key)

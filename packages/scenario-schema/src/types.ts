@@ -233,7 +233,10 @@ export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as cons
 /** Replay IDs are immutable. v1 used file-order schedules outside the Ridge,
  * v2 fixed army order, v3 fixed recovery. v4 adds movement review and relief.
  * v5 records the stationary defence experiment. It remains playable by ID.
- * New games retain v4 after the fixed-start tests showed higher losses in v5.
+ * v6 synchronizes rally decisions. v7 adds moving withdrawal, guard discipline,
+ * relief handovers, cavalry cycling and flanking to that synchronized field.
+ * v8 retains v7 on dry ground and prevents a shield line from backing into water.
+ * PROFILE_RULES is the frozen baseline for existing scenarios and links.
  * Names and historical aliases are presentation only. */
 export const PROFILE_RULES = 'profiles-v4';
 // Separate motion experiment based on v2. Keep the exact rules for its replays.
@@ -241,6 +244,11 @@ export const MOTION_RULES = 'profiles-motion-v1';
 // Opt-in v4 derivative. During simultaneous recovery both sides see the
 // same active groups for the whole rally step. No stationary v5 response.
 export const RALLY_FIELD = 'profiles-v6';
+export const FIRST_FIELD = 'profiles-v7';
+export const FIELD_RULES = 'profiles-v8';
+export function usesFieldTactics(value: unknown) {
+  return value === FIRST_FIELD || value === FIELD_RULES;
+}
 export type ProfileRules =
   | 'profiles-v1'
   | 'profiles-v2'
@@ -248,6 +256,8 @@ export type ProfileRules =
   | typeof PROFILE_RULES
   | 'profiles-v5'
   | typeof RALLY_FIELD
+  | typeof FIRST_FIELD
+  | typeof FIELD_RULES
   | typeof MOTION_RULES;
 export function isProfileRules(value: unknown): value is ProfileRules {
   return value === 'profiles-v1' || revisedProfileField(value);
@@ -265,7 +275,7 @@ export function usesLocalRelief(value: unknown) {
   return value === 'profiles-v4' || value === RALLY_FIELD || usesLocalDefence(value);
 }
 export function usesLocalDefence(value: unknown) {
-  return value === 'profiles-v5';
+  return value === 'profiles-v5' || usesFieldTactics(value);
 }
 export function usesArmyOrder(m?: Mission) {
   return !!m?.scoring || revisedProfileField(m?.commandRules);

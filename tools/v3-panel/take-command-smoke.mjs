@@ -4,10 +4,11 @@ import { strict as assert } from 'node:assert';
 import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
 
+const field = process.argv.includes('--field');
 const port = 4212;
 const server = await preview({
   configFile: false,
-  root: 'apps/web',
+  root: process.env.BATTLELAB_STATIC_ROOT || 'apps/web',
   base: '/',
   preview: { host: '127.0.0.1', port, strictPort: true },
 });
@@ -50,6 +51,9 @@ async function exercise(browser, local) {
               resolve(
                 c && {
                   ui: c.ui,
+                  setup: c.scenario.id,
+                  field: c.scenario.mission.commandRules,
+                  vision: c.snapshot.mission.generalDecision?.sides.map((d) => d.vision),
                   tick: c.snapshot.tick,
                   orders: c.scenario.mission.orders,
                   score: c.snapshot.mission.score.present,
@@ -85,7 +89,8 @@ async function exercise(browser, local) {
     );
     assert.equal(await page.inputValue('#cmd-side'), 'play-1');
     assert.equal(await page.isEnabled('#cmd-side'), true);
-    assert.match(await page.textContent('#cmd-plans'), /Reports only/);
+    // A named profile displays its alias. Check actual access in the save below.
+    assert.match(await page.textContent('#cmd-plans'), field ? /Daring · Alexander/ : /Reports only/);
     await tap('#cmd-add');
     await tap('#cmd-groups button:nth-child(2)');
     const selected = () => page.locator('#cmd-groups [aria-pressed=true]').count();
@@ -140,6 +145,11 @@ async function exercise(browser, local) {
       await page.evaluate(() => new Promise(requestAnimationFrame));
     } while (Date.now() < until);
     assert.equal(saved?.tick, start + 1, 'saved the stepped tick on pagehide');
+    if (field) {
+      assert.equal(saved.setup, 'v4_wooded_valley');
+      assert.equal(saved.field, 'profiles-v8');
+      assert.deepEqual(saved.vision, ['fair-reports', 'fair-reports']);
+    }
     assert.equal(saved.orders.length, 2);
     assert.deepEqual(
       saved.orders.map((o) => [o.tick, o.order]),

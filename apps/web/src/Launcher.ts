@@ -1,8 +1,9 @@
-import { matchupTrial } from './storageKey.js';
+import { fieldRelease, matchupTrial } from './storageKey.js';
 import { addProfiles, aliasLabel, preferenceHint, setGenerals } from './profileSetup.js';
 import { controlRule, type GeneralMode, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
   boards,
+  firstBoard,
   boardTemplate,
   catalog,
   loadGame,
@@ -95,21 +96,27 @@ export class Launcher {
     private launch: (game: ScenarioV1, action: 'go' | 'edit' | 'load', role: PlayControlMode, showMap: boolean) => void,
     download: (filename: string, body: string, mime: string) => void,
   ) {
+    if (fieldRelease) document.title = 'BattleLab · Valley and Steppe';
     this.dialog.id = 'battle-launcher';
     this.dialog.innerHTML = markup;
     document.body.append(this.dialog);
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;
-    choices('map', new Map(boards.map((b) => [b.id, b.name])));
-    select('map').value = 'v3_contested_ridge';
-    if (matchupTrial) {
-      node('title').textContent = 'Team trial';
+    const list = fieldRelease
+      ? [...boards.filter((b) => b.id.startsWith('v4_')), ...boards.filter((b) => !b.id.startsWith('v4_'))]
+      : boards;
+    choices('map', new Map(list.map((b) => [b.id, b.name])));
+    select('map').value = firstBoard;
+    if (matchupTrial || fieldRelease) {
+      if (matchupTrial) node('title').textContent = 'Team trial';
       const role = select('role');
       role.options[0].textContent = 'Watch map';
       role.append(new Option('Watch 3D', 'watch-3d'));
-      node('approaches').querySelector('summary')!.textContent = 'Team choices and saves';
-      node('approaches').querySelector('small')!.textContent =
-        'Trial saves stay separate. Swap Generals to replay the same start from the other side.';
+      if (matchupTrial) {
+        node('approaches').querySelector('summary')!.textContent = 'Team choices and saves';
+        node('approaches').querySelector('small')!.textContent =
+          'Trial saves stay separate. Swap Generals to replay the same start from the other side.';
+      }
     }
     for (const side of [0,1] as const) {
       const key='general'+side;
@@ -343,7 +350,7 @@ export class Launcher {
       game,
       action,
       action === 'load' || role === 'watch-3d' ? 'watch' : role,
-      matchupTrial && role === 'watch' && action === 'go',
+      (matchupTrial || fieldRelease) && role === 'watch' && action === 'go',
     );
   }
   private browse() {

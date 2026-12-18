@@ -1,4 +1,4 @@
-import { isProfileRules, usesGuardRecovery, usesLocalRelief, usesLocalDefence } from '@battlelab/scenario-schema';
+import { usesFieldTactics, isProfileRules, usesGuardRecovery, usesLocalRelief, usesLocalDefence } from '@battlelab/scenario-schema';
 import { controlWindow, inZone, townQuorum, wardNames } from './objective.js';
 import { screen } from './support.js';
 import { turnLeg } from './turn.js';
@@ -11,6 +11,10 @@ import type { FormationRuntimeState as Group } from '../types.js';
 import { note, type FieldGroup } from './fieldState.js';
 import { distance2, heading, cosine, sine } from './numeric.js';
 import { course } from './course.js';
+import { cavalryBreakClearDistance } from './cavalryCycle.js';
+import { isCoverWithdrawalEnabled, retreatCoverTarget } from './coverWithdrawal.js';
+import { isGuardDisciplineEnabled } from './guardDiscipline.js';
+import { isReliefHandoverEnabled, reliefArrivalSpan } from './reliefHandover.js';
 import { facingContact } from './line.js';
 import { legal, intentLabel, type Proposal, type Observation, type Intent } from './policy.js';
 import type { MissionState } from './state.js';
@@ -128,14 +132,15 @@ export function planTactic(
     // A fixed step toward the home corner compounds on every cycle. On
     // assigned ground, use the previous run's frame and slide back toward
     // the group's post. Keep the original geometry for old replays.
+    const pull = cavalryBreakClearDistance(w);
     let dx = side * 14,
-      dz = home * 19;
+      dz = home * pull;
     if (o.rallyEnabled && m.kind !== 'deathmatch' && v.leg?.intent === 'commit') {
       const sx = sine(v.leg.facing),
         sz = cosine(v.leg.facing);
       const lateral = clamp((a.x - x) * sz - (a.z - z) * sx, -14, 14);
-      dx = -sx * 19 + sz * lateral;
-      dz = -sz * 19 - sx * lateral;
+      dx = -sx * pull + sz * lateral;
+      dz = -sz * pull - sx * lateral;
     }
     return choose(
       'recover',
@@ -151,15 +156,17 @@ export function planTactic(
   if (g.intent === 'recover' && ongoing() && !v.urgent) return persist();
 
   const localRelief = usesLocalRelief(m.commandRules);
-  const shieldLine = usesLocalDefence(m.commandRules) && e.panel && !p.rider && !p.stock;
+  const shieldLine = (usesLocalDefence(m.commandRules) || isCoverWithdrawalEnabled(w)) && e.panel && !p.rider && !p.stock;
   // A relief is a handshake. Keep covering until someone actually arrives.
   if (a.task === 'rally' && (linked || (a.issuer && v.handedOver)) && (!v.urgent || (profileRules && !v.handedOver))) {
     const atReliefPoint=linked&&distance2(partner.centroidX-s.groups[a.partner].goalX,partner.centroidZ-s.groups[a.partner].goalZ)<8;
     // Touching the tips of two long lines does not mean the replacement
     // occupies the ground. If the incumbent is scoring, require actual feet inside.
+    const reliefSpan = isReliefHandoverEnabled(w) && linked ? reliefArrivalSpan(f, partner) : 12;
+    const minFeet = isReliefHandoverEnabled(w) ? Math.min(20, Math.max(1, Math.floor(v.inside * 0.5))) : 1;
     const arrived=linked&&(profileRules
-      ? replacementReady(w,s,a.partner) && (distToPartner<12 || atReliefPoint) &&
-        (!v.inside || (s.groups[a.partner].post===g.post && s.groups[a.partner].field!.inside>0))
+      ? replacementReady(w,s,a.partner) && (distToPartner<reliefSpan || atReliefPoint) &&
+        (!v.inside || (s.groups[a.partner].post===g.post && s.groups[a.partner].field!.inside>=minFeet))
       : (distToPartner<Math.max(12,(f.width+partner.width)*0.54)||atReliefPoint));
     if (arrived || v.handedOver) {
       if (!v.handedOver) {
@@ -255,6 +262,32 @@ export function planTactic(
       };
       if (melee && legal(o, 'contest'))
         return defend(choose('contest', 'Withdrawal exposed · stand and fight back', front.x, front.z, normal, 48));
+      if (isCoverWithdrawalEnabled(w)) {
+        const step = retreatCoverTarget(w, f, normal);
+        if (legal(o, 'guard')) {
+          return defend(choose(
+            'guard',
+            step?.covered
+              ? 'Withdrawal exposed · back toward cover under shields'
+              : step
+                ? 'Withdrawal exposed · back out of fire under shields'
+                : 'Withdrawal exposed · raise shields under fire',
+            step?.x ?? x, step?.z ?? z, normal, 60,
+          ));
+        }
+        // A hold always anchors the group. Use an ordinary, unshielded
+        // movement leg for a safe step during panel rest on the new field.
+        // Retain the original hold for the historical withdrawal experiment.
+        return defend(choose(
+          step && usesFieldTactics(m.commandRules) ? 'join' : 'hold',
+          step?.covered
+            ? 'Withdrawal exposed · pull back to cover while shields rest'
+            : step
+              ? 'Withdrawal exposed · pull back while shields rest'
+              : 'Withdrawal exposed · hold while shields rest',
+          step?.x ?? x, step?.z ?? z, normal, 30,
+        ));
+      }
       if (legal(o, 'guard')) {
         const cov = course(w, s, f, a.x, a.z, 'cover');
         const step = cov && distance2(x - cov.x, z - cov.z) > 4 ? cov : null;
@@ -288,7 +321,15 @@ export function planTactic(
     recoveryRules &&
     (needsRecover || (g.intent === 'recover' && v.stress > behavior.resolve * 0.85)) &&
     !(mounted && range < f.depth * 0.55 + 6);
-  const meleeBlocksGuard = closeMelee && !mounted;
+  const guardDiscipline = isGuardDisciplineEnabled(w);
+  const sustainedMelee =
+    guardDiscipline &&
+    g.intent === 'contest' &&
+    melee &&
+    !mounted &&
+    method !== 'brace' &&
+    v.stress <= behavior.resolve;
+  const meleeBlocksGuard = (closeMelee || sustainedMelee) && !mounted;
   if (
     !recoverBlocksGuard &&
     !meleeBlocksGuard &&
@@ -307,6 +348,17 @@ export function planTactic(
       normal,
       42,
     );
+  }
+  if (
+    guardDiscipline &&
+    g.released &&
+    !v.urgent &&
+    !needsRecover &&
+    braceContact &&
+    !melee &&
+    o.panelRest
+  ) {
+    return choose('hold', 'Braced line · hold while shields rest', x, z, normal, 30);
   }
   if (!g.released) return choose('hold', 'Respond in place while held in reserve', x, z);
   if (needsRecover) {

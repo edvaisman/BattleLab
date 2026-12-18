@@ -7,6 +7,7 @@ import { record, type MissionState } from './state.js';
 import { distance2, heading, cosine, sine } from './numeric.js';
 import { request } from './schedule.js';
 import { legal, type Observation, type Intent } from './policy.js';
+import { flankApproachRadius, flankTurnExpiry, isFlankTurnEnabled } from './flankTurn.js';
 
 type Point = { x: number; z: number };
 
@@ -182,8 +183,15 @@ export function turnLeg<T>(
     return;
   }
   const front = v.front;
-  if (plan.stage === 'outside' && gap(plan.approach) < Math.max(3, Math.min(9, f.depth * 0.36))) {
+  const nearApproach = gap(plan.approach) < flankApproachRadius(w, f);
+  const earlyFlankContact =
+    isFlankTurnEnabled(w) &&
+    !!front &&
+    front.distance < f.depth * 0.45 + 3 &&
+    gap(plan.approach) < Math.max(12, f.width * 0.5);
+  if (plan.stage === 'outside' && (nearApproach || earlyFlankContact)) {
     plan.stage = 'turn';
+    plan.expires = flankTurnExpiry(w, plan.expires);
     v.stats.reachedSide++;
     note(
       s,

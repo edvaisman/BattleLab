@@ -1,4 +1,4 @@
-import { RALLY_FIELD, RALLY_RULES_REVISION, type Mission } from '@battlelab/scenario-schema';
+import { usesFieldTactics, RALLY_FIELD, RALLY_RULES_REVISION, type Mission } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import {
   LifecycleState,
@@ -405,7 +405,7 @@ export function stepRally(w: BattleSimulation, m: Mission, s: MissionState): voi
   // On the new field a change takes effect for both armies on the next tick.
   // No positions, targets or hidden information are added to command views.
   const active =
-    m.commandRules === RALLY_FIELD &&
+    (m.commandRules === RALLY_FIELD || usesFieldTactics(m.commandRules)) &&
     s.groups.some((g) => g.rally?.phase === 'retreating' || g.rally?.phase === 'recovering')
       ? w.formations.map((other) => other.aliveCount > 0 && !other.isRouting)
       : undefined;

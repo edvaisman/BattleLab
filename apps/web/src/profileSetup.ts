@@ -2,10 +2,12 @@ import {
   generalLabels,
   isProfile,
   PROFILE_MODES,
+  FIELD_RULES,
   PROFILE_RULES,
   type GeneralMode,
   type Mission,
 } from '@battlelab/scenario-schema';
+import { fieldRelease } from './storageKey.js';
 
 export function addProfiles(select: HTMLSelectElement, compact = false) {
   const group = document.createElement('optgroup');
@@ -32,7 +34,7 @@ export function setGenerals(m: Mission, a: GeneralMode, b: GeneralMode) {
   }
   if (a === 'legacy' && b === 'legacy') delete m.generals;
   else m.generals = [a, b];
-  if (isProfile(a) || isProfile(b)) m.commandRules ??= PROFILE_RULES;
+  if (isProfile(a) || isProfile(b)) m.commandRules ??= fieldRelease ? FIELD_RULES : PROFILE_RULES;
 }
 
 export function aliasLabel(mode: string) {

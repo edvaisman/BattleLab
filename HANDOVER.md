@@ -1,5 +1,15 @@
 # BattleLab handover
 
+## Valley and Steppe · 18 December 2026
+
+[PR #142](https://github.com/edvaisman/BattleLab/pull/142) integrates Gemini’s ten drops on top of #141. The playable field starts in The Wooded Valley. Select The Open Steppe for open ground, The Mixed Crossing for the bridge, or watch the reserve cavalry from 41 seconds in the default game. Replays of the first field use `profiles-v7`. Build `575e3a9` records `profiles-v8` and stops shield retreats into water. Both keep the synchronized rally step. Preserve old replay versions, the separate save locations and the archived entries when packaging another update.
+
+[Measurements and instructions](benchmarks/v3/profiles/field-release/README.md) cover the roster checks, six initial games, six transfers, bridge correction and the 20-game Ridge comparison. The original combined experiment did not activate the withdrawal path. Use the figures in this release instead. [#131](https://github.com/edvaisman/BattleLab/pull/131) and [#140](https://github.com/edvaisman/BattleLab/pull/140) carry the independent reproductions. The learned weights and combat values are unchanged.
+
+[Astra’s browser fix](https://github.com/edvaisman/BattleLab/commit/9c8163a2ab4296f89d4691b8e896aedf68038068) separates pose, formation and projectile updates. It keeps the simulation and saved game format from 575e3a9. On WebKit, reproduce the old failure by opening the setup screen and following a second Valley link in local mode. The [current test](tools/parity/matchup-check.mjs) also checks the score in the victory panel after the map closes.
+
+Gemini identified a late counterattack in Daring versus Disciplined on Ridge at seed 18100000. The [reproduction](benchmarks/v3/profiles/field-release/ridge-contact.json) shows 57 more Daring soldiers and 206 fewer Disciplined soldiers at the original finish. Daring now wins. Keep the maneuver. [The next case](https://github.com/edvaisman/BattleLab/issues/105#issuecomment-7846820152) is Balanced versus Disciplined, where the same army wins despite 198 fewer survivors at equal time. Check one possible wasteful order with a matched control. Physical phone and embedded launch checks remain open.
+
 ## Hold missions · simultaneous recovery test · 18 December 2026
 
 The first additional offline control on Equal Relay found a second listing dependency. On 31000000 with Fair attacking, a scripted General and trained commanders, side1_3 re-forms at tick 1224. When listed first it interrupts side0_4 one tick earlier. The defence wins at 224.60 or 239.75 seconds. This is a different team from the dual-network player below.
