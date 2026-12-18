@@ -163,17 +163,18 @@ export function encode(sim: BattleSimulation, buffer: ArrayBuffer, elapsedTicks 
   return offset * 4;
 }
 
-export function applyFrame(
+// Keep the hot typed-array loops separate. Combining pose decoding, roster
+// counts and projectile tracks crashed WebKit 26 when a new local match
+// followed setup. Preserve the order here so interpolation uses the prior pose.
+function applyPoses(
   view: BattleSimulation,
-  frame: Frame,
+  f: Float32Array,
+  u: Uint32Array,
+  dt: number,
   snap: boolean,
-  motion?: DisplayMotion,
-  continuous = !snap,
+  motion: DisplayMotion | undefined,
+  continuous: boolean,
 ) {
-  const f = new Float32Array(frame.buffer),
-    u = new Uint32Array(frame.buffer);
-  const dt = (frame.tick - view.tick) * FIXED_DT;
-  if (motion) motion.fromTime = snap ? frame.tick * FIXED_DT : view.time;
   for (let i = 0, k = 0; i < view.agentCount; i++, k += STRIDE) {
     const j = i * 4,
       a = view.kinematicsA,
@@ -223,6 +224,9 @@ export function applyFrame(
     view.ammo[i] = u[k + 10] >>> 16;
     view.agentKills[i] = u[k + 10] & 65535;
   }
+}
+
+function updateFormationCounts(view: BattleSimulation, frame: Frame, snap: boolean, motion?: DisplayMotion) {
   // Rendered counters follow the current tick even between 4 Hz decision updates.
   for (const form of view.formations) {
     const summary = frame.formation[form.index];
@@ -241,6 +245,9 @@ export function applyFrame(
     if (summary.aliveCount)
       motion?.record(form.index, x / summary.aliveCount, z / summary.aliveCount, summary.facing, snap);
   }
+}
+
+function applyProjectiles(view: BattleSimulation, frame: Frame, f: Float32Array, u: Uint32Array) {
   view.projCount = frame.projectiles;
   let offset = view.agentCount * STRIDE;
   for (const data of [view.projPos, view.projPrev, view.projVel]) {
@@ -257,6 +264,22 @@ export function applyFrame(
       view.projMeta[4 * i + 3] = f[offset++];
     }
   }
+}
+
+export function applyFrame(
+  view: BattleSimulation,
+  frame: Frame,
+  snap: boolean,
+  motion?: DisplayMotion,
+  continuous = !snap,
+) {
+  const f = new Float32Array(frame.buffer),
+    u = new Uint32Array(frame.buffer);
+  const dt = (frame.tick - view.tick) * FIXED_DT;
+  if (motion) motion.fromTime = snap ? frame.tick * FIXED_DT : view.time;
+  applyPoses(view, f, u, dt, snap, motion, continuous);
+  updateFormationCounts(view, frame, snap, motion);
+  applyProjectiles(view, frame, f, u);
   view.terrain.restoreFortificationHp(frame.walls);
   frame.formation.forEach((state, i) => Object.assign(view.formations[i], state));
   if (frame.orders) view.orders = copyOrders(frame.orders);
