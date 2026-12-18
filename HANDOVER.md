@@ -6,7 +6,9 @@ This optional build combines [the five styles](benchmarks/v3/profiles/README.md)
 
 The neutral menu on a versioned field matches the sampler. Trained actors rank it with their own weights. An earlier command game with no field tag still uses the #139 menu. To build this isolated archive use `VITE_BATTLELAB_TRIAL=matchups pnpm v3:build` or `node tools/profiles/offline.mjs /tmp/matchups.html --matchups`. The main game, earlier command trial and this trial keep separate recovery, library, branch and shelf keys.
 
-Run `node --import tsx tools/profiles/matchups.ts` to reproduce all ten [recorded starts](benchmarks/v3/profiles/v4/frozen.json) across both seats. All restored around the 820 review and reproduced the recorded choices, scores, casualties and final state after accounting for the controller names. The trained side lost 2232 to 2277 on the default start and won four of ten overall. These ten games use one seed. They do not support a promotion.
+Run `node --import tsx tools/profiles/matchups.ts` to reproduce all ten [recorded starts](benchmarks/v3/profiles/v4/frozen.json) across both seats. All restored around the 820 review and reproduced the recorded choices, scores, casualties and final state after accounting for the controller names. The trained side lost 111–113 on the default scoreboard and won four of ten overall. These ten games use one seed. They do not support a promotion.
+
+[Compare two actual decisions](https://battlelab-v3-playtest.edvaisman.chatgpt.site/ridge-orders.html) and [play the original games](https://battlelab-v3-playtest.edvaisman.chatgpt.site/matchups.html?setup). Changing one General decision at 41 seconds saved the game against Daring. A similar change against Balanced made a narrow loss worse. See [the same milestone report](benchmarks/v3/profiles/README.md#try-the-frozen-team-on-this-same-field) for all conditions and limits. The next field priority stays with #140.
 
 ## The repaired Ridge and follow-up orders · 17 December 2026
 

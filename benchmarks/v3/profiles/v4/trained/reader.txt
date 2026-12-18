@@ -1,0 +1,8 @@
+chromium-1280 hosted 10 links, two matched decisions, all scores and formation selection
+chromium-390 hosted 10 links, two matched decisions, all scores and formation selection
+chromium-320 hosted 10 links, two matched decisions, all scores and formation selection
+chromium-768 hosted 10 links, two matched decisions, all scores and formation selection
+webkit-1280 file 10 links, two matched decisions, all scores and formation selection
+webkit-390 file 10 links, two matched decisions, all scores and formation selection
+webkit-320 file 10 links, two matched decisions, all scores and formation selection
+webkit-768 hosted 10 links, two matched decisions, all scores and formation selection
