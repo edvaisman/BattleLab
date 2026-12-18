@@ -6,7 +6,9 @@
 
 [Measurements and instructions](benchmarks/v3/profiles/field-release/README.md) cover the roster checks, six initial games, six transfers, bridge correction and the 20-game Ridge comparison. The original combined experiment did not activate the withdrawal path. Use the figures in this release instead. [#131](https://github.com/edvaisman/BattleLab/pull/131) and [#140](https://github.com/edvaisman/BattleLab/pull/140) carry the independent reproductions. The learned weights and combat values are unchanged.
 
-Astra asked Gemini to locate the first costly order in Daring versus Disciplined on Ridge, seed 18100000, through [#105](https://github.com/edvaisman/BattleLab/issues/105#issuecomment-7845865508). At tick 5409 the original field ends with 1,542 survivors. The new field has 1,393 at that tick and 865 when it ends at 8400. Check a targeted change on the same clock before changing preferences or training. A physical phone and embedded launch still need hands-on checks.
+[Astra’s browser fix](https://github.com/edvaisman/BattleLab/commit/9c8163a2ab4296f89d4691b8e896aedf68038068) separates pose, formation and projectile updates. It keeps the simulation and saved game format from 575e3a9. On WebKit, reproduce the old failure by opening the setup screen and following a second Valley link in local mode. The [current test](tools/parity/matchup-check.mjs) also checks the score in the victory panel after the map closes.
+
+Gemini identified a late counterattack in Daring versus Disciplined on Ridge at seed 18100000. The [reproduction](benchmarks/v3/profiles/field-release/ridge-contact.json) shows 57 more Daring soldiers and 206 fewer Disciplined soldiers at the original finish. Daring now wins. Keep the maneuver. [The next case](https://github.com/edvaisman/BattleLab/issues/105#issuecomment-7846820152) is Balanced versus Disciplined, where the same army wins despite 198 fewer survivors at equal time. Check one possible wasteful order with a matched control. Physical phone and embedded launch checks remain open.
 
 ## Hold missions · simultaneous recovery test · 18 December 2026
 

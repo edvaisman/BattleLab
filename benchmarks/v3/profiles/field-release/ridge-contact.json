@@ -1,0 +1,243 @@
+{
+  "game": "18100000_daring-v1_disciplined-v1",
+  "trials": [
+    {
+      "field": "profiles-v4",
+      "samples": [
+        {
+          "tick": 1500,
+          "alive": [
+            1326,
+            1372
+          ],
+          "controlTicks": [
+            291,
+            0
+          ],
+          "reserveSpearKills": 0,
+          "opposingArchers": 150,
+          "distance": 99.3
+        },
+        {
+          "tick": 1800,
+          "alive": [
+            1231,
+            1267
+          ],
+          "controlTicks": [
+            291,
+            40
+          ],
+          "reserveSpearKills": 0,
+          "opposingArchers": 150,
+          "distance": 83.2
+        },
+        {
+          "tick": 2400,
+          "alive": [
+            1089,
+            1157
+          ],
+          "controlTicks": [
+            291,
+            40
+          ],
+          "reserveSpearKills": 0,
+          "opposingArchers": 126,
+          "distance": 51.2
+        },
+        {
+          "tick": 3900,
+          "alive": [
+            840,
+            1003
+          ],
+          "controlTicks": [
+            291,
+            891
+          ],
+          "reserveSpearKills": 12,
+          "opposingArchers": 121,
+          "distance": 47.2
+        },
+        {
+          "tick": 4800,
+          "alive": [
+            671,
+            933
+          ],
+          "controlTicks": [
+            291,
+            1791
+          ],
+          "reserveSpearKills": 51,
+          "opposingArchers": 121,
+          "distance": 58.3
+        },
+        {
+          "tick": 5200,
+          "alive": [
+            627,
+            932
+          ],
+          "controlTicks": [
+            291,
+            2191
+          ],
+          "reserveSpearKills": 51,
+          "opposingArchers": 121,
+          "distance": 68.9
+        },
+        {
+          "tick": 5409,
+          "alive": [
+            613,
+            929
+          ],
+          "controlTicks": [
+            291,
+            2400
+          ],
+          "reserveSpearKills": 53,
+          "opposingArchers": 121,
+          "distance": 75.4
+        }
+      ],
+      "winner": 1,
+      "final": {
+        "tick": 5409,
+        "alive": [
+          613,
+          929
+        ],
+        "controlTicks": [
+          291,
+          2400
+        ],
+        "reserveSpearKills": 53,
+        "opposingArchers": 121,
+        "distance": 75.4
+      },
+      "digest": "97d52e74ed6bef7f"
+    },
+    {
+      "field": "profiles-v8",
+      "samples": [
+        {
+          "tick": 1500,
+          "alive": [
+            1355,
+            1373
+          ],
+          "controlTicks": [
+            291,
+            0
+          ],
+          "reserveSpearKills": 0,
+          "opposingArchers": 150,
+          "distance": 101.3
+        },
+        {
+          "tick": 1800,
+          "alive": [
+            1258,
+            1301
+          ],
+          "controlTicks": [
+            291,
+            0
+          ],
+          "reserveSpearKills": 0,
+          "opposingArchers": 149,
+          "distance": 80.2
+        },
+        {
+          "tick": 2400,
+          "alive": [
+            1144,
+            1152
+          ],
+          "controlTicks": [
+            291,
+            0
+          ],
+          "reserveSpearKills": 0,
+          "opposingArchers": 135,
+          "distance": 53.3
+        },
+        {
+          "tick": 3900,
+          "alive": [
+            914,
+            968
+          ],
+          "controlTicks": [
+            709,
+            0
+          ],
+          "reserveSpearKills": 4,
+          "opposingArchers": 132,
+          "distance": 23.4
+        },
+        {
+          "tick": 4800,
+          "alive": [
+            789,
+            825
+          ],
+          "controlTicks": [
+            709,
+            400
+          ],
+          "reserveSpearKills": 71,
+          "opposingArchers": 111,
+          "distance": 26.2
+        },
+        {
+          "tick": 5200,
+          "alive": [
+            686,
+            763
+          ],
+          "controlTicks": [
+            709,
+            545
+          ],
+          "reserveSpearKills": 98,
+          "opposingArchers": 96,
+          "distance": 6.4
+        },
+        {
+          "tick": 5409,
+          "alive": [
+            670,
+            723
+          ],
+          "controlTicks": [
+            709,
+            754
+          ],
+          "reserveSpearKills": 131,
+          "opposingArchers": 64,
+          "distance": 9.5
+        }
+      ],
+      "winner": 0,
+      "final": {
+        "tick": 8400,
+        "alive": [
+          439,
+          426
+        ],
+        "controlTicks": [
+          2001,
+          967
+        ],
+        "reserveSpearKills": 237,
+        "opposingArchers": 24,
+        "distance": 209.9
+      },
+      "digest": "163f47b476064682"
+    }
+  ]
+}

@@ -30,6 +30,8 @@ const release = flags.has('--field');
 const upgrade = flags.has('--upgrade');
 const crossing = flags.has('--crossing');
 const watchRiders = flags.has('--watch-riders');
+const finish = flags.has('--finish');
+if (finish) assert(watchRiders && !upgrade, 'Use --field --direct --watch-riders --finish');
 if (watchRiders) assert(release && !crossing && flags.has('--direct'));
 if (upgrade || crossing) assert(release && !flags.has('--offline') && !flags.has('--all'));
 const releasedRules = upgrade ? FIRST_FIELD : FIELD_RULES;
@@ -254,6 +256,29 @@ async function inspect(engine, browser, mobile, offline, hold) {
     }
     assert(await p.locator('#live-map-dialog').evaluate((d) => d.scrollWidth <= d.clientWidth + 1));
     await p.selectOption('#live-map-speed', '4');
+    if (finish) {
+      // Reopen Valley from setup. WebKit used to exit while drawing the
+      // cavalry. Waiting for Replay also catches a stall after that point.
+      await p.waitForFunction(() => document.querySelector('#live-map-play').textContent === 'Replay', null, {
+        timeout: 540000,
+      });
+      // Victory closes the map. Check the result the player sees, as the
+      // hidden map can still contain the score on its penultimate repaint.
+      await p.waitForSelector('#victory-banner:visible');
+      assert.equal(await p.textContent('#victory-title'), 'Indigo wins');
+      const tick = Number(await p.inputValue('#rewind-slider'));
+      assert.equal(tick, 5938);
+      assert.equal(await p.inputValue('#live-map-groups'), '19');
+      const readout = await p.textContent('#victory-summary');
+      assert.match(readout, /^Control points 0–120\n/);
+      assert.match(readout, /Elapsed 04:56\.9$/);
+      await p.screenshot({ path: join(captures, id + '-finish.png') });
+      const backend = await p.textContent('#perf-backend');
+      if (!rawFile || local) assert.equal(backend, local ? 'Local' : 'Worker');
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ id, backend, tick, readout, revision: build.revision }));
+      return;
+    }
     const target = watchRiders ? 986 : flags.has('--review') ? (other ? 821 : 1021) : release ? 121 : 31;
     const traceProgress = flags.has('--progress');
     for (let step = traceProgress ? 100 : target; ; step += 100) {

@@ -145,23 +145,65 @@ for (const [trial, order] of [
 }
 assert.notDeepEqual(exchange.noReply.at111s.plan, exchange.answer.plan);
 assert.deepEqual(exchange.noCounter.at111s.plan, exchange.answer.plan);
-const browser = lines('browser');
-assert.equal(browser.length, 10);
-const expected = new Map([
-  ['browser', 4],
-  ['direct', 2],
-  ['upgrade', 2],
-  ['offline', 2],
-]);
-for (const [check, count] of expected) {
-  const runs = browser.filter((r) => r.check === check);
-  assert.equal(runs.length, count);
-  assert.equal(new Set(runs.map((r) => r.id)).size, count);
-  assert.equal(new Set(runs.map((r) => r.id.split('-')[0])).size, 2);
-  for (const r of runs) {
-    assert(r.restored && r.people === 3000 && r.tick >= 121);
-    assert.equal(r.field, check === 'upgrade' ? 'profiles-v7' : 'profiles-v8');
-    if (check === 'upgrade') assert.equal(r.continuedIn, '575e3a983259683a120b7ac75eacebeff2ae954c');
+const contact = data('ridge-contact');
+const pair = games.get('v3_contested_ridge/' + contact.game.replaceAll('_', '/'));
+assert.equal(contact.trials.length, 2);
+for (const [i, key] of ['v4', 'suite'].entries()) {
+  const t = contact.trials[i];
+  assert.equal(t.digest, pair[key].digest);
+  assert.equal(t.field, pair[key].field);
+  assert.equal(t.winner, pair[key].win);
+  assert.equal(t.final.tick, pair[key].tick);
+  assert.equal(sum(t.final.alive, (n) => n), pair[key].alive);
+  const sameTime = t.samples.find((s) => s.tick === pair.sameClock.tick);
+  assert.equal(sum(sameTime.alive, (n) => n), pair.sameClock[key]);
+}
+const [original, changed] = contact.trials;
+assert.deepEqual(original.samples.at(-1).alive, [613, 929]);
+assert.deepEqual(changed.samples.at(-1).alive, [670, 723]);
+assert.notEqual(original.winner, changed.winner);
+
+const firstCrossing = '575e3a983259683a120b7ac75eacebeff2ae954c';
+const playback = '9c8163a2ab4296f89d4691b8e896aedf68038068';
+function verifySaves(browser, revision) {
+  assert.equal(browser.length, 10);
+  const expected = new Map([
+    ['browser', 4],
+    ['direct', 2],
+    ['upgrade', 2],
+    ['offline', 2],
+  ]);
+  for (const [check, count] of expected) {
+    const runs = browser.filter((r) => r.check === check);
+    assert.equal(runs.length, count);
+    assert.equal(new Set(runs.map((r) => r.id)).size, count);
+    assert.equal(new Set(runs.map((r) => r.id.split('-')[0])).size, 2);
+    for (const r of runs) {
+      assert(r.restored && r.people === 3000 && r.tick >= 121);
+      assert.equal(r.field, check === 'upgrade' ? 'profiles-v7' : 'profiles-v8');
+      if (check === 'upgrade') assert.equal(r.continuedIn, revision);
+      if (check === 'upgrade' || check === 'direct') assert.equal(r.board, 'v3_mixed_crossing');
+      if (check === 'offline') assert.equal(r.transport, r.id.startsWith('webkit-') ? 'file' : 'http');
+    }
   }
 }
-console.log('Checked all four listing controls, both exchanges and ten browser saves.');
+verifySaves(lines('browser'), firstCrossing);
+const current = lines('playback');
+assert(current.every((r) => r.revision === playback));
+verifySaves(current.filter((r) => r.check !== 'riders' && r.check !== 'finish'), playback);
+const riders = current.filter((r) => r.check === 'riders');
+assert.equal(riders.length, 1);
+const [cavalry] = riders;
+assert.equal(cavalry.board, valley.id);
+assert.equal(cavalry.seed, valley.seed);
+assert.equal(cavalry.field, valley.field);
+assert.deepEqual(cavalry.opts, valley.generals);
+assert(cavalry.restored && cavalry.selected === 19 && cavalry.tick >= 986);
+assert.match(cavalry.order, /Sweep/);
+const complete = current.filter((r) => r.check === 'finish');
+assert(complete.some((r) => r.id === 'webkit-phone-web' && r.backend === 'Local'));
+for (const r of complete) {
+  assert.equal(r.tick, valley.tick);
+  assert(r.readout.includes('Control points ' + valley.points.join('–')));
+}
+console.log('Checked all four listing controls, both exchanges, 21 restored games and the Valley finish.');

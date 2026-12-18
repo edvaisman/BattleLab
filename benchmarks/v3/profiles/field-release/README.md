@@ -2,6 +2,8 @@
 
 Gemini Neon built the two maps and five changes to battlefield execution. Astra integrated the rules with new games, saved games, the browser, the Worker and the existing command chain. The [first playable field](https://github.com/edvaisman/BattleLab/commit/23916c3f4324cbf03d251c4c20b49bcab11a74f0) records `profiles-v7`. The [crossing update](https://github.com/edvaisman/BattleLab/commit/575e3a983259683a120b7ac75eacebeff2ae954c) records `profiles-v8`. Both versions preserve the rally timing change from #141.
 
+The [playback update](https://github.com/edvaisman/BattleLab/commit/9c8163a2ab4296f89d4691b8e896aedf68038068) keeps the crossing rules and save format. It separates the browser’s work on soldier positions, formation counts and projectile paths. The simulation code is identical to 575e3a9.
+
 ## Play one exchange
 
 [Follow the reserve cavalry](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?field=profiles-v7&contest=points&mission=v4_wooded_valley&seed=18120000&generals=daring-v1.disciplined-v1&view=map&group=side1_10) on the private playtest. Press **Start**. This link pins the original field. The order on tick 820 and arrival on tick 984 also reproduce on the updated dry map.
@@ -74,7 +76,18 @@ The [20-game comparison](league-v8.json) plays the ten distinct pairings in both
 
 At the earlier finish in each pair the updated field had fewer survivors in 16 of 20 matches. The 1,354-person gap at that point grows to 2,020 when both games run to the end. Six winners changed. One seed cannot establish a ranking or isolate the effect of a single tactic.
 
-The next investigation is the first costly order before tick 5409 in Daring versus Disciplined, seed 18100000. By that time the new game has already lost 149 more people. Replaying the first suspect order against its legal alternative would distinguish a local decision problem from the cost of a longer contest.
+### Why the casualty count needs both armies
+
+Gemini isolated a late attack on Ridge, seed 18100000, Daring against Disciplined. [A separate run of both playable versions](ridge-contact.json) reproduces the totals, the split by side and the final state of each game in the league. The times below use the same clock for both sides.
+
+| Time | Daring / Disciplined alive on v4 | Daring / Disciplined alive on v8 |
+| --- | ---: | ---: |
+| 240 s | 671 / 933 | 789 / 825 |
+| 270.45 s | 613 / 929 | 670 / 723 |
+
+At 270.45 seconds there are 149 fewer survivors overall. Daring has 57 more soldiers and Disciplined has 206 fewer. Disciplined wins the older game at that instant. The new game continues to 420 seconds and Daring wins. In the last 30.45 seconds of the comparison, Daring’s reserve spears close on the opposing archers. Their formation centers come within 6.4 metres at 260 seconds. The number of surviving archers falls from 111 to 64. The counts alone cannot tell us which formation inflicted each loss.
+
+Keep the flank maneuver. [The next comparison with Gemini](https://github.com/edvaisman/BattleLab/issues/105#issuecomment-7846820152) concerns Balanced against Disciplined on the same map and seed. The winner stays the same. At tick 5264 the armies have 1,252 survivors compared with 1,450 on v4. Check a single order and its effect on objective control before changing a preference.
 
 ## Verification
 
@@ -84,7 +97,14 @@ The next investigation is the first costly order before tick 5409 in Daring vers
 
 The takeover check in Chromium and WebKit accepted two simultaneous holds, saved the selected groups, released them and branched the replay without changing the original. Both engines passed on phone-sized Worker and desktop local sessions.
 
-On WebKit 26.0 the staged 575e3a9 game ran beyond 5,500 ticks from a direct link in the Worker, local and single-file modes. An additional stress check of that revision failed in WebKit's compiler during display refresh. It was reproducible after visiting setup, opening a second Valley URL and forcing local execution. The failure is specific to the display path in these checks. The focused browser reproduction uses `--field --direct --watch-riders --webkit --progress`.
+### WebKit playback after switching battles
+
+On WebKit 26.0 the first crossing package (575e3a9) could close unexpectedly after a visit to setup followed by a Valley link in local mode. Going straight into a battle did not expose it. Build 9c8163a separates the display updates without changing a battle decision. The [new browser records](playback.jsonl) cover the same ten saves as before, then two repeats of the sequence that failed.
+
+* One session pauses on the riders at tick 1001. The browser reports the sweep order with 48 riders on the objective. The saved state matches the headless battle and reloads exactly.
+* The other reaches tick 5938. The live map closes when the battle ends. The visible result panel shows Indigo winning 120 to 0 in 4 minutes 56.9 seconds. The test reads that panel because the hidden map can retain a score from an earlier frame.
+
+The [rewind test](../../../../tests/v3-field-playback.test.ts) also checks that soldier positions, live and routing counts, the center of the formation and arrow trails update together. The tests use desktop browser engines with simulated phone dimensions.
 
 ## Reproduction
 
@@ -98,11 +118,12 @@ node --import tsx tools/profiles/bridge-check.ts
 node --import tsx tools/profiles/field-check.ts --orders
 node --import tsx tools/profiles/field-check.ts --listing
 node --import tsx tools/profiles/valley-exchange.ts
+node --import tsx tools/profiles/ridge-contact.ts
 node --import tsx tools/neon-chain-field-suite/run.ts initial 0 1 release --same-clock
 node --import tsx tools/neon-chain-field-suite/run.ts league20 0 1 release --same-clock
 node tools/profiles/field-release.mjs
 ```
 
-The comparison runner also accepts `first` for v7. The v7 records here were collected at 23916c3 when `release` meant v7. Use `VITE_BATTLELAB_TRIAL=field pnpm v3:build` for the new game. The browser checks use `node --import tsx tools/parity/matchup-check.mjs PACKAGE CAPTURES --field --sizes` with `dist/build.json` and `BattleLab-Field.html` in PACKAGE. The additional checks use `--direct --crossing`, `--upgrade --crossing` and `--offline` separately. Use `--direct --watch-riders` for the reserve cavalry link. The upgrade check needs the archived `valley-v7.html`, its manifest and its original scripts alongside the new files.
+The comparison runner also accepts `first` for v7. The v7 records here were collected at 23916c3 when `release` meant v7. Use `VITE_BATTLELAB_TRIAL=field pnpm v3:build` for the new game. The browser checks use `node --import tsx tools/parity/matchup-check.mjs PACKAGE CAPTURES --field --sizes` with `dist/build.json` and `BattleLab-Field.html` in PACKAGE. The additional checks use `--direct --crossing`, `--upgrade --crossing` and `--offline` separately. Use `--direct --watch-riders --webkit --progress` to verify a local mid-game save after the cavalry arrives. Add `--finish` in a separate run to watch from setup to the final score. The upgrade and finish checks use separate games. The upgrade check needs the archived `valley-v7.html`, its manifest and its original scripts alongside the new files.
 
 [Input archive checksums](inputs.json) cover the ten incoming drops. The cumulative files supersede earlier ones. Applying c85244d cumulatively or as an increment to 7c6a6ea produced the same source tree on Gemini's base. The release includes the individual tests for 6e566f2, 8ed23f1 and 6e0a69d. The [32-game delegation study](https://github.com/edvaisman/BattleLab/pull/131) and [144-case withdrawal study](https://github.com/edvaisman/BattleLab/pull/140) remain independently reproducible. Their isolated controls use their original rule sets.
