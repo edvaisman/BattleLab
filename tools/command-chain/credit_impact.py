@@ -14,8 +14,7 @@ import subprocess
 
 import torch
 from torch import nn
-from learn import Actor, WIDTHS, batches, bundle, digest, encode, improve, initialize, rollout
-from train import pad
+from learn import Actor, WIDTHS, batches, bundle, digest, encode, improve, initialize, rollout, pad
 
 
 def without_rewards(games):

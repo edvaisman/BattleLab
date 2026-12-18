@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Fixed the command learner picking the older checkpoint module when running the training and evaluation checks in one process.
+
 - Preserved all nine continuations of the same Market District opening. Compare the army network, field commanders, imitation, untrained actors and memory reset over the same 200 starts each.
 
 - Compare both commander choices on the same 200 starts. Follow five formations on synchronized maps of four complete runs, with starting sides reversed.

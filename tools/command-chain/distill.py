@@ -15,8 +15,7 @@ import torch
 from torch import nn
 
 from demos import SCHEDULE
-from learn import Actor, WIDTHS, bundle, encode
-from train import pad
+from learn import Actor, WIDTHS, bundle, encode, pad
 
 
 def read_demos(folder, index):

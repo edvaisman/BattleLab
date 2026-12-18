@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Loading the two learners together
+
+The command learner now borrows the older PPO functions without keeping its module directory ahead of the command code. Previously a fresh process that imported the learner before the checkpoint checks could pick up the older checkpoint format. All 16 Python checks pass together, including that exact load order. The ledger for 14,400 games and the 56-decision Python comparison agree byte for byte with the original records. The frozen weights are unchanged.
+
 ## Nine continuations after the same opening
 
 [The nine completed tests](benchmarks/v3/chain/freeze/README.md#which-level-helped) cover 1,800 games from 100 Market District seeds in each seat. Both trained levels won 143 of 200 against Fair. A trained General with scripted commanders won 144. Fully scripted play won 119. Changing the General helped on both commander types. Neither commander comparison established a gain. Clearing memory changed the orders in 197 games with no clear overall benefit for either condition. Keep both trained actors optional. The ordinary, mixed and first-transfer comparisons are separate and cannot determine the chosen weights.
