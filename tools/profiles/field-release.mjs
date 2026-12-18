@@ -207,3 +207,43 @@ for (const r of complete) {
   assert(r.readout.includes('Control points ' + valley.points.join('–')));
 }
 console.log('Checked all four listing controls, both exchanges, 21 restored games and the Valley finish.');
+
+const turns = data('orbit');
+assert.equal(turns.field, valley.field);
+assert.equal(turns.ticks, 58);
+assert.deepEqual(
+  turns.boards.map((b) => b.map),
+  ['v4_wooded_valley', 'v4_open_steppe'],
+);
+for (const b of turns.boards) {
+  const groups = b.results.filter((row) => row.window === 'first').map((r) => r.unit);
+  assert.equal(new Set(groups).size, 4);
+  const fatigued = b.results.filter((row) => row.window === 'tired').map((r) => r.unit);
+  assert.deepEqual([...fatigued, ...b.missing].sort(), groups.sort());
+  for (const r of b.results) {
+    assert(r.people > 0 && r.tick + turns.ticks - 1 <= b.through);
+    assert(r.changed && r.opposite.requestedDegrees < 90);
+    assert.equal(r.nullEnd, r.referenceEnd);
+    assert.equal(r.referenceEnd, r.uninterruptedEnd);
+    if (r.window === 'tired') assert(r.startStamina <= 0.25);
+    assert(r.normal.requestedDegrees >= 120);
+    for (const t of [r.normal, r.opposite]) {
+      assert(t.legTicks > 0 && t.legTicks <= turns.ticks);
+      assert(t.movingShots <= t.shots && t.firingTicks <= t.shots);
+    }
+  }
+}
+for (const window of ['first', 'tired']) {
+  const trials = turns.boards.flatMap((b) => b.results.filter((r) => r.window === window));
+  for (const arm of ['normal', 'opposite']) {
+    const total = (key) => sum(trials, (r) => r[arm][key]);
+    console.log(window, arm, {
+      cases: trials.length,
+      shots: total('shots'),
+      moving: total('movingShots'),
+      firingTicks: total('firingTicks'),
+      losses: total('lost'),
+      meanStaminaSpentPoints: trials.length ? Number(((-100 * total('stamina')) / trials.length).toFixed(3)) : null,
+    });
+  }
+}

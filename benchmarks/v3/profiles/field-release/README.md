@@ -89,6 +89,27 @@ At 270.45 seconds there are 149 fewer survivors overall. Daring has 57 more sold
 
 Keep the flank maneuver. [The next comparison with Gemini](https://github.com/edvaisman/BattleLab/issues/105#issuecomment-7846820152) concerns Balanced against Disciplined on the same map and seed. The winner stays the same. At tick 5264 the armies have 1,252 survivors compared with 1,450 on v4. Check a single order and its effect on objective control before changing a preference.
 
+## Mounted archer turns
+
+Gemini saw frequent changes of direction in the orders for mounted archers. [This check](../../../../tools/profiles/orbit-check.ts) asks whether the riders actually turn, whether they can keep firing and what the alternative costs. It runs offline. The playable game is unchanged.
+
+Start Daring against Disciplined in The Wooded Valley at seed 18120000 and The Open Steppe at 18130000. On each map, follow both mounted archer formations on both sides. For each formation, take the first new circling order at least 120° away from its preceding circling order under the same assignment. Repeat at the first subsequent qualifying order with average stamina at or below 25%. This selects the [16 cases](orbit.json) before looking at the outcomes.
+
+At the last tick before each order, restore the same battle three times. One continues normally. In the second, add two to the turn counter for the review and then restore the count. This keeps the same direction. Both match uninterrupted play at the decision and at the end of the 58-tick window in every case. In the third, add one instead to request the opposite tangent for that review only. The normal planner still uses its own observations, distance and terrain checks. The two Generals' decisions, the commanders' orders, the observed front and the other movement orders match at the decision. There is no further intervention.
+
+| Sample | Map | Arrows fired | Ticks with fire | Mean stamina spent, percentage points | Riders lost |
+| --- | --- | ---: | ---: | ---: | ---: |
+| First turn | Valley | 193 → 201 | 125 → 129 | 1.4 → 3.5 | 2 → 2 |
+| First turn | Steppe | 182 → 178 | 116 → 119 | 1.4 → 3.1 | 1 → 1 |
+| Tired | Valley | 73 → 95 | 58 → 70 | 0.7 → 2.1 | 2 → 0 |
+| Tired | Steppe | 61 → 62 | 54 → 52 | 0.5 → 1.7 | 3 → 4 |
+
+The left number shows the ordinary order. The right number shows the alternative with less turning. Each row totals four separate 2.9-second trials. Stamina is the mean change across formations using the same surviving people in both continuations. Ticks with fire count a formation once per tick, regardless of how many members shot. Some damage comes from earlier shots or close combat, so dividing all damage by these shots would give a misleading accuracy estimate.
+
+Only 6 of 16 requests for a turn of at least 120° produced a change that large in actual movement. To measure it, compare the mean displacement of the same survivors over the previous second with their displacement over the next 2.9 seconds. A later order shortened at least one movement in seven pairs. At tick 3317 on the Steppe both movements lasted just three ticks, and both groups fired 22 arrows. The large change on paper had no measurable effect on firing there.
+
+Keeping direction cost more stamina in 15 of 16 comparisons. The first turns yielded only four additional shots across eight trials. For tired groups, 22 of the 23 additional shots came in the Valley. All four tired Valley trials ran for the full interval. Test a single extra circling leg when a group can keep firing safely on the same arc. Use the Steppe as a control. A short burst of extra fire alone does not justify a change to every map.
+
 ## Verification
 
 [Reversing the two army lists](order.jsonl) preserved the per-formation orders, motion, condition, final score and winning side on all four mixed maps. Pointers are compared by formation ID. Array positions differ by construction. The six transfer games preserved their original winners across two crossing starts, two 40-versus-250 starts and two 40-versus-1,000 starts. Neither modern matchup demonstrates a new way for the smaller force to win.
@@ -119,6 +140,7 @@ node --import tsx tools/profiles/field-check.ts --orders
 node --import tsx tools/profiles/field-check.ts --listing
 node --import tsx tools/profiles/valley-exchange.ts
 node --import tsx tools/profiles/ridge-contact.ts
+node --import tsx tools/profiles/orbit-check.ts
 node --import tsx tools/neon-chain-field-suite/run.ts initial 0 1 release --same-clock
 node --import tsx tools/neon-chain-field-suite/run.ts league20 0 1 release --same-clock
 node tools/profiles/field-release.mjs
