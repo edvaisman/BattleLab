@@ -2,7 +2,7 @@
 
 ## Archers out of arrows · 18 December 2026
 
-[Private version 21](https://battlelab-v3-playtest.edvaisman.chatgpt.site) is live with `9c8163a` and `profiles-v8`. [Gemini’s archer experiment](benchmarks/v3/profiles/field-release/empty-quiver.md) stays offline. On Ridge, correcting one movement review lasts only half a second. Keeping the rule active leaves 101 of 104 archers alive instead of 30. With the Generals exchanged it also changes the winner. Measure the cost in objective control before considering a playable rule. Keep the separate mounted archer work on `ec936d0`.
+[Private version 21](https://battlelab-v3-playtest.edvaisman.chatgpt.site) is live with `9c8163a` and `profiles-v8`. [Gemini’s archer experiment](benchmarks/v3/profiles/field-release/empty-quiver.md) stays offline. On Ridge, correcting one movement review lasts only half a second. Keeping the rule active leaves 101 of 104 archers alive instead of 30. [Reversing the Generals](benchmarks/v3/profiles/archer-study/ridge.md) exposes an order conflict. At 296 seconds the left commander explicitly tells Wellington’s archers to advance. The protection leaves 21 inside at the original finish. Honoring just that assignment puts all 113 inside. Different winners are legitimate. Test how well the armies execute their orders and what they lose taking ground. See the [study plan](benchmarks/v3/profiles/archer-study/protocol.md) and [reproduction commands](benchmarks/v3/profiles/archer-study/methods.md). Keep the separate mounted archer work on `ec936d0`.
 
 ## Valley and Steppe · 18 December 2026
 

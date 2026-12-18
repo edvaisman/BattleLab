@@ -28,7 +28,7 @@ On the same ground with Disciplined starting on the first side, the first affect
 
 Disciplined wins the ordinary game by 2,400 to 834 control ticks. The experimental game lasts until the 420-second limit and Balanced wins by 2,084 to 1,254. Only 72 people in the first affected formation make it to that later finish. Comparing 91 with 72 alone would miss the extra 112.55 seconds of fighting.
 
-Keep the experiment off in play. These are two assignments on one seed. The rule can keep archers from stepping into danger, but it also changes the contest for ground. Next, distinguish a clear-space order from an explicit request to hold the objective. Check how many seconds the formation contributes to control as well as how many people survive.
+[The follow-up](../archer-study/ridge.md) separates the value of holding ground from the cost of blocking an order. By the original finish, Balanced already leads in the changed game. Letting only Wellington’s left archers act on their 20-second advance at 296 seconds changes the outcome again. Compare the orders, casualties and control. Either General can legitimately win.
 
 ## Reproduce
 

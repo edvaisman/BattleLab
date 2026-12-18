@@ -1,0 +1,1803 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>BattleLab · The order at 296 seconds</title>
+    <style>
+      :root {
+        --ink: #152e2e;
+        --dark: #102d2f;
+        --paper: #f6f4ed;
+        --line: #d8dacf;
+        --red: #ae402b;
+        --blue: #35579f;
+        --green: #146851;
+        --muted: #546460;
+        --card: #fffefa;
+        --font: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.5 var(--font);
+        font-variant-numeric: tabular-nums;
+      }
+      p,
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+      }
+      h1 {
+        font-size: clamp(37px, 5vw, 64px);
+        max-width: 900px;
+      }
+      h2 {
+        font-size: clamp(31px, 4vw, 46px);
+      }
+      h3 {
+        font-size: 18px;
+        line-height: 1.3;
+      }
+      p {
+        max-width: 75ch;
+      }
+      b {
+        font-weight: 700;
+      }
+      button,
+      select,
+      input {
+        color: inherit;
+        font: inherit;
+        accent-color: var(--green);
+      }
+      button,
+      select {
+        min-height: 41px;
+        background: var(--card);
+        border: 1px solid #afbcb3;
+        border-radius: 7px;
+        cursor: pointer;
+        padding: 7px 13px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      button[aria-pressed='true'],
+      button.current {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--green);
+        box-shadow: 0 1px 3px #15383524;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #cc8824;
+        outline-offset: 3px;
+      }
+      a {
+        color: inherit;
+      }
+      svg {
+        display: block;
+      }
+      .wrap {
+        width: min(1080px, 92%);
+        margin-inline: auto;
+      }
+      .top {
+        background: var(--dark);
+        color: #f2f0dc;
+      }
+      .top .wrap,
+      .brand,
+      nav,
+      .key,
+      .row,
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .top .wrap,
+      .row {
+        justify-content: space-between;
+      }
+      .top .wrap {
+        min-height: 63px;
+      }
+      .brand {
+        font-weight: 750;
+        gap: 10px;
+        font-size: 18px;
+        letter-spacing: -0.2px;
+      }
+      .brand svg {
+        color: #e6be6b;
+      }
+      nav {
+        font-size: 13px;
+        gap: 24px;
+      }
+      nav a {
+        text-decoration: none;
+        border-bottom: 1px solid #719188;
+      }
+      nav a:hover {
+        color: #ffdc92;
+      }
+      .kicker {
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.15em;
+        color: var(--green);
+        text-transform: uppercase;
+      }
+      .intro {
+        padding: 36px 0 23px;
+      }
+      .intro h1,
+      section h2 {
+        margin: 9px 0 14px;
+      }
+      .intro p,
+      .lede {
+        color: #465856;
+        max-width: 80ch;
+        font-size: 17px;
+      }
+      .strong {
+        font-weight: 700;
+      }
+      .timeline {
+        padding: 16px 0 17px;
+        border-block: 1px solid #c9cec3;
+      }
+      .clock {
+        font-size: 23px;
+        letter-spacing: -0.035em;
+        min-width: 112px;
+      }
+      .rail {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      input[type='range'] {
+        width: 100%;
+        cursor: pointer;
+        margin: 0;
+        height: 30px;
+      }
+      .stops,
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 10px;
+      }
+      #play {
+        background: var(--green);
+        color: white;
+        min-width: 118px;
+        font-weight: 700;
+      }
+      .stops button {
+        flex: auto;
+        font-size: 13px;
+        min-height: 36px;
+        padding: 6px 9px;
+      }
+      .arrow {
+        font-size: 21px;
+        padding: 3px 11px;
+        line-height: 1;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .maps {
+        margin-top: 20px;
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        overflow: hidden;
+      }
+      .panel header {
+        padding: 17px 21px 14px;
+      }
+      .panel header .row {
+        align-items: baseline;
+        margin-top: 5px;
+        gap: 6px;
+      }
+      .tag {
+        letter-spacing: 0.075em;
+        text-transform: uppercase;
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 750;
+      }
+      .inside {
+        font-size: 24px;
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        color: var(--red);
+      }
+      .score,
+      .small,
+      figcaption {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.48;
+      }
+      .score {
+        font-weight: 650;
+      }
+      .map {
+        width: 100%;
+        overflow: hidden;
+        background: #eceee3;
+        position: relative;
+        border-block: 1px solid var(--line);
+      }
+      .map svg {
+        width: 100%;
+        height: auto;
+        max-height: 353px;
+        overflow: hidden;
+      }
+      .map .ribbon {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        background: #fffffbdf;
+        padding: 4px 8px;
+        font-size: 11px;
+        border-radius: 4px;
+        font-weight: 700;
+      }
+      .panel footer {
+        padding: 12px 21px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .outcome {
+        font-weight: 750;
+        font-size: 17px;
+      }
+      .red {
+        color: var(--red);
+      }
+      .blue {
+        color: var(--blue);
+      }
+      .legend {
+        flex-wrap: wrap;
+        gap: 8px 21px;
+        padding: 13px 0 6px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .key {
+        gap: 8px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        display: inline-block;
+        background: currentColor;
+        border-radius: 50%;
+      }
+      .diamond {
+        height: 10px;
+        width: 10px;
+        display: inline-block;
+        background: var(--red);
+        transform: rotate(45deg);
+        box-shadow:
+          0 0 0 2px var(--card),
+          0 0 0 3px var(--ink);
+      }
+      .ring {
+        width: 13px;
+        height: 13px;
+        display: inline-block;
+        border-radius: 50%;
+        border: 1.5px dashed #4c7963;
+      }
+      .callout {
+        background: #e1ebe3;
+        border-radius: 9px;
+        padding: 15px 19px;
+        margin-top: 17px;
+        line-height: 1.5;
+        color: #1f473d;
+      }
+      .callout p {
+        max-width: 92ch;
+      }
+      .section {
+        padding: 39px 0 0;
+        margin-top: 41px;
+        border-top: 1px solid #bfc9bf;
+      }
+      .action {
+        margin-top: 19px;
+      }
+      .group {
+        padding: 18px 20px;
+      }
+      .group h3 {
+        margin: 0 0 12px;
+      }
+      .switches {
+        display: flex;
+        gap: 9px;
+      }
+      .switches button {
+        flex: 1;
+        line-height: 1.3;
+        padding: 10px 6px;
+      }
+      .switches button span {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 500;
+        margin-top: 4px;
+      }
+      .switches button[aria-pressed='true'] span {
+        color: #d8e7dd;
+      }
+      .switches button[aria-pressed='true'] {
+        background: var(--green);
+        border-color: var(--green);
+      }
+      .tally {
+        background: var(--dark);
+        color: #fffdf5;
+        padding: 20px 23px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        border-radius: 11px;
+        margin-top: 15px;
+      }
+      .tally .row {
+        flex-wrap: wrap;
+      }
+      .chain {
+        margin-top: 23px;
+        border-block: 1px solid #c6cec3;
+      }
+      .chain > div {
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        gap: 12px;
+        padding: 15px 0;
+        font-size: 15px;
+      }
+      .chain > div + div {
+        border-top: 1px solid var(--line);
+      }
+      .chain b {
+        color: var(--green);
+        font-size: 16px;
+      }
+      .chain p {
+        max-width: 88ch;
+      }
+      .notes {
+        max-width: 90ch;
+        margin: 12px 0 0;
+      }
+      @media (max-width: 540px) {
+        .chain > div {
+          grid-template-columns: 70px 1fr;
+          font-size: 14px;
+          gap: 10px;
+        }
+        .chain b {
+          font-size: 14px;
+        }
+      }
+      .tally .tag,
+      .tally .small {
+        color: #d2dfd6;
+      }
+      .big {
+        font:
+          32px/1.15 Georgia,
+          serif;
+      }
+      .bar {
+        display: flex;
+        width: 100%;
+        height: 8px;
+        background: #aabbb8;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .bar span {
+        background: #f78f74;
+      }
+      .bar span + span {
+        background: #96b7ff;
+      }
+      .filters {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 20px 0 14px;
+      }
+      .filters label {
+        display: flex;
+        flex-direction: column;
+        font-size: 12px;
+        gap: 4px;
+        font-weight: 650;
+        color: var(--muted);
+        flex: 1;
+      }
+      .filters select {
+        color: var(--ink);
+        width: 100%;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .metric {
+        background: var(--card);
+        border-radius: 9px;
+        border: 1px solid var(--line);
+        padding: 16px;
+      }
+      .metric strong {
+        display: block;
+        font-size: 30px;
+        font-weight: 650;
+        letter-spacing: -0.055em;
+        margin: 4px 0;
+      }
+      .metric strong.yes {
+        color: var(--green);
+      }
+      .metric strong.no {
+        color: var(--red);
+      }
+      .metric .small {
+        display: block;
+        max-width: 22ch;
+      }
+      .den {
+        margin: 15px 0 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .divide {
+        padding: 18px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+      }
+      .divide h3 {
+        margin: 0 0 6px;
+      }
+      .divide p {
+        font-size: 15px;
+        color: #455a56;
+      }
+      .tablewrap {
+        overflow: auto;
+        max-height: 430px;
+        border-radius: 10px;
+        border: 1px solid #d7d9d0;
+        background: var(--card);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        text-align: right;
+      }
+      thead {
+        position: sticky;
+        top: 0;
+        background: #e3e9e0;
+        font-size: 12px;
+        color: #41534f;
+      }
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #e6e7df;
+        white-space: nowrap;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      tr:last-child td {
+        border: 0;
+      }
+      tbody tr:hover {
+        background: #f0f4ea;
+      }
+      .tabletitle {
+        margin: 20px 0 8px;
+      }
+      .tabletitle label {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      details {
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      summary {
+        font-weight: 650;
+        cursor: pointer;
+      }
+      details p {
+        font-size: 15px;
+        margin: 10px 0;
+        color: #465a53;
+      }
+      .bottom {
+        font-size: 12px;
+        color: #5a6860;
+        padding: 22px 0 30px;
+        border-top: 1px solid var(--line);
+        margin-top: 18px;
+      }
+      .bottom a {
+        text-underline-offset: 3px;
+      }
+      #case-caption {
+        margin-top: 10px;
+      }
+      @media (max-width: 740px) {
+        .wrap {
+          width: 93%;
+        }
+        .intro {
+          padding: 24px 0 17px;
+        }
+        .intro p,
+        .lede {
+          font-size: 15px;
+        }
+        .top .wrap {
+          min-height: 54px;
+        }
+        .brand {
+          font-size: 16px;
+        }
+        nav {
+          font-size: 12px;
+          gap: 13px;
+        }
+        .panel header {
+          padding: 12px 13px;
+        }
+        .panel h3 {
+          font-size: 15px;
+        }
+        .pair {
+          gap: 9px;
+        }
+        .inside {
+          font-size: 21px;
+        }
+        .tag,
+        .kicker {
+          font-size: 10px;
+        }
+        .panel header .row,
+        .panel footer {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0;
+        }
+        .panel footer {
+          padding: 10px 12px;
+        }
+        .outcome {
+          font-size: 15px;
+        }
+        .map .ribbon {
+          display: none;
+        }
+        .group {
+          padding: 14px;
+        }
+        .metrics {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .metric {
+          padding: 14px;
+        }
+        .switches {
+          flex-direction: column;
+        }
+        .switches button {
+          font-size: 13px;
+        }
+        .stops button {
+          min-width: 29%;
+          font-size: 12px;
+        }
+        .rail {
+          gap: 8px;
+        }
+        .clock {
+          min-width: 93px;
+          font-size: 19px;
+        }
+        .divide {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+        .section {
+          padding-top: 27px;
+          margin-top: 28px;
+        }
+        .legend {
+          gap: 6px 14px;
+          font-size: 12px;
+        }
+        .tabletitle {
+          flex-wrap: wrap;
+        }
+        .tablewrap {
+          max-height: 330px;
+        }
+        .map svg {
+          width: 100%;
+        }
+        .tally .big {
+          font-size: 27px;
+        }
+        .filters label {
+          min-width: 120px;
+        }
+        .callout {
+          font-size: 15px;
+        }
+        .panel .score {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 415px) {
+        .brand svg {
+          width: 18px;
+        }
+        .brand {
+          gap: 6px;
+        }
+        nav {
+          gap: 10px;
+          font-size: 11px;
+        }
+        .panel header {
+          padding: 10px 8px;
+        }
+        .panel footer {
+          padding: 9px 8px;
+        }
+        .outcome {
+          font-size: 13px;
+        }
+        .tag {
+          font-size: 9px;
+        }
+        .inside {
+          font-size: 19px;
+        }
+        .group {
+          padding: 10px;
+        }
+        .panel h3 {
+          font-size: 14px;
+        }
+        .small {
+          font-size: 12px;
+        }
+        .rail {
+          gap: 6px;
+        }
+        .arrow {
+          padding: 3px 9px;
+        }
+        .stops button {
+          padding: 4px 6px;
+        }
+        .clock {
+          min-width: 85px;
+          font-size: 18px;
+        }
+      }
+      @media (max-width: 365px) {
+        .brand {
+          font-size: 14px;
+        }
+        .brand svg {
+          display: none;
+        }
+        .inside {
+          font-size: 16px;
+        }
+        .metric {
+          padding: 11px;
+        }
+        .metric strong {
+          font-size: 25px;
+        }
+        .metric .tag {
+          letter-spacing: 0.02em;
+        }
+        .tag {
+          letter-spacing: 0.04em;
+        }
+        .panel header .tag {
+          font-size: 8px;
+        }
+        .panel h3 {
+          font-size: 13px;
+        }
+        .clock {
+          min-width: 76px;
+        }
+        .filters label {
+          min-width: 100%;
+        }
+        .panel .outcome {
+          font-size: 12px;
+        }
+        #play {
+          min-width: 33%;
+        }
+        .stops button {
+          flex: 1;
+          min-width: 29%;
+        }
+        .group h3 {
+          font-size: 16px;
+        }
+      }
+      .printonly {
+        display: none;
+      }
+      @page {
+        size: A4;
+        margin: 15mm 14mm;
+      }
+      @media print {
+        body {
+          background: white;
+          color: #152e2e;
+          font-size: 11pt;
+          print-color-adjust: exact;
+        }
+        .wrap {
+          width: 100%;
+        }
+        .top,
+        .timeline,
+        .interactive,
+        button,
+        select,
+        .filters,
+        .tabletitle,
+        #trials .tablewrap:not(.summary),
+        .bottom,
+        #groups-controls,
+        .tally,
+        #table-note,
+        details {
+          display: none;
+        }
+        .printonly {
+          display: block;
+        }
+        table.printonly {
+          display: table;
+        }
+        h1 {
+          font-size: 38px;
+        }
+        h2 {
+          font-size: 32px;
+        }
+        .intro p,
+        .lede {
+          font-size: 15px;
+        }
+        .intro {
+          padding: 10px 0 12px;
+        }
+        .pair {
+          gap: 14px;
+        }
+        .panel header {
+          padding: 13px;
+        }
+        .map svg {
+          max-height: 260px;
+        }
+        .panel header .row,
+        .panel footer {
+          flex-direction: row;
+          align-items: baseline;
+          gap: 5px;
+        }
+        .panel footer {
+          padding: 10px;
+        }
+        .outcome {
+          font-size: 14px;
+        }
+        .inside {
+          font-size: 18px;
+        }
+        .tally,
+        .callout {
+          print-color-adjust: exact;
+        }
+        .legend,
+        .small {
+          font-size: 13px;
+        }
+        #groups,
+        #trials {
+          break-before: page;
+          margin-top: 0;
+          padding-top: 10px;
+          border: 0;
+        }
+        .chain > div {
+          padding: 11px 0;
+          font-size: 14px;
+        }
+        .chain b {
+          font-size: 15px;
+        }
+        .metrics {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 6px;
+        }
+        .metric {
+          padding: 10px;
+        }
+        .metric strong {
+          font-size: 24px;
+        }
+        .metric .tag {
+          letter-spacing: 0.04em;
+        }
+        .metric .small {
+          font-size: 12px;
+        }
+        .divide {
+          padding: 10px 0;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+        }
+        .divide h3 {
+          font-size: 16px;
+        }
+        .divide p {
+          font-size: 14px;
+        }
+        .den,
+        .notes {
+          font-size: 12px;
+        }
+        #trials .metrics {
+          margin-top: 15px;
+        }
+        #policies {
+          break-before: page;
+          border: 0;
+          margin-top: 0;
+          padding-top: 10px;
+        }
+        #policies .tablewrap {
+          max-height: none;
+          overflow: visible;
+        }
+        .tablewrap table {
+          font-size: 12px;
+        }
+        th,
+        td {
+          padding: 7px;
+        }
+        thead {
+          position: static;
+        }
+        .tablewrap th,
+        .tablewrap td {
+          white-space: normal;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header class="top">
+      <div class="wrap">
+        <span class="brand"
+          ><svg role="presentation" viewBox="0 0 32 32" width="25" height="25">
+            <path
+              fill="currentColor"
+              d="M5 3v26h3V18l17-5-17-3V7l14 2V6L8 4V3zM13 29v-8l15-5v3l-12 4v6z"
+            /></svg
+          >BattleLab</span
+        >
+        <nav>
+          <a href="#order">The order</a><a href="#groups">Formations</a><a href="#trials">All battles</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="order" class="intro">
+        <div class="kicker">
+          The Contested Ridge &nbsp; / &nbsp; 3,000 troops &nbsp; / &nbsp; Seed 18100000
+        </div>
+        <h1>The order at 296 seconds</h1>
+        <p>
+          Wellington’s left commander ordered the archers to advance. They had no arrows left. A new rule
+          meant to keep them safe held them near the edge of the objective instead. Only <b>9 of 113</b> were
+          inside when the order arrived. Letting them follow that one order changed who won.
+        </p>
+      </section>
+      <div class="timeline">
+        <div class="rail">
+          <output id="time" class="clock" for="timeRange"></output
+          ><button class="arrow" id="prev" aria-label="Previous sample">‹</button
+          ><input id="timeRange" type="range" aria-label="Battle time" min="0" step="1" /><button
+            class="arrow"
+            id="next"
+            aria-label="Next sample"
+          >
+            ›
+          </button>
+        </div>
+        <div class="stops">
+          <button id="play" aria-pressed="false">Play order · 4×</button
+          ><button data-t="5920">Order issued</button><button data-t="6001">71 archers inside</button
+          ><button data-t="6149">Original finish</button><button data-t="6319">Order ends</button
+          ><button data-t="8400">Final score</button>
+        </div>
+      </div>
+      <p class="printonly kicker" style="margin-top: 19px">
+        At the original finish &nbsp; / &nbsp; 307.45 seconds
+      </p>
+      <div class="pair maps" id="map-cards"></div>
+      <div class="legend">
+        <span class="key"><span class="diamond"></span>Left archers</span
+        ><span class="key"><span class="dot red"></span>Wellington</span
+        ><span class="key"><span class="dot blue"></span>Balanced</span
+        ><span class="key"><span class="ring"></span>Objective</span>
+      </div>
+      <p class="small">
+        Markers show formation centers near the objective. The diamond follows the left archers. Running
+        scores and troop counts list Wellington first.
+      </p>
+      <div class="callout"><p id="takeaway"></p></div>
+      <p class="small" id="case-caption">
+        Both replays start with the new rule. In the second replay, Wellington’s left archers follow one
+        advance for 20 seconds. Both armies then use the same rule again. In the original game Wellington won
+        120–41 at 307.45 seconds. With the new rule, Balanced already led 66–55 at that point.
+      </p>
+      <section class="section" id="groups">
+        <div class="kicker">The same battle &nbsp; / &nbsp; 16 combinations</div>
+        <h2>Which archers made the difference?</h2>
+        <p class="lede">
+          <span class="interactive">Choose who uses the new rule for the entire battle.</span> Every
+          combination was played to the end from the last shared moment. Balanced won only when both of
+          Wellington’s formations and the Balanced right archers used it.
+        </p>
+        <div id="groups-controls" class="pair action"></div>
+        <div class="chips" id="presets">
+          <button data-mask="0">Original rules</button><button data-mask="3">Wellington only</button
+          ><button data-mask="12">Balanced only</button><button data-mask="15">Both armies</button>
+        </div>
+        <div class="tally" aria-live="polite">
+          <div class="row">
+            <span class="tag">Final control points</span><span id="final-time" class="small"></span>
+          </div>
+          <div class="row">
+            <span class="big" id="victor"></span><span>Wellington <b id="scoreline"></b> Balanced</span>
+          </div>
+          <div class="bar" id="scorebar"><span></span><span></span></div>
+          <div class="row small"><span id="survivors"></span><span id="active"></span></div>
+        </div>
+        <table class="printonly">
+          <thead>
+            <tr>
+              <th>New rule assigned to</th>
+              <th>Wellington</th>
+              <th>Balanced</th>
+              <th>Finish</th>
+            </tr>
+          </thead>
+          <tbody id="case-summary"></tbody>
+        </table>
+        <div class="chain" aria-label="Events leading to the changed result">
+          <div>
+            <b>146 s</b>
+            <p>
+              All 106 of Wellington’s right archers were already in the circle. The original instruction to
+              clear space sent them about 52 metres forward. The new rule kept them near their line.
+            </p>
+          </div>
+          <div>
+            <b>183.1 s</b>
+            <p>
+              The first scoring difference came when Wellington gained control with 794 inside against 721.
+              With the new rule it was 791 against 753. Neither army had the required lead of more than 10%.
+            </p>
+          </div>
+          <div>
+            <b>186–196 s</b>
+            <p>
+              Balanced reacted to the changing contest. Its order to press the center came 10 seconds later.
+              Its right archers then avoided a costly advance of their own.
+            </p>
+          </div>
+          <div>
+            <b>296 s</b>
+            <p>
+              Wellington’s left commander ordered an advance. The rule that kept the right archers safe kept
+              the left archers near the edge. Allowing just this advance gave the army enough people to
+              contest the ground.
+            </p>
+          </div>
+          <div>
+            <b>307.45 s</b>
+            <p>
+              At the original finish, Balanced had 130 right archers left instead of 23. Of those, 121 were
+              still inside the circle. The lead had changed hands before the extra time began.
+            </p>
+          </div>
+        </div>
+        <p class="small notes">
+          An archer can hold ground after firing the last arrow. Each eligible soldier inside counts. The
+          movement planner considers a formation in position when 62% of its active members are inside. That
+          was 71 of 113 for Wellington’s left archers. The scoring rules and weapons are the same in both
+          runs. The experiment is off in the published game.
+        </p>
+      </section>
+      <section class="section" id="trials">
+        <div class="kicker">Four maps &nbsp; / &nbsp; Five Generals &nbsp; / &nbsp; Both sides</div>
+        <h2 id="study-title"></h2>
+        <p class="lede">
+          Each start pairs the original rules with the new rule for both armies. Two more games give it to one
+          army at a time. Survivor counts compare the two full armies at equal time and again when each battle
+          ends.
+        </p>
+        <div class="filters">
+          <label
+            >Map<select id="terrain">
+              <option value="">All maps</option>
+            </select></label
+          ><label
+            >General<select id="general">
+              <option value="">All Generals</option>
+            </select></label
+          ><label
+            >Starting conditions<select id="batch">
+              <option value="all">All seeds</option>
+              <option value="fresh">Three additional seeds</option>
+              <option value="first">First seed</option>
+            </select></label
+          >
+        </div>
+        <div class="metrics" id="metrics" aria-live="polite"></div>
+        <p class="den" id="detail"></p>
+        <div class="divide">
+          <div>
+            <h3>Does the rule help one army win?</h3>
+            <p id="adopt"></p>
+          </div>
+          <div>
+            <h3>What if they follow the order?</h3>
+            <p id="advance"></p>
+          </div>
+        </div>
+        <div id="map-breakdown">
+          <h3 style="margin: 12px 0">Results by map</h3>
+          <div class="tablewrap summary" tabindex="0" role="region" aria-label="Results by map">
+            <table>
+              <thead>
+                <tr>
+                  <th>Map</th>
+                  <th>Starts</th>
+                  <th>New target</th>
+                  <th>Changed result</th>
+                  <th>Survivor change</th>
+                  <th>Time limits</th>
+                </tr>
+              </thead>
+              <tbody id="maps-summary"></tbody>
+            </table>
+          </div>
+          <p class="small notes">
+            Survivor change is the average difference at equal time. Time limits show the original count
+            followed by the count under the new rule. Each map keeps its original terrain.
+          </p>
+        </div>
+        <div class="row tabletitle">
+          <h3>Battle results</h3>
+          <label><input type="checkbox" id="changes" checked /> Only changed results</label>
+        </div>
+        <div class="tablewrap" tabindex="0" aria-label="Scrollable battle results">
+          <table>
+            <thead>
+              <tr>
+                <th>Map and seed</th>
+                <th>Generals in score order</th>
+                <th>Original</th>
+                <th>New rule</th>
+                <th>Extra survivors at equal time</th>
+                <th>At the finish</th>
+              </tr>
+            </thead>
+            <tbody id="result-list"></tbody>
+          </table>
+        </div>
+        <p id="table-note" class="den"></p>
+        <details>
+          <summary>How to read the evidence</summary>
+          <p>
+            Both armies have the same roster and combat rules. All changes in outcome are counted, including
+            draws. The game awards a control tick for holding the required ground with more than a 10% lead in
+            eligible people. Every 20 ticks earn a visible point. A side wins at 120 points or by leading at
+            the deadline.
+          </p>
+          <p>
+            Archers with no arrows can still hold ground. The movement planner treats a formation as
+            contributing at 62% of its active strength. Each eligible person inside the circle still counts
+            toward the score, even below that threshold.
+          </p>
+          <p>
+            The order test takes the first new push for an out-of-ammunition group below 62%. It lets that
+            group follow the order until either assignment changes, the group withdraws, a game ends or 20
+            seconds pass. The target number is fixed before any losses. This comparison tests a particular
+            order. It does not give archers extra attack power or points.
+          </p>
+          <p>
+            Each map uses four battle seeds and its authored terrain. The same pair of Generals plays in both
+            starting positions. Results describe those matchups. “Disciplined” is Wellington’s profile. The
+            experimental movement rule is off in the published playtest.
+          </p>
+        </details>
+      </section>
+      <section class="section" id="policies">
+        <div class="kicker">Four movement rules &nbsp; / &nbsp; Same starting conditions</div>
+        <h2>How far should the archers move?</h2>
+        <p class="lede">
+          These tests give both armies the same rule throughout. We count survivors at the first finish among
+          all four games. The narrower comparison above stops at the first of two finishes, so the times can
+          differ.
+        </p>
+        <div class="chips" id="choose-block">
+          <button data-block="all">Both sets</button><button data-block="examples">First seed</button
+          ><button data-block="repeat">Separate repeat</button>
+        </div>
+        <p class="den" id="which-set"></p>
+        <div class="tablewrap" role="region" tabindex="0" aria-label="Four rules compared">
+          <table>
+            <thead>
+              <tr>
+                <th>When the order says to clear space</th>
+                <th>Archers alive</th>
+                <th>All alive</th>
+                <th>Time limits</th>
+                <th>Changed results</th>
+              </tr>
+            </thead>
+            <tbody id="policy-rows"></tbody>
+          </table>
+        </div>
+        <p class="small notes">
+          The first two columns give average survivors across both armies. The last two give battle counts. A
+          changed result means a different winner or a change to or from a draw compared with the original
+          game.
+        </p>
+        <div class="divide">
+          <div>
+            <h3>Which orders changed?</h3>
+            <p id="press-counts"></p>
+          </div>
+          <div>
+            <h3>What did it cost?</h3>
+            <p id="press-toll"></p>
+          </div>
+        </div>
+        <h3 style="margin: 12px 0">Did the pattern repeat?</h3>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Entry checks by batch">
+          <table>
+            <thead>
+              <tr>
+                <th>Test set</th>
+                <th>Changed pushes</th>
+                <th>Inside if held</th>
+                <th>Inside if allowed</th>
+                <th>Losses if held</th>
+                <th>Losses if allowed</th>
+              </tr>
+            </thead>
+            <tbody id="repeat-summary"></tbody>
+          </table>
+        </div>
+        <p class="small notes">
+          The first three counts track formations. A formation reached its target if enough of its people were
+          inside at once. The last two columns count individual soldiers lost during those orders. Only the
+          first changed push from each battle appears here.
+        </p>
+        <p class="small notes">
+          The last rule lets an archer formation move toward the objective under a direct push until the
+          movement planner sees enough people inside. It can still retreat. The withdrawal rule aims the
+          formation center eight metres beyond the near edge of the circle. Both leave all scoring rights
+          intact.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap row bottom">
+      <span>BattleLab · Offline experiment · profiles-v8</span><a href="#top">Back to top ↑</a>
+    </footer>
+    <!-- prettier-ignore -->
+    <script type="application/json" id="data">__BATTLE_DATA__</script>
+    <script>
+      'use strict';
+      const data = JSON.parse(document.getElementById('data').textContent);
+      const $ = (id) => document.getElementById(id);
+      const { trail, games, masks } = data;
+      const times = trail.frames.unchanged.map((f) => f.t);
+      const format = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      const signed = (n) => (n > 0 ? '+' : '') + format(n);
+      const points = (a) => a.map((v) => Math.floor(v / 20)).join('–');
+      const keys = ['unchanged', 'one-assignment'];
+      const who = ['Wellington', 'Balanced', 'Draw'];
+      const canvas = (name, j) => {
+        const end = trail.frames[name].at(-1);
+        const winner = end.score[0] > end.score[1] ? 0 : 1;
+        return (
+          '<article class="panel"><header><span class="tag">' +
+          ['New rule throughout', 'One order allowed'][j] +
+          '</span><h3>' +
+          ['Archers hold back', 'Archers advance'][j] +
+          '</h3><div class="row"><div class="inside" id="count' +
+          j +
+          '"></div><div class="score" id="score' +
+          j +
+          '"></div></div></header><div class="map" id="board' +
+          j +
+          '"></div><footer><span class="tag">After 420 s</span><span class="outcome ' +
+          ['red', 'blue'][winner] +
+          '">' +
+          who[winner] +
+          ' wins · <span style="white-space:nowrap">' +
+          points(winner === 1 ? [...end.score].reverse() : end.score) +
+          '</span></span></footer></article>'
+        );
+      };
+      $('map-cards').innerHTML = keys.map(canvas).join('');
+      const red = '#b24431',
+        blue = '#425ea7',
+        ink = '#172f2d';
+      function terrain(frames, n) {
+        const f = frames[n],
+          i = trail.selected;
+        const [x, y, alive, inside] = f.units[i];
+        const marks = f.units
+          .map(([u, v, count], j) => {
+            if (!count || j === i) return '';
+            let color = trail.ids[j].startsWith('side0') ? red : blue;
+            return (
+              '<circle cx="' +
+              u +
+              '" cy="' +
+              v +
+              '" r="' +
+              (1.25 + Math.sqrt(count) / 4.3) +
+              '" fill="' +
+              color +
+              '" opacity=".78" stroke="#faf7ec" stroke-width=".65"><title>' +
+              ['Wellington', 'Balanced'][Number(trail.ids[j][4])] +
+              ' · ' +
+              count +
+              ' alive</title></circle>'
+            );
+          })
+          .join('');
+        const route = frames
+          .slice(0, n + 1)
+          .map((a) => a.units[i].slice(0, 2).join(','))
+          .join(' ');
+        const clip = frames[0].units[i];
+        const target =
+          f.aim && f.t <= 6319
+            ? '<path d="M' +
+              x +
+              ' ' +
+              y +
+              ' L' +
+              f.aim[0] +
+              ' ' +
+              f.aim[1] +
+              '" stroke="' +
+              ink +
+              '" stroke-width=".84" stroke-dasharray="2 2" fill="none"/><g transform="translate(' +
+              f.aim.join(' ') +
+              ')" stroke="' +
+              ink +
+              '" stroke-width="1.55"><path d="M-3 0H3 M0 -3V3"/></g>'
+            : '';
+        let grid = '';
+        for (let x = -100; x <= 100; x += 20)
+          grid +=
+            '<path d="M' +
+            x +
+            ' -100V100M-130 ' +
+            x +
+            'H130" stroke="#bac9b8" stroke-opacity=".46" stroke-width=".32" fill="none"/>';
+        const name =
+          inside +
+          ' of ' +
+          alive +
+          ' left archers inside at ' +
+          format(f.t / 20) +
+          ' seconds. Score ' +
+          points(f.score) +
+          '.';
+        return (
+          '<svg viewBox="-114 -79 228 158" role="img" aria-label="' +
+          name +
+          '">' +
+          grid +
+          '<circle cx="0" cy="0" r="' +
+          trail.radius +
+          '" fill="#caddc5" fill-opacity=".69" stroke="#54735c" stroke-dasharray="2.4 1.45" stroke-width=".91"/>' +
+          '<circle cx="0" cy="0" r="32" stroke="#99b195" stroke-width=".45" fill="none"/>' +
+          '<path d="M-5 0H5 M0 -5V5" stroke="#93a98f" stroke-width=".48"/>' +
+          marks +
+          '<polyline points="' +
+          route +
+          '" fill="none" stroke="#fdf9f0" stroke-width="3.3" stroke-linejoin="round"/>' +
+          '<polyline points="' +
+          route +
+          '" fill="none" stroke="' +
+          red +
+          '" stroke-width="1.4" stroke-linejoin="round"/>' +
+          '<circle cx="' +
+          clip[0] +
+          '" cy="' +
+          clip[1] +
+          '" r="2.35" fill="white" stroke="' +
+          red +
+          '" stroke-width="1"/>' +
+          target +
+          '<g transform="translate(' +
+          x +
+          ' ' +
+          y +
+          ')"><path d="M0 -6L6 0L0 6L-6 0Z" stroke="' +
+          ink +
+          '" stroke-width="1.35" fill="#fffdf6"/><path d="M0 -4L4 0L0 4L-4 0Z" fill="' +
+          red +
+          '"/></g></svg><span class="ribbon">' +
+          f.inside.join(' – ') +
+          ' on objective</span>'
+        );
+      }
+      const slider = $('timeRange');
+      slider.max = times.length - 1;
+      function selectFrame(n) {
+        n = Math.max(0, Math.min(times.length - 1, n));
+        slider.value = n;
+        const t = times[n];
+        $('time').textContent = format(t / 20) + ' s';
+        slider.setAttribute('aria-valuetext', format(t / 20) + ' seconds');
+        $('prev').disabled = n === 0;
+        $('next').disabled = n === times.length - 1;
+        document
+          .querySelectorAll('[data-t]')
+          .forEach((b) => b.classList.toggle('current', +b.dataset.t === t));
+        keys.forEach((key, j) => {
+          const f = trail.frames[key][n],
+            a = f.units[trail.selected];
+          $('board' + j).innerHTML = terrain(trail.frames[key], n);
+          $('count' + j).textContent = a[3] + ' of ' + a[2] + ' inside';
+          $('score' + j).textContent = 'Score ' + points(f.score);
+        });
+        const caption =
+          t < 6001
+            ? 'Both groups receive the same order. Watch the diamond move. The formation needs 71 archers inside for the movement planner to consider it in position. Each person inside already counts for control.'
+            : t <= 6319
+              ? 'When allowed to advance, the archers reached the movement planner’s target of 71 inside in 4.05 seconds. Under the new rule the most they got inside during this order was 31. All 113 survived those 20 seconds in both runs.'
+              : 'The exception is over. Both armies use the new rule again. The earlier headcounts and fighting have changed the situation, so later orders and scoring can differ.';
+        $('takeaway').textContent = caption;
+      }
+      let playing;
+      function stop() {
+        clearTimeout(playing);
+        playing = undefined;
+        $('play').textContent = 'Play order · 4×';
+        $('play').setAttribute('aria-pressed', 'false');
+      }
+      function jump(n) {
+        stop();
+        selectFrame(n);
+      }
+      $('play').onclick = () => {
+        if (playing !== undefined) {
+          stop();
+          return;
+        }
+        $('play').textContent = '■ Stop';
+        $('play').setAttribute('aria-pressed', 'true');
+        const start = performance.now();
+        function advance(n) {
+          selectFrame(n);
+          if (times[n] >= 6319) {
+            stop();
+            return;
+          }
+          const due = start + (times[n + 1] - 5920) * 12.5;
+          playing = setTimeout(() => advance(n + 1), Math.max(0, due - performance.now()));
+        }
+        advance(times.indexOf(5920));
+      };
+      slider.oninput = () => jump(+slider.value);
+      $('prev').onclick = () => jump(+slider.value - 1);
+      $('next').onclick = () => jump(+slider.value + 1);
+      document
+        .querySelectorAll('[data-t]')
+        .forEach((b) => (b.onclick = () => jump(times.indexOf(+b.dataset.t))));
+      selectFrame(times.indexOf(6149));
+
+      $('groups-controls').innerHTML = who
+        .slice(0, 2)
+        .map(
+          (name, j) =>
+            '<section class="group panel"><h3 class="' +
+            ['red', 'blue'][j] +
+            '">' +
+            name +
+            '</h3><div class="switches">' +
+            [0, 1]
+              .map(
+                (i) =>
+                  '<button type="button" data-bit="' +
+                  (i + 2 * j) +
+                  '">' +
+                  ['Left archers', 'Right archers'][i] +
+                  '<span></span></button>',
+              )
+              .join('') +
+            '</div></section>',
+        )
+        .join('');
+      let mask = 15;
+      function setMask(m) {
+        mask = m;
+        document.querySelectorAll('[data-bit]').forEach((b) => {
+          const on = Boolean(m & (1 << +b.dataset.bit));
+          b.setAttribute('aria-pressed', on);
+          b.querySelector('span').textContent = on ? 'New rule' : 'Original';
+          b.setAttribute(
+            'aria-label',
+            who[Math.floor(+b.dataset.bit / 2)] +
+              ' ' +
+              (+b.dataset.bit % 2 ? 'right' : 'left') +
+              ' archers use new rule',
+          );
+        });
+        document
+          .querySelectorAll('[data-mask]')
+          .forEach((b) => b.setAttribute('aria-pressed', +b.dataset.mask === m));
+        const run = masks[m];
+        $('victor').textContent = run.winner === 2 ? 'Draw' : who[run.winner] + ' wins';
+        $('final-time').textContent = format(run.t) + ' seconds';
+        $('scoreline').textContent = run.score.join(' – ');
+        $('scorebar')
+          .querySelectorAll('span')
+          .forEach((s, j) => (s.style.width = (100 * run.score[j]) / (run.score[0] + run.score[1]) + '%'));
+        $('survivors').textContent = 'Foot archers alive · ' + run.bows.join(' – ');
+        $('active').textContent = 'New rule on ' + (m.toString(2).split('1').length - 1) + ' of 4 formations';
+      }
+      document.querySelectorAll('[data-mask]').forEach((b) => (b.onclick = () => setMask(+b.dataset.mask)));
+      document
+        .querySelectorAll('[data-bit]')
+        .forEach((b) => (b.onclick = () => setMask(mask ^ (1 << +b.dataset.bit))));
+      setMask(mask);
+      $('case-summary').innerHTML = [0, 3, 12, 15]
+        .map(
+          (m, j) =>
+            '<tr><td>' +
+            ['Neither army', 'Wellington only', 'Balanced only', 'Both armies'][j] +
+            '</td><td>' +
+            masks[m].score[0] +
+            '</td><td>' +
+            masks[m].score[1] +
+            '</td><td>' +
+            format(masks[m].t) +
+            ' s</td></tr>',
+        )
+        .join('');
+
+      if (!games.length) {
+        $('trials').remove();
+        document.querySelector('a[href="#trials"]').remove();
+      } else {
+        $('study-title').textContent = 'Across ' + format(games.length) + ' starting positions';
+        for (const [id, source] of [
+          ['terrain', games.map((g) => g.m)],
+          ['general', games.flatMap((g) => g.names)],
+        ]) {
+          for (const option of [...new Set(source)].sort()) $(id).add(new Option(option, option));
+        }
+        function summarize() {
+          const rows = games.filter(
+            (r) =>
+              (!$('terrain').value || r.m === $('terrain').value) &&
+              (!$('general').value || r.names.includes($('general').value)) &&
+              ($('batch').value === 'all' || r.i < 80 === ($('batch').value === 'first')),
+          );
+          const n = rows.length,
+            flips = rows.filter((r) => r.wins[0] !== r.wins[1]),
+            changed = rows.filter((r) => r.changed).length;
+          const total = (fn) => rows.reduce((s, r) => s + Number(fn(r)), 0);
+          const average = (fn) => Math.round((total(fn) * 10) / n) / 10;
+          const metric = (title, num, sub, tone = '') =>
+            '<div class="metric"><div class="tag">' +
+            title +
+            '</div><strong class="' +
+            tone +
+            '">' +
+            num +
+            '</strong><span class="small">' +
+            sub +
+            '</span></div>';
+          if (!n) {
+            $('metrics').innerHTML = 'No matching starts';
+            return;
+          }
+          $('metrics').innerHTML =
+            metric('Movement changed', changed + ' / ' + n, 'Starts with a different destination') +
+            metric('Result changed', flips.length + ' / ' + n, 'Different winner or a draw') +
+            [0, 1]
+              .map((j) => {
+                let d = average((g) => g.delta[j]);
+                return metric(
+                  j ? 'At the finish' : 'At equal time',
+                  signed(d),
+                  'Mean change in total survivors',
+                  d > 0 ? 'yes' : d < 0 ? 'no' : '',
+                );
+              })
+              .join('');
+          $('detail').textContent =
+            'At equal time, the average change among foot archers was ' +
+            signed(average((g) => g.bows[0])) +
+            '. The number of battles reaching the time limit went from ' +
+            total((g) => g.timed[0]) +
+            ' to ' +
+            total((g) => g.timed[1]) +
+            '.';
+          let w = 0,
+            d = 0;
+          rows.forEach((r) => {
+            for (let j = 0; j < 2; j++) {
+              const a = r.wins[j + 2];
+              w += Number(a === j);
+              d += Number(a === 2);
+            }
+          });
+          $('adopt').textContent =
+            'In ' +
+            2 * n +
+            ' games giving the change to just one army, that army won ' +
+            w +
+            ', lost ' +
+            (2 * n - w - d) +
+            ' and drew ' +
+            d +
+            '. The rule went to each side once for every start.';
+          const probes = rows.filter((g) => g.entry !== null);
+          const loss = (idx) => probes.reduce((s, g) => s + g.loss[idx], 0);
+          $('advance').textContent = probes.length
+            ? 'In ' +
+              probes.length +
+              (probes.length === 1 ? ' qualifying order, ' : ' qualifying orders, ') +
+              probes.filter((g) => g.entry[0]).length +
+              ' reached the target number inside under the new rule. With one advance allowed, the number was ' +
+              probes.filter((g) => g.entry[1]).length +
+              '. The groups lost ' +
+              loss(0) +
+              ' and ' +
+              loss(1) +
+              ' people respectively during those orders.'
+            : 'No qualifying orders occurred in these starts.';
+          const groupNames = [...new Set(rows.map((r) => r.m))].sort();
+          $('map-breakdown').hidden = groupNames.length < 2;
+          $('maps-summary').innerHTML = groupNames
+            .map((map) => {
+              const part = rows.filter((r) => r.m === map);
+              const count = (fn) => part.reduce((s, g) => s + Number(fn(g)), 0);
+              return (
+                '<tr><td>' +
+                map +
+                '</td><td>' +
+                part.length +
+                '</td><td>' +
+                count((g) => g.changed) +
+                '</td><td>' +
+                count((g) => g.wins[0] !== g.wins[1]) +
+                '</td><td>' +
+                signed(Math.round((count((g) => g.delta[0]) * 10) / part.length) / 10) +
+                '</td><td>' +
+                count((g) => g.timed[0]) +
+                ' → ' +
+                count((g) => g.timed[1]) +
+                '</td></tr>'
+              );
+            })
+            .join('');
+          const visible = $('changes').checked ? flips : rows;
+          $('result-list').innerHTML =
+            visible
+              .map(
+                (g) =>
+                  '<tr><td>' +
+                  g.m +
+                  ' · ' +
+                  g.s +
+                  '</td><td>' +
+                  g.names.join(' / ') +
+                  '</td>' +
+                  g.score
+                    .map(
+                      (s, i) =>
+                        '<td class="' +
+                        (g.wins[i] === 0 ? 'red' : g.wins[i] === 1 ? 'blue' : '') +
+                        '"><b>' +
+                        s.join('–') +
+                        '</b> · ' +
+                        format(g.seconds[i]) +
+                        ' s</td>',
+                    )
+                    .join('') +
+                  '<td>' +
+                  signed(g.delta[0]) +
+                  '</td><td>' +
+                  signed(g.delta[1]) +
+                  '</td></tr>',
+              )
+              .join('') || '<tr><td colspan="6">No changed results in these starts.</td></tr>';
+          $('table-note').textContent =
+            'Showing ' +
+            visible.length +
+            ' of ' +
+            n +
+            ' starts. Results are ordered by the test schedule. Scroll the table for all columns.';
+        }
+        for (const id of ['terrain', 'general', 'changes', 'batch']) $(id).onchange = summarize;
+        summarize();
+      }
+      const options = ['ordinary', 'hold', 'outside', 'press-entry'];
+      const describe = [
+        'Follow the original movement target',
+        'Prevent forward movement',
+        'Withdraw beyond the edge',
+        'Advance on a direct push until in position',
+      ];
+      function policySummary(block) {
+        const v = data.variants[block],
+          p = v.presses,
+          k = v.starts;
+        document
+          .querySelectorAll('[data-block]')
+          .forEach((b) => b.setAttribute('aria-pressed', b.dataset.block === block));
+        $('which-set').textContent =
+          k +
+          ' starts · ' +
+          4 * k +
+          ' plays · ' +
+          (block === 'all'
+            ? 'First and fourth seeds for each map'
+            : block === 'examples'
+              ? 'First seed for each map, including the Ridge example'
+              : 'Fourth seed for each map, kept separate from the first examples');
+        const mean = (n) => format(Math.round((n * 10) / k) / 10);
+        $('policy-rows').innerHTML = options
+          .map((id, j) => {
+            const d = v.policies[id];
+            return (
+              '<tr><td>' +
+              describe[j] +
+              '</td><td>' +
+              mean(d.archers) +
+              '</td><td>' +
+              mean(d.alive) +
+              '</td><td>' +
+              d.at_limit +
+              '</td><td>' +
+              (j ? d.changed_from_game : '—') +
+              '</td></tr>'
+            );
+          })
+          .join('');
+        $('press-counts').textContent =
+          'We followed the first group whose push changed in each of ' +
+          p.affected +
+          ' battles. With forward movement blocked, ' +
+          p.hold.entered +
+          ' reached the target number inside. When allowed to advance until in position, ' +
+          p.press.entered +
+          ' did.';
+        $('press-toll').textContent =
+          'During the same order, the selected groups lost ' +
+          p.hold.lost +
+          ' people with forward movement blocked and ' +
+          p.press.lost +
+          ' with the push allowed. We counted up to 20 seconds while the original order still applied in both games.';
+      }
+      if (data.variants) {
+        for (const b of document.querySelectorAll('[data-block]')) {
+          b.disabled = !data.variants[b.dataset.block]?.starts;
+          b.onclick = () => policySummary(b.dataset.block);
+        }
+        $('repeat-summary').innerHTML = ['examples', 'repeat']
+          .map((key, j) => {
+            const p = data.variants[key]?.presses;
+            if (!p) return '';
+            const row = [
+              j ? 'Separate repeat' : 'First seed',
+              p.affected,
+              p.hold.entered,
+              p.press.entered,
+              p.hold.lost,
+              p.press.lost,
+            ];
+            return '<tr>' + row.map((v) => '<td>' + v + '</td>').join('') + '</tr>';
+          })
+          .join('');
+        policySummary('all');
+      } else $('policies').remove();
+    </script>
+  </body>
+</html>
