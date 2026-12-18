@@ -9,6 +9,7 @@ import { chromium, webkit } from 'playwright';
 import { BattleSimulation, digestState } from '@battlelab/simulation-core';
 import {
   FIELD_RULES,
+  FIRST_FIELD,
   profileGame,
   PROFILE_MODES,
   PROFILE_RULES,
@@ -24,6 +25,14 @@ mkdirSync(captures, { recursive: true });
 const origin = 'http://127.0.0.1:4289',
   flags = new Set(process.argv.slice(4));
 const release = flags.has('--field');
+// --upgrade starts in the archived build and continues in the new package on
+// the same origin. Exercise the actual IndexedDB save, including its rule ID.
+const upgrade = flags.has('--upgrade');
+const crossing = flags.has('--crossing');
+const watchRiders = flags.has('--watch-riders');
+if (watchRiders) assert(release && !crossing && flags.has('--direct'));
+if (upgrade || crossing) assert(release && !flags.has('--offline') && !flags.has('--all'));
+const releasedRules = upgrade ? FIRST_FIELD : FIELD_RULES;
 const entry = release ? 'index.html' : 'matchups.html';
 const build = JSON.parse(readFileSync(join(root, 'dist/build.json')));
 const types = {
@@ -44,6 +53,20 @@ for (const [name, digest] of Object.entries(build.sha256)) {
   const contentType = types[name.split('.').at(-1)];
   assert(contentType);
   files.set('/' + (name === 'index.html' ? entry : name), { body, contentType });
+}
+if (upgrade) {
+  const archive = JSON.parse(readFileSync(join(root, 'dist/build-valley-v7.json')));
+  assert.notEqual(archive.revision, build.revision);
+  for (const [name, digest] of Object.entries(archive.sha256)) {
+    assert(!name.includes('..') && !name.startsWith('/'));
+    const body = readFileSync(join(root, 'dist', name));
+    assert.equal(hash(body), digest);
+    const contentType = types[name.split('.').at(-1)];
+    assert(contentType);
+    if (files.has('/' + name)) assert.equal(hash(files.get('/' + name).body), digest);
+    files.set('/' + name, { body, contentType });
+  }
+  assert(files.has('/valley-v7.html'));
 }
 const portable = join(root, release ? 'BattleLab-Field.html' : 'BattleLab-Matchups.html');
 console.log('source', build.revision, 'offline', hash(readFileSync(portable)));
@@ -73,13 +96,14 @@ async function inspect(engine, browser, mobile, offline, hold) {
   const viewport = mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 };
   const p = await browser.newPage({ viewport, hasTouch: mobile, isMobile: mobile });
   const errors = [];
+  p.on('crash', () => console.error('Page crashed', id));
   p.on('pageerror', (e) => {
     errors.push(e.message);
     console.error(e.message.slice(0, 250));
   });
   p.setDefaultTimeout(95000);
-  const rawFile = offline && engine === webkit && !flags.has('--http');
-  const url = rawFile ? pathToFileURL(portable).href : origin + '/' + entry;
+  const rawFile = offline && (engine === webkit || flags.has('--file')) && !flags.has('--http');
+  const url = rawFile ? pathToFileURL(portable).href : origin + '/' + (upgrade ? 'valley-v7.html' : entry);
   await p.route(/^https?:/, (route) => {
     const u = new URL(route.request().url());
     if (u.origin === origin) {
@@ -91,10 +115,11 @@ async function inspect(engine, browser, mobile, offline, hold) {
     return route.abort();
   });
   const press = (s) => (mobile ? p.tap(s) : p.click(s));
-  const steppe = release && mobile !== flags.has('--opposite');
+  const steppe = release && !watchRiders && mobile !== flags.has('--opposite');
   const other = hold ? hold.seat === 1 : flags.has('--opposite');
-  const side = release ? (steppe ? 1 : 0) : other ? 1 : 0;
-  const suffix = mobile ? '&local' : '';
+  const side = release ? (steppe || watchRiders ? 1 : 0) : other ? 1 : 0;
+  const local = mobile && !flags.has('--worker');
+  const suffix = local ? '&local' : '';
   const opts = release
     ? steppe
       ? ['maneuvering-v1', 'neural-v2']
@@ -109,11 +134,14 @@ async function inspect(engine, browser, mobile, offline, hold) {
   const preview = async () => p.goto(url + '?setup' + suffix);
   const launch = hold ? new URL(hold.suffix, origin + '/matchups.html') : undefined;
   const field = release
-    ? profileGame(steppe ? 'v4_open_steppe' : 'v4_wooded_valley')
+    ? profileGame(crossing ? 'v3_mixed_crossing' : steppe ? 'v4_open_steppe' : 'v4_wooded_valley')
     : launch
       ? await readLaunch(launch)
       : undefined;
-  if (release) field.mission.generals = opts;
+  if (release) {
+    field.mission.generals = opts;
+    field.mission.commandRules = releasedRules;
+  }
   try {
     if (release) {
       await preview();
@@ -146,7 +174,7 @@ async function inspect(engine, browser, mobile, offline, hold) {
       if (flags.has('--direct')) {
         const link =
           '?field=' +
-          FIELD_RULES +
+          releasedRules +
           '&contest=points&mission=' +
           field.id +
           '&seed=' +
@@ -155,14 +183,14 @@ async function inspect(engine, browser, mobile, offline, hold) {
           opts.join('.') +
           '&view=map&group=side' +
           side +
-          '_9';
+          (watchRiders ? '_10' : '_9');
         await p.goto(url + link + suffix);
         await p.waitForSelector('#live-map-dialog[open]');
         await press('#live-map-play');
       } else await press('#launch-go');
       await p.waitForSelector('#live-map-dialog[open]');
       await p.waitForFunction(() => document.querySelector('#live-map-groups')?.options.length === 20);
-      assert.equal(await p.inputValue('#live-map-groups'), steppe ? '18' : '8');
+      assert.equal(await p.inputValue('#live-map-groups'), watchRiders ? '19' : steppe ? '18' : '8');
       assert.match(
         await p.textContent('#live-map-sides'),
         steppe ? /Maneuvering.*Trained pair/ : /Daring.*Disciplined/,
@@ -226,10 +254,16 @@ async function inspect(engine, browser, mobile, offline, hold) {
     }
     assert(await p.locator('#live-map-dialog').evaluate((d) => d.scrollWidth <= d.clientWidth + 1));
     await p.selectOption('#live-map-speed', '4');
-    const target = flags.has('--review') ? (other ? 821 : 1021) : release ? 121 : 31;
-    await p.waitForFunction((t) => document.querySelector('#rewind-slider').valueAsNumber >= t, target, {
-      timeout: 210000,
-    });
+    const target = watchRiders ? 986 : flags.has('--review') ? (other ? 821 : 1021) : release ? 121 : 31;
+    const traceProgress = flags.has('--progress');
+    for (let step = traceProgress ? 100 : target; ; step += 100) {
+      await p.waitForFunction((t) => document.querySelector('#rewind-slider').valueAsNumber >= t, Math.min(step, target), {
+        timeout: 210000,
+      });
+      if (traceProgress)
+        console.log(id, 'tick', await p.inputValue('#rewind-slider'), 'rewind', await p.textContent('#perf-history'));
+      if (step >= target) break;
+    }
     await press('#live-map-play');
     await p.waitForFunction(() => document.querySelector('#live-map-play').textContent === 'Resume');
     // Resume reflects the click. The Worker still has to deliver the final
@@ -252,7 +286,7 @@ async function inspect(engine, browser, mobile, offline, hold) {
     const selected = Number(await p.inputValue('#live-map-groups'));
     const label = await p.textContent('#live-map-selected');
     const order = await p.textContent('#live-map-orders');
-    if (!hold) assert.match(label, /Reserve Spears/);
+    if (!hold) assert.match(label, watchRiders ? /Indigo Reserve Wardens/ : /Reserve Spears/);
     assert.match(order, /Now /);
     await p.screenshot({ path: join(captures, id + '-map.png') });
     await press('#live-map-close');
@@ -263,11 +297,11 @@ async function inspect(engine, browser, mobile, offline, hold) {
     // On a file URL WebKit can reject blob Workers. The app then switches
     // to local simulation. Require a Worker for every hosted desktop check.
     console.log('backend', id, rawFile ? 'file' : 'http', backend, tick);
-    if (!rawFile || mobile) assert.equal(backend, mobile ? 'Local' : 'Worker');
+    if (!rawFile || local) assert.equal(backend, local ? 'Local' : 'Worker');
     assert.equal(+(await p.inputValue('#rewind-slider')), tick);
     const saved = await checkpoint(p, tick);
     assert.equal(saved.scenario.seed, field?.seed ?? 8952000);
-    assert.equal(saved.scenario.mission.commandRules, release ? FIELD_RULES : (hold?.field ?? PROFILE_RULES));
+    assert.equal(saved.scenario.mission.commandRules, release ? releasedRules : (hold?.field ?? PROFILE_RULES));
     assert.deepEqual(saved.scenario.mission.generals, opts);
     const mem = saved.snapshot.mission.generalDecision.sides[side];
     // Profiles have no neural fallback flag. A trained team must explicitly keep its network.
@@ -289,13 +323,20 @@ async function inspect(engine, browser, mobile, offline, hold) {
     while (sim.tick < tick) sim.step();
     assert.equal(sim.formations[selected].armyId, side);
     assert.equal(order, mapOrder(sim, selected, null), 'order shown for the paused formation');
+    if (watchRiders) {
+      const active = sim.mission.current.groups[selected].field.order;
+      assert.equal(active.method, 'sweep');
+      assert.equal(active.tick, 820);
+    }
     const snapshot = sim.captureSnapshot();
     equalState(saved, { snapshot, digest: digestState(snapshot) }, id);
-    await preview();
+    if (upgrade) await p.goto(origin + '/' + entry + '?setup' + suffix);
+    else await preview();
     await p.waitForSelector('#launch-continue:visible');
     await press('#launch-continue');
     await p.waitForFunction((t) => document.querySelector('#rewind-slider')?.valueAsNumber === t, tick);
     const recovered = await checkpoint(p, tick, saved.written);
+    assert.equal(digestState(recovered.scenario), digestState(saved.scenario), 'retained original rules');
     equalState(recovered, saved, id + ' resumed');
     assert.deepEqual(errors, []);
     console.log(
@@ -309,6 +350,7 @@ async function inspect(engine, browser, mobile, offline, hold) {
         ...(field ? { board: field.id, field: saved.scenario.mission.commandRules } : {}),
         digest: saved.digest,
         restored: true,
+        ...(upgrade ? { continuedIn: build.revision } : {}),
         people: sim.agentCount,
         label,
         selected,

@@ -1,0 +1,52 @@
+[
+  {
+    "archive": "neon-v4-complete-7c6a6ea.zip",
+    "tip": "7c6a6ea",
+    "sha256": "01103839a4af2e9dd6b2a26db32d8d58e202c5ab632e35fcda0222e86756312b"
+  },
+  {
+    "archive": "neon-v4-complete-81102e4.zip",
+    "tip": "81102e4",
+    "sha256": "90b9f12a84b493faf1b01b8e53a3b0c5fb564062677c70cab8597359c1432f48"
+  },
+  {
+    "archive": "neon-feat-neon-chain-field-suite-v4ready-abfddc1.zip",
+    "tip": "abfddc1",
+    "sha256": "3c32edda17a6a612be8d062a6039db1472d001cb912622d1be21c54293509137"
+  },
+  {
+    "archive": "neon-feat-neon-chain-field-suite-812d094.zip",
+    "tip": "812d094",
+    "sha256": "ed3b5ddcd3d6132e595db8ef4cf94e38a61bbeab9b8deb296dbfaae941ca6641"
+  },
+  {
+    "archive": "neon-feat-neon-chain-cavalry-cycle-6e0a69d.zip",
+    "tip": "6e0a69d",
+    "sha256": "12acd8b4c374e6c2c325b5832c9ee767b8796dc175311ad1c651e11214b3ace7"
+  },
+  {
+    "archive": "neon-feat-neon-chain-relief-handover-8ed23f1.zip",
+    "tip": "8ed23f1",
+    "sha256": "145a80d1e38465e67e1fbb2b040b190c255aae754f7e2f82128b6fdb05ed3486"
+  },
+  {
+    "archive": "neon-feat-neon-chain-melee-guard-6e566f2.zip",
+    "tip": "6e566f2",
+    "sha256": "915a9d7a9d5c3890447e114f9aa3ccb4ae440f24f3b40b9442026f667a3d9938"
+  },
+  {
+    "archive": "140-feat-neon-chain-cover-6c55e78.zip",
+    "tip": "6c55e78",
+    "sha256": "640675491ec114083e0d05e54ec6c8f2eec07543e857c7bd8a21fd115484add7"
+  },
+  {
+    "archive": "131-feat-neon-chain-delegation-e48806b.zip",
+    "tip": "e48806b",
+    "sha256": "01368811e7056434311b927b6b56b4671636f48c4bc8b502aad56f941a3862a6"
+  },
+  {
+    "archive": "neon-v4-complete-c85244d.zip",
+    "tip": "c85244d",
+    "sha256": "cd865789c6a4bad55dd51bfe14e9f1b5ea76a2ceecab95e832885caaa63c5249"
+  }
+]

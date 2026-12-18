@@ -4,6 +4,7 @@
  * The default uses production rules on fresh and resumed worlds. "supplied"
  * repeats the c85244d combined experiment with its corrected cover selection.
  * "first" selects the first playable version of the field rules, before bridge protection.
+ * With --same-clock count survivors in both worlds at the earlier finish.
  * Runs symmetric 20-game 5-profile league (all 10 pairings x both sides) plus
  * all 6 transfer scenarios (Mixed Crossing, 40 vs 250, 40 vs 1,000). */
 import assert from 'node:assert/strict';
@@ -38,7 +39,7 @@ interface RunMetrics {
   restarted: boolean;
 }
 
-function runSim(game: ScenarioV1, optIn: boolean, checkRestart: boolean): RunMetrics {
+function runSim(game: ScenarioV1, optIn: boolean, checkRestart: boolean, living?: number[]): RunMetrics {
   const cfg = structuredClone(game);
   const release = optIn && (preset === 'release' || preset === 'first');
   cfg.mission!.commandRules = release ? (preset === 'first' ? FIRST_FIELD : FIELD_RULES) : 'profiles-v4';
@@ -69,6 +70,7 @@ function runSim(game: ScenarioV1, optIn: boolean, checkRestart: boolean): RunMet
   while (w.winnerArmyId < 0 && w.tick < cfg.mission!.seconds * 20) {
     w.step();
     movement.sample(w);
+    if (living) living[w.tick] = w.formations.reduce((n, f) => n + f.aliveCount, 0);
     for (const f of w.formations) {
       const i = f.index;
       const g = w.mission!.current.groups[i];
@@ -189,12 +191,24 @@ const games =
     : // Symmetric 20-game league: seed 18100000 x both sides for all 10 profile pairings
       schedule('league').filter((g) => g.seed === 18100000);
 
+const compareTime = process.argv.includes('--same-clock');
+assert(!compareTime || preset !== 'core3', 'the comparison needs both worlds');
 const out = [];
 for (let idx = 0; idx < games.length; idx++) {
   if (idx % totalShards !== shard) continue;
   const game = games[idx];
-  const v4 = preset === 'core3' ? null : runSim(game, false, false);
-  const suite = runSim(game, true, true);
+  const before: number[] = [];
+  const after: number[] = [];
+  const v4 = preset === 'core3' ? null : runSim(game, false, false, compareTime ? before : undefined);
+  const suite = runSim(game, true, true, compareTime ? after : undefined);
+  let sameClock;
+  if (compareTime && v4) {
+    const tick = Math.min(v4.tick, suite.tick);
+    assert.equal(before[v4.tick], v4.alive);
+    assert.equal(after[suite.tick], suite.alive);
+    assert(Number.isInteger(before[tick]) && Number.isInteger(after[tick]));
+    sameClock = { tick, v4: before[tick], suite: after[tick] };
+  }
   if (process.argv.includes('--progress')) console.error(idx, name(game), suite.digest);
   out.push({
     preset,
@@ -205,6 +219,7 @@ for (let idx = 0; idx < games.length; idx++) {
     generals: game.mission!.generals,
     v4,
     suite,
+    sameClock,
   });
 }
 

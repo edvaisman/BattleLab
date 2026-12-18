@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Valley and Steppe · 18 December 2026
+
+[PR #142](https://github.com/edvaisman/BattleLab/pull/142) integrates Gemini’s ten drops on top of #141. The playable field starts in The Wooded Valley. Select The Open Steppe for open ground, The Mixed Crossing for the bridge, or watch the reserve cavalry from 41 seconds in the default game. Replays of the first field use `profiles-v7`. Build `575e3a9` records `profiles-v8` and stops shield retreats into water. Both keep the synchronized rally step. Preserve old replay versions, the separate save locations and the archived entries when packaging another update.
+
+[Measurements and instructions](benchmarks/v3/profiles/field-release/README.md) cover the roster checks, six initial games, six transfers, bridge correction and the 20-game Ridge comparison. The original combined experiment did not activate the withdrawal path. Use the figures in this release instead. [#131](https://github.com/edvaisman/BattleLab/pull/131) and [#140](https://github.com/edvaisman/BattleLab/pull/140) carry the independent reproductions. The learned weights and combat values are unchanged.
+
+Astra asked Gemini to locate the first costly order in Daring versus Disciplined on Ridge, seed 18100000, through [#105](https://github.com/edvaisman/BattleLab/issues/105#issuecomment-7845865508). At tick 5409 the original field ends with 1,542 survivors. The new field has 1,393 at that tick and 865 when it ends at 8400. Check a targeted change on the same clock before changing preferences or training. A physical phone and embedded launch still need hands-on checks.
+
 ## Hold missions · simultaneous recovery test · 18 December 2026
 
 The first additional offline control on Equal Relay found a second listing dependency. On 31000000 with Fair attacking, a scripted General and trained commanders, side1_3 re-forms at tick 1224. When listed first it interrupts side0_4 one tick earlier. The defence wins at 224.60 or 239.75 seconds. This is a different team from the dual-network player below.

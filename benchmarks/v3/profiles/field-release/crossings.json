@@ -1,0 +1,408 @@
+{
+  "exposure": [
+    {
+      "seed": 18110001,
+      "formation": "side1_2",
+      "common": "51b7b1f5c0c7150c",
+      "start": {
+        "tick": 1581,
+        "alive": 166,
+        "x": 0.4365818058421095,
+        "z": 3.3236197249357957,
+        "surface": 5,
+        "routing": false,
+        "order": "recover",
+        "action": "Pressure exceeds resolve · yield space",
+        "impact": 1570,
+        "target": [
+          1.1947745225699133,
+          -6.379771718227794
+        ],
+        "targetSurface": 5
+      },
+      "runs": [
+        {
+          "rules": "profiles-v7",
+          "first": {
+            "tick": 1582,
+            "alive": 166,
+            "x": 0.4365818058421095,
+            "z": 3.3236197249357957,
+            "surface": 5,
+            "routing": false,
+            "order": "guard",
+            "action": "Withdrawal exposed · back out of fire under shields",
+            "impact": 1570,
+            "target": [
+              -11.483964779836946,
+              -9.729130232677853
+            ],
+            "targetSurface": 1
+          },
+          "unsafe": 70,
+          "outcomes": [
+            {
+              "seconds": 12,
+              "losses": 0,
+              "tick": 1821,
+              "alive": 166,
+              "x": -0.1323350590081459,
+              "z": 14.050898835960641,
+              "surface": 5,
+              "routing": false,
+              "order": "contest",
+              "action": "Align with the occupied front",
+              "impact": 1570,
+              "target": [
+                0.4252965393277047,
+                22.82758900896151
+              ],
+              "targetSurface": 0
+            },
+            {
+              "seconds": 24,
+              "losses": 32,
+              "tick": 2061,
+              "alive": 134,
+              "x": -0.40781719287236534,
+              "z": 18.116958340009052,
+              "surface": 6,
+              "routing": false,
+              "order": "recover",
+              "action": "Pressure exceeds resolve · yield space",
+              "impact": 2060,
+              "target": [
+                -4.350897414033576,
+                11.333527385759698
+              ],
+              "targetSurface": 5
+            },
+            {
+              "seconds": 48,
+              "losses": 72,
+              "tick": 2541,
+              "alive": 94,
+              "x": -1.0385891468601023,
+              "z": 26.547978583802568,
+              "surface": 0,
+              "routing": false,
+              "order": "recover",
+              "action": "Pressure exceeds resolve · yield space",
+              "impact": 2541,
+              "target": [
+                -5.4386932086373605,
+                18.338035253720864
+              ],
+              "targetSurface": 6
+            }
+          ]
+        },
+        {
+          "rules": "profiles-v8",
+          "first": {
+            "tick": 1582,
+            "alive": 166,
+            "x": 0.4365818058421095,
+            "z": 3.3236197249357957,
+            "surface": 5,
+            "routing": false,
+            "order": "guard",
+            "action": "Withdrawal exposed · raise shields under fire",
+            "impact": 1570,
+            "target": [
+              0.4365818058421095,
+              3.3236197249357957
+            ],
+            "targetSurface": 5
+          },
+          "unsafe": 0,
+          "outcomes": [
+            {
+              "seconds": 12,
+              "losses": 0,
+              "tick": 1821,
+              "alive": 166,
+              "x": -0.04898283491472164,
+              "z": 13.463492816650724,
+              "surface": 5,
+              "routing": false,
+              "order": "contest",
+              "action": "Align with the occupied front",
+              "impact": 1570,
+              "target": [
+                3.313383343587742,
+                22.443244241742725
+              ],
+              "targetSurface": 0
+            },
+            {
+              "seconds": 24,
+              "losses": 1,
+              "tick": 2061,
+              "alive": 165,
+              "x": 0.041371663027640546,
+              "z": 25.377837588570333,
+              "surface": 0,
+              "routing": false,
+              "order": "join",
+              "action": "Ignore a diversion outside the assignment",
+              "impact": 1986,
+              "target": [
+                0,
+                -6.4
+              ],
+              "targetSurface": 5
+            },
+            {
+              "seconds": 48,
+              "losses": 55,
+              "tick": 2541,
+              "alive": 111,
+              "x": 0.1326157314837113,
+              "z": 32.441881815592446,
+              "surface": 0,
+              "routing": false,
+              "order": "recover",
+              "action": "Pressure exceeds resolve · yield space",
+              "impact": 2540,
+              "target": [
+                -5.082615619212126,
+                26.187381833000522
+              ],
+              "targetSurface": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 18110000,
+      "formation": "side1_2",
+      "common": "373e3ee4ae0496bf",
+      "start": {
+        "tick": 1611,
+        "alive": 169,
+        "x": 0.30865476463408864,
+        "z": 4.210694300264296,
+        "surface": 5,
+        "routing": false,
+        "order": "recover",
+        "action": "Pressure exceeds resolve · yield space",
+        "impact": 1580,
+        "target": [
+          1.1451984742699668,
+          -5.746220812331452
+        ],
+        "targetSurface": 5
+      },
+      "runs": [
+        {
+          "rules": "profiles-v7",
+          "first": {
+            "tick": 1612,
+            "alive": 169,
+            "x": 0.30865476463408864,
+            "z": 4.210694300264296,
+            "surface": 5,
+            "routing": false,
+            "order": "guard",
+            "action": "Withdrawal exposed · back out of fire under shields",
+            "impact": 1580,
+            "target": [
+              -11.775867425698326,
+              -8.690392118628893
+            ],
+            "targetSurface": 3
+          },
+          "unsafe": 20,
+          "outcomes": [
+            {
+              "seconds": 12,
+              "losses": 0,
+              "tick": 1851,
+              "alive": 169,
+              "x": -0.1347943106831531,
+              "z": 14.407139051948073,
+              "surface": 5,
+              "routing": false,
+              "order": "contest",
+              "action": "Align with the occupied front",
+              "impact": 1580,
+              "target": [
+                -1.5011215617125606,
+                23.176493570341
+              ],
+              "targetSurface": 0
+            },
+            {
+              "seconds": 24,
+              "losses": 29,
+              "tick": 2091,
+              "alive": 140,
+              "x": -0.26957150974443983,
+              "z": 18.16784993154662,
+              "surface": 6,
+              "routing": false,
+              "order": "recover",
+              "action": "Pressure exceeds resolve · yield space",
+              "impact": 2090,
+              "target": [
+                -4.0712424614586125,
+                11.32467086192889
+              ],
+              "targetSurface": 5
+            },
+            {
+              "seconds": 48,
+              "losses": 65,
+              "tick": 2571,
+              "alive": 104,
+              "x": -0.8532319378394347,
+              "z": 26.847633568140175,
+              "surface": 0,
+              "routing": false,
+              "order": "guard",
+              "action": "Withdrawal exposed · back out of fire under shields",
+              "impact": 2555,
+              "target": [
+                -18.543513138629283,
+                27.70047191059131
+              ],
+              "targetSurface": 0
+            }
+          ]
+        },
+        {
+          "rules": "profiles-v8",
+          "first": {
+            "tick": 1612,
+            "alive": 169,
+            "x": 0.30865476463408864,
+            "z": 4.210694300264296,
+            "surface": 5,
+            "routing": false,
+            "order": "guard",
+            "action": "Withdrawal exposed · raise shields under fire",
+            "impact": 1580,
+            "target": [
+              0.30865476463408864,
+              4.210694300264296
+            ],
+            "targetSurface": 5
+          },
+          "unsafe": 0,
+          "outcomes": [
+            {
+              "seconds": 12,
+              "losses": 0,
+              "tick": 1851,
+              "alive": 169,
+              "x": -0.08682406819342861,
+              "z": 14.154540850918673,
+              "surface": 5,
+              "routing": false,
+              "order": "contest",
+              "action": "Align with the occupied front",
+              "impact": 1580,
+              "target": [
+                -1.1053991170035742,
+                23.054881916514777
+              ],
+              "targetSurface": 0
+            },
+            {
+              "seconds": 24,
+              "losses": 21,
+              "tick": 2091,
+              "alive": 148,
+              "x": -0.13892918484398742,
+              "z": 19.710817815484226,
+              "surface": 6,
+              "routing": false,
+              "order": "recover",
+              "action": "Pressure exceeds resolve · yield space",
+              "impact": 2078,
+              "target": [
+                -3.987227473832384,
+                12.48344986235039
+              ],
+              "targetSurface": 5
+            },
+            {
+              "seconds": 48,
+              "losses": 62,
+              "tick": 2571,
+              "alive": 107,
+              "x": -0.5201107230714777,
+              "z": 23.46395098404451,
+              "surface": 0,
+              "routing": false,
+              "order": "recover",
+              "action": "Pressure exceeds resolve · yield space",
+              "impact": 2571,
+              "target": [
+                -6.400761834244159,
+                17.344426086815922
+              ],
+              "targetSurface": 6
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "seed": 18110000,
+      "rules": "profiles-v7",
+      "winner": 1,
+      "tick": 3188,
+      "sides": [
+        670,
+        1046
+      ],
+      "alive": 1716,
+      "routedOrLost": 5,
+      "digest": "b8427210f778a4a5"
+    },
+    {
+      "seed": 18110000,
+      "rules": "profiles-v8",
+      "winner": 1,
+      "tick": 3188,
+      "sides": [
+        700,
+        1055
+      ],
+      "alive": 1755,
+      "routedOrLost": 4,
+      "digest": "844d3302034320a7"
+    },
+    {
+      "seed": 18110001,
+      "rules": "profiles-v7",
+      "winner": 1,
+      "tick": 3188,
+      "sides": [
+        790,
+        1064
+      ],
+      "alive": 1854,
+      "routedOrLost": 3,
+      "digest": "0c7cd937a0dcf45c"
+    },
+    {
+      "seed": 18110001,
+      "rules": "profiles-v8",
+      "winner": 1,
+      "tick": 3188,
+      "sides": [
+        866,
+        1048
+      ],
+      "alive": 1914,
+      "routedOrLost": 2,
+      "digest": "b68c3438cc6c58b8"
+    }
+  ]
+}

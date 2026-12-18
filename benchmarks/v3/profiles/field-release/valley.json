@@ -1,0 +1,404 @@
+{
+  "id": "v4_wooded_valley",
+  "seed": 18120000,
+  "field": "profiles-v8",
+  "generals": [
+    "daring-v1",
+    "disciplined-v1"
+  ],
+  "tick": 5938,
+  "winner": 1,
+  "points": [
+    0,
+    120
+  ],
+  "exchange": [
+    {
+      "tick": 620,
+      "side": 0,
+      "formation": "side0_3",
+      "contact": {
+        "observed": 597,
+        "received": 620,
+        "source": 6,
+        "engaged": false,
+        "x": 102.55,
+        "z": -25.42,
+        "role": "unknown",
+        "flag": 16
+      },
+      "plan": [
+        "press",
+        2,
+        []
+      ],
+      "withoutSight": [
+        "continue",
+        -1,
+        []
+      ],
+      "order": {
+        "i": 2,
+        "role": "block",
+        "slot": 2,
+        "duty": "press",
+        "tactic": "drive",
+        "task": "secure",
+        "method": "push",
+        "mate": -1,
+        "target": [
+          25.600000000000005,
+          -16
+        ],
+        "reason": "Right · Advance on the objective",
+        "inside": 0
+      },
+      "action": {
+        "tick": 620,
+        "i": 2,
+        "side": 0,
+        "inside": 0,
+        "x": 57.67337678909302,
+        "z": 55.77866640090942,
+        "initial": 200,
+        "stock": 0,
+        "kills": 0,
+        "contacts": 0,
+        "end": 1120,
+        "stop": "superseded",
+        "delta": 37.0616202547182,
+        "fired": 0,
+        "gains": 0,
+        "lost": 0,
+        "moved": 630,
+        "entry": 648,
+        "arrived": 754
+      }
+    },
+    {
+      "tick": 620,
+      "side": 1,
+      "formation": "side1_3",
+      "contact": {
+        "observed": 597,
+        "received": 620,
+        "source": 16,
+        "engaged": false,
+        "x": 104.43,
+        "z": 25.06,
+        "role": "unknown",
+        "flag": 6
+      },
+      "plan": [
+        "protect",
+        2,
+        []
+      ],
+      "withoutSight": [
+        "continue",
+        -1,
+        []
+      ],
+      "order": {
+        "i": 12,
+        "role": "block",
+        "slot": 2,
+        "duty": "protect",
+        "tactic": "near",
+        "task": "secure",
+        "method": "brace",
+        "mate": -1,
+        "target": [
+          21.97333333333334,
+          -26.88
+        ],
+        "reason": "Right · Brace shield line on the near edge",
+        "inside": 0
+      },
+      "action": {
+        "tick": 620,
+        "i": 12,
+        "side": 1,
+        "inside": 0,
+        "x": 58.6355643081665,
+        "z": -58.038952407836916,
+        "initial": 200,
+        "stock": 0,
+        "kills": 0,
+        "contacts": 0,
+        "end": 1220,
+        "stop": "superseded",
+        "delta": 37.73247695458011,
+        "fired": 0,
+        "gains": 1,
+        "lost": 0,
+        "moved": 630,
+        "entry": 732,
+        "arrived": 803,
+        "led": 930,
+        "engaged": 1163
+      }
+    },
+    {
+      "tick": 720,
+      "side": 0,
+      "formation": "side0_9",
+      "contact": {
+        "observed": 677,
+        "received": 700,
+        "source": 6,
+        "engaged": true,
+        "x": 96.81,
+        "z": -15.43,
+        "role": "unknown",
+        "flag": 16
+      },
+      "plan": [
+        "reinforce",
+        2,
+        [
+          [
+            8,
+            2
+          ]
+        ]
+      ],
+      "withoutSight": [
+        "continue",
+        -1,
+        []
+      ],
+      "order": {
+        "i": 8,
+        "role": "block",
+        "slot": 2,
+        "duty": "reinforce",
+        "tactic": "combine",
+        "task": "secure",
+        "method": "brace",
+        "mate": -1,
+        "target": [
+          38.400000000000006,
+          -3.84
+        ],
+        "reason": "Right · Shield the approach",
+        "inside": 0
+      },
+      "action": {
+        "tick": 720,
+        "i": 8,
+        "side": 0,
+        "inside": 0,
+        "x": -13.39874112803489,
+        "z": 128.9208488845825,
+        "initial": 200,
+        "stock": 0,
+        "kills": 0,
+        "contacts": 0,
+        "end": 1120,
+        "stop": "superseded",
+        "delta": 37.992506998844945,
+        "fired": 0,
+        "gains": 0,
+        "lost": 0,
+        "moved": 730
+      }
+    },
+    {
+      "tick": 720,
+      "side": 1,
+      "formation": "side1_9",
+      "contact": {
+        "observed": 677,
+        "received": 700,
+        "source": 16,
+        "engaged": true,
+        "x": 104.4,
+        "z": 16,
+        "role": "unknown",
+        "flag": 6
+      },
+      "plan": [
+        "reinforce",
+        2,
+        [
+          [
+            18,
+            2
+          ]
+        ]
+      ],
+      "withoutSight": [
+        "continue",
+        -1,
+        []
+      ],
+      "order": {
+        "i": 18,
+        "role": "block",
+        "slot": 2,
+        "duty": "reinforce",
+        "tactic": "combine",
+        "task": "secure",
+        "method": "brace",
+        "mate": -1,
+        "target": [
+          38.400000000000006,
+          3.84
+        ],
+        "reason": "Right · Shield the approach",
+        "inside": 0
+      },
+      "action": {
+        "tick": 720,
+        "i": 18,
+        "side": 1,
+        "inside": 0,
+        "x": -13.208776213098318,
+        "z": -129.9853076171875,
+        "initial": 200,
+        "stock": 0,
+        "kills": 0,
+        "contacts": 0,
+        "end": 1220,
+        "stop": "superseded",
+        "delta": 45.80002040374381,
+        "fired": 0,
+        "gains": 0,
+        "lost": 0,
+        "moved": 730
+      }
+    },
+    {
+      "tick": 820,
+      "side": 1,
+      "formation": "side1_10",
+      "contact": {
+        "observed": 797,
+        "received": 820,
+        "source": 16,
+        "engaged": true,
+        "x": 102.83,
+        "z": 10.91,
+        "role": "unknown",
+        "flag": 6
+      },
+      "plan": [
+        "reinforce",
+        2,
+        [
+          [
+            19,
+            2
+          ]
+        ]
+      ],
+      "withoutSight": [
+        "protect",
+        0,
+        []
+      ],
+      "order": {
+        "i": 19,
+        "role": "warden",
+        "slot": 2,
+        "duty": "reinforce",
+        "tactic": "deploy",
+        "task": "wing",
+        "method": "sweep",
+        "mate": 18,
+        "target": [
+          44.800000000000004,
+          -38.400000000000006
+        ],
+        "reason": "Right · Commit to the assigned ground",
+        "inside": 0
+      },
+      "action": {
+        "tick": 820,
+        "i": 19,
+        "side": 1,
+        "inside": 0,
+        "x": 24.433310441970825,
+        "z": -90.84524574279786,
+        "initial": 100,
+        "stock": 0,
+        "kills": 0,
+        "contacts": 0,
+        "end": 2820,
+        "stop": "superseded",
+        "delta": 82.16841809559597,
+        "fired": 0,
+        "gains": 2,
+        "lost": 18,
+        "moved": 830,
+        "entry": 907,
+        "arrived": 984,
+        "led": 984,
+        "engaged": 1141
+      }
+    },
+    {
+      "tick": 1220,
+      "side": 1,
+      "formation": "side1_9",
+      "contact": {
+        "observed": 1190,
+        "received": 1220,
+        "source": 19,
+        "engaged": true,
+        "x": 41.58,
+        "z": -22.28,
+        "role": "unknown",
+        "flag": 9
+      },
+      "plan": [
+        "protect",
+        2,
+        []
+      ],
+      "withoutSight": [
+        "continue",
+        -1,
+        []
+      ],
+      "order": {
+        "i": 18,
+        "role": "block",
+        "slot": 2,
+        "duty": "protect",
+        "tactic": "near",
+        "task": "secure",
+        "method": "brace",
+        "mate": -1,
+        "target": [
+          32.53333333333334,
+          -26.88
+        ],
+        "reason": "Right · Brace shield line on the near edge",
+        "inside": 0
+      },
+      "action": {
+        "tick": 1220,
+        "i": 18,
+        "side": 1,
+        "inside": 0,
+        "x": 2.1785196712147443,
+        "z": -86.33926399230957,
+        "initial": 200,
+        "stock": 0,
+        "kills": 0,
+        "contacts": 0,
+        "end": 1620,
+        "stop": "superseded",
+        "delta": 35.03265673427054,
+        "fired": 0,
+        "gains": 0,
+        "lost": 0,
+        "moved": 1235,
+        "entry": 1339,
+        "arrived": 1452
+      }
+    }
+  ]
+}

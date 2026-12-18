@@ -4,6 +4,10 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Add The Wooded Valley and The Open Steppe. Each starts two equal 1,500-person armies, including reserves. Watch the command map, move into 3D or take command of either side.
+- Carry Gemini’s moving shield lines, close combat decisions, reserve relief, cavalry recovery and flank turns through the regular command chain. Keep retreating shields on the bridge in `profiles-v8`. Store the rule version with each new game so earlier games replay as originally played.
+- Check the new maps and crossing from recorded positions. Reproduce the delegation and withdrawal studies independently. Track movement for the same surviving soldiers and compare army losses at the same elapsed time.
+
 - Compare two recorded 40-on-40 defences at the same instant. The 40 paired results include 13 cases where sending both squads forward cost a win. Verify recovery timing on all four controller combinations. Existing game builds and saves are unchanged.
 
 - Reproduce an order dependence when two groups recover simultaneously. Add an opt-in field where both sides see a re-forming threat on the following recovery step. Preserve the five-profile release and its replays.

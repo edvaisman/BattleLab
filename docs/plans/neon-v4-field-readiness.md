@@ -3,8 +3,10 @@
 > **Historical results from Gemini's supplied experiment, 7c6a6ea.**
 > The combined run used profiles-v4, which bypassed the shield defence branch.
 > Its tables and toggle instructions describe that experiment only. The
-> standalone withdrawal comparison used profiles-v5. The playable release
-> uses profiles-v7 and ordinary scenario serialization, including on resume.
+> standalone withdrawal comparison used profiles-v5. The first playable field
+> used profiles-v7. The updated field in 575e3a9 uses profiles-v8, including
+> Gemini's c85244d bridge fix. Both preserve their rules on resume.
+> See the [release measurements](../../benchmarks/v3/profiles/field-release/README.md).
 > Run `node --import tsx tools/neon-v4-gate/run.ts` for the current comparison.
 
 **Date:** 2026-12-18
