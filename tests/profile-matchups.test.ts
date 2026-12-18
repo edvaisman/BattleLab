@@ -134,7 +134,7 @@ describe('Optional trained team on the profile field', () => {
   }, 60000);
 
   it('keeps every trial and main save in a separate slot', () => {
-    const sets = [undefined, 'command', 'matchups'] as const;
+    const sets = [undefined, 'command', 'matchups', 'field'] as const;
     const names = new Set<string>();
     for (const trial of sets) {
       for (let version = 4; version <= 12; version++) names.add(recoverySlot(version, trial));
@@ -146,7 +146,7 @@ describe('Optional trained team on the profile field', () => {
       ])
         names.add(storageKey(key, trial));
     }
-    expect(names.size).toBe(3 * 13);
+    expect(names.size).toBe(4 * 13);
     expect(storageKey('sample')).toBe('sample');
     expect(recoverySlot(12, 'command')).toBe('command-trial/current-v3-r12');
     expect(recoverySlot(12, 'matchups')).toBe('matchups/current-v3-r12');

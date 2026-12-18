@@ -1,6 +1,7 @@
 import { PROFILE_RULES } from './types.js';
 import { validateScenario } from './validation.js';
 import { createMission } from './missions.js';
+import { openSteppe, woodedValley } from './v4Scenarios.js';
 import { contestedRidge, mixedCrossing } from './contested.js';
 import type { ScenarioV1 } from './types.js';
 
@@ -41,9 +42,25 @@ export const profileBoards = [
     detail: 'Open field · 1,040',
     scenario: 'Forty against 1,000',
   },
+  {
+    id: 'v4_wooded_valley',
+    name: 'The Wooded Valley',
+    detail: 'Wooded ridges · 3,000',
+    scenario: 'Valley control',
+  },
+  {
+    id: 'v4_open_steppe',
+    name: 'The Open Steppe',
+    detail: 'Open plains · 3,000',
+    scenario: 'Steppe control',
+  },
 ] as const;
 function authored(id: string, seed?: number) {
   switch (id) {
+    case 'v4_wooded_valley':
+      return woodedValley(seed);
+    case 'v4_open_steppe':
+      return openSteppe(seed);
     case 'v3_contested_ridge':
       return contestedRidge(seed ?? 18100000);
     case 'v3_mixed_crossing':

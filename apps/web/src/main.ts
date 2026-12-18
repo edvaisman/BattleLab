@@ -13,7 +13,7 @@ import { MissionPanel } from './MissionPanel.js';
 import { readLaunch } from './missionLinks.js';
 import { Spectator } from './Spectator.js';
 import { gameMenu, Launcher } from './Launcher.js';
-import { loadGame } from './battleSetup.js';
+import { firstBoard, loadGame } from './battleSetup.js';
 import {
   ASSUMPTION_METADATA,
   generalLabels,
@@ -98,7 +98,7 @@ class BattleLabApp {
         const reserve = game.formations.find(
           (f) => f.duty === 'reserve' && game.mission?.generals?.[f.armyId] === 'neural-v2',
         );
-        this.openLiveMap(reserve?.id ?? null);
+        this.openLiveMap(reserve?.id ?? game.formations.find((f) => f.duty === 'reserve')?.id ?? null);
       }
     }
   }, downloadTextFile);
@@ -1724,7 +1724,7 @@ async function launch() {
   let start: ScenarioV1 | undefined,
     warning = '';
   try {
-    start = showSetup ? loadGame('v3_contested_ridge') : await readLaunch(url, primary);
+    start = showSetup ? loadGame(firstBoard) : await readLaunch(url, primary);
   } catch {
     start = primary ? createMission('court') : undefined;
     warning = 'The shared setup is invalid. Load a saved JSON file to recover it.';

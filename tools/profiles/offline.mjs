@@ -12,7 +12,7 @@ const matchups = process.argv.includes('--matchups');
 if (process.argv.includes('--command')) process.env.VITE_BATTLELAB_TRIAL = 'command';
 if (matchups) process.env.VITE_BATTLELAB_TRIAL = 'matchups';
 const heading = matchups ? 'Trained team vs profiles' :
-  process.argv.includes('--command') ? 'Neural command trial' : 'General profiles';
+  process.argv.includes('--command') ? 'Neural command trial' : 'Valley and steppe';
 assert(target, 'Pass the output .html path');
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const version = process.env.VITE_BUILD_REVISION ?? revision.slice(0, 7);

@@ -1,12 +1,19 @@
 /** Save namespaces are fixed by the build, never by a link or an imported
  * scenario. Leave the main playtest and the earlier command trial intact. */
-type Archive = 'command' | 'matchups' | undefined;
+type Archive = 'command' | 'matchups' | 'field' | undefined;
 const trial = import.meta.env?.VITE_BATTLELAB_TRIAL;
-const current: Archive = trial === 'command' || trial === 'matchups' ? trial : undefined;
+const current: Archive =
+  trial === 'command' || trial === 'matchups'
+    ? trial
+    : trial === 'field' || import.meta.env?.MODE === 'candidate'
+      ? 'field'
+      : undefined;
 
+export const fieldRelease = current === 'field';
 export const matchupTrial = current === 'matchups';
 
 export function storageKey(key: string, archive: Archive = current) {
+  if (archive === 'field') return 'field/' + key;
   if (archive === 'command') return 'command-trial/' + key;
   if (archive === 'matchups') return 'matchups/' + key;
   return key;

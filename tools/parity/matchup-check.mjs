@@ -7,7 +7,13 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium, webkit } from 'playwright';
 import { BattleSimulation, digestState } from '@battlelab/simulation-core';
-import { PROFILE_MODES, PROFILE_RULES, RALLY_FIELD } from '@battlelab/scenario-schema';
+import {
+  FIELD_RULES,
+  profileGame,
+  PROFILE_MODES,
+  PROFILE_RULES,
+  RALLY_FIELD,
+} from '@battlelab/scenario-schema';
 import { readLaunch } from '../../apps/web/src/missionLinks.js';
 import { mapOrder } from '../../apps/web/src/command/commandTree.js';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
@@ -17,6 +23,8 @@ const captures = resolve(process.argv[3]);
 mkdirSync(captures, { recursive: true });
 const origin = 'http://127.0.0.1:4289',
   flags = new Set(process.argv.slice(4));
+const release = flags.has('--field');
+const entry = release ? 'index.html' : 'matchups.html';
 const build = JSON.parse(readFileSync(join(root, 'dist/build.json')));
 const types = {
   html: 'text/html',
@@ -35,9 +43,9 @@ for (const [name, digest] of Object.entries(build.sha256)) {
   assert.equal(hash(body), digest);
   const contentType = types[name.split('.').at(-1)];
   assert(contentType);
-  files.set('/' + (name === 'index.html' ? 'matchups.html' : name), { body, contentType });
+  files.set('/' + (name === 'index.html' ? entry : name), { body, contentType });
 }
-const portable = join(root, 'BattleLab-Matchups.html');
+const portable = join(root, release ? 'BattleLab-Field.html' : 'BattleLab-Matchups.html');
 console.log('source', build.revision, 'offline', hash(readFileSync(portable)));
 const holdFile = process.argv.find((t) => t.startsWith('--hold-links='))?.split('=')[1];
 const cases = holdFile
@@ -71,11 +79,11 @@ async function inspect(engine, browser, mobile, offline, hold) {
   });
   p.setDefaultTimeout(95000);
   const rawFile = offline && engine === webkit && !flags.has('--http');
-  const url = rawFile ? pathToFileURL(portable).href : origin + '/matchups.html';
+  const url = rawFile ? pathToFileURL(portable).href : origin + '/' + entry;
   await p.route(/^https?:/, (route) => {
     const u = new URL(route.request().url());
     if (u.origin === origin) {
-      if (offline && u.pathname === '/matchups.html')
+      if (offline && u.pathname === '/' + entry)
         return route.fulfill({ path: portable, contentType: 'text/html; charset=utf-8' });
       if (!offline && files.has(u.pathname)) return route.fulfill(files.get(u.pathname));
     }
@@ -83,21 +91,83 @@ async function inspect(engine, browser, mobile, offline, hold) {
     return route.abort();
   });
   const press = (s) => (mobile ? p.tap(s) : p.click(s));
+  const steppe = release && mobile !== flags.has('--opposite');
   const other = hold ? hold.seat === 1 : flags.has('--opposite');
-  const side = other ? 1 : 0;
+  const side = release ? (steppe ? 1 : 0) : other ? 1 : 0;
   const suffix = mobile ? '&local' : '';
-  const opts = hold
-    ? other
-      ? ['fair', 'neural-v2']
-      : ['neural-v2', 'fair']
-    : other
-      ? ['daring-v1', 'neural-v2']
-      : ['neural-v2', 'balanced-v1'];
+  const opts = release
+    ? steppe
+      ? ['maneuvering-v1', 'neural-v2']
+      : ['daring-v1', 'disciplined-v1']
+    : hold
+      ? other
+        ? ['fair', 'neural-v2']
+        : ['neural-v2', 'fair']
+      : other
+        ? ['daring-v1', 'neural-v2']
+        : ['neural-v2', 'balanced-v1'];
   const preview = async () => p.goto(url + '?setup' + suffix);
   const launch = hold ? new URL(hold.suffix, origin + '/matchups.html') : undefined;
-  const field = launch ? await readLaunch(launch) : undefined;
+  const field = release
+    ? profileGame(steppe ? 'v4_open_steppe' : 'v4_wooded_valley')
+    : launch
+      ? await readLaunch(launch)
+      : undefined;
+  if (release) field.mission.generals = opts;
   try {
-    if (hold) {
+    if (release) {
+      await preview();
+      await p.waitForSelector('#launch-map');
+      assert.equal(await p.inputValue('#launch-map'), 'v4_wooded_valley');
+      assert.equal(await p.inputValue('#launch-general0'), 'daring-v1');
+      assert.equal(await p.inputValue('#launch-general1'), 'disciplined-v1');
+      assert.equal(await p.inputValue('#launch-role'), 'watch');
+      assert.match(await p.textContent('#launch-count'), /1,500 vs 1,500.*20 groups/);
+      for (const role of ['watch-3d', 'play-0', 'play-1', 'watch']) {
+        await p.selectOption('#launch-role', role);
+        assert.equal(await p.inputValue('#launch-role'), role);
+      }
+      for (const key of ['v4_open_steppe', 'v3_contested_ridge', 'v3_mixed_crossing', field.id]) {
+        await p.selectOption('#launch-map', key);
+        assert.equal(await p.inputValue('#launch-mode'), 'authored');
+      }
+      for (const s of [0, 1]) {
+        const box = '#launch-general' + s;
+        for (const name of [...PROFILE_MODES, 'neural-v2', opts[s]]) {
+          await p.selectOption(box, name);
+          assert.equal(await p.inputValue(box), name);
+        }
+      }
+      await press('#launch-swap');
+      assert.equal(await p.inputValue('#launch-general1'), opts[0]);
+      await press('#launch-swap');
+      assert(await p.locator('#launch-config').evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+      await p.screenshot({ path: join(captures, id + '-setup.png') });
+      if (flags.has('--direct')) {
+        const link =
+          '?field=' +
+          FIELD_RULES +
+          '&contest=points&mission=' +
+          field.id +
+          '&seed=' +
+          field.seed +
+          '&generals=' +
+          opts.join('.') +
+          '&view=map&group=side' +
+          side +
+          '_9';
+        await p.goto(url + link + suffix);
+        await p.waitForSelector('#live-map-dialog[open]');
+        await press('#live-map-play');
+      } else await press('#launch-go');
+      await p.waitForSelector('#live-map-dialog[open]');
+      await p.waitForFunction(() => document.querySelector('#live-map-groups')?.options.length === 20);
+      assert.equal(await p.inputValue('#live-map-groups'), steppe ? '18' : '8');
+      assert.match(
+        await p.textContent('#live-map-sides'),
+        steppe ? /Maneuvering.*Trained pair/ : /Daring.*Disciplined/,
+      );
+    } else if (hold) {
       assert(launch.origin === origin && launch.pathname === '/matchups.html' && field?.mission);
       assert.equal(hold.seed, 31000000);
       assert.equal(hold.field ?? PROFILE_RULES, flags.has('--rally') ? RALLY_FIELD : PROFILE_RULES);
@@ -156,7 +226,7 @@ async function inspect(engine, browser, mobile, offline, hold) {
     }
     assert(await p.locator('#live-map-dialog').evaluate((d) => d.scrollWidth <= d.clientWidth + 1));
     await p.selectOption('#live-map-speed', '4');
-    const target = flags.has('--review') ? (other ? 821 : 1021) : 31;
+    const target = flags.has('--review') ? (other ? 821 : 1021) : release ? 121 : 31;
     await p.waitForFunction((t) => document.querySelector('#rewind-slider').valueAsNumber >= t, target, {
       timeout: 210000,
     });
@@ -196,12 +266,12 @@ async function inspect(engine, browser, mobile, offline, hold) {
     if (!rawFile || mobile) assert.equal(backend, mobile ? 'Local' : 'Worker');
     assert.equal(+(await p.inputValue('#rewind-slider')), tick);
     const saved = await checkpoint(p, tick);
-    assert.equal(saved.scenario.seed, hold?.seed ?? 8952000);
-    assert.equal(saved.scenario.mission.commandRules, hold?.field ?? PROFILE_RULES);
+    assert.equal(saved.scenario.seed, field?.seed ?? 8952000);
+    assert.equal(saved.scenario.mission.commandRules, release ? FIELD_RULES : (hold?.field ?? PROFILE_RULES));
     assert.deepEqual(saved.scenario.mission.generals, opts);
     const mem = saved.snapshot.mission.generalDecision.sides[side];
     assert.equal(mem.neuralFallback, false);
-    if (!hold) {
+    if (!hold && opts[side] === 'neural-v2') {
       assert.equal(mem.chain.memory.length, 40);
       assert.ok(mem.chain.commanders.some((c) => c.memory?.length === 24));
     } else {
@@ -235,7 +305,7 @@ async function inspect(engine, browser, mobile, offline, hold) {
         backend,
         transport: rawFile ? 'file' : 'http',
         seed: saved.scenario.seed,
-        ...(hold?.field ? { field: hold.field } : {}),
+        ...(field ? { board: field.id, field: saved.scenario.mission.commandRules } : {}),
         digest: saved.digest,
         restored: true,
         people: sim.agentCount,
