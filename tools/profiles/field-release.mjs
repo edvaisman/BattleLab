@@ -247,3 +247,47 @@ for (const window of ['first', 'tired']) {
     });
   }
 }
+
+// Both controls must match the original league. Always compare the same
+// instant before comparing finishes, especially when a match hits the clock.
+const study = data('empty-quiver');
+const swap = study.mirror;
+for (const [generals, baseline, at, arms] of [
+  [study.generals, study.baseline, study.commonTime, [study.baseline, study.single, study.ongoing]],
+  [swap.generals, swap.original, swap.commonTime, [swap.original, swap.revised]],
+]) {
+  const key = [study.map, study.seed, ...generals].join('/');
+  const { suite } = games.get(key);
+  assert.equal(study.field, suite.field);
+  assert.equal(baseline.digest, suite.digest);
+  assert.equal(baseline.tick, suite.tick);
+  assert.equal(baseline.winner, suite.win);
+  assert.equal(sum(baseline.alive, Number), suite.alive);
+  assert.equal(at.tick, Math.min(...arms.map((a) => a.tick)));
+  for (const arm of arms) {
+    assert.equal(arm.bows[study.unit], arm.archers);
+    assert(arm.control[arm.winner] > arm.control[1 - arm.winner]);
+  }
+}
+assert.equal(study.original.tick, study.before.tick + 1);
+assert.equal(study.original.stock, 0);
+assert.equal(study.revised.target[0], study.original.target[0]);
+assert.equal(study.revised.target[1], study.revised.z);
+assert(study.original.target[1] < study.revised.target[1]);
+assert.equal(study.reissued.once, study.original.target[1]);
+assert(study.original.tick < study.firstMotion && study.firstMotion < study.firstLossDifference);
+assert.deepEqual(study.ongoing.control, study.baseline.control);
+assert.deepEqual(study.single.control, study.baseline.control);
+assert.equal(swap.first.stock, 0);
+assert.notEqual(swap.original.winner, swap.revised.winner);
+console.log(
+  'Archers at the first finish',
+  ...[study.commonTime.ordinary, study.commonTime.once, study.commonTime.continuous].map(
+    (a) => a.bows[study.unit],
+  ),
+);
+console.log(
+  'All foot archers with Generals exchanged at tick',
+  swap.commonTime.tick,
+  ...[swap.commonTime.ordinary, swap.commonTime.revised].map((a) => sum(Object.values(a.bows), Number)),
+);

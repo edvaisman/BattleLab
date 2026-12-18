@@ -1,4 +1,4 @@
-import { FIELD_RULES, usesFieldTactics } from '@battlelab/scenario-schema';
+import { ARCHER_HOLD_RULES, FIELD_RULES, usesFieldTactics } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 
 const features = [
@@ -27,7 +27,8 @@ export function fieldEnabled(w: StudyWorld, feature: Feature): boolean {
 // Keep both the first field release and the isolated #140 test reproducible.
 // The combined offline suite follows the updated c85244d experiment.
 export function protectCrossings(w: StudyWorld) {
-  return w.scenario.mission?.commandRules === FIELD_RULES || w[study]?.protectCrossings === true;
+  const rules = w.scenario.mission?.commandRules;
+  return rules === FIELD_RULES || rules === ARCHER_HOLD_RULES || w[study]?.protectCrossings === true;
 }
 
 export function enableForStudy(w: StudyWorld, feature: Feature | 'protectCrossings') {

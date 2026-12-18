@@ -1,0 +1,21 @@
+diff --git a/packages/simulation-core/src/v3/emptyQuiverClear.ts b/packages/simulation-core/src/v3/emptyQuiverClear.ts
+index 023e5ee..5c37459 100644
+--- a/packages/simulation-core/src/v3/emptyQuiverClear.ts
++++ b/packages/simulation-core/src/v3/emptyQuiverClear.ts
+@@ -19 +19,2 @@ export function isEmptyQuiverClearEnabled(w: StudyWorld) {
+- * its arrows. Leave its lateral destination and any retreat intact. */
++ * its arrows. Pull spent bows past the objective ring edge in the home
++ * direction so clearing space does not artificially hold control time. */
+@@ -26,0 +28 @@ export function emptyQuiverClearZ(
++  zoneZ = 0,
+@@ -30 +32,2 @@ export function emptyQuiverClearZ(
+-  return home > 0 ? Math.max(z, target) : Math.min(z, target);
++  const ringOut = zoneZ + home * (zoneRadius + 8);
++  return home > 0 ? Math.max(z, target, ringOut) : Math.min(z, target, ringOut);
+diff --git a/packages/simulation-core/src/v3/tactics.ts b/packages/simulation-core/src/v3/tactics.ts
+index 747fc03..76d32e8 100644
+--- a/packages/simulation-core/src/v3/tactics.ts
++++ b/packages/simulation-core/src/v3/tactics.ts
+@@ -607 +607 @@ export function planTactic(
+-        emptyQuiverClearZ(w, e.volley, z, a.z, home, zone.radius),
++        emptyQuiverClearZ(w, e.volley, z, a.z, home, zone.radius, zone.z),

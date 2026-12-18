@@ -87,7 +87,7 @@ Gemini isolated a late attack on Ridge, seed 18100000, Daring against Discipline
 
 At 270.45 seconds there are 149 fewer survivors overall. Daring has 57 more soldiers and Disciplined has 206 fewer. Disciplined wins the older game at that instant. The new game continues to 420 seconds and Daring wins. In the last 30.45 seconds of the comparison, Daring’s reserve spears close on the opposing archers. Their formation centers come within 6.4 metres at 260 seconds. The number of surviving archers falls from 111 to 64. The counts alone cannot tell us which formation inflicted each loss.
 
-Keep the flank maneuver. [The next comparison with Gemini](https://github.com/edvaisman/BattleLab/issues/105#issuecomment-7846820152) concerns Balanced against Disciplined on the same map and seed. The winner stays the same. At tick 5264 the armies have 1,252 survivors compared with 1,450 on v4. Check a single order and its effect on objective control before changing a preference.
+Keep the flank maneuver. In Balanced against Disciplined on the same map and seed, the winner stays the same but the armies have 1,252 survivors at tick 5264 compared with 1,450 on v4. [Gemini’s archer experiment](empty-quiver.md) isolates one order that sends archers forward after they run out of arrows. A continuing correction saves 71 archers in that formation. [Swapping the Generals](../archer-study/ridge.md) shows why that protection can also block an order to advance. The comparison runs offline.
 
 ## Mounted archer turns
 

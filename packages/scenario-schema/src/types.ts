@@ -246,8 +246,10 @@ export const MOTION_RULES = 'profiles-motion-v1';
 export const RALLY_FIELD = 'profiles-v6';
 export const FIRST_FIELD = 'profiles-v7';
 export const FIELD_RULES = 'profiles-v8';
+/** Explicit comparison, based on v8. No existing scenario selects it. */
+export const ARCHER_HOLD_RULES = 'profiles-archers-v1';
 export function usesFieldTactics(value: unknown) {
-  return value === FIRST_FIELD || value === FIELD_RULES;
+  return value === FIRST_FIELD || value === FIELD_RULES || value === ARCHER_HOLD_RULES;
 }
 export type ProfileRules =
   | 'profiles-v1'
@@ -258,6 +260,7 @@ export type ProfileRules =
   | typeof RALLY_FIELD
   | typeof FIRST_FIELD
   | typeof FIELD_RULES
+  | typeof ARCHER_HOLD_RULES
   | typeof MOTION_RULES;
 export function isProfileRules(value: unknown): value is ProfileRules {
   return value === 'profiles-v1' || revisedProfileField(value);

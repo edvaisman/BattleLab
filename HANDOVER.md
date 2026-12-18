@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Archers out of arrows · 18 December 2026
+
+[Play both versions](https://battlelab-v3-playtest.edvaisman.chatgpt.site/archers.html). Gemini’s [archer correction](benchmarks/v3/profiles/field-release/empty-quiver.md) is an optional comparison with its own saves. Standard games keep `profiles-v8`. The [first 80 starts](benchmarks/v3/profiles/archer-study/evening.md) changed eight winners and increased time limits from four to eleven. On Ridge, correcting one movement review lasts only half a second. Keeping the rule active leaves 101 of 104 archers alive instead of 30. [Reversing the Generals](benchmarks/v3/profiles/archer-study/ridge.md) exposes an order conflict. At 296 seconds the left commander explicitly tells Wellington’s archers to advance. The protection leaves 21 inside at the original finish. Honoring just that assignment puts all 113 inside. Different winners are legitimate. Test how well the armies execute their orders and what they lose taking ground. See the [study plan](benchmarks/v3/profiles/archer-study/protocol.md) and [reproduction commands](benchmarks/v3/profiles/archer-study/methods.md). Keep the separate mounted archer work on `ec936d0`.
+
 ## Valley and Steppe · 18 December 2026
 
 [PR #142](https://github.com/edvaisman/BattleLab/pull/142) integrates Gemini’s ten drops on top of #141. The playable field starts in The Wooded Valley. Select The Open Steppe for open ground, The Mixed Crossing for the bridge, or watch the reserve cavalry from 41 seconds in the default game. Replays of the first field use `profiles-v7`. Build `575e3a9` records `profiles-v8` and stops shield retreats into water. Both keep the synchronized rally step. Preserve old replay versions, the separate save locations and the archived entries when packaging another update.
@@ -8,7 +12,7 @@
 
 [Astra’s browser fix](https://github.com/edvaisman/BattleLab/commit/9c8163a2ab4296f89d4691b8e896aedf68038068) separates pose, formation and projectile updates. It keeps the simulation and saved game format from 575e3a9. On WebKit, reproduce the old failure by opening the setup screen and following a second Valley link in local mode. The [current test](tools/parity/matchup-check.mjs) also checks the score in the victory panel after the map closes.
 
-Gemini identified a late counterattack in Daring versus Disciplined on Ridge at seed 18100000. The [reproduction](benchmarks/v3/profiles/field-release/ridge-contact.json) shows 57 more Daring soldiers and 206 fewer Disciplined soldiers at the original finish. Daring now wins. Keep the maneuver. [The next case](https://github.com/edvaisman/BattleLab/issues/105#issuecomment-7846820152) is Balanced versus Disciplined, where the same army wins despite 198 fewer survivors at equal time. Check one possible wasteful order with a matched control. Physical phone and embedded launch checks remain open.
+Gemini identified a late counterattack in Daring versus Disciplined on Ridge at seed 18100000. The [reproduction](benchmarks/v3/profiles/field-release/ridge-contact.json) shows 57 more Daring soldiers and 206 fewer Disciplined soldiers at the original finish. Daring now wins. Keep the maneuver. The follow-up on Balanced versus Disciplined is recorded above. Physical phone and embedded launch checks remain open.
 
 ## Hold missions · simultaneous recovery test · 18 December 2026
 
