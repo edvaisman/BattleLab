@@ -1,0 +1,164 @@
+{
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "params": {
+    "general": 32243,
+    "commander": 13587
+  },
+  "sha256": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+  "jsonBytes": 431117,
+  "gzipBytes": 158654,
+  "iterations": 200,
+  "records": [
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 17490000,
+      "end": 620,
+      "people": 80,
+      "digest": "0c2ee290a5677eec",
+      "general": {
+        "decisions": 6,
+        "groups": 4,
+        "proposals": 5,
+        "time": {
+          "calls": 1200,
+          "medianUs": 136.8919999999889,
+          "p95Us": 291.79900000008274
+        }
+      },
+      "commander": {
+        "decisions": 8,
+        "groups": 2,
+        "proposals": 5,
+        "time": {
+          "calls": 1600,
+          "medianUs": 53.959999999733554,
+          "p95Us": 81.25900000004549
+        }
+      },
+      "activeReviews": 4,
+      "allDecisionsAtReview": {
+        "calls": 800,
+        "medianUs": 277.067999999872,
+        "p95Us": 920.6249999997453
+      }
+    },
+    {
+      "id": "peer",
+      "seed": 17490000,
+      "end": 620,
+      "people": 80,
+      "digest": "80c4002a2dafe249",
+      "general": {
+        "decisions": 5,
+        "groups": 4,
+        "proposals": 5,
+        "time": {
+          "calls": 1000,
+          "medianUs": 100.4480000001422,
+          "p95Us": 202.62800000000425
+        }
+      },
+      "commander": {
+        "decisions": 7,
+        "groups": 2,
+        "proposals": 5,
+        "time": {
+          "calls": 1400,
+          "medianUs": 46.11800000020594,
+          "p95Us": 82.53200000035577
+        }
+      },
+      "activeReviews": 3,
+      "allDecisionsAtReview": {
+        "calls": 600,
+        "medianUs": 314.7030000000086,
+        "p95Us": 1028.1629999999495
+      }
+    },
+    {
+      "id": "v3_district",
+      "seed": 17490000,
+      "end": 620,
+      "people": 2000,
+      "digest": "b3fdde874d283924",
+      "general": {
+        "decisions": 4,
+        "groups": 20,
+        "proposals": 14,
+        "time": {
+          "calls": 800,
+          "medianUs": 325.07799999984854,
+          "p95Us": 1008.4839999999531
+        }
+      },
+      "commander": {
+        "decisions": 10,
+        "groups": 5,
+        "proposals": 6,
+        "time": {
+          "calls": 2000,
+          "medianUs": 45.11600000114413,
+          "p95Us": 99.77700000126788
+        }
+      },
+      "activeReviews": 2,
+      "allDecisionsAtReview": {
+        "calls": 400,
+        "medianUs": 853.2549999999901,
+        "p95Us": 3854.8200000004726
+      }
+    },
+    {
+      "id": "mixed",
+      "seed": 17490000,
+      "end": 620,
+      "people": 5000,
+      "digest": "9e5f50d6e20abe7d",
+      "general": {
+        "decisions": 6,
+        "groups": 18,
+        "proposals": 14,
+        "time": {
+          "calls": 1200,
+          "medianUs": 237.0389999996405,
+          "p95Us": 1450.8539999987988
+        }
+      },
+      "commander": {
+        "decisions": 10,
+        "groups": 6,
+        "proposals": 6,
+        "time": {
+          "calls": 2000,
+          "medianUs": 66.21799999993527,
+          "p95Us": 109.92199999964214
+        }
+      },
+      "activeReviews": 4,
+      "allDecisionsAtReview": {
+        "calls": 800,
+        "medianUs": 493.32500000309665,
+        "p95Us": 2650.949999999284
+      }
+    },
+    {
+      "id": "v3_grand",
+      "seed": 17490000,
+      "end": 620,
+      "people": 10000,
+      "digest": "96643fec8f275505",
+      "general": {
+        "decisions": 0,
+        "groups": 0,
+        "proposals": 0
+      },
+      "commander": {
+        "decisions": 0,
+        "groups": 0,
+        "proposals": 0
+      },
+      "activeReviews": 0
+    }
+  ]
+}

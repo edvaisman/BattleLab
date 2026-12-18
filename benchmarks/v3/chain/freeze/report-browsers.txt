@@ -1,0 +1,33 @@
+Automated browser checks, 18 December 2026
+Local Chromium and WebKit with widths 320, 390, 768, 1280
+Every width verified the replay, controls, direct starts and interventions.
+Checked 560 three-way transfer comparisons, 160 without a proposal
+chromium 320 true 6 replays 131 Final state · cd71487f9ce4a05c
+Checked 560 three-way transfer comparisons, 160 without a proposal
+chromium 390 true 6 replays 131 Final state · cd71487f9ce4a05c
+Checked 560 three-way transfer comparisons, 160 without a proposal
+chromium 768 true 6 replays 131 Final state · cd71487f9ce4a05c
+Saved v3_relay-17450000-command-rules.battlelab.json 7c9fa849cb984074810d61178a183a0a23e65c07ac31ae67ddb5320d45ee819a
+Checked 560 three-way transfer comparisons, 160 without a proposal
+chromium 1280 true 6 replays 131 Final state · cd71487f9ce4a05c
+Checked 560 three-way transfer comparisons, 160 without a proposal
+webkit 320 true 6 replays 131 Final state · cd71487f9ce4a05c
+Checked 560 three-way transfer comparisons, 160 without a proposal
+webkit 390 true 6 replays 131 Final state · cd71487f9ce4a05c
+Checked 560 three-way transfer comparisons, 160 without a proposal
+webkit 768 true 6 replays 131 Final state · cd71487f9ce4a05c
+Checked 560 three-way transfer comparisons, 160 without a proposal
+webkit 1280 true 6 replays 131 Final state · cd71487f9ce4a05c
+
+Opening links against the three combined player manifests on an isolated origin
+Verified three player manifests. Report SHA-256 4de5023e729acb7de93ad1a0c55ceb97b4ffb920b03945ce4fa2e2c19aa2a9f0
+chromium /command.html opened
+chromium /matchups.html opened
+chromium / opened
+chromium /ridge-orders.html opened
+chromium league opened
+webkit /command.html opened
+webkit /matchups.html opened
+webkit / opened
+webkit /ridge-orders.html opened
+webkit league opened

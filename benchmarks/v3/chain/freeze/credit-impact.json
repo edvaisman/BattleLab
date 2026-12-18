@@ -1,0 +1,87 @@
+{
+  "run": "repeat",
+  "before": "e5056c68bdde03b39154540a62d2a885954eac124f67d2472bad3815d3630b9a",
+  "after": "df3e7745b19edefa2ec2ba3e9f3ec35e8f0634fe2b5c79500f5d808fcb4f2e68",
+  "games": 48,
+  "reproduced": true,
+  "stats": {
+    "general": {
+      "decisions": 889,
+      "gain": 0.005414656151850389,
+      "mse": 0.8156134816296436,
+      "entropy": 0.3409184835845185,
+      "max_logit_error": 5.995581461526456e-06,
+      "mean_abs_return": 0.8502125855907158
+    },
+    "commander": {
+      "decisions": 719,
+      "gain": 0.0031658397575196427,
+      "mse": 1.2898053504491516,
+      "entropy": 0.2103806706897525,
+      "max_logit_error": 3.912246822057597e-06,
+      "mean_abs_return": 1.1720972319676095
+    }
+  },
+  "interval_after": "8cdfbfda75d077c3667e7f9eb7c546b7da682592f874a322fb36380912677adb",
+  "trajectory_except_rewards": "275bbdb89dbb254d47abc4cfe712d019d1113891ada833ccb53db49bd5991e02",
+  "roles": {
+    "general": {
+      "choices": 889,
+      "rewards": {
+        "changed": 520,
+        "mean_abs": 0.0045995195913010965,
+        "max_abs": 0.05496354166666667
+      },
+      "advantages": {
+        "changed": 806,
+        "mean_abs": 0.004020207430080255,
+        "max_abs": 0.03889583333333335
+      },
+      "normalized": {
+        "changed": 889,
+        "mean_abs": 0.0043397422888622585,
+        "max_abs": 0.043610512384018474
+      },
+      "mean_abs_return": 0.8502125855907157,
+      "standardized_sign_flips": 1,
+      "parameters": 32243,
+      "actor_parameters": {
+        "changed": 29960,
+        "mean_abs": 5.1221009076824575e-06,
+        "max_abs": 0.0020393214952520444
+      },
+      "mean_policy_tv": 0.00011216140867862952,
+      "max_policy_tv": 0.0020535988281113905,
+      "argmax_changes": 0
+    },
+    "commander": {
+      "choices": 719,
+      "rewards": {
+        "changed": 488,
+        "mean_abs": 0.004253888502549845,
+        "max_abs": 0.03889583333333341
+      },
+      "advantages": {
+        "changed": 597,
+        "mean_abs": 0.004022973465135912,
+        "max_abs": 0.038895833333333574
+      },
+      "normalized": {
+        "changed": 719,
+        "mean_abs": 0.0033356730289627215,
+        "max_abs": 0.034113565475385244
+      },
+      "mean_abs_return": 1.1720972319676095,
+      "standardized_sign_flips": 1,
+      "parameters": 13587,
+      "actor_parameters": {
+        "changed": 13080,
+        "mean_abs": 3.92595997515787e-06,
+        "max_abs": 0.0012835068333065247
+      },
+      "mean_policy_tv": 6.94836115986766e-05,
+      "max_policy_tv": 0.0010375085821516406,
+      "argmax_changes": 0
+    }
+  }
+}

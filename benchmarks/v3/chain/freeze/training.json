@@ -1,0 +1,430 @@
+{
+  "totals": {
+    "steps": 300,
+    "ticks": 43160741,
+    "games": 14400,
+    "opponents": {
+      "self": 12400,
+      "command-rules": 960,
+      "fair": 1040
+    },
+    "distinct_worlds": 11520,
+    "decisions": {
+      "general": 322909,
+      "commander": 294361
+    }
+  },
+  "runs": {
+    "mixed": {
+      "config": {
+        "batch": 48,
+        "epochs": 5,
+        "lr": 0.003,
+        "seed": 241,
+        "first": 4000000,
+        "curriculum": "mixed",
+        "widths": {
+          "general": 40,
+          "commander": 24
+        },
+        "schedule": [
+          "neon_four_bells_standard",
+          "neon_salt_plain_standard",
+          "v3_court",
+          "neon_lantern_relay",
+          "neon_long_orchard_clearing",
+          "neon_north_market_peer_40v40",
+          "neon_league_games",
+          "neon_salt_plain_standard",
+          "v3_district",
+          "neon_four_bells_standard",
+          "neon_salt_plain_standard",
+          "v3_bellstone"
+        ],
+        "version": 2
+      },
+      "ledger_sha256": "0ebb588dd4985b8855c77b03f91c677e7b81826e81adfaad970b781f05b3bcd2",
+      "initial": "da9140ee84916e1bf31217d442d3fddbe0058debbab4689e7509988b3fff11f2",
+      "final": "93847da2c9d1f03f457e9bee56ffa6f80b2e5430d673c1cd236e8a003f687df0",
+      "screened": {
+        "0": "b5f55026596d4765a834dd9e9cc27e5af4232015fedf8502826aba166e71e9da",
+        "20": "843bec2a236c47bcdaee54fd73a04bf946fe9b8bc3e8bcafc771b8ed6e3e5dff",
+        "40": "6dc955eadeaecb93a00f124eab9e594ebcbb637ca76900653842a8195c7065d8",
+        "60": "617d548bf8b1cac6402bcb4f16ae66ab087de4a1d2a3576c1ba059880b778111",
+        "80": "3a90e81cdf55be5802194e557d067d7bb554e8fc0f40dbbb454fe42dc48730fd",
+        "100": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "120": "48c56bf48c7a7edd03f2099560a58bfdc7a63b194095307624d4e00ecb60efa0"
+      },
+      "steps": 120,
+      "games": 5760,
+      "ticks": 17055090,
+      "opponents": {
+        "self": 5760
+      },
+      "fixed_seats": {},
+      "boards": {
+        "neon_four_bells_standard": 960,
+        "neon_salt_plain_standard": 1440,
+        "v3_court": 480,
+        "neon_lantern_relay": 480,
+        "neon_long_orchard_clearing": 480,
+        "neon_north_market_peer_40v40": 480,
+        "neon_league_games": 480,
+        "v3_district": 480,
+        "v3_bellstone": 480
+      },
+      "forced": {
+        "self": 1920
+      },
+      "matched": {},
+      "policies": {
+        "general": {
+          "decisions": 138100,
+          "choices": {
+            "continue": 20030,
+            "deploy": 4020,
+            "press": 30443,
+            "protect": 74471,
+            "regroup": 1505,
+            "reinforce": 7631
+          },
+          "max_logit_error": 6.07455776002741e-06,
+          "initial_entropy": 1.3650623376211712,
+          "final_entropy": 1.0585943552215844
+        },
+        "commander": {
+          "decisions": 134519,
+          "choices": {
+            "combine": 40646,
+            "continue": 9103,
+            "deploy": 4212,
+            "drive": 13836,
+            "near": 25877,
+            "rotate": 5064,
+            "spread": 33089,
+            "sweep": 2692
+          },
+          "max_logit_error": 6.407290678966948e-06,
+          "initial_entropy": 1.2080757117234355,
+          "final_entropy": 0.8441597126491316
+        }
+      }
+    },
+    "guided": {
+      "config": {
+        "batch": 48,
+        "epochs": 3,
+        "lr": 0.0005,
+        "seed": 242,
+        "first": 7000000,
+        "curriculum": "mixed",
+        "init_sha256": "e5056c68bdde03b39154540a62d2a885954eac124f67d2472bad3815d3630b9a",
+        "widths": {
+          "general": 40,
+          "commander": 24
+        },
+        "schedule": [
+          "neon_four_bells_standard",
+          "neon_salt_plain_standard",
+          "v3_court",
+          "neon_lantern_relay",
+          "neon_long_orchard_clearing",
+          "neon_north_market_peer_40v40",
+          "neon_league_games",
+          "neon_salt_plain_standard",
+          "v3_district",
+          "neon_four_bells_standard",
+          "neon_salt_plain_standard",
+          "v3_bellstone"
+        ],
+        "version": 2
+      },
+      "ledger_sha256": "cac39335f24a1ac545f5f857d908a79f6833979a8f6e35ee5e0e7203275e0563",
+      "initial": "e5056c68bdde03b39154540a62d2a885954eac124f67d2472bad3815d3630b9a",
+      "final": "a839efef2ba2ae2c77967a82b62b7865f468e8cbde095ef2f25cdc046185045a",
+      "screened": {
+        "0": "8a8df59949b592a8f4bfc144975a91d7c943d4219b29579a9841d2e7c4574e60",
+        "20": "89f00783e781d3bcd96eaea600789e1e873f37b4236959823f79439192cdaa5a",
+        "40": "0c5b55b0fd1f1ef17ab15c9c698ce91f7a752e00f335a2783644cba16659e282",
+        "60": "15eb881a0c20616be9e6a6148419b84478a5a7362c1a7c4c66120e8b98505cb4"
+      },
+      "steps": 60,
+      "games": 2880,
+      "ticks": 8726736,
+      "opponents": {
+        "self": 2880
+      },
+      "fixed_seats": {},
+      "boards": {
+        "neon_four_bells_standard": 480,
+        "neon_salt_plain_standard": 720,
+        "v3_court": 240,
+        "neon_lantern_relay": 240,
+        "neon_long_orchard_clearing": 240,
+        "neon_north_market_peer_40v40": 240,
+        "neon_league_games": 240,
+        "v3_district": 240,
+        "v3_bellstone": 240
+      },
+      "forced": {
+        "self": 960
+      },
+      "matched": {},
+      "policies": {
+        "general": {
+          "decisions": 71415,
+          "choices": {
+            "continue": 22377,
+            "deploy": 3328,
+            "press": 14098,
+            "protect": 24182,
+            "regroup": 233,
+            "reinforce": 7197
+          },
+          "max_logit_error": 5.793113608376643e-06,
+          "initial_entropy": 0.31963559309353845,
+          "final_entropy": 1.0616734074888137
+        },
+        "commander": {
+          "decisions": 62618,
+          "choices": {
+            "combine": 8705,
+            "continue": 12462,
+            "deploy": 7035,
+            "drive": 7230,
+            "near": 13884,
+            "rotate": 5636,
+            "spread": 5941,
+            "sweep": 1725
+          },
+          "max_logit_error": 5.655162912468481e-06,
+          "initial_entropy": 0.22389809347994985,
+          "final_entropy": 0.7348475853390625
+        }
+      }
+    },
+    "league": {
+      "config": {
+        "batch": 48,
+        "epochs": 3,
+        "lr": 0.0005,
+        "seed": 243,
+        "first": 8000000,
+        "curriculum": "mixed",
+        "feedback": "decision",
+        "league": true,
+        "init_sha256": "e5056c68bdde03b39154540a62d2a885954eac124f67d2472bad3815d3630b9a",
+        "widths": {
+          "general": 40,
+          "commander": 24
+        },
+        "schedule": [
+          "neon_four_bells_standard",
+          "neon_salt_plain_standard",
+          "v3_court",
+          "neon_lantern_relay",
+          "neon_long_orchard_clearing",
+          "neon_north_market_peer_40v40",
+          "neon_league_games",
+          "neon_salt_plain_standard",
+          "v3_district",
+          "neon_four_bells_standard",
+          "neon_salt_plain_standard",
+          "v3_bellstone"
+        ],
+        "version": 2
+      },
+      "ledger_sha256": "8e770e6c4208c6dee82e3ee0864808a2bc06bfccf6d09c3e1960920b07041dab",
+      "initial": "e5056c68bdde03b39154540a62d2a885954eac124f67d2472bad3815d3630b9a",
+      "final": "afafa3b3c2ce8d9dae939d34191667ef6871d168e3f0cb2a666f57a3bf6b9342",
+      "screened": {
+        "0": "8a8df59949b592a8f4bfc144975a91d7c943d4219b29579a9841d2e7c4574e60",
+        "20": "23b20ba7b0a7dfa8f43d4dc1ed70cd62426481890754f79e43cce5c9f75af460",
+        "40": "bf9ec0d068af767306f5b54eb0ca774f3e3af1a98ee25ffe04cf2b16d413f60f",
+        "60": "a7c90932a23415eb86a8d61882a8e33291f1ab0a5927f33311a9f25e74c758b6"
+      },
+      "steps": 60,
+      "games": 2880,
+      "ticks": 8629368,
+      "opponents": {
+        "self": 1880,
+        "command-rules": 480,
+        "fair": 520
+      },
+      "fixed_seats": {
+        "command-rules/0": 240,
+        "fair/0": 260,
+        "command-rules/1": 240,
+        "fair/1": 260
+      },
+      "boards": {
+        "neon_four_bells_standard": 480,
+        "neon_salt_plain_standard": 720,
+        "v3_court": 240,
+        "neon_lantern_relay": 240,
+        "neon_long_orchard_clearing": 240,
+        "neon_north_market_peer_40v40": 240,
+        "neon_league_games": 240,
+        "v3_district": 240,
+        "v3_bellstone": 240
+      },
+      "forced": {
+        "self": 920,
+        "fair": 40
+      },
+      "matched": {
+        "fair": 40,
+        "self": 40
+      },
+      "policies": {
+        "general": {
+          "decisions": 56722,
+          "choices": {
+            "continue": 16786,
+            "deploy": 2491,
+            "press": 10380,
+            "protect": 20952,
+            "regroup": 199,
+            "reinforce": 5914
+          },
+          "max_logit_error": 5.7439069838238765e-06,
+          "initial_entropy": 0.36012687881785305,
+          "final_entropy": 1.0798600297178282
+        },
+        "commander": {
+          "decisions": 49468,
+          "choices": {
+            "combine": 9179,
+            "continue": 6526,
+            "deploy": 5060,
+            "drive": 5321,
+            "near": 9864,
+            "rotate": 3933,
+            "spread": 8304,
+            "sweep": 1281
+          },
+          "max_logit_error": 4.9890557427545446e-06,
+          "initial_entropy": 0.20876225793628111,
+          "final_entropy": 0.8050393715612838
+        }
+      }
+    },
+    "repeat": {
+      "config": {
+        "batch": 48,
+        "epochs": 3,
+        "lr": 0.0005,
+        "seed": 243,
+        "first": 8000000,
+        "curriculum": "mixed",
+        "feedback": "decision",
+        "league": true,
+        "init_sha256": "e5056c68bdde03b39154540a62d2a885954eac124f67d2472bad3815d3630b9a",
+        "widths": {
+          "general": 40,
+          "commander": 24
+        },
+        "schedule": [
+          "neon_four_bells_standard",
+          "neon_salt_plain_standard",
+          "v3_court",
+          "neon_lantern_relay",
+          "neon_long_orchard_clearing",
+          "neon_north_market_peer_40v40",
+          "neon_league_games",
+          "neon_salt_plain_standard",
+          "v3_district",
+          "neon_four_bells_standard",
+          "neon_salt_plain_standard",
+          "v3_bellstone"
+        ],
+        "version": 2
+      },
+      "ledger_sha256": "71c312eefc09c5ed92a6c5bac41149bd718e45dee8f0b8925e53d9f9b34479eb",
+      "initial": "e5056c68bdde03b39154540a62d2a885954eac124f67d2472bad3815d3630b9a",
+      "final": "b0eb1e33cb43835f49cdcf4c860df8a486013039115507e30cb90f64ce23d6bb",
+      "screened": {
+        "0": "8a8df59949b592a8f4bfc144975a91d7c943d4219b29579a9841d2e7c4574e60",
+        "20": "71b7a751e19ad6fd6c64b185300c66fbdfffad4b3722c7cf6a34502305d991a1",
+        "40": "508d6458c717143b08494d0f5aa27a3e0d7b58d57e447d961226e42e330b73e8",
+        "60": "f0a8b209693467cf4d50d7e5b8c00d02ac8f90a0f137bed64f6a5c948603d071"
+      },
+      "steps": 60,
+      "games": 2880,
+      "ticks": 8749547,
+      "opponents": {
+        "self": 1880,
+        "command-rules": 480,
+        "fair": 520
+      },
+      "fixed_seats": {
+        "command-rules/0": 240,
+        "fair/0": 260,
+        "command-rules/1": 240,
+        "fair/1": 260
+      },
+      "boards": {
+        "neon_four_bells_standard": 480,
+        "neon_salt_plain_standard": 720,
+        "v3_court": 240,
+        "neon_lantern_relay": 240,
+        "neon_long_orchard_clearing": 240,
+        "neon_north_market_peer_40v40": 240,
+        "neon_league_games": 240,
+        "v3_district": 240,
+        "v3_bellstone": 240
+      },
+      "forced": {
+        "self": 920,
+        "fair": 40
+      },
+      "matched": {
+        "fair": 40,
+        "self": 40
+      },
+      "policies": {
+        "general": {
+          "decisions": 56672,
+          "choices": {
+            "continue": 11086,
+            "deploy": 2575,
+            "press": 10276,
+            "protect": 27994,
+            "regroup": 281,
+            "reinforce": 4460
+          },
+          "max_logit_error": 7.065893494750952e-06,
+          "initial_entropy": 0.3409184835845185,
+          "final_entropy": 0.8138642035059672
+        },
+        "commander": {
+          "decisions": 47756,
+          "choices": {
+            "combine": 10632,
+            "continue": 4350,
+            "deploy": 4735,
+            "drive": 4436,
+            "near": 13098,
+            "rotate": 4648,
+            "spread": 4799,
+            "sweep": 1058
+          },
+          "max_logit_error": 5.359212024380611e-06,
+          "initial_entropy": 0.2103806706897525,
+          "final_entropy": 0.6113280662200851
+        }
+      }
+    }
+  },
+  "comparison": {
+    "shared_initial": "e5056c68bdde03b39154540a62d2a885954eac124f67d2472bad3815d3630b9a",
+    "shared_opponents": true,
+    "identical_opening_hashes": 80,
+    "paired_games": 2880,
+    "first_batch": {
+      "games": 48,
+      "different_finish": 19,
+      "different_winner": 2
+    }
+  }
+}

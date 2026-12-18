@@ -4,6 +4,21 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added the recorded commander changes, matched alternatives, direct games against the scripted team and a portable evidence index. The report checks its 7,568 scheduled and intervention games separately from the follow-up and corrected starts. Replays retain their original field versions.
+
+- Fixed the command learner picking the older checkpoint module when running the training and evaluation checks in one process.
+
+- Preserved all nine continuations of the same Market District opening. Compare the army network, field commanders, imitation, untrained actors and memory reset over the same 200 starts each.
+
+- Compare both commander choices on the same 200 starts. Follow five formations on synchronized maps of four complete runs, with starting sides reversed.
+
+- Verified the standalone command trial against the web build through setup, early orders, save and resume, and a full Salt Plain replay.
+- Follow the command hierarchy in six recorded battles. Select a formation, review a transfer or change of orders, copy the game file or play the recorded start in the separate command trial.
+
+- Choose both opponents in the optional command trial. Swap them without changing the battlefield, and resume a trial without replacing a profile battle in the same browser.
+
+- Added the optional **Neural v2 · Commanders** pair, with separate memory per commander, replay checks and reproducible tests against active Fair after a shared reserve opening. The scripted hierarchy and prior General remain selectable.
+
 - Added **Neural v1 · Reports only** as an optional General for either side. Mission shows the preferred plan, alternative and accepted changes. Neural play runs locally and retains player locks, replay and checkpoint recovery. Existing games keep their selected controllers.
 - Added CPU self-play training, versioned actor export and paired comparisons against Fair and Full board with untrained, memory and opening controls. Played the learned policy directly against the reserve-opening rule and against active Fair from an identical opening on separate sets of 200 seed pairs. Tested a deterministic release followed by Fair against the unchanged Fair opponent. Rechecked the selected training run after a resume and compared two additional initializations. The offline inspector replays each candidate assignment from the same review. See the [evaluation](benchmarks/v3/neural/README.md).
 

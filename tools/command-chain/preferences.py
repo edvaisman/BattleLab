@@ -12,8 +12,7 @@ from torch.nn import functional as F
 
 from collect import REFERENCE, read, worlds
 from freeze import frozen
-from learn import Actor, WIDTHS, bundle, encode
-from train import pad
+from learn import Actor, WIDTHS, bundle, encode, pad
 
 
 @torch.no_grad()

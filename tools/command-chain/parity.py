@@ -13,8 +13,7 @@ from pathlib import Path
 import torch
 
 from preferences import decode
-from learn import WIDTHS
-from train import pad
+from learn import WIDTHS, pad
 
 
 def rounded(x):

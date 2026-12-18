@@ -10,6 +10,18 @@ from freeze import verify, frozen
 
 
 class CommandLearning(unittest.TestCase):
+    def test_v2_freezer_after_loading_shared_code(self):
+        # A fresh process prevents Python's import cache from hiding the bug.
+        run = """from pathlib import Path
+import learn
+import freeze
+assert Path(freeze.__file__).resolve() == Path("freeze.py").resolve()
+assert callable(freeze.verify)
+assert callable(learn.pad)
+"""
+        subprocess.run([sys.executable, '-B', '-c', run],
+                       cwd=Path(__file__).resolve().parent, check=True)
+
     def test_demos_transfer_and_tamper_detection(self):
         from demos import generate
         from distill import read_demos, train

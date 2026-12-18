@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>The command chain · BattleLab V3</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#09594e" d="M2 7 16 1l14 6-14 6zm0 3 14 6v6L2 16zm28 0-14 6v6l14-6z"/><path fill="#c17243" d="m2 19 14 6 14-6v6l-14 6-14-6z"/></svg>BattleLab <small>V3</small></a>
+<nav class="reportOnly"><a href="#watch">Replay</a><a href="#score">Tests</a><a href="#learning">Training</a><a href="#games">Games</a></nav>
+<a class="external" href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/command.html?setup" target="_blank" rel="noopener">Play the trial <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+</div></header>
+<main id="top" class="wrap">
+<div class="hero">
+<div><div class="eyebrow"><i></i> Field notes &nbsp; / &nbsp; Neural General v2</div>
+<h1>The command chain</h1>
+<p class="lede">Follow a formation as it changes commanders. See which order reached it and whether it arrived in time to help. The trial uses one trained General and a separate model for the commanders.</p></div>
+<div class="verdict reportOnly" id="verdict"></div>
+</div>
+<div class="reportOnly trails" role="navigation" aria-label="Jump to a comparison">
+<a href="#direct">Trained vs scripted</a>
+<a href="#distance">Where help fell short</a>
+<a href="#regroup">Follow a transfer</a>
+<a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/?field=profiles-v4&amp;contest=points&amp;mission=v3_contested_ridge&amp;seed=18100002&amp;generals=disciplined-v1.daring-v1&amp;view=map&amp;group=side1_5" target="_blank" rel="noopener">Play Contested Ridge <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/matchups.html?setup" target="_blank" rel="noopener">Trained vs five <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/ridge-orders.html" target="_blank" rel="noopener">Two Ridge decisions <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+</div>
+<noscript>The offline replay and tables require JavaScript. No connection is needed.</noscript>
+<section id="watch">
+<div class="deck">
+<div class="filters">
+<label>Battle<select id="board" aria-label="Battle"></select></label>
+<label>Decision<select id="event"></select></label>
+<div class="playtag"><span id="mode"></span><span id="seed"></span></div>
+</div>
+<div class="pair">
+<div class="theater">
+<div class="mapline"><div id="armies"></div><span id="clock"></span></div>
+<div class="scope"><canvas id="map" role="img" aria-label="Actual positions in this replay at the selected time"></canvas>
+<button type="button" id="zoom" title="Focus on the selected formation">Focus</button></div>
+<div id="key"><span><i class="dots"></i>People</span><span><i class="line"></i>Path so far</span><span><i class="dash"></i>Order</span><span><i class="aim"></i>Objective</span></div>
+<div class="rail"><input type="range" id="time" min="0" max="1" value="0" step="1" aria-label="Replay time"></div>
+<div class="controls">
+<button id="prev" type="button" aria-label="Previous review" title="Previous review">❮</button>
+<button id="play" type="button">Play</button>
+<button id="next" type="button" aria-label="Next review" title="Next review">❯</button>
+<span id="timevalue"></span>
+<select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="5" selected>5×</option><option value="10">10×</option></select>
+</div>
+</div>
+<aside>
+<label>Follow a formation<select id="unit"></select></label>
+<div class="ordering">
+<div class="decision"><span class="tag">General</span><b id="directive"></b><p id="signal"></p></div>
+<div class="decision"><span class="tag" id="post"></span><b id="tactic"></b><p id="change"></p></div>
+<div class="decision"><span class="tag" id="role"></span><b id="assignment"></b><p id="motion"></p></div>
+</div>
+<div id="counts"></div>
+<div class="roster"><div id="cohort"></div><div id="peers"></div></div>
+</aside>
+</div>
+<details id="actors"><summary>Inspect the two decisions</summary><div id="details"></div></details>
+<div class="below"><p id="note">Choose a dot or a formation to follow it. Playback samples the actual simulation once per second. The map shows both armies. Each controller receives only its own information, public state and delivered reports.</p>
+</div>
+<div class="exportRow">
+<a id="play-start" class="playStart" target="_blank" rel="noopener">Play this battle <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<button type="button" id="save">Save game file ↓</button>
+<button type="button" id="copy">Copy game</button>
+<span id="copyStatus" role="status"></span>
+<textarea id="manual" aria-label="Select and copy the saved game" readonly hidden spellcheck="false"></textarea>
+</div>
+</div>
+<div class="sourceRow"><p id="mapfoot"></p><p id="proof"></p></div>
+<div id="eventProof"></div>
+</section>
+<div id="failure" hidden></div>
+<!--COMPARE-->
+<div class="reportOnly" id="evaluation">
+<section id="score" class="chapter">
+<div class="eyebrow">01 &nbsp; / &nbsp; Same opponent</div>
+<h2>A common opening against Fair</h2>
+<p class="sub">On Market District the first neural General often won by committing reserves immediately. Here, both sides get that same opening. We then change only the controllers and play both seats on every seed.</p>
+<div id="finding"></div>
+<div id="primary" class="panel"></div>
+<div id="factor"></div>
+</section>
+<section class="chapter" id="boards">
+<div class="eyebrow">02 &nbsp; / &nbsp; Transfer</div>
+<h2>Playing against other Generals</h2>
+<p class="sub">In the first table, players choose their own openings. Mirrored Four Bells and wooded Long Orchard were kept out of training and selection. All comparisons here are secondary.</p>
+<div class="panel"><div class="flex"><h3>Neural v2 against</h3><select id="opponent" aria-label="Select opponent"></select></div><div id="ordinary"></div></div>
+<div class="panel" id="direct"></div>
+<div id="mixed"></div>
+<div class="panel" id="regroup"></div>
+</section>
+<section class="chapter" id="learning">
+<div class="eyebrow">03 &nbsp; / &nbsp; Training and selection</div>
+<h2>Two policies with separate memories</h2>
+<div id="models"></div>
+<div id="lessons"></div>
+<div id="finalists" class="panel"></div>
+<div id="probes"></div>
+</section>
+<section class="chapter" id="games">
+<div class="eyebrow">04 &nbsp; / &nbsp; Full results</div>
+<h2>Inspect a game</h2>
+<p class="sub">Each seed has two games, one per starting seat. All scores and margins use the candidate’s perspective. Outcomes come from the game’s official finish. The separate <a href="#direct">200-game opening comparison</a> has its own list.</p>
+<div class="panel">
+<div class="chooser">
+<label>Comparison<select id="study"></select></label>
+<label>Board<select id="field"></select></label>
+<label>Candidate seat<select id="seat"><option value="all">Both seats</option><option value="0">Seat 0</option><option value="1">Seat 1</option></select></label>
+<label>Outcome<select id="outcome"><option value="all">All outcomes</option><option>Win</option><option>Draw</option><option>Loss</option></select></label>
+</div>
+<div id="matches"></div><div class="flex pagination"><button id="old" type="button">← Previous</button><span id="which"></span><button id="new" type="button">Next →</button></div>
+<div id="matchDetails"></div>
+</div>
+</section>
+<section id="notes" class="chapter">
+<div class="eyebrow">Methods &amp; provenance</div>
+<h2>How to read the results</h2>
+<div id="method"></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+<span>BattleLab · Original strategy simulation</span>
+<a href="https://github.com/edvaisman/BattleLab/blob/feat/astra-command-chain/benchmarks/v3/chain/protocol.md">Study plan <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles.html#league">Five Generals · 80 games <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<a href="https://github.com/edvaisman/BattleLab/pull/139">Code and results <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<a href="https://github.com/edvaisman/BattleLab/issues/105">Gemini checks <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<a href="#top">Back to top ↑</a>
+</div></footer>
+<script>
+"use strict";
+const dataset=/*DATA*/;
+const $=id=>document.getElementById(id);
+const num=x=>x.toLocaleString('en-US');
+const set=(id,value)=>$(id).textContent=value;
+function choose(id,items){
+  $(id).replaceChildren(...items.map(([value,text])=>new Option(text,String(value))));
+}
+const safe=t=>String(t).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+const escapeFailure=e=>{console.error(e);$('failure').hidden=false;set('failure','Unable to open this part of the report. '+e.message)};
+if(!dataset.report)document.querySelectorAll('.reportOnly').forEach(el=>el.remove());
+/*MAP*/
+/*COMPARE_JS*/
+if(dataset.report){
+/*SCORES*/
+}
+</script>
+</body></html>

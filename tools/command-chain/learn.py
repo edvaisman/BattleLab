@@ -13,9 +13,14 @@ import torch
 from torch import nn
 from schedule import fixture
 
+# Reuse the v1 PPO code without leaving its directory ahead of this one.
+# Both learners have a freeze.py, with incompatible checkpoint formats.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'neural'))
-from train import check_resume, digest, encode, improve, rollout
-from model import General
+try:
+    from train import check_resume, digest, encode, improve, pad, rollout
+    from model import General
+finally:
+    sys.path.pop(0)
 
 # Keep Four Bells mirrored and Long Orchard wooded out of train and selection.
 SALT = 'neon_salt_plain_standard'

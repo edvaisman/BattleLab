@@ -1,3 +1,4 @@
+import { recoverySlot as slot } from './storageKey.js';
 import type { ContinuityUiState } from './continuity/index.js';
 import { digestState, type BattleSimulation, type SimSnapshot } from '@battlelab/simulation-core';
 import {
@@ -11,8 +12,6 @@ import {
 // validated, dated orders is portable across builds. Never import a snapshot.
 const PREFIX = 'battlelab-v3.0-candidate.';
 const FORMAT = PREFIX + RULES_REVISION;
-const slot = (version: number) =>
-  version === 4 ? 'latest' : version === 5 ? 'current-v3' : 'current-v3-r' + version;
 export interface Checkpoint {
   format: string;
   written: number;

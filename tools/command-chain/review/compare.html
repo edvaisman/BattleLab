@@ -1,0 +1,45 @@
+<section class="chapter" id="commanders">
+<div class="eyebrow">Market District &nbsp; / &nbsp; Matched orders</div>
+<h2>What did the commanders change?</h2>
+<p class="sub" id="switchResult">Comparing 200 matched starts…</p>
+<div class="duelPanel">
+<div class="duelChoice">
+  <label>Starting side<select id="switchSeat" aria-label="Starting side"></select></label>
+  <label>Formation<select id="switchUnit" aria-label="Compare this formation"></select></label>
+  <div class="duelLinks">
+    <button type="button" id="switchFirst">First change</button>
+    <button type="button" id="switchLater">50 s later</button>
+    <button type="button" id="switchEnd">Finish</button>
+  </div>
+</div>
+<p id="switchMove"></p>
+<div class="duelScrub">
+  <output for="switchTime" id="switchClock"></output>
+  <input type="range" id="switchTime" aria-label="Compare both games by time" min="0" max="1">
+</div>
+<div class="duelGrid">
+  <div><div class="duelCap"><strong>Trained commanders</strong><span id="trainedPoints"></span></div>
+  <canvas id="trainedMap" role="img" aria-label="Position with trained commanders"></canvas>
+  <div id="trainedStatus"></div></div>
+  <div><div class="duelCap"><strong>Scripted commanders</strong><span id="scriptedPoints"></span></div>
+  <canvas id="scriptedMap" role="img" aria-label="Position with scripted commanders"></canvas>
+  <div id="scriptedStatus"></div></div>
+</div>
+<p id="switchDistance" aria-live="polite"></p>
+<p class="duelNote">Each dot marks a formation’s centre. Lumen is green and Cobalt is orange. The gold line tracks your selection for 20 seconds. A cross marks a lost formation. Hollow circles mark the squares. Both maps use the same scale. They show one sample per second and the final tick. Scores show your side first. Finished games stay at their final positions.</p>
+</div>
+<details class="duelRows">
+<summary>Compare all 200 starts</summary>
+<div class="duelChoice">
+  <label>Result<select id="switchFilter" aria-label="Winner comparison"></select></label>
+  <label>Seed<input id="switchSeed" type="search" inputmode="numeric" maxlength="8" placeholder="All seeds"></label>
+  <span id="switchCount" aria-live="polite"></span>
+</div>
+<div class="duelTable" tabindex="0" role="region" aria-label="Matched game results">
+<table><thead><tr><th>Seed</th><th>Side</th><th>Trained</th><th>Scripted</th><th>Orders</th><th>Transfers</th><th>Opening</th></tr></thead>
+<tbody id="switchTable"></tbody></table>
+</div>
+<p class="duelNote">Scores list the selected side first. Orders and transfers list trained then scripted. The last column identifies the starting state shared across the two runs. These are offline comparisons after both sides committed reserves at one second. The six examples above use ordinary openings.</p>
+</details>
+<p class="duelNote" id="switchCaveat"></p>
+</section>

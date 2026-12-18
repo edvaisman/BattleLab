@@ -25,6 +25,28 @@ describe('Measuring actual outcomes after a common opening', () => {
     expect(now.points).toEqual(previous.points);
     expect(() => match({ ...game, id: 'neon_salt_plain_standard' }, 0)).toThrow();
   });
+  it('observes the common opening, real receipts and the final tick without altering play', () => {
+    const trial: Contest = { ...game, candidate: 'command-rules' };
+    const bare = match(trial, 1);
+    let steps = 0;
+    let opening = '';
+    let mode = '';
+    let accepted = 0;
+    const sampled = match(trial, 1, undefined, undefined, (w) => {
+      steps++;
+      if (w.tick === 20) opening = w.getStateDigest();
+      if (w.tick < 120 || w.tick % 100 !== 20) return;
+      const memory = w.mission!.current.generalDecision!.sides[1];
+      mode = memory.mode;
+      accepted += memory.recipients.filter((v) => v.accepted).length;
+    });
+    expect(sampled).toEqual(bare);
+    expect(steps).toBe(bare.tick);
+    expect(opening).toBe(bare.common);
+    expect(mode).toBe('command-rules');
+    expect(accepted).toBeGreaterThan(0);
+    expect(accepted).toBe(bare.candidate.orders);
+  });
   it('checks the whole pair and refuses mismatched initial conditions or damaged scoring', () => {
     const row: Row = {
       version: 1,

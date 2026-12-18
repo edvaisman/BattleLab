@@ -1,0 +1,6648 @@
+{
+  "selected": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+  "pairs": 2944,
+  "games": 5888,
+  "primary": {
+    "id": "v3_district",
+    "opening": "release",
+    "candidate": "neural-v2",
+    "opponent": "fair",
+    "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+    "first": 30000000,
+    "pairs": 100,
+    "wins": 143,
+    "draws": 0,
+    "losses": 57,
+    "score": 0.715,
+    "margin": 111.605,
+    "interval95": [
+      0.655,
+      0.775
+    ],
+    "seats": [
+      {
+        "wins": 69,
+        "draws": 0,
+        "losses": 31,
+        "score": 0.69,
+        "margin": 89.48
+      },
+      {
+        "wins": 74,
+        "draws": 0,
+        "losses": 26,
+        "score": 0.74,
+        "margin": 133.73
+      }
+    ],
+    "membership": {
+      "sizes": {
+        "0": 4400,
+        "1": 4637,
+        "2": 4054,
+        "3": 4373,
+        "4": 6803,
+        "5": 13173,
+        "6": 767,
+        "7": 275,
+        "8": 101,
+        "9": 39,
+        "10": 2
+      },
+      "shifts": 669,
+      "alreadyInside": 0,
+      "moved": 654,
+      "enteredFromOutside": 118,
+      "arrived": 107,
+      "arrivedFromOutside": 107,
+      "arrivedBeforeRevision": 44,
+      "leading": 107,
+      "leadingFromOutside": 107,
+      "endedBeforeArrival": 293,
+      "reassignedBeforeArrival": 1,
+      "onReport": 503,
+      "advancedTen": 558
+    },
+    "candidateTotals": {
+      "reviews": 9656,
+      "generalChoices": 6246,
+      "commanderChoices": 9228,
+      "orders": 16114,
+      "releases": 0,
+      "transfers": 669,
+      "reforms": 8601,
+      "routes": 6594,
+      "arrived": 1921,
+      "scoring": 1542
+    },
+    "opponentTotals": {
+      "reviews": 9656,
+      "generalChoices": 0,
+      "commanderChoices": 0,
+      "orders": 659,
+      "releases": 0,
+      "transfers": 0,
+      "reforms": 0,
+      "routes": 658,
+      "arrived": 138,
+      "scoring": 137
+    },
+    "directives": {
+      "protect": 5478,
+      "reinforce": 550,
+      "regroup": 115,
+      "press": 75,
+      "deploy": 28
+    },
+    "tactics": {
+      "sweep": 503,
+      "combine": 3804,
+      "rotate": 660,
+      "near": 1843,
+      "spread": 1402,
+      "continue": 1005,
+      "drive": 11
+    },
+    "assignments": {
+      "team/sweep": 2703,
+      "team/paired": 7693,
+      "team/relieve": 660,
+      "team/rest": 660,
+      "team/anchor": 3374,
+      "team/push": 990,
+      "team/secure": 34
+    },
+    "effect": 0.21499999999999997,
+    "effectInterval95": [
+      0.15500000000000003,
+      0.275
+    ],
+    "verdict": "improvement",
+    "controls": {
+      "general": {
+        "id": "v3_district",
+        "opening": "release",
+        "candidate": "general",
+        "opponent": "fair",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 144,
+        "draws": 0,
+        "losses": 56,
+        "score": 0.72,
+        "margin": 138.25,
+        "interval95": [
+          0.665,
+          0.775
+        ],
+        "seats": [
+          {
+            "wins": 70,
+            "draws": 0,
+            "losses": 30,
+            "score": 0.7,
+            "margin": 117.77
+          },
+          {
+            "wins": 74,
+            "draws": 0,
+            "losses": 26,
+            "score": 0.74,
+            "margin": 158.73
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 3582,
+            "1": 4970,
+            "2": 4641,
+            "3": 4679,
+            "4": 6025,
+            "5": 11814,
+            "6": 1026,
+            "7": 389,
+            "8": 238,
+            "9": 150,
+            "10": 31,
+            "11": 3,
+            "12": 4
+          },
+          "shifts": 815,
+          "alreadyInside": 0,
+          "moved": 808,
+          "enteredFromOutside": 139,
+          "arrived": 136,
+          "arrivedFromOutside": 136,
+          "arrivedBeforeRevision": 37,
+          "leading": 135,
+          "leadingFromOutside": 135,
+          "endedBeforeArrival": 379,
+          "reassignedBeforeArrival": 2,
+          "onReport": 639,
+          "advancedTen": 694
+        },
+        "candidateTotals": {
+          "reviews": 9388,
+          "generalChoices": 6443,
+          "commanderChoices": 9048,
+          "orders": 14891,
+          "releases": 0,
+          "transfers": 815,
+          "reforms": 9285,
+          "routes": 7246,
+          "arrived": 1801,
+          "scoring": 1431
+        },
+        "opponentTotals": {
+          "reviews": 9388,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 552,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 552,
+          "arrived": 101,
+          "scoring": 100
+        },
+        "directives": {
+          "protect": 5392,
+          "reinforce": 622,
+          "regroup": 289,
+          "deploy": 61,
+          "press": 79
+        },
+        "tactics": {
+          "near": 3658,
+          "continue": 1661,
+          "rotate": 1987,
+          "combine": 1126,
+          "spread": 406,
+          "deploy": 62,
+          "drive": 67,
+          "sweep": 81
+        },
+        "assignments": {
+          "team/anchor": 7148,
+          "team/relieve": 1987,
+          "team/rest": 1987,
+          "team/push": 588,
+          "team/paired": 1661,
+          "team/sweep": 1373,
+          "team/secure": 147
+        },
+        "candidateMinusControl": {
+          "delta": -0.005,
+          "interval95": [
+            -0.075,
+            0.065
+          ],
+          "changed": 200,
+          "winnerChanged": 67,
+          "better": 33,
+          "worse": 34
+        }
+      },
+      "commanders": {
+        "id": "v3_district",
+        "opening": "release",
+        "candidate": "commanders",
+        "opponent": "fair",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 111,
+        "draws": 0,
+        "losses": 89,
+        "score": 0.555,
+        "margin": 15.295,
+        "interval95": [
+          0.495,
+          0.62
+        ],
+        "seats": [
+          {
+            "wins": 50,
+            "draws": 0,
+            "losses": 50,
+            "score": 0.5,
+            "margin": -21.34
+          },
+          {
+            "wins": 61,
+            "draws": 0,
+            "losses": 39,
+            "score": 0.61,
+            "margin": 51.93
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 6086,
+            "1": 4936,
+            "2": 4777,
+            "3": 4117,
+            "4": 6179,
+            "5": 12236,
+            "6": 704,
+            "7": 247,
+            "8": 67,
+            "9": 7
+          },
+          "shifts": 754,
+          "alreadyInside": 1,
+          "moved": 747,
+          "enteredFromOutside": 163,
+          "arrived": 157,
+          "arrivedFromOutside": 157,
+          "arrivedBeforeRevision": 69,
+          "leading": 157,
+          "leadingFromOutside": 157,
+          "endedBeforeArrival": 255,
+          "reassignedBeforeArrival": 3,
+          "onReport": 605,
+          "advancedTen": 647
+        },
+        "candidateTotals": {
+          "reviews": 9839,
+          "generalChoices": 6255,
+          "commanderChoices": 8365,
+          "orders": 13196,
+          "releases": 0,
+          "transfers": 754,
+          "reforms": 9789,
+          "routes": 5899,
+          "arrived": 1515,
+          "scoring": 1164
+        },
+        "opponentTotals": {
+          "reviews": 9839,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 686,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 686,
+          "arrived": 123,
+          "scoring": 123
+        },
+        "directives": {
+          "continue": 1075,
+          "protect": 3842,
+          "reinforce": 714,
+          "press": 438,
+          "deploy": 166,
+          "regroup": 20
+        },
+        "tactics": {
+          "combine": 3019,
+          "rotate": 749,
+          "sweep": 526,
+          "near": 1227,
+          "continue": 818,
+          "spread": 1966,
+          "drive": 60
+        },
+        "assignments": {
+          "team/paired": 6005,
+          "team/relieve": 749,
+          "team/rest": 749,
+          "team/sweep": 2951,
+          "team/push": 950,
+          "team/anchor": 1737,
+          "team/secure": 55
+        },
+        "candidateMinusControl": {
+          "delta": 0.16,
+          "interval95": [
+            0.085,
+            0.23
+          ],
+          "changed": 200,
+          "winnerChanged": 78,
+          "better": 55,
+          "worse": 23
+        }
+      },
+      "rules": {
+        "id": "v3_district",
+        "opening": "release",
+        "candidate": "command-rules",
+        "opponent": "fair",
+        "weights": null,
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 119,
+        "draws": 0,
+        "losses": 81,
+        "score": 0.595,
+        "margin": 49.405,
+        "interval95": [
+          0.525,
+          0.665
+        ],
+        "seats": [
+          {
+            "wins": 54,
+            "draws": 0,
+            "losses": 46,
+            "score": 0.54,
+            "margin": 25.06
+          },
+          {
+            "wins": 65,
+            "draws": 0,
+            "losses": 35,
+            "score": 0.65,
+            "margin": 73.75
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 5398,
+            "1": 6275,
+            "2": 4631,
+            "3": 4645,
+            "4": 5817,
+            "5": 11856,
+            "6": 842,
+            "7": 309,
+            "8": 113,
+            "9": 83,
+            "10": 22,
+            "11": 8,
+            "12": 2,
+            "13": 3
+          },
+          "shifts": 1182,
+          "alreadyInside": 0,
+          "moved": 1177,
+          "enteredFromOutside": 269,
+          "arrived": 257,
+          "arrivedFromOutside": 257,
+          "arrivedBeforeRevision": 107,
+          "leading": 257,
+          "leadingFromOutside": 257,
+          "endedBeforeArrival": 353,
+          "reassignedBeforeArrival": 4,
+          "onReport": 964,
+          "advancedTen": 983
+        },
+        "candidateTotals": {
+          "reviews": 10001,
+          "generalChoices": 6780,
+          "commanderChoices": 8997,
+          "orders": 12309,
+          "releases": 0,
+          "transfers": 1182,
+          "reforms": 10424,
+          "routes": 6573,
+          "arrived": 1433,
+          "scoring": 1195
+        },
+        "opponentTotals": {
+          "reviews": 10001,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 754,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 753,
+          "arrived": 168,
+          "scoring": 166
+        },
+        "directives": {
+          "continue": 1086,
+          "protect": 3622,
+          "reinforce": 1092,
+          "deploy": 453,
+          "press": 482,
+          "regroup": 45
+        },
+        "tactics": {
+          "near": 2671,
+          "continue": 1937,
+          "rotate": 1762,
+          "sweep": 232,
+          "spread": 373,
+          "deploy": 436,
+          "combine": 1208,
+          "drive": 378
+        },
+        "assignments": {
+          "team/anchor": 4606,
+          "team/relieve": 1762,
+          "team/rest": 1762,
+          "team/sweep": 1191,
+          "team/secure": 473,
+          "team/push": 1214,
+          "team/paired": 1301
+        },
+        "candidateMinusControl": {
+          "delta": 0.12,
+          "interval95": [
+            0.035,
+            0.205
+          ],
+          "changed": 200,
+          "winnerChanged": 80,
+          "better": 52,
+          "worse": 28
+        }
+      },
+      "fair": {
+        "id": "v3_district",
+        "opening": "release",
+        "candidate": "fair",
+        "opponent": "fair",
+        "weights": null,
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 100,
+        "draws": 0,
+        "losses": 100,
+        "score": 0.5,
+        "margin": 0,
+        "interval95": [
+          0.5,
+          0.5
+        ],
+        "seats": [
+          {
+            "wins": 50,
+            "draws": 0,
+            "losses": 50,
+            "score": 0.5,
+            "margin": -17.9
+          },
+          {
+            "wins": 50,
+            "draws": 0,
+            "losses": 50,
+            "score": 0.5,
+            "margin": 17.9
+          }
+        ],
+        "membership": {
+          "sizes": {},
+          "shifts": 0,
+          "alreadyInside": 0,
+          "moved": 0,
+          "enteredFromOutside": 0,
+          "arrived": 0,
+          "arrivedFromOutside": 0,
+          "arrivedBeforeRevision": 0,
+          "leading": 0,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 0,
+          "advancedTen": 0
+        },
+        "candidateTotals": {
+          "reviews": 9706,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 724,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 724,
+          "arrived": 112,
+          "scoring": 111
+        },
+        "opponentTotals": {
+          "reviews": 9706,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 724,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 724,
+          "arrived": 112,
+          "scoring": 111
+        },
+        "directives": {},
+        "tactics": {},
+        "assignments": {},
+        "candidateMinusControl": {
+          "delta": 0.215,
+          "interval95": [
+            0.155,
+            0.275
+          ],
+          "changed": 200,
+          "winnerChanged": 97,
+          "better": 70,
+          "worse": 27
+        }
+      },
+      "v1": {
+        "id": "v3_district",
+        "opening": "release",
+        "candidate": "neural-v1",
+        "opponent": "fair",
+        "weights": null,
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 94,
+        "draws": 0,
+        "losses": 106,
+        "score": 0.47,
+        "margin": -10.425,
+        "interval95": [
+          0.435,
+          0.5
+        ],
+        "seats": [
+          {
+            "wins": 45,
+            "draws": 0,
+            "losses": 55,
+            "score": 0.45,
+            "margin": -31.93
+          },
+          {
+            "wins": 49,
+            "draws": 0,
+            "losses": 51,
+            "score": 0.49,
+            "margin": 11.08
+          }
+        ],
+        "membership": {
+          "sizes": {},
+          "shifts": 0,
+          "alreadyInside": 0,
+          "moved": 0,
+          "enteredFromOutside": 0,
+          "arrived": 0,
+          "arrivedFromOutside": 0,
+          "arrivedBeforeRevision": 0,
+          "leading": 0,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 0,
+          "advancedTen": 0
+        },
+        "candidateTotals": {
+          "reviews": 9692,
+          "generalChoices": 5715,
+          "commanderChoices": 0,
+          "orders": 463,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 457,
+          "arrived": 81,
+          "scoring": 81
+        },
+        "opponentTotals": {
+          "reviews": 9692,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 700,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 700,
+          "arrived": 130,
+          "scoring": 129
+        },
+        "directives": {},
+        "tactics": {},
+        "assignments": {},
+        "candidateMinusControl": {
+          "delta": 0.245,
+          "interval95": [
+            0.18,
+            0.305
+          ],
+          "changed": 200,
+          "winnerChanged": 93,
+          "better": 71,
+          "worse": 22
+        }
+      },
+      "untrained": {
+        "id": "v3_district",
+        "opening": "release",
+        "candidate": "both",
+        "opponent": "fair",
+        "weights": "b5f55026596d4765a834dd9e9cc27e5af4232015fedf8502826aba166e71e9da",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 113,
+        "draws": 0,
+        "losses": 87,
+        "score": 0.565,
+        "margin": 33.41,
+        "interval95": [
+          0.5,
+          0.63
+        ],
+        "seats": [
+          {
+            "wins": 54,
+            "draws": 0,
+            "losses": 46,
+            "score": 0.54,
+            "margin": 8.88
+          },
+          {
+            "wins": 59,
+            "draws": 0,
+            "losses": 41,
+            "score": 0.59,
+            "margin": 57.94
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 8479,
+            "1": 1892,
+            "2": 1830,
+            "3": 2839,
+            "4": 5447,
+            "5": 18353
+          },
+          "shifts": 0,
+          "alreadyInside": 0,
+          "moved": 0,
+          "enteredFromOutside": 0,
+          "arrived": 0,
+          "arrivedFromOutside": 0,
+          "arrivedBeforeRevision": 0,
+          "leading": 0,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 0,
+          "advancedTen": 0
+        },
+        "candidateTotals": {
+          "reviews": 9710,
+          "generalChoices": 7547,
+          "commanderChoices": 11248,
+          "orders": 10430,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 7482,
+          "routes": 6438,
+          "arrived": 1879,
+          "scoring": 1623
+        },
+        "opponentTotals": {
+          "reviews": 9710,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 658,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 658,
+          "arrived": 112,
+          "scoring": 111
+        },
+        "directives": {
+          "protect": 3292,
+          "continue": 4049,
+          "deploy": 206
+        },
+        "tactics": {
+          "near": 2175,
+          "continue": 6541,
+          "drive": 1727,
+          "rotate": 554,
+          "combine": 214,
+          "sweep": 8,
+          "spread": 27,
+          "deploy": 2
+        },
+        "assignments": {
+          "team/anchor": 5295,
+          "team/push": 3250,
+          "team/sweep": 141,
+          "team/relieve": 554,
+          "team/rest": 554,
+          "team/paired": 634,
+          "team/secure": 2
+        },
+        "candidateMinusControl": {
+          "delta": 0.15,
+          "interval95": [
+            0.05,
+            0.245
+          ],
+          "changed": 200,
+          "winnerChanged": 94,
+          "better": 62,
+          "worse": 32
+        }
+      },
+      "teacher": {
+        "id": "v3_district",
+        "opening": "release",
+        "candidate": "both",
+        "opponent": "fair",
+        "weights": "8a8df59949b592a8f4bfc144975a91d7c943d4219b29579a9841d2e7c4574e60",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 120,
+        "draws": 0,
+        "losses": 80,
+        "score": 0.6,
+        "margin": 51.59,
+        "interval95": [
+          0.535,
+          0.66
+        ],
+        "seats": [
+          {
+            "wins": 54,
+            "draws": 0,
+            "losses": 46,
+            "score": 0.54,
+            "margin": 14.63
+          },
+          {
+            "wins": 66,
+            "draws": 0,
+            "losses": 34,
+            "score": 0.66,
+            "margin": 88.55
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 5046,
+            "1": 5827,
+            "2": 5015,
+            "3": 4931,
+            "4": 5497,
+            "5": 11684,
+            "6": 929,
+            "7": 301,
+            "8": 182,
+            "9": 63,
+            "10": 38,
+            "11": 7,
+            "12": 4
+          },
+          "shifts": 1182,
+          "alreadyInside": 3,
+          "moved": 1173,
+          "enteredFromOutside": 323,
+          "arrived": 310,
+          "arrivedFromOutside": 307,
+          "arrivedBeforeRevision": 149,
+          "leading": 310,
+          "leadingFromOutside": 307,
+          "endedBeforeArrival": 368,
+          "reassignedBeforeArrival": 8,
+          "onReport": 942,
+          "advancedTen": 1002
+        },
+        "candidateTotals": {
+          "reviews": 9881,
+          "generalChoices": 6770,
+          "commanderChoices": 8917,
+          "orders": 12229,
+          "releases": 0,
+          "transfers": 1182,
+          "reforms": 10385,
+          "routes": 6459,
+          "arrived": 1532,
+          "scoring": 1264
+        },
+        "opponentTotals": {
+          "reviews": 9881,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 741,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 741,
+          "arrived": 140,
+          "scoring": 139
+        },
+        "directives": {
+          "continue": 1070,
+          "protect": 3567,
+          "reinforce": 1146,
+          "press": 540,
+          "deploy": 429,
+          "regroup": 18
+        },
+        "tactics": {
+          "continue": 1869,
+          "near": 2594,
+          "rotate": 1791,
+          "sweep": 223,
+          "combine": 1230,
+          "drive": 413,
+          "spread": 372,
+          "deploy": 425
+        },
+        "assignments": {
+          "team/anchor": 4508,
+          "team/relieve": 1791,
+          "team/rest": 1791,
+          "team/sweep": 1105,
+          "team/paired": 1275,
+          "team/push": 1294,
+          "team/secure": 465
+        },
+        "candidateMinusControl": {
+          "delta": 0.115,
+          "interval95": [
+            0.04,
+            0.19
+          ],
+          "changed": 200,
+          "winnerChanged": 71,
+          "better": 47,
+          "worse": 24
+        }
+      },
+      "memoryless": {
+        "id": "v3_district",
+        "opening": "release",
+        "candidate": "memoryless",
+        "opponent": "fair",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 138,
+        "draws": 0,
+        "losses": 62,
+        "score": 0.69,
+        "margin": 109.91,
+        "interval95": [
+          0.625,
+          0.75
+        ],
+        "seats": [
+          {
+            "wins": 69,
+            "draws": 0,
+            "losses": 31,
+            "score": 0.69,
+            "margin": 73.97
+          },
+          {
+            "wins": 69,
+            "draws": 0,
+            "losses": 31,
+            "score": 0.69,
+            "margin": 145.85
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 4771,
+            "1": 4582,
+            "2": 4116,
+            "3": 4191,
+            "4": 6763,
+            "5": 13342,
+            "6": 785,
+            "7": 203,
+            "8": 75,
+            "9": 32,
+            "10": 8
+          },
+          "shifts": 592,
+          "alreadyInside": 0,
+          "moved": 585,
+          "enteredFromOutside": 87,
+          "arrived": 81,
+          "arrivedFromOutside": 81,
+          "arrivedBeforeRevision": 32,
+          "leading": 81,
+          "leadingFromOutside": 81,
+          "endedBeforeArrival": 263,
+          "reassignedBeforeArrival": 1,
+          "onReport": 426,
+          "advancedTen": 498
+        },
+        "candidateTotals": {
+          "reviews": 9717,
+          "generalChoices": 6258,
+          "commanderChoices": 8968,
+          "orders": 15966,
+          "releases": 0,
+          "transfers": 592,
+          "reforms": 8657,
+          "routes": 5628,
+          "arrived": 1600,
+          "scoring": 1283
+        },
+        "opponentTotals": {
+          "reviews": 9717,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 634,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 633,
+          "arrived": 141,
+          "scoring": 140
+        },
+        "directives": {
+          "protect": 5586,
+          "reinforce": 512,
+          "regroup": 124,
+          "deploy": 36
+        },
+        "tactics": {
+          "sweep": 740,
+          "combine": 3201,
+          "rotate": 820,
+          "spread": 2525,
+          "near": 1106,
+          "continue": 576
+        },
+        "assignments": {
+          "team/sweep": 4337,
+          "team/paired": 7136,
+          "team/relieve": 820,
+          "team/rest": 820,
+          "team/push": 560,
+          "team/anchor": 2241,
+          "team/secure": 52
+        },
+        "candidateMinusControl": {
+          "delta": 0.025,
+          "interval95": [
+            -0.03,
+            0.08
+          ],
+          "changed": 197,
+          "winnerChanged": 31,
+          "better": 18,
+          "worse": 13
+        }
+      }
+    },
+    "factorial": {
+      "general": {
+        "effect": 0.1425,
+        "interval95": [
+          0.0875,
+          0.2
+        ]
+      },
+      "commander": {
+        "effect": -0.0225,
+        "interval95": [
+          -0.0775,
+          0.035
+        ]
+      },
+      "interaction": {
+        "effect": 0.035,
+        "interval95": [
+          -0.07,
+          0.14
+        ]
+      },
+      "conditional": {
+        "armyWithScriptedCommanders": {
+          "delta": 0.125,
+          "interval95": [
+            0.045,
+            0.205
+          ],
+          "changed": 200,
+          "winnerChanged": 73,
+          "better": 49,
+          "worse": 24
+        },
+        "armyWithLearnedCommanders": {
+          "delta": 0.16,
+          "interval95": [
+            0.085,
+            0.23
+          ],
+          "changed": 200,
+          "winnerChanged": 78,
+          "better": 55,
+          "worse": 23
+        },
+        "commandersWithScriptedArmy": {
+          "delta": -0.04,
+          "interval95": [
+            -0.12,
+            0.04
+          ],
+          "changed": 200,
+          "winnerChanged": 76,
+          "better": 34,
+          "worse": 42
+        },
+        "commandersWithLearnedArmy": {
+          "delta": -0.005,
+          "interval95": [
+            -0.075,
+            0.065
+          ],
+          "changed": 200,
+          "winnerChanged": 67,
+          "better": 33,
+          "worse": 34
+        },
+        "combined": {
+          "delta": 0.12,
+          "interval95": [
+            0.035,
+            0.205
+          ],
+          "changed": 200,
+          "winnerChanged": 80,
+          "better": 52,
+          "worse": 28
+        }
+      },
+      "changed": [
+        {
+          "seed": 30000000,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000001,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000001,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000002,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000002,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000003,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000003,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000004,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000004,
+          "seat": 1,
+          "score": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000005,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000006,
+          "seat": 0,
+          "score": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000006,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000008,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000008,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000009,
+          "seat": 0,
+          "score": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000011,
+          "seat": 0,
+          "score": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000011,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000012,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000013,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000014,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000015,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000015,
+          "seat": 1,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000016,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000017,
+          "seat": 0,
+          "score": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000017,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000018,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000018,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000019,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000019,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000020,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000021,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000022,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000022,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000023,
+          "seat": 0,
+          "score": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000023,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000024,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000025,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000025,
+          "seat": 1,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000026,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000026,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000027,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000027,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000028,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000029,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000029,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000030,
+          "seat": 0,
+          "score": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000030,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000032,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000032,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000033,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000034,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000034,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000035,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000035,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000036,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000037,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000037,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000038,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000039,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000040,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000040,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000041,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000043,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000043,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000044,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000044,
+          "seat": 1,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000045,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000045,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000046,
+          "seat": 0,
+          "score": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000046,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000047,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000047,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000048,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000049,
+          "seat": 0,
+          "score": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000049,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000051,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000052,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000052,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000053,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000054,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000055,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000055,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000056,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000057,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000057,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000058,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000059,
+          "seat": 0,
+          "score": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000060,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000061,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000062,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000063,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000063,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000064,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000065,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000066,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000067,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000067,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000068,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000070,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000071,
+          "seat": 1,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000072,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000073,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000074,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000075,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000077,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000077,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000078,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000078,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000079,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000079,
+          "seat": 1,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000080,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000081,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000081,
+          "seat": 1,
+          "score": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000082,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000082,
+          "seat": 1,
+          "score": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000083,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000084,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000084,
+          "seat": 1,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000085,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000086,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000086,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000087,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000088,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000089,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000090,
+          "seat": 0,
+          "score": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000090,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000091,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000091,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000092,
+          "seat": 0,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000092,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000093,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000093,
+          "seat": 1,
+          "score": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000094,
+          "seat": 1,
+          "score": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000096,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 30000096,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000097,
+          "seat": 0,
+          "score": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000097,
+          "seat": 1,
+          "score": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 30000098,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "seed": 30000098,
+          "seat": 1,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 30000099,
+          "seat": 0,
+          "score": [
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "transfer": {
+    "fair": [
+      {
+        "id": "v3_district",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "fair",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 183,
+        "draws": 0,
+        "losses": 17,
+        "score": 0.915,
+        "margin": 285.38,
+        "interval95": [
+          0.875,
+          0.95
+        ],
+        "seats": [
+          {
+            "wins": 90,
+            "draws": 0,
+            "losses": 10,
+            "score": 0.9,
+            "margin": 257.28
+          },
+          {
+            "wins": 93,
+            "draws": 0,
+            "losses": 7,
+            "score": 0.93,
+            "margin": 313.48
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 2511,
+            "1": 3893,
+            "2": 3282,
+            "3": 3933,
+            "4": 7867,
+            "5": 15796,
+            "6": 1401,
+            "7": 481,
+            "8": 155,
+            "9": 76,
+            "10": 6,
+            "11": 18,
+            "12": 5
+          },
+          "shifts": 883,
+          "alreadyInside": 1,
+          "moved": 878,
+          "enteredFromOutside": 179,
+          "arrived": 173,
+          "arrivedFromOutside": 172,
+          "arrivedBeforeRevision": 84,
+          "leading": 173,
+          "leadingFromOutside": 172,
+          "endedBeforeArrival": 457,
+          "reassignedBeforeArrival": 1,
+          "onReport": 669,
+          "advancedTen": 774
+        },
+        "candidateTotals": {
+          "reviews": 9856,
+          "generalChoices": 7234,
+          "commanderChoices": 11892,
+          "orders": 23075,
+          "releases": 800,
+          "transfers": 883,
+          "reforms": 7701,
+          "routes": 10744,
+          "arrived": 2680,
+          "scoring": 2216
+        },
+        "opponentTotals": {
+          "reviews": 9856,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 1068,
+          "releases": 707,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 1068,
+          "arrived": 192,
+          "scoring": 183
+        },
+        "directives": {
+          "deploy": 231,
+          "protect": 6154,
+          "reinforce": 634,
+          "regroup": 197,
+          "press": 18
+        },
+        "tactics": {
+          "sweep": 634,
+          "combine": 5544,
+          "near": 2502,
+          "spread": 739,
+          "rotate": 659,
+          "continue": 1808,
+          "drive": 6
+        },
+        "assignments": {
+          "team/secure": 420,
+          "team/sweep": 2328,
+          "team/paired": 12427,
+          "team/push": 1797,
+          "team/anchor": 4785,
+          "team/relieve": 659,
+          "team/rest": 659
+        }
+      },
+      {
+        "id": "neon_salt_plain_standard",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "fair",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 141,
+        "draws": 0,
+        "losses": 59,
+        "score": 0.705,
+        "margin": 25.03,
+        "interval95": [
+          0.655,
+          0.755
+        ],
+        "seats": [
+          {
+            "wins": 73,
+            "draws": 0,
+            "losses": 27,
+            "score": 0.73,
+            "margin": 28.2
+          },
+          {
+            "wins": 68,
+            "draws": 0,
+            "losses": 32,
+            "score": 0.68,
+            "margin": 21.86
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 729,
+            "1": 1438,
+            "2": 5222,
+            "3": 51
+          },
+          "shifts": 12,
+          "alreadyInside": 11,
+          "moved": 12,
+          "enteredFromOutside": 1,
+          "arrived": 12,
+          "arrivedFromOutside": 1,
+          "arrivedBeforeRevision": 12,
+          "leading": 11,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 7,
+          "advancedTen": 4
+        },
+        "candidateTotals": {
+          "reviews": 3720,
+          "generalChoices": 1363,
+          "commanderChoices": 1526,
+          "orders": 2565,
+          "releases": 0,
+          "transfers": 12,
+          "reforms": 1160,
+          "routes": 1121,
+          "arrived": 1059,
+          "scoring": 554
+        },
+        "opponentTotals": {
+          "reviews": 3720,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 1296,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 657,
+          "arrived": 189,
+          "scoring": 113
+        },
+        "directives": {
+          "protect": 1343,
+          "reinforce": 12,
+          "deploy": 8
+        },
+        "tactics": {
+          "combine": 628,
+          "near": 707,
+          "continue": 23,
+          "spread": 157,
+          "rotate": 11
+        },
+        "assignments": {
+          "team/paired": 1096,
+          "team/push": 80,
+          "team/anchor": 981,
+          "team/sweep": 386,
+          "team/relieve": 11,
+          "team/rest": 11
+        }
+      },
+      {
+        "id": "neon_four_bells_standard",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "fair",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 119,
+        "draws": 0,
+        "losses": 81,
+        "score": 0.595,
+        "margin": 51.38,
+        "interval95": [
+          0.525,
+          0.665
+        ],
+        "seats": [
+          {
+            "wins": 64,
+            "draws": 0,
+            "losses": 36,
+            "score": 0.64,
+            "margin": 71.18
+          },
+          {
+            "wins": 55,
+            "draws": 0,
+            "losses": 45,
+            "score": 0.55,
+            "margin": 31.58
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 10012,
+            "1": 20228
+          },
+          "shifts": 0,
+          "alreadyInside": 0,
+          "moved": 0,
+          "enteredFromOutside": 0,
+          "arrived": 0,
+          "arrivedFromOutside": 0,
+          "arrivedBeforeRevision": 0,
+          "leading": 0,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 0,
+          "advancedTen": 0
+        },
+        "candidateTotals": {
+          "reviews": 7560,
+          "generalChoices": 2231,
+          "commanderChoices": 1541,
+          "orders": 2775,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 1285,
+          "routes": 471,
+          "arrived": 309,
+          "scoring": 309
+        },
+        "opponentTotals": {
+          "reviews": 7560,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 0,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 0,
+          "arrived": 0,
+          "scoring": 0
+        },
+        "directives": {
+          "protect": 2203,
+          "press": 28
+        },
+        "tactics": {
+          "spread": 924,
+          "near": 422,
+          "combine": 144,
+          "continue": 40,
+          "drive": 11
+        },
+        "assignments": {
+          "team/sweep": 1571,
+          "team/anchor": 1049,
+          "team/push": 155
+        }
+      },
+      {
+        "id": "neon_four_bells_mirrored",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "fair",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 101,
+        "draws": 0,
+        "losses": 99,
+        "score": 0.505,
+        "margin": 6.75,
+        "interval95": [
+          0.44,
+          0.57
+        ],
+        "seats": [
+          {
+            "wins": 57,
+            "draws": 0,
+            "losses": 43,
+            "score": 0.57,
+            "margin": 27.08
+          },
+          {
+            "wins": 44,
+            "draws": 0,
+            "losses": 56,
+            "score": 0.44,
+            "margin": -13.58
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 11427,
+            "1": 20093
+          },
+          "shifts": 0,
+          "alreadyInside": 0,
+          "moved": 0,
+          "enteredFromOutside": 0,
+          "arrived": 0,
+          "arrivedFromOutside": 0,
+          "arrivedBeforeRevision": 0,
+          "leading": 0,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 0,
+          "advancedTen": 0
+        },
+        "candidateTotals": {
+          "reviews": 7880,
+          "generalChoices": 2242,
+          "commanderChoices": 1422,
+          "orders": 2762,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 1385,
+          "routes": 464,
+          "arrived": 274,
+          "scoring": 273
+        },
+        "opponentTotals": {
+          "reviews": 7880,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 0,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 0,
+          "arrived": 0,
+          "scoring": 0
+        },
+        "directives": {
+          "protect": 2226,
+          "press": 16
+        },
+        "tactics": {
+          "spread": 889,
+          "near": 403,
+          "combine": 86,
+          "continue": 38,
+          "drive": 6
+        },
+        "assignments": {
+          "team/sweep": 1577,
+          "team/anchor": 1093,
+          "team/push": 92
+        }
+      },
+      {
+        "id": "neon_long_orchard_wooded",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "fair",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 200,
+        "draws": 0,
+        "losses": 0,
+        "score": 1,
+        "margin": 71.355,
+        "interval95": [
+          1,
+          1
+        ],
+        "seats": [
+          {
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "score": 1,
+            "margin": 72.35
+          },
+          {
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "score": 1,
+            "margin": 70.36
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 43,
+            "1": 733,
+            "2": 6153,
+            "3": 245
+          },
+          "shifts": 49,
+          "alreadyInside": 44,
+          "moved": 44,
+          "enteredFromOutside": 5,
+          "arrived": 49,
+          "arrivedFromOutside": 5,
+          "arrivedBeforeRevision": 49,
+          "leading": 49,
+          "leadingFromOutside": 5,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 41,
+          "advancedTen": 31
+        },
+        "candidateTotals": {
+          "reviews": 3587,
+          "generalChoices": 1823,
+          "commanderChoices": 1789,
+          "orders": 2988,
+          "releases": 200,
+          "transfers": 49,
+          "reforms": 376,
+          "routes": 827,
+          "arrived": 822,
+          "scoring": 804
+        },
+        "opponentTotals": {
+          "reviews": 3587,
+          "generalChoices": 0,
+          "commanderChoices": 0,
+          "orders": 1025,
+          "releases": 200,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 965,
+          "arrived": 285,
+          "scoring": 7
+        },
+        "directives": {
+          "deploy": 240,
+          "protect": 1534,
+          "reinforce": 48,
+          "regroup": 1
+        },
+        "tactics": {
+          "combine": 705,
+          "near": 995,
+          "rotate": 41,
+          "continue": 31,
+          "spread": 17
+        },
+        "assignments": {
+          "team/paired": 1222,
+          "team/anchor": 1257,
+          "team/push": 94,
+          "team/sweep": 333,
+          "team/relieve": 41,
+          "team/rest": 41
+        }
+      }
+    ],
+    "v1": [
+      {
+        "id": "v3_district",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "neural-v1",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 129,
+        "draws": 0,
+        "losses": 71,
+        "score": 0.645,
+        "margin": 90.085,
+        "interval95": [
+          0.575,
+          0.715
+        ],
+        "seats": [
+          {
+            "wins": 57,
+            "draws": 0,
+            "losses": 43,
+            "score": 0.57,
+            "margin": 53.14
+          },
+          {
+            "wins": 72,
+            "draws": 0,
+            "losses": 28,
+            "score": 0.72,
+            "margin": 127.03
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 4429,
+            "1": 4688,
+            "2": 4213,
+            "3": 3980,
+            "4": 6759,
+            "5": 14148,
+            "6": 840,
+            "7": 215,
+            "8": 64,
+            "9": 11,
+            "10": 9
+          },
+          "shifts": 628,
+          "alreadyInside": 1,
+          "moved": 623,
+          "enteredFromOutside": 117,
+          "arrived": 115,
+          "arrivedFromOutside": 115,
+          "arrivedBeforeRevision": 46,
+          "leading": 115,
+          "leadingFromOutside": 115,
+          "endedBeforeArrival": 252,
+          "reassignedBeforeArrival": 2,
+          "onReport": 480,
+          "advancedTen": 537
+        },
+        "candidateTotals": {
+          "reviews": 9839,
+          "generalChoices": 6574,
+          "commanderChoices": 9910,
+          "orders": 19651,
+          "releases": 800,
+          "transfers": 628,
+          "reforms": 8818,
+          "routes": 9766,
+          "arrived": 2137,
+          "scoring": 1653
+        },
+        "opponentTotals": {
+          "reviews": 9839,
+          "generalChoices": 5405,
+          "commanderChoices": 0,
+          "orders": 1183,
+          "releases": 800,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 1180,
+          "arrived": 555,
+          "scoring": 510
+        },
+        "directives": {
+          "deploy": 229,
+          "protect": 5632,
+          "reinforce": 542,
+          "regroup": 98,
+          "press": 73
+        },
+        "tactics": {
+          "sweep": 749,
+          "combine": 4295,
+          "rotate": 617,
+          "near": 1666,
+          "spread": 1610,
+          "continue": 963,
+          "drive": 10
+        },
+        "assignments": {
+          "team/secure": 426,
+          "team/sweep": 3400,
+          "team/paired": 10050,
+          "team/push": 1288,
+          "team/anchor": 3253,
+          "team/relieve": 617,
+          "team/rest": 617
+        }
+      },
+      {
+        "id": "neon_salt_plain_standard",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "neural-v1",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 133,
+        "draws": 0,
+        "losses": 67,
+        "score": 0.665,
+        "margin": 20.555,
+        "interval95": [
+          0.605,
+          0.725
+        ],
+        "seats": [
+          {
+            "wins": 74,
+            "draws": 0,
+            "losses": 26,
+            "score": 0.74,
+            "margin": 27.57
+          },
+          {
+            "wins": 59,
+            "draws": 0,
+            "losses": 41,
+            "score": 0.59,
+            "margin": 13.54
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 820,
+            "1": 1451,
+            "2": 5062,
+            "3": 49
+          },
+          "shifts": 16,
+          "alreadyInside": 16,
+          "moved": 14,
+          "enteredFromOutside": 0,
+          "arrived": 16,
+          "arrivedFromOutside": 0,
+          "arrivedBeforeRevision": 16,
+          "leading": 16,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 14,
+          "advancedTen": 5
+        },
+        "candidateTotals": {
+          "reviews": 3691,
+          "generalChoices": 1292,
+          "commanderChoices": 1510,
+          "orders": 2478,
+          "releases": 0,
+          "transfers": 16,
+          "reforms": 1238,
+          "routes": 1089,
+          "arrived": 1037,
+          "scoring": 537
+        },
+        "opponentTotals": {
+          "reviews": 3691,
+          "generalChoices": 2665,
+          "commanderChoices": 0,
+          "orders": 1163,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 446,
+          "arrived": 150,
+          "scoring": 98
+        },
+        "directives": {
+          "protect": 1274,
+          "deploy": 2,
+          "reinforce": 16
+        },
+        "tactics": {
+          "combine": 610,
+          "near": 677,
+          "continue": 33,
+          "spread": 179,
+          "rotate": 10,
+          "sweep": 1
+        },
+        "assignments": {
+          "team/paired": 1056,
+          "team/push": 82,
+          "team/anchor": 933,
+          "team/sweep": 387,
+          "team/relieve": 10,
+          "team/rest": 10
+        }
+      },
+      {
+        "id": "neon_four_bells_standard",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "neural-v1",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 119,
+        "draws": 0,
+        "losses": 81,
+        "score": 0.595,
+        "margin": 51.38,
+        "interval95": [
+          0.525,
+          0.665
+        ],
+        "seats": [
+          {
+            "wins": 64,
+            "draws": 0,
+            "losses": 36,
+            "score": 0.64,
+            "margin": 71.18
+          },
+          {
+            "wins": 55,
+            "draws": 0,
+            "losses": 45,
+            "score": 0.55,
+            "margin": 31.58
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 10012,
+            "1": 20228
+          },
+          "shifts": 0,
+          "alreadyInside": 0,
+          "moved": 0,
+          "enteredFromOutside": 0,
+          "arrived": 0,
+          "arrivedFromOutside": 0,
+          "arrivedBeforeRevision": 0,
+          "leading": 0,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 0,
+          "advancedTen": 0
+        },
+        "candidateTotals": {
+          "reviews": 7560,
+          "generalChoices": 2231,
+          "commanderChoices": 1541,
+          "orders": 2775,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 1285,
+          "routes": 471,
+          "arrived": 309,
+          "scoring": 309
+        },
+        "opponentTotals": {
+          "reviews": 7560,
+          "generalChoices": 313,
+          "commanderChoices": 0,
+          "orders": 0,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 0,
+          "arrived": 0,
+          "scoring": 0
+        },
+        "directives": {
+          "protect": 2203,
+          "press": 28
+        },
+        "tactics": {
+          "spread": 924,
+          "near": 422,
+          "combine": 144,
+          "continue": 40,
+          "drive": 11
+        },
+        "assignments": {
+          "team/sweep": 1571,
+          "team/anchor": 1049,
+          "team/push": 155
+        }
+      },
+      {
+        "id": "neon_four_bells_mirrored",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "neural-v1",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 101,
+        "draws": 0,
+        "losses": 99,
+        "score": 0.505,
+        "margin": 6.75,
+        "interval95": [
+          0.44,
+          0.57
+        ],
+        "seats": [
+          {
+            "wins": 57,
+            "draws": 0,
+            "losses": 43,
+            "score": 0.57,
+            "margin": 27.08
+          },
+          {
+            "wins": 44,
+            "draws": 0,
+            "losses": 56,
+            "score": 0.44,
+            "margin": -13.58
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 11427,
+            "1": 20093
+          },
+          "shifts": 0,
+          "alreadyInside": 0,
+          "moved": 0,
+          "enteredFromOutside": 0,
+          "arrived": 0,
+          "arrivedFromOutside": 0,
+          "arrivedBeforeRevision": 0,
+          "leading": 0,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 0,
+          "advancedTen": 0
+        },
+        "candidateTotals": {
+          "reviews": 7880,
+          "generalChoices": 2242,
+          "commanderChoices": 1422,
+          "orders": 2762,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 1385,
+          "routes": 464,
+          "arrived": 274,
+          "scoring": 273
+        },
+        "opponentTotals": {
+          "reviews": 7880,
+          "generalChoices": 328,
+          "commanderChoices": 0,
+          "orders": 0,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 0,
+          "arrived": 0,
+          "scoring": 0
+        },
+        "directives": {
+          "protect": 2226,
+          "press": 16
+        },
+        "tactics": {
+          "spread": 889,
+          "near": 403,
+          "combine": 86,
+          "continue": 38,
+          "drive": 6
+        },
+        "assignments": {
+          "team/sweep": 1577,
+          "team/anchor": 1093,
+          "team/push": 92
+        }
+      },
+      {
+        "id": "neon_long_orchard_wooded",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "neural-v1",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 187,
+        "draws": 0,
+        "losses": 13,
+        "score": 0.935,
+        "margin": 57.06,
+        "interval95": [
+          0.9,
+          0.965
+        ],
+        "seats": [
+          {
+            "wins": 93,
+            "draws": 0,
+            "losses": 7,
+            "score": 0.93,
+            "margin": 60.57
+          },
+          {
+            "wins": 94,
+            "draws": 0,
+            "losses": 6,
+            "score": 0.94,
+            "margin": 53.55
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 197,
+            "1": 913,
+            "2": 6038,
+            "3": 176
+          },
+          "shifts": 43,
+          "alreadyInside": 41,
+          "moved": 38,
+          "enteredFromOutside": 2,
+          "arrived": 43,
+          "arrivedFromOutside": 2,
+          "arrivedBeforeRevision": 43,
+          "leading": 43,
+          "leadingFromOutside": 2,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 34,
+          "advancedTen": 16
+        },
+        "candidateTotals": {
+          "reviews": 3662,
+          "generalChoices": 1687,
+          "commanderChoices": 1775,
+          "orders": 2881,
+          "releases": 200,
+          "transfers": 43,
+          "reforms": 585,
+          "routes": 954,
+          "arrived": 944,
+          "scoring": 692
+        },
+        "opponentTotals": {
+          "reviews": 3662,
+          "generalChoices": 2615,
+          "commanderChoices": 0,
+          "orders": 955,
+          "releases": 200,
+          "transfers": 0,
+          "reforms": 0,
+          "routes": 706,
+          "arrived": 265,
+          "scoring": 87
+        },
+        "directives": {
+          "deploy": 204,
+          "protect": 1440,
+          "reinforce": 43
+        },
+        "tactics": {
+          "combine": 728,
+          "near": 921,
+          "spread": 87,
+          "continue": 31,
+          "rotate": 8
+        },
+        "assignments": {
+          "team/paired": 1178,
+          "team/anchor": 1175,
+          "team/push": 138,
+          "team/sweep": 374,
+          "team/relieve": 8,
+          "team/rest": 8
+        }
+      }
+    ],
+    "rules": [
+      {
+        "id": "v3_district",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "command-rules",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 108,
+        "draws": 0,
+        "losses": 92,
+        "score": 0.54,
+        "margin": 7.185,
+        "interval95": [
+          0.465,
+          0.615
+        ],
+        "seats": [
+          {
+            "wins": 54,
+            "draws": 0,
+            "losses": 46,
+            "score": 0.54,
+            "margin": -7.86
+          },
+          {
+            "wins": 54,
+            "draws": 0,
+            "losses": 46,
+            "score": 0.54,
+            "margin": 22.23
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 5765,
+            "1": 4331,
+            "2": 4476,
+            "3": 4574,
+            "4": 6584,
+            "5": 13181,
+            "6": 581,
+            "7": 180,
+            "8": 55,
+            "9": 11,
+            "10": 3,
+            "11": 4,
+            "12": 11
+          },
+          "shifts": 587,
+          "alreadyInside": 0,
+          "moved": 583,
+          "enteredFromOutside": 82,
+          "arrived": 79,
+          "arrivedFromOutside": 79,
+          "arrivedBeforeRevision": 27,
+          "leading": 79,
+          "leadingFromOutside": 79,
+          "endedBeforeArrival": 255,
+          "reassignedBeforeArrival": 0,
+          "onReport": 459,
+          "advancedTen": 493
+        },
+        "candidateTotals": {
+          "reviews": 9939,
+          "generalChoices": 6462,
+          "commanderChoices": 9346,
+          "orders": 18347,
+          "releases": 800,
+          "transfers": 587,
+          "reforms": 9859,
+          "routes": 9509,
+          "arrived": 1749,
+          "scoring": 1320
+        },
+        "opponentTotals": {
+          "reviews": 9939,
+          "generalChoices": 6542,
+          "commanderChoices": 8985,
+          "orders": 11791,
+          "releases": 800,
+          "transfers": 934,
+          "reforms": 11124,
+          "routes": 6590,
+          "arrived": 1314,
+          "scoring": 1059
+        },
+        "directives": {
+          "deploy": 220,
+          "protect": 5436,
+          "reinforce": 475,
+          "regroup": 106,
+          "press": 225
+        },
+        "tactics": {
+          "sweep": 842,
+          "combine": 3795,
+          "rotate": 606,
+          "spread": 1955,
+          "near": 1386,
+          "continue": 746,
+          "drive": 16
+        },
+        "assignments": {
+          "team/secure": 438,
+          "team/sweep": 3766,
+          "team/paired": 9166,
+          "team/push": 1077,
+          "team/anchor": 2688,
+          "team/relieve": 606,
+          "team/rest": 606
+        }
+      },
+      {
+        "id": "neon_salt_plain_standard",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "command-rules",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 131,
+        "draws": 0,
+        "losses": 69,
+        "score": 0.655,
+        "margin": 21.04,
+        "interval95": [
+          0.595,
+          0.715
+        ],
+        "seats": [
+          {
+            "wins": 69,
+            "draws": 0,
+            "losses": 31,
+            "score": 0.69,
+            "margin": 26.1
+          },
+          {
+            "wins": 62,
+            "draws": 0,
+            "losses": 38,
+            "score": 0.62,
+            "margin": 15.98
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 781,
+            "1": 1435,
+            "2": 5143,
+            "3": 35
+          },
+          "shifts": 15,
+          "alreadyInside": 15,
+          "moved": 13,
+          "enteredFromOutside": 0,
+          "arrived": 15,
+          "arrivedFromOutside": 0,
+          "arrivedBeforeRevision": 15,
+          "leading": 15,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 11,
+          "advancedTen": 3
+        },
+        "candidateTotals": {
+          "reviews": 3697,
+          "generalChoices": 1321,
+          "commanderChoices": 1489,
+          "orders": 2479,
+          "releases": 0,
+          "transfers": 15,
+          "reforms": 1263,
+          "routes": 1103,
+          "arrived": 1050,
+          "scoring": 536
+        },
+        "opponentTotals": {
+          "reviews": 3697,
+          "generalChoices": 1246,
+          "commanderChoices": 1344,
+          "orders": 1090,
+          "releases": 0,
+          "transfers": 97,
+          "reforms": 1941,
+          "routes": 423,
+          "arrived": 188,
+          "scoring": 93
+        },
+        "directives": {
+          "protect": 1302,
+          "reinforce": 15,
+          "deploy": 4
+        },
+        "tactics": {
+          "combine": 617,
+          "near": 681,
+          "spread": 161,
+          "continue": 20,
+          "rotate": 10
+        },
+        "assignments": {
+          "team/paired": 1058,
+          "team/anchor": 936,
+          "team/sweep": 377,
+          "team/push": 88,
+          "team/relieve": 10,
+          "team/rest": 10
+        }
+      },
+      {
+        "id": "neon_four_bells_standard",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "command-rules",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 130,
+        "draws": 0,
+        "losses": 70,
+        "score": 0.65,
+        "margin": 54.875,
+        "interval95": [
+          0.59,
+          0.71
+        ],
+        "seats": [
+          {
+            "wins": 69,
+            "draws": 0,
+            "losses": 31,
+            "score": 0.69,
+            "margin": 74.7
+          },
+          {
+            "wins": 61,
+            "draws": 0,
+            "losses": 39,
+            "score": 0.61,
+            "margin": 35.05
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 10198,
+            "1": 20974
+          },
+          "shifts": 0,
+          "alreadyInside": 0,
+          "moved": 0,
+          "enteredFromOutside": 0,
+          "arrived": 0,
+          "arrivedFromOutside": 0,
+          "arrivedBeforeRevision": 0,
+          "leading": 0,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 0,
+          "advancedTen": 0
+        },
+        "candidateTotals": {
+          "reviews": 7793,
+          "generalChoices": 2294,
+          "commanderChoices": 1509,
+          "orders": 2818,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 1477,
+          "routes": 486,
+          "arrived": 311,
+          "scoring": 310
+        },
+        "opponentTotals": {
+          "reviews": 7793,
+          "generalChoices": 2267,
+          "commanderChoices": 1474,
+          "orders": 829,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 1913,
+          "routes": 320,
+          "arrived": 183,
+          "scoring": 179
+        },
+        "directives": {
+          "protect": 2278,
+          "press": 16
+        },
+        "tactics": {
+          "spread": 884,
+          "near": 434,
+          "combine": 139,
+          "drive": 6,
+          "continue": 46
+        },
+        "assignments": {
+          "team/sweep": 1580,
+          "team/anchor": 1093,
+          "team/push": 145
+        }
+      },
+      {
+        "id": "neon_four_bells_mirrored",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "command-rules",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 95,
+        "draws": 0,
+        "losses": 105,
+        "score": 0.475,
+        "margin": 2.51,
+        "interval95": [
+          0.405,
+          0.545
+        ],
+        "seats": [
+          {
+            "wins": 47,
+            "draws": 0,
+            "losses": 53,
+            "score": 0.47,
+            "margin": 12.87
+          },
+          {
+            "wins": 48,
+            "draws": 0,
+            "losses": 52,
+            "score": 0.48,
+            "margin": -7.85
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 11495,
+            "1": 20277
+          },
+          "shifts": 0,
+          "alreadyInside": 0,
+          "moved": 0,
+          "enteredFromOutside": 0,
+          "arrived": 0,
+          "arrivedFromOutside": 0,
+          "arrivedBeforeRevision": 0,
+          "leading": 0,
+          "leadingFromOutside": 0,
+          "endedBeforeArrival": 0,
+          "reassignedBeforeArrival": 0,
+          "onReport": 0,
+          "advancedTen": 0
+        },
+        "candidateTotals": {
+          "reviews": 7943,
+          "generalChoices": 2247,
+          "commanderChoices": 1441,
+          "orders": 2759,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 1710,
+          "routes": 464,
+          "arrived": 268,
+          "scoring": 266
+        },
+        "opponentTotals": {
+          "reviews": 7943,
+          "generalChoices": 2439,
+          "commanderChoices": 1578,
+          "orders": 913,
+          "releases": 0,
+          "transfers": 0,
+          "reforms": 1675,
+          "routes": 329,
+          "arrived": 209,
+          "scoring": 206
+        },
+        "directives": {
+          "protect": 2227,
+          "press": 20
+        },
+        "tactics": {
+          "spread": 911,
+          "near": 382,
+          "combine": 99,
+          "continue": 41,
+          "drive": 8
+        },
+        "assignments": {
+          "team/sweep": 1599,
+          "team/anchor": 1053,
+          "team/push": 107
+        }
+      },
+      {
+        "id": "neon_long_orchard_wooded",
+        "opening": "free",
+        "candidate": "neural-v2",
+        "opponent": "command-rules",
+        "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+        "first": 30000000,
+        "pairs": 100,
+        "wins": 183,
+        "draws": 0,
+        "losses": 17,
+        "score": 0.915,
+        "margin": 53.8,
+        "interval95": [
+          0.875,
+          0.95
+        ],
+        "seats": [
+          {
+            "wins": 95,
+            "draws": 0,
+            "losses": 5,
+            "score": 0.95,
+            "margin": 59.06
+          },
+          {
+            "wins": 88,
+            "draws": 0,
+            "losses": 12,
+            "score": 0.88,
+            "margin": 48.54
+          }
+        ],
+        "membership": {
+          "sizes": {
+            "0": 219,
+            "1": 926,
+            "2": 6091,
+            "3": 128
+          },
+          "shifts": 33,
+          "alreadyInside": 32,
+          "moved": 31,
+          "enteredFromOutside": 1,
+          "arrived": 32,
+          "arrivedFromOutside": 1,
+          "arrivedBeforeRevision": 32,
+          "leading": 32,
+          "leadingFromOutside": 1,
+          "endedBeforeArrival": 1,
+          "reassignedBeforeArrival": 0,
+          "onReport": 29,
+          "advancedTen": 15
+        },
+        "candidateTotals": {
+          "reviews": 3682,
+          "generalChoices": 1681,
+          "commanderChoices": 1770,
+          "orders": 2894,
+          "releases": 200,
+          "transfers": 33,
+          "reforms": 637,
+          "routes": 960,
+          "arrived": 950,
+          "scoring": 694
+        },
+        "opponentTotals": {
+          "reviews": 3682,
+          "generalChoices": 851,
+          "commanderChoices": 940,
+          "orders": 809,
+          "releases": 200,
+          "transfers": 45,
+          "reforms": 2430,
+          "routes": 543,
+          "arrived": 299,
+          "scoring": 84
+        },
+        "directives": {
+          "deploy": 202,
+          "protect": 1446,
+          "reinforce": 32,
+          "regroup": 1
+        },
+        "tactics": {
+          "combine": 728,
+          "near": 906,
+          "spread": 103,
+          "continue": 25,
+          "rotate": 8
+        },
+        "assignments": {
+          "team/paired": 1176,
+          "team/anchor": 1162,
+          "team/push": 140,
+          "team/sweep": 400,
+          "team/relieve": 8,
+          "team/rest": 8
+        }
+      }
+    ]
+  },
+  "field": [
+    {
+      "board": "mixed/free",
+      "results": [
+        {
+          "id": "mixed",
+          "opening": "free",
+          "candidate": "command-rules",
+          "opponent": "fair",
+          "weights": null,
+          "first": 31000000,
+          "pairs": 16,
+          "wins": 16,
+          "draws": 0,
+          "losses": 16,
+          "score": 0.5,
+          "margin": null,
+          "interval95": [
+            0.5,
+            0.5
+          ],
+          "seats": [
+            {
+              "wins": 16,
+              "draws": 0,
+              "losses": 0,
+              "score": 1,
+              "margin": null
+            },
+            {
+              "wins": 0,
+              "draws": 0,
+              "losses": 16,
+              "score": 0,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 11,
+              "1": 33,
+              "2": 216,
+              "3": 483,
+              "4": 254,
+              "5": 346,
+              "6": 375,
+              "7": 270,
+              "8": 22
+            },
+            "shifts": 59,
+            "alreadyInside": 44,
+            "moved": 57,
+            "enteredFromOutside": 15,
+            "arrived": 59,
+            "arrivedFromOutside": 15,
+            "arrivedBeforeRevision": 58,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 0,
+            "reassignedBeforeArrival": 0,
+            "onReport": 56,
+            "advancedTen": 20
+          },
+          "candidateTotals": {
+            "reviews": 670,
+            "generalChoices": 513,
+            "commanderChoices": 455,
+            "orders": 713,
+            "releases": 64,
+            "transfers": 59,
+            "reforms": 203,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 670,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 168,
+            "releases": 64,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "press": 151,
+            "reinforce": 91,
+            "continue": 153,
+            "protect": 102,
+            "deploy": 16
+          },
+          "tactics": {
+            "drive": 72,
+            "sweep": 32,
+            "combine": 147,
+            "spread": 77,
+            "near": 32,
+            "deploy": 18,
+            "continue": 61,
+            "rotate": 16
+          },
+          "assignments": {
+            "guard/push": 72,
+            "warden/sweep": 129,
+            "outrider/screen": 71,
+            "relay/cover": 112,
+            "guard/brace": 130,
+            "guard/sweep": 100,
+            "guard/secure": 34,
+            "guard/relieve": 16,
+            "guard/rest": 16,
+            "guard/anchor": 31,
+            "outrider/wing": 2
+          }
+        },
+        {
+          "id": "mixed",
+          "opening": "free",
+          "candidate": "general",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 16,
+          "wins": 16,
+          "draws": 0,
+          "losses": 16,
+          "score": 0.5,
+          "margin": null,
+          "interval95": [
+            0.5,
+            0.5
+          ],
+          "seats": [
+            {
+              "wins": 16,
+              "draws": 0,
+              "losses": 0,
+              "score": 1,
+              "margin": null
+            },
+            {
+              "wins": 0,
+              "draws": 0,
+              "losses": 16,
+              "score": 0,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 49,
+              "1": 64,
+              "2": 64,
+              "3": 530,
+              "4": 314,
+              "5": 99,
+              "6": 825,
+              "8": 47
+            },
+            "shifts": 14,
+            "alreadyInside": 6,
+            "moved": 14,
+            "enteredFromOutside": 8,
+            "arrived": 14,
+            "arrivedFromOutside": 8,
+            "arrivedBeforeRevision": 12,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 0,
+            "reassignedBeforeArrival": 0,
+            "onReport": 14,
+            "advancedTen": 12
+          },
+          "candidateTotals": {
+            "reviews": 664,
+            "generalChoices": 425,
+            "commanderChoices": 431,
+            "orders": 910,
+            "releases": 64,
+            "transfers": 14,
+            "reforms": 95,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 664,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 186,
+            "releases": 64,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "deploy": 32,
+            "protect": 385,
+            "regroup": 6,
+            "reinforce": 2
+          },
+          "tactics": {
+            "deploy": 48,
+            "sweep": 16,
+            "near": 173,
+            "combine": 51,
+            "continue": 59,
+            "rotate": 51,
+            "spread": 33
+          },
+          "assignments": {
+            "relay/support": 16,
+            "warden/sweep": 142,
+            "guard/secure": 49,
+            "guard/anchor": 251,
+            "relay/cover": 157,
+            "outrider/screen": 68,
+            "guard/brace": 86,
+            "guard/relieve": 51,
+            "guard/rest": 51,
+            "guard/sweep": 39
+          }
+        },
+        {
+          "id": "mixed",
+          "opening": "free",
+          "candidate": "commanders",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 16,
+          "wins": 16,
+          "draws": 0,
+          "losses": 16,
+          "score": 0.5,
+          "margin": null,
+          "interval95": [
+            0.5,
+            0.5
+          ],
+          "seats": [
+            {
+              "wins": 16,
+              "draws": 0,
+              "losses": 0,
+              "score": 1,
+              "margin": null
+            },
+            {
+              "wins": 0,
+              "draws": 0,
+              "losses": 16,
+              "score": 0,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 16,
+              "1": 55,
+              "2": 105,
+              "3": 533,
+              "4": 252,
+              "5": 377,
+              "6": 366,
+              "7": 305,
+              "8": 7
+            },
+            "shifts": 53,
+            "alreadyInside": 51,
+            "moved": 51,
+            "enteredFromOutside": 2,
+            "arrived": 53,
+            "arrivedFromOutside": 2,
+            "arrivedBeforeRevision": 53,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 0,
+            "reassignedBeforeArrival": 0,
+            "onReport": 49,
+            "advancedTen": 5
+          },
+          "candidateTotals": {
+            "reviews": 672,
+            "generalChoices": 497,
+            "commanderChoices": 400,
+            "orders": 946,
+            "releases": 64,
+            "transfers": 53,
+            "reforms": 186,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 672,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 192,
+            "releases": 64,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "press": 159,
+            "reinforce": 85,
+            "continue": 110,
+            "protect": 127,
+            "deploy": 16
+          },
+          "tactics": {
+            "sweep": 78,
+            "combine": 173,
+            "spread": 96,
+            "continue": 3,
+            "near": 21,
+            "rotate": 29
+          },
+          "assignments": {
+            "warden/sweep": 138,
+            "outrider/screen": 87,
+            "relay/cover": 138,
+            "guard/sweep": 161,
+            "guard/brace": 336,
+            "guard/anchor": 28,
+            "guard/relieve": 29,
+            "guard/rest": 29
+          }
+        },
+        {
+          "id": "mixed",
+          "opening": "free",
+          "candidate": "neural-v2",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 16,
+          "wins": 16,
+          "draws": 0,
+          "losses": 16,
+          "score": 0.5,
+          "margin": null,
+          "interval95": [
+            0.5,
+            0.5
+          ],
+          "seats": [
+            {
+              "wins": 16,
+              "draws": 0,
+              "losses": 0,
+              "score": 1,
+              "margin": null
+            },
+            {
+              "wins": 0,
+              "draws": 0,
+              "losses": 16,
+              "score": 0,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 4,
+              "1": 43,
+              "2": 92,
+              "3": 542,
+              "4": 323,
+              "5": 10,
+              "6": 1008
+            },
+            "shifts": 4,
+            "alreadyInside": 2,
+            "moved": 4,
+            "enteredFromOutside": 2,
+            "arrived": 4,
+            "arrivedFromOutside": 2,
+            "arrivedBeforeRevision": 4,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 0,
+            "reassignedBeforeArrival": 0,
+            "onReport": 4,
+            "advancedTen": 2
+          },
+          "candidateTotals": {
+            "reviews": 674,
+            "generalChoices": 452,
+            "commanderChoices": 423,
+            "orders": 995,
+            "releases": 64,
+            "transfers": 4,
+            "reforms": 56,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 674,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 162,
+            "releases": 64,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "deploy": 32,
+            "protect": 418,
+            "regroup": 2
+          },
+          "tactics": {
+            "sweep": 92,
+            "combine": 149,
+            "near": 101,
+            "rotate": 41,
+            "spread": 37,
+            "drive": 3
+          },
+          "assignments": {
+            "relay/support": 16,
+            "warden/sweep": 183,
+            "outrider/screen": 41,
+            "guard/secure": 16,
+            "guard/brace": 306,
+            "relay/cover": 124,
+            "guard/anchor": 157,
+            "guard/relieve": 41,
+            "guard/rest": 41,
+            "guard/sweep": 70
+          }
+        }
+      ],
+      "factorial": {
+        "general": {
+          "effect": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "commander": {
+          "effect": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "interaction": {
+          "effect": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "conditional": {
+          "armyWithScriptedCommanders": {
+            "delta": 0,
+            "interval95": [
+              0,
+              0
+            ],
+            "changed": 32,
+            "winnerChanged": 0,
+            "better": 0,
+            "worse": 0
+          },
+          "armyWithLearnedCommanders": {
+            "delta": 0,
+            "interval95": [
+              0,
+              0
+            ],
+            "changed": 32,
+            "winnerChanged": 0,
+            "better": 0,
+            "worse": 0
+          },
+          "commandersWithScriptedArmy": {
+            "delta": 0,
+            "interval95": [
+              0,
+              0
+            ],
+            "changed": 32,
+            "winnerChanged": 0,
+            "better": 0,
+            "worse": 0
+          },
+          "commandersWithLearnedArmy": {
+            "delta": 0,
+            "interval95": [
+              0,
+              0
+            ],
+            "changed": 32,
+            "winnerChanged": 0,
+            "better": 0,
+            "worse": 0
+          },
+          "combined": {
+            "delta": 0,
+            "interval95": [
+              0,
+              0
+            ],
+            "changed": 32,
+            "winnerChanged": 0,
+            "better": 0,
+            "worse": 0
+          }
+        },
+        "changed": []
+      }
+    },
+    {
+      "board": "challenge/free",
+      "results": [
+        {
+          "id": "challenge",
+          "opening": "free",
+          "candidate": "command-rules",
+          "opponent": "fair",
+          "weights": null,
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 40,
+          "draws": 0,
+          "losses": 40,
+          "score": 0.5,
+          "margin": null,
+          "interval95": [
+            0.5,
+            0.5
+          ],
+          "seats": [
+            {
+              "wins": 40,
+              "draws": 0,
+              "losses": 0,
+              "score": 1,
+              "margin": null
+            },
+            {
+              "wins": 0,
+              "draws": 0,
+              "losses": 40,
+              "score": 0,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 18,
+              "1": 178,
+              "2": 1493,
+              "3": 1051
+            },
+            "shifts": 27,
+            "alreadyInside": 27,
+            "moved": 25,
+            "enteredFromOutside": 0,
+            "arrived": 27,
+            "arrivedFromOutside": 0,
+            "arrivedBeforeRevision": 27,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 0,
+            "reassignedBeforeArrival": 0,
+            "onReport": 25,
+            "advancedTen": 0
+          },
+          "candidateTotals": {
+            "reviews": 1859,
+            "generalChoices": 1050,
+            "commanderChoices": 315,
+            "orders": 512,
+            "releases": 0,
+            "transfers": 27,
+            "reforms": 115,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 1859,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 241,
+            "releases": 0,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "press": 273,
+            "protect": 563,
+            "continue": 169,
+            "reinforce": 37,
+            "regroup": 1,
+            "deploy": 7
+          },
+          "tactics": {
+            "continue": 92,
+            "near": 112,
+            "drive": 30,
+            "rotate": 29,
+            "combine": 34,
+            "spread": 11,
+            "deploy": 7
+          },
+          "assignments": {
+            "outrider/screen": 80,
+            "warden/sweep": 121,
+            "team/anchor": 121,
+            "team/push": 58,
+            "team/relieve": 29,
+            "team/rest": 29,
+            "team/paired": 24,
+            "team/sweep": 43,
+            "team/secure": 7
+          }
+        },
+        {
+          "id": "challenge",
+          "opening": "free",
+          "candidate": "general",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 40,
+          "draws": 0,
+          "losses": 40,
+          "score": 0.5,
+          "margin": null,
+          "interval95": [
+            0.5,
+            0.5
+          ],
+          "seats": [
+            {
+              "wins": 40,
+              "draws": 0,
+              "losses": 0,
+              "score": 1,
+              "margin": null
+            },
+            {
+              "wins": 0,
+              "draws": 0,
+              "losses": 40,
+              "score": 0,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 25,
+              "1": 189,
+              "2": 1436,
+              "3": 1015
+            },
+            "shifts": 16,
+            "alreadyInside": 16,
+            "moved": 16,
+            "enteredFromOutside": 0,
+            "arrived": 16,
+            "arrivedFromOutside": 0,
+            "arrivedBeforeRevision": 16,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 0,
+            "reassignedBeforeArrival": 0,
+            "onReport": 15,
+            "advancedTen": 1
+          },
+          "candidateTotals": {
+            "reviews": 1801,
+            "generalChoices": 1046,
+            "commanderChoices": 353,
+            "orders": 666,
+            "releases": 0,
+            "transfers": 16,
+            "reforms": 103,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 1801,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 223,
+            "releases": 0,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "protect": 1011,
+            "reinforce": 16,
+            "deploy": 19
+          },
+          "tactics": {
+            "continue": 44,
+            "near": 208,
+            "combine": 52,
+            "rotate": 27,
+            "deploy": 19,
+            "sweep": 1,
+            "spread": 2
+          },
+          "assignments": {
+            "outrider/screen": 88,
+            "warden/sweep": 40,
+            "team/anchor": 304,
+            "team/sweep": 73,
+            "team/push": 16,
+            "team/relieve": 27,
+            "team/rest": 27,
+            "team/paired": 72,
+            "team/secure": 19
+          }
+        },
+        {
+          "id": "challenge",
+          "opening": "free",
+          "candidate": "commanders",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 40,
+          "draws": 0,
+          "losses": 40,
+          "score": 0.5,
+          "margin": null,
+          "interval95": [
+            0.5,
+            0.5
+          ],
+          "seats": [
+            {
+              "wins": 40,
+              "draws": 0,
+              "losses": 0,
+              "score": 1,
+              "margin": null
+            },
+            {
+              "wins": 0,
+              "draws": 0,
+              "losses": 40,
+              "score": 0,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 21,
+              "1": 197,
+              "2": 1528,
+              "3": 1064
+            },
+            "shifts": 19,
+            "alreadyInside": 19,
+            "moved": 19,
+            "enteredFromOutside": 0,
+            "arrived": 19,
+            "arrivedFromOutside": 0,
+            "arrivedBeforeRevision": 19,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 0,
+            "reassignedBeforeArrival": 0,
+            "onReport": 12,
+            "advancedTen": 0
+          },
+          "candidateTotals": {
+            "reviews": 1894,
+            "generalChoices": 1069,
+            "commanderChoices": 356,
+            "orders": 765,
+            "releases": 0,
+            "transfers": 19,
+            "reforms": 110,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 1894,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 241,
+            "releases": 0,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "press": 286,
+            "protect": 550,
+            "continue": 187,
+            "reinforce": 28,
+            "deploy": 18
+          },
+          "tactics": {
+            "combine": 131,
+            "near": 60,
+            "rotate": 34,
+            "spread": 125,
+            "sweep": 3,
+            "continue": 3
+          },
+          "assignments": {
+            "outrider/screen": 80,
+            "warden/sweep": 121,
+            "team/paired": 260,
+            "team/anchor": 82,
+            "team/sweep": 150,
+            "team/relieve": 34,
+            "team/rest": 34,
+            "team/push": 4
+          }
+        },
+        {
+          "id": "challenge",
+          "opening": "free",
+          "candidate": "neural-v2",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 40,
+          "draws": 0,
+          "losses": 40,
+          "score": 0.5,
+          "margin": null,
+          "interval95": [
+            0.5,
+            0.5
+          ],
+          "seats": [
+            {
+              "wins": 40,
+              "draws": 0,
+              "losses": 0,
+              "score": 1,
+              "margin": null
+            },
+            {
+              "wins": 0,
+              "draws": 0,
+              "losses": 40,
+              "score": 0,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 21,
+              "1": 152,
+              "2": 1583,
+              "3": 959
+            },
+            "shifts": 8,
+            "alreadyInside": 8,
+            "moved": 8,
+            "enteredFromOutside": 0,
+            "arrived": 8,
+            "arrivedFromOutside": 0,
+            "arrivedBeforeRevision": 8,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 0,
+            "reassignedBeforeArrival": 0,
+            "onReport": 8,
+            "advancedTen": 0
+          },
+          "candidateTotals": {
+            "reviews": 1826,
+            "generalChoices": 1035,
+            "commanderChoices": 356,
+            "orders": 740,
+            "releases": 0,
+            "transfers": 8,
+            "reforms": 87,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 1826,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 223,
+            "releases": 0,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "protect": 1012,
+            "reinforce": 7,
+            "deploy": 15,
+            "regroup": 1
+          },
+          "tactics": {
+            "combine": 114,
+            "near": 128,
+            "spread": 83,
+            "rotate": 27,
+            "continue": 2,
+            "sweep": 2
+          },
+          "assignments": {
+            "outrider/screen": 88,
+            "warden/sweep": 40,
+            "team/paired": 226,
+            "team/anchor": 177,
+            "team/sweep": 152,
+            "team/relieve": 27,
+            "team/rest": 27,
+            "team/secure": 1,
+            "team/push": 2
+          }
+        }
+      ],
+      "factorial": {
+        "general": {
+          "effect": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "commander": {
+          "effect": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "interaction": {
+          "effect": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "conditional": {
+          "armyWithScriptedCommanders": {
+            "delta": 0,
+            "interval95": [
+              0,
+              0
+            ],
+            "changed": 80,
+            "winnerChanged": 0,
+            "better": 0,
+            "worse": 0
+          },
+          "armyWithLearnedCommanders": {
+            "delta": 0,
+            "interval95": [
+              0,
+              0
+            ],
+            "changed": 80,
+            "winnerChanged": 0,
+            "better": 0,
+            "worse": 0
+          },
+          "commandersWithScriptedArmy": {
+            "delta": 0,
+            "interval95": [
+              0,
+              0
+            ],
+            "changed": 40,
+            "winnerChanged": 0,
+            "better": 0,
+            "worse": 0
+          },
+          "commandersWithLearnedArmy": {
+            "delta": 0,
+            "interval95": [
+              0,
+              0
+            ],
+            "changed": 40,
+            "winnerChanged": 0,
+            "better": 0,
+            "worse": 0
+          },
+          "combined": {
+            "delta": 0,
+            "interval95": [
+              0,
+              0
+            ],
+            "changed": 80,
+            "winnerChanged": 0,
+            "better": 0,
+            "worse": 0
+          }
+        },
+        "changed": []
+      }
+    },
+    {
+      "board": "peer/free",
+      "results": [
+        {
+          "id": "peer",
+          "opening": "free",
+          "candidate": "command-rules",
+          "opponent": "fair",
+          "weights": null,
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 38,
+          "draws": 0,
+          "losses": 42,
+          "score": 0.475,
+          "margin": null,
+          "interval95": [
+            0.4375,
+            0.5
+          ],
+          "seats": [
+            {
+              "wins": 0,
+              "draws": 0,
+              "losses": 40,
+              "score": 0,
+              "margin": null
+            },
+            {
+              "wins": 38,
+              "draws": 0,
+              "losses": 2,
+              "score": 0.95,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 2177,
+              "1": 1335,
+              "2": 3332,
+              "3": 400
+            },
+            "shifts": 80,
+            "alreadyInside": 72,
+            "moved": 80,
+            "enteredFromOutside": 0,
+            "arrived": 72,
+            "arrivedFromOutside": 0,
+            "arrivedBeforeRevision": 72,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 0,
+            "reassignedBeforeArrival": 0,
+            "onReport": 37,
+            "advancedTen": 40
+          },
+          "candidateTotals": {
+            "reviews": 3622,
+            "generalChoices": 1083,
+            "commanderChoices": 807,
+            "orders": 972,
+            "releases": 0,
+            "transfers": 80,
+            "reforms": 874,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 3622,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 669,
+            "releases": 0,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "press": 157,
+            "protect": 337,
+            "continue": 454,
+            "reinforce": 104,
+            "deploy": 31
+          },
+          "tactics": {
+            "drive": 106,
+            "continue": 198,
+            "combine": 151,
+            "near": 239,
+            "rotate": 75,
+            "deploy": 30,
+            "spread": 8
+          },
+          "assignments": {
+            "team/push": 228,
+            "team/paired": 230,
+            "team/anchor": 294,
+            "team/relieve": 75,
+            "team/rest": 75,
+            "team/sweep": 38,
+            "team/secure": 32
+          }
+        },
+        {
+          "id": "peer",
+          "opening": "free",
+          "candidate": "general",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 40,
+          "draws": 0,
+          "losses": 40,
+          "score": 0.5,
+          "margin": null,
+          "interval95": [
+            0.5,
+            0.5
+          ],
+          "seats": [
+            {
+              "wins": 0,
+              "draws": 0,
+              "losses": 40,
+              "score": 0,
+              "margin": null
+            },
+            {
+              "wins": 40,
+              "draws": 0,
+              "losses": 0,
+              "score": 1,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 2169,
+              "1": 1578,
+              "2": 3242,
+              "3": 393
+            },
+            "shifts": 56,
+            "alreadyInside": 55,
+            "moved": 55,
+            "enteredFromOutside": 0,
+            "arrived": 55,
+            "arrivedFromOutside": 0,
+            "arrivedBeforeRevision": 55,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 0,
+            "reassignedBeforeArrival": 0,
+            "onReport": 34,
+            "advancedTen": 38
+          },
+          "candidateTotals": {
+            "reviews": 3691,
+            "generalChoices": 1003,
+            "commanderChoices": 862,
+            "orders": 1414,
+            "releases": 0,
+            "transfers": 56,
+            "reforms": 777,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 3691,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 649,
+            "releases": 0,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "protect": 912,
+            "reinforce": 55,
+            "deploy": 35,
+            "regroup": 1
+          },
+          "tactics": {
+            "near": 492,
+            "continue": 99,
+            "combine": 170,
+            "rotate": 64,
+            "deploy": 35,
+            "spread": 2
+          },
+          "assignments": {
+            "team/anchor": 797,
+            "team/paired": 230,
+            "team/relieve": 64,
+            "team/rest": 64,
+            "team/push": 55,
+            "team/sweep": 169,
+            "team/secure": 35
+          }
+        },
+        {
+          "id": "peer",
+          "opening": "free",
+          "candidate": "commanders",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 22,
+          "draws": 0,
+          "losses": 58,
+          "score": 0.275,
+          "margin": null,
+          "interval95": [
+            0.2,
+            0.35
+          ],
+          "seats": [
+            {
+              "wins": 0,
+              "draws": 0,
+              "losses": 40,
+              "score": 0,
+              "margin": null
+            },
+            {
+              "wins": 22,
+              "draws": 0,
+              "losses": 18,
+              "score": 0.55,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 2466,
+              "1": 1702,
+              "2": 2321,
+              "3": 85
+            },
+            "shifts": 21,
+            "alreadyInside": 21,
+            "moved": 21,
+            "enteredFromOutside": 0,
+            "arrived": 21,
+            "arrivedFromOutside": 0,
+            "arrivedBeforeRevision": 21,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 0,
+            "reassignedBeforeArrival": 0,
+            "onReport": 11,
+            "advancedTen": 15
+          },
+          "candidateTotals": {
+            "reviews": 3287,
+            "generalChoices": 793,
+            "commanderChoices": 606,
+            "orders": 965,
+            "releases": 0,
+            "transfers": 21,
+            "reforms": 795,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 3287,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 746,
+            "releases": 0,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "press": 182,
+            "protect": 304,
+            "continue": 284,
+            "reinforce": 21,
+            "deploy": 2
+          },
+          "tactics": {
+            "spread": 283,
+            "combine": 180,
+            "rotate": 19,
+            "near": 111,
+            "continue": 9,
+            "sweep": 4
+          },
+          "assignments": {
+            "team/sweep": 428,
+            "team/paired": 360,
+            "team/relieve": 19,
+            "team/rest": 19,
+            "team/anchor": 138,
+            "team/secure": 1
+          }
+        },
+        {
+          "id": "peer",
+          "opening": "free",
+          "candidate": "neural-v2",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 34,
+          "draws": 0,
+          "losses": 46,
+          "score": 0.425,
+          "margin": null,
+          "interval95": [
+            0.3625,
+            0.4875
+          ],
+          "seats": [
+            {
+              "wins": 1,
+              "draws": 0,
+              "losses": 39,
+              "score": 0.025,
+              "margin": null
+            },
+            {
+              "wins": 33,
+              "draws": 0,
+              "losses": 7,
+              "score": 0.825,
+              "margin": null
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 2210,
+              "1": 1774,
+              "2": 3111,
+              "3": 3
+            },
+            "shifts": 14,
+            "alreadyInside": 14,
+            "moved": 14,
+            "enteredFromOutside": 0,
+            "arrived": 13,
+            "arrivedFromOutside": 0,
+            "arrivedBeforeRevision": 13,
+            "leading": 0,
+            "leadingFromOutside": 0,
+            "endedBeforeArrival": 1,
+            "reassignedBeforeArrival": 0,
+            "onReport": 2,
+            "advancedTen": 10
+          },
+          "candidateTotals": {
+            "reviews": 3549,
+            "generalChoices": 915,
+            "commanderChoices": 760,
+            "orders": 1475,
+            "releases": 0,
+            "transfers": 14,
+            "reforms": 735,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "opponentTotals": {
+            "reviews": 3549,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 689,
+            "releases": 0,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 0,
+            "arrived": 0,
+            "scoring": 0
+          },
+          "directives": {
+            "protect": 878,
+            "deploy": 23,
+            "reinforce": 14
+          },
+          "tactics": {
+            "combine": 245,
+            "spread": 234,
+            "near": 231,
+            "rotate": 43,
+            "sweep": 5,
+            "continue": 2
+          },
+          "assignments": {
+            "team/paired": 476,
+            "team/sweep": 505,
+            "team/anchor": 401,
+            "team/relieve": 43,
+            "team/rest": 43,
+            "team/push": 7
+          }
+        }
+      ],
+      "factorial": {
+        "general": {
+          "effect": 0.0875,
+          "interval95": [
+            0.03125,
+            0.1375
+          ]
+        },
+        "commander": {
+          "effect": -0.1375,
+          "interval95": [
+            -0.19375,
+            -0.08125
+          ]
+        },
+        "interaction": {
+          "effect": 0.125,
+          "interval95": [
+            0.025,
+            0.225
+          ]
+        },
+        "conditional": {
+          "armyWithScriptedCommanders": {
+            "delta": 0.025,
+            "interval95": [
+              0,
+              0.0625
+            ],
+            "changed": 80,
+            "winnerChanged": 2,
+            "better": 2,
+            "worse": 0
+          },
+          "armyWithLearnedCommanders": {
+            "delta": 0.15,
+            "interval95": [
+              0.05,
+              0.25
+            ],
+            "changed": 80,
+            "winnerChanged": 20,
+            "better": 16,
+            "worse": 4
+          },
+          "commandersWithScriptedArmy": {
+            "delta": -0.2,
+            "interval95": [
+              -0.2875,
+              -0.1125
+            ],
+            "changed": 80,
+            "winnerChanged": 18,
+            "better": 1,
+            "worse": 17
+          },
+          "commandersWithLearnedArmy": {
+            "delta": -0.075,
+            "interval95": [
+              -0.1375,
+              -0.0125
+            ],
+            "changed": 80,
+            "winnerChanged": 8,
+            "better": 1,
+            "worse": 7
+          },
+          "combined": {
+            "delta": -0.05,
+            "interval95": [
+              -0.125,
+              0.025
+            ],
+            "changed": 80,
+            "winnerChanged": 10,
+            "better": 3,
+            "worse": 7
+          }
+        },
+        "changed": [
+          {
+            "seed": 31000000,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000001,
+            "seat": 1,
+            "score": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000002,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000003,
+            "seat": 1,
+            "score": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000008,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000011,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000012,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000013,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000015,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000016,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 31000017,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000019,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000020,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000021,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000022,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000023,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000024,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000025,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000026,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000028,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 31000029,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000031,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 31000036,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000039,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "board": "neon_north_market_peer_40v40/free",
+      "results": [
+        {
+          "id": "neon_north_market_peer_40v40",
+          "opening": "free",
+          "candidate": "command-rules",
+          "opponent": "fair",
+          "weights": null,
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 36,
+          "draws": 0,
+          "losses": 44,
+          "score": 0.45,
+          "margin": 1.3875,
+          "interval95": [
+            0.375,
+            0.525
+          ],
+          "seats": [
+            {
+              "wins": 7,
+              "draws": 0,
+              "losses": 33,
+              "score": 0.175,
+              "margin": -44.95
+            },
+            {
+              "wins": 29,
+              "draws": 0,
+              "losses": 11,
+              "score": 0.725,
+              "margin": 47.725
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 553,
+              "1": 1064,
+              "2": 1506,
+              "3": 121
+            },
+            "shifts": 47,
+            "alreadyInside": 42,
+            "moved": 46,
+            "enteredFromOutside": 2,
+            "arrived": 43,
+            "arrivedFromOutside": 2,
+            "arrivedBeforeRevision": 43,
+            "leading": 43,
+            "leadingFromOutside": 2,
+            "endedBeforeArrival": 1,
+            "reassignedBeforeArrival": 0,
+            "onReport": 38,
+            "advancedTen": 32
+          },
+          "candidateTotals": {
+            "reviews": 1622,
+            "generalChoices": 543,
+            "commanderChoices": 520,
+            "orders": 579,
+            "releases": 80,
+            "transfers": 47,
+            "reforms": 716,
+            "routes": 253,
+            "arrived": 95,
+            "scoring": 74
+          },
+          "opponentTotals": {
+            "reviews": 1622,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 674,
+            "releases": 79,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 356,
+            "arrived": 127,
+            "scoring": 95
+          },
+          "directives": {
+            "deploy": 96,
+            "protect": 256,
+            "press": 46,
+            "continue": 98,
+            "reinforce": 47
+          },
+          "tactics": {
+            "continue": 97,
+            "deploy": 96,
+            "near": 188,
+            "drive": 43,
+            "rotate": 36,
+            "combine": 53,
+            "spread": 7
+          },
+          "assignments": {
+            "team/secure": 96,
+            "team/anchor": 249,
+            "team/push": 76,
+            "team/relieve": 36,
+            "team/rest": 36,
+            "team/paired": 56,
+            "team/sweep": 30
+          }
+        },
+        {
+          "id": "neon_north_market_peer_40v40",
+          "opening": "free",
+          "candidate": "general",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 39,
+          "draws": 0,
+          "losses": 41,
+          "score": 0.4875,
+          "margin": 6.2875,
+          "interval95": [
+            0.4125,
+            0.5625
+          ],
+          "seats": [
+            {
+              "wins": 8,
+              "draws": 0,
+              "losses": 32,
+              "score": 0.2,
+              "margin": -39.75
+            },
+            {
+              "wins": 31,
+              "draws": 0,
+              "losses": 9,
+              "score": 0.775,
+              "margin": 52.325
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 461,
+              "1": 1041,
+              "2": 1675,
+              "3": 51
+            },
+            "shifts": 18,
+            "alreadyInside": 15,
+            "moved": 17,
+            "enteredFromOutside": 2,
+            "arrived": 16,
+            "arrivedFromOutside": 2,
+            "arrivedBeforeRevision": 16,
+            "leading": 16,
+            "leadingFromOutside": 2,
+            "endedBeforeArrival": 1,
+            "reassignedBeforeArrival": 0,
+            "onReport": 18,
+            "advancedTen": 12
+          },
+          "candidateTotals": {
+            "reviews": 1614,
+            "generalChoices": 517,
+            "commanderChoices": 525,
+            "orders": 634,
+            "releases": 80,
+            "transfers": 18,
+            "reforms": 667,
+            "routes": 263,
+            "arrived": 99,
+            "scoring": 77
+          },
+          "opponentTotals": {
+            "reviews": 1614,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 674,
+            "releases": 78,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 365,
+            "arrived": 117,
+            "scoring": 85
+          },
+          "directives": {
+            "deploy": 87,
+            "protect": 412,
+            "reinforce": 18
+          },
+          "tactics": {
+            "continue": 86,
+            "deploy": 87,
+            "near": 279,
+            "rotate": 29,
+            "combine": 35,
+            "spread": 9
+          },
+          "assignments": {
+            "team/secure": 87,
+            "team/anchor": 362,
+            "team/relieve": 29,
+            "team/rest": 29,
+            "team/sweep": 75,
+            "team/push": 18,
+            "team/paired": 34
+          }
+        },
+        {
+          "id": "neon_north_market_peer_40v40",
+          "opening": "free",
+          "candidate": "commanders",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 44,
+          "draws": 1,
+          "losses": 35,
+          "score": 0.55625,
+          "margin": -5.575,
+          "interval95": [
+            0.45625,
+            0.65
+          ],
+          "seats": [
+            {
+              "wins": 17,
+              "draws": 1,
+              "losses": 22,
+              "score": 0.4375,
+              "margin": -31.1
+            },
+            {
+              "wins": 27,
+              "draws": 0,
+              "losses": 13,
+              "score": 0.675,
+              "margin": 19.95
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 459,
+              "1": 984,
+              "2": 1637,
+              "3": 132
+            },
+            "shifts": 47,
+            "alreadyInside": 41,
+            "moved": 45,
+            "enteredFromOutside": 6,
+            "arrived": 46,
+            "arrivedFromOutside": 6,
+            "arrivedBeforeRevision": 46,
+            "leading": 46,
+            "leadingFromOutside": 6,
+            "endedBeforeArrival": 1,
+            "reassignedBeforeArrival": 0,
+            "onReport": 32,
+            "advancedTen": 26
+          },
+          "candidateTotals": {
+            "reviews": 1606,
+            "generalChoices": 578,
+            "commanderChoices": 545,
+            "orders": 854,
+            "releases": 80,
+            "transfers": 47,
+            "reforms": 690,
+            "routes": 480,
+            "arrived": 201,
+            "scoring": 99
+          },
+          "opponentTotals": {
+            "reviews": 1606,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 650,
+            "releases": 77,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 358,
+            "arrived": 103,
+            "scoring": 82
+          },
+          "directives": {
+            "deploy": 86,
+            "protect": 291,
+            "continue": 106,
+            "press": 48,
+            "reinforce": 47
+          },
+          "tactics": {
+            "combine": 221,
+            "near": 194,
+            "rotate": 18,
+            "spread": 93,
+            "continue": 19
+          },
+          "assignments": {
+            "team/paired": 426,
+            "team/anchor": 252,
+            "team/relieve": 18,
+            "team/rest": 18,
+            "team/sweep": 130,
+            "team/push": 10
+          }
+        },
+        {
+          "id": "neon_north_market_peer_40v40",
+          "opening": "free",
+          "candidate": "neural-v2",
+          "opponent": "fair",
+          "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+          "first": 31000000,
+          "pairs": 40,
+          "wins": 47,
+          "draws": 0,
+          "losses": 33,
+          "score": 0.5875,
+          "margin": -4.675,
+          "interval95": [
+            0.4875,
+            0.6875
+          ],
+          "seats": [
+            {
+              "wins": 20,
+              "draws": 0,
+              "losses": 20,
+              "score": 0.5,
+              "margin": -27.525
+            },
+            {
+              "wins": 27,
+              "draws": 0,
+              "losses": 13,
+              "score": 0.675,
+              "margin": 18.175
+            }
+          ],
+          "membership": {
+            "sizes": {
+              "0": 433,
+              "1": 896,
+              "2": 1823,
+              "3": 58
+            },
+            "shifts": 21,
+            "alreadyInside": 17,
+            "moved": 18,
+            "enteredFromOutside": 4,
+            "arrived": 20,
+            "arrivedFromOutside": 4,
+            "arrivedBeforeRevision": 20,
+            "leading": 20,
+            "leadingFromOutside": 4,
+            "endedBeforeArrival": 1,
+            "reassignedBeforeArrival": 0,
+            "onReport": 14,
+            "advancedTen": 8
+          },
+          "candidateTotals": {
+            "reviews": 1605,
+            "generalChoices": 534,
+            "commanderChoices": 568,
+            "orders": 925,
+            "releases": 80,
+            "transfers": 21,
+            "reforms": 626,
+            "routes": 511,
+            "arrived": 204,
+            "scoring": 104
+          },
+          "opponentTotals": {
+            "reviews": 1605,
+            "generalChoices": 0,
+            "commanderChoices": 0,
+            "orders": 640,
+            "releases": 78,
+            "transfers": 0,
+            "reforms": 0,
+            "routes": 356,
+            "arrived": 98,
+            "scoring": 80
+          },
+          "directives": {
+            "deploy": 83,
+            "protect": 430,
+            "reinforce": 21
+          },
+          "tactics": {
+            "combine": 214,
+            "near": 242,
+            "rotate": 14,
+            "spread": 78,
+            "continue": 20
+          },
+          "assignments": {
+            "team/paired": 420,
+            "team/anchor": 330,
+            "team/sweep": 143,
+            "team/relieve": 14,
+            "team/rest": 14,
+            "team/push": 4
+          }
+        }
+      ],
+      "factorial": {
+        "general": {
+          "effect": 0.034375,
+          "interval95": [
+            0.003125,
+            0.065625
+          ]
+        },
+        "commander": {
+          "effect": 0.103125,
+          "interval95": [
+            -0.0125,
+            0.21875
+          ]
+        },
+        "interaction": {
+          "effect": -0.00625,
+          "interval95": [
+            -0.075,
+            0.05625
+          ]
+        },
+        "conditional": {
+          "armyWithScriptedCommanders": {
+            "delta": 0.0375,
+            "interval95": [
+              0,
+              0.0875
+            ],
+            "changed": 74,
+            "winnerChanged": 3,
+            "better": 3,
+            "worse": 0
+          },
+          "armyWithLearnedCommanders": {
+            "delta": 0.03125,
+            "interval95": [
+              -0.01875,
+              0.08125
+            ],
+            "changed": 64,
+            "winnerChanged": 5,
+            "better": 4,
+            "worse": 1
+          },
+          "commandersWithScriptedArmy": {
+            "delta": 0.10625,
+            "interval95": [
+              -0.025,
+              0.23125
+            ],
+            "changed": 80,
+            "winnerChanged": 34,
+            "better": 21,
+            "worse": 13
+          },
+          "commandersWithLearnedArmy": {
+            "delta": 0.1,
+            "interval95": [
+              -0.0125,
+              0.2125
+            ],
+            "changed": 80,
+            "winnerChanged": 32,
+            "better": 20,
+            "worse": 12
+          },
+          "combined": {
+            "delta": 0.1375,
+            "interval95": [
+              0.0125,
+              0.25
+            ],
+            "changed": 80,
+            "winnerChanged": 35,
+            "better": 23,
+            "worse": 12
+          }
+        },
+        "changed": [
+          {
+            "seed": 31000000,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000000,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000006,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000007,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000009,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000012,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000014,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 31000015,
+            "seat": 0,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000015,
+            "seat": 1,
+            "score": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000016,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000016,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000018,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000019,
+            "seat": 1,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000020,
+            "seat": 1,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000021,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000022,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000023,
+            "seat": 0,
+            "score": [
+              1,
+              1,
+              0.5,
+              1
+            ]
+          },
+          {
+            "seed": 31000024,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000024,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000025,
+            "seat": 1,
+            "score": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000026,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000027,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000029,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000030,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000031,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000031,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000032,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000033,
+            "seat": 0,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000033,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "seed": 31000034,
+            "seat": 0,
+            "score": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000034,
+            "seat": 1,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000035,
+            "seat": 1,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000037,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000037,
+            "seat": 1,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000038,
+            "seat": 0,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "seed": 31000039,
+            "seat": 0,
+            "score": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "seed": 31000039,
+            "seat": 1,
+            "score": [
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

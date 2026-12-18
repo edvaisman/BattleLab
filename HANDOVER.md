@@ -1,5 +1,37 @@
 # BattleLab handover
 
+## Complete command study · 18 December 2026
+
+[Open the full study](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-report.html) or [play the trial](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command.html?setup). Use **Follow a transfer** to see what happened to each unit when the first army plan changed. [The results](benchmarks/v3/chain/freeze/README.md) and [rebuild steps](tools/command-chain/review/README.md#rebuild-the-full-local-report) cover the 5,888 scheduled games, 1,680 interventions and 200 additional direct starts. The simulation remains at `077b17d` and the browser at `fdb4f56`. All 101 records round-trip and rebuild the same report.
+
+Against the scripted hierarchy on Market District the trained pair won 108 of 200 with free openings and 114 with a shared release. Both intervals include parity. Against Fair on separate District starts, allowing transfers gave 141 wins. Replacing every transfer plan gave 128 wins and a draw. The gain of 6.25 percentage points is specific to complete plans and this task. On the first start Lumen 3 and 4 changed commander together. At 165 seconds eight members of Lumen 3 were in D. Lumen 4 never reached it. Try **Win with the plan** and **Loss with the plan** to see two different outcomes after the reassigned formation fell short.
+
+The original asymmetric Ridge and Relay hold setups depended on which army was listed first. Keep those games for replay, exclude them from strength claims and use the separate #141 build to inspect the corrected starts. In 192 of 192 such starts against Fair, the two listings led to the same observed trajectories and finish. Defenders won 78 of the 80 equal Relay games. No network or commander default changes. The profile field still needs moving protection for withdrawing units. Automated desktop and phone-size tests passed. Embedded launch and physical devices remain unverified.
+
+## Loading the two learners together
+
+The command learner now borrows the older PPO functions without keeping its module directory ahead of the command code. Previously a fresh process that imported the learner before the checkpoint checks could pick up the older checkpoint format. All 16 Python checks pass together, including that exact load order. The ledger for 14,400 games and the 56-decision Python comparison agree byte for byte with the original records. The frozen weights are unchanged.
+
+## Nine continuations after the same opening
+
+[The nine completed tests](benchmarks/v3/chain/freeze/README.md#which-level-helped) cover 1,800 games from 100 Market District seeds in each seat. Both trained levels won 143 of 200 against Fair. A trained General with scripted commanders won 144. Fully scripted play won 119. Changing the General helped on both commander types. Neither commander comparison established a gain. Clearing memory changed the orders in 197 games with no clear overall benefit for either condition. Keep both trained actors optional. The ordinary, mixed and first-transfer comparisons are separate and cannot determine the chosen weights.
+
+## Matched commander decisions
+
+[Compare two commanders under the same General](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html#commanders). At 26 seconds both copies protect Square A. One commander orders a sweep and the other secures the near edge. Follow formation 6 fifty seconds later and switch sides. These are complete recorded games from the locked test. The first six examples still use ordinary openings and have playable links. [Rebuild the comparison](tools/command-chain/review/README.md#replay-the-same-general-with-two-kinds-of-commander). Keep this offline observer separate from the production game and training inputs.
+
+## Play the trial and its replay examples
+
+[Trial, Sites version 12](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command.html?setup) and [examples, version 13](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-replays.html) are separate from the five-profile field. Both are owner playtests. [Rebuild the recordings](tools/command-chain/review/README.md) using the original controller pair. Four games use the trained pair on both sides, two the scripted hierarchy on both sides. The action links reproduce the recorded starts. One failed transfer is visible at 2∶11 on District. It earns no arrival credit. The recordings reproduce the selected weights and ordinary scripted comparison.
+
+## Optional command trial alongside the main playtest
+
+Use `VITE_BATTLELAB_TRIAL=command VITE_BUILD_REVISION=$(git rev-parse --short HEAD) pnpm v3:build` for the separate command archive or `node tools/profiles/offline.mjs /tmp/BattleLab-Command-Trial.html --command` for the portable version. The trial opens on Market District with Neural v2 against the rules hierarchy. Choose either army, swap the two controllers, or watch both. Ordinary game builds retain their original defaults. Replays and archived setups retain their recorded selections. The trial has its own local save, templates and branches because both previews use rules revision 12 and different command options. A URL cannot switch save slots. Use `tools/parity/trial-recovery.mjs` with the two package directories to exercise both Continue buttons at one origin. The [browser checks](benchmarks/v3/chain/freeze/portable.txt) reproduced the same outcomes in the web and offline packages. Keep simulation and training inputs pinned to #139 while evaluation runs.
+
+## Two learned command levels · 17 December 2026
+
+The [selected pair and verification](benchmarks/v3/chain/freeze/README.md) branch from #119 at `88b37b4`. Use a command mission and choose **Neural v2 · Commanders**. Preserve the five-profile integration on its own field in #132. Its later sight, scheduling and tactical changes require separate measurement. This pair passed the primary Market District test against Fair. Complete the remaining scripted, isolated actor, memory, transfer and generalization checks before interpreting that as an advantage elsewhere.
+
 ## Neural General · 17 December 2026
 
 [Draft #99](https://github.com/edvaisman/BattleLab/pull/99) is stacked on #91. The first trained actor is opt-in. Preserve Fair as the default and keep V2.1 and legacy games intact. A player can select Neural v1 in Mission → Setup or set one entry of the command game's general pair to `neural-v1`. The actor runs in the same local and Worker game loops. It ranks game plans. It receives the Fair view and the legal alternatives. Keep private observations, opponent internals, future commands, reward calculation and sampling out of the player inference path.
