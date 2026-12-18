@@ -11,6 +11,7 @@ import type { FormationRuntimeState as Group } from '../types.js';
 import { note, type FieldGroup } from './fieldState.js';
 import { distance2, heading, cosine, sine } from './numeric.js';
 import { course } from './course.js';
+import { isCoverWithdrawalEnabled, retreatCoverTarget } from './coverWithdrawal.js';
 import { facingContact } from './line.js';
 import { legal, intentLabel, type Proposal, type Observation, type Intent } from './policy.js';
 import type { MissionState } from './state.js';
@@ -255,6 +256,30 @@ export function planTactic(
       };
       if (melee && legal(o, 'contest'))
         return defend(choose('contest', 'Withdrawal exposed · stand and fight back', front.x, front.z, normal, 48));
+      if (isCoverWithdrawalEnabled(w)) {
+        const step = retreatCoverTarget(w, f, normal);
+        if (legal(o, 'guard')) {
+          return defend(choose(
+            'guard',
+            step?.covered
+              ? 'Withdrawal exposed · back toward cover under shields'
+              : step
+                ? 'Withdrawal exposed · back out of fire under shields'
+                : 'Withdrawal exposed · raise shields under fire',
+            step?.x ?? x, step?.z ?? z, normal, 60,
+          ));
+        }
+        // Keep backing away from danger during panel rest instead of standing still exposed.
+        return defend(choose(
+          'hold',
+          step?.covered
+            ? 'Withdrawal exposed · pull back to cover while shields rest'
+            : step
+              ? 'Withdrawal exposed · pull back while shields rest'
+              : 'Withdrawal exposed · hold while shields rest',
+          step?.x ?? x, step?.z ?? z, normal, 30,
+        ));
+      }
       if (legal(o, 'guard')) {
         const cov = course(w, s, f, a.x, a.z, 'cover');
         const step = cov && distance2(x - cov.x, z - cov.z) > 4 ? cov : null;
