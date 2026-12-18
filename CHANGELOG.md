@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added the recorded commander changes, matched alternatives, direct games against the scripted team and a portable evidence index. The report checks its 7,568 scheduled and intervention games separately from the follow-up and corrected starts. Replays retain their original field versions.
+
 - Fixed the command learner picking the older checkpoint module when running the training and evaluation checks in one process.
 
 - Preserved all nine continuations of the same Market District opening. Compare the army network, field commanders, imitation, untrained actors and memory reset over the same 200 starts each.

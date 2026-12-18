@@ -441,7 +441,8 @@
   .scoreHead,
   .scoreRow {
     grid-template-columns:
-      minmax(144px, 1.7fr) 0.8fr minmax(83px, 1.25fr) minmax(56px, 0.65fr) minmax(104px, 1.16fr)
+      minmax(144px, 1.7fr) 0.8fr minmax(83px, 1.25fr) minmax(56px, 0.65fr)
+      minmax(104px, 1.16fr)
       minmax(98px, 1.06fr) minmax(42px, 0.49fr);
     font-size: 12px;
     gap: 6px;
@@ -745,5 +746,327 @@
   }
   * {
     color: #111 !important;
+  }
+}
+
+#regroup .chooser {
+  margin-block: 20px 4px;
+  align-items: end;
+}
+#movePlan {
+  margin: 20px 0 14px;
+}
+#moveStory .armCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.armCard {
+  display: grid;
+  grid-template-rows: min-content auto min-content 1fr min-content;
+  gap: 5px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px;
+}
+.armCard .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+.armCard strong {
+  font: 1.55rem/1.19 var(--book);
+  margin: 4px 0 6px;
+}
+.armCard > span {
+  color: var(--sub);
+  font-size: 0.86rem;
+}
+.armCard button {
+  margin-top: 10px;
+  justify-self: start;
+}
+.journeyCase {
+  padding-top: 20px;
+}
+.journeyCase h4 {
+  font-size: 1rem;
+  margin: 0 0 12px;
+}
+.journey {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  row-gap: 8px;
+}
+.journey li {
+  position: relative;
+  padding: 14px 10px 4px 0;
+  border-top: 2px solid var(--rule);
+  flex: 1 0 125px;
+}
+.journey li::before {
+  position: absolute;
+  content: '';
+  border-radius: 100%;
+  background: var(--teal);
+  width: 10px;
+  height: 10px;
+  left: 0;
+  top: -6px;
+}
+.journey li:last-child::before {
+  background: var(--brick);
+}
+.journey li > span:last-child {
+  display: block;
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+.faceTick {
+  font: 0.72rem/1 var(--mono);
+  color: var(--sub);
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  #moveStory .armCards {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .armCard {
+    padding: 12px;
+    gap: 2px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: repeat(4, min-content);
+  }
+  .armCard > * {
+    grid-column: 1/-1;
+  }
+  .armCard strong {
+    grid-column: 1;
+    font-size: 1.22rem;
+  }
+  .armCard button {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    font-size: 0.74rem;
+    padding: 7px;
+  }
+  .journey li {
+    flex: 1 0 104px;
+  }
+}
+@media (max-width: 384px) {
+  .armCard {
+    display: flex;
+    flex-direction: column;
+  }
+  .armCard button {
+    margin-top: 6px;
+  }
+}
+.memberBox {
+  border-top: 1px solid var(--rule);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+.memberBox h4 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+.memberBox .token {
+  display: inline-block;
+  min-width: 1.8rem;
+  padding: 3px;
+  background: #eeeae0;
+  color: var(--ink);
+  border-radius: 4px;
+  margin-left: 2px;
+  text-align: center;
+}
+.memberBox .recipient {
+  background: var(--teal);
+  color: white;
+  font-weight: 700;
+}
+.memberBox input {
+  width: 100%;
+  accent-color: var(--teal);
+  margin: 6px 0;
+}
+.frameBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.frameBar button {
+  padding: 8px 10px;
+}
+.frameBar output {
+  font: 600 0.9rem/1.5 var(--mono);
+  margin-left: auto;
+}
+.whoShift {
+  display: grid;
+  gap: 4px;
+  max-width: 25rem;
+  margin-top: 24px;
+}
+.whoShift select {
+  width: 100%;
+  min-width: 0;
+}
+.whoShift select:disabled {
+  opacity: 1;
+  color: var(--ink);
+}
+
+.directTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 18px;
+}
+.directTools label {
+  display: grid;
+  gap: 6px;
+  font-weight: 550;
+  font-size: 14px;
+  color: var(--sub);
+  min-width: 0;
+  max-width: 100%;
+}
+.directTools select {
+  min-width: 0;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+#directGame .finger {
+  overflow-wrap: anywhere;
+}
+
+.trails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: -10px 0 23px;
+  font-size: 14px;
+}
+.trails a {
+  padding: 7px 0;
+  font-weight: 570;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  color: var(--teal);
+}
+#distance {
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  margin: 20px 0;
+}
+#corrected .tableBox td,
+#distance .tableBox td {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 580px) {
+  .trails {
+    margin-top: -4px;
+    line-height: 1.25;
+    gap: 1px 16px;
+  }
+  .trails a {
+    padding: 9px 0;
+  }
+}
+
+/* Keep named comparisons readable on phones. Every number stays next to
+ * its column label even on a narrow screen without horizontal scroll. */
+@media screen and (max-width: 790px) {
+  .tableBox table.stack,
+  .tableBox table.stack tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    text-align: left;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tableBox .stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .tableBox .stack tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .tableBox .stack tbody th:first-child {
+    grid-column: 1 / -1;
+    position: static;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    max-width: none;
+    box-shadow: none;
+    color: var(--teal);
+    background: transparent;
+    font-size: 15px;
+  }
+  .tableBox .stack td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .tableBox .stack td::before {
+    content: attr(data-label);
+    color: var(--sub);
+    display: block;
+    margin-bottom: 3px;
+    font: 560 12px/1.35 var(--mono);
+  }
+  .tableBox .rosters tbody tr,
+  .tableBox .launches tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tableBox .launches tbody th:first-child {
+    grid-column: 1;
+    align-self: center;
+  }
+  .tableBox .launches tbody a {
+    display: inline-block;
+    padding: 7px 0;
+  }
+  .tableBox .rosters td:last-child {
+    grid-column: 1 / -1;
+  }
+  .tableBox .rosters td:last-child::before {
+    display: inline-block;
+    margin: 0 8px 0 0;
+  }
+  .memberBox .token {
+    margin: 1px 2px 1px 0;
+  }
+}
+@media screen and (max-width: 470px) {
+  .tableBox .stack.scores tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media screen and (max-width: 370px) {
+  .tableBox .stack tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

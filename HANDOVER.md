@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Complete command study · 18 December 2026
+
+[Open the full study](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-report.html) or [play the trial](https://battlelab-v3-playtest.edvaisman.chatgpt.site/command.html?setup). Use **Follow a transfer** to see what happened to each unit when the first army plan changed. [The results](benchmarks/v3/chain/freeze/README.md) and [rebuild steps](tools/command-chain/review/README.md#rebuild-the-full-local-report) cover the 5,888 scheduled games, 1,680 interventions and 200 additional direct starts. The simulation remains at `077b17d` and the browser at `fdb4f56`. All 101 records round-trip and rebuild the same report.
+
+Against the scripted hierarchy on Market District the trained pair won 108 of 200 with free openings and 114 with a shared release. Both intervals include parity. Against Fair on separate District starts, allowing transfers gave 141 wins. Replacing every transfer plan gave 128 wins and a draw. The gain of 6.25 percentage points is specific to complete plans and this task. On the first start Lumen 3 and 4 changed commander together. At 165 seconds eight members of Lumen 3 were in D. Lumen 4 never reached it. Try **Win with the plan** and **Loss with the plan** to see two different outcomes after the reassigned formation fell short.
+
+The original asymmetric Ridge and Relay hold setups depended on which army was listed first. Keep those games for replay, exclude them from strength claims and use the separate #141 build to inspect the corrected starts. In 192 of 192 such starts against Fair, the two listings led to the same observed trajectories and finish. Defenders won 78 of the 80 equal Relay games. No network or commander default changes. The profile field still needs moving protection for withdrawing units. Automated desktop and phone-size tests passed. Embedded launch and physical devices remain unverified.
+
 ## Loading the two learners together
 
 The command learner now borrows the older PPO functions without keeping its module directory ahead of the command code. Previously a fresh process that imported the learner before the checkpoint checks could pick up the older checkpoint format. All 16 Python checks pass together, including that exact load order. The ledger for 14,400 games and the 56-decision Python comparison agree byte for byte with the original records. The frozen weights are unchanged.

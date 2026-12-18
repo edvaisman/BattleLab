@@ -50,17 +50,20 @@ def interval(pairs):
     return [values[249], values[9749]]
 
 
-def cases(path):
+def content(path):
     if path.is_file():
-        body = path.read_bytes()
-    else:
-        body = gzip.decompress(Path(str(path)+'.gz').read_bytes())
+        return path.read_bytes()
+    return gzip.decompress(Path(str(path)+'.gz').read_bytes())
+
+
+def cases(path):
+    body = content(path)
     insist(body.endswith(b'\n'), 'Truncated '+path.name)
     return [json.loads(x) for x in body.splitlines()]
 
 
 def load(folder, name):
-    return json.loads((folder/name).read_bytes())
+    return json.loads(content(folder/name))
 
 
 def points(g):
@@ -264,6 +267,7 @@ def substitutions(folder, summary, pin):
     first=32000000
     insist(summary['selected']==pin and summary['first']==first,'Transfer policy')
     records={(x['id'],x['mode']):x for x in summary['studies']}
+    insist(len(records)==len(summary['studies'])==4, 'Transfer schedule')
     counter=0
     shared=defaultdict(set)
     for board,n in [(DISTRICT,100),('peer',40)]:
@@ -318,7 +322,7 @@ def substitutions(folder, summary, pin):
 
 
 def filehash(filename):
-    return sha256(filename.read_bytes()).hexdigest()
+    return sha256(content(filename)).hexdigest()
 
 
 def development(root, selection):

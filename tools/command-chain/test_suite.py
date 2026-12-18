@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from recompute import full_tables, interval, substitutions
+from direct import compare, district
 from series import generate, V1
 from suite import inputs, schedule
 
@@ -29,6 +30,37 @@ class LockedEvaluation(unittest.TestCase):
         # Swapping both seats always keeps these two matches together.
         self.assertEqual(interval([.5]*40),[.5,.5])
         self.assertEqual(interval([0.,.5,1.]),[0.,1.])
+
+    def test_direct_pairs(self):
+        pin = 'a'*64
+        def fixture(opening):
+            jobs = generate(Namespace(plan='primary', candidate='neural-v2', opponent='command-rules'))
+            for job in jobs:
+                job.update(version=1, weights=pin, v1=V1, opening=opening,
+                           games=draw_games(opening=='release'))
+                for g in job['games']:
+                    g.update(first='keep', opposingFirst='keep')
+            return jobs
+        extra = fixture('release')
+        shared = district(extra, pin, 'command-rules', 'release')
+        free = district(fixture('free'), pin, 'command-rules', 'free')
+        reference = [dict(game) for game in shared]
+        # Every pair swaps advantage between the two seats. Pairing should
+        # yield an exact tie, which resampling individual games would miss.
+        for g in shared:
+            g['winner'] = 0
+        result = compare(shared, free, reference)
+        self.assertEqual(result['interval95'], [0,0])
+        self.assertEqual((result['better'], result['worse']), (100,100))
+        self.assertEqual(result['rows'][-1]['seed'], 30000099)
+        reference[47]['common'] = 'wrong'
+        with self.assertRaisesRegex(ValueError, 'Different state'):
+            compare(shared, free, reference)
+        extra[72]['opponent'] = 'fair'
+        with self.assertRaisesRegex(ValueError, 'Unexpected head-to-head'):
+            district(extra, pin, 'command-rules', 'release')
+        with self.assertRaisesRegex(ValueError, 'Expected 100'):
+            district(extra[:35], pin, 'command-rules', 'release')
 
     def test_null_substitutions(self):
         with TemporaryDirectory() as tmp:

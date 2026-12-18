@@ -25,7 +25,14 @@ type Attempt = {
 };
 const title = (p: Proposal) => ('transfers' in p ? p.id + '/' + p.focus : p.id);
 
-function run(job: Contest, seat: ArmyId, policy: Council, condition: Condition) {
+/** The optional read-only observer is for replaying an already scored arm. */
+export function replayShift(
+  job: Contest,
+  seat: ArmyId,
+  policy: Council,
+  condition: Condition,
+  afterStep?: Parameters<typeof match>[4],
+) {
   let before = '',
     suppressed = 0,
     issued = 0;
@@ -63,9 +70,15 @@ function run(job: Contest, seat: ArmyId, policy: Council, condition: Condition) 
       return { ...result, index: other };
     },
   };
-  const game = match({ ...job, candidate: 'both' }, seat, actor, (w) => {
-    if (!attempts.length) before = w.getStateDigest();
-  });
+  const game = match(
+    { ...job, candidate: 'both' },
+    seat,
+    actor,
+    (w) => {
+      if (!attempts.length) before = w.getStateDigest();
+    },
+    afterStep,
+  );
   assert.equal(issued, game.candidate.transfers);
   assert.equal(
     suppressed,
@@ -74,7 +87,7 @@ function run(job: Contest, seat: ArmyId, policy: Council, condition: Condition) 
   return { game, attempts, suppressed };
 }
 
-type Path = ReturnType<typeof run>;
+type Path = ReturnType<typeof replayShift>;
 export type Shift = Row & {
   conditions: { normal: Attempt[]; first: Path; all: Path }[];
 };
@@ -117,9 +130,9 @@ export function changeCommand(job: Contest, actor?: Council) {
   const games: Game[] = [];
   const conditions: Shift['conditions'] = [];
   for (const seat of [0, 1] as const) {
-    const { game, attempts } = run(job, seat, control, 'normal');
-    const first = run(job, seat, control, 'first');
-    const all = run(job, seat, control, 'all');
+    const { game, attempts } = replayShift(job, seat, control, 'normal');
+    const first = replayShift(job, seat, control, 'first');
+    const all = replayShift(job, seat, control, 'all');
     verify(game, attempts, first, all);
     games.push(game);
     conditions.push({ normal: attempts, first, all });

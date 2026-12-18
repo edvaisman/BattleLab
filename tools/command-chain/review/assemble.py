@@ -88,13 +88,17 @@ def page(root, out, replays_only, with_pairs=False):
     css = source('style.css') + (source('scores.css') if report else '')
     if with_pairs:
         css += source('compare.css')
-    js = source('scores.js') if report else ''
+    js = (source('scores.js').replace('/*REGROUP*/', source('regroup.js'))
+          .replace('/*DIRECT*/', source('direct.js'))
+          .replace('/*HOLD_FIELDS*/', source('holds.js'))) if report else ''
     text = template.replace('/*STYLE*/',css).replace('/*SCORES*/',js).replace('/*MAP*/',source('map.js'))
     out.write_text(text.replace('/*DATA*/',raw))
     print(out,out.stat().st_size,len(catalog),'replays')
 
 
 if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError("Keep assertions enabled")
     p=argparse.ArgumentParser()
     p.add_argument('root',type=Path)
     p.add_argument('output',type=Path)

@@ -1,0 +1,113 @@
+[
+  {
+    "id": "v3_district",
+    "opening": "release",
+    "candidate": "neural-v2",
+    "opponent": "command-rules",
+    "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+    "first": 30000000,
+    "pairs": 100,
+    "wins": 114,
+    "draws": 0,
+    "losses": 86,
+    "score": 0.57,
+    "margin": 40.95,
+    "interval95": [
+      0.5,
+      0.64
+    ],
+    "seats": [
+      {
+        "wins": 56,
+        "draws": 0,
+        "losses": 44,
+        "score": 0.56,
+        "margin": 33.72
+      },
+      {
+        "wins": 58,
+        "draws": 0,
+        "losses": 42,
+        "score": 0.58,
+        "margin": 48.18
+      }
+    ],
+    "membership": {
+      "sizes": {
+        "0": 5302,
+        "1": 4642,
+        "2": 4287,
+        "3": 4527,
+        "4": 6629,
+        "5": 12748,
+        "6": 704,
+        "7": 226,
+        "8": 75,
+        "9": 20,
+        "10": 16
+      },
+      "shifts": 620,
+      "alreadyInside": 0,
+      "moved": 615,
+      "enteredFromOutside": 90,
+      "arrived": 85,
+      "arrivedFromOutside": 85,
+      "arrivedBeforeRevision": 35,
+      "leading": 85,
+      "leadingFromOutside": 85,
+      "endedBeforeArrival": 251,
+      "reassignedBeforeArrival": 1,
+      "onReport": 467,
+      "advancedTen": 510
+    },
+    "candidateTotals": {
+      "reviews": 9794,
+      "generalChoices": 6254,
+      "commanderChoices": 8782,
+      "orders": 15300,
+      "releases": 0,
+      "transfers": 620,
+      "reforms": 9638,
+      "routes": 6284,
+      "arrived": 1577,
+      "scoring": 1283
+    },
+    "opponentTotals": {
+      "reviews": 9794,
+      "generalChoices": 6341,
+      "commanderChoices": 8233,
+      "orders": 11065,
+      "releases": 0,
+      "transfers": 959,
+      "reforms": 11205,
+      "routes": 6351,
+      "arrived": 1192,
+      "scoring": 964
+    },
+    "directives": {
+      "protect": 5434,
+      "press": 148,
+      "reinforce": 543,
+      "deploy": 24,
+      "regroup": 105
+    },
+    "tactics": {
+      "sweep": 550,
+      "combine": 3476,
+      "rotate": 683,
+      "near": 1501,
+      "spread": 1819,
+      "continue": 745,
+      "drive": 8
+    },
+    "assignments": {
+      "team/sweep": 3193,
+      "team/paired": 7059,
+      "team/relieve": 683,
+      "team/rest": 683,
+      "team/anchor": 2835,
+      "team/push": 808,
+      "team/secure": 39
+    }
+  }
+]

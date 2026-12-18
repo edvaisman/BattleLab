@@ -113,7 +113,14 @@ try {
           '</th>' +
           r
             .slice(1)
-            .map((x) => '<td>' + x + '</td>')
+            .map(
+              (x, i) =>
+                '<td' +
+                (klass.startsWith('stack') ? ' data-label="' + safe(headers[i + 1]) + '"' : '') +
+                '>' +
+                x +
+                '</td>',
+            )
             .join('') +
           '</tr>',
       )
@@ -205,6 +212,7 @@ try {
       ruleFinding +
       ' The separate trial opens with the trained pair against the rules team. The original game keeps its defaults.</p>',
   );
+  const fairActivity = report.rivals['primary-both'].v3_district;
   const order = [
     'both',
     'rules',
@@ -224,6 +232,15 @@ try {
         .map((key) => compare(arm[key], key === 'both' ? p : ctr[key], 'primary-' + key, key === 'both'))
         .join('') +
       guide +
+      '<p>Fair reviewed the battle ' +
+      num(fairActivity.reviews) +
+      ' times after the shared opening. Its formations accepted ' +
+      num(fairActivity.orders) +
+      ' new orders in ' +
+      num(fairActivity.withNewOrders) +
+      ' games. In the other ' +
+      num(fairActivity.withoutNewOrders) +
+      ', they continued under their existing orders. All 200 games count.</p>' +
       expandable(
         'What changes between rows?',
         '<p>At tick 20 both armies run the published Neural v1. The test verifies the release of every reserve and records the complete state. At the next review on tick 120, the candidate in the row plays against the active deterministic Fair General. Fair plays both sides in the symmetry check. Both perspectives must yield identical worlds on all 100 seeds.</p><p>In the four hierarchy rows at the top, a level without a trained network uses the rules controller over the same legal orders. The untrained and imitation controls use two actors. The memory reset row gives both selected networks zeros for their prior memory at every decision. These extra controls and substitutions run offline.</p>',
@@ -302,7 +319,7 @@ try {
     ),
   );
 
-  const opps = ['fair', 'v1', 'rules'];
+  const opps = ['rules', 'fair', 'v1'];
   choose(
     'opponent',
     opps.map((k) => [k, arm[k]]),
@@ -311,29 +328,69 @@ try {
   function compareOrdinary() {
     const opponent = $('opponent').value;
     const boards = summary.transfer[opponent];
+    const control = report.rivals['transfer-' + opponent];
+    const activity = boards.map((row) => {
+      const s = control[row.id];
+      return [
+        board(row.id),
+        s.withNewOrders + ' / ' + s.games,
+        num(s.orders),
+        num(s.routes),
+        num(s.arrived),
+        num(s.scoring),
+      ];
+    });
     fill(
       'ordinary',
       tablehead +
         boards.map((x) => compare(board(x.id), x, 'transfer-' + opponent)).join('') +
         line(
-          '100 seed pairs per board. Seat scores can differ even on symmetric terrain. Check each side before interpreting the combined score.',
+          '100 paired starts per board. The two sides can score differently even on symmetric terrain. Use each board name to see the games.',
+        ) +
+        '<p>In all ' +
+        num(report.repeatedBells) +
+        ' Four Bells starts, Fair and Neural v1 kept their existing orders. They produced matching order histories and outcomes. Count them as one comparison per layout. The rules hierarchy changed orders in 197 of 200 games on the original and 198 on the mirror.</p>' +
+        expandable(
+          'How often did ' + arm[opponent] + ' change orders?',
+          tbl(
+            ['Opponent on', 'Games with new orders', 'Orders', 'Journeys', 'Arrived', 'Led'],
+            activity,
+            'Orders accepted from ' + arm[opponent],
+          ) +
+            line(
+              'Orders count accepted changes. Journeys count instructions to secure or relieve a post from outside. Arrived requires enough people inside for one second. Led requires holding the lead there for one second under that order. Local combat and movement can still happen without any new orders.',
+            ),
         ),
     );
   }
   $('opponent').onchange = compareOrdinary;
   compareOrdinary();
+  /*DIRECT*/
   const mainFair = [p, ...summary.transfer.fair, ...summary.field.map((x) => x.results[3])];
   const fieldBody = summary.field
     .map((x) => {
       const r = x.results[3];
       return expandable(
-        board(r.id) + ' · ' + wdl(r) + ' · ' + pct(r.score),
+        board(r.id) +
+          (r.id in report.listings.corrected.totals ? ' · listing issue' : '') +
+          ' · ' +
+          wdl(r) +
+          ' · ' +
+          pct(r.score),
         tablehead +
           x.results
             .map((row, i) => compare(arm[fieldArms[i]], row, 'field-' + fieldArms[i], i === 3))
             .join('') +
           tbl(
-            ['Controller', 'Seat 0 W–D–L', 'Seat 1 W–D–L', 'Orders', 'Transfers', 'Arrived*'],
+            [
+              'Controller',
+              'Seat 0 W–D–L',
+              'Seat 1 W–D–L',
+              'Orders',
+              'Transfers',
+              'Arrived*',
+              'Fair changed orders',
+            ],
             x.results.map((s, i) => [
               arm[fieldArms[i]],
               wdl(s.seats[0]),
@@ -341,6 +398,7 @@ try {
               num(s.candidateTotals.orders),
               num(s.membership.shifts),
               num(s.membership.arrivedFromOutside),
+              report.rivals['field-' + fieldArms[i]][r.id].withNewOrders + ' / ' + s.pairs * 2,
             ]),
             'Roles and seats',
           ) +
@@ -387,6 +445,52 @@ try {
       ) +
       '<button class="late" type="button" id="lateOnly">Find transfers in the final second ↓</button>',
   );
+  // Distance is observed when responsibility changes. Remaining time
+  // until the actual finish is known only afterwards.
+  const districtMoves = log
+    .filter((r) => r[0] === 'primary-both')
+    .flatMap((r) => r[17].map((m) => ({ ...m, room: r[5] - m.tick })));
+  const distanceRows = [
+    ['Under 50 m', 0, 50],
+    ['50 to <100 m', 50, 100],
+    ['100 to <150 m', 100, 150],
+    ['150 to <200 m', 150, 200],
+    ['200 m or more', 200, Infinity],
+  ].map(([key, lo, hi]) => {
+    const list = districtMoves.filter((m) => m.startDistance >= lo && m.startDistance < hi);
+    const long = list.filter((m) => m.room >= 1200);
+    return [
+      safe(key),
+      list.length,
+      list.filter((m) => m.moved).length,
+      list.filter((m) => m.entry).length,
+      list.filter((m) => m.arrived).length,
+      long.length,
+      long.filter((m) => m.arrived).length,
+    ];
+  });
+  const distance =
+    '<div id="distance">' +
+    h('How far away was the help?') +
+    '<p>The trained team made 669 transfers in the 200 Market District games with a shared opening. Of 161 transfers starting at least 200 metres from the new square’s centre, none put a person inside while the assignment lasted. Of those, 114 had at least a minute before the battle ended.</p>' +
+    tbl(
+      [
+        'Distance at issue',
+        'Transfers',
+        'Moved',
+        'Entered',
+        'Held 1 s',
+        '≥1 min left',
+        'Held with ≥1 min left',
+      ],
+      distanceRows,
+      'Transfers by starting distance',
+      'stack',
+    ) +
+    line(
+      'Distances are straight lines from each formation’s centre, rounded to a tenth of a metre. A longer route, a fight or a new order can intervene. Some orders provide support from outside. These groups were chosen after looking at results. The distances are descriptive and do not give a cutoff for issuing orders.',
+    ) +
+    '<button class="late" id="farOnly" type="button">Inspect games with a transfer of 200 m or more ↓</button></div>';
   const moveData = mainFair.map((r, i) => {
     const m = r.membership,
       outside = m.shifts - m.alreadyInside;
@@ -473,13 +577,15 @@ try {
   function outcomeText(w, s) {
     return w === 2 ? 'Draw' : w === s ? 'Win' : 'Loss';
   }
+  /*HOLD_FIELDS*/
   fill(
     'mixed',
-    wrap(
-      h('Commanding mixed forces against Fair') +
-        '<p>The Ridge uses 16 swapped pairs. Each other matchup uses 40. The two Relay tasks deliberately differ in army size. Expand a row to see all four combinations and both seats.</p>' +
-        fieldBody,
-    ) +
+    correctedFields() +
+      wrap(
+        h('Original mixed-force results against Fair') +
+          '<p>The Ridge uses 16 swapped pairs. Each other matchup uses 40. The original 5,000-person Ridge and both Relay rows show what failed. Their initial positions changed with the order of the armies in the file. Use the corrected runs above for those fields. North Market passed the first-seed check on both sides. Expand a row to inspect each controller and starting side.</p>' +
+          fieldBody,
+      ) +
       wrap(
         h('Did formations get there?') +
           '<p>Across the ' +
@@ -488,7 +594,7 @@ try {
           num(moves.total) +
           ' direct transfers in ' +
           num(moves.gamesWithShift) +
-          ' games. Some formations were already on the objective at the time of transfer.</p>' +
+          ' games. Some formations were already on the objective at transfer. The totals describe the original runs, including the older Ridge and Relay fields. Read each field separately.</p>' +
           cards([
             ['Started outside', num(moves.fromOutside)],
             ['Held for 1 second', num(moves.arrivedFromOutside)],
@@ -507,6 +613,7 @@ try {
             'Size is the range of nonempty rosters at reviews. Moved requires at least one metre of displacement. The final three columns count only groups with nobody at the objective when transferred. Entered means at least one person got in. Held requires the presence threshold for 20 consecutive ticks. Led also requires leading there for those ticks in a points game. Order revisions count all transfers.',
           ) +
           timing +
+          distance +
           expandable(
             'What is the presence threshold?',
             '<p>We use the lower of the current zone quorum and one fifth of the formation’s initial size rounded up. A new order from the receiving commander at the same post does not end observation. A change of commander or post, becoming unavailable, or the game ending stops observation. The official scoring and victory conditions are unchanged.</p>',
@@ -658,7 +765,7 @@ try {
           'Test of direct transfer proposals',
         ) +
         line(
-          'An extra 1,680 games use fresh seeds. Each score compares a hierarchy to Fair. Both District armies begin with the same reserve release. The peer Relay uses ordinary openings. Better and worse count games in which allowing the transfer plans improved or worsened the result.',
+          'An extra 1,680 games use fresh seeds. Each score compares a hierarchy to Fair. Both District armies begin with the same reserve release. The equal Relay uses the original ordinary opening with the file-order issue described above. It tests changes within a fixed listing and cannot establish strength on the current field. Better and worse compare the complete game outcomes, including all later orders.',
         ) +
         expandable(
           'How the substitution works, including delayed transfers',
@@ -694,7 +801,7 @@ try {
   );
   fill(
     'models',
-    '<p class="sub">Two separately trained recurrent policies have 45,830 inference parameters in all. That is about 8.7 times the size of Neural v1. The simulation still determines each person’s movement and combat.</p>' +
+    '<p class="sub">The General and commander networks trained in the same games with separate optimizers and a shared team reward. Together they use 45,830 parameters in play. That is about 8.7 times the size of Neural v1. The simulation still determines each person’s movement and combat.</p>' +
       '<div class="duo architecture"><div><div class="eyebrow">Army · 32,243 parameters</div>' +
       h('General') +
       '<p>One 40-value recurrent state per army. Choose a mission for a sector or the whole army. Commit reserves, reinforce a thin roster or shift several eligible formations between commands.</p></div>' +
@@ -1035,7 +1142,7 @@ try {
   const query = document.createElement('div');
   query.className = 'findRow';
   query.innerHTML =
-    '<label>Seed <input id="find" type="text" maxlength="10" inputmode="numeric" placeholder="All seeds" autocomplete="off"></label><label>Transfers<select id="shift"><option value="all">Any status</option><option value="some">Changed commanders</option><option value="outside">Arrived from outside</option><option value="miss">Missed after transfer</option><option value="none">None</option><option value="late">v2 vs Fair · under 1 s left</option></select></label><button id="csv" type="button">Save filtered CSV ↓</button><button id="clear" type="button">Clear filters</button>';
+    '<label>Seed <input id="find" type="text" maxlength="10" inputmode="numeric" placeholder="All seeds" autocomplete="off"></label><label>Transfers<select id="shift"><option value="all">Any status</option><option value="some">Changed commanders</option><option value="outside">Arrived from outside</option><option value="miss">Missed after transfer</option><option value="none">None</option><option value="late">v2 vs Fair · under 1 s left</option><option value="far">200 m or more</option></select></label><button id="csv" type="button">Save filtered CSV ↓</button><button id="clear" type="button">Clear filters</button>';
   $('matches').before(query);
   let results = [],
     pg = 0,
@@ -1074,6 +1181,8 @@ try {
       m.from + 1 + ' → ' + (m.to + 1),
       safe(m.assignment),
       m.startInside ? m.startInside + ' inside' : 'Outside',
+      fmt(m.startDistance) + ' m',
+      fmt(m.bestDistance) + ' m',
       fmt((r[5] - m.tick) / 20, 2) + ' s',
       m.moved ?? '—',
       m.arrived ?? '—',
@@ -1116,6 +1225,8 @@ try {
                 'Command',
                 'Method',
                 'At issue',
+                'Distance',
+                'Nearest',
                 'Time left',
                 'Moved',
                 'Held',
@@ -1127,7 +1238,7 @@ try {
               'Transfers in this game',
             ) +
             line(
-              'Moved, held, led and revised are first event ticks. Command numbers refer to the stable local slots on this board.',
+              'Distance and nearest measure the formation centre against the post centre in metres. Moved, held, led and revised are first event ticks. Command numbers refer to the stable local slots on this board.',
             )
           : '') +
         line(
@@ -1255,6 +1366,7 @@ try {
           (f === 'late' &&
             ['primary-both', 'transfer-fair', 'field-both'].includes(r[0]) &&
             r[17].some((m) => !m.startInside && r[5] - m.tick < 20)) ||
+          (f === 'far' && r[17].some((m) => m.startDistance >= 200)) ||
           (f === 'some' && r[10] > 0) ||
           (f === 'none' && !r[10]) ||
           (f === 'outside' && r[17].some((m) => !m.startInside && m.arrived)) ||
@@ -1273,6 +1385,12 @@ try {
     filterLog();
   }
   $('clear').onclick = () => resetLog();
+  $('farOnly').onclick = () => {
+    resetLog('primary-both', 'v3_district');
+    $('shift').value = 'far';
+    filterLog();
+    $('games').scrollIntoView();
+  };
   $('lateOnly').onclick = () => {
     resetLog();
     $('shift').value = 'late';
@@ -1347,6 +1465,7 @@ try {
     $('games').scrollIntoView({ block: 'start' });
   });
   filterLog();
+  /*REGROUP*/
   const base = 'https://github.com/edvaisman/BattleLab/';
   fill(
     'method',
@@ -1355,7 +1474,7 @@ try {
       '</strong> with a 95% interval of ' +
       band(p.effectInterval95, pp) +
       '. Improvement requires the lower bound to exceed zero. All other contrasts are secondary.</p>' +
-      '<p>We resample each seed with both seat assignments together 10,000 times. The same bootstrapped seeds stay together when forming paired differences. The main 5,888 games and 1,680 games testing the transfer option are separate. The primary seeds run from 30000000 to 30000099. Ordinary transfer games reuse those seed numbers across boards. Mixed-force games start at 31000000. Transfer substitutions start at 32000000. Do not pool these games into an overall skill estimate.</p></div>' +
+      '<p>We resample each seed with both seat assignments together 10,000 times. The same bootstrapped seeds stay together when forming paired differences. The main 5,888 games and 1,680 games testing the transfer option are separate. A further 200 direct games against the rules team use the primary opening. These were added after seeing the ordinary scores and stay outside both totals. The primary seeds run from 30000000 to 30000099. Ordinary transfer games reuse those seed numbers across boards. Mixed-force games start at 31000000. Transfer substitutions start at 32000000. Do not pool these games into an overall skill estimate.</p></div>' +
       '<div><h3>Integrity checks</h3><p>Independent formation, capability and order checks from <a href="' +
       base +
       'issues/105">Gemini Neon</a> were run in ' +
@@ -1373,7 +1492,7 @@ try {
       ' games.</p>' +
       '<p>The recorded examples use separate seeds. Their maps reveal both teams for inspection. The models in those same games operate under the game’s ordinary report restrictions. Use <a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/command.html?setup">the command trial</a> for these saved games. See <a href="' +
       base +
-      'pull/139">draft #139</a> for the code.</p></div></div>' +
+      'pull/139">draft #139</a> for the code. For the corrected games below the opening comparison, use the <a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/matchups.html?setup">matchup build</a>. You can also <a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/ridge-orders.html">compare two reinforcement decisions</a> on the 3,000-person Ridge.</p></div></div>' +
       '<div class="proofs"><p>Frozen source <a href="' +
       base +
       'tree/' +
@@ -1387,12 +1506,15 @@ try {
       '</code></p></div>' +
       '<div class="timeLinks"><button type="button" id="resultsFile">Save scores &amp; game records ↓</button><button type="button" id="allGames">View all ' +
       num(log.length) +
-      ' games ↑</button></div>',
+      ' planned games ↑</button></div>',
   );
   $('resultsFile').onclick = () =>
     download(
       'BattleLab-command-results.json',
-      JSON.stringify({ ...report, logFields: [...csvHead.slice(0, 17), 'transferEvents'] }),
+      JSON.stringify({
+        ...report,
+        logFields: [...csvHead.slice(0, 17), 'transferEvents'],
+      }),
       'application/json',
     );
   $('allGames').onclick = () => {

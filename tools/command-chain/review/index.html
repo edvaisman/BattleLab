@@ -12,7 +12,7 @@
 <header><div class="wrap bar">
 <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#09594e" d="M2 7 16 1l14 6-14 6zm0 3 14 6v6L2 16zm28 0-14 6v6l14-6z"/><path fill="#c17243" d="m2 19 14 6 14-6v6l-14 6-14-6z"/></svg>BattleLab <small>V3</small></a>
 <nav class="reportOnly"><a href="#watch">Replay</a><a href="#score">Tests</a><a href="#learning">Training</a><a href="#games">Games</a></nav>
-<a class="external" href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/command.html?setup" target="_blank" rel="noopener">Play the trial ↗</a>
+<a class="external" href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/command.html?setup" target="_blank" rel="noopener">Play the trial <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
 </div></header>
 <main id="top" class="wrap">
 <div class="hero">
@@ -20,6 +20,14 @@
 <h1>The command chain</h1>
 <p class="lede">Follow a formation as it changes commanders. See which order reached it and whether it arrived in time to help. The trial uses one trained General and a separate model for the commanders.</p></div>
 <div class="verdict reportOnly" id="verdict"></div>
+</div>
+<div class="reportOnly trails" role="navigation" aria-label="Jump to a comparison">
+<a href="#direct">Trained vs scripted</a>
+<a href="#distance">Where help fell short</a>
+<a href="#regroup">Follow a transfer</a>
+<a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/?field=profiles-v4&amp;contest=points&amp;mission=v3_contested_ridge&amp;seed=18100002&amp;generals=disciplined-v1.daring-v1&amp;view=map&amp;group=side1_5" target="_blank" rel="noopener">Play Contested Ridge <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/matchups.html?setup" target="_blank" rel="noopener">Trained vs five <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/ridge-orders.html" target="_blank" rel="noopener">Two Ridge decisions <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
 </div>
 <noscript>The offline replay and tables require JavaScript. No connection is needed.</noscript>
 <section id="watch">
@@ -59,7 +67,7 @@
 <div class="below"><p id="note">Choose a dot or a formation to follow it. Playback samples the actual simulation once per second. The map shows both armies. Each controller receives only its own information, public state and delivered reports.</p>
 </div>
 <div class="exportRow">
-<a id="play-start" class="playStart" target="_blank" rel="noopener">Play this battle ↗</a>
+<a id="play-start" class="playStart" target="_blank" rel="noopener">Play this battle <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
 <button type="button" id="save">Save game file ↓</button>
 <button type="button" id="copy">Copy game</button>
 <span id="copyStatus" role="status"></span>
@@ -82,10 +90,12 @@
 </section>
 <section class="chapter" id="boards">
 <div class="eyebrow">02 &nbsp; / &nbsp; Transfer</div>
-<h2>Ordinary games on different fields</h2>
-<p class="sub">Players choose their own openings. Mirrored Four Bells and wooded Long Orchard were kept out of training and selection. All comparisons here are secondary.</p>
+<h2>Playing against other Generals</h2>
+<p class="sub">In the first table, players choose their own openings. Mirrored Four Bells and wooded Long Orchard were kept out of training and selection. All comparisons here are secondary.</p>
 <div class="panel"><div class="flex"><h3>Neural v2 against</h3><select id="opponent" aria-label="Select opponent"></select></div><div id="ordinary"></div></div>
+<div class="panel" id="direct"></div>
 <div id="mixed"></div>
+<div class="panel" id="regroup"></div>
 </section>
 <section class="chapter" id="learning">
 <div class="eyebrow">03 &nbsp; / &nbsp; Training and selection</div>
@@ -98,7 +108,7 @@
 <section class="chapter" id="games">
 <div class="eyebrow">04 &nbsp; / &nbsp; Full results</div>
 <h2>Inspect a game</h2>
-<p class="sub">Each seed has two games, one per starting seat. All scores and margins use the candidate’s perspective. Outcomes come from the game’s official finish.</p>
+<p class="sub">Each seed has two games, one per starting seat. All scores and margins use the candidate’s perspective. Outcomes come from the game’s official finish. The separate <a href="#direct">200-game opening comparison</a> has its own list.</p>
 <div class="panel">
 <div class="chooser">
 <label>Comparison<select id="study"></select></label>
@@ -119,10 +129,10 @@
 </main>
 <footer><div class="wrap">
 <span>BattleLab · Original strategy simulation</span>
-<a href="https://github.com/edvaisman/BattleLab/blob/feat/astra-command-chain/benchmarks/v3/chain/protocol.md">Study plan ↗</a>
-<a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles.html">Five General profiles ↗</a>
-<a href="https://github.com/edvaisman/BattleLab/pull/139">Code and results ↗</a>
-<a href="https://github.com/edvaisman/BattleLab/issues/105">Gemini checks ↗</a>
+<a href="https://github.com/edvaisman/BattleLab/blob/feat/astra-command-chain/benchmarks/v3/chain/protocol.md">Study plan <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles.html#league">Five Generals · 80 games <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<a href="https://github.com/edvaisman/BattleLab/pull/139">Code and results <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
+<a href="https://github.com/edvaisman/BattleLab/issues/105">Gemini checks <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10L10 2M3 2H10V9" fill="none" stroke="currentColor" stroke-width="1.45"/></svg></a>
 <a href="#top">Back to top ↑</a>
 </div></footer>
 <script>
