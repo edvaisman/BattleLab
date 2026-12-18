@@ -7,6 +7,15 @@ import {
   emptyQuiverClearZ,
 } from '../packages/simulation-core/src/v3/emptyQuiverClear.js';
 
+function context(formation: string, contributing = false, zoneZ = 0) {
+  return {
+    formation,
+    contributing,
+    zoneZ,
+    order: { task: 'secure', method: 'push', issuer: { slot: 1, duty: 'press', tactic: 'drive' } },
+  } as const;
+}
+
 function makeBalVsDisc() {
   const cfg = contestedRidge(18100000);
   cfg.mission!.commandRules = FIELD_RULES;
@@ -37,6 +46,56 @@ describe('neon-empty-quiver-clear (opt-in empty-quiver forward-march guard)', ()
     }
     b.step();
     expect(() => enableEmptyQuiverClear(b)).toThrow(/before starting/);
+  });
+
+  it('keeps the selected formation list independent of other worlds and later edits', () => {
+    const enabled = new BattleSimulation(makeBalVsDisc(), false);
+    const disabled = new BattleSimulation(makeBalVsDisc(), false);
+    const ids = ['side0_5'];
+    enableEmptyQuiverClear(enabled, { formations: ids });
+    ids[0] = 'side1_5';
+    enableEmptyQuiverClear(disabled, { formations: [] });
+    expect(isEmptyQuiverClearEnabled(disabled)).toBe(false);
+    const aim = (w: BattleSimulation, id: string) => emptyQuiverClearZ(w, 'bow', 35, 0, 1, 64, context(id));
+    expect(aim(enabled, 'side0_5')).toBe(35);
+    expect(aim(enabled, 'side1_5')).toBe(12);
+    expect(aim(disabled, 'side0_5')).toBe(12);
+    expect(() => enableEmptyQuiverClear(disabled, { formations: ['absent'] })).toThrow(/Unknown formation/);
+  });
+
+  it('tests an opt-in restriction without preventing orders to enter the objective', () => {
+    const w = new BattleSimulation(makeBalVsDisc(), false);
+    enableEmptyQuiverClear(w, { mode: 'contributing' });
+    for (const home of [-1, 1]) {
+      const z = 60 * home;
+      expect(emptyQuiverClearZ(w, 'bow', z, 0, home, 64, context('side0_4'))).toBe(12 * home);
+      expect(emptyQuiverClearZ(w, 'bow', z, 0, home, 64, context('side0_4', true))).toBe(z);
+      expect(emptyQuiverClearZ(w, 'bow', z, 70 * home, home, 64, context('side0_4', true))).toBe(82 * home);
+    }
+  });
+
+  it('separates clearing the objective from entering it on a specific press order', () => {
+    const outside = new BattleSimulation(makeBalVsDisc(), false);
+    const obey = new BattleSimulation(makeBalVsDisc(), false);
+    enableEmptyQuiverClear(outside, { mode: 'outside' });
+    enableEmptyQuiverClear(obey, { mode: 'press-entry' });
+    for (const home of [-1, 1]) {
+      const c = context('side0_4', false, 19);
+      const z = 19 + 60 * home;
+      const target = (w: BattleSimulation) => emptyQuiverClearZ(w, 'bow', z, 19, home, 64, c);
+      expect(target(outside)).toBe(19 + 72 * home);
+      expect(target(obey)).toBe(19 + 12 * home);
+      expect(emptyQuiverClearZ(outside, 'bow', 19 + 74 * home, 19, home, 64, c)).toBe(19 + 74 * home);
+      expect(emptyQuiverClearZ(outside, 'support', z, 19, home, 64, c)).toBe(19 + 12 * home);
+      expect(emptyQuiverClearZ(obey, 'bow', z, 19, home, 64, { ...c, contributing: true })).toBe(z);
+      for (const order of [
+        { ...c.order, method: 'anchor' },
+        { ...c.order, task: 'wing' },
+        { ...c.order, issuer: undefined },
+        { ...c.order, issuer: { ...c.order.issuer, duty: 'protect' } },
+      ] as const)
+        expect(emptyQuiverClearZ(obey, 'bow', z, 19, home, 64, { ...c, order })).toBe(z);
+    }
   });
 
   it('keeps profiles-v8 exact baseline unchanged when opt-in is disabled', async () => {
