@@ -1,5 +1,27 @@
 # BattleLab handover
 
+## Hold missions · simultaneous recovery test · 18 December 2026
+
+The first additional offline control on Equal Relay found a second listing dependency. On 31000000 with Fair attacking, a scripted General and trained commanders, side1_3 re-forms at tick 1224. When listed first it interrupts side0_4 one tick earlier. The defence wins at 224.60 or 239.75 seconds. This is a different team from the dual-network player below.
+
+Keep `profiles-v4` as the default. Explicit `profiles-v6` uses v4 movement and one set of active enemies throughout each recovery step. Both runs now finish at 224.60 s. No additional sight, model change or v5 stationary defence. Run `node --import tsx tools/profiles/rally-order.ts --recovery-race` for the boundary, `field-roles-cli.ts` for the full comparisons and `field-order-links.ts --rally` for the six new player controls. The scripted General plus trained commanders is a diagnostic combination. Never label it as a playable mode.
+
+[See both orders on a common clock](https://battlelab-v3-playtest.edvaisman.chatgpt.site/relay-review.html) and [reproduce all checks](benchmarks/v3/profiles/v6/README.md). The new field now passes 768/768 comparisons. The earlier v4 pair retains its 192/192. Changing the first tactical disagreement in all 40 defences helped 11, hurt 13 and left 16 results unchanged. Preserve both choices. All 80 separate trained-team transfer interventions were idle on Equal Relay. Keep these rows out of model selection. Only the comparison page was added to the private playtest. The player, save keys and the moving-withdrawal task in #140 remain unchanged.
+
+## Recheck the hold missions · 18 December 2026
+
+On [the matchup build](benchmarks/v3/profiles/README.md#does-the-order-of-listing-the-armies-change-the-winner) all 192 starts against Fair reached the same outcome under both orders of listing the armies. Listing the attackers first had previously flipped an Equal Relay win. The original engine and its replays are preserved. This check changes no game code. The older Ridge with outriders and the two Relay setups are strongly biased by starting side. On the 250-rider attacks the starting plan won all 40 games for Fair without a single accepted revision. Treat these as execution checks only.
+
+## Play the frozen team against the five profiles · 17 December 2026
+
+This optional build combines [the five styles](benchmarks/v3/profiles/README.md) with the frozen General and field network from #139. It changes no qualified league game. The trial opens the close Ridge game from the development block with the trained team on A and Balanced on B. Choose a different style or swap Generals to keep the same terrain, armies and seed 8952000. Watch map follows the first reserve of the trained side. Watch 3D and both player roles remain available.
+
+The neutral menu on a versioned field matches the sampler. Trained actors rank it with their own weights. An earlier command game with no field tag still uses the #139 menu. To build this isolated archive use `VITE_BATTLELAB_TRIAL=matchups pnpm v3:build` or `node tools/profiles/offline.mjs /tmp/matchups.html --matchups`. The main game, earlier command trial and this trial keep separate recovery, library, branch and shelf keys.
+
+Run `node --import tsx tools/profiles/matchups.ts` to reproduce all ten [recorded starts](benchmarks/v3/profiles/v4/frozen.json) across both seats. All restored around the 820 review and reproduced the recorded choices, scores, casualties and final state after accounting for the controller names. The trained side lost 111–113 on the default scoreboard and won four of ten overall. These ten games use one seed. They do not support a promotion.
+
+[Compare two actual decisions](https://battlelab-v3-playtest.edvaisman.chatgpt.site/ridge-orders.html) and [play the original games](https://battlelab-v3-playtest.edvaisman.chatgpt.site/matchups.html?setup). Changing one General decision at 41 seconds saved the game against Daring. A similar change against Balanced made a narrow loss worse. See [the same milestone report](benchmarks/v3/profiles/README.md#try-the-frozen-team-on-this-same-field) for all conditions and limits. The next field priority stays with #140.
+
 ## The repaired Ridge and follow-up orders · 17 December 2026
 
 Use the [compact milestone report](benchmarks/v3/profiles/README.md) for the full results, replays, earlier failures and reproduction instructions. The six initial games and 74 additional games share the v4 engine. The Crossing and Banner tests add six. We checked all 86 after recovery on the restored default, 9,808 actual acceptances and all 12 original team permutations. The two browsers exercised each saved setup and the paired profile controls. Nine offline tests cover replacement orders and authority. No learned weights are selected by this league. The separate training and comparison work is in #139.

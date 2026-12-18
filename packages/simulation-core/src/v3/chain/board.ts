@@ -15,7 +15,12 @@ export function chainBoard(
   prior?: CommandState,
 ): Board {
   if (v.vision !== 'fair-reports') throw Error('Command requires the reports view');
-  const mode = w.scenario.mission?.generals?.[v.side];
+  const revision = w.scenario.mission?.commandRules;
+  const selected = w.scenario.mission?.generals?.[v.side];
+  // Match the profile sampler in tools/command-chain/rollout.ts. The neutral
+  // profile builds the shared menu. The trained team ranks it with its own
+  // networks. Untagged command trial replays must keep their original menu.
+  const mode = selected === 'neural-v2' && revision ? 'balanced-v1' : selected;
   const own = v.groups.filter((g) => g.relation === 'own');
   // Stable posts on multi-objective maps. Otherwise use the original frontage
   // to form a few independent commands. Losses never renumber a command.
@@ -75,7 +80,6 @@ export function chainBoard(
   const board: Board = { v, units, sectors, multiple, movable };
   if (isProfile(mode)) {
     board.profile = mode;
-    const revision = w.scenario.mission?.commandRules;
     if (revisedProfileField(revision)) board.fieldRevision = revision;
     // The detached view authorizes this sighting. Never follow its contact
     // back to a target or consult a report still in transit.

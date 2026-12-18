@@ -64,6 +64,86 @@ In [four automated map tests](v4/map-samples.jsonl), 3,000 individually simulate
 
 The optional `tools/profiles/frozen.py` runs one development block with the selected #139 weights on seed 8952000. All five opponents occupy each seat once. It calls the existing sampler and greedy learner evaluation. It cannot train or select weights. The [v4 development block](v4/frozen.json) with `mixed-100` SHA-256 `2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd` took 541 General and 483 commander choices. The pair won four of ten, splitting each matchup except Daring, which won both times. Daring ran up a 120–0 score in one seat. This is a failure to investigate. One seed cannot establish comparative strength. Keep these observations outside the 80-game schedule and sealed benchmarks.
 
+### Try the frozen team on this same field
+
+[Pick the teams](https://battlelab-v3-playtest.edvaisman.chatgpt.site/matchups.html?setup) or [compare the two choices](https://battlelab-v3-playtest.edvaisman.chatgpt.site/ridge-orders.html). The separate owner trial uses [60ecb83](https://github.com/edvaisman/BattleLab/tree/60ecb839edcc24f542005ee74c772e30c014e003). Watch map follows the first reserve of the trained side. Watch 3D, both player roles and saved games remain available. Changing the opponent or swapping sides on the Ridge keeps the ten original starts reproducible.
+
+Both reserves entered at one second in all ten games. In 531 later General decisions with multiple choices, 36 allowed reassignment. The team chose Protect on all 36. The [menus](v4/trained/offers.jsonl.gz) include 56 single transfers and one double transfer. We replayed the **first two games in sampler order**, changing only the first such decision to the highest ranked legal transfer. The [recordings](v4/trained/responses.jsonl.gz) include the common prior state digest, identical legal input and General memory, actual recipients, and each subsequent second. Later orders follow normally. Each change concerns the entire team plan.
+
+| Opponent and trained side | Information delivered | Commander's execution | Original → alternative score for trained side |
+| --- | --- | --- | --- |
+| Daring, B | The right outriders saw contact at 39.85 s, received at 41 s | The right commander took the reserve spears, screened with outriders and advanced heavy cavalry. The spears moved differently at 41.25 s and first entered the circle 0.9 s sooner. | 0–120 → 120–17 |
+| Balanced, A | Pressure on the left at 49 s, delivered at 50 s | At 51 s the left commander took the center spears. Twenty seconds later they had 128 inside the circle versus zero. The trained army lost 122 fewer people but gave up more points. | 111–113 → 108–120 |
+
+These are the on-screen scores with 20 ticks per point. Raw totals stay in the files. A transfer can turn a game either way. This comparison does not justify automatically transferring when the team gets a report.
+
+The [ten player replays](v4/trained/replays.jsonl) restored at ticks 819, 820 or 821. We compared each final world using the sampler's mode and controller labels on a private copy, after verifying the original deployed fingerprints. Every simulation value and choice count matched. Reversing the [order of the armies](v4/trained/rosters.jsonl) preserved normalized motion, orders and results in both examples and six District controls. Those six also matched #139 exactly with their original menus.
+
+[Browser checks](v4/trained/web.jsonl) used Chromium and WebKit in desktop and phone layouts. Both opened and resumed each [separate save](v4/trained/saves.txt) without disturbing the other two builds. The hosted desktop games used Workers. A direct WebKit file launch used the local fallback. Its first test timed out waiting for a Worker. We verified the actual local save against the same simulation. The [comparison checks](v4/trained/reader.txt) cover widths 320–1280. Physical devices and embedded launch remain untested.
+
+Reproduce from this review branch with Node 24 and Python 3. The first four commands emit JSON lines for `replays`, `offers`, `responses` and `rosters` respectively. The viewer reads the committed files, checks the totals and numerical claims, and never injects actions into a live game.
+
+```sh
+node --import tsx tools/profiles/matchups.ts
+node --import tsx tools/profiles/matchup-options.ts
+node --import tsx tools/profiles/matchup-choice.ts
+node --import tsx tools/profiles/matchup-rosters.ts
+python3 -B tools/profiles/decisions.py /tmp/BattleLab-Ridge-Orders.html
+node tools/profiles/decisions-test.mjs /tmp/BattleLab-Ridge-Orders.html /tmp/reader-captures
+```
+
+For the exact playable build use a checkout at `60ecb83`. Build `VITE_BATTLELAB_TRIAL=matchups VITE_BUILD_REVISION=60ecb83 pnpm v3:build` and package the normal static output under `$trial/dist`. Build `node tools/profiles/offline.mjs "$trial/BattleLab-Matchups.html" --matchups` on that same checkout. The portable page SHA-256 is `779e23a075336cdbec22474fdd8cd9d6cf51ed12fed8f361e27586051a740103`. Put it beside the reader for offline launch links. From the current checkout run `node --import tsx tools/parity/matchup-check.mjs "$trial" /tmp/trial-captures --all`. Repeat with `--opposite --review` in place of `--all` for the other side. The three-build check is `node tools/parity/trial-recovery.mjs "$profileDist" "$commandDist" /tmp/saves "$trial/dist"`. Browser executables can be supplied through `CHROMIUM_PATH` and `WEBKIT_PATH`.
+
+### Does the order of listing the armies change the winner?
+
+In the frozen command trial the order of the two army blocks in the file changes the random draws at deployment on the older hold fields. With the trained defenders on Equal Relay, seed 31000000, the defence won at 222.60 s with its own block first. Listing the attackers first gave them the win at 95.15 s. [Play the defenders on the corrected field](https://battlelab-v3-playtest.edvaisman.chatgpt.site/matchups.html?field=profiles-v4&mission=relay&engine=command&generals=fair.neural-v2&opponent=peer&seed=31000000&view=map&group=side1_1) or [swap the controllers](https://battlelab-v3-playtest.edvaisman.chatgpt.site/matchups.html?field=profiles-v4&mission=relay&engine=command&generals=neural-v2.fair&opponent=peer&seed=31000000&view=map&group=side0_1).
+
+With `profiles-v4` and the original trained defenders, both listings gave them the win at 222.75 s. We repeated all 192 starts against Fair on the affected boards, once in each order. The two physical runs for every row in [the results](v4/trained/holds.json) agreed on positions, velocity, condition, observed targets, objective progress, assignments, accepted commands, winner and finish. The check matches formations by ID. The full state digest includes array positions. The new version also changes tactical options. Comparing versions cannot isolate the effect of a single repair.
+
+| Field | Trained side attacking W–D–L | Trained side defending W–D–L | Fair order changes against the trained defence |
+| --- | --- | --- | ---: |
+| Ridge with outriders, 3,000 vs 2,000 | 16–0–0 | 0–0–16 | 32 |
+| Relay, 250 riders vs 40 | 40–0–0 | 0–0–40 | 0 |
+| Equal Relay, 40 vs 40 | 1–0–39 | 39–0–1 | 216 |
+
+In the [40 rider attacks by Fair](v4/trained/holds-stays.jsonl), all 932 reviews retained the opening plan. The engine recorded no unassigned work on 362 reviews and no eligible change on 570. The first rider still entered after 12.35–39 seconds. Peak presence ranged from 102 to 156 people. The trained defenders issued 831 accepted orders but lost all 40 games. On Equal Relay only seeds 31000008 (trained attack) and 31000020 (Fair attack) gave the attackers a win. These results reveal a strong dependence on the starting side. Keep them separate from the five-style league on the symmetric Contested Ridge and its three transfer boards.
+
+[Six launch links](v4/trained/holds.json) round-trip through the shell and reproduce the exact original finish and digest for the corresponding file order. [Twelve browser checks](v4/trained/holds-web.jsonl) verify the start, first orders, selected formation and recovery on the desktop Chromium Worker and phone-size WebKit fallback. Use the unmodified trial from above, a new output directory and Node 24.
+
+```sh
+d=/tmp/battlelab-hold-check
+mkdir "$d"
+for b in peer challenge mixed
+do
+  node --import tsx tools/profiles/field-order.ts "$b" > "$d/$b.jsonl"
+done
+node --import tsx tools/profiles/field-order-links.ts > "$d/links.jsonl"
+python3 -B tools/profiles/field_order.py "$d/links.jsonl" "$d/peer.jsonl" "$d/challenge.jsonl" "$d/mixed.jsonl" > "$d/holds.json"
+node --import tsx tools/profiles/field-order-stays.ts "$d/holds.json" > "$d/holds-stays.jsonl"
+cmp "$d/holds.json" benchmarks/v3/profiles/v4/trained/holds.json
+cmp "$d/holds-stays.jsonl" benchmarks/v3/profiles/v4/trained/holds-stays.jsonl
+node --import tsx tools/parity/matchup-check.mjs "$trial" "$d/browser" --hold-links="$d/links.jsonl"
+```
+
+### Can the same command help and hurt?
+
+[Compare the two defences on a common clock](https://battlelab-v3-playtest.edvaisman.chatgpt.site/relay-review.html). Both have a scripted General and trained commanders against Fair. Before contact the General calls for a push. On every Equal Relay start the first commander chooses to pair two squads at different depths. At the first disagreement with the scripted choice we sent both squads forward in a copy. Both accepted their orders at 1 s. Their centres first moved differently at 2.25 s in all 40 cases. This intervention changes spacing **and** coordination. It leaves the scores and memory calculated for that decision intact. All later decisions remain live.
+
+* On the first loss, 31000003, the attackers held a 15–13 advantage inside at 52.40 s. They captured the objective at 82.35 s with 26 attackers and no eligible defenders inside. In the copy, four attackers faced 13 defenders there at that moment. The defence won at 233.40 s.
+* On the first harmful change, 31000002, the original defence won. The change instead let the attackers sustain control for 30 seconds and win at 83.65 s. Across [the same starts](v6/relay.csv) the change rescued ten losses and one draw and cost 13 wins. Keep both tactical options.
+
+| Equal Relay defence over 40 starts | Wins | Draws | Losses |
+| --- | ---: | ---: | ---: |
+| Scripted General and commanders | 40 | 0 | 0 |
+| Trained General only | 39 | 0 | 1 |
+| Trained commanders only | 24 | 1 | 15 |
+| Both trained | 39 | 0 | 1 |
+| Trained commanders only, first differing choice replaced | 22 | 0 | 18 |
+
+This is an inspection of existing starts. The two hybrid teams are offline controls. The [hold records](v6/fields.json) and [verification procedure](v6/README.md) cover four teams on all three earlier hold boards. They stay separate from the profile league and the frozen training results. Reversing army order on v4 passed 767/768, including all 192 with both networks. On the failed hybrid defence, one group could notice an enemy recovering a tick early. The [explicit recovery test](v6/README.md#simultaneous-recovery) held the active groups fixed within that step. All 768 corrected starts matched across listings. The other 767 retained the same recorded decisions, accepted orders and finishes across versions. The published players keep v4.
+
+On a separate set of 80 Equal Relay starts the trained pair never proposed a direct transfer. For the scripted team, three were eligible and all three defences won under all interventions. This board gives no estimate of the value of the trained General's transfers.
+
 ## A delayed counter-response
 
 [Open the later order](https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles.html#counterplay) on the v4 map. On both ordinary exchange seeds the first Indigo screen at tick 20 made Vermilion protect the left instead of sending a reserve at 720. Both sides received a delayed sighting before they changed their orders. Taking out only the answering mounted screen at 720 made no difference to Indigo’s immediate decision at 820.

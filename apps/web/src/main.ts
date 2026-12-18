@@ -79,7 +79,7 @@ function el<T extends HTMLElement>(id: string): T {
 
 const primary = import.meta.env.MODE === 'candidate' || import.meta.env.VITE_V3_DEFAULT === '1';
 class BattleLabApp {
-  private readonly launcher = new Launcher((game, action, role) => {
+  private readonly launcher = new Launcher((game, action, role, showMap) => {
     this.loadScenario(game, true, undefined, undefined, role);
     if (action === 'edit') {
       this.setEditMode(true);
@@ -94,15 +94,22 @@ class BattleLabApp {
       this.setEditMode(false);
       this.setPlaying(true);
       if (role !== 'watch') this.command.open(true);
+      else if (showMap) {
+        const reserve = game.formations.find(
+          (f) => f.duty === 'reserve' && game.mission?.generals?.[f.armyId] === 'neural-v2',
+        );
+        this.openLiveMap(reserve?.id ?? null);
+      }
     }
   }, downloadTextFile);
   private showMapSides() {
     const pair = this.sim.scenario.mission?.generals;
     const names = el('live-map-sides');
-    names.hidden = !pair?.some(isProfile);
+    names.hidden = !pair?.some((mode) => isProfile(mode) || mode === 'neural-v2');
     if (!names.hidden && pair) {
       names.textContent = pair.map((mode, side) =>
-        (side === 0 ? '● ' : '◆ ') + (isProfile(mode) ? generalLabels[mode].name : this.sim.scenario.armies[side].name)
+        (side === 0 ? '● ' : '◆ ') + (isProfile(mode) ? generalLabels[mode].name :
+          mode === 'neural-v2' ? 'Trained pair' : this.sim.scenario.armies[side].name)
       ).join('   vs   ');
     }
   }

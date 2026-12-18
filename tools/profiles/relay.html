@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>Should both squads push? · Equal Relay · BattleLab</title>
+<style>
+:root{color-scheme:light;--page:#f6f5ef;--paper:#fffefa;--ink:#102e39;--text:#445961;--rule:#cdd5cf;--deep:#0d2e38;--blue:#85e5e8;--red:#ffac6c;--accent:#11615f;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+button,input{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;min-width:0}
+button{border:1px solid var(--rule);background:var(--paper);padding:9px 13px;line-height:1.2;font-weight:650;border-radius:7px;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c2681c;outline-offset:3px}
+button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+button:hover:not([aria-pressed=true],:disabled){color:#0a605c;border-color:#21726f}
+button:disabled{opacity:.45;cursor:default}
+main,header,footer{margin:auto;width:min(1080px,92%)}
+header,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:70px;border-bottom:1px solid var(--rule);font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.6px;font-weight:800}
+.brand svg{width:31px;height:31px}
+.brand b,.small,.tag{font:700 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:1.15px}
+.brand b{color:var(--text);border-left:1px solid #9db1af;padding-left:14px;margin-left:5px}
+header a{font-weight:600}
+.hero{display:grid;grid-template-columns:1fr minmax(235px,28%);align-items:center;gap:32px;margin:23px 0 20px}
+h1,h2,p{margin:0}
+h1,h2{font:600 clamp(38px,5.35vw,64px)/1.05 Georgia,serif;letter-spacing:-.052em}
+h2{font-size:clamp(26px,3.3vw,38px);line-height:1.15;letter-spacing:-.035em}
+.hero>div>p{font-size:clamp(15px,1.67vw,18px);color:var(--text);max-width:66ch;line-height:1.48;margin-top:12px}
+.numbers p{color:var(--text)}.numbers{padding-left:27px;border-left:1px solid #bdcbc4}
+.small{color:var(--accent)}
+.numbers strong{font-size:38px;line-height:1;font-weight:670;letter-spacing:-1.4px;vertical-align:middle}
+.numbers div{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.15;margin-top:8px}
+.numbers div+div{padding-top:7px;border-top:1px solid var(--rule)}
+.numbers span{font-size:14px}
+.menu{display:flex;gap:6px;align-items:stretch}
+.selector{border-top:1px solid var(--rule);padding-top:18px;margin-bottom:12px}
+#caseId{font:600 13px/1.3 var(--mono);text-align:right;color:var(--text)}
+.legend{font-size:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;line-height:1.3}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.leg{background:#bd6320;width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.fold:empty{display:none}.leg.d{background:#10727d;border-radius:1px}
+.leg.t{background:#10727d;border-radius:1px;box-shadow:0 0 0 1px white,0 0 0 2px #10727d}
+#wide{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;color:var(--accent);padding:0 2px;font-size:14px}
+#wide[aria-pressed=true]{background:transparent;color:var(--accent)}
+.panes{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+article{background:#0d2933;color:white;border-radius:12px;overflow:hidden;min-width:0;position:relative}
+.identity,.mapstats{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:15px 20px}
+.identity{border-bottom:1px solid #34515a}
+.identity h3{font-size:21px;font-weight:660;letter-spacing:-.5px;margin:1px 0;line-height:1.2}
+.tag{color:#b8ced0;letter-spacing:1px;font-size:11px}
+.readout{display:flex;gap:16px;text-align:center}
+.readout span{display:block;font-size:12px}
+.readout strong{font-size:27px;line-height:1.05}
+.a{color:var(--red)}
+.b{color:var(--blue)}
+.map{position:relative;background:#113541}
+.map svg{height:clamp(280px,min(34vw,37vh),376px);width:100%;display:block}
+.fold{font:500 12px/1.2 var(--mono);bottom:7px;position:absolute;text-align:center;left:50%;transform:translateX(-50%);width:max-content;padding:2px 6px;border-radius:4px;background:#0d2933da;color:#e0f3ef}
+.mapstats{padding:10px 19px;border-top:1px solid #34515a;font-size:14px;gap:7px}
+.mapstats strong{font-size:15px}
+.mapstats span{color:#d5e4e3;font-size:13px}
+.time{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;margin:13px 0 10px}
+.time output{font:650 18px/1.12 var(--mono);min-width:9ch;text-align:center}
+.time button{font-size:21px;width:44px;line-height:1;padding:0}
+input[type=range]{margin:0;width:100%;height:36px;accent-color:#196661;touch-action:pan-y}
+.jumps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.jumps button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
+.jumps small{font:normal 12px/1.2 var(--mono)}
+#explain{min-height:4.3em;max-width:82ch;margin:17px 0 25px;font-size:17px}
+#explain strong{color:var(--accent)}
+#evidence{border-top:1px solid var(--rule);padding:29px 0 21px;display:grid;grid-template-columns:1.06fr 1fr;gap:40px}
+#evidence p{margin-top:12px;color:var(--text)}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 15px}
+.breakdown b{font-size:30px;line-height:1.2}
+.breakdown span{font-size:14px;display:block}
+#strip{display:grid;gap:4px;grid-template-columns:repeat(20,1fr)}
+#strip i{height:24px;border-radius:3px;background:#94a6a6;position:relative}
+#strip i[data-x=up]{background:#196762}
+#strip i[data-x=down]{background:#b94f22}
+#strip i:after{content:attr(data-mark);inset:0;position:absolute;color:#fff;display:grid;place-items:center;font:700 15px/1 var(--mono)}
+#strip i.current{outline:2px solid #163642;outline-offset:1px}
+#footnote{font-size:14px}
+details{border:1px solid var(--rule);border-radius:8px;padding:13px 18px;margin:0 0 30px;background:#f1f2eb}
+summary{cursor:pointer;font-weight:650}
+details p{font-size:15px;line-height:1.55;margin:12px 0;color:var(--text)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--rule);padding:7px 0;text-align:right}
+th:first-child,td:first-child{text-align:left}
+footer{border-top:1px solid var(--rule);flex-wrap:wrap;padding:24px 0 40px;font-size:14px}
+@media(max-width:800px){
+header{height:56px}.hero{display:block;margin:22px 0 14px}
+.numbers{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:17px;border:0;padding:0}
+.numbers div,.numbers div+div{margin:0;padding:0;gap:9px;border:0}
+.numbers strong{font-size:27px}.numbers .small{font-size:11px;letter-spacing:.6px}
+.jumps button{flex-direction:column;gap:4px;padding:7px 2px;font-size:13px}
+.identity,.mapstats{padding:11px;flex-wrap:wrap}.identity h3{font-size:17px}
+.readout{gap:8px}.readout strong{font-size:23px}.mapstats{font-size:12px}
+.mapstats span{font-size:11px}.mapstats strong{font-size:13px}.tag{font-size:10px;letter-spacing:.6px}
+#evidence{display:block}#evidence article{margin-top:12px}.results{margin-top:22px}
+}
+@media(max-width:630px){
+main,header,footer{width:calc(100% - 28px)}.brand{font-size:16px;gap:6px}.brand svg{width:24px;height:24px}.brand b{font-size:10px;letter-spacing:.25px;padding-left:8px;margin-left:1px}
+header a{font-size:12px}h1{font-size:clamp(29px,8.4vw,39px)}
+.hero{margin:17px 0 14px}.hero>div>p{font-size:14px;line-height:1.42;margin-top:8px}
+.numbers{gap:7px;margin-top:13px}.numbers span{font-size:13px;max-width:69px}.numbers div,.numbers div+div{gap:4px}
+.numbers .small{max-width:82px;letter-spacing:.15px}
+.numbers strong{font-size:25px}
+.selector{display:block;padding-top:12px;margin-bottom:0}.menu button{flex:1;font-size:14px;padding:7px 3px}
+#caseId{font-size:11px;text-align:left;margin:8px 0 1px}
+.legend{font-size:12px;gap:9px}.legend span{gap:4px}.leg{height:8px;width:8px}
+.legend-row{gap:5px}#wide{font-size:12px;flex-shrink:0;min-height:37px}.panes{gap:7px}
+.identity{display:block;padding:10px 9px}.readout{gap:9px;margin-top:10px;justify-content:space-between;text-align:left}
+.readout span{font-size:11px}.readout strong{font-size:22px}
+.identity h3{font-size:17px}
+.map svg{height:calc(46vw + 23px)}
+.fold{font-size:10px;bottom:5px}
+.mapstats{align-items:start;flex-direction:column;gap:2px;padding:7px 9px}
+.time{gap:7px;margin-top:8px}.time output{font-size:14px;min-width:8ch}.time button{width:39px;min-height:40px}
+.jumps{gap:4px}.jumps button{font-size:12px;min-height:46px;line-height:1.12}.jumps small{font-size:10px}
+#explain{font-size:15px;min-height:0;margin:14px 0 22px}
+#evidence{padding-top:19px}#evidence p{font-size:15px}
+details{padding:12px}footer{gap:15px}footer a{display:block}
+}
+@media(max-width:374px){.brand b{display:none}.identity h3{font-size:15px}.identity,.mapstats{padding-left:7px;padding-right:7px}.readout{gap:3px}.readout span{font-size:10px}.tag{font-size:9px}.mapstats strong{font-size:12px}.mapstats span{font-size:10px}.legend{gap:8px}.legend span{font-size:11px}.legend .extra{display:none}.jumps button{font-size:11px}.numbers span{max-width:63px;font-size:12px}.numbers strong{font-size:22px}.menu button{font-size:13px}.numbers .small{max-width:73px;font-size:10px}#strip{gap:3px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M2 2h32v22L18 35 2 24z" fill="#153740"/><path d="M9 10l9 5 9-5m-18 8 9 5 9-5" fill="none" stroke="#92e4df" stroke-width="3.4"/></svg>BattleLab<b>Equal Relay</b></div>
+<a href="#evidence">All 40 results ↓</a></header>
+<main>
+<section class="hero"><div><h1>Should both squads push?</h1>
+<p>A scripted General calls for a push. A trained commander keeps one squad farther back. We replayed each defence with both squads moving forward, then let the commanders choose all later orders.</p></div>
+<aside class="numbers"><p class="small">Defence wins out of 40</p><div><span>Staggered</span><strong>24</strong></div><div><span>Both forward</span><strong>22</strong></div></aside></section>
+<section aria-label="Two orders at the same moment">
+<div class="flex selector"><div class="menu" role="group" aria-label="Choose a starting battle">
+<button id="help" aria-pressed="true">When pushing helped</button>
+<button id="hurt" aria-pressed="false">When pushing hurt</button>
+</div><div id="caseId"></div></div>
+<div class="flex legend-row"><div class="legend"><span><i class="leg"></i>Attackers</span><span><i class="leg d"></i>Defenders</span><span class="extra"><i class="leg t"></i>Two squads</span></div>
+<button id="wide" aria-pressed="false">Wider view</button></div>
+<div class="panes">
+<article id="normal"><div class="identity"><div><div class="tag">Trained choice</div><h3>Staggered</h3></div>
+<div class="readout"><div class="a"><strong></strong><span>Attackers in</span></div><div class="b"><strong></strong><span>Defenders in</span></div></div></div>
+<div class="map"><svg role="img" aria-label="Positions with staggered squads"></svg><div class="fold"></div></div>
+<div class="mapstats"><strong></strong><span></span></div></article>
+<article id="changed"><div class="identity"><div><div class="tag">Changed order</div><h3>Both forward</h3></div>
+<div class="readout"><div class="a"><strong></strong><span>Attackers in</span></div><div class="b"><strong></strong><span>Defenders in</span></div></div></div>
+<div class="map"><svg role="img" aria-label="Positions with both squads advancing"></svg><div class="fold"></div></div>
+<div class="mapstats"><strong></strong><span></span></div></article>
+</div>
+<div class="time"><button aria-label="Previous moment" id="previous">‹</button><input id="time" type="range" min="0" step="1" aria-label="Battle time"><button id="next" aria-label="Next moment">›</button><output id="clock" for="time"></output></div>
+<div class="jumps" role="group" aria-label="Jump to a recorded moment">
+<button id="orders">Orders<small></small></button><button id="move">Movement<small></small></button><button id="take">Takeover<small></small></button><button id="capture">Capture<small></small></button></div>
+<p id="explain" role="status"></p>
+</section>
+<section id="evidence"><div>
+<h2>One order can turn the game either way.</h2>
+<p>Moving both squads forward turned 10 losses and one draw into wins. It also cost the defenders 13 wins. The original choice had 24 wins, one draw and 15 losses. Sending both forward gave 22 wins and 18 losses.</p>
+<p>Neither opening reliably solves the problem. A useful next test is whether the commander moves support when a report shows where the attack is landing.</p>
+</div><div class="results">
+<div class="breakdown"><div><b style="color:#196762">+11</b><span>Improved</span></div><div><b style="color:#ae451d">−13</b><span>Worsened</span></div><div><b>16</b><span>Same result</span></div></div>
+<div id="strip" aria-hidden="true"></div><p id="footnote">Each tile compares one defence. The outlined tile is the battle above. A plus means that sending both squads forward helped. A minus means it hurt. A dot means the same result.</p>
+</div></section>
+<details><summary>What the maps and numbers mean</summary>
+<p>Each side starts with 40 people. The defenders start inside the circle. Attackers need 30 uninterrupted seconds of control. The game checks the minimum number present and requires a lead of more than 10%. The two numbers above each map count eligible people inside the circle. Faint marks show people who cannot currently score. A white outline marks the two squads that received the order.</p>
+<p>Both maps show recorded positions on the same clock until the earlier finish. Times between samples vary. The circle has a radius of 35 metres. Dashed markers show the opening targets for the two squads. Use Wider view to see the approach. The comparison shows both armies after the battle. Commanders could only use their own units and allowed reports.</p>
+<p>Both defences use the same scripted General, trained commanders and computer opponent. At one second, we change the first commander's choice from the paired formation to the direct push. That changes both spacing and coordination. The available orders, scores and memory at that decision match. Both squads accepted their orders on every start. Their centres first moved differently at 2.25 seconds.</p>
+<table><thead><tr><th>Defending team</th><th>Wins</th><th>Draws</th><th>Losses</th></tr></thead><tbody>
+<tr><td>Scripted</td><td>40</td><td>0</td><td>0</td></tr>
+<tr><td>Trained General</td><td>39</td><td>0</td><td>1</td></tr>
+<tr><td>Trained commanders</td><td>24</td><td>1</td><td>15</td></tr>
+<tr><td>Both trained</td><td>39</td><td>0</td><td>1</td></tr>
+</tbody></table>
+<p>These are the same 40 starts against Fair. The team with only trained commanders was the weakest defence here. Both networks together held 39 times. The attack and the defence have different goals, so these numbers say little about other battles.</p>
+<p>We reran each start with the two armies listed in the opposite order. An earlier test caught one team reacting to an enemy's recovery one tick too soon. The corrected experimental field gives both teams the same recovery timing. The examples above show the first original loss and the first win lost after the switch, in order of the starting numbers.</p>
+<p>This is a recorded experiment. The mixed controller is available only in the test tools. The playable matchup below uses both trained networks and keeps its original rules.</p>
+</details>
+<noscript>Enable JavaScript to compare the two recordings.</noscript>
+</main>
+<footer><a id="play" href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/matchups.html?setup">Play with both networks</a><a href="https://battlelab-v3-playtest.edvaisman.chatgpt.site/command-report.html#regroup">See a transfer decision</a><a href="https://github.com/edvaisman/BattleLab/pull/141">Experiment record</a></footer>
+<script id="records" type="application/json">@RECORDS@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('records').textContent);
+const cssSide=['#ffaf70','#84e6e8'];
+const tLabel=t=>(t/20).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1')+' s';
+let row, index, wide=false, moment='take';
+for(const [i,[a,b]] of data.outcomes.entries()){
+ const tile=document.createElement('i'),dir=a===b?'same':b===1?'up':'down';
+ tile.dataset.x=dir;tile.dataset.mark=dir==='same'?'·':dir==='up'?'+':'−';tile.title=String(31000000+i);$('strip').append(tile);
+}
+function map(key){
+ const card=$(key),f=row[key][index],svg=card.querySelector('svg'),side=f.leader;
+ const tags=card.querySelectorAll('.readout strong');tags[0].textContent=f.inside[0];tags[1].textContent=f.inside[1];
+ const top=wide?-1030:-450,bottom=wide?1660:535,half=wide?625:435;
+ svg.setAttribute('viewBox',[-half,top,half*2,bottom-top].join(' '));
+ svg.setAttribute('aria-label',(key==='normal'?'Staggered':'Both forward')+', '+tLabel(f.tick)+', '+f.inside[0]+' attackers and '+f.inside[1]+' defenders count inside');
+ const ring=side===-1?'#a9c6bf':cssSide[side];
+ let html='<defs><pattern id="p'+key+'" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 100V0H100" fill="none" stroke="#b7e4ea" stroke-opacity=".12" stroke-width="2"/></pattern></defs>';
+ html+='<rect x="-3600" y="-1500" width="7200" height="3700" fill="url(#p'+key+')"/>';
+ html+='<circle r="350" fill="'+ring+'" fill-opacity=".07" stroke="'+ring+'" stroke-width="'+(wide?7:4)+'"/><circle r="332" fill="none" opacity=".35" stroke="'+ring+'" stroke-dasharray="4 10" stroke-width="'+(wide?5:2)+'"/>';
+ html+='<path d="M-22 0H22M0-22V22" stroke="#dbf3ea" opacity=".45" stroke-width="3"/>';
+ let missing=0;
+ for(const [id,x,z,state] of f.points){
+  if(z<top||z>bottom||Math.abs(x)>half){missing++;continue}
+  const home=id>=40,featured=home&&id<60,r=wide?16:9.6,tint=cssSide[+home];
+  const tag=' fill="'+tint+'" stroke="'+(featured?'#fff':'#0b2933')+'" stroke-width="'+(wide?3.8:featured?3.2:2)+'" opacity="'+(state?1:.28)+'"/>';
+  html+=home?'<rect x="'+(x-r)+'" y="'+(z-r)+'" width="'+(r*2)+'" height="'+(r*2)+'" rx="3"'+tag:'<circle cx="'+x+'" cy="'+z+'" r="'+(r+1.6)+'"'+tag;
+ }
+ if(f.tick<120){
+  for(const [x,z] of row[key+'Orders'])html+='<circle cx="'+x+'" cy="'+z+'" r="39" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 7"/>';
+ }
+ svg.innerHTML=html;
+ card.querySelector('.fold').textContent=missing?missing+' outside view':'';
+ const captured=f.held>=600&&side===0;
+ card.querySelector('.mapstats strong').textContent=side===1?'Defenders lead':side===-1?'Contested':captured?'Captured':'Attackers lead';
+ card.querySelector('.mapstats strong').style.color=side===-1?'white':cssSide[side];
+ card.querySelector('.mapstats span').textContent='Attack '+(side===0?tLabel(f.held):'0 s')+' / 30 s';
+}
+function tell(t){
+ const help=row.seed===31000003,good=help?'Both forward':'Staggered',bad=help?'Staggered':'Both forward';
+ const win=row[help?'changedEnd':'normalEnd'];
+ if(t<45)return '<strong>One order changes.</strong> The two highlighted squads get separate targets. On the left one stays behind. On the right both head towards the attackers, who approach from below.';
+ if(t<120)return '<strong>The formations separate.</strong> The squad centres start moving differently at 2.25 seconds. The dashed rings mark the two targets in each plan.';
+ if(t<row.takeover)return '<strong>Watch the circle.</strong> The coloured ring shows who leads. The attackers must keep control for 30 seconds. The clock resets if they lose the lead.';
+ if(t===row.takeover)return '<strong>'+bad+' loses control.</strong> The attackers take the lead and start their 30-second count. The defenders still lead in the other replay.';
+ if(t<row.end)return '<strong>The clock is running.</strong> Look at the defenders still able to score inside the circle. Some nearby troops are recovering and cannot count.';
+ return '<strong>'+good+' wins this defence.</strong> The other opening gives up the circle at '+tLabel(row.end)+'. In the winning run, the defenders keep the attackers from taking control and win at '+tLabel(win.tick)+'.';
+}
+function draw(i){
+ index=Math.max(0,Math.min(row.normal.length-1,i));const t=row.normal[index].tick;
+ $('time').value=String(index);$('time').setAttribute('aria-valuetext',tLabel(t));$('clock').textContent=tLabel(t);
+ $('previous').disabled=index===0;$('next').disabled=index===row.normal.length-1;
+ map('normal');map('changed');
+ moment=null;
+ for(const [name,tick] of Object.entries({orders:20,move:100,take:row.takeover,capture:row.end})){
+  $(name).setAttribute('aria-pressed',String(tick===t));$(name).querySelector('small').textContent=tLabel(tick);
+  $(name).onclick=()=>draw(row.normal.findIndex(f=>f.tick===tick));
+  if(tick===t)moment=name;
+ }
+ $('explain').innerHTML=tell(t);
+}
+function choose(n){
+ const previous=moment||'take';row=data.replays[n];
+ $('time').max=String(row.normal.length-1);$('caseId').textContent='40 v 40 · Start '+row.seed;
+ $('help').setAttribute('aria-pressed',String(!n));$('hurt').setAttribute('aria-pressed',String(!!n));
+ [...$('strip').children].forEach((tile,i)=>tile.classList.toggle('current',31000000+i===row.seed));
+ draw(row.normal.findIndex(f=>f.tick===({orders:20,move:100,take:row.takeover,capture:row.end})[previous]));
+}
+$('time').oninput=e=>draw(+e.target.value);
+$('previous').onclick=()=>draw(index-1);$('next').onclick=()=>draw(index+1);
+$('help').onclick=()=>choose(0);$('hurt').onclick=()=>choose(1);
+$('wide').onclick=()=>{wide=!wide;$('wide').setAttribute('aria-pressed',String(wide));$('wide').textContent=wide?'Closer view':'Wider view';draw(index)};
+choose(location.hash==='#hurt'?1:0);
+</script>
+</body>
+</html>

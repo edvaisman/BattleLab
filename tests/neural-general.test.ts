@@ -43,7 +43,7 @@ describe('Neural v1 · reports only', () => {
     expect(parseScenarioJson(serializeScenario(s)).value!.mission!.generals).toEqual(['neural-v1', 'fair']);
     const url = new URL(await missionLink('https://example.test/', s));
     expect((await readLaunch(url))!.mission!.generals).toEqual(['neural-v1', 'fair']);
-    expect(validateScenario({ ...s, mission: { ...s.mission, generals: ['neural-v2', 'fair'] } }).ok).toBe(
+    expect(validateScenario({ ...s, mission: { ...s.mission, generals: ['neural-v999', 'fair'] } }).ok).toBe(
       false,
     );
     expect(validateScenario({ ...s, mission: { ...s.mission, engine: undefined } }).ok).toBe(false);

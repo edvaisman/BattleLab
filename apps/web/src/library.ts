@@ -1,3 +1,4 @@
+import { storageKey } from './storageKey.js';
 import {
   applyDesign,
   designOf,
@@ -11,7 +12,7 @@ import {
   type ScenarioV1,
 } from '@battlelab/scenario-schema';
 
-const key = 'battlelab.library.v1';
+const key = storageKey('battlelab.library.v1');
 export class Library {
   private designs: Design[] = [];
   private list = document.querySelector<HTMLSelectElement>('#library-list')!;

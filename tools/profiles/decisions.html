@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Should the spears move? · BattleLab</title>
+<style>
+:root {color-scheme:light;--paper:#f5f3eb;--ink:#142f30;--muted:#526461;--rule:#cdd3c6;--accent:#07675b;--gold:#f8c778;--dark:#112f31;--blue:#a2caff;--red:#ff9980;font:16px/1.48 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper)}
+nav,main,footer{width:min(1130px,93%);margin:auto}
+nav,.row,.tabs,.control,.tools,.key,.badges{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+nav,.row{justify-content:space-between}
+nav,footer{padding:16px 0;border-bottom:1px solid var(--rule)}
+nav>strong,.kicker,thead,.caps{font:700 .75rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+nav>strong{display:flex;align-items:center;gap:9px;letter-spacing:.16em}
+nav svg{width:21px}
+a{font-weight:650;color:var(--accent);text-underline-offset:4px}
+button,select,.action{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;font-family:inherit;font-size:.9rem;font-weight:650;line-height:1.35;color:inherit;cursor:pointer;border:1px solid #a8b5aa;border-radius:6px;background:transparent}
+.action,button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent);text-decoration:none}
+button[aria-pressed=false]:hover,button:hover:not([aria-pressed=true]){background:#e2e8df}
+.action:hover,button[aria-pressed=true]:hover{background:#005347}
+:focus-visible{outline:3px solid #ae5b13;outline-offset:3px}
+header{margin:29px 0 20px}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(2.05rem,4.5vw,3.55rem)/1.04 Georgia,serif;letter-spacing:-.032em}
+h2{font-size:clamp(1.6rem,3vw,2.15rem)}
+h3{font-size:1rem;margin:0}
+.kicker{color:var(--accent)}
+header>p{font-size:1.03rem;max-width:850px;color:#344b48;margin:12px 0}
+header .row{margin-bottom:9px}
+.tabs{gap:6px}
+.tabs button{min-width:136px}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article {border-radius:11px;overflow:hidden;background:var(--dark);color:#f5f3eb;min-width:0}
+article .row{padding:15px 19px 3px;align-items:baseline;gap:3px}
+article .caps{color:var(--gold);font-size:.68rem}
+article h3{font-size:1.18rem}
+article .score{font-size:1.28rem;line-height:1.3}
+article .meta{font-size:.825rem;color:#c7dcd6;padding:0 19px 7px;min-height:1.55rem}
+article canvas{display:block;width:100%;height:auto;aspect-ratio:500/275}
+article>div.read{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;background:#0b2527;font-size:.91rem;padding:12px 18px}
+.read span{color:#b5ceca}
+.read strong{color:#fff}
+.read .job{display:block;width:100%;color:#fbdb9d}
+.tools{margin:12px 0;justify-content:space-between}
+.control{border-top:1px solid var(--rule);padding:14px 0 6px}
+.control label{width:100%;font-size:.89rem;font-weight:650}
+input[type=range]{flex:1;min-width:90px;margin:0 2px;accent-color:var(--accent);height:40px}
+output{font:700 1.3rem/1.1 ui-monospace,monospace;min-width:90px;letter-spacing:-.06em}
+.key{gap:8px 18px;margin:10px 0;font-size:.84rem;color:var(--muted)}
+.key b{font-size:1rem}.key b:first-child{color:#984530}.key b:nth-child(2){color:#2b5796}
+.key .ring{color:var(--ink)}
+.note{font-size:.9rem;color:var(--muted)}
+select{max-width:100%;min-width:0;background:#fffef8}
+#focus{max-width:330px}
+.jump{gap:6px}
+.jump button{font-size:.83rem;padding-inline:10px}
+.jump button.active{background:#e0e9d9;border-color:var(--accent)}
+#readout{padding:0 0 7px;font-size:.92rem;color:var(--muted)}
+#readout strong{color:var(--ink)}
+.explain{margin:23px 0 36px;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+.explain>div{padding-top:19px}
+.explain p{margin-top:6px;font-size:.94rem;color:#344b48}
+#games{background:#fcfbf6;padding:24px;border:1px solid var(--rule);border-radius:10px}
+#games p{max-width:920px;margin:9px 0 18px}
+table{width:100%;text-align:left;border-collapse:collapse}
+td,th{padding:11px 8px;border-top:1px solid var(--rule)}
+td+td{border-left:1px solid var(--rule)}
+td a{display:inline-block;margin:3px 0;padding:5px 0}
+td small{display:block;color:var(--muted)}
+td.win a{color:var(--accent)}
+td.loss a{color:#874428}
+details{margin:22px 0 15px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details p,footer{color:var(--muted);font-size:.88rem;margin-top:11px}
+details p{max-width:850px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);border-bottom:0;padding:18px 0 36px}
+[hidden]{display:none!important}
+@media(max-width:900px){#focus{max-width:100%}.tools{align-items:stretch}.tools>label{width:100%}.jump{flex:1}.explain{grid-template-columns:1fr;gap:2px}}
+@media(max-width:640px){:root{font-size:15px}nav{padding:9px 0}nav strong span{display:none}button,.action{padding:7px 10px}
+header{margin:21px 0 13px}header .row{gap:13px}header>p{font-size:.96rem}.tabs{width:100%}.tabs button{min-width:0;flex:1}
+.comparison{gap:6px}article{border-radius:7px}article h3{font-size:.96rem;display:block;width:100%;min-height:2.7em}article .score{font-size:1.23rem}
+article .row{padding:10px 9px 3px}article .meta{font-size:.73rem;padding:2px 9px 6px;min-height:2em}
+article>div.read{font-size:.8rem;gap:4px;padding:7px 9px 11px;align-content:start}.read span{width:100%}
+article canvas{aspect-ratio:1/1.1}.read .job{min-height:3em}
+.control{gap:5px}output{min-width:60px;font-size:1.06rem}.control button{min-width:44px;padding:7px 9px}
+.tools{gap:8px;margin:8px 0}.jump{display:grid;grid-template-columns:1fr 1fr}.jump button{padding:6px;font-size:.8rem}
+#focus{width:100%}.key{font-size:.79rem;gap:5px 10px}.key b{font-size:.87rem}
+#games{padding:18px 10px}td,th{padding:10px 5px;font-size:.83rem}th[scope=row]{overflow-wrap:anywhere}thead th{font-size:.68rem;letter-spacing:.035em}td small{font-size:.76rem}.explain{margin-top:17px}#readout{font-size:.84rem}
+}
+#setup::after,#watch::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 4px 1px 8px}
+.control{position:sticky;top:0;background:var(--paper);z-index:2}
+@media(max-width:640px){
+ .viewer{display:flex;flex-direction:column}.viewer .tools{order:2}.viewer .key{order:3}.viewer .note{order:4}
+ .viewer #readout{font-size:.78rem}.viewer .control{padding-top:4px}header>p{margin:8px 0}header{margin:15px 0 10px}
+ article h3{min-height:1.45em}.viewer article .meta{padding-bottom:2px;min-height:1.5em}
+ #games td a{white-space:nowrap}#games .note{margin:0 0 10px}
+ #games th[scope="row"]{overflow-wrap:normal}
+}
+@media(max-width:355px){#games{padding:14px 6px}td,th{font-size:.79rem;padding:8px 3px}article h3{min-height:2.7em}#games thead th{font-size:.63rem}}
+</style></head>
+<body>
+<nav><strong><svg viewBox="0 0 28 34" aria-hidden="true"><path d="M2 6 14 1 26 6V18Q26 26 14 32Q2 26 2 18Z" fill="#8f4135"/><path d="M14 6V26M7 12H21" stroke="#f5da9c" stroke-width="2"/></svg>BattleLab <span> / The Contested Ridge</span></strong><a id="setup" class="action" href="matchups.html?setup">Choose teams</a></nav>
+<main>
+<header>
+<div class="row"><div class="kicker">3,000 troops · Two plans · One shared start</div><div class="tabs" role="group" aria-label="Choose the opponent"><button id="daring" aria-pressed="true">Against Daring</button><button id="balanced" aria-pressed="false">Against Balanced</button></div></div>
+<h1>Should the spears leave the center?</h1>
+<p id="intro"></p><a id="watch" href="matchups.html">Watch the original battle</a>
+</header>
+<section class="viewer" aria-label="Synchronized recordings">
+<div class="control"><button id="play">Play</button><button aria-label="Back five seconds" id="back">−5s</button><input type="range" min="0" max="1" value="0" id="time" aria-label="Battle time"><button aria-label="Forward five seconds" id="next">+5s</button><output id="clock" for="time"></output></div>
+<div class="tools">
+<div id="jumps" class="row jump"></div>
+<select id="focus" aria-label="Follow one formation in both recordings"></select>
+</div>
+<p id="readout"></p>
+<div class="comparison" id="fields"></div>
+<div class="key"><b>● Vermilion</b><b>◆ Indigo</b><span class="ring">◎ Selected formation</span><span>Gold circle · objective</span><span>Dotted line · order destination</span></div>
+<p class="note">Play advances four times faster than the battle clock. Each marker shows a formation’s center. The solid trail covers the last 15 seconds. Both maps use the same scale and show one reading per second. When a game ends, its last reading stays on screen.</p>
+</section>
+<div class="explain"><div><h3>What reached the General</h3><p id="contact"></p></div><div><h3>What the commanders did</h3><p id="action"></p></div><div><h3>What changed</h3><p id="finding"></p></div></div>
+<section id="games">
+<div class="kicker">Five profiles · Both starting sides</div>
+<h2>Play all ten original matchups</h2>
+<p>The trained team won four games. It released both reserves after one second in every game. On 36 later occasions it could move troops between commanders. It chose to protect a position all 36 times. These games share one starting seed, so they cannot rank overall strength.</p>
+<p class="note">The trained team’s score comes first here. Each offer was a chance to reassign troops. Choose a score to open the original game on the map. Press Start to run it.</p>
+<table><thead><tr><th>Opponent</th><th>Trained on A</th><th>Trained on B</th></tr></thead><tbody id="gamesBody"></tbody></table>
+</section>
+<details><summary>How the comparison works</summary>
+<p>The first two games in the existing practice schedule each had a chance to move a formation that was already deployed. We replayed each game twice. The two runs shared the same observations, legal plans and General’s memory at that decision. The first used the trained General’s choice. In the second we selected its highest-ranked legal reassignment once. Every later choice was automatic.</p>
+<p>Both comparisons change the whole plan. Other formations may receive different orders in the same second. You can follow them above. The maps show the complete battle for review. The teams only received their own reports and public objective information.</p>
+<p>The scoreboard shows one point for every 20 steps of control. Intervals of less than a second accumulate before rounding down. The game records the precise totals. These recordings do not alter the model or its training.</p>
+<p id="build"></p><p><a href="https://github.com/edvaisman/BattleLab/pull/141">Source and verification on GitHub</a></p>
+</details>
+</main>
+<footer class="row"><span>BattleLab · Command trial</span><a href="#games">All ten matchups</a></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

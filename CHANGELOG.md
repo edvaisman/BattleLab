@@ -4,6 +4,16 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Compare two recorded 40-on-40 defences at the same instant. The 40 paired results include 13 cases where sending both squads forward cost a win. Verify recovery timing on all four controller combinations. Existing game builds and saves are unchanged.
+
+- Reproduce an order dependence when two groups recover simultaneously. Add an opt-in field where both sides see a re-forming threat on the following recovery step. Preserve the five-profile release and its replays.
+
+- Replayed the three affected hold missions in both army orders, including one former winner reversal. Verified the six corrected player links and the riders’ unchanged attack orders.
+
+- Added two synchronized comparisons of the trained team's first chance to move a deployed formation. Inspect the actual reports, commander orders, paths and final scores. Verified the three independent browser save slots and replay after the relevant orders.
+
+- Combined the frozen General and its commanders with all five styles in an optional matchup build. Keep the same Ridge start when changing sides. Watch a reserve receive orders on the live map or take command. Each playtest retains its saves.
+
 - Added a comparison of orders and movement when only one General changes. Follow all 80 Ridge games and six transfer battles through the replay viewer. The records now separate direct transfers, returns through reserve and arrivals under a later order.
 
 - Restored v4 for new profile battles. A shield line keeps withdrawing at range. The v5 experiment and earlier replays retain their recorded behavior. Added two isolated checks of response range and duration.

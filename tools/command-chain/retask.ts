@@ -1,7 +1,7 @@
 /** Isolate the value of the General's direct-transfer proposals.
  * All three arms use an identical offline adapter and normal unit physics. */
 import assert from 'node:assert/strict';
-import { digestState } from '@battlelab/simulation-core';
+import { type BattleSimulation, digestState } from '@battlelab/simulation-core';
 import type { ArmyId } from '@battlelab/scenario-schema';
 import type { Council, Proposal } from '../../packages/simulation-core/src/v3/chain/review.js';
 import { scripted } from '../../packages/simulation-core/src/v3/chain/review.js';
@@ -9,7 +9,7 @@ import type { Row } from './bench.js';
 import { match, type Game, type Contest } from './duel.js';
 import { difference, summarize, checkPairs } from './results.js';
 
-type Condition = 'normal' | 'first' | 'all';
+export type Condition = 'normal' | 'first' | 'all';
 function direct(option: Proposal) {
   return 'transfers' in option ? option.transfers.filter((t) => t.from >= 0) : [];
 }
@@ -25,7 +25,8 @@ type Attempt = {
 };
 const title = (p: Proposal) => ('transfers' in p ? p.id + '/' + p.focus : p.id);
 
-function run(job: Contest, seat: ArmyId, policy: Council, condition: Condition) {
+/** One independent intervention per world, including each reversed listing. */
+export function transferGate(seat: ArmyId, policy: Council, condition: Condition) {
   let before = '',
     suppressed = 0,
     issued = 0;
@@ -63,15 +64,24 @@ function run(job: Contest, seat: ArmyId, policy: Council, condition: Condition) 
       return { ...result, index: other };
     },
   };
-  const game = match({ ...job, candidate: 'both' }, seat, actor, (w) => {
+  function preReview(w: BattleSimulation) {
     if (!attempts.length) before = w.getStateDigest();
-  });
-  assert.equal(issued, game.candidate.transfers);
-  assert.equal(
-    suppressed,
-    condition === 'normal' ? 0 : condition === 'first' ? Number(!!attempts.length) : attempts.length,
-  );
-  return { game, attempts, suppressed };
+  }
+  function complete(count: number) {
+    assert.equal(issued, count);
+    assert.equal(
+      suppressed,
+      condition === 'normal' ? 0 : condition === 'first' ? Number(!!attempts.length) : attempts.length,
+    );
+    return { attempts, suppressed };
+  }
+  return { actor, preReview, complete };
+}
+
+function run(job: Contest, seat: ArmyId, policy: Council, condition: Condition) {
+  const gate = transferGate(seat, policy, condition);
+  const game = match({ ...job, candidate: 'both' }, seat, gate.actor, gate.preReview);
+  return { game, ...gate.complete(game.candidate.transfers) };
 }
 
 type Path = ReturnType<typeof run>;

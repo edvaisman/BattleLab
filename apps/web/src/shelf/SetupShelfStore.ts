@@ -1,3 +1,4 @@
+import { storageKey } from '../storageKey.js';
 import {
   parseScenarioJson,
   serializeScenario,
@@ -5,7 +6,7 @@ import {
   type ScenarioV1,
 } from '@battlelab/scenario-schema';
 
-export const SHELF_STORAGE_KEY = 'battlelab:setup-shelf:v1';
+export const SHELF_STORAGE_KEY = storageKey('battlelab:setup-shelf:v1');
 export const MAX_SHELF_RECIPES = 40;
 export const MAX_SHELF_BYTES = 1_500_000;
 

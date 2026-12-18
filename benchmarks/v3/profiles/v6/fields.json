@@ -1,0 +1,1140 @@
+{
+  "sha256": "04668e725daffe3104d0e1fe951b7149005059084adb62ac79aef9c4b47ba0d9",
+  "runtime": "276bc76da8cec45e40dca16747d41389a1137699",
+  "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+  "reference": "94caaccf33d6f1fc2eef97e750137ab0601f56b46c5874ed9fd726fc5b5c2150",
+  "previous": {
+    "complete": 767,
+    "invalid": [
+      {
+        "board": "peer",
+        "failed": {
+          "first": {
+            "condition": {
+              "tick": 1264,
+              "unit": "side0_4"
+            },
+            "motion": {
+              "tick": 1225,
+              "unit": "side0_4"
+            },
+            "order": {
+              "tick": 2020,
+              "unit": "side0_2"
+            },
+            "people": {
+              "tick": 1532,
+              "unit": "side1_2"
+            },
+            "result": {
+              "tick": 4492
+            },
+            "sight": {
+              "tick": 1404,
+              "unit": "side1_4"
+            },
+            "team": {
+              "tick": 2020
+            }
+          },
+          "id": "v3_relay",
+          "modes": [
+            "fair",
+            "balanced-v1"
+          ],
+          "result": [
+            {
+              "digest": "fd7ce666a6cd8bec",
+              "tick": 4492,
+              "winner": 1
+            },
+            {
+              "digest": "f52f348aafbea999",
+              "tick": 4795,
+              "winner": 1
+            }
+          ],
+          "reviews": 45,
+          "seed": 31000000,
+          "version": "profiles-v4"
+        },
+        "field": "profiles-v4",
+        "role": "commanders",
+        "seat": 1,
+        "seed": 31000000
+      }
+    ],
+    "seats": {
+      "mixed": {
+        "pair": [
+          {
+            "wdl": [
+              16,
+              0,
+              0
+            ],
+            "accepted": 694,
+            "fair": 143,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              16
+            ],
+            "accepted": 530,
+            "fair": 32,
+            "noFairOrder": 0,
+            "handoffs": 0
+          }
+        ],
+        "general": [
+          {
+            "wdl": [
+              16,
+              0,
+              0
+            ],
+            "accepted": 665,
+            "fair": 140,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              16
+            ],
+            "accepted": 390,
+            "fair": 32,
+            "noFairOrder": 0,
+            "handoffs": 0
+          }
+        ],
+        "commanders": [
+          {
+            "wdl": [
+              16,
+              0,
+              0
+            ],
+            "accepted": 717,
+            "fair": 161,
+            "noFairOrder": 0,
+            "handoffs": 8
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              16
+            ],
+            "accepted": 362,
+            "fair": 32,
+            "noFairOrder": 0,
+            "handoffs": 2
+          }
+        ],
+        "rules": [
+          {
+            "wdl": [
+              16,
+              0,
+              0
+            ],
+            "accepted": 682,
+            "fair": 130,
+            "noFairOrder": 0,
+            "handoffs": 2
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              16
+            ],
+            "accepted": 284,
+            "fair": 32,
+            "noFairOrder": 0,
+            "handoffs": 0
+          }
+        ]
+      },
+      "challenge": {
+        "pair": [
+          {
+            "wdl": [
+              40,
+              0,
+              0
+            ],
+            "accepted": 548,
+            "fair": 232,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 831,
+            "fair": 0,
+            "noFairOrder": 40,
+            "handoffs": 0
+          }
+        ],
+        "general": [
+          {
+            "wdl": [
+              40,
+              0,
+              0
+            ],
+            "accepted": 560,
+            "fair": 246,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 721,
+            "fair": 0,
+            "noFairOrder": 40,
+            "handoffs": 0
+          }
+        ],
+        "commanders": [
+          {
+            "wdl": [
+              40,
+              0,
+              0
+            ],
+            "accepted": 458,
+            "fair": 230,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 647,
+            "fair": 0,
+            "noFairOrder": 40,
+            "handoffs": 0
+          }
+        ],
+        "rules": [
+          {
+            "wdl": [
+              40,
+              0,
+              0
+            ],
+            "accepted": 471,
+            "fair": 228,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 444,
+            "fair": 0,
+            "noFairOrder": 40,
+            "handoffs": 0
+          }
+        ]
+      },
+      "peer": {
+        "pair": [
+          {
+            "wdl": [
+              1,
+              0,
+              39
+            ],
+            "accepted": 493,
+            "fair": 414,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              39,
+              0,
+              1
+            ],
+            "accepted": 1660,
+            "fair": 216,
+            "noFairOrder": 0,
+            "handoffs": 0
+          }
+        ],
+        "general": [
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 379,
+            "fair": 436,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              39,
+              0,
+              1
+            ],
+            "accepted": 1470,
+            "fair": 226,
+            "noFairOrder": 0,
+            "handoffs": 0
+          }
+        ],
+        "commanders": [
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 413,
+            "fair": 418,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          null
+        ],
+        "rules": [
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 324,
+            "fair": 467,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              40,
+              0,
+              0
+            ],
+            "accepted": 536,
+            "fair": 193,
+            "noFairOrder": 0,
+            "handoffs": 1
+          }
+        ]
+      }
+    },
+    "directPlans": {
+      "pair": {
+        "arms": {
+          "normal": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 500,
+              "fair": 445,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                37,
+                0,
+                3
+              ],
+              "accepted": 1674,
+              "fair": 198,
+              "noFairOrder": 0,
+              "handoffs": 0
+            }
+          ],
+          "first": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 500,
+              "fair": 445,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                37,
+                0,
+                3
+              ],
+              "accepted": 1674,
+              "fair": 198,
+              "noFairOrder": 0,
+              "handoffs": 0
+            }
+          ],
+          "all": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 500,
+              "fair": 445,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                37,
+                0,
+                3
+              ],
+              "accepted": 1674,
+              "fair": 198,
+              "noFairOrder": 0,
+              "handoffs": 0
+            }
+          ]
+        },
+        "eligible": [],
+        "unchanged": 80,
+        "invalid": []
+      },
+      "rules": {
+        "arms": {
+          "normal": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 319,
+              "fair": 460,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                40,
+                0,
+                0
+              ],
+              "accepted": 572,
+              "fair": 189,
+              "noFairOrder": 0,
+              "handoffs": 3
+            }
+          ],
+          "first": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 319,
+              "fair": 460,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                40,
+                0,
+                0
+              ],
+              "accepted": 568,
+              "fair": 189,
+              "noFairOrder": 0,
+              "handoffs": 3
+            }
+          ],
+          "all": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 319,
+              "fair": 460,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                40,
+                0,
+                0
+              ],
+              "accepted": 563,
+              "fair": 189,
+              "noFairOrder": 0,
+              "handoffs": 0
+            }
+          ]
+        },
+        "eligible": [
+          {
+            "seed": 32000019,
+            "seat": 1,
+            "winners": [
+              1,
+              1,
+              1
+            ],
+            "transfers": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 32000022,
+            "seat": 1,
+            "winners": [
+              1,
+              1,
+              1
+            ],
+            "transfers": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 32000025,
+            "seat": 1,
+            "winners": [
+              1,
+              1,
+              1
+            ],
+            "transfers": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "unchanged": 77,
+        "invalid": []
+      }
+    }
+  },
+  "recovery": {
+    "complete": 768,
+    "invalid": [],
+    "seats": {
+      "mixed": {
+        "pair": [
+          {
+            "wdl": [
+              16,
+              0,
+              0
+            ],
+            "accepted": 694,
+            "fair": 143,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              16
+            ],
+            "accepted": 530,
+            "fair": 32,
+            "noFairOrder": 0,
+            "handoffs": 0
+          }
+        ],
+        "general": [
+          {
+            "wdl": [
+              16,
+              0,
+              0
+            ],
+            "accepted": 665,
+            "fair": 140,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              16
+            ],
+            "accepted": 390,
+            "fair": 32,
+            "noFairOrder": 0,
+            "handoffs": 0
+          }
+        ],
+        "commanders": [
+          {
+            "wdl": [
+              16,
+              0,
+              0
+            ],
+            "accepted": 717,
+            "fair": 161,
+            "noFairOrder": 0,
+            "handoffs": 8
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              16
+            ],
+            "accepted": 362,
+            "fair": 32,
+            "noFairOrder": 0,
+            "handoffs": 2
+          }
+        ],
+        "rules": [
+          {
+            "wdl": [
+              16,
+              0,
+              0
+            ],
+            "accepted": 682,
+            "fair": 130,
+            "noFairOrder": 0,
+            "handoffs": 2
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              16
+            ],
+            "accepted": 284,
+            "fair": 32,
+            "noFairOrder": 0,
+            "handoffs": 0
+          }
+        ]
+      },
+      "challenge": {
+        "pair": [
+          {
+            "wdl": [
+              40,
+              0,
+              0
+            ],
+            "accepted": 548,
+            "fair": 232,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 831,
+            "fair": 0,
+            "noFairOrder": 40,
+            "handoffs": 0
+          }
+        ],
+        "general": [
+          {
+            "wdl": [
+              40,
+              0,
+              0
+            ],
+            "accepted": 560,
+            "fair": 246,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 721,
+            "fair": 0,
+            "noFairOrder": 40,
+            "handoffs": 0
+          }
+        ],
+        "commanders": [
+          {
+            "wdl": [
+              40,
+              0,
+              0
+            ],
+            "accepted": 458,
+            "fair": 230,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 647,
+            "fair": 0,
+            "noFairOrder": 40,
+            "handoffs": 0
+          }
+        ],
+        "rules": [
+          {
+            "wdl": [
+              40,
+              0,
+              0
+            ],
+            "accepted": 471,
+            "fair": 228,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 444,
+            "fair": 0,
+            "noFairOrder": 40,
+            "handoffs": 0
+          }
+        ]
+      },
+      "peer": {
+        "pair": [
+          {
+            "wdl": [
+              1,
+              0,
+              39
+            ],
+            "accepted": 493,
+            "fair": 414,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              39,
+              0,
+              1
+            ],
+            "accepted": 1660,
+            "fair": 216,
+            "noFairOrder": 0,
+            "handoffs": 0
+          }
+        ],
+        "general": [
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 379,
+            "fair": 436,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              39,
+              0,
+              1
+            ],
+            "accepted": 1470,
+            "fair": 226,
+            "noFairOrder": 0,
+            "handoffs": 0
+          }
+        ],
+        "commanders": [
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 413,
+            "fair": 418,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              24,
+              1,
+              15
+            ],
+            "accepted": 559,
+            "fair": 333,
+            "noFairOrder": 0,
+            "handoffs": 0
+          }
+        ],
+        "rules": [
+          {
+            "wdl": [
+              0,
+              0,
+              40
+            ],
+            "accepted": 324,
+            "fair": 467,
+            "noFairOrder": 0,
+            "handoffs": 0
+          },
+          {
+            "wdl": [
+              40,
+              0,
+              0
+            ],
+            "accepted": 536,
+            "fair": 193,
+            "noFairOrder": 0,
+            "handoffs": 1
+          }
+        ]
+      }
+    },
+    "directPlans": {
+      "pair": {
+        "arms": {
+          "normal": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 500,
+              "fair": 445,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                37,
+                0,
+                3
+              ],
+              "accepted": 1674,
+              "fair": 198,
+              "noFairOrder": 0,
+              "handoffs": 0
+            }
+          ],
+          "first": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 500,
+              "fair": 445,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                37,
+                0,
+                3
+              ],
+              "accepted": 1674,
+              "fair": 198,
+              "noFairOrder": 0,
+              "handoffs": 0
+            }
+          ],
+          "all": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 500,
+              "fair": 445,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                37,
+                0,
+                3
+              ],
+              "accepted": 1674,
+              "fair": 198,
+              "noFairOrder": 0,
+              "handoffs": 0
+            }
+          ]
+        },
+        "eligible": [],
+        "unchanged": 80,
+        "invalid": []
+      },
+      "rules": {
+        "arms": {
+          "normal": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 319,
+              "fair": 460,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                40,
+                0,
+                0
+              ],
+              "accepted": 572,
+              "fair": 189,
+              "noFairOrder": 0,
+              "handoffs": 3
+            }
+          ],
+          "first": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 319,
+              "fair": 460,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                40,
+                0,
+                0
+              ],
+              "accepted": 568,
+              "fair": 189,
+              "noFairOrder": 0,
+              "handoffs": 3
+            }
+          ],
+          "all": [
+            {
+              "wdl": [
+                0,
+                0,
+                40
+              ],
+              "accepted": 319,
+              "fair": 460,
+              "noFairOrder": 0,
+              "handoffs": 0
+            },
+            {
+              "wdl": [
+                40,
+                0,
+                0
+              ],
+              "accepted": 563,
+              "fair": 189,
+              "noFairOrder": 0,
+              "handoffs": 0
+            }
+          ]
+        },
+        "eligible": [
+          {
+            "seed": 32000019,
+            "seat": 1,
+            "winners": [
+              1,
+              1,
+              1
+            ],
+            "transfers": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 32000022,
+            "seat": 1,
+            "winners": [
+              1,
+              1,
+              1
+            ],
+            "transfers": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "seed": 32000025,
+            "seat": 1,
+            "winners": [
+              1,
+              1,
+              1
+            ],
+            "transfers": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "unchanged": 77,
+        "invalid": []
+      }
+    }
+  },
+  "planComparisons": 480,
+  "changesOnPlanComparisons": [],
+  "maps": [
+    31000003,
+    31000002
+  ],
+  "changesOnComparableStarts": [],
+  "firstCommander": {
+    "flips": [
+      [
+        0,
+        0,
+        5
+      ],
+      [
+        0,
+        1,
+        10
+      ],
+      [
+        1,
+        0,
+        13
+      ],
+      [
+        1,
+        1,
+        11
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "improved": [
+      31000003,
+      31000004,
+      31000008,
+      31000011,
+      31000013,
+      31000015,
+      31000021,
+      31000023,
+      31000030,
+      31000034,
+      31000039
+    ],
+    "worse": [
+      31000002,
+      31000009,
+      31000010,
+      31000017,
+      31000018,
+      31000019,
+      31000020,
+      31000026,
+      31000027,
+      31000029,
+      31000032,
+      31000033,
+      31000037
+    ],
+    "choices": [
+      [
+        20,
+        0,
+        "combine",
+        "drive",
+        40
+      ]
+    ],
+    "firstMotion": [
+      [
+        45,
+        40
+      ]
+    ],
+    "unchanged": 0
+  }
+}

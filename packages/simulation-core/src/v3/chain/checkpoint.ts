@@ -1,6 +1,8 @@
 import type { SideGeneralMemory } from '../armyGeneral.js';
 import type { MissionState } from '../state.js';
 import { directives, tactics, methods, type CommandMode } from './types.js';
+import { policyFor } from './controller.js';
+import { ARMY, COMMAND } from './network.js';
 import { scripted } from './review.js';
 
 export function compatibleCommand(
@@ -36,9 +38,12 @@ export function compatibleCommand(
         );
       })
     );
-  if (mem.neuralFallback !== undefined) return false;
+  const policy = policyFor(mode),
+    learned = policy !== scripted;
+  if (mem.neuralFallback !== (mode === 'neural-v2' ? !learned : undefined)) return false;
   function validState(
     record: { updates: number; choices: number; memory?: number[]; score: number; runnerUp: number },
+    size: number,
   ) {
     const { updates, choices, memory, score, runnerUp } = record;
     if (
@@ -52,7 +57,12 @@ export function compatibleCommand(
       !Number.isFinite(runnerUp)
     )
       return false;
-    return memory === undefined;
+    if (!learned || !updates) return memory === undefined;
+    return (
+      Array.isArray(memory) &&
+      memory.length === size &&
+      memory.every((x) => Number.isFinite(x) && Math.abs(x) <= 1 && Math.round(x * 1e6) / 1e6 === x)
+    );
   }
   const chain = mem.chain;
   const count =
@@ -63,7 +73,7 @@ export function compatibleCommand(
     mem.mode !== mode ||
     mem.lastReviewTick !== 20 + 100 * Math.floor((tick - 20) / 100) ||
     mem.reviewCount !== 1 + Math.floor((tick - 20) / 100) ||
-    chain.fingerprint !== scripted.fingerprint ||
+    chain.fingerprint !== policy.fingerprint ||
     !Array.isArray(chain.commanders) ||
     chain.commanders.length !== count ||
     !Array.isArray(chain.reserves) ||
@@ -73,7 +83,7 @@ export function compatibleCommand(
     !Array.isArray(chain.transfers) ||
     !directives.includes(chain.directive) ||
     mem.planId !== chain.directive ||
-    !validState(chain) ||
+    !validState(chain, ARMY) ||
     !Array.isArray(mem.recipients) ||
     !Number.isSafeInteger(chain.changes) ||
     chain.changes < 0 ||
@@ -104,7 +114,7 @@ export function compatibleCommand(
       !tactics.includes(c.tactic) ||
       c.post !== (s.score.zones.length > 1 ? i : 0) ||
       c.duty !== (chain.focus === -1 || chain.focus === i ? chain.directive : 'continue') ||
-      !validState(c) ||
+      !validState(c, COMMAND) ||
       !Number.isSafeInteger(c.accepted) ||
       c.accepted < 0 ||
       c.accepted > c.members.length
