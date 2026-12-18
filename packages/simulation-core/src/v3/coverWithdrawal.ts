@@ -1,7 +1,8 @@
+import { SurfaceType } from '@battlelab/terrain';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
 import { cosine, distance2, sine } from './numeric.js';
-import { enableForStudy, fieldEnabled } from './fieldSuite.js';
+import { enableForStudy, fieldEnabled, protectCrossings } from './fieldSuite.js';
 
 export function enableCoverWithdrawal(w: BattleSimulation): void {
   enableForStudy(w, 'coverWithdrawal');
@@ -12,8 +13,10 @@ export function isCoverWithdrawalEnabled(w: BattleSimulation): boolean {
 }
 
 /** Pick a feasible retreat step away from the observed contact normal,
- * preferring nearby public forest cover and avoiding barriers and friendly
- * crowding. Uses only own geometry, public terrain, and friendly footprints. */
+ * preferring nearby public forest cover and avoiding barriers, water, and
+ * friendly crowding. On narrow river bridges or fords, hold the crossing in
+ * place so that the line stays on the causeway.
+ * Uses only own geometry, public terrain, and friendly footprints. */
 export function retreatCoverTarget(
   w: BattleSimulation,
   f: Group,
@@ -22,6 +25,16 @@ export function retreatCoverTarget(
   const x = f.centroidX,
     z = f.centroidZ,
     t = w.terrain;
+  const protectedRiver = t.hasRiver && protectCrossings(w);
+  const hereSurface = protectedRiver ? t.getSurfaceAt(x, z) : undefined;
+  if (
+    hereSurface === SurfaceType.BRIDGE ||
+    hereSurface === SurfaceType.SHALLOW_WATER ||
+    hereSurface === SurfaceType.DEEP_WATER
+  ) {
+    return null;
+  }
+
   const ax = -sine(normal),
     az = -cosine(normal);
   const step = Math.max(8, Math.min(14, f.depth * 0.9));
@@ -42,6 +55,11 @@ export function retreatCoverTarget(
       t.barrierTime(x, z, cx, cz, clearRadius) !== Infinity
     )
       continue;
+
+    const targetSurface = protectedRiver ? t.getSurfaceAt(cx, cz) : undefined;
+    if (targetSurface === SurfaceType.DEEP_WATER || targetSurface === SurfaceType.SHALLOW_WATER) {
+      continue;
+    }
 
     let crowd = 0;
     for (const ally of w.formations) {

@@ -1,4 +1,4 @@
-import { FIELD_RULES, isProfileRules, usesGuardRecovery, usesLocalRelief, usesLocalDefence } from '@battlelab/scenario-schema';
+import { usesFieldTactics, isProfileRules, usesGuardRecovery, usesLocalRelief, usesLocalDefence } from '@battlelab/scenario-schema';
 import { controlWindow, inZone, townQuorum, wardNames } from './objective.js';
 import { screen } from './support.js';
 import { turnLeg } from './turn.js';
@@ -156,7 +156,7 @@ export function planTactic(
   if (g.intent === 'recover' && ongoing() && !v.urgent) return persist();
 
   const localRelief = usesLocalRelief(m.commandRules);
-  const shieldLine = usesLocalDefence(m.commandRules) && e.panel && !p.rider && !p.stock;
+  const shieldLine = (usesLocalDefence(m.commandRules) || isCoverWithdrawalEnabled(w)) && e.panel && !p.rider && !p.stock;
   // A relief is a handshake. Keep covering until someone actually arrives.
   if (a.task === 'rally' && (linked || (a.issuer && v.handedOver)) && (!v.urgent || (profileRules && !v.handedOver))) {
     const atReliefPoint=linked&&distance2(partner.centroidX-s.groups[a.partner].goalX,partner.centroidZ-s.groups[a.partner].goalZ)<8;
@@ -279,7 +279,7 @@ export function planTactic(
         // movement leg for a safe step during panel rest on the new field.
         // Retain the original hold for the historical withdrawal experiment.
         return defend(choose(
-          step && m.commandRules === FIELD_RULES ? 'join' : 'hold',
+          step && usesFieldTactics(m.commandRules) ? 'join' : 'hold',
           step?.covered
             ? 'Withdrawal exposed · pull back to cover while shields rest'
             : step

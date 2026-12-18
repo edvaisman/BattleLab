@@ -270,7 +270,8 @@ async function inspect(engine, browser, mobile, offline, hold) {
     assert.equal(saved.scenario.mission.commandRules, release ? FIELD_RULES : (hold?.field ?? PROFILE_RULES));
     assert.deepEqual(saved.scenario.mission.generals, opts);
     const mem = saved.snapshot.mission.generalDecision.sides[side];
-    assert.equal(mem.neuralFallback, false);
+    // Profiles have no neural fallback flag. A trained team must explicitly keep its network.
+    assert.equal(mem.neuralFallback, opts[side] === 'neural-v2' ? false : undefined);
     if (!hold && opts[side] === 'neural-v2') {
       assert.equal(mem.chain.memory.length, 40);
       assert.ok(mem.chain.commanders.some((c) => c.memory?.length === 24));

@@ -2,11 +2,12 @@
  * (Moving-Cover Withdrawal + Guard-Contest Discipline + Footprint-Aware Relief
  * Handover + Heavy Cavalry 30m Break-Clear + Flank Turn).
  * The default uses production rules on fresh and resumed worlds. "supplied"
- * retains the old combined experiment, whose cover branch was unreachable.
+ * repeats the c85244d combined experiment with its corrected cover selection.
+ * "first" selects the first playable version of the field rules, before bridge protection.
  * Runs symmetric 20-game 5-profile league (all 10 pairings x both sides) plus
  * all 6 transfer scenarios (Mixed Crossing, 40 vs 250, 40 vs 1,000). */
 import assert from 'node:assert/strict';
-import { FIELD_RULES, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { FIELD_RULES, FIRST_FIELD, type ScenarioV1 } from '@battlelab/scenario-schema';
 import { FieldMovement } from '../profiles/fieldMovement.js';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { enableFieldSuite } from '../../packages/simulation-core/src/v3/fieldSuite.js';
@@ -39,8 +40,8 @@ interface RunMetrics {
 
 function runSim(game: ScenarioV1, optIn: boolean, checkRestart: boolean): RunMetrics {
   const cfg = structuredClone(game);
-  const release = optIn && preset === 'release';
-  cfg.mission!.commandRules = release ? FIELD_RULES : 'profiles-v4';
+  const release = optIn && (preset === 'release' || preset === 'first');
+  cfg.mission!.commandRules = release ? (preset === 'first' ? FIRST_FIELD : FIELD_RULES) : 'profiles-v4';
   const movement = new FieldMovement();
   function create() {
     const w = new BattleSimulation(structuredClone(cfg), false);
@@ -178,7 +179,7 @@ const mode = process.argv[2] ?? 'league20';
 const shard = Number(process.argv[3] ?? 0);
 const totalShards = Number(process.argv[4] ?? 1);
 const preset = process.argv[5] ?? 'release';
-assert(['release', 'supplied', 'full4', 'core3'].includes(preset), 'unknown comparison');
+assert(['release', 'first', 'supplied', 'full4', 'core3'].includes(preset), 'unknown comparison');
 assert(['league20', 'transfer', 'initial'].includes(mode), 'unknown schedule');
 assert(Number.isInteger(shard) && Number.isInteger(totalShards) && shard >= 0 && shard < totalShards);
 
