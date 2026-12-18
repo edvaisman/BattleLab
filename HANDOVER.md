@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Recheck the hold missions · 18 December 2026
+
+On [the matchup build](benchmarks/v3/profiles/README.md#does-the-order-of-listing-the-armies-change-the-winner) all 192 starts against Fair reached the same outcome under both orders of listing the armies. Listing the attackers first had previously flipped an Equal Relay win. The original engine and its replays are preserved. This check changes no game code. The older Ridge with outriders and the two Relay setups are strongly biased by starting side. On the 250-rider attacks the starting plan won all 40 games for Fair without a single accepted revision. Treat these as execution checks only.
+
 ## Play the frozen team against the five profiles · 17 December 2026
 
 This optional build combines [the five styles](benchmarks/v3/profiles/README.md) with the frozen General and field network from #139. It changes no qualified league game. The trial opens the close Ridge game from the development block with the trained team on A and Balanced on B. Choose a different style or swap Generals to keep the same terrain, armies and seed 8952000. Watch map follows the first reserve of the trained side. Watch 3D and both player roles remain available.

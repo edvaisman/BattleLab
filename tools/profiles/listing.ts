@@ -5,7 +5,11 @@ import { BattleSimulation } from '@battlelab/simulation-core';
 import type { ScenarioV1 } from '@battlelab/scenario-schema';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 
-export function listing(s: ScenarioV1, limit = s.mission!.seconds * 20) {
+export function listing(
+  s: ScenarioV1,
+  limit = s.mission!.seconds * 20,
+  observeReview?: (a: BattleSimulation, b: BattleSimulation) => void,
+) {
   const t = structuredClone(s);
   t.formations.sort((a, b) => b.armyId - a.armyId);
   const x = structuredClone(s);
@@ -56,7 +60,10 @@ export function listing(s: ScenarioV1, limit = s.mission!.seconds * 20) {
     a.step();
     b.step();
     const tick = a.tick;
-    if (tick % 100 === 20) reviews++;
+    if (tick % 100 === 20) {
+      reviews++;
+      observeReview?.(a, b);
+    }
     compareBodies(tick);
     for (const { f, g } of pairs) {
       const u = a.mission!.current.groups[f.index],

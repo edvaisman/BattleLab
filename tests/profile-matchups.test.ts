@@ -7,6 +7,8 @@ import {
   serializeScenario,
   type GeneralMode,
 } from '@battlelab/scenario-schema';
+import { listing } from '../tools/profiles/listing.js';
+import { fieldSetup } from '../tools/command-chain/field.js';
 import { loadGame } from '../apps/web/src/battleSetup.js';
 import { readLaunch, presetLink } from '../apps/web/src/missionLinks.js';
 import { preferenceHint, setGenerals } from '../apps/web/src/profileSetup.js';
@@ -99,6 +101,37 @@ describe('Optional trained team on the profile field', () => {
     },
     30000,
   );
+
+  it('preserves an order-dependent legacy Relay while both v4 listings restore the same finish', async () => {
+    const game = fieldSetup('peer', 31000000, 'command-rules');
+    game.mission!.generals = ['fair', 'neural-v2'];
+    const legacy = listing(game);
+    expect(legacy.first.motion?.tick).toBe(0);
+    expect(legacy.result.map((x) => [x.tick, x.winner])).toEqual([
+      [1903, 0],
+      [4452, 1],
+    ]);
+    game.mission!.commandRules = 'profiles-v4';
+    const addr = new URL(presetLink('https://example.org/matchups.html', game)!);
+    expect(addr.searchParams.get('field')).toBe('profiles-v4');
+    const restored = (await readLaunch(addr))!;
+    let checks = 0;
+    const fixed = listing(restored, undefined, (a, b) => {
+      checks++;
+      for (const w of [a, b]) {
+        const actor = w.mission!.current.generalDecision!.sides[1];
+        expect(actor.vision).toBe('fair-reports');
+        expect(actor.mode).toBe('neural-v2');
+        expect(actor.neuralFallback).toBe(false);
+      }
+    });
+    expect(checks).toBe(45);
+    expect(fixed.first).toEqual({});
+    expect(fixed.result.map((x) => [x.tick, x.winner])).toEqual([
+      [4455, 1],
+      [4455, 1],
+    ]);
+  }, 60000);
 
   it('keeps every trial and main save in a separate slot', () => {
     const sets = [undefined, 'command', 'matchups'] as const;

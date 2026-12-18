@@ -94,6 +94,37 @@ node tools/profiles/decisions-test.mjs /tmp/BattleLab-Ridge-Orders.html /tmp/rea
 
 For the exact playable build use a checkout at `60ecb83`. Build `VITE_BATTLELAB_TRIAL=matchups VITE_BUILD_REVISION=60ecb83 pnpm v3:build` and package the normal static output under `$trial/dist`. Build `node tools/profiles/offline.mjs "$trial/BattleLab-Matchups.html" --matchups` on that same checkout. The portable page SHA-256 is `779e23a075336cdbec22474fdd8cd9d6cf51ed12fed8f361e27586051a740103`. Put it beside the reader for offline launch links. From the current checkout run `node --import tsx tools/parity/matchup-check.mjs "$trial" /tmp/trial-captures --all`. Repeat with `--opposite --review` in place of `--all` for the other side. The three-build check is `node tools/parity/trial-recovery.mjs "$profileDist" "$commandDist" /tmp/saves "$trial/dist"`. Browser executables can be supplied through `CHROMIUM_PATH` and `WEBKIT_PATH`.
 
+### Does the order of listing the armies change the winner?
+
+In the frozen command trial the order of the two army blocks in the file changes the random draws at deployment on the older hold fields. With the trained defenders on Equal Relay, seed 31000000, the defence won at 222.60 s with its own block first. Listing the attackers first gave them the win at 95.15 s. [Play the defenders on the corrected field](https://battlelab-v3-playtest.edvaisman.chatgpt.site/matchups.html?field=profiles-v4&mission=relay&engine=command&generals=fair.neural-v2&opponent=peer&seed=31000000&view=map&group=side1_1) or [swap the controllers](https://battlelab-v3-playtest.edvaisman.chatgpt.site/matchups.html?field=profiles-v4&mission=relay&engine=command&generals=neural-v2.fair&opponent=peer&seed=31000000&view=map&group=side0_1).
+
+With `profiles-v4` and the original trained defenders, both listings gave them the win at 222.75 s. We repeated all 192 starts against Fair on the affected boards, once in each order. The two physical runs for every row in [the results](v4/trained/holds.json) agreed on positions, velocity, condition, observed targets, objective progress, assignments, accepted commands, winner and finish. The check matches formations by ID. The full state digest includes array positions. The new version also changes tactical options. Comparing versions cannot isolate the effect of a single repair.
+
+| Field | Trained side attacking W–D–L | Trained side defending W–D–L | Fair order changes against the trained defence |
+| --- | --- | --- | ---: |
+| Ridge with outriders, 3,000 vs 2,000 | 16–0–0 | 0–0–16 | 32 |
+| Relay, 250 riders vs 40 | 40–0–0 | 0–0–40 | 0 |
+| Equal Relay, 40 vs 40 | 1–0–39 | 39–0–1 | 216 |
+
+In the [40 rider attacks by Fair](v4/trained/holds-stays.jsonl), all 932 reviews retained the opening plan. The engine recorded no unassigned work on 362 reviews and no eligible change on 570. The first rider still entered after 12.35–39 seconds. Peak presence ranged from 102 to 156 people. The trained defenders issued 831 accepted orders but lost all 40 games. On Equal Relay only seeds 31000008 (trained attack) and 31000020 (Fair attack) gave the attackers a win. These results reveal a strong dependence on the starting side. Keep them separate from the five-style league on the symmetric Contested Ridge and its three transfer boards.
+
+[Six launch links](v4/trained/holds.json) round-trip through the shell and reproduce the exact original finish and digest for the corresponding file order. [Twelve browser checks](v4/trained/holds-web.jsonl) verify the start, first orders, selected formation and recovery on the desktop Chromium Worker and phone-size WebKit fallback. Use the unmodified trial from above, a new output directory and Node 24.
+
+```sh
+d=/tmp/battlelab-hold-check
+mkdir "$d"
+for b in peer challenge mixed
+do
+  node --import tsx tools/profiles/field-order.ts "$b" > "$d/$b.jsonl"
+done
+node --import tsx tools/profiles/field-order-links.ts > "$d/links.jsonl"
+python3 -B tools/profiles/field_order.py "$d/links.jsonl" "$d/peer.jsonl" "$d/challenge.jsonl" "$d/mixed.jsonl" > "$d/holds.json"
+node --import tsx tools/profiles/field-order-stays.ts "$d/holds.json" > "$d/holds-stays.jsonl"
+cmp "$d/holds.json" benchmarks/v3/profiles/v4/trained/holds.json
+cmp "$d/holds-stays.jsonl" benchmarks/v3/profiles/v4/trained/holds-stays.jsonl
+node --import tsx tools/parity/matchup-check.mjs "$trial" "$d/browser" --hold-links="$d/links.jsonl"
+```
+
 ## A delayed counter-response
 
 [Open the later order](https://battlelab-v3-playtest.edvaisman.chatgpt.site/profiles.html#counterplay) on the v4 map. On both ordinary exchange seeds the first Indigo screen at tick 20 made Vermilion protect the left instead of sending a reserve at 720. Both sides received a delayed sighting before they changed their orders. Taking out only the answering mounted screen at 720 made no difference to Indigo’s immediate decision at 820.
