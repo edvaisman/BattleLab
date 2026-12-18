@@ -15,6 +15,7 @@ import { cavalryBreakClearDistance } from './cavalryCycle.js';
 import { isCoverWithdrawalEnabled, retreatCoverTarget } from './coverWithdrawal.js';
 import { isGuardDisciplineEnabled } from './guardDiscipline.js';
 import { isReliefHandoverEnabled, reliefArrivalSpan } from './reliefHandover.js';
+import { emptyQuiverClearZ } from './emptyQuiverClear.js';
 import { facingContact } from './line.js';
 import { legal, intentLabel, type Proposal, type Observation, type Intent } from './policy.js';
 import type { MissionState } from './state.js';
@@ -603,7 +604,7 @@ export function planTactic(
         'join',
         'Stock exhausted · clear space for the active group',
         a.x,
-        a.z + home * Math.min(12, zone.radius * 0.25),
+        emptyQuiverClearZ(w, z, a.z, home, zone.radius),
       );
     return choose('join', 'Stock exhausted · remain on assigned ground');
   }
