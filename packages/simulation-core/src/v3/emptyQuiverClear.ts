@@ -1,28 +1,31 @@
+import type { Equipment } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 
-const enabledWorlds = new WeakSet<BattleSimulation>();
+// Offline comparison only. Each simulation owns its choice. Neither the save
+// nor the scenario can switch an ordinary game to these experimental rules.
+const study = Symbol('empty quiver study');
+type StudyWorld = BattleSimulation & { [study]?: true };
 
-/** Opt a single BattleSimulation instance into the empty-quiver clear-space
- * clamp without modifying any public commandRules ID or other instances. */
-export function enableEmptyQuiverClear(w: BattleSimulation): void {
-  enabledWorlds.add(w);
+export function enableEmptyQuiverClear(w: StudyWorld) {
+  if (w.tick !== 0) throw Error('Choose study options before starting the simulation');
+  w[study] = true;
 }
 
-export function isEmptyQuiverClearEnabled(w: BattleSimulation): boolean {
-  return enabledWorlds.has(w);
+export function isEmptyQuiverClearEnabled(w: StudyWorld) {
+  return w[study] === true;
 }
 
-/** Keep "Stock exhausted · clear space for the active group" from marching
- * empty-quiver foot archers forward past their current line toward the enemy
- * when their active support order anchor lies ahead of them. */
+/** The support point can be far ahead of a bow formation that has spent
+ * its arrows. Leave its lateral destination and any retreat intact. */
 export function emptyQuiverClearZ(
   w: BattleSimulation,
+  volley: Equipment['volley'],
   z: number,
   anchorZ: number,
   home: number,
   zoneRadius: number,
 ): number {
   const target = anchorZ + home * Math.min(12, zoneRadius * 0.25);
-  if (!isEmptyQuiverClearEnabled(w)) return target;
+  if (volley !== 'bow' || !isEmptyQuiverClearEnabled(w)) return target;
   return home > 0 ? Math.max(z, target) : Math.min(z, target);
 }

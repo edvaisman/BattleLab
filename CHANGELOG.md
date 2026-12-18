@@ -4,6 +4,7 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Add an offline comparison for foot archers ordered to clear space after spending their arrows. Check one order, repeated orders and exchanged Generals. Browser games and replays keep their existing rules.
 - Add The Wooded Valley and The Open Steppe. Each starts two equal 1,500-person armies, including reserves. Watch the command map, move into 3D or take command of either side.
 - Carry Gemini’s moving shield lines, close combat decisions, reserve relief, cavalry recovery and flank turns through the regular command chain. Keep retreating shields on the bridge in `profiles-v8`. Store the rule version with each new game so earlier games replay as originally played.
 - Fix a WebKit crash when switching from setup to local playback. Check the final score in the browser and keep troop counts, motion and arrow trails together across a rewind.

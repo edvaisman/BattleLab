@@ -1,0 +1,291 @@
+{
+  "field": "profiles-v8",
+  "map": "v3_contested_ridge",
+  "seed": 18100000,
+  "generals": [
+    "balanced-v1",
+    "disciplined-v1"
+  ],
+  "unit": "side0_5",
+  "common": "1dc4d78d8f2e6ded",
+  "before": {
+    "tick": 3404,
+    "alive": 104,
+    "stock": 0,
+    "x": 1.6858172605817134,
+    "z": 35.37712762906001,
+    "task": "support",
+    "method": "cover",
+    "order": 3020,
+    "anchor": [
+      3.413333333333333,
+      -0.6400000000000006
+    ],
+    "intent": "relay",
+    "target": [
+      1.6861538373005505,
+      35.37736615767846
+    ],
+    "reason": "Use a clear line to an observed position"
+  },
+  "original": {
+    "tick": 3405,
+    "alive": 104,
+    "stock": 0,
+    "x": 1.6932681235126579,
+    "z": 35.39284254954411,
+    "task": "support",
+    "method": "cover",
+    "order": 3020,
+    "anchor": [
+      3.413333333333333,
+      -0.6400000000000006
+    ],
+    "intent": "join",
+    "target": [
+      3.413333333333333,
+      11.36
+    ],
+    "reason": "Stock exhausted · clear space for the active group"
+  },
+  "revised": {
+    "tick": 3405,
+    "alive": 104,
+    "stock": 0,
+    "x": 1.6932681235126579,
+    "z": 35.39284254954411,
+    "task": "support",
+    "method": "cover",
+    "order": 3020,
+    "anchor": [
+      3.413333333333333,
+      -0.6400000000000006
+    ],
+    "intent": "join",
+    "target": [
+      3.413333333333333,
+      35.39284254954411
+    ],
+    "reason": "Stock exhausted · clear space for the active group"
+  },
+  "reissued": {
+    "tick": 3415,
+    "once": 11.36,
+    "ongoing": 35.39392575850854
+  },
+  "commonTime": {
+    "tick": 5256,
+    "ordinary": {
+      "alive": [
+        506,
+        748
+      ],
+      "bows": {
+        "side0_4": 113,
+        "side0_5": 30,
+        "side1_4": 133,
+        "side1_5": 139
+      }
+    },
+    "once": {
+      "alive": [
+        535,
+        753
+      ],
+      "bows": {
+        "side0_4": 102,
+        "side0_5": 26,
+        "side1_4": 119,
+        "side1_5": 139
+      }
+    },
+    "continuous": {
+      "alive": [
+        592,
+        790
+      ],
+      "bows": {
+        "side0_4": 112,
+        "side0_5": 101,
+        "side1_4": 133,
+        "side1_5": 139
+      }
+    }
+  },
+  "firstMotion": 3415,
+  "firstLossDifference": 3481,
+  "steps": [
+    {
+      "tick": 3425,
+      "samePeople": 104,
+      "meanSeparationZ": 2.738564601311317,
+      "originalAlive": 104,
+      "revisedAlive": 104,
+      "onceAlive": 104
+    },
+    {
+      "tick": 3505,
+      "samePeople": 102,
+      "meanSeparationZ": 12.644803636214313,
+      "originalAlive": 102,
+      "revisedAlive": 104,
+      "onceAlive": 103
+    },
+    {
+      "tick": 3655,
+      "samePeople": 89,
+      "meanSeparationZ": 15.63484409417999,
+      "originalAlive": 89,
+      "revisedAlive": 104,
+      "onceAlive": 92
+    },
+    {
+      "tick": 3905,
+      "samePeople": 57,
+      "meanSeparationZ": 13.480346328333804,
+      "originalAlive": 57,
+      "revisedAlive": 104,
+      "onceAlive": 59
+    }
+  ],
+  "baseline": {
+    "tick": 5264,
+    "winner": 1,
+    "control": [
+      190,
+      2400
+    ],
+    "archers": 30,
+    "alive": [
+      504,
+      748
+    ],
+    "bows": {
+      "side0_4": 113,
+      "side0_5": 30,
+      "side1_4": 133,
+      "side1_5": 139
+    },
+    "digest": "1bde4edb25880095"
+  },
+  "single": {
+    "tick": 5298,
+    "winner": 1,
+    "control": [
+      190,
+      2400
+    ],
+    "archers": 26,
+    "alive": [
+      535,
+      750
+    ],
+    "bows": {
+      "side0_4": 102,
+      "side0_5": 26,
+      "side1_4": 119,
+      "side1_5": 139
+    },
+    "digest": "8126e88663efbb57"
+  },
+  "ongoing": {
+    "tick": 5256,
+    "winner": 1,
+    "control": [
+      190,
+      2400
+    ],
+    "archers": 101,
+    "alive": [
+      592,
+      790
+    ],
+    "bows": {
+      "side0_4": 112,
+      "side0_5": 101,
+      "side1_4": 133,
+      "side1_5": 139
+    },
+    "digest": "6ac865270551f124"
+  },
+  "mirror": {
+    "generals": [
+      "disciplined-v1",
+      "balanced-v1"
+    ],
+    "first": {
+      "tick": 2920,
+      "unit": "side0_5",
+      "stock": 0,
+      "previous": -4,
+      "revised": 47.542298262974
+    },
+    "commonTime": {
+      "tick": 6149,
+      "ordinary": {
+        "alive": [
+          743,
+          514
+        ],
+        "bows": {
+          "side0_4": 113,
+          "side0_5": 91,
+          "side1_4": 88,
+          "side1_5": 23
+        }
+      },
+      "revised": {
+        "alive": [
+          682,
+          677
+        ],
+        "bows": {
+          "side0_4": 113,
+          "side0_5": 106,
+          "side1_4": 113,
+          "side1_5": 130
+        }
+      }
+    },
+    "original": {
+      "tick": 6149,
+      "winner": 0,
+      "control": [
+        2400,
+        834
+      ],
+      "archers": 91,
+      "alive": [
+        743,
+        514
+      ],
+      "bows": {
+        "side0_4": 113,
+        "side0_5": 91,
+        "side1_4": 88,
+        "side1_5": 23
+      },
+      "digest": "033826a8dbdec59e"
+    },
+    "revised": {
+      "tick": 8400,
+      "winner": 1,
+      "control": [
+        1254,
+        2084
+      ],
+      "archers": 72,
+      "alive": [
+        581,
+        519
+      ],
+      "bows": {
+        "side0_4": 113,
+        "side0_5": 72,
+        "side1_4": 113,
+        "side1_5": 130
+      },
+      "digest": "4a02a205e227c0a4"
+    }
+  }
+}

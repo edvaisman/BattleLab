@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { contestedRidge, FIELD_RULES } from '@battlelab/scenario-schema';
-import { enableEmptyQuiverClear } from '../packages/simulation-core/src/v3/emptyQuiverClear.js';
+import {
+  enableEmptyQuiverClear,
+  isEmptyQuiverClearEnabled,
+  emptyQuiverClearZ,
+} from '../packages/simulation-core/src/v3/emptyQuiverClear.js';
 
 function makeBalVsDisc() {
   const cfg = contestedRidge(18100000);
@@ -19,6 +23,22 @@ async function runTicks(sim: BattleSimulation, maxTick: number) {
 }
 
 describe('neon-empty-quiver-clear (opt-in empty-quiver forward-march guard)', () => {
+  it('limits only forward movement of spent bows, for both home directions and one world at a time', () => {
+    const a = new BattleSimulation(makeBalVsDisc(), false);
+    const b = new BattleSimulation(makeBalVsDisc(), false);
+    enableEmptyQuiverClear(a);
+    expect(isEmptyQuiverClearEnabled(b)).toBe(false);
+    for (const home of [1, -1]) {
+      const z = 35 * home;
+      expect(emptyQuiverClearZ(a, 'bow', z, -home, home, 64)).toBe(z);
+      expect(emptyQuiverClearZ(b, 'bow', z, -home, home, 64)).toBe(11 * home);
+      expect(emptyQuiverClearZ(a, 'support', z, -home, home, 64)).toBe(11 * home);
+      expect(emptyQuiverClearZ(a, 'bow', z, 40 * home, home, 20)).toBe(45 * home);
+    }
+    b.step();
+    expect(() => enableEmptyQuiverClear(b)).toThrow(/before starting/);
+  });
+
   it('keeps profiles-v8 exact baseline unchanged when opt-in is disabled', async () => {
     const baseCfg = makeBalVsDisc();
     const base = new BattleSimulation(structuredClone(baseCfg), false);
@@ -27,6 +47,8 @@ describe('neon-empty-quiver-clear (opt-in empty-quiver forward-march guard)', ()
     const baseAlive = base.formations.reduce((s, f) => s + f.aliveCount, 0);
     const baseS05 = base.formations.find((f) => f.id === 'side0_5')!.aliveCount;
 
+    // From the original 20-game field report, before this experiment.
+    expect(base.getStateDigest()).toBe('1bde4edb25880095');
     expect(base.tick).toBe(5264);
     expect(base.winnerArmyId).toBe(1);
     expect(baseAlive).toBe(1252);
@@ -86,5 +108,8 @@ describe('neon-empty-quiver-clear (opt-in empty-quiver forward-march guard)', ()
     for (const f of w1.formations) aliveA[f.armyId] += f.aliveCount;
     for (const f of wRev.formations) aliveB[f.armyId] += f.aliveCount;
     expect(aliveB).toEqual(aliveA);
+    const units = (w: BattleSimulation) =>
+      w.formations.map((f) => [f.id, f.aliveCount, f.centroidX, f.centroidZ, f.kills]).sort();
+    expect(units(wRev)).toEqual(units(w1));
   }, 60_000);
 });
