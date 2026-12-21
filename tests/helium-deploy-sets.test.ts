@@ -17,6 +17,7 @@ import {
 } from '@battlelab/simulation-core';
 import { BattlefieldTerrain } from '@battlelab/terrain';
 import {
+  DeploymentEditorController,
   normalizeAngle,
   type DeploymentMutationResult,
   type PlacementValidation,
@@ -541,5 +542,57 @@ describe('Deployment sets core — same-side multi-group deployment (Issue #92)'
     const validateMs = performance.now() - tv0;
     expect(val.footprints).toHaveLength(3);
     expect(validateMs).toBeLessThan(250);
+  });
+
+  it('integrates directly with real DeploymentEditorController for atomic batch edit, undo/redo, pin preservation, and tick-0 parity', () => {
+    const base = createMission('ridge');
+    base.commanders = { version: 1, sides: [COMMAND_STYLES.Daring, COMMAND_STYLES.Cautious] };
+    const editor = new DeploymentEditorController(base);
+    const sets = new DeploymentSetController(editor);
+    const before = editor.getPlacements();
+    const idA = before[0].id;
+    const idB = before[3].id;
+
+    expect(sets.selectSingle(idA).ok).toBe(true);
+    expect(sets.toggleMember(idB).ok).toBe(true);
+    expect(sets.isMultiSelected).toBe(true);
+
+    // Move both together, then rotate +15° around shared pivot.
+    expect(sets.translateSelection(0, -24).ok).toBe(true);
+    expect(sets.rotateSelection(Math.PI / 12).ok).toBe(true);
+    const afterBoth = structuredClone(editor.getPlacements());
+
+    // Undo twice restores original; single rejected edit does not wipe redo.
+    expect(editor.undo()).toBe(true);
+    sets.reconcileSelection();
+    expect(editor.redo()).toBe(true);
+    sets.reconcileSelection();
+    expect(editor.getPlacements()).toEqual(afterBoth);
+
+    expect(editor.undo()).toBe(true);
+    const bad = sets.translateSelection(9999, 9999);
+    expect(bad.ok).toBe(false);
+    expect(editor.canRedo).toBe(true);
+    expect(editor.redo()).toBe(true);
+    expect(editor.getPlacements()).toEqual(afterBoth);
+
+    // Commit and verify exact tick-0 positions match BattleSimulation after switching General.
+    const committed = editor.commit();
+    expect(committed.ok).toBe(true);
+    const scenario = committed.scenario!;
+    expect(scenario.formations[0].pinned).toBe(true);
+    expect(scenario.formations[3].pinned).toBe(true);
+    expect(scenario.formations[1].pinned).not.toBe(true);
+
+    scenario.commanders!.sides[0] = COMMAND_STYLES.Balanced;
+    const sim = new BattleSimulation(scenario, false);
+    const offsets = spawnOffsets(scenario);
+    for (const idx of [0, 3]) {
+      const expected: number[] = [];
+      visitPlacement(scenario.formations[idx], offsets[idx], (x, z) => {
+        expected.push(Math.fround(x), Math.fround(z));
+      });
+      expect(collectSoldierCoords(sim, idx)).toEqual(expected);
+    }
   });
 });
