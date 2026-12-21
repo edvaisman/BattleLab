@@ -498,6 +498,42 @@
   font-size: 20px;
   margin: 4px 0;
 }
+#mission-panel #m-archer-status {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid #394857;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+#mission-panel #m-archer-status[hidden] {
+  display: none;
+}
+#mission-panel #m-archer-status > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+  padding: 2px 0;
+  border-bottom: 1px solid #2d3946;
+}
+#mission-panel #m-archer-status dt {
+  font-size: 12px;
+  color: #b7c6d4;
+}
+#mission-panel #m-archer-status dd {
+  margin: 0;
+  font: 600 13px/1.35 var(--font-mono);
+  color: #f4e2bc;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+@media (max-width: 420px) {
+  #mission-panel #m-archer-status dd {
+    text-align: left;
+  }
+}
 #mission-panel dl {
   gap: 7px 16px;
 }

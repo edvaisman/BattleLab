@@ -1,5 +1,12 @@
 import { addProfiles, setGenerals } from './profileSetup.js';
-import { chainLabel, renderTree, unitCommand } from './command/commandTree.js';
+import {
+  ArcherOrderTracker,
+  chainLabel,
+  readArcherOrderFacts,
+  renderTree,
+  sectorName,
+  unitCommand,
+} from './command/commandTree.js';
 import { rallyReport, standingSummary } from './rallyReport.js';
 import { createOpenControlPair } from '@battlelab/renderer';
 import { changeSetupGoal, currentRulesCopy, prepareContest } from './battleSetup.js';
@@ -224,6 +231,7 @@ export class MissionPanel {
   private confirmed = false;
   private readonly transfer: Transfer;
   private readonly timeline: BattleTimelineView;
+  private readonly archerTracker = new ArcherOrderTracker();
   private timelineWindow = '';
   private timelineFinal = false;
   private pendingFocus?: { tick: number; index: number };
@@ -249,6 +257,7 @@ export class MissionPanel {
     this.timeline = new BattleTimelineView(node('timeline'), {
       seek: (tick) => {
         if (this.pendingFocus?.tick !== tick) this.pendingFocus = undefined;
+        this.archerTracker.clear();
         this.hooks.seek(tick);
       },
       onObserve: ({ groupIndex, tick, seekable }) => {
@@ -430,6 +439,7 @@ export class MissionPanel {
     this.transfer.clear();
     this.chart.reset();
     this.timeline.reset();
+    this.archerTracker.clear();
     this.timelineWindow = '';
     this.timelineFinal = false;
     this.pendingFocus = undefined;
@@ -590,6 +600,7 @@ export class MissionPanel {
   tick(refresh = false) {
     const w = this.sim;
     if (!w?.mission) return;
+    this.archerTracker.observe(w, this.selected);
     if (this.pendingFocus?.tick === w.tick) {
       const { index } = this.pendingFocus;
       this.pendingFocus = undefined;
@@ -818,9 +829,38 @@ export class MissionPanel {
       c = g.contact;
     this.chart.refresh(w, this.selected, this.driver.history);
     const pending = m.spec.orders.slice(state.delivered).filter((o) => o.group === f.id);
-    const issuer = unitCommand(w, this.selected);
+    const sideLimit = this.hooks.controlledSide();
+    const issuer = unitCommand(w, this.selected, this.archerTracker, sideLimit);
     say('issuer', issuer);
     node('issuer').hidden = !issuer;
+    const archerFacts = readArcherOrderFacts(w, this.selected, sideLimit, sectorName, this.archerTracker);
+    const archerEl = node('archer-status');
+    archerEl.hidden = !archerFacts;
+    if (archerFacts) {
+      const rows: Array<[string, string]> = [
+        ['Ordered', archerFacts.orderedSummary + (archerFacts.orderedDetail ? ' · ' + archerFacts.orderedDetail : '')],
+        ['Commander', archerFacts.commanderLabel],
+        ['Arrows', archerFacts.arrowsLabel],
+        ['Inside objective', archerFacts.insideLabel],
+        ['Doing now', archerFacts.phaseLabel + (archerFacts.reviewLabel ? ' · ' + archerFacts.reviewLabel : '')],
+      ];
+      if (archerFacts.observedMotion) {
+        rows.push(['Observed motion', archerFacts.observedMotion.label]);
+      }
+      archerEl.replaceChildren(
+        ...rows.map(([label, value]) => {
+          const item = document.createElement('div');
+          const dt = document.createElement('dt');
+          const dd = document.createElement('dd');
+          dt.textContent = label;
+          dd.textContent = value;
+          item.append(dt, dd);
+          return item;
+        }),
+      );
+    } else {
+      archerEl.replaceChildren();
+    }
     say('role', w.scenario.armies[f.armyId].name + ' / ' + g.profile.role + ' / ' + DRILLS[g.profile.drill]);
     say(
       'order',
