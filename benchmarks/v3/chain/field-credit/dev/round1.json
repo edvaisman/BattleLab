@@ -1,0 +1,37 @@
+{
+  "games": 576,
+  "wdl": [
+    314,
+    0,
+    262
+  ],
+  "score": 0.5451388888888888,
+  "seats": [
+    0.5208333333333334,
+    0.5694444444444444
+  ],
+  "orders": 7173,
+  "transfers": 51,
+  "losses": 15408,
+  "tactics": {
+    "combine": 1089,
+    "near": 1777,
+    "spread": 1127,
+    "continue": 98,
+    "rotate": 37,
+    "drive": 7
+  },
+  "digest": "4561fd46572b730ce82e7321a35c370e3bce510d9ff0f29daef636883439d811",
+  "files": [
+    {
+      "rows": 480,
+      "file": "round1-1.jsonl.gz",
+      "sha256": "435f2ed148a943b7bfe579f725cc8cb7a413a9b684123f2dbff52b9ca5a0f811"
+    },
+    {
+      "rows": 96,
+      "file": "round1-2.jsonl.gz",
+      "sha256": "77a799de5dfee77a18045a4cd7a7cfce6507f0d714d8e3040d1ca2fd358b87f9"
+    }
+  ]
+}
