@@ -28,6 +28,34 @@
 #m-timeline .bl-timeline-notice { color: var(--text-secondary); }
 #m-timeline .bl-timeline-status { color: #f3ce8c; }
 #m-timeline .bl-timeline-status:empty { margin: 0; }
+#m-timeline .bl-order-filter-row {
+  margin-bottom: 6px;
+}
+#m-timeline .bl-order-bar {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border-brass);
+  border-radius: 6px;
+  background: rgba(28, 26, 24, 0.92);
+}
+#m-timeline .bl-order-bar-meta,
+#m-timeline .bl-order-bar-unavail {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+#m-timeline .bl-order-bar-unavail { color: var(--text-secondary); }
+#m-timeline .bl-order-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 6px;
+}
+#m-timeline .bl-order-actions button {
+  min-height: 44px;
+  font-size: 12px;
+}
 #mission-open {
   border: 0;
   background: linear-gradient(105deg, #302923, #211f1e);

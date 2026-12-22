@@ -1,4 +1,4 @@
-import { MatchContinuityAdapter, type ContinuityUiState } from './continuity/index.js';
+import { MatchContinuityAdapter, MAX_RETAINED_BRANCHES, type ArchivedBranch, type ContinuityUiState } from './continuity/index.js';
 import {
   Playback,
   type CommandNotice,
@@ -11,6 +11,7 @@ import type { BattleSimulation, SimSnapshot } from '@battlelab/simulation-core';
 
 import { DisplayMotion } from '@battlelab/renderer';
 import { PresentationClock } from './presentation.js';
+import { OrderBookmarkObserver } from './timeline/orders/index.js';
 
 export class Driver {
   private worker?: Worker;
@@ -28,6 +29,8 @@ export class Driver {
   // Both command surfaces must agree about the same active match, including
   // display interruptions. Playback separately validates on the authoritative world.
   readonly continuity = new MatchContinuityAdapter();
+  readonly orderObserver = new OrderBookmarkObserver();
+  readonly archivedBranches: ArchivedBranch[] = [];
   readonly clock = new PresentationClock();
   motion!: DisplayMotion;
   private pending?: { frame: Frame; arrival: number };
@@ -64,8 +67,11 @@ export class Driver {
     this.playing = this.consumed = false;
     this.serial = this.sequence = 0;
     this.pending = undefined;
+    this.orderObserver.reset();
+    this.archivedBranches.length = 0;
     this.motion = new DisplayMotion(view);
     this.view = view;
+    this.orderObserver.observe(view);
     const generation = ++this.generation;
     if (!fallback && typeof Worker !== 'undefined' && !new URLSearchParams(location.search).has('local')) {
       try {
@@ -128,7 +134,19 @@ export class Driver {
     // Orders and archived branches must survive a newer pause/seek command
     // superseding the presentation frame they happened to travel on.
     if (frame.notices) {
-      for (const notice of frame.notices) this.notify?.(notice);
+      for (const notice of frame.notices) {
+        if (notice.type === 'branch') {
+          this.archivedBranches.unshift(notice.branch);
+          if (this.archivedBranches.length > MAX_RETAINED_BRANCHES) this.archivedBranches.pop();
+          this.orderObserver.recordBranchCancellation(
+            notice.branch.divergenceTick,
+            notice.branch.orders,
+            notice.branch.label,
+            this.view,
+          );
+        }
+        this.notify?.(notice);
+      }
       delete frame.notices;
     }
     if (frame.sequence === this.seek) {
@@ -174,6 +192,7 @@ export class Driver {
     // an in-progress gesture. Only a new world or a review cut does that.
     const continuous = !!this.frame && frame.sequence !== this.reviewSequence && frame.tick >= this.view.tick;
     applyFrame(this.view, frame, snap, this.motion, continuous);
+    this.orderObserver.observe(this.view);
     this.frame = frame;
     this.changed(frame, snap);
   }
