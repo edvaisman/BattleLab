@@ -25,3 +25,20 @@ The equal-data large pair had lower average negative log likelihood with memory 
 From the root, run `node --import tsx tools/titan-trial/scale/heldout.ts` to validate the [full scorecard](heldout.json). The reader checks shapes, finite entries, dimensions, the count of weights, compressed length, each observation and all original SHA-256 hashes. Each model is split into consecutive chunks of at most 1,650,000 uncompressed bytes, stored in [manifest order](files.json). Decompress then concatenate to obtain the original model bytes. The two compressed data files preserve the input JSONL byte for byte. The files stay out of the game build.
 
 The separate field test replays the Team 6 [stopping points](prefixes.json), then plays through the actual finish. A winner of −1 means still running. A draw is 2. On each start it also clears each experimental team's private state at every call, changing nothing else. The unmodified deployed pair is a separate reference. Run `python3 -B tools/titan-trial/scale/play.py --help` for the archived and live checks.
+
+## Following every game to its end
+
+All 44 submitted stopping points matched. Twenty had no winner yet. Their actual endings were 13 wins and 7 losses for the candidate. Crediting each as a draw would hide those results. [132 complete games](games.jsonl) cover twelve starts per team, eleven team and memory treatments, both armies on each seed. [Matched summaries](endings.json) use one seed per board. The four small boards use the scripted hierarchy. Ridge and Valley use Balanced.
+
+| Candidate | Small boards, wins of 8 | With state cleared | Mixed, wins of 4 | With state cleared |
+| --- | ---: | ---: | ---: | ---: |
+| Released | 5 | — | 1 | — |
+| Equal data, 45,830 | 5 | 5 | 4 | 3 |
+| Equal data, 232,646 | 4 | 4 | 2 | 2 |
+| Equal data, 1,070,918 | 4 | 4 | 3 | 1 |
+| Time budget, 45,830 | 4 | 4 | 1 | 1 |
+| Time budget, 232,646 | 3 | 3 | 1 | 2 |
+
+Memory changed accepted assignments in 22 of 40 small comparisons without changing any winner. On the four mixed starts it changed work for all five models in all twenty comparisons. It gained five wins and lost three. The largest pair gained two, despite a slightly worse teacher-label score with state carried on validation. This is a reason to test the effect on fresh starts. The six seeds do not establish an optimal size or a superior policy.
+
+Run `python3 -B tools/titan-trial/scale/play.py` to check the archive, or provide `--run` and an empty scratch directory for a full replay. See the [separate memory protocol](memory-plan.md) for a larger replication.
