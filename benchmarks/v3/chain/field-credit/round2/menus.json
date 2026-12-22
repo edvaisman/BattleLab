@@ -1,0 +1,22 @@
+[
+  {
+    "rows": 576,
+    "file": "menus-1.jsonl.gz",
+    "sha256": "4ff3efa2ea04edec48897fd7678a5ac5acede3f33f6328e66124c91cc7b5d708"
+  },
+  {
+    "rows": 576,
+    "file": "menus-2.jsonl.gz",
+    "sha256": "506db1873523f89f2ced773e2c1f9fd4d79a612100fbfa4162949d330d4f3ca7"
+  },
+  {
+    "rows": 576,
+    "file": "menus-3.jsonl.gz",
+    "sha256": "a527d2dd01279c7e3d4e662dacb8c0955bf82b07e19ed4b31e538d6a511f1b4d"
+  },
+  {
+    "rows": 48,
+    "file": "menus-4.jsonl.gz",
+    "sha256": "9543601ecdc74ab0df48ca9fa75fd14c0c4521106dbdb6a4451409849f9f8784"
+  }
+]
