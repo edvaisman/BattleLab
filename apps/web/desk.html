@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101d1c" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Field command · BattleLab</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="./?setup" aria-label="Back to BattleLab">
+          <svg width="32" height="40" viewBox="0 0 32 40" aria-hidden="true">
+            <path
+              d="M16 1 30 6V21Q30 29 16 38 2 29 2 21V6Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M16 5 19 19 17 18V32L15 32V18L13 19Z M12 14 6 10V18L12 21Z M20 14 26 10V18L20 21Z M6 20 13 23V28L7 24Z M26 20 19 23V28L25 24Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span>BattleLab</span>
+        </a>
+        <span class="section">Field command</span>
+        <nav aria-label="Battle controls">
+          <button type="button" id="help"><span>How to play</span><span>Help</span></button>
+          <button type="button" id="undo" disabled>
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d="M7 4 2 9l5 5M2 9h9c5 0 6 2 7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            >Undo
+          </button>
+          <button type="button" id="new">New battle</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <noscript>Enable JavaScript to play a battle.</noscript>
+      <section id="progress" class="paper panel" role="status">
+        <div class="kicker">BattleLab &nbsp;✦&nbsp; Field command</div>
+        <h1 id="activity">Preparing your army</h1>
+        <p id="detail">Two armies of 1,500 are taking the field.</p>
+        <progress id="meter" aria-label="Simulation progress"></progress>
+        <p class="muted" id="tip">Your device runs the battle. You can start a new one at any time.</p>
+        <button id="restart" class="gold" hidden>Restart this battle</button>
+      </section>
+      <section id="battle" hidden>
+        <div id="heading"></div>
+        <div class="layout">
+          <div id="left">
+            <div class="chart panel">
+              <div id="mapbar"></div>
+              <div class="atlas">
+                <canvas
+                  id="map"
+                  aria-label="Terrain and formations. Use the list below the map to inspect any formation."
+                ></canvas>
+                <button id="extent" aria-label="Switch map scale"></button>
+                <div id="mapclock"></div>
+              </div>
+              <div id="transport" hidden></div>
+              <div id="legend"></div>
+              <div id="inspector"></div>
+            </div>
+            <div id="below"></div>
+          </div>
+          <div id="command" class="panel"></div>
+        </div>
+        <footer>
+          <span id="setup"></span>
+          <a id="copy" href="./desk.html">Copy setup link</a>
+          <a href="./challenge.html" id="lessons">Command challenge</a>
+          <a href="./?setup">Battle launcher →</a>
+        </footer>
+      </section>
+      <div id="announce" class="sr" role="status"></div>
+    </main>
+    <dialog id="options" aria-labelledby="dtitle">
+      <div class="top">
+        <h2 id="dtitle">New battle</h2>
+        <button type="button" data-act="close" aria-label="Close" class="close">×</button>
+      </div>
+      <div id="contents"></div>
+    </dialog>
+    <script type="module" src="./src/desk/main.ts"></script>
+  </body>
+</html>
