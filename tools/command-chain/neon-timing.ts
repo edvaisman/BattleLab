@@ -9,6 +9,7 @@ import { BattleSimulation, digestState } from '@battlelab/simulation-core';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 import { council, parseBundle } from '../../packages/simulation-core/src/v3/chain/network.js';
 import { scripted, type Council } from '../../packages/simulation-core/src/v3/chain/review.js';
+import { atReview, type Edge } from './arrival-edge.js';
 import { reference, dispatch, result } from './field-menu.js';
 
 const pins = {
@@ -65,7 +66,7 @@ export function team(name: Name) {
   const pair = load(name);
   assert.deepEqual(pair.general, deployed.general);
   const player = council(pair);
-  return function game(job: Game) {
+  return function game(job: Game, events?: Edge[]) {
     const { seat, id, seed, rival } = job,
       field = fields.includes(id);
     assert((seat === 0 || seat === 1) && Number.isSafeInteger(seed));
@@ -144,6 +145,8 @@ export function team(name: Name) {
         ]);
       if (work.length) orders.push([w.tick, work]);
       for (const { j, x, z } of work) {
+        const previous = open.get(j);
+        if (previous && !previous.arrived) atReview(events, w.tick, w.formations[j], previous, 'replaced');
         settle(j, 'superseded');
         const f = w.formations[j],
           start = Math.hypot(x - f.centroidX, z - f.centroidZ);

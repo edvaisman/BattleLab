@@ -1,0 +1,694 @@
+{
+  "paired": {
+    "up": 82,
+    "down": 75,
+    "same": 323,
+    "delta": 0.013541666666666667,
+    "orders": 480,
+    "replies": 444,
+    "opening": 320
+  },
+  "teams": {
+    "interval": {
+      "games": 480,
+      "wdl": [
+        265,
+        0,
+        215
+      ],
+      "score": 0.5520833333333334,
+      "seats": [
+        0.5041666666666667,
+        0.6
+      ],
+      "orders": 5087,
+      "transfers": 43,
+      "losses": 12558,
+      "tactics": {
+        "combine": 862,
+        "near": 1964,
+        "continue": 911,
+        "rotate": 2
+      },
+      "margin": 10.17125,
+      "normalizedControl": 0.028949869791666666,
+      "plans": {
+        "deploy": 162,
+        "continue": 2279,
+        "protect": 2085,
+        "reinforce": 43
+      },
+      "duties": {
+        "deploy/combine": 320,
+        "continue/near": 1264,
+        "continue/combine": 364,
+        "continue/continue": 910,
+        "protect/near": 659,
+        "reinforce/near": 39,
+        "protect/rotate": 2,
+        "deploy/near": 2,
+        "reinforce/combine": 4,
+        "protect/combine": 174,
+        "deploy/continue": 1
+      },
+      "reserve": 162,
+      "enemyOrders": 4305
+    },
+    "decision": {
+      "games": 480,
+      "wdl": [
+        271,
+        1,
+        208
+      ],
+      "score": 0.565625,
+      "seats": [
+        0.49375,
+        0.6375
+      ],
+      "orders": 4154,
+      "transfers": 43,
+      "losses": 12846,
+      "tactics": {
+        "combine": 810,
+        "rotate": 94,
+        "spread": 968,
+        "continue": 1878,
+        "near": 313
+      },
+      "margin": 9.076145833333333,
+      "normalizedControl": 0.058777777777777776,
+      "plans": {
+        "deploy": 167,
+        "protect": 2553,
+        "continue": 1747,
+        "reinforce": 72,
+        "regroup": 1
+      },
+      "duties": {
+        "deploy/combine": 325,
+        "protect/rotate": 86,
+        "protect/spread": 925,
+        "continue/continue": 1878,
+        "protect/combine": 136,
+        "protect/near": 302,
+        "reinforce/near": 10,
+        "continue/combine": 328,
+        "reinforce/spread": 41,
+        "reinforce/rotate": 1,
+        "continue/rotate": 7,
+        "reinforce/combine": 20,
+        "regroup/combine": 1,
+        "continue/spread": 1,
+        "deploy/spread": 1,
+        "deploy/near": 1
+      },
+      "reserve": 198,
+      "enemyOrders": 4090
+    }
+  },
+  "matchups": [
+    {
+      "id": "neon_north_market_peer_40v40",
+      "opponent": "command-rules",
+      "paired": {
+        "up": 11,
+        "down": 6,
+        "same": 63,
+        "delta": 0.05625,
+        "orders": 80,
+        "replies": 60,
+        "opening": 0
+      },
+      "teams": {
+        "interval": {
+          "games": 80,
+          "wdl": [
+            47,
+            0,
+            33
+          ],
+          "score": 0.5875,
+          "seats": [
+            0.375,
+            0.8
+          ],
+          "orders": 793,
+          "transfers": 13,
+          "losses": 1926,
+          "tactics": {
+            "combine": 219,
+            "near": 261,
+            "continue": 99,
+            "rotate": 1
+          },
+          "margin": -2.2868749999999998,
+          "normalizedControl": -0.019057291666666667,
+          "plans": {
+            "deploy": 81,
+            "continue": 369,
+            "protect": 142,
+            "reinforce": 13
+          },
+          "duties": {
+            "deploy/combine": 160,
+            "continue/near": 125,
+            "continue/combine": 56,
+            "continue/continue": 99,
+            "protect/near": 123,
+            "reinforce/near": 12,
+            "protect/rotate": 1,
+            "deploy/near": 1,
+            "reinforce/combine": 1,
+            "protect/combine": 2
+          },
+          "reserve": 81,
+          "enemyOrders": 520
+        },
+        "decision": {
+          "games": 80,
+          "wdl": [
+            51,
+            1,
+            28
+          ],
+          "score": 0.64375,
+          "seats": [
+            0.4375,
+            0.85
+          ],
+          "orders": 766,
+          "transfers": 17,
+          "losses": 1875,
+          "tactics": {
+            "combine": 222,
+            "rotate": 23,
+            "spread": 142,
+            "continue": 194,
+            "near": 54
+          },
+          "margin": 4.128125,
+          "normalizedControl": 0.03440104166666667,
+          "plans": {
+            "deploy": 80,
+            "protect": 306,
+            "continue": 240,
+            "reinforce": 22,
+            "regroup": 1
+          },
+          "duties": {
+            "deploy/combine": 160,
+            "protect/rotate": 21,
+            "protect/spread": 131,
+            "continue/continue": 194,
+            "protect/combine": 51,
+            "protect/near": 51,
+            "reinforce/near": 3,
+            "continue/combine": 3,
+            "reinforce/spread": 11,
+            "reinforce/rotate": 1,
+            "continue/rotate": 1,
+            "reinforce/combine": 7,
+            "regroup/combine": 1
+          },
+          "reserve": 87,
+          "enemyOrders": 488
+        }
+      }
+    },
+    {
+      "id": "neon_north_market_peer_40v40",
+      "opponent": "neural-v2",
+      "paired": {
+        "up": 5,
+        "down": 8,
+        "same": 67,
+        "delta": -0.0375,
+        "orders": 80,
+        "replies": 69,
+        "opening": 0
+      },
+      "teams": {
+        "interval": {
+          "games": 80,
+          "wdl": [
+            41,
+            0,
+            39
+          ],
+          "score": 0.5125,
+          "seats": [
+            0.425,
+            0.6
+          ],
+          "orders": 734,
+          "transfers": 11,
+          "losses": 2045,
+          "tactics": {
+            "combine": 207,
+            "near": 257,
+            "continue": 99
+          },
+          "margin": 2.461875,
+          "normalizedControl": 0.020515624999999996,
+          "plans": {
+            "deploy": 80,
+            "continue": 383,
+            "protect": 122,
+            "reinforce": 11
+          },
+          "duties": {
+            "deploy/combine": 160,
+            "continue/near": 138,
+            "protect/near": 109,
+            "continue/continue": 99,
+            "continue/combine": 43,
+            "protect/combine": 3,
+            "reinforce/near": 10,
+            "reinforce/combine": 1
+          },
+          "reserve": 80,
+          "enemyOrders": 854
+        },
+        "decision": {
+          "games": 80,
+          "wdl": [
+            38,
+            0,
+            42
+          ],
+          "score": 0.475,
+          "seats": [
+            0.4,
+            0.55
+          ],
+          "orders": 711,
+          "transfers": 11,
+          "losses": 2087,
+          "tactics": {
+            "combine": 208,
+            "continue": 151,
+            "spread": 133,
+            "near": 53,
+            "rotate": 20
+          },
+          "margin": 1.740625,
+          "normalizedControl": 0.014505208333333333,
+          "plans": {
+            "deploy": 80,
+            "continue": 202,
+            "protect": 273,
+            "reinforce": 13
+          },
+          "duties": {
+            "deploy/combine": 160,
+            "continue/continue": 151,
+            "reinforce/spread": 7,
+            "protect/near": 51,
+            "protect/rotate": 18,
+            "protect/spread": 125,
+            "protect/combine": 42,
+            "reinforce/combine": 4,
+            "reinforce/near": 2,
+            "continue/rotate": 2,
+            "continue/combine": 2,
+            "continue/spread": 1
+          },
+          "reserve": 82,
+          "enemyOrders": 815
+        }
+      }
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "opponent": "command-rules",
+      "paired": {
+        "up": 12,
+        "down": 11,
+        "same": 57,
+        "delta": 0.0125,
+        "orders": 80,
+        "replies": 79,
+        "opening": 80
+      },
+      "teams": {
+        "interval": {
+          "games": 80,
+          "wdl": [
+            49,
+            0,
+            31
+          ],
+          "score": 0.6125,
+          "seats": [
+            0.625,
+            0.6
+          ],
+          "orders": 901,
+          "transfers": 8,
+          "losses": 2016,
+          "tactics": {
+            "combine": 231,
+            "near": 318,
+            "continue": 86,
+            "rotate": 1
+          },
+          "margin": 18.441875,
+          "normalizedControl": 0.15368229166666666,
+          "plans": {
+            "protect": 192,
+            "continue": 388,
+            "reinforce": 8,
+            "deploy": 1
+          },
+          "duties": {
+            "protect/combine": 84,
+            "continue/combine": 146,
+            "protect/near": 84,
+            "continue/near": 226,
+            "continue/continue": 85,
+            "reinforce/near": 7,
+            "reinforce/combine": 1,
+            "protect/rotate": 1,
+            "deploy/continue": 1,
+            "deploy/near": 1
+          },
+          "reserve": 1,
+          "enemyOrders": 451
+        },
+        "decision": {
+          "games": 80,
+          "wdl": [
+            50,
+            0,
+            30
+          ],
+          "score": 0.625,
+          "seats": [
+            0.65,
+            0.6
+          ],
+          "orders": 797,
+          "transfers": 9,
+          "losses": 2294,
+          "tactics": {
+            "combine": 188,
+            "continue": 213,
+            "rotate": 32,
+            "spread": 204,
+            "near": 73
+          },
+          "margin": 21.2075,
+          "normalizedControl": 0.17672916666666666,
+          "plans": {
+            "continue": 272,
+            "protect": 395,
+            "deploy": 5,
+            "reinforce": 23
+          },
+          "duties": {
+            "continue/combine": 161,
+            "continue/continue": 213,
+            "protect/rotate": 30,
+            "protect/spread": 188,
+            "protect/near": 69,
+            "deploy/combine": 4,
+            "reinforce/near": 4,
+            "continue/rotate": 2,
+            "protect/combine": 19,
+            "reinforce/spread": 15,
+            "reinforce/combine": 4,
+            "deploy/spread": 1
+          },
+          "reserve": 19,
+          "enemyOrders": 453
+        }
+      }
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "opponent": "neural-v2",
+      "paired": {
+        "up": 17,
+        "down": 7,
+        "same": 56,
+        "delta": 0.125,
+        "orders": 80,
+        "replies": 76,
+        "opening": 80
+      },
+      "teams": {
+        "interval": {
+          "games": 80,
+          "wdl": [
+            36,
+            0,
+            44
+          ],
+          "score": 0.45,
+          "seats": [
+            0.4,
+            0.5
+          ],
+          "orders": 800,
+          "transfers": 11,
+          "losses": 2348,
+          "tactics": {
+            "combine": 205,
+            "near": 326,
+            "continue": 46
+          },
+          "margin": -11.1675,
+          "normalizedControl": -0.0930625,
+          "plans": {
+            "protect": 274,
+            "continue": 284,
+            "reinforce": 11
+          },
+          "duties": {
+            "continue/combine": 119,
+            "protect/combine": 85,
+            "continue/near": 173,
+            "protect/near": 143,
+            "continue/continue": 46,
+            "reinforce/near": 10,
+            "reinforce/combine": 1
+          },
+          "reserve": 0,
+          "enemyOrders": 946
+        },
+        "decision": {
+          "games": 80,
+          "wdl": [
+            46,
+            0,
+            34
+          ],
+          "score": 0.575,
+          "seats": [
+            0.475,
+            0.675
+          ],
+          "orders": 729,
+          "transfers": 6,
+          "losses": 2329,
+          "tactics": {
+            "combine": 192,
+            "continue": 251,
+            "spread": 174,
+            "near": 53,
+            "rotate": 19
+          },
+          "margin": 11.198125000000001,
+          "normalizedControl": 0.09331770833333333,
+          "plans": {
+            "continue": 320,
+            "protect": 339,
+            "reinforce": 14,
+            "deploy": 2
+          },
+          "duties": {
+            "continue/combine": 162,
+            "continue/continue": 251,
+            "protect/spread": 166,
+            "protect/near": 51,
+            "protect/combine": 24,
+            "protect/rotate": 17,
+            "reinforce/spread": 8,
+            "reinforce/combine": 5,
+            "reinforce/near": 1,
+            "deploy/near": 1,
+            "continue/rotate": 2,
+            "deploy/combine": 1
+          },
+          "reserve": 10,
+          "enemyOrders": 877
+        }
+      }
+    },
+    {
+      "id": "neon_four_bells_standard",
+      "opponent": "command-rules",
+      "paired": {
+        "up": 15,
+        "down": 27,
+        "same": 38,
+        "delta": -0.15,
+        "orders": 80,
+        "replies": 80,
+        "opening": 80
+      },
+      "teams": {
+        "interval": {
+          "games": 80,
+          "wdl": [
+            49,
+            0,
+            31
+          ],
+          "score": 0.6125,
+          "seats": [
+            0.65,
+            0.575
+          ],
+          "orders": 963,
+          "transfers": 0,
+          "losses": 2101,
+          "tactics": {
+            "near": 399,
+            "continue": 293
+          },
+          "margin": 38.709375,
+          "normalizedControl": 0.08064453125,
+          "plans": {
+            "protect": 704,
+            "continue": 435
+          },
+          "duties": {
+            "continue/near": 302,
+            "protect/near": 97,
+            "continue/continue": 293
+          },
+          "reserve": 0,
+          "enemyOrders": 399
+        },
+        "decision": {
+          "games": 80,
+          "wdl": [
+            37,
+            0,
+            43
+          ],
+          "score": 0.4625,
+          "seats": [
+            0.375,
+            0.55
+          ],
+          "orders": 546,
+          "transfers": 0,
+          "losses": 2233,
+          "tactics": {
+            "continue": 540,
+            "spread": 154,
+            "near": 33
+          },
+          "margin": -11.910625,
+          "normalizedControl": -0.024813802083333333,
+          "plans": {
+            "continue": 361,
+            "protect": 584
+          },
+          "duties": {
+            "continue/continue": 540,
+            "protect/spread": 154,
+            "protect/near": 33
+          },
+          "reserve": 0,
+          "enemyOrders": 382
+        }
+      }
+    },
+    {
+      "id": "neon_four_bells_standard",
+      "opponent": "neural-v2",
+      "paired": {
+        "up": 22,
+        "down": 16,
+        "same": 42,
+        "delta": 0.075,
+        "orders": 80,
+        "replies": 80,
+        "opening": 80
+      },
+      "teams": {
+        "interval": {
+          "games": 80,
+          "wdl": [
+            43,
+            0,
+            37
+          ],
+          "score": 0.5375,
+          "seats": [
+            0.55,
+            0.525
+          ],
+          "orders": 896,
+          "transfers": 0,
+          "losses": 2122,
+          "tactics": {
+            "near": 403,
+            "continue": 288
+          },
+          "margin": 14.86875,
+          "normalizedControl": 0.030976562500000002,
+          "plans": {
+            "protect": 651,
+            "continue": 420
+          },
+          "duties": {
+            "protect/near": 103,
+            "continue/near": 300,
+            "continue/continue": 288
+          },
+          "reserve": 0,
+          "enemyOrders": 1135
+        },
+        "decision": {
+          "games": 80,
+          "wdl": [
+            49,
+            0,
+            31
+          ],
+          "score": 0.6125,
+          "seats": [
+            0.625,
+            0.6
+          ],
+          "orders": 605,
+          "transfers": 0,
+          "losses": 2028,
+          "tactics": {
+            "continue": 529,
+            "spread": 161,
+            "near": 47
+          },
+          "margin": 28.093124999999997,
+          "normalizedControl": 0.05852734375,
+          "plans": {
+            "continue": 352,
+            "protect": 656
+          },
+          "duties": {
+            "continue/continue": 529,
+            "protect/spread": 161,
+            "protect/near": 47
+          },
+          "reserve": 0,
+          "enemyOrders": 1075
+        }
+      }
+    }
+  ]
+}
