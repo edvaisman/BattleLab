@@ -8,6 +8,7 @@ import {
   sectorName,
   unitCommand,
 } from './command/commandTree.js';
+import type { CommandReceipt } from './command/TakeCommandController.js';
 import { rallyReport, standingSummary } from './rallyReport.js';
 import { createOpenControlPair } from '@battlelab/renderer';
 import { changeSetupGoal, currentRulesCopy, prepareContest } from './battleSetup.js';
@@ -150,6 +151,7 @@ type Hooks = {
   focus: (i: number) => void;
   load: (s: ScenarioV1, resume?: SimSnapshot, ui?: ContinuityUiState) => void;
   controlledSide: () => 0 | 1 | null;
+  receipts?: () => readonly CommandReceipt[];
   continueFrom: (name: string, tick: number, restore: () => void) => void;
   edit: (s: ScenarioV1) => void;
   pause: () => void;
@@ -235,6 +237,7 @@ export class MissionPanel {
   private readonly archerTracker = new ArcherOrderTracker();
   private timelineWindow = '';
   private timelineFinal = false;
+  private resultTick?: number;
   private pendingFocus?: { tick: number; index: number };
   private prepared?: Promise<string>;
 
@@ -264,6 +267,16 @@ export class MissionPanel {
       onObserve: ({ groupIndex, tick, seekable }) => {
         this.pendingFocus = seekable && groupIndex >= 0 ? { tick, index: groupIndex } : undefined;
       },
+      currentTick: () => this.sim?.tick ?? 0,
+      selectedGroupIndex: () => this.selected,
+      selectGroup: (index) => {
+        if (this.sim && index >= 0 && index < this.sim.formations.length) {
+          this.setSelection(index);
+          this.hooks.select(index);
+          this.hooks.focus(index);
+        }
+      },
+      groupExists: (index) => !!this.sim && index >= 0 && index < this.sim.formations.length,
     });
     const timelineWrap = node<HTMLDetailsElement>('timeline-wrap');
     timelineWrap.ontoggle = () => this.refreshTimeline();
@@ -443,6 +456,7 @@ export class MissionPanel {
     this.archerTracker.clear();
     this.timelineWindow = '';
     this.timelineFinal = false;
+    this.resultTick = undefined;
     this.pendingFocus = undefined;
     node<HTMLDetailsElement>('timeline-wrap').open = false;
     this.sim = sim;
@@ -592,6 +606,9 @@ export class MissionPanel {
   private refreshTimeline() {
     const sim = this.sim;
     if (!sim?.mission || !this.dialog.open || this.section !== 'overview') return;
+    if (sim.winnerArmyId >= 0 && this.resultTick === undefined) {
+      this.resultTick = Math.max(sim.tick, this.driver.history.last);
+    }
     const wrap = node<HTMLDetailsElement>('timeline-wrap');
     if (sim.winnerArmyId >= 0 && !this.timelineFinal) {
       wrap.open = true;
@@ -599,12 +616,35 @@ export class MissionPanel {
     }
     if (!wrap.open) return;
     const history = this.driver.history;
+    const visibleSide = this.hooks.controlledSide() ?? 'all';
+    const receipts = this.hooks.receipts?.() ?? [];
+    const branches = this.branches.length ? this.branches : this.driver.archivedBranches;
     // Keep the final log and its filters while inspecting earlier events.
-    // Resuming a fork changes the retained window and invalidates that log.
-    const key = [history.first, history.last, history.checkpoints, sim.mission.spec.orders.length].join('/');
+    // Resuming a fork or changing side visibility invalidates the cached view.
+    const key = [
+      history.first,
+      history.last,
+      history.checkpoints,
+      sim.mission.spec.orders.length,
+      branches.length,
+      receipts.length,
+      visibleSide,
+      this.resultTick ?? -1,
+    ].join('/');
     if (key === this.timelineWindow) return;
     this.timelineWindow = key;
-    this.timeline.update(buildBattleTimeline({ sim, history, samples: this.hooks.samples() }));
+    this.timeline.update(
+      buildBattleTimeline({
+        sim,
+        history,
+        samples: this.hooks.samples(),
+        visibleSide,
+        receipts,
+        branches,
+        observer: this.driver.orderObserver,
+        resultTick: this.resultTick,
+      }),
+    );
   }
   tick(refresh = false) {
     const w = this.sim;

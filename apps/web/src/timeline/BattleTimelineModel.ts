@@ -1,6 +1,17 @@
 import { chainLabel } from '../command/commandTree.js';
 import type { TelemetrySample } from '@battlelab/analytics';
 import type { BattleSimulation } from '@battlelab/simulation-core';
+import type { ArchivedBranch } from '../continuity/index.js';
+import type { CommandReceipt } from '../command/TakeCommandController.js';
+import {
+  buildOrderBookmarks,
+  formatHumanOrderName,
+  type OrderBookmarkCollection,
+  type OrderBookmarkObserver,
+  type OrderBookmarkSource,
+  type OrderBookmarkStatus,
+  type OrderBookmarkStatusFilter,
+} from './orders/index.js';
 
 export type TimelineCategory =
   | 'objective'
@@ -26,6 +37,10 @@ export interface TimelineEntry {
   observedTick?: number;
   deliveryTick?: number;
   isLatestOnly?: boolean;
+  bookmarkId?: string;
+  bookmarkStatus?: OrderBookmarkStatus;
+  bookmarkSource?: OrderBookmarkSource;
+  sequenceIndex?: number;
 }
 
 export interface TimelineWindowInfo {
@@ -46,6 +61,7 @@ export interface BattleTimelineModel {
   sideNames: [string, string];
   groupNames: string[];
   hasWinner: boolean;
+  orderBookmarks: OrderBookmarkCollection;
 }
 
 export interface TimelineBuildOptions {
@@ -55,18 +71,26 @@ export interface TimelineBuildOptions {
   samples?: readonly TelemetrySample[];
   visibleSide?: 0 | 1 | 'all';
   maxRows?: number;
+  receipts?: readonly CommandReceipt[];
+  branches?: readonly ArchivedBranch[];
+  observer?: OrderBookmarkObserver;
+  resultTick?: number;
 }
 
 export interface TimelineFilter {
   side?: 0 | 1 | 'all';
   groupIndex?: number | 'all';
   category?: TimelineCategory | 'all';
+  orderStatus?: OrderBookmarkStatusFilter;
 }
 
 export interface TimelineNavigationHooks {
   seek: (tick: number) => void;
   selectGroup?: (groupIndex: number) => void;
   onObserve?: (entry: TimelineEntry) => void;
+  currentTick?: () => number;
+  selectedGroupIndex?: () => number | null | undefined;
+  groupExists?: (groupIndex: number) => boolean;
 }
 
 export const MAX_TIMELINE_ROWS = 240;
@@ -144,7 +168,19 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
       ? 'v3-deathmatch'
       : 'v3-objective';
 
+  const orderBookmarks = buildOrderBookmarks({
+    sim,
+    history,
+    visibleSide,
+    receipts: opts.receipts,
+    branches: opts.branches,
+    observer: opts.observer,
+    resultTick: opts.resultTick,
+    samples,
+  });
+
   const raw: TimelineEntry[] = [];
+  const insertionOrder = new Map<string, number>();
   let seq = 0;
 
   const push = (
@@ -153,7 +189,18 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
     groupIndex: number,
     category: TimelineCategory,
     observedChange: string,
-    meta?: { observedTick?: number; deliveryTick?: number; isLatestOnly?: boolean },
+    meta?: {
+      observedTick?: number;
+      deliveryTick?: number;
+      isLatestOnly?: boolean;
+      idOverride?: string;
+      actionLabelOverride?: string;
+      seekableOverride?: boolean;
+      bookmarkId?: string;
+      bookmarkStatus?: OrderBookmarkStatus;
+      bookmarkSource?: OrderBookmarkSource;
+      sequenceIndex?: number;
+    },
   ) => {
     if (!observedChange.trim()) return;
     if (!isRowVisible(side, category, visibleSide)) return;
@@ -165,9 +212,12 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
         : side === 1
           ? sideNames[1]
           : 'Match';
-    const seekable = history.checkpoints > 0 && tick >= firstTick && tick <= lastTick;
+    const seekable = meta?.seekableOverride ?? (history.checkpoints > 0 && tick >= firstTick && tick <= lastTick);
+    const id = meta?.idOverride ?? `tl-${seq}-${tick}`;
+    const orderNum = seq++;
+    insertionOrder.set(id, orderNum);
     raw.push({
-      id: `tl-${seq++}-${tick}`,
+      id,
       tick,
       timeSec: Number((tick / TICKS_PER_SEC).toFixed(2)),
       actor,
@@ -175,18 +225,32 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
       groupIndex: f ? f.index : -1,
       category,
       observedChange: observedChange.trim(),
-      actionLabel: seekable ? `Inspect ${formatClock(tick)}` : `Recorded at ${formatClock(tick)}`,
+      actionLabel:
+        meta?.actionLabelOverride ?? (seekable ? `Inspect ${formatClock(tick)}` : `Recorded at ${formatClock(tick)}`),
       seekable,
       collapsedCount: 1,
       ...(meta?.observedTick !== undefined ? { observedTick: meta.observedTick } : {}),
       ...(meta?.deliveryTick !== undefined ? { deliveryTick: meta.deliveryTick } : {}),
       ...(meta?.isLatestOnly ? { isLatestOnly: true } : {}),
+      ...(meta?.bookmarkId !== undefined ? { bookmarkId: meta.bookmarkId } : {}),
+      ...(meta?.bookmarkStatus !== undefined ? { bookmarkStatus: meta.bookmarkStatus } : {}),
+      ...(meta?.bookmarkSource !== undefined ? { bookmarkSource: meta.bookmarkSource } : {}),
+      ...(meta?.sequenceIndex !== undefined ? { sequenceIndex: meta.sequenceIndex } : {}),
     });
   };
 
   if (mission) {
-    // 1. Mission log entries
+    const coveredByBookmarks = new Set(
+      orderBookmarks.bookmarks
+        .filter((b) => b.source !== 'runtime-entry')
+        .map((b) => `${b.tick}:${b.groupIndex}`),
+    );
+
+    // 1. Mission log entries (skip raw duplicate order/reject entries already represented as bookmarks)
     for (const e of mission.current.entries) {
+      if ((e.kind === 'order' || e.kind === 'reject') && coveredByBookmarks.has(`${e.tick}:${e.group}`)) {
+        continue;
+      }
       const f = e.group >= 0 && e.group < sim.formations.length ? sim.formations[e.group] : undefined;
       const side: 0 | 1 | -1 = f ? (f.armyId === 0 ? 0 : 1) : -1;
       push(e.tick, side, f ? f.index : -1, classifyLogKind(e.kind, e.text), e.text);
@@ -197,23 +261,31 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
     for (const fe of fieldEvents) {
       const f = fe.group >= 0 && fe.group < sim.formations.length ? sim.formations[fe.group] : undefined;
       const side: 0 | 1 | -1 = f ? (f.armyId === 0 ? 0 : 1) : -1;
-      push(fe.tick, side, f ? f.index : -1, classifyFieldKind(fe.kind, fe.text), fe.text);
+      const text = formatHumanOrderName(fe.text, {
+        town: mission.spec.kind === 'occupation',
+        deathmatch: mission.spec.kind === 'deathmatch',
+      });
+      push(fe.tick, side, f ? f.index : -1, classifyFieldKind(fe.kind, fe.text), text);
     }
 
-    // 3. Dated player/command orders (distinguish queued vs delivered status)
-    mission.spec.orders.forEach((ord, idx) => {
-      const f = sim.formations.find((g) => g.id === ord.group);
-      const side: 0 | 1 | -1 = f ? (f.armyId === 0 ? 0 : 1) : -1;
-      const delivered = idx < mission.current.delivered;
-      push(
-        ord.tick,
-        side,
-        f ? f.index : -1,
-        'order',
-        `Command order: ${ord.order} (${delivered ? 'delivered' : 'pending delivery'})`,
-        delivered ? { deliveryTick: ord.tick } : undefined,
-      );
-    });
+    // 3. Authoritative & trained-team order bookmarks with status, source, and availability details
+    for (const bm of orderBookmarks.bookmarks) {
+      const unavailNote = bm.unavailableMoments.find((u) => u.moment === 'event')?.reason;
+      const detailParts = [`${bm.sourceLabel} (#${bm.sequenceIndex + 1} · ${bm.timeSec}s)`];
+      if (bm.physicalSummary) detailParts.push(bm.physicalSummary);
+      if (bm.reason && bm.status !== 'applied') detailParts.push(bm.reason);
+      else if (unavailNote) detailParts.push(unavailNote);
+      push(bm.tick, bm.side, bm.groupIndex, 'order', detailParts.join(' · '), {
+        idOverride: bm.id,
+        actionLabelOverride: `${bm.orderLabel} · ${bm.statusLabel}`,
+        seekableOverride: bm.historyAvailable,
+        deliveryTick: bm.status === 'applied' ? bm.tick : undefined,
+        bookmarkId: bm.id,
+        bookmarkStatus: bm.status,
+        bookmarkSource: bm.source,
+        sequenceIndex: bm.sequenceIndex,
+      });
+    }
 
     // 3b. Reserve release observation vs delivery timing
     for (const f of sim.formations) {
@@ -337,15 +409,22 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
     push(finalTick, sim.winnerArmyId === 0 || sim.winnerArmyId === 1 ? sim.winnerArmyId : -1, -1, 'decisive', `${winnerText}${reason}.`);
   }
 
-  // Deterministic sort by tick, then original insertion order
-  raw.sort((a, b) => a.tick - b.tick || a.id.localeCompare(b.id));
+  // Deterministic sort by tick, equal-tick FIFO bookmark sequence, then insertion order
+  raw.sort(
+    (a, b) =>
+      a.tick - b.tick ||
+      (a.bookmarkId && b.bookmarkId ? (a.sequenceIndex ?? 0) - (b.sequenceIndex ?? 0) : 0) ||
+      (insertionOrder.get(a.id) ?? 0) - (insertionOrder.get(b.id) ?? 0),
+  );
 
-  // Collapse consecutive duplicate noise within COLLAPSE_WINDOW_TICKS
+  // Collapse consecutive duplicate noise within COLLAPSE_WINDOW_TICKS (never collapse distinct order bookmarks)
   const collapsed: TimelineEntry[] = [];
   for (const row of raw) {
     const prev = collapsed.at(-1);
     if (
       prev &&
+      !prev.bookmarkId &&
+      !row.bookmarkId &&
       prev.category === row.category &&
       prev.groupIndex === row.groupIndex &&
       prev.side === row.side &&
@@ -358,13 +437,13 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
     collapsed.push(row);
   }
 
-  // Cap storage deterministically while preserving decisive / boundary rows
+  // Cap storage deterministically while preserving decisive, objective, and order-bookmark rows
   const totalRawEvents = raw.length;
   let entries = collapsed;
   let capped = false;
   if (collapsed.length > maxRows && maxRows >= 4) {
     capped = true;
-    const decisive = collapsed.filter((e) => e.category === 'decisive' || e.category === 'objective');
+    const decisive = collapsed.filter((e) => e.category === 'decisive' || e.category === 'objective' || !!e.bookmarkId);
     const keepIds = new Set<string>();
     keepIds.add(collapsed[0].id);
     keepIds.add(collapsed[collapsed.length - 1].id);
@@ -396,6 +475,7 @@ export function buildBattleTimeline(opts: TimelineBuildOptions): BattleTimelineM
     sideNames,
     groupNames,
     hasWinner,
+    orderBookmarks,
   };
 }
 
@@ -407,6 +487,13 @@ export function filterBattleTimeline(model: BattleTimelineModel, filter: Timelin
     }
     if (filter.category !== undefined && filter.category !== 'all' && e.category !== filter.category) {
       return false;
+    }
+    if (filter.orderStatus && filter.orderStatus !== 'all') {
+      if (!e.bookmarkId) return false;
+      if (filter.orderStatus === 'unavailable-history') {
+        return e.bookmarkStatus === 'unavailable-history' || !e.seekable;
+      }
+      if (e.bookmarkStatus !== filter.orderStatus) return false;
     }
     return true;
   });
