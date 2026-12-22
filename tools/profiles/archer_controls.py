@@ -136,11 +136,16 @@ def matched_orders(variants, games):
 
 def check_renewal(v, row):
     assert signature(v) == signature(row) and row["i"] == v["i"]
+    assert v["final"]["press-entry"] == row["final"]["repeat"], ("repeated push", row["i"])
+    check_window(row)
+
+
+def check_window(row):
     d, ends, joint = row["first"], row["final"], row["common"]
-    assert v["final"]["press-entry"] == ends["repeat"], ("repeated push", row["i"])
+    assert set(ends) == {"repeat", "once"}
     assert joint["tick"] == min(a["tick"] for a in ends.values())
     for name, end in ends.items():
-        z.check_arm(v, end)
+        z.check_arm(row, end)
         at = joint[name]
         assert sum(at["control"]) <= joint["tick"]
         if joint["tick"] == end["tick"]:
