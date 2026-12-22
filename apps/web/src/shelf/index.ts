@@ -14,3 +14,18 @@ export {
   type ImportRecipeResult,
 } from './SetupShelfStore.js';
 export { SetupShelfView, type SetupShelfViewHooks } from './SetupShelfView.js';
+export {
+  checkSavedSideCompatibility,
+  formatSavedSideOption,
+  listSavedSides,
+  rebaseSideFormationIds,
+  summarizeSavedSide,
+  transferSavedSide,
+  type RebasedFormationId,
+  type SavedSideCatalog,
+  type SavedSideCompatibility,
+  type SavedSideRoleMix,
+  type SavedSideSummary,
+  type SavedSideTransferResult,
+} from './sides/index.js';
+export { SavedSidePicker, type SavedSidePickerHooks } from './sides/SavedSidePicker.js';
