@@ -1,0 +1,437 @@
+{
+  "train": {
+    "balanced-v1": 27,
+    "command-rules": 367,
+    "daring-v1": 27,
+    "maneuvering-v1": 27,
+    "neural-v2": 308
+  },
+  "validation": {
+    "command-rules": 91,
+    "disciplined-v1": 27,
+    "economical-v1": 27,
+    "neural-v2": 63
+  },
+  "models": {
+    "small": {
+      "isolated": {
+        "n": 208,
+        "correct": 162,
+        "acc": 0.7788462,
+        "nll": 0.6025814,
+        "entropy": 0.4677915,
+        "ece": 0.0876711,
+        "general": {
+          "n": 119,
+          "correct": 96,
+          "acc": 0.8067227,
+          "nll": 0.6050783,
+          "entropy": 0.5413308,
+          "ece": 0.0727503
+        },
+        "commander": {
+          "n": 89,
+          "correct": 66,
+          "acc": 0.741573,
+          "nll": 0.5992428,
+          "entropy": 0.3694637,
+          "ece": 0.1076214
+        }
+      },
+      "sequence": {
+        "n": 208,
+        "correct": 163,
+        "acc": 0.7836538,
+        "nll": 0.6009429,
+        "entropy": 0.4698378,
+        "ece": 0.0852241,
+        "general": {
+          "n": 119,
+          "correct": 96,
+          "acc": 0.8067227,
+          "nll": 0.5993371,
+          "entropy": 0.547325,
+          "ece": 0.0693394
+        },
+        "commander": {
+          "n": 89,
+          "correct": 67,
+          "acc": 0.752809,
+          "nll": 0.60309,
+          "entropy": 0.3662314,
+          "ece": 0.1064631
+        }
+      },
+      "histories": 64,
+      "changed": 7,
+      "corrected": 4,
+      "spoiled": 3,
+      "examples": [
+        {
+          "slot": "neon_north_market_peer_40v40/19270021/0/-1",
+          "tick": 1520,
+          "expert": 2,
+          "reset": 2,
+          "carry": 0
+        },
+        {
+          "slot": "neon_salt_plain_standard/19270001/1/-1",
+          "tick": 1820,
+          "expert": 0,
+          "reset": 2,
+          "carry": 0
+        },
+        {
+          "slot": "v3_court/19270007/0/0",
+          "tick": 1820,
+          "expert": 2,
+          "reset": 0,
+          "carry": 2
+        },
+        {
+          "slot": "v3_court/19270007/1/-1",
+          "tick": 2020,
+          "expert": 0,
+          "reset": 2,
+          "carry": 0
+        }
+      ]
+    },
+    "medium": {
+      "isolated": {
+        "n": 208,
+        "correct": 167,
+        "acc": 0.8028846,
+        "nll": 0.5814107,
+        "entropy": 0.3781905,
+        "ece": 0.0751204,
+        "general": {
+          "n": 119,
+          "correct": 99,
+          "acc": 0.8319328,
+          "nll": 0.6045993,
+          "entropy": 0.4003045,
+          "ece": 0.0578096
+        },
+        "commander": {
+          "n": 89,
+          "correct": 68,
+          "acc": 0.7640449,
+          "nll": 0.5504056,
+          "entropy": 0.3486224,
+          "ece": 0.0982662
+        }
+      },
+      "sequence": {
+        "n": 208,
+        "correct": 159,
+        "acc": 0.7644231,
+        "nll": 0.628058,
+        "entropy": 0.3853664,
+        "ece": 0.0891813,
+        "general": {
+          "n": 119,
+          "correct": 93,
+          "acc": 0.7815126,
+          "nll": 0.6726894,
+          "entropy": 0.4067877,
+          "ece": 0.0757372
+        },
+        "commander": {
+          "n": 89,
+          "correct": 66,
+          "acc": 0.741573,
+          "nll": 0.5683823,
+          "entropy": 0.3567243,
+          "ece": 0.1071572
+        }
+      },
+      "histories": 64,
+      "changed": 10,
+      "corrected": 1,
+      "spoiled": 9,
+      "examples": [
+        {
+          "slot": "neon_salt_plain_standard/19270001/0/-1",
+          "tick": 520,
+          "expert": 2,
+          "reset": 1,
+          "carry": 2
+        },
+        {
+          "slot": "neon_salt_plain_standard/19270001/1/-1",
+          "tick": 520,
+          "expert": 0,
+          "reset": 0,
+          "carry": 2
+        },
+        {
+          "slot": "neon_four_bells_standard/19270013/0/-1",
+          "tick": 720,
+          "expert": 2,
+          "reset": 2,
+          "carry": 4
+        },
+        {
+          "slot": "neon_four_bells_standard/19270013/0/3",
+          "tick": 720,
+          "expert": 3,
+          "reset": 3,
+          "carry": 0
+        }
+      ]
+    },
+    "large": {
+      "isolated": {
+        "n": 208,
+        "correct": 161,
+        "acc": 0.7740385,
+        "nll": 0.5450495,
+        "entropy": 0.4595665,
+        "ece": 0.0834818,
+        "general": {
+          "n": 119,
+          "correct": 93,
+          "acc": 0.7815126,
+          "nll": 0.5545695,
+          "entropy": 0.5400987,
+          "ece": 0.0713629
+        },
+        "commander": {
+          "n": 89,
+          "correct": 68,
+          "acc": 0.7640449,
+          "nll": 0.5323205,
+          "entropy": 0.3518885,
+          "ece": 0.0996857
+        }
+      },
+      "sequence": {
+        "n": 208,
+        "correct": 159,
+        "acc": 0.7644231,
+        "nll": 0.5895473,
+        "entropy": 0.4356054,
+        "ece": 0.0859585,
+        "general": {
+          "n": 119,
+          "correct": 89,
+          "acc": 0.7478992,
+          "nll": 0.6161815,
+          "entropy": 0.4943484,
+          "ece": 0.0861154
+        },
+        "commander": {
+          "n": 89,
+          "correct": 70,
+          "acc": 0.7865169,
+          "nll": 0.5539353,
+          "entropy": 0.3570613,
+          "ece": 0.0857488
+        }
+      },
+      "histories": 64,
+      "changed": 12,
+      "corrected": 4,
+      "spoiled": 6,
+      "examples": [
+        {
+          "slot": "v3_court/19270007/0/-1",
+          "tick": 1520,
+          "expert": 2,
+          "reset": 2,
+          "carry": 1
+        },
+        {
+          "slot": "neon_long_orchard_clearing/19270017/0/0",
+          "tick": 1520,
+          "expert": 3,
+          "reset": 0,
+          "carry": 1
+        },
+        {
+          "slot": "neon_north_market_peer_40v40/19270021/0/-1",
+          "tick": 1520,
+          "expert": 2,
+          "reset": 0,
+          "carry": 2
+        },
+        {
+          "slot": "neon_salt_plain_standard/19270001/1/-1",
+          "tick": 1620,
+          "expert": 0,
+          "reset": 0,
+          "carry": 2
+        }
+      ]
+    },
+    "smallTime": {
+      "isolated": {
+        "n": 208,
+        "correct": 163,
+        "acc": 0.7836538,
+        "nll": 0.5769721,
+        "entropy": 0.5040346,
+        "ece": 0.0720537,
+        "general": {
+          "n": 119,
+          "correct": 94,
+          "acc": 0.789916,
+          "nll": 0.614763,
+          "entropy": 0.6199429,
+          "ece": 0.0700435
+        },
+        "commander": {
+          "n": 89,
+          "correct": 69,
+          "acc": 0.7752809,
+          "nll": 0.5264426,
+          "entropy": 0.3490561,
+          "ece": 0.0747413
+        }
+      },
+      "sequence": {
+        "n": 208,
+        "correct": 161,
+        "acc": 0.7740385,
+        "nll": 0.5776731,
+        "entropy": 0.4876492,
+        "ece": 0.0860036,
+        "general": {
+          "n": 119,
+          "correct": 92,
+          "acc": 0.7731092,
+          "nll": 0.6132138,
+          "entropy": 0.590488,
+          "ece": 0.0792007
+        },
+        "commander": {
+          "n": 89,
+          "correct": 69,
+          "acc": 0.7752809,
+          "nll": 0.5301525,
+          "entropy": 0.3501458,
+          "ece": 0.0950996
+        }
+      },
+      "histories": 64,
+      "changed": 5,
+      "corrected": 1,
+      "spoiled": 3,
+      "examples": [
+        {
+          "slot": "v3_court/19270007/0/-1",
+          "tick": 1520,
+          "expert": 2,
+          "reset": 2,
+          "carry": 3
+        },
+        {
+          "slot": "neon_north_market_peer_40v40/19270021/0/-1",
+          "tick": 1520,
+          "expert": 2,
+          "reset": 0,
+          "carry": 2
+        },
+        {
+          "slot": "neon_four_bells_standard/19270013/1/-1",
+          "tick": 1620,
+          "expert": 0,
+          "reset": 0,
+          "carry": 2
+        },
+        {
+          "slot": "neon_salt_plain_standard/19270001/1/-1",
+          "tick": 1820,
+          "expert": 0,
+          "reset": 0,
+          "carry": 2
+        }
+      ]
+    },
+    "mediumTime": {
+      "isolated": {
+        "n": 208,
+        "correct": 154,
+        "acc": 0.7403846,
+        "nll": 0.6382598,
+        "entropy": 0.6353707,
+        "ece": 0.0875667,
+        "general": {
+          "n": 119,
+          "correct": 91,
+          "acc": 0.7647059,
+          "nll": 0.5800068,
+          "entropy": 0.5922648,
+          "ece": 0.0688141
+        },
+        "commander": {
+          "n": 89,
+          "correct": 63,
+          "acc": 0.7078652,
+          "nll": 0.7161485,
+          "entropy": 0.6930067,
+          "ece": 0.1126403
+        }
+      },
+      "sequence": {
+        "n": 208,
+        "correct": 151,
+        "acc": 0.7259615,
+        "nll": 0.6534804,
+        "entropy": 0.6202885,
+        "ece": 0.0905923,
+        "general": {
+          "n": 119,
+          "correct": 89,
+          "acc": 0.7478992,
+          "nll": 0.5995635,
+          "entropy": 0.5714691,
+          "ece": 0.0857573
+        },
+        "commander": {
+          "n": 89,
+          "correct": 62,
+          "acc": 0.6966292,
+          "nll": 0.7255716,
+          "entropy": 0.685564,
+          "ece": 0.097057
+        }
+      },
+      "histories": 64,
+      "changed": 6,
+      "corrected": 1,
+      "spoiled": 4,
+      "examples": [
+        {
+          "slot": "neon_salt_plain_standard/19270001/1/1",
+          "tick": 1520,
+          "expert": 4,
+          "reset": 4,
+          "carry": 1
+        },
+        {
+          "slot": "neon_north_market_peer_40v40/19270021/0/-1",
+          "tick": 1520,
+          "expert": 2,
+          "reset": 0,
+          "carry": 2
+        },
+        {
+          "slot": "neon_salt_plain_standard/19270001/1/-1",
+          "tick": 1620,
+          "expert": 0,
+          "reset": 0,
+          "carry": 2
+        },
+        {
+          "slot": "neon_north_market_peer_40v40/19270021/0/-1",
+          "tick": 1720,
+          "expert": 2,
+          "reset": 2,
+          "carry": 3
+        }
+      ]
+    }
+  }
+}
