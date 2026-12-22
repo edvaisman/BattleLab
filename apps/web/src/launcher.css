@@ -665,3 +665,115 @@
   }
   #battle-launcher.deploying .launch-controls { max-height: calc(100dvh - 46px); overflow: auto; }
 }
+#launch-saved-side-wrap {
+  margin-top: 8px;
+  border: 1px solid #594b3966;
+  border-radius: 8px;
+  background: #171e25;
+}
+#launch-saved-side-wrap > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: #edc988;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#launch-saved-side-wrap > summary:hover {
+  background: #ffffff08;
+}
+#launch-saved-side {
+  padding: 0 12px 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.saved-side-hint,
+.saved-side-empty,
+.saved-side-meta,
+.saved-side-excluded,
+.saved-side-warning,
+.saved-side-error,
+.saved-side-status {
+  margin: 6px 0 0;
+  line-height: 1.4;
+}
+.saved-side-hint,
+.saved-side-empty,
+.saved-side-meta {
+  color: #c2c8cc;
+}
+.saved-side-excluded {
+  color: #d8c096;
+}
+.saved-side-warning {
+  color: #f4d195;
+}
+.saved-side-error,
+.saved-side-reasons {
+  color: #ffb29a;
+}
+.saved-side-reasons {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.saved-side-status {
+  color: #f3cf8e;
+}
+.saved-side-status:empty {
+  display: none;
+}
+.saved-side-field {
+  margin-top: 8px;
+}
+.saved-side-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: #d6d0c4;
+}
+.saved-side-preview {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #4d4537;
+  border-radius: 8px;
+  background: #10161c;
+}
+.saved-side-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f7e9ce;
+}
+.saved-side-swatch {
+  width: 12px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 1px solid #ffffff77;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+}
+.saved-side-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+#battle-launcher .saved-side-actions button {
+  flex: 1 1 90px;
+  padding: 0 10px;
+  font-size: 13px;
+  scroll-margin-bottom: 110px;
+}
+#battle-launcher #saved-side-apply-btn {
+  color: #261b0b;
+  background: #e2bf81;
+  border-color: #fcd99e;
+  font-weight: 600;
+}
+#battle-launcher .saved-side-actions button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
