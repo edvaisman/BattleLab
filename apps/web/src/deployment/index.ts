@@ -15,3 +15,4 @@ export {
   createSetupMapProjection,
   type MapProjection,
 } from './DeploymentEditorView.js';
+export * from './sets/index.js';

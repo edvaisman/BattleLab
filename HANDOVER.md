@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Deploy together and compare archer orders · 22 December 2026
+
+[Open setup](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?setup). Select **Deploy** and **Multi-select**. Pick friendly formations on the map or in the list, drag or rotate them together, then apply. The live map and **Inspect** show what an archer commander ordered, what the troops did, how many arrows remain and how many people are inside the objective.
+
+[Play the two push rules](https://battlelab-v3-playtest.edvaisman.chatgpt.site/archers.html#renewal). The Valley example saved 12 archers in one formation over 20 seconds. The Ridge example changed the winner even though the featured formation had 149 people left either way. The trials share a save separate from regular play. [Evidence and checks](benchmarks/v3/profiles/archer-study/neon/README.md) cover the benefits and the loss of time on the objective.
+
+This integration combines Helium #145 and #146 with Neon’s new data on top of #143. Astra wired the optional rules, checkpoint recovery, map and comparison page. The ordinary field and the existing protected variant retain their rules.
+
 ## Archers out of arrows · 18 December 2026
 
 [Play both versions](https://battlelab-v3-playtest.edvaisman.chatgpt.site/archers.html). Gemini’s [archer correction](benchmarks/v3/profiles/field-release/empty-quiver.md) is an optional comparison with its own saves. Standard games keep `profiles-v8`. The [first 80 starts](benchmarks/v3/profiles/archer-study/evening.md) changed eight winners and increased time limits from four to eleven. On Ridge, correcting one movement review lasts only half a second. Keeping the rule active leaves 101 of 104 archers alive instead of 30. [Reversing the Generals](benchmarks/v3/profiles/archer-study/ridge.md) exposes an order conflict. At 296 seconds the left commander explicitly tells Wellington’s archers to advance. The protection leaves 21 inside at the original finish. Honoring just that assignment puts all 113 inside. Different winners are legitimate. Test how well the armies execute their orders and what they lose taking ground. See the [study plan](benchmarks/v3/profiles/archer-study/protocol.md) and [reproduction commands](benchmarks/v3/profiles/archer-study/methods.md). Keep the separate mounted archer work on `ec936d0`.

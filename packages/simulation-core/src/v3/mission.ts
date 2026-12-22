@@ -1,6 +1,8 @@
+import { recordPressEntry } from './emptyQuiverClear.js';
 import { retireLostPartners } from './chain/coordination.js';
 import { sine, cosine } from './numeric.js';
 import {
+  ARCHER_ONCE_RULES,
   fieldProfile,
   UNIT_CATALOG,
   DIRECTIVES,
@@ -307,6 +309,7 @@ export class MissionRules {
     }
     this.count(w, true);
     retireLostPartners(w, this.current);
+    if (this.spec.commandRules === ARCHER_ONCE_RULES) recordPressEntry(this.current);
   }
   private count(w: BattleSimulation, advance: boolean) {
     const s = this.current,

@@ -507,7 +507,7 @@ def verify_positions(path, order):
     return trail
 
 
-def make_html(games, refs, order, trail, path, variants=None, depth=None):
+def make_html(games, refs, order, trail, path, variants=None, depth=None, release=None):
     def pack(g):
         return dict(i=g["i"], m=MAPS[g["map"]], board=g["map"], generals=g["generals"], s=g["seed"],
                     names=[x.removesuffix("-v1").title() for x in g["generals"]],
@@ -522,7 +522,7 @@ def make_html(games, refs, order, trail, path, variants=None, depth=None):
                         g["order"]["initial"]["alive"]-g["order"][k]["last"]["alive"] for k in ("standard", "follow")],
                     entry=None if not g["order"] else [
                         bool(g["order"][k]["entry"]) for k in ("standard", "follow")])
-    data = dict(trail=trail, variants=variants, games=[pack(g) for g in games],
+    data = dict(trail=trail, variants=variants, release=release, games=[pack(g) for g in games],
                 masks={r["mask"]: dict(score=points(r["end"]), winner=r["end"]["winner"],
                                       t=r["end"]["tick"]/20, bows=r["end"]["archers"]) for r in refs})
     if depth is not None:

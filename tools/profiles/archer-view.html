@@ -191,6 +191,84 @@
       .battle-links a:hover {
         box-shadow: 0 0 0 2px #14685145;
       }
+      #renewal {
+        scroll-margin-top: 10px;
+      }
+      .push-tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 20px 0 12px;
+      }
+      .push-tools select {
+        flex: 1 1 360px;
+        min-width: 0;
+        max-width: 100%;
+        text-overflow: ellipsis;
+      }
+      .push-study {
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .push-main,
+      .push-side {
+        padding: clamp(15px, 3vw, 25px);
+      }
+      .push-side {
+        color: #1f473d;
+        background: #e1ebe3;
+        font-size: 15px;
+      }
+      .push-study p,
+      .push-study details {
+        margin-top: 10px;
+      }
+      .push-study summary {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .push-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 15px;
+      }
+      .push-pair > div {
+        border-top: 2px solid var(--line);
+        padding-top: 10px;
+        font-size: 14px;
+      }
+      .push-pair strong {
+        display: block;
+        color: var(--green);
+        font-size: 20px;
+        margin: 3px 0;
+        line-height: 1.25;
+      }
+      @media (max-width: 760px) {
+        .push-study {
+          grid-template-columns: 1fr;
+        }
+        .push-tools button,
+        .push-main .battle-links a {
+          flex: 1 1 120px;
+        }
+        .push-pair strong {
+          font-size: 17px;
+        }
+      }
+      @media print {
+        .push-tools,
+        #renewal-link {
+          display: none;
+        }
+      }
       .intro .game-note {
         font-size: 13px;
         line-height: 1.45;
@@ -1022,6 +1100,7 @@
         <div class="battle-links">
           <a id="hold-game" href="./archer-game.html">Play with archers held back</a>
           <a id="original-game" href="./archer-game.html">Play the original</a>
+          <a id="renewal-link" href="#renewal">Compare repeated pushes ↓</a>
         </div>
         <p class="game-note">
           Both games start from the beginning and share a separate trial save. The replay below changes just
@@ -1184,6 +1263,53 @@
           was 71 of 113 for Wellington’s left archers. The scoring rules and weapons are the same in both
           runs. The standard playtest keeps its original rules.
         </p>
+      </section>
+      <section class="section" id="renewal" aria-labelledby="push-title">
+        <div class="kicker">Archer orders &nbsp; / &nbsp; 160 paired battles</div>
+        <h2 id="push-title">Should archers repeat a push?</h2>
+        <p class="lede">
+          An order counts as complete once 62% of the active formation is inside the objective.
+          If the archers run out of arrows and slip below that mark, should they press forward
+          again or wait for a fresh order?
+        </p>
+        <div class="push-tools">
+          <button type="button" id="valley-example">Valley · fewer losses</button>
+          <button type="button" id="ridge-example">Ridge · different winner</button>
+          <select id="push-battle" aria-label="Choose a paired battle"></select>
+        </div>
+        <div class="push-study">
+          <div class="push-main" aria-live="polite">
+            <h3 id="push-title-map"></h3>
+            <p id="push-event"></p>
+            <div class="push-pair">
+              <div>
+                <b>Repeat the push</b>
+                <strong id="repeat-score"></strong>
+                <span id="repeat-troops"></span>
+              </div>
+              <div>
+                <b>One push per order</b>
+                <strong id="once-score"></strong>
+                <span id="once-troops"></span>
+              </div>
+            </div>
+            <div class="battle-links">
+              <a id="repeat-game" href="./archer-game.html">Play repeated pushes</a>
+              <a id="once-game" href="./archer-game.html">Play one push per order</a>
+            </div>
+            <p class="small">Both start at the beginning. The trial uses a separate save from the main game.</p>
+          </div>
+          <aside class="push-side">
+            <h3>Across four maps</h3>
+            <p id="push-overall"></p>
+            <p id="push-cost"></p>
+            <details>
+              <summary>How we checked</summary>
+              <p id="push-sets"></p>
+              <p id="push-control"></p>
+            </details>
+          </aside>
+        </div>
       </section>
       <section class="section" id="trials">
         <div class="kicker">Four maps &nbsp; / &nbsp; Five Generals &nbsp; / &nbsp; Both sides</div>
@@ -1376,13 +1502,13 @@
       const { trail, games, masks } = data;
       const gameLink = (game, hold) => {
         const parameters = new URLSearchParams({
-          field: hold ? 'profiles-archers-v1' : 'profiles-v8',
+          field: typeof hold === 'string' ? hold : hold ? 'profiles-archers-v1' : 'profiles-v8',
           contest: 'points',
           mission: game.board,
           seed: String(game.s),
           generals: game.generals.join('.'),
           view: 'map',
-          group: 'side0_4',
+          group: game.unit || 'side0_4',
         });
         const base =
           location.protocol === 'https:' ? './' : 'https://battlelab-v3-playtest.edvaisman.chatgpt.site/';
@@ -1397,6 +1523,52 @@
       $('original-game').href = gameLink(example, false);
       const times = trail.frames.unchanged.map((f) => f.t);
       const format = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      if (data.release) {
+        const { examples, totals, blocks, held, calibration } = data.release;
+        const choices = $('push-battle');
+        const profiles = (g) => g.generals.map((name) => name[0].toUpperCase() + name.slice(1, -3));
+        const title = (g) => g.m + ' · ' + profiles(g).join(' vs ') + ' · ' + g.s;
+        const seconds = (tick) => format(tick / 20) + ' s';
+        for (const g of examples) choices.add(new Option(title(g), String(g.i)));
+        function showPush(id) {
+          const g = examples.find((x) => x.i === id);
+          const e = g.event;
+          choices.value = String(id);
+          $('valley-example').setAttribute('aria-pressed', String(id === 9));
+          $('ridge-example').setAttribute('aria-pressed', String(id === 254));
+          $('push-title-map').textContent = title(g);
+          $('push-event').textContent = e
+            ? profiles(g)[e.side] + ' met the order at ' + seconds(e.met) + '. At ' + seconds(e.start) +
+              ', ' + e.inside + ' of ' + e.alive + ' archers were still inside. They needed ' + e.needed +
+              '. The counts below show this formation at ' + seconds(e.last) + '. Scores are final.'
+            : 'Neither rule changed the archers’ movement. Both battles finished with the same result.';
+          ['repeat', 'once'].forEach((arm, i) => {
+            const who = g.wins[i] === 2 ? 'Draw' : profiles(g)[g.wins[i]] + ' wins';
+            $(arm + '-score').textContent = who + ' · ' + g.score[i].join('–');
+            $(arm + '-troops').textContent = e ? e.survivors[i] + ' alive · ' + e.present[i] + ' inside' : '';
+            $(arm + '-game').href = gameLink({ ...g, unit: e?.unit }, 'profiles-archers-' + arm + '-v1');
+          });
+        }
+        choices.onchange = () => showPush(Number(choices.value));
+        $('valley-example').onclick = () => showPush(9);
+        $('ridge-example').onclick = () => showPush(254);
+        showPush(9);
+        $('push-overall').textContent = 'The rules changed movement in ' + totals.changed + ' of ' +
+          totals.starts + ' pairs. In the first affected formation, losses fell from ' + totals.repeat.lost +
+          ' to ' + totals.once.lost + ' across those battles. We counted up to 20 seconds after the first difference.';
+        $('push-cost').textContent = 'With one push, fewer archers held the objective over that time. One winner changed. ' +
+          totals.limits[1] + ' battles reached the time limit, up from ' + totals.limits[0] + '.';
+        $('push-sets').textContent = 'We ran two sets of 80 starts, swapping sides for each matchup. ' +
+          'Losses in those formations fell from ' + blocks[0].repeat.lost + ' to ' + blocks[0].once.lost +
+          ' in the first set and from ' + blocks[1].repeat.lost + ' to ' + blocks[1].once.lost +
+          ' in the second. In ' + calibration.starts + ' separate checks, some archers still stalled outside the objective.';
+        $('push-control').textContent = 'A different test compared holding archers back with the original game. ' +
+          held.flipped + ' of ' + held.starts + ' winners changed. Time limits rose from ' + held.limits[0] +
+          ' to ' + held.limits[1] + '. Those results are separate from the push comparison.';
+      } else {
+        $('renewal').remove();
+        $('renewal-link').remove();
+      }
       const signed = (n) => (n > 0 ? '+' : '') + format(n);
       const points = (a) => a.map((v) => Math.floor(v / 20)).join('–');
       const keys = ['unchanged', 'one-assignment'];

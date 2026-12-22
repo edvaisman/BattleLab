@@ -102,8 +102,8 @@ export class Launcher {
     document.body.append(this.dialog);
     if (archerTrial || import.meta.env?.VITE_ARCHER_REPORT === '1') {
       const link = document.createElement('a');
-      link.href = './archers.html';
-      link.textContent = archerTrial ? 'Back to the archer comparison' : 'Compare the archers on Contested Ridge';
+      link.href = './archers.html#renewal';
+      link.textContent = archerTrial ? 'Back to the archer comparison' : 'Compare archer orders';
       link.style.cssText = 'display:block;color:#edc988;font-size:13px;padding:6px 0;text-underline-offset:3px';
       node('rule').after(link);
       if (archerTrial) {

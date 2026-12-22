@@ -4,6 +4,7 @@ from pathlib import Path
 
 import archer_controls as controls
 import archer_report as report
+import archer_release as release
 
 
 def main():
@@ -30,8 +31,10 @@ def main():
     assert summary["at_limit"] == [4, 11] and summary["rule_wdl"] == [80, 0, 80]
     output.mkdir(parents=True, exist_ok=True)
     first = report.variant_report(extra)
+    comparison = release.comparison(extra)
+    print(report.dump(comparison["totals"]))
     report.make_html(games, refs, order, trail, output / "archers.html",
-                     variants={"examples": first, "all": first}, depth=depth)
+                     variants={"examples": first, "all": first}, depth=depth, release=comparison)
     report.table(games, output / "archers.csv")
     report.variant_table(extra, output / "archer-variants.csv")
     print(report.dump(summary))

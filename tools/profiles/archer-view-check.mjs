@@ -26,6 +26,35 @@ for (const [engine, browserType, executablePath] of [
         assert.deepEqual(errors, []);
       };
       await check();
+      if (await page.locator('#renewal').count()) {
+        assert.equal(await page.locator('#push-battle option').count(), 160);
+        assert.match(await value('#once-troops'), /63 alive · 0 inside/);
+        assert.match(await value('#repeat-troops'), /51 alive · 40 inside/);
+        const link = async (arm) => new URL(await page.locator('#' + arm + '-game').getAttribute('href'));
+        for (const arm of ['repeat', 'once']) {
+          const u = await link(arm);
+          assert.equal(u.pathname, '/archer-game.html');
+          assert.equal(u.searchParams.get('field'), 'profiles-archers-' + arm + '-v1');
+          assert.equal(u.searchParams.get('group'), 'side1_4');
+          assert.equal(u.searchParams.get('generals'), 'balanced-v1.disciplined-v1');
+          assert.equal(u.searchParams.get('seed'), '18120000');
+        }
+        await page.locator('#ridge-example').click();
+        assert.equal(await value('#once-score'), 'Balanced wins · 54–77');
+        assert.equal(await value('#repeat-score'), 'Disciplined wins · 112–72');
+        assert.equal((await link('repeat')).searchParams.get('seed'), '18100003');
+        assert.equal((await link('once')).searchParams.get('group'), 'side0_4');
+        await page.locator('#renewal summary').click();
+        await check();
+        await page.locator('#push-battle').selectOption('0');
+        assert.match(await value('#push-event'), /same result/);
+        assert.equal(await value('#once-troops'), '');
+        await page.locator('#valley-example').click();
+        await page.locator('#renewal summary').click();
+        if (shots) await page.locator('#renewal').screenshot({ path: join(shots, engine + '-push-' + width + '.png') });
+        await page.evaluate(() => scrollTo(0, 0));
+        await check();
+      } else assert.notEqual(process.env.PUSH_REPORT, '1');
       assert.equal(await value('#count0'), '21 of 113 inside');
       assert.equal(await value('#count1'), '113 of 113 inside');
       assert.equal(await page.locator('.map svg').count(), 2);

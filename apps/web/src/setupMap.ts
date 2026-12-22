@@ -6,7 +6,16 @@ import type { FootprintGeometry } from './deployment/index.js';
 export interface DeploymentOverlay {
   groups: FootprintGeometry[];
   selected: number;
+  selectedIndices?: readonly number[];
+  pivot?: { x: number; z: number } | null;
   preview?: { x: number; z: number };
+  previewGroups?: readonly {
+    index: number;
+    x: number;
+    z: number;
+    facing: number;
+    corners: Array<{ x: number; z: number }>;
+  }[];
 }
 
 /** A small relief map of the selected board. Baked once on map / size
@@ -55,15 +64,39 @@ export class SetupMap {
         c.stroke();
       }
     if (deployment) {
+      const selectedSet = new Set(
+        deployment.selectedIndices?.length ? deployment.selectedIndices : [deployment.selected],
+      );
       for (const f of deployment.groups) {
-        if (f.index !== deployment.selected) this.outline(c, f, s.armies[f.armyId].primaryColor, false);
+        if (!selectedSet.has(f.index)) this.outline(c, f, s.armies[f.armyId].primaryColor, false);
+      }
+      for (const f of deployment.groups) {
+        if (selectedSet.has(f.index)) this.outline(c, f, s.armies[f.armyId].primaryColor, true);
+      }
+      if (selectedSet.size > 1 && deployment.pivot) {
+        this.drawPivot(c, deployment.pivot, false);
+      }
+      if (deployment.previewGroups?.length) {
+        let sumX = 0;
+        let sumZ = 0;
+        for (const preview of deployment.previewGroups) {
+          const base = deployment.groups[preview.index];
+          if (!base) continue;
+          this.outline(c, base, s.armies[base.armyId].primaryColor, true, preview);
+          sumX += preview.x;
+          sumZ += preview.z;
+        }
+        if (deployment.previewGroups.length > 1) {
+          this.drawPivot(
+            c,
+            { x: sumX / deployment.previewGroups.length, z: sumZ / deployment.previewGroups.length },
+            true,
+          );
+        }
+        return;
       }
       const f = deployment.groups[deployment.selected];
-      if (!f) return;
-      const color = s.armies[f.armyId].primaryColor;
-      this.outline(c, f, color, true);
-      const p = deployment.preview;
-      if (p) this.outline(c, f, color, true, p);
+      if (f && deployment.preview) this.outline(c, f, s.armies[f.armyId].primaryColor, true, deployment.preview);
       return;
     }
     for (const f of resolveDeployment(s, this.terrain).formations) {
@@ -86,17 +119,42 @@ export class SetupMap {
     }
   }
 
+  private drawPivot(c: CanvasRenderingContext2D, pivot: { x: number; z: number }, preview: boolean) {
+    const px = this.w / 2 + pivot.x * this.sx;
+    const pz = this.h / 2 + pivot.z * this.sz;
+    c.save();
+    c.translate(px, pz);
+    c.strokeStyle = preview ? '#ffe39399' : '#ffe393';
+    c.lineWidth = 2.5;
+    if (preview) c.setLineDash([5, 4]);
+    c.beginPath();
+    c.arc(0, 0, 12, 0, Math.PI * 2);
+    c.stroke();
+    c.setLineDash([]);
+    c.beginPath();
+    c.moveTo(-17, 0);
+    c.lineTo(17, 0);
+    c.moveTo(0, -17);
+    c.lineTo(0, 17);
+    c.stroke();
+    c.restore();
+  }
+
   private outline(
     c: CanvasRenderingContext2D,
     f: FootprintGeometry,
     color: string,
     selected: boolean,
-    preview?: { x: number; z: number },
+    preview?: { x: number; z: number; facing?: number; corners?: Array<{ x: number; z: number }> },
   ) {
+    const ox = preview?.x ?? f.x;
+    const oz = preview?.z ?? f.z;
+    const corners = preview?.corners ?? f.corners;
+    const facing = preview?.facing ?? f.facing;
     c.save();
-    c.translate(this.w / 2 + (preview?.x ?? f.x) * this.sx, this.h / 2 + (preview?.z ?? f.z) * this.sz);
+    c.translate(this.w / 2 + ox * this.sx, this.h / 2 + oz * this.sz);
     c.beginPath();
-    for (const p of f.corners) c.lineTo((p.x - f.x) * this.sx, (p.z - f.z) * this.sz);
+    for (const p of corners) c.lineTo((p.x - (preview?.corners ? ox : f.x)) * this.sx, (p.z - (preview?.corners ? oz : f.z)) * this.sz);
     c.closePath();
     c.fillStyle = color;
     c.globalAlpha = preview ? 0.48 : 0.88;
@@ -115,7 +173,7 @@ export class SetupMap {
       c.beginPath();
       c.moveTo(0, 0);
       const len = Math.max(f.depth / 2 + 6, 28 / Math.min(this.sx, this.sz));
-      c.lineTo(Math.sin(f.facing) * this.sx * len, Math.cos(f.facing) * this.sz * len);
+      c.lineTo(Math.sin(facing) * this.sx * len, Math.cos(facing) * this.sz * len);
       c.stroke();
     }
     c.restore();

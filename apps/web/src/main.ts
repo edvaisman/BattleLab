@@ -1,4 +1,3 @@
-import { mapOrder } from './command/commandTree.js';
 import { sideReport } from './rallyReport.js';
 import { FormationRoster } from './FormationRoster';
 import { Sound } from './sound.js';
@@ -15,6 +14,9 @@ import { Spectator } from './Spectator.js';
 import { gameMenu, Launcher } from './Launcher.js';
 import { firstBoard, loadGame } from './battleSetup.js';
 import {
+  ARCHER_HOLD_RULES,
+  ARCHER_ONCE_RULES,
+  ARCHER_REPEAT_RULES,
   ASSUMPTION_METADATA,
   generalLabels,
   isProfile,
@@ -104,6 +106,11 @@ class BattleLabApp {
   }, downloadTextFile);
   private showMapSides() {
     const pair = this.sim.scenario.mission?.generals;
+    const rule = this.sim.scenario.mission?.commandRules;
+    el('live-map-title').textContent =
+      rule === ARCHER_ONCE_RULES ? 'One push' :
+      rule === ARCHER_REPEAT_RULES ? 'Repeat push' :
+      rule === ARCHER_HOLD_RULES ? 'Hold back' : 'Live map';
     const names = el('live-map-sides');
     names.hidden = !pair?.some((mode) => isProfile(mode) || mode === 'neural-v2');
     if (!names.hidden && pair) {
@@ -1192,6 +1199,7 @@ class BattleLabApp {
     el<HTMLElement>('victory-banner').classList.add('hidden');
     this.sound.play(false);
     this.renderer.effects.clearParticles();
+    this.panel.clearObservedMotion();
     this.driver.action({ type: 'seek', tick });
   }
 
@@ -1673,7 +1681,7 @@ class BattleLabApp {
         el('live-map-readout').textContent = formatTime(this.sim.time) + tally + ' · ' +
           this.minimap.drawnPeople.toLocaleString() + ' on map';
         const orders = el('live-map-orders');
-        const status = mapOrder(this.sim, this.selectedFormationIndex, this.command.controller.controlledSide);
+        const status = this.panel.mapOrders(this.selectedFormationIndex);
         orders.hidden = !status;
         if (orders.textContent !== status) orders.textContent = status;
       }

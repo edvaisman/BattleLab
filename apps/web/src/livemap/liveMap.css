@@ -181,6 +181,9 @@
 #live-map-orders {
   border-inline-start: 2px solid #d8b373;
   padding-inline-start: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 480px) {
   #live-map-dialog[open] {
