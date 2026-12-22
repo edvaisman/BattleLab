@@ -1,7 +1,7 @@
 /** Offline only. The only observations consumed are the released commander's
  * own features and prior memory. The weights are shared by all valid rows. */
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
+import { dense } from '../dense.js';
 import type { Observation } from '../../../packages/simulation-core/src/v3/neural/network.js';
 
 export const MINIMUM = 0.05;
@@ -24,30 +24,7 @@ export function choose(values: number[], original: number, minimum = MINIMUM) {
 
 export function compile(width: number, raw: Uint8Array, pin: string) {
   const h = width;
-  assert(Number.isSafeInteger(h) && h >= 1 && h <= 1024 && raw.byteLength % 4 === 0);
-  assert.equal(createHash('sha256').update(raw).digest('hex'), pin, 'Wrong forecast weights');
-  const view = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
-  const weights = new Float32Array(raw.byteLength / 4);
-  for (let i = 0; i < weights.length; i++) weights[i] = view.getFloat32(i * 4, true);
-  assert(weights.every(Number.isFinite));
-  let at = 0;
-  function layer(input: number, output = h, bias = true) {
-    const left = at;
-    const intercept = left + input * output;
-    at = intercept + (bias ? output : 0);
-    assert(at <= weights.length, 'Incomplete layer');
-    return (x: number[]) => {
-      assert.equal(x.length, input);
-      const result = new Array<number>(output);
-      let pos = left;
-      for (let i = 0; i < output; i++) {
-        let value = bias ? weights[intercept + i] : 0;
-        for (let j = 0; j < input; j++) value += weights[pos++] * x[j];
-        result[i] = value;
-      }
-      return result;
-    };
-  }
+  const { layer, done } = dense(h, raw, pin);
   const state = layer(56),
     group = layer(40),
     plan = layer(56);
@@ -59,7 +36,7 @@ export function compile(width: number, raw: Uint8Array, pin: string) {
     refine = layer(h),
     finish = layer(h),
     head = layer(h, 3);
-  assert.equal(weights.length, at, 'Unexpected extra weights');
+  done();
 
   return (obs: Observation, prior: number[]): Estimates[] => {
     assert(obs.context.length === 32 && prior.length === 24 && obs.groups.length && obs.plans.length);
