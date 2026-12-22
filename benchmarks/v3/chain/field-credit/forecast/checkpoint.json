@@ -1,0 +1,14 @@
+{
+  "name": "w56",
+  "width": 56,
+  "sha256": "b0697e801c60a83478083981a7e5104d7e13cc3a50a0b6efab704ddf10d2c2d6",
+  "threshold": 0.05,
+  "dtype": "float32-le",
+  "parts": [
+    {
+      "file": "selected-1.gz",
+      "count": 174508,
+      "sha256": "b0697e801c60a83478083981a7e5104d7e13cc3a50a0b6efab704ddf10d2c2d6"
+    }
+  ]
+}

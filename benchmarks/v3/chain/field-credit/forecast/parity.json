@@ -1,0 +1,29 @@
+{
+  "tune": {
+    "menus": 751,
+    "pairs": 2663,
+    "maxAbsolute": 1.654016468233266e-07,
+    "pairFlips": 0,
+    "maxFlipGap": 0.0,
+    "fixedThresholdDisagreements": 0,
+    "reversedRows": 751
+  },
+  "retrospective": {
+    "menus": 753,
+    "pairs": 2665,
+    "maxAbsolute": 1.4645299362125996e-07,
+    "pairFlips": 0,
+    "maxFlipGap": 0.0,
+    "fixedThresholdDisagreements": 0,
+    "reversedRows": 753
+  },
+  "transfer": {
+    "menus": 144,
+    "pairs": 828,
+    "maxAbsolute": 1.2483410652408544e-07,
+    "pairFlips": 0,
+    "maxFlipGap": 0.0,
+    "fixedThresholdDisagreements": 0,
+    "reversedRows": 144
+  }
+}
