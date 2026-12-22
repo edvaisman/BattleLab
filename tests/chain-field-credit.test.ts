@@ -1,3 +1,4 @@
+import { matchField } from '../tools/command-chain/field-race.js';
 import { describe, it, expect } from 'vitest';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import {
@@ -86,4 +87,36 @@ describe('Isolate one field decision', () => {
     }
     expect(setup(salt).mission!.commandRules).toBeUndefined();
   });
+});
+
+describe('Compare the field networks with the same General', () => {
+  it('reproduces the first alternative in a separate full match', () => {
+    const row = menu(salt, reference, 20);
+    const d = row.decision!;
+    const index = (d.selected + 1) % d.labels.length;
+    const change: Council = {
+      fingerprint: 'changed-head',
+      pick(...args) {
+        const p = reference.pick(...args);
+        return args[1] === d.slot && args[0].v.tick === d.tick ? { ...p, index } : p;
+      },
+    };
+    const base = matchField(salt, reference, 'released');
+    const once = matchField(salt, change, 'once');
+    const fitted = matchField(salt, change, 'learn');
+    expect(base.base.digest).toBe(row.base.digest);
+    expect(once.first).toBe(base.first);
+    expect(once.change).toEqual(fitted.change);
+    expect(once.base.digest).toBe(row.branches[index].digest);
+    expect(fitted.orders).toBe(once.orders);
+    expect(fitted.base.score).toBe(once.base.score);
+  }, 30000);
+
+  it('counts the same game from opposite seats once apiece', () => {
+    const game = { ...north, rival: 'neural-v2' as const };
+    const a = matchField({ ...game, seat: 0 }, reference, 'released');
+    const b = matchField({ ...game, seat: 1 }, reference, 'released');
+    expect(a.base.digest).toBe(b.base.digest);
+    expect(a.base.score + b.base.score).toBe(1);
+  }, 30000);
 });

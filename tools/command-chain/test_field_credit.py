@@ -32,6 +32,30 @@ class FieldTraining(unittest.TestCase):
         self.assertEqual(len(list(fixtures('primary'))), 1440)
         self.assertEqual(len(list(fixtures('transfer'))), 400)
 
+    def test_paired_scores_require_the_same_opening_and_two_seats(self):
+        from field_compare import interval, paired
+        def game(seed, seat, score):
+            return dict(seed=seed, seat=seat, id='board', player='released', rival='neural-v2',
+                        orders='abc', first='x', field='original', base=dict(score=score))
+        old = [game(34, 0, .5), game(34, 1, 1), game(35, 0, 0), game(35, 1, 0)]
+        new = [dict(r, player='learn', change={'tick': 20}, orders='z', base=dict(score=w))
+               for r, w in zip(old, [1, .5, 1, 1])]
+        effect, pairs = paired(old, new)
+        self.assertEqual(pairs, [0, 1])
+        self.assertEqual((effect['up'], effect['down'], effect['delta']), (3, 1, .5))
+        self.assertEqual(interval([pairs]), [0., 1.])
+        self.assertEqual(interval([[1.], [-1.]]), [0., 0.])
+        with self.assertRaisesRegex(ValueError, 'comparison'):
+            paired(old[:-1], new)
+        for key in ('first', 'common', 'rival', 'seat', 'seed'):
+            bad = deepcopy(new)
+            bad[2][key] = 'unexpected'
+            with self.assertRaisesRegex(ValueError, 'Different'):
+                paired(old, bad)
+        quiet = [dict(x, change=None) for x in new]
+        with self.assertRaisesRegex(ValueError, 'identical choices'):
+            paired(old, quiet)
+
     def test_masked_credit_cancels_shared_events(self):
         reward = torch.tensor([[1., 1., 100.], [2., 3., 4.]])
         mask = torch.tensor([[True, True, False], [True, True, True]])
