@@ -1,4 +1,4 @@
-import { controlRule, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { controlRule, type ArmyId, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
   boards,
   boardTemplate,
@@ -15,7 +15,13 @@ import {
 } from './battleSetup.js';
 import { SetupMap } from './setupMap.js';
 import { DeploymentEditorController, DeploymentEditorView, validateFormationPlacement } from './deployment/index.js';
-import { SetupShelfStore, SetupShelfView } from './shelf/index.js';
+import {
+  SavedSidePicker,
+  SetupShelfStore,
+  SetupShelfView,
+  transferSavedSide,
+  type SavedSideSummary,
+} from './shelf/index.js';
 import type { PlayControlMode } from './command/TakeCommandController.js';
 import markup from './launcher.html?raw';
 import './launcher.css';
@@ -87,7 +93,20 @@ export class Launcher {
   private deployView: DeploymentEditorView | null = null;
   private selection?: { map: string; sides: Sides; mode: string };
   private manual = new Set<number>();
+  private shelfStore?: SetupShelfStore;
   private shelfView?: SetupShelfView;
+  private savedSidePicker?: SavedSidePicker;
+  private previewGame?: ScenarioV1;
+  private appliedSavedSides = new Map<
+    ArmyId,
+    {
+      source: ScenarioV1;
+      sourceSide: ArmyId;
+      recipeId: string;
+      recipeName: string;
+      summary: SavedSideSummary;
+    }
+  >();
   private current?: ScenarioV1;
   constructor(
     private launch: (game: ScenarioV1, action: 'go' | 'edit' | 'load', role: PlayControlMode) => void,
@@ -119,18 +138,61 @@ export class Launcher {
     wrap.ontoggle = () => {
       if (!wrap.open) return;
       // Never parse the saved library on the quick-start path.
-      this.shelfView ??= new SetupShelfView(node('shelf'), new SetupShelfStore(), {
+      this.shelfView ??= new SetupShelfView(node('shelf'), this.getShelfStore(), {
         onSelectSetup: (scenario) => this.choose(scenario, 'load'),
         download: (filename, json) => download(filename, json, 'application/json'),
       });
       this.shelfView.open(this.game, this.current);
       wrap.scrollTop = 0;
     };
+    const savedSideWrap = node<HTMLDetailsElement>('saved-side-wrap');
+    savedSideWrap.ontoggle = () => {
+      if (!savedSideWrap.open) {
+        this.savedSidePicker?.clearPreview();
+        return;
+      }
+      this.savedSidePicker ??= new SavedSidePicker(node('saved-side'), this.getShelfStore(), {
+        getTargetScenario: () => this.game,
+        onPreview: (result) => {
+          this.previewGame = result?.scenario;
+          this.renderPreviewState(this.previewGame ?? this.game, Boolean(this.previewGame));
+        },
+        onApply: (result, meta) => {
+          if (!result.scenario) return;
+          const prevManualIds = new Set(
+            [...this.manual]
+              .map((i) => this.game.formations[i])
+              .filter((f) => f && f.armyId !== meta.targetSide)
+              .map((f) => f.id),
+          );
+          this.previewGame = undefined;
+          this.appliedSavedSides.set(meta.targetSide, {
+            source: meta.source,
+            sourceSide: meta.sourceSide,
+            recipeId: meta.recipeId,
+            recipeName: meta.recipeName,
+            summary: meta.summary,
+          });
+          this.game = result.scenario;
+          this.manual.clear();
+          this.game.formations.forEach((f, i) => {
+            if (prevManualIds.has(f.id)) this.manual.add(i);
+          });
+          this.renderPreviewState(this.game);
+        },
+      });
+      this.savedSidePicker.refresh();
+    };
     select('section').onchange = () => this.browse();
     this.dialog.oncancel = (event) => {
       if (this.deployView) {
         event.preventDefault();
         this.deployView.cancel();
+      } else if (savedSideWrap.open) {
+        event.preventDefault();
+        this.savedSidePicker?.clearPreview();
+        savedSideWrap.open = false;
+        savedSideWrap.querySelector('summary')!.focus();
       } else if (wrap.open) {
         event.preventDefault();
         wrap.open = false;
@@ -142,8 +204,14 @@ export class Launcher {
     };
     new ResizeObserver(() => {
       if (this.deployView) this.deployView.redraw();
-      else if (this.dialog.open && this.game && !node('config').hidden) this.map.draw(this.game);
+      else if (this.dialog.open && this.game && !node('config').hidden) {
+        this.map.draw(this.previewGame ?? this.game);
+      }
     }).observe(node('map-view'));
+  }
+  private getShelfStore() {
+    this.shelfStore ??= new SetupShelfStore();
+    return this.shelfStore;
   }
   continueFrom(name: string, tick: number, restore: () => void) {
     const b = node<HTMLButtonElement>('continue');
@@ -169,6 +237,8 @@ export class Launcher {
     this.view(archive);
   }
   private view(archive: boolean) {
+    this.savedSidePicker?.clearPreview();
+    node<HTMLDetailsElement>('saved-side-wrap').open = false;
     node<HTMLDetailsElement>('shelf-wrap').open = false;
     node('config').hidden = node('actions').hidden = archive;
     node('archive').hidden = !archive;
@@ -192,7 +262,7 @@ export class Launcher {
     return [select('side0').value, select('side1').value];
   }
   private replaceDeployment() {
-    if (this.manual.size && this.selection && !window.confirm('Replace your applied deployment with the starting positions?')) {
+    if ((this.manual.size || this.appliedSavedSides.size) && this.selection && !window.confirm('Replace your applied setup with the starting positions?')) {
       const { map, sides, mode } = this.selection;
       select('map').value = map;
       select('mode').value = mode;
@@ -200,7 +270,10 @@ export class Launcher {
       select('side1').value = sides[1];
       return false;
     }
+    this.savedSidePicker?.clearPreview();
+    this.previewGame = undefined;
     this.manual.clear();
+    this.appliedSavedSides.clear();
     return true;
   }
   private reset(mode = 'deathmatch') {
@@ -217,40 +290,72 @@ export class Launcher {
     this.preview();
   }
   private preview() {
+    this.savedSidePicker?.clearPreview();
+    this.previewGame = undefined;
     const mode = select('mode').value as GameMode;
-    const game = newGame(this.board, this.sides, mode);
+    let game = newGame(this.board, this.sides, mode);
+    if (this.appliedSavedSides.size) {
+      for (const [side, saved] of this.appliedSavedSides) {
+        const reapplied = transferSavedSide(game, side, saved.source, saved.sourceSide, {
+          recipeId: saved.recipeId,
+          recipeName: saved.recipeName,
+        });
+        if (!reapplied.ok || !reapplied.scenario) {
+          if (!this.replaceDeployment()) return;
+          break;
+        }
+        game = reapplied.scenario;
+      }
+    }
     if (this.manual.size) {
       // A new scoring mode can change the spawn sequence. Keep valid edits,
       // and ask before replacing a deployment which no longer fits.
+      const prevById = new Map(this.game.formations.map((f) => [f.id, f]));
+      const prevIds = new Set([...this.manual].map((i) => this.game.formations[i]?.id).filter(Boolean) as string[]);
       const next = structuredClone(game);
-      for (const i of this.manual) next.formations[i] = this.game.formations[i];
+      const nextManual = new Set<number>();
+      next.formations.forEach((f, idx) => {
+        if (prevIds.has(f.id) && prevById.has(f.id)) {
+          next.formations[idx] = prevById.get(f.id)!;
+          nextManual.add(idx);
+        }
+      });
       const editor = new DeploymentEditorController(next);
-      if ([...this.manual].every((i) =>
+      if ([...nextManual].every((i) =>
         validateFormationPlacement(next, editor.getTerrain(), i, next.formations[i]).valid,
-      )) game.formations = next.formations;
-      else if (!this.replaceDeployment()) return;
+      )) {
+        game.formations = next.formations;
+        this.manual = nextManual;
+      } else if (!this.replaceDeployment()) return;
     }
     this.selection = { map: this.board.id, sides: this.sides, mode };
     this.game = game;
-    node('reset').hidden = this.sides.every((key) => key === 'default');
-    for (const [i, army] of this.game.armies.entries())
+    this.renderPreviewState(this.game);
+    if (node<HTMLDetailsElement>('saved-side-wrap').open) this.savedSidePicker?.refresh();
+  }
+  private renderPreviewState(game: ScenarioV1, isPreview = false) {
+    node('reset').hidden = this.sides.every((key) => key === 'default') && !this.appliedSavedSides.size;
+    for (const [i, army] of game.armies.entries())
       select('side' + i).parentElement!.style.setProperty('--team', army.primaryColor);
     for (const side of [0, 1] as const) {
-      const army = this.game.armies[side];
+      const army = game.armies[side];
       select('role').options[side + 1].textContent = 'Lead ' + army.name;
     }
-    node('rule').textContent = explain(this.game);
+    node('rule').textContent = explain(game);
     node('count').textContent =
-      count(sideCount(this.game, 0)) +
+      count(sideCount(game, 0)) +
       ' vs ' +
-      count(sideCount(this.game, 1)) +
+      count(sideCount(game, 1)) +
       '  ·  ' +
-      this.game.formations.length +
-      ' groups';
-    this.map.draw(this.game);
+      game.formations.length +
+      ' groups' +
+      (isPreview ? '  ·  Preview' : '');
+    this.map.draw(game);
   }
   private toggleDeploy() {
     if (this.deployView) return this.deployView.cancel();
+    this.savedSidePicker?.clearPreview();
+    this.previewGame = undefined;
     const panel = node('deploy-panel');
     const canvas = node<HTMLCanvasElement>('map-view');
     const ctrl = new DeploymentEditorController(this.game, {
@@ -289,6 +394,8 @@ export class Launcher {
 
   private choose(game: ScenarioV1, action: 'go' | 'edit' | 'load') {
     if (this.deployView) return;
+    this.savedSidePicker?.clearPreview();
+    this.previewGame = undefined;
     this.dialog.close();
     this.launch(game, action, action === 'load' ? 'watch' : (select('role').value as PlayControlMode));
   }
