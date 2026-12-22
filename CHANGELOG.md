@@ -4,6 +4,9 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Bring a saved custom army to either side of the current board. Preview or cancel before applying, then choose either General. Integrates Helium #148.
+- Compare four [recorded commander choices](tools/field-lessons/README.md), including every available alternative, with individual movement and score changes. Open each original battle in the game. The deployed neural policies stay the same.
+
 - Select several friendly formations before Go, then move or rotate them together. Undo restores the whole selection in one step. Helium implemented the deployment controls and the live archer inspector in #145 and #146.
 - [Compare one push with repeated pushes](benchmarks/v3/profiles/archer-study/neon/README.md) in 160 matched starts from Gemini Neon. The optional one-push trial remembers a completed order across reloads. Standard play keeps the existing rules.
 

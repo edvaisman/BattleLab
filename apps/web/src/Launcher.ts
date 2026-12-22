@@ -128,6 +128,14 @@ export class Launcher {
         node('title').textContent = 'New standard battle';
       }
     }
+    if (import.meta.env?.VITE_COMMAND_REPORT === '1') {
+      const link = document.createElement('a');
+      link.id = 'launch-orders';
+      link.href = './orders.html';
+      link.textContent = 'One order, two battles';
+      link.style.cssText = 'display:block;color:#edc988;font-size:13px;padding:6px 0;text-underline-offset:3px';
+      node('rule').after(link);
+    }
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;
     const list = fieldRelease

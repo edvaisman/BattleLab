@@ -1,0 +1,841 @@
+[
+  {
+    "id": "v3_contested_ridge",
+    "rival": "daring-v1",
+    "seed": 9410000,
+    "seat": 1,
+    "start": 720,
+    "field": "profiles-v8",
+    "base": {
+      "motion": "dc5b4bf417e77c2d",
+      "winner": 0,
+      "reason": "control-target",
+      "ticks": 4188,
+      "score": 0,
+      "control": -0.9983333333333333,
+      "strength": -0.09533333333333333,
+      "margin": -2396,
+      "points": [
+        2400,
+        4
+      ],
+      "remaining": [
+        871,
+        728
+      ],
+      "losses": [
+        629,
+        772
+      ],
+      "utility": -0.25911666666666666,
+      "digest": "47f6d50876d79abb"
+    },
+    "decision": {
+      "tick": 720,
+      "slot": 0,
+      "side": 1,
+      "duty": "protect",
+      "labels": [
+        "near",
+        "spread",
+        "combine"
+      ],
+      "scores": [
+        3.292559,
+        1.304656,
+        3.735522
+      ],
+      "selected": 2
+    },
+    "prefix": "da3d2f602ab841f9",
+    "input": "2e464c961b33e842",
+    "others": "3be2b799590d1211",
+    "branches": [
+      {
+        "label": "near",
+        "orders": [
+          {
+            "j": 10,
+            "post": 0,
+            "task": "secure",
+            "x": -39.57333333333334,
+            "z": -26.88,
+            "method": "brace",
+            "partner": -1
+          },
+          {
+            "j": 13,
+            "post": 0,
+            "task": "support",
+            "x": -32.53333333333334,
+            "z": -48.64,
+            "method": "cover",
+            "partner": 10
+          }
+        ],
+        "motion": "15d0609f24dcba5b",
+        "winner": 1,
+        "reason": "control-target",
+        "ticks": 5945,
+        "score": 1,
+        "control": 0.67,
+        "strength": 0.09133333333333338,
+        "margin": 1608,
+        "points": [
+          792,
+          2400
+        ],
+        "remaining": [
+          556,
+          693
+        ],
+        "losses": [
+          926,
+          773
+        ],
+        "utility": 1.1766333333333334,
+        "digest": "1b367ec787fd3c79"
+      },
+      {
+        "label": "spread",
+        "orders": [
+          {
+            "j": 10,
+            "post": 0,
+            "task": "secure",
+            "x": -44.05333333333334,
+            "z": -26.88,
+            "method": "brace",
+            "partner": -1
+          },
+          {
+            "j": 13,
+            "post": 0,
+            "task": "support",
+            "x": -33.49333333333334,
+            "z": -48.64,
+            "method": "cover",
+            "partner": 10
+          }
+        ],
+        "motion": "1e1397a5a8dd01d8",
+        "winner": 1,
+        "reason": "control-target",
+        "ticks": 5914,
+        "score": 1,
+        "control": 0.8220833333333334,
+        "strength": 0.064,
+        "margin": 1973,
+        "points": [
+          427,
+          2400
+        ],
+        "remaining": [
+          436,
+          532
+        ],
+        "losses": [
+          994,
+          905
+        ],
+        "utility": 1.2119208333333333,
+        "digest": "930502196ecf12f5"
+      },
+      {
+        "label": "combine",
+        "orders": [
+          {
+            "j": 10,
+            "post": 0,
+            "task": "secure",
+            "x": -39.57333333333334,
+            "z": 3.84,
+            "method": "brace",
+            "partner": -1
+          },
+          {
+            "j": 13,
+            "post": 0,
+            "task": "support",
+            "x": -32.53333333333334,
+            "z": -48.64,
+            "method": "cover",
+            "partner": 10
+          }
+        ],
+        "motion": "dc5b4bf417e77c2d",
+        "winner": 0,
+        "reason": "control-target",
+        "ticks": 4188,
+        "score": 0,
+        "control": -0.9983333333333333,
+        "strength": -0.09533333333333333,
+        "margin": -2396,
+        "points": [
+          2400,
+          4
+        ],
+        "remaining": [
+          871,
+          728
+        ],
+        "losses": [
+          629,
+          772
+        ],
+        "utility": -0.25911666666666666,
+        "digest": "47f6d50876d79abb"
+      }
+    ]
+  },
+  {
+    "id": "v3_contested_ridge",
+    "rival": "daring-v1",
+    "seed": 9410001,
+    "seat": 1,
+    "start": 420,
+    "field": "profiles-v8",
+    "base": {
+      "motion": "bba61d97c8c9f598",
+      "winner": 1,
+      "reason": "control-target",
+      "ticks": 6167,
+      "score": 1,
+      "control": 0.8675,
+      "strength": 0.08333333333333331,
+      "margin": 2082,
+      "points": [
+        318,
+        2400
+      ],
+      "remaining": [
+        451,
+        576
+      ],
+      "losses": [
+        1031,
+        900
+      ],
+      "utility": 1.2252083333333332,
+      "digest": "d3e70cd1c912f94d"
+    },
+    "decision": {
+      "tick": 420,
+      "slot": 2,
+      "side": 1,
+      "duty": "protect",
+      "labels": [
+        "near",
+        "spread",
+        "combine",
+        "sweep"
+      ],
+      "scores": [
+        3.694863,
+        2.991506,
+        4.209723,
+        4.252633
+      ],
+      "selected": 3
+    },
+    "prefix": "97f9d0d723d3dc02",
+    "input": "9a66695edbe6d7e3",
+    "others": "088f0025515c8dc8",
+    "branches": [
+      {
+        "label": "near",
+        "orders": [
+          {
+            "j": 12,
+            "post": 0,
+            "task": "secure",
+            "x": 19.626666666666672,
+            "z": -26.88,
+            "method": "brace",
+            "partner": -1
+          },
+          {
+            "j": 16,
+            "post": 0,
+            "task": "wing",
+            "x": 29.01333333333334,
+            "z": -26.88,
+            "method": "screen",
+            "partner": 12
+          },
+          {
+            "j": 19,
+            "post": 0,
+            "task": "wing",
+            "x": 40.67555555555556,
+            "z": -33.28,
+            "method": "anchor",
+            "partner": 12
+          }
+        ],
+        "motion": "8b50d6492bd2e802",
+        "winner": 0,
+        "reason": "control-target",
+        "ticks": 7965,
+        "score": 0,
+        "control": -0.015,
+        "strength": -0.10666666666666663,
+        "margin": -36,
+        "points": [
+          2400,
+          2364
+        ],
+        "remaining": [
+          432,
+          272
+        ],
+        "losses": [
+          960,
+          1077
+        ],
+        "utility": -0.014416666666666664,
+        "digest": "baa3da028c9e1117"
+      },
+      {
+        "label": "spread",
+        "orders": [
+          {
+            "j": 12,
+            "post": 0,
+            "task": "secure",
+            "x": 15.64444444444445,
+            "z": -26.88,
+            "method": "brace",
+            "partner": -1
+          },
+          {
+            "j": 16,
+            "post": 0,
+            "task": "wing",
+            "x": 29.01333333333334,
+            "z": -26.88,
+            "method": "screen",
+            "partner": 12
+          },
+          {
+            "j": 19,
+            "post": 0,
+            "task": "wing",
+            "x": 40.67555555555556,
+            "z": -33.28,
+            "method": "anchor",
+            "partner": 12
+          }
+        ],
+        "motion": "f66214e08cd0ab4f",
+        "winner": 1,
+        "reason": "control-target",
+        "ticks": 6979,
+        "score": 1,
+        "control": 0.7958333333333333,
+        "strength": 0.07066666666666666,
+        "margin": 1910,
+        "points": [
+          490,
+          2400
+        ],
+        "remaining": [
+          462,
+          568
+        ],
+        "losses": [
+          1038,
+          932
+        ],
+        "utility": 1.206025,
+        "digest": "9b5e65fdb02511b3"
+      },
+      {
+        "label": "combine",
+        "orders": [
+          {
+            "j": 12,
+            "post": 0,
+            "task": "secure",
+            "x": 19.626666666666672,
+            "z": 3.84,
+            "method": "brace",
+            "partner": -1
+          },
+          {
+            "j": 16,
+            "post": 0,
+            "task": "wing",
+            "x": 29.01333333333334,
+            "z": -26.88,
+            "method": "screen",
+            "partner": 12
+          },
+          {
+            "j": 19,
+            "post": 0,
+            "task": "wing",
+            "x": 40.67555555555556,
+            "z": -33.28,
+            "method": "anchor",
+            "partner": 12
+          }
+        ],
+        "motion": "09ad6cb3429f8042",
+        "winner": 1,
+        "reason": "control-target",
+        "ticks": 5483,
+        "score": 1,
+        "control": 0.8270833333333333,
+        "strength": 0.08333333333333331,
+        "margin": 1985,
+        "points": [
+          415,
+          2400
+        ],
+        "remaining": [
+          548,
+          673
+        ],
+        "losses": [
+          917,
+          827
+        ],
+        "utility": 1.2151041666666667,
+        "digest": "f4c0bcd272de64f1"
+      },
+      {
+        "label": "sweep",
+        "orders": [
+          {
+            "j": 16,
+            "post": 0,
+            "task": "wing",
+            "x": 29.01333333333334,
+            "z": -26.88,
+            "method": "screen",
+            "partner": 12
+          },
+          {
+            "j": 19,
+            "post": 0,
+            "task": "wing",
+            "x": 40.67555555555556,
+            "z": -33.28,
+            "method": "anchor",
+            "partner": 12
+          }
+        ],
+        "motion": "bba61d97c8c9f598",
+        "winner": 1,
+        "reason": "control-target",
+        "ticks": 6167,
+        "score": 1,
+        "control": 0.8675,
+        "strength": 0.08333333333333331,
+        "margin": 2082,
+        "points": [
+          318,
+          2400
+        ],
+        "remaining": [
+          451,
+          576
+        ],
+        "losses": [
+          1031,
+          900
+        ],
+        "utility": 1.2252083333333332,
+        "digest": "d3e70cd1c912f94d"
+      }
+    ]
+  },
+  {
+    "id": "v4_wooded_valley",
+    "rival": "balanced-v1",
+    "seed": 9411001,
+    "seat": 1,
+    "start": 420,
+    "field": "profiles-v8",
+    "base": {
+      "motion": "1a41348f54fcb870",
+      "winner": 0,
+      "reason": "control-target",
+      "ticks": 4414,
+      "score": 0,
+      "control": -1,
+      "strength": -0.033333333333333326,
+      "margin": -2400,
+      "points": [
+        2400,
+        0
+      ],
+      "remaining": [
+        720,
+        670
+      ],
+      "losses": [
+        730,
+        830
+      ],
+      "utility": -0.25333333333333335,
+      "digest": "8298710af8c1c970"
+    },
+    "decision": {
+      "tick": 420,
+      "slot": 2,
+      "side": 1,
+      "duty": "protect",
+      "labels": [
+        "near",
+        "spread",
+        "combine",
+        "sweep"
+      ],
+      "scores": [
+        3.689214,
+        2.978169,
+        4.205936,
+        4.248032
+      ],
+      "selected": 3
+    },
+    "prefix": "ed3e81010c77a90d",
+    "input": "9f022f926ec78c65",
+    "others": "ac6f054c067ab7d3",
+    "branches": [
+      {
+        "label": "near",
+        "orders": [
+          {
+            "j": 12,
+            "post": 0,
+            "task": "secure",
+            "x": 19.626666666666672,
+            "z": -26.88,
+            "method": "brace",
+            "partner": -1
+          },
+          {
+            "j": 16,
+            "post": 0,
+            "task": "wing",
+            "x": 29.01333333333334,
+            "z": -26.88,
+            "method": "screen",
+            "partner": 12
+          },
+          {
+            "j": 19,
+            "post": 0,
+            "task": "wing",
+            "x": 40.67555555555556,
+            "z": -33.28,
+            "method": "anchor",
+            "partner": 12
+          }
+        ],
+        "motion": "3412335eaf6779e7",
+        "winner": 0,
+        "reason": "control-target",
+        "ticks": 5415,
+        "score": 0,
+        "control": -0.81875,
+        "strength": -0.07533333333333336,
+        "margin": -1965,
+        "points": [
+          2400,
+          435
+        ],
+        "remaining": [
+          724,
+          611
+        ],
+        "losses": [
+          744,
+          822
+        ],
+        "utility": -0.21222083333333333,
+        "digest": "3c4d2521ba0677fa"
+      },
+      {
+        "label": "spread",
+        "orders": [
+          {
+            "j": 12,
+            "post": 0,
+            "task": "secure",
+            "x": 15.64444444444445,
+            "z": -26.88,
+            "method": "brace",
+            "partner": -1
+          },
+          {
+            "j": 16,
+            "post": 0,
+            "task": "wing",
+            "x": 29.01333333333334,
+            "z": -26.88,
+            "method": "screen",
+            "partner": 12
+          },
+          {
+            "j": 19,
+            "post": 0,
+            "task": "wing",
+            "x": 40.67555555555556,
+            "z": -33.28,
+            "method": "anchor",
+            "partner": 12
+          }
+        ],
+        "motion": "05dc460acb6a111c",
+        "winner": 0,
+        "reason": "control-target",
+        "ticks": 7615,
+        "score": 0,
+        "control": -0.43625,
+        "strength": -0.09333333333333332,
+        "margin": -1047,
+        "points": [
+          2400,
+          1353
+        ],
+        "remaining": [
+          516,
+          376
+        ],
+        "losses": [
+          951,
+          1037
+        ],
+        "utility": -0.11839583333333334,
+        "digest": "9e5030ffff712876"
+      },
+      {
+        "label": "combine",
+        "orders": [
+          {
+            "j": 12,
+            "post": 0,
+            "task": "secure",
+            "x": 19.626666666666672,
+            "z": 3.84,
+            "method": "brace",
+            "partner": -1
+          },
+          {
+            "j": 16,
+            "post": 0,
+            "task": "wing",
+            "x": 29.01333333333334,
+            "z": -26.88,
+            "method": "screen",
+            "partner": 12
+          },
+          {
+            "j": 19,
+            "post": 0,
+            "task": "wing",
+            "x": 40.67555555555556,
+            "z": -33.28,
+            "method": "anchor",
+            "partner": 12
+          }
+        ],
+        "motion": "cd4c7c512bb4876a",
+        "winner": 1,
+        "reason": "control-target",
+        "ticks": 5817,
+        "score": 1,
+        "control": 0.47708333333333336,
+        "strength": 0.12,
+        "margin": 1145,
+        "points": [
+          1255,
+          2400
+        ],
+        "remaining": [
+          481,
+          661
+        ],
+        "losses": [
+          987,
+          807
+        ],
+        "utility": 1.1312708333333334,
+        "digest": "7c38aa56fe8eda02"
+      },
+      {
+        "label": "sweep",
+        "orders": [
+          {
+            "j": 16,
+            "post": 0,
+            "task": "wing",
+            "x": 29.01333333333334,
+            "z": -26.88,
+            "method": "screen",
+            "partner": 12
+          },
+          {
+            "j": 19,
+            "post": 0,
+            "task": "wing",
+            "x": 40.67555555555556,
+            "z": -33.28,
+            "method": "anchor",
+            "partner": 12
+          }
+        ],
+        "motion": "1a41348f54fcb870",
+        "winner": 0,
+        "reason": "control-target",
+        "ticks": 4414,
+        "score": 0,
+        "control": -1,
+        "strength": -0.033333333333333326,
+        "margin": -2400,
+        "points": [
+          2400,
+          0
+        ],
+        "remaining": [
+          720,
+          670
+        ],
+        "losses": [
+          730,
+          830
+        ],
+        "utility": -0.25333333333333335,
+        "digest": "8298710af8c1c970"
+      }
+    ]
+  },
+  {
+    "id": "neon_north_market_peer_40v40",
+    "rival": "self",
+    "seed": 9400024,
+    "seat": 0,
+    "start": 1420,
+    "field": "original",
+    "base": {
+      "motion": "7fc7f51b5311a654",
+      "winner": 0,
+      "reason": "alone",
+      "ticks": 2922,
+      "score": 1,
+      "control": -0.3070833333333333,
+      "strength": 0.05,
+      "margin": -737,
+      "points": [
+        789,
+        1526
+      ],
+      "remaining": [
+        2,
+        0
+      ],
+      "losses": [
+        35,
+        36
+      ],
+      "utility": 0.9282291666666667,
+      "digest": "850d73073fdac22c"
+    },
+    "decision": {
+      "tick": 1520,
+      "slot": 0,
+      "side": 0,
+      "duty": "protect",
+      "labels": [
+        "near",
+        "spread"
+      ],
+      "scores": [
+        -2.945027,
+        -0.812111
+      ],
+      "selected": 1
+    },
+    "prefix": "25e4ae2404449bbf",
+    "input": "eff48d4fdd91c5ed",
+    "others": "d23b472af5bb37e1",
+    "branches": [
+      {
+        "label": "near",
+        "orders": [
+          {
+            "j": 0,
+            "post": 0,
+            "task": "secure",
+            "x": 45.86,
+            "z": -46,
+            "method": "anchor",
+            "partner": -1
+          }
+        ],
+        "motion": "7fc7f51b5311a654",
+        "winner": 1,
+        "reason": "alone",
+        "ticks": 2204,
+        "score": 0,
+        "control": -0.6816666666666666,
+        "strength": -0.125,
+        "margin": -1636,
+        "points": [
+          18,
+          1654
+        ],
+        "remaining": [
+          0,
+          5
+        ],
+        "losses": [
+          36,
+          33
+        ],
+        "utility": -0.18291666666666667,
+        "digest": "28c3650da6d37033"
+      },
+      {
+        "label": "spread",
+        "orders": [
+          {
+            "j": 0,
+            "post": 0,
+            "task": "wing",
+            "x": 43.900000000000006,
+            "z": -46,
+            "method": "sweep",
+            "partner": 1
+          }
+        ],
+        "motion": "7fc7f51b5311a654",
+        "winner": 0,
+        "reason": "alone",
+        "ticks": 2922,
+        "score": 1,
+        "control": -0.3070833333333333,
+        "strength": 0.05,
+        "margin": -737,
+        "points": [
+          789,
+          1526
+        ],
+        "remaining": [
+          2,
+          0
+        ],
+        "losses": [
+          35,
+          36
+        ],
+        "utility": 0.9282291666666667,
+        "digest": "850d73073fdac22c"
+      }
+    ]
+  }
+]

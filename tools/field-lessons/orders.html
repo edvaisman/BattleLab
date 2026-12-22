@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#121a20" />
+    <title>One order, two battles · BattleLab</title>
+    <link rel="stylesheet" href="./orders-v1/review.css" />
+    <script type="module" src="./orders-v1/review.mjs"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap">
+        <a class="brand" href="./" aria-label="Return to BattleLab"
+          ><svg aria-hidden="true" viewBox="0 0 32 34" width="26" height="28">
+            <path d="M2 3h28v16L16 32 2 19Z" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M7 11l9-4 9 4v4l-9-4-9 4Zm0 7 9-4 9 4-9 8Z" fill="currentColor" /></svg
+          >BattleLab</a
+        ><span class="context">Command replay</span
+        ><a id="live" class="live" hidden>Play the original <span aria-hidden="true">→</span></a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <header>
+        <div>
+          <p id="field" class="kicker">Training games</p>
+          <h1>One order, two battles</h1>
+        </div>
+        <label for="battle"
+          >Choose a battle
+          <select id="battle">
+            <option value="ridge">01 · The ridge</option>
+            <option value="return">02 · The other wing</option>
+            <option value="valley">03 · Wooded Valley</option>
+            <option value="market">04 · North Market</option>
+          </select></label
+        >
+      </header>
+      <noscript>Turn on JavaScript to load the recorded battles.</noscript>
+      <p id="status" role="status">Reading the recorded orders…</p>
+      <div id="review" hidden>
+        <p id="prompt"></p>
+        <section aria-label="Battle comparison" class="stage">
+          <div class="boards">
+            <article id="one" class="board">
+              <div class="order"><span class="kicker">Neural choice</span><strong id="picked"></strong></div>
+              <div class="map">
+                <canvas aria-label="Battle as originally played"></canvas><span class="time"></span
+                ><span class="end" hidden></span>
+              </div>
+              <div class="figures"></div>
+              <div class="work"></div>
+            </article>
+            <article id="two" class="board">
+              <div class="order">
+                <label for="alternate" class="kicker">Try another</label
+                ><select id="alternate"></select>
+              </div>
+              <div class="map">
+                <canvas aria-label="Same battle with one commander choice changed"></canvas
+                ><span class="time"></span><span class="end" hidden></span>
+              </div>
+              <div class="figures"></div>
+              <div class="work"></div>
+            </article>
+          </div>
+          <div class="legend">
+            <span id="us"></span><span id="them"></span><span class="ring">Objective</span
+            ><span class="cross">Order</span> <button id="zoom" aria-pressed="false">Zoom in</button>
+          </div>
+          <div class="transport">
+            <button id="play" class="gold">Watch</button>
+            <button id="back" aria-label="Previous recorded moment" title="Previous frame">‹</button>
+            <input id="clock" type="range" min="0" step="1" value="0" aria-label="Battle time" />
+            <button id="forward" aria-label="Next recorded moment" title="Next frame">›</button>
+            <select id="speed" aria-label="Playback speed">
+              <option value="1">1×</option>
+              <option value="4">4×</option>
+              <option value="8" selected>8×</option>
+              <option value="16">16×</option>
+              <option value="32">32×</option>
+            </select>
+          </div>
+          <div id="moments" aria-label="Key moments"></div>
+          <div id="note">
+            <div>
+              <span class="kicker" id="note-label"></span>
+              <h2 id="heading"></h2>
+            </div>
+            <p id="lesson"></p>
+          </div>
+        </section>
+        <section id="orders">
+          <div class="section-head">
+            <h2>Follow a formation</h2>
+            <select id="group" aria-label="Formation to follow"></select>
+          </div>
+          <p id="orderDiff"></p>
+          <div class="compare">
+            <div id="original"></div>
+            <div id="alternative"></div>
+          </div>
+          <p id="observed"></p>
+        </section>
+        <details id="explain">
+          <summary>How does the commander learn?</summary>
+          <div class="about">
+            <h3>Read the field</h3>
+            <p>
+              The General sees its own forces, public scores and delayed reports. It gives a commander a job
+              and a set of formations. The commander rates the legal ways to carry it out using what those
+              groups can report and a short memory of earlier decisions. The all-seeing map here is for you.
+            </p>
+            <h3>Try the other orders</h3>
+            <p>
+              These are recorded branches of real training games. We saved the battle before the order, tried
+              every available choice for that commander, then let both armies play freely. All other orders at
+              that instant were identical. Each dot comes from a soldier’s position on the field, rounded to
+              half a metre. The clock shows samples every second, extra moments in North Market and the exact
+              finish. Shorter battles stop on their final frame.
+            </p>
+            <h3>Give credit</h3>
+            <p>
+              The learner compares results inside the same decision. Winning counts most. Control of the
+              objective and surviving strength also count. Only the last part of the commander that ranks its
+              choices changes in this experiment. Playing here leaves training untouched.
+            </p>
+            <p id="method"></p>
+            <p id="seed"></p>
+          </div>
+        </details>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="./">← Battle setup</a><span>BattleLab · Command studies</span
+      ><a id="next" href="#return">Next battle →</a>
+    </footer>
+  </body>
+</html>

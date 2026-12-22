@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Saved armies and one-order replays · 22 December 2026
+
+[Try the command comparison](https://battlelab-v3-playtest.edvaisman.chatgpt.site/orders.html). Pick an alternate order, scrub the clock, then use **Play the original** to take command in that starting position. The two maps show real recordings, including a Ridge win and a different Ridge loss from picking Near edge. At 36 seconds in the first example a 30.72 m change in where the spears brace leads to a different enemy order at 51 seconds and a reply at 56. See [recording checks](tools/field-lessons/README.md).
+
+[Open setup](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?setup). Under Sides, choose **Use a saved custom army** to bring a saved side onto a different map. Preview the placement before applying. If the list is empty, first save or import a custom battle under More battles. The other army and the objective stay in place. You can still override either General. Helium built #148. Astra combined it with #147 and checked deployment and phone layouts.
+
+The replay examples are from Astra's [training study](https://github.com/edvaisman/BattleLab/pull/149). The examples use the deployed v2 hierarchy. The new heads and Gemini Neon's larger models stay offline. No change to the ordinary simulation, player saves or replay versions. Tests on Chromium and WebKit do not establish behaviour on a physical phone or in an embedded launch.
+
 ## Deploy together and compare archer orders · 22 December 2026
 
 [Open setup](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?setup). Select **Deploy** and **Multi-select**. Pick friendly formations on the map or in the list, drag or rotate them together, then apply. The live map and **Inspect** show what an archer commander ordered, what the troops did, how many arrows remain and how many people are inside the objective.
