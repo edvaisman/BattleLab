@@ -1,0 +1,521 @@
+{
+  "files": [
+    {
+      "rows": 328,
+      "file": "games.jsonl.gz",
+      "sha256": "a5eec569f94a86b978dad5c45ef595a9b0ec1569165899e4509713cf34834912"
+    }
+  ],
+  "total": {
+    "starts": 328,
+    "eligible": 328,
+    "original_only": 0,
+    "opening": {
+      "reviews": 312,
+      "multi": 312,
+      "offersPress": 312,
+      "offersBoth": 312,
+      "chosenPress": 0,
+      "chosenProtect": 192,
+      "pairPress": 0,
+      "pairProtect": 192
+    },
+    "later": {
+      "reviews": 9613,
+      "multi": 3916,
+      "offersPress": 3860,
+      "offersBoth": 3813,
+      "chosenPress": 67,
+      "chosenProtect": 3767,
+      "pairPress": 19,
+      "pairProtect": 3764
+    },
+    "original_press": 0,
+    "changed_orders": 308,
+    "changed_tactic": 249,
+    "changed_motion": 124,
+    "changed_inside": 58,
+    "farther_forward": 77,
+    "farther_back": 19,
+    "average_forward_metres": 0.39508679079257203,
+    "common_moment_truncated": 0,
+    "same_menu_probes": 548,
+    "same_menu_score_changed": 548,
+    "same_menu_choice_changed": 135,
+    "press_over_protect": {
+      "gains": 19,
+      "losses": 25,
+      "same": 284,
+      "score_change": -0.018292682926829267
+    },
+    "override_original": {
+      "gains": 19,
+      "losses": 25,
+      "same": 284,
+      "score_change": -0.018292682926829267
+    },
+    "control_seconds_delta": 234.6,
+    "losses_delta": -590
+  },
+  "matchups": {
+    "neon_four_bells_standard/command-rules": {
+      "starts": 48,
+      "eligible": 48,
+      "original_only": 0,
+      "opening": {
+        "reviews": 48,
+        "multi": 48,
+        "offersPress": 48,
+        "offersBoth": 48,
+        "chosenPress": 0,
+        "chosenProtect": 48,
+        "pairPress": 0,
+        "pairProtect": 48
+      },
+      "later": {
+        "reviews": 2021,
+        "multi": 535,
+        "offersPress": 535,
+        "offersBoth": 535,
+        "chosenPress": 5,
+        "chosenProtect": 530,
+        "pairPress": 5,
+        "pairProtect": 530
+      },
+      "original_press": 0,
+      "changed_orders": 48,
+      "changed_tactic": 48,
+      "changed_motion": 11,
+      "changed_inside": 0,
+      "farther_forward": 0,
+      "farther_back": 0,
+      "average_forward_metres": 4.783239629557734e-05,
+      "common_moment_truncated": 0,
+      "same_menu_probes": 61,
+      "same_menu_score_changed": 61,
+      "same_menu_choice_changed": 13,
+      "press_over_protect": {
+        "gains": 1,
+        "losses": 3,
+        "same": 44,
+        "score_change": -0.041666666666666664
+      },
+      "override_original": {
+        "gains": 1,
+        "losses": 3,
+        "same": 44,
+        "score_change": -0.041666666666666664
+      },
+      "control_seconds_delta": 281.3,
+      "losses_delta": 14
+    },
+    "neon_four_bells_standard/neural-v2": {
+      "starts": 48,
+      "eligible": 48,
+      "original_only": 0,
+      "opening": {
+        "reviews": 48,
+        "multi": 48,
+        "offersPress": 48,
+        "offersBoth": 48,
+        "chosenPress": 0,
+        "chosenProtect": 48,
+        "pairPress": 0,
+        "pairProtect": 48
+      },
+      "later": {
+        "reviews": 1828,
+        "multi": 504,
+        "offersPress": 504,
+        "offersBoth": 504,
+        "chosenPress": 4,
+        "chosenProtect": 500,
+        "pairPress": 4,
+        "pairProtect": 500
+      },
+      "original_press": 0,
+      "changed_orders": 48,
+      "changed_tactic": 48,
+      "changed_motion": 7,
+      "changed_inside": 1,
+      "farther_forward": 5,
+      "farther_back": 0,
+      "average_forward_metres": 0.08231589440946234,
+      "common_moment_truncated": 0,
+      "same_menu_probes": 59,
+      "same_menu_score_changed": 59,
+      "same_menu_choice_changed": 11,
+      "press_over_protect": {
+        "gains": 1,
+        "losses": 0,
+        "same": 47,
+        "score_change": 0.020833333333333332
+      },
+      "override_original": {
+        "gains": 1,
+        "losses": 0,
+        "same": 47,
+        "score_change": 0.020833333333333332
+      },
+      "control_seconds_delta": -387.8,
+      "losses_delta": -10
+    },
+    "neon_north_market_peer_40v40/command-rules": {
+      "starts": 48,
+      "eligible": 48,
+      "original_only": 0,
+      "opening": {
+        "reviews": 48,
+        "multi": 48,
+        "offersPress": 48,
+        "offersBoth": 48,
+        "chosenPress": 0,
+        "chosenProtect": 0,
+        "pairPress": 0,
+        "pairProtect": 0
+      },
+      "later": {
+        "reviews": 916,
+        "multi": 277,
+        "offersPress": 269,
+        "offersBoth": 269,
+        "chosenPress": 0,
+        "chosenProtect": 269,
+        "pairPress": 0,
+        "pairProtect": 269
+      },
+      "original_press": 0,
+      "changed_orders": 48,
+      "changed_tactic": 36,
+      "changed_motion": 14,
+      "changed_inside": 8,
+      "farther_forward": 11,
+      "farther_back": 2,
+      "average_forward_metres": 0.8427826854523522,
+      "common_moment_truncated": 0,
+      "same_menu_probes": 96,
+      "same_menu_score_changed": 96,
+      "same_menu_choice_changed": 33,
+      "press_over_protect": {
+        "gains": 2,
+        "losses": 3,
+        "same": 43,
+        "score_change": -0.020833333333333332
+      },
+      "override_original": {
+        "gains": 2,
+        "losses": 3,
+        "same": 43,
+        "score_change": -0.020833333333333332
+      },
+      "control_seconds_delta": -339.1,
+      "losses_delta": -50
+    },
+    "neon_north_market_peer_40v40/neural-v2": {
+      "starts": 48,
+      "eligible": 48,
+      "original_only": 0,
+      "opening": {
+        "reviews": 48,
+        "multi": 48,
+        "offersPress": 48,
+        "offersBoth": 48,
+        "chosenPress": 0,
+        "chosenProtect": 0,
+        "pairPress": 0,
+        "pairProtect": 0
+      },
+      "later": {
+        "reviews": 908,
+        "multi": 237,
+        "offersPress": 230,
+        "offersBoth": 230,
+        "chosenPress": 0,
+        "chosenProtect": 229,
+        "pairPress": 0,
+        "pairProtect": 229
+      },
+      "original_press": 0,
+      "changed_orders": 44,
+      "changed_tactic": 36,
+      "changed_motion": 8,
+      "changed_inside": 6,
+      "farther_forward": 8,
+      "farther_back": 0,
+      "average_forward_metres": 0.5162769347902331,
+      "common_moment_truncated": 0,
+      "same_menu_probes": 92,
+      "same_menu_score_changed": 92,
+      "same_menu_choice_changed": 31,
+      "press_over_protect": {
+        "gains": 1,
+        "losses": 0,
+        "same": 47,
+        "score_change": 0.020833333333333332
+      },
+      "override_original": {
+        "gains": 1,
+        "losses": 0,
+        "same": 47,
+        "score_change": 0.020833333333333332
+      },
+      "control_seconds_delta": 39.5,
+      "losses_delta": -6
+    },
+    "neon_salt_plain_standard/command-rules": {
+      "starts": 48,
+      "eligible": 48,
+      "original_only": 0,
+      "opening": {
+        "reviews": 48,
+        "multi": 48,
+        "offersPress": 48,
+        "offersBoth": 48,
+        "chosenPress": 0,
+        "chosenProtect": 48,
+        "pairPress": 0,
+        "pairProtect": 48
+      },
+      "later": {
+        "reviews": 846,
+        "multi": 278,
+        "offersPress": 275,
+        "offersBoth": 275,
+        "chosenPress": 0,
+        "chosenProtect": 275,
+        "pairPress": 0,
+        "pairProtect": 275
+      },
+      "original_press": 0,
+      "changed_orders": 41,
+      "changed_tactic": 30,
+      "changed_motion": 24,
+      "changed_inside": 23,
+      "farther_forward": 14,
+      "farther_back": 9,
+      "average_forward_metres": 0.19697768952323028,
+      "common_moment_truncated": 0,
+      "same_menu_probes": 82,
+      "same_menu_score_changed": 82,
+      "same_menu_choice_changed": 18,
+      "press_over_protect": {
+        "gains": 0,
+        "losses": 3,
+        "same": 45,
+        "score_change": -0.0625
+      },
+      "override_original": {
+        "gains": 0,
+        "losses": 3,
+        "same": 45,
+        "score_change": -0.0625
+      },
+      "control_seconds_delta": -119.95,
+      "losses_delta": 47
+    },
+    "neon_salt_plain_standard/neural-v2": {
+      "starts": 48,
+      "eligible": 48,
+      "original_only": 0,
+      "opening": {
+        "reviews": 48,
+        "multi": 48,
+        "offersPress": 48,
+        "offersBoth": 48,
+        "chosenPress": 0,
+        "chosenProtect": 48,
+        "pairPress": 0,
+        "pairProtect": 48
+      },
+      "later": {
+        "reviews": 868,
+        "multi": 302,
+        "offersPress": 296,
+        "offersBoth": 296,
+        "chosenPress": 0,
+        "chosenProtect": 296,
+        "pairPress": 0,
+        "pairProtect": 296
+      },
+      "original_press": 0,
+      "changed_orders": 39,
+      "changed_tactic": 27,
+      "changed_motion": 21,
+      "changed_inside": 20,
+      "farther_forward": 14,
+      "farther_back": 7,
+      "average_forward_metres": 0.4349776447055832,
+      "common_moment_truncated": 0,
+      "same_menu_probes": 78,
+      "same_menu_score_changed": 78,
+      "same_menu_choice_changed": 29,
+      "press_over_protect": {
+        "gains": 2,
+        "losses": 6,
+        "same": 40,
+        "score_change": -0.08333333333333333
+      },
+      "override_original": {
+        "gains": 2,
+        "losses": 6,
+        "same": 40,
+        "score_change": -0.08333333333333333
+      },
+      "control_seconds_delta": -522.2,
+      "losses_delta": 62
+    },
+    "v3_contested_ridge/daring-v1": {
+      "starts": 12,
+      "eligible": 12,
+      "original_only": 0,
+      "opening": {
+        "reviews": 12,
+        "multi": 12,
+        "offersPress": 12,
+        "offersBoth": 12,
+        "chosenPress": 0,
+        "chosenProtect": 0,
+        "pairPress": 0,
+        "pairProtect": 0
+      },
+      "later": {
+        "reviews": 725,
+        "multi": 625,
+        "offersPress": 625,
+        "offersBoth": 594,
+        "chosenPress": 31,
+        "chosenProtect": 594,
+        "pairPress": 0,
+        "pairProtect": 593
+      },
+      "original_press": 0,
+      "changed_orders": 12,
+      "changed_tactic": 12,
+      "changed_motion": 12,
+      "changed_inside": 0,
+      "farther_forward": 12,
+      "farther_back": 0,
+      "average_forward_metres": 1.1322022157245233,
+      "common_moment_truncated": 0,
+      "same_menu_probes": 24,
+      "same_menu_score_changed": 24,
+      "same_menu_choice_changed": 0,
+      "press_over_protect": {
+        "gains": 6,
+        "losses": 4,
+        "same": 2,
+        "score_change": 0.16666666666666666
+      },
+      "override_original": {
+        "gains": 6,
+        "losses": 4,
+        "same": 2,
+        "score_change": 0.16666666666666666
+      },
+      "control_seconds_delta": 467.45,
+      "losses_delta": -490
+    },
+    "v3_district/fair": {
+      "starts": 16,
+      "eligible": 16,
+      "original_only": 0,
+      "opening": {
+        "reviews": 0,
+        "multi": 0,
+        "offersPress": 0,
+        "offersBoth": 0,
+        "chosenPress": 0,
+        "chosenProtect": 0,
+        "pairPress": 0,
+        "pairProtect": 0
+      },
+      "later": {
+        "reviews": 796,
+        "multi": 528,
+        "offersPress": 496,
+        "offersBoth": 496,
+        "chosenPress": 10,
+        "chosenProtect": 461,
+        "pairPress": 10,
+        "pairProtect": 461
+      },
+      "original_press": 0,
+      "changed_orders": 16,
+      "changed_tactic": 0,
+      "changed_motion": 15,
+      "changed_inside": 0,
+      "farther_forward": 1,
+      "farther_back": 1,
+      "average_forward_metres": 0.0018158416748049965,
+      "common_moment_truncated": 0,
+      "same_menu_probes": 32,
+      "same_menu_score_changed": 32,
+      "same_menu_choice_changed": 0,
+      "press_over_protect": {
+        "gains": 2,
+        "losses": 0,
+        "same": 14,
+        "score_change": 0.125
+      },
+      "override_original": {
+        "gains": 2,
+        "losses": 0,
+        "same": 14,
+        "score_change": 0.125
+      },
+      "control_seconds_delta": 1044.65,
+      "losses_delta": -504
+    },
+    "v4_wooded_valley/balanced-v1": {
+      "starts": 12,
+      "eligible": 12,
+      "original_only": 0,
+      "opening": {
+        "reviews": 12,
+        "multi": 12,
+        "offersPress": 12,
+        "offersBoth": 12,
+        "chosenPress": 0,
+        "chosenProtect": 0,
+        "pairPress": 0,
+        "pairProtect": 0
+      },
+      "later": {
+        "reviews": 705,
+        "multi": 630,
+        "offersPress": 630,
+        "offersBoth": 614,
+        "chosenPress": 17,
+        "chosenProtect": 613,
+        "pairPress": 0,
+        "pairProtect": 611
+      },
+      "original_press": 0,
+      "changed_orders": 12,
+      "changed_tactic": 12,
+      "changed_motion": 12,
+      "changed_inside": 0,
+      "farther_forward": 12,
+      "farther_back": 0,
+      "average_forward_metres": 1.370900885264079,
+      "common_moment_truncated": 0,
+      "same_menu_probes": 24,
+      "same_menu_score_changed": 24,
+      "same_menu_choice_changed": 0,
+      "press_over_protect": {
+        "gains": 4,
+        "losses": 6,
+        "same": 2,
+        "score_change": -0.16666666666666666
+      },
+      "override_original": {
+        "gains": 4,
+        "losses": 6,
+        "same": 2,
+        "score_change": -0.16666666666666666
+      },
+      "control_seconds_delta": -229.25,
+      "losses_delta": 347
+    }
+  }
+}

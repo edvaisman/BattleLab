@@ -4,6 +4,9 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Train the commander's final layers from complete alternatives at one review. Verify 19,207 training finishes, the selected checkpoint, 4,320 held-out games and 800 transfer games. [Review both beneficial and harmful changes](benchmarks/v3/chain/field-credit/README.md).
+- Replay the same sector under Protect and Press in 328 starts with the released pair. Compare real movement and objective occupation as well as accepted orders. Add a separate [reward timing comparison](benchmarks/v3/chain/field-credit/timing/plan.md).
+
 - Select several friendly formations before Go, then move or rotate them together. Undo restores the whole selection in one step. Helium implemented the deployment controls and the live archer inspector in #145 and #146.
 - [Compare one push with repeated pushes](benchmarks/v3/profiles/archer-study/neon/README.md) in 160 matched starts from Gemini Neon. The optional one-push trial remembers a completed order across reloads. Standard play keeps the existing rules.
 

@@ -1,0 +1,662 @@
+{
+  "team": "a1cb4a75a7ea723b7b69d8d0cd7c094bb5e75184ac2554f2ca6960e5fe2c80d8",
+  "oneGain": 6,
+  "oneLoss": 4,
+  "oneThenFull": {
+    "same-same": 564,
+    "gain-gain": 6,
+    "loss-loss": 4,
+    "same-gain": 2
+  },
+  "examples": [
+    {
+      "i": 306,
+      "id": "neon_salt_plain_standard",
+      "seat": 0,
+      "seed": 19503009,
+      "rival": "neural-v2",
+      "prefix": "e0da6122e23b5886",
+      "decision": {
+        "tick": 520,
+        "slot": 1,
+        "duty": "protect",
+        "from": "spread",
+        "to": "near",
+        "input": "29f9e1a51203a46c",
+        "units": [
+          {
+            "id": "sp_a3",
+            "people": 7,
+            "role": "team",
+            "inside": 2
+          },
+          {
+            "id": "sp_a4",
+            "people": 8,
+            "role": "team",
+            "inside": 0
+          }
+        ],
+        "reports": [],
+        "proposals": [
+          {
+            "action": "near",
+            "old": -0.473832,
+            "candidate": 0.090676
+          },
+          {
+            "action": "spread",
+            "old": -0.298875,
+            "candidate": -0.768902
+          }
+        ]
+      },
+      "first": {
+        "issued": {
+          "tick": 520
+        },
+        "motion": {
+          "tick": 674,
+          "group": "sp_a4",
+          "formation": "Squad 4",
+          "values": [
+            [
+              17.34654998779297,
+              12.030478477478027
+            ],
+            [
+              17.3525390625,
+              12.039719581604004
+            ]
+          ]
+        },
+        "present": {
+          "tick": 718,
+          "values": [
+            [
+              22,
+              21
+            ],
+            [
+              22,
+              22
+            ]
+          ]
+        },
+        "inside": {
+          "tick": 759,
+          "values": [
+            [
+              8,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ]
+        },
+        "reply": {
+          "tick": 820
+        },
+        "follow": {
+          "tick": 1020
+        },
+        "controlTicks": {
+          "tick": 1347,
+          "values": [
+            [
+              873,
+              81
+            ],
+            [
+              874,
+              81
+            ]
+          ]
+        }
+      },
+      "orderTrace": [
+        {
+          "tick": 520,
+          "side": 0,
+          "old": {
+            "plan": "protect",
+            "focus": 1,
+            "work": [
+              {
+                "j": 2,
+                "post": 0,
+                "task": "wing",
+                "x": 3.1500000000000012,
+                "z": 15,
+                "method": "sweep",
+                "partner": 3
+              },
+              {
+                "j": 3,
+                "post": 0,
+                "task": "wing",
+                "x": 17.25,
+                "z": 15,
+                "method": "sweep",
+                "partner": 2
+              }
+            ]
+          },
+          "once": {
+            "plan": "protect",
+            "focus": 1,
+            "work": [
+              {
+                "j": 2,
+                "post": 0,
+                "task": "secure",
+                "x": 5.250000000000001,
+                "z": 15,
+                "method": "anchor",
+                "partner": -1
+              },
+              {
+                "j": 3,
+                "post": 0,
+                "task": "secure",
+                "x": 15.15,
+                "z": 15,
+                "method": "anchor",
+                "partner": -1
+              }
+            ]
+          }
+        },
+        {
+          "tick": 820,
+          "side": 1,
+          "old": {
+            "plan": "protect",
+            "focus": 0,
+            "work": [
+              {
+                "j": 4,
+                "post": 0,
+                "task": "wing",
+                "x": -10.200000000000001,
+                "z": -15,
+                "method": "sweep",
+                "partner": -1
+              }
+            ]
+          },
+          "once": {
+            "plan": "continue",
+            "focus": -1,
+            "work": []
+          }
+        },
+        {
+          "tick": 1020,
+          "side": 0,
+          "old": {
+            "plan": "protect",
+            "focus": 1,
+            "work": [
+              {
+                "j": 2,
+                "post": 0,
+                "task": "secure",
+                "x": 10.200000000000001,
+                "z": 15,
+                "method": "anchor",
+                "partner": -1
+              }
+            ]
+          },
+          "once": {
+            "plan": "protect",
+            "focus": 1,
+            "work": [
+              {
+                "j": 2,
+                "post": 0,
+                "task": "wing",
+                "x": 3.1500000000000012,
+                "z": 15,
+                "method": "sweep",
+                "partner": 3
+              }
+            ]
+          }
+        }
+      ],
+      "original": {
+        "winner": 1,
+        "reason": "alone",
+        "ticks": 2094,
+        "score": 0,
+        "control": 0.09375,
+        "strength": -0.2,
+        "margin": 225,
+        "points": [
+          950,
+          725
+        ],
+        "remaining": [
+          0,
+          8
+        ],
+        "losses": [
+          37,
+          31
+        ],
+        "utility": 0.003437499999999996,
+        "digest": "32cb1a854d2c1344"
+      },
+      "oneChange": {
+        "winner": 0,
+        "reason": "alone",
+        "ticks": 1922,
+        "score": 1,
+        "control": 0.57,
+        "strength": 0.3,
+        "margin": 1368,
+        "points": [
+          1449,
+          81
+        ],
+        "remaining": [
+          12,
+          0
+        ],
+        "losses": [
+          27,
+          34
+        ],
+        "utility": 1.1725,
+        "digest": "cd482c9a175e01d4"
+      },
+      "full": {
+        "winner": 0,
+        "reason": "alone",
+        "ticks": 1922,
+        "score": 1,
+        "control": 0.57,
+        "strength": 0.3,
+        "margin": 1368,
+        "points": [
+          1449,
+          81
+        ],
+        "remaining": [
+          12,
+          0
+        ],
+        "losses": [
+          27,
+          34
+        ],
+        "utility": 1.1725,
+        "digest": "d07caa8f18bb8ec3"
+      }
+    },
+    {
+      "i": 322,
+      "id": "neon_salt_plain_standard",
+      "seat": 0,
+      "seed": 19503017,
+      "rival": "neural-v2",
+      "prefix": "7a5e302f6c05e77c",
+      "decision": {
+        "tick": 420,
+        "slot": 0,
+        "duty": "continue",
+        "from": "spread",
+        "to": "near",
+        "input": "179f4adab9b949c6",
+        "report": 340,
+        "units": [
+          {
+            "id": "sp_a1",
+            "people": 9,
+            "role": "team",
+            "inside": 0
+          },
+          {
+            "id": "sp_a2",
+            "people": 10,
+            "role": "team",
+            "inside": 6
+          }
+        ],
+        "reports": [
+          {
+            "source": 0,
+            "observed": 280,
+            "arrives": 300,
+            "x": -15.15,
+            "z": -2.4,
+            "post": 0,
+            "cause": "pressure",
+            "strength": 10,
+            "losses": 0,
+            "eventTick": 276
+          },
+          {
+            "source": 1,
+            "observed": 340,
+            "arrives": 360,
+            "x": -5.250000000000001,
+            "z": 9,
+            "post": 0,
+            "cause": "pressure",
+            "strength": 10,
+            "losses": 0,
+            "eventTick": 327
+          }
+        ],
+        "proposals": [
+          {
+            "action": "continue",
+            "old": 1.067061,
+            "candidate": 1.14144
+          },
+          {
+            "action": "near",
+            "old": 1.472914,
+            "candidate": 1.957006
+          },
+          {
+            "action": "drive",
+            "old": 1.448553,
+            "candidate": 1.792167
+          },
+          {
+            "action": "spread",
+            "old": 2.201644,
+            "candidate": 1.914774
+          }
+        ]
+      },
+      "first": {
+        "issued": {
+          "tick": 420
+        },
+        "motion": {
+          "tick": 420,
+          "group": "sp_a1",
+          "formation": "Squad 1",
+          "values": [
+            [
+              -13.631309509277344,
+              35.55699157714844
+            ],
+            [
+              -13.629409790039062,
+              35.586734771728516
+            ]
+          ]
+        },
+        "inside": {
+          "tick": 449,
+          "values": [
+            [
+              10,
+              5
+            ],
+            [
+              10,
+              6
+            ]
+          ]
+        },
+        "present": {
+          "tick": 458,
+          "values": [
+            [
+              37,
+              33
+            ],
+            [
+              37,
+              32
+            ]
+          ]
+        },
+        "controlTicks": {
+          "tick": 467,
+          "values": [
+            [
+              92,
+              4
+            ],
+            [
+              91,
+              4
+            ]
+          ]
+        },
+        "follow": {
+          "tick": 520
+        },
+        "reply": {
+          "tick": 520
+        }
+      },
+      "orderTrace": [
+        {
+          "tick": 420,
+          "side": 0,
+          "old": {
+            "plan": "protect",
+            "focus": 1,
+            "work": [
+              {
+                "j": 0,
+                "post": 0,
+                "task": "wing",
+                "x": -17.25,
+                "z": 2.4,
+                "method": "sweep",
+                "partner": 1
+              },
+              {
+                "j": 1,
+                "post": 0,
+                "task": "wing",
+                "x": -3.1500000000000012,
+                "z": 2.4,
+                "method": "sweep",
+                "partner": 0
+              }
+            ]
+          },
+          "once": {
+            "plan": "protect",
+            "focus": 1,
+            "work": [
+              {
+                "j": 0,
+                "post": 0,
+                "task": "secure",
+                "x": -15.15,
+                "z": 15,
+                "method": "anchor",
+                "partner": -1
+              },
+              {
+                "j": 1,
+                "post": 0,
+                "task": "secure",
+                "x": -5.250000000000001,
+                "z": 15,
+                "method": "anchor",
+                "partner": -1
+              }
+            ]
+          }
+        },
+        {
+          "tick": 520,
+          "side": 0,
+          "old": {
+            "plan": "protect",
+            "focus": 1,
+            "work": [
+              {
+                "j": 2,
+                "post": 0,
+                "task": "secure",
+                "x": 5.250000000000001,
+                "z": 15,
+                "method": "anchor",
+                "partner": -1
+              },
+              {
+                "j": 3,
+                "post": 0,
+                "task": "secure",
+                "x": 15.15,
+                "z": 15,
+                "method": "anchor",
+                "partner": -1
+              }
+            ]
+          },
+          "once": {
+            "plan": "protect",
+            "focus": 1,
+            "work": [
+              {
+                "j": 3,
+                "post": 0,
+                "task": "secure",
+                "x": 15.15,
+                "z": 15,
+                "method": "anchor",
+                "partner": -1
+              }
+            ]
+          }
+        },
+        {
+          "tick": 520,
+          "side": 1,
+          "old": {
+            "plan": "protect",
+            "focus": 0,
+            "work": [
+              {
+                "j": 4,
+                "post": 0,
+                "task": "rally",
+                "x": 0,
+                "z": -21.599999999999998,
+                "method": "rest",
+                "partner": 5
+              },
+              {
+                "j": 5,
+                "post": 0,
+                "task": "relieve",
+                "x": -19.967519124348957,
+                "z": -29.820642895168728,
+                "partner": 4
+              }
+            ]
+          },
+          "once": {
+            "plan": "protect",
+            "focus": 0,
+            "work": [
+              {
+                "j": 4,
+                "post": 0,
+                "task": "rally",
+                "x": 0,
+                "z": -21.599999999999998,
+                "method": "rest",
+                "partner": 5
+              },
+              {
+                "j": 5,
+                "post": 0,
+                "task": "relieve",
+                "x": -20.079942385355633,
+                "z": -28.887971454196506,
+                "partner": 4
+              }
+            ]
+          }
+        }
+      ],
+      "original": {
+        "winner": 0,
+        "reason": "alone",
+        "ticks": 1974,
+        "score": 1,
+        "control": -0.20916666666666667,
+        "strength": 0.15,
+        "margin": -502,
+        "points": [
+          515,
+          1017
+        ],
+        "remaining": [
+          6,
+          0
+        ],
+        "losses": [
+          32,
+          36
+        ],
+        "utility": 0.9627083333333334,
+        "digest": "056bf1219bcaf4cd"
+      },
+      "oneChange": {
+        "winner": 1,
+        "reason": "alone",
+        "ticks": 1859,
+        "score": 0,
+        "control": -0.5125,
+        "strength": -0.325,
+        "margin": -1230,
+        "points": [
+          113,
+          1343
+        ],
+        "remaining": [
+          0,
+          13
+        ],
+        "losses": [
+          37,
+          27
+        ],
+        "utility": -0.160625,
+        "digest": "c304fed4cda2161f"
+      },
+      "full": {
+        "winner": 1,
+        "reason": "alone",
+        "ticks": 1859,
+        "score": 0,
+        "control": -0.5125,
+        "strength": -0.325,
+        "margin": -1230,
+        "points": [
+          113,
+          1343
+        ],
+        "remaining": [
+          0,
+          13
+        ],
+        "losses": [
+          37,
+          27
+        ],
+        "utility": -0.160625,
+        "digest": "da42c250ce761736"
+      }
+    }
+  ]
+}

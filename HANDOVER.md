@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## Field commander training · 22 December 2026
+
+[Read the matched experiment](benchmarks/v3/chain/field-credit/README.md) and the [two decisions with opposite effects](benchmarks/v3/chain/field-credit/dev/examples.json). Only the commander’s last two layers changed. The candidate won 767 of 1,440 new games against 772 for the existing pair. The current trained commander scored 10.42 percentage points above a scripted commander under the same General. Most of that advantage comes from Salt Plain. Keep the released team in play.
+
+The [Ridge retest](benchmarks/v3/chain/field-credit/confirmation/plan.md) is a separately specified follow-up. The [timing comparison](benchmarks/v3/chain/field-credit/timing/plan.md) retrains both levels and keeps the original interval calculation available as a control. The [duty study](benchmarks/v3/chain/field-credit/duty/report.json) changes one General decision and measures the physical response. All three run outside the game. No weight promotion or changes to the live engine or saves.
+
 ## Deploy together and compare archer orders · 22 December 2026
 
 [Open setup](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?setup). Select **Deploy** and **Multi-select**. Pick friendly formations on the map or in the list, drag or rotate them together, then apply. The live map and **Inspect** show what an archer commander ordered, what the troops did, how many arrows remain and how many people are inside the objective.
