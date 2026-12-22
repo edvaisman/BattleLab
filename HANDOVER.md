@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Follow an order into battle · 22 December 2026
+
+In the V3 playtest choose **Market District**, **Trained pair** on one side, and start the game. Send a player order under **Command**. After a few seconds, open **Mission → After-action timeline** or **Command → Review orders**. Choose the order, step before and after it, jump to an observed change when one is available and return to your starting time. Only **Branch here** or a new instruction from history should change the battle. The inspection controls preserve your selected group and the recorded commands.
+
+A recorded order is distinct from an order confirmed by the battle log. Rejections, queued instructions, replaced futures and missing evidence are shown separately. A movement after an order is an observed event. It may have other causes. A busy game can skip over some physical changes between display frames. Use the [one-order comparisons](https://battlelab-v3-playtest.edvaisman.chatgpt.site/orders.html) for controlled alternatives.
+
+Helium implemented the order links in #152. Astra integrated them with #150. The extra tests in [order-bookmark-evidence](tests/order-bookmark-evidence.test.ts) cover incomplete evidence, command collisions, branch retention, rewinding before the first review, superseded orders, rejected work and bounded lists. The new mobile check covers command history at 320 CSS pixels. Production weights, rules and saves stay the same.
+
 ## Saved armies and one-order replays · 22 December 2026
 
 [Try the command comparison](https://battlelab-v3-playtest.edvaisman.chatgpt.site/orders.html). Pick an alternate order, scrub the clock, then use **Play the original** to take command in that starting position. The two maps show real recordings, including a Ridge win and a different Ridge loss from picking Near edge. At 36 seconds in the first example a 30.72 m change in where the spears brace leads to a different enemy order at 51 seconds and a reply at 56. See [recording checks](tools/field-lessons/README.md).

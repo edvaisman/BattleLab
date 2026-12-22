@@ -26,7 +26,13 @@
 #briefing #command-open[aria-expanded='true'] {
   background: #4b3e2e;
 }
+/* The three header buttons must scroll as a row. A lone sticky
+   Generals button can otherwise cover the order currently under review. */
+#briefing.folded:has(#take-command-hud:not([hidden])) #brief-toggle {
+  position: static;
+}
 #take-command-hud {
+  min-width: 0;
   padding: 10px 12px 12px;
   border-top: 1px solid var(--border-brass);
   background: linear-gradient(130deg, #1e242c, #131820);
@@ -121,8 +127,53 @@
   flex-wrap: wrap;
 }
 #cmd-log {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   font-size: 12px;
   overflow-wrap: anywhere;
+  display: grid;
+  gap: 6px;
+}
+#take-command-hud #cmd-history button {
+  min-width: 0;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#take-command-hud #cmd-history .cmd-bookmark-item {
+  width: 100%;
+  text-align: left;
+  padding: 7px 9px;
+  line-height: 1.35;
+}
+.cmd-bookmark-item[aria-pressed='true'] {
+  outline: 2px solid #f3ce8c;
+  outline-offset: -1px;
+}
+.cmd-bookmark-bar {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  white-space: normal;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 1px solid #ffffff26;
+  border-radius: 6px;
+  background: rgba(24, 22, 20, 0.86);
+}
+.cmd-bookmark-bar p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.cmd-bookmark-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 5px;
+}
+#take-command-hud #cmd-history .cmd-bookmark-steps button {
+  padding: 6px 4px;
+  font-size: 12px;
 }
 #cmd-history {
   border-top: 1px solid #ffffff18;
