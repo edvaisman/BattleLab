@@ -1,0 +1,27 @@
+[
+  {
+    "rows": 320,
+    "file": "inputs-1.jsonl.gz",
+    "sha256": "75f933040a0449a838853aca886013b98a8a8bed7bb6e9776c84e0b89f3f7be1"
+  },
+  {
+    "rows": 320,
+    "file": "inputs-2.jsonl.gz",
+    "sha256": "7e007f30fb50a16d82fcce9f9c263c5d9ae930b3ce86f69e266fbfc384c7170c"
+  },
+  {
+    "rows": 320,
+    "file": "inputs-3.jsonl.gz",
+    "sha256": "5cdb2779b9f7d796ebbb4894ab7487b2d3b963eabf4c46f26d16aab4106b4b31"
+  },
+  {
+    "rows": 320,
+    "file": "inputs-4.jsonl.gz",
+    "sha256": "0dad55c347a409ada970ce94e96a9f930609124e047c609e5299f8729693f956"
+  },
+  {
+    "rows": 271,
+    "file": "inputs-5.jsonl.gz",
+    "sha256": "a598c60cac202cd940f41ccfe064f8000b430d920559519283c43983e7ce3adf"
+  }
+]
