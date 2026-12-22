@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## 22 December · Recheck the large teams on ordinary orders
+
+Astra and Gemini Neon are comparing the field decisions on #151. The [level swaps](benchmarks/v3/titan-trial/swaps.md), [curriculum](benchmarks/v3/titan-trial/curriculum.md), [single-decision tests](benchmarks/v3/titan-trial/pressure-results.md) and [scale report](benchmarks/v3/titan-trial/scale/README.md) are offline. Keep the live 45,830-parameter pair. Twenty of the submitted size-comparison runs ended early. Finishing them gave thirteen wins and seven losses. Test [memory on new starts](benchmarks/v3/titan-trial/scale/memory-plan.md) before interpreting the attractive four-game result for the largest team.
+
+In the [phased maneuver](benchmarks/v3/titan-trial/maneuver.md) a clock alone reproduced all three battles. On Ridge a switch at three minutes moved archers, changed casualties and then changed the winner. Dropping it helped on Steppe. A single report about a single objective cannot establish that a feint fooled the enemy. #154 replays one of the legal switches in the private challenge. No runtime or save changes here.
+
 ## Deploy together and compare archer orders · 22 December 2026
 
 [Open setup](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?setup). Select **Deploy** and **Multi-select**. Pick friendly formations on the map or in the list, drag or rotate them together, then apply. The live map and **Inspect** show what an archer commander ordered, what the troops did, how many arrows remain and how many people are inside the objective.

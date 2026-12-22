@@ -11,10 +11,10 @@ export type Match = {
   seat: ArmyId;
   model: Size | 'released';
   reset: boolean;
-  rival: 'balanced-v1' | 'command-rules' | 'neural-v2';
+  rival: 'balanced-v1' | 'command-rules' | 'neural-v2' | 'daring-v1' | 'disciplined-v1';
   cap: number;
 };
-export function run(job: Match, policy: Council) {
+export function run(job: Match, policy: Council, audit?: (w: BattleSimulation) => void) {
   const { id, seed, seat, rival } = job;
   const mixed = isProfile(rival);
   const game = mixed ? profileGame(id, seed) : loadGame(id);
@@ -73,6 +73,7 @@ export function run(job: Match, policy: Council) {
     if (!opening) opening = digestState([votes, orders, c.memory]);
     if (orders.length) issued.push([w.tick, orders]);
     counts.accepted += orders.length;
+    audit?.(w);
   });
   function snapshot() {
     const t = w.mission!.current.score.controlTicks;
