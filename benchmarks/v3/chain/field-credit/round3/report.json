@@ -1,0 +1,707 @@
+{
+  "train": 3949,
+  "validation": 753,
+  "history": [
+    {
+      "epoch": 0,
+      "train": 0.02222216398392953,
+      "validation": 0.0053864783148034135,
+      "kl": 0.31229663928422935,
+      "changed": 206,
+      "greedy_advantage": 0.01714973439575033
+    },
+    {
+      "epoch": 1,
+      "train": 0.022863002707621156,
+      "validation": 0.004915820652671152,
+      "kl": 0.3002108543743187,
+      "changed": 197,
+      "greedy_advantage": 0.016962497233289065
+    },
+    {
+      "epoch": 2,
+      "train": 0.023151844487249967,
+      "validation": 0.005315313264061189,
+      "kl": 0.30393218237800174,
+      "changed": 195,
+      "greedy_advantage": 0.01709578353253652
+    },
+    {
+      "epoch": 3,
+      "train": 0.023423121112386185,
+      "validation": 0.005200308094946675,
+      "kl": 0.29452400534837675,
+      "changed": 194,
+      "greedy_advantage": 0.016797774181053562
+    },
+    {
+      "epoch": 4,
+      "train": 0.023642527883579702,
+      "validation": 0.005003932734773082,
+      "kl": 0.29454000818736586,
+      "changed": 191,
+      "greedy_advantage": 0.016826513390880923
+    },
+    {
+      "epoch": 5,
+      "train": 0.023852505422111498,
+      "validation": 0.005825848907217776,
+      "kl": 0.28372336657616737,
+      "changed": 195,
+      "greedy_advantage": 0.016882124280655157
+    },
+    {
+      "epoch": 6,
+      "train": 0.024315799204166138,
+      "validation": 0.005901390669988461,
+      "kl": 0.29574757978619637,
+      "changed": 191,
+      "greedy_advantage": 0.01666832669322709
+    },
+    {
+      "epoch": 7,
+      "train": 0.024620165680992855,
+      "validation": 0.006045711042655444,
+      "kl": 0.3030030220600926,
+      "changed": 195,
+      "greedy_advantage": 0.01689422864099159
+    },
+    {
+      "epoch": 8,
+      "train": 0.024818281009988105,
+      "validation": 0.006330234227982411,
+      "kl": 0.30486695632159533,
+      "changed": 194,
+      "greedy_advantage": 0.016787018592297476
+    },
+    {
+      "epoch": 9,
+      "train": 0.02513766739304655,
+      "validation": 0.0065290149976599855,
+      "kl": 0.3046977893329781,
+      "changed": 197,
+      "greedy_advantage": 0.017344303342186805
+    },
+    {
+      "epoch": 10,
+      "train": 0.02541609448310899,
+      "validation": 0.006546773445275237,
+      "kl": 0.3084195295334446,
+      "changed": 192,
+      "greedy_advantage": 0.018779223384240814
+    },
+    {
+      "epoch": 11,
+      "train": 0.025579571346994113,
+      "validation": 0.0066917942397900256,
+      "kl": 0.3011359256111194,
+      "changed": 185,
+      "greedy_advantage": 0.018459529935812305
+    },
+    {
+      "epoch": 12,
+      "train": 0.025857687375146817,
+      "validation": 0.006715187707119094,
+      "kl": 0.2995105712397737,
+      "changed": 182,
+      "greedy_advantage": 0.018109990593182825
+    },
+    {
+      "epoch": 13,
+      "train": 0.025998851953864772,
+      "validation": 0.006425481589902605,
+      "kl": 0.30264162024019275,
+      "changed": 184,
+      "greedy_advantage": 0.01847810148295706
+    },
+    {
+      "epoch": 14,
+      "train": 0.026198990369160898,
+      "validation": 0.006877750035943551,
+      "kl": 0.3060158529223457,
+      "changed": 184,
+      "greedy_advantage": 0.01812818171757415
+    },
+    {
+      "epoch": 15,
+      "train": 0.026341413616408894,
+      "validation": 0.0068726664245617845,
+      "kl": 0.3139897571063473,
+      "changed": 183,
+      "greedy_advantage": 0.018405233233731742
+    },
+    {
+      "epoch": 16,
+      "train": 0.026566630632350124,
+      "validation": 0.0070691346037198,
+      "kl": 0.3226206188930507,
+      "changed": 182,
+      "greedy_advantage": 0.018138695219123507
+    },
+    {
+      "epoch": 17,
+      "train": 0.026701965822295823,
+      "validation": 0.007030373133854624,
+      "kl": 0.3145184080986039,
+      "changed": 180,
+      "greedy_advantage": 0.01822266489597167
+    },
+    {
+      "epoch": 18,
+      "train": 0.026872052560507263,
+      "validation": 0.007028657760016685,
+      "kl": 0.31939279518595354,
+      "changed": 182,
+      "greedy_advantage": 0.018236083444001773
+    },
+    {
+      "epoch": 19,
+      "train": 0.026861804493838428,
+      "validation": 0.0069226399115496565,
+      "kl": 0.30640898244912057,
+      "changed": 180,
+      "greedy_advantage": 0.018304006197432495
+    },
+    {
+      "epoch": 20,
+      "train": 0.027102414128940065,
+      "validation": 0.007116175407496178,
+      "kl": 0.32101674716053624,
+      "changed": 183,
+      "greedy_advantage": 0.018162212262062865
+    },
+    {
+      "epoch": 21,
+      "train": 0.027245197385178395,
+      "validation": 0.006928573304509816,
+      "kl": 0.3187444187172186,
+      "changed": 179,
+      "greedy_advantage": 0.018156817175741483
+    },
+    {
+      "epoch": 22,
+      "train": 0.027398192591890077,
+      "validation": 0.0071650009336199205,
+      "kl": 0.33199442044954736,
+      "changed": 183,
+      "greedy_advantage": 0.01815944555112882
+    },
+    {
+      "epoch": 23,
+      "train": 0.027538004196450083,
+      "validation": 0.007042159070538175,
+      "kl": 0.3226996521954501,
+      "changed": 180,
+      "greedy_advantage": 0.018177014165559988
+    },
+    {
+      "epoch": 24,
+      "train": 0.027585182824042136,
+      "validation": 0.00684417906516999,
+      "kl": 0.31517502327415714,
+      "changed": 177,
+      "greedy_advantage": 0.018163111443116428
+    }
+  ],
+  "selected": {
+    "epoch": 22,
+    "train": 0.027398192591890077,
+    "validation": 0.0071650009336199205,
+    "kl": 0.33199442044954736,
+    "changed": 183,
+    "greedy_advantage": 0.01815944555112882
+  },
+  "seed": 374,
+  "ledger": [
+    {
+      "round": 1,
+      "source": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+      "data": "f6840e61c1a7df204b4e80342d41310dd92fd7692810c16c7cf303f87f5269bb",
+      "parity": {
+        "decisions": 1551,
+        "scores": 4657,
+        "states": 37224,
+        "seats": [
+          766,
+          785
+        ],
+        "repeated": 1240,
+        "ties": 0,
+        "before_rounding": {
+          "score_error": 4.615637722915622e-06,
+          "state_error": 4.99982503732177e-07,
+          "different_picks": 0
+        },
+        "exact_after_rounding": true
+      },
+      "counts": {
+        "total": {
+          "starts": 1776,
+          "finishes": 6433,
+          "null_repeats": 1551,
+          "alternatives": 3106,
+          "menus_with_reversal": 296,
+          "changed_orders": 3106,
+          "changed_motion": 2041,
+          "better_result": 231,
+          "worse_result": 236,
+          "ineligible": 225
+        },
+        "neon_north_market_peer_40v40": {
+          "starts": 576,
+          "finishes": 1935,
+          "null_repeats": 486,
+          "alternatives": 873,
+          "menus_with_reversal": 80,
+          "changed_orders": 873,
+          "changed_motion": 596,
+          "better_result": 58,
+          "worse_result": 76,
+          "ineligible": 90
+        },
+        "self": {
+          "starts": 576,
+          "finishes": 2046,
+          "null_repeats": 492,
+          "alternatives": 978,
+          "menus_with_reversal": 91,
+          "changed_orders": 978,
+          "changed_motion": 590,
+          "better_result": 63,
+          "worse_result": 74,
+          "ineligible": 84
+        },
+        "command-rules": {
+          "starts": 576,
+          "finishes": 2097,
+          "null_repeats": 517,
+          "alternatives": 1004,
+          "menus_with_reversal": 87,
+          "changed_orders": 1004,
+          "changed_motion": 676,
+          "better_result": 67,
+          "worse_result": 70,
+          "ineligible": 59
+        },
+        "fair": {
+          "starts": 608,
+          "finishes": 2212,
+          "null_repeats": 526,
+          "alternatives": 1078,
+          "menus_with_reversal": 107,
+          "changed_orders": 1078,
+          "changed_motion": 732,
+          "better_result": 89,
+          "worse_result": 84,
+          "ineligible": 82
+        },
+        "neon_salt_plain_standard": {
+          "starts": 576,
+          "finishes": 2126,
+          "ineligible": 83,
+          "null_repeats": 493,
+          "alternatives": 1057,
+          "menus_with_reversal": 113,
+          "changed_orders": 1057,
+          "changed_motion": 872,
+          "better_result": 99,
+          "worse_result": 85
+        },
+        "neon_four_bells_standard": {
+          "starts": 576,
+          "finishes": 2130,
+          "null_repeats": 524,
+          "alternatives": 1030,
+          "menus_with_reversal": 74,
+          "changed_orders": 1030,
+          "changed_motion": 438,
+          "better_result": 50,
+          "worse_result": 45,
+          "ineligible": 52
+        },
+        "v3_district": {
+          "starts": 32,
+          "finishes": 164,
+          "null_repeats": 32,
+          "alternatives": 100,
+          "menus_with_reversal": 18,
+          "changed_orders": 100,
+          "changed_motion": 92,
+          "better_result": 12,
+          "worse_result": 22
+        },
+        "v3_contested_ridge": {
+          "starts": 8,
+          "finishes": 36,
+          "null_repeats": 8,
+          "alternatives": 20,
+          "menus_with_reversal": 5,
+          "changed_orders": 20,
+          "changed_motion": 20,
+          "better_result": 5,
+          "worse_result": 3
+        },
+        "daring-v1": {
+          "starts": 8,
+          "finishes": 36,
+          "null_repeats": 8,
+          "alternatives": 20,
+          "menus_with_reversal": 5,
+          "changed_orders": 20,
+          "changed_motion": 20,
+          "better_result": 5,
+          "worse_result": 3
+        },
+        "v4_wooded_valley": {
+          "starts": 8,
+          "finishes": 42,
+          "null_repeats": 8,
+          "alternatives": 26,
+          "menus_with_reversal": 6,
+          "changed_orders": 26,
+          "changed_motion": 23,
+          "better_result": 7,
+          "worse_result": 5
+        },
+        "balanced-v1": {
+          "starts": 8,
+          "finishes": 42,
+          "null_repeats": 8,
+          "alternatives": 26,
+          "menus_with_reversal": 6,
+          "changed_orders": 26,
+          "changed_motion": 23,
+          "better_result": 7,
+          "worse_result": 5
+        }
+      }
+    },
+    {
+      "round": 2,
+      "source": "a1cb4a75a7ea723b7b69d8d0cd7c094bb5e75184ac2554f2ca6960e5fe2c80d8",
+      "data": "5632d89b6b57dc8b376b13a4b26f9f6270ccbf0d2785b1f496e522555256d074",
+      "parity": {
+        "decisions": 1569,
+        "scores": 4557,
+        "states": 37656,
+        "seats": [
+          772,
+          797
+        ],
+        "repeated": 1275,
+        "ties": 0,
+        "before_rounding": {
+          "score_error": 4.466800844427077e-06,
+          "state_error": 4.999900634627963e-07,
+          "different_picks": 0
+        },
+        "exact_after_rounding": true
+      },
+      "counts": {
+        "total": {
+          "starts": 1776,
+          "finishes": 6333,
+          "null_repeats": 1569,
+          "alternatives": 2988,
+          "menus_with_reversal": 265,
+          "changed_orders": 2988,
+          "changed_motion": 1974,
+          "better_result": 172,
+          "worse_result": 226,
+          "ineligible": 207
+        },
+        "neon_north_market_peer_40v40": {
+          "starts": 576,
+          "finishes": 1932,
+          "null_repeats": 500,
+          "alternatives": 856,
+          "menus_with_reversal": 77,
+          "changed_orders": 856,
+          "changed_motion": 573,
+          "better_result": 51,
+          "worse_result": 68,
+          "ineligible": 76
+        },
+        "self": {
+          "starts": 576,
+          "finishes": 1972,
+          "null_repeats": 489,
+          "alternatives": 907,
+          "menus_with_reversal": 77,
+          "changed_orders": 907,
+          "changed_motion": 550,
+          "better_result": 41,
+          "worse_result": 68,
+          "ineligible": 87
+        },
+        "command-rules": {
+          "starts": 576,
+          "finishes": 2071,
+          "null_repeats": 515,
+          "alternatives": 980,
+          "menus_with_reversal": 78,
+          "changed_orders": 980,
+          "changed_motion": 661,
+          "better_result": 39,
+          "worse_result": 78,
+          "ineligible": 61
+        },
+        "fair": {
+          "starts": 608,
+          "finishes": 2222,
+          "null_repeats": 549,
+          "alternatives": 1065,
+          "menus_with_reversal": 101,
+          "changed_orders": 1065,
+          "changed_motion": 729,
+          "better_result": 79,
+          "worse_result": 78,
+          "ineligible": 59
+        },
+        "neon_salt_plain_standard": {
+          "starts": 576,
+          "finishes": 2122,
+          "ineligible": 83,
+          "null_repeats": 493,
+          "alternatives": 1053,
+          "menus_with_reversal": 100,
+          "changed_orders": 1053,
+          "changed_motion": 879,
+          "better_result": 54,
+          "worse_result": 108
+        },
+        "neon_four_bells_standard": {
+          "starts": 576,
+          "finishes": 2059,
+          "null_repeats": 528,
+          "alternatives": 955,
+          "menus_with_reversal": 56,
+          "changed_orders": 955,
+          "changed_motion": 404,
+          "better_result": 32,
+          "worse_result": 36,
+          "ineligible": 48
+        },
+        "v3_district": {
+          "starts": 32,
+          "finishes": 152,
+          "null_repeats": 32,
+          "alternatives": 88,
+          "menus_with_reversal": 23,
+          "changed_orders": 88,
+          "changed_motion": 84,
+          "better_result": 22,
+          "worse_result": 12
+        },
+        "v3_contested_ridge": {
+          "starts": 8,
+          "finishes": 37,
+          "null_repeats": 8,
+          "alternatives": 21,
+          "menus_with_reversal": 4,
+          "changed_orders": 21,
+          "changed_motion": 19,
+          "better_result": 6,
+          "worse_result": 1
+        },
+        "daring-v1": {
+          "starts": 8,
+          "finishes": 37,
+          "null_repeats": 8,
+          "alternatives": 21,
+          "menus_with_reversal": 4,
+          "changed_orders": 21,
+          "changed_motion": 19,
+          "better_result": 6,
+          "worse_result": 1
+        },
+        "v4_wooded_valley": {
+          "starts": 8,
+          "finishes": 31,
+          "null_repeats": 8,
+          "alternatives": 15,
+          "menus_with_reversal": 5,
+          "changed_orders": 15,
+          "changed_motion": 15,
+          "better_result": 7,
+          "worse_result": 1
+        },
+        "balanced-v1": {
+          "starts": 8,
+          "finishes": 31,
+          "null_repeats": 8,
+          "alternatives": 15,
+          "menus_with_reversal": 5,
+          "changed_orders": 15,
+          "changed_motion": 15,
+          "better_result": 7,
+          "worse_result": 1
+        }
+      }
+    },
+    {
+      "round": 3,
+      "source": "24d3f7983844e14e63de57b8d3224cd18178b34fa60945445736e20a835153a8",
+      "data": "ba1822eee4e11b7c4b7dab0a04bfdd02ab5e57e568849a2dfbb861b649de0301",
+      "parity": {
+        "decisions": 1582,
+        "scores": 4665,
+        "states": 37968,
+        "seats": [
+          784,
+          798
+        ],
+        "repeated": 1259,
+        "ties": 0,
+        "before_rounding": {
+          "score_error": 1.2454725346167095e-05,
+          "state_error": 4.999950335982106e-07,
+          "different_picks": 0
+        },
+        "exact_after_rounding": true
+      },
+      "counts": {
+        "total": {
+          "starts": 1776,
+          "finishes": 6441,
+          "ineligible": 194,
+          "null_repeats": 1582,
+          "alternatives": 3083,
+          "menus_with_reversal": 282,
+          "changed_orders": 3083,
+          "changed_motion": 2330,
+          "better_result": 206,
+          "worse_result": 298
+        },
+        "neon_north_market_peer_40v40": {
+          "starts": 576,
+          "finishes": 1975,
+          "ineligible": 72,
+          "null_repeats": 504,
+          "alternatives": 895,
+          "menus_with_reversal": 82,
+          "changed_orders": 895,
+          "changed_motion": 656,
+          "better_result": 67,
+          "worse_result": 73
+        },
+        "self": {
+          "starts": 576,
+          "finishes": 2051,
+          "ineligible": 72,
+          "null_repeats": 504,
+          "alternatives": 971,
+          "menus_with_reversal": 92,
+          "changed_orders": 971,
+          "changed_motion": 716,
+          "better_result": 74,
+          "worse_result": 98
+        },
+        "command-rules": {
+          "starts": 576,
+          "finishes": 2094,
+          "null_repeats": 518,
+          "alternatives": 1000,
+          "menus_with_reversal": 76,
+          "changed_orders": 1000,
+          "changed_motion": 770,
+          "better_result": 58,
+          "worse_result": 72,
+          "ineligible": 58
+        },
+        "fair": {
+          "starts": 608,
+          "finishes": 2230,
+          "ineligible": 64,
+          "null_repeats": 544,
+          "alternatives": 1078,
+          "menus_with_reversal": 104,
+          "changed_orders": 1078,
+          "changed_motion": 810,
+          "better_result": 67,
+          "worse_result": 120
+        },
+        "neon_salt_plain_standard": {
+          "starts": 576,
+          "finishes": 2110,
+          "null_repeats": 502,
+          "alternatives": 1032,
+          "menus_with_reversal": 121,
+          "changed_orders": 1032,
+          "changed_motion": 918,
+          "better_result": 73,
+          "worse_result": 129,
+          "ineligible": 74
+        },
+        "neon_four_bells_standard": {
+          "starts": 576,
+          "finishes": 2135,
+          "null_repeats": 528,
+          "alternatives": 1031,
+          "menus_with_reversal": 47,
+          "changed_orders": 1031,
+          "changed_motion": 642,
+          "better_result": 47,
+          "worse_result": 64,
+          "ineligible": 48
+        },
+        "v3_district": {
+          "starts": 32,
+          "finishes": 155,
+          "null_repeats": 32,
+          "alternatives": 91,
+          "menus_with_reversal": 22,
+          "changed_orders": 91,
+          "changed_motion": 80,
+          "better_result": 12,
+          "worse_result": 24
+        },
+        "v3_contested_ridge": {
+          "starts": 8,
+          "finishes": 33,
+          "null_repeats": 8,
+          "alternatives": 17,
+          "menus_with_reversal": 5,
+          "changed_orders": 17,
+          "changed_motion": 17,
+          "better_result": 4,
+          "worse_result": 4
+        },
+        "daring-v1": {
+          "starts": 8,
+          "finishes": 33,
+          "null_repeats": 8,
+          "alternatives": 17,
+          "menus_with_reversal": 5,
+          "changed_orders": 17,
+          "changed_motion": 17,
+          "better_result": 4,
+          "worse_result": 4
+        },
+        "v4_wooded_valley": {
+          "starts": 8,
+          "finishes": 33,
+          "null_repeats": 8,
+          "alternatives": 17,
+          "menus_with_reversal": 5,
+          "changed_orders": 17,
+          "changed_motion": 17,
+          "better_result": 3,
+          "worse_result": 4
+        },
+        "balanced-v1": {
+          "starts": 8,
+          "finishes": 33,
+          "null_repeats": 8,
+          "alternatives": 17,
+          "menus_with_reversal": 5,
+          "changed_orders": 17,
+          "changed_motion": 17,
+          "better_result": 3,
+          "worse_result": 4
+        }
+      }
+    }
+  ],
+  "output": "88f90cb47d677834b29b96e788378b93ebc328b469b0a96909f97371368241bc"
+}
