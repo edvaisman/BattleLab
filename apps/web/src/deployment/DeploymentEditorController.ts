@@ -231,6 +231,52 @@ export class DeploymentEditorController {
     return true;
   }
 
+  getSpawnOffsets(): Float64Array[] {
+    return this.offsets;
+  }
+
+  /** Atomically apply a pre-validated batch of formation edits as one undo step. */
+  applyBatchEdit(
+    patches: readonly { index: number; candidate: FormationPlacement }[],
+    validation: PlacementValidation,
+  ): DeploymentMutationResult {
+    const current = this.getPlacements();
+    for (const patch of patches) {
+      if (!Number.isInteger(patch.index) || !current[patch.index]) {
+        throw new RangeError(`Formation index ${patch.index} out of range`);
+      }
+    }
+    const changedPatches = patches.filter((patch) => {
+      const cur = current[patch.index];
+      const c = patch.candidate;
+      return (
+        c.x !== cur.x ||
+        c.z !== cur.z ||
+        c.facing !== cur.facing ||
+        c.spacing !== cur.spacing ||
+        c.shape !== cur.shape
+      );
+    });
+    if (!changedPatches.length) {
+      this.lastRejectedValidation = null;
+      return { ok: validation.valid, changed: false, validation };
+    }
+    if (!validation.valid) {
+      this.lastRejectedValidation = validation;
+      return { ok: false, changed: false, validation };
+    }
+
+    this.undoStack.push(structuredClone(this.draft.formations));
+    if (this.undoStack.length > MAX_UNDO_STEPS) this.undoStack.shift();
+    this.redoStack.length = 0;
+    for (const patch of changedPatches) {
+      this.draft.formations[patch.index] = { ...patch.candidate, pinned: true };
+    }
+    this.lastRejectedValidation = null;
+    this.hooks.onChange?.(this.getDraftSnapshot(), this.isDirty);
+    return { ok: true, changed: true, validation };
+  }
+
   private applyFormationEdit(
     index: number,
     mutator: (f: FormationPlacement) => void,
