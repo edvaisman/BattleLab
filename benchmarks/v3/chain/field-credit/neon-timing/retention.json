@@ -1,0 +1,79 @@
+{
+  "replaced": 270,
+  "inside": 215,
+  "sameGoal": 27,
+  "progress": 153,
+  "reversal": 21,
+  "assignments": 21,
+  "helped": 2,
+  "hurt": 3,
+  "same": 15,
+  "games": [
+    {
+      "id": "v3_contested_ridge",
+      "seed": 19350300,
+      "seat": 0,
+      "opportunities": 5,
+      "keptImproved": 0,
+      "keptHurt": 3,
+      "same": 1
+    },
+    {
+      "id": "v3_contested_ridge",
+      "seed": 19350300,
+      "seat": 1,
+      "opportunities": 1,
+      "keptImproved": 0,
+      "keptHurt": 0,
+      "same": 1
+    },
+    {
+      "id": "v4_wooded_valley",
+      "seed": 19350301,
+      "seat": 0,
+      "opportunities": 3,
+      "keptImproved": 2,
+      "keptHurt": 0,
+      "same": 1
+    },
+    {
+      "id": "v4_wooded_valley",
+      "seed": 19350301,
+      "seat": 1,
+      "opportunities": 6,
+      "keptImproved": 0,
+      "keptHurt": 0,
+      "same": 6
+    },
+    {
+      "id": "v4_open_steppe",
+      "seed": 19350302,
+      "seat": 0,
+      "opportunities": 2,
+      "keptImproved": 0,
+      "keptHurt": 0,
+      "same": 2
+    },
+    {
+      "id": "v4_open_steppe",
+      "seed": 19350302,
+      "seat": 1,
+      "opportunities": 4,
+      "keptImproved": 0,
+      "keptHurt": 0,
+      "same": 4
+    }
+  ],
+  "windows": {
+    "cases": 20,
+    "moved": 20,
+    "full30": 19,
+    "stockPeopleTicks": 700930,
+    "stockArrival": 4,
+    "stockBeforeNext": 2,
+    "keepPeopleTicks": 702439,
+    "keepArrival": 4,
+    "keepBeforeNext": 1
+  },
+  "digest": "7344079bf61a92b6c11449db3358fc516b38296f8ffdc821ed83330e8a64ab72"
+}
