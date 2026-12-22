@@ -749,3 +749,141 @@
  .launch-generals {gap:7px}
  #launch-approaches {margin-top:6px}
 }
+
+#launch-saved-side-wrap {
+  margin-top: 8px;
+  border: 1px solid #594b3966;
+  border-radius: 8px;
+  background: #171e25;
+}
+#launch-saved-side-wrap > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: #edc988;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#launch-saved-side-wrap > summary:hover {
+  background: #ffffff08;
+}
+#launch-saved-side {
+  padding: 0 12px 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.saved-side-hint,
+.saved-side-empty,
+.saved-side-meta,
+.saved-side-excluded,
+.saved-side-warning,
+.saved-side-error,
+.saved-side-status {
+  margin: 6px 0 0;
+  line-height: 1.4;
+}
+.saved-side-hint,
+.saved-side-empty,
+.saved-side-meta {
+  color: #c2c8cc;
+}
+.saved-side-excluded {
+  color: #d8c096;
+}
+.saved-side-warning {
+  color: #f4d195;
+}
+.saved-side-error,
+.saved-side-reasons {
+  color: #ffb29a;
+}
+.saved-side-reasons {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.saved-side-status {
+  color: #f3cf8e;
+}
+.saved-side-status:empty {
+  display: none;
+}
+.saved-side-field {
+  margin-top: 8px;
+}
+.saved-side-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: #d6d0c4;
+}
+.saved-side-preview {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #4d4537;
+  border-radius: 8px;
+  background: #10161c;
+}
+.saved-side-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f7e9ce;
+}
+.saved-side-swatch {
+  width: 12px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 1px solid #ffffff77;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+}
+.saved-side-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+#battle-launcher .saved-side-actions button {
+  flex: 1 1 90px;
+  padding: 0 10px;
+  font-size: 13px;
+  scroll-margin-bottom: 110px;
+}
+#battle-launcher #saved-side-apply-btn {
+  color: #261b0b;
+  background: #e2bf81;
+  border-color: #fcd99e;
+  font-weight: 600;
+}
+#battle-launcher .saved-side-actions button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+/* WebKit can count the full text of a menu option towards its parent's
+   scroll area even after sizing the select to the available width. */
+#battle-launcher :is(.saved-side-field, .launch-side) select {
+  appearance: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-right: 34px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M2 2.5L7 7.5 12 2.5' fill='none' stroke='%23e7ddca' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+}
+#battle-launcher :is(.saved-side-field, .launch-side) {
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 3px;
+}
+#launch-saved-side, #launch-saved-side-wrap > summary, #battle-launcher .saved-side-actions button {
+  font-size: 0.875rem;
+}
+@media (max-width: 790px) {
+  #battle-launcher .saved-side-field select { font-size: 1rem; }
+}
