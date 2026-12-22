@@ -26,7 +26,7 @@ We replayed each start with each original team, the two possible commander swaps
 | Decision | Decision | Keep once | 80 | 1,878 | 240 |
 | Decision | Decision | Keep repeatedly | 84 | 1,711 | 28 |
 
-Across these starts swapping commanders shifts the problem much more than swapping Generals. Keeping the first order gained 10 wins and lost 9. Keeping repeatedly gained 13 and lost 8. It still fell short of the interval pair. The formation center must be farther than 12 m at issue and never have come within 12 m through the preceding completed tick for the last column. The engine refreshes the center again **before** deciding. On seed 36004031 A at tick 620, bell_s2 was already 11.745 m away at that instant. Keep the historical intervention as recorded. Check that final sample separately when counting interrupted moves. The usable rule in the [next test](../pressure/plan.md) checks the current distance and needs no private arrival history.
+Across these starts swapping commanders shifts the problem much more than swapping Generals. Keeping the first order gained 10 wins and lost 9. Keeping repeatedly gained 13 and lost 8. It still fell short of the interval pair. The formation center must be farther than 12 m at issue and never have come within 12 m through the preceding completed tick for the last column. The engine refreshes the center again **before** deciding. On seed 36004031 A at tick 620, bell_s2 was already 11.745 m away at that instant. The [separate final-sample audit](arrival.json) reproduced all 960 trials. Counting arrivals before dispatch corrects the last column in row order to **0, 396, 22, 396, 238, 28**. Six additional same-tick arrivals were in kept orders. Those were never counted as interruptions. All recorded choices and endings are unchanged. The usable rule in the [next test](../pressure/plan.md) checks the current distance and needs no private arrival history.
 
 ## Same proposal, opposite consequences
 
@@ -46,5 +46,6 @@ The two result directories contain the complete matched records, with each raw w
 ```sh
 python3 -B tools/command-chain/timing_eval.py --stage step20 step40
 python3 -B tools/command-chain/timing_follow.py
+python3 -B tools/command-chain/arrival_check.py
 node --import tsx tools/command-chain/timing-sight.ts
 ```
