@@ -25,6 +25,10 @@ def schedule(stage):
         for row in load('released'):
             yield dict(id=row['map'], seed=row['seed'], seat=row['seat'],
                        opponent=row['opponent'], team='released'), row
+    elif stage == 'wave2':
+        for row in load('wave2'):
+            yield dict(id=row['board'], seed=row['seed'], seat=row['titanSeat'],
+                       opponent=row['opponent'], team='titan', wave=2), row
     elif stage == 'levels':
         for row in load('titan'):
             if row['opponent'] == 'neural-v2':
@@ -33,6 +37,18 @@ def schedule(stage):
                         continue  # Symmetric controllers only need one world. Score both seats from it.
                     yield dict(id=row['board'], seed=row['seed'], seat=row['titanSeat'],
                                opponent='neural-v2', team=team), None
+    elif stage in ('fresh', 'probe'):
+        for i, field in enumerate(('v3_contested_ridge','v4_wooded_valley','v4_open_steppe','v3_mixed_crossing')):
+            for j in range(32 if stage == 'fresh' else 1):
+                setup = dict(id=field, seed=(38_000_000 if stage == 'fresh' else 19_976_000)+1000*i+j,
+                             opponent='neural-v2', study=True)
+                yield dict(**setup, seat=0, team='released'), None
+                if j < 2:
+                    yield dict(**setup, seat=0, team='routed'), None
+                for seat in (0,1):
+                    for wave in ({}, dict(wave=2)):
+                        for team in ('general', 'commander','titan'):
+                            yield dict(**setup, seat=seat, team=team, **wave), None
     else:
         raise ValueError('Unknown stage')
 
@@ -42,6 +58,14 @@ def check(job, row, expected):
         row['winner'] not in [0, 1, 2] or not row['reason'] or row['ticks'] < 20 or
         len(row['digest']) != 16 or not all(c['reviews'] > 0 for c in row['counts'])):
         raise ValueError('Incomplete game')
+    if job.get('study'):
+        if len(row.get('follow', [])) != 2:
+            raise ValueError('Missing order history')
+        for a,b in zip(row['counts'],row['follow']):
+            if (sum(a['tactics'].values()) != sum(b['menus'].values()) or
+                    a['tactics'].get('continue', 0) != sum(b['continued'].values()) or
+                    b['longest'] > a['reviews']):
+                raise ValueError('Inconsistent commander choices')
     if expected is None:
         return []
     match = {k: expected[k] for k in ('winner', 'reason')}
@@ -114,7 +138,7 @@ def read(stage, folder):
         if changes:
             raise ValueError(f'Different replay {i} on {changes}')
         rows.append(row)
-    if stage == 'levels':
+    if stage in ('levels','fresh','probe'):
         for row in rows:
             if row['team'] == 'routed':
                 base=next(x for x in rows if x['team']=='released' and x['id']==row['id'] and x['seed']==row['seed'])
@@ -126,7 +150,7 @@ def read(stage, folder):
 
 if __name__ == '__main__':
     parser=ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=['replay','levels'])
+    parser.add_argument('stage', choices=['replay','levels','wave2','fresh'])
     parser.add_argument('folder', type=Path)
     parser.add_argument('--workers',type=int,default=1)
     args=parser.parse_args()

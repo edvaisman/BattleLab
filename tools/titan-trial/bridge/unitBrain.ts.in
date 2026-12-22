@@ -1,0 +1,266 @@
+import type { Observation, Intent } from './policy.js';
+import { legal } from './policy.js';
+import type { Task } from './fieldState.js';
+
+export const UNIT_ACTIONS = [
+  'contest',
+  'guard',
+  'recover',
+  'hold',
+  'join',
+  'prepare',
+  'commit',
+  'circle',
+  'rotate',
+  'relay',
+] as const;
+
+export type UnitAction = (typeof UNIT_ACTIONS)[number];
+export const ACTION_DIM = UNIT_ACTIONS.length; // 10
+export const OBS_DIM = 36;
+export const H1 = 64;
+export const H2 = 64;
+
+export interface UnitBrainModel {
+  version: 1;
+  obsDim: number;
+  h1: number;
+  h2: number;
+  actDim: number;
+  w1: number[]; // h1 * obsDim
+  b1: number[]; // h1
+  w2: number[]; // h2 * h1
+  b2: number[]; // h2
+  w3: number[]; // actDim * h2
+  b3: number[]; // actDim
+}
+
+export interface UnitDecisionLog {
+  tick: number;
+  armyId: number;
+  formationId: string;
+  role: string;
+  obs: number[];
+  mask: number[];
+  action: number;
+  actionName: UnitAction;
+}
+
+// Per-run isolated hooks (offline training/eval only; never modifies BattleLab repo).
+let sideModels: [UnitBrainModel | null, UnitBrainModel | null] = [null, null];
+let sideTemperature: [number, number] = [0, 0]; // 0 = greedy argmax
+let logBuffer: UnitDecisionLog[] | null = null;
+let inferenceStats = { calls: 0, totalMs: 0, overrides: 0, legalChecks: 0, illegalAvoided: 0 };
+
+export function setUnitBrainSides(m0: UnitBrainModel | null, m1: UnitBrainModel | null, t0 = 0, t1 = 0) {
+  sideModels = [m0, m1];
+  sideTemperature = [t0, t1];
+}
+
+export function getUnitBrainModel(armyId: number): UnitBrainModel | null {
+  return sideModels[armyId] ?? null;
+}
+
+export function startUnitLog(buf: UnitDecisionLog[] | null) {
+  logBuffer = buf;
+}
+
+export function pushUnitLog(entry: UnitDecisionLog) {
+  if (logBuffer) logBuffer.push(entry);
+}
+
+export function resetInferenceStats() {
+  inferenceStats = { calls: 0, totalMs: 0, overrides: 0, legalChecks: 0, illegalAvoided: 0 };
+}
+
+export function getInferenceStats() {
+  return { ...inferenceStats };
+}
+
+export function recordOverride() {
+  inferenceStats.overrides++;
+}
+
+export function clamp(v: number, min: number, max: number): number {
+  return v < min ? min : v > max ? max : v;
+}
+
+const taskMap: Record<Task, number> = {
+  secure: 0,
+  support: 0.25,
+  wing: 0.5,
+  reserve: 0.75,
+  relieve: 0.9,
+  rally: 1.0,
+};
+
+const methodMap: Record<string, number> = {
+  push: 0.2,
+  brace: 0.4,
+  anchor: 0.6,
+  screen: 0.8,
+  paired: 0.8,
+  sweep: 1.0,
+};
+
+export interface UnitObsInput {
+  o: Observation;
+  stress: number;
+  contributing: boolean;
+  travel: number;
+  front: { x: number; z: number; span: number; count: number; firing: boolean; distance: number } | null;
+  active: number;
+  outside: boolean;
+  warned: boolean;
+  mounted: boolean;
+  recentlyCovered: boolean;
+  panel: boolean;
+  urgent: boolean;
+  linked: boolean;
+  distToPartner: number;
+  task: Task;
+  method?: string;
+  current: Intent;
+  melee: boolean;
+  riding: boolean;
+  readyAt: number;
+  tick: number;
+  since: number;
+}
+
+export function extractUnitObs(inp: UnitObsInput): number[] {
+  const { o, front } = inp;
+  const role = o.profile.role;
+  const curIdx = UNIT_ACTIONS.indexOf(inp.current as UnitAction);
+  return [
+    clamp(o.energy, 0, 1),
+    clamp(inp.stress / 1.5, 0, 1),
+    clamp(o.fraction, 0, 1),
+    clamp(o.cohesion, 0, 1),
+    clamp((o.morale ?? 0) / 12, -1, 1),
+    o.hasTokens ? 1 : 0,
+    o.markerAvailable ? 1 : 0,
+    o.pressured ? 1 : 0,
+    inp.warned ? 1 : 0,
+    inp.mounted ? 1 : 0,
+    inp.recentlyCovered ? 1 : 0,
+    inp.panel && !o.panelRest ? 1 : 0,
+    o.panelRest ? 1 : 0,
+    role === 'block' ? 1 : 0,
+    role === 'relay' ? 1 : 0,
+    role === 'outrider' ? 1 : 0,
+    role === 'warden' ? 1 : 0,
+    inp.contributing ? 1 : 0,
+    o.defending ? 1 : 0,
+    o.atGoal ? 1 : 0,
+    inp.urgent ? 1 : 0,
+    clamp(inp.travel / 120, 0, 1),
+    front ? 1 : 0,
+    front ? clamp(front.distance / 120, 0, 1) : 1,
+    front ? clamp(front.count / Math.max(1, inp.active) / 2, 0, 1) : 0,
+    front?.firing ? 1 : 0,
+    inp.outside ? 1 : 0,
+    inp.linked ? 1 : 0,
+    inp.linked ? clamp(inp.distToPartner / 100, 0, 1) : 1,
+    taskMap[inp.task] ?? 0,
+    inp.method ? (methodMap[inp.method] ?? 0) : 0,
+    curIdx >= 0 ? curIdx / (ACTION_DIM - 1) : 0,
+    inp.melee ? 1 : 0,
+    o.canRide && inp.riding ? 1 : 0,
+    o.tick >= inp.readyAt ? 1 : 0,
+    clamp((inp.tick - inp.since) / 100, 0, 1),
+  ];
+}
+
+export function buildLegalMask(o: Observation): number[] {
+  const mask = new Array<number>(ACTION_DIM);
+  for (let i = 0; i < ACTION_DIM; i++) {
+    mask[i] = legal(o, UNIT_ACTIONS[i]) ? 1 : 0;
+  }
+  return mask;
+}
+
+export function inferUnitAction(
+  model: UnitBrainModel,
+  obs: number[],
+  mask: number[],
+  armyId: number,
+): { actionIdx: number; action: UnitAction } {
+  const t0 = performance.now();
+  const { h1, h2, obsDim, actDim, w1, b1, w2, b2, w3, b3 } = model;
+
+  const a1 = new Array<number>(h1);
+  for (let i = 0; i < h1; i++) {
+    let sum = b1[i];
+    const row = i * obsDim;
+    for (let j = 0; j < obsDim; j++) sum += w1[row + j] * obs[j];
+    a1[i] = Math.tanh(sum);
+  }
+
+  const a2 = new Array<number>(h2);
+  for (let i = 0; i < h2; i++) {
+    let sum = b2[i];
+    const row = i * h1;
+    for (let j = 0; j < h1; j++) sum += w2[row + j] * a1[j];
+    a2[i] = Math.tanh(sum);
+  }
+
+  let bestIdx = -1;
+  let bestVal = -Infinity;
+  let rawBestIdx = -1;
+  let rawBestVal = -Infinity;
+  const logits = new Array<number>(actDim);
+
+  for (let i = 0; i < actDim; i++) {
+    let sum = b3[i];
+    const row = i * h2;
+    for (let j = 0; j < h2; j++) sum += w3[row + j] * a2[j];
+    logits[i] = sum;
+    if (sum > rawBestVal) {
+      rawBestVal = sum;
+      rawBestIdx = i;
+    }
+    if (mask[i] === 1 && sum > bestVal) {
+      bestVal = sum;
+      bestIdx = i;
+    }
+  }
+
+  inferenceStats.calls++;
+  inferenceStats.legalChecks++;
+  if (rawBestIdx !== bestIdx) inferenceStats.illegalAvoided++;
+  inferenceStats.totalMs += performance.now() - t0;
+
+  if (bestIdx < 0) {
+    // Fallback to 'hold' or 'join' (always legal)
+    bestIdx = mask[3] === 1 ? 3 : 4;
+  }
+
+  // Optional temperature sampling (used only if explicitly enabled during RL exploration)
+  const temp = sideTemperature[armyId] ?? 0;
+  if (temp > 0) {
+    let sumExp = 0;
+    const probs = new Array<number>(actDim).fill(0);
+    for (let i = 0; i < actDim; i++) {
+      if (mask[i] === 1) {
+        const e = Math.exp((logits[i] - bestVal) / temp);
+        probs[i] = e;
+        sumExp += e;
+      }
+    }
+    if (sumExp > 0) {
+      let r = Math.random() * sumExp;
+      for (let i = 0; i < actDim; i++) {
+        if (mask[i] === 1) {
+          r -= probs[i];
+          if (r <= 0) {
+            bestIdx = i;
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  return { actionIdx: bestIdx, action: UNIT_ACTIONS[bestIdx] };
+}

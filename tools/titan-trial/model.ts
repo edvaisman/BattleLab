@@ -11,6 +11,7 @@ import type { Bundle } from '../../packages/simulation-core/src/v3/chain/network
 
 export const source = 'benchmarks/v3/titan-trial/source/';
 export const pins = {
+  wave2: '2935860556588d5fe58152e2cd57f03e8c232430a46bd2e700119668626230f4',
   titan: '69f58e5d5f30ccec4b7090bf932fcf083f8542e14edef8a45625ad2e91e72da9',
   formation: '0e4a8d63c1d4386bb9bb262bf641919ba1fd72e6352df0726f3b2730d8239cc8',
 } as const;
@@ -47,13 +48,13 @@ export function checkLayers(layers: Layers, h: number) {
   }
   return parameters;
 }
-export function titan(raw: unknown = frozen('titan')): Council {
+export function titan(raw: unknown = frozen('titan'), id: string = pins.titan): Council {
   const model = raw as Bundle;
   assert.equal(model.version, 2);
   assert.equal(checkLayers(model.general, 96), 158019);
   assert.equal(checkLayers(model.commander, 64), 74627);
   return {
-    fingerprint: 'offline-wide-' + pins.titan,
+    fingerprint: 'offline-wide-' + id,
     pick(b, slot, duty, units, options, old) {
       const h = width(slot),
         previous = old ?? Array(h).fill(0);
