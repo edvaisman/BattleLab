@@ -13,3 +13,4 @@ export {
   type TimelineNavigationHooks,
 } from './BattleTimelineModel.js';
 export { BattleTimelineView } from './BattleTimelineView.js';
+export * from './orders/index.js';

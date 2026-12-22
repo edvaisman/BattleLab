@@ -5,6 +5,12 @@ import type { BatchMember, CommandNotice } from '../playback.js';
 import type { ContinuityUiState } from '../continuity/index.js';
 import type { Driver } from '../driver.js';
 import { MissionMap } from '../missionMap.js';
+import {
+  OrderBookmarkNavigator,
+  buildOrderBookmarks,
+  type OrderBookmarkCollection,
+  type OrderMomentStep,
+} from '../timeline/orders/index.js';
 import { TakeCommandController, type CommandReceipt, type PlayControlMode } from './TakeCommandController.js';
 import template from './command.html?raw';
 import './command.css';
@@ -56,6 +62,13 @@ export class TakeCommandHud {
   private lastResult = '';
   private batch: CommandReceipt[] = [];
   private review = false;
+  private bookmarkNav: OrderBookmarkNavigator | null = null;
+  private activeBookmarkId: string | null = null;
+  private bookmarkStatus = '';
+  private bookmarkCollection: OrderBookmarkCollection | null = null;
+  private bookmarkWindowKey = '';
+  private lastDebriefRenderKey = '';
+  private bookmarkResultTick?: number;
 
   constructor(
     private driver: Driver,
@@ -91,9 +104,15 @@ export class TakeCommandHud {
       this.controller.setPlayMode(select('side').value as PlayControlMode);
       this.lastResult = '';
       this.batch = [];
+      this.bookmarkNav?.clearInspection();
+      this.activeBookmarkId = null;
+      this.bookmarkStatus = '';
+      this.bookmarkWindowKey = '';
+      this.lastDebriefRenderKey = '';
       this.groups(true);
       this.persist();
       this.update(true);
+      this.debrief();
     };
     button('pause').onclick = () => this.host.pause();
     button('map-toggle').onclick = () => {
@@ -124,12 +143,39 @@ export class TakeCommandHud {
     button('send').onclick = () => this.issue();
     get('cmd-history').ontoggle = () => this.debrief();
     button('previous').onclick = () => {
-      const earlier = this.decisions()
-        .filter((t) => t < this.sim.tick)
+      this.ensureBookmarkCollection(true);
+      const col = this.bookmarkCollection;
+      if (!col || !this.bookmarkNav) return;
+      const target = col.bookmarks
+        .filter((b) => {
+          const t = b.beforeTick ?? b.eventTick;
+          return t !== null && t < this.sim.tick;
+        })
         .at(-1);
-      if (earlier !== undefined) this.host.seek(earlier);
+      if (!target) return;
+      this.activeBookmarkId = target.id;
+      const moment: OrderMomentStep = target.beforeTick !== null ? 'before' : 'event';
+      const res = this.bookmarkNav.inspectBookmark(target.id, moment, { selectTargetGroup: false });
+      this.bookmarkStatus = res.ok
+        ? `Inspecting ${target.orderLabel} (${target.statusLabel}) at tick ${res.tick}.`
+        : (res.reason ?? 'Moment unavailable.');
+      this.lastDebriefRenderKey = '';
+      this.debrief();
     };
-    button('latest').onclick = () => this.host.seek(this.driver.history.last);
+    button('latest').onclick = () => {
+      if (this.bookmarkNav?.inspecting) {
+        const res = this.bookmarkNav.returnToPlayhead();
+        this.activeBookmarkId = null;
+        this.bookmarkStatus = res.ok
+          ? `Returned to playhead tick ${res.tick}.`
+          : (res.reason ?? 'Original playhead unavailable.');
+        this.lastDebriefRenderKey = '';
+        this.debrief();
+        return;
+      }
+      this.activeBookmarkId = null;
+      this.host.seek(this.driver.history.last);
+    };
     button('swap').onclick = () => {
       const setup = this.controller.createSwappedRematch(this.sim);
       this.host.rematch(setup, this.controller.playMode);
@@ -180,6 +226,14 @@ export class TakeCommandHud {
     this.lastResult = '';
     this.batch = [];
     this.review = false;
+    this.bookmarkNav?.clearInspection();
+    this.bookmarkNav = null;
+    this.activeBookmarkId = null;
+    this.bookmarkStatus = '';
+    this.bookmarkCollection = null;
+    this.bookmarkWindowKey = '';
+    this.lastDebriefRenderKey = '';
+    this.bookmarkResultTick = undefined;
     this.additive = false;
     this.canvas.hidden = true;
     button('map-toggle').setAttribute('aria-expanded', 'false');
@@ -343,6 +397,11 @@ export class TakeCommandHud {
     if (notice.type === 'branch') {
       this.controller.branch(notice.branch.divergenceTick);
       this.batch = this.batch.filter((r) => this.controller.receipts.includes(r));
+      this.bookmarkNav?.clearInspection();
+      this.activeBookmarkId = null;
+      this.bookmarkStatus = '';
+      this.bookmarkWindowKey = '';
+      this.lastDebriefRenderKey = '';
       this.lastResult = 'New branch at tick ' + notice.branch.divergenceTick + ' · Previous run in Save';
     } else {
       this.controller.acknowledge(notice.id, notice.tick, notice.error);
@@ -350,60 +409,246 @@ export class TakeCommandHud {
     }
   }
 
+  private ensureBookmarkCollection(preserveExisting = true) {
+    if (!this.sim?.mission) return;
+    if (this.sim.winnerArmyId >= 0 && this.bookmarkResultTick === undefined) {
+      this.bookmarkResultTick = Math.max(this.sim.tick, this.driver.history.last);
+    }
+    const history = this.driver.history;
+    const visibleSide = this.controller.controlledSide ?? 'all';
+    const branches = this.driver.archivedBranches;
+    const key = [
+      history.first,
+      history.last,
+      history.checkpoints,
+      this.sim.mission.spec.orders.length,
+      branches.length,
+      this.controller.receipts.length,
+      visibleSide,
+      this.bookmarkResultTick ?? -1,
+    ].join('/');
+    if (
+      preserveExisting &&
+      key === this.bookmarkWindowKey &&
+      this.bookmarkCollection
+    ) {
+      return;
+    }
+    this.bookmarkWindowKey = key;
+    this.bookmarkCollection = buildOrderBookmarks({
+      sim: this.sim,
+      history,
+      visibleSide,
+      receipts: this.controller.receipts,
+      branches,
+      observer: this.driver.orderObserver,
+      resultTick: this.bookmarkResultTick,
+    });
+    if (!this.bookmarkNav) {
+      this.bookmarkNav = new OrderBookmarkNavigator(this.bookmarkCollection, {
+        seek: (tick) => this.host.seek(tick),
+        currentTick: () => this.sim?.tick ?? 0,
+        selectedGroupIndex: () => this.focused,
+        selectGroup: (index) => {
+          if (this.sim && index >= 0 && index < this.sim.formations.length) {
+            this.focused = index;
+            this.host.focus(index);
+          }
+        },
+        groupExists: (index) => !!this.sim && index >= 0 && index < this.sim.formations.length,
+      });
+    } else {
+      this.bookmarkNav.updateCollection(this.bookmarkCollection);
+    }
+  }
+
   private decisions() {
-    const { first, last } = this.driver.history;
-    return [...new Set((this.sim.mission?.spec.orders ?? []).map((o) => o.tick - 1))].filter(
-      (t) => first <= t && t <= last,
-    );
+    this.ensureBookmarkCollection(true);
+    const col = this.bookmarkCollection;
+    if (!col) return [];
+    return [
+      ...new Set(
+        col.bookmarks
+          .map((b) => b.beforeTick ?? b.eventTick)
+          .filter((t): t is number => t !== null),
+      ),
+    ];
   }
 
   private debrief() {
     if (!this.sim?.mission || !get<HTMLDetailsElement>('cmd-history').open) return;
     const ctrl = this.controller,
       db = ctrl.buildDebrief(this.sim);
+    this.ensureBookmarkCollection(true);
+    const col = this.bookmarkCollection!;
     const decisions = this.decisions();
     const log = get('cmd-log');
-    const mission = this.sim.mission;
-    // The dated tape includes imports, recovery and orders from the Groups
-    // inspector. Session receipts alone would lose those on the first new order.
-    const delivered = mission.current.delivered;
-    const rows = mission.spec.orders
-      .slice(0, delivered)
-      .slice(-6)
-      .reverse()
-      .map((item) => {
-        const f = this.sim.formations.find((g) => g.id === item.group);
-        return (
-          'Tick ' +
-          item.tick +
-          ' · ' +
-          (f?.name ?? item.group) +
-          ' · ' +
-          orderName(item.order, mission.spec.kind === 'occupation')
+    const doc = log.ownerDocument;
+    const activeBmId = this.activeBookmarkId ?? this.bookmarkNav?.activeId ?? null;
+    const activeBm = activeBmId ? col.bookmarks.find((b) => b.id === activeBmId) : undefined;
+    const savedPlayhead = this.bookmarkNav?.savedPlayheadTick ?? null;
+
+    const renderKey = [
+      this.bookmarkWindowKey,
+      this.sim.tick,
+      activeBmId ?? '',
+      savedPlayhead ?? -1,
+      this.bookmarkStatus,
+      db.transitions.length,
+      this.review ? 1 : 0,
+    ].join('|');
+
+    if (renderKey !== this.lastDebriefRenderKey) {
+      this.lastDebriefRenderKey = renderKey;
+      const nodes: HTMLElement[] = [];
+
+      if (col.saveNotice) {
+        const notice = doc.createElement('p');
+        notice.textContent = col.saveNotice;
+        nodes.push(notice);
+      }
+
+      if (activeBm || this.bookmarkNav?.inspecting) {
+        const bar = doc.createElement('div');
+        bar.className = 'cmd-bookmark-bar';
+        const info = doc.createElement('p');
+        if (activeBm) {
+          const phys = activeBm.physicalSummary ? ` · ${activeBm.physicalSummary}` : '';
+          info.textContent = `${activeBm.orderLabel} · ${activeBm.groupName} · ${activeBm.statusLabel} · ${activeBm.sourceDetail}${phys}`;
+        } else {
+          info.textContent = `Inspecting tick ${this.sim.tick}`;
+        }
+        bar.appendChild(info);
+
+        if (activeBm?.unavailableMoments.length) {
+          const unavail = doc.createElement('p');
+          unavail.textContent = activeBm.unavailableMoments.map((u) => u.reason).join(' ');
+          bar.appendChild(unavail);
+        } else if (this.bookmarkStatus) {
+          const msg = doc.createElement('p');
+          msg.textContent = this.bookmarkStatus;
+          bar.appendChild(msg);
+        }
+
+        const steps = doc.createElement('div');
+        steps.className = 'cmd-bookmark-steps';
+
+        const addStepBtn = (
+          action: string,
+          label: string,
+          disabled: boolean,
+          onClick: () => void,
+        ) => {
+          const btn = doc.createElement('button');
+          btn.type = 'button';
+          btn.dataset.cmdOrderAction = action;
+          btn.textContent = label;
+          btn.disabled = disabled;
+          btn.onclick = () => {
+            onClick();
+            this.lastDebriefRenderKey = '';
+            this.debrief();
+            log
+              .querySelector<HTMLButtonElement>(`button[data-cmd-order-action="${action}"]`)
+              ?.focus({ preventScroll: true });
+          };
+          steps.appendChild(btn);
+        };
+
+        const runBmStep = (moment: OrderMomentStep) => {
+          if (!activeBm || !this.bookmarkNav) return;
+          const res = this.bookmarkNav.inspectBookmark(activeBm.id, moment, { selectTargetGroup: false });
+          this.bookmarkStatus = res.ok
+            ? `Inspecting tick ${res.tick} (${moment}).`
+            : (res.reason ?? 'Moment unavailable.');
+        };
+
+        addStepBtn('before', 'Before (-1)', !activeBm || activeBm.beforeTick === null, () =>
+          runBmStep('before'),
         );
-      });
-    for (const event of db.transitions
-      .slice(1)
-      .filter((e) => e.tick <= this.sim.tick)
-      .slice(-3))
-      rows.push(
-        'Tick ' +
+        addStepBtn('event', 'At order', !activeBm || activeBm.eventTick === null, () => runBmStep('event'));
+        addStepBtn('after', 'After (+1)', !activeBm || activeBm.afterTick === null, () =>
+          runBmStep('after'),
+        );
+        if (activeBm?.physicalTick !== undefined) {
+          const avail =
+            activeBm.physicalTick >= col.window.firstTick &&
+            activeBm.physicalTick <= col.window.lastTick;
+          addStepBtn('physical', 'Shift', !avail, () => runBmStep('physical'));
+        }
+        addStepBtn('step-back', '-1 tick', false, () => {
+          const res = this.bookmarkNav?.stepRelative(-1);
+          this.bookmarkStatus = res?.ok ? `Tick ${res.tick}.` : (res?.reason ?? 'At start.');
+        });
+        addStepBtn('step-forward', '+1 tick', false, () => {
+          const res = this.bookmarkNav?.stepRelative(1);
+          this.bookmarkStatus = res?.ok ? `Tick ${res.tick}.` : (res?.reason ?? 'At latest.');
+        });
+        bar.appendChild(steps);
+        nodes.push(bar);
+      }
+
+      const recent = col.bookmarks.slice(-8).reverse();
+      if (recent.length) {
+        for (const bm of recent) {
+          const btn = doc.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cmd-bookmark-item';
+          btn.dataset.cmdBookmarkId = bm.id;
+          btn.dataset.seq = String(bm.sequenceIndex);
+          btn.setAttribute('aria-pressed', String(activeBmId === bm.id));
+          btn.textContent = `Tick ${bm.tick} · ${bm.groupName} · ${bm.orderLabel} · ${bm.statusLabel} (${bm.sourceLabel})`;
+          btn.onclick = () => {
+            if (!this.bookmarkNav) return;
+            this.activeBookmarkId = bm.id;
+            const res = this.bookmarkNav.inspectBookmark(bm.id, 'event', { selectTargetGroup: false });
+            this.bookmarkStatus = res.ok
+              ? `Inspecting ${bm.orderLabel} (${bm.statusLabel}) at tick ${res.tick}.`
+              : (res.reason ?? 'Moment unavailable.');
+            this.lastDebriefRenderKey = '';
+            this.debrief();
+            log
+              .querySelector<HTMLButtonElement>(`button[data-cmd-bookmark-id="${bm.id}"]`)
+              ?.focus({ preventScroll: true });
+          };
+          nodes.push(btn);
+        }
+      }
+
+      const transitions = db.transitions
+        .slice(1)
+        .filter((e) => e.tick <= this.sim.tick)
+        .slice(-3);
+      for (const event of transitions) {
+        const p = doc.createElement('p');
+        p.textContent =
+          'Tick ' +
           event.tick +
           ' · ' +
-          (event.leader === -1 ? 'Contested' : this.sim.scenario.armies[event.leader].name + ' leads'),
-      );
-    const contents = rows.join('\n') || 'No orders issued yet.';
-    if (log.textContent !== contents) log.textContent = contents;
-    const upcoming = mission.spec.orders.length - delivered;
-    text(
-      'summary',
-      delivered +
-        ' delivered' +
-        (upcoming ? ' · ' + upcoming + ' scheduled' : '') +
-        (!this.review && db.rejectedCount ? ' · ' + db.rejectedCount + ' declined this session' : ''),
-    );
+          (event.leader === -1 ? 'Contested' : this.sim.scenario.armies[event.leader].name + ' leads');
+        nodes.push(p);
+      }
+
+      if (!nodes.length) {
+        const empty = doc.createElement('p');
+        empty.textContent = 'No orders issued yet.';
+        nodes.push(empty);
+      }
+      log.replaceChildren(...nodes);
+    }
+
+    const parts = [`${col.counts.applied} applied`];
+    if (col.counts.scheduled) parts.push(`${col.counts.scheduled} scheduled`);
+    if (col.counts.rejected) parts.push(`${col.counts.rejected} rejected`);
+    if (col.counts['canceled-by-branch']) parts.push(`${col.counts['canceled-by-branch']} branched`);
+    if (col.counts['tape-only']) parts.push(`${col.counts['tape-only']} unconfirmed`);
+    if (col.counts.unavailableMoments) parts.push(`${col.counts.unavailableMoments} partial history`);
+    text('summary', parts.join(' · '));
+
     button('previous').disabled = !decisions.some((d) => d < this.sim.tick);
-    button('latest').disabled = !this.review;
+    button('latest').disabled = !this.review && !this.bookmarkNav?.inspecting;
+    button('latest').textContent =
+      savedPlayhead !== null ? `Return to tick ${savedPlayhead}` : 'Latest';
     button('swap').hidden = this.sim.winnerArmyId < 0 || this.controller.controlledSide === null;
   }
 

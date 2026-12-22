@@ -245,6 +245,7 @@ class BattleLabApp {
     samples: () => this.analytics.samples,
     load: (s, resume, ui) => this.loadScenario(s, true, resume, ui),
     controlledSide: () => this.command.controller.controlledSide,
+    receipts: () => this.command.controller.receipts,
     continueFrom: (name, tick, restore) => this.launcher.continueFrom(name, tick, restore),
     setup: () => this.openSetup(),
     edit: (s) => {

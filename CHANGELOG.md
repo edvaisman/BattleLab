@@ -4,6 +4,9 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Follow orders from the Mission timeline or Command history. Step around a decision, see the first observed change when known and return to the prior moment. Helium contributed #152.
+- Fixed an early rewind crash, incorrect confirmations and movement credited to a rejected or superseded instruction. Removed abandoned future observations and kept the order list bounded. Narrow screens wrap long explanations and keep the buttons in reach.
+
 - Bring a saved custom army to either side of the current board. Preview or cancel before applying, then choose either General. Integrates Helium #148.
 - Compare four [recorded commander choices](tools/field-lessons/README.md), including every available alternative, with individual movement and score changes. Open each original battle in the game. The deployed neural policies stay the same.
 
