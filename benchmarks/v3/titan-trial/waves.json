@@ -1,0 +1,1126 @@
+{
+  "profiles": {
+    "wave1": {
+      "total": {
+        "games": 30,
+        "wdl": [
+          14,
+          0,
+          16
+        ],
+        "score": 0.4666666666666667,
+        "mean_control_margin_in_seconds": -0.01,
+        "orders": 1457,
+        "active_transfers": 39,
+        "reserve_entries": 64,
+        "casualties": 25808,
+        "present": 17777,
+        "plans": {
+          "continue": 788,
+          "reinforce": 103,
+          "protect": 808,
+          "press": 9
+        },
+        "tactics": {
+          "sweep": 159,
+          "combine": 178,
+          "continue": 507,
+          "near": 495,
+          "rotate": 26,
+          "drive": 21,
+          "deploy": 1,
+          "spread": 1
+        }
+      },
+      "by_seat": [
+        {
+          "games": 15,
+          "wdl": [
+            8,
+            0,
+            7
+          ],
+          "score": 0.5333333333333333,
+          "mean_control_margin_in_seconds": 15.213333333333333,
+          "orders": 705,
+          "active_transfers": 18,
+          "reserve_entries": 30,
+          "casualties": 12980,
+          "present": 8746,
+          "plans": {
+            "continue": 419,
+            "reinforce": 48,
+            "protect": 407,
+            "press": 5
+          },
+          "tactics": {
+            "sweep": 78,
+            "combine": 83,
+            "continue": 259,
+            "near": 234,
+            "drive": 12,
+            "rotate": 9
+          }
+        },
+        {
+          "games": 15,
+          "wdl": [
+            6,
+            0,
+            9
+          ],
+          "score": 0.4,
+          "mean_control_margin_in_seconds": -15.233333333333334,
+          "orders": 752,
+          "active_transfers": 21,
+          "reserve_entries": 34,
+          "casualties": 12828,
+          "present": 9031,
+          "plans": {
+            "continue": 369,
+            "reinforce": 55,
+            "protect": 401,
+            "press": 4
+          },
+          "tactics": {
+            "sweep": 81,
+            "combine": 95,
+            "continue": 248,
+            "near": 261,
+            "rotate": 17,
+            "deploy": 1,
+            "drive": 9,
+            "spread": 1
+          }
+        }
+      ],
+      "by_board": {
+        "v3_contested_ridge": {
+          "games": 10,
+          "wdl": [
+            5,
+            0,
+            5
+          ],
+          "score": 0.5,
+          "mean_control_margin_in_seconds": 6.529999999999999,
+          "orders": 401,
+          "active_transfers": 11,
+          "reserve_entries": 20,
+          "casualties": 8044,
+          "present": 6614,
+          "plans": {
+            "continue": 255,
+            "reinforce": 31,
+            "protect": 216,
+            "press": 4
+          },
+          "tactics": {
+            "sweep": 49,
+            "combine": 53,
+            "continue": 182,
+            "near": 139,
+            "rotate": 5,
+            "drive": 6
+          }
+        },
+        "v4_open_steppe": {
+          "games": 10,
+          "wdl": [
+            3,
+            0,
+            7
+          ],
+          "score": 0.3,
+          "mean_control_margin_in_seconds": -45.655,
+          "orders": 540,
+          "active_transfers": 10,
+          "reserve_entries": 22,
+          "casualties": 9418,
+          "present": 4928,
+          "plans": {
+            "continue": 266,
+            "reinforce": 32,
+            "protect": 320,
+            "press": 4
+          },
+          "tactics": {
+            "sweep": 55,
+            "combine": 60,
+            "continue": 171,
+            "near": 183,
+            "rotate": 10,
+            "drive": 7,
+            "spread": 1
+          }
+        },
+        "v4_wooded_valley": {
+          "games": 10,
+          "wdl": [
+            6,
+            0,
+            4
+          ],
+          "score": 0.6,
+          "mean_control_margin_in_seconds": 39.095,
+          "orders": 516,
+          "active_transfers": 18,
+          "reserve_entries": 22,
+          "casualties": 8346,
+          "present": 6235,
+          "plans": {
+            "continue": 267,
+            "reinforce": 40,
+            "protect": 272,
+            "press": 1
+          },
+          "tactics": {
+            "sweep": 55,
+            "combine": 65,
+            "continue": 154,
+            "near": 173,
+            "drive": 8,
+            "rotate": 11,
+            "deploy": 1
+          }
+        }
+      },
+      "by_opponent": {
+        "balanced-v1": {
+          "games": 6,
+          "wdl": [
+            3,
+            0,
+            3
+          ],
+          "score": 0.5,
+          "mean_control_margin_in_seconds": 7.491666666666667,
+          "orders": 277,
+          "active_transfers": 8,
+          "reserve_entries": 12,
+          "casualties": 4861,
+          "present": 3902,
+          "plans": {
+            "continue": 157,
+            "reinforce": 20,
+            "protect": 144,
+            "press": 3
+          },
+          "tactics": {
+            "sweep": 39,
+            "combine": 30,
+            "continue": 119,
+            "near": 92,
+            "rotate": 7,
+            "drive": 2
+          }
+        },
+        "daring-v1": {
+          "games": 6,
+          "wdl": [
+            2,
+            0,
+            4
+          ],
+          "score": 0.3333333333333333,
+          "mean_control_margin_in_seconds": -24.2,
+          "orders": 299,
+          "active_transfers": 9,
+          "reserve_entries": 13,
+          "casualties": 5405,
+          "present": 3253,
+          "plans": {
+            "continue": 152,
+            "reinforce": 22,
+            "protect": 179,
+            "press": 1
+          },
+          "tactics": {
+            "sweep": 31,
+            "combine": 38,
+            "continue": 84,
+            "near": 121,
+            "drive": 1,
+            "rotate": 2,
+            "deploy": 1
+          }
+        },
+        "disciplined-v1": {
+          "games": 6,
+          "wdl": [
+            1,
+            0,
+            5
+          ],
+          "score": 0.16666666666666666,
+          "mean_control_margin_in_seconds": -60.44166666666666,
+          "orders": 319,
+          "active_transfers": 7,
+          "reserve_entries": 14,
+          "casualties": 5587,
+          "present": 2985,
+          "plans": {
+            "continue": 140,
+            "reinforce": 21,
+            "protect": 179,
+            "press": 3
+          },
+          "tactics": {
+            "sweep": 29,
+            "combine": 39,
+            "continue": 72,
+            "near": 100,
+            "drive": 5,
+            "rotate": 5
+          }
+        },
+        "economical-v1": {
+          "games": 6,
+          "wdl": [
+            4,
+            0,
+            2
+          ],
+          "score": 0.6666666666666666,
+          "mean_control_margin_in_seconds": 40.70833333333333,
+          "orders": 300,
+          "active_transfers": 5,
+          "reserve_entries": 12,
+          "casualties": 5022,
+          "present": 3787,
+          "plans": {
+            "continue": 173,
+            "reinforce": 17,
+            "protect": 173
+          },
+          "tactics": {
+            "sweep": 33,
+            "combine": 38,
+            "continue": 122,
+            "near": 96,
+            "drive": 7,
+            "rotate": 3
+          }
+        },
+        "maneuvering-v1": {
+          "games": 6,
+          "wdl": [
+            4,
+            0,
+            2
+          ],
+          "score": 0.6666666666666666,
+          "mean_control_margin_in_seconds": 36.391666666666666,
+          "orders": 262,
+          "active_transfers": 10,
+          "reserve_entries": 13,
+          "casualties": 4933,
+          "present": 3850,
+          "plans": {
+            "continue": 166,
+            "reinforce": 23,
+            "protect": 133,
+            "press": 2
+          },
+          "tactics": {
+            "sweep": 27,
+            "combine": 33,
+            "continue": 110,
+            "near": 86,
+            "drive": 6,
+            "rotate": 9,
+            "spread": 1
+          }
+        }
+      }
+    },
+    "wave2": {
+      "total": {
+        "games": 30,
+        "wdl": [
+          20,
+          0,
+          10
+        ],
+        "score": 0.6666666666666666,
+        "mean_control_margin_in_seconds": 21.740000000000002,
+        "orders": 1685,
+        "active_transfers": 33,
+        "reserve_entries": 69,
+        "casualties": 25213,
+        "present": 18242,
+        "plans": {
+          "protect": 1183,
+          "continue": 419,
+          "reinforce": 102,
+          "press": 29
+        },
+        "tactics": {
+          "sweep": 149,
+          "continue": 264,
+          "combine": 278,
+          "near": 534,
+          "rotate": 25,
+          "drive": 29,
+          "deploy": 10,
+          "spread": 19
+        }
+      },
+      "by_seat": [
+        {
+          "games": 15,
+          "wdl": [
+            9,
+            0,
+            6
+          ],
+          "score": 0.6,
+          "mean_control_margin_in_seconds": 5.433333333333334,
+          "orders": 814,
+          "active_transfers": 16,
+          "reserve_entries": 35,
+          "casualties": 12420,
+          "present": 9168,
+          "plans": {
+            "protect": 572,
+            "continue": 193,
+            "reinforce": 51,
+            "press": 15
+          },
+          "tactics": {
+            "sweep": 73,
+            "continue": 137,
+            "combine": 130,
+            "near": 252,
+            "rotate": 12,
+            "drive": 15,
+            "deploy": 6,
+            "spread": 13
+          }
+        },
+        {
+          "games": 15,
+          "wdl": [
+            11,
+            0,
+            4
+          ],
+          "score": 0.7333333333333333,
+          "mean_control_margin_in_seconds": 38.04666666666667,
+          "orders": 871,
+          "active_transfers": 17,
+          "reserve_entries": 34,
+          "casualties": 12793,
+          "present": 9074,
+          "plans": {
+            "protect": 611,
+            "continue": 226,
+            "reinforce": 51,
+            "press": 14
+          },
+          "tactics": {
+            "sweep": 76,
+            "continue": 127,
+            "combine": 148,
+            "near": 282,
+            "drive": 14,
+            "spread": 6,
+            "deploy": 4,
+            "rotate": 13
+          }
+        }
+      ],
+      "by_board": {
+        "v3_contested_ridge": {
+          "games": 10,
+          "wdl": [
+            5,
+            0,
+            5
+          ],
+          "score": 0.5,
+          "mean_control_margin_in_seconds": -8.559999999999999,
+          "orders": 569,
+          "active_transfers": 5,
+          "reserve_entries": 25,
+          "casualties": 9172,
+          "present": 4780,
+          "plans": {
+            "protect": 394,
+            "continue": 166,
+            "reinforce": 30,
+            "press": 18
+          },
+          "tactics": {
+            "sweep": 40,
+            "continue": 89,
+            "combine": 79,
+            "near": 172,
+            "rotate": 10,
+            "drive": 19,
+            "spread": 3,
+            "deploy": 1
+          }
+        },
+        "v4_open_steppe": {
+          "games": 10,
+          "wdl": [
+            10,
+            0,
+            0
+          ],
+          "score": 1.0,
+          "mean_control_margin_in_seconds": 73.905,
+          "orders": 559,
+          "active_transfers": 10,
+          "reserve_entries": 23,
+          "casualties": 7841,
+          "present": 6967,
+          "plans": {
+            "protect": 396,
+            "continue": 136,
+            "reinforce": 33,
+            "press": 3
+          },
+          "tactics": {
+            "sweep": 50,
+            "continue": 97,
+            "combine": 108,
+            "near": 185,
+            "spread": 8,
+            "rotate": 10,
+            "drive": 3,
+            "deploy": 1
+          }
+        },
+        "v4_wooded_valley": {
+          "games": 10,
+          "wdl": [
+            5,
+            0,
+            5
+          ],
+          "score": 0.5,
+          "mean_control_margin_in_seconds": -0.125,
+          "orders": 557,
+          "active_transfers": 18,
+          "reserve_entries": 21,
+          "casualties": 8200,
+          "present": 6495,
+          "plans": {
+            "protect": 393,
+            "continue": 117,
+            "reinforce": 39,
+            "press": 8
+          },
+          "tactics": {
+            "sweep": 59,
+            "continue": 78,
+            "combine": 91,
+            "near": 177,
+            "deploy": 8,
+            "spread": 8,
+            "drive": 7,
+            "rotate": 5
+          }
+        }
+      },
+      "by_opponent": {
+        "balanced-v1": {
+          "games": 6,
+          "wdl": [
+            5,
+            0,
+            1
+          ],
+          "score": 0.8333333333333334,
+          "mean_control_margin_in_seconds": 26.39166666666667,
+          "orders": 372,
+          "active_transfers": 9,
+          "reserve_entries": 13,
+          "casualties": 5162,
+          "present": 3573,
+          "plans": {
+            "protect": 269,
+            "continue": 83,
+            "reinforce": 22,
+            "press": 9
+          },
+          "tactics": {
+            "sweep": 35,
+            "continue": 54,
+            "combine": 69,
+            "near": 102,
+            "rotate": 4,
+            "drive": 8,
+            "deploy": 4,
+            "spread": 4
+          }
+        },
+        "daring-v1": {
+          "games": 6,
+          "wdl": [
+            2,
+            0,
+            4
+          ],
+          "score": 0.3333333333333333,
+          "mean_control_margin_in_seconds": -49.35,
+          "orders": 349,
+          "active_transfers": 8,
+          "reserve_entries": 17,
+          "casualties": 5559,
+          "present": 3083,
+          "plans": {
+            "protect": 241,
+            "continue": 70,
+            "reinforce": 25,
+            "press": 9
+          },
+          "tactics": {
+            "sweep": 35,
+            "continue": 39,
+            "combine": 60,
+            "near": 100,
+            "spread": 10,
+            "rotate": 9,
+            "drive": 7,
+            "deploy": 4
+          }
+        },
+        "disciplined-v1": {
+          "games": 6,
+          "wdl": [
+            4,
+            0,
+            2
+          ],
+          "score": 0.6666666666666666,
+          "mean_control_margin_in_seconds": 32.44166666666667,
+          "orders": 281,
+          "active_transfers": 8,
+          "reserve_entries": 13,
+          "casualties": 4521,
+          "present": 4108,
+          "plans": {
+            "protect": 181,
+            "continue": 81,
+            "reinforce": 21,
+            "press": 6
+          },
+          "tactics": {
+            "sweep": 31,
+            "continue": 63,
+            "combine": 40,
+            "near": 88,
+            "rotate": 5,
+            "drive": 8,
+            "deploy": 1
+          }
+        },
+        "economical-v1": {
+          "games": 6,
+          "wdl": [
+            4,
+            0,
+            2
+          ],
+          "score": 0.6666666666666666,
+          "mean_control_margin_in_seconds": 25.60833333333333,
+          "orders": 348,
+          "active_transfers": 4,
+          "reserve_entries": 14,
+          "casualties": 4909,
+          "present": 3770,
+          "plans": {
+            "protect": 248,
+            "continue": 89,
+            "reinforce": 18,
+            "press": 1
+          },
+          "tactics": {
+            "sweep": 26,
+            "continue": 49,
+            "combine": 63,
+            "near": 110,
+            "rotate": 5,
+            "drive": 2,
+            "deploy": 1,
+            "spread": 5
+          }
+        },
+        "maneuvering-v1": {
+          "games": 6,
+          "wdl": [
+            5,
+            0,
+            1
+          ],
+          "score": 0.8333333333333334,
+          "mean_control_margin_in_seconds": 73.60833333333333,
+          "orders": 335,
+          "active_transfers": 4,
+          "reserve_entries": 12,
+          "casualties": 5062,
+          "present": 3708,
+          "plans": {
+            "protect": 244,
+            "continue": 96,
+            "reinforce": 16,
+            "press": 4
+          },
+          "tactics": {
+            "sweep": 22,
+            "continue": 59,
+            "combine": 46,
+            "near": 134,
+            "drive": 4,
+            "rotate": 2
+          }
+        }
+      }
+    },
+    "effect": {
+      "gains": 11,
+      "reversals": 5,
+      "unchanged": 14,
+      "mean_score_change": 0.2,
+      "order_changes": 30
+    }
+  },
+  "headToHead": {
+    "wave1": {
+      "total": {
+        "games": 6,
+        "wdl": [
+          1,
+          0,
+          5
+        ],
+        "score": 0.16666666666666666,
+        "mean_control_margin_in_seconds": -22.433333333333334,
+        "orders": 266,
+        "active_transfers": 10,
+        "reserve_entries": 13,
+        "casualties": 5105,
+        "present": 3584,
+        "plans": {
+          "continue": 148,
+          "reinforce": 23,
+          "protect": 158,
+          "press": 1
+        },
+        "tactics": {
+          "sweep": 30,
+          "combine": 29,
+          "continue": 127,
+          "near": 98,
+          "rotate": 4,
+          "deploy": 1,
+          "drive": 2
+        }
+      },
+      "by_seat": [
+        {
+          "games": 3,
+          "wdl": [
+            0,
+            0,
+            3
+          ],
+          "score": 0.0,
+          "mean_control_margin_in_seconds": -53.68333333333334,
+          "orders": 129,
+          "active_transfers": 6,
+          "reserve_entries": 6,
+          "casualties": 2657,
+          "present": 1720,
+          "plans": {
+            "continue": 70,
+            "reinforce": 12,
+            "protect": 77,
+            "press": 1
+          },
+          "tactics": {
+            "sweep": 13,
+            "combine": 13,
+            "continue": 60,
+            "near": 47,
+            "rotate": 2,
+            "deploy": 1,
+            "drive": 1
+          }
+        },
+        {
+          "games": 3,
+          "wdl": [
+            1,
+            0,
+            2
+          ],
+          "score": 0.3333333333333333,
+          "mean_control_margin_in_seconds": 8.816666666666666,
+          "orders": 137,
+          "active_transfers": 4,
+          "reserve_entries": 7,
+          "casualties": 2448,
+          "present": 1864,
+          "plans": {
+            "continue": 78,
+            "reinforce": 11,
+            "protect": 81
+          },
+          "tactics": {
+            "sweep": 17,
+            "combine": 16,
+            "continue": 67,
+            "near": 51,
+            "rotate": 2,
+            "drive": 1
+          }
+        }
+      ],
+      "by_board": {
+        "v3_contested_ridge": {
+          "games": 2,
+          "wdl": [
+            0,
+            0,
+            2
+          ],
+          "score": 0.0,
+          "mean_control_margin_in_seconds": -97.65,
+          "orders": 79,
+          "active_transfers": 1,
+          "reserve_entries": 4,
+          "casualties": 1478,
+          "present": 1388,
+          "plans": {
+            "continue": 35,
+            "reinforce": 5,
+            "protect": 52
+          },
+          "tactics": {
+            "sweep": 9,
+            "combine": 9,
+            "continue": 23,
+            "near": 39,
+            "rotate": 1
+          }
+        },
+        "v4_open_steppe": {
+          "games": 2,
+          "wdl": [
+            0,
+            0,
+            2
+          ],
+          "score": 0.0,
+          "mean_control_margin_in_seconds": -23.425,
+          "orders": 108,
+          "active_transfers": 6,
+          "reserve_entries": 5,
+          "casualties": 1913,
+          "present": 939,
+          "plans": {
+            "continue": 53,
+            "reinforce": 11,
+            "protect": 64,
+            "press": 1
+          },
+          "tactics": {
+            "sweep": 10,
+            "combine": 14,
+            "continue": 56,
+            "near": 30,
+            "drive": 1,
+            "rotate": 2
+          }
+        },
+        "v4_wooded_valley": {
+          "games": 2,
+          "wdl": [
+            1,
+            0,
+            1
+          ],
+          "score": 0.5,
+          "mean_control_margin_in_seconds": 53.775,
+          "orders": 79,
+          "active_transfers": 3,
+          "reserve_entries": 4,
+          "casualties": 1714,
+          "present": 1257,
+          "plans": {
+            "continue": 60,
+            "reinforce": 7,
+            "protect": 42
+          },
+          "tactics": {
+            "sweep": 11,
+            "combine": 6,
+            "continue": 48,
+            "deploy": 1,
+            "near": 29,
+            "rotate": 1,
+            "drive": 1
+          }
+        }
+      },
+      "by_opponent": {
+        "neural-v2": {
+          "games": 6,
+          "wdl": [
+            1,
+            0,
+            5
+          ],
+          "score": 0.16666666666666666,
+          "mean_control_margin_in_seconds": -22.433333333333334,
+          "orders": 266,
+          "active_transfers": 10,
+          "reserve_entries": 13,
+          "casualties": 5105,
+          "present": 3584,
+          "plans": {
+            "continue": 148,
+            "reinforce": 23,
+            "protect": 158,
+            "press": 1
+          },
+          "tactics": {
+            "sweep": 30,
+            "combine": 29,
+            "continue": 127,
+            "near": 98,
+            "rotate": 4,
+            "deploy": 1,
+            "drive": 2
+          }
+        }
+      }
+    },
+    "wave2": {
+      "total": {
+        "games": 6,
+        "wdl": [
+          2,
+          0,
+          4
+        ],
+        "score": 0.3333333333333333,
+        "mean_control_margin_in_seconds": -6.141666666666667,
+        "orders": 292,
+        "active_transfers": 3,
+        "reserve_entries": 12,
+        "casualties": 5201,
+        "present": 3348,
+        "plans": {
+          "protect": 204,
+          "continue": 97,
+          "reinforce": 15,
+          "press": 6
+        },
+        "tactics": {
+          "sweep": 27,
+          "continue": 62,
+          "near": 91,
+          "combine": 38,
+          "spread": 1,
+          "rotate": 2,
+          "deploy": 1,
+          "drive": 7
+        }
+      },
+      "by_seat": [
+        {
+          "games": 3,
+          "wdl": [
+            1,
+            0,
+            2
+          ],
+          "score": 0.3333333333333333,
+          "mean_control_margin_in_seconds": -1.6833333333333331,
+          "orders": 150,
+          "active_transfers": 1,
+          "reserve_entries": 6,
+          "casualties": 2668,
+          "present": 1665,
+          "plans": {
+            "protect": 106,
+            "continue": 53,
+            "reinforce": 7,
+            "press": 1
+          },
+          "tactics": {
+            "sweep": 13,
+            "continue": 33,
+            "near": 46,
+            "combine": 21,
+            "spread": 1,
+            "rotate": 2,
+            "deploy": 1,
+            "drive": 2
+          }
+        },
+        {
+          "games": 3,
+          "wdl": [
+            1,
+            0,
+            2
+          ],
+          "score": 0.3333333333333333,
+          "mean_control_margin_in_seconds": -10.6,
+          "orders": 142,
+          "active_transfers": 2,
+          "reserve_entries": 6,
+          "casualties": 2533,
+          "present": 1683,
+          "plans": {
+            "protect": 98,
+            "continue": 44,
+            "reinforce": 8,
+            "press": 5
+          },
+          "tactics": {
+            "sweep": 14,
+            "continue": 29,
+            "combine": 17,
+            "near": 45,
+            "drive": 5
+          }
+        }
+      ],
+      "by_board": {
+        "v3_contested_ridge": {
+          "games": 2,
+          "wdl": [
+            2,
+            0,
+            0
+          ],
+          "score": 1.0,
+          "mean_control_margin_in_seconds": 89.725,
+          "orders": 81,
+          "active_transfers": 0,
+          "reserve_entries": 4,
+          "casualties": 1353,
+          "present": 1619,
+          "plans": {
+            "protect": 55,
+            "continue": 31,
+            "reinforce": 4
+          },
+          "tactics": {
+            "sweep": 10,
+            "continue": 16,
+            "near": 25,
+            "combine": 12,
+            "spread": 1,
+            "rotate": 1
+          }
+        },
+        "v4_open_steppe": {
+          "games": 2,
+          "wdl": [
+            0,
+            0,
+            2
+          ],
+          "score": 0.0,
+          "mean_control_margin_in_seconds": -39.825,
+          "orders": 118,
+          "active_transfers": 0,
+          "reserve_entries": 4,
+          "casualties": 1950,
+          "present": 841,
+          "plans": {
+            "protect": 85,
+            "continue": 34,
+            "reinforce": 4,
+            "press": 3
+          },
+          "tactics": {
+            "sweep": 8,
+            "continue": 29,
+            "combine": 15,
+            "near": 35,
+            "drive": 4
+          }
+        },
+        "v4_wooded_valley": {
+          "games": 2,
+          "wdl": [
+            0,
+            0,
+            2
+          ],
+          "score": 0.0,
+          "mean_control_margin_in_seconds": -68.325,
+          "orders": 93,
+          "active_transfers": 3,
+          "reserve_entries": 4,
+          "casualties": 1898,
+          "present": 888,
+          "plans": {
+            "protect": 64,
+            "continue": 32,
+            "reinforce": 7,
+            "press": 3
+          },
+          "tactics": {
+            "sweep": 9,
+            "continue": 17,
+            "combine": 11,
+            "near": 31,
+            "rotate": 1,
+            "deploy": 1,
+            "drive": 3
+          }
+        }
+      },
+      "by_opponent": {
+        "neural-v2": {
+          "games": 6,
+          "wdl": [
+            2,
+            0,
+            4
+          ],
+          "score": 0.3333333333333333,
+          "mean_control_margin_in_seconds": -6.141666666666667,
+          "orders": 292,
+          "active_transfers": 3,
+          "reserve_entries": 12,
+          "casualties": 5201,
+          "present": 3348,
+          "plans": {
+            "protect": 204,
+            "continue": 97,
+            "reinforce": 15,
+            "press": 6
+          },
+          "tactics": {
+            "sweep": 27,
+            "continue": 62,
+            "near": 91,
+            "combine": 38,
+            "spread": 1,
+            "rotate": 2,
+            "deploy": 1,
+            "drive": 7
+          }
+        }
+      }
+    },
+    "effect": {
+      "gains": 2,
+      "reversals": 1,
+      "unchanged": 3,
+      "mean_score_change": 0.16666666666666666,
+      "order_changes": 6
+    }
+  }
+}

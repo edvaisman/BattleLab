@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from collections import Counter
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+import gzip
 import json
 from queue import Queue
 from subprocess import Popen, PIPE
@@ -148,6 +149,26 @@ def read(stage, folder):
     return rows
 
 
+def archive(stage,results):
+    if stage=='fresh' and len(results)!=1672:
+        raise ValueError('Unexpected number of fresh games')
+    chunk=418 if stage=='fresh' else len(results)
+    for start in range(0,len(results),chunk):
+        text=''.join(json.dumps(row,separators=(',',':'))+'\n' for row in results[start:start+chunk])
+        out=BASE/(stage+'.jsonl')
+        data=text.encode()
+        if stage=='fresh':
+            out=BASE/f'fresh-{1+start//chunk}.jsonl.gz'
+            encoded=bytearray(gzip.compress(data,compresslevel=9,mtime=0))
+            encoded[9]=255
+            if gzip.decompress(encoded)!=data:
+                raise ValueError('Archive failed round-trip')
+            data=bytes(encoded)
+        if out.exists() and out.read_bytes()!=data:
+            raise ValueError('Refusing to replace different published games')
+        out.write_bytes(data)
+
+
 if __name__ == '__main__':
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('stage', choices=['replay','levels','wave2','fresh'])
@@ -159,8 +180,4 @@ if __name__ == '__main__':
     root=args.folder/args.stage
     collect(args.stage,root,args.workers)
     results=read(args.stage,root)
-    out=BASE/(args.stage+'.jsonl')
-    data=''.join(json.dumps(row,separators=(',',':'))+'\n' for row in results)
-    if out.exists() and out.read_text()!=data:
-        raise ValueError('Refusing to replace different published games')
-    out.write_text(data)
+    archive(args.stage,results)
