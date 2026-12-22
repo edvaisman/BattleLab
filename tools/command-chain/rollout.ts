@@ -3,7 +3,7 @@
 import { createInterface } from 'node:readline';
 import assert from 'node:assert/strict';
 import { isProfile, PROFILE_RULES, type ProfileMode } from '@battlelab/scenario-schema';
-import { BattleSimulation } from '@battlelab/simulation-core';
+import { BattleSimulation, digestState } from '@battlelab/simulation-core';
 import { loadGame } from '../../apps/web/src/battleSetup.js';
 import { SeededRng } from '../../packages/simulation-core/src/rng.js';
 import type { Observation } from '../../packages/simulation-core/src/v3/neural/network.js';
@@ -34,6 +34,7 @@ interface Request {
   feedback?: 'interval' | 'decision';
   rival?: 'fair' | 'command-rules' | ProfileMode;
   evaluate?: boolean;
+  auditTiming?: boolean;
   rivalSeat?: 0 | 1;
   matched?: boolean;
   model?: Bundle;
@@ -48,6 +49,7 @@ function play(
     rival,
     rivalSeat,
     evaluate = false,
+    auditTiming = false,
     matched = false,
   }: Request,
   model: Bundle,
@@ -78,6 +80,17 @@ function play(
   const seats = [0, 1].map(() => new Map<number, { rng: SeededRng; path: Transition[] }>());
   const choices: Record<string, number> = {};
   let referenceChoices = 0;
+  // Optional offline recorder. It never contributes an input to the policy.
+  assert(!auditTiming || (!evaluate && !rival && !matched));
+  const boundaries = new WeakMap<
+    Transition,
+    { side: 0 | 1; slot: number; before: number; interval: number }
+  >();
+  let interval = 0,
+    skipped = 0,
+    decisions = 0,
+    forced = 0;
+  const orders: unknown[] = [];
   const sample: Council = {
     fingerprint: 'offline-training',
     pick(b, slot, duty, units, options, previous) {
@@ -116,13 +129,47 @@ function play(
       assert(Number.isFinite(u), 'Non-finite action distribution');
       if (evaluate) action = result.logits.indexOf(high);
       stream.path.push({ tick, obs, memory, logits: result.logits, action, reward: 0 });
-      credit[side].choose(slot, stream.path.at(-1)!, potential());
+      const actionTaken = stream.path.at(-1)!;
+      const before = potential();
+      if (auditTiming) boundaries.set(actionTaken, { side, slot, before, interval });
+      credit[side].choose(slot, actionTaken, before);
       const id = (slot < 0 ? 'general/' : 'commander/') + options[action].id;
       choices[id] = (choices[id] ?? 0) + 1;
       return { ...result, index: action };
     },
   };
-  const w = new BattleSimulation(setup, false, undefined, undefined, sample);
+  function reviewed() {
+    for (const m of state.generalDecision!.sides) {
+      const chain = m.chain!;
+      assert(chain && m.lastReviewTick === w.tick);
+      for (const menu of [chain, ...chain.commanders]) {
+        if (menu.choices === 1) skipped++;
+        else if (sameOpening && w.tick === 20) forced++;
+        else decisions++;
+      }
+      orders.push(
+        digestState([
+          w.tick,
+          chain,
+          m.recipients,
+          m.recipients
+            .filter((r) => r.accepted)
+            .map((r) => {
+              const g = state.groups[r.groupIndex];
+              return [g.goalX, g.goalZ, g.field!.order];
+            }),
+        ]),
+      );
+    }
+  }
+  const w = new BattleSimulation(
+    setup,
+    false,
+    undefined,
+    undefined,
+    sample,
+    auditTiming ? reviewed : undefined,
+  );
   const state = w.mission!.current,
     score = state.score;
   function potential() {
@@ -140,6 +187,7 @@ function play(
       assert(!isProfile(a) && !isProfile(b));
       common = handoff(w, [a, b], reserves);
     }
+    if (auditTiming && w.tick % 20 === 0) interval = potential();
     if ((feedback === 'interval' && w.tick % 20 === 0) || w.winnerArmyId >= 0) {
       const next = potential();
       for (const stream of credit) stream.score(w.tick, next, w.winnerArmyId);
@@ -153,6 +201,38 @@ function play(
   if (profiles) {
     assert(rivalSeat !== undefined && seats[rivalSeat].size === 0);
     assert(state.generalDecision!.sides[rivalSeat].mode === rival);
+  }
+  if (auditTiming) {
+    assert.equal(decisions, [...general, ...commander].flat().length);
+    const describe = (paths: Transition[][]) =>
+      paths.map((path) =>
+        path.map((row) => {
+          const info = boundaries.get(row);
+          assert(info);
+          return info;
+        }),
+      );
+    return {
+      id,
+      seed,
+      general,
+      commander,
+      choices,
+      sameOpening,
+      ticks: w.tick,
+      winner: w.winnerArmyId,
+      reason: score.reason,
+      audit: {
+        digest: w.getStateDigest(),
+        orders: digestState(orders),
+        decisions,
+        skipped,
+        forced,
+        potential: potential(),
+        general: describe(general),
+        commander: describe(commander),
+      },
+    };
   }
   if (evaluate) {
     assert(rivalSeat !== undefined);
