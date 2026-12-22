@@ -1,0 +1,217 @@
+import type { Intent } from './policy.js';
+import type { Task } from './fieldState.js';
+import {
+  inferUnitAction,
+  type UnitAction,
+  type UnitBrainModel,
+} from './unitBrain.js';
+import {
+  inferUnitActionV2,
+  type UnitBrainV2Model,
+} from './unitBrainV2.js';
+
+export type BrainKind = 'stock' | 'v1' | 'v1_minhold' | 'v2';
+
+export interface T1SideConfig {
+  kind: BrainKind;
+  v1Model?: UnitBrainModel | null;
+  v2Model?: UnitBrainV2Model | null;
+  minHoldTicks?: number;
+}
+
+export interface T1Diagnostics {
+  calls: number;
+  totalMs: number;
+  overrides: number;
+  illegalAvoided: number;
+  minHoldSuppressed: number;
+  ordersProposed: [number, number];
+  ordersAccepted: [number, number];
+  ordersExecuted: [number, number];
+  lockChecks: [number, number];
+  lockOverrides: [number, number];
+  expiryViolations: [number, number];
+  // Counterfactual vs stock tactics (evaluated side-effect-free on neural side)
+  stockCalls: number;
+  stockRelief: number;
+  ignoredRelief: number;
+  stockCharge: number;
+  ignoredCharge: number;
+  stockWithdraw: number;
+  ignoredWithdraw: number;
+  // Also track stock task === 'relieve' specifically
+  taskRelieve: number;
+  ignoredTaskRelieve: number;
+}
+
+let sideConfigs: [T1SideConfig, T1SideConfig] = [
+  { kind: 'stock' },
+  { kind: 'stock' },
+];
+let diagEnabled = false;
+
+function emptyDiag(): T1Diagnostics {
+  return {
+    calls: 0,
+    totalMs: 0,
+    overrides: 0,
+    illegalAvoided: 0,
+    minHoldSuppressed: 0,
+    ordersProposed: [0, 0],
+    ordersAccepted: [0, 0],
+    ordersExecuted: [0, 0],
+    lockChecks: [0, 0],
+    lockOverrides: [0, 0],
+    expiryViolations: [0, 0],
+    stockCalls: 0,
+    stockRelief: 0,
+    ignoredRelief: 0,
+    stockCharge: 0,
+    ignoredCharge: 0,
+    stockWithdraw: 0,
+    ignoredWithdraw: 0,
+    taskRelieve: 0,
+    ignoredTaskRelieve: 0,
+  };
+}
+
+let diag: T1Diagnostics = emptyDiag();
+
+export function setT1Sides(s0: T1SideConfig, s1: T1SideConfig, enableDiag = true) {
+  sideConfigs = [s0, s1];
+  diagEnabled = enableDiag;
+}
+
+export function getT1Side(armyId: number): T1SideConfig {
+  return sideConfigs[armyId] ?? { kind: 'stock' };
+}
+
+export function isT1DiagEnabled(): boolean {
+  return diagEnabled;
+}
+
+export function resetT1Diag() {
+  diag = emptyDiag();
+}
+
+export function getT1Diag(): T1Diagnostics {
+  return {
+    ...diag,
+    ordersProposed: [...diag.ordersProposed] as [number, number],
+    ordersAccepted: [...diag.ordersAccepted] as [number, number],
+    ordersExecuted: [...diag.ordersExecuted] as [number, number],
+    lockChecks: [...diag.lockChecks] as [number, number],
+    lockOverrides: [...diag.lockOverrides] as [number, number],
+    expiryViolations: [...diag.expiryViolations] as [number, number],
+  };
+}
+
+export function inferT1Action(
+  armyId: number,
+  obs: number[],
+  mask: number[],
+  stateHolder: { brainH?: number[] },
+  curIntent: Intent,
+  tick: number,
+  since: number,
+  curLegal: boolean,
+  urgent: boolean,
+  stuck: boolean,
+  melee: boolean,
+  range: number,
+): { action: UnitAction; rawAction: UnitAction; heldByMinHold: boolean } | null {
+  const cfg = sideConfigs[armyId];
+  if (!cfg || cfg.kind === 'stock') return null;
+
+  const t0 = performance.now();
+  let chosen: UnitAction;
+  if (cfg.kind === 'v2') {
+    if (!cfg.v2Model) return null;
+    chosen = inferUnitActionV2(cfg.v2Model, obs, mask, armyId, stateHolder).action;
+  } else {
+    if (!cfg.v1Model) return null;
+    chosen = inferUnitAction(cfg.v1Model, obs, mask, armyId).action;
+  }
+  const dt = performance.now() - t0;
+  diag.calls++;
+  diag.totalMs += dt;
+
+  const rawAction = chosen;
+  let heldByMinHold = false;
+  if (cfg.kind === 'v1_minhold') {
+    const holdTicks = cfg.minHoldTicks ?? 40;
+    const isStanceFlip =
+      (curIntent === 'guard' || curIntent === 'contest') &&
+      (chosen === 'guard' || chosen === 'contest') &&
+      chosen !== curIntent;
+    const meleeBreak = curIntent === 'guard' && melee && range <= 4;
+    if (
+      isStanceFlip &&
+      tick - since < holdTicks &&
+      curLegal &&
+      !urgent &&
+      !stuck &&
+      !meleeBreak
+    ) {
+      chosen = curIntent as UnitAction;
+      heldByMinHold = true;
+      diag.minHoldSuppressed++;
+    }
+  }
+
+  if (chosen !== curIntent) diag.overrides++;
+  return { action: chosen, rawAction, heldByMinHold };
+}
+
+export function recordT1Counterfactual(
+  stockOrder: Intent,
+  stockReason: string,
+  chosenOrder: Intent,
+  task: Task,
+) {
+  diag.stockCalls++;
+  const isStockRelief =
+    task === 'relieve' ||
+    stockReason.toLowerCase().includes('reliev') ||
+    stockReason.toLowerCase().includes('handover');
+  if (isStockRelief) {
+    diag.stockRelief++;
+    if (chosenOrder !== stockOrder) diag.ignoredRelief++;
+  }
+  if (task === 'relieve') {
+    diag.taskRelieve++;
+    if (chosenOrder !== stockOrder) diag.ignoredTaskRelieve++;
+  }
+  if (stockOrder === 'prepare' || stockOrder === 'commit') {
+    diag.stockCharge++;
+    if (chosenOrder !== 'prepare' && chosenOrder !== 'commit') {
+      diag.ignoredCharge++;
+    }
+  }
+  if (stockOrder === 'recover') {
+    diag.stockWithdraw++;
+    if (chosenOrder !== 'recover') {
+      diag.ignoredWithdraw++;
+    }
+  }
+}
+
+export function recordT1Proposal(armyId: number) {
+  if (!diagEnabled) return;
+  diag.ordersProposed[armyId]++;
+}
+
+export function recordT1Accept(armyId: number, locked: boolean, accepted: boolean, executed: boolean) {
+  if (!diagEnabled) return;
+  if (locked) {
+    diag.lockChecks[armyId]++;
+    if (accepted) diag.lockOverrides[armyId]++;
+  }
+  if (accepted) diag.ordersAccepted[armyId]++;
+  if (executed) diag.ordersExecuted[armyId]++;
+}
+
+export function recordT1ExpiryCheck(armyId: number, violated: boolean) {
+  if (!diagEnabled) return;
+  if (violated) diag.expiryViolations[armyId]++;
+}
