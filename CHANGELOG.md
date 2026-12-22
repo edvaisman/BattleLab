@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Try seven decisions across the Ridge, Wooded Valley and Open Steppe. Inspect friendly troops and a delivered report, choose an order, then compare both completed battles and follow actual assignments. Six cases link to the ordinary game. One is a labeled experiment.
+
 - Follow orders from the Mission timeline or Command history. Step around a decision, see the first observed change when known and return to the prior moment. Helium contributed #152.
 - Fixed an early rewind crash, incorrect confirmations and movement credited to a rejected or superseded instruction. Removed abandoned future observations and kept the order list bounded. Narrow screens wrap long explanations and keep the buttons in reach.
 
