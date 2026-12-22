@@ -16,7 +16,13 @@ import {
 } from './field-menu.js';
 
 type Seat = Player | 'once';
-export function matchField(job: Fixture, actor: Council, player: Seat) {
+type Dispatch = ReturnType<typeof dispatch>;
+export function matchField(
+  job: Fixture,
+  actor: Council,
+  player: Seat,
+  observeDispatch?: (tick: number, own: Dispatch, rival: Dispatch) => void,
+) {
   assert(job.rival !== 'self' && ['released', 'rules', 'learn', 'once'].includes(player));
   const team = chooser(job, actor, player === 'once' ? 'released' : player);
   const side = job.seat;
@@ -62,6 +68,7 @@ export function matchField(job: Fixture, actor: Council, player: Seat) {
   const w = new BattleSimulation(setup(job), false, undefined, undefined, policy, () => {
     if (job.id === 'v3_district' && w.tick === 20) return;
     const current = dispatch(w, side);
+    observeDispatch?.(w.tick, current, dispatch(w, side === 0 ? 1 : 0));
     const chain = w.mission!.current.generalDecision!.sides[side].chain!;
     if (!first)
       first = digestState([current.plan, current.focus, current.transfers, current.members, chain.memory]);

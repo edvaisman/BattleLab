@@ -1,0 +1,417 @@
+{
+  "deployed": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+  "start": "a0b9e5ac4433698444b25f6a778aa3e6d0f1c8d4914d7a9403e8e468e7459c77",
+  "fits": {
+    "0-fixed-interval": {
+      "block": 0,
+      "layout": "fixed",
+      "mode": "interval",
+      "sha256": "7bd876c1e64cafd981189dc28d058d6cccc1aae1a7899685f3bd4d0142022f4b",
+      "trace": {
+        "rows": 12,
+        "file": "0-fixed-interval-steps.jsonl.gz",
+        "sha256": "fa62fc28d7bea775eccbcf96445e6db3f435887ccaa875f659303496439a4253"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "0-fixed-interval-commander.jsonl.gz",
+        "sha256": "8596ac89890b898b087f1a0dbda68f1c34dd3df871cc3abb87ac2e0913c44481"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1663,
+        "withoutChoice": 0,
+        "maxError": 4.119507349686913e-06
+      },
+      "proposals": {
+        "rows": 12,
+        "file": "0-fixed-interval-proposals.jsonl.gz",
+        "sha256": "000b76d391e3225bc6295947df7d624acac4aeff967fd0996b7b45655ab65b9e"
+      }
+    },
+    "0-fixed-decision": {
+      "block": 0,
+      "layout": "fixed",
+      "mode": "decision",
+      "sha256": "98691ad017f41c328ac92664351b822639de1acd3460a5520077e810e7e219ce",
+      "trace": {
+        "rows": 12,
+        "file": "0-fixed-decision-steps.jsonl.gz",
+        "sha256": "02356454c42cd4b6cba25710c53da032d0328ff0042accf08d033a0b796235d5"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "0-fixed-decision-commander.jsonl.gz",
+        "sha256": "bd97f1a075bd58a512573c383dbf773ebbd2a3e0568c47d823b6fb1aceaabc15"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1663,
+        "withoutChoice": 0,
+        "maxError": 4.374799986384126e-06
+      },
+      "proposals": {
+        "rows": 12,
+        "file": "0-fixed-decision-proposals.jsonl.gz",
+        "sha256": "4627559d6a15b3924532cfce1ed01790f0e116feb7bf728a0604a80207f2a1a9"
+      }
+    },
+    "0-fixed-terminal": {
+      "block": 0,
+      "layout": "fixed",
+      "mode": "terminal",
+      "sha256": "84169f1f7a6d19879075311a1ca8fc576b77750642bce72e6956310b943e722d",
+      "trace": {
+        "rows": 12,
+        "file": "0-fixed-terminal-steps.jsonl.gz",
+        "sha256": "f04cad7e86ef1fe2f61d3f39fcb3c8e967e0ea8ec40861d36bf33fc429c9b72e"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "0-fixed-terminal-commander.jsonl.gz",
+        "sha256": "fe255e3befd0f280b693766e8a4e7a6b3a0c577e86cccbce681fa2e692e069ad"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1675,
+        "withoutChoice": 0,
+        "maxError": 4.818286908681024e-06
+      },
+      "proposals": {
+        "rows": 12,
+        "file": "0-fixed-terminal-proposals.jsonl.gz",
+        "sha256": "1e591f49776988a05b2a89f4b4ef958df1a4a31b3658ad7871748f3732522181"
+      }
+    },
+    "0-balanced-interval": {
+      "block": 0,
+      "layout": "balanced",
+      "mode": "interval",
+      "sha256": "f8cba65fa6587fefa45e257871aa8fe230f71b4dbfbee4e0badd0e5835742bf8",
+      "trace": {
+        "rows": 12,
+        "file": "0-balanced-interval-steps.jsonl.gz",
+        "sha256": "39abe7912125a77e5512cec9c4171464e6f3260e9d9363027f8f410eaea298ec"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "0-balanced-interval-commander.jsonl.gz",
+        "sha256": "02a5bb9ed98ec7d9361600918d7f61ba4a8b0ddffa66378c10156d36d883cf69"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1420,
+        "withoutChoice": 0,
+        "maxError": 4.737540112653704e-06
+      }
+    },
+    "0-balanced-decision": {
+      "block": 0,
+      "layout": "balanced",
+      "mode": "decision",
+      "sha256": "72d1230c3205c604865600583b08dff59e30dda37fc1b8265d4508ca7aef5940",
+      "trace": {
+        "rows": 12,
+        "file": "0-balanced-decision-steps.jsonl.gz",
+        "sha256": "52c2ba008edd914261be4c35306a83324b95b097b9aeb87591e6d6ba35f81a6d"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "0-balanced-decision-commander.jsonl.gz",
+        "sha256": "f9a3ce76fbdacc16e65638d230a4214c9e438edb68e92b05dad0e0e5094b3a2d"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1418,
+        "withoutChoice": 0,
+        "maxError": 4.3455066507380735e-06
+      }
+    },
+    "0-balanced-terminal": {
+      "block": 0,
+      "layout": "balanced",
+      "mode": "terminal",
+      "sha256": "8bbbd75b483afb80edaf0890284a90187b81dda809c67cad598513b5a1bfe11b",
+      "trace": {
+        "rows": 12,
+        "file": "0-balanced-terminal-steps.jsonl.gz",
+        "sha256": "f0f40f3f7c64b68b247bce99ad31721f174d37df991282522a566f34d0ca0392"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "0-balanced-terminal-commander.jsonl.gz",
+        "sha256": "28fc1cfbb9fda3701edbc5af6937266b3eb3d2eb7699ed8cc187c9154ae2182a"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1440,
+        "withoutChoice": 0,
+        "maxError": 5.369622071871305e-06
+      }
+    },
+    "1-fixed-interval": {
+      "block": 1,
+      "layout": "fixed",
+      "mode": "interval",
+      "sha256": "a6ba63e1a51ff1a140dc14f2fbd21bd9c773c136ff79accb165bdc8994269030",
+      "trace": {
+        "rows": 12,
+        "file": "1-fixed-interval-steps.jsonl.gz",
+        "sha256": "0ba6ffa540eb0abf96c60bd49af17c7a81ef190bbf474829d2d2641c6b2a25f1"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "1-fixed-interval-commander.jsonl.gz",
+        "sha256": "d11ed6010fa62173a3e059fb20d252a0a1832da94797a5614395719583913bd3"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1674,
+        "withoutChoice": 0,
+        "maxError": 4.491331474731908e-06
+      }
+    },
+    "1-fixed-decision": {
+      "block": 1,
+      "layout": "fixed",
+      "mode": "decision",
+      "sha256": "75eecf9c8f342b446491046e5bbef8a9d6e0e2d1b2a46de09fe42a68d42f8636",
+      "trace": {
+        "rows": 12,
+        "file": "1-fixed-decision-steps.jsonl.gz",
+        "sha256": "c1ed108928686736c4ce3b694680a8233788c1360e59be3f0ea0d38825966d6e"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "1-fixed-decision-commander.jsonl.gz",
+        "sha256": "9f6c1ad20d68b0bbe36722895a7c0b626136ef773f6487aaf2a3efafdcbfd6a4"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1666,
+        "withoutChoice": 0,
+        "maxError": 4.441098036989111e-06
+      }
+    },
+    "1-fixed-terminal": {
+      "block": 1,
+      "layout": "fixed",
+      "mode": "terminal",
+      "sha256": "6700d499d9fa3ae34ae4ff7a608b92fb3a41de8a2a3f6fbea685454f5053d2f8",
+      "trace": {
+        "rows": 12,
+        "file": "1-fixed-terminal-steps.jsonl.gz",
+        "sha256": "2cb7f2d2e0c45bd63de5d507951c7c947bb8b2b97b9d939a9ba09db145a63499"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "1-fixed-terminal-commander.jsonl.gz",
+        "sha256": "606640f71195f0395b13a1045c67a28ef619dca13e1250ae1827258d1ac0df23"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1675,
+        "withoutChoice": 0,
+        "maxError": 5.488557036414932e-06
+      }
+    },
+    "1-balanced-interval": {
+      "block": 1,
+      "layout": "balanced",
+      "mode": "interval",
+      "sha256": "899357c1800b2d2520adb6489e45cde839faff67b1bee2a348dab3fb6eafb96e",
+      "trace": {
+        "rows": 12,
+        "file": "1-balanced-interval-steps.jsonl.gz",
+        "sha256": "68419aaeefdd9d516118d9ec12f84b62b9a252a5c7ed50ea6a719b4f920351b2"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "1-balanced-interval-commander.jsonl.gz",
+        "sha256": "af98acb2200f9121592ee2f27e19d8cdc84adab583c2a6132350bd9e1c649de0"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1464,
+        "withoutChoice": 0,
+        "maxError": 4.124235536528964e-06
+      }
+    },
+    "1-balanced-decision": {
+      "block": 1,
+      "layout": "balanced",
+      "mode": "decision",
+      "sha256": "06931bafacc20734fa01d4c3099ef8344127ffb7bd7df86f4452926b4f33c47f",
+      "trace": {
+        "rows": 12,
+        "file": "1-balanced-decision-steps.jsonl.gz",
+        "sha256": "f2c70385b07aef23487ed72b4b35079f74d4d3dea2698345d330a798c83a224e"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "1-balanced-decision-commander.jsonl.gz",
+        "sha256": "251f28887539d2f5d222105c906dd0d91b627da833e970c0018f39742926f690"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1475,
+        "withoutChoice": 0,
+        "maxError": 4.188435694496562e-06
+      }
+    },
+    "1-balanced-terminal": {
+      "block": 1,
+      "layout": "balanced",
+      "mode": "terminal",
+      "sha256": "0dc405fe7ef6bf7b14b76883464f485f22e03c85aac6df20c65cad08360664ae",
+      "trace": {
+        "rows": 12,
+        "file": "1-balanced-terminal-steps.jsonl.gz",
+        "sha256": "5ca6d67834da75f2a38dae1a61e9f4f700da333417333f0e08a9f52768bdebe1"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "1-balanced-terminal-commander.jsonl.gz",
+        "sha256": "ac42825019b7313364b8db8be9cdc0b6b7df19165c1d13a4db00d7a6ee77d539"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1472,
+        "withoutChoice": 0,
+        "maxError": 4.248383737914807e-06
+      }
+    },
+    "2-fixed-interval": {
+      "block": 2,
+      "layout": "fixed",
+      "mode": "interval",
+      "sha256": "4a868ff2a80d33ffdf90823e76fd2e131f367d8532d7be0f2d26a4967be22341",
+      "trace": {
+        "rows": 12,
+        "file": "2-fixed-interval-steps.jsonl.gz",
+        "sha256": "e7b34caaf8a88725651694014b7876198e7025af79733c0313638b09533942eb"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "2-fixed-interval-commander.jsonl.gz",
+        "sha256": "bc645c276edc74b16e9a290fe3cd84ae86b29200380f6bca7ad47fc31e369266"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1623,
+        "withoutChoice": 0,
+        "maxError": 3.8166426631347505e-06
+      }
+    },
+    "2-fixed-decision": {
+      "block": 2,
+      "layout": "fixed",
+      "mode": "decision",
+      "sha256": "c3bab255bd2bd61ca7499f87c328b92cbf0e31fe9bbbd1719dec7d8223ed0f1d",
+      "trace": {
+        "rows": 12,
+        "file": "2-fixed-decision-steps.jsonl.gz",
+        "sha256": "25a6139ddbe73b3a619ccc739b09b629f22c4f13864adf6f7ace21e9a019f5a5"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "2-fixed-decision-commander.jsonl.gz",
+        "sha256": "89b5ad06d69cd0f23aca33478ae7389a93b6b49a7e1f4d09d6f15d02613f6d3c"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1623,
+        "withoutChoice": 0,
+        "maxError": 4.582770888503576e-06
+      }
+    },
+    "2-fixed-terminal": {
+      "block": 2,
+      "layout": "fixed",
+      "mode": "terminal",
+      "sha256": "5518e8ae436ce10d6c8010600f81a3024541b5f7c4030e1d8075b7ed732ba185",
+      "trace": {
+        "rows": 12,
+        "file": "2-fixed-terminal-steps.jsonl.gz",
+        "sha256": "a72bcc7530f9b7fe70f45704dba9cc2321685d702f0d3cbfddbf46f3ee414c7b"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "2-fixed-terminal-commander.jsonl.gz",
+        "sha256": "c991cb2e99d6b3dc713f8d22e3f552b1622c80159e24162a24d3eb6c79fdbf8c"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1625,
+        "withoutChoice": 0,
+        "maxError": 4.626830609533172e-06
+      }
+    },
+    "2-balanced-interval": {
+      "block": 2,
+      "layout": "balanced",
+      "mode": "interval",
+      "sha256": "a676cd69eb36f28fd753e3845feb1d517dcefda35909c73bcffbc83ecf579ffc",
+      "trace": {
+        "rows": 12,
+        "file": "2-balanced-interval-steps.jsonl.gz",
+        "sha256": "c2a50ebdbf314f039a88626732e8a1adc285b86ee7620216f32ffb3e70519ae3"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "2-balanced-interval-commander.jsonl.gz",
+        "sha256": "7669721a011d940ead15ce4d7466c512d13de56626f9496c986c3c0b3ff87ee6"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1465,
+        "withoutChoice": 0,
+        "maxError": 3.5348772076115864e-06
+      }
+    },
+    "2-balanced-decision": {
+      "block": 2,
+      "layout": "balanced",
+      "mode": "decision",
+      "sha256": "86c20bdb26d36968ac8de7396cc62486b04d3038c8bb92d1a3189adb471c6f30",
+      "trace": {
+        "rows": 12,
+        "file": "2-balanced-decision-steps.jsonl.gz",
+        "sha256": "c1a94bd4c74fcd9b0b1a53355482a03e1b9b1b21c3fd8a57ba3448374ce1de64"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "2-balanced-decision-commander.jsonl.gz",
+        "sha256": "0494e7ef71f8d474c59659c0acc7585f5adad58bb33338847889f004ff109196"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1460,
+        "withoutChoice": 0,
+        "maxError": 4.163132324153107e-06
+      }
+    },
+    "2-balanced-terminal": {
+      "block": 2,
+      "layout": "balanced",
+      "mode": "terminal",
+      "sha256": "1d1b71b688d93cee614581bbe928bca4630a1f193dc9180a470ab319cab6def9",
+      "trace": {
+        "rows": 12,
+        "file": "2-balanced-terminal-steps.jsonl.gz",
+        "sha256": "d5b5437deb6a57a6a160fc9c10ed8bed5f8fad4f34cddd3d4c3fce1f777502f1"
+      },
+      "commander": {
+        "rows": 1,
+        "file": "2-balanced-terminal-commander.jsonl.gz",
+        "sha256": "4d78e170713c49044868b404a25bee775a1792b39be4765be015bd993d3fef2b"
+      },
+      "totals": {
+        "games": 192,
+        "decisions": 1476,
+        "withoutChoice": 0,
+        "maxError": 4.05997523189594e-06
+      }
+    }
+  }
+}
