@@ -605,7 +605,7 @@ export function planTactic(
         'Stock exhausted · clear space for the active group',
         a.x,
         emptyQuiverClearZ(w, e.volley, z, a.z, home, zone.radius, {
-          formation: f.id, contributing, zoneZ: zone.z, order: a,
+          formation: f.id, contributing, zoneZ: zone.z, order: a, pressEntryTick: v.pressEntryTick,
         }),
       );
     return choose('join', 'Stock exhausted · remain on assigned ground');

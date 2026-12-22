@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   ARCHER_HOLD_RULES,
+  ARCHER_ONCE_RULES,
+  ARCHER_REPEAT_RULES,
   FIELD_RULES,
   serializeScenario,
   validateScenario,
@@ -19,13 +21,13 @@ import { counters, finish, observe, schedule, startConfig } from '../tools/profi
 vi.hoisted(() => vi.stubEnv('VITE_BATTLELAB_TRIAL', 'archers'));
 const url = 'https://example.test/archer-game.html';
 describe('Archer comparison on the player game path', () => {
-  it('preserves ordinary play and decodes both links for every start in the published comparison', async () => {
+  it('preserves ordinary play and round-trips all four rules across both trial seed sets', async () => {
     expect(recoverySlot(12)).toBe('archer-trial/current-v3-r12');
     expect(recoverySlot(12, 'field')).toBe('field/current-v3-r12');
-    for (const start of schedule().slice(0, 80)) {
+    for (const start of schedule().filter((_, i) => i < 80 || i >= 240)) {
       const game = startConfig(start);
       expect(game.mission!.commandRules).toBe(FIELD_RULES);
-      for (const rule of [FIELD_RULES, ARCHER_HOLD_RULES] as const) {
+      for (const rule of [FIELD_RULES, ARCHER_HOLD_RULES, ARCHER_REPEAT_RULES, ARCHER_ONCE_RULES] as const) {
         game.mission!.commandRules = rule;
         const fresh = (await readLaunch(
           new URL(

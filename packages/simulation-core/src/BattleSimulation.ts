@@ -1,4 +1,5 @@
 import { chainMode } from './v3/chain/types.js';
+import { compatiblePressEntry } from './v3/emptyQuiverClear.js';
 import { compatibleCommand } from './v3/chain/checkpoint.js';
 import { compatibleState } from './v3/neural/controller.js';
 import { GENERAL_INITIAL_REVIEW } from './v3/armyGeneral.js';
@@ -394,6 +395,8 @@ export class BattleSimulation {
       const mem = snap.mission.generalDecision?.sides[team];
       const mode = this.mission.spec.generals?.[team];
       const own = this.formations.filter((f) => f.armyId === team).map((f) => f.index);
+      if (!own.every((i) => compatiblePressEntry(snap.mission!.groups[i], this.mission!.spec.commandRules, snap.tick)))
+        throw Error('Incompatible archer order checkpoint');
       const compatible = chainMode(mode)
         ? compatibleCommand(mode, mem, own, snap.mission, snap.tick, this.formations)
         : !mem?.chain && !chainMode(mem?.mode) && own.every((i) => {

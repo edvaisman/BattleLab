@@ -65,6 +65,8 @@ export interface Maneuver {
   contact: { x: number; z: number };
 }
 export interface FieldGroup {
+  /** Issue tick of the current push once fulfilled. Only present in the single-push trial. */
+  pressEntryTick?: number;
   /** Last six-second interval. Absent in legacy rules and before the first sample. */
   movementReview?: import('./movementReview.js').MovementReview;
   maneuver: Maneuver | null;

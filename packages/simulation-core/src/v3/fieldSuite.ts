@@ -1,4 +1,4 @@
-import { ARCHER_HOLD_RULES, FIELD_RULES, usesFieldTactics } from '@battlelab/scenario-schema';
+import { isArcherTrial, FIELD_RULES, usesFieldTactics } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 
 const features = [
@@ -28,7 +28,7 @@ export function fieldEnabled(w: StudyWorld, feature: Feature): boolean {
 // The combined offline suite follows the updated c85244d experiment.
 export function protectCrossings(w: StudyWorld) {
   const rules = w.scenario.mission?.commandRules;
-  return rules === FIELD_RULES || rules === ARCHER_HOLD_RULES || w[study]?.protectCrossings === true;
+  return rules === FIELD_RULES || isArcherTrial(rules) || w[study]?.protectCrossings === true;
 }
 
 export function enableForStudy(w: StudyWorld, feature: Feature | 'protectCrossings') {

@@ -287,7 +287,10 @@ export function readArcherOrderFacts(
     : !g.released
       ? 'In reserve'
       : 'No active commander order';
-  const orderedDetail = issuer ? `${action} · tick ${o.tick}` : !f.aliveCount ? 'Out of play' : '';
+  const completed = v.pressEntryTick !== undefined && v.pressEntryTick === o.tick;
+  const orderedDetail = issuer
+    ? `${action} · tick ${o.tick}${completed ? ' · Push completed' : ''}`
+    : !f.aliveCount ? 'Out of play' : '';
 
   return {
     formationId: f.id,
