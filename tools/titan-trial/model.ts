@@ -11,6 +11,9 @@ import type { Bundle } from '../../packages/simulation-core/src/v3/chain/network
 
 export const source = 'benchmarks/v3/titan-trial/source/';
 export const pins = {
+  clean00: '12d6ac378305d1d66fa8df96bcd8fe066cd018245fd503cfd654e7041b05593f',
+  clean05: '5e9e1f85988ef067d677ceab0b96a9f10a0980bd554036f1272e1b48ac996a2b',
+  clean10: '8260d5aeafead14cf25437e112f642a869d78def20a51aae084ba133c090d3e0',
   recurrent: 'fc70f1a9808b6e4a66a0904dafd9184bbb1c4e938b77ee64bc9e872f01eaad6d',
   wave2: '2935860556588d5fe58152e2cd57f03e8c232430a46bd2e700119668626230f4',
   titan: '69f58e5d5f30ccec4b7090bf932fcf083f8542e14edef8a45625ad2e91e72da9',

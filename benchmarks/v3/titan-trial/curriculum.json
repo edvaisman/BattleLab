@@ -1,0 +1,774 @@
+{
+  "clean05": {
+    "overall": {
+      "games": 42,
+      "wins": 25,
+      "draws": 0,
+      "seatWins": [
+        16,
+        9
+      ],
+      "gained": 2,
+      "lost": 1,
+      "changedGeneral": 24,
+      "changedWork": 26,
+      "telemetry": {
+        "decisions": 504,
+        "decisionsMulti": 504,
+        "pressAvail": 488,
+        "pressChosen": 0,
+        "protectAvail": 421,
+        "protectChosen": 243,
+        "transferAvail": 45,
+        "transferChosen": 29
+      },
+      "moves": {
+        "reserve": {
+          "offered": 45,
+          "chosen": 29,
+          "units": 29
+        },
+        "return": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        },
+        "active": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        },
+        "same": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        }
+      }
+    },
+    "fields": {
+      "neon_north_market_peer_40v40": {
+        "games": 14,
+        "wins": 6,
+        "draws": 0,
+        "seatWins": [
+          3,
+          3
+        ],
+        "gained": 2,
+        "lost": 1,
+        "changedGeneral": 7,
+        "changedWork": 7,
+        "telemetry": {
+          "decisions": 114,
+          "decisionsMulti": 114,
+          "pressAvail": 101,
+          "pressChosen": 0,
+          "protectAvail": 101,
+          "protectChosen": 62,
+          "transferAvail": 27,
+          "transferChosen": 14
+        },
+        "moves": {
+          "reserve": {
+            "offered": 27,
+            "chosen": 14,
+            "units": 14
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      },
+      "neon_salt_plain_standard": {
+        "games": 14,
+        "wins": 12,
+        "draws": 0,
+        "seatWins": [
+          6,
+          6
+        ],
+        "gained": 0,
+        "lost": 0,
+        "changedGeneral": 9,
+        "changedWork": 10,
+        "telemetry": {
+          "decisions": 151,
+          "decisionsMulti": 151,
+          "pressAvail": 148,
+          "pressChosen": 0,
+          "protectAvail": 148,
+          "protectChosen": 90,
+          "transferAvail": 9,
+          "transferChosen": 9
+        },
+        "moves": {
+          "reserve": {
+            "offered": 9,
+            "chosen": 9,
+            "units": 9
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      },
+      "v3_banner_250": {
+        "games": 14,
+        "wins": 7,
+        "draws": 0,
+        "seatWins": [
+          7,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "changedGeneral": 8,
+        "changedWork": 9,
+        "telemetry": {
+          "decisions": 239,
+          "decisionsMulti": 239,
+          "pressAvail": 239,
+          "pressChosen": 0,
+          "protectAvail": 172,
+          "protectChosen": 91,
+          "transferAvail": 9,
+          "transferChosen": 6
+        },
+        "moves": {
+          "reserve": {
+            "offered": 9,
+            "chosen": 6,
+            "units": 6
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      }
+    },
+    "opponents": {
+      "fair": 2,
+      "daring-v1": 4,
+      "disciplined-v1": 4,
+      "balanced-v1": 4,
+      "economical-v1": 4,
+      "maneuvering-v1": 4,
+      "neural-v2": 3
+    }
+  },
+  "clean00": {
+    "overall": {
+      "games": 42,
+      "wins": 24,
+      "draws": 0,
+      "seatWins": [
+        16,
+        8
+      ],
+      "gained": 0,
+      "lost": 0,
+      "changedGeneral": 0,
+      "changedWork": 0,
+      "telemetry": {
+        "decisions": 462,
+        "decisionsMulti": 462,
+        "pressAvail": 437,
+        "pressChosen": 4,
+        "protectAvail": 384,
+        "protectChosen": 268,
+        "transferAvail": 49,
+        "transferChosen": 17
+      },
+      "moves": {
+        "reserve": {
+          "offered": 49,
+          "chosen": 17,
+          "units": 17
+        },
+        "return": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        },
+        "active": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        },
+        "same": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        }
+      }
+    },
+    "fields": {
+      "neon_north_market_peer_40v40": {
+        "games": 14,
+        "wins": 5,
+        "draws": 0,
+        "seatWins": [
+          3,
+          2
+        ],
+        "gained": 0,
+        "lost": 0,
+        "changedGeneral": 0,
+        "changedWork": 0,
+        "telemetry": {
+          "decisions": 112,
+          "decisionsMulti": 112,
+          "pressAvail": 99,
+          "pressChosen": 0,
+          "protectAvail": 99,
+          "protectChosen": 70,
+          "transferAvail": 27,
+          "transferChosen": 7
+        },
+        "moves": {
+          "reserve": {
+            "offered": 27,
+            "chosen": 7,
+            "units": 7
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      },
+      "neon_salt_plain_standard": {
+        "games": 14,
+        "wins": 12,
+        "draws": 0,
+        "seatWins": [
+          6,
+          6
+        ],
+        "gained": 0,
+        "lost": 0,
+        "changedGeneral": 0,
+        "changedWork": 0,
+        "telemetry": {
+          "decisions": 140,
+          "decisionsMulti": 140,
+          "pressAvail": 136,
+          "pressChosen": 0,
+          "protectAvail": 136,
+          "protectChosen": 100,
+          "transferAvail": 6,
+          "transferChosen": 6
+        },
+        "moves": {
+          "reserve": {
+            "offered": 6,
+            "chosen": 6,
+            "units": 6
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      },
+      "v3_banner_250": {
+        "games": 14,
+        "wins": 7,
+        "draws": 0,
+        "seatWins": [
+          7,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "changedGeneral": 0,
+        "changedWork": 0,
+        "telemetry": {
+          "decisions": 210,
+          "decisionsMulti": 210,
+          "pressAvail": 202,
+          "pressChosen": 4,
+          "protectAvail": 149,
+          "protectChosen": 98,
+          "transferAvail": 16,
+          "transferChosen": 4
+        },
+        "moves": {
+          "reserve": {
+            "offered": 16,
+            "chosen": 4,
+            "units": 4
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      }
+    },
+    "opponents": {
+      "fair": 3,
+      "daring-v1": 4,
+      "disciplined-v1": 3,
+      "balanced-v1": 4,
+      "economical-v1": 3,
+      "maneuvering-v1": 4,
+      "neural-v2": 3
+    }
+  },
+  "clean10": {
+    "overall": {
+      "games": 42,
+      "wins": 28,
+      "draws": 1,
+      "seatWins": [
+        18,
+        10
+      ],
+      "gained": 6,
+      "lost": 1,
+      "changedGeneral": 36,
+      "changedWork": 36,
+      "telemetry": {
+        "decisions": 541,
+        "decisionsMulti": 541,
+        "pressAvail": 520,
+        "pressChosen": 0,
+        "protectAvail": 453,
+        "protectChosen": 220,
+        "transferAvail": 42,
+        "transferChosen": 26
+      },
+      "moves": {
+        "reserve": {
+          "offered": 42,
+          "chosen": 26,
+          "units": 26
+        },
+        "return": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        },
+        "active": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        },
+        "same": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        }
+      }
+    },
+    "fields": {
+      "neon_north_market_peer_40v40": {
+        "games": 14,
+        "wins": 9,
+        "draws": 0,
+        "seatWins": [
+          5,
+          4
+        ],
+        "gained": 5,
+        "lost": 1,
+        "changedGeneral": 14,
+        "changedWork": 14,
+        "telemetry": {
+          "decisions": 156,
+          "decisionsMulti": 156,
+          "pressAvail": 138,
+          "pressChosen": 0,
+          "protectAvail": 138,
+          "protectChosen": 68,
+          "transferAvail": 34,
+          "transferChosen": 18
+        },
+        "moves": {
+          "reserve": {
+            "offered": 34,
+            "chosen": 18,
+            "units": 18
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      },
+      "neon_salt_plain_standard": {
+        "games": 14,
+        "wins": 12,
+        "draws": 1,
+        "seatWins": [
+          6,
+          6
+        ],
+        "gained": 1,
+        "lost": 0,
+        "changedGeneral": 11,
+        "changedWork": 11,
+        "telemetry": {
+          "decisions": 145,
+          "decisionsMulti": 145,
+          "pressAvail": 142,
+          "pressChosen": 0,
+          "protectAvail": 142,
+          "protectChosen": 84,
+          "transferAvail": 8,
+          "transferChosen": 8
+        },
+        "moves": {
+          "reserve": {
+            "offered": 8,
+            "chosen": 8,
+            "units": 8
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      },
+      "v3_banner_250": {
+        "games": 14,
+        "wins": 7,
+        "draws": 0,
+        "seatWins": [
+          7,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "changedGeneral": 11,
+        "changedWork": 11,
+        "telemetry": {
+          "decisions": 240,
+          "decisionsMulti": 240,
+          "pressAvail": 240,
+          "pressChosen": 0,
+          "protectAvail": 173,
+          "protectChosen": 68,
+          "transferAvail": 0,
+          "transferChosen": 0
+        },
+        "moves": {
+          "reserve": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      }
+    },
+    "opponents": {
+      "fair": 2,
+      "daring-v1": 5,
+      "disciplined-v1": 5,
+      "balanced-v1": 4,
+      "economical-v1": 5,
+      "maneuvering-v1": 4,
+      "neural-v2": 3
+    }
+  },
+  "released": {
+    "overall": {
+      "games": 42,
+      "wins": 30,
+      "draws": 0,
+      "seatWins": [
+        18,
+        12
+      ],
+      "gained": 6,
+      "lost": 0,
+      "changedGeneral": 42,
+      "changedWork": 42,
+      "telemetry": {
+        "decisions": 466,
+        "decisionsMulti": 466,
+        "pressAvail": 463,
+        "pressChosen": 23,
+        "protectAvail": 442,
+        "protectChosen": 428,
+        "transferAvail": 18,
+        "transferChosen": 15
+      },
+      "moves": {
+        "reserve": {
+          "offered": 18,
+          "chosen": 15,
+          "units": 15
+        },
+        "return": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        },
+        "active": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        },
+        "same": {
+          "offered": 0,
+          "chosen": 0,
+          "units": 0
+        }
+      }
+    },
+    "fields": {
+      "neon_north_market_peer_40v40": {
+        "games": 14,
+        "wins": 10,
+        "draws": 0,
+        "seatWins": [
+          5,
+          5
+        ],
+        "gained": 5,
+        "lost": 0,
+        "changedGeneral": 14,
+        "changedWork": 14,
+        "telemetry": {
+          "decisions": 147,
+          "decisionsMulti": 147,
+          "pressAvail": 147,
+          "pressChosen": 0,
+          "protectAvail": 147,
+          "protectChosen": 133,
+          "transferAvail": 14,
+          "transferChosen": 14
+        },
+        "moves": {
+          "reserve": {
+            "offered": 14,
+            "chosen": 14,
+            "units": 14
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      },
+      "neon_salt_plain_standard": {
+        "games": 14,
+        "wins": 13,
+        "draws": 0,
+        "seatWins": [
+          6,
+          7
+        ],
+        "gained": 1,
+        "lost": 0,
+        "changedGeneral": 14,
+        "changedWork": 14,
+        "telemetry": {
+          "decisions": 143,
+          "decisionsMulti": 143,
+          "pressAvail": 143,
+          "pressChosen": 0,
+          "protectAvail": 143,
+          "protectChosen": 143,
+          "transferAvail": 0,
+          "transferChosen": 0
+        },
+        "moves": {
+          "reserve": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      },
+      "v3_banner_250": {
+        "games": 14,
+        "wins": 7,
+        "draws": 0,
+        "seatWins": [
+          7,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "changedGeneral": 14,
+        "changedWork": 14,
+        "telemetry": {
+          "decisions": 176,
+          "decisionsMulti": 176,
+          "pressAvail": 173,
+          "pressChosen": 23,
+          "protectAvail": 152,
+          "protectChosen": 152,
+          "transferAvail": 4,
+          "transferChosen": 1
+        },
+        "moves": {
+          "reserve": {
+            "offered": 4,
+            "chosen": 1,
+            "units": 1
+          },
+          "return": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "active": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          },
+          "same": {
+            "offered": 0,
+            "chosen": 0,
+            "units": 0
+          }
+        }
+      }
+    },
+    "opponents": {
+      "fair": 4,
+      "daring-v1": 5,
+      "disciplined-v1": 4,
+      "balanced-v1": 5,
+      "economical-v1": 4,
+      "maneuvering-v1": 5,
+      "neural-v2": 3
+    }
+  }
+}
