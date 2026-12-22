@@ -136,6 +136,14 @@ export class Launcher {
       link.style.cssText = 'display:block;color:#edc988;font-size:13px;padding:6px 0;text-underline-offset:3px';
       node('rule').after(link);
     }
+    if (import.meta.env?.VITE_DECISIONS === '1') {
+      const link = document.createElement('a');
+      link.id = 'launch-challenge';
+      link.href = './challenge.html';
+      link.textContent = 'Try the command challenge';
+      link.style.cssText = 'display:block;color:#edc988;font-size:13px;padding:6px 0;text-underline-offset:3px';
+      node('rule').after(link);
+    }
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;
     const list = fieldRelease

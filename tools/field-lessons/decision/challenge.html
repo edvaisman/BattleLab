@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101918" />
+    <title>Command challenge · BattleLab</title>
+    <link rel="stylesheet" href="./orders-v1/challenge.css" />
+    <script type="module" src="./orders-v1/challenge.mjs"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap">
+        <a class="brand" href="./?setup" aria-label="BattleLab setup">
+          <svg aria-hidden="true" viewBox="0 0 32 34" width="26" height="28">
+            <path d="M2 3h28v16L16 32 2 19Z" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M7 11l9-4 9 4v4l-9-4-9 4Zm0 7 9-4 9 4-9 8Z" fill="currentColor" /></svg
+          >BattleLab
+        </a>
+        <span class="section">Command challenge</span>
+        <a class="back" href="./?setup"><span aria-hidden="true">←</span> Battle setup</a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <header>
+        <div>
+          <p class="over" id="kicker"></p>
+          <h1 id="headline" tabindex="-1">Command challenge</h1>
+        </div>
+        <div class="progress">
+          <label for="case" id="progress">Choose a battle</label>
+          <select id="case" aria-label="Choose a decision"></select>
+        </div>
+      </header>
+      <noscript>Turn on JavaScript to try a decision.</noscript>
+      <div id="status" role="status">Receiving field reports…</div>
+      <button type="button" id="retry" hidden>Try again</button>
+      <section id="briefing" class="layout" hidden aria-label="Orders">
+        <div class="board">
+          <div class="ribbon">
+            <span class="tag" id="yourColor"></span><strong>Field report</strong>
+            <span id="clock"></span>
+          </div>
+          <div class="position">
+            <canvas
+              id="intel"
+              role="img"
+              aria-label="Friendly formations and the last reported contact"
+            ></canvas>
+            <span class="north" aria-hidden="true">↑ N</span>
+          </div>
+          <div class="intelKey">
+            <span><i class="ours"></i>Yours</span><span><i class="seen"></i>Last sighting</span
+            ><span><i class="zone"></i>Objective</span>
+          </div>
+          <div class="data" id="intelData"></div>
+          <label class="follow" id="checkLine">Inspect
+            <select id="inspect" aria-label="Choose a friendly formation"></select>
+          </label>
+          <div id="readout" aria-live="polite" hidden></div>
+        </div>
+        <div class="brief">
+          <p class="over" id="role"></p>
+          <h2 id="prompt"></h2>
+          <p id="signal"></p>
+          <div id="options" role="group" aria-label="Choose an order">
+            <button type="button" class="choice">
+              <span class="ordinal">A</span><span><strong></strong><small></small></span
+              ><span aria-hidden="true" class="arrow">→</span>
+            </button>
+            <button type="button" class="choice">
+              <span class="ordinal">B</span><span><strong></strong><small></small></span
+              ><span aria-hidden="true" class="arrow">→</span>
+            </button>
+          </div>
+          <p class="hint" id="hint"></p>
+          <details>
+            <summary>What counts as a win?</summary>
+            <p>
+              Control the circle for a total of 120 seconds. Losing control pauses your clock. If neither army
+              reaches 120, the higher total wins when time runs out. An army can also win by driving the other
+              off the field.
+            </p>
+            <p>
+              Choose one of two legal orders. You see friendly formations, public scores and any report that
+              has reached your command. The rest of the field appears after your choice.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="reveal" hidden aria-label="After the order">
+        <div class="resultTitle">
+          <h2 id="result" tabindex="-1"></h2>
+          <button type="button" id="next" class="next">Next decision →</button>
+        </div>
+        <div class="layout">
+          <div class="board">
+            <div id="paths" role="group" aria-label="Which recording to show">
+              <button type="button" aria-pressed="true"><small>Your order</small><strong></strong></button>
+              <button type="button" aria-pressed="false"><small>Other order</small><strong></strong></button>
+            </div>
+            <div class="position">
+              <canvas role="img" id="battle" aria-label="Both armies after your order"></canvas>
+              <span class="stamp" id="elapsed"></span>
+              <span id="finished" hidden></span>
+            </div>
+            <div class="transport">
+              <button type="button" id="play">Play</button>
+              <input type="range" id="scrub" aria-label="Replay time" min="0" value="0" step="1" />
+              <button type="button" id="speed" aria-label="Change replay speed">8×</button>
+            </div>
+            <div role="group" id="moments" aria-label="Jump to an event"></div>
+            <div id="scoreNow"></div>
+            <label class="follow"
+              >Track
+              <select id="unit" aria-label="Formation to highlight"></select>
+            </label>
+            <div id="movement"></div>
+            <details id="dispatch">
+              <summary id="reviewTime">Latest orders</summary>
+              <div id="issued"></div>
+              <p>Tap a formation to follow it. These are accepted orders. Troops can still be delayed, forced back, or given a new goal.</p>
+            </details>
+          </div>
+          <div class="debrief">
+            <h3>How they finished</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Order</th>
+                  <th scope="col">Control <span>(s)</span></th>
+                  <th scope="col">Your losses</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <p class="caption">
+              Final control time, yours first. Losses count deaths. Withdrawals are separate.
+            </p>
+            <p class="over">What changed</p>
+            <p id="story"></p>
+            <p id="trade"></p>
+            <details>
+              <summary>What the AI chose</summary>
+              <p id="original"></p>
+              <p id="proof"></p>
+            </details>
+            <div class="actions">
+              <a id="live" hidden>Play the original from the start →</a>
+              <button type="button" id="again">Choose again</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="next lower" id="lower"></button>
+      </section>
+      <section id="recap" hidden>
+        <h2 tabindex="-1">Your first orders</h2>
+        <p id="summary"></p>
+        <div id="picks"></div>
+        <div class="actions">
+          <button id="restart" class="next" type="button">Try another round</button
+          ><a href="./orders.html">Compare commander orders →</a>
+        </div>
+      </section>
+      <footer>
+        <span>Recorded battles · 1,500 people per army</span
+        ><a href="./orders.html">One order, two battles →</a>
+      </footer>
+    </main>
+  </body>
+</html>

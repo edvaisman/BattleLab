@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Seven orders to try · 22 December 2026
+
+Open **Try the command challenge** in the owner playtest or go to `challenge.html`. Pick a General's directive or a field commander's response, then compare both endings. Follow a formation from an accepted order to its movement. **Play the original** starts the ordinary game for six challenges. The late switch at 3:01 is an explicitly recorded experiment.
+
+On Ridge 51300001 the right outriders' report reached Indigo at 0:45. Pressing at 0:46 sent Reserve Wardens to sweep with Right Spears. At 1:21 Daring used its right outriders in place of two orders on its left. The advance won by 5.05 seconds of control and cost 14 extra lives. On Ridge 51300000 the same directive lost a winning battle. These selected examples cannot establish an advantage for aggression or justify promoting new weights.
+
+[Capture, validation, browser checks and packaging](tools/field-lessons/decision/README.md) build on #153. Use the three private flags for the challenge, orders and archers. Preserve the earlier viewers. Gemini Neon provided the search and maneuver investigations. Astra repeated the interventions with the player menus and isolated one late directive. The live engine and its two neural policies are unchanged.
+
 ## Follow an order into battle · 22 December 2026
 
 In the V3 playtest choose **Market District**, **Trained pair** on one side, and start the game. Send a player order under **Command**. After a few seconds, open **Mission → After-action timeline** or **Command → Review orders**. Choose the order, step before and after it, jump to an observed change when one is available and return to your starting time. Only **Branch here** or a new instruction from history should change the battle. The inspection controls preserve your selected group and the recorded commands.

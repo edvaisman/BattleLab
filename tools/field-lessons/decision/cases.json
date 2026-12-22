@@ -1,0 +1,42 @@
+[
+  {
+    "key": "flank",
+    "id": "v3_contested_ridge",
+    "seed": 51300001,
+    "rival": "daring-v1",
+    "seat": 1,
+    "tick": 920,
+    "protect": "f89da4275fb69563",
+    "advance": "dab7e44b59dfbe34"
+  },
+  {
+    "key": "valley46",
+    "id": "v4_wooded_valley",
+    "seed": 51300002,
+    "rival": "disciplined-v1",
+    "seat": 0,
+    "tick": 920,
+    "protect": "dfb8f00ee1f56ca0",
+    "advance": "29f08d3b9513073f"
+  },
+  {
+    "key": "gap",
+    "id": "v3_contested_ridge",
+    "seed": 51300000,
+    "rival": "balanced-v1",
+    "seat": 0,
+    "tick": 920,
+    "protect": "ec9eb217327decc5",
+    "advance": "17e09b7a446959ae"
+  },
+  {
+    "key": "steppe",
+    "id": "v4_open_steppe",
+    "seed": 51300004,
+    "rival": "daring-v1",
+    "seat": 0,
+    "tick": 920,
+    "protect": "67aa0b53b4a561cd",
+    "advance": "044d928b662fdd1c"
+  }
+]
