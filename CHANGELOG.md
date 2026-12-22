@@ -4,6 +4,9 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Select several friendly formations before Go, then move or rotate them together. Undo restores the whole selection in one step. Helium implemented the deployment controls and the live archer inspector in #145 and #146.
+- [Compare one push with repeated pushes](benchmarks/v3/profiles/archer-study/neon/README.md) in 160 matched starts from Gemini Neon. The optional one-push trial remembers a completed order across reloads. Standard play keeps the existing rules.
+
 - Add a [playable comparison](benchmarks/v3/profiles/archer-study/evening.md) for foot archers ordered to clear space after spending their arrows. [Trace the Ridge reversal](benchmarks/v3/profiles/archer-study/ridge.md) through all four formations, replay the advance at 296 seconds, and test whether they take ground when ordered. The comparison uses its own save slot. Standard games and existing replays keep their rules.
 - Add The Wooded Valley and The Open Steppe. Each starts two equal 1,500-person armies, including reserves. Watch the command map, move into 3D or take command of either side.
 - Carry Gemini’s moving shield lines, close combat decisions, reserve relief, cavalry recovery and flank turns through the regular command chain. Keep retreating shields on the bridge in `profiles-v8`. Store the rule version with each new game so earlier games replay as originally played.
