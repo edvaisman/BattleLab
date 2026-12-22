@@ -2,6 +2,7 @@ import { addProfiles, setGenerals } from './profileSetup.js';
 import {
   ArcherOrderTracker,
   chainLabel,
+  mapOrder,
   readArcherOrderFacts,
   renderTree,
   sectorName,
@@ -551,8 +552,16 @@ export class MissionPanel {
     node('group-setup').hidden = on;
     el<HTMLButtonElement>('mission-clone').disabled = on;
   }
+  mapOrders(index: number) {
+    if (!this.sim) return '';
+    return mapOrder(this.sim, index, this.hooks.controlledSide(), this.archerTracker);
+  }
+  clearObservedMotion() {
+    this.archerTracker.clear();
+  }
   setSelection(index: number) {
     if (index === this.selected) return;
+    this.clearObservedMotion();
     this.selected = index;
     this.confirmed = false;
     if (this.sim?.mission) this.fillGroup();
@@ -600,7 +609,10 @@ export class MissionPanel {
   tick(refresh = false) {
     const w = this.sim;
     if (!w?.mission) return;
-    this.archerTracker.observe(w, this.selected);
+    const observedSide = this.hooks.controlledSide();
+    if (observedSide === null || observedSide === w.formations[this.selected]?.armyId)
+      this.archerTracker.observe(w, this.selected);
+    else this.clearObservedMotion();
     if (this.pendingFocus?.tick === w.tick) {
       const { index } = this.pendingFocus;
       this.pendingFocus = undefined;

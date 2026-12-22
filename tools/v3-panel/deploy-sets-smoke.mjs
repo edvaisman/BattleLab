@@ -2,7 +2,6 @@
 // Exercises real visible controls, touch/mouse gestures, cancellation negative controls,
 // atomic undo/redo, Go launch, tick advancement, portable JSON export, and SetupShelf reload.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
 import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
 
@@ -121,6 +120,8 @@ async function runMode(browser, local) {
       await p.mouse.down();
       await p.mouse.move(to.x, to.y, { steps: 3 });
       await p.keyboard.press('Escape');
+      // Escape cancels the edit. Finish the physical gesture before the next drag.
+      await p.mouse.up();
       assert.equal(await pos(), initialPivot);
       assert.match(await status(), /Move cancelled/);
       await p.mouse.move(from.x, from.y);
@@ -161,7 +162,8 @@ async function runMode(browser, local) {
     await tap(p, '#deploy-apply');
     await tap(p, '#launch-go');
     await waitTicks(p, 45);
-    await tap(p, '#mission-open');
+    // The field build opens on the live map. Use its visible inspector on that path.
+    await tap(p, (await p.locator('#live-map-dialog[open]').isVisible()) ? '#live-map-inspect' : '#mission-open');
     await p.waitForSelector('#mission-panel[open]');
     assert.equal(await p.textContent('#perf-backend'), local ? 'Local' : 'Worker');
     const played = await exportSetup(p);
@@ -189,13 +191,10 @@ async function runMode(browser, local) {
 
 try {
   const useWebkit = process.argv.includes('--webkit');
-  const browsers = useWebkit ? [chromium, webkit] : [chromium];
+  const browsers = process.argv.includes('--webkit-only') ? [webkit] : useWebkit ? [chromium, webkit] : [chromium];
   for (const engine of browsers) {
-    const defaultExec = engine.executablePath();
     const executablePath =
-      engine === chromium && !existsSync(defaultExec) && process.env.CHROME_EXECUTABLE
-        ? process.env.CHROME_EXECUTABLE
-        : undefined;
+      engine === chromium ? process.env.CHROME_EXECUTABLE || process.env.CHROMIUM_PATH : process.env.WEBKIT_PATH;
     const browser = await engine.launch({
       ...(executablePath ? { executablePath } : {}),
       args: engine === chromium ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [],

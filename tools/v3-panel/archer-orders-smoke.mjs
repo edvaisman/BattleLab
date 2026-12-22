@@ -1,9 +1,9 @@
 // Production-app Playwright smoke for Issue #144 (archer commander order vs actual execution).
-// Launches Ridge 18100000 (Disciplined vs Balanced, protected, side0_4) on desktop (1280x800)
+// Launches Ridge 18100000 (Disciplined vs Balanced, all three variants, side0_4) on desktop (1280x800)
 // and narrow phone (390x844, 320x600), verifies separated #live-map-orders and #m-archer-status
 // wording, checks non-archer hiding and zero overflow, and captures visual evidence.
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
 
@@ -39,8 +39,13 @@ async function runViewport(browser, name, viewport, local) {
   const tag = `${browser.browserType().name()}-${name}`;
 
   try {
-    await page.goto(baseUrl + ridgeQuery + (local ? '&local' : ''));
+    const rule = viewport.width === 390 ? 'repeat' : local ? 'once' : 'hold';
+    const query = rule === 'hold' ? ridgeQuery : ridgeQuery.replace('archers-v1', 'archers-' + rule + '-v1');
+    await page.goto(baseUrl + query + (local ? '&local' : ''));
     await page.waitForSelector('#live-map-dialog[open] #live-map-play', { timeout: 45000 });
+    assert.equal(await page.textContent('#live-map-title'), {
+      once: 'One push', repeat: 'Repeat push', hold: 'Hold back',
+    }[rule]);
     await page.locator('#live-map-play').click();
     await page.waitForFunction(() => document.querySelector('#rewind-slider')?.valueAsNumber >= 40, undefined, {
       timeout: 45000,
@@ -120,13 +125,10 @@ async function runViewport(browser, name, viewport, local) {
 
 try {
   const useWebkit = process.argv.includes('--webkit');
-  const browsers = useWebkit ? [chromium, webkit] : [chromium];
+  const browsers = process.argv.includes('--webkit-only') ? [webkit] : useWebkit ? [chromium, webkit] : [chromium];
   for (const engine of browsers) {
-    const defaultExec = engine.executablePath();
     const executablePath =
-      engine === chromium && !existsSync(defaultExec) && process.env.CHROME_EXECUTABLE
-        ? process.env.CHROME_EXECUTABLE
-        : undefined;
+      engine === chromium ? process.env.CHROME_EXECUTABLE || process.env.CHROMIUM_PATH : process.env.WEBKIT_PATH;
     const browser = await engine.launch({
       ...(executablePath ? { executablePath } : {}),
       args: engine === chromium ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [],
