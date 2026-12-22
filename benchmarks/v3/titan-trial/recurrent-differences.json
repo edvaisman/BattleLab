@@ -1,0 +1,247 @@
+[
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "seat": 0,
+    "fields": {
+      "ticks": {
+        "reported": 4288,
+        "observed": 6793
+      },
+      "stats": {
+        "reported": {
+          "calls": 3273,
+          "overrides": 200,
+          "illegalAvoided": 756
+        },
+        "observed": {
+          "calls": 4692,
+          "illegalAvoided": 1383,
+          "overrides": 240
+        }
+      },
+      "alive": {
+        "reported": [
+          779,
+          606
+        ],
+        "observed": [
+          475,
+          469
+        ]
+      },
+      "control": {
+        "reported": [
+          2400,
+          199
+        ],
+        "observed": [
+          2400,
+          1418
+        ]
+      },
+      "flips": {
+        "reported": [
+          61,
+          39
+        ],
+        "observed": [
+          56,
+          73
+        ]
+      }
+    }
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "seat": 1,
+    "fields": {
+      "ticks": {
+        "reported": 4360,
+        "observed": 4804
+      },
+      "stats": {
+        "reported": {
+          "calls": 3482,
+          "overrides": 223,
+          "illegalAvoided": 858
+        },
+        "observed": {
+          "calls": 3877,
+          "illegalAvoided": 1029,
+          "overrides": 233
+        }
+      },
+      "alive": {
+        "reported": [
+          567,
+          807
+        ],
+        "observed": [
+          525,
+          770
+        ]
+      },
+      "control": {
+        "reported": [
+          345,
+          2400
+        ],
+        "observed": [
+          352,
+          2400
+        ]
+      },
+      "flips": {
+        "reported": [
+          33,
+          54
+        ],
+        "observed": [
+          32,
+          94
+        ]
+      }
+    }
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000001,
+    "seat": 0,
+    "fields": {
+      "winner": {
+        "reported": 0,
+        "observed": 1
+      },
+      "ticks": {
+        "reported": 5495,
+        "observed": 8400
+      },
+      "stats": {
+        "reported": {
+          "calls": 4155,
+          "overrides": 249,
+          "illegalAvoided": 1119
+        },
+        "observed": {
+          "calls": 5848,
+          "illegalAvoided": 1688,
+          "overrides": 246
+        }
+      },
+      "alive": {
+        "reported": [
+          719,
+          568
+        ],
+        "observed": [
+          407,
+          382
+        ]
+      },
+      "control": {
+        "reported": [
+          2400,
+          227
+        ],
+        "observed": [
+          1816,
+          2276
+        ]
+      },
+      "flips": {
+        "reported": [
+          69,
+          48
+        ],
+        "observed": [
+          63,
+          137
+        ]
+      }
+    }
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000001,
+    "seat": 1,
+    "fields": {
+      "ticks": {
+        "reported": 3917,
+        "observed": 4468
+      },
+      "stats": {
+        "reported": {
+          "calls": 3040,
+          "overrides": 148,
+          "illegalAvoided": 731
+        },
+        "observed": {
+          "calls": 3520,
+          "illegalAvoided": 660,
+          "overrides": 230
+        }
+      },
+      "alive": {
+        "reported": [
+          666,
+          838
+        ],
+        "observed": [
+          530,
+          771
+        ]
+      },
+      "flips": {
+        "reported": [
+          38,
+          41
+        ],
+        "observed": [
+          48,
+          62
+        ]
+      }
+    }
+  },
+  {
+    "board": "v3_mixed_crossing",
+    "seed": 19010000,
+    "seat": 0,
+    "fields": {
+      "stats": {
+        "reported": {
+          "calls": 2365,
+          "overrides": 154,
+          "illegalAvoided": 335
+        },
+        "observed": {
+          "calls": 2342,
+          "illegalAvoided": 306,
+          "overrides": 162
+        }
+      },
+      "alive": {
+        "reported": [
+          1049,
+          977
+        ],
+        "observed": [
+          1067,
+          968
+        ]
+      },
+      "flips": {
+        "reported": [
+          54,
+          21
+        ],
+        "observed": [
+          46,
+          18
+        ]
+      }
+    }
+  }
+]
