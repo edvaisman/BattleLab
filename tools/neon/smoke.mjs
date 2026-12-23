@@ -58,6 +58,188 @@ async function run(browser, kind) {
     assert(await p.locator(sel).evaluate((el) => el.scrollWidth <= el.clientWidth + 2), 'Overflow in ' + sel);
   p.setDefaultTimeout(120000);
   try {
+    if (requested.has('--timing') || requested.has('--timing-only')) {
+      const key = requested.has('--depot') ? 'depot' : 'reserve',
+        local = requested.has('--local');
+      const [first, last, group, initial, next] =
+        key === 'depot'
+          ? [701, 1501, 'side0_2', 'supply-south', 'supply-center']
+          : [401, 1301, 'side0_10', 'hold', 'supply-east'];
+      await p.goto(base + '?fieldcall=' + key + (local ? '&local' : ''));
+      await ready('#decision-run');
+      await p.waitForFunction(
+        (type) => document.querySelector('#perf-backend')?.textContent === type,
+        local ? 'Local' : 'Worker',
+      );
+      await click('#decision-run');
+      await ready('#decision-order-a:not(:disabled)');
+      assert.equal(await p.textContent('#decision-keep'), 'Delegate');
+      assert(await p.isHidden('#decision-order-c'));
+      assert.equal(await p.textContent('#decision-order-a'), key === 'depot' ? 'South depot' : 'Hold here');
+      await fits('#decision-panel');
+      await shot('timing-initial');
+      await click('#decision-order-a');
+      await ready('#decision-order-a[aria-pressed=true]:disabled');
+      await ready('#decision-keep:not(:disabled)');
+      assert.match(await p.textContent('#decision-reply'), /Decide again/);
+      assert(await p.isDisabled('#decision-order-b'));
+      await click('#decision-keep');
+      await ready('#decision-order-a:not(:disabled)');
+      assert.equal(await p.textContent('#decision-order-a'), key === 'depot' ? 'Take center' : 'Ride east');
+      assert.equal(await p.textContent('#decision-order-b'), 'Hand back');
+      assert.equal(await p.textContent('#live-map-play'), 'Resume');
+      await shot('timing-follow');
+      await click('#decision-order-a');
+      await ready('#decision-order-a[aria-pressed=true]:disabled');
+      await ready('#decision-keep:not(:disabled)');
+      await click('#decision-keep');
+      await p.waitForFunction(() =>
+        /Order given/.test(document.querySelector('#decision-reply')?.textContent),
+      );
+      if (requested.has('--end-timing')) {
+        p.setDefaultTimeout(320000);
+        await ready('#decision-retry');
+        assert.match(
+          await p.textContent('#decision-results'),
+          key === 'depot'
+            ? /Regroup then return · 315–460[\s\S]*59 of 200/
+            : /Delayed ride east · 460–405[\s\S]*49 of 100/,
+        );
+        await shot('timing-end');
+      } else {
+        await click('#live-map-play');
+        await click('#live-map-close');
+        await click('#mission-open');
+        await click('[data-page=replay]');
+        await click('#m-export');
+        assert.deepEqual(JSON.parse(await p.inputValue('#m-payload')).mission.orders, [
+          { tick: first, group, order: initial },
+          { tick: last, group, order: next },
+        ]);
+      }
+      console.log(
+        kind,
+        local ? 'Local' : 'Worker',
+        key,
+        'two real pauses, player commands and',
+        requested.has('--end-timing') ? 'ending' : 'replay verified',
+      );
+      if (requested.has('--timing-only')) {
+        assert.deepEqual(errors, []);
+        return;
+      }
+    }
+    if (requested.has('--west-only') || requested.has('--west')) {
+      const key = requested.has('--relief') ? 'relief' : 'west';
+      const local = requested.has('--local');
+      const compare = requested.has('--compare-west');
+      const panel = async () => {
+        await ready('#decision-run');
+        await p.waitForFunction(
+          (type) => document.querySelector('#perf-backend')?.textContent === type,
+          local ? 'Local' : 'Worker',
+        );
+        assert.equal(await p.inputValue('#live-map-lens'), '0');
+        await click('#decision-run');
+        await ready('#decision-order-a:not(:disabled)');
+        assert.equal(await p.textContent('#live-map-play'), 'Resume');
+        assert.equal(await p.textContent('#decision-keep'), 'Delegate both');
+        assert(await p.isHidden('#decision-issue'));
+        await fits('#decision-panel');
+        await fits('#live-map-dialog');
+        await shot('choose');
+        await ready('#live-map-span');
+        assert.equal(await p.textContent('#live-map-span'), 'Full field');
+        await click('#live-map-span');
+        assert.equal(await p.textContent('#live-map-span'), 'Focus posts');
+        await click('#live-map-span');
+        await p.locator('#live-map-dialog').evaluate((d) => (d.scrollTop = 0));
+        if (phone)
+          for (const id of ['order-a', 'order-b', 'order-c', 'keep']) {
+            assert(
+              await p
+                .locator('#decision-' + id)
+                .evaluate(
+                  (b) =>
+                    b.getBoundingClientRect().bottom <= b.closest('dialog').getBoundingClientRect().bottom,
+                ),
+              id + ' below fold',
+            );
+          }
+        await p.selectOption('#live-map-lens', '1');
+        await p.waitForSelector('#decision-panel', { state: 'hidden' });
+        await p.selectOption('#live-map-lens', '0');
+        await ready('#decision-order-a:not(:disabled)');
+      };
+      const issue = async (id) => {
+        await click('#decision-' + id);
+        await ready('#decision-' + id + '[aria-pressed=true]:disabled');
+        await ready('#decision-keep:not(:disabled)');
+        if (id !== 'order-c') {
+          assert(await p.isDisabled('#decision-order-a'));
+          assert(await p.isDisabled('#decision-order-b'));
+        }
+      };
+      await p.goto(base + '?fieldcall=' + key + (local ? '&local' : ''));
+      await panel();
+      const reverse = requested.has('--reverse');
+      await issue(reverse ? 'order-c' : 'order-a');
+      await issue(reverse ? 'order-a' : 'order-c');
+      assert.match(await p.textContent('#decision-reply'), /Queued.*Cavalry west.*Spears center/);
+      await shot('queued');
+      await click('#decision-keep');
+      await p.waitForFunction(() =>
+        /Orders given/.test(document.querySelector('#decision-reply')?.textContent),
+      );
+      if (compare) {
+        p.setDefaultTimeout(300000);
+        await ready('#decision-retry');
+        const left =
+          key === 'west'
+            ? /452–460[\s\S]*Cavalry 4\/100 · Spears 5\/200/
+            : /451–460[\s\S]*Cavalry 72\/100 · Spears 32\/200/;
+        assert.match(await p.textContent('#decision-results'), left);
+        await click('#decision-retry');
+        await panel();
+        await issue('order-a');
+        await click('#decision-keep');
+        await ready('#decision-retry');
+        const report = await p.textContent('#decision-results');
+        assert.match(report, left);
+        assert.match(
+          report,
+          key === 'west'
+            ? /460–384[\s\S]*Cavalry 35\/100 · Spears 60\/200/
+            : /460–415[\s\S]*Cavalry 75\/100 · Spears 67\/200/,
+        );
+        await fits('#victory-banner');
+        await shot('comparison');
+      } else {
+        await click('#live-map-play');
+        await click('#live-map-close');
+        await click('#mission-open');
+        await click('[data-page=replay]');
+        await click('#m-export');
+        const actual = JSON.parse(await p.inputValue('#m-payload')).mission.orders;
+        const expected = [
+          { tick: 521, group: 'side0_8', order: 'supply-west' },
+          { tick: 521, group: 'side0_2', order: 'supply-center' },
+        ];
+        assert.deepEqual(actual, reverse ? expected.reverse() : expected);
+      }
+      console.log(
+        kind,
+        local ? 'Local' : 'Worker',
+        key,
+        'two independent formation orders and',
+        compare ? 'two completed endings' : 'portable export',
+        'verified',
+      );
+      if (requested.has('--west-only')) {
+        assert.deepEqual(errors, []);
+        return;
+      }
+    }
     if (requested.has('--call-only') || requested.has('--call')) {
       const key = requested.has('--wait')
         ? 'wait'
@@ -424,6 +606,7 @@ async function run(browser, kind) {
       await ready('#battle-launcher[open]');
       assert.equal(await p.inputValue('#launch-map'), 'v4_convoy_live_150');
       assert.equal(await p.getAttribute('#launch-supply', 'href'), './supply.html');
+      assert.equal(await p.getAttribute('#launch-fieldcall', 'href'), './?fieldcall=west');
       assert.equal(await p.inputValue('#launch-mode'), 'authored');
       await shot('first');
       await p.selectOption('#launch-map', 'v3_contested_ridge');

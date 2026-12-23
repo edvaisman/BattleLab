@@ -33,8 +33,22 @@ export class MinimapCanvas {
   private wide = false;
   readonly hq = new Headquarters();
   private readonly span = document.getElementById('live-map-span');
-  private zoom(sim:BattleSimulation) {
-    return !this.wide && sim.convoy && this.liveMap.isExpanded ? Math.min(1.78,sim.terrain.width/432) : 1;
+  private guidedSupply(sim: BattleSimulation) {
+    return this.hq.isGuided && !!sim.mission?.current.score.supply;
+  }
+  private zoom(sim: BattleSimulation) {
+    if (this.wide || !this.liveMap.isExpanded) return 1;
+    // Fixed public field dimensions. Rendering, taps and drags use the
+    // same scale. No formation positions influence the headquarters view.
+    if (this.guidedSupply(sim)) return Math.max(1, sim.terrain.width / 424);
+    return sim.convoy ? Math.min(1.78, sim.terrain.width / 432) : 1;
+  }
+  private updateSpan(sim: BattleSimulation) {
+    if (!this.span) return;
+    const supply = this.guidedSupply(sim);
+    this.span.hidden = !sim.convoy && !supply;
+    const label = !this.wide ? 'Full field' : supply ? 'Focus posts' : 'Focus river';
+    if (this.span.textContent !== label) this.span.textContent = label;
   }
   private drag?: { id: number; x: number; y: number; moved: boolean };
 
@@ -54,7 +68,7 @@ export class MinimapCanvas {
     this.overlay = new LiveMapOverlay(canvas, this.liveMap, hooks);
     if (this.span) this.span.onclick = () => {
       this.wide = !this.wide;
-      this.span!.textContent = this.wide ? 'Focus river' : 'Full field';
+      if (this.lastSim) this.updateSpan(this.lastSim);
     };
 
     const handle = (event: PointerEvent, release: boolean) => {
@@ -101,6 +115,7 @@ export class MinimapCanvas {
   }
 
   bakeTerrain(sim: BattleSimulation): void {
+    if (sim !== this.lastSim) this.wide = false;
     this.lastSim = sim;
     this.hq.reset(sim);
     this.liveMap.resetViewState();
@@ -180,7 +195,7 @@ export class MinimapCanvas {
       offsetX,
       offsetY,
     } = createLiveMapProjection(t.width, t.depth, { width: w, height: h, dpr, zoom:this.zoom(sim) });
-    if (this.span) this.span.hidden = !sim.convoy;
+    this.updateSpan(sim);
     const X = (x: number) => offsetX + x * s,
       Z = (z: number) => offsetY + z * s;
     this.matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
@@ -370,16 +385,19 @@ export class MinimapCanvas {
         c.fillText('↺', x + 5, z - 5);
       }
     }
-    if (large && supply && Math.min(w,h) >= 246) {
+    const focused = this.guidedSupply(sim) && !this.wide;
+    if (large && supply && Math.min(w,h) >= (focused ? 155 : 246)) {
       c.save();
       const largeLabels = s >= 0.62;
       c.font = 'bold ' + (largeLabels ? 12 : 10) + 'px system-ui';
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       for (const [i,o] of snap.objectives.entries()) {
-        const label = (largeLabels ? ['West','Center','East','South depot','North depot'] :
-          ['W','C','E','South','North'])[i] + ' ' + SUPPLY_PHASES[supply.phase].weights[i] / 10;
-        const x = X(o.x), z = i >= 3 ? Z(o.z + Math.sign(o.z)*121) : Z(o.z - 56) - 5;
+        const label = focused && !largeLabels
+          ? ['West','Center','East','South','North'][i]
+          : (largeLabels ? ['West','Center','East','South depot','North depot'] :
+            ['W','C','E','South','North'])[i] + ' ' + SUPPLY_PHASES[supply.phase].weights[i] / 10;
+        const x = X(o.x), z = i >= 3 ? Z(o.z + Math.sign(o.z)*(focused ? 48 : 121)) : Z(o.z - 56) - 5;
         const width = c.measureText(label).width + 7;
         if (i >= 3) {
           c.strokeStyle = '#f8e0a9';

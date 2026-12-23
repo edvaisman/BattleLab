@@ -58,13 +58,82 @@ export const fieldGames = {
 } as const satisfies Record<string, FieldGame>;
 
 export type FieldGameId = keyof typeof fieldGames;
-export function readFieldGame(value: string | null): FieldGameId | undefined {
-  if (value === null) return;
-  if (!Object.hasOwn(fieldGames, value)) throw Error('Unknown field decision');
-  return value as FieldGameId;
+// Neon's T9 west diversion, with the cavalry and infantry orders separated.
+// Each link starts a live battle. There are no preloaded orders or outcomes.
+export const westGames = {
+  west: {
+    name: 'The western post',
+    id: 'v4_supply_lines',
+    seed: 101000002,
+    teams: ['balanced-v1', 'daring-v1'],
+    group: 'side0_8',
+  },
+  relief: {
+    name: 'Hold the line',
+    id: 'v4_supply_lines',
+    seed: 101850001,
+    teams: ['balanced-v1', 'daring-v1'],
+    group: 'side0_8',
+  },
+} as const;
+export type WestGameId = keyof typeof westGames;
+export const timingGames = {
+  reserve: {
+    name: 'Cavalry in reserve',
+    id: 'v4_supply_lines',
+    seed: 101000003,
+    teams: ['balanced-v1', 'daring-v1'],
+    group: 'side0_10',
+    tick: 400,
+    next: 1300,
+    setup: 'When should the reserve cavalry ride east?',
+    now: 'Commit the cavalry?',
+    later: 'Ride east now?',
+    first: { order: 'hold', label: 'Hold here' },
+    direct: { order: 'supply-east', label: 'Ride east' },
+    continueLabel: 'Keep holding',
+    unit: 'Cavalry',
+    delayed: 'Delayed ride east',
+  },
+  depot: {
+    name: 'Back to the depot',
+    id: 'v4_supply_lines',
+    seed: 101000001,
+    teams: ['balanced-v1', 'daring-v1'],
+    group: 'side0_2',
+    tick: 700,
+    next: 1500,
+    setup: 'Should the spears give up the center to regroup?',
+    now: 'Pull back the spears?',
+    later: 'Return to the center?',
+    first: { order: 'supply-south', label: 'South depot' },
+    direct: { order: 'supply-center', label: 'Take center' },
+    continueLabel: 'Stay south',
+    unit: 'Spears',
+    delayed: 'Regroup then return',
+  },
+} as const;
+export type TimingId = keyof typeof timingGames;
+export type DirectId = WestGameId | TimingId;
+export type DecisionId = FieldGameId | DirectId;
+export const isTimed = (key: DecisionId): key is TimingId => Object.hasOwn(timingGames, key);
+export const isDirect = (key: DecisionId): key is DirectId => isTimed(key) || isWest(key);
+export const isWest = (key: DecisionId): key is WestGameId => Object.hasOwn(westGames, key);
+export function decision(key: DecisionId) {
+  return isTimed(key) ? timingGames[key] : isWest(key) ? westGames[key] : fieldGames[key];
 }
-export function fieldScenario(key: FieldGameId) {
-  const { id, seed, teams } = fieldGames[key];
+export function readFieldGame(value: string | null): DecisionId | undefined {
+  if (value === null) return;
+  if (
+    !Object.hasOwn(fieldGames, value) &&
+    !Object.hasOwn(westGames, value) &&
+    !Object.hasOwn(timingGames, value)
+  )
+    throw Error('Unknown field decision');
+  return value as DecisionId;
+}
+export function fieldScenario(key: DecisionId) {
+  const { id, seed, teams } = decision(key);
   const game = profileGame(id, seed)!;
   game.mission!.generals = [...teams];
   game.mission!.commandRules = FIELD_RULES;

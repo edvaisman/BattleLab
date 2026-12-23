@@ -2,9 +2,11 @@ import { fieldRequest } from '@battlelab/scenario-schema';
 import { controlPoints, type BattleSimulation } from '@battlelab/simulation-core';
 import type { Driver } from '../driver.js';
 import { commandTime, describeReply } from '../command/fieldReply.js';
-import type { FieldGameId } from './fieldGames.js';
+import { isDirect, decision, type DecisionId, type DirectId } from './fieldGames.js';
+import { directStep, directStop, directResult } from './directStep.js';
 import { fieldStep } from './fieldStep.js';
 
+const slots = ['order-a', 'order-b', 'order-c'];
 const el = (id: string) => document.getElementById('decision-' + id)!;
 const button = (id: string) => el(id) as HTMLButtonElement;
 const set = (id: string, text: string) => {
@@ -15,7 +17,7 @@ export const FIELD_RECEIPT = -2;
 /** The same dated orders used in the Command panel. No policy overrides. */
 export class FieldDecision {
   private battle?: BattleSimulation;
-  private key?: FieldGameId;
+  private key?: DecisionId;
   private sending = false;
   private message = '';
   private runs = new Map<string, string>();
@@ -24,13 +26,19 @@ export class FieldDecision {
     private playing: () => boolean,
     private play: () => void,
     private lens: () => 0 | 1 | null,
-    private start: (key: FieldGameId) => void,
+    private start: (key: DecisionId) => void,
   ) {
     button('run').onclick = () => this.play();
-    button('keep').onclick = () => this.play();
+    button('keep').onclick = () => {
+      if (!this.sending && !this.driver.seeking && this.lens() !== 1) this.play();
+    };
+    slots.forEach((id, index) => {
+      button(id).onclick = () => this.sendDirect(index);
+    });
     button('issue').onclick = () => {
       if (
         !this.key ||
+        isDirect(this.key) ||
         !this.battle ||
         this.sending ||
         this.playing() ||
@@ -63,7 +71,69 @@ export class FieldDecision {
       this.lens(),
     );
   }
-  activate(key: FieldGameId, world: BattleSimulation) {
+  private sendDirect(index: number) {
+    if (
+      !this.key ||
+      !isDirect(this.key) ||
+      !this.battle ||
+      this.sending ||
+      this.playing() ||
+      this.lens() === 1 ||
+      this.driver.seeking
+    )
+      return;
+    const action = directStep(this.battle, this.key).actions[index];
+    if (!action?.available) return;
+    const { group, order } = action;
+    if (
+      this.driver.continuity.reasonUnavailable(
+        this.battle,
+        group,
+        order,
+        this.driver.history.last,
+        this.lens(),
+      )
+    )
+      return;
+    this.sending = true;
+    this.message = 'Sending…';
+    this.update(this.battle);
+    this.driver.action({ type: 'orders', members: [{ groupId: group, receiptId: FIELD_RECEIPT }], order });
+  }
+  private showDirect(world: BattleSimulation, key: DirectId) {
+    const step = directStep(world, key);
+    const choosing = step.choosing && !this.playing();
+    set('title', decision(key).name + ' · ' + commandTime(step.time));
+    set('question', step.question);
+    button('run').hidden = !step.early || this.playing();
+    button('issue').hidden = true;
+    button('keep').hidden = !choosing;
+    button('keep').disabled = this.sending || this.driver.seeking;
+    set('keep', step.proceed);
+    let blocked = '';
+    slots.forEach((id, index) => {
+      const b = button(id),
+        action = step.actions[index];
+      b.hidden = !choosing || !action;
+      if (!action || !choosing) return;
+      const reason = action.available
+        ? this.driver.continuity.reasonUnavailable(
+            world,
+            action.group,
+            action.order,
+            this.driver.history.last,
+            this.lens(),
+          )
+        : null;
+      if (reason) blocked = reason;
+      b.disabled = this.sending || this.driver.seeking || !action.available || !!reason;
+      b.setAttribute('aria-pressed', String(action.selected));
+      b.title = reason || '';
+      set(id, action.label + (action.selected ? ' ✓' : ''));
+    });
+    set('reply', this.message || blocked || step.advice);
+  }
+  activate(key: DecisionId, world: BattleSimulation) {
     if (this.key !== key) this.runs.clear();
     this.battle = world;
     this.key = key;
@@ -80,7 +150,7 @@ export class FieldDecision {
   }
   stop(world: BattleSimulation) {
     if (!this.key || this.battle !== world) return;
-    return fieldStep(world, this.key).stop;
+    return isDirect(this.key) ? directStop(world, this.key) : fieldStep(world, this.key).stop;
   }
   acknowledge(error?: string) {
     if (!this.sending) return;
@@ -95,6 +165,8 @@ export class FieldDecision {
       set('reply', '');
       return;
     }
+    if (isDirect(this.key)) return this.showDirect(world, this.key);
+    for (const id of slots) button(id).hidden = true;
     const { plan, canAsk, again, sent, repeated, first, second, early, next } = fieldStep(world, this.key);
     const { name, review, question, request } = plan;
     const follow = again || repeated;
@@ -134,6 +206,11 @@ export class FieldDecision {
   }
   finish(world: BattleSimulation) {
     if (!this.key || this.battle !== world) return;
+    if (isDirect(this.key)) {
+      const { title, remaining } = directResult(world, this.key);
+      this.finishRun(world, title, remaining);
+      return;
+    }
     const { first, second, unit: formation, plan } = fieldStep(world, this.key);
     const orders = world.mission!.spec.orders;
     let name = 'Other orders';
@@ -142,18 +219,15 @@ export class FieldDecision {
     else if (orders.length === 1 && first?.status === 'refused') name = 'Declined once';
     else if (orders.length === 2 && first?.status === 'refused' && second?.status === 'accepted')
       name = 'Asked again';
-    const score = controlPoints(world.mission!.current.score.controlTicks!).join('–');
-    this.runs.set(
+    this.finishRun(
+      world,
       name,
-      score +
-        '\n' +
-        formation.name +
-        ' · ' +
-        formation.aliveCount +
-        ' of ' +
-        formation.initialCount +
-        ' left',
+      formation.name + ' · ' + formation.aliveCount + ' of ' + formation.initialCount + ' left',
     );
+  }
+  private finishRun(world: BattleSimulation, name: string, remaining: string) {
+    const score = controlPoints(world.mission!.current.score.controlTicks!).join('–');
+    this.runs.set(name, score + '\n' + remaining);
     set('results', [...this.runs].map(([name, score]) => name + ' · ' + score).join('\n\n'));
     el('results').hidden = false;
     button('retry').hidden = false;

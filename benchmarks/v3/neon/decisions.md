@@ -2,7 +2,7 @@
 
 Start in the browser with **Make a live decision** on the Supply Lines page, or append `?fieldcall=edge` to the game URL. Choose **Play to the decision**. Watch the reports from your own headquarters. The simulation pauses one tick before a commander reviews the situation. Give the order and resume, or choose **Let them decide**. At the end, choose **Replay the same decision** and try the other option. The two scores and the survivors in the selected formation are from your runs. Other orders can change those results.
 
-Under the question, **Start a different decision** opens the other three decisions. In ordinary cumulative field battles under profiles-v8, select a formation you control in the Command panel to ask its commander for one tactic. A direct player order still takes priority. Requests use the existing command review, up to five seconds later. An officer can decline a request, for example if the formation changes hands, goes into recovery or the tactic is unavailable. The latest request to the same commander takes precedence. Check the reply, then check what the troops actually do.
+Under the question, **Start a different decision** opens the other decisions, including [four direct command exercises](west.md). In ordinary cumulative field battles under profiles-v8, select a formation you control in the Command panel to ask its commander for one tactic. A direct player order still takes priority. Requests use the existing command review, up to five seconds later. An officer can decline a request, for example if the formation changes hands, goes into recovery or the tactic is unavailable. The latest request to the same commander takes precedence. Check the reply, then check what the troops actually do.
 
 ## Three single requests
 

@@ -1,5 +1,5 @@
 import { FieldDecision, FIELD_RECEIPT } from './livemap/fieldDecision.js';
-import { fieldGames, fieldScenario, readFieldGame, type FieldGameId } from './livemap/fieldGames.js';
+import { decision, fieldScenario, readFieldGame, type DecisionId } from './livemap/fieldGames.js';
 import { RIVER_RECEIPT, RiverOrders, convoyTally } from './livemap/convoy.js';
 import { supplyReadout } from './livemap/supply.js';
 import { sideReport } from './rallyReport.js';
@@ -157,10 +157,10 @@ class BattleLabApp {
     }
   }
 
-  openFieldGame(key: FieldGameId) {
+  openFieldGame(key: DecisionId) {
     this.minimap.hq.guide(this.sim);
     this.fieldDecision.activate(key,this.sim);
-    this.openLiveMap(fieldGames[key].group,'0');
+    this.openLiveMap(decision(key).group,'0');
     // Clear the previous run's score and army view before enabling another choice.
     this.drawMap(true);
     el('live-map-dialog').scrollTop = 0;
@@ -1791,7 +1791,7 @@ async function launch() {
   const showSetup = (primary || url.searchParams.has('setup')) &&
     !url.searchParams.has('mission') && !/^#(battle|styles|setup)=/.test(url.hash);
   let start: ScenarioV1 | undefined,
-    call: FieldGameId | undefined,
+    call: DecisionId | undefined,
     warning = '';
   try {
     call = readFieldGame(url.searchParams.get('fieldcall'));

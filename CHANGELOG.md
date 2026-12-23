@@ -2,6 +2,12 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 private playtest · The western post
+
+- Play four [live Supply Lines decisions](benchmarks/v3/neon/west.md). Send the cavalry and spears independently, compare an immediate charge to a delayed one, or take the spears back to the depot. Keep control or return the formation to its commander at the second pause.
+- Focus on all five public posts during these exercises. Use **Full field** to see the whole map. Preserve the normal headquarters information limits, order queue and export format.
+- Integrate Neon's 15 counterplay comparisons and verify 94 additional games through the player controls.
+
 ## V4 movement recovery
 
 - Restore offline crossing experiments with their own route settings and reject invalid queue entries before changing the battle. Keep player saves bound to the selected map's rules.

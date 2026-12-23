@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## The western post · 23 December 2026
+
+[Start here](benchmarks/v3/neon/west.md). Enter via setup or `?fieldcall=west`. On this start giving either order alone wins and giving both loses. Also try `?fieldcall=relief`, `?fieldcall=reserve` and `?fieldcall=depot`. These are live player decisions, with fixed public objectives and normal command restrictions. The eight links and all earlier calls remain supported by the game and packager. The 12 new comparisons expose how long an assigned formation will keep fighting under a direct order. Evaluate when to offer command back before changing any default.
+
 ## Movement recovery · 23 December 2026
 
 The clean build found a regression in the offline bridge experiment. Its in-memory snapshot can carry an opt-in movement configuration that the original map never declared. Restore that state after validation, including when the receiving world is new. A player save still has to match the map's declared traffic rules. [Movement round trips](tests/v4-movement.test.ts) and [25 corruption checks](tests/v4-snapshot-integrity.test.ts) exercise this distinction.

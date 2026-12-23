@@ -328,6 +328,7 @@
 #live-map-dialog #decision-question { margin: 7px 0 9px; color: #fff9eb; font-size: 16px; }
 #decision-panel > div { display: flex; gap: 8px; flex-wrap: wrap; }
 #decision-panel button { flex: 1 1 143px; min-height: 44px; white-space: normal; }
+#decision-panel button[aria-pressed="true"]:disabled { background: #284a3e; color:#e9f9dd; border-color:#a7d4ac; opacity:1; }
 #decision-panel [hidden], #decision-retry[hidden], #decision-results[hidden] { display: none; }
 #live-map-dialog #decision-reply { font-size: 13px; line-height: 1.45; margin: 8px 0 0; }
 #decision-results { white-space: pre-line; margin: 10px auto; font-variant-numeric: tabular-nums; }
@@ -342,6 +343,9 @@
   #live-map-dialog:has(#decision-panel:not([hidden])) #live-map-stage {height:clamp(182px,min(86vw,34dvh),352px);}
   #live-map-dialog:has(#decision-panel:not([hidden])) #live-map-lens { margin-left:0; width:auto; max-width: 72%; flex: 1; }
   #decision-panel { padding:10px; }
+  #decision-panel:has(#decision-order-a:not([hidden])) > div { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; }
+  #live-map-dialog #decision-panel:has(#decision-order-a:not([hidden])) #decision-question { margin:3px 0 6px; }
+  #decision-panel button[aria-pressed="true"]:disabled { padding-inline:2px; }
   #live-map-dialog #decision-question { font-size:15px; }
   #decision-panel button { padding-inline:5px; flex-basis:115px; }
 }

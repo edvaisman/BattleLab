@@ -1,0 +1,3153 @@
+{
+  "team": "V4 Build III · Team 9 (Counterplay Hunt)",
+  "baseCommit": "1c587ced27ea657899011214b81c74894fd81dfc",
+  "generatedAt": "2026-12-23T15:35:39.006Z",
+  "seedPartition": {
+    "dev": [
+      101000000,
+      101849999
+    ],
+    "sealed": [
+      101850000,
+      101999999
+    ]
+  },
+  "frozenRecipes": [
+    {
+      "id": "t9-div-west-cav-02",
+      "label": "Sacrificial West Cavalry Diversion",
+      "archetype": "sacrificial_diversion",
+      "scenarioId": "v4_supply_lines",
+      "devSeed": 101000002,
+      "side": 0,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "orders": [
+        {
+          "tick": 520,
+          "formationId": "side0_8",
+          "order": "supply-west",
+          "note": "Commit wing cavalry west to pull enemy attention away from Center."
+        },
+        {
+          "tick": 520,
+          "formationId": "side0_2",
+          "order": "supply-center",
+          "note": "Anchor center spear line on the main objective."
+        }
+      ],
+      "cheaperAlternative": {
+        "kind": "direct_greedy_commit",
+        "label": "Greedy Center Commit",
+        "orders": [
+          {
+            "tick": 520,
+            "formationId": "side0_8",
+            "order": "supply-center",
+            "note": "Commit wing cavalry straight into the center fight."
+          }
+        ]
+      },
+      "classification": "surprise",
+      "hypothesis": "West flank diversion splits enemy response before midpoint scoring escalates."
+    },
+    {
+      "id": "t9-res-delayed-cav-02",
+      "label": "Delayed Reserve Cavalry Release",
+      "archetype": "delayed_reserve",
+      "scenarioId": "v4_supply_lines",
+      "devSeed": 101000003,
+      "side": 0,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "orders": [
+        {
+          "tick": 400,
+          "formationId": "side0_10",
+          "order": "hold",
+          "note": "Hold reserve cavalry until the second minute."
+        },
+        {
+          "tick": 1300,
+          "formationId": "side0_10",
+          "order": "supply-east",
+          "note": "Release reserve cavalry onto East flank once battle lines settle."
+        }
+      ],
+      "cheaperAlternative": {
+        "kind": "direct_greedy_commit",
+        "label": "Immediate East Commit",
+        "orders": [
+          {
+            "tick": 400,
+            "formationId": "side0_10",
+            "order": "supply-east",
+            "note": "Send reserve cavalry east immediately."
+          }
+        ]
+      },
+      "classification": "surprise",
+      "hypothesis": "Delayed cavalry commitment avoids early attrition and captures East late when it matters most."
+    },
+    {
+      "id": "t9-ret-depot-pull-01",
+      "label": "Apparently Bad Retreat to Home Depot",
+      "archetype": "apparently_bad_retreat",
+      "scenarioId": "v4_supply_lines",
+      "devSeed": 101000001,
+      "side": 0,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "orders": [
+        {
+          "tick": 700,
+          "formationId": "side0_2",
+          "order": "supply-south",
+          "note": "Pull center spears back to home depot, ceding short-term ground."
+        },
+        {
+          "tick": 1500,
+          "formationId": "side0_2",
+          "order": "supply-center",
+          "note": "Re-commit reorganized spears to Center for the terminal phase."
+        }
+      ],
+      "cheaperAlternative": {
+        "kind": "simple_hold_no_counter",
+        "label": "Hold Ground Without Retreat",
+        "orders": [
+          {
+            "tick": 700,
+            "formationId": "side0_2",
+            "order": "supply-center",
+            "note": "Keep spears grinding on Center without pulling back."
+          }
+        ]
+      },
+      "classification": "failure",
+      "hypothesis": "Pulling spears back to home depot concedes midpoint ground; test whether reorganization recovers terminal control or simply loses to holding Center."
+    }
+  ],
+  "summaryAll": {
+    "totalEvaluations": 15,
+    "terminalCount": 15,
+    "midpointToTerminalReversals": 5,
+    "winnerFlips": 2,
+    "refusals": 0,
+    "failures": 9,
+    "beatsBaselineCount": 10,
+    "beatsCheaperCount": 7,
+    "byArchetype": {
+      "sacrificial_diversion": {
+        "total": 5,
+        "beatsBaseline": 3,
+        "beatsCheaper": 4,
+        "midpointToTerminalReversals": 1,
+        "refusals": 0,
+        "meanMidpointDelta": 511,
+        "meanTerminalDelta": 323,
+        "meanVsCheaperTerminalDelta": 1830
+      },
+      "delayed_reserve": {
+        "total": 5,
+        "beatsBaseline": 4,
+        "beatsCheaper": 2,
+        "midpointToTerminalReversals": 1,
+        "refusals": 0,
+        "meanMidpointDelta": 166,
+        "meanTerminalDelta": 1206,
+        "meanVsCheaperTerminalDelta": -669
+      },
+      "apparently_bad_retreat": {
+        "total": 5,
+        "beatsBaseline": 3,
+        "beatsCheaper": 1,
+        "midpointToTerminalReversals": 3,
+        "refusals": 0,
+        "meanMidpointDelta": -1149,
+        "meanTerminalDelta": 558,
+        "meanVsCheaperTerminalDelta": -1746
+      }
+    }
+  },
+  "summaryDev": {
+    "totalEvaluations": 6,
+    "terminalCount": 6,
+    "midpointToTerminalReversals": 1,
+    "winnerFlips": 2,
+    "refusals": 0,
+    "failures": 6,
+    "beatsBaselineCount": 1,
+    "beatsCheaperCount": 1,
+    "byArchetype": {
+      "sacrificial_diversion": {
+        "total": 2,
+        "beatsBaseline": 0,
+        "beatsCheaper": 1,
+        "midpointToTerminalReversals": 1,
+        "refusals": 0,
+        "meanMidpointDelta": -95,
+        "meanTerminalDelta": -1644,
+        "meanVsCheaperTerminalDelta": 2072
+      },
+      "delayed_reserve": {
+        "total": 2,
+        "beatsBaseline": 1,
+        "beatsCheaper": 0,
+        "midpointToTerminalReversals": 0,
+        "refusals": 0,
+        "meanMidpointDelta": 254,
+        "meanTerminalDelta": 1489,
+        "meanVsCheaperTerminalDelta": -2200
+      },
+      "apparently_bad_retreat": {
+        "total": 2,
+        "beatsBaseline": 0,
+        "beatsCheaper": 0,
+        "midpointToTerminalReversals": 0,
+        "refusals": 0,
+        "meanMidpointDelta": -761,
+        "meanTerminalDelta": -1184,
+        "meanVsCheaperTerminalDelta": -1366
+      }
+    }
+  },
+  "summarySealed": {
+    "totalEvaluations": 9,
+    "terminalCount": 9,
+    "midpointToTerminalReversals": 4,
+    "winnerFlips": 0,
+    "refusals": 0,
+    "failures": 3,
+    "beatsBaselineCount": 9,
+    "beatsCheaperCount": 6,
+    "byArchetype": {
+      "sacrificial_diversion": {
+        "total": 3,
+        "beatsBaseline": 3,
+        "beatsCheaper": 3,
+        "midpointToTerminalReversals": 0,
+        "refusals": 0,
+        "meanMidpointDelta": 916,
+        "meanTerminalDelta": 1635,
+        "meanVsCheaperTerminalDelta": 1670
+      },
+      "delayed_reserve": {
+        "total": 3,
+        "beatsBaseline": 3,
+        "beatsCheaper": 2,
+        "midpointToTerminalReversals": 1,
+        "refusals": 0,
+        "meanMidpointDelta": 107,
+        "meanTerminalDelta": 1017,
+        "meanVsCheaperTerminalDelta": 352
+      },
+      "apparently_bad_retreat": {
+        "total": 3,
+        "beatsBaseline": 3,
+        "beatsCheaper": 1,
+        "midpointToTerminalReversals": 3,
+        "refusals": 0,
+        "meanMidpointDelta": -1407,
+        "meanTerminalDelta": 1720,
+        "meanVsCheaperTerminalDelta": -2000
+      }
+    }
+  },
+  "v3Preservation": {
+    "tick": 2400,
+    "winner": -1,
+    "points": [
+      14,
+      2
+    ],
+    "digest": "6d99502717273b48",
+    "matchesExpected": true
+  },
+  "allLeakageAuditsPassed": true,
+  "devEvaluations": [
+    {
+      "recipeId": "t9-div-east-cav-01",
+      "archetype": "sacrificial_diversion",
+      "classification": "surprise",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101000001,
+      "split": "dev",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "preDecisionTick": 500,
+      "preDecisionDigest": "cc0238b1c59671e5",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            221,
+            230
+          ],
+          "controlTicks": [
+            4426,
+            4619
+          ],
+          "controlMargin": -193,
+          "alive": [
+            1261,
+            1280
+          ],
+          "digest": "25fab785e5f81e72"
+        },
+        "terminal": {
+          "tick": 3121,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            432,
+            460
+          ],
+          "controlTicks": [
+            8650,
+            9201
+          ],
+          "controlMargin": -551,
+          "alive": [
+            990,
+            939
+          ],
+          "digest": "e1c34529955f0d03"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 74
+      },
+      "candidate": {
+        "branchLabel": "t9-div-east-cav-01",
+        "orders": [
+          {
+            "tick": 500,
+            "formationId": "side0_6",
+            "order": "supply-east",
+            "accepted": true
+          },
+          {
+            "tick": 500,
+            "formationId": "side0_1",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            163,
+            249
+          ],
+          "controlTicks": [
+            3262,
+            4981
+          ],
+          "controlMargin": -1719,
+          "alive": [
+            1238,
+            1329
+          ],
+          "digest": "7ed75c3dbee03ef1"
+        },
+        "terminal": {
+          "tick": 2867,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            307,
+            460
+          ],
+          "controlTicks": [
+            6159,
+            9201
+          ],
+          "controlMargin": -3042,
+          "alive": [
+            993,
+            1157
+          ],
+          "digest": "fc69ffeb22951f88"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 36
+      },
+      "cheaperExplanation": {
+        "branchLabel": "direct_greedy_commit",
+        "orders": [
+          {
+            "tick": 500,
+            "formationId": "side0_6",
+            "order": "supply-center",
+            "accepted": true
+          },
+          {
+            "tick": 500,
+            "formationId": "side0_1",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            185,
+            239
+          ],
+          "controlTicks": [
+            3716,
+            4795
+          ],
+          "controlMargin": -1079,
+          "alive": [
+            1254,
+            1321
+          ],
+          "digest": "e9332e2fe3b4fa54"
+        },
+        "terminal": {
+          "tick": 3028,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            380,
+            460
+          ],
+          "controlTicks": [
+            7607,
+            9201
+          ],
+          "controlMargin": -1594,
+          "alive": [
+            1010,
+            1140
+          ],
+          "digest": "501c6b5bc3bec18d"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 17
+      },
+      "midpointMarginDelta": -1526,
+      "terminalMarginDelta": -2491,
+      "vsCheaperTerminalDelta": -1448,
+      "midpointToTerminalReversed": false,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": false,
+      "beatsCheaperExplanation": false,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": false,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    },
+    {
+      "recipeId": "t9-div-west-cav-02",
+      "archetype": "sacrificial_diversion",
+      "classification": "surprise",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101000002,
+      "split": "dev",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "preDecisionTick": 520,
+      "preDecisionDigest": "b103ec27618c07e2",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            175,
+            251
+          ],
+          "controlTicks": [
+            3504,
+            5033
+          ],
+          "controlMargin": -1529,
+          "alive": [
+            1269,
+            1274
+          ],
+          "digest": "45737a49044b1a36"
+        },
+        "terminal": {
+          "tick": 3002,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            427
+          ],
+          "controlTicks": [
+            9204,
+            8548
+          ],
+          "controlMargin": 656,
+          "alive": [
+            1027,
+            982
+          ],
+          "digest": "fba4baa1c56b59c2"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 61
+      },
+      "candidate": {
+        "branchLabel": "t9-div-west-cav-02",
+        "orders": [
+          {
+            "tick": 520,
+            "formationId": "side0_8",
+            "order": "supply-west",
+            "accepted": true
+          },
+          {
+            "tick": 520,
+            "formationId": "side0_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            217,
+            227
+          ],
+          "controlTicks": [
+            4347,
+            4541
+          ],
+          "controlMargin": -194,
+          "alive": [
+            1248,
+            1216
+          ],
+          "digest": "8be6c73b3542c2b0"
+        },
+        "terminal": {
+          "tick": 3219,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            452,
+            460
+          ],
+          "controlTicks": [
+            9059,
+            9200
+          ],
+          "controlMargin": -141,
+          "alive": [
+            887,
+            975
+          ],
+          "digest": "185215e043bca309"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 4
+      },
+      "cheaperExplanation": {
+        "branchLabel": "direct_greedy_commit",
+        "orders": [
+          {
+            "tick": 520,
+            "formationId": "side0_8",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            79,
+            307
+          ],
+          "controlTicks": [
+            1592,
+            6146
+          ],
+          "controlMargin": -4554,
+          "alive": [
+            1193,
+            1295
+          ],
+          "digest": "2a7b2f5653e06414"
+        },
+        "terminal": {
+          "tick": 2655,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            173,
+            460
+          ],
+          "controlTicks": [
+            3468,
+            9200
+          ],
+          "controlMargin": -5732,
+          "alive": [
+            992,
+            1072
+          ],
+          "digest": "99dbeacbe4ce984e"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 0
+      },
+      "midpointMarginDelta": 1335,
+      "terminalMarginDelta": -797,
+      "vsCheaperTerminalDelta": 5591,
+      "midpointToTerminalReversed": true,
+      "winnerFlippedVsBaseline": true,
+      "beatsBaseline": false,
+      "beatsCheaperExplanation": true,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": false,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    },
+    {
+      "recipeId": "t9-res-delayed-spear-01",
+      "archetype": "delayed_reserve",
+      "classification": "surprise",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101000001,
+      "split": "dev",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "preDecisionTick": 420,
+      "preDecisionDigest": "9143eaa7a608251f",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            221,
+            230
+          ],
+          "controlTicks": [
+            4426,
+            4619
+          ],
+          "controlMargin": -193,
+          "alive": [
+            1261,
+            1280
+          ],
+          "digest": "25fab785e5f81e72"
+        },
+        "terminal": {
+          "tick": 3121,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            432,
+            460
+          ],
+          "controlTicks": [
+            8650,
+            9201
+          ],
+          "controlMargin": -551,
+          "alive": [
+            990,
+            939
+          ],
+          "digest": "e1c34529955f0d03"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 200
+      },
+      "candidate": {
+        "branchLabel": "t9-res-delayed-spear-01",
+        "orders": [
+          {
+            "tick": 420,
+            "formationId": "side0_9",
+            "order": "hold",
+            "accepted": true
+          },
+          {
+            "tick": 1200,
+            "formationId": "side0_9",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            206,
+            230
+          ],
+          "controlTicks": [
+            4131,
+            4619
+          ],
+          "controlMargin": -488,
+          "alive": [
+            1236,
+            1272
+          ],
+          "digest": "e8bdae0e6da9cdcd"
+        },
+        "terminal": {
+          "tick": 3058,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            426,
+            460
+          ],
+          "controlTicks": [
+            8532,
+            9201
+          ],
+          "controlMargin": -669,
+          "alive": [
+            933,
+            988
+          ],
+          "digest": "7e429cc0a9892662"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 198
+      },
+      "cheaperExplanation": {
+        "branchLabel": "direct_greedy_commit",
+        "orders": [
+          {
+            "tick": 420,
+            "formationId": "side0_9",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            206,
+            230
+          ],
+          "controlTicks": [
+            4131,
+            4614
+          ],
+          "controlMargin": -483,
+          "alive": [
+            1236,
+            1272
+          ],
+          "digest": "8a0b9c7d0d376ee3"
+        },
+        "terminal": {
+          "tick": 3084,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            427
+          ],
+          "controlTicks": [
+            9201,
+            8558
+          ],
+          "controlMargin": 643,
+          "alive": [
+            940,
+            998
+          ],
+          "digest": "7c12468af55b34b1"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 128
+      },
+      "midpointMarginDelta": -295,
+      "terminalMarginDelta": -118,
+      "vsCheaperTerminalDelta": -1312,
+      "midpointToTerminalReversed": false,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": false,
+      "beatsCheaperExplanation": false,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": false,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    },
+    {
+      "recipeId": "t9-res-delayed-cav-02",
+      "archetype": "delayed_reserve",
+      "classification": "surprise",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101000003,
+      "split": "dev",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "preDecisionTick": 400,
+      "preDecisionDigest": "a9302938fbcd1ac4",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            197,
+            264
+          ],
+          "controlTicks": [
+            3944,
+            5296
+          ],
+          "controlMargin": -1352,
+          "alive": [
+            1292,
+            1282
+          ],
+          "digest": "7c9770f6826d4db5"
+        },
+        "terminal": {
+          "tick": 2780,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            359,
+            460
+          ],
+          "controlTicks": [
+            7198,
+            9201
+          ],
+          "controlMargin": -2003,
+          "alive": [
+            1001,
+            1070
+          ],
+          "digest": "535a81bedb3a9319"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 47
+      },
+      "candidate": {
+        "branchLabel": "t9-res-delayed-cav-02",
+        "orders": [
+          {
+            "tick": 400,
+            "formationId": "side0_10",
+            "order": "hold",
+            "accepted": true
+          },
+          {
+            "tick": 1300,
+            "formationId": "side0_10",
+            "order": "supply-east",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            199,
+            226
+          ],
+          "controlTicks": [
+            3989,
+            4539
+          ],
+          "controlMargin": -550,
+          "alive": [
+            1327,
+            1245
+          ],
+          "digest": "095f0bcee8ce729a"
+        },
+        "terminal": {
+          "tick": 3258,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            405
+          ],
+          "controlTicks": [
+            9200,
+            8107
+          ],
+          "controlMargin": 1093,
+          "alive": [
+            885,
+            860
+          ],
+          "digest": "14a0aadbd851640b"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 49
+      },
+      "cheaperExplanation": {
+        "branchLabel": "direct_greedy_commit",
+        "orders": [
+          {
+            "tick": 400,
+            "formationId": "side0_10",
+            "order": "supply-east",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            222,
+            213
+          ],
+          "controlTicks": [
+            4441,
+            4278
+          ],
+          "controlMargin": 163,
+          "alive": [
+            1254,
+            1216
+          ],
+          "digest": "da94bf45f9647562"
+        },
+        "terminal": {
+          "tick": 2669,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            251
+          ],
+          "controlTicks": [
+            9201,
+            5020
+          ],
+          "controlMargin": 4181,
+          "alive": [
+            1099,
+            913
+          ],
+          "digest": "e8431e566509d41b"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 40
+      },
+      "midpointMarginDelta": 802,
+      "terminalMarginDelta": 3096,
+      "vsCheaperTerminalDelta": -3088,
+      "midpointToTerminalReversed": false,
+      "winnerFlippedVsBaseline": true,
+      "beatsBaseline": true,
+      "beatsCheaperExplanation": false,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": false,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    },
+    {
+      "recipeId": "t9-ret-depot-pull-01",
+      "archetype": "apparently_bad_retreat",
+      "classification": "failure",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101000001,
+      "split": "dev",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "preDecisionTick": 700,
+      "preDecisionDigest": "463c4af4615d403d",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            221,
+            230
+          ],
+          "controlTicks": [
+            4426,
+            4619
+          ],
+          "controlMargin": -193,
+          "alive": [
+            1261,
+            1280
+          ],
+          "digest": "25fab785e5f81e72"
+        },
+        "terminal": {
+          "tick": 3121,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            432,
+            460
+          ],
+          "controlTicks": [
+            8650,
+            9201
+          ],
+          "controlMargin": -551,
+          "alive": [
+            990,
+            939
+          ],
+          "digest": "e1c34529955f0d03"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 46
+      },
+      "candidate": {
+        "branchLabel": "t9-ret-depot-pull-01",
+        "orders": [
+          {
+            "tick": 700,
+            "formationId": "side0_2",
+            "order": "supply-south",
+            "accepted": true
+          },
+          {
+            "tick": 1500,
+            "formationId": "side0_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            197,
+            282
+          ],
+          "controlTicks": [
+            3940,
+            5654
+          ],
+          "controlMargin": -1714,
+          "alive": [
+            1331,
+            1354
+          ],
+          "digest": "8c7c5dab83d1007e"
+        },
+        "terminal": {
+          "tick": 2553,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            315,
+            460
+          ],
+          "controlTicks": [
+            6310,
+            9202
+          ],
+          "controlMargin": -2892,
+          "alive": [
+            1084,
+            1098
+          ],
+          "digest": "ed7aea4e89f167ba"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 59
+      },
+      "cheaperExplanation": {
+        "branchLabel": "simple_hold_no_counter",
+        "orders": [
+          {
+            "tick": 700,
+            "formationId": "side0_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            248,
+            215
+          ],
+          "controlTicks": [
+            4975,
+            4316
+          ],
+          "controlMargin": 659,
+          "alive": [
+            1259,
+            1248
+          ],
+          "digest": "300318b1d0f5a182"
+        },
+        "terminal": {
+          "tick": 3134,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            448,
+            460
+          ],
+          "controlTicks": [
+            8975,
+            9204
+          ],
+          "controlMargin": -229,
+          "alive": [
+            866,
+            965
+          ],
+          "digest": "e0e0a3edd4905e2c"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 0
+      },
+      "midpointMarginDelta": -1521,
+      "terminalMarginDelta": -2341,
+      "vsCheaperTerminalDelta": -2663,
+      "midpointToTerminalReversed": false,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": false,
+      "beatsCheaperExplanation": false,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": false,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    },
+    {
+      "recipeId": "t9-ret-west-pull-02",
+      "archetype": "apparently_bad_retreat",
+      "classification": "surprise",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101000002,
+      "split": "dev",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "preDecisionTick": 800,
+      "preDecisionDigest": "68f5933b8e304b2f",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            175,
+            251
+          ],
+          "controlTicks": [
+            3504,
+            5033
+          ],
+          "controlMargin": -1529,
+          "alive": [
+            1269,
+            1274
+          ],
+          "digest": "45737a49044b1a36"
+        },
+        "terminal": {
+          "tick": 3002,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            427
+          ],
+          "controlTicks": [
+            9204,
+            8548
+          ],
+          "controlMargin": 656,
+          "alive": [
+            1027,
+            982
+          ],
+          "digest": "fba4baa1c56b59c2"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 76
+      },
+      "candidate": {
+        "branchLabel": "t9-ret-west-pull-02",
+        "orders": [
+          {
+            "tick": 800,
+            "formationId": "side0_3",
+            "order": "supply-south",
+            "accepted": true
+          },
+          {
+            "tick": 1600,
+            "formationId": "side0_3",
+            "order": "release",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            175,
+            251
+          ],
+          "controlTicks": [
+            3504,
+            5035
+          ],
+          "controlMargin": -1531,
+          "alive": [
+            1311,
+            1285
+          ],
+          "digest": "d1e7ce2b23127850"
+        },
+        "terminal": {
+          "tick": 3012,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            428
+          ],
+          "controlTicks": [
+            9203,
+            8575
+          ],
+          "controlMargin": 628,
+          "alive": [
+            1128,
+            1030
+          ],
+          "digest": "3cebb094bbd01170"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 200
+      },
+      "cheaperExplanation": {
+        "branchLabel": "simple_hold_no_counter",
+        "orders": [
+          {
+            "tick": 800,
+            "formationId": "side0_3",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            177,
+            252
+          ],
+          "controlTicks": [
+            3552,
+            5054
+          ],
+          "controlMargin": -1502,
+          "alive": [
+            1286,
+            1285
+          ],
+          "digest": "817d2e687b0b022f"
+        },
+        "terminal": {
+          "tick": 2978,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            425
+          ],
+          "controlTicks": [
+            9204,
+            8507
+          ],
+          "controlMargin": 697,
+          "alive": [
+            1027,
+            1056
+          ],
+          "digest": "6d40fbb629deadaa"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 108
+      },
+      "midpointMarginDelta": -2,
+      "terminalMarginDelta": -28,
+      "vsCheaperTerminalDelta": -69,
+      "midpointToTerminalReversed": false,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": false,
+      "beatsCheaperExplanation": false,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": false,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    }
+  ],
+  "sealedFresh": [
+    {
+      "recipeId": "t9-div-west-cav-02",
+      "archetype": "sacrificial_diversion",
+      "classification": "surprise",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101850001,
+      "split": "sealed",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "preDecisionTick": 520,
+      "preDecisionDigest": "69494d1538b11d70",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            198,
+            220
+          ],
+          "controlTicks": [
+            3971,
+            4419
+          ],
+          "controlMargin": -448,
+          "alive": [
+            1243,
+            1293
+          ],
+          "digest": "5626a6e430415309"
+        },
+        "terminal": {
+          "tick": 3160,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            394,
+            460
+          ],
+          "controlTicks": [
+            7888,
+            9204
+          ],
+          "controlMargin": -1316,
+          "alive": [
+            939,
+            962
+          ],
+          "digest": "fef08a30ec300aef"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 61
+      },
+      "candidate": {
+        "branchLabel": "t9-div-west-cav-02",
+        "orders": [
+          {
+            "tick": 520,
+            "formationId": "side0_8",
+            "order": "supply-west",
+            "accepted": true
+          },
+          {
+            "tick": 520,
+            "formationId": "side0_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            229,
+            210
+          ],
+          "controlTicks": [
+            4589,
+            4213
+          ],
+          "controlMargin": 376,
+          "alive": [
+            1262,
+            1212
+          ],
+          "digest": "69f617d8a0a5c6d8"
+        },
+        "terminal": {
+          "tick": 3033,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            451,
+            460
+          ],
+          "controlTicks": [
+            9023,
+            9204
+          ],
+          "controlMargin": -181,
+          "alive": [
+            888,
+            1022
+          ],
+          "digest": "da271f716a9c991b"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 72
+      },
+      "cheaperExplanation": {
+        "branchLabel": "direct_greedy_commit",
+        "orders": [
+          {
+            "tick": 520,
+            "formationId": "side0_8",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            111,
+            273
+          ],
+          "controlTicks": [
+            2228,
+            5478
+          ],
+          "controlMargin": -3250,
+          "alive": [
+            1211,
+            1241
+          ],
+          "digest": "ef5a8d78ae1bce06"
+        },
+        "terminal": {
+          "tick": 3200,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            391,
+            460
+          ],
+          "controlTicks": [
+            7829,
+            9200
+          ],
+          "controlMargin": -1371,
+          "alive": [
+            942,
+            887
+          ],
+          "digest": "af1341e93b761d73"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 3
+      },
+      "midpointMarginDelta": 824,
+      "terminalMarginDelta": 1135,
+      "vsCheaperTerminalDelta": 1190,
+      "midpointToTerminalReversed": false,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": true,
+      "beatsCheaperExplanation": true,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": true,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    },
+    {
+      "recipeId": "t9-res-delayed-cav-02",
+      "archetype": "delayed_reserve",
+      "classification": "surprise",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101850001,
+      "split": "sealed",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "preDecisionTick": 400,
+      "preDecisionDigest": "ad04a8c58677540e",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            198,
+            220
+          ],
+          "controlTicks": [
+            3971,
+            4419
+          ],
+          "controlMargin": -448,
+          "alive": [
+            1243,
+            1293
+          ],
+          "digest": "5626a6e430415309"
+        },
+        "terminal": {
+          "tick": 3160,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            394,
+            460
+          ],
+          "controlTicks": [
+            7888,
+            9204
+          ],
+          "controlMargin": -1316,
+          "alive": [
+            939,
+            962
+          ],
+          "digest": "fef08a30ec300aef"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 70
+      },
+      "candidate": {
+        "branchLabel": "t9-res-delayed-cav-02",
+        "orders": [
+          {
+            "tick": 400,
+            "formationId": "side0_10",
+            "order": "hold",
+            "accepted": true
+          },
+          {
+            "tick": 1300,
+            "formationId": "side0_10",
+            "order": "supply-east",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            223,
+            211
+          ],
+          "controlTicks": [
+            4463,
+            4236
+          ],
+          "controlMargin": 227,
+          "alive": [
+            1280,
+            1236
+          ],
+          "digest": "66f559a56a680ea4"
+        },
+        "terminal": {
+          "tick": 3171,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            437,
+            460
+          ],
+          "controlTicks": [
+            8747,
+            9201
+          ],
+          "controlMargin": -454,
+          "alive": [
+            926,
+            948
+          ],
+          "digest": "9e387dde7c2796c3"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 40
+      },
+      "cheaperExplanation": {
+        "branchLabel": "direct_greedy_commit",
+        "orders": [
+          {
+            "tick": 400,
+            "formationId": "side0_10",
+            "order": "supply-east",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            221,
+            189
+          ],
+          "controlTicks": [
+            4434,
+            3797
+          ],
+          "controlMargin": 637,
+          "alive": [
+            1261,
+            1214
+          ],
+          "digest": "a023b5f6b0de8dca"
+        },
+        "terminal": {
+          "tick": 3017,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            397,
+            460
+          ],
+          "controlTicks": [
+            7944,
+            9200
+          ],
+          "controlMargin": -1256,
+          "alive": [
+            867,
+            1011
+          ],
+          "digest": "e337f78951a3859f"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 26
+      },
+      "midpointMarginDelta": 675,
+      "terminalMarginDelta": 862,
+      "vsCheaperTerminalDelta": 802,
+      "midpointToTerminalReversed": false,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": true,
+      "beatsCheaperExplanation": true,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": true,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    },
+    {
+      "recipeId": "t9-ret-depot-pull-01",
+      "archetype": "apparently_bad_retreat",
+      "classification": "failure",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101850001,
+      "split": "sealed",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "daring-v1"
+      ],
+      "preDecisionTick": 700,
+      "preDecisionDigest": "76ef69073906fa7c",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            198,
+            220
+          ],
+          "controlTicks": [
+            3971,
+            4419
+          ],
+          "controlMargin": -448,
+          "alive": [
+            1243,
+            1293
+          ],
+          "digest": "5626a6e430415309"
+        },
+        "terminal": {
+          "tick": 3160,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            394,
+            460
+          ],
+          "controlTicks": [
+            7888,
+            9204
+          ],
+          "controlMargin": -1316,
+          "alive": [
+            939,
+            962
+          ],
+          "digest": "fef08a30ec300aef"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 56
+      },
+      "candidate": {
+        "branchLabel": "t9-ret-depot-pull-01",
+        "orders": [
+          {
+            "tick": 700,
+            "formationId": "side0_2",
+            "order": "supply-south",
+            "accepted": true
+          },
+          {
+            "tick": 1500,
+            "formationId": "side0_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            185,
+            282
+          ],
+          "controlTicks": [
+            3712,
+            5648
+          ],
+          "controlMargin": -1936,
+          "alive": [
+            1328,
+            1317
+          ],
+          "digest": "ebf9ee61eb231af8"
+        },
+        "terminal": {
+          "tick": 3003,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            439,
+            460
+          ],
+          "controlTicks": [
+            8790,
+            9202
+          ],
+          "controlMargin": -412,
+          "alive": [
+            1026,
+            946
+          ],
+          "digest": "4f3a7867edf0f8c5"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 135
+      },
+      "cheaperExplanation": {
+        "branchLabel": "simple_hold_no_counter",
+        "orders": [
+          {
+            "tick": 700,
+            "formationId": "side0_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            224,
+            218
+          ],
+          "controlTicks": [
+            4482,
+            4379
+          ],
+          "controlMargin": 103,
+          "alive": [
+            1209,
+            1236
+          ],
+          "digest": "596a65f00f07d30a"
+        },
+        "terminal": {
+          "tick": 2919,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            414,
+            460
+          ],
+          "controlTicks": [
+            8294,
+            9202
+          ],
+          "controlMargin": -908,
+          "alive": [
+            964,
+            1009
+          ],
+          "digest": "e7833f651370e5af"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 0
+      },
+      "midpointMarginDelta": -1488,
+      "terminalMarginDelta": 904,
+      "vsCheaperTerminalDelta": 496,
+      "midpointToTerminalReversed": true,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": true,
+      "beatsCheaperExplanation": true,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": true,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    }
+  ],
+  "sealedRoleSwaps": [
+    {
+      "recipeId": "t9-div-west-cav-02",
+      "archetype": "sacrificial_diversion",
+      "classification": "surprise",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101850002,
+      "split": "sealed",
+      "side": 1,
+      "roleSwapped": true,
+      "generals": [
+        "daring-v1",
+        "balanced-v1"
+      ],
+      "preDecisionTick": 520,
+      "preDecisionDigest": "e02aa74562235d9f",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            215,
+            199
+          ],
+          "controlTicks": [
+            4315,
+            3998
+          ],
+          "controlMargin": -317,
+          "alive": [
+            1290,
+            1302
+          ],
+          "digest": "40b0a3dc6366e048"
+        },
+        "terminal": {
+          "tick": 3060,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            327
+          ],
+          "controlTicks": [
+            9201,
+            6541
+          ],
+          "controlMargin": -2660,
+          "alive": [
+            1051,
+            969
+          ],
+          "digest": "320c326ea4fa387e"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 62
+      },
+      "candidate": {
+        "branchLabel": "t9-div-west-cav-02",
+        "orders": [
+          {
+            "tick": 520,
+            "formationId": "side1_8",
+            "order": "supply-west",
+            "accepted": true
+          },
+          {
+            "tick": 520,
+            "formationId": "side1_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            192,
+            201
+          ],
+          "controlTicks": [
+            3852,
+            4038
+          ],
+          "controlMargin": 186,
+          "alive": [
+            1229,
+            1208
+          ],
+          "digest": "d94c2f60dde7a84f"
+        },
+        "terminal": {
+          "tick": 3277,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            450
+          ],
+          "controlTicks": [
+            9202,
+            9000
+          ],
+          "controlMargin": -202,
+          "alive": [
+            927,
+            822
+          ],
+          "digest": "a32643351404fdd8"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 46
+      },
+      "cheaperExplanation": {
+        "branchLabel": "direct_greedy_commit",
+        "orders": [
+          {
+            "tick": 520,
+            "formationId": "side1_8",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            201,
+            229
+          ],
+          "controlTicks": [
+            4037,
+            4598
+          ],
+          "controlMargin": 561,
+          "alive": [
+            1245,
+            1192
+          ],
+          "digest": "db6f101982c34a1d"
+        },
+        "terminal": {
+          "tick": 3305,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            424
+          ],
+          "controlTicks": [
+            9200,
+            8492
+          ],
+          "controlMargin": -708,
+          "alive": [
+            971,
+            849
+          ],
+          "digest": "cc00aa0eeeb7b3b7"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 0
+      },
+      "midpointMarginDelta": 503,
+      "terminalMarginDelta": 2458,
+      "vsCheaperTerminalDelta": 506,
+      "midpointToTerminalReversed": false,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": true,
+      "beatsCheaperExplanation": true,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": true,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    },
+    {
+      "recipeId": "t9-res-delayed-cav-02",
+      "archetype": "delayed_reserve",
+      "classification": "surprise",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101850002,
+      "split": "sealed",
+      "side": 1,
+      "roleSwapped": true,
+      "generals": [
+        "daring-v1",
+        "balanced-v1"
+      ],
+      "preDecisionTick": 400,
+      "preDecisionDigest": "11406dbb21635db9",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            215,
+            199
+          ],
+          "controlTicks": [
+            4315,
+            3998
+          ],
+          "controlMargin": -317,
+          "alive": [
+            1290,
+            1302
+          ],
+          "digest": "40b0a3dc6366e048"
+        },
+        "terminal": {
+          "tick": 3060,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            327
+          ],
+          "controlTicks": [
+            9201,
+            6541
+          ],
+          "controlMargin": -2660,
+          "alive": [
+            1051,
+            969
+          ],
+          "digest": "320c326ea4fa387e"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 80
+      },
+      "candidate": {
+        "branchLabel": "t9-res-delayed-cav-02",
+        "orders": [
+          {
+            "tick": 400,
+            "formationId": "side1_10",
+            "order": "hold",
+            "accepted": true
+          },
+          {
+            "tick": 1300,
+            "formationId": "side1_10",
+            "order": "supply-east",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            253,
+            199
+          ],
+          "controlTicks": [
+            5066,
+            3998
+          ],
+          "controlMargin": -1068,
+          "alive": [
+            1227,
+            1336
+          ],
+          "digest": "0424836a35f394f1"
+        },
+        "terminal": {
+          "tick": 2999,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            365
+          ],
+          "controlTicks": [
+            9203,
+            7311
+          ],
+          "controlMargin": -1892,
+          "alive": [
+            972,
+            945
+          ],
+          "digest": "f1fd25ec735c87e8"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 97
+      },
+      "cheaperExplanation": {
+        "branchLabel": "direct_greedy_commit",
+        "orders": [
+          {
+            "tick": 400,
+            "formationId": "side1_10",
+            "order": "supply-east",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            230,
+            199
+          ],
+          "controlTicks": [
+            4615,
+            3998
+          ],
+          "controlMargin": -617,
+          "alive": [
+            1237,
+            1313
+          ],
+          "digest": "6445bf8aab9e1a17"
+        },
+        "terminal": {
+          "tick": 2838,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            367
+          ],
+          "controlTicks": [
+            9201,
+            7352
+          ],
+          "controlMargin": -1849,
+          "alive": [
+            1030,
+            1020
+          ],
+          "digest": "47a2d5f4ce060d0c"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 97
+      },
+      "midpointMarginDelta": -751,
+      "terminalMarginDelta": 768,
+      "vsCheaperTerminalDelta": -43,
+      "midpointToTerminalReversed": true,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": true,
+      "beatsCheaperExplanation": false,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": false,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    },
+    {
+      "recipeId": "t9-ret-depot-pull-01",
+      "archetype": "apparently_bad_retreat",
+      "classification": "failure",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101850002,
+      "split": "sealed",
+      "side": 1,
+      "roleSwapped": true,
+      "generals": [
+        "daring-v1",
+        "balanced-v1"
+      ],
+      "preDecisionTick": 700,
+      "preDecisionDigest": "21314b154ec674a6",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            215,
+            199
+          ],
+          "controlTicks": [
+            4315,
+            3998
+          ],
+          "controlMargin": -317,
+          "alive": [
+            1290,
+            1302
+          ],
+          "digest": "40b0a3dc6366e048"
+        },
+        "terminal": {
+          "tick": 3060,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            327
+          ],
+          "controlTicks": [
+            9201,
+            6541
+          ],
+          "controlMargin": -2660,
+          "alive": [
+            1051,
+            969
+          ],
+          "digest": "320c326ea4fa387e"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 60
+      },
+      "candidate": {
+        "branchLabel": "t9-ret-depot-pull-01",
+        "orders": [
+          {
+            "tick": 700,
+            "formationId": "side1_2",
+            "order": "supply-north",
+            "accepted": true
+          },
+          {
+            "tick": 1500,
+            "formationId": "side1_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            282,
+            199
+          ],
+          "controlTicks": [
+            5642,
+            3998
+          ],
+          "controlMargin": -1644,
+          "alive": [
+            1295,
+            1339
+          ],
+          "digest": "6353b9e1b1a89775"
+        },
+        "terminal": {
+          "tick": 2990,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            406
+          ],
+          "controlTicks": [
+            9202,
+            8133
+          ],
+          "controlMargin": -1069,
+          "alive": [
+            1074,
+            984
+          ],
+          "digest": "3ff6d809300d5ada"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 79
+      },
+      "cheaperExplanation": {
+        "branchLabel": "simple_hold_no_counter",
+        "orders": [
+          {
+            "tick": 700,
+            "formationId": "side1_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            199,
+            241
+          ],
+          "controlTicks": [
+            3988,
+            4836
+          ],
+          "controlMargin": 848,
+          "alive": [
+            1199,
+            1237
+          ],
+          "digest": "a03ef8b703d63086"
+        },
+        "terminal": {
+          "tick": 2776,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            348,
+            460
+          ],
+          "controlTicks": [
+            6960,
+            9200
+          ],
+          "controlMargin": 2240,
+          "alive": [
+            1012,
+            947
+          ],
+          "digest": "3b75de3216f0fe4e"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 51
+      },
+      "midpointMarginDelta": -1327,
+      "terminalMarginDelta": 1591,
+      "vsCheaperTerminalDelta": -3309,
+      "midpointToTerminalReversed": true,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": true,
+      "beatsCheaperExplanation": false,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": false,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    }
+  ],
+  "sealedAdaptive": [
+    {
+      "recipeId": "t9-div-west-cav-02",
+      "archetype": "sacrificial_diversion",
+      "classification": "surprise",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101850003,
+      "split": "sealed",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "disciplined-v1"
+      ],
+      "preDecisionTick": 520,
+      "preDecisionDigest": "49921dfaac489fd8",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            176,
+            205
+          ],
+          "controlTicks": [
+            3530,
+            4109
+          ],
+          "controlMargin": -579,
+          "alive": [
+            1225,
+            1306
+          ],
+          "digest": "44ac211c8eacc430"
+        },
+        "terminal": {
+          "tick": 2961,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            285,
+            460
+          ],
+          "controlTicks": [
+            5712,
+            9202
+          ],
+          "controlMargin": -3490,
+          "alive": [
+            955,
+            1101
+          ],
+          "digest": "ec03466be9f53aac"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 43
+      },
+      "candidate": {
+        "branchLabel": "t9-div-west-cav-02",
+        "orders": [
+          {
+            "tick": 520,
+            "formationId": "side0_8",
+            "order": "supply-west",
+            "accepted": true
+          },
+          {
+            "tick": 520,
+            "formationId": "side0_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            242,
+            200
+          ],
+          "controlTicks": [
+            4858,
+            4016
+          ],
+          "controlMargin": 842,
+          "alive": [
+            1216,
+            1286
+          ],
+          "digest": "e5b001152cb4db76"
+        },
+        "terminal": {
+          "tick": 2938,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            351,
+            460
+          ],
+          "controlTicks": [
+            7025,
+            9203
+          ],
+          "controlMargin": -2178,
+          "alive": [
+            881,
+            1065
+          ],
+          "digest": "ad1d4cf60fd61f0a"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 26
+      },
+      "cheaperExplanation": {
+        "branchLabel": "direct_greedy_commit",
+        "orders": [
+          {
+            "tick": 520,
+            "formationId": "side0_8",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            134,
+            279
+          ],
+          "controlTicks": [
+            2691,
+            5581
+          ],
+          "controlMargin": -2890,
+          "alive": [
+            1160,
+            1336
+          ],
+          "digest": "3bc1f25ddd011507"
+        },
+        "terminal": {
+          "tick": 2416,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            185,
+            460
+          ],
+          "controlTicks": [
+            3709,
+            9200
+          ],
+          "controlMargin": -5491,
+          "alive": [
+            1008,
+            1176
+          ],
+          "digest": "f0e292c585018760"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 0
+      },
+      "midpointMarginDelta": 1421,
+      "terminalMarginDelta": 1312,
+      "vsCheaperTerminalDelta": 3313,
+      "midpointToTerminalReversed": false,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": true,
+      "beatsCheaperExplanation": true,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": true,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    },
+    {
+      "recipeId": "t9-res-delayed-cav-02",
+      "archetype": "delayed_reserve",
+      "classification": "surprise",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101850003,
+      "split": "sealed",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "disciplined-v1"
+      ],
+      "preDecisionTick": 400,
+      "preDecisionDigest": "d4632b96e5d87db4",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            176,
+            205
+          ],
+          "controlTicks": [
+            3530,
+            4109
+          ],
+          "controlMargin": -579,
+          "alive": [
+            1225,
+            1306
+          ],
+          "digest": "44ac211c8eacc430"
+        },
+        "terminal": {
+          "tick": 2961,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            285,
+            460
+          ],
+          "controlTicks": [
+            5712,
+            9202
+          ],
+          "controlMargin": -3490,
+          "alive": [
+            955,
+            1101
+          ],
+          "digest": "ec03466be9f53aac"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 59
+      },
+      "candidate": {
+        "branchLabel": "t9-res-delayed-cav-02",
+        "orders": [
+          {
+            "tick": 400,
+            "formationId": "side0_10",
+            "order": "hold",
+            "accepted": true
+          },
+          {
+            "tick": 1300,
+            "formationId": "side0_10",
+            "order": "supply-east",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            169,
+            178
+          ],
+          "controlTicks": [
+            3391,
+            3572
+          ],
+          "controlMargin": -181,
+          "alive": [
+            1285,
+            1315
+          ],
+          "digest": "d6309776b8bfe271"
+        },
+        "terminal": {
+          "tick": 3338,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            356,
+            460
+          ],
+          "controlTicks": [
+            7131,
+            9201
+          ],
+          "controlMargin": -2070,
+          "alive": [
+            916,
+            972
+          ],
+          "digest": "d7def986774a4521"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 63
+      },
+      "cheaperExplanation": {
+        "branchLabel": "direct_greedy_commit",
+        "orders": [
+          {
+            "tick": 400,
+            "formationId": "side0_10",
+            "order": "supply-east",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            207,
+            189
+          ],
+          "controlTicks": [
+            4150,
+            3788
+          ],
+          "controlMargin": 362,
+          "alive": [
+            1209,
+            1280
+          ],
+          "digest": "10a5067a70cce912"
+        },
+        "terminal": {
+          "tick": 3218,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            341,
+            460
+          ],
+          "controlTicks": [
+            6838,
+            9204
+          ],
+          "controlMargin": -2366,
+          "alive": [
+            895,
+            1002
+          ],
+          "digest": "daec4007faf6e91d"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 24
+      },
+      "midpointMarginDelta": 398,
+      "terminalMarginDelta": 1420,
+      "vsCheaperTerminalDelta": 296,
+      "midpointToTerminalReversed": false,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": true,
+      "beatsCheaperExplanation": true,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": true,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    },
+    {
+      "recipeId": "t9-ret-depot-pull-01",
+      "archetype": "apparently_bad_retreat",
+      "classification": "failure",
+      "scenarioId": "v4_supply_lines",
+      "seed": 101850003,
+      "split": "sealed",
+      "side": 0,
+      "roleSwapped": false,
+      "generals": [
+        "balanced-v1",
+        "disciplined-v1"
+      ],
+      "preDecisionTick": 700,
+      "preDecisionDigest": "b845787207c6f70d",
+      "baseline": {
+        "branchLabel": "autonomous_baseline",
+        "orders": [],
+        "acceptedCount": 0,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            176,
+            205
+          ],
+          "controlTicks": [
+            3530,
+            4109
+          ],
+          "controlMargin": -579,
+          "alive": [
+            1225,
+            1306
+          ],
+          "digest": "44ac211c8eacc430"
+        },
+        "terminal": {
+          "tick": 2961,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            285,
+            460
+          ],
+          "controlTicks": [
+            5712,
+            9202
+          ],
+          "controlMargin": -3490,
+          "alive": [
+            955,
+            1101
+          ],
+          "digest": "ec03466be9f53aac"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 67
+      },
+      "candidate": {
+        "branchLabel": "t9-ret-depot-pull-01",
+        "orders": [
+          {
+            "tick": 700,
+            "formationId": "side0_2",
+            "order": "supply-south",
+            "accepted": true
+          },
+          {
+            "tick": 1500,
+            "formationId": "side0_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 2,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            180,
+            279
+          ],
+          "controlTicks": [
+            3613,
+            5597
+          ],
+          "controlMargin": -1984,
+          "alive": [
+            1366,
+            1323
+          ],
+          "digest": "61c6e82d0423a8fc"
+        },
+        "terminal": {
+          "tick": 3037,
+          "winner": 1,
+          "reason": "control-target",
+          "points": [
+            418,
+            460
+          ],
+          "controlTicks": [
+            8375,
+            9201
+          ],
+          "controlMargin": -826,
+          "alive": [
+            969,
+            1033
+          ],
+          "digest": "25691a5527f39e97"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 100
+      },
+      "cheaperExplanation": {
+        "branchLabel": "simple_hold_no_counter",
+        "orders": [
+          {
+            "tick": 700,
+            "formationId": "side0_2",
+            "order": "supply-center",
+            "accepted": true
+          }
+        ],
+        "acceptedCount": 1,
+        "refusedCount": 0,
+        "midpoint": {
+          "tick": 1800,
+          "winner": -1,
+          "reason": null,
+          "points": [
+            245,
+            200
+          ],
+          "controlTicks": [
+            4903,
+            4016
+          ],
+          "controlMargin": 887,
+          "alive": [
+            1266,
+            1230
+          ],
+          "digest": "478885738e0de14d"
+        },
+        "terminal": {
+          "tick": 2731,
+          "winner": 0,
+          "reason": "control-target",
+          "points": [
+            460,
+            341
+          ],
+          "controlTicks": [
+            9200,
+            6839
+          ],
+          "controlMargin": 2361,
+          "alive": [
+            976,
+            991
+          ],
+          "digest": "06517bd73eb41850"
+        },
+        "reachedTerminal": true,
+        "keyUnitAliveAtEnd": 37
+      },
+      "midpointMarginDelta": -1405,
+      "terminalMarginDelta": 2664,
+      "vsCheaperTerminalDelta": -3187,
+      "midpointToTerminalReversed": true,
+      "winnerFlippedVsBaseline": false,
+      "beatsBaseline": true,
+      "beatsCheaperExplanation": false,
+      "hadRefusal": false,
+      "reachedTerminal": true,
+      "succeeded": false,
+      "leakageAudit": {
+        "preDecisionDigestMatched": true,
+        "allOrdersLegalDirectives": true,
+        "noCouncilInjection": true,
+        "ownSideOnlyTargets": true,
+        "fogViewVerified": true
+      }
+    }
+  ]
+}

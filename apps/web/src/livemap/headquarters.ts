@@ -61,6 +61,9 @@ export class Headquarters {
   private focused?: ArmyId;
   private preferred: ArmyId | null = null;
   private guided = false;
+  get isGuided() {
+    return this.guided;
+  }
   get side() {
     return this.lastSide;
   }
