@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Exact reward comparison · 23 December 2026
+
+[Reconstruct the released pair](benchmarks/v3/chain/field-credit/timing/historical/plan.md) on the first 4,800 games of its archived training run. Verify the raw and exported control weights before testing the corrected pair. Keep the primary timing test on fresh training worlds separate.
+
 ## Market District follow-up · 23 December 2026
 
 [One early commander substitution](benchmarks/v3/chain/field-credit/forecast/README.md#what-the-first-change-cost-on-market-district) explains nine of eleven net losses and 2,429 of 2,498 extra casualties against Fair. The first fresh seed gives examples in both directions. Keep the selected forecast out of ordinary play.

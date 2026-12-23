@@ -49,3 +49,14 @@ python3 -B tools/command-chain/timing_follow.py
 python3 -B tools/command-chain/arrival_check.py
 node --import tsx tools/command-chain/timing-sight.ts
 ```
+
+## Frozen update 100
+
+After 4,800 self-play games per run on seeds 9,200,000–9,204,799 the [two training ledgers](fits.json) and all six checkpoint exports pass validation. Both runs used the same 48-game batches. The General and commander have 32,243 and 13,587 parameters. The first row uses the old credit boundary on **new** scenarios. The original live team's 4,000,000 block is a [separate reconstruction](historical/plan.md).
+
+| Credit | World ticks | General decisions | Commander decisions | SHA-256 of frozen pair |
+|---|---:|---:|---:|---|
+| Interval | 14,435,015 | 121,047 | 109,722 | `e09a8f1d09ae33c93f36a62abcf0db2562469ab1543d6ad35b1e41a0cf624869` |
+| Decision | 14,264,537 | 116,279 | 109,360 | `49c8aeb753d9cdc2ca73db8607b5e39d23c6da781d5599673425e21d3bf72f1c` |
+
+The exports were fixed before scoring the final comparison or transfer. Recheck them with `python3 tools/command-chain/timing_eval.py --stage fit`.

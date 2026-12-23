@@ -91,11 +91,11 @@ def compare(games):
                 outcome=[game[k] for k in ('id', 'seed', 'ticks', 'winner', 'reason', 'sameOpening')])
 
 
-def audit(folder):
+def audit(folder, origin=FIRST):
     actor = initial()
     sets = []
     for mode in MODES:
-        args = argparse.Namespace(batch=BATCH, seed=SEED, first=FIRST, league=False,
+        args = argparse.Namespace(batch=BATCH, seed=SEED, first=origin, league=False,
                                   workers=1, feedback=mode)
         sets.extend(batches(args, 0, actor, MIXED))
     results = []
@@ -116,7 +116,7 @@ def audit(folder):
     if min(totals[k] for k in ('skipped', 'offCycle', 'forced', 'sameOpening',
                               'commanderShifted', 'generalShifted')) < 1:
         raise ValueError('Missing a required control or timing had no effect')
-    if [r['outcome'][1] for r in results] != list(range(FIRST, FIRST+BATCH)):
+    if [r['outcome'][1] for r in results] != list(range(origin, origin+BATCH)):
         raise ValueError('Wrong seeds')
     folder.mkdir(exist_ok=True, parents=True)
     seal(folder/'boundaries.json', dict(initial=INITIAL, raw=RAW, total=totals, games=results))

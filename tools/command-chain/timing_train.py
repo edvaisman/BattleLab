@@ -12,13 +12,13 @@ from field_credit import checksum
 from field_compare import seal
 
 
-def verify_pair(root, step):
+def verify_pair(root, step, origin=FIRST):
     audit = json.loads((root/'boundaries.json').read_bytes())
     first = []
     result = {}
     for mode in MODES:
         path = root/mode
-        config = dict(batch=BATCH, epochs=5, lr=.003, seed=SEED, first=FIRST,
+        config = dict(batch=BATCH, epochs=5, lr=.003, seed=SEED, first=origin,
                       curriculum='mixed', widths=WIDTHS, schedule=MIXED, version=2)
         if mode == 'decision':
             config['feedback'] = mode
@@ -58,7 +58,7 @@ def verify_pair(root, step):
     return result
 
 
-def train(root, workers):
+def train(root, workers, origin=FIRST, check_pair=None):
     torch.set_num_threads(1)
     audit = json.loads((root/'boundaries.json').read_bytes())
     if (audit['initial'] != INITIAL or audit['raw'] != RAW or audit['total']['games'] != BATCH
@@ -71,7 +71,7 @@ def train(root, workers):
         if resume and torch.load(path/'latest.pt', map_location='cpu', weights_only=True)['step'] >= step:
             return
         cmd = [sys.executable, 'tools/command-chain/learn.py', '--out', str(path), '--feedback', mode,
-               '--first', str(FIRST), '--seed', str(SEED), '--batch', str(BATCH), '--epochs', '5',
+               '--first', str(origin), '--seed', str(SEED), '--batch', str(BATCH), '--epochs', '5',
                '--lr', '0.003', '--steps', str(step), '--workers', str(workers), '--curriculum', 'mixed']
         if resume:
             cmd.append('--resume')
@@ -83,7 +83,9 @@ def train(root, workers):
             jobs = [pool.submit(fit,mode,step) for mode in MODES]
             for job in jobs:
                 job.result()
-            stats = verify_pair(root,step)
+            stats = verify_pair(root,step,origin)
+            if check_pair is not None:
+                check_pair(root,step,stats)
             if step == 1:
                 continue
             for mode in MODES:

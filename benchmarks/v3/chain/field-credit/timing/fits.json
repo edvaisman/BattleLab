@@ -1,0 +1,149 @@
+{
+  "interval": {
+    "config": {
+      "batch": 48,
+      "epochs": 5,
+      "lr": 0.003,
+      "seed": 241,
+      "first": 9200000,
+      "curriculum": "mixed",
+      "widths": {
+        "general": 40,
+        "commander": 24
+      },
+      "schedule": [
+        "neon_four_bells_standard",
+        "neon_salt_plain_standard",
+        "v3_court",
+        "neon_lantern_relay",
+        "neon_long_orchard_clearing",
+        "neon_north_market_peer_40v40",
+        "neon_league_games",
+        "neon_salt_plain_standard",
+        "v3_district",
+        "neon_four_bells_standard",
+        "neon_salt_plain_standard",
+        "v3_bellstone"
+      ],
+      "version": 2
+    },
+    "log": {
+      "rows": 100,
+      "file": "interval-fit.jsonl.gz",
+      "sha256": "0ef6f282656142b437d44ab582deeaa07e855ea4843bb287be66a945dc5e8429"
+    },
+    "20": {
+      "before": "da9140ee84916e1bf31217d442d3fddbe0058debbab4689e7509988b3fff11f2",
+      "after": "24bac468c5ee7acd1f4b14f4febc7ee5174a3174837414280afdf8d345fb6280",
+      "games": 960,
+      "ticks": 2877817,
+      "decisions": {
+        "general": 24275,
+        "commander": 21958
+      },
+      "maxLogitError": 1.0511634911392065e-06,
+      "time": 3214.163,
+      "frozen": "987cd50a381d631d023f4922f8875ba5eec9e9fd2eec4062bd1b28e5f38bf412"
+    },
+    "40": {
+      "before": "da9140ee84916e1bf31217d442d3fddbe0058debbab4689e7509988b3fff11f2",
+      "after": "6b738cf9a86b34398a302b12296e248dbd0ad582a83567cb1a8f62c8373eee44",
+      "games": 1920,
+      "ticks": 5734132,
+      "decisions": {
+        "general": 48382,
+        "commander": 43456
+      },
+      "maxLogitError": 2.400117377621136e-06,
+      "time": 6551.755,
+      "frozen": "fdf18d737009d71326f7d61c2eb454914946aa08ab6c688d64c7b83760a63765"
+    },
+    "100": {
+      "before": "da9140ee84916e1bf31217d442d3fddbe0058debbab4689e7509988b3fff11f2",
+      "after": "0b5b23b03b964fc2ea4bd1563fedc64445a46ce0e66fce462ca434150a8bb1d1",
+      "games": 4800,
+      "ticks": 14435015,
+      "decisions": {
+        "general": 121047,
+        "commander": 109722
+      },
+      "maxLogitError": 7.31176326496108e-06,
+      "time": 25209.738,
+      "frozen": "e09a8f1d09ae33c93f36a62abcf0db2562469ab1543d6ad35b1e41a0cf624869"
+    }
+  },
+  "decision": {
+    "config": {
+      "batch": 48,
+      "epochs": 5,
+      "lr": 0.003,
+      "seed": 241,
+      "first": 9200000,
+      "curriculum": "mixed",
+      "feedback": "decision",
+      "widths": {
+        "general": 40,
+        "commander": 24
+      },
+      "schedule": [
+        "neon_four_bells_standard",
+        "neon_salt_plain_standard",
+        "v3_court",
+        "neon_lantern_relay",
+        "neon_long_orchard_clearing",
+        "neon_north_market_peer_40v40",
+        "neon_league_games",
+        "neon_salt_plain_standard",
+        "v3_district",
+        "neon_four_bells_standard",
+        "neon_salt_plain_standard",
+        "v3_bellstone"
+      ],
+      "version": 2
+    },
+    "log": {
+      "rows": 100,
+      "file": "decision-fit.jsonl.gz",
+      "sha256": "5196d92fc60df9b1ea025ab7a1e408406ed3b2dff35847ecf0b24b9affe6b263"
+    },
+    "20": {
+      "before": "da9140ee84916e1bf31217d442d3fddbe0058debbab4689e7509988b3fff11f2",
+      "after": "ccc19f6562d143c3131d1ede66a33be7edb970df0935c059fd9c56512490bd04",
+      "games": 960,
+      "ticks": 2846315,
+      "decisions": {
+        "general": 23896,
+        "commander": 21903
+      },
+      "maxLogitError": 1.260098606126192e-06,
+      "time": 3176.074,
+      "frozen": "9967b80f7548b7732ced31b738301b52f50a3b19e9635b4b117046ec342124bb"
+    },
+    "40": {
+      "before": "da9140ee84916e1bf31217d442d3fddbe0058debbab4689e7509988b3fff11f2",
+      "after": "5b90fe9523d9b217f0967c86e8fafc02a70dad537d328d8e59e274f41a5f291d",
+      "games": 1920,
+      "ticks": 5686952,
+      "decisions": {
+        "general": 47742,
+        "commander": 43392
+      },
+      "maxLogitError": 2.4101730453640613e-06,
+      "time": 6569.771,
+      "frozen": "90550abde5ea28829e83ecc0106cf957e4b68f284df63c6d999ca535168d57d7"
+    },
+    "100": {
+      "before": "da9140ee84916e1bf31217d442d3fddbe0058debbab4689e7509988b3fff11f2",
+      "after": "4376f6b7a2dd4cbe64696f912026f43c73f75652156e96cdd5456aa68fe49470",
+      "games": 4800,
+      "ticks": 14264537,
+      "decisions": {
+        "general": 116279,
+        "commander": 109360
+      },
+      "maxLogitError": 4.848381919941858e-06,
+      "time": 25194.888,
+      "frozen": "49c8aeb753d9cdc2ca73db8607b5e39d23c6da781d5599673425e21d3bf72f1c"
+    }
+  }
+}
