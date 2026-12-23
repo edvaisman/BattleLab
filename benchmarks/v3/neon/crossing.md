@@ -33,12 +33,31 @@ The same west order produced two different endings on 68702000. With the fixed c
 
 In the [first five starts](guard-times.jsonl), 80000001 favored east, 68702000 favored waiting and going west, two others failed in both directions, and 68702002 lost a required group before this decision. This tests the timing of a player's plan. It does not establish that either ford is generally stronger.
 
+### Six more grand convoys
+
+On six fresh starts (68702100–68702105), all six escorts reached the withdrawal signal. The fixed comparison issues the route on tick 3620. The signal comparison issues it on the first tick after the guard finishes covering. All runs have the same split opening.
+
+| Orders to the guard | Escort wins | Which starts succeeded |
+|---|---:|---|
+| Leave withdrawal to headquarters | 0/6 | None |
+| East at 181 seconds | 2/6 | 102, 105 |
+| East on the signal | 4/6 | 100, 101, 102, 105 |
+| West at 181 seconds | 2/6 | 101, 104 |
+| West on the signal | 3/6 | 101, 104, 105 |
+
+The last three digits identify the start within the series. In 100 the signal came **earlier** than the scheduled time. In 105 it came later. The problem is choosing the right moment, which need not mean waiting longer. Neither direction succeeded on 103. The next question is whether the guard can identify a blocked exit in time to change course.
+
+The [full comparison](guard-more.jsonl) includes the losing starts. We also [issued two orders before the signal](standing-more.jsonl) at tick 41. East on 100 fired at 3471 and 98 of 193 guards were out at victory. West on 105 fired at 3636 and 138 of 274 made it, a majority by one. Each reproduced the corresponding manual order, both checkpoint boundaries, portable replay, and precedence of a player hold.
+
 The player tape records the plan once. A real withdrawal signal makes the latest uncancelled plan due at the next simulation tick. An intervening player order takes priority. A dead, retreating, locked or recovering formation cannot silently receive a route. The [two successful replays](standing.json) match the physical results of an immediate order issued at the actual signal. Their final hashes differ from the direct-order runs because the histories differ. From the start and across both saved boundaries, identical histories reproduce identical hashes. A separate same-tick hold took precedence.
 
 ```sh
 node --import tsx tools/neon/guard-signal.ts > guard-times.jsonl
 node --import tsx tools/neon/standing.ts guard-times.jsonl 0
 node --import tsx tools/neon/standing.ts guard-times.jsonl 1
+node --import tsx tools/neon/guard-signal.ts benchmarks/v3/neon/grand-controls.jsonl 5 10 > guard-more.jsonl
+node --import tsx tools/neon/standing.ts guard-more.jsonl 4
+node --import tsx tools/neon/standing.ts guard-more.jsonl 5
 ```
 
 ## What changes the outcome

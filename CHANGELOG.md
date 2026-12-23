@@ -2,6 +2,12 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 experiments · Handing command back
+
+- Compare the [Commander School model](benchmarks/v3/neon/school.md) with the live team and scripted officers after a real player hold.
+- Recheck each field decision on eight new starts from both sides. Record why the commander could decline, and the outcomes after a new request.
+- Check the rear guard's withdrawal signal on six more starts and replay two standing orders with player override controls.
+
 ## V4 private playtest · One decision, two endings
 
 - [Choose one field order](benchmarks/v3/neon/decisions.md) in three real battles. Compare both scores and the surviving soldiers in the selected formation after a second run.

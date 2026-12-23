@@ -14,6 +14,8 @@ The original trained pair uses separate networks. The three Neon students each h
 
 Neon's R2-T6, R3-T3, R3-T5, R4-T1, R4-T3 and R5-T1 are the sources. See [delivery hashes](../../benchmarks/v3/neon/sources.json). The browser bundles for the first and third models match the delivered R5-T1 and R4-T3 JSON byte for byte. The second was rebuilt the same way. All files record the input checkpoint SHA-256. The models under this tools directory are offline comparison arms.
 
+Read [one order, two endings](../../benchmarks/v3/neon/decisions.md) for the player decisions and 48 comparisons on fresh starts. [Handing command back](../../benchmarks/v3/neon/school.md) compares the original, scripted and Commander School officers in 112 pairs with real player orders.
+
 ## Changing who gives the orders
 
 The live launcher and command desk also offer **Original HQ · 113K field** (`mix-pair-113-v1`) and **113K HQ · original field** (`mix-113-pair-v1`). The first pairs a 40-value recurrent General state with an independent 80-value state for each commander. The second uses 80 and 24 respectively. These are assignments of the existing frozen networks. No retraining or extra actions are involved. Every legal review is still computed locally. Recovery verifies the assignment, both model identifiers and the correct state width per officer.

@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Command handback and withdrawal tests · 23 December 2026
+
+[Commander School](benchmarks/v3/neon/school.md) reproduced all 24 supplied games. In 112 fresh pairs every released group returned to command at the next review, yet only 37 were at their post as their side led, down from 52. Retain the default. [The 16 declined center requests](benchmarks/v3/neon/decisions.md#the-missing-center-order) divide into ten recent assignments and six cases where only the archers were available under protection orders. Let the player decide whether to ask again. On [six more convoy starts](benchmarks/v3/neon/crossing.md#six-more-grand-convoys), signal timing helped in both directions but neither saved 68702103.
+
 ## V4 preview · One decision, two endings · 23 December 2026
 
 [Three live decisions, evidence and replay instructions](benchmarks/v3/neon/decisions.md). Start with the eastern line, then try the center. The first order wins a losing game. The second loses a winning one. Never label a decision a win based on the two-minute score.

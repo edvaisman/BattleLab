@@ -124,6 +124,76 @@ def audit_repeat(rows):
     return counts
 
 
+MENUS = ROOT / "center-menus.jsonl.gz"
+LATER = ROOT / "center-orders.jsonl.gz"
+
+
+def audit_center(trials, menus, later):
+    primary = next(r for r in load(ROOT / "call-traces.jsonl.gz") if r["key"] == "link")
+    prior = [primary] + [r for r in trials if r["key"] == "link"]
+    check(len(later) == 16 and len(prior) == len(menus) == 17, "Incomplete center requests")
+    counts = Counter()
+    for i, (raw, case) in enumerate(zip(prior, menus)):
+        seed, seat = raw["seed"], raw["seat"]
+        label = (seed, seat)
+        check((case["seed"], case["seat"]) == label and raw["receipt"] == case["receipt"], label)
+        reviews = {v["t"]: v for v in case["reviews"]}
+        check(len(reviews) == len(case["reviews"]) and 1120 in reviews, label)
+        check(all(720 <= k <= 1520 and k % 100 == 20 for k in reviews), label)
+        first = reviews[1120]
+        check(first["slot"] == case["receipt"]["slot"] and case["receipt"]["normal"] in first["ids"], label)
+        check(len(first["orders"]) == len(set(first["ids"])) == len(first["ids"]), label)
+        check("combine" in first["both"] and ("combine" in first["ids"]) == (i == 0), label)
+        if i == 0:
+            continue
+        can_move = [u for u in first["latest"] if u["free"]]
+        check(len(can_move) == 1 and can_move[0]["id"] == f"side{seat}_5" and not can_move[0]["incoming"], label)
+        if "combine" in first["aged"]:
+            check(first["duty"] == "continue" and first["ids"] == ["continue"] and
+                  "combine" not in first["reinforce"] and 0 <= can_move[0]["age"] < 400, label)
+            counts["recent"] += 1
+            counts[f'age{can_move[0]["age"]}'] += 1
+        else:
+            check(first["duty"] == "protect" and "combine" in first["reinforce"] and
+                  all(len(a) == 1 and a[0][:2] == [4+10*seat, "cover"] for a in first["orders"]), label)
+            counts["protect"] += 1
+        # Through the first acceptance, declines leave the same world and legal choices as the single call.
+        run = later[i-1]
+        check((run["seed"], run["seat"]) == label and run["group"] == raw["group"], label)
+        orders, receipts = run["orders"], run["receipts"]
+        check(2 <= len(orders) == len(receipts) <= 5 and receipts[0] == raw["receipt"], label)
+        for j, (order, reply) in enumerate(zip(orders, receipts)):
+            t = 1120 + j * 100
+            check(order == {"tick": t-99 if j else t, "group": raw["group"], "order": raw["order"]}, label)
+            check((reply["source"], reply["tick"], reply["unit"], reply["slot"], reply["request"]) ==
+                  (j, t, 1+10*seat, first["slot"], "ask-combine"), label)
+            done = j == len(orders)-1
+            if t not in reviews:
+                check(done and reply["status"] == "unavailable" and not reply.get("normal"), label)
+                continue
+            menu = reviews[t]
+            check(menu["slot"] == first["slot"] and reply.get("normal") in menu["ids"], label)
+            possible = "combine" in menu["ids"]
+            check(reply["status"] == ("accepted" if possible else "refused") and (done or not possible), label)
+        stop = receipts[-1]["status"]
+        if stop == "refused":
+            check(len(orders) == 5, label)
+            stop = "expired"
+        check(run["stop"] == stop and receipts[-1]["tick"] < run["tick"] <= 3600, label)
+        check(run["review"] == (receipts[-1]["tick"] if stop == "accepted" else 0), label)
+        counts[stop] += 1
+        base = raw["outcomes"][0]
+        a, b = stats(dict(base, seat=seat)), stats(run)
+        check(len(run["remaining"]) == 2 and all(0 <= n <= 1500 for n in run["remaining"]), label)
+        if run["review"]:
+            counts[f'at{run["review"]}'] += 1
+            counts["rescued"] += int(b[0] > a[0])
+            counts["cost"] += int(b[0] < a[0])
+        else:
+            check(all(run[k] == base[k] for k in ("tick", "winner", "points", "remaining", "reason")), label)
+    return counts
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="*", type=Path, help="Archive fresh repeat logs, once")
@@ -140,6 +210,8 @@ def main():
             f.write(gzip.compress(raw.encode(), mtime=0))
     elif REPEATS.exists():
         out["repeat"] = audit_repeat(load(REPEATS))
+    if REPEATS.exists():
+        out["center"] = audit_center(load(REPEATS), load(MENUS), load(LATER))
     print(json.dumps(out, indent=2))
 
 

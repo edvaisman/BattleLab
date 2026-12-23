@@ -28,6 +28,31 @@ The two Supply Lines requests reproduce the lab cases through their outcomes. Th
 
 The three start definitions contain the battle, participants, formation, timing and proposed order, without result data. The bookmark runs on the normal simulation. Saving the order in a portable replay reproduces each requested ending exactly. The current commander's model and other officers read the same permitted observations at the review. A request can replace only a legal tactic. The General and opposing council keep their choices and each network keeps its own recurrent state at that review.
 
+## Do the same orders help on other starts?
+
+We tried each of the three requests from both sides of eight new starts apiece. Each comparison begins with the same game and opponent. The formations trade sides with the player. The only intervention is asking for the tactic at the same moment as in the demonstration. Seeds 68900000 through 68900023 rotate through edge, center and wing in that order. Two sides of a seed share conditions.
+
+| Request | Accepted and changed play | Loss to win | Win to loss | Margin improved | Margin worsened |
+|---|---:|---:|---:|---:|---:|
+| Near edge | 16/16 | 4 | 0 | 9 | 6 |
+| Center cover | 0/16 | 0 | 0 | 0 | 0 |
+| Coordinate wing | 16/16 | 3 | 4 | 10 | 5 |
+
+One wing start (68900002) turned a win into a loss from **both** sides. Even when a request improves the margin more often than it hurts, the size of the setbacks matters. The near edge is a candidate for further study. Six worse margins and eight independent starts give little basis for a standing order.
+
+### The missing center order
+
+Why did every new center start decline the same request at 56 seconds? We recovered the original 17 pre-decision states, including the playable case. We inspected the chosen officer's legal options at each review and separately recomputed the list with one condition changed. The inspection never submits a hypothetical order.
+
+* Ten declines came during the twenty seconds allowed for a previous order. At the review, the free archers had been on task for five seconds in seven cases and fifteen seconds in three. Moving the last assignment back to twenty seconds without changing the General's instruction made all ten eligible.
+* In six cases the General had ordered protection. Only the archers could move. Near and combine would give them the same cover order, and the commander discards duplicate orders. Making the assignment older did nothing. A hypothetical switch to reinforcement made combine available in all six.
+
+We tried asking once per review for up to four more reviews, stopping at acceptance or loss of authority. Nine requests got through, three at 61 seconds, one at 71 and five at 76. In five the original formation became unavailable and two ran out of attempts. Those seven finished with identical scores, winners, durations and army counts to the unprompted runs.
+
+Only three outcomes flipped. On 68900004 the first side went from losing 457–460 to winning 460–400 after asking again for the 61-second review. On 68900019 it went from winning 460–420 to losing 215–460. On 68900001 it was the second side that lost a win. The player should be told what prevented the order and have a fresh choice. No request silently repeats in the live game.
+
+[Both sides of every start](repeated-calls.jsonl.gz) · [Legal options and single-condition checks](center-menus.jsonl.gz) · [Dated retries and outcomes](center-orders.jsonl.gz)
+
 ## Reproduce from the repository root
 
 Use the frozen project dependencies. Redirect each TypeScript command to a fresh file to retain its rows. These runs can take several minutes.
@@ -36,7 +61,11 @@ Use the frozen project dependencies. Redirect each TypeScript command to a fresh
 node --import tsx tools/neon/counterplay.ts
 node --import tsx tools/neon/live-calls.ts
 node --import tsx tools/neon/repeat-calls.ts trace
+node --import tsx tools/neon/repeat-calls.ts
+node_modules/.bin/vitest run --config tools/neon/menus.config.ts
+node --import tsx tools/neon/ask-again.ts
 python3 -B tools/neon/decisions.py
+python3 -B -m unittest discover -s tools/neon -p test_decisions.py
 ```
 
 [Neon's original choices](lab-calls.json) · [Full endings](counterplay.jsonl) · [Player orders and replays](live-calls.jsonl) · [Objective and order history](call-traces.jsonl.gz) · [Model assignments](../../../tools/neon/README.md)

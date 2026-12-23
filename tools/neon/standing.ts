@@ -21,6 +21,8 @@ const cases = [
   [68702000, 'cross-west'],
   [68702000, 'cross-east'],
   [80000001, 'cross-west'],
+  [68702100, 'cross-east'],
+  [68702105, 'cross-west'],
 ] as const;
 const [seed, route] = cases[+which];
 const reference = readFileSync(path, 'utf8')
