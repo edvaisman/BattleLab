@@ -4,6 +4,7 @@ import { controlRule, type ArmyId, type GeneralMode, type ScenarioV1 } from '@ba
 import {
   boards,
   firstBoard,
+  supplyPreview,
   boardTemplate,
   catalog,
   loadGame,
@@ -113,7 +114,7 @@ export class Launcher {
     private launch: (game: ScenarioV1, action: 'go' | 'edit' | 'load', role: PlayControlMode, showMap: boolean) => void,
     download: (filename: string, body: string, mime: string) => void,
   ) {
-    if (fieldRelease) document.title = 'BattleLab · Valley and Steppe';
+    if (fieldRelease) document.title = supplyPreview ? 'BattleLab · V4 preview' : 'BattleLab · Valley and Steppe';
     this.dialog.id = 'battle-launcher';
     this.dialog.innerHTML = markup;
     document.body.append(this.dialog);
@@ -150,13 +151,13 @@ export class Launcher {
       supply.id = 'launch-supply';
       supply.href = './supply.html';
       supply.textContent = 'Supply Lines · Choose the next order';
+      if (supplyPreview) node('title').textContent = 'V4 preview';
       supply.style.cssText = 'display:block;color:#ffdb93;font-size:14px;font-weight:650;padding:6px 0;text-underline-offset:3px';
-      node('rule').after(supply);
       link.id = 'launch-desk';
       link.href = './desk.html';
       link.textContent = 'Take command of 1,500 troops';
       link.style.cssText = 'display:block;color:#ffdb93;font-size:14px;font-weight:650;padding:6px 0;text-underline-offset:3px';
-      node('rule').after(link);
+      node('rule').after(supply, link);
     }
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;

@@ -113,6 +113,10 @@ async function run(browser, kind) {
       const local = requested.has('--local');
       await p.goto(base + (local ? '?local&setup' : '?setup'));
       await ready('#battle-launcher[open]');
+      assert.equal(await p.inputValue('#launch-map'), 'v4_supply_lines');
+      assert.equal(await p.getAttribute('#launch-supply', 'href'), './supply.html');
+      assert.equal(await p.inputValue('#launch-mode'), 'authored');
+      await shot('first');
       await p.selectOption('#launch-map', 'v3_contested_ridge');
       await p.selectOption('#launch-mode', 'authored');
       await p.selectOption('#launch-role', 'watch');

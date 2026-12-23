@@ -20,13 +20,16 @@ import {
   type UnitTypeId,
 } from '@battlelab/scenario-schema';
 import { blockAt, districtBlocks } from '@battlelab/terrain';
-import { fieldRelease } from './storageKey.js';
+import { archerTrial, fieldRelease } from './storageKey.js';
 import { extraGame, extraGames } from './extraGames.js';
 
 /** The short menu is deliberately independent of registry size. Every item
  * in the archive and every quick pick resolves through the same loader. */
-export const firstBoard = fieldRelease ? 'v4_wooded_valley' : 'v3_contested_ridge';
-export const quickPicks = fieldRelease
+export const supplyPreview = fieldRelease && !archerTrial && import.meta.env?.VITE_COMMAND_DESK === '1';
+export const firstBoard = supplyPreview ? 'v4_supply_lines' : fieldRelease ? 'v4_wooded_valley' : 'v3_contested_ridge';
+export const quickPicks = supplyPreview
+  ? (['v4_supply_lines','v4_paired_ridge','v4_paired_crossing','v4_wooded_valley','v4_open_steppe'] as const)
+  : fieldRelease
   ? (['v4_wooded_valley', 'v4_open_steppe', 'v3_contested_ridge', 'v3_mixed_crossing', 'v3_district'] as const)
   : ['v3_contested_ridge', 'v3_bellstone', 'v3_grand', 'v3_ridge', 'v3_district'] as const;
 export const catalog = [

@@ -117,7 +117,7 @@ h2 {
 label {
   display: block;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 select,
 button {
@@ -131,6 +131,16 @@ button {
   padding: 9px 12px;
 }
 select {
+  appearance: none;
+  padding-right: 36px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+    linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position:
+    calc(100% - 19px) 50%,
+    calc(100% - 13px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
   display: block;
   width: 100%;
   font-size: 16px;
@@ -144,7 +154,7 @@ button {
 button:hover,
 select:hover {
   border-color: var(--gold);
-  background: #294840;
+  background-color: #294840;
 }
 button:focus-visible,
 a:focus-visible,
@@ -274,7 +284,7 @@ select:focus-visible {
   padding: 5px 10px;
   background: transparent;
   border-color: var(--line);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--gold);
   flex: 1;
 }
@@ -297,7 +307,7 @@ select:focus-visible {
 #message,
 #effect {
   margin: 14px 0;
-  font-size: 15px;
+  font-size: 1rem;
 }
 #report {
   padding: 0 0 0 14px;
@@ -449,7 +459,7 @@ footer b {
     width: 22px;
   }
   .go {
-    font-size: 13px;
+    font-size: 14px;
     gap: 4px;
   }
   header.bar {
@@ -504,7 +514,7 @@ footer b {
     gap: 6px;
   }
   .moments button {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.2;
   }
   .orders {
@@ -538,7 +548,7 @@ footer b {
     font-size: 18px;
   }
   .go {
-    font-size: 12px;
+    font-size: 14px;
   }
   .army b {
     font-size: 11px;

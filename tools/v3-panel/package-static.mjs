@@ -52,6 +52,30 @@ assert(readFileSync(join(target, 'space.html'), 'utf8').includes('id="crowd"'));
 const expected = JSON.parse(readFileSync('benchmarks/v3/diagnostics/space/classic9.json', 'utf8'));
 assert.equal(expected.summary.revision, 9);
 assert(readFileSync(join(target, 'returns.html'), 'utf8').includes(expected.summary.digest));
-const manifest = { revision, rules: RULES_REVISION, channel: 'V3 owner playtest', sha256 };
+const preview = Boolean(sha256['supply.html']);
+if (preview) {
+  assert(sha256['desk.html']);
+  const names = Object.keys(sha256);
+  for (const p of [
+    /^assets\/supply-frames-[\w-]+\.json$/,
+    /^assets\/supply-[\w-]+\.js$/,
+    /^assets\/supply-[\w-]+\.css$/,
+  ])
+    assert.equal(names.filter((name) => p.test(name)).length, 1, String(p));
+  const reel = JSON.parse(
+    readFileSync(
+      join(
+        target,
+        names.find((n) => /^assets\/supply-frames-/.test(n)),
+      ),
+      'utf8',
+    ),
+  );
+  assert.deepEqual(Object.keys(reel.paths).sort(), ['1220-0', '1220-1', '2420-0', '2420-1', 'authored']);
+  assert.deepEqual(reel.paths.authored.at(-1).p, [460, 439]);
+  assert.deepEqual(reel.paths['2420-1'].at(-1).p, [412, 460]);
+}
+const channel = preview ? 'V4 preview · Supply Lines' : 'V3 owner playtest';
+const manifest = { revision, rules: RULES_REVISION, channel, sha256 };
 writeFileSync(join(target, 'build.json'), JSON.stringify(manifest) + '\n', { flag: 'wx' });
 console.log(revision, Object.keys(sha256).length, 'files plus build.json', workers[0]);
