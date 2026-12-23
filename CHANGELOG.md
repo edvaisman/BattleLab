@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+* Specified how to test other legal commander responses to [the same incoming formation](benchmarks/v3/standing-orders/contact/plan.md), including movement to the original destination and action on the way.
+
 - Traced a 96 cm change of archer post through physical movement, shot timing and both endings, including a control with identical play. Added headless checks of the private replay against Daring and Balanced.
 
 - Registered a field test for the same 96 cm shift of an archer post on four different maps.

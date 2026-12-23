@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Receiving reinforcements · 23 December 2026
+
+The [contact follow-up](benchmarks/v3/standing-orders/contact/plan.md) asks whether an existing tactical choice could help a transferred formation reach the line. Keep the reporting General, transfer timing and simultaneous enemy work fixed. The first 55 completed starts prompted this investigation. It is exploratory.
+
 ## Follow the archers on the Ridge · 23 December 2026
 
 [Play the paired examples](benchmarks/v3/standing-orders/archers/examples.md). A post shift of 96 cm changes a real supporting position behind the Left Spears on Ridge and has no visible effect in a Valley example without a partner. The example checks match the decision receipts in #151. The new field trials record first movement legs, anchors, firing, people, orders, control and endings. The owner site remains at e5638ee.
