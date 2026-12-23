@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added **Use local troops if help is unavailable** to standing reinforcement orders in Field command. Compare a single legal local decision with the original plan. Check whether the destination, formation movement or another command's orders actually changed. Includes [three replayable examples](benchmarks/v3/standing-orders/local/examples.md).
+
 - Registered a 64-start test of optional local action when the General cannot transfer a formation in response to a report.
 
 - Traced a 96 cm change of archer post through physical movement, shot timing and both endings, including a control with identical play. Added headless checks of the private replay against Daring and Balanced.

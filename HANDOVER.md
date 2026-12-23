@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## Let a command act with the troops it has · 23 December 2026
+
+[Try three examples](benchmarks/v3/standing-orders/local/examples.md). In Field command, set a standing reinforcement order and opt into using local troops. The General first considers every matching reinforcement. If none is available it may order the reporting sector to Press or Protect. Commanders still choose their own tactics. An independent agreement uses the instruction as well. There is no second order when help becomes available later.
+
+Watch both archers on the Ridge. Their orders change at 1:01. The right formation's targets are 28.8 m apart yet all 39 sampled marker positions agree. The left formation loses a planned order. The battle changes from a win to a loss. The replay and saved notes now show omitted work and measured marker differences. The independent 64-start comparison is running. Default behavior, learned weights and saved games are unchanged.
+
 ## Giving a local response when no transfer is legal · 23 December 2026
 
 [Prospective backup-order test](benchmarks/v3/standing-orders/local/plan.md). The first 44 earlier games had pressure reports in every game but just 15 legal reinforcement responses. Compare the existing instruction with an explicit opt-in allowing the trained General to answer with existing forces. Keep transfers first, commanders autonomous and the default unchanged.

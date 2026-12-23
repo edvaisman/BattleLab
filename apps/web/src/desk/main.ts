@@ -372,16 +372,24 @@ function standBy(state: State) {
   const chosen = a.options[a.index];
   modal('Standing order', planner(watch, live.view.tick, title(chosen.id, chosen.focus)));
   const form = el<HTMLFormElement>('watch');
+  const local = el<HTMLInputElement>('watch-local');
+  const answer = el<HTMLSelectElement>('watch-reply');
   const read = () => {
     const data = new FormData(form);
     return instruction({
       trigger: data.get('trigger'),
       reply: data.get('reply'),
+      ...(data.get('reply') === 'reinforce' && local.checked ? { fallback: 'local' } : {}),
       sector: Number(data.get('sector')),
       seconds: Number(data.get('seconds')),
     } as Instruction);
   };
-  form.onchange = () => set('standing-preview', watchPreview(read(), live.view.tick));
+  form.onchange = () => {
+    const show = answer.value === 'reinforce';
+    el('local-option').hidden = !show;
+    if (!show) local.checked = false;
+    set('standing-preview', watchPreview(read(), live.view.tick));
+  };
   form.onsubmit = (event) => {
     event.preventDefault();
     watch = read();
@@ -397,7 +405,7 @@ function help() {
  <li><b>Choose an order.</b> ★ marks the trained recommendation. Changing your order rebuilds all three plans. A commander may keep existing assignments.</li>
  <li><b>Inspect a commander.</b> Gold outlines show who answers to them. Pick a legal tactic if there’s a choice, or trust the commander. Dashed arrows show new goals. Actual paths may differ.</li>
  <li><b>Send orders.</b> Your decision applies once. The trained team handles intervening reviews. Choose 5, 15 or 30 seconds to pause at the next available decision, or finish the battle.</li>
- <li><b>Set a standing order.</b> Test one response to a future report. For example, tell the General to reinforce a command that reports pressure. Both runs use your current plan. Select either replay to see the difference, then return to your turn.</li>
+ <li><b>Set a standing order.</b> Test one response to a future report. For example, tell the General to reinforce a command that reports pressure. You can allow a local defense or counterattack if no transfer is possible. Both runs use your current plan. Select either replay to see the difference, then return to your turn.</li>
  <li><b>Look back at memory.</b> After a battle, choose What did memory change? when available. Compare the latest run to one in which a leader makes the choice suggested by a fresh copy of its network.</li>
  <li><b>Compare two endings.</b> Finish, choose Try another order and finish from the same position. You can see both armies in the replay. Undo remembers four decisions during this visit.</li>
  <li><b>Test a reply.</b> After both endings, revisit the first different enemy orders or your first change after that. If a leader had a choice, try another option. You can also check which reports and memories affected that one review.</li></ol>

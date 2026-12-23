@@ -1,3 +1,4 @@
+import { impact, impactReport } from './standing-impact.js';
 import { troopReport, troopNotes } from './activity-panel.js';
 import { standingReport, receipt, runDown, pathNotes } from './standing-panel.js';
 import { description, trialReport } from './reply-panel.js';
@@ -116,6 +117,7 @@ export function finalPanel(s: State) {
       ${standingReport(s.standing, m, c.previous)}
       <div class="attempts">${line(m, side, false, 'standing')}${line(c.previous, side, true, 'standing')}</div>
       <div class="actions"><button class="gold" id="restore-orders" data-act="return">Return to ${exact(s.standing.start)} →</button></div>
+      ${impactReport(impact(s.standing, m, c.previous, s.activity))}
       ${runDown(s.standing)}
       ${troopReport(s.activity, m, s.standing)}
       ${changes(m, c, side, 'standing')}
@@ -210,6 +212,9 @@ export function notes(s: State) {
     JSON.stringify(s.setup),
     'Scores are whole seconds. One second is 20 simulation ticks.',
     ...(s.standing && s.movie ? ['Standing order', ...receipt(s.standing, s.movie).lines] : []),
+    ...(s.standing && s.movie && s.comparison
+      ? impact(s.standing, s.movie, s.comparison.previous, s.activity)
+      : []),
     ...(s.trial ? ['Replay of one decision', description(s.trial), 'All later decisions are free.'] : []),
   ];
   for (const [which, m] of [

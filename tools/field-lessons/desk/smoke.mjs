@@ -64,7 +64,7 @@ async function run(browser, name) {
     const overflow = await page.evaluate(() =>
       [
         ...document.querySelectorAll(
-          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow,.change-order,.reply-lab,.probe,#watch,#standing-preview,.mail-log,.standing-work,.troop-report,.troop-report table,.troop-report th,.troop-report td,.activity-actions,.remember,.remember table,.remember th,.remember td,#which-memory',
+          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow,.change-order,.reply-lab,.probe,#watch,#local-option,#local-option span,#standing-preview,.mail-log,.order-impact,.standing-work,.troop-report,.troop-report table,.troop-report th,.troop-report td,.activity-actions,.remember,.remember table,.remember th,.remember td,#which-memory',
         ),
       ]
         .filter((e) => e.clientWidth > 0 && e.scrollWidth - e.clientWidth > 1)
@@ -189,6 +189,88 @@ async function run(browser, name) {
     await checked();
   };
   try {
+    if (args.includes('--agree') || args.includes('--local')) {
+      const agree = args.includes('--agree');
+      const link = agree
+        ? '?field=v3_contested_ridge&side=1&start=920&seed=56000000&rival=daring-v1'
+        : '?field=v3_contested_ridge&side=0&start=920&seed=56001000&rival=balanced-v1';
+      await page.goto(base + 'desk.html' + link);
+      await visible('#battle:not([hidden]) #standing-plan');
+      const planBefore = await page.locator('#battle [aria-pressed=true]').allTextContents();
+      assert.match(await page.textContent('#mapclock'), /0:46/);
+      await select('#standing-plan');
+      await visible('#watch-local');
+      assert.equal(await page.isChecked('#watch-local'), false);
+      await select('#local-option span');
+      assert(await page.isChecked('#watch-local'));
+      assert.match(await page.textContent('#standing-preview'), /protect or press there instead/);
+      for (const reply of ['press', 'protect']) {
+        await page.selectOption('#watch-reply', reply);
+        assert(!(await page.isVisible('#local-option')));
+        assert(!(await page.isChecked('#watch-local')));
+        assert.doesNotMatch(await page.textContent('#standing-preview'), /instead/);
+        await page.selectOption('#watch-reply', 'reinforce');
+        assert(!(await page.isChecked('#watch-local')));
+        await select('#watch-local');
+      }
+      await layouts('local-preview');
+      await select('dialog [data-act=close]');
+      await select('#standing-plan');
+      await visible('#watch-local');
+      assert(!(await page.isChecked('#watch-local')));
+      await select('#watch-local');
+      await select('#run-standing');
+      await visible('#battle:not([hidden]) #restore-orders');
+      assert(await page.locator('#undo').isDisabled());
+      const links = await page.textContent('.mail-log');
+      assert.match(links, /No transfer was available/);
+      if (agree) {
+        assert.match(links, /Observed 0:47 → received 0:48 → reviewed 0:56/);
+        assert.match(links, /Protect left independently/);
+        assert.match(links, /same assignments/);
+        assert.match(links, /1 with, 1 without/);
+        for (const id of [0, 1]) assert.match(await page.textContent('#attempt-' + id), /Victory · 120–38/);
+      } else {
+        assert.match(links, /Observed 0:57 → received 0:58 → reviewed 1:01/);
+        assert.match(links, /The only local option was Press center/);
+        assert.match(links, /The General changed from Protect left to Press center/);
+        assert.match(links, /New or changed local orders went to 05 · Right Archers/);
+        assert.match(links, /1 with, 2 without/);
+        assert.match(await page.textContent('#mapclock'), /1:01/);
+        assert.match(await page.textContent('#attempt-0'), /Defeat · 0–120/);
+        assert.match(await page.textContent('#attempt-1'), /Victory · 120–112/);
+        assert.match(await page.textContent('.testing'), /263 fewer casualties/);
+        const impact = await page.textContent('.order-impact');
+        assert.match(
+          impact,
+          /05 · Right Archers · Targets differed by 28\.80 m\. Markers matched in all 39 samples/,
+        );
+        assert.match(impact, /04 · Left Archers · Received a new order only in the original plan/);
+        assert.match(impact, /Largest marker gap across 9 samples was 1\.29 m/);
+      }
+      await layouts('local-debrief');
+      await select('#attempt-1');
+      assert.match(await page.textContent('#legend'), /Without standing order/);
+      await select('#attempt-0');
+      assert.match(await page.textContent('#legend'), /With standing order/);
+      const [dl] = await Promise.all([page.waitForEvent('download'), select('#share')]);
+      const saved = await readFile(await dl.path(), 'utf8');
+      assert.match(saved, /No transfer was available/);
+      assert.match(saved, /protect or press there instead/);
+      if (agree) assert.doesNotMatch(saved, /Where did the formations go/);
+      else assert.match(saved, /Markers matched in all 39 samples/);
+      await select('#restore-orders');
+      await visible('#battle:not([hidden]) #standing-plan');
+      assert.equal(
+        await page.locator('.attempt,.testing,.order-impact,.standing-work,.troop-report').count(),
+        0,
+      );
+      assert.match(await page.textContent('#mapclock'), /0:46/);
+      assert.deepEqual(await page.locator('#battle [aria-pressed=true]').allTextContents(), planBefore);
+      await checked();
+      console.log(name, 'verified local permission', agree ? 'agreement' : 'new orders');
+      return;
+    }
     if (args.includes('--standing') || args.includes('--right')) {
       const right = args.includes('--right');
       await page.goto(

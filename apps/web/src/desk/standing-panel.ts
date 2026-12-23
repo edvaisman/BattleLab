@@ -1,6 +1,7 @@
 import type { Replay } from './comparison.js';
 import { code, tag, title, plur, number, event, order } from './presentation.js';
 import { exact, front } from './rules.js';
+import { differences } from './reconsider.js';
 import { triggers, replies, sectors, windows, type Standing, type Instruction } from './standing.js';
 
 export const suggestion: Instruction = { trigger: 'pressure', sector: -1, reply: 'reinforce', seconds: 60 };
@@ -14,19 +15,23 @@ const areas = (n: number) => (n < 0 ? 'Any command' : front[n]);
 export function sentence(r: Instruction) {
   const place = r.sector < 0 ? 'any command' : 'the ' + areas(r.sector).toLowerCase();
   const response = r.reply === 'press' ? 'press there' : r.reply + ' it';
-  return `If ${place} reports ${messages[r.trigger]}, ${response}.`;
+  return (
+    `If ${place} reports ${messages[r.trigger]}, ${response}.` +
+    (r.fallback ? ' If no transfer is available, protect or press there instead.' : '')
+  );
 }
 export function planner(r: Instruction, tick: number, choice: string) {
   const options = <T extends string | number>(keys: readonly T[], active: T, label: (t: T) => string) =>
     keys.map((t) => `<option value="${t}" ${active === t ? 'selected' : ''}>${label(t)}</option>`).join('');
   return `<form id="watch">
-  <p>Both battles start with your current orders at <b>${exact(tick)} · ${choice}</b>. In one, the General also follows this instruction once.</p>
+  <p>Both battles start with <b>${choice} at ${exact(tick)}</b>. Only one gets this instruction.</p>
   <div class="formrow"><label>Watch for<select id="watch-trigger" name="trigger">${options(triggers, r.trigger, (k) => ({ pressure: 'Pressure', losses: 'Losses', either: 'Pressure or losses', sighting: 'Enemy sighting' })[k])}</select></label>
   <label>Reported by<select id="watch-sector" name="sector">${options(sectors, r.sector, areas)}</select></label></div>
-  <div class="formrow"><label>Then<select name="reply" id="watch-reply">${options(replies, r.reply, (k) => title(k, -1))}</select></label>
+  <div class="formrow watch-response"><label>Then<select name="reply" id="watch-reply">${options(replies, r.reply, (k) => title(k, -1))}</select></label>
   <label>Wait up to<select id="watch-seconds" name="seconds">${options(windows, r.seconds, (k) => k + ' seconds')}</select></label></div>
+  <label id="local-option" ${r.reply === 'reinforce' ? '' : 'hidden'}><input type="checkbox" id="watch-local" name="local" ${r.fallback ? 'checked' : ''}><span><b>Use local troops if help is unavailable</b><small>The General can choose Protect or Press there. This ends the wait and can change orders elsewhere.</small></span></label>
   <div id="standing-preview" aria-live="polite">${preview(r, tick)}</div>
-  <p class="watch-help">Only fresh reports that reach headquarters count. The General waits until that report and a legal order are both available. Both armies then play to the end. You can return to this turn.</p>
+  <p class="watch-help">The General acts once on a fresh report if the order is available. You can return to this turn.</p>
   <button type="submit" id="run-standing" class="gold">Compare both battles →</button></form>`;
 }
 export function preview(r: Instruction, start: number) {
@@ -36,6 +41,7 @@ const formation = (m: Replay, i: number) => code(i) + ' · ' + m.groups[i].name;
 export function receipt(l: Standing, m: Replay) {
   const a = l.order,
     signal = a?.signal ?? l.first?.signal;
+  const reply = a?.local?.choice ?? l.rule.reply;
   const titleLine = !a
     ? l.first
       ? 'Order unavailable'
@@ -43,7 +49,7 @@ export function receipt(l: Standing, m: Replay) {
         ? 'Battle ended first'
         : 'Order expired'
     : a.changed
-      ? title(l.rule.reply, a.signal.sector) + ' at ' + exact(a.tick)
+      ? title(reply, a.signal.sector) + ' at ' + exact(a.tick)
       : 'Already in the plan';
   const lines = [sentence(l.rule), 'Issued at ' + exact(l.start) + ' · expires at ' + exact(l.expires)];
   if (signal) {
@@ -69,17 +75,41 @@ export function receipt(l: Standing, m: Replay) {
         : 'The General had no new choice while the instruction was in effect.',
     );
   if (a) {
+    if (a.local) {
+      const options = a.local.options.map((id) => title(id, a.signal.sector));
+      lines.push(
+        'No transfer was available for the matching reports. ' +
+          (options.length === 1
+            ? 'The only local option was ' + options[0] + '.'
+            : 'The trained General could choose ' + options.join(' or ') + '.'),
+      );
+    }
     lines.push(
       a.changed
         ? 'The General changed from ' +
             title(a.original.id, a.original.focus) +
             ' to ' +
-            title(l.rule.reply, a.signal.sector) +
+            title(reply, a.signal.sector) +
             '.'
         : 'The General chose ' +
-            title(l.rule.reply, a.signal.sector) +
+            title(reply, a.signal.sector) +
             ' independently. The instruction changed nothing.',
     );
+    if (a.local) {
+      const delta = differences(
+        l.without.filter((x) => x.slot === a.signal.sector),
+        l.assigned.filter((x) => x.slot === a.signal.sector),
+      );
+      const changed = delta.after.map((x) => formation(m, x.unit));
+      const kept = delta.before
+        .filter((x) => !delta.after.some((y) => y.unit === x.unit))
+        .map((x) => formation(m, x.unit));
+      if (changed.length) lines.push('New or changed local orders went to ' + changed.join(', ') + '.');
+      if (kept.length)
+        lines.push('These formations received no new local order this time · ' + kept.join(', ') + '.');
+      if (!changed.length && !kept.length)
+        lines.push('The reporting command received the same assignments in both battles.');
+    }
     for (const t of a.transfers)
       lines.push(
         formation(m, t.unit) +

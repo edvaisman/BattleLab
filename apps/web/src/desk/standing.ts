@@ -15,6 +15,7 @@ export type Instruction = {
   trigger: (typeof triggers)[number];
   sector: (typeof sectors)[number];
   reply: (typeof replies)[number];
+  fallback?: 'local';
   seconds: (typeof windows)[number];
 };
 export function instruction(input: Instruction): Instruction {
@@ -23,10 +24,17 @@ export function instruction(input: Instruction): Instruction {
       triggers.includes(input.trigger) &&
       sectors.includes(input.sector) &&
       windows.includes(input.seconds) &&
-      replies.includes(input.reply),
+      replies.includes(input.reply) &&
+      (input.fallback === undefined || (input.fallback === 'local' && input.reply === 'reinforce')),
     'Choose a listed standing order.',
   );
-  return { trigger: input.trigger, sector: input.sector, reply: input.reply, seconds: input.seconds };
+  return {
+    trigger: input.trigger,
+    sector: input.sector,
+    reply: input.reply,
+    seconds: input.seconds,
+    ...(input.fallback ? { fallback: input.fallback } : {}),
+  };
 }
 
 export type Signal = {
@@ -83,10 +91,43 @@ export function reports(b: Board, start: number, rule: Instruction): Signal[] {
 }
 
 type Vote = ReturnType<Council['pick']>;
+type Local = 'press' | 'protect';
+function local(p: DirectivePlan): p is DirectivePlan & { id: Local } {
+  return (p.id === 'press' || p.id === 'protect') && p.transfers.length === 0;
+}
+
+// Consider transfers for every matching report before falling back on any
+// of them. A newer report must not steal help from an eligible command.
+function response(plans: DirectivePlan[], signals: Signal[], rule: Instruction, vote: Vote) {
+  const preferred = (options: number[]) =>
+    options.includes(vote.index)
+      ? vote.index
+      : options.reduce((i, j) => (vote.logits[j] > vote.logits[i] ? j : i));
+  function available(backup: boolean) {
+    for (const signal of signals) {
+      const indices = plans.flatMap((p, i) =>
+        p.focus === signal.sector && (backup ? local(p) : p.id === rule.reply) ? [i] : [],
+      );
+      if (!indices.length) continue;
+      // Restrict the existing learned ranking to legal answers to this report.
+      const index = preferred(indices);
+      const plan = plans[index];
+      if (!backup) return { index, signal };
+      check(local(plan));
+      const options = indices
+        .map((i) => plans[i])
+        .filter(local)
+        .map((p) => p.id);
+      return { index, signal, local: { choice: plan.id, options } };
+    }
+  }
+  return available(false) ?? (rule.fallback === 'local' ? available(true) : undefined);
+}
 export type Opportunity = {
   tick: number;
   signal: Signal;
   original: { id: string; focus: number };
+  local?: { choice: Local; options: Local[] };
   changed: boolean;
   transfers: { unit: number; from: number; to: number }[];
 };
@@ -137,20 +178,14 @@ export class Watch {
     const offers = reports(b, log.start, log.rule);
     if (!offers.length) return vote;
     log.first ??= { tick, signal: offers[0] };
-    for (const signal of offers) {
-      const options = plans.flatMap((p, i) =>
-        p.focus === signal.sector && p.id === log.rule.reply ? [i] : [],
-      );
-      if (!options.length) continue;
-      // When several transfers satisfy an instruction the trained General
-      // chooses among them. Never create a new transfer or spend extra budget.
-      const index = options.includes(vote.index)
-        ? vote.index
-        : options.reduce((i, j) => (vote.logits[j] > vote.logits[i] ? j : i));
+    const answer = response(plans, offers, log.rule, vote);
+    if (answer) {
+      const { index, signal } = answer;
       this.evidence = JSON.stringify([b, menu, vote]);
       log.order = {
         tick,
         signal,
+        ...(answer.local ? { local: answer.local } : {}),
         original: { id: normal.id, focus: normal.focus },
         changed: index !== vote.index,
         transfers: plans[index].transfers.map(({ unit, from, to }) => ({ unit, from, to })),
@@ -205,8 +240,15 @@ export function inspectStanding(off: Watch, on: Watch, a: Complete, b: Complete,
       check(council && orders && proof);
       const option = log.order!;
       const override = watch === on;
+      if (option.local)
+        check(
+          log.rule.fallback === 'local' &&
+            log.rule.reply === 'reinforce' &&
+            option.local.options.includes(option.local.choice) &&
+            !option.transfers.length,
+        );
       check(
-        proof.id === (override ? log.rule.reply : option.original.id) &&
+        proof.id === (override ? (option.local?.choice ?? log.rule.reply) : option.original.id) &&
           proof.focus === (override ? option.signal.sector : option.original.focus),
       );
       check(

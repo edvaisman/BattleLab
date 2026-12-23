@@ -1578,6 +1578,29 @@ details[open] > summary.probe em::after {
 #watch select {
   min-width: 0;
 }
+#contents #local-option:not([hidden]) {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: row;
+  gap: 11px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+#contents #watch-local {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  padding: 0;
+  margin: 1px 0 0;
+  accent-color: var(--gold);
+}
+#local-option small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
 #standing-preview,
 .mail-log {
   border-left: 2px solid var(--gold);
@@ -1611,10 +1634,32 @@ details[open] > summary.probe em::after {
     grid-template-columns: 1fr;
   }
   #contents #watch {
-    gap: 12px;
+    gap: 10px;
+  }
+  #watch .watch-response select {
+    padding-inline: 8px 18px;
+  }
+}
+@media (min-width: 368px) and (max-width: 485px) {
+  #watch .watch-response {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+.order-impact {
+  margin: 12px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.order-impact h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+.order-impact p {
+  font-size: 14px;
+  line-height: 1.48;
+  margin: 8px 0;
+}
 .standing-work summary {
   font-weight: 600;
   padding-block: 8px;
