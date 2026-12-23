@@ -1,11 +1,11 @@
 /** Owner playtest. Only the local worker instantiates the battle. */
 import {
-  isNeon,
-  neonLabels,
+  isNeonTeam,
+  neonTeamLabels,
   pairedFields,
   type ArmyId,
   type ProfileMode,
-  type NeonMode,
+  type NeonTeam,
 } from '@battlelab/scenario-schema';
 export const fields = {
   v3_contested_ridge: 'Contested Ridge',
@@ -14,10 +14,10 @@ export const fields = {
   v3_mixed_crossing: 'Mixed Crossing',
   ...pairedFields,
 } as const;
-export type Coach = 'neural-v2' | NeonMode;
-export const teams = { 'neural-v2': 'Trained pair', ...neonLabels } as const;
+export type Coach = 'neural-v2' | NeonTeam;
+export const teams = { 'neural-v2': 'Trained pair', ...neonTeamLabels } as const;
 export function learned(mode: string): mode is Coach {
-  return mode === 'neural-v2' || isNeon(mode);
+  return mode === 'neural-v2' || isNeonTeam(mode);
 }
 export const rivals = {
   'daring-v1': 'Daring',

@@ -1,3 +1,5 @@
+import { FieldDecision, FIELD_RECEIPT } from './livemap/fieldDecision.js';
+import { fieldGames, fieldScenario, readFieldGame, type FieldGameId } from './livemap/fieldGames.js';
 import { RIVER_RECEIPT, RiverOrders, convoyTally } from './livemap/convoy.js';
 import { supplyReadout } from './livemap/supply.js';
 import { sideReport } from './rallyReport.js';
@@ -22,8 +24,8 @@ import {
   ARCHER_REPEAT_RULES,
   ASSUMPTION_METADATA,
   generalLabels,
-  isNeon,
-  neonLabels,
+  isNeonTeam,
+  neonTeamLabels,
   isProfile,
   BATTLEFIELD_DIMENSIONS,
   DEFAULT_ASSUMPTIONS,
@@ -103,7 +105,7 @@ class BattleLabApp {
       if (role !== 'watch') this.command.open(true);
       else if (showMap) {
         const reserve = game.formations.find(
-          (f) => f.duty === 'reserve' && (game.mission?.generals?.[f.armyId] === 'neural-v2' || isNeon(game.mission?.generals?.[f.armyId])),
+          (f) => f.duty === 'reserve' && (game.mission?.generals?.[f.armyId] === 'neural-v2' || isNeonTeam(game.mission?.generals?.[f.armyId])),
         );
         this.openLiveMap(game.mission?.convoyMission?.wagonGroupIds[2] ?? reserve?.id ?? game.formations.find((f) => f.duty === 'reserve')?.id ?? null);
       }
@@ -119,13 +121,50 @@ class BattleLabApp {
       rule === ARCHER_REPEAT_RULES ? 'Repeat push' :
       rule === ARCHER_HOLD_RULES ? 'Hold back' : 'Live map';
     const names = el('live-map-sides');
-    names.hidden = !pair?.some((mode) => isProfile(mode) || isNeon(mode) || mode === 'neural-v2');
+    names.hidden = !pair?.some((mode) => isProfile(mode) || isNeonTeam(mode) || mode === 'neural-v2');
     if (!names.hidden && pair) {
       names.textContent = pair.map((mode, side) =>
         (side === 0 ? '● ' : '◆ ') + (isProfile(mode) ? generalLabels[mode].name :
-          isNeon(mode) ? neonLabels[mode] : mode === 'neural-v2' ? 'Trained pair' : this.sim.scenario.armies[side].name)
+          isNeonTeam(mode) ? neonTeamLabels[mode] : mode === 'neural-v2' ? 'Trained pair' : this.sim.scenario.armies[side].name)
       ).join('   vs   ');
     }
+  }
+
+  private drawMap(mapOnly: boolean) {
+    const cam = this.renderer.cameraController;
+    this.minimap.render(
+      this.sim, this.scenario, this.renderer.camera, this.selectedFormationIndex,
+      cam.mode === 'follow' ? cam.followFormationIdx : null,
+      this.command.controller.controlledSide,
+    );
+    if (mapOnly) {
+      const points = this.sim.mission?.current.score.controlTicks;
+      supplyReadout(this.sim, el('live-map-supply'));
+      const supply = this.sim.mission?.current.score.supply;
+      this.riverOrders.update();
+      this.fieldDecision.update(this.sim);
+      const tally = this.sim.convoy ? '' : supply && points
+        ? ' · ' + SUPPLY_PHASES[supply.phase].name + ' ' + controlPoints(points).join('–') +
+          ' · ' + supply.rate.map(r => r / 20).join(' / ') + ' pts/s'
+        : points ? ' · Control ' + controlPoints(points).join('–') : '';
+      el('live-map-readout').textContent = formatTime(this.sim.time) + tally + ' · ' +
+        this.minimap.drawnPeople.toLocaleString() + (this.minimap.hq.side === null ? ' on map' : ' friendly on map');
+      const orders = el('live-map-orders');
+      const lens = this.minimap.hq.side;
+      const status = lens === null ? this.panel.mapOrders(this.selectedFormationIndex) : '';
+      orders.hidden = !status;
+      if (orders.textContent !== status) orders.textContent = status;
+    }
+  }
+
+  openFieldGame(key: FieldGameId) {
+    this.minimap.hq.guide(this.sim);
+    this.fieldDecision.activate(key,this.sim);
+    this.openLiveMap(fieldGames[key].group,'0');
+    // Clear the previous run's score and army view before enabling another choice.
+    this.drawMap(true);
+    el('live-map-dialog').scrollTop = 0;
+    document.querySelector<HTMLButtonElement>('.speed-btn[data-speed="4"]')?.click();
   }
 
   openLiveMap(groupId: string | null, perspective?: string | null) {
@@ -205,6 +244,7 @@ class BattleLabApp {
   private readonly driver = new Driver(
     (frame, refresh) => {
       this.simMsSmoothed = frame.stepMs;
+      if(frame.reachedDecision && this.isPlaying) this.setPlaying(false);
       this.analytics.truncateAfter(frame.stats.last * FIXED_DT);
       for (const sample of frame.samples) {
         if ((this.analytics.samples.at(-1)?.tick ?? -1) < sample.tick) this.analytics.samples.push(sample);
@@ -240,6 +280,10 @@ class BattleLabApp {
       );
     },
     (notice) => {
+      if (notice.type === 'receipt' && notice.id === FIELD_RECEIPT) {
+        this.fieldDecision.acknowledge(notice.error);
+        return;
+      }
       if (notice.type === 'receipt' && notice.id === RIVER_RECEIPT) {
         this.riverOrders.acknowledge(!notice.error);
         return;
@@ -281,6 +325,14 @@ class BattleLabApp {
   private editMode = true;
   private graphicsLost = false;
   private selectedFormationIndex = 0;
+  private readonly fieldDecision = new FieldDecision(
+    this.driver, () => this.isPlaying, () => this.setPlaying(true),
+    () => this.command.controller.controlledSide ?? this.minimap.hq.side,
+    (key) => {
+      this.loadScenario(fieldScenario(key),true);
+      this.openFieldGame(key);
+    },
+  );
   private readonly riverOrders = new RiverOrders(
     this.driver, () => this.sim, () => this.selectedFormationIndex, () => this.command.controller.controlledSide ?? this.minimap.hq.side,
   );
@@ -891,7 +943,7 @@ class BattleLabApp {
       btn.addEventListener('click', () => {
         mapSpeed.value = btn.dataset.speed!;
         this.speed = Number(btn.dataset.speed) || 1;
-        if (this.isPlaying) this.driver.action({ type: 'play', speed: this.speed });
+        if (this.isPlaying) this.driver.action({ type: 'play', speed: this.speed, stopBefore: this.fieldDecision.stop(this.sim) });
         document.querySelectorAll('.speed-btn').forEach((b) => b.classList.toggle('active', b === btn));
       });
     });
@@ -1110,6 +1162,7 @@ class BattleLabApp {
       this.selectedFormationIndex = Math.max(0, this.scenario.formations.length - 1);
     }
 
+    this.fieldDecision.reset();
     this.sim = new BattleSimulation(this.scenario, false);
     if (resume) this.sim.resumeMission(resume);
     this.panel.reset(this.scenario, this.sim, this.selectedFormationIndex);
@@ -1172,7 +1225,7 @@ class BattleLabApp {
     if (playing) this.briefing.flush();
     this.isPlaying = playing;
     this.sound.play(playing);
-    this.driver.action(playing ? { type: 'play', speed: this.speed } : { type: 'pause' });
+    this.driver.action(playing ? { type: 'play', speed: this.speed, stopBefore: this.fieldDecision.stop(this.sim) } : { type: 'pause' });
     this.syncPlayback();
   }
 
@@ -1521,6 +1574,7 @@ class BattleLabApp {
             .join('\n') +
           '\nElapsed ' +
           formatTime(this.sim.time);
+        this.fieldDecision.finish(this.sim);
         el('victory-review-btn').hidden = !this.sim.mission;
         el<HTMLElement>('victory-banner').classList.remove('hidden');
       }
@@ -1691,29 +1745,7 @@ class BattleLabApp {
     }
     if (now - this.lastMap >= 100 &&
         (mapOnly || (!this.compact.matches && !document.body.classList.contains('clean')))) {
-      const cam = this.renderer.cameraController;
-      this.minimap.render(
-        this.sim, this.scenario, this.renderer.camera, this.selectedFormationIndex,
-        cam.mode === 'follow' ? cam.followFormationIdx : null,
-        this.command.controller.controlledSide,
-      );
-      if (mapOnly) {
-        const points = this.sim.mission?.current.score.controlTicks;
-        supplyReadout(this.sim, el('live-map-supply'));
-        const supply = this.sim.mission?.current.score.supply;
-        this.riverOrders.update();
-        const tally = this.sim.convoy ? '' : supply && points
-          ? ' · ' + SUPPLY_PHASES[supply.phase].name + ' ' + controlPoints(points).join('–') +
-            ' · ' + supply.rate.map(r => r / 20).join(' / ') + ' pts/s'
-          : points ? ' · Control ' + controlPoints(points).join('–') : '';
-        el('live-map-readout').textContent = formatTime(this.sim.time) + tally + ' · ' +
-          this.minimap.drawnPeople.toLocaleString() + (this.minimap.hq.side === null ? ' on map' : ' friendly on map');
-        const orders = el('live-map-orders');
-        const lens = this.minimap.hq.side;
-        const status = lens === null ? this.panel.mapOrders(this.selectedFormationIndex) : '';
-        orders.hidden = !status;
-        if (orders.textContent !== status) orders.textContent = status;
-      }
+      this.drawMap(mapOnly);
       this.lastMap = now;
     }
 
@@ -1759,9 +1791,11 @@ async function launch() {
   const showSetup = (primary || url.searchParams.has('setup')) &&
     !url.searchParams.has('mission') && !/^#(battle|styles|setup)=/.test(url.hash);
   let start: ScenarioV1 | undefined,
+    call: FieldGameId | undefined,
     warning = '';
   try {
-    start = showSetup ? loadGame(firstBoard) : await readLaunch(url, primary);
+    call = readFieldGame(url.searchParams.get('fieldcall'));
+    start = call ? fieldScenario(call) : showSetup ? loadGame(firstBoard) : await readLaunch(url, primary);
   } catch {
     start = primary ? createMission('court') : undefined;
     warning = 'The shared setup is invalid. Load a saved JSON file to recover it.';
@@ -1769,7 +1803,8 @@ async function launch() {
   try {
     if (!document.createElement('canvas').getContext('webgl2')) throw new Error('Graphics unavailable');
     const app = new BattleLabApp(start, warning);
-    if (showSetup) app.openSetup();
+    if (!warning && call) app.openFieldGame(call);
+    else if (showSetup) app.openSetup();
     else if (!warning && url.searchParams.get('view') === 'map')
       app.openLiveMap(url.searchParams.get('group'), url.searchParams.get('hq'));
   } catch (error) {

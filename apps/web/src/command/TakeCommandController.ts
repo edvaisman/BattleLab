@@ -1,4 +1,6 @@
 import {
+  isFieldRequest,
+  requestReview,
   PLAZA_ORDERS,
   SUPPLY_ORDERS,
   SUPPLY_POSTS,
@@ -8,7 +10,7 @@ import {
   type ScenarioV1,
 } from '@battlelab/scenario-schema';
 import { MatchContinuityAdapter, MAX_RETAINED_BRANCHES } from '../continuity/index.js';
-import type { BattleSimulation } from '@battlelab/simulation-core';
+import { fieldMessage, type BattleSimulation } from '@battlelab/simulation-core';
 
 export type PlayControlMode = 'watch' | 'play-0' | 'play-1';
 
@@ -366,6 +368,22 @@ export class TakeCommandController {
       const f = sim.formations[rec.groupIndex];
       const g = s.groups[rec.groupIndex];
 
+      if (isFieldRequest(rec.order)) {
+        const review = requestReview(rec.effectiveTick);
+        const received = s.fieldOrders?.slice().reverse().find(r=>r.unit===f.index && r.tick===review && r.request===rec.order);
+        if (received) {
+          rec.status = received.status==='accepted'?'achieved':received.status==='superseded'?'superseded':'rejected';
+          rec.resolvedTick = review;
+          rec.reason = fieldMessage(received);
+        } else if (sim.tick>=review || sim.winnerArmyId>=0) {
+          rec.status = 'rejected';
+          rec.resolvedTick = sim.tick;
+          rec.reason = 'No commander receipt available';
+        } else if (sim.tick >= rec.effectiveTick) {
+          rec.reason = 'Awaiting commander review at tick ' + review;
+        }
+        continue;
+      }
       const targetPost = s.score.supply
         ? SUPPLY_ORDERS.findIndex(o => o === rec.order)
         : PLAZA_ORDERS.findIndex(o => o === rec.order);

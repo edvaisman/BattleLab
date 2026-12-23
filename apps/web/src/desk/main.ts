@@ -348,13 +348,13 @@ function setupPanel() {
   modal(
     'New battle',
     `<form id="choose">
- <div class="formrow"><label>Battlefield<select name="field">${options(fields, settings.field)}</select></label>
+ <div class="formrow map-choice"><label>Battlefield<select name="field">${options(fields, settings.field)}</select></label>
  <label>Your army<select name="side">${options({ 0: sides[0], 1: sides[1] }, settings.side)}</select></label></div>
- <div class="formrow"><label>Your command team<select name="team">${options(teams, settings.team ?? 'neural-v2')}</select></label>
+ <div class="formrow team-choice"><label>Your command team<select name="team">${options(teams, settings.team ?? 'neural-v2')}</select></label>
  <label>Rival General<select name="rival">${options(rivals, settings.rival)}</select></label></div>
  <div class="formrow"><label>Take over at<select name="start">${options(Object.fromEntries(pauses.map((t) => [t, time(t)])), settings.start)}</select></label>
  <label>Seed<input name="seed" type="number" inputmode="numeric" required step="1" min="1" max="2147483647" value="${settings.seed}"/></label></div>
- <p class="muted">★ Your team recommends orders and commands between turns. Neon teams learn by imitation. The number is the size of the network in thousands of parameters. 45K II and 113K trained on more examples.</p>
+ <p class="muted">★ HQ sets the plan. Field commanders choose how to carry it out. Original uses the trained pair. Neon teams learned by imitation. 113K means about 113,000 parameters.</p>
  <p class="muted">Taking over pauses at the first available decision from that time. A new battle clears your attempts here. It leaves launcher saves untouched.</p>
  <div class="actions"><button type="submit" class="gold">Start battle</button><button type="button" data-act="first">Ridge vs Daring</button><button type="button" data-act="balanced">Ridge vs Balanced</button></div>
  </form>`,

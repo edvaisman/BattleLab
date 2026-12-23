@@ -4,6 +4,7 @@ import type { CandidatePlan, GeneralRecipientRecord, SideGeneralMemory } from '.
 import type { GeneralView } from '../generalView.js';
 import type { MissionState } from '../state.js';
 import { belongs, chainBoard, free, label, postFor } from './board.js';
+import { confirmRequests, requestsAt, respond, type FieldReceipt } from './requests.js';
 import { tacticsFor } from './commander.js';
 import { directivesFor } from './general.js';
 import type {
@@ -44,6 +45,7 @@ function select<T extends Proposal>(
   units: Formation[],
   options: T[],
   prior?: number[],
+  direct?: (normal: number) => number,
 ) {
   if (!options.length) throw Error('Missing command alternative');
   const p =
@@ -52,22 +54,28 @@ function select<T extends Proposal>(
       : c.pick(b, slot, duty, units, options, prior);
   if (!options[p.index] || p.logits.length !== options.length || !p.logits.every(Number.isFinite))
     throw Error('Invalid command decision');
+  const picked = direct ? direct(p.index) : p.index;
   const next =
     options
       .map((_, i) => i)
-      .filter((i) => i !== p.index)
-      .sort((a, c) => p.logits[c] - p.logits[a])[0] ?? p.index;
+      .filter((i) => i !== picked)
+      .sort((a, c) => p.logits[c] - p.logits[a])[0] ?? picked;
   return {
-    choice: options[p.index],
+    choice: options[picked],
     alternative: options[next].goal,
     choices: options.length,
-    score: p.logits[p.index],
+    score: p.logits[picked],
     runnerUp: p.logits[next],
     ...(p.memory && { memory: p.memory }),
   };
 }
 
-export function planCommand(b: Board, previous: CommandState | undefined, policy: Council) {
+export function planCommand(
+  b: Board,
+  previous: CommandState | undefined,
+  policy: Council,
+  calls?: FieldReceipt[],
+) {
   const plans = directivesFor(b);
   const { choice: d, ...ranking } = select(policy, b, -1, 'continue', b.units, plans, previous?.memory);
   const changes = new Map(d.transfers.map((t) => [t.unit, t.to]));
@@ -85,7 +93,16 @@ export function planCommand(b: Board, previous: CommandState | undefined, policy
     if (reform) reformed++;
     const duty = d.focus === slot || d.focus === -1 ? d.id : 'continue';
     const options = tacticsFor(b, slot, duty, members, incoming);
-    const { choice, ...local } = select(policy, b, slot, duty, members, options, last?.memory);
+    const { choice, ...local } = select(
+      policy,
+      b,
+      slot,
+      duty,
+      members,
+      options,
+      last?.memory,
+      calls?.length ? (normal) => respond(calls, slot, members, options, normal) : undefined,
+    );
     for (const a of choice.orders) {
       const unit = members.find((u) => u.index === a.groupIndex);
       if (
@@ -157,7 +174,8 @@ export function prepare(
   policy: Council,
 ) {
   const board = chainBoard(w, s, v, mem.chain);
-  return planCommand(board, mem.chain, policy);
+  const calls = requestsAt(w, s, board, mem.chain);
+  return { ...planCommand(board, mem.chain, policy, calls), calls };
 }
 
 export function complete(
@@ -183,6 +201,7 @@ export function complete(
     mem.changedSummary = 'No orders changed';
     return;
   }
+  confirmRequests(s, result.calls);
   for (const r of accepted) {
     const c = chain.commanders.find((c) => c.members.includes(r.groupIndex))!;
     c.accepted++;

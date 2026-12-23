@@ -60,6 +60,7 @@ export class Headquarters {
   private lastSide: ArmyId | null = null;
   private focused?: ArmyId;
   private preferred: ArmyId | null = null;
+  private guided = false;
   get side() {
     return this.lastSide;
   }
@@ -71,6 +72,7 @@ export class Headquarters {
   reset(sim: BattleSimulation) {
     if (this.lastSim === sim) return;
     this.lastSim = sim;
+    this.guided = false;
     this.preferred = null;
     this.lastSide = null;
     this.focused = undefined;
@@ -83,6 +85,10 @@ export class Headquarters {
       option.title = option.ariaLabel = name + ' headquarters';
     }
   }
+  guide(sim: BattleSimulation) {
+    this.reset(sim);
+    this.guided = true;
+  }
   request(side: ArmyId) {
     this.preferred = side;
   }
@@ -90,7 +96,7 @@ export class Headquarters {
     this.reset(sim);
     const show =
       expanded &&
-      sim.scenario.id.startsWith('v4_') &&
+      (this.guided || sim.scenario.id.startsWith('v4_')) &&
       sim.mission?.spec.engine === 'command-v1' &&
       !!sim.mission.current.command;
     this.picker.hidden = !show;

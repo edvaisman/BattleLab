@@ -1,4 +1,4 @@
-import { coverInstruction, isCoverOrder, isCrossingOrder, tracksFormationProgress, usesArmyOrder } from '@battlelab/scenario-schema';
+import { coverInstruction, isFieldRequest, isCoverOrder, isCrossingOrder, tracksFormationProgress, usesArmyOrder } from '@battlelab/scenario-schema';
 import { getActiveYield } from '../v4/movement/bridgeTraffic.js';
 import { selectV4Crossing } from '../v4/movement/routePlanner.js';
 import { detectSilentStall, evaluate18ArcRetreat } from '../v4/movement/safeRetreat.js';
@@ -404,7 +404,7 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     const cmd = m.orders[s.delivered++],
       f = w.formations.find((f) => f.id === cmd.group);
     if (!f) throw new Error('Missing group in accepted mission order');
-    if (!isCoverOrder(cmd.order)) deliver(w, m, s, f, cmd.order, cmd.tick);
+    if (!isCoverOrder(cmd.order) && !isFieldRequest(cmd.order)) deliver(w, m, s, f, cmd.order, cmd.tick);
   }
   // The signal is public at the end of the previous completed tick.
   // A newer manual command cancels the plan. No retry after a refusal.

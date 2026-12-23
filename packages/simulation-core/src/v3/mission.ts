@@ -8,6 +8,9 @@ import {
   UNIT_CATALOG,
   DIRECTIVES,
   isCoverOrder,
+  isFieldRequest,
+  acceptsFieldRequests,
+  requestReview,
   isCrossingOrder,
   MAX_JSON_BYTES,
   type Directive,
@@ -205,6 +208,10 @@ export class MissionRules {
       isRecoveringOrReforming(this.current.groups[index]) ||
       !DIRECTIVES.includes(order) ||
       (isCrossingOrder(order) && !this.spec.traffic) ||
+      (isFieldRequest(order) && (!acceptsFieldRequests(this.spec, f.armyId) ||
+        requestReview(w.tick + 1) > this.spec.seconds * 20 ||
+        !!this.current.groups[index].lock ||
+        !this.current.generalDecision?.sides[f.armyId].chain?.commanders.some(c => c.members.includes(index)))) ||
       (isCoverOrder(order) && (!this.spec.traffic || !w.convoy?.config.rearGuardGroupIds.includes(f.id) ||
         w.convoy.current.phase === 'WITHDRAW_EVAC' || !!this.current.groups[index].lock ||
         orders.some(o => o.tick === w.tick + 1 && o.group === f.id && !isCoverOrder(o.order)))) ||

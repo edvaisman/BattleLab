@@ -314,3 +314,47 @@
   #live-map-dialog:has(#live-map-lens:not([hidden])) #live-map-sides { font-size:12px; }
   #live-map-dialog:has(#live-map-intel:not([hidden])) #live-map-stage { height:min(77vw, calc(95dvh - 580px)); }
 }
+
+#decision-panel {
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #b69a5466;
+  background: #252821;
+  border-radius: 10px;
+  font: 14px/1.45 var(--font-body,system-ui);
+  color: #efe8d7;
+}
+#decision-panel strong { color: #f5d394; }
+#live-map-dialog #decision-question { margin: 7px 0 9px; color: #fff9eb; font-size: 16px; }
+#decision-panel > div { display: flex; gap: 8px; flex-wrap: wrap; }
+#decision-panel button { flex: 1 1 143px; min-height: 44px; white-space: normal; }
+#decision-panel [hidden], #decision-retry[hidden], #decision-results[hidden] { display: none; }
+#live-map-dialog #decision-reply { font-size: 13px; line-height: 1.45; margin: 8px 0 0; }
+#decision-results { white-space: pre-line; margin: 10px auto; font-variant-numeric: tabular-nums; }
+#decision-retry { margin: 3px 0 12px; }
+#decision-panel a { display:inline-flex; align-items:center; min-height:44px; margin-right:14px; color:#f5d394; }
+#decision-panel summary { color:#e3c793; display:flex; align-items:center; font-size:13px; }
+#decision-panel summary::before { content:'＋'; padding-right:5px; }
+#decision-panel details[open] summary::before { content:'−'; }
+@media (max-width: 620px) {
+  #live-map-dialog:has(#decision-panel:not([hidden])) .live-map-clock { flex-wrap: wrap; }
+  #live-map-dialog:has(#decision-panel:not([hidden])) .live-map-clock > div { flex: 1 1 100%; }
+  #live-map-dialog:has(#decision-panel:not([hidden])) #live-map-stage {height:clamp(182px,min(86vw,34dvh),352px);}
+  #live-map-dialog:has(#decision-panel:not([hidden])) #live-map-lens { margin-left:0; width:auto; max-width: 72%; flex: 1; }
+  #decision-panel { padding:10px; }
+  #live-map-dialog #decision-question { font-size:15px; }
+  #decision-panel button { padding-inline:5px; flex-basis:115px; }
+}
+/* Leave space for both choices and the clock on small phones. Keep the
+   objective guide and the other missions below in the same scroll area. */
+@media (max-width: 620px) and (max-height: 735px), (max-width: 360px) {
+  #live-map-dialog[open]:has(#decision-panel:not([hidden])) { padding: 8px; gap: 6px; }
+  #live-map-dialog:has(#decision-panel:not([hidden])) header { gap: 5px; flex-wrap: nowrap; }
+  #live-map-dialog:has(#decision-panel:not([hidden])) h2 { font-size: 16px; line-height: 1.1; }
+  #live-map-dialog:has(#decision-panel:not([hidden])) header button { min-width: 62px; padding-inline: 6px; }
+  #live-map-dialog:has(#decision-panel:not([hidden])) #live-map-stage { height: clamp(166px, calc(95dvh - 414px), 250px); }
+  #live-map-dialog:has(#decision-panel:not([hidden])) #live-map-intel { padding: 5px 7px; }
+  #live-map-dialog:has(#decision-panel:not([hidden])) #live-map-readout { font-size: 13px; }
+  #decision-panel { padding: 8px; }
+  #live-map-dialog #decision-question { margin: 4px 0 6px; font-size: 14px; }
+}

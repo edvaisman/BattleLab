@@ -157,7 +157,12 @@ export class Launcher {
       link.href = './desk.html';
       link.textContent = 'Take command of 1,500 troops';
       link.style.cssText = 'display:block;color:#ffdb93;font-size:14px;font-weight:650;padding:6px 0;text-underline-offset:3px';
-      node('rule').after(supply, link);
+      const call = document.createElement('a');
+      call.id = 'launch-fieldcall';
+      call.href = './?fieldcall=edge';
+      call.textContent = 'Live decision · Lead the eastern line';
+      call.style.cssText = supply.style.cssText;
+      node('rule').after(call, supply, link);
     }
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;

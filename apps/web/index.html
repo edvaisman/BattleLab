@@ -396,6 +396,8 @@
         <div class="victory-kicker">SIMULATION CONCLUDED</div>
         <h2 id="victory-title">Victory</h2>
         <p id="victory-summary" class="muted"></p>
+        <p id="decision-results" hidden></p>
+        <button id="decision-retry" type="button" class="brass-btn" hidden>Replay the same decision</button>
         <div class="btn-row-center">
           <button id="victory-replay-btn" class="brass-btn" type="button">Reset &amp; Re-run</button>
           <button id="victory-review-btn" class="ghost-btn" type="button" hidden>Review timeline</button>
@@ -455,6 +457,23 @@
         <div id="live-map-intel" hidden></div>
         <div id="live-map-stage"></div>
         <section>
+          <aside id="decision-panel" aria-label="Field decision" hidden>
+            <strong id="decision-title"></strong>
+            <p id="decision-question"></p>
+            <div>
+              <button type="button" id="decision-run" class="brass-btn" hidden>Play to the decision</button>
+              <button type="button" id="decision-issue" class="brass-btn" hidden>Send request</button>
+              <button type="button" id="decision-keep" class="ghost-btn" hidden>Let them decide</button>
+            </div>
+            <p id="decision-reply" role="status"></p>
+            <details><summary>Start a different decision</summary>
+              <nav aria-label="Start another battle">
+                <a href="./?fieldcall=edge">Eastern line</a>
+                <a href="./?fieldcall=link">Center archers</a>
+                <a href="./?fieldcall=wing">Open wing</a>
+              </nav>
+            </details>
+          </aside>
           <aside id="live-map-convoy" aria-label="Convoy progress" hidden>
             <div class="crossing-stage"><strong data-field="stage"></strong><span data-field="remaining"></span></div>
             <ol><li>Cross <b data-field="count"></b></li><li>Cover <b data-field="cover"></b></li><li>Exit <b data-field="exit"></b></li></ol>

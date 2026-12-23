@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## V4 preview · One decision, two endings · 23 December 2026
+
+[Three live decisions, evidence and replay instructions](benchmarks/v3/neon/decisions.md). Start with the eastern line, then try the center. The first order wins a losing game. The second loses a winning one. Never label a decision a win based on the two-minute score.
+
+[Selectable mixed neural teams](tools/neon/README.md#changing-who-gives-the-orders). Original HQ with 113K field commanders won 15 of 16 new Supply Lines games against Balanced, the reverse assignment one. Keep the default and the wider transfer checks separate. Neon owns the combined operation under #162. Preserve this review path and player priority as the authority boundary for field orders.
+
 ## V4 preview · The Last Crossing · 23 December 2026
 
 [Launch instructions, rules, exact orders and both outcomes](benchmarks/v3/neon/crossing.md). The default preview opens the 300-person convoy. Choose Grand for 3,000. Open the comparison under the map to replay the same opening. The command worker receives the same dated orders as the replay. Old setups keep their rules. New fields are opt-in. Use #160 for integration, #159 and #161 for deliveries, and #162 for the integrated operation. Keep private release ownership with Astra.

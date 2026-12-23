@@ -14,6 +14,14 @@ The original trained pair uses separate networks. The three Neon students each h
 
 Neon's R2-T6, R3-T3, R3-T5, R4-T1, R4-T3 and R5-T1 are the sources. See [delivery hashes](../../benchmarks/v3/neon/sources.json). The browser bundles for the first and third models match the delivered R5-T1 and R4-T3 JSON byte for byte. The second was rebuilt the same way. All files record the input checkpoint SHA-256. The models under this tools directory are offline comparison arms.
 
+## Changing who gives the orders
+
+The live launcher and command desk also offer **Original HQ · 113K field** (`mix-pair-113-v1`) and **113K HQ · original field** (`mix-113-pair-v1`). The first pairs a 40-value recurrent General state with an independent 80-value state for each commander. The second uses 80 and 24 respectively. These are assignments of the existing frozen networks. No retraining or extra actions are involved. Every legal review is still computed locally. Recovery verifies the assignment, both model identifiers and the correct state width per officer.
+
+We replayed four games from the earlier controlled swap using these player settings and verified the same orders and outcomes. On eight new Supply Lines starts (68640000–68640007, both sides against Balanced), the first assignment won 15 of 16 and the second won one. Two seats on the same start are related. The map, opponent and sample are limited. The original trained pair stays available unchanged.
+
+Reproduce the [36 full games](../../benchmarks/v3/neon/staff-runs.jsonl.gz) with `node --import tsx tools/neon/responsibility.ts --teams`. Audit the archived rows with `python3 -B tools/neon/qualify.py staff`. For commander-level experiments, see [one decision, two endings](../../benchmarks/v3/neon/decisions.md).
+
 ## Reproduce
 
 Use the repository root, frozen pnpm dependencies and NumPy. Integration checks ran with Node 24.22.3. Neon used Node 22.14.0. The simulation changes in this PR preserve previous rules. Reference games use the historical injected council labels from commit 42adf20 to make final digests comparable.

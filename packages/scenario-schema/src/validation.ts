@@ -10,7 +10,7 @@ import {
 import { isCapability, capabilityCheck, compatibleRevision, type Capability } from './capabilities.js';
 import { validConvoy } from './v4/convoyValidation.js';
 import { canAccumulate } from './missions.js';
-import { isCoverOrder, isCrossingOrder, DIRECTIVES, GENERAL_MODES, FIELD_RULES, isNeon, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
+import { acceptsFieldRequests, isFieldRequest, requestReview, isCoverOrder, isCrossingOrder, DIRECTIVES, GENERAL_MODES, FIELD_RULES, isNeonTeam, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
 import type {
   ArmyConfig,
   Commanders,
@@ -559,7 +559,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       errors.push('Unknown command rules or missing command engine');
     if (Array.isArray(m.generals) && m.generals.some(isProfile) && !isProfileRules(m.commandRules))
       errors.push('These General profiles require versioned command field rules');
-    if (Array.isArray(m.generals) && m.generals.some(isNeon) && m.commandRules !== FIELD_RULES)
+    if (Array.isArray(m.generals) && m.generals.some(isNeonTeam) && m.commandRules !== FIELD_RULES)
       errors.push('Neon requires field rules ' + FIELD_RULES);
     if (m.generals !== undefined) {
       if (m.engine !== 'command-v1') errors.push('Army generals require command rules');
@@ -688,6 +688,12 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       if (validConvoy(m.convoyMission, mission, formations, halfW, halfD)) {
         mission.convoyMission = structuredClone(m.convoyMission);
       } else errors.push('Invalid convoy, roster, corridor or deadline');
+    }
+    for (const o of orders) if (isFieldRequest(o.order)) {
+      const unit = formations.find(f => f.id === o.group);
+      if (!unit || !acceptsFieldRequests(mission, unit.armyId) ||
+          o.tick <= 20 || requestReview(o.tick) > mission.seconds * 20)
+        errors.push('A commander request needs an active field team and an upcoming review');
     }
     if (orders.some(o => isCoverOrder(o.order) &&
         (!mission.traffic || !mission.convoyMission?.rearGuardGroupIds.includes(o.group))))

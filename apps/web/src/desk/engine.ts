@@ -1,7 +1,7 @@
 /** Local command exercise. This adapter owns a separate simulation. The
  * ordinary player, replay controller, game saves and command budgets are
  * untouched. No command outside the selected hierarchy is accepted. */
-import { FIELD_RULES, isNeon } from '@battlelab/scenario-schema';
+import { FIELD_RULES, isNeonTeam } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { policyFor } from '../../../../packages/simulation-core/src/v3/chain/controller.js';
 import type { Council } from '../../../../packages/simulation-core/src/v3/chain/review.js';
@@ -106,7 +106,7 @@ export class Exercise {
     const auto: Picks = new Map();
     const policy: Council = {
       fingerprint:
-        isNeon(team) || isNeon(this.setup.rival)
+        isNeonTeam(team) || isNeonTeam(this.setup.rival)
           ? 'command-desk-v2/' + team + '/' + this.setup.rival
           : 'command-desk-v1',
       pick: (...args) => {

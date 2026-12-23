@@ -17,11 +17,17 @@ const server = await preview({
 const base = 'http://127.0.0.1:' + server.httpServer.address().port + prefix;
 const requested = new Set(process.argv.slice(2));
 const ids = ['neon-45-v1', 'neon-45-v2', 'neon-113-v2'];
+const mixed = ['mix-pair-113-v1', 'mix-113-pair-v1'];
+const staff = requested.has('--mixed');
 
 async function run(browser, kind) {
   const phone = kind === 'webkit';
   const p = await browser.newPage({
-    viewport: phone ? { width: 390, height: 844 } : { width: 1280, height: 880 },
+    viewport: phone
+      ? requested.has('--narrow')
+        ? { width: 320, height: 620 }
+        : { width: 390, height: 844 }
+      : { width: 1280, height: 880 },
     hasTouch: phone,
   });
   const errors = [];
@@ -38,15 +44,118 @@ async function run(browser, kind) {
   };
   const click = (selector) => (phone ? p.locator(selector).tap() : p.locator(selector).click());
   const ready = (sel) => p.waitForSelector(sel, { state: 'visible' });
-  const options = async (sel) =>
+  const options = async (sel) => {
+    assert.deepEqual(
+      await p.locator(sel + ' option[value^="mix-"]').evaluateAll((rows) => rows.map((o) => o.value)),
+      mixed,
+    );
     assert.deepEqual(
       await p.locator(sel + ' option[value^="neon-"]').evaluateAll((rows) => rows.map((o) => o.value)),
       ids,
     );
+  };
   const fits = async (sel) =>
     assert(await p.locator(sel).evaluate((el) => el.scrollWidth <= el.clientWidth + 2), 'Overflow in ' + sel);
   p.setDefaultTimeout(120000);
   try {
+    if (requested.has('--call-only') || requested.has('--call')) {
+      const key = requested.has('--wing') ? 'wing' : requested.has('--link') ? 'link' : 'edge';
+      const expected =
+        key === 'edge'
+          ? [520, 'side0_3', 'ask-near']
+          : key === 'wing'
+            ? [620, 'side0_3', 'ask-combine']
+            : [1120, 'side0_2', 'ask-combine'];
+      const [tick, group, order] = expected;
+      const local = requested.has('--local');
+      const planned = async () => {
+        await ready('#live-map-dialog[open] #decision-run');
+        await p.waitForFunction(
+          (type) => document.querySelector('#perf-backend')?.textContent === type,
+          local ? 'Local' : 'Worker',
+        );
+        assert.equal(await p.inputValue('#live-map-lens'), '0');
+        await fits('#decision-panel');
+        await shot('guide');
+        await click('#decision-run');
+        await ready('#decision-issue:not(:disabled)');
+        await p.waitForFunction(() => document.querySelector('#live-map-play')?.textContent === 'Resume');
+        await fits('#live-map-dialog');
+        await fits('#decision-panel');
+        if (phone) {
+          for (const selector of ['#decision-keep', '#decision-issue']) {
+            assert(
+              await p
+                .locator(selector)
+                .evaluate(
+                  (button) =>
+                    button.getBoundingClientRect().bottom <=
+                    button.closest('dialog').getBoundingClientRect().bottom,
+                ),
+              selector + ' below the fold',
+            );
+          }
+        }
+        await shot('make-call');
+      };
+      await p.goto(base + '?fieldcall=' + key + (local ? '&local' : ''));
+      await planned();
+      await p.selectOption('#live-map-lens', '1');
+      await p.waitForSelector('#decision-panel', { state: 'hidden' });
+      await p.selectOption('#live-map-lens', '0');
+      await ready('#decision-issue:not(:disabled)');
+      await click('#decision-issue');
+      await p.waitForFunction(() => /queued/i.test(document.querySelector('#decision-reply')?.textContent));
+      await click('#live-map-play');
+      await p.waitForFunction(() =>
+        /Accepted for this review/.test(document.querySelector('#decision-reply')?.textContent),
+      );
+      await shot('confirmed');
+      if (requested.has('--compare-call')) {
+        assert.equal(key, 'edge');
+        p.setDefaultTimeout(240000);
+        await ready('#decision-retry');
+        assert.match(await p.textContent('#decision-results'), /460–386/);
+        await shot('result');
+        // Inspect a settled 3D view after returning from the command map.
+        if (dir) {
+          await p.evaluate(async () => {
+            for (let i = 0; i < 6; i++) await new Promise((resolve) => requestAnimationFrame(resolve));
+          });
+          await shot('settled');
+        }
+        await click('#decision-retry');
+        await planned();
+        await click('#decision-keep');
+        await ready('#decision-retry');
+        assert.match(
+          await p.textContent('#decision-results'),
+          /460–386[\s\S]*124 of 200 left[\s\S]*Delegated · 309–460[\s\S]*48 of 200 left/,
+        );
+        await fits('#victory-banner');
+        await shot('compared');
+      } else {
+        await click('#live-map-play');
+        await click('#live-map-close');
+        await click('#mission-open');
+        await click('[data-page=replay]');
+        await click('#m-export');
+        const saved = JSON.parse(await p.inputValue('#m-payload'));
+        assert.deepEqual(saved.mission.orders, [{ tick, group, order }]);
+      }
+      console.log(
+        kind,
+        local ? 'Local' : 'Worker',
+        key,
+        'exact pause, player order, commander response and ' +
+          (requested.has('--compare-call') ? 'two terminal scores' : 'portable export') +
+          ' verified',
+      );
+      if (requested.has('--call-only')) {
+        assert.deepEqual(errors, []);
+        return;
+      }
+    }
     if (requested.has('--hq-only') || requested.has('--hq')) {
       const local = requested.has('--local');
       const suffix = local ? '&local' : '';
@@ -160,10 +269,11 @@ async function run(browser, kind) {
       await fits('#live-map-river');
       await matching('East ford · due at 181.00s');
       await shot('grand-convoy');
-      const plan = base + '?mission=v4_convoy_live_1500&view=map&seed=68702000&hq=0' + (local ? '&local' : '');
+      const plan =
+        base + '?mission=v4_convoy_live_1500&view=map&seed=68702000&hq=0' + (local ? '&local' : '');
       await p.goto(plan + '&crossing=guard-hq');
       await ready('#live-map-when:not([hidden])');
-      await p.selectOption('#live-map-when','covered');
+      await p.selectOption('#live-map-when', 'covered');
       await submit('cross-west');
       await matching('After cover · West ford · plan arrives');
       await click('#live-map-play');
@@ -176,13 +286,16 @@ async function run(browser, kind) {
       await click('#live-map-play');
       await matching('local control');
       await click('#live-map-play');
-      await p.selectOption('#live-map-groups','0');
-      await p.waitForFunction(() => document.querySelector('#live-map-when').hidden &&
-        document.querySelector('#live-map-selected').textContent.includes('Supply Column 1'));
+      await p.selectOption('#live-map-groups', '0');
+      await p.waitForFunction(
+        () =>
+          document.querySelector('#live-map-when').hidden &&
+          document.querySelector('#live-map-selected').textContent.includes('Supply Column 1'),
+      );
       await p.goto(plan + '&crossing=signal-west');
       await ready('#live-map-when:not([hidden])');
       await matching('After cover · West ford · plan arrives at 2.05s');
-      assert.equal(await p.inputValue('#live-map-when'),'covered');
+      assert.equal(await p.inputValue('#live-map-when'), 'covered');
       await click('#live-map-play');
       await matching('Waiting for cover · West ford');
       await click('#live-map-play');
@@ -272,10 +385,11 @@ async function run(browser, kind) {
       await p.selectOption('#launch-mode', 'authored');
       await p.selectOption('#launch-role', 'watch');
       for (let i = 0; i < 2; i++) await options('#launch-general' + i);
-      await p.selectOption('#launch-general0', ids[0]);
-      await p.selectOption('#launch-general1', ids[2]);
+      const selection = staff ? mixed : [ids[0], ids[2]];
+      await p.selectOption('#launch-general0', selection[0]);
+      await p.selectOption('#launch-general1', selection[1]);
       await click('#launch-swap');
-      assert.equal(await p.inputValue('#launch-general0'), ids[2]);
+      assert.equal(await p.inputValue('#launch-general0'), selection[1]);
       await click('#launch-swap');
       await fits('#battle-launcher');
       await shot('setup');
@@ -288,7 +402,10 @@ async function run(browser, kind) {
       if (!(await p.isVisible('#live-map-dialog[open]'))) await click('#live-map-open');
       await ready('#live-map-dialog[open] #live-map-sides');
       const labels = await p.textContent('#live-map-sides');
-      assert.match(labels, /Neon 45K.+Neon 113K/);
+      assert.match(
+        labels,
+        staff ? /Original HQ · 113K field.+113K HQ · original field/s : /Neon 45K.+Neon 113K/,
+      );
       await fits('#live-map-dialog');
       await shot('both');
       await click('#live-map-close');
@@ -296,7 +413,7 @@ async function run(browser, kind) {
       await click('[data-page=replay]');
       await click('#m-export');
       const save = JSON.parse(await p.inputValue('#m-payload'));
-      assert.deepEqual(save.mission.generals, [ids[0], ids[2]]);
+      assert.deepEqual(save.mission.generals, selection);
       assert.equal(save.mission.commandRules, 'profiles-v8');
       console.log(kind, local ? 'Local' : 'Worker', 'both armies and export verified', labels);
     }
@@ -369,15 +486,19 @@ async function run(browser, kind) {
       await ready('#choose');
       await options('[name=team]');
       await options('[name=rival]');
-      await p.selectOption('[name=team]', ids[2]);
-      await p.selectOption('[name=rival]', ids[1]);
+      const [team, rival] = staff ? mixed : [ids[2], ids[1]];
+      await p.selectOption('[name=team]', team);
+      await p.selectOption('[name=rival]', rival);
       await p.selectOption('[name=side]', '1');
       await fits('#options');
       await shot('choices');
       await click('#choose [type=submit]');
       await ready('#battle:not([hidden]) #send');
-      assert.match(await p.textContent('.versus'), /Neon 113K.+Neon 45K II/s);
-      assert.equal(new URL(p.url()).searchParams.get('team'), ids[2]);
+      assert.match(
+        await p.textContent('.versus'),
+        staff ? /Original HQ · 113K field.+113K HQ · original field/s : /Neon 113K.+Neon 45K II/s,
+      );
+      assert.equal(new URL(p.url()).searchParams.get('team'), team);
       const before = await p.textContent('#mapclock');
       await p.selectOption('#advance', '100');
       await click('#send');

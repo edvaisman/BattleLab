@@ -1,9 +1,9 @@
-/** Diagnostic only. Swap one level at a time without changing the legal menu,
+/** Swap one level at a time without changing the legal menu,
  * entry conditions, information filter or opposing Balanced profile. This
  * preserves the General's memory and one independent state per commander. */
 import assert from 'node:assert/strict';
 import { BattleSimulation, controlPoints } from '@battlelab/simulation-core';
-import { profileGame, type ArmyId } from '@battlelab/scenario-schema';
+import { profileGame, type ArmyId, serializeScenario, parseScenarioJson } from '@battlelab/scenario-schema';
 import { policyFor } from '../../packages/simulation-core/src/v3/chain/controller.js';
 import { scripted, type Council } from '../../packages/simulation-core/src/v3/chain/review.js';
 import initial from '../../benchmarks/v3/neon/supply-models.json';
@@ -11,9 +11,11 @@ import initial from '../../benchmarks/v3/neon/supply-models.json';
 const pair = 'neural-v2',
   big = 'neon-113-v2';
 type Actor = typeof pair | typeof big;
-function run(seed: number, side: ArmyId, general: Actor, commander: Actor) {
+function run(seed: number, side: ArmyId, general: Actor, commander: Actor, play?: 'live' | 'resume') {
   const g = profileGame('v4_supply_lines', seed)!;
-  g.mission!.generals = side ? ['balanced-v1', general] : [general, 'balanced-v1'];
+  if (play) assert.notEqual(general, commander);
+  const mode = play ? (general === pair ? 'mix-pair-113-v1' : 'mix-113-pair-v1') : general;
+  g.mission!.generals = side ? ['balanced-v1', mode] : [mode, 'balanced-v1'];
   const hq = policyFor(general),
     field = policyFor(commander);
   assert(hq !== scripted && field !== scripted);
@@ -28,7 +30,14 @@ function run(seed: number, side: ArmyId, general: Actor, commander: Actor) {
       return result;
     },
   };
-  const w = new BattleSimulation(g, false, undefined, undefined, general === commander ? undefined : mix);
+  // Preserve the original experiment. In --teams mode no injected selector
+  // is permitted. Play the exported game or restore in a new simulation.
+  const portable = () => new BattleSimulation(parseScenarioJson(serializeScenario(g)).value!, false);
+  let w = play
+    ? portable()
+    : new BattleSimulation(g, false, undefined, undefined, general === commander ? undefined : mix);
+  const selected = policyFor(mode);
+  if (play) assert.equal(selected.fingerprint, 'staff-v1/' + hq.fingerprint + '/' + field.fingerprint);
   const pointsByPhase = [
       [0, 0],
       [0, 0],
@@ -46,6 +55,11 @@ function run(seed: number, side: ArmyId, general: Actor, commander: Actor) {
     reversals = 0;
   const lastOrder = new Map<number, { tick: number; post: number; method?: string }>();
   while (w.tick < 3600 && w.winnerArmyId < 0) {
+    if (play === 'resume' && w.tick === 719) {
+      const save = w.captureSnapshot();
+      w = portable();
+      w.resumeMission(structuredClone(save));
+    }
     w.step();
     const s = w.mission!.current,
       score = s.score,
@@ -59,6 +73,13 @@ function run(seed: number, side: ArmyId, general: Actor, commander: Actor) {
     const r = s.generalDecision!.sides[side],
       c = r.chain!;
     assert(!r.neuralFallback && r.vision === 'fair-reports' && c.commanders.length === 5);
+    if (play) {
+      assert.equal(r.mode, mode);
+      assert.equal(c.fingerprint, selected.fingerprint);
+      if (c.updates) assert.equal(c.memory?.length, general === pair ? 40 : 80);
+      for (const command of c.commanders)
+        if (command.updates) assert.equal(command.memory?.length, commander === pair ? 24 : 80);
+    }
     focus[c.focus + 1]++;
     for (const t of c.transfers) {
       transfers++;
@@ -100,6 +121,7 @@ function run(seed: number, side: ArmyId, general: Actor, commander: Actor) {
     side,
     general,
     commander,
+    ...(play && { mode, fingerprint: selected.fingerprint }),
     winner: w.winnerArmyId,
     end: s.reason,
     points,
@@ -120,8 +142,27 @@ function run(seed: number, side: ArmyId, general: Actor, commander: Actor) {
     digest,
   };
 }
-for (let seed = 67110001; seed <= 67110016; seed++)
-  for (const side of [0, 1] as const)
-    for (const general of [big, pair] as const)
-      for (const commander of [big, pair] as const)
-        console.log(JSON.stringify(run(seed, side, general, commander)));
+if (process.argv[2] === '--teams') {
+  const shard = Number(process.argv[3] ?? 0),
+    total = Number(process.argv[4] ?? 1);
+  assert(
+    Number.isSafeInteger(total) && total >= 1 && Number.isSafeInteger(shard) && shard >= 0 && shard < total,
+  );
+  let i = 0;
+  for (const seed of [67110001, ...Array.from({ length: 8 }, (_, i) => 68640000 + i)])
+    for (const side of [0, 1] as const)
+      for (const general of [big, pair] as const) {
+        const job = i++;
+        if (job % total !== shard) continue;
+        const commander = general === big ? pair : big;
+        const row = run(seed, side, general, commander, 'live');
+        const restored = seed === 67110001;
+        if (restored) assert.deepEqual(run(seed, side, general, commander, 'resume'), row);
+        console.log(JSON.stringify({ i: job, restored, ...row }));
+      }
+} else
+  for (let seed = 67110001; seed <= 67110016; seed++)
+    for (const side of [0, 1] as const)
+      for (const general of [big, pair] as const)
+        for (const commander of [big, pair] as const)
+          console.log(JSON.stringify(run(seed, side, general, commander)));

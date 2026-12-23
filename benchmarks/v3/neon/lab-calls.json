@@ -1,0 +1,788 @@
+[
+  {
+    "id": "crs-02-ford-regroup",
+    "seed": 88003002,
+    "seedPartition": "dev",
+    "objectiveId": "v3_mixed_crossing",
+    "generals": [
+      "neural-v2",
+      "disciplined-v1"
+    ],
+    "commandRules": "profiles-v4",
+    "decision": {
+      "tick": 1320,
+      "side": 0,
+      "slot": -1
+    },
+    "preDecisionDigest": "bbf45ec14856a60f",
+    "baselineOption": {
+      "index": 2,
+      "id": "protect",
+      "goal": "Left · Hold with support · clear approach",
+      "focus": 0,
+      "transferCount": 0,
+      "scriptedScore": -103.44
+    },
+    "alternateOption": {
+      "index": 1,
+      "id": "press",
+      "goal": "Left · Press the objective · clear approach",
+      "focus": 0,
+      "transferCount": 0,
+      "scriptedScore": -142.4
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 397,
+      "controlOther": 1059,
+      "controlMargin": -662,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 966,
+      "aliveOther": 1294,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "5b99ede3dcc24eac"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 397,
+      "controlOther": 1059,
+      "controlMargin": -662,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 966,
+      "aliveOther": 1294,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "f4ffe7ec08271dcd"
+    },
+    "deltaControlMargin": 0
+  },
+  {
+    "id": "crs-03-sector-crossing",
+    "seed": 88853001,
+    "seedPartition": "heldout",
+    "objectiveId": "v3_mixed_crossing",
+    "generals": [
+      "balanced-v1",
+      "daring-v1"
+    ],
+    "commandRules": "profiles-v4",
+    "decision": {
+      "tick": 620,
+      "side": 0,
+      "slot": 0
+    },
+    "preDecisionDigest": "d93ae45b1ff8e71d",
+    "baselineOption": {
+      "index": 0,
+      "id": "near",
+      "goal": "Hold the near edge",
+      "scriptedScore": 26
+    },
+    "alternateOption": {
+      "index": 1,
+      "id": "spread",
+      "goal": "Use the full frontage",
+      "scriptedScore": -7
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1404,
+      "controlMargin": -1404,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 986,
+      "aliveOther": 1266,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "a3c093f1a81ae2c1"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1404,
+      "controlMargin": -1404,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 980,
+      "aliveOther": 1255,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "7331d80f353dd21c"
+    },
+    "deltaControlMargin": 0
+  },
+  {
+    "id": "rdg-01-center-press",
+    "seed": 88002001,
+    "seedPartition": "dev",
+    "objectiveId": "v3_contested_ridge",
+    "generals": [
+      "neural-v2",
+      "daring-v1"
+    ],
+    "commandRules": "profiles-v4",
+    "decision": {
+      "tick": 520,
+      "side": 0,
+      "slot": -1
+    },
+    "preDecisionDigest": "e844bcaf96ccc579",
+    "baselineOption": {
+      "index": 6,
+      "id": "protect",
+      "goal": "Right · Hold with support · clear approach",
+      "focus": 2,
+      "transferCount": 0,
+      "scriptedScore": -38.44
+    },
+    "alternateOption": {
+      "index": 1,
+      "id": "press",
+      "goal": "Left · Press the objective · clear approach",
+      "focus": 0,
+      "transferCount": 0,
+      "scriptedScore": -42.4
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1611,
+      "controlMargin": -1611,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 1069,
+      "aliveOther": 1213,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "8d96d4ce6c487507"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1477,
+      "controlMargin": -1477,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 1000,
+      "aliveOther": 1212,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "57b58b69286791bc"
+    },
+    "deltaControlMargin": 134
+  },
+  {
+    "id": "rdg-02-protect-vs-press",
+    "seed": 88002002,
+    "seedPartition": "dev",
+    "objectiveId": "v3_contested_ridge",
+    "generals": [
+      "neural-v2",
+      "disciplined-v1"
+    ],
+    "commandRules": "profiles-v4",
+    "decision": {
+      "tick": 720,
+      "side": 0,
+      "slot": -1
+    },
+    "preDecisionDigest": "761dffa3ec7b5e7b",
+    "baselineOption": {
+      "index": 2,
+      "id": "protect",
+      "goal": "Left · Hold with support · contact seen at 676, received at 700",
+      "focus": 0,
+      "transferCount": 0,
+      "scriptedScore": 41.56
+    },
+    "alternateOption": {
+      "index": 4,
+      "id": "protect",
+      "goal": "Center · Hold with support · clear approach",
+      "focus": 1,
+      "transferCount": 0,
+      "scriptedScore": -2.44
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1561,
+      "controlMargin": -1561,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 1078,
+      "aliveOther": 1180,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "47b61e40ce3b1734"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1530,
+      "controlMargin": -1530,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 1105,
+      "aliveOther": 1198,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "20e4be2a61a19604"
+    },
+    "deltaControlMargin": 31
+  },
+  {
+    "id": "rdg-03-wing-sweep",
+    "seed": 88002003,
+    "seedPartition": "dev",
+    "objectiveId": "v3_contested_ridge",
+    "generals": [
+      "daring-v1",
+      "balanced-v1"
+    ],
+    "commandRules": "profiles-v4",
+    "decision": {
+      "tick": 620,
+      "side": 0,
+      "slot": 2
+    },
+    "preDecisionDigest": "7dd82af1904840cb",
+    "baselineOption": {
+      "index": 0,
+      "id": "drive",
+      "goal": "Drive through the center",
+      "scriptedScore": 20
+    },
+    "alternateOption": {
+      "index": 2,
+      "id": "combine",
+      "goal": "Coordinate by equipment",
+      "scriptedScore": -1
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 219,
+      "controlOther": 354,
+      "controlMargin": -135,
+      "claimsOwn": 0,
+      "claimsOther": 0,
+      "aliveOwn": 1150,
+      "aliveOther": 1135,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "f12614c2ea112464"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 219,
+      "controlOther": 604,
+      "controlMargin": -385,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 1064,
+      "aliveOther": 1189,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "a54fbc34a28670cf"
+    },
+    "deltaControlMargin": -250
+  },
+  {
+    "id": "rdg-04-heldout-general",
+    "seed": 88852001,
+    "seedPartition": "heldout",
+    "objectiveId": "v3_contested_ridge",
+    "generals": [
+      "neural-v2",
+      "balanced-v1"
+    ],
+    "commandRules": "profiles-v4",
+    "decision": {
+      "tick": 820,
+      "side": 0,
+      "slot": -1
+    },
+    "preDecisionDigest": "4968456f61708a1b",
+    "baselineOption": {
+      "index": 2,
+      "id": "protect",
+      "goal": "Center · Hold with support · opposing claim",
+      "focus": 1,
+      "transferCount": 0,
+      "scriptedScore": -10.44
+    },
+    "alternateOption": {
+      "index": 1,
+      "id": "press",
+      "goal": "Center · Press the objective · opposing claim",
+      "focus": 1,
+      "transferCount": 0,
+      "scriptedScore": 44.64
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1251,
+      "controlMargin": -1251,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 997,
+      "aliveOther": 1239,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "c034bfa99e6a046b"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1335,
+      "controlMargin": -1335,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 1054,
+      "aliveOther": 1194,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "c2a483cb5cc827ca"
+    },
+    "deltaControlMargin": -84
+  },
+  {
+    "id": "sup-01-phase-pivot",
+    "seed": 88001001,
+    "seedPartition": "dev",
+    "objectiveId": "v4_supply_lines",
+    "generals": [
+      "neural-v2",
+      "balanced-v1"
+    ],
+    "commandRules": "profiles-v8",
+    "decision": {
+      "tick": 620,
+      "side": 0,
+      "slot": -1
+    },
+    "preDecisionDigest": "84a220caa9daae0b",
+    "baselineOption": {
+      "index": 2,
+      "id": "protect",
+      "goal": "West · Opening · 0.8 pts/s · Shorten the exposed line · pressure",
+      "focus": 0,
+      "transferCount": 0,
+      "scriptedScore": 63.56
+    },
+    "alternateOption": {
+      "index": 1,
+      "id": "press",
+      "goal": "West · Opening · 0.8 pts/s · Press the objective · pressure",
+      "focus": 0,
+      "transferCount": 0,
+      "scriptedScore": -5.36
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 6499,
+      "controlOther": 6856,
+      "controlMargin": -357,
+      "claimsOwn": 3,
+      "claimsOther": 2,
+      "aliveOwn": 1127,
+      "aliveOther": 1094,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "2ba37d3c4ba52bb0"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 6499,
+      "controlOther": 6856,
+      "controlMargin": -357,
+      "claimsOwn": 3,
+      "claimsOther": 2,
+      "aliveOwn": 1127,
+      "aliveOther": 1094,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "87b92a27c60810c4"
+    },
+    "deltaControlMargin": 0
+  },
+  {
+    "id": "sup-02-flank-reinforce",
+    "seed": 88001002,
+    "seedPartition": "dev",
+    "objectiveId": "v4_supply_lines",
+    "generals": [
+      "neural-v2",
+      "daring-v1"
+    ],
+    "commandRules": "profiles-v8",
+    "decision": {
+      "tick": 1020,
+      "side": 0,
+      "slot": -1
+    },
+    "preDecisionDigest": "23c2d5cf60c6d12f",
+    "baselineOption": {
+      "index": 2,
+      "id": "protect",
+      "goal": "West · Opening · 0.8 pts/s · Shorten the exposed line · low readiness",
+      "focus": 0,
+      "transferCount": 0,
+      "scriptedScore": -89.44
+    },
+    "alternateOption": {
+      "index": 1,
+      "id": "press",
+      "goal": "West · Opening · 0.8 pts/s · Press the objective · low readiness",
+      "focus": 0,
+      "transferCount": 0,
+      "scriptedScore": -155.36
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 6418,
+      "controlOther": 7042,
+      "controlMargin": -624,
+      "claimsOwn": 3,
+      "claimsOther": 2,
+      "aliveOwn": 1125,
+      "aliveOther": 1110,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "1193f4fc92871391"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 6449,
+      "controlOther": 7045,
+      "controlMargin": -596,
+      "claimsOwn": 3,
+      "claimsOther": 2,
+      "aliveOwn": 1119,
+      "aliveOther": 1094,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "14649b6cca709b36"
+    },
+    "deltaControlMargin": 28
+  },
+  {
+    "id": "sup-03-sector-drive",
+    "seed": 88001003,
+    "seedPartition": "dev",
+    "objectiveId": "v4_supply_lines",
+    "generals": [
+      "balanced-v1",
+      "disciplined-v1"
+    ],
+    "commandRules": "profiles-v8",
+    "decision": {
+      "tick": 1120,
+      "side": 0,
+      "slot": 1
+    },
+    "preDecisionDigest": "81837ec24f02b9c5",
+    "baselineOption": {
+      "index": 0,
+      "id": "continue",
+      "goal": "Continue current orders",
+      "scriptedScore": 0
+    },
+    "alternateOption": {
+      "index": 3,
+      "id": "combine",
+      "goal": "Coordinate by equipment",
+      "scriptedScore": -1
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 5320,
+      "controlOther": 6631,
+      "controlMargin": -1311,
+      "claimsOwn": 3,
+      "claimsOther": 2,
+      "aliveOwn": 1155,
+      "aliveOther": 1092,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "0eaf25a537f7839b"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 4580,
+      "controlOther": 6725,
+      "controlMargin": -2145,
+      "claimsOwn": 2,
+      "claimsOther": 2,
+      "aliveOwn": 1090,
+      "aliveOther": 1084,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "44011dbf3ebd4c65"
+    },
+    "deltaControlMargin": -834
+  },
+  {
+    "id": "sup-04-heldout-control",
+    "seed": 88851001,
+    "seedPartition": "heldout",
+    "objectiveId": "v4_supply_lines",
+    "generals": [
+      "neural-v2",
+      "disciplined-v1"
+    ],
+    "commandRules": "profiles-v8",
+    "decision": {
+      "tick": 520,
+      "side": 0,
+      "slot": 2
+    },
+    "preDecisionDigest": "93282fa15827c8f4",
+    "baselineOption": {
+      "index": 2,
+      "id": "combine",
+      "goal": "Coordinate by equipment",
+      "scriptedScore": -1
+    },
+    "alternateOption": {
+      "index": 0,
+      "id": "near",
+      "goal": "Hold the near edge",
+      "scriptedScore": 26
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 4076,
+      "controlOther": 6511,
+      "controlMargin": -2435,
+      "claimsOwn": 2,
+      "claimsOther": 3,
+      "aliveOwn": 1083,
+      "aliveOther": 1141,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "c20edc1e51e37397"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 4429,
+      "controlOther": 5382,
+      "controlMargin": -953,
+      "claimsOwn": 2,
+      "claimsOther": 1,
+      "aliveOwn": 1178,
+      "aliveOther": 1122,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "3f354a8a40bffd3e"
+    },
+    "deltaControlMargin": 1482
+  },
+  {
+    "id": "val-01-valley-press",
+    "seed": 88004001,
+    "seedPartition": "dev",
+    "objectiveId": "v4_wooded_valley",
+    "generals": [
+      "neural-v2",
+      "balanced-v1"
+    ],
+    "commandRules": "profiles-v8",
+    "decision": {
+      "tick": 620,
+      "side": 0,
+      "slot": -1
+    },
+    "preDecisionDigest": "d7b7219ba223b74c",
+    "baselineOption": {
+      "index": 2,
+      "id": "protect",
+      "goal": "Left · Hold with support · clear approach",
+      "focus": 0,
+      "transferCount": 0,
+      "scriptedScore": -6.44
+    },
+    "alternateOption": {
+      "index": 1,
+      "id": "press",
+      "goal": "Left · Press the objective · clear approach",
+      "focus": 0,
+      "transferCount": 0,
+      "scriptedScore": -10.4
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1459,
+      "controlMargin": -1459,
+      "claimsOwn": 0,
+      "claimsOther": 0,
+      "aliveOwn": 1057,
+      "aliveOther": 1152,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "51120775f90e94d4"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1302,
+      "controlMargin": -1302,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 1081,
+      "aliveOther": 1182,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "758b992a11bc50de"
+    },
+    "deltaControlMargin": 157
+  },
+  {
+    "id": "val-02-ridge-sector",
+    "seed": 88004002,
+    "seedPartition": "dev",
+    "objectiveId": "v4_wooded_valley",
+    "generals": [
+      "neural-v2",
+      "disciplined-v1"
+    ],
+    "commandRules": "profiles-v8",
+    "decision": {
+      "tick": 720,
+      "side": 0,
+      "slot": 0
+    },
+    "preDecisionDigest": "4881ce55cf070811",
+    "baselineOption": {
+      "index": 2,
+      "id": "combine",
+      "goal": "Coordinate by equipment",
+      "scriptedScore": -1
+    },
+    "alternateOption": {
+      "index": 0,
+      "id": "near",
+      "goal": "Hold the near edge",
+      "scriptedScore": 26
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1703,
+      "controlMargin": -1703,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 1110,
+      "aliveOther": 1218,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "6e5df82f428fec10"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 0,
+      "controlOther": 1703,
+      "controlMargin": -1703,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 1096,
+      "aliveOther": 1241,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "848b40bca0712b48"
+    },
+    "deltaControlMargin": 0
+  },
+  {
+    "id": "val-03-heldout-valley",
+    "seed": 88854001,
+    "seedPartition": "heldout",
+    "objectiveId": "v4_wooded_valley",
+    "generals": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "commandRules": "profiles-v8",
+    "decision": {
+      "tick": 620,
+      "side": 0,
+      "slot": -1
+    },
+    "preDecisionDigest": "f19cb6bf4a0a77ce",
+    "baselineOption": {
+      "index": 8,
+      "id": "press",
+      "goal": "Right · Press the objective · contact seen at 597, received at 620",
+      "focus": 2,
+      "transferCount": 0,
+      "scriptedScore": 33.28
+    },
+    "alternateOption": {
+      "index": 3,
+      "id": "protect",
+      "goal": "Left · Hold with support · clear approach",
+      "focus": 0,
+      "transferCount": 0,
+      "scriptedScore": -19.14
+    },
+    "baselineOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 338,
+      "controlOther": 646,
+      "controlMargin": -308,
+      "claimsOwn": 0,
+      "claimsOther": 1,
+      "aliveOwn": 1042,
+      "aliveOther": 1175,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "a105088b1a183d3c"
+    },
+    "alternateOutcome": {
+      "winnerArmyId": -1,
+      "endTick": 2400,
+      "controlOwn": 109,
+      "controlOther": 0,
+      "controlMargin": 109,
+      "claimsOwn": 0,
+      "claimsOther": 0,
+      "aliveOwn": 1157,
+      "aliveOther": 1183,
+      "initialOwn": 1500,
+      "initialOther": 1500,
+      "finalDigest": "90151f1743cbdc5f"
+    },
+    "deltaControlMargin": 417
+  }
+]

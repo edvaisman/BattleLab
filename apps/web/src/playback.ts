@@ -27,7 +27,7 @@ export type CommandNotice =
   | { type: 'receipt'; id: number; tick: number; error?: string };
 
 export type Action =
-  | { type: 'play'; speed: number }
+  | { type: 'play'; speed: number; stopBefore?: number }
   | { type: 'pause' | 'step' | 'recording' }
   | { type: 'order'; index: number; order: Directive }
   | { type: 'orders'; members: BatchMember[]; order: Directive; keepPlaying?: true }
@@ -57,6 +57,7 @@ export interface Frame {
   traffic?: SimSnapshot['v4Movement'];
   tape?: Mission['orders'];
   orderAccepted?: boolean;
+  reachedDecision?: boolean;
   notices?: CommandNotice[];
   recording?: Recording;
   saved?: Checkpoint;
@@ -325,6 +326,7 @@ export class Playback {
   private serial = 0;
   private timer?: ReturnType<typeof setTimeout>;
   private clock = new FixedClock();
+  private stopBefore?: number;
   private buffers: ArrayBuffer[] = [];
   private dirty = false;
   private stepMs = 0;
@@ -427,6 +429,8 @@ export class Playback {
       this.recorder?.truncate(sim.tick);
       this.analytics.truncateAfter(sim.time);
     }
+    if (cmd.type === 'play') this.stopBefore = cmd.stopBefore;
+    else if (!continueSpeed) this.stopBefore = undefined;
     if (advancing && cmd.type === 'step') this.step();
     if (cmd.type === 'pause' || accepted) this.saveSoon = true;
     const requestedSpeed = cmd.type === 'play' ? cmd.speed : continueSpeed;
@@ -440,7 +444,7 @@ export class Playback {
     this.recorder?.capture(this.sim);
     this.stepMs = performance.now() - start;
     if (this.sim.tick % 10 === 0) this.analytics.record(this.sim, true);
-    if (this.sim.winnerArmyId >= 0) this.clock.speed = 0;
+    if (this.sim.winnerArmyId >= 0 || this.sim.tick === this.stopBefore) this.clock.speed = 0;
     this.dirty = true;
   }
   private schedule() {
@@ -493,6 +497,7 @@ export class Playback {
       serial: ++this.serial,
       tick: sim.tick,
       winner: sim.winnerArmyId,
+      ...(sim.tick === this.stopBefore && {reachedDecision:true}),
       rng: sim.rng.getState(),
       projectiles: sim.projCount,
       trails: this.trails,

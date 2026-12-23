@@ -1,9 +1,11 @@
 import {
   generalLabels,
   isProfile,
-  isNeon,
-  neonLabels,
+  isNeonTeam,
+  neonTeamLabels,
   NEON_MODES,
+  MIXED_MODES,
+  isMixed,
   PROFILE_MODES,
   FIELD_RULES,
   PROFILE_RULES,
@@ -29,11 +31,18 @@ export function addProfiles(select: HTMLSelectElement, compact = false) {
   const neon = document.createElement('optgroup');
   neon.label = 'Neon experiments · reports only';
   for (const mode of NEON_MODES) {
-    const option = new Option(neonLabels[mode], mode);
+    const option = new Option(neonTeamLabels[mode], mode);
     option.title = preferenceHint(mode);
     neon.append(option);
   }
-  select.append(group, trial, neon);
+  const mixed = document.createElement('optgroup');
+  mixed.label = 'Mixed teams · reports only';
+  for (const mode of MIXED_MODES) {
+    const option = new Option(neonTeamLabels[mode], mode);
+    option.title = preferenceHint(mode);
+    mixed.append(option);
+  }
+  select.append(group, trial, neon, mixed);
 }
 
 export function setGenerals(m: Mission, a: GeneralMode, b: GeneralMode) {
@@ -44,7 +53,7 @@ export function setGenerals(m: Mission, a: GeneralMode, b: GeneralMode) {
   }
   if (a === 'legacy' && b === 'legacy') delete m.generals;
   else m.generals = [a, b];
-  if (isNeon(a) || isNeon(b)) m.commandRules = FIELD_RULES;
+  if (isNeonTeam(a) || isNeonTeam(b)) m.commandRules = FIELD_RULES;
   else if (isProfile(a) || isProfile(b)) m.commandRules ??= fieldRelease ? FIELD_RULES : PROFILE_RULES;
 }
 
@@ -53,7 +62,13 @@ export function aliasLabel(mode: string) {
 }
 
 export function preferenceHint(mode: string) {
-  if (isNeon(mode)) {
+  if (isMixed(mode)) {
+    const general = mode === 'mix-pair-113-v1' ? 'The original trained General' : 'The Neon 113K General';
+    const field = mode === 'mix-pair-113-v1' ? 'Neon 113K commanders' : 'the original trained commanders';
+    return general + ' sets the plan. ' + (field[0].toUpperCase() + field.slice(1)) +
+      ' carry it out. Each commander has a separate memory. Uses field rules v8.';
+  }
+  if (isNeonTeam(mode)) {
     const size = mode === 'neon-113-v2' ? '112,723' : '44,595';
     const training = mode === 'neon-45-v1' ? 'first training set' : 'expanded training set';
     return (

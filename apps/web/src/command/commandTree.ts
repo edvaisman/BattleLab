@@ -1,5 +1,5 @@
 import { taskNames, wardNames, type BattleSimulation, type MissionState } from '@battlelab/simulation-core';
-import { SUPPLY_POSTS, generalLabels, isNeon, neonLabels, isProfile, DRILLS, type ArmyId } from '@battlelab/scenario-schema';
+import { SUPPLY_POSTS, generalLabels, isNeonTeam, neonTeamLabels, isProfile, DRILLS, type ArmyId } from '@battlelab/scenario-schema';
 import {
   ArcherOrderTracker,
   formatArcherInspectorCommand,
@@ -63,7 +63,7 @@ export const tactics = {
 const numberOf = (n: number, noun: string) => n + ' ' + noun + (n === 1 ? '' : 's');
 export function chainLabel(mode: string, fallback = false) {
   if (isProfile(mode)) return generalLabels[mode].name + ' · ' + generalLabels[mode].alias;
-  if (isNeon(mode)) return fallback ? 'Neon unavailable · Command rules' : neonLabels[mode] + ' · General and commanders';
+  if (isNeonTeam(mode)) return fallback ? 'Neon unavailable · Command rules' : neonTeamLabels[mode] + ' · General and commanders';
   if (mode === 'command-rules') return 'Commanders · Rules';
   if (mode === 'neural-v2')
     return fallback ? 'Neural v2 unavailable · Command rules' : 'Trained General · Trained commanders';
@@ -239,7 +239,7 @@ function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: numbe
   const heading = element(
     'h4',
     sim.scenario.armies[side].name + ' · ' +
-      (isNeon(mode) ? neonLabels[mode] : isProfile(mode) ? generalLabels[mode].name : mode === 'neural-v2' ?
+      (isNeonTeam(mode) ? neonTeamLabels[mode] : isProfile(mode) ? generalLabels[mode].name : mode === 'neural-v2' ?
         (s.generalDecision!.sides[side].neuralFallback ? 'Command rules' : 'Trained pair') : 'General'),
   );
   heading.style.setProperty('--team', sim.scenario.armies[side].primaryColor);

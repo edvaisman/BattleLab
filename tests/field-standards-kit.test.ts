@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createMission, SCENARIO_PRESETS } from '@battlelab/scenario-schema';
+import { createMission, SCENARIO_PRESETS, supplyLines } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import {
   EffectsAndBanners,
@@ -146,6 +146,19 @@ describe('FieldStandardsKit (V3 readable field standards & objective guidon)', (
     expect(view.flag.count).toBe(zones.length * 3);
     expect(view.flagDetail.count).toBe(zones.length * 5);
 
+    view.dispose();
+  });
+
+  it('allocates every matrix and color for all five Supply Lines flags', () => {
+    const sim = new BattleSimulation(supplyLines(), false);
+    const view = new MissionView(sim);
+    const zones = sim.mission!.current.score.zones;
+    expect(zones).toHaveLength(5);
+    for (const [mesh, pieces] of [[view.flag, 3], [view.flagDetail, 5]] as const) {
+      expect(mesh.count).toBe(zones.length * pieces);
+      expect(mesh.instanceMatrix.count).toBeGreaterThanOrEqual(mesh.count);
+      expect(mesh.instanceColor!.count).toBeGreaterThanOrEqual(mesh.count);
+    }
     view.dispose();
   });
 });

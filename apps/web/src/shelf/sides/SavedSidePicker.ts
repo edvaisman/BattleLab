@@ -1,4 +1,4 @@
-import { generalLabels, isNeon, neonLabels, isProfile, type ArmyId, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { generalLabels, isNeonTeam, neonTeamLabels, isProfile, type ArmyId, type ScenarioV1 } from '@battlelab/scenario-schema';
 import type { SetupShelfStore } from '../SetupShelfStore.js';
 import {
   checkSavedSideCompatibility,
@@ -301,7 +301,7 @@ export class SavedSidePicker {
     preserved?: string[],
   ): void {
     const mode = summary.generalMode;
-    const general = isNeon(mode) ? neonLabels[mode] : isProfile(mode) ? generalLabels[mode].name :
+    const general = isNeonTeam(mode) ? neonTeamLabels[mode] : isProfile(mode) ? generalLabels[mode].name :
       mode === 'neural-v2' ? 'Trained pair' : mode === 'neural-v1' ? 'Neural v1' :
       mode === 'command-rules' ? 'Commanders' : mode === 'full-board' ? 'Full board · diagnostic' :
       mode === 'legacy' ? 'Local orders' : mode === 'fair' ? 'Fair' : 'Keep current General';

@@ -8,11 +8,13 @@ import { infer, initial, parseBundle } from '../../../../packages/simulation-cor
 import raw from '../../../../packages/simulation-core/src/v3/chain/weights.json';
 import type { Option } from './reconsider.js';
 import { check, type Coach } from './rules.js';
+import { modelAt } from '../../../../packages/simulation-core/src/v3/chain/controller.js';
 import { neon } from '../../../../packages/simulation-core/src/v3/chain/models.js';
 
 const model = parseBundle(raw);
 type Input = Parameters<Council['pick']>;
-function actor(mode: Coach) {
+function actor(team: Coach, slot: number) {
+  const mode = modelAt(team, slot);
   return mode === 'neural-v2'
     ? {
         initial,
@@ -52,7 +54,7 @@ export class DecisionLog {
       side: b.v.side,
       slot,
       input: observe(b, slot, duty, units, menu),
-      previous: prior?.slice() ?? actor(mode).initial(slot),
+      previous: prior?.slice() ?? actor(mode, slot).initial(slot),
       next: vote.memory.slice(),
       selected: vote.index,
       menu: menu.map((q) => ({ id: q.id, focus: 'focus' in q ? q.focus : -1 })),
@@ -102,7 +104,7 @@ export function recall(
     path.every((p) => p.mode === current.mode),
     'The command changed models during the battle.',
   );
-  const net = actor(current.mode);
+  const net = actor(current.mode, slot);
   const earlier = path.slice(0, -1);
   const choices: Recall['choices'] = [];
   let last = -1;
@@ -143,7 +145,7 @@ export function* candidates(history: Chronicle, side: ArmyId, start: number) {
   for (const item of history) {
     if (item.side !== side || item.tick <= start) continue;
     const { tick, slot, input } = item;
-    const net = actor(item.mode);
+    const net = actor(item.mode, slot);
     const { logits } = net.infer(slot, input, net.initial(slot));
     const index = logits.indexOf(Math.max(...logits));
     check(item.menu[index]);

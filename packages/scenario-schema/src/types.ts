@@ -313,8 +313,24 @@ export const neonLabels: Record<NeonMode,string> = {
 export function isNeon(mode: unknown): mode is NeonMode {
   return typeof mode === 'string' && NEON_MODES.some((id) => mode === id);
 }
+/** The first model sets army policy. The second serves every field commander
+ * with one private memory per slot. These two assignments are opt-in only. */
+export const MIXED_MODES = ['mix-pair-113-v1', 'mix-113-pair-v1'] as const;
+export type MixedMode = (typeof MIXED_MODES)[number];
+export type NeonTeam = NeonMode | MixedMode;
+export const neonTeamLabels: Record<NeonTeam, string> = {
+  ...neonLabels,
+  'mix-pair-113-v1': 'Original HQ · 113K field',
+  'mix-113-pair-v1': '113K HQ · original field',
+};
+export function isMixed(mode: unknown): mode is MixedMode {
+  return typeof mode === 'string' && MIXED_MODES.some((id) => mode === id);
+}
+export function isNeonTeam(mode: unknown): mode is NeonTeam {
+  return isNeon(mode) || isMixed(mode);
+}
 export const GENERAL_MODES = [
-  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES, ...NEON_MODES,
+  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES, ...NEON_MODES, ...MIXED_MODES,
 ] as const;
 export type GeneralMode = (typeof GENERAL_MODES)[number];
 /** Player crossing orders are legal only on versioned river missions. */
@@ -345,7 +361,31 @@ export const AFTER_COVER = {
 export function isCoverOrder(order:unknown): order is CoverOrder {
   return typeof order==='string' && Object.hasOwn(COVER_ROUTE,order);
 }
-export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS, ...CROSSING_ORDERS, ...COVER_ORDERS] as const;
+/** A single instruction for the next field review. The selected formation
+ * identifies its existing commander. No person or unit is manually locked. */
+export const FIELD_REQUESTS = ['ask-near','ask-drive','ask-combine','ask-spread','ask-rotate','ask-continue'] as const;
+export type FieldRequest = (typeof FIELD_REQUESTS)[number];
+export const fieldRequest = {
+  'ask-near': { tactic:'near', label:'Hold the near edge' },
+  'ask-drive': { tactic:'drive', label:'Press forward' },
+  'ask-combine': { tactic:'combine', label:'Coordinate by equipment' },
+  'ask-spread': { tactic:'spread', label:'Widen the line' },
+  'ask-rotate': { tactic:'rotate', label:'Arrange relief' },
+  'ask-continue': { tactic:'continue', label:'Keep the current orders' },
+} as const satisfies Record<FieldRequest,{tactic:string; label:string}>;
+export function isFieldRequest(order: unknown): order is FieldRequest {
+  return typeof order === 'string' && Object.hasOwn(fieldRequest, order);
+}
+export function acceptsFieldRequests(m: Mission, side: ArmyId) {
+  const mode = m.generals?.[side];
+  return m.engine === 'command-v1' && m.commandRules === FIELD_RULES && m.scoring === 'cumulative' &&
+    !m.convoyMission && (isProfile(mode) || isNeonTeam(mode) || mode === 'neural-v2' || mode === 'command-rules');
+}
+/** The command system has one review five seconds after the previous one. */
+export function requestReview(deliveredTick: number) {
+  return 20 + 100 * Math.ceil((deliveredTick - 20) / 100);
+}
+export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS, ...CROSSING_ORDERS, ...COVER_ORDERS, ...FIELD_REQUESTS] as const;
 export type Directive = (typeof DIRECTIVES)[number];
 export interface RecordedDirective {
   tick: number;

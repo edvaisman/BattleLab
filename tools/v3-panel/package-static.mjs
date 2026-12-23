@@ -47,7 +47,15 @@ for (const name of ['index.html', 'YUKA-LICENSE.txt', 'registry.json']) assert(s
 const workers = Object.keys(sha256).filter((name) => /^assets\/playback\.worker-[\w-]+\.js$/.test(name));
 assert.equal(workers.length, 1);
 const index = readFileSync(join(target, 'index.html'), 'utf8');
-for (const match of index.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) assert(sha256[match[1]], match[1]);
+const calls = new Set();
+for (const match of index.matchAll(/(src|href)="\.\/([^"]+)"/g)) {
+  const target = match[2];
+  if (match[1] === 'href' && /^\?fieldcall=(edge|link|wing)$/.test(target)) {
+    calls.add(target.slice('?fieldcall='.length));
+    continue;
+  }
+  assert(Object.hasOwn(sha256, target), target);
+}
 assert(readFileSync(join(target, 'space.html'), 'utf8').includes('id="crowd"'));
 const expected = JSON.parse(readFileSync('benchmarks/v3/diagnostics/space/classic9.json', 'utf8'));
 assert.equal(expected.summary.revision, 9);
@@ -83,7 +91,22 @@ if (crossing) {
   for (const token of ['cross-bridge', 'columns-v1', 'convoy-live-v1', 'convoy-home', 'convoy-lost'])
     assert(worker.includes(token), 'Missing convoy rule ' + token);
 }
-const channel = crossing ? 'V4 preview · The Last Crossing' : preview ? 'V4 preview · Supply Lines' : 'V3 owner playtest';
+const decisions = crossing && index.includes('id="decision-panel"');
+if (decisions) {
+  assert.deepEqual([...calls].sort(), ['edge', 'link', 'wing']);
+  const worker = readFileSync(join(target, workers[0]), 'utf8');
+  for (const token of [
+    'ask-near', 'ask-combine', 'ask-continue', 'ask-rotate', 'ask-drive', 'ask-spread',
+    'mix-pair-113-v1', 'mix-113-pair-v1',
+  ]) assert(worker.includes(token), 'Missing command option ' + token);
+}
+const channel = decisions
+  ? 'V4 preview · One decision, two endings'
+  : crossing
+    ? 'V4 preview · The Last Crossing'
+    : preview
+      ? 'V4 preview · Supply Lines'
+      : 'V3 owner playtest';
 const manifest = { revision, rules: RULES_REVISION, channel, sha256 };
 writeFileSync(join(target, 'build.json'), JSON.stringify(manifest) + '\n', { flag: 'wx' });
 console.log(revision, Object.keys(sha256).length, 'files plus build.json', workers[0]);

@@ -1,5 +1,6 @@
 import { chainMode } from './v3/chain/types.js';
 import { compatiblePressEntry } from './v3/emptyQuiverClear.js';
+import { compatibleRequests } from './v3/chain/requests.js';
 import { compatibleCommand } from './v3/chain/checkpoint.js';
 import { LiveConvoyRules } from './v4/convoy/liveConvoyRules.js';
 import { compatibleConvoy } from './v4/convoy/checkpoint.js';
@@ -403,6 +404,7 @@ export class BattleSimulation {
       !validSupply(snap.mission.score, this.mission.spec, snap.tick) ||
       !compatibleTraffic(this, snap) ||
       !compatibleConvoy(this, snap) ||
+      !compatibleRequests(this.mission.spec, snap.mission, snap.tick, this.formations) ||
       (this.mission.spec.supply && snap.mission.groups.some(g => !Number.isInteger(g.post) || !snap.mission!.score.zones[g.post]))
     )
       throw new Error('Incompatible mission checkpoint');

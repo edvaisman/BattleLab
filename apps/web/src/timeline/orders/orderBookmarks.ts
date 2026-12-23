@@ -1,4 +1,4 @@
-import { isNeon, neonLabels } from '@battlelab/scenario-schema';
+import { FIELD_REQUESTS, fieldRequest, isNeonTeam, neonTeamLabels } from '@battlelab/scenario-schema';
 import {
   intentLabel,
   labels as INTENT_LABELS,
@@ -49,6 +49,7 @@ const DIRECTIVE_LABELS: Record<string, string> = {
   'after-cover-west': 'After cover, take the west ford',
   'after-cover-bridge': 'After cover, take the bridge',
   'after-cover-east': 'After cover, take the east ford',
+  ...Object.fromEntries(FIELD_REQUESTS.map(o=>[o,'Commander · '+fieldRequest[o].label])),
   'supply-west': 'West',
   'supply-center': 'Center',
   'supply-east': 'East',
@@ -1103,7 +1104,7 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
       orderLabel,
       issuerLabel,
       source: 'chain',
-      sourceLabel: isNeon(rec.mode) ? neonLabels[rec.mode] : rec.mode === 'neural-v2' ? 'Trained team' : SOURCE_LABELS.chain,
+      sourceLabel: isNeonTeam(rec.mode) ? neonTeamLabels[rec.mode] : rec.mode === 'neural-v2' ? 'Trained team' : SOURCE_LABELS.chain,
       sourceDetail,
       status,
       statusLabel,

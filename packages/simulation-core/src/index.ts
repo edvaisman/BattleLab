@@ -10,6 +10,7 @@ export * from './maneuver.js';
 export * from './v3/objective.js';
 export * from './v3/policy.js';
 export * from './v3/state.js';
+export { fieldMessage, type FieldReceipt } from './v3/chain/requests.js';
 export * from './v3/mission.js';
 export * from './v4/movement/index.js';
 export * from './v4/convoy/liveConvoyRules.js';

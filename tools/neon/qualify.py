@@ -319,8 +319,41 @@ def capacity(rows, write):
     return out
 
 
+EXTRA = range(68640000, 68640008)
+
+
+def staff(rows, write):
+    # The player presets run without a custom council. Check the four archived
+    # diagnostics except for the digest, which includes the mode and model ID.
+    jobs = [(s, side, g, LEVELS[1-i]) for s in [67110001, *EXTRA]
+            for side in (0, 1) for i, g in enumerate(LEVELS)]
+    check(len(rows) == len(jobs), "Expected 36 player preset games")
+    old = load(archive("levels"))
+    levels(old, True)
+    live = {n: [] for n in LEVELS}
+    ids = {LEVELS[0]: PINS["distilled_110k_v2"], LEVELS[1]: PINS[STOCK]}
+    for i, (row, job) in enumerate(zip(rows, jobs)):
+        seed, side, general, commander = job
+        check(row["i"] == i and tuple(row[k] for k in ("seed", "side", "general", "commander")) == job, row)
+        check(row["restored"] is (i < 4), row)
+        check(row["mode"] == ("mix-113-pair-v1" if general == LEVELS[0] else "mix-pair-113-v1"), row)
+        check(row["fingerprint"] == "staff-v1/" + ids[general] + "/" + ids[commander], row)
+        stats(row)
+        check(len(row["pointsByPhase"]) == 3 and row["tick"] <= 3600, row)
+        check(row["points"] == [sum(p[s] for p in row["pointsByPhase"]) // 400 for s in [0, 1]], row)
+        check(sum(row["methods"].values()) == sum(row["roles"].values()) == row["accepted"], row)
+        if i < 4:
+            prior = next(r for r in old if tuple(r[k] for k in ("seed", "side", "general", "commander")) == job)
+            check(all(row[k] == v for k, v in prior.items() if k != "digest"), row)
+        else:
+            live[general].append(dict(row, seat=side))
+    return {name: {**summary(rs), "bySeat": split(rs, "seat"),
+                   "vsOtherStaff": compare(rs, live[LEVELS[1-i]])}
+            for i, (name, rs) in enumerate(live.items())}
+
+
 SETS = dict(filtered=filtered, finetune=finetune, continuation=continuation, paired=paired,
-            levels=levels, openings=openings, clean=clean, capacity=capacity)
+            levels=levels, staff=staff, openings=openings, clean=clean, capacity=capacity)
 
 
 def main():

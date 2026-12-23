@@ -2,6 +2,13 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 private playtest · One decision, two endings
+
+- [Choose one field order](benchmarks/v3/neon/decisions.md) in three real battles. Compare both scores and the surviving soldiers in the selected formation after a second run.
+- Ask an active commander to hold closer, press, combine, spread, arrange relief or continue at the next review. Direct player orders have priority. The request and response survive replay and recovery.
+- Pair the original General with Neon's 113K commanders or give the 113K General the original commanders. Both are experimental choices.
+- Fix the large black triangle that could cover the field on returning from Supply Lines. The renderer now has space for all five flags.
+
 ## V4 private playtest · The Last Crossing
 
 - Choose an army headquarters on the expanded map. See where the last enemy contact was reported, how long it took to arrive and which orders the troops accepted.

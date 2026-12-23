@@ -1,10 +1,10 @@
-import { isNeon } from '@battlelab/scenario-schema';
+import { isNeonTeam } from '@battlelab/scenario-schema';
 import { neon } from './models.js';
 import type { SideGeneralMemory } from '../armyGeneral.js';
 import type { MissionState } from '../state.js';
 import { directives, tactics, methods, type CommandMode } from './types.js';
-import { policyFor } from './controller.js';
-import { ARMY, COMMAND } from './network.js';
+import { modelAt, policyFor } from './controller.js';
+import { width } from './network.js';
 import { scripted } from './review.js';
 
 export function compatibleCommand(
@@ -42,14 +42,11 @@ export function compatibleCommand(
     );
   const policy = policyFor(mode),
     learned = policy !== scripted;
-  // The original pair rounds memory to six decimals. Neon preserves
-  // full precision and uses the same width in each separate command slot.
-  const sharedWidth = isNeon(mode) ? neon[mode].width : undefined;
-  if (mem.neuralFallback !== (mode === 'neural-v2' || sharedWidth !== undefined ? !learned : undefined))
-    return false;
+  const team = isNeonTeam(mode) || mode === 'neural-v2' ? mode : undefined;
+  if (mem.neuralFallback !== (team ? !learned : undefined)) return false;
   function validState(
     record: { updates: number; choices: number; memory?: number[]; score: number; runnerUp: number },
-    size: number,
+    slot: number,
   ) {
     const { updates, choices, memory, score, runnerUp } = record;
     if (
@@ -64,14 +61,19 @@ export function compatibleCommand(
     )
       return false;
     if (!learned || !updates) return memory === undefined;
+    if (!team) return false;
+    // Only the original pair rounds its state. Mixed teams have different
+    // memory widths and precision in the army and field slots.
+    const actor = modelAt(team, slot);
+    const size = actor === 'neural-v2' ? width(slot) : neon[actor].width;
     return (
       Array.isArray(memory) &&
-      memory.length === (sharedWidth ?? size) &&
+      memory.length === size &&
       Array.from(memory).every(
         (x) =>
           Number.isFinite(x) &&
           Math.abs(x) <= 1 &&
-          (sharedWidth !== undefined || Math.round(x * 1e6) / 1e6 === x),
+          (actor !== 'neural-v2' || Math.round(x * 1e6) / 1e6 === x),
       )
     );
   }
@@ -94,7 +96,7 @@ export function compatibleCommand(
     !Array.isArray(chain.transfers) ||
     !directives.includes(chain.directive) ||
     mem.planId !== chain.directive ||
-    !validState(chain, ARMY) ||
+    !validState(chain, -1) ||
     !Array.isArray(mem.recipients) ||
     !Number.isSafeInteger(chain.changes) ||
     chain.changes < 0 ||
@@ -125,7 +127,7 @@ export function compatibleCommand(
       !tactics.includes(c.tactic) ||
       c.post !== (s.score.zones.length > 1 ? i : 0) ||
       c.duty !== (chain.focus === -1 || chain.focus === i ? chain.directive : 'continue') ||
-      !validState(c, COMMAND) ||
+      !validState(c, 0) ||
       !Number.isSafeInteger(c.accepted) ||
       c.accepted < 0 ||
       c.accepted > c.members.length

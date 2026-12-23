@@ -95,8 +95,8 @@ export class MissionView {
   private useTransportFallback = false;
   private readonly cartPoses: CartPose[] = [];
   private readonly periodPoses: CartPose[] = [];
-  readonly flag = boxes(12, 'Claim pennant', true);
-  readonly flagDetail = boxes(24, 'Claim pennant trim', true);
+  readonly flag: Batch;
+  readonly flagDetail: Batch;
   readonly strip = boxes(10, 'Entry marker', true);
   readonly people: number;
   readonly platforms: number;
@@ -108,7 +108,12 @@ export class MissionView {
   private lastOwner = -2;
   private close = false;
   constructor(w: BattleSimulation) {
-    const { groups } = w.mission!.current;
+    const { groups, score } = w.mission!.current;
+    // Each non-ward zone draws three boxes and five trim pieces. An instance
+    // count beyond the buffer can produce invalid geometry across the screen.
+    const pennants = w.mission!.spec.kind === 'withdraw' ? 0 : score.zones.filter((z) => !z.ward).length;
+    this.flag = boxes(pennants * 3, 'Claim pennant', true);
+    this.flagDetail = boxes(pennants * 5, 'Claim pennant trim', true);
     this.people = w.agentCount;
     this.platforms = groups.reduce((n, g) => n + g.crews.length, 0);
     this.circle = perimeter(w);

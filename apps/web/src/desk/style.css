@@ -879,12 +879,21 @@ progress {
 }
 #contents form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 17px;
 }
 .formrow {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+#choose .team-choice {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 480px) {
+  #choose .map-choice {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 #contents form p {
   margin: 0;
