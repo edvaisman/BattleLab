@@ -1,9 +1,11 @@
 /** Worker-private evidence. The only way out is through close() at an
  * official ending. Neither the policies nor a restored live turn can see it. */
+import { differences, type Consultation } from './reconsider.js';
+import type { Picks } from './plans.js';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 import { check, type Setup } from './rules.js';
 import { finish, type Ending, type Debrief } from './report.js';
-import type { Board } from '../../../../packages/simulation-core/src/v3/chain/types.js';
+import type { Board, CommandState } from '../../../../packages/simulation-core/src/v3/chain/types.js';
 import type { Draft } from './plans.js';
 
 export type Work = {
@@ -49,15 +51,23 @@ export type Comparison = {
   until: number;
 };
 type Sample = { positions?: number[]; lives: string; casualties: string; points: string };
-type Complete = { movie: Replay; samples: Sample[] };
+export type Complete = {
+  movie: Replay;
+  samples: Sample[];
+  consultations: Map<number, Consultation>;
+  choices: Picks;
+};
 
 export class RecordGame {
   private frames: Replay['frames'] = [];
   private councils: Brief[] = [];
-  consult(b: Board) {
+  private consultations = new Map<number, Consultation>();
+  consult(b: Board, prior?: CommandState) {
     const { tick, side } = b.v;
     check(b.v.vision === 'fair-reports');
     if (this.councils.some((x) => x.side === side && x.tick === tick)) return;
+    if (tick > this.start && this.collect)
+      this.consultations.set(tick * 2 + side, structuredClone({ board: b, prior }));
     const messages = b.v.dispatches.map((d) => ({
       source: d.source,
       observed: d.observed,
@@ -79,6 +89,8 @@ export class RecordGame {
   constructor(
     private start: number,
     private side: Setup['side'],
+    private choices: Picks = new Map(),
+    private collect = true,
   ) {}
   observe(w: BattleSimulation) {
     const m = w.mission!.current;
@@ -147,6 +159,8 @@ export class RecordGame {
         tactics: draft.commanders.map((c) => c.options[c.index].id),
       },
       samples: this.samples,
+      consultations: this.consultations,
+      choices: new Map(this.choices),
     };
   }
 }
@@ -157,21 +171,7 @@ function receipts(one: Turn[], two: Turn[], after = 0): OrderDifference | undefi
       b = two[i];
     check(a.tick === b.tick);
     if (a.tick <= after) continue;
-    const changed = (first: Turn, other: Turn) =>
-      first.units.filter((x) => {
-        const y = other.units.find((f) => f.unit === x.unit);
-        return (
-          !y ||
-          x.slot !== y.slot ||
-          x.task !== y.task ||
-          x.method !== y.method ||
-          x.partner !== y.partner ||
-          x.x !== y.x ||
-          x.z !== y.z
-        );
-      });
-    const now = changed(a, b),
-      then = changed(b, a);
+    const { before: then, after: now } = differences(b.units, a.units);
     if (now.length || then.length) return { tick: a.tick, now, then };
   }
 }

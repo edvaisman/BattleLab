@@ -95,7 +95,7 @@ export function heading(s: State) {
     side = a.side;
   const main =
     s.live || s.comparison ? fields[a.field] : status(s.end!.winner, side) + ' at ' + fields[a.field];
-  return `<div class="page-head"><div><div class="kicker">${s.comparison ? 'Compare two endings' : s.end ? 'After the battle' : 'Field command'} <span class="orn">✦</span> ${s.live ? '3,000 troops' : 'Both armies revealed'}</div>
+  return `<div class="page-head"><div><div class="kicker">${s.trial ? 'Test one reply' : s.comparison ? 'Compare two endings' : s.end ? 'After the battle' : 'Field command'} <span class="orn">✦</span> ${s.live ? '3,000 troops' : 'Both armies revealed'}</div>
  <h1 tabindex="-1" id="mission">${main}</h1></div>
  <div class="versus"><span><i class="swatch side${side}"></i>${sides[side]} <small>· You</small></span><em>vs</em>
  <span><i class="swatch side${1 - side}"></i>${sides[1 - side]} <small>· ${rivals[a.rival]}</small></span></div></div>`;

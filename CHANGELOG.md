@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+* Added **Test a reply** after two field command endings. Revisit a later decision, inspect which reports or memories changed assignments, replay one legal choice and return to the two originals. The same trained pair and five rival profiles remain available. [Try two Ridge examples](tools/field-lessons/desk/replies.md).
+
 - Take over a real General decision on four 3,000-person fields. Delegate to three commanders or choose their tactics. Undo a decision and compare two complete outcomes, including delayed reports, accepted orders, movement, casualties and withdrawals.
 
 - Try seven decisions across the Ridge, Wooded Valley and Open Steppe. Inspect friendly troops and a delivered report, choose an order, then compare both completed battles and follow actual assignments. Six cases link to the ordinary game. One is a labeled experiment.
