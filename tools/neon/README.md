@@ -10,7 +10,7 @@ The three opt-in teams use the same command hierarchy, field rules (profiles-v8)
 
 The original trained pair uses separate networks. The three Neon students each have one set of weights and an input indicating who is deciding. The General and each commander keep separate, side-specific memory. These are models trained by imitation. A win does not by itself demonstrate long planning, self-play improvement or novel tactics.
 
-Neon's R2-T6, R3-T3, R3-T5, R4-T1, R4-T3 and R5-T1 are the sources. See [delivery hashes](../../benchmarks/v3/neon/sources.json). The browser bundles for the first and third models match the delivered R5-T1 and R4-T3 JSON byte for byte. The second was rebuilt the same way. All files record the input checkpoint SHA-256. Only the two comparison models live under this tools directory.
+Neon's R2-T6, R3-T3, R3-T5, R4-T1, R4-T3 and R5-T1 are the sources. See [delivery hashes](../../benchmarks/v3/neon/sources.json). The browser bundles for the first and third models match the delivered R5-T1 and R4-T3 JSON byte for byte. The second was rebuilt the same way. All files record the input checkpoint SHA-256. The models under this tools directory are offline comparison arms.
 
 ## Reproduce
 
@@ -62,3 +62,58 @@ node tools/neon/smoke.mjs --brief-only
 ```
 
 Capture regenerates the lightweight [positions](../../benchmarks/v3/neon/supply-frames.json) used by the challenge and emits the [complete decision and outcome evidence](../../benchmarks/v3/neon/supply-decisions.json) as JSON lines. Each intervention resumes the same saved state, checks a second unmodified continuation and changes one legal General choice. Recorded positions use a tenth of a meter. Control and scoring use the engine's full precision. The [initial model comparison](../../benchmarks/v3/neon/supply-models.json) covers four other seeds with each side against Balanced. The larger comparison swaps only the General, only the commanders or both over 16 starts.
+
+## Rebuilding the learning experiment
+
+The R5-T2 observations, teacher choices and split membership can be rebuilt from source. The two open fields had their height noise disabled in that experiment. The wooded field used its original road and tree layout. The reconstruction uses the normal terrain config for each. The R5 synthetic lock perturbation is restricted to the historical reproduction. The mixed transfer panel sends real hold and release orders.
+
+The [replay audit](../../benchmarks/v3/neon/teacher-replay.json) compares 26 columns, including the historical rewards, from all 360 games against Neon's archive. Credit timing changed 8,478 of 15,292 raw rewards, comparing full precision with a tolerance of 1e-10. No sequence changed total reward at that tolerance. The packed comparison counts differences after dropping 25 duplicate sequences and rounding the two columns separately. Values near a rounding boundary can differ even when the unrounded amounts agree within tolerance. Use the raw count for attribution. Only the exact decision-interval rewards enter the reconstructed file. Neither reward nor eventual outcome is an input to the imitation learner.
+
+The teacher panel has 10,816 development decisions, 2,295 validation decisions and 2,156 held-out decisions. Each General and each commander has a separate stream. Quiet periods do not reset memory. Select the checkpoint with the lowest validation negative log likelihood. Keep every choice, including the last one on a crowded board. [Learning curves and hashes](../../benchmarks/v3/neon/learning.json) cover the five independently trained models. These runs used the original teacher file. The rebuilt file gives identical imitation inputs and labels.
+
+| Policy | Parameters | Held-out agreement | With memory reset | After 8-bit packing |
+|---|---:|---:|---:|---:|
+| Shared 48 | 44,595 | 67.86% | 58.49% | 67.81% |
+| Shared 118 | 233,525 | 72.63% | 61.60% | 72.59% |
+| Shared 360 | 2,019,243 | 73.42% | 60.90% | 73.42% |
+| General only 118 | 233,525 | 65.68% | 55.17% | 65.68% |
+| Commander only 118 | 233,525 | 77.40% | 66.95% | 77.40% |
+
+Only 1,218 General decisions and 938 commander decisions contribute to the respective specialist rows. All five used AdamW, a 2-epoch warm-up, cosine decay, and seed 23057. Training ran with NumPy 2.3.5, one BLAS thread, 16 epochs and batch size 32. The three small maps have at most four groups in an observation and nine legal choices. No shared teacher result establishes that a General can handle multiple weighted depots. The old 32/40/56 observations contain the clock and local claims but omit the supply bonus, post weights and next phase. The scripted staff can read all three from public rules.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+work=$(mktemp -d)
+python3 -B -m unittest discover -s tools/neon
+node --import tsx tools/neon/collect.ts reference > "$work/reference.jsonl"
+python3 -B tools/neon/pack_traces.py --out "$work/reference.npz" "$work/reference.jsonl"
+for spec in 48_both 118_both 360_both 118_general 118_commander
+do
+  width=${spec%_*}
+  python3 -B tools/neon/train.py --data "$work/reference.npz" --out-dir "$work" \
+    --name "clean$spec" --role "${spec#*_}" --H "$width" --A "$((width*2))" \
+    --epochs 16 --batch-size 32 --lr .0008 --patience 5 --seed 23057 --mem-controls --eval-sealed
+done
+python3 -B tools/neon/learning.py "$work" --data "$work/reference.npz"
+node --import tsx tools/neon/scale.ts "$work" > "$work/capacity.jsonl"
+node --import tsx tools/neon/collect.ts transfer > "$work/transfer.jsonl"
+python3 -B tools/neon/pack_traces.py --out "$work/transfer.npz" "$work/transfer.jsonl"
+python3 -B tools/neon/learning.py "$work" --data "$work/reference.npz" --transfer "$work/transfer.npz"
+```
+
+For a byte comparison of the original 26 columns, add `--compare path/to/clean_seq_dataset_v3.npz` to the first pack command. The simulator pins each exported bundle, including its scales, shape and provenance. A numerical library or hardware change may train different parameters. Treat a failed fingerprint check as a different experiment.
+
+## Larger out-of-sample battles
+
+Neon's V4-T6 separates single and timed objectives. The local capacity trial uses each real engine outcome. There are six teams, two seats, eight maps and two starts per map, giving 192 games vs Balanced. Save the supply scores separately because the target is 460 there and 120 on the other seven fields. The R5-T3 filtered students, R5-T6 generation 3 and R5-T7 compressed students are offline challengers. Their reference games precede independent comparisons on the fresh four-board schedule. Every reference checks the original decisions counted, termination, score and final digest.
+
+```sh
+node --import tsx tools/neon/trust.ts
+node --import tsx tools/neon/filtered.ts > "$work/filtered.jsonl"
+node --import tsx tools/neon/filtered.ts 0 1 clean > "$work/clean.jsonl"
+node --import tsx tools/neon/league.ts finetune > "$work/finetune.jsonl"
+node --import tsx tools/neon/league.ts continuation > "$work/continuation.jsonl"
+node --import tsx tools/neon/opening.ts > "$work/openings.jsonl"
+```
+
+The nine R2-T7 trust cases exercise lock, handback and disruption handling. Some perturbations set a condition directly to test a boundary. The outcomes of these short test cases say nothing about how often that condition occurs naturally. The trust audit also runs a negative control by removing an expected lock.

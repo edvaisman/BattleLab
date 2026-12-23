@@ -115,20 +115,28 @@ function unpack(raw: unknown, pin: string) {
   return { H, A, weights, gBias: scalar('b_gg'), pBias: scalar('b_pg'), outBias: scalar('b_a2') };
 }
 
-function linear(x: ArrayLike<number>, w: Float32Array, bias: Float32Array, col: number) {
-  let sum = bias[col];
-  for (let i = 0; i < x.length; i++) sum += x[i] * w[i * bias.length + col];
-  return sum;
+// Walk contiguous weights once per input. Each column still starts at
+// its bias and accumulates in input order, at JS number precision.
+function linear(x: ArrayLike<number>, w: Float32Array, bias: Float32Array, out: Float64Array) {
+  out.set(bias);
+  const cols = bias.length;
+  for (let i = 0; i < x.length; i++) {
+    const scale = x[i],
+      offset = i * cols;
+    for (let j = 0; j < cols; j++) out[j] += scale * w[offset + j];
+  }
 }
 function pool(rows: number[][], w: Float32Array, bias: Float32Array, gate: Float32Array, base: number) {
   const H = bias.length;
   const scores = new Float32Array(rows.length);
+  const scratch = new Float64Array(H);
   let peak = -Infinity;
   const embeddings = rows.map((row, i) => {
     const vec = new Float32Array(H);
     let score = base;
+    linear(row, w, bias, scratch);
     for (let j = 0; j < H; j++) {
-      const e = Math.tanh(linear(row, w, bias, j));
+      const e = Math.tanh(scratch[j]);
       vec[j] = e;
       score += e * gate[j];
     }
@@ -173,10 +181,13 @@ export function star(raw: unknown, pin: string) {
     const x = new Float32Array([...context, Number(slot < 0), ...group.sum, ...plan.sum]);
     const ih = new Float32Array(3 * H),
       hh = new Float32Array(3 * H);
-    for (let j = 0; j < 3 * H; j++) {
-      ih[j] = linear(x, w.W_ih, w.b_ih, j);
-      hh[j] = previous ? linear(previous, w.W_hh, w.b_hh, j) : w.b_hh[j];
-    }
+    const scratch = new Float64Array(3 * H);
+    linear(x, w.W_ih, w.b_ih, scratch);
+    ih.set(scratch);
+    if (previous) {
+      linear(previous, w.W_hh, w.b_hh, scratch);
+      hh.set(scratch);
+    } else hh.set(w.b_hh);
     // Preserve the trial's full-precision recurrence. Only the actor
     // consumes the float32 copy, including for the interaction term.
     const memory = new Array<number>(H);
@@ -192,7 +203,8 @@ export function star(raw: unknown, pin: string) {
       input.set(p);
       for (let i = 0; i < H; i++) input[2 * H + i] = p[i] * input[H + i];
       let score = outBias;
-      for (let a = 0; a < A; a++) score += Math.tanh(linear(input, w.W_a1, w.b_a1, a)) * w.W_a2[a];
+      linear(input, w.W_a1, w.b_a1, scratch);
+      for (let a = 0; a < A; a++) score += Math.tanh(scratch[a]) * w.W_a2[a];
       return score;
     });
     return { logits, memory, index: logits.indexOf(Math.max(...logits)) };

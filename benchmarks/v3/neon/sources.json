@@ -1,4 +1,44 @@
 {
+  "01-neon-v4-t5-convoy-crossing-f48a7d8": {
+    "archive": "01-neon-v4-t5-convoy-crossing-f48a7d8.zip",
+    "sha256": "977c60b505ace430fde08ca7c2bf241f79321e547c0545e3abd6e134ffb472e8",
+    "bytes": 22895
+  },
+  "02-neon-v4-t1-movement-physics-f48a7d8": {
+    "archive": "02-neon-v4-t1-movement-physics-f48a7d8.zip",
+    "sha256": "6b387c06ce9bfe4205d7b243258a9c230bf597c5f08a7508c00f66d67c3213da",
+    "bytes": 38304
+  },
+  "03-neon-v4-t2-mission-orders-f48a7d8": {
+    "archive": "03-neon-v4-t2-mission-orders-f48a7d8.zip",
+    "sha256": "f8b6e170473dce5c4ad234e3c89b7fa1f3dfed88c1a23c8716e6b767d4b06e1c",
+    "bytes": 24432
+  },
+  "04-neon-v4-t4-three-theaters-f48a7d8": {
+    "archive": "04-neon-v4-t4-three-theaters-f48a7d8.zip",
+    "sha256": "8fd9226809d24c9d937bd9006543b42d18bd0788b396213c41e5a36a621a1439",
+    "bytes": 30226
+  },
+  "05-neon-v4-t3-combat-logistics-f48a7d8": {
+    "archive": "05-neon-v4-t3-combat-logistics-f48a7d8.zip",
+    "sha256": "12f4a25c46cdf9e0a50282917f4a194084c99f64081d5e56508a0febef24a0c6",
+    "bytes": 20212
+  },
+  "06-neon-v4-t7-surprises-counterplay-f48a7d8": {
+    "archive": "06-neon-v4-t7-surprises-counterplay-f48a7d8.zip",
+    "sha256": "1503fa2133547a52d731977df5963bc0554e9c0fbaf93e100b45c820322e59d6",
+    "bytes": 17568
+  },
+  "07-neon-v4-t8-hud-worker-parity-f48a7d8": {
+    "archive": "07-neon-v4-t8-hud-worker-parity-f48a7d8.zip",
+    "sha256": "013767ef16c86a02082711b32e81cbefd8268f7d23a875261319d4a0594a82a4",
+    "bytes": 19824
+  },
+  "08-neon-v4-t6-multi-strata-ai-f48a7d8": {
+    "archive": "08-neon-v4-t6-multi-strata-ai-f48a7d8.zip",
+    "sha256": "300dda4d83713933d0f1c5959ec518152b681f08ab6fb6c0343e5c1ba6beab34",
+    "bytes": 29809
+  },
   "r2-t1": {
     "archive": "neon-r2-t1-isolation-brace-42adf20.zip",
     "sha256": "20258e6201a26c600571758b7083a39bad4bdea65c6412aa0af3403efe7e126a",
@@ -84,9 +124,34 @@
     "sha256": "72e80655af3d772b14aa09ce5b7f4562e3e150114bb81df40f7ccc49ba925d2c",
     "bytes": 299822
   },
+  "r5-t2": {
+    "archive": "neon-r5-t2-clean-seq-v3-42adf20.zip",
+    "sha256": "722f052be4ecb75964ceb714fc00d03fb8302af2a833667d424cac26b857b409",
+    "bytes": 3397921
+  },
+  "r5-t3": {
+    "archive": "neon-r5-t3-filtered-kd-ablation-42adf20.zip",
+    "sha256": "dadbf407509dd940fa48f20d4a33ca8b5cda9ec905d89ad8dba2823eadb020bf",
+    "bytes": 263972
+  },
   "r5-t4": {
     "archive": "neon-r5-t4-full-biome-symmetry-v2-42adf20.zip",
     "sha256": "df607df0e69b73e65098fad7ed81d03b489726bb58c09c7f80ca0bb479977cd7",
     "bytes": 17531
+  },
+  "r5-t5": {
+    "archive": "neon-r5-t5-vertical-stack-synergy-42adf20.zip",
+    "sha256": "767a0900b89b46661cbc017eaa40d29912e9a29dacc95eb07f4c840af63342d4",
+    "bytes": 20411
+  },
+  "r5-t6": {
+    "archive": "neon-r5-t6-live-es-finetune-46k-42adf20.zip",
+    "sha256": "68595326d369fe694dc5459a218124b8b8de698d120b2e6c13e86424a8b94ae5",
+    "bytes": 164839
+  },
+  "r5-t7": {
+    "archive": "neon-r5-t7-v3-bignet-distill-champ-42adf20.zip",
+    "sha256": "b2b0c79ddd2b9ec632ef566cbff86308abc76ab2e3294a7cc3e496f39e1fec6c",
+    "bytes": 236527
   }
 }

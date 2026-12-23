@@ -9,6 +9,13 @@ import { neon } from '../../packages/simulation-core/src/v3/chain/models.js';
 import { policyFor } from '../../packages/simulation-core/src/v3/chain/controller.js';
 import { star } from '../../packages/simulation-core/src/v3/chain/star.js';
 import { scripted, type Council } from '../../packages/simulation-core/src/v3/chain/review.js';
+import clean from './models/clean_unweighted.json';
+import weighted from './models/clean_winwt.json';
+import generation3 from './models/gen03.json';
+import esLeague from '../../benchmarks/v3/neon/r5t6.json';
+import rawA from './models/arm_a_unfiltered.json';
+import rawB from './models/arm_b_no_banner.json';
+import rawC from './models/arm_c_no_banner_win_wt.json';
 import tiny from './models/direct.json';
 import medium from './models/teacher.json';
 import reference from '../../benchmarks/v3/neon/reference.json';
@@ -20,6 +27,12 @@ export const models = {
   distilled_45k_v2: neon['neon-45-v2'].council,
   distilled_110k_v2: neon['neon-113-v2'].council,
   baseline_neural_v2: stock,
+  distilled_v3_unweighted_46k: star(clean, '0edede4c7d260a14').council,
+  distilled_v3_winwt_46k: star(weighted, '73b395d9c239899f').council,
+  distilled_46k_es_best: star(generation3, 'b39ace603b3bb55f').council,
+  arm_a_unfiltered: star(rawA, 'c0f87ca91fbfd604').council,
+  arm_b_no_banner: star(rawB, 'ef9e8e4f6ea828f4').council,
+  arm_c_no_banner_win_wt: star(rawC, '596fb37494a1b4d1').council,
   tiny_46k: star(tiny, '949bda8d85989a19').council,
   med_233k: star(medium, 'ed248cb0b923ee3b').council,
 };
@@ -55,6 +68,11 @@ export type Job = {
 };
 export function schedule(set: string): Job[] {
   if (set === 'reference') return reference as Job[];
+  if (set === 'finetune') return esLeague as Job[];
+  if (set === 'continuation')
+    return schedule('fresh')
+      .filter((job) => job.candidate === 'distilled_from_233k_46k')
+      .map((job) => ({ ...job, series: set, candidate: 'distilled_46k_es_best' }));
   assert.equal(set, 'fresh');
   const jobs: Job[] = [];
   for (let block = 0; block < 8; block++)
@@ -67,17 +85,23 @@ export function schedule(set: string): Job[] {
   return jobs;
 }
 
+type Trial = Omit<Job, 'candidate' | 'expected'> & { candidate: string; council: Council; expected?: never };
 export function match(job: Job) {
+  return { ...playTrial(job), candidate: job.candidate };
+}
+export function playTrial(job: Job | Trial) {
   const { series, board, seed, candidate, rival, seat } = job;
   const game = loadGame(board);
   assert(game?.mission && game.mission.engine === 'command-v1' && FIELD_RULES === 'profiles-v8');
   game.seed = seed;
   game.mission.commandRules = FIELD_RULES;
   // Use the ordinary game with no injected policy for independent runs.
-  const mode = job.expected ? 'neural-v2' : installed[candidate];
+  const stockMode = 'council' in job ? undefined : installed[job.candidate];
+  const injected = !!job.expected || !stockMode || series === 'r5t3' || series === 'r5t7';
+  const mode = injected ? 'neural-v2' : stockMode;
   assert(mode);
   game.mission.generals = seat === 0 ? [mode, rival] : [rival, mode];
-  const policy = models[candidate],
+  const policy = 'council' in job ? job.council : models[job.candidate],
     enemy = policyFor(rival);
   let candGeneralDecisions = 0,
     candCommanderDecisions = 0,
@@ -108,10 +132,10 @@ export function match(job: Job) {
       return vote;
     },
   };
-  const w = job.expected
+  const w = injected
     ? new BattleSimulation(game, false, undefined, undefined, dispatch)
     : new BattleSimulation(game, false);
-  const fingerprint = job.expected ? dispatch.fingerprint : policy.fingerprint;
+  const fingerprint = injected ? dispatch.fingerprint : policy.fingerprint;
   const limit = game.mission.seconds * 20;
   while (w.tick < limit && w.winnerArmyId < 0) {
     w.step();
@@ -122,9 +146,9 @@ export function match(job: Job) {
       assert(
         theirs.vision === 'fair-reports' &&
           !theirs.neuralFallback &&
-          theirs.chain?.fingerprint === (job.expected ? dispatch.fingerprint : enemy.fingerprint),
+          theirs.chain?.fingerprint === (injected ? dispatch.fingerprint : enemy.fingerprint),
       );
-      if (!job.expected) {
+      if (!injected) {
         candGeneralDecisions = hq.chain.updates;
         candCommanderDecisions = hq.chain.commanders.reduce((n, c) => n + c.updates, 0);
       }

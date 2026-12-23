@@ -1,0 +1,506 @@
+[
+  {
+    "board": "v3_contested_ridge",
+    "seed": 57300000,
+    "candidate": "distilled_from_233k_46k",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 0,
+    "tick": 5758,
+    "reason": "control-target",
+    "reviews": 58,
+    "candDecisions": 121,
+    "points": [
+      120,
+      97
+    ],
+    "remaining": [
+      828,
+      294
+    ],
+    "digest": "c527533a7327b73d"
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 57300000,
+    "candidate": "distilled_from_233k_46k",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 1,
+    "tick": 5513,
+    "reason": "control-target",
+    "reviews": 55,
+    "candDecisions": 87,
+    "points": [
+      0,
+      120
+    ],
+    "remaining": [
+      678,
+      510
+    ],
+    "digest": "1a1da495a46d0ed8"
+  },
+  {
+    "board": "v3_mixed_crossing",
+    "seed": 57300001,
+    "candidate": "distilled_from_233k_46k",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 1,
+    "tick": 4400,
+    "reason": "control-target",
+    "reviews": 44,
+    "candDecisions": 14,
+    "points": [
+      67,
+      120
+    ],
+    "remaining": [
+      244,
+      906
+    ],
+    "digest": "3ae829e14a938eea"
+  },
+  {
+    "board": "v3_mixed_crossing",
+    "seed": 57300001,
+    "candidate": "distilled_from_233k_46k",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 1,
+    "tick": 4365,
+    "reason": "control-target",
+    "reviews": 44,
+    "candDecisions": 18,
+    "points": [
+      48,
+      120
+    ],
+    "remaining": [
+      606,
+      746
+    ],
+    "digest": "6b870670e2c99d42"
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 57300003,
+    "candidate": "distilled_from_233k_46k",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 1,
+    "tick": 8400,
+    "reason": "control-time",
+    "reviews": 84,
+    "candDecisions": 132,
+    "points": [
+      97,
+      119
+    ],
+    "remaining": [
+      396,
+      563
+    ],
+    "digest": "86e4b2dae02e2d8b"
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 57300002,
+    "candidate": "distilled_from_233k_46k",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 1,
+    "tick": 5043,
+    "reason": "control-target",
+    "reviews": 51,
+    "candDecisions": 88,
+    "points": [
+      17,
+      120
+    ],
+    "remaining": [
+      711,
+      742
+    ],
+    "digest": "05a613a5dc8f20c2"
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 57300000,
+    "candidate": "arm_b_no_banner",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 1,
+    "tick": 4149,
+    "reason": "control-target",
+    "reviews": 42,
+    "candDecisions": 64,
+    "points": [
+      0,
+      120
+    ],
+    "remaining": [
+      789,
+      895
+    ],
+    "digest": "f6c51af7993e63b0"
+  },
+  {
+    "board": "v3_mixed_crossing",
+    "seed": 57300001,
+    "candidate": "arm_b_no_banner",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 1,
+    "tick": 4400,
+    "reason": "control-target",
+    "reviews": 44,
+    "candDecisions": 14,
+    "points": [
+      67,
+      120
+    ],
+    "remaining": [
+      244,
+      906
+    ],
+    "digest": "79ba300218685384"
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 57300002,
+    "candidate": "distilled_from_233k_46k",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 0,
+    "tick": 8400,
+    "reason": "control-time",
+    "reviews": 84,
+    "candDecisions": 155,
+    "points": [
+      113,
+      105
+    ],
+    "remaining": [
+      479,
+      395
+    ],
+    "digest": "8a944d828320018d"
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 57300002,
+    "candidate": "baseline_neural_v2",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 0,
+    "tick": 5581,
+    "reason": "control-target",
+    "reviews": 56,
+    "candDecisions": 94,
+    "points": [
+      120,
+      11
+    ],
+    "remaining": [
+      617,
+      748
+    ],
+    "digest": "1469c65500c3a034"
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 57300003,
+    "candidate": "baseline_neural_v2",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 1,
+    "tick": 5740,
+    "reason": "control-target",
+    "reviews": 58,
+    "candDecisions": 99,
+    "points": [
+      5,
+      120
+    ],
+    "remaining": [
+      584,
+      702
+    ],
+    "digest": "76fd41b970942d6f"
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 57300000,
+    "candidate": "arm_b_no_banner",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 1,
+    "tick": 6408,
+    "reason": "control-target",
+    "reviews": 64,
+    "candDecisions": 109,
+    "points": [
+      6,
+      120
+    ],
+    "remaining": [
+      621,
+      408
+    ],
+    "digest": "5a4832a8a578d2cc"
+  },
+  {
+    "board": "v3_mixed_crossing",
+    "seed": 57300001,
+    "candidate": "arm_b_no_banner",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 1,
+    "tick": 3664,
+    "reason": "control-target",
+    "reviews": 37,
+    "candDecisions": 18,
+    "points": [
+      16,
+      120
+    ],
+    "remaining": [
+      742,
+      914
+    ],
+    "digest": "085d792e19560140"
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 57300002,
+    "candidate": "arm_b_no_banner",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 0,
+    "tick": 6639,
+    "reason": "control-target",
+    "reviews": 67,
+    "candDecisions": 109,
+    "points": [
+      120,
+      116
+    ],
+    "remaining": [
+      611,
+      452
+    ],
+    "digest": "b7da97dfaafd8633"
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 57300003,
+    "candidate": "distilled_from_233k_46k",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 1,
+    "tick": 7579,
+    "reason": "control-target",
+    "reviews": 76,
+    "candDecisions": 145,
+    "points": [
+      109,
+      120
+    ],
+    "remaining": [
+      564,
+      440
+    ],
+    "digest": "d0b11338020cdb01"
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 57300003,
+    "candidate": "baseline_neural_v2",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 0,
+    "tick": 4891,
+    "reason": "control-target",
+    "reviews": 49,
+    "candDecisions": 77,
+    "points": [
+      120,
+      27
+    ],
+    "remaining": [
+      677,
+      790
+    ],
+    "digest": "a32ed89be10136fd"
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 57300000,
+    "candidate": "baseline_neural_v2",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 0,
+    "tick": 7988,
+    "reason": "control-target",
+    "reviews": 80,
+    "candDecisions": 138,
+    "points": [
+      120,
+      91
+    ],
+    "remaining": [
+      723,
+      260
+    ],
+    "digest": "eaa90007618cd9fe"
+  },
+  {
+    "board": "v3_mixed_crossing",
+    "seed": 57300001,
+    "candidate": "baseline_neural_v2",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 1,
+    "tick": 4400,
+    "reason": "control-target",
+    "reviews": 44,
+    "candDecisions": 14,
+    "points": [
+      67,
+      120
+    ],
+    "remaining": [
+      289,
+      873
+    ],
+    "digest": "41c5f21dfb570751"
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 57300002,
+    "candidate": "arm_b_no_banner",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 0,
+    "tick": 5893,
+    "reason": "control-target",
+    "reviews": 59,
+    "candDecisions": 108,
+    "points": [
+      120,
+      27
+    ],
+    "remaining": [
+      596,
+      655
+    ],
+    "digest": "100b854257b5e55c"
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 57300003,
+    "candidate": "arm_b_no_banner",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 1,
+    "tick": 7465,
+    "reason": "control-target",
+    "reviews": 75,
+    "candDecisions": 139,
+    "points": [
+      74,
+      120
+    ],
+    "remaining": [
+      506,
+      592
+    ],
+    "digest": "081e0b67b30d72be"
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 57300000,
+    "candidate": "baseline_neural_v2",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 1,
+    "tick": 5201,
+    "reason": "control-target",
+    "reviews": 52,
+    "candDecisions": 95,
+    "points": [
+      12,
+      120
+    ],
+    "remaining": [
+      822,
+      566
+    ],
+    "digest": "1a93f2e37f780328"
+  },
+  {
+    "board": "v3_mixed_crossing",
+    "seed": 57300001,
+    "candidate": "baseline_neural_v2",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 1,
+    "tick": 3520,
+    "reason": "control-target",
+    "reviews": 36,
+    "candDecisions": 18,
+    "points": [
+      15,
+      120
+    ],
+    "remaining": [
+      772,
+      950
+    ],
+    "digest": "a2aac8ef9ddc4b89"
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 57300002,
+    "candidate": "baseline_neural_v2",
+    "rival": "command-rules",
+    "seat": 0,
+    "winner": 1,
+    "tick": 4981,
+    "reason": "control-target",
+    "reviews": 50,
+    "candDecisions": 71,
+    "points": [
+      3,
+      120
+    ],
+    "remaining": [
+      683,
+      751
+    ],
+    "digest": "1f4730f8e167993b"
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 57300003,
+    "candidate": "arm_b_no_banner",
+    "rival": "command-rules",
+    "seat": 1,
+    "winner": 1,
+    "tick": 5511,
+    "reason": "control-target",
+    "reviews": 55,
+    "candDecisions": 96,
+    "points": [
+      69,
+      120
+    ],
+    "remaining": [
+      797,
+      379
+    ],
+    "digest": "c873d52e86dc4941"
+  }
+]
