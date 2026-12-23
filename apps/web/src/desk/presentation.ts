@@ -2,7 +2,7 @@ import type { State } from './engine.js';
 import type { Draft, Directive } from './plans.js';
 import type { Picture, Debrief, Movement } from './report.js';
 import type { Replay, Work } from './comparison.js';
-import { fields, rivals, sides, front, exact, time, type Duration, type Setup } from './rules.js';
+import { fields, rivals, teams, sides, front, exact, time, type Duration, type Setup } from './rules.js';
 
 export const number = (n: number) => n.toLocaleString('en-US');
 export const points = (t: number) => Math.floor(t / 20);
@@ -97,8 +97,8 @@ export function heading(s: State) {
     s.live || s.comparison ? fields[a.field] : status(s.end!.winner, side) + ' at ' + fields[a.field];
   return `<div class="page-head"><div><div class="kicker">${s.standing ? 'Standing order' : s.trial ? 'Test one reply' : s.comparison ? 'Compare two endings' : s.end ? 'After the battle' : 'Field command'} <span class="orn">✦</span> ${s.live ? '3,000 troops' : 'Both armies revealed'}</div>
  <h1 tabindex="-1" id="mission">${main}</h1></div>
- <div class="versus"><span><i class="swatch side${side}"></i>${sides[side]} <small>· You</small></span><em>vs</em>
- <span><i class="swatch side${1 - side}"></i>${sides[1 - side]} <small>· ${rivals[a.rival]}</small></span></div></div>`;
+ <div class="versus${a.team ? ' with-team' : ''}"><span><i class="swatch side${side}"></i>${sides[side]} <small>You${a.team ? ' · ' + teams[a.team] : ''}</small></span><em>vs</em>
+ <span><i class="swatch side${1 - side}"></i>${sides[1 - side]} <small>${rivals[a.rival]}</small></span></div></div>`;
 }
 function bar(value: number, target: number, side: number, who: string) {
   return `<div class="side${side} meter"><span>${who} <strong>${points(value)}</strong></span>

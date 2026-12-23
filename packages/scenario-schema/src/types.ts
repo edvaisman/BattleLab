@@ -299,8 +299,19 @@ export type ProfileMode = (typeof PROFILE_MODES)[number];
 export function isProfile(mode: unknown): mode is ProfileMode {
   return typeof mode === 'string' && PROFILE_MODES.some((p) => mode === p);
 }
+/** Distinct opt-in policies. Each uses the versioned neutral menu. */
+export const NEON_MODES = ['neon-45-v1', 'neon-45-v2', 'neon-113-v2'] as const;
+export type NeonMode = (typeof NEON_MODES)[number];
+export const neonLabels: Record<NeonMode,string> = {
+  'neon-45-v1': 'Neon 45K',
+  'neon-45-v2': 'Neon 45K II',
+  'neon-113-v2': 'Neon 113K',
+};
+export function isNeon(mode: unknown): mode is NeonMode {
+  return typeof mode === 'string' && NEON_MODES.some((id) => mode === id);
+}
 export const GENERAL_MODES = [
-  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES,
+  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES, ...NEON_MODES,
 ] as const;
 export type GeneralMode = (typeof GENERAL_MODES)[number];
 export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS] as const;

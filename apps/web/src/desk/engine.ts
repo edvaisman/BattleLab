@@ -1,13 +1,13 @@
 /** Local command exercise. This adapter owns a separate simulation. The
  * ordinary player, replay controller, game saves and command budgets are
  * untouched. No command outside the selected hierarchy is accepted. */
-import { FIELD_RULES } from '@battlelab/scenario-schema';
+import { FIELD_RULES, isNeon } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { policyFor } from '../../../../packages/simulation-core/src/v3/chain/controller.js';
 import type { Council } from '../../../../packages/simulation-core/src/v3/chain/review.js';
 import type { Board } from '../../../../packages/simulation-core/src/v3/chain/types.js';
 import { loadGame } from '../battleSetup.js';
-import { check, valid, type Duration, type Setup } from './rules.js';
+import { check, valid, learned, type Duration, type Setup } from './rules.js';
 import { draft, recommendation, type Picks } from './plans.js';
 import { accepted, finish, follow, picture, review, type Debrief, type Ending } from './report.js';
 
@@ -64,7 +64,8 @@ export function field(s: Setup) {
   );
   game.seed = s.seed;
   game.mission.commandRules = FIELD_RULES;
-  game.mission.generals = s.side ? [s.rival, 'neural-v2'] : ['neural-v2', s.rival];
+  const team = s.team ?? 'neural-v2';
+  game.mission.generals = s.side ? [s.rival, team] : [team, s.rival];
   return game;
 }
 export class Exercise {
@@ -100,18 +101,23 @@ export class Exercise {
     this.limit = game.mission!.seconds * 20;
     this.types = game.formations.map((f) => f.rider ?? f.unitType);
     this.names = game.formations.map((f) => f.name.replace(/^(Vermilion|Indigo) /, ''));
+    const team = this.setup.team ?? 'neural-v2';
     const enemy = policyFor(this.setup.rival);
     const auto: Picks = new Map();
     const policy: Council = {
-      fingerprint: 'command-desk-v1',
+      fingerprint:
+        isNeon(team) || isNeon(this.setup.rival)
+          ? 'command-desk-v2/' + team + '/' + this.setup.rival
+          : 'command-desk-v1',
       pick: (...args) => {
         const [b, slot] = args;
         check(b.v.vision === 'fair-reports' && b.fieldRevision === FIELD_RULES);
         this.record?.consult(b, this.w.mission!.current.generalDecision!.sides[b.v.side].chain);
         const ours = b.v.side === this.setup.side;
         if (ours && this.capture) this.request ??= b;
-        let vote = ours ? recommendation(args, this.active ?? auto).pick : enemy.pick(...args);
-        if (!this.fork && (ours || this.setup.rival === 'neural-v2')) this.decisions.add(args, vote);
+        const mode = ours ? team : this.setup.rival;
+        let vote = ours ? recommendation(args, this.active ?? auto, team).pick : enemy.pick(...args);
+        if (!this.fork && learned(mode)) this.decisions.add(args, vote, mode);
         const standing = this.fork?.watch;
         if (standing && ours) {
           vote = standing.decide(b, slot, args[4], vote);
@@ -124,7 +130,7 @@ export class Exercise {
             receiving?.plan(choices, standing);
             this.pendingOrder = {
               view: picture(board, this.names),
-              plan: draft(board, prior, choices),
+              plan: draft(board, prior, choices, team),
             };
           }
         }
@@ -163,7 +169,7 @@ export class Exercise {
     const chain = this.w.mission!.current.generalDecision?.sides[this.setup.side].chain;
     const b = this.stop.board;
     check(b.v.tick === this.w.tick + 1);
-    return { view: picture(b, this.names), plan: draft(b, chain, this.stop.choices) };
+    return { view: picture(b, this.names), plan: draft(b, chain, this.stop.choices, this.setup.team) };
   }
 
   state() {

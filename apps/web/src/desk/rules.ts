@@ -1,24 +1,31 @@
 /** Owner playtest. Only the local worker instantiates the battle. */
-import type { ArmyId, ProfileMode } from '@battlelab/scenario-schema';
+import { isNeon, neonLabels, type ArmyId, type ProfileMode, type NeonMode } from '@battlelab/scenario-schema';
 export const fields = {
   v3_contested_ridge: 'Contested Ridge',
   v4_wooded_valley: 'Wooded Valley',
   v4_open_steppe: 'Open Steppe',
   v3_mixed_crossing: 'Mixed Crossing',
 } as const;
+export type Coach = 'neural-v2' | NeonMode;
+export const teams = { 'neural-v2': 'Trained pair', ...neonLabels } as const;
+export function learned(mode: string): mode is Coach {
+  return mode === 'neural-v2' || isNeon(mode);
+}
 export const rivals = {
   'daring-v1': 'Daring',
   'balanced-v1': 'Balanced',
   'disciplined-v1': 'Disciplined',
   'maneuvering-v1': 'Maneuvering',
   'economical-v1': 'Economical',
-  'neural-v2': 'Trained pair',
-} as const satisfies Record<ProfileMode | 'neural-v2', string>;
+  ...teams,
+} as const satisfies Record<ProfileMode | Coach, string>;
 export type Setup = {
   field: keyof typeof fields;
   seed: number;
   side: ArmyId;
   rival: keyof typeof rivals;
+  // Omitted on every link made before the first Neon trial.
+  team?: Coach;
   start: 20 | 420 | 720 | 920 | 1520;
 };
 export const first: Setup = {
@@ -43,6 +50,7 @@ export function valid(s: Setup) {
     s &&
       Object.hasOwn(fields, s.field) &&
       Object.hasOwn(rivals, s.rival) &&
+      (s.team === undefined || learned(s.team)) &&
       (s.side === 0 || s.side === 1) &&
       Number.isSafeInteger(s.seed) &&
       s.seed >= 1 &&
@@ -50,13 +58,21 @@ export function valid(s: Setup) {
       pauses.includes(s.start),
     'Choose a listed battle and a whole seed from 1 to 2,147,483,647.',
   );
-  return { field: s.field, seed: s.seed, side: s.side, rival: s.rival, start: s.start };
+  return {
+    field: s.field,
+    seed: s.seed,
+    side: s.side,
+    rival: s.rival,
+    start: s.start,
+    ...(s.team && s.team !== 'neural-v2' && { team: s.team }),
+  };
 }
 export function fromLink(search: string): Setup {
   const q = new URLSearchParams(search);
   if (!q.size) return { ...first };
   check(
-    Object.keys(first).every((k) => q.getAll(k).length === 1) &&
+    q.getAll('team').length <= 1 &&
+      Object.keys(first).every((k) => q.getAll(k).length === 1) &&
       /^[01]$/.test(q.get('side') ?? '') &&
       /^\d+$/.test(q.get('seed') ?? '') &&
       /^\d+$/.test(q.get('start') ?? ''),
@@ -68,6 +84,7 @@ export function fromLink(search: string): Setup {
     start: Number(q.get('start')) as Setup['start'],
     seed: Number(q.get('seed')),
     rival: q.get('rival') as Setup['rival'],
+    ...(q.has('team') && { team: q.get('team') as Coach }),
   });
 }
 export function url(s: Setup) {

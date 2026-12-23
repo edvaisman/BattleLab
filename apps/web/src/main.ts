@@ -19,6 +19,8 @@ import {
   ARCHER_REPEAT_RULES,
   ASSUMPTION_METADATA,
   generalLabels,
+  isNeon,
+  neonLabels,
   isProfile,
   BATTLEFIELD_DIMENSIONS,
   DEFAULT_ASSUMPTIONS,
@@ -98,7 +100,7 @@ class BattleLabApp {
       if (role !== 'watch') this.command.open(true);
       else if (showMap) {
         const reserve = game.formations.find(
-          (f) => f.duty === 'reserve' && game.mission?.generals?.[f.armyId] === 'neural-v2',
+          (f) => f.duty === 'reserve' && (game.mission?.generals?.[f.armyId] === 'neural-v2' || isNeon(game.mission?.generals?.[f.armyId])),
         );
         this.openLiveMap(reserve?.id ?? game.formations.find((f) => f.duty === 'reserve')?.id ?? null);
       }
@@ -112,11 +114,11 @@ class BattleLabApp {
       rule === ARCHER_REPEAT_RULES ? 'Repeat push' :
       rule === ARCHER_HOLD_RULES ? 'Hold back' : 'Live map';
     const names = el('live-map-sides');
-    names.hidden = !pair?.some((mode) => isProfile(mode) || mode === 'neural-v2');
+    names.hidden = !pair?.some((mode) => isProfile(mode) || isNeon(mode) || mode === 'neural-v2');
     if (!names.hidden && pair) {
       names.textContent = pair.map((mode, side) =>
         (side === 0 ? '● ' : '◆ ') + (isProfile(mode) ? generalLabels[mode].name :
-          mode === 'neural-v2' ? 'Trained pair' : this.sim.scenario.armies[side].name)
+          isNeon(mode) ? neonLabels[mode] : mode === 'neural-v2' ? 'Trained pair' : this.sim.scenario.armies[side].name)
       ).join('   vs   ');
     }
   }

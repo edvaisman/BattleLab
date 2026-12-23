@@ -1,3 +1,5 @@
+import { isNeon } from '@battlelab/scenario-schema';
+import { neon } from './models.js';
 import type { SideGeneralMemory } from '../armyGeneral.js';
 import type { MissionState } from '../state.js';
 import { directives, tactics, methods, type CommandMode } from './types.js';
@@ -40,7 +42,11 @@ export function compatibleCommand(
     );
   const policy = policyFor(mode),
     learned = policy !== scripted;
-  if (mem.neuralFallback !== (mode === 'neural-v2' ? !learned : undefined)) return false;
+  // The original pair rounds memory to six decimals. Neon preserves
+  // full precision and uses the same width in each separate command slot.
+  const sharedWidth = isNeon(mode) ? neon[mode].width : undefined;
+  if (mem.neuralFallback !== (mode === 'neural-v2' || sharedWidth !== undefined ? !learned : undefined))
+    return false;
   function validState(
     record: { updates: number; choices: number; memory?: number[]; score: number; runnerUp: number },
     size: number,
@@ -60,8 +66,13 @@ export function compatibleCommand(
     if (!learned || !updates) return memory === undefined;
     return (
       Array.isArray(memory) &&
-      memory.length === size &&
-      memory.every((x) => Number.isFinite(x) && Math.abs(x) <= 1 && Math.round(x * 1e6) / 1e6 === x)
+      memory.length === (sharedWidth ?? size) &&
+      Array.from(memory).every(
+        (x) =>
+          Number.isFinite(x) &&
+          Math.abs(x) <= 1 &&
+          (sharedWidth !== undefined || Math.round(x * 1e6) / 1e6 === x),
+      )
     );
   }
   const chain = mem.chain;

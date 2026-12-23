@@ -9,7 +9,7 @@ import {
 } from './catalog.js';
 import { isCapability, capabilityCheck, compatibleRevision, type Capability } from './capabilities.js';
 import { canAccumulate } from './missions.js';
-import { DIRECTIVES, GENERAL_MODES, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
+import { DIRECTIVES, GENERAL_MODES, FIELD_RULES, isNeon, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
 import type {
   ArmyConfig,
   Commanders,
@@ -548,6 +548,8 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       errors.push('Unknown command rules or missing command engine');
     if (Array.isArray(m.generals) && m.generals.some(isProfile) && !isProfileRules(m.commandRules))
       errors.push('These General profiles require versioned command field rules');
+    if (Array.isArray(m.generals) && m.generals.some(isNeon) && m.commandRules !== FIELD_RULES)
+      errors.push('Neon requires field rules ' + FIELD_RULES);
     if (m.generals !== undefined) {
       if (m.engine !== 'command-v1') errors.push('Army generals require command rules');
       if (

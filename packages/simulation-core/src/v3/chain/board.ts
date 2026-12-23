@@ -1,4 +1,4 @@
-import { UNIT_CATALOG, isProfile, revisedProfileField } from '@battlelab/scenario-schema';
+import { UNIT_CATALOG, isNeon, isProfile, revisedProfileField } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../../BattleSimulation.js';
 import { ready } from '../assignment.js';
 import type { GeneralView } from '../generalView.js';
@@ -20,7 +20,7 @@ export function chainBoard(
   // Match the profile sampler in tools/command-chain/rollout.ts. The neutral
   // profile builds the shared menu. The trained team ranks it with its own
   // networks. Untagged command trial replays must keep their original menu.
-  const mode = selected === 'neural-v2' && revision ? 'balanced-v1' : selected;
+  const mode = (selected === 'neural-v2' || isNeon(selected)) && revision ? 'balanced-v1' : selected;
   const own = v.groups.filter((g) => g.relation === 'own');
   // Stable posts on multi-objective maps. Otherwise use the original frontage
   // to form a few independent commands. Losses never renumber a command.

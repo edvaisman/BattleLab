@@ -1,3 +1,4 @@
+import { isNeon, neonLabels } from '@battlelab/scenario-schema';
 import {
   intentLabel,
   labels as INTENT_LABELS,
@@ -1091,7 +1092,7 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
       orderLabel,
       issuerLabel,
       source: 'chain',
-      sourceLabel: rec.mode === 'neural-v2' ? 'Trained team' : SOURCE_LABELS.chain,
+      sourceLabel: isNeon(rec.mode) ? neonLabels[rec.mode] : rec.mode === 'neural-v2' ? 'Trained team' : SOURCE_LABELS.chain,
       sourceDetail,
       status,
       statusLabel,

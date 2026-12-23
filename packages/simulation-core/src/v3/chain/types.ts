@@ -1,4 +1,4 @@
-import { isProfile, type ProfileMode, type ProfileRules, type Profile } from '@battlelab/scenario-schema';
+import { isNeon, isProfile, type NeonMode, type ProfileMode, type ProfileRules, type Profile } from '@battlelab/scenario-schema';
 import type { PlannedAssignment, GeneralRecipientRecord } from '../armyGeneral.js';
 import type { Situation } from '../fieldState.js';
 import type { GeneralView } from '../generalView.js';
@@ -120,7 +120,7 @@ export interface CommandState {
   reformed: number;
   lastOrders: Array<GeneralRecipientRecord & { slot: number; tick: number }>;
 }
-export type CommandMode = 'command-rules' | 'neural-v2' | ProfileMode;
+export type CommandMode = 'command-rules' | 'neural-v2' | ProfileMode | NeonMode;
 export function chainMode(mode?: string): mode is CommandMode {
-  return mode === 'command-rules' || mode === 'neural-v2' || isProfile(mode);
+  return mode === 'command-rules' || mode === 'neural-v2' || isProfile(mode) || isNeon(mode);
 }

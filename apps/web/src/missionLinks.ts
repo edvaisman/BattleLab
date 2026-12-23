@@ -4,6 +4,8 @@ import {
   missionVariant,
   COMMAND_STYLES,
   GENERAL_MODES,
+  FIELD_RULES,
+  isNeon,
   isProfile,
   isProfileRules,
   PROFILE_RULES,
@@ -102,6 +104,8 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   if (game?.mission?.engine !== 'command-v1' || parts.length !== 2 || !valid(parts[0]) || !valid(parts[1]))
     throw new Error('Expected two general modes for a command game');
   game.mission.generals = [parts[0], parts[1]];
+  if (parts.some(isNeon) && (field !== FIELD_RULES || game.mission.commandRules !== FIELD_RULES))
+    throw new Error('A Neon link needs its original field rules');
   if (parts.some(isProfile)) game.mission.commandRules ??= PROFILE_RULES;
   return game;
 }
