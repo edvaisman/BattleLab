@@ -1,0 +1,459 @@
+{
+  "verified": 44,
+  "unfinished": {
+    "games": 20,
+    "wdl": [
+      13,
+      0,
+      7
+    ],
+    "score": 0.65,
+    "losses": 10360,
+    "general": 831,
+    "commander": 585,
+    "accepted": 806,
+    "returning": 0,
+    "active": 19,
+    "reserves": 33
+  },
+  "fast": {
+    "released": {
+      "normal": {
+        "games": 8,
+        "wdl": [
+          5,
+          0,
+          3
+        ],
+        "score": 0.625,
+        "losses": 199,
+        "general": 79,
+        "commander": 65,
+        "accepted": 100,
+        "returning": 0,
+        "active": 3,
+        "reserves": 6
+      }
+    },
+    "small": {
+      "normal": {
+        "games": 8,
+        "wdl": [
+          5,
+          0,
+          3
+        ],
+        "score": 0.625,
+        "losses": 198,
+        "general": 73,
+        "commander": 62,
+        "accepted": 69,
+        "returning": 0,
+        "active": 5,
+        "reserves": 7
+      },
+      "reset": {
+        "games": 8,
+        "wdl": [
+          5,
+          0,
+          3
+        ],
+        "score": 0.625,
+        "losses": 199,
+        "general": 70,
+        "commander": 64,
+        "accepted": 70,
+        "returning": 0,
+        "active": 6,
+        "reserves": 7
+      },
+      "memoryEffect": {
+        "gained": 0,
+        "lost": 0,
+        "work": 3,
+        "changedDecisions": 3
+      }
+    },
+    "medium": {
+      "normal": {
+        "games": 8,
+        "wdl": [
+          4,
+          0,
+          4
+        ],
+        "score": 0.5,
+        "losses": 180,
+        "general": 66,
+        "commander": 59,
+        "accepted": 81,
+        "returning": 0,
+        "active": 3,
+        "reserves": 7
+      },
+      "reset": {
+        "games": 8,
+        "wdl": [
+          4,
+          0,
+          4
+        ],
+        "score": 0.5,
+        "losses": 181,
+        "general": 69,
+        "commander": 59,
+        "accepted": 82,
+        "returning": 0,
+        "active": 3,
+        "reserves": 7
+      },
+      "memoryEffect": {
+        "gained": 0,
+        "lost": 0,
+        "work": 5,
+        "changedDecisions": 5
+      }
+    },
+    "large": {
+      "normal": {
+        "games": 8,
+        "wdl": [
+          4,
+          0,
+          4
+        ],
+        "score": 0.5,
+        "losses": 194,
+        "general": 67,
+        "commander": 59,
+        "accepted": 70,
+        "returning": 0,
+        "active": 2,
+        "reserves": 6
+      },
+      "reset": {
+        "games": 8,
+        "wdl": [
+          4,
+          0,
+          4
+        ],
+        "score": 0.5,
+        "losses": 199,
+        "general": 78,
+        "commander": 62,
+        "accepted": 71,
+        "returning": 0,
+        "active": 4,
+        "reserves": 6
+      },
+      "memoryEffect": {
+        "gained": 0,
+        "lost": 0,
+        "work": 4,
+        "changedDecisions": 4
+      }
+    },
+    "smallTime": {
+      "normal": {
+        "games": 8,
+        "wdl": [
+          4,
+          0,
+          4
+        ],
+        "score": 0.5,
+        "losses": 201,
+        "general": 81,
+        "commander": 61,
+        "accepted": 76,
+        "returning": 0,
+        "active": 3,
+        "reserves": 7
+      },
+      "reset": {
+        "games": 8,
+        "wdl": [
+          4,
+          0,
+          4
+        ],
+        "score": 0.5,
+        "losses": 201,
+        "general": 80,
+        "commander": 61,
+        "accepted": 68,
+        "returning": 0,
+        "active": 5,
+        "reserves": 7
+      },
+      "memoryEffect": {
+        "gained": 0,
+        "lost": 0,
+        "work": 6,
+        "changedDecisions": 6
+      }
+    },
+    "mediumTime": {
+      "normal": {
+        "games": 8,
+        "wdl": [
+          3,
+          0,
+          5
+        ],
+        "score": 0.375,
+        "losses": 213,
+        "general": 72,
+        "commander": 56,
+        "accepted": 66,
+        "returning": 0,
+        "active": 3,
+        "reserves": 9
+      },
+      "reset": {
+        "games": 8,
+        "wdl": [
+          3,
+          0,
+          5
+        ],
+        "score": 0.375,
+        "losses": 215,
+        "general": 66,
+        "commander": 56,
+        "accepted": 67,
+        "returning": 0,
+        "active": 1,
+        "reserves": 8
+      },
+      "memoryEffect": {
+        "gained": 0,
+        "lost": 0,
+        "work": 4,
+        "changedDecisions": 4
+      }
+    }
+  },
+  "mixed": {
+    "released": {
+      "normal": {
+        "games": 4,
+        "wdl": [
+          1,
+          0,
+          3
+        ],
+        "score": 0.25,
+        "losses": 4020,
+        "general": 263,
+        "commander": 220,
+        "accepted": 364,
+        "returning": 0,
+        "active": 0,
+        "reserves": 8
+      }
+    },
+    "small": {
+      "normal": {
+        "games": 4,
+        "wdl": [
+          4,
+          0,
+          0
+        ],
+        "score": 1.0,
+        "losses": 3179,
+        "general": 216,
+        "commander": 162,
+        "accepted": 234,
+        "returning": 0,
+        "active": 9,
+        "reserves": 9
+      },
+      "reset": {
+        "games": 4,
+        "wdl": [
+          3,
+          0,
+          1
+        ],
+        "score": 0.75,
+        "losses": 3474,
+        "general": 246,
+        "commander": 193,
+        "accepted": 266,
+        "returning": 0,
+        "active": 6,
+        "reserves": 9
+      },
+      "memoryEffect": {
+        "gained": 1,
+        "lost": 0,
+        "work": 4,
+        "changedDecisions": 4
+      }
+    },
+    "medium": {
+      "normal": {
+        "games": 4,
+        "wdl": [
+          2,
+          0,
+          2
+        ],
+        "score": 0.5,
+        "losses": 3594,
+        "general": 235,
+        "commander": 191,
+        "accepted": 244,
+        "returning": 0,
+        "active": 1,
+        "reserves": 8
+      },
+      "reset": {
+        "games": 4,
+        "wdl": [
+          2,
+          0,
+          2
+        ],
+        "score": 0.5,
+        "losses": 3691,
+        "general": 252,
+        "commander": 166,
+        "accepted": 226,
+        "returning": 0,
+        "active": 5,
+        "reserves": 8
+      },
+      "memoryEffect": {
+        "gained": 1,
+        "lost": 1,
+        "work": 4,
+        "changedDecisions": 4
+      }
+    },
+    "large": {
+      "normal": {
+        "games": 4,
+        "wdl": [
+          3,
+          0,
+          1
+        ],
+        "score": 0.75,
+        "losses": 3480,
+        "general": 243,
+        "commander": 162,
+        "accepted": 223,
+        "returning": 0,
+        "active": 2,
+        "reserves": 8
+      },
+      "reset": {
+        "games": 4,
+        "wdl": [
+          1,
+          0,
+          3
+        ],
+        "score": 0.25,
+        "losses": 3742,
+        "general": 260,
+        "commander": 180,
+        "accepted": 243,
+        "returning": 0,
+        "active": 1,
+        "reserves": 8
+      },
+      "memoryEffect": {
+        "gained": 2,
+        "lost": 0,
+        "work": 4,
+        "changedDecisions": 4
+      }
+    },
+    "smallTime": {
+      "normal": {
+        "games": 4,
+        "wdl": [
+          1,
+          0,
+          3
+        ],
+        "score": 0.25,
+        "losses": 3709,
+        "general": 254,
+        "commander": 179,
+        "accepted": 233,
+        "returning": 0,
+        "active": 1,
+        "reserves": 8
+      },
+      "reset": {
+        "games": 4,
+        "wdl": [
+          1,
+          0,
+          3
+        ],
+        "score": 0.25,
+        "losses": 3658,
+        "general": 220,
+        "commander": 165,
+        "accepted": 196,
+        "returning": 0,
+        "active": 1,
+        "reserves": 8
+      },
+      "memoryEffect": {
+        "gained": 1,
+        "lost": 1,
+        "work": 4,
+        "changedDecisions": 4
+      }
+    },
+    "mediumTime": {
+      "normal": {
+        "games": 4,
+        "wdl": [
+          1,
+          0,
+          3
+        ],
+        "score": 0.25,
+        "losses": 3448,
+        "general": 218,
+        "commander": 150,
+        "accepted": 206,
+        "returning": 0,
+        "active": 0,
+        "reserves": 9
+      },
+      "reset": {
+        "games": 4,
+        "wdl": [
+          2,
+          0,
+          2
+        ],
+        "score": 0.5,
+        "losses": 3216,
+        "general": 216,
+        "commander": 150,
+        "accepted": 206,
+        "returning": 0,
+        "active": 1,
+        "reserves": 9
+      },
+      "memoryEffect": {
+        "gained": 0,
+        "lost": 1,
+        "work": 4,
+        "changedDecisions": 4
+      }
+    }
+  }
+}

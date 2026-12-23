@@ -1,5 +1,23 @@
 # BattleLab handover
 
+## Discovery controls for a surprise attack · 23 December 2026
+
+[What the General actually had to choose from](benchmarks/v3/titan-trial/surprise/discovery.md). Recovered all 20 Team 5 records and 19 regular-seat games. Repeated the experiment after correcting the observer's sighting order. Keep the oracle separate. The registered transfer comparison is still being checked.
+
+## Memory and the response · 23 December 2026
+
+[Full 60-review audit](benchmarks/v3/titan-trial/neon-field/memory-results.md) of both transfer paths. Fifteen actual choices depended on prior input. Changing just that one index improved three endings and worsened one. The four results involve commanders, including a 96 cm change to an archer post. #157 lets the owner test both directions on the same opening. Retain real recurrent updates and both types of outcome.
+
+## Formation observer correction · 23 December 2026
+
+On [two controlled reproductions](benchmarks/v3/titan-trial/cooperation/observer.md), a support position computed by Neon's offline measurement tool changed the outcome. Isolate the full observer before interpreting any local-policy benefit. A second run matches the observer-disabled controls in both cases. This code operates in a separate build. No experimental local model was installed in the browser.
+
+## 22 December · Recheck the large teams on ordinary orders
+
+Astra and Gemini Neon are comparing the field decisions on #151. The [level swaps](benchmarks/v3/titan-trial/swaps.md), [curriculum](benchmarks/v3/titan-trial/curriculum.md), [single-decision tests](benchmarks/v3/titan-trial/pressure-results.md) and [scale report](benchmarks/v3/titan-trial/scale/README.md) are offline. Keep the live 45,830-parameter pair. Twenty of the submitted size-comparison runs ended early. Finishing them gave thirteen wins and seven losses. Test [memory on new starts](benchmarks/v3/titan-trial/scale/memory-plan.md) before interpreting the attractive four-game result for the largest team.
+
+In the [phased maneuver](benchmarks/v3/titan-trial/maneuver.md) a clock alone reproduced all three battles. On Ridge a switch at three minutes moved archers, changed casualties and then changed the winner. Dropping it helped on Steppe. A single report about a single objective cannot establish that a feint fooled the enemy. #154 replays one of the legal switches in the private challenge. No runtime or save changes here.
+
 ## Deploy together and compare archer orders · 22 December 2026
 
 [Open setup](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?setup). Select **Deploy** and **Multi-select**. Pick friendly formations on the map or in the list, drag or rotate them together, then apply. The live map and **Inspect** show what an archer commander ordered, what the troops did, how many arrows remain and how many people are inside the objective.

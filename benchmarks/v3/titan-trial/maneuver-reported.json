@@ -1,0 +1,195 @@
+[
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19380000,
+    "evalSeat": 0,
+    "winner": 0,
+    "ticks": 7721,
+    "reason": "control-target",
+    "control": [
+      2400,
+      242
+    ],
+    "casualties": [
+      986,
+      946
+    ],
+    "phases": [
+      20,
+      1820,
+      3620
+    ],
+    "transfers": [
+      [
+        20,
+        9,
+        -1,
+        2
+      ],
+      [
+        120,
+        8,
+        -1,
+        2
+      ]
+    ],
+    "directives": {
+      "reinforce": 2,
+      "press": 30,
+      "protect": 38
+    },
+    "tactics": {
+      "sweep": 3,
+      "combine": 23,
+      "deploy": 2,
+      "drive": 19,
+      "near": 26,
+      "spread": 1
+    }
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19380000,
+    "evalSeat": 0,
+    "winner": 1,
+    "ticks": 5671,
+    "reason": "control-target",
+    "control": [
+      485,
+      2400
+    ],
+    "casualties": [
+      888,
+      833
+    ]
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19380001,
+    "evalSeat": 0,
+    "winner": 1,
+    "ticks": 5513,
+    "reason": "control-target",
+    "control": [
+      1871,
+      2400
+    ],
+    "casualties": [
+      1028,
+      769
+    ],
+    "phases": [
+      20,
+      1820,
+      3620
+    ],
+    "transfers": [
+      [
+        20,
+        9,
+        -1,
+        2
+      ],
+      [
+        120,
+        8,
+        -1,
+        2
+      ]
+    ],
+    "directives": {
+      "reinforce": 2,
+      "press": 30,
+      "protect": 13
+    },
+    "tactics": {
+      "sweep": 4,
+      "combine": 5,
+      "deploy": 2,
+      "drive": 23,
+      "near": 9,
+      "spread": 1,
+      "rotate": 2
+    }
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19380001,
+    "evalSeat": 0,
+    "winner": 1,
+    "ticks": 5469,
+    "reason": "control-target",
+    "control": [
+      1365,
+      2400
+    ],
+    "casualties": [
+      930,
+      826
+    ]
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19380002,
+    "evalSeat": 1,
+    "winner": 0,
+    "ticks": 7247,
+    "reason": "control-target",
+    "control": [
+      2400,
+      2178
+    ],
+    "casualties": [
+      974,
+      1036
+    ],
+    "phases": [
+      20,
+      1820,
+      3620
+    ],
+    "transfers": [
+      [
+        20,
+        19,
+        -1,
+        2
+      ],
+      [
+        120,
+        18,
+        -1,
+        2
+      ]
+    ],
+    "directives": {
+      "reinforce": 2,
+      "press": 41,
+      "protect": 18
+    },
+    "tactics": {
+      "sweep": 3,
+      "combine": 16,
+      "deploy": 2,
+      "drive": 28,
+      "near": 16,
+      "spread": 1
+    }
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19380002,
+    "evalSeat": 1,
+    "winner": 1,
+    "ticks": 3976,
+    "reason": "control-target",
+    "control": [
+      0,
+      2400
+    ],
+    "casualties": [
+      731,
+      583
+    ]
+  }
+]

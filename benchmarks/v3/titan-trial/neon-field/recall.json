@@ -1,0 +1,147 @@
+{
+  "all": {
+    "alternative": [
+      9,
+      0,
+      6
+    ],
+    "better": 3,
+    "casualties": -672,
+    "count": 15,
+    "firstMove": 12,
+    "firstReply": 12,
+    "stock": [
+      7,
+      0,
+      8
+    ],
+    "sum": 2,
+    "unchanged": 11,
+    "withdrawn": -173,
+    "worse": 1
+  },
+  "army": {
+    "emptyChanges": 1,
+    "nonmonotonic": 0,
+    "reverseChanges": 1,
+    "stableSuffix": {
+      "0": 51,
+      "1": 1
+    },
+    "votes": 52
+  },
+  "commanders": {
+    "emptyChanges": 14,
+    "nonmonotonic": 0,
+    "reverseChanges": 3,
+    "stableSuffix": {
+      "0": 31,
+      "1": 8,
+      "2": 2,
+      "3": 2,
+      "4": 1,
+      "6": 1
+    },
+    "votes": 45
+  },
+  "controls": 2,
+  "newCommanders": {
+    "alternative": [
+      7,
+      0,
+      6
+    ],
+    "better": 3,
+    "casualties": -508,
+    "count": 13,
+    "firstMove": 10,
+    "firstReply": 10,
+    "stock": [
+      5,
+      0,
+      8
+    ],
+    "sum": 2,
+    "unchanged": 9,
+    "withdrawn": -145,
+    "worse": 1
+  },
+  "noOption": 8,
+  "onlyArmy": {
+    "alternative": [
+      1,
+      0,
+      0
+    ],
+    "better": 0,
+    "casualties": -101,
+    "count": 1,
+    "firstMove": 1,
+    "firstReply": 1,
+    "stock": [
+      1,
+      0,
+      0
+    ],
+    "sum": 0,
+    "unchanged": 1,
+    "withdrawn": -28,
+    "worse": 0
+  },
+  "onlyCommanders": {
+    "alternative": [
+      8,
+      0,
+      6
+    ],
+    "better": 3,
+    "casualties": -571,
+    "count": 14,
+    "firstMove": 11,
+    "firstReply": 11,
+    "stock": [
+      6,
+      0,
+      8
+    ],
+    "sum": 2,
+    "unchanged": 10,
+    "withdrawn": -145,
+    "worse": 1
+  },
+  "other": {
+    "alternative": [
+      8,
+      0,
+      6
+    ],
+    "better": 3,
+    "casualties": -609,
+    "count": 14,
+    "firstMove": 11,
+    "firstReply": 11,
+    "stock": [
+      6,
+      0,
+      8
+    ],
+    "sum": 2,
+    "unchanged": 10,
+    "withdrawn": -173,
+    "worse": 1
+  },
+  "reviews": 60,
+  "sensitive": {
+    "emptyChanges": 15,
+    "nonmonotonic": 0,
+    "reverseChanges": 1,
+    "stableSuffix": {
+      "1": 9,
+      "2": 2,
+      "3": 2,
+      "4": 1,
+      "6": 1
+    },
+    "votes": 15
+  }
+}

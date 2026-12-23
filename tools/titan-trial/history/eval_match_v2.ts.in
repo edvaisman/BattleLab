@@ -1,0 +1,100 @@
+import { readFileSync } from 'node:fs';
+import { loadGame } from './apps/web/src/battleSetup.js';
+import { BattleSimulation } from '@battlelab/simulation-core';
+import {
+  getInferenceStats,
+  resetInferenceStats,
+  setUnitBrainV2Sides,
+  type UnitBrainV2Model,
+} from './packages/simulation-core/src/v3/unitBrainV2.js';
+
+const modelPath = process.argv[2];
+const board = process.argv[3];
+const seed = Number(process.argv[4]);
+const neuralSide = Number(process.argv[5]) as 0 | 1;
+
+if (!modelPath || !board || !seed || (neuralSide !== 0 && neuralSide !== 1)) {
+  console.error('Usage: eval_match_v2.ts <modelPath|stock> <board> <seed> <neuralSide:0|1>');
+  process.exit(1);
+}
+
+const model: UnitBrainV2Model | null =
+  modelPath === 'stock' ? null : JSON.parse(readFileSync(modelPath, 'utf8'));
+
+const g = loadGame(board)!;
+g.seed = seed;
+if (g.mission) {
+  g.mission.generals = ['fair', 'fair'];
+  g.mission.commandRules = 'profiles-v8';
+}
+
+resetInferenceStats();
+if (neuralSide === 0) setUnitBrainV2Sides(model, null, 0, 0);
+else setUnitBrainV2Sides(null, model, 0, 0);
+
+const t0 = performance.now();
+const sim = new BattleSimulation(g, false);
+const limit = g.mission!.seconds * 20;
+
+const prevIntent = new Array<string>(sim.formations.length).fill('');
+const thrash = [0, 0]; // guard <-> contest flips
+
+while (sim.winnerArmyId === -1 && sim.tick < limit) {
+  sim.step();
+  const groups = sim.mission!.current.groups;
+  for (let i = 0; i < sim.formations.length; i++) {
+    const f = sim.formations[i];
+    if (!f.aliveCount || f.isRouting) continue;
+    const cur = groups[i].intent;
+    const prev = prevIntent[i];
+    if ((prev === 'guard' && cur === 'contest') || (prev === 'contest' && cur === 'guard')) {
+      thrash[f.armyId]++;
+    }
+    prevIntent[i] = cur;
+  }
+}
+
+const wallMs = Math.round(performance.now() - t0);
+const inf = getInferenceStats();
+setUnitBrainV2Sides(null, null, 0, 0);
+
+const alive = [0, 0];
+const init = [0, 0];
+for (const f of sim.formations) {
+  alive[f.armyId] += f.aliveCount;
+  init[f.armyId] += f.initialCount;
+}
+const nSide = neuralSide;
+const sSide = 1 - neuralSide;
+const lossesN = init[nSide] - alive[nSide];
+const lossesS = init[sSide] - alive[sSide];
+const outcome = sim.winnerArmyId === -1 ? 'draw' : sim.winnerArmyId === nSide ? 'neural' : 'stock';
+const score = sim.mission!.current.score;
+const ptsN = score.controlTicks ? score.controlTicks[nSide] : 0;
+const ptsS = score.controlTicks ? score.controlTicks[sSide] : 0;
+
+console.log(JSON.stringify({
+  board,
+  seed,
+  neuralSide,
+  outcome,
+  winnerArmyId: sim.winnerArmyId,
+  ticks: sim.tick,
+  wallMs,
+  aliveN: alive[nSide],
+  initN: init[nSide],
+  aliveS: alive[sSide],
+  initS: init[sSide],
+  survivalDelta: (alive[nSide] / init[nSide]) - (alive[sSide] / init[sSide]),
+  killsN: lossesS,
+  lossesN,
+  kdRatio: lossesN > 0 ? lossesS / lossesN : lossesS,
+  ptsN,
+  ptsS,
+  thrashN: thrash[nSide],
+  thrashS: thrash[sSide],
+  brainCalls: inf.calls,
+  inferenceMs: Number(inf.totalMs.toFixed(2)),
+  illegalAvoided: inf.illegalAvoided,
+  overrides: inf.overrides,
+}));

@@ -1,0 +1,13 @@
+# Would you press the right wing at 46 seconds?
+
+Neon Team 5 found a fifth-ranked move in Wooded Valley, A against Disciplined at 51,300,002. A single legal change at tick 920 reversed a loss. Its analogy on Ridge, B against Daring at 51,300,001, cost a win. Those starts were used in discovery. The reported Valley result used the neural weights on a command-rules seat, whose options differ from the current neural-v2 seat. On the actual profile menu, the ordinary General wins that Valley start by 33.25 seconds and pressing wins by 30.20. The original 51.3M examples are separate from this test.
+
+## Frozen before the new starts
+
+Use released neural-v2 with the normal profiles-v8 field on Contested Ridge, Wooded Valley, Open Steppe and Mixed Crossing, in that order. Start at 53,000,000, add 1,000 per field and use offsets zero to seven. Play against Balanced, Daring, Disciplined and the released neural pair in rotation, repeating that order twice on each field. Use both seats at each start, holding opponent, map and seed fixed. Do not change any other decision or hidden state at the time of the intervention. Each subsequent choice is free. Both controllers get only their normal observations.
+
+Compare the normal policy with this rule. At tick 920, if the General has a legal option to press the right (focus 2), choose it. Otherwise keep the normal pick, including any forced move. Never try again later. Match by intent and sector instead of reusing an array index. Play through the official ending in either case. Preserve unsupported and unchanged cases as zeros. Keep the 32 starts and 64 paired perspectives together, even when mirrored, tied or time-limited. Repeat the first pair of each field by forcing the natural choice. Check full identities, the prefix before issue, menu, memory and concurrent enemy. Compare no-change and ordinary snapshots. A difference ends interpretation until fixed.
+
+Primary measure is the mean change in game points, scoring 1, ½ and 0. Report gains, losses and unchanged games, and a central 95% interval by resampling eight whole seed pairs per field with replacement 10,000 times (random seed 53,004,000). This is exploratory evidence on these fields. Report control margin in ticks, casualties, changed accepted orders, physical movement and opponent responses separately. Record the earliest detectable change between sampled positions at 5-tick intervals. Report seat effects separately. The original sample confounded side, opponent, and start.
+
+Keep all the results. A challenge may feature an instructive win and loss among these games. Label that selection and show the denominator. Neither a retrospective success nor simulating from a hidden world qualifies a new policy for live play.

@@ -1,0 +1,55 @@
+{
+  "parameters": 21482,
+  "ambiguousInitial": 167,
+  "differentPrior": 46,
+  "sha256": {
+    "prior": "363114c20abb4724c827ecbc5da397693df536a13a257f708ff6ce91ac51c018",
+    "alternative": "43d9eaeb01ae4ee010c2004c0d8463e047992a8660084de2c12afb79ea244d29",
+    "final": "f616de5150ae46232f6fcef74b7b818d2e6a25bd5e71e17902f6b8b73d66a16f"
+  },
+  "results": {
+    "prior": {
+      "exact": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wins": 16,
+      "trainMatches": 2,
+      "trainFitness": 1.5547
+    },
+    "alternative": {
+      "exact": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wins": 16,
+      "trainMatches": 2,
+      "trainFitness": 1.5547
+    },
+    "final": {
+      "exact": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "wins": 15,
+      "trainMatches": 2,
+      "trainFitness": 1.5843
+    },
+    "alternativeDiffers": []
+  }
+}

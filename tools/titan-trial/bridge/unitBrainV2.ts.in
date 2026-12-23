@@ -1,0 +1,389 @@
+import type { Observation, Intent } from './policy.js';
+import { legal } from './policy.js';
+import type { Task } from './fieldState.js';
+
+export const UNIT_ACTIONS = [
+  'contest',
+  'guard',
+  'recover',
+  'hold',
+  'join',
+  'prepare',
+  'commit',
+  'circle',
+  'rotate',
+  'relay',
+] as const;
+
+export type UnitAction = (typeof UNIT_ACTIONS)[number];
+export const ACTION_DIM = UNIT_ACTIONS.length; // 10
+export const OBS_DIM = 36;
+export const H1 = 64;
+export const H_GRU = 48;
+export const H2 = 48;
+
+export interface UnitBrainV2Model {
+  version: 2;
+  arch: 'gru';
+  obsDim: number;
+  h1: number;
+  hGru: number;
+  h2: number;
+  actDim: number;
+  totalParams?: number;
+  stage?: string;
+  // Layer 1: obs -> h1 (tanh)
+  w1: number[]; // h1 * obsDim
+  b1: number[]; // h1
+  // GRUCell: h1 -> hGru
+  wz: number[]; // hGru * h1
+  uz: number[]; // hGru * hGru
+  bz: number[]; // hGru
+  wr: number[]; // hGru * h1
+  ur: number[]; // hGru * hGru
+  br: number[]; // hGru
+  wn: number[]; // hGru * h1
+  un: number[]; // hGru * hGru
+  bn: number[]; // hGru
+  // Layer 3: hGru -> h2 (tanh)
+  w2: number[]; // h2 * hGru
+  b2: number[]; // h2
+  // Head: h2 -> actDim
+  w3: number[]; // actDim * h2
+  b3: number[]; // actDim
+}
+
+export interface UnitDecisionLog {
+  tick: number;
+  armyId: number;
+  formationId: string;
+  role: string;
+  obs: number[];
+  mask: number[];
+  action: number;
+  actionName: UnitAction;
+}
+
+// Per-run isolated hooks (offline training/eval only; never modifies BattleLab repo).
+let sideModels: [UnitBrainV2Model | null, UnitBrainV2Model | null] = [null, null];
+let sideTemperature: [number, number] = [0, 0]; // 0 = greedy argmax
+let logBuffer: UnitDecisionLog[] | null = null;
+let inferenceStats = {
+  calls: 0,
+  totalMs: 0,
+  overrides: 0,
+  legalChecks: 0,
+  illegalAvoided: 0,
+};
+
+export function setUnitBrainV2Sides(
+  m0: UnitBrainV2Model | null,
+  m1: UnitBrainV2Model | null,
+  t0 = 0,
+  t1 = 0,
+) {
+  sideModels = [m0, m1];
+  sideTemperature = [t0, t1];
+}
+
+export function getUnitBrainV2Model(armyId: number): UnitBrainV2Model | null {
+  return sideModels[armyId] ?? null;
+}
+
+export function startUnitLog(buf: UnitDecisionLog[] | null) {
+  logBuffer = buf;
+}
+
+export function pushUnitLog(entry: UnitDecisionLog) {
+  if (logBuffer) logBuffer.push(entry);
+}
+
+export function resetInferenceStats() {
+  inferenceStats = {
+    calls: 0,
+    totalMs: 0,
+    overrides: 0,
+    legalChecks: 0,
+    illegalAvoided: 0,
+  };
+}
+
+export function getInferenceStats() {
+  return { ...inferenceStats };
+}
+
+export function recordOverride() {
+  inferenceStats.overrides++;
+}
+
+export function clamp(v: number, min: number, max: number): number {
+  return v < min ? min : v > max ? max : v;
+}
+
+function sigmoid(x: number): number {
+  if (x >= 0) {
+    const e = Math.exp(-x);
+    return 1 / (1 + e);
+  }
+  const e = Math.exp(x);
+  return e / (1 + e);
+}
+
+function quant6(x: number): number {
+  return Math.round(x * 1e6) / 1e6;
+}
+
+const taskMap: Record<Task, number> = {
+  secure: 0,
+  support: 0.25,
+  wing: 0.5,
+  reserve: 0.75,
+  relieve: 0.9,
+  rally: 1.0,
+};
+
+const methodMap: Record<string, number> = {
+  push: 0.2,
+  brace: 0.4,
+  anchor: 0.6,
+  screen: 0.8,
+  paired: 0.8,
+  sweep: 1.0,
+};
+
+export interface UnitObsInput {
+  o: Observation;
+  stress: number;
+  contributing: boolean;
+  travel: number;
+  front: { x: number; z: number; span: number; count: number; firing: boolean; distance: number } | null;
+  active: number;
+  outside: boolean;
+  warned: boolean;
+  mounted: boolean;
+  recentlyCovered: boolean;
+  panel: boolean;
+  urgent: boolean;
+  linked: boolean;
+  distToPartner: number;
+  task: Task;
+  method?: string;
+  current: Intent;
+  melee: boolean;
+  riding: boolean;
+  readyAt: number;
+  tick: number;
+  since: number;
+}
+
+export function extractUnitObs(inp: UnitObsInput): number[] {
+  const { o, front } = inp;
+  const role = o.profile.role;
+  const curIdx = UNIT_ACTIONS.indexOf(inp.current as UnitAction);
+  return [
+    clamp(o.energy, 0, 1),
+    clamp(inp.stress / 1.5, 0, 1),
+    clamp(o.fraction, 0, 1),
+    clamp(o.cohesion, 0, 1),
+    clamp((o.morale ?? 0) / 12, -1, 1),
+    o.hasTokens ? 1 : 0,
+    o.markerAvailable ? 1 : 0,
+    o.pressured ? 1 : 0,
+    inp.warned ? 1 : 0,
+    inp.mounted ? 1 : 0,
+    inp.recentlyCovered ? 1 : 0,
+    inp.panel && !o.panelRest ? 1 : 0,
+    o.panelRest ? 1 : 0,
+    role === 'block' ? 1 : 0,
+    role === 'relay' ? 1 : 0,
+    role === 'outrider' ? 1 : 0,
+    role === 'warden' ? 1 : 0,
+    inp.contributing ? 1 : 0,
+    o.defending ? 1 : 0,
+    o.atGoal ? 1 : 0,
+    inp.urgent ? 1 : 0,
+    clamp(inp.travel / 120, 0, 1),
+    front ? 1 : 0,
+    front ? clamp(front.distance / 120, 0, 1) : 1,
+    front ? clamp(front.count / Math.max(1, inp.active) / 2, 0, 1) : 0,
+    front?.firing ? 1 : 0,
+    inp.outside ? 1 : 0,
+    inp.linked ? 1 : 0,
+    inp.linked ? clamp(inp.distToPartner / 100, 0, 1) : 1,
+    taskMap[inp.task] ?? 0,
+    inp.method ? (methodMap[inp.method] ?? 0) : 0,
+    curIdx >= 0 ? curIdx / (ACTION_DIM - 1) : 0,
+    inp.melee ? 1 : 0,
+    o.canRide && inp.riding ? 1 : 0,
+    o.tick >= inp.readyAt ? 1 : 0,
+    clamp((inp.tick - inp.since) / 100, 0, 1),
+  ];
+}
+
+export function buildLegalMask(o: Observation): number[] {
+  const mask = new Array<number>(ACTION_DIM);
+  for (let i = 0; i < ACTION_DIM; i++) {
+    mask[i] = legal(o, UNIT_ACTIONS[i]) ? 1 : 0;
+  }
+  return mask;
+}
+
+/**
+ * Runs one step of the recurrent GRU UnitBrain-v2.
+ * Reads and updates `stateHolder.brainH` in-place (with 1e-6 quantization for
+ * deterministic snapshot/resumeMission replay).
+ */
+export function inferUnitActionV2(
+  model: UnitBrainV2Model,
+  obs: number[],
+  mask: number[],
+  armyId: number,
+  stateHolder: { brainH?: number[] },
+): { actionIdx: number; action: UnitAction } {
+  const t0 = performance.now();
+  const {
+    obsDim,
+    h1,
+    hGru,
+    h2,
+    actDim,
+    w1,
+    b1,
+    wz,
+    uz,
+    bz,
+    wr,
+    ur,
+    br,
+    wn,
+    un,
+    bn,
+    w2,
+    b2,
+    w3,
+    b3,
+  } = model;
+
+  // Ensure per-formation hidden state exists on FieldGroup (serialized in MissionState snapshots)
+  let h = stateHolder.brainH;
+  if (!h || h.length !== hGru) {
+    h = new Array<number>(hGru).fill(0);
+    stateHolder.brainH = h;
+  }
+
+  // Layer 1: x1 = tanh(W1 * obs + b1)
+  const x1 = new Array<number>(h1);
+  for (let i = 0; i < h1; i++) {
+    let sum = b1[i];
+    const row = i * obsDim;
+    for (let j = 0; j < obsDim; j++) sum += w1[row + j] * obs[j];
+    x1[i] = Math.tanh(sum);
+  }
+
+  // GRU gates: z, r
+  const rGate = new Array<number>(hGru);
+  const rh = new Array<number>(hGru);
+  const zGate = new Array<number>(hGru);
+
+  for (let i = 0; i < hGru; i++) {
+    let sz = bz[i];
+    let sr = br[i];
+    const rowX = i * h1;
+    for (let j = 0; j < h1; j++) {
+      const xj = x1[j];
+      sz += wz[rowX + j] * xj;
+      sr += wr[rowX + j] * xj;
+    }
+    const rowH = i * hGru;
+    for (let j = 0; j < hGru; j++) {
+      const hj = h[j];
+      sz += uz[rowH + j] * hj;
+      sr += ur[rowH + j] * hj;
+    }
+    zGate[i] = sigmoid(sz);
+    const rv = sigmoid(sr);
+    rGate[i] = rv;
+    rh[i] = rv * h[i];
+  }
+
+  // GRU candidate n and quantized hidden state update
+  const hNext = new Array<number>(hGru);
+  for (let i = 0; i < hGru; i++) {
+    let sn = bn[i];
+    const rowX = i * h1;
+    for (let j = 0; j < h1; j++) sn += wn[rowX + j] * x1[j];
+    const rowH = i * hGru;
+    for (let j = 0; j < hGru; j++) sn += un[rowH + j] * rh[j];
+    const nv = Math.tanh(sn);
+    const zv = zGate[i];
+    hNext[i] = quant6((1 - zv) * h[i] + zv * nv);
+  }
+  stateHolder.brainH = hNext;
+
+  // Layer 3: a2 = tanh(W2 * hNext + b2)
+  const a2 = new Array<number>(h2);
+  for (let i = 0; i < h2; i++) {
+    let sum = b2[i];
+    const row = i * hGru;
+    for (let j = 0; j < hGru; j++) sum += w2[row + j] * hNext[j];
+    a2[i] = Math.tanh(sum);
+  }
+
+  // Output head: logits = W3 * a2 + b3 with strict legal masking
+  let bestIdx = -1;
+  let bestVal = -Infinity;
+  let rawBestIdx = -1;
+  let rawBestVal = -Infinity;
+  const logits = new Array<number>(actDim);
+
+  for (let i = 0; i < actDim; i++) {
+    let sum = b3[i];
+    const row = i * h2;
+    for (let j = 0; j < h2; j++) sum += w3[row + j] * a2[j];
+    logits[i] = sum;
+    if (sum > rawBestVal) {
+      rawBestVal = sum;
+      rawBestIdx = i;
+    }
+    if (mask[i] === 1 && sum > bestVal) {
+      bestVal = sum;
+      bestIdx = i;
+    }
+  }
+
+  inferenceStats.calls++;
+  inferenceStats.legalChecks++;
+  if (rawBestIdx !== bestIdx) inferenceStats.illegalAvoided++;
+  inferenceStats.totalMs += performance.now() - t0;
+
+  if (bestIdx < 0) {
+    bestIdx = mask[3] === 1 ? 3 : 4;
+  }
+
+  const temp = sideTemperature[armyId] ?? 0;
+  if (temp > 0) {
+    let sumExp = 0;
+    const probs = new Array<number>(actDim).fill(0);
+    for (let i = 0; i < actDim; i++) {
+      if (mask[i] === 1) {
+        const e = Math.exp((logits[i] - bestVal) / temp);
+        probs[i] = e;
+        sumExp += e;
+      }
+    }
+    if (sumExp > 0) {
+      let r = Math.random() * sumExp;
+      for (let i = 0; i < actDim; i++) {
+        if (mask[i] === 1) {
+          r -= probs[i];
+          if (r <= 0) {
+            bestIdx = i;
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  return { actionIdx: bestIdx, action: UNIT_ACTIONS[bestIdx] };
+}

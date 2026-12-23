@@ -1,0 +1,1250 @@
+[
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 0,
+    "opponent": "neural-v2",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 4808,
+    "control": [
+      18,
+      2400
+    ],
+    "casualties": [
+      756,
+      719
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.9925,
+    "survMargin": -0.0247,
+    "reward": -1.3535,
+    "dtMs": 88008
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19020000,
+    "titanSeat": 0,
+    "opponent": "neural-v2",
+    "winner": 0,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 6214,
+    "control": [
+      2400,
+      167
+    ],
+    "casualties": [
+      699,
+      1007
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.9304,
+    "survMargin": 0.2053,
+    "reward": 1.377,
+    "dtMs": 97079
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19030000,
+    "titanSeat": 0,
+    "opponent": "neural-v2",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 4032,
+    "control": [
+      0,
+      2400
+    ],
+    "casualties": [
+      797,
+      695
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -1,
+    "survMargin": -0.068,
+    "reward": -1.367,
+    "dtMs": 68822
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19000000,
+    "titanSeat": 0,
+    "opponent": "neural-v2",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 6269,
+    "control": [
+      1368,
+      2400
+    ],
+    "casualties": [
+      899,
+      852
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.43,
+    "survMargin": -0.0313,
+    "reward": -1.1583,
+    "dtMs": 86083
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 0,
+    "opponent": "neural-v2",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 5790,
+    "control": [
+      2151,
+      2400
+    ],
+    "casualties": [
+      951,
+      731
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.1037,
+    "survMargin": -0.1467,
+    "reward": -1.073,
+    "dtMs": 43868
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19030000,
+    "titanSeat": 0,
+    "opponent": "neural-v2",
+    "winner": 0,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 7142,
+    "control": [
+      2400,
+      1574
+    ],
+    "casualties": [
+      871,
+      973
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.3442,
+    "survMargin": 0.068,
+    "reward": 1.1375,
+    "dtMs": 74144
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19000000,
+    "titanSeat": 0,
+    "opponent": "neural-v2",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 5981,
+    "control": [
+      1286,
+      2400
+    ],
+    "casualties": [
+      1016,
+      816
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.4642,
+    "survMargin": -0.1333,
+    "reward": -1.1958,
+    "dtMs": 63724
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19020000,
+    "titanSeat": 0,
+    "opponent": "neural-v2",
+    "winner": 0,
+    "outcome": 1,
+    "reason": "control-time",
+    "ticks": 8400,
+    "control": [
+      1666,
+      1462
+    ],
+    "casualties": [
+      1000,
+      974
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.085,
+    "survMargin": -0.0173,
+    "reward": 1.0254,
+    "dtMs": 74312
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 0,
+    "opponent": "neural-v2",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 5863,
+    "control": [
+      1810,
+      2400
+    ],
+    "casualties": [
+      950,
+      735
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.2458,
+    "survMargin": -0.1433,
+    "reward": -1.1219,
+    "dtMs": 89044
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 1,
+    "opponent": "neural-v2",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 4811,
+    "control": [
+      2400,
+      876
+    ],
+    "casualties": [
+      657,
+      722
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.635,
+    "survMargin": -0.0433,
+    "reward": -1.2331,
+    "dtMs": 91129
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19020000,
+    "titanSeat": 1,
+    "opponent": "neural-v2",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 7452,
+    "control": [
+      2400,
+      1376
+    ],
+    "casualties": [
+      841,
+      942
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.4267,
+    "survMargin": -0.0673,
+    "reward": -1.1662,
+    "dtMs": 106049
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19030000,
+    "titanSeat": 1,
+    "opponent": "neural-v2",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 5839,
+    "control": [
+      2400,
+      2092
+    ],
+    "casualties": [
+      757,
+      908
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.1283,
+    "survMargin": -0.1007,
+    "reward": -1.0701,
+    "dtMs": 90710
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19000000,
+    "titanSeat": 1,
+    "opponent": "neural-v2",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 6382,
+    "control": [
+      2400,
+      1890
+    ],
+    "casualties": [
+      810,
+      948
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.2125,
+    "survMargin": -0.092,
+    "reward": -1.0974,
+    "dtMs": 74693
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 1,
+    "opponent": "neural-v2",
+    "winner": 1,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 5504,
+    "control": [
+      0,
+      2400
+    ],
+    "casualties": [
+      808,
+      763
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 1,
+    "survMargin": 0.03,
+    "reward": 1.3575,
+    "dtMs": 48348
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19030000,
+    "titanSeat": 1,
+    "opponent": "neural-v2",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 5782,
+    "control": [
+      2400,
+      1497
+    ],
+    "casualties": [
+      752,
+      950
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.3762,
+    "survMargin": -0.132,
+    "reward": -1.1647,
+    "dtMs": 61976
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19000000,
+    "titanSeat": 1,
+    "opponent": "neural-v2",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 7318,
+    "control": [
+      2400,
+      1582
+    ],
+    "casualties": [
+      841,
+      951
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.3408,
+    "survMargin": -0.0733,
+    "reward": -1.1376,
+    "dtMs": 69195
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19020000,
+    "titanSeat": 1,
+    "opponent": "neural-v2",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-time",
+    "ticks": 8400,
+    "control": [
+      1643,
+      1073
+    ],
+    "casualties": [
+      870,
+      929
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.2375,
+    "survMargin": -0.0393,
+    "reward": -1.093,
+    "dtMs": 106170
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 1,
+    "opponent": "neural-v2",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 7460,
+    "control": [
+      2400,
+      2053
+    ],
+    "casualties": [
+      894,
+      963
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.1446,
+    "survMargin": -0.046,
+    "reward": -1.0621,
+    "dtMs": 47082
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 0,
+    "opponent": "economical-v1",
+    "winner": 0,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 4904,
+    "control": [
+      2400,
+      86
+    ],
+    "casualties": [
+      726,
+      895
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.9642,
+    "survMargin": 0.1127,
+    "reward": 1.3656,
+    "dtMs": 36998
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 0,
+    "opponent": "economical-v1",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-time",
+    "ticks": 8400,
+    "control": [
+      1549,
+      2167
+    ],
+    "casualties": [
+      954,
+      1027
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.2575,
+    "survMargin": 0.0487,
+    "reward": -1.078,
+    "dtMs": 47183
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 0,
+    "opponent": "economical-v1",
+    "winner": 0,
+    "outcome": 1,
+    "reason": "control-time",
+    "ticks": 8400,
+    "control": [
+      2110,
+      1480
+    ],
+    "casualties": [
+      958,
+      1002
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.2625,
+    "survMargin": 0.0293,
+    "reward": 1.0992,
+    "dtMs": 45644
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 0,
+    "opponent": "maneuvering-v1",
+    "winner": 0,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 5224,
+    "control": [
+      2400,
+      134
+    ],
+    "casualties": [
+      772,
+      957
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.9442,
+    "survMargin": 0.1233,
+    "reward": 1.3613,
+    "dtMs": 32437
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 0,
+    "opponent": "maneuvering-v1",
+    "winner": 0,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 4274,
+    "control": [
+      2400,
+      17
+    ],
+    "casualties": [
+      677,
+      816
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.9929,
+    "survMargin": 0.0927,
+    "reward": 1.3707,
+    "dtMs": 27782
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 0,
+    "opponent": "maneuvering-v1",
+    "winner": 0,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 6833,
+    "control": [
+      2400,
+      834
+    ],
+    "casualties": [
+      862,
+      1019
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.6525,
+    "survMargin": 0.1047,
+    "reward": 1.2545,
+    "dtMs": 33321
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 1,
+    "opponent": "economical-v1",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 4953,
+    "control": [
+      2400,
+      311
+    ],
+    "casualties": [
+      676,
+      799
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.8704,
+    "survMargin": -0.082,
+    "reward": -1.3251,
+    "dtMs": 36248
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 1,
+    "opponent": "economical-v1",
+    "winner": 1,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 5983,
+    "control": [
+      152,
+      2400
+    ],
+    "casualties": [
+      1064,
+      733
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.9367,
+    "survMargin": 0.2207,
+    "reward": 1.383,
+    "dtMs": 35868
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 1,
+    "opponent": "economical-v1",
+    "winner": 1,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 6719,
+    "control": [
+      0,
+      2400
+    ],
+    "casualties": [
+      1128,
+      852
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 1,
+    "survMargin": 0.184,
+    "reward": 1.396,
+    "dtMs": 37075
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 1,
+    "opponent": "maneuvering-v1",
+    "winner": 1,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 4564,
+    "control": [
+      266,
+      2400
+    ],
+    "casualties": [
+      845,
+      660
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.8892,
+    "survMargin": 0.1233,
+    "reward": 1.342,
+    "dtMs": 30231
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 1,
+    "opponent": "maneuvering-v1",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-time",
+    "ticks": 8400,
+    "control": [
+      2385,
+      610
+    ],
+    "casualties": [
+      1007,
+      1028
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.7396,
+    "survMargin": -0.014,
+    "reward": -1.2624,
+    "dtMs": 43493
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 1,
+    "opponent": "maneuvering-v1",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 5354,
+    "control": [
+      2400,
+      193
+    ],
+    "casualties": [
+      755,
+      934
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.9196,
+    "survMargin": -0.1193,
+    "reward": -1.3517,
+    "dtMs": 32917
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 0,
+    "opponent": "disciplined-v1",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 7051,
+    "control": [
+      596,
+      2400
+    ],
+    "casualties": [
+      993,
+      884
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.7517,
+    "survMargin": -0.0727,
+    "reward": -1.2813,
+    "dtMs": 43756
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 0,
+    "opponent": "disciplined-v1",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-time",
+    "ticks": 8400,
+    "control": [
+      1549,
+      2167
+    ],
+    "casualties": [
+      954,
+      1027
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.2575,
+    "survMargin": 0.0487,
+    "reward": -1.078,
+    "dtMs": 44071
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 0,
+    "opponent": "disciplined-v1",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 5589,
+    "control": [
+      185,
+      2400
+    ],
+    "casualties": [
+      969,
+      695
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.9229,
+    "survMargin": -0.1827,
+    "reward": -1.3687,
+    "dtMs": 32728
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 0,
+    "opponent": "daring-v1",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 5886,
+    "control": [
+      58,
+      2400
+    ],
+    "casualties": [
+      952,
+      775
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.9758,
+    "survMargin": -0.118,
+    "reward": -1.371,
+    "dtMs": 32347
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 0,
+    "opponent": "daring-v1",
+    "winner": 0,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 5412,
+    "control": [
+      2400,
+      398
+    ],
+    "casualties": [
+      739,
+      1064
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.8342,
+    "survMargin": 0.2167,
+    "reward": 1.3461,
+    "dtMs": 33053
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 0,
+    "opponent": "daring-v1",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 8084,
+    "control": [
+      1077,
+      2400
+    ],
+    "casualties": [
+      1026,
+      956
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.5513,
+    "survMargin": -0.0467,
+    "reward": -1.2046,
+    "dtMs": 40126
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 0,
+    "opponent": "balanced-v1",
+    "winner": 0,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 3989,
+    "control": [
+      2400,
+      0
+    ],
+    "casualties": [
+      676,
+      744
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 1,
+    "survMargin": 0.0453,
+    "reward": 1.3613,
+    "dtMs": 24964
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 0,
+    "opponent": "balanced-v1",
+    "winner": 0,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 6241,
+    "control": [
+      2400,
+      439
+    ],
+    "casualties": [
+      762,
+      1039
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.8171,
+    "survMargin": 0.1847,
+    "reward": 1.3321,
+    "dtMs": 35627
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 0,
+    "opponent": "balanced-v1",
+    "winner": 1,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 6287,
+    "control": [
+      362,
+      2400
+    ],
+    "casualties": [
+      960,
+      834
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.8492,
+    "survMargin": -0.084,
+    "reward": -1.3182,
+    "dtMs": 33588
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 1,
+    "opponent": "disciplined-v1",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 5340,
+    "control": [
+      2400,
+      56
+    ],
+    "casualties": [
+      830,
+      910
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.9767,
+    "survMargin": -0.0533,
+    "reward": -1.3552,
+    "dtMs": 36275
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 1,
+    "opponent": "disciplined-v1",
+    "winner": 1,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 5925,
+    "control": [
+      272,
+      2400
+    ],
+    "casualties": [
+      901,
+      769
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.8867,
+    "survMargin": 0.088,
+    "reward": 1.3323,
+    "dtMs": 36148
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 1,
+    "opponent": "disciplined-v1",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 7345,
+    "control": [
+      2400,
+      0
+    ],
+    "casualties": [
+      969,
+      992
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -1,
+    "survMargin": -0.0153,
+    "reward": -1.3538,
+    "dtMs": 39890
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 1,
+    "opponent": "daring-v1",
+    "winner": 1,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 5031,
+    "control": [
+      268,
+      2400
+    ],
+    "casualties": [
+      924,
+      684
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.8883,
+    "survMargin": 0.16,
+    "reward": 1.3509,
+    "dtMs": 31171
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 1,
+    "opponent": "daring-v1",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-time",
+    "ticks": 8400,
+    "control": [
+      1940,
+      0
+    ],
+    "casualties": [
+      1012,
+      1061
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.8083,
+    "survMargin": -0.0327,
+    "reward": -1.2911,
+    "dtMs": 43849
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 1,
+    "opponent": "daring-v1",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 5617,
+    "control": [
+      2400,
+      967
+    ],
+    "casualties": [
+      834,
+      943
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.5971,
+    "survMargin": -0.0727,
+    "reward": -1.2271,
+    "dtMs": 31853
+  },
+  {
+    "board": "v3_contested_ridge",
+    "seed": 19000000,
+    "titanSeat": 1,
+    "opponent": "balanced-v1",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 5438,
+    "control": [
+      2400,
+      1039
+    ],
+    "casualties": [
+      710,
+      872
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.5671,
+    "survMargin": -0.108,
+    "reward": -1.2255,
+    "dtMs": 32264
+  },
+  {
+    "board": "v4_wooded_valley",
+    "seed": 19020000,
+    "titanSeat": 1,
+    "opponent": "balanced-v1",
+    "winner": 1,
+    "outcome": 1,
+    "reason": "control-target",
+    "ticks": 4490,
+    "control": [
+      352,
+      2400
+    ],
+    "casualties": [
+      950,
+      669
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": 0.8533,
+    "survMargin": 0.1873,
+    "reward": 1.3455,
+    "dtMs": 28541
+  },
+  {
+    "board": "v4_open_steppe",
+    "seed": 19030000,
+    "titanSeat": 1,
+    "opponent": "balanced-v1",
+    "winner": 0,
+    "outcome": -1,
+    "reason": "control-target",
+    "ticks": 6979,
+    "control": [
+      2400,
+      289
+    ],
+    "casualties": [
+      884,
+      922
+    ],
+    "initial": [
+      1500,
+      1500
+    ],
+    "ctrlMargin": -0.8796,
+    "survMargin": -0.0253,
+    "reward": -1.3142,
+    "dtMs": 39006
+  }
+]

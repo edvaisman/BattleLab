@@ -1,0 +1,159 @@
+import {
+  UNIT_ACTIONS,
+  buildLegalMask,
+  extractUnitObs,
+  getUnitBrainModel,
+  inferUnitAction,
+  pushUnitLog,
+  recordOverride,
+  type UnitAction,
+} from './unitBrain.js';
+  const edge0 = front ? edgeDistance(front.x, front.z) - zone.radius : 0;
+  const outside0 = !!front && o.defending && edge0 > Math.min(8, zone.radius * 0.15) && range > f.depth * 0.5 + 4;
+  const _ubModel = getUnitBrainModel(f.armyId);
+  const _ubObs = extractUnitObs({
+    o,
+    stress: v.stress,
+    contributing,
+    travel,
+    front,
+    active: g.active,
+    outside: outside0,
+    warned,
+    mounted,
+    recentlyCovered,
+    panel: e.panel,
+    urgent: v.urgent,
+    linked: !!linked,
+    distToPartner,
+    task: a.task,
+    method,
+    current: g.intent,
+    melee,
+    riding: g.riding,
+    readyAt: g.readyAt,
+    tick,
+    since: g.since,
+  });
+  const _ubMask = buildLegalMask(o);
+  const _ubFinish = (tac: Tactic): Tactic => {
+    const idx = UNIT_ACTIONS.indexOf(tac.order as UnitAction);
+    if (idx >= 0) {
+      pushUnitLog({
+        tick,
+        armyId: f.armyId,
+        formationId: f.id,
+        role: p.role,
+        obs: _ubObs,
+        mask: _ubMask,
+        action: idx,
+        actionName: tac.order as UnitAction,
+      });
+    }
+    return tac;
+  };
+  if (_ubModel) {
+    const { action } = inferUnitAction(_ubModel, _ubObs, _ubMask, f.armyId);
+    if (action !== g.intent) recordOverride();
+    if (action === 'hold') {
+      return choose('hold', 'UnitBrain: hold position', x, z, normal, 30);
+    }
+    if (action === 'guard' && legal(o, 'guard')) {
+      const step = !g.released || (contributing && o.defending) ? 0 : Math.min(5, Math.max(0, range - 1));
+      return choose(
+        'guard',
+        mounted ? 'UnitBrain: brace vs riders' : 'UnitBrain: guard under pressure',
+        front ? x + nx * step : a.x,
+        front ? z + nz * step : a.z,
+        normal,
+        42,
+      );
+    }
+    if (action === 'recover' && legal(o, 'recover')) {
+      if ((o.rallyEnabled || m.kind === 'deathmatch') && o.energy < 0.17 && !o.pressured)
+        return choose('recover', 'UnitBrain: halt to recover energy', f.anchorX, f.anchorZ, f.facing, 92);
+      const away = front ? normal : heading(0, -home);
+      return choose(
+        'recover',
+        'UnitBrain: recover energy and stress',
+        x - 8 * sine(away),
+        z - 8 * cosine(away),
+        away,
+        60,
+      );
+    }
+    if (action === 'join' && legal(o, 'join')) {
+      if (!front && ongoing() && g.intent === 'join' && !v.urgent && !g.stuck) return persist();
+      if (g.stuck && !o.atGoal) {
+        const alternative = course(w, s, f, a.x, a.z, 'clear');
+        if (alternative) return choose('join', 'UnitBrain: clear blocked queue', alternative.x, alternative.z, normal, 46);
+      }
+      if (a.task === 'support' && linked && o.hasTokens && (p.role === 'relay' || p.role === 'support') && !v.urgent) {
+        const point = screen(w, s, f, partner!, home);
+        if (point) return choose('join', 'UnitBrain: support partner', point.x, point.z, heading(0, -home), 28);
+      }
+      if (front && e.stock && o.hasTokens) {
+        const behavior2 = doctrine[p.drill];
+        const band = e.reach * (method === 'screen' ? 0.84 : 0.56 + 0.2 * (1 - initiative)) * behavior2.spacing;
+        if (!outside0 && range > band && !v.urgent)
+          return choose('join', 'UnitBrain: move into firing band', front.x - nx * band, front.z - nz * band);
+        if (range < band * 0.6 && !v.urgent)
+          return choose('join', 'UnitBrain: regain working space', x - nx * 8, z - nz * 8);
+      }
+      return choose('join', 'UnitBrain: advance to assignment', a.x, a.z, normal, 30);
+    }
+    if (action === 'prepare' && legal(o, 'prepare') && front) {
+      return choose('prepare', 'UnitBrain: align for charge', front.x, front.z, normal, 30);
+    }
+    if (action === 'commit' && legal(o, 'commit') && front) {
+      const depth = Math.min(15, f.depth * 0.5 + 4);
+      return choose('commit', 'UnitBrain: commit shock charge', front.x + nx * depth, front.z + nz * depth, normal, 80);
+    }
+    if (action === 'circle' && legal(o, 'circle') && front) {
+      if (ongoing() && g.intent === 'circle' && range > 5) return persist();
+      const behavior2 = doctrine[p.drill];
+      const band = e.reach * (method === 'screen' ? 0.84 : 0.56 + 0.2 * (1 - initiative)) * behavior2.spacing;
+      const hand = (g.turn % 2 === 0 ? 1 : -1) * side;
+      const lateral = method === 'screen' ? clamp(f.width * 0.75, 13, 26) : clamp(f.width * 0.5, 9, 20);
+      const r = profileRules && range < e.reach * 0.45 ? -16 : clamp(range - band, -14, 13);
+      let u = x + nx * r + nz * hand * lateral;
+      let b = z + nz * r - nx * hand * lateral;
+      if (
+        Math.abs(u) > w.terrain.halfW - f.width ||
+        Math.abs(b) > w.terrain.halfD - f.depth ||
+        w.terrain.barrierTime(x, z, u, b) !== Infinity
+      ) {
+        u = x + nx * r - nz * hand * lateral;
+        b = z + nz * r + nx * hand * lateral;
+      }
+      return choose('circle', 'UnitBrain: mounted skirmish circle', u, b, heading(u - x, b - z), 58);
+    }
+    if (action === 'rotate' && legal(o, 'rotate') && front) {
+      const behavior2 = doctrine[p.drill];
+      const band = e.reach * (method === 'screen' ? 0.84 : 0.56 + 0.2 * (1 - initiative)) * behavior2.spacing;
+      const step = range < band * 0.52 ? -5 : clamp(range - band * 0.6, 0, 9);
+      return choose('rotate', 'UnitBrain: paired rotation', x + nx * step, z + nz * step, normal, 30);
+    }
+    if (action === 'relay' && legal(o, 'relay') && front) {
+      const behavior2 = doctrine[p.drill];
+      const band = e.reach * (method === 'screen' ? 0.84 : 0.56 + 0.2 * (1 - initiative)) * behavior2.spacing;
+      const step =
+        outside0 || (o.defending && contributing) || Math.abs(range - band) < e.reach * 0.2
+          ? 0
+          : clamp(range - band, -8, 5);
+      return choose('relay', 'UnitBrain: ranged volley', x + nx * step, z + nz * step, normal, 30);
+    }
+    if (action === 'contest' && legal(o, 'contest') && front) {
+      if (ongoing() && g.intent === 'contest' && !v.urgent && range > 4 && !g.stuck) return persist();
+      const near = range < Math.max(4, f.depth * 0.42 + 2);
+      const advance = near ? clamp(range - f.depth * 0.28, -1.5, 2.5) : Math.max(2, range - f.depth * 0.26);
+      const u = x + nx * advance;
+      const b = z + nz * advance;
+      return choose('contest', 'UnitBrain: contest enemy front', u, b, normal, near ? 15 : 35);
+    }
+    // Safe legal fallback if e.g. action needs a front and none is visible
+    return choose(o.atGoal ? 'hold' : 'join', 'UnitBrain: legal fallback', a.x, a.z, normal, 30);
+  }
+  const _ubStock = (): Tactic => {
+  };
+  return _ubFinish(_ubStock());
