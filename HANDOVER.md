@@ -1,5 +1,9 @@
 # BattleLab handover
 
+### 23 December · Repeated self-play at three widths
+
+The [self-play size test](benchmarks/v3/chain/field-credit/scale-study/plan.md) fixes five matched training blocks, a timing control, 96,000 training games and 28,320 separate evaluation games. Neon's policy sizes are the link to the earlier imitation work. We will test commanders under their own General and the released one. No production changes.
+
 ## Full-trajectory General adviser · 23 December 2026
 
 [Method, safeguards and reproduction](benchmarks/v3/chain/field-credit/general/README.md). Implemented the recurrent General size comparison, full-menu branches, paired game controls, clean-room TypeScript inference and a separate sealed score. Every width and control trained in the plumbing pilot on 12 unrelated examples. These examples establish compatibility only. Training, selection and evaluation have separate schedules. Do not touch the owner game or supervised model selection during collection.
