@@ -2,7 +2,7 @@ import { blockAt } from '@battlelab/terrain';
 import type { PlannedAssignment } from '../armyGeneral.js';
 import { distance2 } from '../numeric.js';
 import { arrivalWindow, free, label, postFor, ranged } from './board.js';
-import { usesLocalRelief } from '@battlelab/scenario-schema';
+import { FIELD_ASSIGNMENT_TICKS, usesLocalRelief } from '@battlelab/scenario-schema';
 import type { Board, Directive, Formation, Method, Tactic, TacticPlan } from './types.js';
 
 const line = (u: Formation) => !u.mounted && !ranged(u);
@@ -149,7 +149,7 @@ export function tacticsFor(
     [],
   );
   const initial = v.tick === 20;
-  const now = members.filter((u) => free(u) && (isNew(u) || initial || v.tick - u.lastAssigned >= 400));
+  const now = members.filter((u) => free(u) && (isNew(u) || initial || v.tick - u.lastAssigned >= FIELD_ASSIGNMENT_TICKS));
   if (!now.length || !b.movable || (v.contest && v.contest.arrivalWindow <= 0)) return planned;
   if (v.kind === 'deathmatch') {
     const sight = v.groups.find((g) => g.relation === 'other');

@@ -2,9 +2,9 @@
 
 Start in the browser with **Make a live decision** on the Supply Lines page, or append `?fieldcall=edge` to the game URL. Choose **Play to the decision**. Watch the reports from your own headquarters. The simulation pauses one tick before a commander reviews the situation. Give the order and resume, or choose **Let them decide**. At the end, choose **Replay the same decision** and try the other option. The two scores and the survivors in the selected formation are from your runs. Other orders can change those results.
 
-Under the question, **Start a different decision** opens the other two battles. In ordinary cumulative field battles under profiles-v8, select a formation you control in the Command panel to ask its commander for one tactic. A direct player order still takes priority. Requests use the existing command review, up to five seconds later. An officer can decline a request, for example if the formation changes hands, goes into recovery or the tactic is unavailable. The latest request to the same commander takes precedence. Check the reply, then check what the troops actually do.
+Under the question, **Start a different decision** opens the other three decisions. In ordinary cumulative field battles under profiles-v8, select a formation you control in the Command panel to ask its commander for one tactic. A direct player order still takes priority. Requests use the existing command review, up to five seconds later. An officer can decline a request, for example if the formation changes hands, goes into recovery or the tactic is unavailable. The latest request to the same commander takes precedence. Check the reply, then check what the troops actually do.
 
-## Three starts to try
+## Three single requests
 
 Scores are Vermilion against Indigo. The last column counts soldiers still alive in the specified formation, out of 200. The autonomous run is first.
 
@@ -20,13 +20,26 @@ Indigo actually holds the east longer after the request. At two minutes Vermilio
 
 In the center battle the player changes the archers' accepted order to cover. Vermilion takes the center while the autonomous run still has Indigo there at 72.6 seconds. This short-term success ends in defeat. In the ridge battle, the request buys time but costs more of the right spears.
 
+## A second request
+
+Open `?fieldcall=wait`. Choose **Play to the decision** and **Ask for cover**, then resume. At 56 seconds the center commander declines because the spears and archers are still carrying out orders from 41 seconds. The game pauses on the reply. Choose **Ask again** and resume, or **Leave it to them**. At the end, choose **Replay the same decision**, make the first request again and try the other response.
+
+| Your response to the refusal | Score | Center spears alive | Army still on field |
+|---|---:|---:|---:|
+| Leave it to them | 457–460 | 68 | 894 |
+| Ask again | 460–400 | 80 | 914 |
+
+The second request is a fresh player order at tick 1121. The world stays physically identical through 1219. At 1220 (61 seconds), both Generals still make the same choices across the two runs. Only the second request gives the Right Archers a new cover order. Their target moves 13.44 metres forward, from (13.86, 31.92) to (13.86, 18.48). The first motion difference over a centimetre is at 61.25 seconds, the first difference in field strength at 62.4, and in accumulated control at 80.45. Later decisions can change on both sides. [Replaying the two orders](second-request.json) matched the final digest, and restoring during the wait matched the review.
+
+This is the positive case found while investigating refusals below. It was selected after observing the outcome. The guide uses actual orders and the ordinary review clock. It contains no winning answer, and does not act for the player on a refusal.
+
 ## What the experiments establish
 
-Neon delivered 13 deliberately selected decision points in Build II package 18. We recovered the same observation and memory at the choice, reproduced all 26 two-minute state digests, then played both branches to completion. Six of the 13 comparisons reversed the direction of the raw control margin difference. Two changed the winner, in opposite directions. These are examples of sensitivity, not prevalence in a random sample. The original experiment alters one choice inside a controlled test. The three playable cases instead issue a dated player order. No test harness runs inside the game.
+Neon delivered 13 deliberately selected decision points in Build II package 18. We recovered the same observation and memory at the choice, reproduced all 26 two-minute state digests, then played both branches to completion. Six of the 13 comparisons reversed the direction of the raw control margin difference. Two changed the winner, in opposite directions. These are examples of sensitivity, not prevalence in a random sample. The original experiment alters one choice inside a controlled test. The three corresponding browser cases issue a dated player order. No test harness runs inside the game.
 
 The two Supply Lines requests reproduce the lab cases through their outcomes. The recorded command is part of the replay, so a whole-game digest differs from the offline test. The wing case comes from a profiles-v4 example, replayed here under profiles-v8. Compare it within the current rules. The original ridge scores were 15–120 and 112–120.
 
-The three start definitions contain the battle, participants, formation, timing and proposed order, without result data. The bookmark runs on the normal simulation. Saving the order in a portable replay reproduces each requested ending exactly. The current commander's model and other officers read the same permitted observations at the review. A request can replace only a legal tactic. The General and opposing council keep their choices and each network keeps its own recurrent state at that review.
+The start definitions contain the battle, participants, formation, timing and proposed order, without result data. The bookmark runs on the normal simulation. Saving the order in a portable replay reproduces each requested ending exactly. The current commander's model and other officers read the same permitted observations at the review. A request can replace only a legal tactic. The General and opposing council keep their choices and each network keeps its own recurrent state at that review.
 
 ## Do the same orders help on other starts?
 
@@ -64,6 +77,7 @@ node --import tsx tools/neon/repeat-calls.ts trace
 node --import tsx tools/neon/repeat-calls.ts
 node_modules/.bin/vitest run --config tools/neon/menus.config.ts
 node --import tsx tools/neon/ask-again.ts
+node --import tsx tools/neon/second-request.ts
 python3 -B tools/neon/decisions.py
 python3 -B -m unittest discover -s tools/neon -p test_decisions.py
 ```

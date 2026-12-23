@@ -10,6 +10,7 @@ type FieldGame = {
   review: number;
   question: string;
   request: FieldRequest;
+  revisit?: boolean;
 };
 
 export const fieldGames = {
@@ -32,6 +33,17 @@ export const fieldGames = {
     review: 1120,
     question: 'Should the center bring the archers in to cover the spears?',
     request: 'ask-combine',
+  },
+  wait: {
+    name: 'A second request',
+    id: 'v4_supply_lines',
+    seed: 68900004,
+    teams: ['balanced-v1', 'disciplined-v1'],
+    group: 'side0_2',
+    review: 1120,
+    question: 'Ask the archers to shift their cover for the center spears?',
+    request: 'ask-combine',
+    revisit: true,
   },
   wing: {
     name: 'The open wing',

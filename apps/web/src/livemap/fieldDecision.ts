@@ -1,18 +1,18 @@
 import { fieldRequest } from '@battlelab/scenario-schema';
-import { fieldMessage, controlPoints, type BattleSimulation } from '@battlelab/simulation-core';
+import { controlPoints, type BattleSimulation } from '@battlelab/simulation-core';
 import type { Driver } from '../driver.js';
-import { fieldGames, type FieldGameId } from './fieldGames.js';
+import { commandTime, describeReply } from '../command/fieldReply.js';
+import type { FieldGameId } from './fieldGames.js';
+import { fieldStep } from './fieldStep.js';
 
 const el = (id: string) => document.getElementById('decision-' + id)!;
 const button = (id: string) => el(id) as HTMLButtonElement;
 const set = (id: string, text: string) => {
   if (el(id).textContent !== text) el(id).textContent = text;
 };
-const seconds = (t: number) => Math.floor(t / 1200) + ':' + String(Math.floor(t / 20) % 60).padStart(2, '0');
 export const FIELD_RECEIPT = -2;
 
-/** Only the prompt and an exact pause live here. The field command button
- * submits the same dated order as the regular Command panel. */
+/** The same dated orders used in the Command panel. No policy overrides. */
 export class FieldDecision {
   private battle?: BattleSimulation;
   private key?: FieldGameId;
@@ -29,9 +29,18 @@ export class FieldDecision {
     button('run').onclick = () => this.play();
     button('keep').onclick = () => this.play();
     button('issue').onclick = () => {
-      if (!this.key || !this.battle || this.sending || this.playing() || this.lens() === 1) return;
-      const { review, group, request } = fieldGames[this.key];
-      if (this.battle.tick !== review - 1 || this.driver.seeking) return;
+      if (
+        !this.key ||
+        !this.battle ||
+        this.sending ||
+        this.playing() ||
+        this.lens() === 1 ||
+        this.driver.seeking
+      )
+        return;
+      const step = fieldStep(this.battle, this.key);
+      const { group, request } = step.plan;
+      if (!step.canAsk || this.unavailable(this.battle, step.plan)) return;
       this.sending = true;
       this.message = 'Sending…';
       this.update(this.battle);
@@ -44,6 +53,15 @@ export class FieldDecision {
     button('retry').onclick = () => {
       if (this.key) this.start(this.key);
     };
+  }
+  private unavailable(world: BattleSimulation, { group, request }: ReturnType<typeof fieldStep>['plan']) {
+    return this.driver.continuity.reasonUnavailable(
+      world,
+      group,
+      request,
+      this.driver.history.last,
+      this.lens(),
+    );
   }
   activate(key: FieldGameId, world: BattleSimulation) {
     if (this.key !== key) this.runs.clear();
@@ -62,78 +80,69 @@ export class FieldDecision {
   }
   stop(world: BattleSimulation) {
     if (!this.key || this.battle !== world) return;
-    const tick = fieldGames[this.key].review - 1;
-    return world.tick < tick ? tick : undefined;
+    return fieldStep(world, this.key).stop;
   }
   acknowledge(error?: string) {
     if (!this.sending) return;
     this.sending = false;
-    this.message = error ?? 'Sent. Resume to see the reply.';
+    this.message = error ?? '';
   }
   update(world: BattleSimulation) {
     if (!this.key || this.battle !== world) return;
-    const spec = fieldGames[this.key],
-      { name, question, review, request, group } = spec;
-    const m = world.mission!,
-      t = world.tick,
-      at = t === review - 1,
-      early = t < review - 1;
-    const unit = world.formations.find((f) => f.id === group)!;
-    const intent = fieldRequest[request];
-    const sent = m.spec.orders.some((o) => o.tick === review && o.order === request && o.group === group);
-    const received = m.current.fieldOrders?.find(
-      (r) => r.tick === review && r.unit === unit.index && r.request === request,
-    );
     const watchOpponent = this.lens() === 1;
     el('panel').hidden = watchOpponent;
-    if (watchOpponent) return;
-    set('title', name + ' · ' + seconds(review));
-    set('question', question);
+    if (watchOpponent) {
+      set('reply', '');
+      return;
+    }
+    const { plan, canAsk, again, sent, repeated, first, second, early, next } = fieldStep(world, this.key);
+    const { name, review, question, request } = plan;
+    const follow = again || repeated;
+    const reply = second ?? first;
+    const due = follow ? next : review;
+    const reason = canAsk ? this.unavailable(world, plan) : null;
+    const choosing = canAsk && !this.playing();
+    set('title', name + ' · ' + commandTime(due));
+    set(
+      'question',
+      second?.status === 'accepted'
+        ? 'Watch the archers and the center post.'
+        : repeated
+          ? 'The commander has a new request for cover.'
+          : again
+            ? 'Ask again for the next review or leave the choice to the commander?'
+            : first?.status === 'refused'
+              ? 'You left the next decision to the commander.'
+              : question,
+    );
     button('run').hidden = !early || this.playing();
-    button('issue').hidden = button('keep').hidden = !at || sent;
-    const reason =
-      at && !sent
-        ? this.driver.continuity.reasonUnavailable(
-            world,
-            group,
-            request,
-            this.driver.history.last,
-            this.lens(),
-          )
-        : null;
-    button('issue').disabled = this.sending || this.playing() || !!reason || this.driver.seeking;
-    button('keep').disabled = this.sending || this.playing() || this.driver.seeking;
+    button('issue').hidden = button('keep').hidden = !choosing;
+    button('issue').disabled = this.sending || !!reason || this.driver.seeking;
+    button('keep').disabled = this.sending || this.driver.seeking;
     set('run', 'Play to the decision');
-    set('issue', intent.label);
-    const guide = early
-      ? 'The battle will pause just before the review.'
-      : at
-        ? sent
-          ? 'Request queued. Resume to see the reply.'
-          : this.message || reason || 'Give the commander one instruction or leave the choice to them.'
-        : received
-          ? fieldMessage(received)
-          : sent
-            ? 'Waiting for the commander.'
-            : 'You left the decision to the commander.';
+    set('issue', again ? 'Ask again' : 'revisit' in plan ? 'Ask for cover' : fieldRequest[request].label);
+    set('keep', again ? 'Leave it to them' : 'Let them decide');
+    let guide: string;
+    if (early) guide = 'The battle will pause just before the review.';
+    else if (choosing && (this.message || reason)) guide = this.message || reason!;
+    else if ((repeated && !second) || (sent && !first))
+      guide = this.playing() ? 'Waiting for the commander.' : 'Request queued. Resume to see the reply.';
+    else if (reply) guide = describeReply(world, 0, reply);
+    else if (canAsk) guide = 'Give the commander one instruction or leave the choice to them.';
+    else guide = 'You left the decision to the commander.';
     set('reply', guide);
   }
   finish(world: BattleSimulation) {
     if (!this.key || this.battle !== world) return;
-    const m = world.mission!,
-      data = fieldGames[this.key];
-    const receipt = m.current.fieldOrders?.find(
-      (r) =>
-        r.tick === data.review && r.request === data.request && world.formations[r.unit]?.id === data.group,
-    );
-    const name =
-      m.spec.orders.length === 0
-        ? 'Delegated'
-        : m.spec.orders.length === 1 && receipt?.status === 'accepted'
-          ? fieldRequest[data.request].label
-          : 'Other orders';
-    const formation = world.formations.find((f) => f.id === data.group)!;
-    const score = controlPoints(m.current.score.controlTicks!).join('–');
+    const { first, second, unit: formation, plan } = fieldStep(world, this.key);
+    const orders = world.mission!.spec.orders;
+    let name = 'Other orders';
+    if (!orders.length) name = 'Delegated';
+    else if (orders.length === 1 && first?.status === 'accepted') name = fieldRequest[plan.request].label;
+    else if (orders.length === 1 && first?.status === 'refused') name = 'Declined once';
+    else if (orders.length === 2 && first?.status === 'refused' && second?.status === 'accepted')
+      name = 'Asked again';
+    const score = controlPoints(world.mission!.current.score.controlTicks!).join('–');
     this.runs.set(
       name,
       score +

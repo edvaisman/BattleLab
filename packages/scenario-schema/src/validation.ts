@@ -109,9 +109,15 @@ function option<const T extends string>(
   return allowed[0];
 }
 
+const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/;
+
 function asString(v: unknown, maxLen: number, path: string, errors: string[]): string {
   if (typeof v !== 'string' || v.trim().length === 0) {
     errors.push(`"${path}" must be a non-empty string`);
+    return '';
+  }
+  if (CONTROL_CHAR_RE.test(v)) {
+    errors.push(`"${path}" must not contain control characters`);
     return '';
   }
   if (v.length > maxLen) {

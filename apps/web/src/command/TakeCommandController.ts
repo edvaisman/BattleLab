@@ -10,7 +10,8 @@ import {
   type ScenarioV1,
 } from '@battlelab/scenario-schema';
 import { MatchContinuityAdapter, MAX_RETAINED_BRANCHES } from '../continuity/index.js';
-import { fieldMessage, type BattleSimulation } from '@battlelab/simulation-core';
+import { describeReply } from './fieldReply.js';
+import type { BattleSimulation } from '@battlelab/simulation-core';
 
 export type PlayControlMode = 'watch' | 'play-0' | 'play-1';
 
@@ -374,7 +375,7 @@ export class TakeCommandController {
         if (received) {
           rec.status = received.status==='accepted'?'achieved':received.status==='superseded'?'superseded':'rejected';
           rec.resolvedTick = review;
-          rec.reason = fieldMessage(received);
+          rec.reason = describeReply(sim, f.armyId, received);
         } else if (sim.tick>=review || sim.winnerArmyId>=0) {
           rec.status = 'rejected';
           rec.resolvedTick = sim.tick;

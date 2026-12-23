@@ -27,7 +27,8 @@ import {
   type ScenarioV1,
   type SimulationAssumptions,
 } from '@battlelab/scenario-schema';
-import { BattlefieldTerrain, SurfaceType } from '@battlelab/terrain';
+import { BattlefieldTerrain, SurfaceType, type TerrainCollisionResult } from '@battlelab/terrain';
+import { checkSnapshotShape } from './snapshotShape.js';
 import { placementSlots, resolveDeployment, spawnOrder, SpawnRoll, type Deployment } from './deployment.js';
 import { copyOrders, nextOrder, type OrderHistory } from './command.js';
 import { normalizeAngle, stepAngleToward } from './formationMath.js';
@@ -129,6 +130,7 @@ export class BattleSimulation {
   private formationScratchStamina: Float64Array;
   private formationScratchSlotErr: Float64Array;
   private readonly occupant: Int32Array;
+  private readonly obstacleScratch: TerrainCollisionResult = { x: 0, z: 0, hitObstacle: false };
 
   private readonly checkpointBytes: number[] = [];
   private retainedBytes = 0;
@@ -435,6 +437,7 @@ export class BattleSimulation {
   }
 
   step(dt = FIXED_DT, recordSnapshots = true): void {
+    if (!Number.isFinite(dt) || dt <= 0) throw new RangeError('Simulation step must be finite and positive');
     if (this.mission && dt !== FIXED_DT) throw new RangeError('V3 uses fixed ticks');
     if (this.mission && this.winnerArmyId >= 0) return;
     if (recordSnapshots && this.recordHistory && this.tick < this.latestTick) {
@@ -1367,7 +1370,15 @@ export class BattleSimulation {
       }
       const nextX = x + vx * blend + corrX * gain;
       const nextZ = z + vz * blend + corrZ * gain;
-      const resolved = this.terrain.resolveObstacles(nextX, nextZ, radius, z, x, !!company);
+      const resolved = this.terrain.resolveObstaclesInto(
+        nextX,
+        nextZ,
+        radius,
+        z,
+        x,
+        !!company,
+        this.obstacleScratch,
+      );
       const nextY = this.terrain.getHeight(resolved.x, resolved.z);
 
       kinA[i4] = resolved.x;
@@ -2310,18 +2321,15 @@ export class BattleSimulation {
   }
 
   restoreSnapshot(snap: SimSnapshot): void {
-    if (this.mission) {
-      if (!snap.mission || !snap.missionFlags || snap.missionFlags.length !== this.agentCount)
-        throw new Error('Missing mission state');
-      this.mission.restore(snap.mission, snap.missionFlags);
-    }
-    if (this.convoy) {
-      if (!snap.convoy) throw new Error('Missing convoy state');
-      this.convoy.restore(snap.convoy);
-    }
-    this.v4Movement = snap.v4Movement ? cloneV4MovementState(snap.v4Movement) : undefined;
+    checkSnapshotShape(this, snap);
+    const orders: OrderHistory = snap.orders ? copyOrders(snap.orders) : [[], []];
+    const traffic = snap.v4Movement ? cloneV4MovementState(snap.v4Movement) : undefined;
+    const convoy = snap.convoy && structuredClone(snap.convoy);
+    if (this.mission) this.mission.restore(snap.mission!, snap.missionFlags!);
+    if (this.convoy) this.convoy.current = convoy!;
+    this.v4Movement = traffic;
     Object.assign(this.assumptions, snap.assumptions);
-    this.orders = snap.orders ? copyOrders(snap.orders) : [[], []];
+    this.orders = orders;
     this.tick = snap.tick;
     this.time = snap.time;
     this.rng.setState(snap.rngState);

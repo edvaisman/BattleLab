@@ -381,6 +381,9 @@ export function acceptsFieldRequests(m: Mission, side: ArmyId) {
   return m.engine === 'command-v1' && m.commandRules === FIELD_RULES && m.scoring === 'cumulative' &&
     !m.convoyMission && (isProfile(mode) || isNeonTeam(mode) || mode === 'neural-v2' || mode === 'command-rules');
 }
+/** Ordinary field reassignment waits for twenty seconds from the last
+ * assignment. The initial deployment and incoming transfers are exceptions. */
+export const FIELD_ASSIGNMENT_TICKS = 400;
 /** The command system has one review five seconds after the previous one. */
 export function requestReview(deliveredTick: number) {
   return 20 + 100 * Math.ceil((deliveredTick - 20) / 100);

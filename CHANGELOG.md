@@ -2,6 +2,16 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 private playtest · A second request
+
+- Play a [fourth field decision](benchmarks/v3/neon/decisions.md#a-second-request). When the center commander declines, decide whether to ask again. Compare scores and the remaining spears. Both requests are ordinary recorded player orders.
+- Explain recent orders, existing cover and new assignments in the Command panel and decision guide from the player's own command records. Avoid attributing an old refusal to a later review.
+
+## V4 recovery checks
+
+- Verify the shape and contents of simulation buffers before restoring a saved battle. Reject corrupt formation data, impossible time steps and control characters in setup names and identifiers.
+- Reuse collision result storage for each simulation while preserving the original movement calculations.
+
 ## V4 experiments · Handing command back
 
 - Compare the [Commander School model](benchmarks/v3/neon/school.md) with the live team and scripted officers after a real player hold.

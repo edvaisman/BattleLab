@@ -59,7 +59,13 @@ async function run(browser, kind) {
   p.setDefaultTimeout(120000);
   try {
     if (requested.has('--call-only') || requested.has('--call')) {
-      const key = requested.has('--wing') ? 'wing' : requested.has('--link') ? 'link' : 'edge';
+      const key = requested.has('--wait')
+        ? 'wait'
+        : requested.has('--wing')
+          ? 'wing'
+          : requested.has('--link')
+            ? 'link'
+            : 'edge';
       const expected =
         key === 'edge'
           ? [520, 'side0_3', 'ask-near']
@@ -104,18 +110,43 @@ async function run(browser, kind) {
       await p.waitForSelector('#decision-panel', { state: 'hidden' });
       await p.selectOption('#live-map-lens', '0');
       await ready('#decision-issue:not(:disabled)');
-      await click('#decision-issue');
-      await p.waitForFunction(() => /queued/i.test(document.querySelector('#decision-reply')?.textContent));
-      await click('#live-map-play');
+      const sendRequest = async () => {
+        await click('#decision-issue');
+        await p.waitForFunction(() => /queued/i.test(document.querySelector('#decision-reply')?.textContent));
+        await click('#live-map-play');
+      };
+      const refusal = async () => {
+        await p.waitForFunction(() =>
+          /Declined.*1:01/.test(document.querySelector('#decision-reply')?.textContent),
+        );
+        await ready('#decision-issue:not(:disabled)');
+        assert.equal(await p.textContent('#live-map-play'), 'Resume');
+        assert.equal(await p.textContent('#decision-issue'), 'Ask again');
+        await fits('#decision-panel');
+        await shot('declined');
+      };
+      await sendRequest();
+      if (key === 'wait') {
+        await refusal();
+        // The player still controls the second request.
+        await p.selectOption('#live-map-lens', '1');
+        await p.waitForSelector('#decision-panel', { state: 'hidden' });
+        await p.selectOption('#live-map-lens', '0');
+        await ready('#decision-issue:not(:disabled)');
+        await sendRequest();
+      }
       await p.waitForFunction(() =>
         /Accepted for this review/.test(document.querySelector('#decision-reply')?.textContent),
       );
       await shot('confirmed');
       if (requested.has('--compare-call')) {
-        assert.equal(key, 'edge');
+        assert(['edge', 'wait'].includes(key));
         p.setDefaultTimeout(240000);
         await ready('#decision-retry');
-        assert.match(await p.textContent('#decision-results'), /460–386/);
+        assert.match(
+          await p.textContent('#decision-results'),
+          key === 'wait' ? /Asked again · 460–400/ : /460–386/,
+        );
         await shot('result');
         // Inspect a settled 3D view after returning from the command map.
         if (dir) {
@@ -126,11 +157,17 @@ async function run(browser, kind) {
         }
         await click('#decision-retry');
         await planned();
+        if (key === 'wait') {
+          await sendRequest();
+          await refusal();
+        }
         await click('#decision-keep');
         await ready('#decision-retry');
         assert.match(
           await p.textContent('#decision-results'),
-          /460–386[\s\S]*124 of 200 left[\s\S]*Delegated · 309–460[\s\S]*48 of 200 left/,
+          key === 'wait'
+            ? /Asked again · 460–400[\s\S]*Declined once · 457–460/
+            : /460–386[\s\S]*124 of 200 left[\s\S]*Delegated · 309–460[\s\S]*48 of 200 left/,
         );
         await fits('#victory-banner');
         await shot('compared');
@@ -141,7 +178,15 @@ async function run(browser, kind) {
         await click('[data-page=replay]');
         await click('#m-export');
         const saved = JSON.parse(await p.inputValue('#m-payload'));
-        assert.deepEqual(saved.mission.orders, [{ tick, group, order }]);
+        assert.deepEqual(
+          saved.mission.orders,
+          key === 'wait'
+            ? [
+                { tick, group, order },
+                { tick: tick + 1, group, order },
+              ]
+            : [{ tick, group, order }],
+        );
       }
       console.log(
         kind,

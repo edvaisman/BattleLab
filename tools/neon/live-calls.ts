@@ -143,6 +143,7 @@ function play(key: FieldGameId) {
     replay: summary(replay).digest,
   };
 }
-for (const key of Object.keys(fieldGames) as FieldGameId[])
+// The second-request exercise is replayed separately in second-request.ts.
+for (const key of ['edge', 'link', 'wing'] as const)
   if (process.argv.length === 2 || process.argv.slice(2).includes(key))
     console.log(JSON.stringify(play(key)));

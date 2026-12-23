@@ -717,6 +717,23 @@ export class BattlefieldTerrain {
     prevX = x,
     continuous = false,
   ): TerrainCollisionResult {
+    return this.resolveObstaclesInto(x, z, radius, prevZ, prevX, continuous, {
+      x: 0,
+      z: 0,
+      hitObstacle: false,
+    });
+  }
+
+  /** Allocation-free variant of resolveObstacles for hot simulation loops. */
+  resolveObstaclesInto(
+    x: number,
+    z: number,
+    radius: number,
+    prevZ: number,
+    prevX: number,
+    continuous: boolean,
+    out: TerrainCollisionResult,
+  ): TerrainCollisionResult {
     const margin = 8 + radius;
     let nx = Math.max(-this.halfW + margin, Math.min(this.halfW - margin, x));
     let nz = Math.max(-this.halfD + margin, Math.min(this.halfD - margin, z));
@@ -787,7 +804,10 @@ export class BattlefieldTerrain {
       }
     }
 
-    return { x: nx, z: nz, hitObstacle };
+    out.x = nx;
+    out.z = nz;
+    out.hitObstacle = hitObstacle;
+    return out;
   }
 
   cloneFortificationHp(): Float64Array {

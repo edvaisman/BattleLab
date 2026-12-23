@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## A second request · 23 December 2026
+
+Start at [the refusal exercise](benchmarks/v3/neon/decisions.md#a-second-request) on `?fieldcall=wait`. The center declines at 0:56. Only a second player action can request the new archer placement for 1:01. The saved tape contains ticks 1120 and 1121. Check with `node --import tsx tools/neon/second-request.ts` and `node tools/neon/smoke.mjs --call-only --wait --compare-call --chromium`. Do not retry automatically. In the 16 new center trials one win was gained and two were lost after further requests. This exercise is a selected example from those trials.
+
+## Interrupted battles · 23 December 2026
+
+Neon Build II delivery 21 supplied the [adversarial checks](tools/v4-s2-l13/redteam_audit.ts). The integration also [tries 23 corruptions of an older save](tests/v4-snapshot-integrity.test.ts) while a more recent convoy is live, checks its digest after each rejection and replays the undamaged save. Snapshot storage checks apply to timeline restore. Continue using resumeMission for an external mission checkpoint and its separate command, convoy and traffic validations. Collision storage now belongs to each world. Keep the original distance arithmetic for replay compatibility.
+
 ## Command handback and withdrawal tests · 23 December 2026
 
 [Commander School](benchmarks/v3/neon/school.md) reproduced all 24 supplied games. In 112 fresh pairs every released group returned to command at the next review, yet only 37 were at their post as their side led, down from 52. Retain the default. [The 16 declined center requests](benchmarks/v3/neon/decisions.md#the-missing-center-order) divide into ten recent assignments and six cases where only the archers were available under protection orders. Let the player decide whether to ask again. On [six more convoy starts](benchmarks/v3/neon/crossing.md#six-more-grand-convoys), signal timing helped in both directions but neither saved 68702103.
