@@ -17,6 +17,7 @@ const widths = args
 const site = await preview({
   configFile: false,
   root: 'apps/web',
+  build: { outDir: process.env.V3_CHECK_DIST ?? 'dist' },
   base: '/BattleLab/',
   preview: { host: '127.0.0.1', port: 0 },
 });
@@ -63,7 +64,7 @@ async function run(browser, name) {
     const overflow = await page.evaluate(() =>
       [
         ...document.querySelectorAll(
-          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow',
+          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow,.change-order,.reply-lab,.probe',
         ),
       ]
         .filter((e) => e.clientWidth > 0 && e.scrollWidth - e.clientWidth > 1)
@@ -86,7 +87,109 @@ async function run(browser, name) {
     await page.setViewportSize(initial);
     console.log(name, label, Date.now() - start, 'ms');
   };
+  const experiment = async (alt = false) => {
+    const stamp = alt ? '1:06' : '1:11';
+    await select('#test-decision');
+    await visible('dialog[open] #which-option');
+    assert.match(await page.textContent('#replacement'), /Protect/);
+    assert.match(await page.textContent('#replacement'), /Keep orders/);
+    assert.match(await page.textContent('#replacement'), alt ? /Right Spears/ : /Left Wardens/);
+    await select('details.information>summary');
+    await visible('.information .probe');
+    assert.match(await page.textContent('.information'), /Without the sighting/);
+    await layouts('decision');
+    const choices = await page.locator('#which-turn option').allTextContents();
+    const later = choices.findIndex((x) => x.includes('You') && x.includes('Previous'));
+    assert(later >= 0);
+    await page.selectOption('#which-turn', String(later));
+    await select('details.information>summary');
+    assert.match(await page.textContent('.information'), /commanders’ memories/);
+    const alternatives = await page.locator('#which-option option').allTextContents();
+    assert(alternatives.length > 1);
+    if (!alt) {
+      const spread = alternatives.findIndex((x) => x.includes('Spread out'));
+      assert(spread >= 0);
+      await page.selectOption('#which-option', String((spread + 1) % alternatives.length));
+      const center = 'details[data-memory="1"]';
+      await select(center + ' > summary');
+      const matching = center + ' button[data-act="match"]';
+      await visible(matching);
+      assert.match(await page.textContent(matching), /Spread out/);
+      await page.locator(matching).scrollIntoViewIfNeeded();
+      await layouts('center');
+      await select(matching);
+      assert.equal(await page.inputValue('#which-option'), String(spread));
+      assert.equal(await page.locator('.information[open]').count(), 0);
+      assert.match(await page.textContent('#replacement'), /Reserve Spears/);
+      assert.match(await page.textContent('#replacement'), /10\.0/);
+    }
+    await layouts('memory');
+    await page.selectOption('#which-turn', '0');
+    await select('#run-test');
+    await visible('#battle:not([hidden]) #restore-pair');
+    assert((await page.textContent('#mapclock')).includes(stamp));
+    assert.match(await page.textContent('#attempt-0'), alt ? /120–80/ : /120–92/);
+    assert.match(await page.textContent('#attempt-1'), alt ? /87–120/ : /120–100/);
+    assert.match(await page.textContent('.testing'), alt ? /301 fewer casualties/ : /63 fewer casualties/);
+    assert(await page.locator('#undo').isDisabled());
+    await select('.follow');
+    assert.match(await page.textContent('#mapclock'), alt ? /1:36/ : /1:31/);
+    await select('#switch-attempt');
+    assert.match(await page.textContent('#legend'), /Original/);
+    await select('#attempt-0');
+    await layouts('test');
+    const [dl] = await Promise.all([page.waitForEvent('download'), select('#share')]);
+    const log = await readFile(await dl.path(), 'utf8');
+    assert.match(log, /Replay of one decision/);
+    assert.match(log, /Keep orders/);
+    assert(log.includes(stamp));
+    await select('#restore-pair');
+    await visible('#battle:not([hidden]) #test-decision');
+    assert.equal(await page.locator('#restore-pair').count(), 0);
+    assert.match(await page.textContent('#attempt-0'), /0–120/);
+    assert.match(await page.textContent('#attempt-1'), alt ? /87–120/ : /120–100/);
+    assert(!(await page.locator('#undo').isDisabled()));
+    if (!alt) {
+      await select('#test-decision');
+      await page.selectOption('#which-turn', String(later));
+      await select('details.information>summary');
+      await select('details[data-memory="1"] > summary');
+      await select('details[data-memory="1"] button[data-act="match"]');
+      await select('#run-test');
+      await visible('#battle:not([hidden]) #restore-pair');
+      assert.match(await page.textContent('#mapclock'), /1:16/);
+      assert.match(await page.textContent('#attempt-0'), /120–111/);
+      assert.match(await page.textContent('#attempt-1'), /120–100/);
+      assert.match(await page.textContent('.testing'), /Spread out/);
+      assert.match(await page.textContent('.testing'), /63 fewer casualties/);
+      await select('#restore-pair');
+      await visible('#battle:not([hidden]) #test-decision');
+    }
+    await checked();
+  };
   try {
+    if (args.includes('--balanced')) {
+      await page.goto(
+        base + 'desk.html?field=v3_contested_ridge&side=0&start=920&seed=19000000&rival=balanced-v1',
+      );
+      await visible('#battle:not([hidden]) #army-4[aria-pressed=true]');
+      await select('#army-5');
+      await visible('#army-5[aria-pressed=true]');
+      await page.selectOption('#advance', 'end');
+      await select('#send');
+      await visible('#battle:not([hidden]) #base');
+      assert.match(await page.textContent('.scores'), /1,043 casualties/);
+      await select('#base');
+      await visible('#battle:not([hidden]) #test-decision');
+      await experiment(true);
+      await select('#new');
+      await select('[data-act="balanced"]');
+      await visible('#battle:not([hidden]) #army-4[aria-pressed=true]');
+      assert.match(page.url(), /rival=balanced-v1/);
+      assert.equal(await page.locator('.reply-lab,.testing,.attempt').count(), 0);
+      console.log(name, 'balanced passed');
+      return;
+    }
     if (quick || peek) await page.goto(base + 'desk.html');
     else {
       await page.goto(base + '?setup');
@@ -99,7 +202,10 @@ async function run(browser, name) {
     assert.equal(await page.locator('#options-army button').count(), 6);
     assert.equal(await page.locator('.tabs button').count(), 3);
     assert.equal(await page.locator('#transport').isVisible(), false);
-    assert.equal(await page.evaluate(() => !!document.querySelector('.scores,.attempt,.pairOrders')), false);
+    assert.equal(
+      await page.evaluate(() => !!document.querySelector('.scores,.attempt,.pairOrders,.reply-lab,.testing')),
+      false,
+    );
     assert(
       await page.evaluate(() => {
         const cv = document.querySelector('canvas');
@@ -194,15 +300,17 @@ async function run(browser, name) {
       assert.match(text, /Left Wardens/);
       assert.match(text, /Previous/);
       assert.match(text, /Latest/);
+      await experiment();
       await select('#another');
       await visible('#battle:not([hidden]) #army-4[aria-pressed=true]');
-      assert.equal(await page.locator('.attempt,.pairOrders').count(), 0);
+      assert.equal(await page.locator('.attempt,.pairOrders,.testing,#test-decision,.reply-lab').count(), 0);
       assert.equal(await page.locator('#transport').isVisible(), false);
       assert.equal(await page.locator('#inspect option').count(), 11);
     }
     await select('#new');
     await visible('#options[open]');
     await checked();
+    assert(await page.isVisible('[data-act="balanced"]'));
     await page.selectOption('[name=field]', 'v3_mixed_crossing');
     await page.selectOption('[name=side]', '1');
     await page.selectOption('[name=start]', '20');
@@ -240,7 +348,9 @@ try {
       ...(executablePath ? { executablePath } : {}),
       args:
         engine === chromium
-          ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+          ? args.includes('--software-raster')
+            ? ['--disable-gpu', '--disable-accelerated-2d-canvas']
+            : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
           : [],
     });
     try {

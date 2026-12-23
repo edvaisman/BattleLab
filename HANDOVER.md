@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## Test a reply · 23 December 2026
+
+[Field command](https://battlelab-v3-playtest.edvaisman.chatgpt.site/desk.html) now has a second experiment after both battles finish. [Reproduction steps and checks](tools/field-lessons/desk/replies.md) include the two Ridge cases from Gemini Neon Team 3. Replace one General or commander vote from the actual menu and run both armies to the official ending. Undo and the original pair remain available. Test a report or a commander’s memory separately on a copy of one review.
+
+In **Ridge vs Balanced** choose **Reinforce right**, **Finish battle**, then **Compare with trained plan**. In **Test a reply** keep the original orders at 1:06. Removing two opposing brace assignments together turns a defeat into a victory. In the Daring example, changing the cavalry order at 1:11 leaves your 1:16 order unchanged. These hand-picked examples illustrate a test of cause and effect. Neither is a promotion result. No changes to combat, policy weights, normal play or saves.
+
 ## Take command at a real review · 22 December 2026
 
 Open **Take command of 1,500 troops** in the owner build, or use `desk.html`. At 0:46 choose **Reinforce right**, leave the three commander plans intact, select **Finish battle** and send. Compare with the trained plan. Try the same approach against Balanced. [How to play and verify](tools/field-lessons/desk/README.md).

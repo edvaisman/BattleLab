@@ -1447,3 +1447,113 @@ progress {
   margin-left: auto;
   padding-block: 1px;
 }
+
+/* A separate experiment after both endings. */
+.reply-lab select {
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+#contents .reply-lab .quiet {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 8px 0 14px;
+}
+#replacement {
+  margin: 12px 0;
+  border-left: 2px solid var(--gold);
+  padding: 10px 14px;
+  background: #0e211f;
+}
+#replacement .swap {
+  margin-bottom: 8px;
+}
+.change-order {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  margin-block: 5px;
+  font-size: 14px;
+}
+.change-order small,
+.change-order div span {
+  display: block;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.change-order small {
+  color: var(--muted);
+}
+.change-order div span {
+  color: #c3e6d4;
+}
+#run-test {
+  width: 100%;
+  min-height: 46px;
+}
+.swap small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+.information {
+  margin-block: 8px 14px;
+  padding-block: 10px;
+  border-block: 1px solid var(--edge);
+}
+.information button {
+  padding: 9px;
+  margin-bottom: 8px;
+  width: 100%;
+  font-size: 14px;
+}
+.information summary {
+  font-weight: 600;
+}
+#contents .information p {
+  margin: 7px 0;
+  font-size: 13px;
+}
+.information .probe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: 500;
+  border-top: 1px solid var(--line);
+}
+.probe em {
+  font-style: normal;
+  color: var(--muted);
+  flex-shrink: 0;
+  font-size: 12px;
+}
+summary.probe em {
+  color: var(--gold);
+}
+summary.probe em::after {
+  content: ' +';
+}
+details[open] > summary.probe em::after {
+  content: ' −';
+}
+.testing .decision-line {
+  color: var(--ivory);
+  font-weight: 620;
+}
+.testing .follow {
+  width: 100%;
+  padding: 10px 11px;
+  text-align: left;
+  font-size: 14px;
+}
+.testing .follow b {
+  color: var(--gold);
+  padding-right: 6px;
+}
+#options > .top {
+  z-index: 1;
+}

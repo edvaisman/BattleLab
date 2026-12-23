@@ -6,6 +6,8 @@ In the private playtest choose **Take command of 1,500 troops**. Direct entry is
 
 Undo remembers four reviews in this visit. A new battle, reload or leaving the page clears the exercise. Copy setup link includes the field, side, seed, entry time and opponent only. There are no autosaves, messages to a server or writes to normal playtest slots. Long continuations may take time on a phone. The worker can be interrupted by starting a new battle.
 
+After the two endings, [test a reply](replies.md) by changing a single later choice. Try withholding the orders for the two spear formations at 1:06, or see what one commander’s memory did at 1:16.
+
 ## A reproducible pair
 
 On Contested Ridge, seed 19000000, take Vermilion against Daring at 0:46. Right Outriders reported pressure at 0:43, delivered at 0:44. Their sighting at 0:43.85 reached headquarters at 0:45. Neither signal is a live enemy position.

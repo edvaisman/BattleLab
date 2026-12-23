@@ -1,3 +1,4 @@
+import { description, trialReport } from './reply-panel.js';
 import type { State } from './engine.js';
 import type { Replay, Comparison, Work } from './comparison.js';
 import { exact, sides, time, front } from './rules.js';
@@ -62,7 +63,9 @@ function evidence(m: Replay, tick: number, side: number) {
     '</p>'
   );
 }
-function changes(m: Replay, c: Comparison, army: number) {
+function changes(m: Replay, c: Comparison, army: number, test = false) {
+  const current = test ? 'Test' : 'Latest attempt',
+    earlier = test ? 'Original' : 'Previous attempt';
   const events = [
     [c.own?.tick, 'Your accepted orders'],
     [c.motion, 'Formation positions'],
@@ -88,16 +91,16 @@ function changes(m: Replay, c: Comparison, army: number) {
      const side = key === 'rival' ? 1 - army : army;
      if (!event) return '<p>' + name + ' stayed the same through the shared time.</p>';
      return `<details ${key === 'rival' ? 'open' : ''}><summary>${name} at ${time(event.tick)}</summary>
- <div class="pairOrders"><b>Latest attempt</b>${evidence(m, event.tick, side)}${orders(m, event.now)}<b>Previous attempt</b>${evidence(c.previous, event.tick, side)}${orders(c.previous, event.then)}</div></details>`;
+ <div class="pairOrders"><b>${current}</b>${evidence(m, event.tick, side)}${orders(m, event.now)}<b>${earlier}</b>${evidence(c.previous, event.tick, side)}${orders(c.previous, event.then)}</div></details>`;
    })
    .join('')}
  </section>`;
 }
-function line(m: Replay, side: number, previous: boolean) {
+function line(m: Replay, side: number, previous: boolean, test = false) {
   const r = m.result;
   return `<button class="attempt" type="button" data-act="movie" id="attempt-${+previous}" aria-pressed="${!previous}" data-id="${+previous}">
- <span class="which">${previous ? 'Previous' : 'Latest'} · ${m.auto ? 'Trained plan' : 'Your plan'}</span>
- <b>${title(m.directive, m.focus)}</b><span>${status(r.winner, side)} · ${points(r.own)}–${points(r.other)}</span><small>${number(r.losses)} casualties<br>${number(r.withdrawn)} withdrew</small></button>`;
+ <span class="which">${test ? (previous ? 'Original' : 'Test') : (previous ? 'Previous' : 'Latest') + ' · ' + (m.auto ? 'Trained plan' : 'Your plan')}</span>
+ ${test ? '' : '<b>' + title(m.directive, m.focus) + '</b>'}<span>${status(r.winner, side)} · ${points(r.own)}–${points(r.other)}</span><small>${number(r.losses)} casualties<br>${number(r.withdrawn)} withdrew</small></button>`;
 }
 export function finalPanel(s: State) {
   const r = s.end!,
@@ -106,8 +109,20 @@ export function finalPanel(s: State) {
     c = s.comparison;
   if (!m)
     return '<div class="brief"><h2>Battle complete</h2><p>There were no more decisions for your command. Try an earlier start.</p><button data-act="new" class="gold">New battle</button></div>';
+  if (s.trial && c) {
+    return `<div class="brief results testing">
+     <div class="top"><span class="kicker">Changed decision</span><span>${exact(s.trial.moment.tick)}</span></div>
+     <h2>Testing one reply</h2>
+     <p class="decision-line">${description(s.trial)}</p>
+     <p class="muted">Both battles start with ${title(m.directive, m.focus)} at ${exact(m.frames[0].tick)}. Only the choice at ${exact(s.trial.moment.tick)} was overridden.</p>
+     <div class="attempts">${line(m, side, false, true)}${line(c.previous, side, true, true)}</div>
+     ${trialReport(s)}
+     ${changes(m, c, side, true)}
+     <button data-act="share" class="text" id="share">Save test notes ↓</button></div>`;
+  }
   const changed = c ? r.losses - c.previous.result.losses : 0;
-  const actions = `<div class="actions"><button type="button" class="gold" data-act="undo" id="another">Try another order</button>
+  const actions = `<div class="actions">${s.moments?.length ? '<button id="test-decision" type="button" class="gold" data-act="test-decision">Test a reply →</button>' : ''}
+ <button type="button" ${s.moments?.length ? '' : 'class="gold"'} data-act="undo" id="another">Try another order</button>
  ${!m.auto && !c?.previous.auto ? '<button type="button" data-act="baseline" id="base">Compare with trained plan</button>' : ''}
  </div>`;
   return `<div class="brief results"><div class="top"><span class="kicker">Decision · ${time(m.frames[0].tick)}</span><span>${exact(r.tick)} finish</span></div>
@@ -115,7 +130,7 @@ export function finalPanel(s: State) {
    c
      ? `<h2>Two attempts</h2><div class="attempts">${line(m, side, false)}${line(c.previous, side, true)}</div>
  <p>${changed ? 'Your latest plan resulted in ' + number(Math.abs(changed)) + (changed > 0 ? ' more' : ' fewer') + ' casualties.' : 'Both plans had the same casualty count.'} Select either attempt to see its replay. The map keeps the same time where possible.</p>
- ${actions}${changes(m, c, side)}`
+ ${s.moments?.length ? '<p class="muted">Revisit a later decision by either army. Test one different order and keep both original attempts.</p>' : ''}${actions}${changes(m, c, side)}`
      : `
  <h2>${title(m.directive, m.focus)}</h2>
  <p>${m.auto ? 'You delegated this decision to the trained team.' : 'You changed the plan for this decision.'} The trained team made all later decisions.</p>
@@ -134,7 +149,7 @@ export function transport(m: Replay) {
 export function movieReport(s: State, m: Replay) {
   const a = m.result,
     own = s.setup.side;
-  return `<p>${m === s.movie ? 'Latest' : 'Previous'} · ${title(m.directive, m.focus)} · ${status(a.winner, own)} at ${exact(a.tick)}</p>${s.comparison ? '<button id="switch-attempt" class="text" data-act="toggle-attempt">Switch attempt →</button>' : ''}
+  return `<p>${s.trial ? (m === s.movie ? 'Test' : 'Original') : m === s.movie ? 'Latest' : 'Previous'} · ${title(m.directive, m.focus)} · ${status(a.winner, own)} at ${exact(a.tick)}</p>${s.comparison ? '<button id="switch-attempt" class="text" data-act="toggle-attempt">' + (s.trial ? (m === s.movie ? 'Show original →' : 'Show test →') : 'Switch attempt →') + '</button>' : ''}
  <p>${front.map((slot, i) => slot + ' · ' + tactic(m.tactics[i])).join(' &nbsp; / &nbsp; ')}</p>`;
 }
 export function inspectMovie(m: Replay, i: number, selected: number) {
@@ -176,10 +191,11 @@ export function notes(s: State) {
     'BattleLab · Field command',
     JSON.stringify(s.setup),
     'Scores are whole seconds. One second is 20 simulation ticks.',
+    ...(s.trial ? ['Replay of one decision', description(s.trial), 'All later decisions are free.'] : []),
   ];
   for (const [which, m] of [
-    ['Latest', s.movie],
-    ['Previous', s.comparison?.previous],
+    [s.trial ? 'Test' : 'Latest', s.movie],
+    [s.trial ? 'Original' : 'Previous', s.comparison?.previous],
   ] as const) {
     if (!m) continue;
     const r = m.result;
@@ -198,7 +214,11 @@ export function notes(s: State) {
         r.losses +
         ' own losses, ' +
         r.otherLosses +
-        ' rival losses',
+        ' rival losses, ' +
+        r.withdrawn +
+        ' withdrew on our side, ' +
+        r.otherWithdrawn +
+        ' on the other side',
     );
     for (const t of m.orders[s.setup.side]) {
       for (const side of [s.setup.side, 1 - s.setup.side]) {

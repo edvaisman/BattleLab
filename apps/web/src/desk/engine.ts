@@ -11,7 +11,8 @@ import { check, valid, type Duration, type Setup } from './rules.js';
 import { draft, recommendation, type Picks } from './plans.js';
 import { accepted, finish, follow, picture, review, type Debrief, type Ending } from './report.js';
 
-import { RecordGame, compare, type Comparison, type Replay } from './comparison.js';
+import { RecordGame, compare, type Comparison, type Replay, type Complete } from './comparison.js';
+import { confirm, investigate, selected, type Trial, type Selection, type Moment } from './reconsider.js';
 
 type Snapshot = ReturnType<BattleSimulation['captureSnapshot']>;
 type Stop = {
@@ -21,6 +22,8 @@ type Stop = {
   previous?: Debrief;
   attempt?: ReturnType<RecordGame['close']>;
 };
+type Playback = { movie: Replay; comparison?: Comparison; moments?: Moment[]; trial?: Trial };
+type Fork = { from: Stop; test: Trial };
 type Progress = (tick: number, from: number, target: number) => void;
 const isReview = (tick: number) => tick % 100 === 20;
 
@@ -46,7 +49,12 @@ export class Exercise {
   private readonly names: string[];
   private readonly types: string[];
   private record?: RecordGame;
-  private completed?: { movie: Replay; comparison?: Comparison };
+  private completed?: Playback;
+  // Complete histories and pre-review inputs stay here. The main thread
+  // only sees evidence for completed attempts, never a reusable board.
+  private sources?: { now: Complete; then?: Complete };
+  private replaying?: Playback;
+  private changed = 0;
   private stop?: Stop;
   private prior: Stop[] = [];
   private last?: Debrief;
@@ -58,6 +66,7 @@ export class Exercise {
   constructor(
     s: Setup,
     private readonly progress?: Progress,
+    private readonly fork?: Fork,
   ) {
     this.setup = valid(s);
     const game = field(this.setup);
@@ -69,16 +78,40 @@ export class Exercise {
     const policy: Council = {
       fingerprint: 'command-desk-v1',
       pick: (...args) => {
-        const [b] = args;
-        this.record?.consult(b);
-        if (b.v.side !== this.setup.side) return enemy.pick(...args);
+        const [b, slot] = args;
         check(b.v.vision === 'fair-reports' && b.fieldRevision === FIELD_RULES);
-        if (this.capture) this.request ??= b;
-        return recommendation(args, this.active ?? auto).pick;
+        this.record?.consult(b, this.w.mission!.current.generalDecision!.sides[b.v.side].chain);
+        const ours = b.v.side === this.setup.side;
+        if (ours && this.capture) this.request ??= b;
+        const vote = ours ? recommendation(args, this.active ?? auto).pick : enemy.pick(...args);
+        const trial = this.fork?.test;
+        if (
+          !trial ||
+          b.v.tick !== trial.moment.tick ||
+          b.v.side !== trial.moment.side ||
+          slot !== trial.alternative.slot
+        )
+          return vote;
+        const { original, proposed, index } = trial.alternative;
+        const matches = (n: number, option: typeof original) => {
+          const actual = args[4][n];
+          return (
+            actual && actual.id === option.id && ('focus' in actual ? actual.focus : -1) === option.focus
+          );
+        };
+        check(
+          !this.changed && matches(vote.index, original) && matches(index, proposed) && vote.index !== index,
+          'This decision is no longer available.',
+        );
+        this.changed++;
+        return { ...vote, index };
       },
     };
     this.w = new BattleSimulation(game, false, undefined, undefined, policy);
-    this.seek(this.setup.start);
+    if (fork) {
+      this.stop = fork.from;
+      this.w.restoreSnapshot(structuredClone(fork.from.before));
+    } else this.seek(this.setup.start);
   }
 
   private preview() {
@@ -91,14 +124,16 @@ export class Exercise {
 
   state() {
     const w = this.w;
-    const end: Ending | undefined = w.winnerArmyId >= 0 ? finish(w, this.setup.side) : undefined;
+    const showing = this.replaying ?? this.completed;
+    const end: Ending | undefined =
+      w.winnerArmyId >= 0 ? (showing?.movie.result ?? finish(w, this.setup.side)) : undefined;
     return {
       version: this.version,
       setup: { ...this.setup },
-      remainingUndo: this.prior.length,
-      last: this.last,
+      remainingUndo: this.replaying ? 0 : this.prior.length,
+      last: this.replaying?.movie.report ?? this.last,
       retry: !!this.stop?.attempt,
-      ...(end && this.completed ? this.completed : {}),
+      ...(end && showing ? showing : {}),
       end,
       live: !end ? this.preview() : undefined,
     };
@@ -126,12 +161,13 @@ export class Exercise {
   }
 
   undo(version: number) {
-    check(version === this.version && this.prior.length);
+    check(version === this.version && !this.replaying && this.prior.length);
     const saved = this.prior.pop()!;
     this.w.restoreSnapshot(saved.before);
     this.stop = saved;
     this.last = saved.previous;
     this.completed = undefined;
+    this.sources = undefined;
     this.version++;
     return this.state();
   }
@@ -199,7 +235,7 @@ export class Exercise {
     const a = plan.army.options[plan.army.index];
     const before = this.counts(),
       from = this.stop;
-    this.record = new RecordGame(view.tick, this.setup.side);
+    this.record = new RecordGame(view.tick, this.setup.side, from.choices, !this.fork);
     this.active = from.choices;
     try {
       w.step();
@@ -231,13 +267,50 @@ export class Exercise {
     this.seek(advance === 'end' ? Infinity : view.tick + advance);
     if (w.winnerArmyId >= 0) {
       const complete = this.record.close(w, this.names, this.types, plan, this.last);
-      this.completed = {
-        movie: complete.movie,
-        comparison: from.attempt ? compare(complete, from.attempt, this.setup.side) : undefined,
-      };
+      this.sources = { now: complete, then: from.attempt };
+      this.completed = { movie: complete.movie };
+      if (from.attempt) {
+        const comparison = compare(complete, from.attempt, this.setup.side);
+        this.completed.comparison = comparison;
+        this.completed.moments = investigate(complete, from.attempt, comparison, this.setup);
+      }
       from.attempt = complete;
     }
     this.record = undefined;
+    return this.state();
+  }
+
+  // Reuse the exact pre-player review in a separate world. The player's
+  // decision is repeated, then just one later vote may change.
+  testReply(version: number, pick: Selection) {
+    check(version === this.version && !this.replaying && this.completed && this.sources && this.prior.length);
+    const trial = selected(this.completed.moments, pick);
+    const source = trial.moment.previous ? this.sources.then : this.sources.now;
+    const point = this.prior.at(-1)!;
+    check(
+      source && source.movie.report.tick === point.board.v.tick && point.board.v.tick < trial.moment.tick,
+    );
+    const fork = new Exercise(this.setup, this.progress, {
+      from: { before: point.before, board: point.board, choices: new Map(source.choices) },
+      test: trial,
+    });
+    fork.issue(0, 'end');
+    check(fork.changed === 1 && fork.sources);
+    const now = fork.sources.now,
+      comparison = compare(now, source, this.setup.side);
+    confirm(trial, now, source, comparison, this.setup.side);
+    // A test of the rival often makes our first change also the first
+    // change after their reply. Show the same review only once.
+    if (comparison.counter?.tick === comparison.own?.tick) delete comparison.counter;
+    this.replaying = { movie: now.movie, comparison, trial };
+    this.version++;
+    return this.state();
+  }
+
+  original(version: number) {
+    check(version === this.version && this.replaying);
+    this.replaying = undefined;
+    this.version++;
     return this.state();
   }
 }
@@ -246,9 +319,10 @@ export type State = ReturnType<Exercise['state']>;
 export type Command =
   | { type: 'start'; setup: Setup }
   | { type: 'plan'; version: number; slot: number; index: number }
-  | { type: 'undo' | 'reset' | 'baseline'; version: number }
+  | { type: 'undo' | 'reset' | 'baseline' | 'return'; version: number }
+  | { type: 'test'; version: number; pick: Selection }
   | { type: 'issue'; version: number; advance: Duration };
 export type Result =
   | { type: 'state'; state: State }
   | { type: 'loading'; tick: number; from: number; target: number }
-  | { type: 'failed'; message: string };
+  | { type: 'failed' | 'test-failed'; message: string };

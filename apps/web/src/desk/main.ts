@@ -18,6 +18,7 @@ import {
   type Setup,
 } from './rules.js';
 import { heading, inspection, panel, reviewDetails, reports, score, tag } from './presentation.js';
+import { lab, turn, preview } from './reply-panel.js';
 import { below, finalPanel, transport, inspectMovie, movieReport, notes } from './aftermath.js';
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -160,7 +161,7 @@ function paint(liveUpdate = false) {
     showInspector();
   } else {
     set('command', finalPanel(s));
-    if (s.movie) selectMovie(false, s.movie.frames[0].tick);
+    if (s.movie) selectMovie(false, s.trial?.moment.tick ?? s.movie.frames[0].tick);
   }
 }
 function targetSlot(state: State) {
@@ -231,13 +232,17 @@ function request(cmd: Command, restore = '') {
     meter.removeAttribute('value');
     say(
       'activity',
-      cmd.type === 'start'
-        ? fields[settings.field]
-        : cmd.type === 'undo'
-          ? 'Returning to your order'
-          : cmd.type === 'baseline'
-            ? 'Trying the trained plan'
-            : 'Orders sent',
+      cmd.type === 'test'
+        ? 'Replaying one decision'
+        : cmd.type === 'return'
+          ? 'Restoring both attempts'
+          : cmd.type === 'start'
+            ? fields[settings.field]
+            : cmd.type === 'undo'
+              ? 'Returning to your order'
+              : cmd.type === 'baseline'
+                ? 'Trying the trained plan'
+                : 'Orders sent',
     );
     say(
       'detail',
@@ -270,6 +275,11 @@ function start(setup: Setup, writeUrl = true) {
           meter.value = Math.min(meter.max, data.tick - data.from);
           say('detail', fields[settings.field] + ' · Battle clock ' + time(data.tick));
           return;
+        case 'test-failed':
+          busy = false;
+          paint();
+          modal('Test unavailable', '<p>' + tag(data.message) + '</p>');
+          return;
         case 'failed':
           fail(data.message);
           return;
@@ -297,6 +307,9 @@ function modal(title: string, content: string) {
   dialog.showModal();
   dialog.scrollTop = 0;
 }
+dialog.addEventListener('close', () => {
+  if (!dialog.open) el('contents').replaceChildren();
+});
 function setupPanel() {
   const options = (items: Record<string, string>, selected: string | number) =>
     Object.entries(items)
@@ -314,7 +327,7 @@ function setupPanel() {
  <div class="formrow"><label>Take over at<select name="start">${options(Object.fromEntries(pauses.map((t) => [t, time(t)])), settings.start)}</select></label>
  <label>Seed<input name="seed" type="number" inputmode="numeric" required step="1" min="1" max="2147483647" value="${settings.seed}"/></label></div>
  <p class="muted">Taking over pauses at the first available decision from that time. A new battle clears your attempts here. It leaves launcher saves untouched.</p>
- <div class="actions"><button type="submit" class="gold">Start battle</button><button type="button" data-act="first">Original Ridge exercise</button></div>
+ <div class="actions"><button type="submit" class="gold">Start battle</button><button type="button" data-act="first">Ridge vs Daring</button><button type="button" data-act="balanced">Ridge vs Balanced</button></div>
  </form>`,
   );
   el<HTMLFormElement>('choose').onsubmit = (e) => {
@@ -339,7 +352,8 @@ function help() {
  <li><b>Choose an order.</b> ★ marks the trained recommendation. Changing your order rebuilds all three plans. A commander may keep existing assignments.</li>
  <li><b>Inspect a commander.</b> Gold outlines show who answers to them. Pick a legal tactic if there’s a choice, or trust the commander. Dashed arrows show new goals. Actual paths may differ.</li>
  <li><b>Send orders.</b> Your decision applies once. The trained team handles intervening reviews. Choose 5, 15 or 30 seconds to pause at the next available decision, or finish the battle.</li>
- <li><b>Compare two endings.</b> Finish, choose Try another order and finish from the same position. You can see both armies in the replay. Undo remembers four decisions during this visit.</li></ol>
+ <li><b>Compare two endings.</b> Finish, choose Try another order and finish from the same position. You can see both armies in the replay. Undo remembers four decisions during this visit.</li>
+ <li><b>Test a reply.</b> After both endings, revisit the first different enemy orders or your first change after that. If a leader had a choice, try another option. You can also check which reports and memories affected that one review.</li></ol>
  <p>Lead inside the circle by more than 10% with enough troops present. The minimum changes as armies shrink. Each second of control earns one point. Partial seconds carry over. Whole points decide the winner at time.</p>
  <p class="muted">Map counters represent formation centers, with a line to the exact position when space is tight. Crossed bars mean spears, bows mean archers, one chevron marks mounted archers and two mark heavy cavalry. This exercise keeps its own temporary history on your device.</p>
  <button class="gold" data-act="close">Back to the field</button>`,
@@ -379,14 +393,39 @@ document.addEventListener('click', (e) => {
     dialog.close();
     return;
   }
-  if (action === 'first') {
+  if (action === 'first' || action === 'balanced') {
     dialog.close();
-    start(first);
+    start(action === 'first' ? first : { ...first, rival: 'balanced-v1' });
     return;
   }
   if (busy || !s) return;
   const version = s.version;
   switch (action) {
+    case 'test-decision':
+      if (s.moments?.length) modal('Test a reply', lab(s, 0));
+      break;
+    case 'match': {
+      const menu = el<HTMLSelectElement>('which-option');
+      if (s.moments && dialog.open && menu?.options[id]) {
+        const info = dialog.querySelector<HTMLDetailsElement>('.information');
+        if (info) info.open = false;
+        menu.selectedIndex = id;
+        menu.dispatchEvent(new Event('change', { bubbles: true }));
+        menu.focus({ preventScroll: true });
+        dialog.scrollTop = 0;
+      }
+      break;
+    }
+    case 'run-test': {
+      const moment = Number(el<HTMLSelectElement>('which-turn').value);
+      const alternative = Number(el<HTMLSelectElement>('which-option').value);
+      dialog.close();
+      request({ type: 'test', version, pick: { moment, alternative } });
+      break;
+    }
+    case 'return':
+      request({ type: 'return', version });
+      break;
     case 'plan':
       request({ type: 'plan', slot: -1, index: Number(b.dataset.choice), version }, b.id);
       break;
@@ -462,6 +501,13 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const node = e.target as HTMLSelectElement;
   if (!s || busy) return;
+  if (node.id === 'which-turn' && s.moments) {
+    set('turn-lab', turn(s, Number(node.value)));
+    dialog.scrollTop = 0;
+  }
+  if (node.id === 'which-option' && s.moments) {
+    set('replacement', preview(s, Number(el<HTMLSelectElement>('which-turn').value), Number(node.value)));
+  }
   if (node.id === 'advance') duration = node.value === 'end' ? 'end' : (Number(node.value) as Duration);
   if (node.id === 'inspect') {
     inspect(Number(node.value));
