@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## Self-play and exploration · 23 December 2026
+
+Private Sites version 39 is live from `327b0be` with the [western post exercises](benchmarks/v3/neon/west.md). All 18 packaged browser flows passed. The later [self-play experiment](tools/v4-s3-t10/README.md) stays offline. The original 230 games reproduce all five files. A second 230-game run matches the probability of the exploratory actions that were actually played. The apparent extra win on the original twelve test assignments did not repeat on the 28 new assignments. View the controls with `python3 -B tools/neon/experience_report.py`.
+
+[Build IV](https://github.com/edvaisman/BattleLab/issues/163) uses [a separate working branch](https://github.com/edvaisman/BattleLab/tree/4597e50fd4ec96760b9542f9d4e8843af0b31740) for the optional operation modules. Its shell, player authority and mission outcomes still need end-to-end proof. The experimental branch is outside the published playtest.
+
 ## The western post · 23 December 2026
 
 [Start here](benchmarks/v3/neon/west.md). Enter via setup or `?fieldcall=west`. On this start giving either order alone wins and giving both loses. Also try `?fieldcall=relief`, `?fieldcall=reserve` and `?fieldcall=depot`. These are live player decisions, with fixed public objectives and normal command restrictions. The eight links and all earlier calls remain supported by the game and packager. The 12 new comparisons expose how long an assigned formation will keep fighting under a direct order. Evaluate when to offer command back before changing any default.

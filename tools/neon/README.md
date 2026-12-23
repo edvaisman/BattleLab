@@ -1,5 +1,7 @@
 # Neon teams in the game
 
+The separate [live self-play study](../v4-s3-t10/README.md) reproduces Neon's 45,830-parameter experiment and checks how the trainer handles exploration. Its weights are experimental.
+
 See also [The Last Crossing](../../benchmarks/v3/neon/crossing.md) for the convoy orders, coverage boundary and alternate replays.
 
 The three opt-in teams use the same command hierarchy, field rules (profiles-v8), equipment, legal menus and delayed reports as the trained pair. Pick either army in the launcher, or open **Field command → New battle** to set your own command team and rival. A new link records both selections. Old links omit the team and keep the original trained pair.

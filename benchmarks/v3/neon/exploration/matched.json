@@ -1,0 +1,356 @@
+{
+  "team": "V4 Build III \u00b7 Team 10",
+  "issue": "#162",
+  "base_commit": "1c587ced27ea657899011214b81c74894fd81dfc",
+  "seed_partition": {
+    "range": [
+      102000000,
+      102999999
+    ],
+    "dev": [
+      102000000,
+      102849999
+    ],
+    "sealed": [
+      102850000,
+      102999999
+    ],
+    "astra_67_69m_untouched": true
+  },
+  "architecture": {
+    "format": "battlelab-bundle-v2-int8-b64",
+    "compatible_with": "packages/simulation-core/src/v3/chain/network.ts",
+    "general_hidden": 40,
+    "commander_hidden": 24,
+    "general_params": 32243,
+    "commander_params": 13587,
+    "browser_bundle_total_params": 45830,
+    "offline_critic_general_params": 5474,
+    "offline_critic_commander_params": 4962,
+    "offline_critic_total_params": 10436,
+    "int8_checkpoint_bytes": 62512
+  },
+  "verification": {
+    "bptt_gradcheck_max_rel_err": 3.990769560957587e-06,
+    "bptt_gradcheck_pass": true,
+    "credit_mode": "TeamCredit(side, 'decision')",
+    "max_telescope_error": 2.220446049250313e-16,
+    "telescope_pass_lt_1e9": true
+  },
+  "experience_summary": {
+    "total_live_games": 230,
+    "total_live_multi_option_choices": 8950,
+    "train_collect_choices_only": 4696,
+    "train_recorded_decisions": 3087,
+    "total_wall_s": 181.23,
+    "baseline_ref_19_choices": 647
+  },
+  "stages": {
+    "prior_reweight_dev": {
+      "games": 12,
+      "wins": 3,
+      "draws": 0,
+      "losses": 9,
+      "win_rate": 0.25,
+      "mean_score_margin": -0.7953,
+      "total_multi_choices": 442,
+      "max_telescope_error": 2.220446049250313e-16,
+      "wall_s": 8.69
+    },
+    "generations": [
+      {
+        "generation": 0,
+        "stage": "imitation",
+        "collect_games": 24,
+        "collect_total_choices": 1084,
+        "collect_recorded_decisions": 547,
+        "collect_wall_s": 11.77,
+        "train_wall_s": 0.84,
+        "eval_wall_s": 9.05,
+        "max_telescope_error": 2.220446049250313e-16,
+        "update_metrics": {
+          "general": {
+            "seqs": 24,
+            "steps": 356,
+            "loss_start": 2.93734,
+            "loss_end": 2.65791
+          },
+          "commander": {
+            "seqs": 64,
+            "steps": 191,
+            "loss_start": 1.77801,
+            "loss_end": 1.59488
+          }
+        },
+        "dev_eval_vs_frozen": {
+          "games": 12,
+          "wins": 5,
+          "draws": 0,
+          "losses": 7,
+          "win_rate": 0.4167,
+          "mean_score_margin": -0.2546,
+          "total_multi_choices": 398,
+          "max_telescope_error": 2.220446049250313e-16
+        },
+        "promoted": true,
+        "promotion_reason": "initial imitation warm-start baseline",
+        "checkpoint": {
+          "version": 2,
+          "generalHidden": 40,
+          "commanderHidden": 24,
+          "generalParams": 32243,
+          "commanderParams": 13587,
+          "totalParams": 45830,
+          "quant": "per_tensor_sym_int8",
+          "generation": 0,
+          "stage": "imitation"
+        }
+      },
+      {
+        "generation": 1,
+        "stage": "online_selfplay",
+        "collect_games": 30,
+        "collect_total_choices": 1197,
+        "collect_recorded_decisions": 839,
+        "collect_wall_s": 10.23,
+        "train_wall_s": 1.15,
+        "eval_wall_s": 6.67,
+        "max_telescope_error": 2.220446049250313e-16,
+        "update_metrics": {
+          "general": {
+            "seqs": 42,
+            "steps": 427,
+            "pg_loss": -0.00051,
+            "critic_v_mse": 0.70162,
+            "critic_win_bce": 0.76564,
+            "entropy": 0.99337,
+            "kl_ref": 0.00247,
+            "clip_frac": 0.0094
+          },
+          "commander": {
+            "seqs": 112,
+            "steps": 412,
+            "pg_loss": -0.00502,
+            "critic_v_mse": 0.73338,
+            "critic_win_bce": 0.65207,
+            "entropy": 0.80705,
+            "kl_ref": 0.002,
+            "clip_frac": 0.0012
+          }
+        },
+        "dev_eval_vs_frozen": {
+          "games": 12,
+          "wins": 5,
+          "draws": 0,
+          "losses": 7,
+          "win_rate": 0.4167,
+          "mean_score_margin": -0.2546,
+          "total_multi_choices": 398,
+          "max_telescope_error": 2.220446049250313e-16
+        },
+        "promoted": true,
+        "promotion_reason": "dev win_rate 0.417 >= 0.417 (margin -0.255 vs -0.255)",
+        "checkpoint": {
+          "version": 2,
+          "generalHidden": 40,
+          "commanderHidden": 24,
+          "generalParams": 32243,
+          "commanderParams": 13587,
+          "totalParams": 45830,
+          "quant": "per_tensor_sym_int8",
+          "generation": 1,
+          "stage": "online_selfplay"
+        }
+      },
+      {
+        "generation": 2,
+        "stage": "online_selfplay",
+        "collect_games": 30,
+        "collect_total_choices": 1195,
+        "collect_recorded_decisions": 869,
+        "collect_wall_s": 9.72,
+        "train_wall_s": 1.45,
+        "eval_wall_s": 9.09,
+        "max_telescope_error": 2.220446049250313e-16,
+        "update_metrics": {
+          "general": {
+            "seqs": 42,
+            "steps": 447,
+            "pg_loss": -5e-05,
+            "critic_v_mse": 0.54373,
+            "critic_win_bce": 0.6801,
+            "entropy": 1.00767,
+            "kl_ref": 0.0011,
+            "clip_frac": 0.0022
+          },
+          "commander": {
+            "seqs": 112,
+            "steps": 422,
+            "pg_loss": -0.00192,
+            "critic_v_mse": 0.58735,
+            "critic_win_bce": 0.58123,
+            "entropy": 0.78695,
+            "kl_ref": 0.0027,
+            "clip_frac": 0.0012
+          }
+        },
+        "dev_eval_vs_frozen": {
+          "games": 12,
+          "wins": 5,
+          "draws": 0,
+          "losses": 7,
+          "win_rate": 0.4167,
+          "mean_score_margin": -0.2546,
+          "total_multi_choices": 398,
+          "max_telescope_error": 2.220446049250313e-16
+        },
+        "promoted": true,
+        "promotion_reason": "dev win_rate 0.417 >= 0.417 (margin -0.255 vs -0.255)",
+        "checkpoint": {
+          "version": 2,
+          "generalHidden": 40,
+          "commanderHidden": 24,
+          "generalParams": 32243,
+          "commanderParams": 13587,
+          "totalParams": 45830,
+          "quant": "per_tensor_sym_int8",
+          "generation": 2,
+          "stage": "online_selfplay"
+        }
+      },
+      {
+        "generation": 3,
+        "stage": "online_selfplay",
+        "collect_games": 30,
+        "collect_total_choices": 1220,
+        "collect_recorded_decisions": 832,
+        "collect_wall_s": 11.28,
+        "train_wall_s": 2.02,
+        "eval_wall_s": 7.4,
+        "max_telescope_error": 2.220446049250313e-16,
+        "update_metrics": {
+          "general": {
+            "seqs": 42,
+            "steps": 433,
+            "pg_loss": -0.00077,
+            "critic_v_mse": 0.47476,
+            "critic_win_bce": 0.60938,
+            "entropy": 1.01344,
+            "kl_ref": 0.00032,
+            "clip_frac": 0.0
+          },
+          "commander": {
+            "seqs": 112,
+            "steps": 399,
+            "pg_loss": -0.00355,
+            "critic_v_mse": 0.61081,
+            "critic_win_bce": 0.55729,
+            "entropy": 0.81799,
+            "kl_ref": 0.00042,
+            "clip_frac": 0.0
+          }
+        },
+        "dev_eval_vs_frozen": {
+          "games": 12,
+          "wins": 5,
+          "draws": 0,
+          "losses": 7,
+          "win_rate": 0.4167,
+          "mean_score_margin": -0.2546,
+          "total_multi_choices": 398,
+          "max_telescope_error": 2.220446049250313e-16
+        },
+        "promoted": true,
+        "promotion_reason": "dev win_rate 0.417 >= 0.417 (margin -0.255 vs -0.255)",
+        "checkpoint": {
+          "version": 2,
+          "generalHidden": 40,
+          "commanderHidden": 24,
+          "generalParams": 32243,
+          "commanderParams": 13587,
+          "totalParams": 45830,
+          "quant": "per_tensor_sym_int8",
+          "generation": 3,
+          "stage": "online_selfplay"
+        }
+      }
+    ],
+    "promoted_generation": 3,
+    "promoted_checkpoint": "artifacts/promoted-best-int8.json"
+  },
+  "sealed_eval": {
+    "seed_base": 102850000,
+    "rival": "frozen_rival (neural-v2 weights.json)",
+    "variants": {
+      "general_only": {
+        "games": 12,
+        "wins": 8,
+        "draws": 0,
+        "losses": 4,
+        "win_rate": 0.6667,
+        "mean_score_margin": 0.3917,
+        "total_multi_choices": 478,
+        "max_telescope_error": 2.220446049250313e-16,
+        "wall_s": 13.37
+      },
+      "commander_only": {
+        "games": 12,
+        "wins": 7,
+        "draws": 0,
+        "losses": 5,
+        "win_rate": 0.5833,
+        "mean_score_margin": 0.2882,
+        "total_multi_choices": 432,
+        "max_telescope_error": 2.220446049250313e-16,
+        "wall_s": 13.36
+      },
+      "paired": {
+        "games": 12,
+        "wins": 7,
+        "draws": 0,
+        "losses": 5,
+        "win_rate": 0.5833,
+        "mean_score_margin": 0.2882,
+        "total_multi_choices": 432,
+        "max_telescope_error": 2.220446049250313e-16,
+        "wall_s": 16.62
+      },
+      "no_memory": {
+        "games": 12,
+        "wins": 8,
+        "draws": 0,
+        "losses": 4,
+        "win_rate": 0.6667,
+        "mean_score_margin": 0.4771,
+        "total_multi_choices": 425,
+        "max_telescope_error": 2.220446049250313e-16,
+        "wall_s": 13.48
+      }
+    },
+    "paired_vs_scripted": {
+      "games": 6,
+      "wins": 4,
+      "draws": 0,
+      "losses": 2,
+      "win_rate": 0.6667,
+      "mean_score_margin": 0.5231,
+      "total_multi_choices": 251,
+      "max_telescope_error": 0.0,
+      "wall_s": 10.24
+    },
+    "transfer_v4_supply_lines_vs_frozen": {
+      "games": 2,
+      "wins": 2,
+      "draws": 0,
+      "losses": 0,
+      "win_rate": 1.0,
+      "mean_score_margin": 1.4129,
+      "total_multi_choices": 202,
+      "max_telescope_error": 2.220446049250313e-16,
+      "wall_s": 24.76
+    }
+  },
+  "failure_count_sealed": 18,
+  "failure_count_rejected_dev": 0,
+  "run_mode": "matched"
+}

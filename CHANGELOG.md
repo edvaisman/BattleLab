@@ -2,6 +2,10 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 experiments · Live self-play
+
+- Reproduce the [General and commander learning experiment](tools/v4-s3-t10/README.md), add optional training that matches exploratory choices, and verify 728 games against a fixed opponent. The player defaults stay the same.
+
 ## V4 private playtest · The western post
 
 - Play four [live Supply Lines decisions](benchmarks/v3/neon/west.md). Send the cavalry and spears independently, compare an immediate charge to a delayed one, or take the spears back to the depot. Keep control or return the formation to its commander at the second pause.
