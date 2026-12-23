@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Registered a field test for the same 96 cm shift of an archer post on four different maps.
+
 - Added **What did memory change?** after a finished battle. Rebuild an automatic decision from that leader's earlier observations, test a single legal alternative, compare both endings and return to the original result. Includes independent Ridge and Valley traces.
 
 - Compare what each formation did with and without a standing order over the same seconds. Follow the two replays from the same point and save both measurements in the battle notes.

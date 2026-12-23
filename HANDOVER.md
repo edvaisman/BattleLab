@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## A 96 cm archer order · 23 December 2026
+
+[Prospective test](benchmarks/v3/standing-orders/archers/plan.md) of small legal changes to a foot archer assignment across 128 fresh starts. The prior Ridge and Valley examples are separate. This work leaves the private playtest at e5638ee.
+
 ## Test a commander's memory after one battle · 23 December 2026
 
 [Try two examples](tools/field-lessons/desk/memory.md). Against Balanced on the Ridge, send Reinforce right at 0:46. At the end select **What did memory change?**, choose the center at 1:11 and try Combine arms. One fewer new order to the Reserve Spears changes a loss into a win. In Wooded Valley the left commander needs four earlier observations to restore its original choice, yet the alternative has the same measured physical result. The [reproduction files](benchmarks/v3/standing-orders/memory/README.md) are separate from the standing-order sample. Neither the training weights nor the field rules changed.
