@@ -4,6 +4,20 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Recorded all 64 paired standing-order battles and eight replay controls, with two neighboring Ridge seeds where sending help changes the winner in opposite directions. See [what the formations did](benchmarks/v3/standing-orders/README.md).
+
+* Specified how to test other legal commander responses to [the same incoming formation](benchmarks/v3/standing-orders/contact/plan.md), including movement to the original destination and action on the way.
+
+- Traced a 96 cm change of archer post through physical movement, shot timing and both endings, including a control with identical play. Added headless checks of the private replay against Daring and Balanced.
+
+- Registered a field test for the same 96 cm shift of an archer post on four different maps.
+
+- Added **What did memory change?** after a finished battle. Rebuild an automatic decision from that leader's earlier observations, test a single legal alternative, compare both endings and return to the original result. Includes independent Ridge and Valley traces.
+
+- Compare what each formation did with and without a standing order over the same seconds. Follow the two replays from the same point and save both measurements in the battle notes.
+
+* [Set a standing order](tools/field-lessons/desk/standing.md) in Field command. Tell the General how to respond to the next report, compare both endings and inspect whether each formation followed through.
+
 * Added **Test a reply** after two field command endings. Revisit a later decision, inspect which reports or memories changed assignments, replay one legal choice and return to the two originals. The same trained pair and five rival profiles remain available. [Try two Ridge examples](tools/field-lessons/desk/replies.md).
 
 - Take over a real General decision on four 3,000-person fields. Delegate to three commanders or choose their tactics. Undo a decision and compare two complete outcomes, including delayed reports, accepted orders, movement, casualties and withdrawals.

@@ -35,6 +35,53 @@ function effect(r: Replay, { before, after }: Alternative['changes']) {
     })
     .join('');
 }
+function historyPanel(slot: number, detail: Trial['recall']) {
+  if (!detail) return '';
+  const { previous, choices, stable } = detail;
+  const count = previous.length;
+  const when = exact(previous[count - stable]);
+  const point =
+    stable === 1
+      ? `The last decision at ${when} was enough to recover the original choice.`
+      : `The original choice held steady once we included the last ${stable} decisions, starting at ${when}.`;
+  return `<section class="remember">
+    <strong>How much history mattered?</strong>
+    <p>${point}</p>
+    <table class="recent"><thead><tr><th scope="col">Earlier decisions</th><th scope="col">Choice now</th></tr></thead><tbody>
+    ${choices
+      .map((x) => {
+        const span = x.from === x.to ? String(x.from) : x.from + '–' + x.to;
+        return `<tr><th scope="row">${x.to === 0 ? 'None' : x.from === 0 ? '0 to ' + x.to : 'Last ' + span}</th><td>${name(slot, x.choice)}</td></tr>`;
+      })
+      .join('')}
+    </tbody></table>
+    <details><summary>How we checked</summary>
+    <p>We kept the current report and choices fixed. Each test gave a fresh copy of the network more of the earlier observations in their original order. Only reviews with a choice update memory.</p>
+    <table><thead><tr><th scope="col">Time</th><th scope="col">Earlier choice</th></tr></thead>
+      <tbody>${previous.map((t, i) => `<tr><th scope="row">${exact(t)}</th><td>${name(slot, detail.actions[i])}</td></tr>`).join('')}</tbody></table>
+    <p>This measures one choice. It cannot tell us which detail the network remembered.</p></details>
+    </section>`;
+}
+export function memoryPanel(s: State, index: number) {
+  const r = s.recollections![index],
+    a = r.alternative;
+  return `<p class="swap"><small>${actor(a.slot)} at ${exact(r.tick)}</small>${name(a.slot, a.original)} → <b>${name(a.slot, a.proposed)}</b></p>
+  ${effect(s.movie!, a.changes)}
+  ${historyPanel(a.slot, r.recall)}
+  <button type="button" class="gold" data-act="run-memory" id="run-memory">Try ${name(a.slot, a.proposed)} →</button>
+  <p class="quiet">Only this choice is overridden. Both armies keep their reports and memory.</p>`;
+}
+
+export function memoryLab(s: State) {
+  const rows = s.recollections!;
+  return `<div class="reply-lab">
+    <p>In your latest battle, these orders changed when we gave a copy of each leader the same report with no earlier memories.</p>
+    <label>Decision to revisit<select id="which-memory">${rows
+      .map(({ tick, alternative: a }, i) => `<option value="${i}">${exact(tick)} · ${actor(a.slot)}</option>`)
+      .join('')}</select></label>
+    <div id="memory-lab" aria-live="polite">${memoryPanel(s, 0)}</div>
+    </div>`;
+}
 function information(s: State, m: Moment) {
   const r = source(s, m);
   const brief = r.councils.find((u) => u.tick === m.tick && u.side === m.side)!;
@@ -64,7 +111,7 @@ function information(s: State, m: Moment) {
          ? ''
          : `<p>One choice here gives those orders with all reports and memory intact.</p><button type="button" data-act="match" data-id="${t.match}">Select ${label(m.alternatives[t.match])} →</button>`;
      return different
-       ? `<details ${typeof t.signal === 'object' ? `data-memory="${t.signal.slot}"` : ''}><summary class="probe">${line}</summary>${effect(r, t.changes)}${select}</details>`
+       ? `<details ${typeof t.signal === 'object' ? `data-memory="${t.signal.slot}"` : ''}><summary class="probe">${line}</summary>${effect(r, t.changes)}${historyPanel(typeof t.signal === 'object' ? t.signal.slot : -1, t.recall)}${select}</details>`
        : `<div class="probe">${line}</div>${t.choice ? '<p class="quiet">The plan changes but produces the same orders.</p>' : ''}`;
    })
    .join('')}
@@ -140,5 +187,6 @@ export function trialReport(s: State) {
      ? `<button type="button" class="follow" data-act="jump" data-id="${later.tick}"><b>${exact(later.tick)}</b> ${them ? 'Your' : 'Enemy'} orders first changed →</button>`
      : `<p>${them ? 'Your' : 'Enemy'} orders stayed the same through ${exact(c.until)}.</p>`
  }
- <div class="actions"><button type="button" class="gold" data-act="return" id="restore-pair">Back to your two attempts</button></div>`;
+ ${t.recall && !c.motion && !c.lives && !c.casualties && !c.points ? '<p>The order changed. We found no difference in sampled positions, formation counts, casualties or control through ' + exact(c.until) + '.</p>' : ''}
+ <div class="actions"><button type="button" class="gold" data-act="return" id="restore-pair">${t.recall ? 'Back to original replay' : 'Back to your two attempts'}</button></div>`;
 }

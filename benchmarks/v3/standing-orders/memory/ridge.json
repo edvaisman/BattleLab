@@ -1,0 +1,1569 @@
+{
+  "setup": {
+    "field": "v3_contested_ridge",
+    "seed": 19000000,
+    "side": 0,
+    "rival": "balanced-v1",
+    "start": 920
+  },
+  "job": {
+    "order": 920,
+    "focus": 2,
+    "tick": 1420,
+    "slot": 1,
+    "unit": 8,
+    "replace": "combine"
+  },
+  "movement": {
+    "tick": 1425,
+    "indices": [
+      4,
+      8
+    ]
+  },
+  "people": {
+    "tick": 1934,
+    "indices": [
+      10
+    ]
+  },
+  "control": {
+    "tick": 2428,
+    "indices": [
+      1
+    ]
+  },
+  "reply": {
+    "tick": 2520,
+    "with": {
+      "id": "continue",
+      "focus": -1,
+      "accepted": []
+    },
+    "alternative": {
+      "id": "protect",
+      "focus": 0,
+      "accepted": [
+        {
+          "unit": 10,
+          "slot": 0,
+          "method": "brace",
+          "task": "secure",
+          "partner": -1,
+          "x": -40.27733333333334,
+          "z": -26.88
+        },
+        {
+          "unit": 15,
+          "slot": 0,
+          "method": "screen",
+          "task": "wing",
+          "partner": 10,
+          "x": -29.01333333333334,
+          "z": -26.88
+        }
+      ]
+    }
+  },
+  "own": {
+    "tick": 1720,
+    "with": {
+      "id": "continue",
+      "focus": -1,
+      "accepted": []
+    },
+    "alternative": {
+      "id": "protect",
+      "focus": 1,
+      "accepted": [
+        {
+          "unit": 8,
+          "slot": 1,
+          "method": "brace",
+          "task": "secure",
+          "partner": -1,
+          "x": 7.04,
+          "z": 26.88
+        }
+      ]
+    }
+  },
+  "original": {
+    "replace": false,
+    "prefix": "bb4bbb133578849d",
+    "vote": {
+      "tick": 1420,
+      "prior": "739dc8a7a291b30b",
+      "vote": 0,
+      "empty": 2
+    },
+    "initial": [
+      {
+        "id": "protect",
+        "focus": 1,
+        "accepted": [
+          {
+            "unit": 4,
+            "slot": 1,
+            "method": "cover",
+            "task": "support",
+            "partner": 8,
+            "x": -7.04,
+            "z": 48.64
+          },
+          {
+            "unit": 8,
+            "slot": 1,
+            "method": "brace",
+            "task": "secure",
+            "partner": -1,
+            "x": 7.04,
+            "z": 26.88
+          }
+        ]
+      },
+      {
+        "id": "continue",
+        "focus": -1,
+        "accepted": []
+      }
+    ],
+    "reassigned": 2220,
+    "until": 400,
+    "travel": 35.292,
+    "nearest": 37.65,
+    "inside": 6120,
+    "marks": [
+      {
+        "tick": 1419,
+        "at": 1020,
+        "x": 3.854,
+        "z": 99.801,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          -3.84
+        ],
+        "distance": 103.69,
+        "intent": "join",
+        "why": "Center · Shield the approach",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          335
+        ]
+      },
+      {
+        "tick": 1420,
+        "at": 1420,
+        "x": 3.867,
+        "z": 99.387,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 72.576,
+        "intent": "join",
+        "why": "Center · Brace shield line on the near edge",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          336
+        ]
+      },
+      {
+        "tick": 1425,
+        "at": 1420,
+        "x": 3.882,
+        "z": 98.972,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 72.161,
+        "intent": "join",
+        "why": "Center · Brace shield line on the near edge",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          341
+        ]
+      },
+      {
+        "tick": 1445,
+        "at": 1420,
+        "x": 3.931,
+        "z": 97.319,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 70.508,
+        "intent": "join",
+        "why": "Center · Brace shield line on the near edge",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          361
+        ]
+      },
+      {
+        "tick": 1520,
+        "at": 1420,
+        "x": 4.213,
+        "z": 90.798,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 63.981,
+        "intent": "join",
+        "why": "Center · Brace shield line on the near edge",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          436
+        ]
+      },
+      {
+        "tick": 1620,
+        "at": 1420,
+        "x": 4.649,
+        "z": 81.6,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 54.773,
+        "intent": "join",
+        "why": "Center · Brace shield line on the near edge",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          536
+        ]
+      },
+      {
+        "tick": 1720,
+        "at": 1420,
+        "x": 4.725,
+        "z": 72.405,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 45.583,
+        "intent": "contest",
+        "why": "Align with the occupied front",
+        "inside": 14,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          636
+        ]
+      },
+      {
+        "tick": 1819,
+        "at": 1420,
+        "x": 3.183,
+        "z": 64.332,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 37.65,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears",
+        "inside": 102,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          735
+        ]
+      },
+      {
+        "tick": 1820,
+        "at": 1420,
+        "x": 3.049,
+        "z": 63.874,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 37.208,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears",
+        "inside": 103,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          736
+        ]
+      },
+      {
+        "tick": 1920,
+        "at": 1420,
+        "x": 0.18,
+        "z": 54.742,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 28.694,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears",
+        "inside": 183,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          836
+        ]
+      },
+      {
+        "tick": 2020,
+        "at": 1420,
+        "x": -2.825,
+        "z": 45.702,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 21.251,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears",
+        "inside": 195,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          936
+        ]
+      },
+      {
+        "tick": 2120,
+        "at": 1420,
+        "x": -5.296,
+        "z": 38.149,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 16.709,
+        "intent": "contest",
+        "why": "Use the open side of the friendly line",
+        "inside": 200,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 3,
+          "taken": 51.9894075236501,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1036
+        ]
+      },
+      {
+        "tick": 2220,
+        "at": 2220,
+        "x": -4.434,
+        "z": 35.799,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          9.387,
+          -3.84
+        ],
+        "distance": 41.979,
+        "intent": "guard",
+        "why": "Visible pressure · turn protected side forward",
+        "inside": 200,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 4,
+          "taken": 71.9894075236501,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1136
+        ]
+      },
+      {
+        "tick": 2320,
+        "at": 2220,
+        "x": -1.508,
+        "z": 34.491,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          9.387,
+          -3.84
+        ],
+        "distance": 39.849,
+        "intent": "contest",
+        "why": "Align with the occupied front",
+        "inside": 200,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 4,
+          "taken": 71.9894075236501,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1236
+        ]
+      },
+      {
+        "tick": 2420,
+        "at": 2220,
+        "x": 0.252,
+        "z": 31.961,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          9.387,
+          -3.84
+        ],
+        "distance": 36.949,
+        "intent": "contest",
+        "why": "Take the free edge of the visible front",
+        "inside": 200,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 1,
+          "contacts": 6,
+          "taken": 103.49902936197873,
+          "damage": 0,
+          "deflected": 7.213429298609018,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1336
+        ]
+      },
+      {
+        "tick": 2520,
+        "at": 2220,
+        "x": 0.312,
+        "z": 31.56,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          9.387,
+          -3.84
+        ],
+        "distance": 36.545,
+        "intent": "hold",
+        "why": "Braced line · hold while shields rest",
+        "inside": 200,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 4,
+          "contacts": 10,
+          "taken": 160.59284654089797,
+          "damage": 0,
+          "deflected": 29.473403718305736,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1343
+        ]
+      },
+      {
+        "tick": 2620,
+        "at": 2220,
+        "x": 1.328,
+        "z": 28.612,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          9.387,
+          -3.84
+        ],
+        "distance": 33.438,
+        "intent": "contest",
+        "why": "Align with the occupied front",
+        "inside": 200,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 4,
+          "contacts": 11,
+          "taken": 178.12919541555584,
+          "damage": 0,
+          "deflected": 29.473403718305736,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1343
+        ]
+      }
+    ],
+    "intervals": [
+      {
+        "tick": 1420,
+        "end": 1678,
+        "at": 1420,
+        "intent": "join",
+        "why": "Center · Brace shield line on the near edge"
+      },
+      {
+        "tick": 1679,
+        "end": 1739,
+        "at": 1420,
+        "intent": "contest",
+        "why": "Align with the occupied front"
+      },
+      {
+        "tick": 1740,
+        "end": 2118,
+        "at": 1420,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears"
+      },
+      {
+        "tick": 2119,
+        "end": 2128,
+        "at": 1420,
+        "intent": "contest",
+        "why": "Use the open side of the friendly line"
+      },
+      {
+        "tick": 2129,
+        "end": 2168,
+        "at": 1420,
+        "intent": "guard",
+        "why": "Visible pressure · turn protected side forward"
+      },
+      {
+        "tick": 2169,
+        "end": 2208,
+        "at": 1420,
+        "intent": "contest",
+        "why": "Use the open side of the friendly line"
+      },
+      {
+        "tick": 2209,
+        "end": 2219,
+        "at": 1420,
+        "intent": "guard",
+        "why": "Visible pressure · turn protected side forward"
+      },
+      {
+        "tick": 2220,
+        "end": 2258,
+        "at": 2220,
+        "intent": "guard",
+        "why": "Visible pressure · turn protected side forward"
+      },
+      {
+        "tick": 2259,
+        "end": 2298,
+        "at": 2220,
+        "intent": "contest",
+        "why": "Use the open side of the friendly line"
+      },
+      {
+        "tick": 2299,
+        "end": 2338,
+        "at": 2220,
+        "intent": "contest",
+        "why": "Align with the occupied front"
+      },
+      {
+        "tick": 2339,
+        "end": 2388,
+        "at": 2220,
+        "intent": "contest",
+        "why": "Take the free edge of the visible front"
+      },
+      {
+        "tick": 2389,
+        "end": 2418,
+        "at": 2220,
+        "intent": "guard",
+        "why": "Visible pressure · turn protected side forward"
+      },
+      {
+        "tick": 2419,
+        "end": 2448,
+        "at": 2220,
+        "intent": "contest",
+        "why": "Take the free edge of the visible front"
+      },
+      {
+        "tick": 2449,
+        "end": 2478,
+        "at": 2220,
+        "intent": "guard",
+        "why": "Brace toward approaching riders"
+      },
+      {
+        "tick": 2479,
+        "end": 2488,
+        "at": 2220,
+        "intent": "guard",
+        "why": "Visible pressure · turn protected side forward"
+      },
+      {
+        "tick": 2489,
+        "end": 2508,
+        "at": 2220,
+        "intent": "guard",
+        "why": "Brace toward approaching riders"
+      },
+      {
+        "tick": 2509,
+        "end": 2548,
+        "at": 2220,
+        "intent": "hold",
+        "why": "Braced line · hold while shields rest"
+      },
+      {
+        "tick": 2549,
+        "end": 2568,
+        "at": 2220,
+        "intent": "contest",
+        "why": "Take the free edge of the visible front"
+      },
+      {
+        "tick": 2569,
+        "end": 2598,
+        "at": 2220,
+        "intent": "guard",
+        "why": "Visible pressure · turn protected side forward"
+      },
+      {
+        "tick": 2599,
+        "end": 2620,
+        "at": 2220,
+        "intent": "contest",
+        "why": "Align with the occupied front"
+      }
+    ],
+    "ending": {
+      "tick": 8325,
+      "reason": "control-target",
+      "winner": 1,
+      "own": 1744,
+      "other": 2400,
+      "withdrawn": 93,
+      "otherWithdrawn": 100,
+      "losses": 1043,
+      "otherLosses": 1002
+    }
+  },
+  "alternative": {
+    "replace": true,
+    "prefix": "bb4bbb133578849d",
+    "vote": {
+      "tick": 1420,
+      "prior": "739dc8a7a291b30b",
+      "vote": 0,
+      "empty": 2
+    },
+    "initial": [
+      {
+        "id": "protect",
+        "focus": 1,
+        "accepted": [
+          {
+            "unit": 4,
+            "slot": 1,
+            "method": "cover",
+            "task": "support",
+            "partner": 8,
+            "x": -7.04,
+            "z": 48.64
+          }
+        ]
+      },
+      {
+        "id": "continue",
+        "focus": -1,
+        "accepted": []
+      }
+    ],
+    "reassigned": 1720,
+    "until": 300,
+    "travel": 26.554,
+    "nearest": 76.734,
+    "inside": 151,
+    "marks": [
+      {
+        "tick": 1419,
+        "at": 1020,
+        "x": 3.854,
+        "z": 99.801,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          -3.84
+        ],
+        "distance": 103.69,
+        "intent": "join",
+        "why": "Center · Shield the approach",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          335
+        ]
+      },
+      {
+        "tick": 1420,
+        "at": 1020,
+        "x": 3.867,
+        "z": 99.387,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          -3.84
+        ],
+        "distance": 103.276,
+        "intent": "join",
+        "why": "Center · Shield the approach",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          336
+        ]
+      },
+      {
+        "tick": 1425,
+        "at": 1020,
+        "x": 3.879,
+        "z": 98.971,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          -3.84
+        ],
+        "distance": 102.86,
+        "intent": "join",
+        "why": "Center · Shield the approach",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          341
+        ]
+      },
+      {
+        "tick": 1445,
+        "at": 1020,
+        "x": 3.917,
+        "z": 97.321,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          -3.84
+        ],
+        "distance": 101.209,
+        "intent": "join",
+        "why": "Center · Shield the approach",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          361
+        ]
+      },
+      {
+        "tick": 1520,
+        "at": 1020,
+        "x": 4.146,
+        "z": 90.801,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          -3.84
+        ],
+        "distance": 94.685,
+        "intent": "join",
+        "why": "Center · Shield the approach",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          436
+        ]
+      },
+      {
+        "tick": 1620,
+        "at": 1020,
+        "x": 4.48,
+        "z": 81.603,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          -3.84
+        ],
+        "distance": 85.482,
+        "intent": "join",
+        "why": "Center · Shield the approach",
+        "inside": 0,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          536
+        ]
+      },
+      {
+        "tick": 1720,
+        "at": 1720,
+        "x": 4.484,
+        "z": 72.374,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 45.566,
+        "intent": "contest",
+        "why": "Align with the occupied front",
+        "inside": 15,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          636
+        ]
+      },
+      {
+        "tick": 1819,
+        "at": 1720,
+        "x": 2.922,
+        "z": 64.24,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 37.587,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears",
+        "inside": 106,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          735
+        ]
+      },
+      {
+        "tick": 1820,
+        "at": 1720,
+        "x": 2.789,
+        "z": 63.781,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 37.145,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears",
+        "inside": 107,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          736
+        ]
+      },
+      {
+        "tick": 1920,
+        "at": 1720,
+        "x": -0.057,
+        "z": 54.622,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 28.636,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears",
+        "inside": 183,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          836
+        ]
+      },
+      {
+        "tick": 2020,
+        "at": 1720,
+        "x": -3.02,
+        "z": 45.563,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 21.219,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears",
+        "inside": 196,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 0,
+          "taken": 0,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          936
+        ]
+      },
+      {
+        "tick": 2120,
+        "at": 1720,
+        "x": -5.412,
+        "z": 38.043,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 16.723,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears",
+        "inside": 200,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 1,
+          "taken": 17.336270611274017,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1036
+        ]
+      },
+      {
+        "tick": 2220,
+        "at": 1720,
+        "x": -6.943,
+        "z": 33.495,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 15.469,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears",
+        "inside": 200,
+        "alive": 200,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 2,
+          "taken": 34.89512595827648,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1136
+        ]
+      },
+      {
+        "tick": 2320,
+        "at": 1720,
+        "x": -8.217,
+        "z": 29.956,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 15.564,
+        "intent": "contest",
+        "why": "Turn in beside Vermilion Right Spears",
+        "inside": 196,
+        "alive": 196,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 36,
+          "taken": 619.8793267298046,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1236
+        ]
+      },
+      {
+        "tick": 2420,
+        "at": 1720,
+        "x": -9.098,
+        "z": 28.635,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 16.234,
+        "intent": "contest",
+        "why": "Turn in beside Vermilion Right Spears",
+        "inside": 193,
+        "alive": 193,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 68,
+          "taken": 1201.3119652303926,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1336
+        ]
+      },
+      {
+        "tick": 2520,
+        "at": 1720,
+        "x": -10.02,
+        "z": 26.935,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 17.06,
+        "intent": "contest",
+        "why": "Turn in beside Vermilion Right Spears",
+        "inside": 193,
+        "alive": 193,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 74,
+          "taken": 1311.2322003702936,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1436
+        ]
+      },
+      {
+        "tick": 2620,
+        "at": 1720,
+        "x": -10.58,
+        "z": 23.24,
+        "task": "secure",
+        "method": "brace",
+        "partner": -1,
+        "slot": 1,
+        "goal": [
+          7.04,
+          26.88
+        ],
+        "distance": 17.992,
+        "intent": "contest",
+        "why": "Turn in beside Vermilion Right Spears",
+        "inside": 193,
+        "alive": 193,
+        "routing": false,
+        "action": {
+          "spent": 0,
+          "blocks": 0,
+          "contacts": 76,
+          "taken": 1345.766316257983,
+          "damage": 0,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 0
+        },
+        "control": [
+          0,
+          1536
+        ]
+      }
+    ],
+    "intervals": [
+      {
+        "tick": 1420,
+        "end": 1678,
+        "at": 1020,
+        "intent": "join",
+        "why": "Center · Shield the approach"
+      },
+      {
+        "tick": 1679,
+        "end": 1719,
+        "at": 1020,
+        "intent": "contest",
+        "why": "Align with the occupied front"
+      },
+      {
+        "tick": 1720,
+        "end": 1739,
+        "at": 1720,
+        "intent": "contest",
+        "why": "Align with the occupied front"
+      },
+      {
+        "tick": 1740,
+        "end": 2278,
+        "at": 1720,
+        "intent": "join",
+        "why": "Move beside Vermilion Right Spears"
+      },
+      {
+        "tick": 2279,
+        "end": 2620,
+        "at": 1720,
+        "intent": "contest",
+        "why": "Turn in beside Vermilion Right Spears"
+      }
+    ],
+    "ending": {
+      "tick": 6131,
+      "reason": "control-target",
+      "winner": 0,
+      "own": 2400,
+      "other": 2100,
+      "withdrawn": 0,
+      "otherWithdrawn": 34,
+      "losses": 830,
+      "otherLosses": 973
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import { troopReport, troopNotes } from './activity-panel.js';
+import { standingReport, receipt, runDown, pathNotes } from './standing-panel.js';
 import { description, trialReport } from './reply-panel.js';
 import type { State } from './engine.js';
 import type { Replay, Comparison, Work } from './comparison.js';
@@ -63,9 +65,9 @@ function evidence(m: Replay, tick: number, side: number) {
     '</p>'
   );
 }
-function changes(m: Replay, c: Comparison, army: number, test = false) {
-  const current = test ? 'Test' : 'Latest attempt',
-    earlier = test ? 'Original' : 'Previous attempt';
+function changes(m: Replay, c: Comparison, army: number, test: boolean | 'standing' = false) {
+  const current = test === 'standing' ? 'With order' : test ? 'Test' : 'Latest attempt',
+    earlier = test === 'standing' ? 'Without order' : test ? 'Original' : 'Previous attempt';
   const events = [
     [c.own?.tick, 'Your accepted orders'],
     [c.motion, 'Formation positions'],
@@ -96,10 +98,10 @@ function changes(m: Replay, c: Comparison, army: number, test = false) {
    .join('')}
  </section>`;
 }
-function line(m: Replay, side: number, previous: boolean, test = false) {
+function line(m: Replay, side: number, previous: boolean, test: boolean | 'standing' = false) {
   const r = m.result;
   return `<button class="attempt" type="button" data-act="movie" id="attempt-${+previous}" aria-pressed="${!previous}" data-id="${+previous}">
- <span class="which">${test ? (previous ? 'Original' : 'Test') : (previous ? 'Previous' : 'Latest') + ' · ' + (m.auto ? 'Trained plan' : 'Your plan')}</span>
+ <span class="which">${test === 'standing' ? (previous ? 'Without order' : 'With order') : test ? (previous ? 'Original' : 'Test') : (previous ? 'Previous' : 'Latest') + ' · ' + (m.auto ? 'Trained plan' : 'Your plan')}</span>
  ${test ? '' : '<b>' + title(m.directive, m.focus) + '</b>'}<span>${status(r.winner, side)} · ${points(r.own)}–${points(r.other)}</span><small>${number(r.losses)} casualties<br>${number(r.withdrawn)} withdrew</small></button>`;
 }
 export function finalPanel(s: State) {
@@ -109,10 +111,20 @@ export function finalPanel(s: State) {
     c = s.comparison;
   if (!m)
     return '<div class="brief"><h2>Battle complete</h2><p>There were no more decisions for your command. Try an earlier start.</p><button data-act="new" class="gold">New battle</button></div>';
+  if (s.standing && c) {
+    return `<div class="brief results testing">
+      ${standingReport(s.standing, m, c.previous)}
+      <div class="attempts">${line(m, side, false, 'standing')}${line(c.previous, side, true, 'standing')}</div>
+      <div class="actions"><button class="gold" id="restore-orders" data-act="return">Return to ${exact(s.standing.start)} →</button></div>
+      ${runDown(s.standing)}
+      ${troopReport(s.activity, m, s.standing)}
+      ${changes(m, c, side, 'standing')}
+      <button data-act="share" class="text" id="share">Save standing order notes ↓</button></div>`;
+  }
   if (s.trial && c) {
     return `<div class="brief results testing">
      <div class="top"><span class="kicker">Changed decision</span><span>${exact(s.trial.moment.tick)}</span></div>
-     <h2>Testing one reply</h2>
+     <h2>${s.trial.recall ? 'Testing one choice from memory' : 'Testing one reply'}</h2>
      <p class="decision-line">${description(s.trial)}</p>
      <p class="muted">Both battles start with ${title(m.directive, m.focus)} at ${exact(m.frames[0].tick)}. Only the choice at ${exact(s.trial.moment.tick)} was overridden.</p>
      <div class="attempts">${line(m, side, false, true)}${line(c.previous, side, true, true)}</div>
@@ -122,6 +134,7 @@ export function finalPanel(s: State) {
   }
   const changed = c ? r.losses - c.previous.result.losses : 0;
   const actions = `<div class="actions">${s.moments?.length ? '<button id="test-decision" type="button" class="gold" data-act="test-decision">Test a reply →</button>' : ''}
+ ${s.recollections?.length ? '<button type="button" id="test-memory" data-act="test-memory">What did memory change?</button>' : ''}
  <button type="button" ${s.moments?.length ? '' : 'class="gold"'} data-act="undo" id="another">Try another order</button>
  ${!m.auto && !c?.previous.auto ? '<button type="button" data-act="baseline" id="base">Compare with trained plan</button>' : ''}
  </div>`;
@@ -149,6 +162,11 @@ export function transport(m: Replay) {
 export function movieReport(s: State, m: Replay) {
   const a = m.result,
     own = s.setup.side;
+  if (s.standing) {
+    const current = m === s.movie;
+    return `<p>${current ? 'With' : 'Without'} standing order · ${status(a.winner, own)} at ${exact(a.tick)}</p>
+      <button id="switch-attempt" class="text" data-act="toggle-attempt">${current ? 'Show without' : 'Show with'} order →</button>`;
+  }
   return `<p>${s.trial ? (m === s.movie ? 'Test' : 'Original') : m === s.movie ? 'Latest' : 'Previous'} · ${title(m.directive, m.focus)} · ${status(a.winner, own)} at ${exact(a.tick)}</p>${s.comparison ? '<button id="switch-attempt" class="text" data-act="toggle-attempt">' + (s.trial ? (m === s.movie ? 'Show original →' : 'Show test →') : 'Switch attempt →') + '</button>' : ''}
  <p>${front.map((slot, i) => slot + ' · ' + tactic(m.tactics[i])).join(' &nbsp; / &nbsp; ')}</p>`;
 }
@@ -191,11 +209,12 @@ export function notes(s: State) {
     'BattleLab · Field command',
     JSON.stringify(s.setup),
     'Scores are whole seconds. One second is 20 simulation ticks.',
+    ...(s.standing && s.movie ? ['Standing order', ...receipt(s.standing, s.movie).lines] : []),
     ...(s.trial ? ['Replay of one decision', description(s.trial), 'All later decisions are free.'] : []),
   ];
   for (const [which, m] of [
-    [s.trial ? 'Test' : 'Latest', s.movie],
-    [s.trial ? 'Original' : 'Previous', s.comparison?.previous],
+    [s.standing ? 'With standing order' : s.trial ? 'Test' : 'Latest', s.movie],
+    [s.standing ? 'Without standing order' : s.trial ? 'Original' : 'Previous', s.comparison?.previous],
   ] as const) {
     if (!m) continue;
     const r = m.result;
@@ -220,6 +239,12 @@ export function notes(s: State) {
         r.otherWithdrawn +
         ' on the other side',
     );
+    if (s.standing?.order)
+      lines.push(
+        'Execution at ' + exact(s.standing.order.tick),
+        ...pathNotes(s.standing, m === s.movie),
+        'All orders',
+      );
     for (const t of m.orders[s.setup.side]) {
       for (const side of [s.setup.side, 1 - s.setup.side]) {
         for (const x of m.orders[side].find((r) => r.tick === t.tick)!.units)
@@ -240,6 +265,7 @@ export function notes(s: State) {
       }
     }
   }
+  if (s.movie && s.standing) lines.push(...troopNotes(s.activity, s.movie, s.standing));
   if (s.comparison) {
     const c = s.comparison;
     lines.push(

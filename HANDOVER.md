@@ -1,5 +1,33 @@
 # BattleLab handover
 
+## Standing orders across 64 starts · 23 December 2026
+
+The [full results](benchmarks/v3/standing-orders/README.md) record 37 normal wins and 39 with the default pressure response. Four rescues, two reversals against us and 58 equal results. Only one of the 15 changed transfers got within 12 m of its destination. Distinguish the arrival, usefulness in place and effect on the rest of the army. The next comparison keeps the transfer fixed and varies the recipient commander's tactic. No runtime changes in this result.
+
+## Receiving reinforcements · 23 December 2026
+
+The [contact follow-up](benchmarks/v3/standing-orders/contact/plan.md) asks whether an existing tactical choice could help a transferred formation reach the line. Keep the reporting General, transfer timing and simultaneous enemy work fixed. The first 55 completed starts prompted this investigation. It is exploratory.
+
+## Follow the archers on the Ridge · 23 December 2026
+
+[Play the paired examples](benchmarks/v3/standing-orders/archers/examples.md). A post shift of 96 cm changes a real supporting position behind the Left Spears on Ridge and has no visible effect in a Valley example without a partner. The example checks match the decision receipts in #151. The new field trials record first movement legs, anchors, firing, people, orders, control and endings. The owner site remains at e5638ee.
+
+## A 96 cm archer order · 23 December 2026
+
+[Prospective test](benchmarks/v3/standing-orders/archers/plan.md) of small legal changes to a foot archer assignment across 128 fresh starts. The prior Ridge and Valley examples are separate. This work leaves the private playtest at e5638ee.
+
+## Test a commander's memory after one battle · 23 December 2026
+
+[Try two examples](tools/field-lessons/desk/memory.md). Against Balanced on the Ridge, send Reinforce right at 0:46. At the end select **What did memory change?**, choose the center at 1:11 and try Combine arms. One fewer new order to the Reserve Spears changes a loss into a win. In Wooded Valley the left commander needs four earlier observations to restore its original choice, yet the alternative has the same measured physical result. The [reproduction files](benchmarks/v3/standing-orders/memory/README.md) are separate from the standing-order sample. Neither the training weights nor the field rules changed.
+
+## Formation activity after a standing order · 23 December 2026
+
+[Field command](https://battlelab-v3-playtest.edvaisman.chatgpt.site/desk.html) can now compare what the same formation did during the same time on both orders. The earlier interruption sets the cutoff. [Ten legal choices](benchmarks/v3/standing-orders/examples/README.md) at 0:51 against Daring include a win with a wider brace and a loss with a sweep after reinforcement. Against Balanced, the mounted archers fired 303 shots after the transfer but none near a linked partner under pressure. The other run had 51 supporting shots. Both games were lost. These are selected examples, separate from the [64-start test](benchmarks/v3/standing-orders/plan.md).
+
+## Respond to a future report · 23 December 2026
+
+[Field command](https://battlelab-v3-playtest.edvaisman.chatgpt.site/desk.html) now tests [a standing order](tools/field-lessons/desk/standing.md) using the actual trained team. On Ridge choose **Set a standing order** and **Compare both battles**. A fresh report moves the Center Spears to the left. Switch between the two endings or return to the unchanged live turn. The second example shows an order that takes too long to become available. The [fresh test](benchmarks/v3/standing-orders/plan.md) is separate. This is an optional exercise, with no change to combat, networks or existing saves.
+
 ## Test a reply · 23 December 2026
 
 [Field command](https://battlelab-v3-playtest.edvaisman.chatgpt.site/desk.html) now has a second experiment after both battles finish. [Reproduction steps and checks](tools/field-lessons/desk/replies.md) include the two Ridge cases from Gemini Neon Team 3. Replace one General or commander vote from the actual menu and run both armies to the official ending. Undo and the original pair remain available. Test a report or a commander’s memory separately on a copy of one review.

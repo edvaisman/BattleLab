@@ -1,0 +1,981 @@
+{
+  "job": {
+    "setup": {
+      "field": "v4_wooded_valley",
+      "seed": 19010002,
+      "side": 1,
+      "rival": "balanced-v1",
+      "start": 720
+    },
+    "opening": {
+      "tick": 820,
+      "focus": 0
+    },
+    "exact": {
+      "tick": 1920,
+      "slot": 0
+    },
+    "control": false
+  },
+  "eligible": true,
+  "duplicate": true,
+  "choice": {
+    "near": 0,
+    "spread": 1,
+    "unit": 13,
+    "partner": -1,
+    "post": 0,
+    "z": -48.64,
+    "x": [
+      -32.53333333333334,
+      -33.49333333333334
+    ],
+    "current": "near",
+    "tick": 1920,
+    "slot": 0,
+    "prior": "f8e79ee1bdfde3ac",
+    "normal": 0,
+    "duty": "protect",
+    "memory": 1,
+    "after": "4672a9aa936bc35b",
+    "labels": [
+      "near",
+      "spread"
+    ]
+  },
+  "near": {
+    "prefix": "d5ae74a1e392ec43",
+    "origin": {
+      "tick": 1919,
+      "position": [
+        -38.1639,
+        -26.5758
+      ],
+      "anchor": [
+        -38.0574,
+        -26.369
+      ],
+      "intent": "relay",
+      "reason": "Use a clear line to an observed position",
+      "leg": [
+        -38.0997,
+        -26.5426,
+        1944
+      ],
+      "sight": [
+        -28.7933,
+        6.3732,
+        6
+      ],
+      "assigned": 1520,
+      "post": [
+        -32.5333,
+        -28.16
+      ],
+      "alive": 148,
+      "shots": 1286,
+      "supported": 265,
+      "deflected": 0,
+      "taken": 268.934558370839,
+      "contacts": 11,
+      "damage": 17298.017093971466,
+      "inside": 148
+    },
+    "initial": [
+      [],
+      [
+        {
+          "unit": 13,
+          "slot": 0,
+          "task": "support",
+          "method": "cover",
+          "partner": -1,
+          "post": 0,
+          "x": -32.53333333333334,
+          "z": -48.64
+        }
+      ]
+    ],
+    "marks": [
+      {
+        "tick": 1920,
+        "position": [
+          -38.1723,
+          -26.5892
+        ],
+        "anchor": [
+          -38.0124,
+          -26.2151
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -36.7215,
+          -21.8044,
+          1950
+        ],
+        "sight": [
+          -28.1953,
+          6.3141,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 148,
+        "shots": 1287,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 268.934558370839,
+        "contacts": 11,
+        "damage": 17377.315237029452,
+        "inside": 148
+      },
+      {
+        "tick": 1925,
+        "position": [
+          -38.1041,
+          -26.425
+        ],
+        "anchor": [
+          -37.7871,
+          -25.4514
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -36.6806,
+          -21.817,
+          1954
+        ],
+        "sight": [
+          -27.8601,
+          6.4001,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 148,
+        "shots": 1293,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 367.18283611795175,
+        "contacts": 15,
+        "damage": 17754.80611653515,
+        "inside": 148
+      },
+      {
+        "tick": 1945,
+        "position": [
+          -37.5039,
+          -24.3879
+        ],
+        "anchor": [
+          -37.0748,
+          -22.8269
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -37.6427,
+          -24.9289,
+          1974
+        ],
+        "sight": [
+          -26.69,
+          7.9339,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 148,
+        "shots": 1300,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 391.1402179883874,
+        "contacts": 16,
+        "damage": 18311.709576966117,
+        "inside": 148
+      },
+      {
+        "tick": 1949,
+        "position": [
+          -37.5039,
+          -24.3879
+        ],
+        "anchor": [
+          -37.2281,
+          -23.3943
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -37.6427,
+          -24.9289,
+          1974
+        ],
+        "sight": [
+          -26.69,
+          7.9339,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 148,
+        "shots": 1319,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 415.4139460688052,
+        "contacts": 17,
+        "damage": 18320.921665420166,
+        "inside": 148
+      },
+      {
+        "tick": 2020,
+        "position": [
+          -37.8957,
+          -25.0383
+        ],
+        "anchor": [
+          -37.6251,
+          -24.1921
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -36.7057,
+          -20.3666,
+          2044
+        ],
+        "sight": [
+          -28.9148,
+          10.4762,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 144,
+        "shots": 1480,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 758.2374556168265,
+        "contacts": 31,
+        "damage": 20717.60042127869,
+        "inside": 144
+      },
+      {
+        "tick": 2120,
+        "position": [
+          -37.0081,
+          -21.9379
+        ],
+        "anchor": [
+          -36.9455,
+          -21.6448
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -36.9545,
+          -21.7157,
+          2144
+        ],
+        "sight": [
+          -28.0561,
+          8.0272,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 138,
+        "shots": 1663,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 1603.2375368864639,
+        "contacts": 66,
+        "damage": 24151.89021753077,
+        "inside": 138
+      },
+      {
+        "tick": 2220,
+        "position": [
+          -37.1072,
+          -22.5709
+        ],
+        "anchor": [
+          -37.0461,
+          -22.6509
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -37.1085,
+          -22.5982,
+          2244
+        ],
+        "sight": [
+          -27.6618,
+          9.2658,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 133,
+        "shots": 1838,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 2076.1654895284896,
+        "contacts": 87,
+        "damage": 27659.362610933043,
+        "inside": 133
+      },
+      {
+        "tick": 2320,
+        "position": [
+          -36.9417,
+          -21.0581
+        ],
+        "anchor": [
+          -37.0339,
+          -21.5746
+        ],
+        "intent": "join",
+        "reason": "Keep a working gap behind Indigo Left Spears",
+        "leg": [
+          -38.8691,
+          -27.4666,
+          2348
+        ],
+        "sight": [
+          -33.8203,
+          9.06,
+          7
+        ],
+        "assigned": 2320,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 132,
+        "shots": 1967,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 2151.8176634415336,
+        "contacts": 90,
+        "damage": 29369.451475400085,
+        "inside": 132
+      },
+      {
+        "tick": 2420,
+        "position": [
+          -38.4781,
+          -25.975
+        ],
+        "anchor": [
+          -38.8691,
+          -27.4666
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Indigo Left Spears",
+        "leg": [
+          -38.8691,
+          -27.4666,
+          2442
+        ],
+        "sight": [
+          -33.8256,
+          6.2208,
+          6
+        ],
+        "assigned": 2320,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 132,
+        "shots": 2074,
+        "supported": 266,
+        "deflected": 0,
+        "taken": 2151.8176634415336,
+        "contacts": 90,
+        "damage": 30933.536597098784,
+        "inside": 132
+      },
+      {
+        "tick": 2520,
+        "position": [
+          -38.7221,
+          -22.1005
+        ],
+        "anchor": [
+          -38.7482,
+          -22.1479
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Indigo Left Spears",
+        "leg": [
+          -38.7469,
+          -22.0902,
+          2542
+        ],
+        "sight": [
+          -27.7755,
+          8.5322,
+          7
+        ],
+        "assigned": 2320,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 132,
+        "shots": 2169,
+        "supported": 281,
+        "deflected": 0,
+        "taken": 2151.8176634415336,
+        "contacts": 90,
+        "damage": 32258.278366559913,
+        "inside": 132
+      }
+    ],
+    "intervals": [
+      {
+        "tick": 1920,
+        "through": 2319,
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position"
+      },
+      {
+        "tick": 2320,
+        "through": 2363,
+        "intent": "join",
+        "reason": "Keep a working gap behind Indigo Left Spears"
+      },
+      {
+        "tick": 2364,
+        "through": 2443,
+        "intent": "relay",
+        "reason": "Support the line beside Indigo Left Spears"
+      },
+      {
+        "tick": 2444,
+        "through": 2483,
+        "intent": "join",
+        "reason": "Keep a working gap behind Indigo Left Spears"
+      },
+      {
+        "tick": 2484,
+        "through": 2520,
+        "intent": "relay",
+        "reason": "Support the line beside Indigo Left Spears"
+      }
+    ],
+    "reassigned": 2320,
+    "frameDigest": "29b81c97b0e346aa",
+    "ending": {
+      "tick": 7206,
+      "reason": "control-target",
+      "winner": 0,
+      "own": 2313,
+      "other": 2400,
+      "withdrawn": 0,
+      "otherWithdrawn": 21,
+      "losses": 973,
+      "otherLosses": 870
+    },
+    "digest": "37845a7bbf81083e"
+  },
+  "spread": {
+    "prefix": "d5ae74a1e392ec43",
+    "origin": {
+      "tick": 1919,
+      "position": [
+        -38.1639,
+        -26.5758
+      ],
+      "anchor": [
+        -38.0574,
+        -26.369
+      ],
+      "intent": "relay",
+      "reason": "Use a clear line to an observed position",
+      "leg": [
+        -38.0997,
+        -26.5426,
+        1944
+      ],
+      "sight": [
+        -28.7933,
+        6.3732,
+        6
+      ],
+      "assigned": 1520,
+      "post": [
+        -32.5333,
+        -28.16
+      ],
+      "alive": 148,
+      "shots": 1286,
+      "supported": 265,
+      "deflected": 0,
+      "taken": 268.934558370839,
+      "contacts": 11,
+      "damage": 17298.017093971466,
+      "inside": 148
+    },
+    "initial": [
+      [],
+      [
+        {
+          "unit": 13,
+          "slot": 0,
+          "task": "support",
+          "method": "cover",
+          "partner": -1,
+          "post": 0,
+          "x": -33.49333333333334,
+          "z": -48.64
+        }
+      ]
+    ],
+    "marks": [
+      {
+        "tick": 1920,
+        "position": [
+          -38.1723,
+          -26.5892
+        ],
+        "anchor": [
+          -38.0124,
+          -26.2151
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -36.7215,
+          -21.8044,
+          1950
+        ],
+        "sight": [
+          -28.1953,
+          6.3141,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -33.4933,
+          -48.64
+        ],
+        "alive": 148,
+        "shots": 1287,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 268.934558370839,
+        "contacts": 11,
+        "damage": 17377.315237029452,
+        "inside": 148
+      },
+      {
+        "tick": 1925,
+        "position": [
+          -38.1041,
+          -26.425
+        ],
+        "anchor": [
+          -37.7871,
+          -25.4514
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -36.6806,
+          -21.817,
+          1954
+        ],
+        "sight": [
+          -27.8601,
+          6.4001,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -33.4933,
+          -48.64
+        ],
+        "alive": 148,
+        "shots": 1293,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 367.18283611795175,
+        "contacts": 15,
+        "damage": 17754.80611653515,
+        "inside": 148
+      },
+      {
+        "tick": 1945,
+        "position": [
+          -37.5039,
+          -24.3879
+        ],
+        "anchor": [
+          -37.0748,
+          -22.8269
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -37.6427,
+          -24.9289,
+          1974
+        ],
+        "sight": [
+          -26.69,
+          7.9339,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -33.4933,
+          -48.64
+        ],
+        "alive": 148,
+        "shots": 1300,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 391.1402179883874,
+        "contacts": 16,
+        "damage": 18311.709576966117,
+        "inside": 148
+      },
+      {
+        "tick": 1949,
+        "position": [
+          -37.5039,
+          -24.3879
+        ],
+        "anchor": [
+          -37.2281,
+          -23.3943
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -37.6427,
+          -24.9289,
+          1974
+        ],
+        "sight": [
+          -26.69,
+          7.9339,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -33.4933,
+          -48.64
+        ],
+        "alive": 148,
+        "shots": 1319,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 415.4139460688052,
+        "contacts": 17,
+        "damage": 18320.921665420166,
+        "inside": 148
+      },
+      {
+        "tick": 2020,
+        "position": [
+          -37.8957,
+          -25.0383
+        ],
+        "anchor": [
+          -37.6251,
+          -24.1921
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -36.7057,
+          -20.3666,
+          2044
+        ],
+        "sight": [
+          -28.9148,
+          10.4762,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -33.4933,
+          -48.64
+        ],
+        "alive": 144,
+        "shots": 1480,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 758.2374556168265,
+        "contacts": 31,
+        "damage": 20717.60042127869,
+        "inside": 144
+      },
+      {
+        "tick": 2120,
+        "position": [
+          -37.0081,
+          -21.9379
+        ],
+        "anchor": [
+          -36.9455,
+          -21.6448
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -36.9545,
+          -21.7157,
+          2144
+        ],
+        "sight": [
+          -28.0561,
+          8.0272,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -33.4933,
+          -48.64
+        ],
+        "alive": 138,
+        "shots": 1663,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 1603.2375368864639,
+        "contacts": 66,
+        "damage": 24151.89021753077,
+        "inside": 138
+      },
+      {
+        "tick": 2220,
+        "position": [
+          -37.1072,
+          -22.5709
+        ],
+        "anchor": [
+          -37.0461,
+          -22.6509
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -37.1085,
+          -22.5982,
+          2244
+        ],
+        "sight": [
+          -27.6618,
+          9.2658,
+          6
+        ],
+        "assigned": 1920,
+        "post": [
+          -33.4933,
+          -48.64
+        ],
+        "alive": 133,
+        "shots": 1838,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 2076.1654895284896,
+        "contacts": 87,
+        "damage": 27659.362610933043,
+        "inside": 133
+      },
+      {
+        "tick": 2320,
+        "position": [
+          -36.9417,
+          -21.0581
+        ],
+        "anchor": [
+          -37.0339,
+          -21.5746
+        ],
+        "intent": "join",
+        "reason": "Keep a working gap behind Indigo Left Spears",
+        "leg": [
+          -38.8691,
+          -27.4666,
+          2348
+        ],
+        "sight": [
+          -33.8203,
+          9.06,
+          7
+        ],
+        "assigned": 2320,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 132,
+        "shots": 1967,
+        "supported": 265,
+        "deflected": 0,
+        "taken": 2151.8176634415336,
+        "contacts": 90,
+        "damage": 29369.451475400085,
+        "inside": 132
+      },
+      {
+        "tick": 2420,
+        "position": [
+          -38.4781,
+          -25.975
+        ],
+        "anchor": [
+          -38.8691,
+          -27.4666
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Indigo Left Spears",
+        "leg": [
+          -38.8691,
+          -27.4666,
+          2442
+        ],
+        "sight": [
+          -33.8256,
+          6.2208,
+          6
+        ],
+        "assigned": 2320,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 132,
+        "shots": 2074,
+        "supported": 266,
+        "deflected": 0,
+        "taken": 2151.8176634415336,
+        "contacts": 90,
+        "damage": 30933.536597098784,
+        "inside": 132
+      },
+      {
+        "tick": 2520,
+        "position": [
+          -38.7221,
+          -22.1005
+        ],
+        "anchor": [
+          -38.7482,
+          -22.1479
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Indigo Left Spears",
+        "leg": [
+          -38.7469,
+          -22.0902,
+          2542
+        ],
+        "sight": [
+          -27.7755,
+          8.5322,
+          7
+        ],
+        "assigned": 2320,
+        "post": [
+          -32.5333,
+          -48.64
+        ],
+        "alive": 132,
+        "shots": 2169,
+        "supported": 281,
+        "deflected": 0,
+        "taken": 2151.8176634415336,
+        "contacts": 90,
+        "damage": 32258.278366559913,
+        "inside": 132
+      }
+    ],
+    "intervals": [
+      {
+        "tick": 1920,
+        "through": 2319,
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position"
+      },
+      {
+        "tick": 2320,
+        "through": 2363,
+        "intent": "join",
+        "reason": "Keep a working gap behind Indigo Left Spears"
+      },
+      {
+        "tick": 2364,
+        "through": 2443,
+        "intent": "relay",
+        "reason": "Support the line beside Indigo Left Spears"
+      },
+      {
+        "tick": 2444,
+        "through": 2483,
+        "intent": "join",
+        "reason": "Keep a working gap behind Indigo Left Spears"
+      },
+      {
+        "tick": 2484,
+        "through": 2520,
+        "intent": "relay",
+        "reason": "Support the line beside Indigo Left Spears"
+      }
+    ],
+    "reassigned": 2320,
+    "frameDigest": "2f996a59885423cf",
+    "ending": {
+      "tick": 7206,
+      "reason": "control-target",
+      "winner": 0,
+      "own": 2313,
+      "other": 2400,
+      "withdrawn": 0,
+      "otherWithdrawn": 21,
+      "losses": 973,
+      "otherLosses": 870
+    },
+    "digest": "e8fcadd840b794d8"
+  },
+  "effect": {
+    "until": 7206,
+    "leg": null,
+    "anchors": null,
+    "motion": null,
+    "people": null,
+    "shots": null,
+    "control": null,
+    "own": null,
+    "rival": null
+  }
+}

@@ -9,15 +9,16 @@ import {
 } from '../../../../packages/simulation-core/src/v3/chain/review.js';
 import type { Board, CommandState } from '../../../../packages/simulation-core/src/v3/chain/types.js';
 import type { Work, Complete, Comparison } from './comparison.js';
+import { candidates, recall, type Chronicle, type Recall } from './memory.js';
 import { check, type Setup } from './rules.js';
 
 export type Consultation = { board: Board; prior?: CommandState };
 export type Option = { id: string; focus: number };
-type Vote = { slot: number; options: Option[]; normal: number };
+type Vote = { slot: number; options: Option[]; normal: number; after?: number[] };
 export type Substitution = { slot: number; index: number };
 type Change = { before: Work[]; after: Work[] };
 type Signal = 'sighting' | 'dispatches' | 'reports' | 'general' | 'commanders' | number | { slot: number };
-type Test = { signal: Signal; choice: boolean; changes: Change; match?: number };
+type Test = { signal: Signal; choice: boolean; changes: Change; match?: number; recall?: Recall };
 export type Alternative = Substitution & {
   original: Option;
   proposed: Option;
@@ -32,7 +33,8 @@ export type Moment = {
   tests: Test[];
   alternatives: Alternative[];
 };
-export type Trial = { moment: Moment; alternative: Alternative };
+export type Trial = { moment: Moment; alternative: Alternative; recall?: Recall };
+export type MemoryOrder = { tick: number; alternative: Alternative; recall: Recall };
 export type Selection = { moment: number; alternative: number };
 
 export function sameOrder(x: Work, y: Work) {
@@ -63,6 +65,7 @@ function read({ board, prior }: Consultation, brain: Council, replace?: Substitu
       votes.push({
         slot,
         normal: normal.index,
+        after: normal.memory,
         options: options.map((o) => ({ id: o.id, focus: 'focus' in o ? o.focus : -1 })),
       });
       if (slot !== replace?.slot) return normal;
@@ -118,7 +121,13 @@ export function without(source: Consultation, signal: Signal): Consultation {
 /** All observed orders must be accounted for before offering a change.
  * Removing a signal only tests a copy. A full replay can only choose an
  * index from the original menu with the real reports still present. */
-export function reconsider(input: Consultation, setup: Setup, accepted: Work[], previous: boolean): Moment {
+export function reconsider(
+  input: Consultation,
+  setup: Setup,
+  accepted: Work[],
+  previous: boolean,
+  history?: Chronicle,
+): Moment {
   const { board: b, prior } = input;
   const { tick, side } = b.v;
   const neural = side === setup.side || setup.rival === 'neural-v2';
@@ -143,11 +152,36 @@ export function reconsider(input: Consultation, setup: Setup, accepted: Work[], 
     }
   const tests: Test[] = signals.map((signal) => {
     const alt = read(without(input, signal), brain);
-    return {
+    const test: Test = {
       signal,
       choice: alt.choice !== original.choice,
       changes: differences(original.orders, alt.orders),
     };
+    const slot = signal === 'general' ? -1 : typeof signal === 'object' ? signal.slot : undefined;
+    if (history && slot !== undefined && changed(test.changes)) {
+      const full = original.votes.find((v) => v.slot === slot);
+      const empty = alt.votes.find((v) => v.slot === slot);
+      check(
+        full &&
+          empty &&
+          full.normal !== empty.normal &&
+          JSON.stringify(full.options) === JSON.stringify(empty.options),
+      );
+      const previous = slot === -1 ? prior?.memory : prior?.commanders[slot]?.memory;
+      check(previous && full.after);
+      test.recall = recall(
+        history,
+        side,
+        tick,
+        slot,
+        full.options,
+        full.normal,
+        empty.normal,
+        previous,
+        full.after,
+      );
+    }
+    return test;
   });
   const alternatives: Alternative[] = [];
   for (const v of original.votes) {
@@ -192,10 +226,64 @@ export function investigate(now: Complete, then: Complete, comparison: Compariso
       if (!input) continue; // Every choice was forced.
       const issued = source.movie.orders[side].find((t) => t.tick === time)!;
       check(input.board.v.tick === time && input.board.v.side === side && issued);
-      moments.push(reconsider(input, setup, issued.units, source === then));
+      moments.push(reconsider(input, setup, issued.units, source === then, source.history));
     }
   }
   return moments;
+}
+
+/** Only the latest completed battle. Retain changes to real assignments,
+ * even when several options could give the same work. The recorded index
+ * identifies the actual legal move the empty-state model preferred. */
+export function memoryOrders(source: Complete, setup: Setup) {
+  const result: MemoryOrder[] = [];
+  const { history, movie } = source;
+  const { side } = setup;
+  check(history && movie.frames.length);
+  let last: Moment | undefined;
+  for (const { tick, slot, index } of candidates(history, side, movie.frames[0].tick)) {
+    if (last?.tick !== tick) {
+      const input = source.consultations.get(2 * tick + side);
+      const issued = movie.orders[side].find((r) => r.tick === tick);
+      check(input && issued && input.board.v.tick === tick && input.board.v.side === side);
+      last = reconsider(input, setup, issued.units, false, history);
+    }
+    const alt = last.alternatives.find((a) => a.slot === slot && a.index === index);
+    check(alt);
+    if (!changed(alt.changes)) continue;
+    const probe = last.tests.find((t) =>
+      slot < 0 ? t.signal === 'general' : typeof t.signal === 'object' && t.signal.slot === slot,
+    );
+    check(
+      probe?.recall &&
+        !changed(differences(probe.changes.before, alt.changes.before)) &&
+        !changed(differences(probe.changes.after, alt.changes.after)),
+      'The proposed move did not reproduce this command.',
+    );
+    result.push({ tick, alternative: alt, recall: probe.recall });
+  }
+  return result;
+}
+
+export function memoryTrial(
+  source: Complete,
+  choices: MemoryOrder[] | undefined,
+  side: ArmyId,
+  i: number,
+): Trial {
+  check(Number.isInteger(i) && choices?.[i], 'Select a decision from the finished battle.');
+  const { tick, alternative, recall } = choices[i];
+  const issued = source.movie.orders[side].find((t) => t.tick === tick);
+  check(issued && tick > source.movie.frames[0].tick && changed(alternative.changes));
+  const moment: Moment = {
+    tick,
+    side,
+    previous: false,
+    original: issued.units,
+    tests: [],
+    alternatives: [alternative],
+  };
+  return { moment, alternative, recall };
 }
 
 export function selected(moments: Moment[] | undefined, pick: Selection): Trial {

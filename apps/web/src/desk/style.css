@@ -1557,3 +1557,216 @@ details[open] > summary.probe em::after {
 #options > .top {
   z-index: 1;
 }
+
+/* Optional one-shot response before the next review. */
+#standing-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 43px;
+  color: var(--gold);
+  background: transparent;
+  padding-inline: 14px;
+  margin-top: 13px;
+  font-size: 14px;
+}
+#standing-plan:hover {
+  background: #273c32;
+}
+#watch select {
+  min-width: 0;
+}
+#standing-preview,
+.mail-log {
+  border-left: 2px solid var(--gold);
+  padding: 10px 14px;
+  background: #0e211f;
+}
+#standing-preview small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+}
+#run-standing {
+  min-height: 46px;
+}
+#contents .watch-help,
+.mail-log p {
+  font-size: 14px;
+  line-height: 1.48;
+}
+.mail-log p {
+  margin: 0;
+}
+.mail-log p + p {
+  margin-top: 6px;
+}
+.mail-log {
+  margin: 12px 0;
+}
+@media (max-width: 485px) {
+  #watch .formrow {
+    grid-template-columns: 1fr;
+  }
+  #contents #watch {
+    gap: 12px;
+  }
+}
+
+.standing-work summary {
+  font-weight: 600;
+  padding-block: 8px;
+}
+.standing-work h4 {
+  margin: 14px 0 8px;
+  color: var(--gold);
+}
+.standing-work p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.standing-work .track-order {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  margin: 5px 0;
+}
+.track-order span:last-child {
+  color: var(--gold);
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.track-order small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.troop-report {
+  font-size: 14px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.troop-report summary {
+  font-size: 16px;
+  padding-block: 8px;
+  font-weight: 600;
+}
+.troop-report p,
+.troop-report .formation-role {
+  color: var(--muted);
+  line-height: 1.45;
+}
+.troop-report p {
+  margin: 7px 0;
+}
+.troop-report section {
+  border-block-start: 1px solid var(--edge);
+  margin: 16px 0;
+  padding-top: 12px;
+}
+.troop-report h4 {
+  font-size: 16px;
+  margin: 0 0 2px;
+  color: var(--gold);
+}
+.troop-report table {
+  width: 100%;
+  margin: 10px 0 14px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.troop-report caption {
+  text-align: left;
+  padding: 6px 0 8px;
+  font-weight: 600;
+}
+.troop-report tr {
+  border-block-end: 1px solid var(--line);
+}
+.troop-report th,
+.troop-report td {
+  padding: 6px 2px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.troop-report thead th {
+  color: var(--ink);
+  font-size: 13px;
+}
+.troop-report th:first-child {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 400;
+  width: 39%;
+}
+.troop-report th:nth-child(2),
+.troop-report td:nth-child(2) {
+  color: var(--gold);
+}
+.activity-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.activity-actions button {
+  font-size: 14px;
+  line-height: 1.25;
+  padding: 8px;
+  min-width: 0;
+}
+@media (max-width: 365px) {
+  .troop-report table {
+    font-size: 13px;
+  }
+  .activity-actions button {
+    font-size: 13px;
+    padding: 6px;
+  }
+}
+
+.remember {
+  background: #0c191780;
+  padding: 12px;
+  margin-block: 10px;
+  border-left: 2px solid var(--gold);
+  border-radius: 3px 8px 8px 3px;
+  font-size: 13px;
+}
+.remember table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.remember th,
+.remember td {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.remember th {
+  color: var(--muted);
+  font-weight: 500;
+}
+.remember tr > :last-child {
+  padding-left: 8px;
+  text-align: right;
+}
+.remember .recent tbody tr:last-child td {
+  color: var(--gold);
+  font-weight: 650;
+}
+.remember summary {
+  margin-top: 4px;
+  padding-block: 7px;
+}

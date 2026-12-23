@@ -1,0 +1,14 @@
+# Could a different local order have moved the reinforcement?
+
+This is a follow-up on the [64-start standing-order test](../plan.md). We saw outcomes on the first 55 completed starts. The instruction changed 14 transfers. The Center Spears received Brace on 12 of those and never came within 12 m of their assigned point on those 12 orders. Some of the resulting armies won. A formation can do useful work where it is. An unavailable formation might be routing or reforming, even with survivors. Do not infer that either a missed destination or an accepted order establishes a failed mission.
+
+## Fixed diagnostic
+
+Include every start from the 64 where the General changed the plan and transferred a formation. Keep cases with only one tactic and report all alternatives. The sample is conditional on a transfer, with no claim to represent the frequency of opportunities on unfamiliar fields. No training, tuning or new runtime rule.
+
+* Replay the ordinary army and the standing instruction from the first tick. Use the actual pressure dispatch, the trained pair and the same trigger. Check their accepted orders and final outcomes against the independent two-battle exercise. Check matching prefixes, simultaneous enemy orders and delayed reports.
+* In the instruction run vary only the recipient commander's vote on that review. Preserve the chosen army directive and transfers, the other commanders, the rival, the pre-vote state, observations, menu, model output and normal new memory. Enumerate the remaining legal tactics in engine order. Resume frozen play immediately. The choice can change jobs for the command's other formations too. Count that explicitly.
+* For each transferred unit record the last five seconds before the call, the initial distance to its assigned destination, method, time and distance to arrival, route or reassignment, movement, time on the objective, casualties in the formation and hits blocked. Measure post-order activity in a matched window of up to 20 seconds, stopping before either run loses the formation or replaces its orders. Record space gained toward **the same original post** separately from getting to a new target. A closer assignment can make the arrival count grow without anyone advancing.
+* Retain the first changed accepted assignment, movement on the five-tick grid, the first different enemy order and our later change, first changes in casualties and control, scores, deaths and withdrawals. Count transfers with no local alternative, and at least one different job, different movement and different ending. Separately count changes from Brace to Push where available. Include unsuccessful attempts. No best-of-many score as a proposed playable result.
+
+All readouts after a vote are offline measurements. No future state or enemy-only information can enter a decision. These examples help us determine whether to work on selection at headquarters, command-level tactics or execution in the field.
