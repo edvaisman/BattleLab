@@ -153,6 +153,9 @@ export interface SimSnapshot {
   orders?: import('./command.js').OrderHistory;
   convoy?: import('./v4/convoy/liveConvoyRules.js').ConvoyLiveState;
   v4Movement?: import('./v4/movement/types.js').V4MovementSnapshot;
+  v4Maneuver?: import('./v4/s3/maneuver/types.js').V4ManeuverSnapshot;
+  v4Logistics?: import('./v4/s3/logistics/types.js').V4LogisticsSnapshot;
+  v4Deputies?: import('./v4/s3/deputies/types.js').V4DeputiesState;
   tick: number;
   time: number;
   rngState: number;

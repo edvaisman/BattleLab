@@ -7,6 +7,11 @@ import { compatibleConvoy } from './v4/convoy/checkpoint.js';
 import { compatibleTraffic } from './v4/movement/checkpoint.js';
 import { stepBridgeTraffic } from './v4/movement/bridgeTraffic.js';
 import { cloneV4MovementState, createV4MovementState, type V4MovementState } from './v4/movement/types.js';
+import { guardAgentCrossingStep, stepV4Maneuver } from './v4/s3/maneuver/index.js';
+import { cloneV4ManeuverState, type V4ManeuverState } from './v4/s3/maneuver/types.js';
+import { stepV4Logistics } from './v4/s3/logistics/index.js';
+import { cloneV4LogisticsState, type V4LogisticsState } from './v4/s3/logistics/types.js';
+import { cloneV4DeputiesState, stepDeputies, type V4DeputiesState } from './v4/s3/deputies/index.js';
 import { compatibleState } from './v3/neural/controller.js';
 import { GENERAL_INITIAL_REVIEW } from './v3/armyGeneral.js';
 import { sine, cosine, distance2, heading } from './v3/numeric.js';
@@ -121,6 +126,11 @@ export class BattleSimulation {
   readonly snapshots: SimSnapshot[] = [];
   /** Explicit opt-in V4 Movement Physics state. Undefined preserves V2/V3 replays bit-for-bit. */
   v4Movement?: V4MovementState;
+  /** Explicit opt-in V4 S3 Team 2 Maneuver & Physical Formation Control state. */
+  v4Maneuver?: V4ManeuverState;
+  /** Explicit opt-in V4 S3 Trustworthy Deputies state. Undefined preserves V2/V3 replays bit-for-bit. */
+  v4Deputies?: V4DeputiesState;
+  v4Logistics?: V4LogisticsState;
 
   private formationScratchCentroidX: Float64Array;
   private formationScratchCentroidZ: Float64Array;
@@ -462,9 +472,12 @@ export class BattleSimulation {
       if (this.tick % 20 === 0)
         for (const f of this.formations) if (f.aliveCount) this.closeFormationRanks(f);
       if (this.v4Movement?.config.enabled) stepBridgeTraffic(this, this.v4Movement);
+      if (this.v4Maneuver?.config.enabled) stepV4Maneuver(this, this.v4Maneuver);
       this.mission.prepare(this, this.movement);
       this.updateAgents(dt);
+      if (this.v4Deputies?.enabled) stepDeputies(this, this.v4Deputies, dt);
       this.mission.finish(this);
+      if (this.v4Logistics?.config.enabled) stepV4Logistics(this, this.v4Logistics);
       if (current.score.reason)
         this.pushEvent(
           'victory',
@@ -487,12 +500,16 @@ export class BattleSimulation {
 
     for (const f of this.formations) this.movement.advance(f, dt);
 
+    if (this.v4Maneuver?.config.enabled) stepV4Maneuver(this, this.v4Maneuver);
+
     // 4. Individual agent movement, crowd interaction, stamina, melee & missile firing
     this.updateAgents(dt);
+    if (this.v4Deputies?.enabled) stepDeputies(this, this.v4Deputies, dt);
 
     // 5. Ballistic 3D projectile integration & fortification/agent hits
     this.updateProjectiles(dt);
 
+    if (this.v4Logistics?.config.enabled) stepV4Logistics(this, this.v4Logistics);
     // 6. Victory condition evaluation (every 10 ticks)
     if (this.winnerArmyId < 0 && this.tick % 10 === 0) {
       this.checkVictory();
@@ -1379,12 +1396,34 @@ export class BattleSimulation {
         !!company,
         this.obstacleScratch,
       );
-      const nextY = this.terrain.getHeight(resolved.x, resolved.z);
+      let finalX = resolved.x;
+      let finalZ = resolved.z;
+      let finalVx = resolved.hitObstacle ? vx * 0.35 : vx;
+      let finalVz = resolved.hitObstacle ? vz * 0.35 : vz;
+      if (this.v4Maneuver?.config.enabled) {
+        const guarded = guardAgentCrossingStep(
+          this,
+          this.v4Maneuver,
+          i,
+          fIdx,
+          x,
+          z,
+          finalX,
+          finalZ,
+          finalVx,
+          finalVz,
+        );
+        finalX = guarded.x;
+        finalZ = guarded.z;
+        finalVx = guarded.vx;
+        finalVz = guarded.vz;
+      }
+      const nextY = this.terrain.getHeight(finalX, finalZ);
 
-      kinA[i4] = resolved.x;
-      kinA[i4 + 1] = resolved.z;
-      kinA[i4 + 2] = resolved.hitObstacle ? vx * 0.35 : vx;
-      kinA[i4 + 3] = resolved.hitObstacle ? vz * 0.35 : vz;
+      kinA[i4] = finalX;
+      kinA[i4 + 1] = finalZ;
+      kinA[i4 + 2] = finalVx;
+      kinA[i4 + 3] = finalVz;
       kinB[i4] = nextY;
       kinB[i4 + 1] = yaw;
 
@@ -2256,6 +2295,9 @@ export class BattleSimulation {
       ...(this.mission ? { mission: this.mission.snapshot(), missionFlags: this.mission.flags.slice() } : {}),
       ...(this.convoy ? { convoy: this.convoy.snapshot() } : {}),
       ...(this.v4Movement?.config.enabled ? { v4Movement: cloneV4MovementState(this.v4Movement) } : {}),
+      ...(this.v4Maneuver?.config.enabled ? { v4Maneuver: cloneV4ManeuverState(this.v4Maneuver) } : {}),
+      ...(this.v4Logistics?.config.enabled ? { v4Logistics: cloneV4LogisticsState(this.v4Logistics) } : {}),
+      ...(this.v4Deputies?.enabled ? { v4Deputies: cloneV4DeputiesState(this.v4Deputies) } : {}),
       tick: this.tick,
       time: this.time,
       rngState: this.rng.getState(),
@@ -2323,11 +2365,17 @@ export class BattleSimulation {
   restoreSnapshot(snap: SimSnapshot): void {
     checkSnapshotShape(this, snap);
     const orders: OrderHistory = snap.orders ? copyOrders(snap.orders) : [[], []];
+    const maneuvers = snap.v4Maneuver ? cloneV4ManeuverState(snap.v4Maneuver) : undefined;
+    const supplies = snap.v4Logistics ? cloneV4LogisticsState(snap.v4Logistics) : undefined;
+    const deputies = snap.v4Deputies ? cloneV4DeputiesState(snap.v4Deputies) : undefined;
     const traffic = snap.v4Movement ? cloneV4MovementState(snap.v4Movement) : undefined;
     const convoy = snap.convoy && structuredClone(snap.convoy);
     if (this.mission) this.mission.restore(snap.mission!, snap.missionFlags!);
     if (this.convoy) this.convoy.current = convoy!;
     this.v4Movement = traffic;
+    this.v4Maneuver = maneuvers;
+    this.v4Logistics = supplies;
+    this.v4Deputies = deputies;
     Object.assign(this.assumptions, snap.assumptions);
     this.orders = orders;
     this.tick = snap.tick;

@@ -1,0 +1,81 @@
+{
+  "project": "BattleLab",
+  "sourceIssue": 162,
+  "originalBase": "1c587ced27ea657899011214b81c74894fd81dfc",
+  "integrationBase": "327b0bee8e52d04dbcc6661b6dd76af235e5a7b9",
+  "manifestSHA256": "f9796d462fdf7fbee94ad6cf8e322a97e6448ec937d27004ae8138e7f56b9f72",
+  "packages": [
+    {
+      "file": "30-neon-v4-s3-integrate-1c587ce.zip",
+      "sha256": "daad513b48eff604860ff527c8de935d3d1ab22a99dfd1d1808ae4dfefe74d01",
+      "bytes": 16429,
+      "integration": "lab only"
+    },
+    {
+      "file": "31-neon-v4-s3-maneuver-1c587ce.zip",
+      "sha256": "071c5b99aa0c46a8b7cab60a7dae1863d163aa0315aa6b11f6c8a1e99db151f6",
+      "bytes": 26478,
+      "integration": "lab only"
+    },
+    {
+      "file": "32-neon-v4-s3-deputies-1c587ce.zip",
+      "sha256": "9ff0dff8b2d2f44abaab07a0a567d10d37ccacd091ba1def278013673b01bb91",
+      "bytes": 20459,
+      "integration": "lab only"
+    },
+    {
+      "file": "33-neon-v4-s3-operation-1c587ce.zip",
+      "sha256": "0ab1b0ca4701751484671d98b58e326322bee0e9cb9f007bfcd5adccc6e4e6cc",
+      "bytes": 23802,
+      "integration": "lab only"
+    },
+    {
+      "file": "34-neon-v4-s3-logistics-1c587ce.zip",
+      "sha256": "50c5f8f4ec1807dbdbccae63edcfd0d458474db2aaeb385119be7271ebb6abc7",
+      "bytes": 26420,
+      "integration": "lab only"
+    },
+    {
+      "file": "35-neon-v4-s3-adaptive-opponent-1c587ce.zip",
+      "sha256": "d62664626cf719fc56205280814914991a47eb57f494556d9f880cda282e1749",
+      "bytes": 18739,
+      "integration": "lab only"
+    },
+    {
+      "file": "36-neon-v4-s3-missions-1c587ce.zip",
+      "sha256": "2c11a3755a89721cabab4f6b8b7507fb5dce6c157617dac3c2d7413df6f6aedc",
+      "bytes": 29433,
+      "integration": "lab only"
+    },
+    {
+      "file": "37-neon-v4-s3-command-post-1c587ce.zip",
+      "sha256": "d603f5e010ac69a5ab38a1dafcc3957afc6bdbd11675163b5729ea8b9a0592f4",
+      "bytes": 21088,
+      "integration": "lab only"
+    },
+    {
+      "file": "38-neon-v4-s3-counterplay-1c587ce.zip",
+      "sha256": "0e16090392e0827ade7d0e92b46b6832d35fc64351a93f70876354778bce8732",
+      "bytes": 23369,
+      "integration": "in base"
+    },
+    {
+      "file": "39-neon-v4-s3-selfplay-1c587ce.zip",
+      "sha256": "7aa05bccd9e5ae829329c6a3b8cf22ca7166d56c39b29c4d59feeb419ba01c39",
+      "bytes": 515879,
+      "integration": "separate offline study"
+    },
+    {
+      "file": "40-neon-v4-s3-initiative-1c587ce.zip",
+      "sha256": "4b084a8d98a02fd9b0fea3cf5642647e464e56b201b2025c52dba57823001491",
+      "bytes": 27378,
+      "integration": "lab only"
+    },
+    {
+      "file": "41-neon-v4-s3-reliability-1c587ce.zip",
+      "sha256": "ee7aeeb688e09d58f2a7d67b4b70249bdafb7df5d79ab32d7d747edbbb4c5aa3",
+      "bytes": 20350,
+      "integration": "lab only"
+    }
+  ]
+}
