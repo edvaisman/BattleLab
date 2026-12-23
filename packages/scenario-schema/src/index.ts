@@ -1,4 +1,5 @@
 export * from './types.js';
+export {pairedFields,pairedField} from './pairedFields.js';
 export * from './catalog.js';
 export * from './presets.js';
 export * from './validation.js';

@@ -73,6 +73,7 @@ export type Formation = Extract<GeneralView['groups'][number], { relation: 'own'
   lastDuty?: Directive;
 };
 export interface Board {
+  rotated?: true;
   /** Only this side's active, versioned General. */
   profile?: ProfileMode;
   /** Shared timing and course-change rules. Omitted on older command games. */

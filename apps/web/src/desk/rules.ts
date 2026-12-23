@@ -1,10 +1,18 @@
 /** Owner playtest. Only the local worker instantiates the battle. */
-import { isNeon, neonLabels, type ArmyId, type ProfileMode, type NeonMode } from '@battlelab/scenario-schema';
+import {
+  isNeon,
+  neonLabels,
+  pairedFields,
+  type ArmyId,
+  type ProfileMode,
+  type NeonMode,
+} from '@battlelab/scenario-schema';
 export const fields = {
   v3_contested_ridge: 'Contested Ridge',
   v4_wooded_valley: 'Wooded Valley',
   v4_open_steppe: 'Open Steppe',
   v3_mixed_crossing: 'Mixed Crossing',
+  ...pairedFields,
 } as const;
 export type Coach = 'neural-v2' | NeonMode;
 export const teams = { 'neural-v2': 'Trained pair', ...neonLabels } as const;

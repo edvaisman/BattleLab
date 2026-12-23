@@ -187,6 +187,8 @@ export interface FormationPlacement {
 }
 
 export interface TerrainConfig {
+  /** Paired ground, cover and command frontage for the explicit V4 trials. */
+  layout?: 'rotation-v1';
   preset: TerrainPreset;
   size: BattlefieldSize;
   seed: number;

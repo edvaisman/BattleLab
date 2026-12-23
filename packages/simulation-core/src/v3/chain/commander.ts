@@ -27,7 +27,16 @@ export function tacticsFor(
   const required = updates.map((u) => u.index);
   const isNew = (u: Formation) => incoming.has(u.index);
   const side = (u: Formation) => Math.sign(u.homeZ - (zone?.z ?? 0)) || Math.sign(u.z) || 1;
-  const offset = (u: Formation) => ((members.indexOf(u) + 0.5) / members.length - 0.5) * 2;
+  const offset = (u: Formation) => {
+    if (!b.rotated) return ((members.indexOf(u) + 0.5) / members.length - 0.5) * 2;
+    // Average tied home positions. Signed rank reverses with the roster.
+    let rank = 0;
+    for (const p of members) {
+      const dx = u.homeX - p.homeX;
+      if (Math.abs(dx) >= 1e-6) rank += Math.sign(dx);
+    }
+    return rank / members.length;
+  };
   const mate = (u: Formation) =>
     members
       .filter((p) => p !== u && line(p) && !p.protected && (!profileRules || !p.committed))

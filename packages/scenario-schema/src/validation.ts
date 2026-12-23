@@ -137,6 +137,7 @@ const SCENARIO_KEYS = new Set([
 ]);
 
 const TERRAIN_KEYS = new Set([
+  'layout',
   'preset',
   'size',
   'seed',
@@ -249,7 +250,13 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     if (!VALID_SIZES.has(size)) {
       errors.push(`Invalid terrain size "${describe(size)}"`);
     }
+    if (input.terrain.layout !== undefined &&
+        (input.terrain.layout !== 'rotation-v1' || size !== 'large' || preset === 'hilltop_fortress' ||
+          Number(input.terrain.fortificationStrength) > 0.1)) {
+      errors.push('Rotated layouts require a large field without fortifications');
+    }
     terrain = {
+      ...(input.terrain.layout === 'rotation-v1' && { layout: 'rotation-v1' as const }),
       preset: hasKey(TERRAIN_PRESET_LABELS, preset) ? preset : 'open_plains',
       size: VALID_SIZES.has(size) ? size : 'medium',
       seed: asInteger(input.terrain.seed, 0, 2_147_483_647, 'terrain.seed', errors),

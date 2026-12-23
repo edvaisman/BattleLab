@@ -29,7 +29,21 @@ export function chainBoard(
   const order = [...own].sort(
     (a, b) => s.groups[a.index].homeX - s.groups[b.index].homeX || a.index - b.index,
   );
-  const ranks = new Map(order.map((g, i) => [g.index, Math.floor((i * sectors) / order.length)]));
+  const rotated = w.scenario.terrain.layout === 'rotation-v1';
+  // On a three-sector matched field, don't let an odd division of the
+  // roster assign the right archer to the center and the left one to a wing.
+  const flank = (x: number) => (Math.abs(x) < 1e-6 ? 1 : x < 0 ? 0 : 2);
+  const rangedFront =
+    rotated &&
+    !multiple &&
+    sectors === 3 &&
+    new Set(order.map((g) => flank(s.groups[g.index].homeX))).size === 3;
+  const ranks = new Map(
+    order.map((g, i) => [
+      g.index,
+      rangedFront ? flank(s.groups[g.index].homeX) : Math.floor((i * sectors) / order.length),
+    ]),
+  );
   const priorSlots = new Map(prior?.commanders.flatMap((c) => c.members.map((i) => [i, c.slot] as const)));
   const units: Formation[] = own.map((u) => {
     const f = w.formations[u.index],
@@ -78,6 +92,7 @@ export function chainBoard(
   });
   const movable = ['plazas', 'control', 'hold', 'occupation', 'deathmatch'].includes(v.kind);
   const board: Board = { v, units, sectors, multiple, movable };
+  if (rotated) board.rotated = true;
   if (isProfile(mode)) {
     board.profile = mode;
     if (revisedProfileField(revision)) board.fieldRevision = revision;

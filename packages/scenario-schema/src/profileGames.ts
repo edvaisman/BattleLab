@@ -1,3 +1,4 @@
+import { pairedField, pairedFields } from './pairedFields.js';
 import { PROFILE_RULES } from './types.js';
 import { validateScenario } from './validation.js';
 import { createMission } from './missions.js';
@@ -54,6 +55,12 @@ export const profileBoards = [
     detail: 'Open plains · 3,000',
     scenario: 'Steppe control',
   },
+  ...Object.entries(pairedFields).map(([id, name]) => ({
+    id,
+    name,
+    detail: 'Rotated terrain and armies · 3,000',
+    scenario: 'Matched field',
+  })),
 ] as const;
 function authored(id: string, seed?: number) {
   switch (id) {
@@ -70,7 +77,7 @@ function authored(id: string, seed?: number) {
     case 'v3_banner_1000':
       return atTheBanner(1000, seed);
   }
-  return undefined;
+  return pairedField(id, seed);
 }
 
 /** Keep the launcher, headless fixtures and direct links on one portable representation. */

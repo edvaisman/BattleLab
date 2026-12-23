@@ -83,5 +83,10 @@
     "archive": "neon-r5-t1-champ-browser-bundle-46k-42adf20.zip",
     "sha256": "72e80655af3d772b14aa09ce5b7f4562e3e150114bb81df40f7ccc49ba925d2c",
     "bytes": 299822
+  },
+  "r5-t4": {
+    "archive": "neon-r5-t4-full-biome-symmetry-v2-42adf20.zip",
+    "sha256": "df607df0e69b73e65098fad7ed81d03b489726bb58c09c7f80ca0bb479977cd7",
+    "bytes": 17531
   }
 }
