@@ -1,0 +1,87 @@
+{
+  "r2-t1": {
+    "archive": "neon-r2-t1-isolation-brace-42adf20.zip",
+    "sha256": "20258e6201a26c600571758b7083a39bad4bdea65c6412aa0af3403efe7e126a",
+    "bytes": 53661
+  },
+  "r2-t2": {
+    "archive": "neon-r2-t2-shared-sequence-engine-42adf20.zip",
+    "sha256": "56053cf57916e63611bb795490bfd6ba5b56e8d26c524d6ec26d8afeea5b1ff7",
+    "bytes": 3303070
+  },
+  "r2-t3": {
+    "archive": "neon-r2-t3-rematch-memory-42adf20.zip",
+    "sha256": "7913b90102f97001e3dda06b0a9cf814d43bbcb79b63c022d68f1e02cedfa8f0",
+    "bytes": 21163
+  },
+  "r2-t4": {
+    "archive": "neon-r2-t4-commander-mixed-exec-42adf20.zip",
+    "sha256": "c07329745e1fc8bb9a6c2cb3074854e88e78b26062b4689e03835005720d54d7",
+    "bytes": 926572
+  },
+  "r2-t5": {
+    "archive": "neon-r2-t5-legal-selector-tracke-42adf20.zip",
+    "sha256": "f842ffec8a7959291090b745fc32a50bfecf37a28e562db54c97d2a5caee916a",
+    "bytes": 26101
+  },
+  "r2-t6": {
+    "archive": "neon-r2-t6-true-seq-scaling-distill-42adf20.zip",
+    "sha256": "c36723eeb11c0c6715e470270e4685cd82b45b63d6f0e1a4cdac42fe4380e115",
+    "bytes": 1282348
+  },
+  "r2-t7": {
+    "archive": "neon-r2-t7-maneuver-trust-battery-42adf20.zip",
+    "sha256": "59f324fe9a1f688b65c52ccf767ecfd8a320acdfaf1fada9b1f3972595599255",
+    "bytes": 49814
+  },
+  "r2-t8": {
+    "archive": "neon-r2-t8-stack-enrichment-42adf20.zip",
+    "sha256": "fdc605b062db9302dbda47c112ef161d7ab8ce2b962cd4da971767791bf2e7c7",
+    "bytes": 21480
+  },
+  "r3-t1": {
+    "archive": "neon-r3-t1-seq-dataset-v2-42adf20.zip",
+    "sha256": "59c4a1cd808d25d75de3a24d584e699508fb946f32d463c87ba089cc365c9646",
+    "bytes": 140014
+  },
+  "r3-t2": {
+    "archive": "neon-r3-t2-balanced-supply-cover-42adf20.zip",
+    "sha256": "8d9dd54c6e46bfc310f12e5543fd7f085791ba21cdf01d43feb0a84320f2aa8b",
+    "bytes": 31865
+  },
+  "r3-t3": {
+    "archive": "neon-r3-t3-live-distill-eval-42adf20.zip",
+    "sha256": "ed0468714b69e923ae29bcd611a57305910e21c52fc6f422a9f01f757677d8d5",
+    "bytes": 657440
+  },
+  "r3-t4": {
+    "archive": "neon-r3-t4-bignet-trainer-42adf20.zip",
+    "sha256": "30f0334616ab11faaecfaef691ce0064a072431d2f52a3c2979e3da10e9afe54",
+    "bytes": 960940
+  },
+  "r3-t5": {
+    "archive": "neon-r3-t5-bignet-distill-v2-42adf20.zip",
+    "sha256": "25eda05c5477bc350bbe6091279a45efb5d30660f165fb545e8c1ba0ba1c9220",
+    "bytes": 2931685
+  },
+  "r4-t1": {
+    "archive": "neon-r4-t1-championship-eval-42adf20.zip",
+    "sha256": "63995a68c7783eb935e05e10555cb2c132c9c8692d0d941c84865f76ed0e6a3f",
+    "bytes": 31970
+  },
+  "r4-t2": {
+    "archive": "neon-r4-t2-symmetry-fix-42adf20.zip",
+    "sha256": "bd24d73ecac361a3c6d3b45a2e09ad281cf7c67b70695bfd989d3c9c619eb13a",
+    "bytes": 15469
+  },
+  "r4-t3": {
+    "archive": "neon-r4-t3-browser-bundle-110k-42adf20.zip",
+    "sha256": "e9eeb82766354da48d0f247e4ab9d0860a533553e3057a2bf193e04c7e972986",
+    "bytes": 368185
+  },
+  "r5-t1": {
+    "archive": "neon-r5-t1-champ-browser-bundle-46k-42adf20.zip",
+    "sha256": "72e80655af3d772b14aa09ce5b7f4562e3e150114bb81df40f7ccc49ba925d2c",
+    "bytes": 299822
+  }
+}
