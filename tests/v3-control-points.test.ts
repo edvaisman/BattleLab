@@ -184,9 +184,18 @@ describe('Contest setup, links and replay', () => {
       if (!m) continue;
       if (m.kind === 'control' || m.kind === 'plazas') {
         expect(m.scoring, item.id).toBe('cumulative');
-        expect(m.sustain).toBe(m.kind === 'plazas' ? 480 : 120);
+        if (item.id === 'v4_supply_lines') {
+          expect(m).toMatchObject({ kind: 'control', supply: 'lines-v1', sustain: 460, seconds: 180 });
+        } else {
+          expect(m.supply, item.id).toBeUndefined();
+          expect(m.sustain, item.id).toBe(m.kind === 'plazas' ? 480 : 120);
+        }
       } else expect(m.scoring, item.id).toBeUndefined();
     }
+    const supply = loadGame('v4_supply_lines')!;
+    supply.mission!.sustain = 370;
+    expect(presetLink(base, supply)).toBeNull();
+    expect((await readLaunch(new URL(await missionLink(base, supply))))?.mission).toEqual(supply.mission);
     const g = loadGame('neon_four_bells_standard')!;
     const pair = pairedLink(base, g)!;
     expect((await readLaunch(new URL(pair.href)))!.mission?.scoring).toBe('cumulative');
