@@ -1,0 +1,12 @@
+[
+  {
+    "rows": 320,
+    "file": "1-fixed-interval-1.jsonl.gz",
+    "sha256": "2e20d1e052158c7df7689e3831958eff7585e8e51bf031560cf8e9845ac428bb"
+  },
+  {
+    "rows": 320,
+    "file": "1-fixed-interval-2.jsonl.gz",
+    "sha256": "c570030b998bcee10fa72442b527a3082e1f29549ec65311b0f50711cf54d584"
+  }
+]

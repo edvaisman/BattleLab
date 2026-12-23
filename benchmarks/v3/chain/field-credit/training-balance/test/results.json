@@ -1,0 +1,2098 @@
+{
+  "primary": {
+    "mean": -0.00703125,
+    "ci95": [
+      -0.02239583333333333,
+      0.008854166666666665
+    ]
+  },
+  "matched": {
+    "interval": {
+      "fits": [
+        {
+          "all": {
+            "n": 640,
+            "points": -1.0,
+            "mean": -0.0015625,
+            "gain": 37,
+            "loss": 37,
+            "same": 566,
+            "changedOrders": 389,
+            "changedReply": 211,
+            "orders": -39,
+            "losses": 3,
+            "seconds": 0.64625
+          },
+          "seen": {
+            "n": 160,
+            "points": 0.0,
+            "mean": 0.0,
+            "gain": 12,
+            "loss": 11,
+            "same": 137,
+            "changedOrders": 91,
+            "changedReply": 55,
+            "orders": -63,
+            "losses": -17,
+            "seconds": -1.2546875
+          },
+          "excluded": {
+            "n": 480,
+            "points": -1.0,
+            "mean": -0.0020833333333333333,
+            "gain": 25,
+            "loss": 26,
+            "same": 429,
+            "changedOrders": 298,
+            "changedReply": 156,
+            "orders": 24,
+            "losses": 20,
+            "seconds": 1.2798958333333332
+          }
+        },
+        {
+          "all": {
+            "n": 640,
+            "points": -12.5,
+            "mean": -0.01953125,
+            "gain": 29,
+            "loss": 45,
+            "same": 566,
+            "changedOrders": 574,
+            "changedReply": 389,
+            "orders": -299,
+            "losses": 384,
+            "seconds": -0.27351562499999993
+          },
+          "seen": {
+            "n": 160,
+            "points": -4.5,
+            "mean": -0.028125,
+            "gain": 5,
+            "loss": 11,
+            "same": 144,
+            "changedOrders": 131,
+            "changedReply": 105,
+            "orders": -119,
+            "losses": 228,
+            "seconds": -0.3699999999999999
+          },
+          "excluded": {
+            "n": 480,
+            "points": -8.0,
+            "mean": -0.016666666666666666,
+            "gain": 24,
+            "loss": 34,
+            "same": 422,
+            "changedOrders": 443,
+            "changedReply": 284,
+            "orders": -180,
+            "losses": 156,
+            "seconds": -0.2413541666666666
+          }
+        },
+        {
+          "all": {
+            "n": 640,
+            "points": -7.5,
+            "mean": -0.01171875,
+            "gain": 45,
+            "loss": 52,
+            "same": 543,
+            "changedOrders": 576,
+            "changedReply": 348,
+            "orders": 107,
+            "losses": -238,
+            "seconds": 0.890390625
+          },
+          "seen": {
+            "n": 160,
+            "points": 1.0,
+            "mean": 0.00625,
+            "gain": 13,
+            "loss": 12,
+            "same": 135,
+            "changedOrders": 149,
+            "changedReply": 102,
+            "orders": -50,
+            "losses": -106,
+            "seconds": -2.1665625
+          },
+          "excluded": {
+            "n": 480,
+            "points": -8.5,
+            "mean": -0.017708333333333333,
+            "gain": 32,
+            "loss": 40,
+            "same": 408,
+            "changedOrders": 427,
+            "changedReply": 246,
+            "orders": 157,
+            "losses": -132,
+            "seconds": 1.909375
+          }
+        }
+      ],
+      "pooled": {
+        "all": {
+          "n": 1920,
+          "points": -21.0,
+          "mean": -0.0109375,
+          "gain": 111,
+          "loss": 134,
+          "same": 1675,
+          "changedOrders": 1539,
+          "changedReply": 948,
+          "orders": -231,
+          "losses": 149,
+          "seconds": 0.4210416666666667
+        },
+        "seen": {
+          "n": 480,
+          "points": -3.5,
+          "mean": -0.007291666666666667,
+          "gain": 30,
+          "loss": 34,
+          "same": 416,
+          "changedOrders": 371,
+          "changedReply": 262,
+          "orders": -232,
+          "losses": 105,
+          "seconds": -1.26375
+        },
+        "excluded": {
+          "n": 1440,
+          "points": -17.5,
+          "mean": -0.012152777777777778,
+          "gain": 81,
+          "loss": 100,
+          "same": 1259,
+          "changedOrders": 1168,
+          "changedReply": 686,
+          "orders": 1,
+          "losses": 44,
+          "seconds": 0.9826388888888888
+        }
+      },
+      "matchups": {
+        "neon_salt_plain_standard/command-rules": {
+          "n": 240,
+          "points": 1,
+          "mean": 0.004166666666666667,
+          "gain": 13,
+          "loss": 12,
+          "same": 215,
+          "changedOrders": 192,
+          "changedReply": 120,
+          "orders": -4,
+          "losses": 142,
+          "seconds": 1.159375
+        },
+        "neon_salt_plain_standard/neural-v2": {
+          "n": 240,
+          "points": 2,
+          "mean": 0.008333333333333333,
+          "gain": 17,
+          "loss": 15,
+          "same": 208,
+          "changedOrders": 197,
+          "changedReply": 123,
+          "orders": -23,
+          "losses": -27,
+          "seconds": 0.6372916666666667
+        },
+        "neon_north_market_peer_40v40/command-rules": {
+          "n": 240,
+          "points": -7,
+          "mean": -0.029166666666666667,
+          "gain": 1,
+          "loss": 8,
+          "same": 231,
+          "changedOrders": 178,
+          "changedReply": 60,
+          "orders": -53,
+          "losses": -19,
+          "seconds": 0.03208333333333332
+        },
+        "neon_north_market_peer_40v40/neural-v2": {
+          "n": 240,
+          "points": 0,
+          "mean": 0,
+          "gain": 4,
+          "loss": 4,
+          "same": 232,
+          "changedOrders": 154,
+          "changedReply": 44,
+          "orders": -8,
+          "losses": -95,
+          "seconds": -0.14854166666666666
+        },
+        "neon_four_bells_standard/command-rules": {
+          "n": 240,
+          "points": -6,
+          "mean": -0.025,
+          "gain": 8,
+          "loss": 14,
+          "same": 218,
+          "changedOrders": 185,
+          "changedReply": 100,
+          "orders": 5,
+          "losses": 100,
+          "seconds": 4.123125
+        },
+        "neon_four_bells_standard/neural-v2": {
+          "n": 240,
+          "points": -9,
+          "mean": -0.0375,
+          "gain": 4,
+          "loss": 13,
+          "same": 223,
+          "changedOrders": 188,
+          "changedReply": 127,
+          "orders": -77,
+          "losses": 119,
+          "seconds": 0.005208333333333525
+        },
+        "v3_court/command-rules": {
+          "n": 240,
+          "points": 0.0,
+          "mean": 0.0,
+          "gain": 32,
+          "loss": 32,
+          "same": 176,
+          "changedOrders": 226,
+          "changedReply": 192,
+          "orders": 17,
+          "losses": -53,
+          "seconds": -2.289375
+        },
+        "v3_court/neural-v2": {
+          "n": 240,
+          "points": -2.0,
+          "mean": -0.008333333333333333,
+          "gain": 32,
+          "loss": 36,
+          "same": 172,
+          "changedOrders": 219,
+          "changedReply": 182,
+          "orders": -88,
+          "losses": -18,
+          "seconds": -0.15083333333333337
+        }
+      }
+    },
+    "decision": {
+      "fits": [
+        {
+          "all": {
+            "n": 640,
+            "points": 0.5,
+            "mean": 0.00078125,
+            "gain": 42,
+            "loss": 38,
+            "same": 560,
+            "changedOrders": 527,
+            "changedReply": 306,
+            "orders": 20,
+            "losses": -46,
+            "seconds": 0.8216406249999999
+          },
+          "seen": {
+            "n": 160,
+            "points": 2.0,
+            "mean": 0.0125,
+            "gain": 12,
+            "loss": 9,
+            "same": 139,
+            "changedOrders": 131,
+            "changedReply": 84,
+            "orders": -30,
+            "losses": -46,
+            "seconds": 0.03468749999999994
+          },
+          "excluded": {
+            "n": 480,
+            "points": -1.5,
+            "mean": -0.003125,
+            "gain": 30,
+            "loss": 29,
+            "same": 421,
+            "changedOrders": 396,
+            "changedReply": 222,
+            "orders": 50,
+            "losses": 0,
+            "seconds": 1.0839583333333331
+          }
+        },
+        {
+          "all": {
+            "n": 640,
+            "points": -11.0,
+            "mean": -0.0171875,
+            "gain": 30,
+            "loss": 44,
+            "same": 566,
+            "changedOrders": 574,
+            "changedReply": 389,
+            "orders": -306,
+            "losses": 316,
+            "seconds": -0.850703125
+          },
+          "seen": {
+            "n": 160,
+            "points": -4.0,
+            "mean": -0.025,
+            "gain": 5,
+            "loss": 10,
+            "same": 145,
+            "changedOrders": 131,
+            "changedReply": 104,
+            "orders": -105,
+            "losses": 186,
+            "seconds": 0.33125
+          },
+          "excluded": {
+            "n": 480,
+            "points": -7.0,
+            "mean": -0.014583333333333334,
+            "gain": 25,
+            "loss": 34,
+            "same": 421,
+            "changedOrders": 443,
+            "changedReply": 285,
+            "orders": -201,
+            "losses": 130,
+            "seconds": -1.2446875
+          }
+        },
+        {
+          "all": {
+            "n": 640,
+            "points": -3.0,
+            "mean": -0.0046875,
+            "gain": 41,
+            "loss": 43,
+            "same": 556,
+            "changedOrders": 503,
+            "changedReply": 316,
+            "orders": 70,
+            "losses": -340,
+            "seconds": -0.68046875
+          },
+          "seen": {
+            "n": 160,
+            "points": 0.0,
+            "mean": 0.0,
+            "gain": 13,
+            "loss": 13,
+            "same": 134,
+            "changedOrders": 134,
+            "changedReply": 103,
+            "orders": -52,
+            "losses": -113,
+            "seconds": -1.37875
+          },
+          "excluded": {
+            "n": 480,
+            "points": -3.0,
+            "mean": -0.00625,
+            "gain": 28,
+            "loss": 30,
+            "same": 422,
+            "changedOrders": 369,
+            "changedReply": 213,
+            "orders": 122,
+            "losses": -227,
+            "seconds": -0.4477083333333333
+          }
+        }
+      ],
+      "pooled": {
+        "all": {
+          "n": 1920,
+          "points": -13.5,
+          "mean": -0.00703125,
+          "gain": 113,
+          "loss": 125,
+          "same": 1682,
+          "changedOrders": 1604,
+          "changedReply": 1011,
+          "orders": -216,
+          "losses": -70,
+          "seconds": -0.23651041666666667
+        },
+        "seen": {
+          "n": 480,
+          "points": -2.0,
+          "mean": -0.004166666666666667,
+          "gain": 30,
+          "loss": 32,
+          "same": 418,
+          "changedOrders": 396,
+          "changedReply": 291,
+          "orders": -187,
+          "losses": 27,
+          "seconds": -0.3376041666666666
+        },
+        "excluded": {
+          "n": 1440,
+          "points": -11.5,
+          "mean": -0.00798611111111111,
+          "gain": 83,
+          "loss": 93,
+          "same": 1264,
+          "changedOrders": 1208,
+          "changedReply": 720,
+          "orders": -29,
+          "losses": -97,
+          "seconds": -0.2028125
+        }
+      },
+      "matchups": {
+        "neon_salt_plain_standard/command-rules": {
+          "n": 240,
+          "points": 3,
+          "mean": 0.0125,
+          "gain": 13,
+          "loss": 10,
+          "same": 217,
+          "changedOrders": 201,
+          "changedReply": 127,
+          "orders": 22,
+          "losses": 87,
+          "seconds": 0.8775000000000001
+        },
+        "neon_salt_plain_standard/neural-v2": {
+          "n": 240,
+          "points": -2,
+          "mean": -0.008333333333333333,
+          "gain": 14,
+          "loss": 16,
+          "same": 210,
+          "changedOrders": 200,
+          "changedReply": 117,
+          "orders": -28,
+          "losses": -81,
+          "seconds": 0.21979166666666666
+        },
+        "neon_north_market_peer_40v40/command-rules": {
+          "n": 240,
+          "points": -7,
+          "mean": -0.029166666666666667,
+          "gain": 1,
+          "loss": 8,
+          "same": 231,
+          "changedOrders": 198,
+          "changedReply": 78,
+          "orders": -52,
+          "losses": 20,
+          "seconds": -0.09270833333333334
+        },
+        "neon_north_market_peer_40v40/neural-v2": {
+          "n": 240,
+          "points": -1,
+          "mean": -0.004166666666666667,
+          "gain": 4,
+          "loss": 5,
+          "same": 231,
+          "changedOrders": 175,
+          "changedReply": 53,
+          "orders": -7,
+          "losses": -87,
+          "seconds": -0.10687500000000001
+        },
+        "neon_four_bells_standard/command-rules": {
+          "n": 240,
+          "points": -3,
+          "mean": -0.0125,
+          "gain": 9,
+          "loss": 12,
+          "same": 219,
+          "changedOrders": 183,
+          "changedReply": 105,
+          "orders": -10,
+          "losses": 8,
+          "seconds": 0.8743749999999999
+        },
+        "neon_four_bells_standard/neural-v2": {
+          "n": 240,
+          "points": -1,
+          "mean": -0.004166666666666667,
+          "gain": 7,
+          "loss": 8,
+          "same": 225,
+          "changedOrders": 198,
+          "changedReply": 144,
+          "orders": -50,
+          "losses": 54,
+          "seconds": -1.3604166666666664
+        },
+        "v3_court/command-rules": {
+          "n": 240,
+          "points": -2.0,
+          "mean": -0.008333333333333333,
+          "gain": 29,
+          "loss": 31,
+          "same": 180,
+          "changedOrders": 230,
+          "changedReply": 200,
+          "orders": 12,
+          "losses": -30,
+          "seconds": -1.4885416666666667
+        },
+        "v3_court/neural-v2": {
+          "n": 240,
+          "points": -0.5,
+          "mean": -0.0020833333333333333,
+          "gain": 36,
+          "loss": 35,
+          "same": 169,
+          "changedOrders": 219,
+          "changedReply": 187,
+          "orders": -103,
+          "losses": -41,
+          "seconds": -0.8152083333333334
+        }
+      }
+    },
+    "terminal": {
+      "fits": [
+        {
+          "all": {
+            "n": 640,
+            "points": -5.5,
+            "mean": -0.00859375,
+            "gain": 50,
+            "loss": 56,
+            "same": 534,
+            "changedOrders": 611,
+            "changedReply": 371,
+            "orders": 200,
+            "losses": -283,
+            "seconds": 0.5665625000000002
+          },
+          "seen": {
+            "n": 160,
+            "points": 1.5,
+            "mean": 0.009375,
+            "gain": 18,
+            "loss": 17,
+            "same": 125,
+            "changedOrders": 152,
+            "changedReply": 104,
+            "orders": 70,
+            "losses": -125,
+            "seconds": -0.9749999999999994
+          },
+          "excluded": {
+            "n": 480,
+            "points": -7.0,
+            "mean": -0.014583333333333334,
+            "gain": 32,
+            "loss": 39,
+            "same": 409,
+            "changedOrders": 459,
+            "changedReply": 267,
+            "orders": 130,
+            "losses": -158,
+            "seconds": 1.0804166666666666
+          }
+        },
+        {
+          "all": {
+            "n": 640,
+            "points": -3.0,
+            "mean": -0.0046875,
+            "gain": 49,
+            "loss": 55,
+            "same": 536,
+            "changedOrders": 595,
+            "changedReply": 438,
+            "orders": -384,
+            "losses": 414,
+            "seconds": -1.43
+          },
+          "seen": {
+            "n": 160,
+            "points": -6.5,
+            "mean": -0.040625,
+            "gain": 14,
+            "loss": 20,
+            "same": 126,
+            "changedOrders": 149,
+            "changedReply": 130,
+            "orders": -210,
+            "losses": 248,
+            "seconds": -4.2215625
+          },
+          "excluded": {
+            "n": 480,
+            "points": 3.5,
+            "mean": 0.007291666666666667,
+            "gain": 35,
+            "loss": 35,
+            "same": 410,
+            "changedOrders": 446,
+            "changedReply": 308,
+            "orders": -174,
+            "losses": 166,
+            "seconds": -0.49947916666666653
+          }
+        },
+        {
+          "all": {
+            "n": 640,
+            "points": 3.0,
+            "mean": 0.0046875,
+            "gain": 59,
+            "loss": 55,
+            "same": 526,
+            "changedOrders": 624,
+            "changedReply": 451,
+            "orders": 353,
+            "losses": -316,
+            "seconds": 2.63625
+          },
+          "seen": {
+            "n": 160,
+            "points": 10.5,
+            "mean": 0.065625,
+            "gain": 21,
+            "loss": 9,
+            "same": 130,
+            "changedOrders": 159,
+            "changedReply": 125,
+            "orders": 98,
+            "losses": -223,
+            "seconds": -2.4190625
+          },
+          "excluded": {
+            "n": 480,
+            "points": -7.5,
+            "mean": -0.015625,
+            "gain": 38,
+            "loss": 46,
+            "same": 396,
+            "changedOrders": 465,
+            "changedReply": 326,
+            "orders": 255,
+            "losses": -93,
+            "seconds": 4.321354166666667
+          }
+        }
+      ],
+      "pooled": {
+        "all": {
+          "n": 1920,
+          "points": -5.5,
+          "mean": -0.002864583333333333,
+          "gain": 158,
+          "loss": 166,
+          "same": 1596,
+          "changedOrders": 1830,
+          "changedReply": 1260,
+          "orders": 169,
+          "losses": -185,
+          "seconds": 0.5909375000000001
+        },
+        "seen": {
+          "n": 480,
+          "points": 5.5,
+          "mean": 0.011458333333333333,
+          "gain": 53,
+          "loss": 46,
+          "same": 381,
+          "changedOrders": 460,
+          "changedReply": 359,
+          "orders": -42,
+          "losses": -100,
+          "seconds": -2.5385416666666663
+        },
+        "excluded": {
+          "n": 1440,
+          "points": -11.0,
+          "mean": -0.007638888888888889,
+          "gain": 105,
+          "loss": 120,
+          "same": 1215,
+          "changedOrders": 1370,
+          "changedReply": 901,
+          "orders": 211,
+          "losses": -85,
+          "seconds": 1.6340972222222223
+        }
+      },
+      "matchups": {
+        "neon_salt_plain_standard/command-rules": {
+          "n": 240,
+          "points": 7,
+          "mean": 0.029166666666666667,
+          "gain": 22,
+          "loss": 15,
+          "same": 203,
+          "changedOrders": 229,
+          "changedReply": 166,
+          "orders": 69,
+          "losses": -128,
+          "seconds": 0.524375
+        },
+        "neon_salt_plain_standard/neural-v2": {
+          "n": 240,
+          "points": 2,
+          "mean": 0.008333333333333333,
+          "gain": 22,
+          "loss": 20,
+          "same": 198,
+          "changedOrders": 229,
+          "changedReply": 154,
+          "orders": -14,
+          "losses": -86,
+          "seconds": 0.8983333333333333
+        },
+        "neon_north_market_peer_40v40/command-rules": {
+          "n": 240,
+          "points": -4,
+          "mean": -0.016666666666666666,
+          "gain": 6,
+          "loss": 10,
+          "same": 224,
+          "changedOrders": 219,
+          "changedReply": 95,
+          "orders": -17,
+          "losses": -53,
+          "seconds": 0.0633333333333333
+        },
+        "neon_north_market_peer_40v40/neural-v2": {
+          "n": 240,
+          "points": -1,
+          "mean": -0.004166666666666667,
+          "gain": 6,
+          "loss": 7,
+          "same": 227,
+          "changedOrders": 212,
+          "changedReply": 70,
+          "orders": 28,
+          "losses": -89,
+          "seconds": -0.24437499999999995
+        },
+        "neon_four_bells_standard/command-rules": {
+          "n": 240,
+          "points": -2,
+          "mean": -0.008333333333333333,
+          "gain": 16,
+          "loss": 18,
+          "same": 206,
+          "changedOrders": 233,
+          "changedReply": 151,
+          "orders": 58,
+          "losses": 94,
+          "seconds": 6.3100000000000005
+        },
+        "neon_four_bells_standard/neural-v2": {
+          "n": 240,
+          "points": -5,
+          "mean": -0.020833333333333332,
+          "gain": 10,
+          "loss": 15,
+          "same": 215,
+          "changedOrders": 231,
+          "changedReply": 178,
+          "orders": -82,
+          "losses": 110,
+          "seconds": -1.4547916666666658
+        },
+        "v3_court/command-rules": {
+          "n": 240,
+          "points": -1.5,
+          "mean": -0.00625,
+          "gain": 31,
+          "loss": 35,
+          "same": 174,
+          "changedOrders": 237,
+          "changedReply": 222,
+          "orders": 113,
+          "losses": -10,
+          "seconds": -1.0722916666666666
+        },
+        "v3_court/neural-v2": {
+          "n": 240,
+          "points": -1.0,
+          "mean": -0.004166666666666667,
+          "gain": 45,
+          "loss": 46,
+          "same": 149,
+          "changedOrders": 240,
+          "changedReply": 224,
+          "orders": 14,
+          "losses": -23,
+          "seconds": -0.2970833333333333
+        }
+      }
+    }
+  },
+  "teams": {
+    "released": {
+      "games": 640,
+      "wdl": [
+        311,
+        9,
+        320
+      ],
+      "points": 315.5,
+      "meanScore": 0.49296875,
+      "orders": 7811,
+      "losses": 15100,
+      "durationSeconds": 138.056796875,
+      "reasons": {
+        "alone": 404,
+        "control-target": 76,
+        "denied": 110,
+        "capture": 41,
+        "expired": 3,
+        "contested": 6
+      },
+      "seats": [
+        0.4125,
+        0.5734375
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": 0.0,
+          "mean": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "same": 640,
+          "changedOrders": 0,
+          "changedReply": 0,
+          "orders": 0,
+          "losses": 0,
+          "seconds": 0.0
+        },
+        "seen": {
+          "n": 160,
+          "points": 0.0,
+          "mean": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "same": 160,
+          "changedOrders": 0,
+          "changedReply": 0,
+          "orders": 0,
+          "losses": 0,
+          "seconds": 0.0
+        },
+        "excluded": {
+          "n": 480,
+          "points": 0.0,
+          "mean": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "same": 480,
+          "changedOrders": 0,
+          "changedReply": 0,
+          "orders": 0,
+          "losses": 0,
+          "seconds": 0.0
+        }
+      }
+    },
+    "0-fixed-interval": {
+      "games": 640,
+      "wdl": [
+        313,
+        7,
+        320
+      ],
+      "points": 316.5,
+      "meanScore": 0.49453125,
+      "orders": 7851,
+      "losses": 15080,
+      "durationSeconds": 137.90109375,
+      "reasons": {
+        "alone": 404,
+        "control-target": 76,
+        "denied": 106,
+        "capture": 47,
+        "expired": 4,
+        "contested": 3
+      },
+      "seats": [
+        0.4125,
+        0.5765625
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": 1.0,
+          "mean": 0.0015625,
+          "gain": 20,
+          "loss": 22,
+          "same": 598,
+          "changedOrders": 384,
+          "changedReply": 154,
+          "orders": 40,
+          "losses": -20,
+          "seconds": -0.15570312499999991
+        },
+        "seen": {
+          "n": 160,
+          "points": -1.0,
+          "mean": -0.00625,
+          "gain": 7,
+          "loss": 10,
+          "same": 143,
+          "changedOrders": 99,
+          "changedReply": 46,
+          "orders": -5,
+          "losses": 24,
+          "seconds": -1.8774999999999997
+        },
+        "excluded": {
+          "n": 480,
+          "points": 2.0,
+          "mean": 0.004166666666666667,
+          "gain": 13,
+          "loss": 12,
+          "same": 455,
+          "changedOrders": 285,
+          "changedReply": 108,
+          "orders": 45,
+          "losses": -44,
+          "seconds": 0.4182291666666667
+        }
+      }
+    },
+    "0-fixed-decision": {
+      "games": 640,
+      "wdl": [
+        308,
+        8,
+        324
+      ],
+      "points": 312.0,
+      "meanScore": 0.4875,
+      "orders": 7781,
+      "losses": 15265,
+      "durationSeconds": 138.12375,
+      "reasons": {
+        "alone": 405,
+        "control-target": 73,
+        "control-time": 2,
+        "denied": 105,
+        "contested": 4,
+        "capture": 47,
+        "expired": 4
+      },
+      "seats": [
+        0.409375,
+        0.565625
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": -3.5,
+          "mean": -0.00546875,
+          "gain": 28,
+          "loss": 35,
+          "same": 577,
+          "changedOrders": 477,
+          "changedReply": 278,
+          "orders": -30,
+          "losses": 165,
+          "seconds": 0.06695312500000009
+        },
+        "seen": {
+          "n": 160,
+          "points": -3.5,
+          "mean": -0.021875,
+          "gain": 6,
+          "loss": 11,
+          "same": 143,
+          "changedOrders": 114,
+          "changedReply": 72,
+          "orders": -24,
+          "losses": 101,
+          "seconds": 0.23843750000000008
+        },
+        "excluded": {
+          "n": 480,
+          "points": 0.0,
+          "mean": 0.0,
+          "gain": 22,
+          "loss": 24,
+          "same": 434,
+          "changedOrders": 363,
+          "changedReply": 206,
+          "orders": -6,
+          "losses": 64,
+          "seconds": 0.00979166666666675
+        }
+      }
+    },
+    "0-fixed-terminal": {
+      "games": 640,
+      "wdl": [
+        311,
+        5,
+        324
+      ],
+      "points": 313.5,
+      "meanScore": 0.48984375,
+      "orders": 7697,
+      "losses": 15320,
+      "durationSeconds": 138.53421874999998,
+      "reasons": {
+        "alone": 402,
+        "control-target": 77,
+        "control-time": 1,
+        "denied": 109,
+        "contested": 3,
+        "capture": 46,
+        "expired": 2
+      },
+      "seats": [
+        0.4046875,
+        0.575
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": -2.0,
+          "mean": -0.003125,
+          "gain": 35,
+          "loss": 38,
+          "same": 567,
+          "changedOrders": 528,
+          "changedReply": 255,
+          "orders": -114,
+          "losses": 220,
+          "seconds": 0.47742187500000005
+        },
+        "seen": {
+          "n": 160,
+          "points": -2.5,
+          "mean": -0.015625,
+          "gain": 15,
+          "loss": 16,
+          "same": 129,
+          "changedOrders": 137,
+          "changedReply": 87,
+          "orders": -77,
+          "losses": 102,
+          "seconds": -0.9878124999999999
+        },
+        "excluded": {
+          "n": 480,
+          "points": 0.5,
+          "mean": 0.0010416666666666667,
+          "gain": 20,
+          "loss": 22,
+          "same": 438,
+          "changedOrders": 391,
+          "changedReply": 168,
+          "orders": -37,
+          "losses": 118,
+          "seconds": 0.9658333333333334
+        }
+      }
+    },
+    "0-balanced-interval": {
+      "games": 640,
+      "wdl": [
+        311,
+        9,
+        320
+      ],
+      "points": 315.5,
+      "meanScore": 0.49296875,
+      "orders": 7812,
+      "losses": 15083,
+      "durationSeconds": 138.54734375,
+      "reasons": {
+        "alone": 403,
+        "control-target": 77,
+        "denied": 108,
+        "capture": 43,
+        "expired": 4,
+        "contested": 5
+      },
+      "seats": [
+        0.3953125,
+        0.590625
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": 0.0,
+          "mean": 0.0,
+          "gain": 34,
+          "loss": 33,
+          "same": 573,
+          "changedOrders": 443,
+          "changedReply": 198,
+          "orders": 1,
+          "losses": -17,
+          "seconds": 0.49054687500000005
+        },
+        "seen": {
+          "n": 160,
+          "points": -1.0,
+          "mean": -0.00625,
+          "gain": 11,
+          "loss": 11,
+          "same": 138,
+          "changedOrders": 102,
+          "changedReply": 56,
+          "orders": -68,
+          "losses": 7,
+          "seconds": -3.1321874999999997
+        },
+        "excluded": {
+          "n": 480,
+          "points": 1.0,
+          "mean": 0.0020833333333333333,
+          "gain": 23,
+          "loss": 22,
+          "same": 435,
+          "changedOrders": 341,
+          "changedReply": 142,
+          "orders": 69,
+          "losses": -24,
+          "seconds": 1.698125
+        }
+      }
+    },
+    "0-balanced-decision": {
+      "games": 640,
+      "wdl": [
+        308,
+        9,
+        323
+      ],
+      "points": 312.5,
+      "meanScore": 0.48828125,
+      "orders": 7801,
+      "losses": 15219,
+      "durationSeconds": 138.94539062500002,
+      "reasons": {
+        "alone": 401,
+        "control-target": 79,
+        "denied": 106,
+        "capture": 45,
+        "expired": 5,
+        "contested": 4
+      },
+      "seats": [
+        0.3953125,
+        0.58125
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": -3.0,
+          "mean": -0.0046875,
+          "gain": 31,
+          "loss": 34,
+          "same": 575,
+          "changedOrders": 345,
+          "changedReply": 205,
+          "orders": -10,
+          "losses": 119,
+          "seconds": 0.88859375
+        },
+        "seen": {
+          "n": 160,
+          "points": -1.5,
+          "mean": -0.009375,
+          "gain": 10,
+          "loss": 11,
+          "same": 139,
+          "changedOrders": 76,
+          "changedReply": 56,
+          "orders": -54,
+          "losses": 55,
+          "seconds": 0.273125
+        },
+        "excluded": {
+          "n": 480,
+          "points": -1.5,
+          "mean": -0.003125,
+          "gain": 21,
+          "loss": 23,
+          "same": 436,
+          "changedOrders": 269,
+          "changedReply": 149,
+          "orders": 44,
+          "losses": 64,
+          "seconds": 1.09375
+        }
+      }
+    },
+    "0-balanced-terminal": {
+      "games": 640,
+      "wdl": [
+        301,
+        14,
+        325
+      ],
+      "points": 308.0,
+      "meanScore": 0.48125,
+      "orders": 7897,
+      "losses": 15037,
+      "durationSeconds": 139.10078125,
+      "reasons": {
+        "alone": 406,
+        "control-target": 71,
+        "control-time": 3,
+        "denied": 100,
+        "capture": 46,
+        "expired": 7,
+        "contested": 7
+      },
+      "seats": [
+        0.4046875,
+        0.5578125
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": -7.5,
+          "mean": -0.01171875,
+          "gain": 42,
+          "loss": 54,
+          "same": 544,
+          "changedOrders": 519,
+          "changedReply": 294,
+          "orders": 86,
+          "losses": -63,
+          "seconds": 1.043984375
+        },
+        "seen": {
+          "n": 160,
+          "points": -1.0,
+          "mean": -0.00625,
+          "gain": 14,
+          "loss": 18,
+          "same": 128,
+          "changedOrders": 127,
+          "changedReply": 77,
+          "orders": -7,
+          "losses": -23,
+          "seconds": -1.9628124999999996
+        },
+        "excluded": {
+          "n": 480,
+          "points": -6.5,
+          "mean": -0.013541666666666667,
+          "gain": 28,
+          "loss": 36,
+          "same": 416,
+          "changedOrders": 392,
+          "changedReply": 217,
+          "orders": 93,
+          "losses": -40,
+          "seconds": 2.04625
+        }
+      }
+    },
+    "1-fixed-interval": {
+      "games": 640,
+      "wdl": [
+        319,
+        9,
+        312
+      ],
+      "points": 323.5,
+      "meanScore": 0.50546875,
+      "orders": 7904,
+      "losses": 15111,
+      "durationSeconds": 138.73515625,
+      "reasons": {
+        "alone": 402,
+        "control-target": 78,
+        "denied": 111,
+        "capture": 40,
+        "contested": 4,
+        "expired": 5
+      },
+      "seats": [
+        0.4171875,
+        0.59375
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": 8.0,
+          "mean": 0.0125,
+          "gain": 20,
+          "loss": 11,
+          "same": 609,
+          "changedOrders": 375,
+          "changedReply": 154,
+          "orders": 93,
+          "losses": 11,
+          "seconds": 0.6783593750000001
+        },
+        "seen": {
+          "n": 160,
+          "points": 1.5,
+          "mean": 0.009375,
+          "gain": 7,
+          "loss": 5,
+          "same": 148,
+          "changedOrders": 88,
+          "changedReply": 41,
+          "orders": 34,
+          "losses": 12,
+          "seconds": 1.678125
+        },
+        "excluded": {
+          "n": 480,
+          "points": 6.5,
+          "mean": 0.013541666666666667,
+          "gain": 13,
+          "loss": 6,
+          "same": 461,
+          "changedOrders": 287,
+          "changedReply": 113,
+          "orders": 59,
+          "losses": -1,
+          "seconds": 0.3451041666666667
+        }
+      }
+    },
+    "1-fixed-decision": {
+      "games": 640,
+      "wdl": [
+        319,
+        9,
+        312
+      ],
+      "points": 323.5,
+      "meanScore": 0.50546875,
+      "orders": 7914,
+      "losses": 15128,
+      "durationSeconds": 138.99546875000001,
+      "reasons": {
+        "alone": 402,
+        "control-target": 77,
+        "control-time": 1,
+        "denied": 110,
+        "capture": 41,
+        "contested": 4,
+        "expired": 5
+      },
+      "seats": [
+        0.4171875,
+        0.59375
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": 8.0,
+          "mean": 0.0125,
+          "gain": 20,
+          "loss": 11,
+          "same": 609,
+          "changedOrders": 376,
+          "changedReply": 156,
+          "orders": 103,
+          "losses": 28,
+          "seconds": 0.938671875
+        },
+        "seen": {
+          "n": 160,
+          "points": 1.5,
+          "mean": 0.009375,
+          "gain": 7,
+          "loss": 5,
+          "same": 148,
+          "changedOrders": 88,
+          "changedReply": 41,
+          "orders": 30,
+          "losses": 23,
+          "seconds": 0.8131250000000002
+        },
+        "excluded": {
+          "n": 480,
+          "points": 6.5,
+          "mean": 0.013541666666666667,
+          "gain": 13,
+          "loss": 6,
+          "same": 461,
+          "changedOrders": 288,
+          "changedReply": 115,
+          "orders": 73,
+          "losses": 5,
+          "seconds": 0.9805208333333334
+        }
+      }
+    },
+    "1-fixed-terminal": {
+      "games": 640,
+      "wdl": [
+        314,
+        7,
+        319
+      ],
+      "points": 317.5,
+      "meanScore": 0.49609375,
+      "orders": 7919,
+      "losses": 15145,
+      "durationSeconds": 139.15015625,
+      "reasons": {
+        "alone": 400,
+        "control-target": 80,
+        "denied": 113,
+        "capture": 40,
+        "contested": 3,
+        "expired": 4
+      },
+      "seats": [
+        0.4078125,
+        0.584375
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": 2.0,
+          "mean": 0.003125,
+          "gain": 13,
+          "loss": 11,
+          "same": 616,
+          "changedOrders": 251,
+          "changedReply": 129,
+          "orders": 108,
+          "losses": 45,
+          "seconds": 1.0933593750000001
+        },
+        "seen": {
+          "n": 160,
+          "points": 1.5,
+          "mean": 0.009375,
+          "gain": 6,
+          "loss": 4,
+          "same": 150,
+          "changedOrders": 57,
+          "changedReply": 29,
+          "orders": 48,
+          "losses": 14,
+          "seconds": 2.0009375
+        },
+        "excluded": {
+          "n": 480,
+          "points": 0.5,
+          "mean": 0.0010416666666666667,
+          "gain": 7,
+          "loss": 7,
+          "same": 466,
+          "changedOrders": 194,
+          "changedReply": 100,
+          "orders": 60,
+          "losses": 31,
+          "seconds": 0.7908333333333334
+        }
+      }
+    },
+    "1-balanced-interval": {
+      "games": 640,
+      "wdl": [
+        307,
+        8,
+        325
+      ],
+      "points": 311.0,
+      "meanScore": 0.4859375,
+      "orders": 7605,
+      "losses": 15495,
+      "durationSeconds": 138.461640625,
+      "reasons": {
+        "alone": 406,
+        "control-target": 71,
+        "control-time": 3,
+        "denied": 108,
+        "capture": 44,
+        "contested": 4,
+        "expired": 4
+      },
+      "seats": [
+        0.409375,
+        0.5625
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": -4.5,
+          "mean": -0.00703125,
+          "gain": 33,
+          "loss": 40,
+          "same": 567,
+          "changedOrders": 548,
+          "changedReply": 370,
+          "orders": -206,
+          "losses": 395,
+          "seconds": 0.40484375000000006
+        },
+        "seen": {
+          "n": 160,
+          "points": -3.0,
+          "mean": -0.01875,
+          "gain": 5,
+          "loss": 9,
+          "same": 146,
+          "changedOrders": 125,
+          "changedReply": 98,
+          "orders": -85,
+          "losses": 240,
+          "seconds": 1.308125
+        },
+        "excluded": {
+          "n": 480,
+          "points": -1.5,
+          "mean": -0.003125,
+          "gain": 28,
+          "loss": 31,
+          "same": 421,
+          "changedOrders": 423,
+          "changedReply": 272,
+          "orders": -121,
+          "losses": 155,
+          "seconds": 0.10375000000000006
+        }
+      }
+    },
+    "1-balanced-decision": {
+      "games": 640,
+      "wdl": [
+        308,
+        9,
+        323
+      ],
+      "points": 312.5,
+      "meanScore": 0.48828125,
+      "orders": 7608,
+      "losses": 15444,
+      "durationSeconds": 138.144765625,
+      "reasons": {
+        "alone": 406,
+        "control-target": 72,
+        "control-time": 2,
+        "denied": 107,
+        "capture": 44,
+        "contested": 4,
+        "expired": 5
+      },
+      "seats": [
+        0.415625,
+        0.5609375
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": -3.0,
+          "mean": -0.0046875,
+          "gain": 35,
+          "loss": 40,
+          "same": 565,
+          "changedOrders": 554,
+          "changedReply": 377,
+          "orders": -203,
+          "losses": 344,
+          "seconds": 0.08796875000000007
+        },
+        "seen": {
+          "n": 160,
+          "points": -2.5,
+          "mean": -0.015625,
+          "gain": 6,
+          "loss": 9,
+          "same": 145,
+          "changedOrders": 129,
+          "changedReply": 101,
+          "orders": -75,
+          "losses": 209,
+          "seconds": 1.1443750000000001
+        },
+        "excluded": {
+          "n": 480,
+          "points": -0.5,
+          "mean": -0.0010416666666666667,
+          "gain": 29,
+          "loss": 31,
+          "same": 420,
+          "changedOrders": 425,
+          "changedReply": 276,
+          "orders": -128,
+          "losses": 135,
+          "seconds": -0.2641666666666666
+        }
+      }
+    },
+    "1-balanced-terminal": {
+      "games": 640,
+      "wdl": [
+        311,
+        7,
+        322
+      ],
+      "points": 314.5,
+      "meanScore": 0.49140625,
+      "orders": 7535,
+      "losses": 15559,
+      "durationSeconds": 137.72015625,
+      "reasons": {
+        "alone": 407,
+        "control-target": 72,
+        "control-time": 1,
+        "denied": 108,
+        "capture": 45,
+        "contested": 4,
+        "expired": 3
+      },
+      "seats": [
+        0.4125,
+        0.5703125
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": -1.0,
+          "mean": -0.0015625,
+          "gain": 53,
+          "loss": 57,
+          "same": 530,
+          "changedOrders": 590,
+          "changedReply": 431,
+          "orders": -276,
+          "losses": 459,
+          "seconds": -0.33664062499999986
+        },
+        "seen": {
+          "n": 160,
+          "points": -5.0,
+          "mean": -0.03125,
+          "gain": 16,
+          "loss": 20,
+          "same": 124,
+          "changedOrders": 148,
+          "changedReply": 129,
+          "orders": -162,
+          "losses": 262,
+          "seconds": -2.2206249999999996
+        },
+        "excluded": {
+          "n": 480,
+          "points": 4.0,
+          "mean": 0.008333333333333333,
+          "gain": 37,
+          "loss": 37,
+          "same": 406,
+          "changedOrders": 442,
+          "changedReply": 302,
+          "orders": -114,
+          "losses": 197,
+          "seconds": 0.2913541666666668
+        }
+      }
+    },
+    "2-fixed-interval": {
+      "games": 640,
+      "wdl": [
+        315,
+        10,
+        315
+      ],
+      "points": 320.0,
+      "meanScore": 0.5,
+      "orders": 7764,
+      "losses": 15228,
+      "durationSeconds": 138.61820312499998,
+      "reasons": {
+        "alone": 404,
+        "control-target": 76,
+        "denied": 105,
+        "capture": 45,
+        "expired": 5,
+        "contested": 5
+      },
+      "seats": [
+        0.4203125,
+        0.5796875
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": 4.5,
+          "mean": 0.00703125,
+          "gain": 17,
+          "loss": 13,
+          "same": 610,
+          "changedOrders": 310,
+          "changedReply": 175,
+          "orders": -47,
+          "losses": 128,
+          "seconds": 0.56140625
+        },
+        "seen": {
+          "n": 160,
+          "points": 1.0,
+          "mean": 0.00625,
+          "gain": 4,
+          "loss": 4,
+          "same": 152,
+          "changedOrders": 63,
+          "changedReply": 41,
+          "orders": -10,
+          "losses": 62,
+          "seconds": -0.17249999999999996
+        },
+        "excluded": {
+          "n": 480,
+          "points": 3.5,
+          "mean": 0.007291666666666667,
+          "gain": 13,
+          "loss": 9,
+          "same": 458,
+          "changedOrders": 247,
+          "changedReply": 134,
+          "orders": -37,
+          "losses": 66,
+          "seconds": 0.8060416666666667
+        }
+      }
+    },
+    "2-fixed-decision": {
+      "games": 640,
+      "wdl": [
+        315,
+        10,
+        315
+      ],
+      "points": 320.0,
+      "meanScore": 0.5,
+      "orders": 7769,
+      "losses": 15228,
+      "durationSeconds": 138.627734375,
+      "reasons": {
+        "alone": 404,
+        "control-target": 76,
+        "denied": 105,
+        "capture": 45,
+        "expired": 5,
+        "contested": 5
+      },
+      "seats": [
+        0.4203125,
+        0.5796875
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": 4.5,
+          "mean": 0.00703125,
+          "gain": 17,
+          "loss": 13,
+          "same": 610,
+          "changedOrders": 309,
+          "changedReply": 173,
+          "orders": -42,
+          "losses": 128,
+          "seconds": 0.5709375
+        },
+        "seen": {
+          "n": 160,
+          "points": 1.0,
+          "mean": 0.00625,
+          "gain": 4,
+          "loss": 4,
+          "same": 152,
+          "changedOrders": 62,
+          "changedReply": 41,
+          "orders": -6,
+          "losses": 59,
+          "seconds": -0.15343749999999995
+        },
+        "excluded": {
+          "n": 480,
+          "points": 3.5,
+          "mean": 0.007291666666666667,
+          "gain": 13,
+          "loss": 9,
+          "same": 458,
+          "changedOrders": 247,
+          "changedReply": 132,
+          "orders": -36,
+          "losses": 69,
+          "seconds": 0.8123958333333333
+        }
+      }
+    },
+    "2-fixed-terminal": {
+      "games": 640,
+      "wdl": [
+        308,
+        7,
+        325
+      ],
+      "points": 311.5,
+      "meanScore": 0.48671875,
+      "orders": 7547,
+      "losses": 15275,
+      "durationSeconds": 137.0315625,
+      "reasons": {
+        "alone": 408,
+        "control-target": 72,
+        "denied": 110,
+        "contested": 5,
+        "capture": 43,
+        "expired": 2
+      },
+      "seats": [
+        0.403125,
+        0.5703125
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": -4.0,
+          "mean": -0.00625,
+          "gain": 42,
+          "loss": 47,
+          "same": 551,
+          "changedOrders": 462,
+          "changedReply": 316,
+          "orders": -264,
+          "losses": 175,
+          "seconds": -1.025234375
+        },
+        "seen": {
+          "n": 160,
+          "points": -7.5,
+          "mean": -0.046875,
+          "gain": 14,
+          "loss": 20,
+          "same": 126,
+          "changedOrders": 130,
+          "changedReply": 110,
+          "orders": -138,
+          "losses": 177,
+          "seconds": 1.2071874999999999
+        },
+        "excluded": {
+          "n": 480,
+          "points": 3.5,
+          "mean": 0.007291666666666667,
+          "gain": 28,
+          "loss": 27,
+          "same": 425,
+          "changedOrders": 332,
+          "changedReply": 206,
+          "orders": -126,
+          "losses": -2,
+          "seconds": -1.769375
+        }
+      }
+    },
+    "2-balanced-interval": {
+      "games": 640,
+      "wdl": [
+        309,
+        7,
+        324
+      ],
+      "points": 312.5,
+      "meanScore": 0.48828125,
+      "orders": 7871,
+      "losses": 14990,
+      "durationSeconds": 139.50859375,
+      "reasons": {
+        "alone": 405,
+        "control-target": 72,
+        "control-time": 3,
+        "denied": 106,
+        "capture": 47,
+        "expired": 1,
+        "contested": 6
+      },
+      "seats": [
+        0.4125,
+        0.5640625
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": -3.0,
+          "mean": -0.0046875,
+          "gain": 44,
+          "loss": 46,
+          "same": 550,
+          "changedOrders": 528,
+          "changedReply": 312,
+          "orders": 60,
+          "losses": -110,
+          "seconds": 1.451796875
+        },
+        "seen": {
+          "n": 160,
+          "points": 2.0,
+          "mean": 0.0125,
+          "gain": 14,
+          "loss": 11,
+          "same": 135,
+          "changedOrders": 128,
+          "changedReply": 78,
+          "orders": -60,
+          "losses": -44,
+          "seconds": -2.3390625
+        },
+        "excluded": {
+          "n": 480,
+          "points": -5.0,
+          "mean": -0.010416666666666666,
+          "gain": 30,
+          "loss": 35,
+          "same": 415,
+          "changedOrders": 400,
+          "changedReply": 234,
+          "orders": 120,
+          "losses": -66,
+          "seconds": 2.7154166666666666
+        }
+      }
+    },
+    "2-balanced-decision": {
+      "games": 640,
+      "wdl": [
+        314,
+        6,
+        320
+      ],
+      "points": 317.0,
+      "meanScore": 0.4953125,
+      "orders": 7839,
+      "losses": 14888,
+      "durationSeconds": 137.947265625,
+      "reasons": {
+        "alone": 405,
+        "control-target": 75,
+        "denied": 105,
+        "capture": 49,
+        "expired": 2,
+        "contested": 4
+      },
+      "seats": [
+        0.421875,
+        0.56875
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": 1.5,
+          "mean": 0.00234375,
+          "gain": 39,
+          "loss": 36,
+          "same": 565,
+          "changedOrders": 464,
+          "changedReply": 272,
+          "orders": 28,
+          "losses": -212,
+          "seconds": -0.10953124999999987
+        },
+        "seen": {
+          "n": 160,
+          "points": 1.0,
+          "mean": 0.00625,
+          "gain": 14,
+          "loss": 12,
+          "same": 134,
+          "changedOrders": 117,
+          "changedReply": 79,
+          "orders": -58,
+          "losses": -54,
+          "seconds": -1.5321874999999998
+        },
+        "excluded": {
+          "n": 480,
+          "points": 0.5,
+          "mean": 0.0010416666666666667,
+          "gain": 25,
+          "loss": 24,
+          "same": 431,
+          "changedOrders": 347,
+          "changedReply": 193,
+          "orders": 86,
+          "losses": -158,
+          "seconds": 0.3646875000000001
+        }
+      }
+    },
+    "2-balanced-terminal": {
+      "games": 640,
+      "wdl": [
+        312,
+        5,
+        323
+      ],
+      "points": 314.5,
+      "meanScore": 0.49140625,
+      "orders": 7900,
+      "losses": 14959,
+      "durationSeconds": 139.6678125,
+      "reasons": {
+        "alone": 404,
+        "control-target": 73,
+        "control-time": 3,
+        "denied": 109,
+        "capture": 46,
+        "expired": 2,
+        "contested": 3
+      },
+      "seats": [
+        0.409375,
+        0.5734375
+      ],
+      "comparison": {
+        "all": {
+          "n": 640,
+          "points": -1.0,
+          "mean": -0.0015625,
+          "gain": 46,
+          "loss": 46,
+          "same": 548,
+          "changedOrders": 536,
+          "changedReply": 322,
+          "orders": 89,
+          "losses": -141,
+          "seconds": 1.611015625
+        },
+        "seen": {
+          "n": 160,
+          "points": 3.0,
+          "mean": 0.01875,
+          "gain": 15,
+          "loss": 11,
+          "same": 134,
+          "changedOrders": 130,
+          "changedReply": 80,
+          "orders": -40,
+          "losses": -46,
+          "seconds": -1.2118749999999996
+        },
+        "excluded": {
+          "n": 480,
+          "points": -4.0,
+          "mean": -0.008333333333333333,
+          "gain": 31,
+          "loss": 35,
+          "same": 414,
+          "changedOrders": 406,
+          "changedReply": 242,
+          "orders": 129,
+          "losses": -95,
+          "seconds": 2.5519791666666665
+        }
+      }
+    }
+  }
+}

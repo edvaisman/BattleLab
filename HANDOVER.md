@@ -2,6 +2,8 @@
 
 ## New commander comparisons · 23 December 2026
 
+The [12,160-game comparison](benchmarks/v3/chain/field-credit/training-balance/README.md#fresh-games) found a −0.70 percentage point difference for varying seats and opponents during practice under decision-timed rewards. The interval includes gains and losses. Keep the current pair.
+
 The [disputed order experiment](benchmarks/v3/chain/field-credit/opening/README.md) tests Gemini Neon's small-field findings under three rivals. It replays every legal choice for one commander. The [formation forecast](benchmarks/v3/chain/field-credit/missions/plan.md) must be frozen independently before scoring those choices. No change to ordinary play.
 
 ## Field commander training · 22 December 2026
