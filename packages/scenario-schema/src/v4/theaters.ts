@@ -197,6 +197,7 @@ function buildTheaterScenario(
     mission: {
       ...base.mission!,
       commandRules: FIELD_RULES,
+      ...(theaterId==='v4_river_valley' && {traffic:'columns-v1' as const}),
       seconds,
       radius,
       z: objectiveZ,

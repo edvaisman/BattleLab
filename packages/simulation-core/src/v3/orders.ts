@@ -1,4 +1,7 @@
 import { tracksFormationProgress, usesArmyOrder } from '@battlelab/scenario-schema';
+import { getActiveYield } from '../v4/movement/bridgeTraffic.js';
+import { selectV4Crossing } from '../v4/movement/routePlanner.js';
+import { detectSilentStall, evaluate18ArcRetreat } from '../v4/movement/safeRetreat.js';
 import { reviewMovement } from './movementReview.js';
 import { dressFront } from './line.js';
 import { chainMode } from './chain/types.js';
@@ -275,7 +278,7 @@ function post(w: BattleSimulation, s: MissionState, f: Group, destination: numbe
   if (sector.ward || site) {
     g.goalX = sector.x;
     g.goalZ = sector.z;
-  } else g.goalX = plazaX[destination] + (((f.contest?.ordinal ?? f.index) % 3) - 1) * 6;
+  } else g.goalX = (plazaX[destination] ?? sector.x) + (((f.contest?.ordinal ?? f.index) % 3) - 1) * 6;
   if (g.field) {
     g.field.order = {
       ...g.field.order,
@@ -545,6 +548,19 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   const quiet = order === 'hold' || order === 'wait' || order === 'reform';
   const leg = !g.lock && !f.isRouting && g.field?.leg?.intent === order ? g.field.leg : null;
   const onStrip = f.index === s.stripGroup && !g.lock && !f.isRouting;
+  const traffic =
+    !g.lock && w.v4Movement?.config.enabled && t.hasRiver && !t.hasFortifications && !t.enclosure
+      ? w.v4Movement
+      : undefined;
+  const threat = contact?.seen ? { x: contact.x, z: contact.z } : null;
+  const needsLane = (tx: number, tz: number) => {
+    const a = f.anchorZ - t.getRiverCenterZ(f.anchorX),
+      b = tz - t.getRiverCenterZ(tx),
+      half = t.riverHalfWidth + 6;
+    return !!route.gateSide || a * b < 0 || (Math.abs(b) < half && Math.abs(a) > half);
+  };
+  if (traffic && !quiet && (order === 'join' || order === 'contest') && needsLane(x, z))
+    selectV4Crossing(w, f, x, z, traffic, threat);
   const front = !onStrip && (order === 'join' || order === 'contest') ? preceding(w, s, f) : undefined;
   const before = g.preceding;
   g.preceding = front?.index ?? -1;
@@ -706,7 +722,7 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     order !== 'return'
   ) {
     const sector = s.score.zones[g.post];
-    if (!inZone(sector, x, z)) {
+    if (!sector || !inZone(sector, x, z)) {
       x = g.goalX;
       z = g.goalZ;
     }
@@ -718,9 +734,53 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     (order === 'contest' || order === 'circle' || order === 'commit' || order === 'prepare')
   ) {
     const zone = s.score.zones[g.post];
-    if (distance2(x - zone.x, z - zone.z) > zone.radius + 12) {
+    if (!zone || distance2(x - zone.x, z - zone.z) > zone.radius + 12) {
       x = g.goalX;
       z = g.goalZ;
+    }
+  }
+  if (traffic) {
+    const mobile =
+      !quiet &&
+      !front &&
+      !close &&
+      !g.lock &&
+      !f.isRouting &&
+      order !== 'leave' &&
+      order !== 'return' &&
+      !f.engagedCount;
+    const halt = mobile && needsLane(x, z) ? getActiveYield(w, f, traffic) : null;
+    if (halt) {
+      x = halt.holdX;
+      z = halt.holdZ;
+      route.phase = 'waiting';
+      // A queued column should actually step aside instead of proceeding
+      // through a stale entry reservation.
+      if (Math.abs(f.anchorZ - halt.crossing.z) > t.riverHalfWidth + 6 + f.depth / 2) route.gateSide = 0;
+    }
+    const stall = detectSilentStall(
+      w,
+      f,
+      traffic,
+      mobile && (distance2(x - f.anchorX, z - f.anchorZ) > 2 || !!halt),
+    );
+    if (stall.stalled) {
+      if (stall.recommendedAction === 'yield-release') {
+        delete traffic.yields[f.index];
+        traffic.metrics.queueReleases++;
+      } else if (stall.recommendedAction === 'replan-alternate') {
+        delete traffic.crossings[f.index];
+        if (Math.abs(f.anchorZ - t.getRiverCenterZ(f.anchorX)) > t.riverHalfWidth + 6 + f.depth / 2)
+          route.gateSide = 0;
+        route.traceTick = -1;
+      } else if (!route.gateSide) {
+        const pick = evaluate18ArcRetreat(w, f, f.facing + Math.PI, traffic.config, traffic);
+        if (pick) {
+          x = pick.x;
+          z = pick.z;
+          route.traceTick = -1;
+        }
+      }
     }
   }
   const margin = Math.min(t.halfW * 0.4, Math.max(14, distance2(f.width, f.depth) * 0.48 + 8));
@@ -750,7 +810,13 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
         route.gateSide = 0;
         record(s, w.tick, f.index, 'gate', 'Following the new route. The old one is closing.');
       }
-      move.route(f, x, z, w.formations, retiring ? 4 : -1, assignedBridge(w, g)?.x);
+      const crossing = traffic && needsLane(x, z);
+      const lane = crossing ? selectV4Crossing(w, f, x, z, traffic, threat) : assignedBridge(w, g);
+      if (crossing && !lane) {
+        route.nextX = f.anchorX;
+        route.nextZ = f.anchorZ;
+        route.phase = 'blocked';
+      } else move.route(f, x, z, w.formations, retiring ? 4 : -1, lane?.x);
       const pass = g.field?.passage;
       if (
         leg &&

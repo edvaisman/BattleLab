@@ -344,6 +344,8 @@ export interface Mission {
   scoring?: 'cumulative' | 'continuous';
   /** Five fixed scoring sites and a published change of rates every minute. */
   supply?: 'lines-v1';
+  /** Ordered friendly traffic, local sight and safe retreat on physical river crossings. */
+  traffic?: 'columns-v1';
   sustain: number;
   x: number;
   z: number;

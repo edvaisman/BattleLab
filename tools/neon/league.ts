@@ -94,6 +94,8 @@ export function playTrial(job: Job | Trial) {
   const game = loadGame(board);
   assert(game?.mission && game.mission.engine === 'command-v1' && FIELD_RULES === 'profiles-v8');
   game.seed = seed;
+  // Pin the movement revision used when the capacity panel was registered.
+  if (series === 'capacity') delete game.mission.traffic;
   game.mission.commandRules = FIELD_RULES;
   // Use the ordinary game with no injected policy for independent runs.
   const stockMode = 'council' in job ? undefined : installed[job.candidate];

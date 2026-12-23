@@ -151,6 +151,7 @@ export interface SimSnapshot {
   mission?: import('./v3/state.js').MissionState;
   missionFlags?: Uint8Array;
   orders?: import('./command.js').OrderHistory;
+  v4Movement?: import('./v4/movement/types.js').V4MovementSnapshot;
   tick: number;
   time: number;
   rngState: number;

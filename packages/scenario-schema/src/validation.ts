@@ -537,6 +537,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         'seconds',
         'scoring',
         'supply',
+        'traffic',
         'sustain',
         'x',
         'z',
@@ -661,6 +662,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       seconds,
       ...(m.scoring === 'cumulative' || m.scoring === 'continuous' ? { scoring: m.scoring } : {}),
       ...(m.supply === 'lines-v1' ? { supply: m.supply } : {}),
+      ...(m.traffic === 'columns-v1' ? { traffic: m.traffic } : {}),
       sustain: asInteger(
         m.sustain, 1, m.scoring === 'cumulative' && (m.kind === 'plazas' || m.supply === 'lines-v1') ? 4 * seconds : seconds,
         'mission.sustain', errors,
@@ -680,6 +682,9 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       ...(m.expanded === undefined ? {} : { expanded: m.expanded === true }),
       orders,
     };
+    if (m.traffic !== undefined && (m.traffic !== 'columns-v1' || mission.engine !== 'command-v1' ||
+        terrain.preset !== 'river_crossing' || terrain.fortificationStrength > 0.1 || mission.district))
+      errors.push('Column traffic requires a command mission on an unfortified river');
     if (m.supply !== undefined && (
       mission.supply !== 'lines-v1' || mission.kind !== 'control' || mission.district ||
       mission.scoring !== 'cumulative' || mission.engine !== 'command-v1' ||

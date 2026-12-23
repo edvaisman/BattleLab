@@ -1,6 +1,9 @@
 import { chainMode } from './v3/chain/types.js';
 import { compatiblePressEntry } from './v3/emptyQuiverClear.js';
 import { compatibleCommand } from './v3/chain/checkpoint.js';
+import { compatibleTraffic } from './v4/movement/checkpoint.js';
+import { stepBridgeTraffic } from './v4/movement/bridgeTraffic.js';
+import { cloneV4MovementState, createV4MovementState, type V4MovementState } from './v4/movement/types.js';
 import { compatibleState } from './v3/neural/controller.js';
 import { GENERAL_INITIAL_REVIEW } from './v3/armyGeneral.js';
 import { sine, cosine, distance2, heading } from './v3/numeric.js';
@@ -111,6 +114,8 @@ export class BattleSimulation {
   winnerArmyId = -1; // -1 running, 0 or 1 winner, 2 draw
   readonly recentEvents: BattleEvent[] = [];
   readonly snapshots: SimSnapshot[] = [];
+  /** Explicit opt-in V4 Movement Physics state. Undefined preserves V2/V3 replays bit-for-bit. */
+  v4Movement?: V4MovementState;
 
   private formationScratchCentroidX: Float64Array;
   private formationScratchCentroidZ: Float64Array;
@@ -202,6 +207,7 @@ export class BattleSimulation {
     if (this.scenario.mission) this.mission = new MissionRules(this, this.scenario.mission);
     this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount, this.mission?.carried);
 
+    if (this.mission?.spec.traffic === 'columns-v1') this.v4Movement = createV4MovementState({ enabled: true });
     if (recordHistory) this.checkpoint();
   }
 
@@ -391,6 +397,7 @@ export class BattleSimulation {
       snap.winnerArmyId !== -1 ||
       snap.mission.delivered > this.mission.spec.orders.length ||
       !validSupply(snap.mission.score, this.mission.spec, snap.tick) ||
+      !compatibleTraffic(this, snap) ||
       (this.mission.spec.supply && snap.mission.groups.some(g => !Number.isInteger(g.post) || !snap.mission!.score.zones[g.post]))
     )
       throw new Error('Incompatible mission checkpoint');
@@ -444,6 +451,7 @@ export class BattleSimulation {
       const { spec, current } = this.mission;
       if (this.tick % 20 === 0)
         for (const f of this.formations) if (f.aliveCount) this.closeFormationRanks(f);
+      if (this.v4Movement?.config.enabled) stepBridgeTraffic(this, this.v4Movement);
       this.mission.prepare(this, this.movement);
       this.updateAgents(dt);
       this.mission.finish(this);
@@ -2228,6 +2236,7 @@ export class BattleSimulation {
     const p4 = this.projCount * 4;
     return {
       ...(this.mission ? { mission: this.mission.snapshot(), missionFlags: this.mission.flags.slice() } : {}),
+      ...(this.v4Movement?.config.enabled ? { v4Movement: cloneV4MovementState(this.v4Movement) } : {}),
       tick: this.tick,
       time: this.time,
       rngState: this.rng.getState(),
@@ -2298,6 +2307,7 @@ export class BattleSimulation {
         throw new Error('Missing mission state');
       this.mission.restore(snap.mission, snap.missionFlags);
     }
+    this.v4Movement = snap.v4Movement ? cloneV4MovementState(snap.v4Movement) : undefined;
     Object.assign(this.assumptions, snap.assumptions);
     this.orders = snap.orders ? copyOrders(snap.orders) : [[], []];
     this.tick = snap.tick;
