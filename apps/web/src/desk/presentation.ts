@@ -95,7 +95,7 @@ export function heading(s: State) {
     side = a.side;
   const main =
     s.live || s.comparison ? fields[a.field] : status(s.end!.winner, side) + ' at ' + fields[a.field];
-  return `<div class="page-head"><div><div class="kicker">${s.trial ? 'Test one reply' : s.comparison ? 'Compare two endings' : s.end ? 'After the battle' : 'Field command'} <span class="orn">✦</span> ${s.live ? '3,000 troops' : 'Both armies revealed'}</div>
+  return `<div class="page-head"><div><div class="kicker">${s.standing ? 'Standing order' : s.trial ? 'Test one reply' : s.comparison ? 'Compare two endings' : s.end ? 'After the battle' : 'Field command'} <span class="orn">✦</span> ${s.live ? '3,000 troops' : 'Both armies revealed'}</div>
  <h1 tabindex="-1" id="mission">${main}</h1></div>
  <div class="versus"><span><i class="swatch side${side}"></i>${sides[side]} <small>· You</small></span><em>vs</em>
  <span><i class="swatch side${1 - side}"></i>${sides[1 - side]} <small>· ${rivals[a.rival]}</small></span></div></div>`;
@@ -184,6 +184,7 @@ export function panel(s: State, slot: number, duration: Duration) {
  <div class="top"><h2>Your order</h2><button class="text" data-act="reset" id="reset" ${changed ? '' : 'disabled'}>${star} ${changed ? 'Use trained plan' : 'Trained plan'}</button></div>
  <div id="options-army" class="orders" role="group" aria-label="General’s orders">${army.options.map((o, i) => `<button type="button" data-act="plan" data-choice="${i}" aria-pressed="${i === army.index}" id="army-${i}">${title(o.id, o.focus)}${i === army.normal ? star : ''}</button>`).join('')}</div>
  <div id="purpose">${brief(a, v)}</div>
+ <button type="button" id="standing-plan" data-act="standing-plan" aria-haspopup="dialog"><span>Set a standing order</span><span aria-hidden="true">→</span></button>
  <div class="top sub"><h3>Commanders</h3><span>${plur(count, 'new order')}</span></div>
  <div class="tabs" role="group" aria-label="Inspect a commander">${p.commanders.map((c) => `<button type="button" data-act="slot" data-id="${c.slot}" aria-pressed="${c.slot === slot}" id="slot-${c.slot}"><strong>${front[c.slot]}<span>${c.options[c.index].orders.length || '–'}</span></strong><small>${tactic(c.options[c.index].id)}${c.normal !== c.index ? ' *' : ''}</small></button>`).join('')}</div>
  ${commander(p.commanders[slot], v)}
@@ -219,7 +220,7 @@ export function inspection(v: Picture, d: Draft, id: number) {
      : `<div class="figures"><span><strong>${number(v.present)}</strong> present</span><span><strong>${number(v.inside)}</strong> in circle</span><span><strong>${v.units.filter((x) => x.held && x.ready).length}</strong> in reserve</span></div>`
  }`;
 }
-function event(m: Movement) {
+export function event(m: Movement) {
   if (m.startDistance <= 12) return 'Started in reach';
   if (m.arrived) return 'Arrived ' + exact(m.arrived);
   if (m.lost) return (m.people ? 'Fell back ' : 'Lost ') + exact(m.lost);

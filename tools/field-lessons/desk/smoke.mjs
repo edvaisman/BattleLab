@@ -64,7 +64,7 @@ async function run(browser, name) {
     const overflow = await page.evaluate(() =>
       [
         ...document.querySelectorAll(
-          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow,.change-order,.reply-lab,.probe',
+          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow,.change-order,.reply-lab,.probe,#watch,#standing-preview,.mail-log,.standing-work',
         ),
       ]
         .filter((e) => e.clientWidth > 0 && e.scrollWidth - e.clientWidth > 1)
@@ -168,6 +168,70 @@ async function run(browser, name) {
     await checked();
   };
   try {
+    if (args.includes('--standing') || args.includes('--right')) {
+      const right = args.includes('--right');
+      await page.goto(
+        base +
+          'desk.html' +
+          (right ? '?field=v3_contested_ridge&side=0&start=920&seed=19000000&rival=balanced-v1' : ''),
+      );
+      await visible('#battle:not([hidden]) #army-4[aria-pressed=true]');
+      await layouts('standing-live');
+      await select('#standing-plan');
+      await visible('#run-standing');
+      await page.selectOption('#watch-reply', 'press');
+      await page.selectOption('#watch-trigger', 'losses');
+      await page.selectOption('#watch-sector', '2');
+      await page.selectOption('#watch-seconds', '30');
+      assert.match(await page.textContent('#standing-preview'), /right reports losses, press there/);
+      assert.match(await page.textContent('#standing-preview'), /1:16/);
+      await select('dialog [data-act=close]');
+      assert.equal(await page.locator('.attempt').count(), 0);
+      await select('#standing-plan');
+      if (right) await page.selectOption('#watch-sector', '2');
+      assert.match(
+        await page.textContent('#standing-preview'),
+        right ? /right reports pressure, reinforce it/ : /any command reports pressure, reinforce it/,
+      );
+      await layouts('conditional');
+      await select('#run-standing');
+      await visible('#battle:not([hidden]) #restore-orders');
+      assert.match(await page.textContent('#mapclock'), right ? /1:26/ : /0:51/);
+      assert.match(await page.textContent('#attempt-0'), right ? /Defeat · 0–120/ : /Victory · 120–107/);
+      assert.match(await page.textContent('#attempt-1'), /Defeat · 0–120/);
+      assert.match(await page.textContent('.testing'), right ? /3 more casualties/ : /47 fewer casualties/);
+      assert.match(
+        await page.textContent('.mail-log'),
+        right ? /No legal match at 1:01/ : /Observed 0:47 → received 0:48 → reviewed 0:51/,
+      );
+      assert.match(await page.textContent('.mail-log'), right ? /Left Outriders/ : /Center Spears/);
+      assert(await page.locator('#undo').isDisabled());
+      await layouts('conditional-outcome');
+      await select('#switch-attempt');
+      assert.match(await page.textContent('#legend'), /Without standing order/);
+      await select('.standing-work summary');
+      await layouts('follow');
+      await select('.standing-work [data-earlier="0"][data-id="' + (right ? 5 : 1) + '"]');
+      assert.match(await page.textContent('#legend'), /With standing order/);
+      assert.equal(await page.inputValue('#inspect'), right ? '5' : '1');
+      await select('#attempt-1');
+      await checked();
+      const [dl] = await Promise.all([page.waitForEvent('download'), select('#share')]);
+      const note = await readFile(await dl.path(), 'utf8');
+      assert.match(note, /Without standing order/);
+      assert.match(note, /With standing order/);
+      assert.match(note, right ? /Execution at 1:26/ : /Execution at 0:51/);
+      assert.match(note, /m closest/);
+      await select('#restore-orders');
+      await visible('#battle:not([hidden]) #army-4[aria-pressed=true]');
+      assert.equal(await page.isVisible('#transport'), false);
+      assert.equal(await page.locator('.attempt,.pairOrders,.testing,.standing-work').count(), 0);
+      assert.match(await page.textContent('#mapclock'), /0:46/);
+      assert.equal(await page.locator('#inspect option').count(), 11);
+      await checked();
+      console.log(name, 'verified standing order', right ? 'right' : 'any');
+      return;
+    }
     if (args.includes('--balanced')) {
       await page.goto(
         base + 'desk.html?field=v3_contested_ridge&side=0&start=920&seed=19000000&rival=balanced-v1',

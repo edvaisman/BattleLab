@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Respond to a future report · 23 December 2026
+
+[Field command](https://battlelab-v3-playtest.edvaisman.chatgpt.site/desk.html) now tests [a standing order](tools/field-lessons/desk/standing.md) using the actual trained team. On Ridge choose **Set a standing order** and **Compare both battles**. A fresh report moves the Center Spears to the left. Switch between the two endings or return to the unchanged live turn. The second example shows an order that takes too long to become available. The [fresh test](benchmarks/v3/standing-orders/plan.md) is separate. This is an optional exercise, with no change to combat, networks or existing saves.
+
 ## Test a reply · 23 December 2026
 
 [Field command](https://battlelab-v3-playtest.edvaisman.chatgpt.site/desk.html) now has a second experiment after both battles finish. [Reproduction steps and checks](tools/field-lessons/desk/replies.md) include the two Ridge cases from Gemini Neon Team 3. Replace one General or commander vote from the actual menu and run both armies to the official ending. Undo and the original pair remain available. Test a report or a commander’s memory separately on a copy of one review.

@@ -1,0 +1,15 @@
+# A prospective test of a standing order
+
+Two [chosen examples](../../../tools/field-lessons/desk/standing.md) showed one reversal of a loss and one futile transfer. The 46-second trial in #151 had often moved formations that were already inside the objective. Does waiting for new evidence of pressure before asking for help produce reliable gains?
+
+## Register before collecting outcomes
+
+Test the one default instruction shown at the desk. “If any command reports pressure, reinforce it.” Take over at the first available review at or after tick 920. Keep the trained plan for this review. Wait at most 60 more seconds for one matching action. Use both seats on Contested Ridge, Wooded Valley, Open Steppe and Mixed Crossing in this order. Use Daring then Balanced on each. Set seed to 56,000,000 plus 10,000 times the field index and 1,000 times the rival index, starting at zero, plus offsets 0–3. This gives 32 shared seeds, 64 starts and 128 official endings. No outcomes from this series are available at registration.
+
+Use the actual player adapter with frozen neural-v2, normal field rules, official endings and identical opponent policies. Each time play the same turn twice, with and without the instruction. Use the controls and matched observations in [the implementation](../../../apps/web/src/desk/standing.ts). Require the same accepted work before intervention and the same simultaneous opposing orders. On the first offset of each field and rival with seat 0, also finish the exact restored game normally and compare every replay frame and order with the uninterrupted control. This adds 8 quality checks. Include draws, expirations and games without a legal transfer. If an ending precedes the pause, count that result for both arms.
+
+The primary measure is the paired change in score for the controlled army over all 64 starts. Count a victory as one, a draw as half and a loss as zero. Compute a 95% interval from 10,000 resamples of seeds within the eight field and rival combinations, pairing the two seats. Use Python random.Random(56000). Report better, equal and worse outcomes, change in casualties, withdrawals and seconds of control margin. Split the results descriptively by field, rival and seat, and show favorable and unfavorable replays when present.
+
+Record the first report considered, the chosen signal, time waiting for a legal move, General directive, actual transfers, other changes to accepted assignments, first opposing change and subsequent friendly change, sampled motion, first loss and first score changes. Measure the fraction of transferred formations reaching their ordered target within 12 m before interruption. Count those already within 12 m separately. Target arrival is a local execution measure. It is distinct from capturing the objective.
+
+No choice of threshold, retraining or new default based on these results. A change after the first different enemy order establishes timing. The cause of that reply needs a separate test. The pair identifies the consequence of the whole instruction, including any change in focus and any other order changed at the same review.

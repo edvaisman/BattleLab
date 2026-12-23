@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+* [Set a standing order](tools/field-lessons/desk/standing.md) in Field command. Tell the General how to respond to the next report, compare both endings and inspect whether each formation followed through.
+
 * Added **Test a reply** after two field command endings. Revisit a later decision, inspect which reports or memories changed assignments, replay one legal choice and return to the two originals. The same trained pair and five rival profiles remain available. [Try two Ridge examples](tools/field-lessons/desk/replies.md).
 
 - Take over a real General decision on four 3,000-person fields. Delegate to three commanders or choose their tactics. Undo a decision and compare two complete outcomes, including delayed reports, accepted orders, movement, casualties and withdrawals.

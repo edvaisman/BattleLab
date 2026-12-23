@@ -18,6 +18,9 @@ import {
   type Setup,
 } from './rules.js';
 import { heading, inspection, panel, reviewDetails, reports, score, tag } from './presentation.js';
+import { title } from './presentation.js';
+import { planner, preview as watchPreview, suggestion } from './standing-panel.js';
+import { instruction, type Instruction } from './standing.js';
 import { lab, turn, preview } from './reply-panel.js';
 import { below, finalPanel, transport, inspectMovie, movieReport, notes } from './aftermath.js';
 
@@ -37,6 +40,7 @@ let settings: Setup = { ...first };
 let slot = 2,
   selected = -1;
 let duration: Duration = 100;
+let watch: Instruction = suggestion;
 let extent: Extent = 'front';
 let movie: Replay | undefined;
 let index = 0,
@@ -161,7 +165,11 @@ function paint(liveUpdate = false) {
     showInspector();
   } else {
     set('command', finalPanel(s));
-    if (s.movie) selectMovie(false, s.trial?.moment.tick ?? s.movie.frames[0].tick);
+    if (s.movie)
+      selectMovie(
+        false,
+        s.standing?.order?.tick ?? s.standing?.first?.tick ?? s.trial?.moment.tick ?? s.movie.frames[0].tick,
+      );
   }
 }
 function targetSlot(state: State) {
@@ -232,17 +240,21 @@ function request(cmd: Command, restore = '') {
     meter.removeAttribute('value');
     say(
       'activity',
-      cmd.type === 'test'
-        ? 'Replaying one decision'
-        : cmd.type === 'return'
-          ? 'Restoring both attempts'
-          : cmd.type === 'start'
-            ? fields[settings.field]
-            : cmd.type === 'undo'
-              ? 'Returning to your order'
-              : cmd.type === 'baseline'
-                ? 'Trying the trained plan'
-                : 'Orders sent',
+      cmd.type === 'standing'
+        ? 'Playing two battles'
+        : cmd.type === 'test'
+          ? 'Replaying one decision'
+          : cmd.type === 'return'
+            ? s?.standing
+              ? 'Returning to your orders'
+              : 'Restoring both attempts'
+            : cmd.type === 'start'
+              ? fields[settings.field]
+              : cmd.type === 'undo'
+                ? 'Returning to your order'
+                : cmd.type === 'baseline'
+                  ? 'Trying the trained plan'
+                  : 'Orders sent',
     );
     say(
       'detail',
@@ -261,6 +273,7 @@ function start(setup: Setup, writeUrl = true) {
   s = undefined;
   movie = undefined;
   duration = 100;
+  watch = suggestion;
   selected = -1;
   slot = 2;
   if (writeUrl) history.replaceState(null, '', url(settings));
@@ -271,8 +284,16 @@ function start(setup: Setup, writeUrl = true) {
       if (worker !== local) return;
       switch (data.type) {
         case 'loading':
-          meter.max = Math.max(1, data.target - data.from);
-          meter.value = Math.min(meter.max, data.tick - data.from);
+          {
+            const limit = Math.max(1, data.target - data.from);
+            meter.max = limit * (data.battle ? 2 : 1);
+            meter.value = (data.battle === 2 ? limit : 0) + Math.min(limit, data.tick - data.from);
+            if (data.battle)
+              say(
+                'activity',
+                data.battle === 1 ? '1 of 2 · Without standing order' : '2 of 2 · With standing order',
+              );
+          }
           say('detail', fields[settings.field] + ' · Battle clock ' + time(data.tick));
           return;
         case 'test-failed':
@@ -344,6 +365,30 @@ function setupPanel() {
     start(choice);
   };
 }
+function standBy(state: State) {
+  const live = state.live;
+  if (!live) return;
+  const a = live.plan.army;
+  const chosen = a.options[a.index];
+  modal('Standing order', planner(watch, live.view.tick, title(chosen.id, chosen.focus)));
+  const form = el<HTMLFormElement>('watch');
+  const read = () => {
+    const data = new FormData(form);
+    return instruction({
+      trigger: data.get('trigger'),
+      reply: data.get('reply'),
+      sector: Number(data.get('sector')),
+      seconds: Number(data.get('seconds')),
+    } as Instruction);
+  };
+  form.onchange = () => set('standing-preview', watchPreview(read(), live.view.tick));
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    watch = read();
+    dialog.close();
+    request({ type: 'standing', version: state.version, rule: watch });
+  };
+}
 function help() {
   modal(
     'How to play',
@@ -352,6 +397,7 @@ function help() {
  <li><b>Choose an order.</b> ★ marks the trained recommendation. Changing your order rebuilds all three plans. A commander may keep existing assignments.</li>
  <li><b>Inspect a commander.</b> Gold outlines show who answers to them. Pick a legal tactic if there’s a choice, or trust the commander. Dashed arrows show new goals. Actual paths may differ.</li>
  <li><b>Send orders.</b> Your decision applies once. The trained team handles intervening reviews. Choose 5, 15 or 30 seconds to pause at the next available decision, or finish the battle.</li>
+ <li><b>Set a standing order.</b> Test one response to a future report. For example, tell the General to reinforce a command that reports pressure. Both runs use your current plan. Select either replay to see the difference, then return to your turn.</li>
  <li><b>Compare two endings.</b> Finish, choose Try another order and finish from the same position. You can see both armies in the replay. Undo remembers four decisions during this visit.</li>
  <li><b>Test a reply.</b> After both endings, revisit the first different enemy orders or your first change after that. If a leader had a choice, try another option. You can also check which reports and memories affected that one review.</li></ol>
  <p>Lead inside the circle by more than 10% with enough troops present. The minimum changes as armies shrink. Each second of control earns one point. Partial seconds carry over. Whole points decide the winner at time.</p>
@@ -401,6 +447,9 @@ document.addEventListener('click', (e) => {
   if (busy || !s) return;
   const version = s.version;
   switch (action) {
+    case 'standing-plan':
+      standBy(s);
+      break;
     case 'test-decision':
       if (s.moments?.length) modal('Test a reply', lab(s, 0));
       break;
@@ -463,6 +512,15 @@ document.addEventListener('click', (e) => {
       const earlier = movie === s.comparison?.previous;
       if (at) selected = ((earlier ? at.then : at.now)[0] ?? at.now[0] ?? at.then[0]).unit;
       selectMovie(movie === s.comparison?.previous, id);
+      revealMap();
+      break;
+    }
+    case 'track': {
+      const earlier = b.dataset.earlier === '1';
+      const x = (earlier ? s.standing?.ordinary : s.standing?.execution)?.find((t) => t.unit === id);
+      if (!x) break;
+      selected = x.unit;
+      selectMovie(earlier, x.arrived ?? x.lost ?? x.replaced ?? x.end);
       revealMap();
       break;
     }
