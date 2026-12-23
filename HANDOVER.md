@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## More command comparisons · 23 December 2026
+
+Private playtest 40 is live from `f94a43c`. Its 309 files include all earlier published versions. The [larger network comparisons](benchmarks/v3/neon/learning-updates.md) and [reinforcement checks](benchmarks/v3/neon/relief.md) are offline. The largest model lost its early lead on the multi-post field. A one-time transfer when the center suffered losses improved five results and cost one on 16 new assignments. Keep the loss as a test case. Both studies use the existing legal order path.
+
 ## Live neural comparison · 23 December 2026
 
 The [Long Orchard](benchmarks/v3/neon/orchard.md) uses the command hierarchy, dated requests, live headquarters view and ordinary replay. Try `?fieldcall=orchard`, `?fieldcall=thicket` and `?fieldcall=grove`. The new option in both selectors is **Neon self-play**. The model is the [first of three extended rounds](tools/v4-s3-t10/README.md) and keeps its own saved identity. The earlier defaults remain. The next useful improvement is to recognize when a formation can act on an assignment. The same sweep reached movement after 13.15 seconds or 1.65 seconds, with opposite consequences.

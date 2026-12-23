@@ -139,6 +139,8 @@ python3 -B tools/neon/learning.py "$work" --data "$work/reference.npz" --transfe
 
 For a byte comparison of the original 26 columns, add `--compare path/to/clean_seq_dataset_v3.npz` to the first pack command. The simulator pins each exported bundle, including its scales, shape and provenance. A numerical library or hardware change may train different parameters. Treat a failed fingerprint check as a different experiment.
 
+[Results from the larger models](../../benchmarks/v3/neon/learning-updates.md) include independent trials with the two-million-parameter teacher and the role and memory controls. [Sending help](../../benchmarks/v3/neon/relief.md) compares transfers, handback and the physical arrival of support.
+
 ## Larger out-of-sample battles
 
 Neon's V4-T6 separates single and timed objectives. The local capacity trial uses each real engine outcome. There are six teams, two seats, eight maps and two starts per map, giving 192 games vs Balanced. Save the supply scores separately because the target is 460 there and 120 on the other seven fields. The R5-T3 filtered students, R5-T6 generation 3 and R5-T7 compressed students are offline challengers. Their reference games precede independent comparisons on the fresh four-board schedule. Every reference checks the original decisions counted, termination, score and final digest.

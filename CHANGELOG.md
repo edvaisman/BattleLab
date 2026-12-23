@@ -2,6 +2,11 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 experiments · Larger teams and relief
+
+- Compare the two-million-parameter models, separately trained roles, opening decisions, memory and public scoring rules on matched boards. [Results](benchmarks/v3/neon/learning-updates.md).
+- Compare the cost of holding, handing back and sending relief in Supply Lines. Include failed handovers and the post that loses support. [Results](benchmarks/v3/neon/relief.md).
+
 ## V4 private playtest · The Long Orchard
 
 - Try the first extended [Neon self-play team](tools/v4-s3-t10/README.md) in the live game or Field command. The saved team identifies the new weights. The current trained team stays in place.

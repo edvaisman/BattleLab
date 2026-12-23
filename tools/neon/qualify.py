@@ -240,9 +240,10 @@ def levels(rows, write):
     return output
 
 
-def openings(rows, write):
-    jobs = [(seed, seat, team) for seed in range(67110001, 67110017) for seat in (0, 1) for team in LEVELS]
-    check(len(rows) == len(jobs), "64 pairs expected")
+def openings(rows, write, later=False):
+    seeds = EXTRA if later else range(67110001, 67110017)
+    jobs = [(seed, seat, team) for seed in seeds for seat in (0, 1) for team in LEVELS]
+    check(len(rows) == len(jobs), "Expected %d opening pairs" % len(jobs))
     for (seed, seat, name), r in zip(jobs, rows):
         a, b = r["ordinary"], r["exchanged"]
         for g in (a, b):
@@ -259,15 +260,16 @@ def openings(rows, write):
         check(a["plan"] == b["plan"][::-1], "Opening mismatch")
     if write:
         return
-    original = {(g["seed"], g["side"], g["general"]): g for g in load(archive("levels"))
-                if g["general"] == g["commander"]}
-    for row in rows:
-        a = row["ordinary"]
-        other = original[(a["seed"], a["seat"], a["team"])]
-        # These replays share a labelled council. Digests change with the
-        # controller label. Validate the observed physical outcomes instead.
-        for field in ("winner", "tick", "points", "remaining", "connected", "owned", "accepted"):
-            check(a[field] == other[field], (a, field))
+    if not later:
+        original = {(g["seed"], g["side"], g["general"]): g for g in load(archive("levels"))
+                    if g["general"] == g["commander"]}
+        for row in rows:
+            a = row["ordinary"]
+            other = original[(a["seed"], a["seat"], a["team"])]
+            # These replays share a labelled council. Digests change with the
+            # controller label. Validate the observed physical outcomes instead.
+            for field in ("winner", "tick", "points", "remaining", "connected", "owned", "accepted"):
+                check(a[field] == other[field], (a, field))
     def describe(games):
         return {**summary(games), "bySeat": split(games, "seat"),
                 "meanCenterHeldSeconds": mean(g["owned"][1] / 20 for g in games),
@@ -320,6 +322,9 @@ def capacity(rows, write):
 
 
 EXTRA = range(68640000, 68640008)
+RATES = ["balanced", "uniform", "clock", "link", "both"]
+RESETS = ["reset-hq", "reset-field", "reset-all"]
+PINS.update({name: PINS["clean360_both"] + "-" + name for name in RESETS})
 
 
 def staff(rows, write):
@@ -352,8 +357,151 @@ def staff(rows, write):
             for i, (name, rs) in enumerate(live.items())}
 
 
+def check_forecast(r):
+    stats(r)
+    check(r["commander"] == LEVELS[0] and r["opponent"] == "balanced-v1", r)
+    check(250 <= r["tick"] <= 3600 and 0 <= r["connected"] <= r["tick"], r)
+    check(0 <= r["changes"] <= r["armyDecisions"] <= (r["tick"] + 80)//100, r)
+    check(r["first"][0] == 20 and r["accepted"] > 0 and r["rejected"] >= 0, r)
+    check(r["treatment"] != "balanced" or not r["changes"], r)
+    check(len(r["phases"]) == 3 and all(type(x) is int and x >= 0 for x in r["phases"]), r)
+    check(sum(r["phases"]) // 400 == r["points"][r["side"]], r)
+    for field in ("prefix", "physical", "decisions", "orders"):
+        check(re.fullmatch("[0-9a-f]{16}", r[field]), r)
+
+
+def forecast(rows, write, later=False):
+    targets = RATES + LEVELS[::-1] if later else RATES
+    seeds = EXTRA if later else range(67110001, 67110017)
+    jobs = [(n, seat, t) for n in seeds for seat in (0, 1) for t in targets]
+    check(len(jobs) == len(rows), "Expected %d profile games" % len(jobs))
+    prefix = {}
+    groups = {k: [] for k in targets}
+    for r, (n, seat, t) in zip(rows, jobs):
+        check((r["seed"], r["side"], r["treatment"]) == (n, seat, t), r)
+        check_forecast(r)
+        check(r["prefix"] == prefix.setdefault((n, seat), r["prefix"]), "Unequal start")
+        groups[t].append(dict(r, seat=seat))
+    if write:
+        return
+    # Reuse the completed crossed-role matches on the original 16 starts.
+    # Full neural teams and our forecasts all use the same field network.
+    if not later:
+        base = load(archive("levels"))
+        levels(base, True)
+        for name in LEVELS:
+            groups[name] = [dict(g, seat=g["side"]) for g in base
+                            if g["general"] == name and g["commander"] == LEVELS[0]]
+    else:
+        # Independently verify the recorded ordinary 113K games.
+        old = [r["ordinary"] for r in load(archive("replication")) if r["ordinary"]["team"] == LEVELS[0]]
+        check(len(old) == len(groups[LEVELS[0]]), "Missing opening games")
+        for a, b in zip(groups[LEVELS[0]], old):
+            for field in ("seed", "seat", "winner", "points", "tick", "accepted", "remaining"):
+                check(a[field] == b[field], (a, field))
+            check(a["connected"] == b["connected"][a["side"]], a)
+    def impact(a, b):
+        def changed(k):
+            return sum(r[k] != s[k] for r, s in zip(groups[a], groups[b]))
+        return {**compare(groups[a], groups[b]), "changedFirstOrders": changed("first"),
+                "changedPlans": changed("decisions"), "changedOrders": changed("orders"),
+                "changedAt250": changed("physical"), "differentFinalScores": changed("points")}
+    return dict(sides={k: {**summary(g), "bySeat": split(g, "seat"),
+                           "vs113": compare(g, groups[LEVELS[0]]), "vsOldHQ": compare(g, groups[LEVELS[1]])}
+                       for k, g in groups.items()},
+                switches={a + " compared with " + b: impact(a, b) for a, b in [
+                    ("uniform", "balanced"), ("clock", "uniform"), ("link", "uniform"),
+                    ("both", "clock"), ("both", "link"), ("both", "uniform")]})
+
+
+def memory(rows, write):
+    check_models(rows, [("capacity", board, 68300000 + 8*repeat + i, name, "balanced-v1", side)
+                        for repeat in range(2) for i, board in enumerate(EIGHT)
+                        for side in (0, 1) for name in RESETS])
+    for r in rows:
+        for i, key in enumerate(("candGeneralDecisions", "candCommanderDecisions")):
+            check(0 <= r["changes"][i] <= r["counts"][i] <= r[key], r)
+            if r["candidate"] == RESETS[1-i]:
+                check(not r["counts"][i], r)
+    if write:
+        return
+    base = load(archive("capacity"))
+    capacity(base, True)
+    matched = [r for r in base if r["candidate"] == "clean360_both"]
+    out = {}
+    for name in RESETS:
+        data = [r for r in rows if r["candidate"] == name]
+        changed = {k: [sum(r[k][i] for r in data) for i in (0, 1)] for k in ("changes", "counts")}
+        result = {"roleCounts": changed, "byMap": split(data, "board")}
+        for kind in ["supply", "single"]:
+            def section(games):
+                return [r for r in games if (r["board"] == EIGHT[0]) == (kind == "supply")]
+            result[kind] = dict(full=summary(section(matched)), reset=summary(section(data)),
+                                change=compare(section(data), section(matched)))
+        out[name] = result
+    return out
+
+
+NEW_PAIR = ("teacher-19", "student-19")
+PINS.update({NEW_PAIR[0]: "neon-l11-1c10ad3d30ab1a4a", NEW_PAIR[1]: "748695c5df80157d"})
+
+
+def teachers(rows, write):
+    check_models(rows, [("capacity", board, 68300000 + 8*repeat + i, name, "balanced-v1", seat)
+                        for repeat in range(2) for i, board in enumerate(EIGHT)
+                        for seat in (0, 1) for name in NEW_PAIR])
+    if write:
+        return
+    base = load(archive("capacity"))
+    capacity(base, True)
+    out = {}
+    for kind in ["supply", "single"]:
+        field = [r for r in base + rows if (r["board"] == EIGHT[0]) == (kind == "supply")]
+        matched = {name: [r for r in field if r["candidate"] == name] for name in (*NEW_PAIR, *CAPACITY)}
+        out[kind] = {name: {**summary(matched[name]), "byMap": split(matched[name], "board"),
+                            "bySeat": split(matched[name], "seat"),
+                            "vsOriginal": compare(matched[name], matched["neural-v2"]),
+                            "vsSmall": compare(matched[name], matched["neon-45-v1"]),
+                            "vsOur2M": compare(matched[name], matched["clean360_both"]),
+                            "vsTeacher": compare(matched[name], matched["teacher-19"])}
+                     for name in NEW_PAIR}
+    return out
+
+
+CROSS = ("original-school19", "school19-original")
+PINS.update({CROSS[0]: "staff-v1/9b78151d1ad89335/748695c5df80157d",
+             CROSS[1]: "staff-v1/748695c5df80157d/9b78151d1ad89335"})
+
+
+def teacher_staff(rows, write):
+    names = (*NEW_PAIR, *CROSS)
+    check_models(rows, [("teacherSupply", EIGHT[0], seed, name, "balanced-v1", seat)
+                        for seed in EXTRA for seat in (0, 1) for name in names])
+    other = load(archive("replication"))
+    openings(other, True, True)
+    ref = [r for r in other if r["ordinary"]["team"] == "neural-v2"]
+    original = [dict(r["ordinary"], rival="balanced-v1") for r in ref]
+    matched = {name: [r for r in rows if r["candidate"] == name] for name in names}
+    def plan(r):
+        first = r["first"]
+        return [first["id"], first["focus"], first["transfers"]]
+    for j, pair in enumerate(ref):
+        check(plan(matched[CROSS[0]][j]) == pair["plan"][0], "Original opening mismatch")
+        check(plan(matched[CROSS[1]][j]) == plan(matched[NEW_PAIR[1]][j]), "Student opening mismatch")
+    if write:
+        return
+    return {name: {**summary(games), "bySeat": split(games, "seat"),
+                   "openings": dict(Counter(r["first"]["id"] for r in games)),
+                   "vsOriginal": compare(games, original),
+                   "vsStudent": compare(games, matched[NEW_PAIR[1]]),
+                   "vsTeacher": compare(games, matched[NEW_PAIR[0]])}
+            for name, games in matched.items()}
+
+
 SETS = dict(filtered=filtered, finetune=finetune, continuation=continuation, paired=paired,
-            levels=levels, staff=staff, openings=openings, clean=clean, capacity=capacity)
+            levels=levels, staff=staff, openings=openings, clean=clean, capacity=capacity, memory=memory, teachers=teachers,
+            replication=lambda r, w: openings(r, w, True), forecast=forecast, teacher_staff=teacher_staff,
+            followup=lambda r, w: forecast(r, w, True))
 
 
 def main():
