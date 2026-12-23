@@ -11,7 +11,7 @@ import {
   type BattleEvent,
   type SimSnapshot,
 } from '@battlelab/simulation-core';
-import { PostControl } from './livemap/postControl.js';
+import { PostControl, type CallCount } from './livemap/postControl.js';
 import { BattleAnalytics, Recorder, type Recording, type TelemetrySample } from '@battlelab/analytics';
 import type { DisplayMotion } from '@battlelab/renderer';
 import type { Directive, Mission, ScenarioV1 } from '@battlelab/scenario-schema';
@@ -61,6 +61,7 @@ export interface Frame {
   reachedDecision?: boolean;
   /** Sent only with a complete Supply Lines result. */
   postControl?: Uint8Array;
+  callCounts?: CallCount[];
   notices?: CommandNotice[];
   recording?: Recording;
   saved?: Checkpoint;
@@ -450,6 +451,7 @@ export class Playback {
     this.sim.step();
     this.recorder?.capture(this.sim);
     this.postControl?.capture(this.sim.tick, this.sim.mission!.current.score.zones);
+    if (this.sim.mission?.current.reinforcements) this.postControl?.onCall(this.sim);
     this.stepMs = performance.now() - start;
     if (this.sim.tick % 10 === 0) this.analytics.record(this.sim, true);
     if (this.sim.winnerArmyId >= 0 || this.sim.tick === this.stopBefore) this.clock.speed = 0;
@@ -505,6 +507,7 @@ export class Playback {
       serial: ++this.serial,
       tick: sim.tick,
       winner: sim.winnerArmyId,
+      ...(this.postControl && { callCounts: this.postControl.callCounts(sim.tick) }),
       ...(this.postControl && sim.winnerArmyId >= 0 && { postControl: this.postControl.complete(sim.tick) }),
       ...(sim.tick === this.stopBefore && {reachedDecision:true}),
       rng: sim.rng.getState(),

@@ -167,7 +167,12 @@ export class Launcher {
       orchard.href = './?fieldcall=orchard';
       orchard.textContent = 'Self-play · The Long Orchard';
       orchard.style.cssText = supply.style.cssText;
-      node('rule').after(call, orchard, supply, link);
+      const riders = document.createElement('a');
+      riders.id = 'launch-riders';
+      riders.href = './?fieldcall=riders';
+      riders.textContent = 'Live decision · Spears or cavalry?';
+      riders.style.cssText = supply.style.cssText;
+      node('rule').after(riders, call, orchard, supply, link);
     }
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;

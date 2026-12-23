@@ -332,6 +332,10 @@ class BattleLabApp {
       this.loadScenario(fieldScenario(key),true);
       this.openFieldGame(key);
     },
+    (id) => {
+      const index = this.sim.formations.findIndex(f => f.id === id && f.armyId === 0);
+      if (index >= 0) this.minimap.liveMap.selectAndFollow(this.sim, index);
+    },
   );
   private readonly riverOrders = new RiverOrders(
     this.driver, () => this.sim, () => this.selectedFormationIndex, () => this.command.controller.controlledSide ?? this.minimap.hq.side,

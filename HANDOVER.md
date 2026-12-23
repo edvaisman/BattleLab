@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Who answers the call? · 23 December 2026
+
+[Spears or cavalry? and The second call](benchmarks/v3/neon/helpers.md) use `?fieldcall=riders` and `?fieldcall=gallop`. Play to the pause, choose who should respond and continue. Replay with the other formation, then delegate. These are the current Supply Lines profiles and ordinary player orders. Both sides have 1,500 people. No rule, weights or replay version changed.
+
+At 59.55 seconds in the first encounter, 76 of 100 riders have already crossed into the center although their own assigned post is the west. The first count after dispatch is 78. Giving the new order credit for this movement would teach a bad lesson. The field map records the actual count independently when the loss signal is issued. The replay timeline skips a movement claim on the first count even when a resumed game lacks the earlier measurement. Survivor totals cover both candidate formations and the player’s whole army. Compare at a common time as well as at victory.
+
+The earlier e097b53 build passed 1,002 of 1,003 tests in the initial run. The duplicate replay check in `neon-chain-delegation` hit its 60-second limit during concurrent browser tests. All three tests in that file passed on their own without edits. Keep [Neon and Helium's connected rescue mission](https://github.com/edvaisman/BattleLab/issues/163) on 4597e50. Their deputy should be able to decline a wasteful intervention. Test against the same friendly group under delegation before attributing costs to a new order.
+
 ## One order to send help · 23 December 2026
 
 [Help at the center and The price of help](benchmarks/v3/neon/standing.md) use `?fieldcall=signal` and `?fieldcall=cost`. Give one conditional order or send the spears immediately. Replay with **Delegate**. The same transfer wins one game and loses the other. The second center gains just 0.40 seconds at a cost of 32.35 seconds of western control. A deputy choosing whom to send should first estimate which post will lose cover. The player owns that decision here. The field comparisons use existing profiles, with no model promotion.

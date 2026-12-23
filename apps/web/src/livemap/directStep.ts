@@ -1,6 +1,7 @@
 import type { Directive } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '@battlelab/simulation-core';
-import { commandTime } from '../command/fieldReply.js';
+import { commandTime, exactCommandTime } from '../command/fieldReply.js';
+import type { CallCount } from './postControl.js';
 import { describeCall } from '../command/reinforcement.js';
 import {
   isWest,
@@ -44,52 +45,64 @@ function timing(world: BattleSimulation, key: TimingId) {
   return { plan, unit, initial, after, due, stop, ordered, intervened };
 }
 function situation(world: BattleSimulation, key: HelpId) {
-  const { group, tick } = helpGames[key],
-    t = world.tick;
-  const unit = world.formations.find((f) => f.id === group)!;
+  const plan = helpGames[key];
+  const t = world.tick,
+    tick = plan.tick;
   const s = world.mission!.current;
   const orders = world.mission!.spec.orders;
+  const alternate = 'alternative' in plan ? plan.alternative : undefined;
+  const first = orders.find(
+    (o) => o.tick === tick + 1 && o.tick <= t + 1 && (o.group === plan.group || o.group === alternate),
+  );
+  const group = first?.group ?? plan.group;
+  const unit = world.formations.find((f) => f.id === group)!;
   const queued = orders.filter((o) => o.tick === t + 1 && o.group === group).at(-1)?.order;
   const r = s.reinforcements
     ?.slice()
     .reverse()
-    .find((r) => r.unit === unit.index && r.post === 1 && r.at <= t);
-  return { group, tick, unit, orders, queued, r };
+    .find((a) => a.unit === unit.index && a.post === 1 && a.at <= t);
+  const name = group === alternate ? 'Cavalry' : 'Spears';
+  return { group, tick, unit, orders, queued, r, alternate, name };
 }
 
 /** Waiting is a player contingency. It doesn't freeze the unit or send a
  * second manual order. A pause before dispatch lets the player override it. */
-function helpStep(world: BattleSimulation, key: HelpId): Step {
-  const { group, tick, unit, queued, r } = situation(world, key);
+function helpStep(world: BattleSimulation, key: HelpId, counts?: CallCount[]): Step {
+  const { group, tick, unit, queued, r, alternate, name } = situation(world, key);
   const early = world.tick < tick,
     first = world.tick === tick;
   const pending = r?.status === 'waiting' || r?.status === 'called';
   const choosing = (first || pending) && world.winnerArmyId < 0;
-  const menu = first
-    ? ([
-        { order: 'reinforce-center', label: 'Wait for losses' },
-        { order: 'supply-center', label: 'Send now' },
-      ] as const)
-    : ([
-        { order: 'release', label: 'Cancel plan' },
-        { order: 'supply-center', label: 'Send now' },
-      ] as const);
-  const advice =
-    queued === 'release'
-      ? 'Cancellation queued. The commander keeps control.'
-      : queued === 'reinforce-center'
-        ? 'Plan queued. The commander stays in charge until a call.'
-        : queued === 'supply-center'
-          ? 'Order queued. The spears will go directly to the center.'
-          : r
-            ? describeCall(world, 0, r)
-            : early
-              ? '1,500 on each side. The clock will pause at 0:26.'
-              : first
-                ? 'Wait for the call, send help now or let the commander decide.'
-                : world.mission!.current.groups[unit.index].lock
-                  ? 'Watch the two posts and the score.'
-                  : 'The commander controls the spears.';
+  const menu: Pick<Action, 'order' | 'label' | 'group'>[] = !first
+    ? [
+        { group, order: 'release', label: 'Cancel plan' },
+        { group, order: 'supply-center', label: 'Send now' },
+      ]
+    : alternate
+      ? [
+          { group: helpGames[key].group, order: 'reinforce-center', label: '200 spears' },
+          { group: alternate, order: 'reinforce-center', label: '100 riders' },
+        ]
+      : [
+          { group, order: 'reinforce-center', label: 'Wait for losses' },
+          { group, order: 'supply-center', label: 'Send now' },
+        ];
+  let advice: string;
+  if (queued === 'release') advice = 'Cancellation queued. The commander keeps control.';
+  else if (queued === 'reinforce-center')
+    advice = 'Plan queued. ' + name + ' stay under command until a call.';
+  else if (queued === 'supply-center') advice = 'Order queued. ' + name + ' will go directly to the center.';
+  else if (r) advice = describeCall(world, 0, r, counts);
+  else if (early) advice = '1,500 on each side. The clock will pause at 0:26.';
+  else if (first)
+    advice = alternate
+      ? 'Pick one group. Both stay under command until the call.'
+      : 'Wait for the call, send help now or let the commander decide.';
+  else if (alternate) advice = 'The commander chooses how to use both groups.';
+  else
+    advice = world.mission!.current.groups[unit.index].lock
+      ? 'Watch the two posts and the score.'
+      : 'The commander controls the spears.';
   return {
     time: tick,
     stop: early ? tick : undefined,
@@ -97,13 +110,21 @@ function helpStep(world: BattleSimulation, key: HelpId): Step {
     choosing,
     question:
       early || first
-        ? 'Divert west spears if a center group loses 20%?'
+        ? alternate
+          ? 'Who helps if a center group loses 20%?'
+          : 'Divert west spears if a center group loses 20%?'
         : pending
-          ? 'You can change the plan while paused.'
-          : 'Watch the west and the center.',
+          ? name + ' · Pause to change your plan.'
+          : alternate && r
+            ? name + ' · ' + unit.aliveCount + ' of ' + unit.initialCount + ' left'
+            : 'Watch the west and the center.',
     advice,
     proceed: queued || !first ? 'Continue' : 'Delegate',
-    actions: menu.map((c) => ({ ...c, group, selected: queued === c.order, available: choosing && !queued })),
+    actions: menu.map((c) => ({
+      ...c,
+      selected: queued === c.order && group === c.group,
+      available: choosing && !queued,
+    })),
   };
 }
 
@@ -111,8 +132,8 @@ export function directStop(world: BattleSimulation, key: DirectId) {
   if (isHelp(key)) return world.tick < helpGames[key].tick ? helpGames[key].tick : undefined;
   return isWest(key) ? (world.tick < westTick ? westTick : undefined) : timing(world, key).stop;
 }
-export function directStep(world: BattleSimulation, key: DirectId): Step {
-  if (isHelp(key)) return helpStep(world, key);
+export function directStep(world: BattleSimulation, key: DirectId, counts?: CallCount[]): Step {
+  if (isHelp(key)) return helpStep(world, key, counts);
   if (isWest(key)) {
     const s = westStep(world);
     return {
@@ -186,9 +207,9 @@ export function directStep(world: BattleSimulation, key: DirectId): Step {
     actions: menu.map((c) => ({ ...c, group, selected: sent === c.order, available: choosing && !sent })),
   };
 }
-export function directResult(world: BattleSimulation, key: DirectId) {
+export function directResult(world: BattleSimulation, key: DirectId, counts?: CallCount[]) {
   if (isHelp(key)) {
-    const { group, tick, unit, orders, r } = situation(world, key);
+    const { group, tick, unit, orders, r, alternate, name } = situation(world, key);
     const only =
       orders.length === 1 && orders[0].group === group && orders[0].tick === tick + 1
         ? orders[0].order
@@ -196,7 +217,9 @@ export function directResult(world: BattleSimulation, key: DirectId) {
     const title = !orders.length
       ? 'Delegated'
       : only === 'reinforce-center'
-        ? 'Wait for losses'
+        ? alternate
+          ? name
+          : 'Wait for losses'
         : only === 'supply-center'
           ? 'Send now'
           : orders.length === 2 &&
@@ -205,8 +228,31 @@ export function directResult(world: BattleSimulation, key: DirectId) {
               orders[1].order === 'release'
             ? 'Plan cancelled'
             : 'Other orders';
-    const remaining = 'Spears · ' + unit.aliveCount + ' of ' + unit.initialCount + ' left';
-    return { title, remaining: r ? remaining + '\n' + describeCall(world, 0, r) : remaining };
+    const remaining = name + ' · ' + unit.aliveCount + ' of ' + unit.initialCount + ' left';
+    if (alternate) {
+      // Compare the same formations, including on a delegated run. The
+      // clock can stop at different times even when both choices win.
+      const army = world.formations.filter((f) => f.armyId === 0);
+      const left = (id: string) => {
+        const f = army.find((item) => item.id === id)!;
+        return f.aliveCount + '/' + f.initialCount;
+      };
+      const alive = army.reduce((sum, f) => sum + f.aliveCount, 0);
+      const total = army.reduce((sum, f) => sum + f.initialCount, 0);
+      const detail =
+        'At ' +
+        exactCommandTime(world.tick) +
+        ' · ' +
+        alive.toLocaleString('en-US') +
+        ' of ' +
+        total.toLocaleString('en-US') +
+        ' left\nRiders ' +
+        left(alternate) +
+        ' · Spears ' +
+        left(helpGames[key].group);
+      return { title, remaining: r ? detail + '\n' + describeCall(world, 0, r, counts) : detail };
+    }
+    return { title, remaining: r ? remaining + '\n' + describeCall(world, 0, r, counts) : remaining };
   }
   if (isWest(key)) return westResult(world);
   const { plan, unit, initial, ordered } = timing(world, key);

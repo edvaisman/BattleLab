@@ -9,6 +9,8 @@ import { MatchContinuityAdapter } from '../../apps/web/src/continuity/MatchConti
 
 const foes = ['daring-v1', 'disciplined-v1', 'maneuvering-v1', 'economical-v1'] as const;
 const revisit = process.argv.includes('--verify');
+const cavalry = process.argv.includes('--cavalry');
+assert(!(cavalry && revisit), 'Choose one schedule');
 const archive = revisit
   ? gunzipSync(readFileSync('benchmarks/v3/neon/reinforcement-runs.jsonl.gz'))
       .toString()
@@ -44,13 +46,18 @@ for (let i = 0; i < (revisit ? 14 : 8); i++)
       assert.equal(old.opponent, opponent);
       assert.equal(root, old.root);
     }
-    const arms = revisit ? (['manual', 'standing'] as const) : (['delegate', 'early', 'standing'] as const);
+    // Reuse the 16 previous assignments, changing the recipient only.
+    const arms = cavalry
+      ? (['standing'] as const)
+      : revisit
+        ? (['manual', 'standing'] as const)
+        : (['delegate', 'early', 'standing'] as const);
     let before: string | undefined, after: string | undefined;
     for (const arm of arms) {
       const w = start();
       w.resumeMission(structuredClone(snap));
       assert.equal(w.getStateDigest(), root);
-      const group = 'side' + seat + '_9',
+      const group = 'side' + seat + (cavalry ? '_10' : '_9'),
         relief = w.formations.find((f) => f.id === group)!,
         main = w.formations.find((f) => f.id === 'side' + seat + '_2')!;
       const input = new MatchContinuityAdapter();
@@ -131,7 +138,7 @@ for (let i = 0; i < (revisit ? 14 : 8); i++)
           seed,
           seat,
           opponent,
-          arm,
+          arm: cavalry ? 'cavalry' : arm,
           root,
           initialPost,
           from,

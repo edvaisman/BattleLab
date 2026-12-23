@@ -29,6 +29,7 @@ export class FieldDecision {
     private play: () => void,
     private lens: () => 0 | 1 | null,
     private start: (key: DecisionId) => void,
+    private focus: (groupId: string) => void,
   ) {
     button('run').onclick = () => this.play();
     button('keep').onclick = () => {
@@ -100,10 +101,11 @@ export class FieldDecision {
     this.sending = true;
     this.message = 'Sending…';
     this.update(this.battle);
+    if (isHelp(this.key)) this.focus(group);
     this.driver.action({ type: 'orders', members: [{ groupId: group, receiptId: FIELD_RECEIPT }], order });
   }
   private showDirect(world: BattleSimulation, key: DirectId) {
-    const step = directStep(world, key);
+    const step = directStep(world, key, this.driver.metrics?.callCounts);
     const choosing = step.choosing && !this.playing();
     set('title', decision(key).name + ' · ' + commandTime(step.time));
     set('question', step.question);
@@ -227,7 +229,7 @@ export class FieldDecision {
   finish(world: BattleSimulation) {
     if (!this.key || this.battle !== world) return;
     if (isDirect(this.key)) {
-      const { title, remaining } = directResult(world, this.key);
+      const { title, remaining } = directResult(world, this.key, this.driver.metrics?.callCounts);
       this.finishRun(world, title, remaining);
       return;
     }

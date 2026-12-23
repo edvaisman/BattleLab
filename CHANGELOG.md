@@ -2,6 +2,12 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 private playtest · Spears or cavalry?
+
+- Choose who answers the center in [two 3,000-person battles](benchmarks/v3/neon/helpers.md). Follow your chosen unit, compare winners and check the survivors of both formations even if you leave the decision to the commander.
+- See how many people were already at the post when the call arrived. The first count after orders no longer appears as evidence that an order moved the group.
+- Compare 16 paired assignments and 36 alternatives from four saved positions. The field report checks 48 replays at a shared time and again at each finish.
+
 ## V4 private playtest · Help at the center
 
 - In Supply Lines, give a formation one order to reinforce the west, center or east on friendly losses. Leave it with its commander until the call. See dispatch, arrival, interruption or refusal in the order review.

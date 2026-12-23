@@ -1,27 +1,35 @@
 import { SUPPLY_POSTS, type ArmyId } from '@battlelab/scenario-schema';
 import type { BattleSimulation, Reinforcement } from '@battlelab/simulation-core';
-import { commandTime } from './fieldReply.js';
-
-const at = (tick: number) =>
-  commandTime(tick) + (tick % 20 ? '.' + String((tick % 20) * 5).padStart(2, '0') : '');
+import type { CallCount } from '../livemap/postControl.js';
+import { exactCommandTime } from './fieldReply.js';
 
 /** A tape entry, a distress signal, a dispatch and arrival are separate facts.
  * Use the issuing side's dated receipt, never a future player order. */
-export function describeCall(world: BattleSimulation, side: ArmyId, r: Reinforcement) {
+export function describeCall(
+  world: BattleSimulation,
+  side: ArmyId,
+  r: Reinforcement,
+  counts?: readonly CallCount[],
+) {
   if (world.formations[r.unit]?.armyId !== side || r.at > world.tick) return '';
   const post = SUPPLY_POSTS[r.post].name;
   const witness = r.signal && world.formations[r.signal.unit];
   if (r.signal && (!witness || witness.armyId !== side || r.signal.tick > world.tick)) return '';
+  const count = counts?.find(
+    (c) => c.source === r.source && c.tick === r.signal?.tick && c.unit === r.unit && c.post === r.post,
+  );
+  const prior = count && count.inside > 0 ? count.inside + ' of ' + count.people + ' already inside. ' : '';
   const call =
     r.signal && witness
       ? post +
         ' called at ' +
-        at(r.signal.tick) +
+        exactCommandTime(r.signal.tick) +
         ' · ' +
         r.signal.left +
         ' of ' +
         witness.initialCount +
-        ' defenders left. '
+        ' defenders left. ' +
+        prior
       : '';
   switch (r.status) {
     case 'waiting':
@@ -31,7 +39,9 @@ export function describeCall(world: BattleSimulation, side: ArmyId, r: Reinforce
     case 'sent':
       return call + r.sent + ' sent. Watching for arrivals.';
     case 'arrived':
-      return call + r.inside + ' of ' + r.sent + ' reached the post by ' + at(r.at) + '.';
+      if (r.signal && r.at === r.signal.tick + 1)
+        return call + 'First count after orders · ' + r.inside + ' of ' + r.sent + ' at the post.';
+      return call + r.inside + ' of ' + r.sent + ' reached the post by ' + exactCommandTime(r.at) + '.';
     case 'covered':
       return call + 'Already there. No new orders.';
     case 'refused':

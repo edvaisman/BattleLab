@@ -160,6 +160,14 @@ const center = {
 export const helpGames = {
   signal: { ...center, name: 'Help at the center', seed: 68940002 },
   cost: { ...center, name: 'The price of help', seed: 68940003 },
+  riders: {
+    ...center,
+    name: 'Spears or cavalry?',
+    seed: 68970001,
+    teams: ['balanced-v1', 'daring-v1'],
+    alternative: 'side0_10',
+  },
+  gallop: { ...center, name: 'The second call', seed: 68970002, alternative: 'side0_10' },
 } as const;
 export type HelpId = keyof typeof helpGames;
 export type DirectId = WestGameId | TimingId | HelpId;

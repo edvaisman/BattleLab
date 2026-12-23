@@ -881,7 +881,8 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
       const pending = plan.status === 'waiting' || plan.status === 'called';
       status = pending ? 'scheduled' : plan.sent || plan.status === 'covered' ? 'applied' : 'rejected';
       statusLabel = {
-        waiting: 'Waiting for losses', called: 'Help requested', sent: 'Sent', arrived: 'Half arrived',
+        waiting: 'Waiting for losses', called: 'Help requested', sent: 'Sent',
+        arrived: plan.signal && plan.at === plan.signal.tick + 1 ? 'In place on first count' : 'Half arrived',
         covered: 'Already there', refused: 'Unavailable', interrupted: 'Interrupted', cancelled: 'Cancelled',
         expired: 'Battle ended',
       }[plan.status];
@@ -964,8 +965,9 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
 
     // Use the observed arrival threshold. An assignment or normal movement
     // under the commander while waiting is not evidence of reinforcement.
-    const physicalTick = plan?.status === 'arrived' ? plan.at : plan ? undefined : obsConf?.physicalTick;
-    const physicalSummary = plan?.status === 'arrived'
+    const laterArrival = plan?.status === 'arrived' && plan.signal && plan.at > plan.signal.tick + 1;
+    const physicalTick = laterArrival ? plan.at : plan ? undefined : obsConf?.physicalTick;
+    const physicalSummary = laterArrival
       ? plan.inside + ' of ' + plan.sent + ' at the post'
       : plan ? undefined : obsConf?.physicalSummary;
     if (physicalTick !== undefined && physicalTick < window.firstTick) {

@@ -59,6 +59,145 @@ async function run(browser, kind) {
     assert(await p.locator(sel).evaluate((el) => el.scrollWidth <= el.clientWidth + 2), 'Overflow in ' + sel);
   p.setDefaultTimeout(120000);
   try {
+    if (requested.has('--riders') || requested.has('--riders-only')) {
+      const local = requested.has('--local'),
+        next = requested.has('--gallop');
+      const key = next ? 'gallop' : 'riders';
+      p.setDefaultTimeout(350000);
+      const open = async () => {
+        await ready('#live-map-dialog[open] #decision-run');
+        await p.waitForFunction(
+          (type) => document.querySelector('#perf-backend')?.textContent === type,
+          local ? 'Local' : 'Worker',
+        );
+        assert.equal(await p.inputValue('#live-map-lens'), '0');
+        await p.selectOption('#live-map-speed', '4');
+        await click('#decision-run');
+        await ready('#decision-order-b:not(:disabled)');
+        await p.waitForFunction(() => document.querySelector('#live-map-play')?.textContent === 'Resume');
+        assert.match(await p.textContent('#decision-title'), /0:26/);
+        assert.equal(await p.textContent('#decision-order-a'), '200 spears');
+        assert.equal(await p.textContent('#decision-order-b'), '100 riders');
+        assert.equal(await p.textContent('#decision-keep'), 'Delegate');
+        assert.match(await p.textContent('#decision-question'), /20%/);
+      };
+      const choose = async (rider) => {
+        const id = rider ? 'b' : 'a';
+        await click('#decision-order-' + id);
+        await p.waitForFunction(() =>
+          /Plan queued/.test(document.querySelector('#decision-reply')?.textContent),
+        );
+        await p.waitForFunction(
+          (value) => document.querySelector('#live-map-groups')?.value === value,
+          rider ? '9' : '8',
+          { timeout: 10000 },
+        );
+        assert.equal(await p.getAttribute('#decision-order-a', 'aria-pressed'), String(!rider));
+        assert.equal(await p.getAttribute('#decision-order-b', 'aria-pressed'), String(rider));
+        assert(await p.isDisabled('#decision-order-' + (rider ? 'a' : 'b')));
+        assert.equal(await p.textContent('#decision-keep'), 'Continue');
+        await click('#decision-keep');
+        await p.waitForFunction(() =>
+          /Waiting for a group/.test(document.querySelector('#decision-reply')?.textContent),
+        );
+      };
+      await p.goto(base + '?fieldcall=' + key + (local ? '&local' : ''));
+      await open();
+      await fits('#decision-panel');
+      await p.locator('#live-map-dialog').evaluate((d) => (d.scrollTop = 0));
+      await shot(key + '-choose');
+      if (phone)
+        for (const id of ['order-a', 'order-b', 'keep']) {
+          assert(
+            await p
+              .locator('#decision-' + id)
+              .evaluate(
+                (b) => b.getBoundingClientRect().bottom <= b.closest('dialog').getBoundingClientRect().bottom,
+              ),
+            id + ' below fold',
+          );
+        }
+      await choose(true);
+      if (requested.has('--finish-riders')) {
+        await p.waitForFunction(() =>
+          /already inside/.test(document.querySelector('#decision-reply')?.textContent),
+        );
+        await p.waitForFunction(() =>
+          /(First count|reached the post)/.test(document.querySelector('#decision-reply')?.textContent),
+        );
+        const reply = await p.textContent('#decision-reply');
+        assert.match(
+          reply,
+          next
+            ? /42 of 100 already inside.*50 of 100 reached/
+            : /76 of 100 already inside.*First count.*78 of 100/,
+        );
+        if (!next) assert.doesNotMatch(reply, /reached/);
+        await shot(key + '-count');
+        await ready('#decision-retry');
+        const riding = next
+          ? 'Cavalry · 460–417\nAt 2:36 · 872 of 1,500 left\nRiders 1/100 · Spears 192/200'
+          : 'Cavalry · 410–460\nAt 2:30.95 · 913 of 1,500 left\nRiders 0/100 · Spears 200/200';
+        assert((await p.textContent('#decision-results')).includes(riding));
+        await click('#decision-retry');
+        await open();
+        await choose(false);
+        await ready('#decision-retry');
+        const result = await p.textContent('#decision-results');
+        assert(result.includes(riding));
+        assert(
+          result.includes(
+            next
+              ? 'Spears · 424–460\nAt 2:33.30 · 892 of 1,500 left\nRiders 52/100 · Spears 200/200'
+              : 'Spears · 460–385\nAt 2:29.75 · 976 of 1,500 left\nRiders 73/100 · Spears 163/200',
+          ),
+          result,
+        );
+        assert.match(result, /Cavalry vs spears through.*\nTime held/);
+        await fits('#decision-results');
+        await shot(key + '-compare');
+        if (requested.has('--delegate-too')) {
+          await click('#decision-retry');
+          await open();
+          await click('#decision-keep');
+          await ready('#decision-retry');
+          const three = await p.textContent('#decision-results');
+          const saved = next
+            ? 'Delegated · 460–382\nAt 2:29.25 · 918 of 1,500 left\nRiders 66/100 · Spears 200/200'
+            : 'Delegated · 440–460\nAt 2:35.85 · 909 of 1,500 left\nRiders 72/100 · Spears 200/200';
+          assert(three.includes(saved) && three.includes(riding) && three.includes('Spears · '), three);
+          await fits('#decision-results');
+          await shot(key + '-three');
+          await click('#decision-retry');
+          await ready('#decision-run');
+        }
+      } else {
+        await click('#live-map-play');
+        await ready('#decision-order-a:not(:disabled)');
+        assert.equal(await p.textContent('#decision-order-a'), 'Cancel plan');
+        await click('#live-map-close');
+        await click('#mission-open');
+        await click('[data-page=replay]');
+        await click('#m-export');
+        const saved = JSON.parse(await p.inputValue('#m-payload'));
+        assert.equal(saved.seed, next ? 68970002 : 68970001);
+        assert.deepEqual(saved.mission.orders, [{ tick: 521, group: 'side0_10', order: 'reinforce-center' }]);
+      }
+      console.log(
+        kind,
+        local ? 'Local' : 'Worker',
+        key,
+        requested.has('--finish-riders')
+          ? 'physical count at call, both endings and casualties'
+          : 'two different recipients and portable input',
+        'verified',
+      );
+      if (requested.has('--riders-only')) {
+        assert.deepEqual(errors, []);
+        return;
+      }
+      p.setDefaultTimeout(120000);
+    }
     if (requested.has('--signal-only') || requested.has('--signal')) {
       const local = requested.has('--local'),
         cost = requested.has('--cost');
@@ -846,6 +985,7 @@ async function run(browser, kind) {
       await ready('#battle-launcher[open]');
       assert.equal(await p.inputValue('#launch-map'), 'v4_convoy_live_150');
       assert.equal(await p.getAttribute('#launch-supply', 'href'), './supply.html');
+      assert.equal(await p.getAttribute('#launch-riders', 'href'), './?fieldcall=riders');
       assert.equal(await p.getAttribute('#launch-fieldcall', 'href'), './?fieldcall=signal');
       assert.equal(await p.getAttribute('#launch-orchard', 'href'), './?fieldcall=orchard');
       assert.equal(await p.inputValue('#launch-mode'), 'authored');

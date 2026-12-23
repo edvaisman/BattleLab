@@ -50,7 +50,7 @@ const index = readFileSync(join(target, 'index.html'), 'utf8');
 const calls = new Set();
 for (const match of index.matchAll(/(src|href)="\.\/([^"]+)"/g)) {
   const target = match[2];
-  if (match[1] === 'href' && /^\?fieldcall=(edge|link|wait|wing|west|relief|reserve|depot|orchard|grove|thicket|signal|cost)$/.test(target)) {
+  if (match[1] === 'href' && /^\?fieldcall=(edge|link|wait|wing|west|relief|reserve|depot|orchard|grove|thicket|signal|cost|riders|gallop)$/.test(target)) {
     calls.add(target.slice('?fieldcall='.length));
     continue;
   }
@@ -93,7 +93,7 @@ if (crossing) {
 }
 const decisions = crossing && index.includes('id="decision-panel"');
 if (decisions) {
-  assert.deepEqual([...calls].sort(), ['cost', 'depot', 'edge', 'grove', 'link', 'orchard', 'relief', 'reserve', 'signal', 'thicket', 'wait', 'west', 'wing']);
+  assert.deepEqual([...calls].sort(), ['cost', 'depot', 'edge', 'gallop', 'grove', 'link', 'orchard', 'relief', 'reserve', 'riders', 'signal', 'thicket', 'wait', 'west', 'wing']);
   const worker = readFileSync(join(target, workers[0]), 'utf8');
   for (const token of [
     'reinforce-west', 'reinforce-center', 'reinforce-east',
@@ -102,7 +102,7 @@ if (decisions) {
   ]) assert(worker.includes(token), 'Missing command option ' + token);
 }
 const channel = decisions
-  ? 'V4 preview · Help at the center'
+  ? 'V4 preview · Spears or cavalry?'
   : crossing
     ? 'V4 preview · The Last Crossing'
     : preview
