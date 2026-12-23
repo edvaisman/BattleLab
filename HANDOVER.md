@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Reward timing at both levels · 23 December 2026
+
+[7,200 matched games](benchmarks/v3/chain/field-credit/timing/README.md). One new pair trained from scratch with correct reward boundaries scored 51.08% against the same opponents as 54.72% with the older rule. Crossed teams point to the General's near-constant Press on Four Bells as a candidate for a direct test. Retain the released pair and the corrected training boundary.
+
 ## Learned General forecasts · 23 December 2026
 
 [Prospective comparison](benchmarks/v3/chain/field-credit/general/plan.md). Teach a recurrent General from its own observations and past orders, then measure actual commander execution, opposing replies and official endings. Use widths 64, 224 and 576 with controls. Keep separate from the mission forecaster, partner tests and historical reproduction. The [repeat intervention](tools/command-chain/repeat/study.py) is collecting the independent Four Bells cases and two transfer maps.
