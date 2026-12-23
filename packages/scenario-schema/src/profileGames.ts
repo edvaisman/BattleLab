@@ -1,3 +1,4 @@
+import { theaters } from './v4/theaters.js';
 import { supplyLines } from './supplyLines.js';
 import { pairedField, pairedFields } from './pairedFields.js';
 import { PROFILE_RULES } from './types.js';
@@ -62,6 +63,7 @@ export const profileBoards = [
     detail: 'Two depots and three fronts · 3,000',
     scenario: 'Supply Lines',
   },
+  ...theaters.map(({ id, name, detail, scenario }) => ({ id, name, detail, scenario })),
   ...Object.entries(pairedFields).map(([id, name]) => ({
     id,
     name,
@@ -86,7 +88,7 @@ function authored(id: string, seed?: number) {
     case 'v3_banner_1000':
       return atTheBanner(1000, seed);
   }
-  return pairedField(id, seed);
+  return theaters.find((t) => t.id === id)?.author(seed) ?? pairedField(id, seed);
 }
 
 /** Keep the launcher, headless fixtures and direct links on one portable representation. */

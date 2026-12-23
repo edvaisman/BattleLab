@@ -251,9 +251,9 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       errors.push(`Invalid terrain size "${describe(size)}"`);
     }
     if (input.terrain.layout !== undefined &&
-        (input.terrain.layout !== 'rotation-v1' || size !== 'large' || preset === 'hilltop_fortress' ||
+        (input.terrain.layout !== 'rotation-v1' || (size !== 'large' && size !== 'medium') || preset === 'hilltop_fortress' ||
           Number(input.terrain.fortificationStrength) > 0.1)) {
-      errors.push('Rotated layouts require a large field without fortifications');
+      errors.push('Rotated layouts require a medium or large field without fortifications');
     }
     terrain = {
       ...(input.terrain.layout === 'rotation-v1' && { layout: 'rotation-v1' as const }),
