@@ -1,0 +1,17 @@
+# Does changing credit timing help on the exact training set that produced the live team?
+
+The current pair was selected from a variety of training runs. The [first paired training test](../plan.md) uses fresh worlds starting at 9,200,000 and initialization 241. Here we use the same initialization and the **original** worlds starting at 4,000,000. An early audit of reward boundaries may be running by the time this plan is read. No training from this new run or evaluation of the corrected pair has occurred at registration.
+
+## Reconstruction
+
+1. Check the historical mixed run against its raw ledger fingerprint and the archived exports. Freeze the control hashes before training, including the raw first update. Check both timing schemes on the 48 original opening games, before any training. They must reproduce the same choices including forced moves, legal inputs, memory, orders, movement digest and result. Measure credit differences and verify each path against the separate potential ledger.
+2. Use the two-level learner and ordinary self-play. Start from scratch twice, batch 48, Adam at 0.003, 5 passes per update, double precision and the original mixed cycle. Keep the General, field commander, architecture, sampling schedule, both seats, initial policy and hyperparameters identical. Change where each decision begins earning the team reward. Train for 100 updates, 4,800 games per team. Sampled decisions can diverge after the first update. Require the old clock to reproduce the original raw checkpoints at updates 1, 20, 40 and 100 and the six-decimal exports every 20 updates including the exact bytes of the live policy. Stop if it does not. Never substitute a checkpoint chosen by score.
+3. Pin both exports before evaluating the corrected pair. Preserve the game and all previous experiments. These are offline comparisons.
+
+## New evaluation, declared before fitting
+
+Test four teams with the [timing worker](../../../../../../tools/command-chain/timing-worker.ts). Play the reconstructed original, the fully corrected pair and the two teams that change one level only. Use the existing deterministic opponents and the actual frozen players. On North Market, Salt Plain and Four Bells, in that order, use the scripted team and the released pair, in that order. Start at 57,000,000 plus 1,000 per matchup. Use offsets 0 through 119 in both seats. That gives 1,440 starts and 5,760 endings across the four teams. Verify identical play against the same neural pair from both seats, and identical General openings for unchanged Generals.
+
+The primary comparison is the change in wins with half credit for draws for the whole corrected pair versus the original over all 1,440 starts. Retain time limits. Use 10,000 stratified resamples of whole seed pairs across six matchups, random seed 3731, for a central 95% interval. A positive lower bound supports this particular refit on these starts. Report better, same, worse, both seats, orders, own losses, control, the separate level effects and the joint interaction. Test the old and corrected pairs on the six transfer matchups from the first timing test with initial seed 58,000,000. Keep every matchup separate. This adds 800 endings. There is no selection or automatic promotion.
+
+Two different sets of training scenarios with a shared initialization give a limited sensitivity check. The original checkpoint was selected after comparisons against other models. Neither new evaluation measures how often the fix works across initializations.

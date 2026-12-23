@@ -1,0 +1,354 @@
+{
+  "files": {
+    "released": {
+      "rows": 78,
+      "file": "released.jsonl.gz",
+      "sha256": "0f6939a16c1442e407dec81aa1a0cf0837ceb6be78bacf3ccba7c18229ccd7e5"
+    },
+    "legacy": {
+      "rows": 78,
+      "file": "legacy.jsonl.gz",
+      "sha256": "74cf53bb2e00150824b8bed2692db9d64a6a6a806fbac9ae534be309eec66a5d"
+    },
+    "corrected": {
+      "rows": 78,
+      "file": "corrected.jsonl.gz",
+      "sha256": "7b66d4ca034dd545364aeb9a8549dbf76267009c0c4ef7184074efd86ccf2912"
+    },
+    "terminal": {
+      "rows": 78,
+      "file": "terminal.jsonl.gz",
+      "sha256": "05567c1afdd709ebd3e294f72828ef071fd6d369594258a3f44511e4e81a1341"
+    }
+  },
+  "fast": {
+    "released": {
+      "games": 72,
+      "wdl": [
+        41,
+        0,
+        31
+      ],
+      "score": 0.5694444444444444,
+      "improved": 0,
+      "worse": 0,
+      "ordersChanged": 0,
+      "ownLosses": 1621,
+      "proposed": 675,
+      "tally": {
+        "accepted": 904,
+        "settled": 904,
+        "alreadyClose": 357,
+        "fromOutside": 547,
+        "reached": 233,
+        "advanced": 504,
+        "reachedAndInside": 232,
+        "interrupted": 102,
+        "superseded": 193,
+        "unfinished": 19,
+        "everInside": 416
+      }
+    },
+    "legacy": {
+      "games": 72,
+      "wdl": [
+        41,
+        2,
+        29
+      ],
+      "score": 0.5833333333333334,
+      "improved": 3,
+      "worse": 1,
+      "ordersChanged": 40,
+      "ownLosses": 1639,
+      "proposed": 685,
+      "tally": {
+        "accepted": 913,
+        "settled": 913,
+        "alreadyClose": 356,
+        "fromOutside": 557,
+        "reached": 235,
+        "advanced": 512,
+        "reachedAndInside": 233,
+        "interrupted": 104,
+        "superseded": 197,
+        "unfinished": 21,
+        "everInside": 425
+      }
+    },
+    "corrected": {
+      "games": 72,
+      "wdl": [
+        40,
+        1,
+        31
+      ],
+      "score": 0.5625,
+      "improved": 3,
+      "worse": 3,
+      "ordersChanged": 50,
+      "ownLosses": 1668,
+      "proposed": 688,
+      "tally": {
+        "accepted": 903,
+        "settled": 903,
+        "alreadyClose": 340,
+        "fromOutside": 563,
+        "reached": 245,
+        "advanced": 521,
+        "reachedAndInside": 243,
+        "interrupted": 106,
+        "superseded": 195,
+        "unfinished": 17,
+        "everInside": 434
+      }
+    },
+    "terminal": {
+      "games": 72,
+      "wdl": [
+        42,
+        2,
+        28
+      ],
+      "score": 0.5972222222222222,
+      "improved": 5,
+      "worse": 3,
+      "ordersChanged": 63,
+      "ownLosses": 1658,
+      "proposed": 675,
+      "tally": {
+        "accepted": 900,
+        "settled": 900,
+        "alreadyClose": 349,
+        "fromOutside": 551,
+        "reached": 240,
+        "advanced": 519,
+        "reachedAndInside": 238,
+        "interrupted": 102,
+        "superseded": 197,
+        "unfinished": 12,
+        "everInside": 422
+      }
+    }
+  },
+  "mixed": {
+    "released": {
+      "games": 6,
+      "wdl": [
+        3,
+        0,
+        3
+      ],
+      "score": 0.5,
+      "improved": 0,
+      "worse": 0,
+      "ordersChanged": 0,
+      "ownLosses": 5173,
+      "proposed": 365,
+      "tally": {
+        "accepted": 474,
+        "settled": 474,
+        "alreadyClose": 57,
+        "fromOutside": 417,
+        "reached": 101,
+        "advanced": 292,
+        "reachedAndInside": 101,
+        "interrupted": 17,
+        "superseded": 270,
+        "unfinished": 29,
+        "everInside": 359
+      }
+    },
+    "legacy": {
+      "games": 6,
+      "wdl": [
+        0,
+        0,
+        6
+      ],
+      "score": 0.0,
+      "improved": 0,
+      "worse": 3,
+      "ordersChanged": 6,
+      "ownLosses": 5042,
+      "proposed": 327,
+      "tally": {
+        "accepted": 420,
+        "settled": 420,
+        "alreadyClose": 48,
+        "fromOutside": 372,
+        "reached": 95,
+        "advanced": 298,
+        "reachedAndInside": 95,
+        "interrupted": 13,
+        "superseded": 237,
+        "unfinished": 27,
+        "everInside": 317
+      }
+    },
+    "corrected": {
+      "games": 6,
+      "wdl": [
+        1,
+        0,
+        5
+      ],
+      "score": 0.16666666666666666,
+      "improved": 1,
+      "worse": 3,
+      "ordersChanged": 6,
+      "ownLosses": 5488,
+      "proposed": 402,
+      "tally": {
+        "accepted": 526,
+        "settled": 526,
+        "alreadyClose": 72,
+        "fromOutside": 454,
+        "reached": 124,
+        "advanced": 351,
+        "reachedAndInside": 124,
+        "interrupted": 18,
+        "superseded": 291,
+        "unfinished": 21,
+        "everInside": 392
+      }
+    },
+    "terminal": {
+      "games": 6,
+      "wdl": [
+        2,
+        0,
+        4
+      ],
+      "score": 0.3333333333333333,
+      "improved": 1,
+      "worse": 2,
+      "ordersChanged": 6,
+      "ownLosses": 5317,
+      "proposed": 380,
+      "tally": {
+        "accepted": 489,
+        "settled": 489,
+        "alreadyClose": 52,
+        "fromOutside": 437,
+        "reached": 113,
+        "advanced": 322,
+        "reachedAndInside": 113,
+        "interrupted": 14,
+        "superseded": 281,
+        "unfinished": 29,
+        "everInside": 378
+      }
+    }
+  },
+  "submittedSubset": {
+    "released": {
+      "games": 3,
+      "wdl": [
+        2,
+        0,
+        1
+      ],
+      "score": 0.6666666666666666,
+      "improved": 0,
+      "worse": 0,
+      "ordersChanged": 0,
+      "ownLosses": 2616,
+      "proposed": 183,
+      "tally": {
+        "accepted": 239,
+        "settled": 239,
+        "alreadyClose": 30,
+        "fromOutside": 209,
+        "reached": 43,
+        "advanced": 152,
+        "reachedAndInside": 43,
+        "interrupted": 7,
+        "superseded": 145,
+        "unfinished": 14,
+        "everInside": 174
+      }
+    },
+    "legacy": {
+      "games": 3,
+      "wdl": [
+        0,
+        0,
+        3
+      ],
+      "score": 0.0,
+      "improved": 0,
+      "worse": 2,
+      "ordersChanged": 3,
+      "ownLosses": 2306,
+      "proposed": 145,
+      "tally": {
+        "accepted": 183,
+        "settled": 183,
+        "alreadyClose": 18,
+        "fromOutside": 165,
+        "reached": 38,
+        "advanced": 136,
+        "reachedAndInside": 38,
+        "interrupted": 6,
+        "superseded": 103,
+        "unfinished": 18,
+        "everInside": 136
+      }
+    },
+    "corrected": {
+      "games": 3,
+      "wdl": [
+        0,
+        0,
+        3
+      ],
+      "score": 0.0,
+      "improved": 0,
+      "worse": 2,
+      "ordersChanged": 3,
+      "ownLosses": 2631,
+      "proposed": 175,
+      "tally": {
+        "accepted": 235,
+        "settled": 235,
+        "alreadyClose": 34,
+        "fromOutside": 201,
+        "reached": 52,
+        "advanced": 161,
+        "reachedAndInside": 52,
+        "interrupted": 9,
+        "superseded": 129,
+        "unfinished": 11,
+        "everInside": 171
+      }
+    },
+    "terminal": {
+      "games": 3,
+      "wdl": [
+        1,
+        0,
+        2
+      ],
+      "score": 0.3333333333333333,
+      "improved": 0,
+      "worse": 1,
+      "ordersChanged": 3,
+      "ownLosses": 2706,
+      "proposed": 183,
+      "tally": {
+        "accepted": 239,
+        "settled": 239,
+        "alreadyClose": 30,
+        "fromOutside": 209,
+        "reached": 48,
+        "advanced": 151,
+        "reachedAndInside": 48,
+        "interrupted": 6,
+        "superseded": 140,
+        "unfinished": 15,
+        "everInside": 181
+      }
+    }
+  }
+}

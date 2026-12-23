@@ -1,0 +1,191 @@
+{
+  "team": "released",
+  "teams": {
+    "original": {
+      "games": 480,
+      "wdl": [
+        280,
+        0,
+        200
+      ],
+      "points": 280,
+      "score": 0.5833333333333334,
+      "orders": 6026,
+      "losses": 12650,
+      "rivalLosses": 14001,
+      "endings": {
+        "control-target": 81,
+        "alone": 399
+      }
+    },
+    "pressure": {
+      "games": 480,
+      "wdl": [
+        279,
+        0,
+        201
+      ],
+      "points": 279,
+      "score": 0.58125,
+      "orders": 6016,
+      "losses": 12683,
+      "rivalLosses": 14011,
+      "endings": {
+        "control-target": 81,
+        "alone": 399
+      },
+      "eligible": 278,
+      "kept": 21,
+      "gamesWithChange": 21,
+      "reports": {
+        "losses": 210,
+        "pressure": 113,
+        "blocked": 3
+      },
+      "situations": {
+        "empty-mail": 45,
+        "losses": 116,
+        "pressure": 21,
+        "multiple": 93,
+        "blocked": 3
+      },
+      "selected": {
+        "pressure": 21
+      },
+      "suppressed": {
+        "combine": 11,
+        "spread": 3,
+        "near": 7
+      },
+      "retainedFormations": 23,
+      "suppressedProposals": 28
+    }
+  },
+  "againstOrdinary": {
+    "pressure": {
+      "games": 480,
+      "gain": 0,
+      "loss": 1,
+      "same": 479,
+      "points": -1,
+      "delta": -0.0020833333333333333,
+      "changeOrders": 21,
+      "changeOpponent": 18,
+      "orderDelta": -10,
+      "ownLossDelta": 33
+    }
+  },
+  "byRival": {
+    "neon_four_bells_standard-command-rules": {
+      "pressure": {
+        "games": 80,
+        "gain": 0,
+        "loss": 0,
+        "same": 80,
+        "points": 0,
+        "delta": 0,
+        "changeOrders": 2,
+        "changeOpponent": 1,
+        "orderDelta": -2,
+        "ownLossDelta": 3
+      }
+    },
+    "neon_four_bells_standard-neural-v2": {
+      "pressure": {
+        "games": 80,
+        "gain": 0,
+        "loss": 1,
+        "same": 79,
+        "points": -1,
+        "delta": -0.0125,
+        "changeOrders": 6,
+        "changeOpponent": 4,
+        "orderDelta": 2,
+        "ownLossDelta": 7
+      }
+    },
+    "neon_salt_plain_standard-command-rules": {
+      "pressure": {
+        "games": 80,
+        "gain": 0,
+        "loss": 0,
+        "same": 80,
+        "points": 0,
+        "delta": 0,
+        "changeOrders": 7,
+        "changeOpponent": 7,
+        "orderDelta": -7,
+        "ownLossDelta": 11
+      }
+    },
+    "neon_salt_plain_standard-neural-v2": {
+      "pressure": {
+        "games": 80,
+        "gain": 0,
+        "loss": 0,
+        "same": 80,
+        "points": 0,
+        "delta": 0,
+        "changeOrders": 3,
+        "changeOpponent": 3,
+        "orderDelta": -2,
+        "ownLossDelta": 12
+      }
+    },
+    "neon_north_market_peer_40v40-command-rules": {
+      "pressure": {
+        "games": 80,
+        "gain": 0,
+        "loss": 0,
+        "same": 80,
+        "points": 0,
+        "delta": 0,
+        "changeOrders": 0,
+        "changeOpponent": 0,
+        "orderDelta": 0,
+        "ownLossDelta": 0
+      }
+    },
+    "neon_north_market_peer_40v40-neural-v2": {
+      "pressure": {
+        "games": 80,
+        "gain": 0,
+        "loss": 0,
+        "same": 80,
+        "points": 0,
+        "delta": 0,
+        "changeOrders": 3,
+        "changeOpponent": 3,
+        "orderDelta": -1,
+        "ownLossDelta": 0
+      }
+    }
+  },
+  "historyByFirstReport": {},
+  "seats": [
+    {
+      "games": 240,
+      "gain": 0,
+      "loss": 1,
+      "same": 239,
+      "points": -1,
+      "delta": -0.004166666666666667,
+      "changeOrders": 14,
+      "changeOpponent": 12,
+      "orderDelta": -4,
+      "ownLossDelta": 26
+    },
+    {
+      "games": 240,
+      "gain": 0,
+      "loss": 0,
+      "same": 240,
+      "points": 0,
+      "delta": 0,
+      "changeOrders": 7,
+      "changeOpponent": 6,
+      "orderDelta": -6,
+      "ownLossDelta": 7
+    }
+  ]
+}

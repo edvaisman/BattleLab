@@ -1,0 +1,17 @@
+[
+  {
+    "rows": 160,
+    "file": "transfer-corrected-1.jsonl.gz",
+    "sha256": "ef99e1e0e5cbe5bf8f68db5fd46528bfd1fcf9d37b86a60696d80e14b5e2857a"
+  },
+  {
+    "rows": 160,
+    "file": "transfer-corrected-2.jsonl.gz",
+    "sha256": "2389cf501ba0edcf3b9229b455f799f918b9c83f6640350862362323c5ef4dd3"
+  },
+  {
+    "rows": 160,
+    "file": "transfer-corrected-3.jsonl.gz",
+    "sha256": "5c60fea1a41d136022e372598dcac8a270036de48c2dcb36c0c127193c1f9af2"
+  }
+]

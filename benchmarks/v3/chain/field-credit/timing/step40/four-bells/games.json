@@ -1,0 +1,17 @@
+[
+  {
+    "rows": 64,
+    "file": "trials-1.jsonl.gz",
+    "sha256": "ac91e4e93df920a3db4593f4e0655e54041767a83bd2cc6b18a0701ae11f0278"
+  },
+  {
+    "rows": 64,
+    "file": "trials-2.jsonl.gz",
+    "sha256": "72a1f107020da8892bef1f0e46a0e4b7029ae7fef1e95c094232e9d356264388"
+  },
+  {
+    "rows": 32,
+    "file": "trials-3.jsonl.gz",
+    "sha256": "bafe9ca2cfd1160c2bd9669c706466b3ce31564c59a0fab73bdcf4b89126fe57"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "files": [
+    {
+      "rows": 480,
+      "file": "decision-1.jsonl.gz",
+      "sha256": "4c0af5f0d025ae7f405cd78011b9bd98efbc306eb980f5422e9f0c14535ec57e"
+    }
+  ],
+  "weights": "90550abde5ea28829e83ecc0106cf957e4b68f284df63c6d999ca535168d57d7",
+  "commander": "90550abde5ea28829e83ecc0106cf957e4b68f284df63c6d999ca535168d57d7"
+}

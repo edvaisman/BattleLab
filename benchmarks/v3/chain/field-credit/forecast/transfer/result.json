@@ -1,0 +1,608 @@
+{
+  "teams": {
+    "released": {
+      "games": 400,
+      "wdl": [
+        296,
+        0,
+        104
+      ],
+      "score": 0.74,
+      "seats": [
+        0.685,
+        0.795
+      ],
+      "orders": 14376,
+      "transfers": 358,
+      "losses": 104592,
+      "tactics": {
+        "spread": 1338,
+        "near": 2471,
+        "combine": 3086,
+        "continue": 601,
+        "drive": 64,
+        "rotate": 315,
+        "sweep": 439
+      },
+      "changes": 0,
+      "gamesChanged": 0,
+      "seconds": 182.15875,
+      "firstChangeSeconds": null,
+      "forecastCalls": 0,
+      "largestAdvantage": 0,
+      "controlMarginSeconds": 60.214125,
+      "revisions": {},
+      "finish": {
+        "control-target": 157,
+        "alone": 240,
+        "control-time": 3
+      }
+    },
+    "learn": {
+      "games": 400,
+      "wdl": [
+        285,
+        0,
+        115
+      ],
+      "score": 0.7125,
+      "seats": [
+        0.64,
+        0.785
+      ],
+      "orders": 14315,
+      "transfers": 314,
+      "losses": 107120,
+      "tactics": {
+        "combine": 3455,
+        "spread": 1118,
+        "near": 2336,
+        "continue": 493,
+        "drive": 76,
+        "rotate": 334,
+        "sweep": 262
+      },
+      "changes": 564,
+      "gamesChanged": 226,
+      "seconds": 182.422875,
+      "firstChangeSeconds": 1.0,
+      "forecastCalls": 8074,
+      "largestAdvantage": 0.07228524293806193,
+      "controlMarginSeconds": 47.847375,
+      "revisions": {
+        "spread to combine": 425,
+        "sweep to combine": 136,
+        "rotate to combine": 2,
+        "continue to combine": 1
+      },
+      "finish": {
+        "control-target": 148,
+        "alone": 249,
+        "control-time": 3
+      }
+    }
+  },
+  "comparisons": {
+    "released-learn": {
+      "total": {
+        "up": 7,
+        "down": 18,
+        "same": 375,
+        "changed": 226,
+        "disagreements": 226,
+        "delta": -0.0275
+      },
+      "matchups": [
+        {
+          "board": "neon_four_bells_mirrored",
+          "opponent": "command-rules",
+          "before": {
+            "games": 128,
+            "wdl": [
+              72,
+              0,
+              56
+            ],
+            "score": 0.5625,
+            "seats": [
+              0.46875,
+              0.65625
+            ],
+            "orders": 1775,
+            "transfers": 0,
+            "losses": 3315,
+            "tactics": {
+              "spread": 586,
+              "near": 248,
+              "combine": 80,
+              "continue": 29,
+              "drive": 1
+            },
+            "changes": 0,
+            "gamesChanged": 0,
+            "seconds": 190.61484375,
+            "firstChangeSeconds": null,
+            "forecastCalls": 0,
+            "largestAdvantage": 0,
+            "controlMarginSeconds": 28.458203125,
+            "revisions": {},
+            "finish": {
+              "control-target": 59,
+              "alone": 69
+            }
+          },
+          "after": {
+            "games": 128,
+            "wdl": [
+              72,
+              0,
+              56
+            ],
+            "score": 0.5625,
+            "seats": [
+              0.46875,
+              0.65625
+            ],
+            "orders": 1773,
+            "transfers": 0,
+            "losses": 3339,
+            "tactics": {
+              "combine": 424,
+              "spread": 211,
+              "near": 259,
+              "continue": 53,
+              "drive": 11
+            },
+            "changes": 389,
+            "gamesChanged": 128,
+            "seconds": 189.84609375,
+            "firstChangeSeconds": 1.0,
+            "forecastCalls": 958,
+            "largestAdvantage": 0.05331936244796892,
+            "controlMarginSeconds": 32.61328125,
+            "revisions": {
+              "spread to combine": 389
+            },
+            "finish": {
+              "control-target": 58,
+              "alone": 70
+            }
+          },
+          "paired": {
+            "up": 2,
+            "down": 2,
+            "same": 124,
+            "changed": 128,
+            "disagreements": 128,
+            "delta": 0.0
+          }
+        },
+        {
+          "board": "neon_long_orchard_wooded",
+          "opponent": "command-rules",
+          "before": {
+            "games": 128,
+            "wdl": [
+              124,
+              0,
+              4
+            ],
+            "score": 0.96875,
+            "seats": [
+              0.984375,
+              0.953125
+            ],
+            "orders": 1882,
+            "transfers": 27,
+            "losses": 2104,
+            "tactics": {
+              "combine": 480,
+              "near": 615,
+              "spread": 56,
+              "continue": 28,
+              "rotate": 5
+            },
+            "changes": 0,
+            "gamesChanged": 0,
+            "seconds": 91.601171875,
+            "firstChangeSeconds": null,
+            "forecastCalls": 0,
+            "largestAdvantage": 0,
+            "controlMarginSeconds": 62.339453125,
+            "revisions": {},
+            "finish": {
+              "alone": 128
+            }
+          },
+          "after": {
+            "games": 128,
+            "wdl": [
+              124,
+              0,
+              4
+            ],
+            "score": 0.96875,
+            "seats": [
+              0.984375,
+              0.953125
+            ],
+            "orders": 1882,
+            "transfers": 27,
+            "losses": 2104,
+            "tactics": {
+              "combine": 480,
+              "near": 615,
+              "spread": 56,
+              "continue": 28,
+              "rotate": 5
+            },
+            "changes": 0,
+            "gamesChanged": 0,
+            "seconds": 91.601171875,
+            "firstChangeSeconds": null,
+            "forecastCalls": 1184,
+            "largestAdvantage": 0.027311206558586543,
+            "controlMarginSeconds": 62.339453125,
+            "revisions": {},
+            "finish": {
+              "alone": 128
+            }
+          },
+          "paired": {
+            "up": 0,
+            "down": 0,
+            "same": 128,
+            "changed": 0,
+            "disagreements": 0,
+            "delta": 0.0
+          }
+        },
+        {
+          "board": "v3_district",
+          "opponent": "fair",
+          "before": {
+            "games": 96,
+            "wdl": [
+              72,
+              0,
+              24
+            ],
+            "score": 0.75,
+            "seats": [
+              0.7083333333333334,
+              0.7916666666666666
+            ],
+            "orders": 7866,
+            "transfers": 329,
+            "losses": 61898,
+            "tactics": {
+              "sweep": 239,
+              "combine": 1905,
+              "rotate": 302,
+              "near": 957,
+              "spread": 569,
+              "continue": 470,
+              "drive": 4
+            },
+            "changes": 0,
+            "gamesChanged": 0,
+            "seconds": 245.9609375,
+            "firstChangeSeconds": null,
+            "forecastCalls": 0,
+            "largestAdvantage": 0,
+            "controlMarginSeconds": 130.01614583333333,
+            "revisions": {},
+            "finish": {
+              "alone": 43,
+              "control-target": 53
+            }
+          },
+          "after": {
+            "games": 96,
+            "wdl": [
+              61,
+              0,
+              35
+            ],
+            "score": 0.6354166666666666,
+            "seats": [
+              0.5208333333333334,
+              0.75
+            ],
+            "orders": 7807,
+            "transfers": 285,
+            "losses": 64396,
+            "tactics": {
+              "combine": 1928,
+              "rotate": 321,
+              "spread": 726,
+              "near": 811,
+              "continue": 338,
+              "sweep": 62,
+              "drive": 6
+            },
+            "changes": 173,
+            "gamesChanged": 96,
+            "seconds": 248.08645833333333,
+            "firstChangeSeconds": 26.0,
+            "forecastCalls": 4192,
+            "largestAdvantage": 0.07228524293806193,
+            "controlMarginSeconds": 72.94791666666667,
+            "revisions": {
+              "sweep to combine": 136,
+              "spread to combine": 34,
+              "rotate to combine": 2,
+              "continue to combine": 1
+            },
+            "finish": {
+              "control-target": 45,
+              "alone": 51
+            }
+          },
+          "paired": {
+            "up": 5,
+            "down": 16,
+            "same": 75,
+            "changed": 96,
+            "disagreements": 96,
+            "delta": -0.11458333333333333
+          }
+        },
+        {
+          "board": "v3_contested_ridge",
+          "opponent": "daring-v1",
+          "before": {
+            "games": 16,
+            "wdl": [
+              9,
+              0,
+              7
+            ],
+            "score": 0.5625,
+            "seats": [
+              0.75,
+              0.375
+            ],
+            "orders": 1317,
+            "transfers": 1,
+            "losses": 13955,
+            "tactics": {
+              "sweep": 95,
+              "combine": 276,
+              "near": 312,
+              "spread": 50,
+              "continue": 40,
+              "drive": 11,
+              "rotate": 3
+            },
+            "changes": 0,
+            "gamesChanged": 0,
+            "seconds": 326.925,
+            "firstChangeSeconds": null,
+            "forecastCalls": 0,
+            "largestAdvantage": 0,
+            "controlMarginSeconds": -3.9437499999999996,
+            "revisions": {},
+            "finish": {
+              "control-target": 13,
+              "control-time": 3
+            }
+          },
+          "after": {
+            "games": 16,
+            "wdl": [
+              9,
+              0,
+              7
+            ],
+            "score": 0.5625,
+            "seats": [
+              0.75,
+              0.375
+            ],
+            "orders": 1317,
+            "transfers": 1,
+            "losses": 13961,
+            "tactics": {
+              "sweep": 95,
+              "combine": 277,
+              "near": 312,
+              "spread": 49,
+              "continue": 40,
+              "drive": 11,
+              "rotate": 3
+            },
+            "changes": 1,
+            "gamesChanged": 1,
+            "seconds": 326.925,
+            "firstChangeSeconds": 211.0,
+            "forecastCalls": 787,
+            "largestAdvantage": 0.06669542757967944,
+            "controlMarginSeconds": -3.9437499999999996,
+            "revisions": {
+              "spread to combine": 1
+            },
+            "finish": {
+              "control-target": 13,
+              "control-time": 3
+            }
+          },
+          "paired": {
+            "up": 0,
+            "down": 0,
+            "same": 16,
+            "changed": 1,
+            "disagreements": 1,
+            "delta": 0.0
+          }
+        },
+        {
+          "board": "v4_wooded_valley",
+          "opponent": "balanced-v1",
+          "before": {
+            "games": 16,
+            "wdl": [
+              11,
+              0,
+              5
+            ],
+            "score": 0.6875,
+            "seats": [
+              0.5,
+              0.875
+            ],
+            "orders": 1329,
+            "transfers": 1,
+            "losses": 13524,
+            "tactics": {
+              "sweep": 97,
+              "combine": 302,
+              "near": 310,
+              "drive": 28,
+              "spread": 57,
+              "continue": 34,
+              "rotate": 5
+            },
+            "changes": 0,
+            "gamesChanged": 0,
+            "seconds": 315.528125,
+            "firstChangeSeconds": null,
+            "forecastCalls": 0,
+            "largestAdvantage": 0,
+            "controlMarginSeconds": -7.106250000000001,
+            "revisions": {},
+            "finish": {
+              "control-target": 16
+            }
+          },
+          "after": {
+            "games": 16,
+            "wdl": [
+              11,
+              0,
+              5
+            ],
+            "score": 0.6875,
+            "seats": [
+              0.5,
+              0.875
+            ],
+            "orders": 1329,
+            "transfers": 1,
+            "losses": 13524,
+            "tactics": {
+              "sweep": 97,
+              "combine": 303,
+              "near": 310,
+              "drive": 28,
+              "spread": 56,
+              "continue": 34,
+              "rotate": 5
+            },
+            "changes": 1,
+            "gamesChanged": 1,
+            "seconds": 315.528125,
+            "firstChangeSeconds": 236.0,
+            "forecastCalls": 833,
+            "largestAdvantage": 0.06572941716451325,
+            "controlMarginSeconds": -7.106250000000001,
+            "revisions": {
+              "spread to combine": 1
+            },
+            "finish": {
+              "control-target": 16
+            }
+          },
+          "paired": {
+            "up": 0,
+            "down": 0,
+            "same": 16,
+            "changed": 1,
+            "disagreements": 1,
+            "delta": 0.0
+          }
+        },
+        {
+          "board": "v3_mixed_crossing",
+          "opponent": "disciplined-v1",
+          "before": {
+            "games": 16,
+            "wdl": [
+              8,
+              0,
+              8
+            ],
+            "score": 0.5,
+            "seats": [
+              0.0,
+              1.0
+            ],
+            "orders": 207,
+            "transfers": 0,
+            "losses": 9796,
+            "tactics": {
+              "combine": 43,
+              "drive": 20,
+              "near": 29,
+              "sweep": 8,
+              "spread": 20
+            },
+            "changes": 0,
+            "gamesChanged": 0,
+            "seconds": 178.021875,
+            "firstChangeSeconds": null,
+            "forecastCalls": 0,
+            "largestAdvantage": 0,
+            "controlMarginSeconds": 9.924999999999999,
+            "revisions": {},
+            "finish": {
+              "control-target": 16
+            }
+          },
+          "after": {
+            "games": 16,
+            "wdl": [
+              8,
+              0,
+              8
+            ],
+            "score": 0.5,
+            "seats": [
+              0.0,
+              1.0
+            ],
+            "orders": 207,
+            "transfers": 0,
+            "losses": 9796,
+            "tactics": {
+              "combine": 43,
+              "drive": 20,
+              "near": 29,
+              "sweep": 8,
+              "spread": 20
+            },
+            "changes": 0,
+            "gamesChanged": 0,
+            "seconds": 178.021875,
+            "firstChangeSeconds": null,
+            "forecastCalls": 120,
+            "largestAdvantage": 0.022671309367495895,
+            "controlMarginSeconds": 9.924999999999999,
+            "revisions": {},
+            "finish": {
+              "control-target": 16
+            }
+          },
+          "paired": {
+            "up": 0,
+            "down": 0,
+            "same": 16,
+            "changed": 0,
+            "disagreements": 0,
+            "delta": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

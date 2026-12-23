@@ -1,0 +1,348 @@
+{
+  "teams": {
+    "interval": {
+      "games": 160,
+      "wdl": [
+        93,
+        0,
+        67
+      ],
+      "score": 0.58125,
+      "seats": [
+        0.5875,
+        0.575
+      ],
+      "orders": 689,
+      "transfers": 0,
+      "losses": 3970,
+      "tactics": {
+        "near": 689,
+        "continue": 1416
+      },
+      "totals": {
+        "startedOutside": 672,
+        "arrivedLater": 393,
+        "sameGoal": 0,
+        "changedGoal": 0,
+        "interrupted": 0,
+        "inObjective": 0,
+        "progressed": 0,
+        "invalidated": 279,
+        "replacedAfterArrival": 0,
+        "offered": 2105,
+        "kept": 1416,
+        "eligible": 0,
+        "unitsKeepable": 0,
+        "blocked": 0,
+        "insideFormationTicks": 901061,
+        "changed": 0,
+        "proposedOrders": 689,
+        "interruptedForced": 0,
+        "priorOrders": 0,
+        "interruptedPress": 0,
+        "interruptedProtect": 0,
+        "interruptedOther": 0,
+        "reachedAtIssue": 17,
+        "eligibleUnits": 0,
+        "pending": 0
+      },
+      "opportunities": 0,
+      "changes": 0
+    },
+    "decision": {
+      "games": 160,
+      "wdl": [
+        79,
+        0,
+        81
+      ],
+      "score": 0.49375,
+      "seats": [
+        0.5625,
+        0.425
+      ],
+      "orders": 1938,
+      "transfers": 0,
+      "losses": 4345,
+      "tactics": {
+        "near": 1017,
+        "combine": 532
+      },
+      "totals": {
+        "startedOutside": 1202,
+        "arrivedLater": 486,
+        "sameGoal": 18,
+        "changedGoal": 380,
+        "interrupted": 398,
+        "inObjective": 90,
+        "progressed": 368,
+        "invalidated": 317,
+        "replacedAfterArrival": 827,
+        "offered": 1454,
+        "kept": 0,
+        "eligible": 373,
+        "unitsKeepable": 373,
+        "blocked": 25,
+        "insideFormationTicks": 778836,
+        "changed": 0,
+        "proposedOrders": 1549,
+        "interruptedForced": 16,
+        "priorOrders": 1225,
+        "interruptedPress": 0,
+        "interruptedProtect": 9,
+        "interruptedOther": 389,
+        "reachedAtIssue": 736,
+        "eligibleUnits": 373,
+        "pending": 1
+      },
+      "opportunities": 151,
+      "changes": 0
+    },
+    "switchGeneral": {
+      "games": 160,
+      "wdl": [
+        88,
+        0,
+        72
+      ],
+      "score": 0.55,
+      "seats": [
+        0.5625,
+        0.5375
+      ],
+      "orders": 1309,
+      "transfers": 0,
+      "losses": 4183,
+      "tactics": {
+        "near": 762,
+        "continue": 1136
+      },
+      "totals": {
+        "startedOutside": 717,
+        "arrivedLater": 413,
+        "sameGoal": 22,
+        "changedGoal": 0,
+        "interrupted": 22,
+        "inObjective": 3,
+        "progressed": 20,
+        "invalidated": 282,
+        "replacedAfterArrival": 565,
+        "offered": 1857,
+        "kept": 1136,
+        "eligible": 1,
+        "unitsKeepable": 1,
+        "blocked": 21,
+        "insideFormationTicks": 880584,
+        "changed": 0,
+        "proposedOrders": 762,
+        "interruptedForced": 21,
+        "priorOrders": 587,
+        "interruptedPress": 0,
+        "interruptedProtect": 0,
+        "interruptedOther": 22,
+        "reachedAtIssue": 592,
+        "eligibleUnits": 1,
+        "pending": 0
+      },
+      "opportunities": 1,
+      "changes": 0
+    },
+    "switchCommander": {
+      "games": 160,
+      "wdl": [
+        80,
+        0,
+        80
+      ],
+      "score": 0.5,
+      "seats": [
+        0.5375,
+        0.4625
+      ],
+      "orders": 1570,
+      "transfers": 0,
+      "losses": 4280,
+      "tactics": {
+        "near": 976,
+        "combine": 593,
+        "drive": 1
+      },
+      "totals": {
+        "startedOutside": 1212,
+        "arrivedLater": 488,
+        "sameGoal": 0,
+        "changedGoal": 398,
+        "interrupted": 398,
+        "inObjective": 91,
+        "progressed": 371,
+        "invalidated": 323,
+        "replacedAfterArrival": 480,
+        "offered": 1570,
+        "kept": 0,
+        "eligible": 398,
+        "unitsKeepable": 398,
+        "blocked": 0,
+        "insideFormationTicks": 770440,
+        "changed": 0,
+        "proposedOrders": 1570,
+        "interruptedForced": 0,
+        "priorOrders": 878,
+        "interruptedPress": 0,
+        "interruptedProtect": 0,
+        "interruptedOther": 398,
+        "reachedAtIssue": 358,
+        "eligibleUnits": 398,
+        "pending": 3
+      },
+      "opportunities": 154,
+      "changes": 0
+    },
+    "once": {
+      "games": 160,
+      "wdl": [
+        80,
+        0,
+        80
+      ],
+      "score": 0.5,
+      "seats": [
+        0.55,
+        0.45
+      ],
+      "orders": 1878,
+      "transfers": 0,
+      "losses": 4291,
+      "tactics": {
+        "near": 1003,
+        "continue": 151,
+        "combine": 441
+      },
+      "totals": {
+        "startedOutside": 1088,
+        "arrivedLater": 535,
+        "sameGoal": 20,
+        "changedGoal": 220,
+        "interrupted": 240,
+        "inObjective": 64,
+        "progressed": 221,
+        "invalidated": 309,
+        "replacedAfterArrival": 913,
+        "offered": 1499,
+        "kept": 0,
+        "eligible": 371,
+        "unitsKeepable": 220,
+        "blocked": 20,
+        "insideFormationTicks": 817838,
+        "changed": 151,
+        "proposedOrders": 1595,
+        "interruptedForced": 18,
+        "priorOrders": 1153,
+        "interruptedPress": 0,
+        "interruptedProtect": 2,
+        "interruptedOther": 238,
+        "reachedAtIssue": 790,
+        "eligibleUnits": 371,
+        "pending": 4
+      },
+      "opportunities": 151,
+      "changes": 151
+    },
+    "repeat": {
+      "games": 160,
+      "wdl": [
+        84,
+        0,
+        76
+      ],
+      "score": 0.525,
+      "seats": [
+        0.55,
+        0.5
+      ],
+      "orders": 1711,
+      "transfers": 0,
+      "losses": 4299,
+      "tactics": {
+        "near": 943,
+        "continue": 391,
+        "combine": 321
+      },
+      "totals": {
+        "startedOutside": 937,
+        "arrivedLater": 604,
+        "sameGoal": 24,
+        "changedGoal": 4,
+        "interrupted": 28,
+        "inObjective": 9,
+        "progressed": 23,
+        "invalidated": 303,
+        "replacedAfterArrival": 958,
+        "offered": 1562,
+        "kept": 0,
+        "eligible": 391,
+        "unitsKeepable": 0,
+        "blocked": 28,
+        "insideFormationTicks": 819348,
+        "changed": 391,
+        "proposedOrders": 1655,
+        "interruptedForced": 24,
+        "priorOrders": 986,
+        "interruptedPress": 0,
+        "interruptedProtect": 4,
+        "interruptedOther": 24,
+        "reachedAtIssue": 774,
+        "eligibleUnits": 391,
+        "pending": 2
+      },
+      "opportunities": 151,
+      "changes": 151
+    }
+  },
+  "fromCorrected": {
+    "interval": {
+      "up": 21,
+      "down": 7,
+      "same": 132,
+      "delta": 0.0875,
+      "orders": 160,
+      "replies": 150,
+      "opening": 0
+    },
+    "switchGeneral": {
+      "up": 17,
+      "down": 8,
+      "same": 135,
+      "delta": 0.05625,
+      "orders": 158,
+      "replies": 147,
+      "opening": 0
+    },
+    "switchCommander": {
+      "up": 3,
+      "down": 2,
+      "same": 155,
+      "delta": 0.00625,
+      "orders": 107,
+      "replies": 19,
+      "opening": 0
+    },
+    "once": {
+      "up": 10,
+      "down": 9,
+      "same": 141,
+      "delta": 0.00625,
+      "orders": 151,
+      "replies": 133,
+      "opening": 0
+    },
+    "repeat": {
+      "up": 13,
+      "down": 8,
+      "same": 139,
+      "delta": 0.03125,
+      "orders": 151,
+      "replies": 139,
+      "opening": 0
+    }
+  }
+}

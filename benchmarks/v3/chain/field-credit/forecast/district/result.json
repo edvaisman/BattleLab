@@ -1,0 +1,903 @@
+{
+  "sources": [
+    "9aa8c35b6da261a3d51144c23305ecc9b3be36563e8a6116a06706a5cd9619ef",
+    "6e5e8e0053b7f6d531ab5c33b462048a32e112282111a3e174c292178bbbbf71"
+  ],
+  "teams": {
+    "released": {
+      "games": 96,
+      "wdl": [
+        72,
+        0,
+        24
+      ],
+      "score": 0.75,
+      "seats": [
+        0.7083333333333334,
+        0.7916666666666666
+      ],
+      "orders": 7866,
+      "transfers": 329,
+      "losses": 61898,
+      "tactics": {
+        "sweep": 239,
+        "combine": 1905,
+        "rotate": 302,
+        "near": 957,
+        "spread": 569,
+        "continue": 470,
+        "drive": 4
+      },
+      "changes": 0,
+      "gamesChanged": 0,
+      "seconds": 245.9609375,
+      "firstChangeSeconds": null,
+      "forecastCalls": 0,
+      "largestAdvantage": 0,
+      "controlMarginSeconds": 130.01614583333333,
+      "revisions": {},
+      "finish": {
+        "alone": 43,
+        "control-target": 53
+      }
+    },
+    "once": {
+      "games": 96,
+      "wdl": [
+        63,
+        0,
+        33
+      ],
+      "score": 0.65625,
+      "seats": [
+        0.5416666666666666,
+        0.7708333333333334
+      ],
+      "orders": 7782,
+      "transfers": 309,
+      "losses": 64327,
+      "tactics": {
+        "combine": 1852,
+        "rotate": 319,
+        "spread": 810,
+        "near": 823,
+        "continue": 331,
+        "sweep": 130,
+        "drive": 10
+      },
+      "changes": 96,
+      "gamesChanged": 96,
+      "seconds": 250.02239583333335,
+      "firstChangeSeconds": 26.0,
+      "forecastCalls": 98,
+      "largestAdvantage": 0.06075102456140202,
+      "controlMarginSeconds": 74.1796875,
+      "revisions": {
+        "sweep to combine": 96
+      },
+      "finish": {
+        "control-target": 48,
+        "alone": 48
+      }
+    },
+    "learn": {
+      "games": 96,
+      "wdl": [
+        61,
+        0,
+        35
+      ],
+      "score": 0.6354166666666666,
+      "seats": [
+        0.5208333333333334,
+        0.75
+      ],
+      "orders": 7807,
+      "transfers": 285,
+      "losses": 64396,
+      "tactics": {
+        "combine": 1928,
+        "rotate": 321,
+        "spread": 726,
+        "near": 811,
+        "continue": 338,
+        "sweep": 62,
+        "drive": 6
+      },
+      "changes": 173,
+      "gamesChanged": 96,
+      "seconds": 248.08645833333333,
+      "firstChangeSeconds": 26.0,
+      "forecastCalls": 4192,
+      "largestAdvantage": 0.07228524293806193,
+      "controlMarginSeconds": 72.94791666666667,
+      "revisions": {
+        "sweep to combine": 136,
+        "spread to combine": 34,
+        "rotate to combine": 2,
+        "continue to combine": 1
+      },
+      "finish": {
+        "control-target": 45,
+        "alone": 51
+      }
+    }
+  },
+  "first": {
+    "up": 7,
+    "down": 16,
+    "same": 73,
+    "changed": 96,
+    "disagreements": 96,
+    "delta": -0.09375,
+    "ci95": [
+      -0.1875,
+      -0.010416666666666666
+    ],
+    "deltaCasualties": 2429,
+    "deltaControlSeconds": -55.83645833333333
+  },
+  "additional": {
+    "up": 1,
+    "down": 3,
+    "same": 92,
+    "changed": 45,
+    "disagreements": 96,
+    "delta": -0.020833333333333332,
+    "ci95": [
+      -0.0625,
+      0.020833333333333332
+    ],
+    "deltaCasualties": 69,
+    "deltaControlSeconds": -1.2317708333333333
+  },
+  "total": {
+    "up": 5,
+    "down": 16,
+    "same": 75,
+    "changed": 96,
+    "disagreements": 96,
+    "delta": -0.11458333333333333,
+    "ci95": [
+      -0.20833333333333334,
+      -0.03125
+    ],
+    "deltaCasualties": 2498,
+    "deltaControlSeconds": -57.06822916666667
+  },
+  "interventions": {
+    "2": 29,
+    "3": 7,
+    "1": 51,
+    "4": 5,
+    "7": 1,
+    "5": 2,
+    "6": 1
+  },
+  "firstOrder": {
+    "520 protect sweep to combine": 95,
+    "820 continue sweep to combine": 1
+  },
+  "changes": [
+    {
+      "seed": 53032000,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        549,
+        734,
+        734
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          2720,
+          0,
+          "spread",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032000,
+      "seat": 1,
+      "outcomes": [
+        0,
+        1,
+        1
+      ],
+      "losses": [
+        799,
+        757,
+        757
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          5520,
+          3,
+          "spread",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032005,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        448,
+        882,
+        882
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032007,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        704,
+        851,
+        879
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          820,
+          3,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032008,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        528,
+        783,
+        783
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032010,
+      "seat": 1,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        476,
+        866,
+        866
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032013,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        556,
+        855,
+        845
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          2620,
+          0,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032016,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        634,
+        846,
+        802
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          820,
+          3,
+          "sweep",
+          "combine"
+        ],
+        [
+          2220,
+          3,
+          "sweep",
+          "combine"
+        ],
+        [
+          3520,
+          1,
+          "spread",
+          "combine"
+        ],
+        [
+          4520,
+          2,
+          "sweep",
+          "combine"
+        ],
+        [
+          5020,
+          2,
+          "spread",
+          "combine"
+        ],
+        [
+          6020,
+          2,
+          "spread",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032018,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        684,
+        827,
+        857
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          2320,
+          2,
+          "sweep",
+          "combine"
+        ],
+        [
+          3520,
+          2,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032022,
+      "seat": 0,
+      "outcomes": [
+        0,
+        1,
+        1
+      ],
+      "losses": [
+        782,
+        754,
+        754
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032023,
+      "seat": 0,
+      "outcomes": [
+        0,
+        1,
+        1
+      ],
+      "losses": [
+        800,
+        389,
+        389
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032023,
+      "seat": 1,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        504,
+        860,
+        860
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032026,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        549,
+        828,
+        711
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          1020,
+          3,
+          "sweep",
+          "combine"
+        ],
+        [
+          4020,
+          3,
+          "spread",
+          "combine"
+        ],
+        [
+          4620,
+          2,
+          "spread",
+          "combine"
+        ],
+        [
+          5120,
+          2,
+          "spread",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032026,
+      "seat": 1,
+      "outcomes": [
+        0,
+        1,
+        0
+      ],
+      "losses": [
+        870,
+        724,
+        733
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          3520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          3620,
+          1,
+          "sweep",
+          "combine"
+        ],
+        [
+          4720,
+          1,
+          "spread",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032028,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        1
+      ],
+      "losses": [
+        699,
+        850,
+        581
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          820,
+          3,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032031,
+      "seat": 0,
+      "outcomes": [
+        1,
+        1,
+        0
+      ],
+      "losses": [
+        605,
+        678,
+        857
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          820,
+          3,
+          "sweep",
+          "combine"
+        ],
+        [
+          1820,
+          0,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032032,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        686,
+        815,
+        815
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032033,
+      "seat": 0,
+      "outcomes": [
+        0,
+        1,
+        0
+      ],
+      "losses": [
+        779,
+        713,
+        862
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          820,
+          3,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032043,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        842,
+        775,
+        775
+      ],
+      "orders": [
+        [
+          520,
+          3,
+          "sweep",
+          "combine"
+        ],
+        [
+          3420,
+          0,
+          "spread",
+          "combine"
+        ],
+        [
+          3920,
+          0,
+          "spread",
+          "combine"
+        ],
+        [
+          5620,
+          0,
+          "spread",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032043,
+      "seat": 1,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        757,
+        849,
+        855
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          1020,
+          3,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032044,
+      "seat": 1,
+      "outcomes": [
+        0,
+        1,
+        1
+      ],
+      "losses": [
+        853,
+        544,
+        544
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032045,
+      "seat": 0,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        687,
+        783,
+        826
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          4520,
+          0,
+          "spread",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032045,
+      "seat": 1,
+      "outcomes": [
+        1,
+        0,
+        0
+      ],
+      "losses": [
+        485,
+        823,
+        766
+      ],
+      "orders": [
+        [
+          520,
+          0,
+          "sweep",
+          "combine"
+        ],
+        [
+          2820,
+          2,
+          "rotate",
+          "combine"
+        ],
+        [
+          4020,
+          2,
+          "spread",
+          "combine"
+        ],
+        [
+          6120,
+          3,
+          "spread",
+          "combine"
+        ]
+      ]
+    },
+    {
+      "seed": 53032046,
+      "seat": 0,
+      "outcomes": [
+        0,
+        1,
+        1
+      ],
+      "losses": [
+        810,
+        699,
+        699
+      ],
+      "orders": [
+        [
+          520,
+          3,
+          "sweep",
+          "combine"
+        ],
+        [
+          3320,
+          1,
+          "spread",
+          "combine"
+        ]
+      ]
+    }
+  ]
+}

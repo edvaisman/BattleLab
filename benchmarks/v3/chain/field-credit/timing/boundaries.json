@@ -1,0 +1,1414 @@
+{
+  "initial": "b5f55026596d4765a834dd9e9cc27e5af4232015fedf8502826aba166e71e9da",
+  "raw": "da9140ee84916e1bf31217d442d3fddbe0058debbab4689e7509988b3fff11f2",
+  "total": {
+    "games": 48,
+    "decisions": 2357,
+    "skipped": 8941,
+    "forced": 110,
+    "offCycle": 40,
+    "sameOpening": 16,
+    "generalPaths": 96,
+    "generalDecisions": 1226,
+    "generalShifted": 746,
+    "commanderPaths": 232,
+    "commanderDecisions": 1131,
+    "commanderShifted": 782,
+    "commanderStartLeak": 48,
+    "generalStartLeak": 16
+  },
+  "games": [
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 47,
+        "skipped": 473,
+        "forced": 10,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 28,
+        "generalShifted": 15,
+        "generalStartLeak": 0,
+        "commanderPaths": 7,
+        "commanderDecisions": 19,
+        "commanderShifted": 15,
+        "commanderStartLeak": 3
+      },
+      "gameplay": "ee82c046f2b5351329c407276eba9cde68fb219aa35dc98401e40f2e9b6b0538",
+      "orders": "43d181966bf73cd6",
+      "world": "858f80ef5d51e047",
+      "outcome": [
+        "neon_four_bells_standard",
+        9200000,
+        5243,
+        0,
+        "control-target",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 24,
+        "skipped": 102,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 12,
+        "generalShifted": 10,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 12,
+        "commanderShifted": 11,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "11284d6d4b4e8380800a362c5599e0438dfba95cc59e855f58ca9b1e37de1b2b",
+      "orders": "2817aafb997a6b78",
+      "world": "e94e787f849af10f",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200001,
+        2022,
+        0,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 52,
+        "skipped": 164,
+        "forced": 0,
+        "offCycle": 0,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 34,
+        "generalShifted": 10,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 18,
+        "commanderShifted": 4,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "f0668ad529ea23b1bbeaf12d7e94deef14e971433ca73c044e1d852a3e1b55d7",
+      "orders": "b044c62fefeea990",
+      "world": "37ad8fba5ac6d805",
+      "outcome": [
+        "v3_court",
+        9200002,
+        3600,
+        1,
+        "denied",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 13,
+        "skipped": 47,
+        "forced": 4,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 8,
+        "generalShifted": 7,
+        "generalStartLeak": 2,
+        "commanderPaths": 2,
+        "commanderDecisions": 5,
+        "commanderShifted": 4,
+        "commanderStartLeak": 2
+      },
+      "gameplay": "b6a94649fb3febd4ca16fd75fadaa203b88d6916528b61500322f0a5121ac9f2",
+      "orders": "6121b69ad250fdc3",
+      "world": "fe1effd83ae2f60c",
+      "outcome": [
+        "neon_lantern_relay",
+        9200003,
+        1603,
+        1,
+        "alone",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 31,
+        "skipped": 83,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 16,
+        "generalShifted": 12,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 15,
+        "commanderShifted": 13,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "71d3c40615ac3dbb7f4c5fe73084521d5b21b53171c83c901b9530ccc00eac0a",
+      "orders": "e113277a7b07a968",
+      "world": "bf33e0d0ff17df2a",
+      "outcome": [
+        "neon_long_orchard_clearing",
+        9200004,
+        1894,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 30,
+        "skipped": 84,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 17,
+        "generalShifted": 8,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 13,
+        "commanderShifted": 8,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "787667791255eb605f9a1e5b6f33b008ca85b1d9b38f0dfb5732c30355c54a6d",
+      "orders": "27a276a2ba49b2a6",
+      "world": "aa9b734e013bd11b",
+      "outcome": [
+        "neon_north_market_peer_40v40",
+        9200005,
+        1871,
+        0,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 41,
+        "skipped": 75,
+        "forced": 4,
+        "offCycle": 0,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 27,
+        "generalShifted": 23,
+        "generalStartLeak": 0,
+        "commanderPaths": 2,
+        "commanderDecisions": 14,
+        "commanderShifted": 12,
+        "commanderStartLeak": 1
+      },
+      "gameplay": "bf1e5fe273468ded5fb378edeb6c9bd1cba9748300f06cacbca36a529e8f36a0",
+      "orders": "286d8c347b8a63b5",
+      "world": "7f1fef396c6f6782",
+      "outcome": [
+        "neon_league_games",
+        9200006,
+        3000,
+        1,
+        "control-time",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 26,
+        "skipped": 76,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 12,
+        "generalShifted": 7,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 14,
+        "commanderShifted": 11,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "2a838dbffe00beef14b4e178a2c71b5c649c73046dd934b3be36cf50b07cc168",
+      "orders": "c8002cea8784c229",
+      "world": "3ab4c27ca3210af1",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200007,
+        1634,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 145,
+        "skipped": 235,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 56,
+        "generalShifted": 43,
+        "generalStartLeak": 0,
+        "commanderPaths": 8,
+        "commanderDecisions": 89,
+        "commanderShifted": 77,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "6f54826aa83522a918ac37b92b4669901eedacebda30bb71525ebf48182bf149",
+      "orders": "1ffd36aae5ac771d",
+      "world": "855c77bc09d97fb6",
+      "outcome": [
+        "v3_district",
+        9200008,
+        3749,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 31,
+        "skipped": 199,
+        "forced": 10,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 16,
+        "generalShifted": 10,
+        "generalStartLeak": 0,
+        "commanderPaths": 6,
+        "commanderDecisions": 15,
+        "commanderShifted": 12,
+        "commanderStartLeak": 5
+      },
+      "gameplay": "81245ecd5b0f30036bcba72fa5389680ebe93b1433576118a6aac46aecdf7711",
+      "orders": "c233275c02f13525",
+      "world": "ab7ac5a987dc2704",
+      "outcome": [
+        "neon_four_bells_standard",
+        9200009,
+        2381,
+        0,
+        "alone",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 25,
+        "skipped": 59,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 13,
+        "generalShifted": 10,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 12,
+        "commanderShifted": 11,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "df13e6b360845628efcf4f8f525143fb83c22ce8e54bc4e25f0e2f7fc3f1bdf2",
+      "orders": "7b3ef9afc76ad69d",
+      "world": "b661d83dce89ec40",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200010,
+        1401,
+        0,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 87,
+        "skipped": 503,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 62,
+        "generalShifted": 30,
+        "generalStartLeak": 0,
+        "commanderPaths": 8,
+        "commanderDecisions": 25,
+        "commanderShifted": 10,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "0e9f42493356b29ff3d1e40bad2a861d757d8aa6b31e5d377318bd804786f12a",
+      "orders": "72869bb85ace726d",
+      "world": "3fb39e150860a8bb",
+      "outcome": [
+        "v3_bellstone",
+        9200011,
+        5876,
+        0,
+        "unopposed",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 56,
+        "skipped": 514,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 30,
+        "generalShifted": 7,
+        "generalStartLeak": 0,
+        "commanderPaths": 8,
+        "commanderDecisions": 26,
+        "commanderShifted": 9,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "78e5b338f8afee135f4b351b2cf7dd18ebd9abd004ecaa97cea94388ce2f361c",
+      "orders": "e4edb8474b7606d2",
+      "world": "31de8d7b08767c63",
+      "outcome": [
+        "neon_four_bells_standard",
+        9200012,
+        5627,
+        1,
+        "control-target",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 35,
+        "skipped": 91,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 15,
+        "generalShifted": 10,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 20,
+        "commanderShifted": 13,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "07a1f0dccc8763e76cfc6d3c1ee7de4be52716907c07baef820efc23379a0751",
+      "orders": "77fb224465c887db",
+      "world": "646ea3112cc47060",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200013,
+        2033,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 46,
+        "skipped": 164,
+        "forced": 6,
+        "offCycle": 0,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 28,
+        "generalShifted": 9,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 18,
+        "commanderShifted": 7,
+        "commanderStartLeak": 1
+      },
+      "gameplay": "9e92f57e0dae9892909479d93c6031364ed3d0e5fbf6ef86ae3310e660097937",
+      "orders": "ce423353c3c74dac",
+      "world": "73a9586dbeb5ef11",
+      "outcome": [
+        "v3_court",
+        9200014,
+        3600,
+        1,
+        "denied",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 15,
+        "skipped": 53,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 7,
+        "generalShifted": 5,
+        "generalStartLeak": 0,
+        "commanderPaths": 2,
+        "commanderDecisions": 8,
+        "commanderShifted": 5,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "f46a542d16ad2b6968c12a4909fffa78c2a9fbd9126a49f573e2a852f497f7a0",
+      "orders": "dc23db3be7baa089",
+      "world": "de7524a39f89fda3",
+      "outcome": [
+        "neon_lantern_relay",
+        9200015,
+        1693,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 36,
+        "skipped": 84,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 19,
+        "generalShifted": 12,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 17,
+        "commanderShifted": 14,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "834a2152e09556568346b64cce9a063725310118a5e75dc662b9de74e4c9139a",
+      "orders": "a2b20ca9af123593",
+      "world": "b0c9574b378c640f",
+      "outcome": [
+        "neon_long_orchard_clearing",
+        9200016,
+        1993,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 15,
+        "skipped": 93,
+        "forced": 6,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 8,
+        "generalShifted": 5,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 7,
+        "commanderShifted": 5,
+        "commanderStartLeak": 2
+      },
+      "gameplay": "a2585db14e3a055c93eba6e377e22b5891d789ef90b0ed40576b97775e54075b",
+      "orders": "58e68c0c711e212c",
+      "world": "d772171847e597ae",
+      "outcome": [
+        "neon_north_market_peer_40v40",
+        9200017,
+        1863,
+        1,
+        "alone",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 46,
+        "skipped": 74,
+        "forced": 0,
+        "offCycle": 0,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 30,
+        "generalShifted": 26,
+        "generalStartLeak": 0,
+        "commanderPaths": 2,
+        "commanderDecisions": 16,
+        "commanderShifted": 15,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "ce4cf7e1118f9f722564dca483ff7a500874d7822fcf26ec9c771f65b8bbd1a0",
+      "orders": "b97c06ef5ff72c48",
+      "world": "49149a0c459a0d77",
+      "outcome": [
+        "neon_league_games",
+        9200018,
+        3000,
+        0,
+        "control-time",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 25,
+        "skipped": 53,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 10,
+        "generalShifted": 5,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 15,
+        "commanderShifted": 9,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "d1aa83ad74bbb1741b806a7780715a55fd58ff799b5288c61ef5e66ba6048f43",
+      "orders": "d5cb2fd2713eb0b3",
+      "world": "f2305110da8cab91",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200019,
+        1312,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 198,
+        "skipped": 412,
+        "forced": 10,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 87,
+        "generalShifted": 76,
+        "generalStartLeak": 0,
+        "commanderPaths": 8,
+        "commanderDecisions": 111,
+        "commanderShifted": 96,
+        "commanderStartLeak": 6
+      },
+      "gameplay": "30b8ff0f6898e86aae10f47b932e6ac24ed948fc64b346a7991a82fcc35af8c1",
+      "orders": "233874fae035e888",
+      "world": "c51b7a048fcff185",
+      "outcome": [
+        "v3_district",
+        9200020,
+        6214,
+        0,
+        "control-target",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 32,
+        "skipped": 188,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 13,
+        "generalShifted": 11,
+        "generalStartLeak": 0,
+        "commanderPaths": 8,
+        "commanderDecisions": 19,
+        "commanderShifted": 15,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "afa5f37d5fab111698179bf84dcb472672f709981823ef45bc850d8b1c6c1128",
+      "orders": "401ed6c5c4add57b",
+      "world": "3c624fc2a6bd0c7d",
+      "outcome": [
+        "neon_four_bells_standard",
+        9200021,
+        2138,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 36,
+        "skipped": 78,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 15,
+        "generalShifted": 12,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 21,
+        "commanderShifted": 17,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "3de3983a6ffceb30b9c23c691ded6866b173713535550a949ae1a086ea900cf5",
+      "orders": "dcac3b14629b92c2",
+      "world": "bfb69d9724e9e0b9",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200022,
+        1892,
+        0,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 89,
+        "skipped": 493,
+        "forced": 8,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 60,
+        "generalShifted": 24,
+        "generalStartLeak": 2,
+        "commanderPaths": 7,
+        "commanderDecisions": 29,
+        "commanderShifted": 8,
+        "commanderStartLeak": 2
+      },
+      "gameplay": "bdc3c49fa30a53371c8068619521464ca328ab2fb65c445224b6b279d2a7f6cd",
+      "orders": "7d6332c668a08e2c",
+      "world": "829c5cf59fa05c12",
+      "outcome": [
+        "v3_bellstone",
+        9200023,
+        5844,
+        0,
+        "unopposed",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 61,
+        "skipped": 489,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 30,
+        "generalShifted": 13,
+        "generalStartLeak": 0,
+        "commanderPaths": 8,
+        "commanderDecisions": 31,
+        "commanderShifted": 15,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "534b734a28c5d5691a244ee0778e6b5388db1e2ee1121a70db50104b79fbd754",
+      "orders": "9df1d7e390ce7b00",
+      "world": "ffab4b7410181322",
+      "outcome": [
+        "neon_four_bells_standard",
+        9200024,
+        5448,
+        0,
+        "control-target",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 23,
+        "skipped": 79,
+        "forced": 6,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 11,
+        "generalShifted": 4,
+        "generalStartLeak": 2,
+        "commanderPaths": 4,
+        "commanderDecisions": 12,
+        "commanderShifted": 6,
+        "commanderStartLeak": 4
+      },
+      "gameplay": "77bcee34968c1b63a9a6437be44cc9249fc28c27984b790f717e139c634af3e3",
+      "orders": "e6a106432a1a7d44",
+      "world": "5acc6cd71a65a1d5",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200025,
+        1761,
+        1,
+        "alone",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 47,
+        "skipped": 169,
+        "forced": 0,
+        "offCycle": 0,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 31,
+        "generalShifted": 6,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 16,
+        "commanderShifted": 1,
+        "commanderStartLeak": 1
+      },
+      "gameplay": "7bc6146d69ea16e48d12cdcbd451d3caef18e47300d1ab773db14eeaa3227048",
+      "orders": "7fedfaac185bd11d",
+      "world": "944babd56ddbc27c",
+      "outcome": [
+        "v3_court",
+        9200026,
+        3600,
+        2,
+        "expired",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 18,
+        "skipped": 58,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 10,
+        "generalShifted": 7,
+        "generalStartLeak": 0,
+        "commanderPaths": 2,
+        "commanderDecisions": 8,
+        "commanderShifted": 5,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "e6467af707070a10640aa03c45f1c5238a6e11af754cf6999f8d59393a6904f3",
+      "orders": "1b2ce760784c2c6b",
+      "world": "aba2939865adece1",
+      "outcome": [
+        "neon_lantern_relay",
+        9200027,
+        1881,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 21,
+        "skipped": 75,
+        "forced": 6,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 9,
+        "generalShifted": 7,
+        "generalStartLeak": 2,
+        "commanderPaths": 4,
+        "commanderDecisions": 12,
+        "commanderShifted": 8,
+        "commanderStartLeak": 4
+      },
+      "gameplay": "451fca303338f9c788fe192c7fda2b75715eac2d3a32e316fe9222e31eb93a8c",
+      "orders": "de05bba8753fe1da",
+      "world": "65f62188f73b8664",
+      "outcome": [
+        "neon_long_orchard_clearing",
+        9200028,
+        1712,
+        1,
+        "alone",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 31,
+        "skipped": 113,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 15,
+        "generalShifted": 8,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 16,
+        "commanderShifted": 6,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "8ae9fd7a1b337bc7af53de6d544cc034f04aa12ec0b4e10749f6698d73bcae5e",
+      "orders": "8bcf0cc072bd9e2a",
+      "world": "6d60a1be13641b9a",
+      "outcome": [
+        "neon_north_market_peer_40v40",
+        9200029,
+        2411,
+        0,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 38,
+        "skipped": 82,
+        "forced": 0,
+        "offCycle": 0,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 24,
+        "generalShifted": 20,
+        "generalStartLeak": 0,
+        "commanderPaths": 2,
+        "commanderDecisions": 14,
+        "commanderShifted": 11,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "8360d02b7420aa0408b1858d1138a6eb780abfc3211ac2cfc0864ea4123bea73",
+      "orders": "b40d828381f7f742",
+      "world": "63b2269ff25cb950",
+      "outcome": [
+        "neon_league_games",
+        9200030,
+        3000,
+        1,
+        "control-time",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 21,
+        "skipped": 93,
+        "forced": 6,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 10,
+        "generalShifted": 10,
+        "generalStartLeak": 2,
+        "commanderPaths": 4,
+        "commanderDecisions": 11,
+        "commanderShifted": 9,
+        "commanderStartLeak": 4
+      },
+      "gameplay": "613ff5b9558309d26bee985b78cd99473fe77bdaa627c8fa3bb24479b8690ea1",
+      "orders": "763d50ab0aa98641",
+      "world": "72faa44484b9d3b7",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200031,
+        1954,
+        0,
+        "alone",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 162,
+        "skipped": 268,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 62,
+        "generalShifted": 54,
+        "generalStartLeak": 0,
+        "commanderPaths": 8,
+        "commanderDecisions": 100,
+        "commanderShifted": 87,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "61631c31cc5ec9901a835526306e9ec159af9cfba6d45531da11b3706a413cac",
+      "orders": "ccfe7f8f154f6995",
+      "world": "674cee9f5d81123f",
+      "outcome": [
+        "v3_district",
+        9200032,
+        4221,
+        0,
+        "control-target",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 59,
+        "skipped": 481,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 29,
+        "generalShifted": 9,
+        "generalStartLeak": 0,
+        "commanderPaths": 8,
+        "commanderDecisions": 30,
+        "commanderShifted": 11,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "7581d08e815681c04a28703bf1ed01d19644bb9af25a27f6e846ef49a64261b2",
+      "orders": "d3a9e6718efe68e6",
+      "world": "ff79ae3846bdc658",
+      "outcome": [
+        "neon_four_bells_standard",
+        9200033,
+        5398,
+        0,
+        "control-target",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 19,
+        "skipped": 101,
+        "forced": 6,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 9,
+        "generalShifted": 7,
+        "generalStartLeak": 2,
+        "commanderPaths": 4,
+        "commanderDecisions": 10,
+        "commanderShifted": 8,
+        "commanderStartLeak": 4
+      },
+      "gameplay": "c3b43ab4ca6090d42443801414c42867fbf9cf5f46fdea0b1482b9caa09e907b",
+      "orders": "efbb7faf666adf1f",
+      "world": "79a97221484cae26",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200034,
+        2111,
+        0,
+        "alone",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 74,
+        "skipped": 376,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 51,
+        "generalShifted": 27,
+        "generalStartLeak": 0,
+        "commanderPaths": 8,
+        "commanderDecisions": 23,
+        "commanderShifted": 14,
+        "commanderStartLeak": 1
+      },
+      "gameplay": "5236698c9fc1b98d2d868870393a739b5f749d5328b8814b3c235ea1e5761ab7",
+      "orders": "72796682445cec1a",
+      "world": "327b01661999c98d",
+      "outcome": [
+        "v3_bellstone",
+        9200035,
+        4502,
+        0,
+        "occupation",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 58,
+        "skipped": 502,
+        "forced": 10,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 31,
+        "generalShifted": 6,
+        "generalStartLeak": 0,
+        "commanderPaths": 7,
+        "commanderDecisions": 27,
+        "commanderShifted": 3,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "12aec2c7ffc3acacc9daa95fa562bff4b5d6a8898b9c20f9ec79b6f02c486a03",
+      "orders": "b1f6131c225cea31",
+      "world": "b39d28b8999c07c7",
+      "outcome": [
+        "neon_four_bells_standard",
+        9200036,
+        5682,
+        0,
+        "control-target",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 29,
+        "skipped": 91,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 14,
+        "generalShifted": 10,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 15,
+        "commanderShifted": 13,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "069fadb9602275dc4f6cc73db1d8d048072e7e199222a78c15fd930a17ea499c",
+      "orders": "b0f3e88daf1bdc5f",
+      "world": "827f52edf3f2c237",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200037,
+        1974,
+        0,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 44,
+        "skipped": 124,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 25,
+        "generalShifted": 5,
+        "generalStartLeak": 0,
+        "commanderPaths": 3,
+        "commanderDecisions": 19,
+        "commanderShifted": 6,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "521ef985d57e9aad25675d90311fa694c7ad4bbf8d0b42febd2e2c722988346d",
+      "orders": "ee348982b451df94",
+      "world": "f8fea35867d46af7",
+      "outcome": [
+        "v3_court",
+        9200038,
+        2798,
+        0,
+        "capture",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 13,
+        "skipped": 35,
+        "forced": 4,
+        "offCycle": 0,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 7,
+        "generalShifted": 6,
+        "generalStartLeak": 2,
+        "commanderPaths": 2,
+        "commanderDecisions": 6,
+        "commanderShifted": 4,
+        "commanderStartLeak": 2
+      },
+      "gameplay": "baaa3b307075ea1a505bb80acd93fde8f538d53540df1cba3f48f7d4d5c92ff6",
+      "orders": "d99b0dc0cff59a15",
+      "world": "aa188baa4738fdd7",
+      "outcome": [
+        "neon_lantern_relay",
+        9200039,
+        1240,
+        1,
+        "alone",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 20,
+        "skipped": 70,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 9,
+        "generalShifted": 4,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 11,
+        "commanderShifted": 6,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "3a027ab1bff3b2fb0424d580cce5dbd8b0ef130604c6efa7320c6a2505424367",
+      "orders": "386681efbd3833c9",
+      "world": "014a78b6af7c438c",
+      "outcome": [
+        "neon_long_orchard_clearing",
+        9200040,
+        1512,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 33,
+        "skipped": 87,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 16,
+        "generalShifted": 15,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 17,
+        "commanderShifted": 15,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "489ef6021249d1a00af3b9d4ba31cccf8e41f8a40ecc44abae98349c523061a6",
+      "orders": "854a90f7d3700859",
+      "world": "e90d8a19a00d3bea",
+      "outcome": [
+        "neon_north_market_peer_40v40",
+        9200041,
+        1964,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 43,
+        "skipped": 73,
+        "forced": 4,
+        "offCycle": 0,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 26,
+        "generalShifted": 24,
+        "generalStartLeak": 2,
+        "commanderPaths": 2,
+        "commanderDecisions": 17,
+        "commanderShifted": 16,
+        "commanderStartLeak": 2
+      },
+      "gameplay": "7f8305b5704d1f5fe1cc785f1c8775d4a9f6285b37517d696405e195f82ccd3e",
+      "orders": "f906e2257a99f977",
+      "world": "40f69bd5e5f7d093",
+      "outcome": [
+        "neon_league_games",
+        9200042,
+        3000,
+        1,
+        "control-time",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 23,
+        "skipped": 109,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 11,
+        "generalShifted": 9,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 12,
+        "commanderShifted": 11,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "fd0752459a0596ecba32575fefc20837295c9c6aa64c6123d47309c999fa6e8a",
+      "orders": "012af027d06b55f1",
+      "world": "7080c9ab92eac93c",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200043,
+        2204,
+        2,
+        "disengaged",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 198,
+        "skipped": 392,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 88,
+        "generalShifted": 61,
+        "generalStartLeak": 0,
+        "commanderPaths": 8,
+        "commanderDecisions": 110,
+        "commanderShifted": 91,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "eaef6dbf75d893c1d16c10d14513808319d7e1204571bd52011e6afd694c1274",
+      "orders": "51a09d47446ece19",
+      "world": "9ce0c3da44ea2aea",
+      "outcome": [
+        "v3_district",
+        9200044,
+        5848,
+        1,
+        "control-target",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 22,
+        "skipped": 158,
+        "forced": 10,
+        "offCycle": 1,
+        "sameOpening": 1,
+        "generalPaths": 2,
+        "generalDecisions": 11,
+        "generalShifted": 11,
+        "generalStartLeak": 0,
+        "commanderPaths": 6,
+        "commanderDecisions": 11,
+        "commanderShifted": 10,
+        "commanderStartLeak": 4
+      },
+      "gameplay": "e843b74250a1213465417030393c26b4a4368cb243fa962ad34caf09ce0c3061",
+      "orders": "1003e2ffa8f998d7",
+      "world": "cae054900e053152",
+      "outcome": [
+        "neon_four_bells_standard",
+        9200045,
+        1870,
+        1,
+        "alone",
+        true
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 26,
+        "skipped": 82,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 12,
+        "generalShifted": 10,
+        "generalStartLeak": 0,
+        "commanderPaths": 4,
+        "commanderDecisions": 14,
+        "commanderShifted": 10,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "f02d25c77af2c274b82a67b65e055f011fbc8fa12832e2b2f9ef712747aa542a",
+      "orders": "b29b417cd089ce75",
+      "world": "6e349bea4d109f1f",
+      "outcome": [
+        "neon_salt_plain_standard",
+        9200046,
+        1734,
+        1,
+        "alone",
+        false
+      ]
+    },
+    {
+      "summary": {
+        "games": 1,
+        "decisions": 93,
+        "skipped": 437,
+        "forced": 0,
+        "offCycle": 1,
+        "sameOpening": 0,
+        "generalPaths": 2,
+        "generalDecisions": 62,
+        "generalShifted": 26,
+        "generalStartLeak": 0,
+        "commanderPaths": 8,
+        "commanderDecisions": 31,
+        "commanderShifted": 15,
+        "commanderStartLeak": 0
+      },
+      "gameplay": "1b4f6c54b9adb6cbbc6750afd0aea31ca2afd65ea4c20bc72d437a955be1ea18",
+      "orders": "6a8ffd54d3eeeab0",
+      "world": "44efbeccb884ec31",
+      "outcome": [
+        "v3_bellstone",
+        9200047,
+        5238,
+        0,
+        "occupation",
+        false
+      ]
+    }
+  ]
+}

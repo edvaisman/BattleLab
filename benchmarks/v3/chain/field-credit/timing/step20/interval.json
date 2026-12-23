@@ -1,0 +1,11 @@
+{
+  "files": [
+    {
+      "rows": 480,
+      "file": "interval-1.jsonl.gz",
+      "sha256": "b7951755ba0674e351de4caebcc36ffa548fb07ec818de45ba72c31ffc370c2c"
+    }
+  ],
+  "weights": "987cd50a381d631d023f4922f8875ba5eec9e9fd2eec4062bd1b28e5f38bf412",
+  "commander": "987cd50a381d631d023f4922f8875ba5eec9e9fd2eec4062bd1b28e5f38bf412"
+}

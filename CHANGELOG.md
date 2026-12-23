@@ -4,6 +4,33 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+* Published the [one-order timing comparison](benchmarks/v3/chain/field-credit/timing/repeat/README.md) with logs for all 1,024 starts, 48 exact duplicates and 12 original-choice controls.
+
+* Added the offline [two-level size experiment](benchmarks/v3/chain/field-credit/scale-study/README.md), including independent memory per command, checked restart, replay controls and paired comparisons across training starts and battle worlds.
+
+* Fixed the [comparison of three recurrent policy sizes](benchmarks/v3/chain/field-credit/scale-study/plan.md) before training both levels in self-play. Each map receives both forced and free openings.
+
+- Added an offline recurrent General adviser with 57,416 to 3,170,888 parameters, a separate inference implementation, matched option replays, memory controls and outcome verification.
+
+- Verified two 4,800-game self-play fits and the 7,200-game reward timing comparison with Generals and field commanders swapped independently. The private playtest keeps its existing team.
+
+- Added frozen-policy repeat controls and defined the next General study with time-ordered inputs, multi-step predictions and matched full battles.
+
+- Registered an offline test of the first repeated General advance and two alternative orders. The live policies stay unchanged.
+
+- Verified the first 48 historical training games on their original engine. Added the archived ledger, checks for changed inputs and a separate four-team evaluation schedule.
+
+- Added an independent reconstruction of the selected self-play run, with pinned intermediate checks and a test of corrected reward timing on the original training scenarios.
+
+- Isolated the first commander forecast change in all 96 Market District starts. Recorded its effects on control, casualties and results.
+
+- Recorded 6,590 first-order options from 768 fresh seeds. [See the separate results for each opponent and side](benchmarks/v3/chain/field-credit/opening/README.md#results-on-768-fresh-seeds).
+
+- Added an offline test of every legal order at the first commander disagreement. It compares accepted work, movement, casualties, withdrawals and final results against three opponents on both sides.
+
+- Train the commander's final layers from complete alternatives at one review. Verify 19,207 training finishes, the selected checkpoint, 4,320 held-out games and 800 transfer games. [Review both beneficial and harmful changes](benchmarks/v3/chain/field-credit/README.md).
+- Replay the same sector under Protect and Press in 328 starts with the released pair. Compare real movement and objective occupation as well as accepted orders. Add a separate [reward timing comparison](benchmarks/v3/chain/field-credit/timing/plan.md).
+
 - Select several friendly formations before Go, then move or rotate them together. Undo restores the whole selection in one step. Helium implemented the deployment controls and the live archer inspector in #145 and #146.
 - [Compare one push with repeated pushes](benchmarks/v3/profiles/archer-study/neon/README.md) in 160 matched starts from Gemini Neon. The optional one-push trial remembers a completed order across reloads. Standard play keeps the existing rules.
 

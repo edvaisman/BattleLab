@@ -1,0 +1,423 @@
+{
+  "results": {
+    "fast-released": {
+      "games": 72,
+      "corrected": 3,
+      "sameTickButKept": 0,
+      "arrivals": 236,
+      "interrupted": 190
+    },
+    "mixed-released": {
+      "games": 6,
+      "corrected": 2,
+      "sameTickButKept": 0,
+      "arrivals": 103,
+      "interrupted": 268
+    },
+    "fast-legacy": {
+      "games": 72,
+      "corrected": 2,
+      "sameTickButKept": 0,
+      "arrivals": 237,
+      "interrupted": 195
+    },
+    "mixed-legacy": {
+      "games": 6,
+      "corrected": 0,
+      "sameTickButKept": 0,
+      "arrivals": 95,
+      "interrupted": 237
+    },
+    "fast-corrected": {
+      "games": 72,
+      "corrected": 4,
+      "sameTickButKept": 0,
+      "arrivals": 249,
+      "interrupted": 191
+    },
+    "mixed-corrected": {
+      "games": 6,
+      "corrected": 0,
+      "sameTickButKept": 0,
+      "arrivals": 124,
+      "interrupted": 291
+    },
+    "fast-terminal": {
+      "games": 72,
+      "corrected": 3,
+      "sameTickButKept": 0,
+      "arrivals": 243,
+      "interrupted": 194
+    },
+    "mixed-terminal": {
+      "games": 6,
+      "corrected": 1,
+      "sameTickButKept": 0,
+      "arrivals": 114,
+      "interrupted": 280
+    },
+    "bells-interval": {
+      "games": 160,
+      "corrected": 0,
+      "sameTickButKept": 0,
+      "arrivals": 393,
+      "interrupted": 0
+    },
+    "bells-decision": {
+      "games": 160,
+      "corrected": 2,
+      "sameTickButKept": 0,
+      "arrivals": 488,
+      "interrupted": 396
+    },
+    "bells-switchGeneral": {
+      "games": 160,
+      "corrected": 0,
+      "sameTickButKept": 0,
+      "arrivals": 413,
+      "interrupted": 22
+    },
+    "bells-switchCommander": {
+      "games": 160,
+      "corrected": 2,
+      "sameTickButKept": 0,
+      "arrivals": 490,
+      "interrupted": 396
+    },
+    "bells-once": {
+      "games": 160,
+      "corrected": 2,
+      "sameTickButKept": 1,
+      "arrivals": 537,
+      "interrupted": 238
+    },
+    "bells-repeat": {
+      "games": 160,
+      "corrected": 0,
+      "sameTickButKept": 5,
+      "arrivals": 604,
+      "interrupted": 28
+    }
+  },
+  "sha256": "91ae2f5e62132c3c7f7819e2738cb90e39ed5da8119c09c962e071b2458d224b",
+  "exceptions": [
+    {
+      "label": "released",
+      "index": 4,
+      "events": [
+        {
+          "tick": 420,
+          "unit": "sp_a2",
+          "distance": 11.834702650228918,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "released",
+      "index": 7,
+      "events": [
+        {
+          "tick": 620,
+          "unit": "sp_b4",
+          "distance": 11.591466755974254,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "released",
+      "index": 53,
+      "events": [
+        {
+          "tick": 720,
+          "unit": "bell_n4",
+          "distance": 11.96889312608241,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "released",
+      "index": 72,
+      "events": [
+        {
+          "tick": 1420,
+          "unit": "side0_8",
+          "distance": 11.528366536015584,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "released",
+      "index": 76,
+      "events": [
+        {
+          "tick": 2020,
+          "unit": "side0_8",
+          "distance": 11.90448536616225,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "legacy",
+      "index": 4,
+      "events": [
+        {
+          "tick": 420,
+          "unit": "sp_a2",
+          "distance": 11.834702650228918,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "legacy",
+      "index": 53,
+      "events": [
+        {
+          "tick": 720,
+          "unit": "bell_n4",
+          "distance": 11.96889312608241,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "corrected",
+      "index": 4,
+      "events": [
+        {
+          "tick": 420,
+          "unit": "sp_a2",
+          "distance": 11.834702650228918,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "corrected",
+      "index": 17,
+      "events": [
+        {
+          "tick": 820,
+          "unit": "sp_b3",
+          "distance": 11.606949947224622,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "corrected",
+      "index": 21,
+      "events": [
+        {
+          "tick": 920,
+          "unit": "nm_d_3",
+          "distance": 11.478274340267733,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "corrected",
+      "index": 53,
+      "events": [
+        {
+          "tick": 720,
+          "unit": "bell_n4",
+          "distance": 11.96889312608241,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "terminal",
+      "index": 4,
+      "events": [
+        {
+          "tick": 420,
+          "unit": "sp_a2",
+          "distance": 11.834702650228918,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "terminal",
+      "index": 17,
+      "events": [
+        {
+          "tick": 820,
+          "unit": "sp_b3",
+          "distance": 11.606949947224622,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "terminal",
+      "index": 53,
+      "events": [
+        {
+          "tick": 720,
+          "unit": "bell_n4",
+          "distance": 11.96889312608241,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "terminal",
+      "index": 75,
+      "events": [
+        {
+          "tick": 3920,
+          "unit": "side1_9",
+          "distance": 11.923004905175818,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "decision",
+      "index": 36,
+      "events": [
+        {
+          "tick": 1020,
+          "unit": "bell_s4",
+          "distance": 11.398133545814398,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "switchCommander",
+      "index": 36,
+      "events": [
+        {
+          "tick": 1020,
+          "unit": "bell_s4",
+          "distance": 11.398133545814398,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "once",
+      "index": 36,
+      "events": [
+        {
+          "tick": 1020,
+          "unit": "bell_s4",
+          "distance": 11.398133545814398,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "repeat",
+      "index": 36,
+      "events": [
+        {
+          "tick": 1020,
+          "unit": "bell_s4",
+          "distance": 11.398133545814398,
+          "decision": "kept"
+        }
+      ]
+    },
+    {
+      "label": "decision",
+      "index": 62,
+      "events": [
+        {
+          "tick": 620,
+          "unit": "bell_s2",
+          "distance": 11.74526672415021,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "switchCommander",
+      "index": 62,
+      "events": [
+        {
+          "tick": 620,
+          "unit": "bell_s2",
+          "distance": 11.74526672415021,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "once",
+      "index": 62,
+      "events": [
+        {
+          "tick": 620,
+          "unit": "bell_s2",
+          "distance": 11.74526672415021,
+          "decision": "kept"
+        }
+      ]
+    },
+    {
+      "label": "repeat",
+      "index": 62,
+      "events": [
+        {
+          "tick": 620,
+          "unit": "bell_s2",
+          "distance": 11.74526672415021,
+          "decision": "kept"
+        }
+      ]
+    },
+    {
+      "label": "repeat",
+      "index": 78,
+      "events": [
+        {
+          "tick": 1820,
+          "unit": "bell_s1",
+          "distance": 11.710590306620597,
+          "decision": "kept"
+        }
+      ]
+    },
+    {
+      "label": "once",
+      "index": 93,
+      "events": [
+        {
+          "tick": 1020,
+          "unit": "bell_n2",
+          "distance": 11.752334329193939,
+          "decision": "replaced"
+        }
+      ]
+    },
+    {
+      "label": "repeat",
+      "index": 93,
+      "events": [
+        {
+          "tick": 1020,
+          "unit": "bell_n2",
+          "distance": 11.752334329193939,
+          "decision": "kept"
+        },
+        {
+          "tick": 1520,
+          "unit": "bell_n1",
+          "distance": 11.482351980243292,
+          "decision": "kept"
+        }
+      ]
+    }
+  ]
+}

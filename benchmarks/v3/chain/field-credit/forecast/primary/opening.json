@@ -1,0 +1,163 @@
+{
+  "weights": "b0697e801c60a83478083981a7e5104d7e13cc3a50a0b6efab704ddf10d2c2d6",
+  "menus": "bfdfdd45ac8b7d12",
+  "totals": [
+    {
+      "id": "neon_north_market_peer_40v40",
+      "games": 480,
+      "menus": 960,
+      "choices": {
+        "deploy/combine/combine": 960
+      },
+      "peak": {
+        "min": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "counts": {
+        "0": 480
+      },
+      "opening": 0,
+      "versions": {},
+      "proposals": {},
+      "methods": {},
+      "duties": {},
+      "exactDestination": 0,
+      "samePartner": 0,
+      "threshold": null,
+      "contribution": [
+        null,
+        null,
+        null
+      ],
+      "aboveByMask": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "swappedTactic": null,
+      "swappedMethod": null
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "games": 480,
+      "menus": 960,
+      "choices": {
+        "continue/combine/combine": 480,
+        "protect/combine/combine": 480
+      },
+      "peak": {
+        "min": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "counts": {
+        "0": 480
+      },
+      "opening": 0,
+      "versions": {},
+      "proposals": {},
+      "methods": {},
+      "duties": {},
+      "exactDestination": 0,
+      "samePartner": 0,
+      "threshold": null,
+      "contribution": [
+        null,
+        null,
+        null
+      ],
+      "aboveByMask": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "swappedTactic": null,
+      "swappedMethod": null
+    },
+    {
+      "id": "neon_four_bells_standard",
+      "games": 480,
+      "menus": 1920,
+      "choices": {
+        "protect/spread/near": 480,
+        "continue/spread/combine": 1440
+      },
+      "peak": {
+        "min": 0.02232402495,
+        "mean": 0.0435757655,
+        "max": 0.05069677658
+      },
+      "counts": {
+        "3": 480
+      },
+      "opening": 1440,
+      "versions": {
+        "11,12,17,21": 1440
+      },
+      "proposals": {
+        "1/1": 1440
+      },
+      "methods": {
+        "sweep/wing to push/secure": 1440
+      },
+      "duties": {
+        "spread to combine continue": 1440
+      },
+      "exactDestination": 1440,
+      "samePartner": 1440,
+      "threshold": {
+        "min": 0.05060936689,
+        "mean": 0.05065741355,
+        "max": 0.05069677658
+      },
+      "contribution": [
+        {
+          "min": 0.02941838585,
+          "mean": 0.02945718311,
+          "max": 0.0294940409
+        },
+        {
+          "min": 0.02118449448,
+          "mean": 0.02120023043,
+          "max": 0.02120960232
+        },
+        {
+          "min": 0,
+          "mean": 0,
+          "max": 0
+        }
+      ],
+      "aboveByMask": [
+        0,
+        0,
+        0,
+        1440,
+        0,
+        0,
+        0,
+        1440
+      ],
+      "swappedTactic": {
+        "min": -0.00828570574,
+        "mean": -0.00825121787,
+        "max": -0.00822023562
+      },
+      "swappedMethod": {
+        "min": 0.00822023562,
+        "mean": 0.00825121787,
+        "max": 0.00828570574
+      }
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "old": {
+    "games": 1440,
+    "wdl": [
+      772,
+      0,
+      668
+    ],
+    "score": 0.5361111111111111,
+    "seats": [
+      0.4861111111111111,
+      0.5861111111111111
+    ],
+    "orders": 17458,
+    "transfers": 111,
+    "losses": 38767,
+    "tactics": {
+      "combine": 2932,
+      "spread": 3221,
+      "near": 3890,
+      "continue": 242,
+      "rotate": 109,
+      "drive": 25
+    },
+    "digest": "f0f5e566a02f11b273f27691a24a5c3973d036da0ca514bf6c06a6febf5b236d"
+  },
+  "new": {
+    "games": 1440,
+    "wdl": [
+      767,
+      0,
+      673
+    ],
+    "score": 0.5326388888888889,
+    "seats": [
+      0.48333333333333334,
+      0.5819444444444445
+    ],
+    "orders": 17488,
+    "transfers": 121,
+    "losses": 38807,
+    "tactics": {
+      "combine": 2814,
+      "near": 4396,
+      "spread": 2849,
+      "continue": 189,
+      "rotate": 98,
+      "drive": 23
+    },
+    "digest": "c03509a4974e8d8d12719a7f71fd63a16e20f4bf65e4732a35b71c74a857228a"
+  },
+  "comparisons": [
+    {
+      "id": "neon_north_market_peer_40v40",
+      "rival": "command-rules",
+      "old": {
+        "games": 240,
+        "wdl": [
+          129,
+          0,
+          111
+        ],
+        "score": 0.5375,
+        "seats": [
+          0.3416666666666667,
+          0.7333333333333333
+        ],
+        "orders": 2669,
+        "transfers": 35,
+        "losses": 6272,
+        "tactics": {
+          "combine": 638,
+          "spread": 209,
+          "near": 702,
+          "continue": 39,
+          "rotate": 34
+        }
+      },
+      "new": {
+        "games": 240,
+        "wdl": [
+          125,
+          0,
+          115
+        ],
+        "score": 0.5208333333333334,
+        "seats": [
+          0.325,
+          0.7166666666666667
+        ],
+        "orders": 2644,
+        "transfers": 40,
+        "losses": 6293,
+        "tactics": {
+          "combine": 578,
+          "near": 833,
+          "spread": 128,
+          "continue": 39,
+          "rotate": 29
+        }
+      },
+      "effect": {
+        "up": 1,
+        "down": 5,
+        "same": 234,
+        "changed": 117,
+        "disagreements": 117,
+        "delta": -0.016666666666666666
+      },
+      "ci": [
+        -0.0375,
+        0.0
+      ]
+    },
+    {
+      "id": "neon_north_market_peer_40v40",
+      "rival": "neural-v2",
+      "old": {
+        "games": 240,
+        "wdl": [
+          120,
+          0,
+          120
+        ],
+        "score": 0.5,
+        "seats": [
+          0.39166666666666666,
+          0.6083333333333333
+        ],
+        "orders": 2509,
+        "transfers": 27,
+        "losses": 6438,
+        "tactics": {
+          "combine": 619,
+          "near": 693,
+          "spread": 171,
+          "continue": 52,
+          "rotate": 39
+        }
+      },
+      "new": {
+        "games": 240,
+        "wdl": [
+          118,
+          0,
+          122
+        ],
+        "score": 0.49166666666666664,
+        "seats": [
+          0.39166666666666666,
+          0.5916666666666667
+        ],
+        "orders": 2495,
+        "transfers": 32,
+        "losses": 6438,
+        "tactics": {
+          "combine": 583,
+          "near": 783,
+          "spread": 117,
+          "continue": 52,
+          "rotate": 30
+        }
+      },
+      "effect": {
+        "up": 3,
+        "down": 5,
+        "same": 232,
+        "changed": 83,
+        "disagreements": 83,
+        "delta": -0.008333333333333333
+      },
+      "ci": [
+        -0.029166666666666667,
+        0.0125
+      ]
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "rival": "command-rules",
+      "old": {
+        "games": 240,
+        "wdl": [
+          172,
+          0,
+          68
+        ],
+        "score": 0.7166666666666667,
+        "seats": [
+          0.7333333333333333,
+          0.7
+        ],
+        "orders": 3128,
+        "transfers": 27,
+        "losses": 5753,
+        "tactics": {
+          "combine": 757,
+          "near": 878,
+          "spread": 196,
+          "rotate": 6,
+          "continue": 37
+        }
+      },
+      "new": {
+        "games": 240,
+        "wdl": [
+          173,
+          0,
+          67
+        ],
+        "score": 0.7208333333333333,
+        "seats": [
+          0.7416666666666667,
+          0.7
+        ],
+        "orders": 3157,
+        "transfers": 27,
+        "losses": 5756,
+        "tactics": {
+          "combine": 722,
+          "near": 956,
+          "rotate": 8,
+          "spread": 140,
+          "continue": 36
+        }
+      },
+      "effect": {
+        "up": 4,
+        "down": 3,
+        "same": 233,
+        "changed": 90,
+        "disagreements": 90,
+        "delta": 0.004166666666666667
+      },
+      "ci": [
+        -0.016666666666666666,
+        0.025
+      ]
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "rival": "neural-v2",
+      "old": {
+        "games": 240,
+        "wdl": [
+          120,
+          0,
+          120
+        ],
+        "score": 0.5,
+        "seats": [
+          0.43333333333333335,
+          0.5666666666666667
+        ],
+        "orders": 2736,
+        "transfers": 22,
+        "losses": 7028,
+        "tactics": {
+          "combine": 640,
+          "spread": 385,
+          "near": 698,
+          "rotate": 30,
+          "continue": 12
+        }
+      },
+      "new": {
+        "games": 240,
+        "wdl": [
+          120,
+          0,
+          120
+        ],
+        "score": 0.5,
+        "seats": [
+          0.43333333333333335,
+          0.5666666666666667
+        ],
+        "orders": 2739,
+        "transfers": 22,
+        "losses": 7034,
+        "tactics": {
+          "combine": 626,
+          "spread": 302,
+          "near": 790,
+          "rotate": 31,
+          "continue": 10
+        }
+      },
+      "effect": {
+        "up": 6,
+        "down": 6,
+        "same": 228,
+        "changed": 99,
+        "disagreements": 99,
+        "delta": 0.0
+      },
+      "ci": [
+        -0.029166666666666667,
+        0.029166666666666667
+      ]
+    },
+    {
+      "id": "neon_four_bells_standard",
+      "rival": "command-rules",
+      "old": {
+        "games": 240,
+        "wdl": [
+          111,
+          0,
+          129
+        ],
+        "score": 0.4625,
+        "seats": [
+          0.4,
+          0.525
+        ],
+        "orders": 3068,
+        "transfers": 0,
+        "losses": 6715,
+        "tactics": {
+          "spread": 1118,
+          "near": 444,
+          "combine": 119,
+          "drive": 12,
+          "continue": 48
+        }
+      },
+      "new": {
+        "games": 240,
+        "wdl": [
+          113,
+          0,
+          127
+        ],
+        "score": 0.4708333333333333,
+        "seats": [
+          0.4083333333333333,
+          0.5333333333333333
+        ],
+        "orders": 3110,
+        "transfers": 0,
+        "losses": 6712,
+        "tactics": {
+          "spread": 1068,
+          "near": 500,
+          "combine": 134,
+          "drive": 10,
+          "continue": 23
+        }
+      },
+      "effect": {
+        "up": 3,
+        "down": 1,
+        "same": 236,
+        "changed": 59,
+        "disagreements": 59,
+        "delta": 0.008333333333333333
+      },
+      "ci": [
+        -0.008333333333333333,
+        0.025
+      ]
+    },
+    {
+      "id": "neon_four_bells_standard",
+      "rival": "neural-v2",
+      "old": {
+        "games": 240,
+        "wdl": [
+          120,
+          0,
+          120
+        ],
+        "score": 0.5,
+        "seats": [
+          0.6166666666666667,
+          0.38333333333333336
+        ],
+        "orders": 3348,
+        "transfers": 0,
+        "losses": 6561,
+        "tactics": {
+          "spread": 1142,
+          "near": 475,
+          "combine": 159,
+          "continue": 54,
+          "drive": 13
+        }
+      },
+      "new": {
+        "games": 240,
+        "wdl": [
+          118,
+          0,
+          122
+        ],
+        "score": 0.49166666666666664,
+        "seats": [
+          0.6,
+          0.38333333333333336
+        ],
+        "orders": 3343,
+        "transfers": 0,
+        "losses": 6574,
+        "tactics": {
+          "spread": 1094,
+          "near": 534,
+          "combine": 171,
+          "continue": 29,
+          "drive": 13
+        }
+      },
+      "effect": {
+        "up": 1,
+        "down": 3,
+        "same": 236,
+        "changed": 73,
+        "disagreements": 73,
+        "delta": -0.008333333333333333
+      },
+      "ci": [
+        -0.025,
+        0.008333333333333333
+      ]
+    }
+  ],
+  "aggregate": {
+    "up": 18,
+    "down": 23,
+    "same": 1399,
+    "changed": 521,
+    "disagreements": 521,
+    "delta": -0.003472222222222222,
+    "ci": [
+      -0.011805555555555555,
+      0.005555555555555556
+    ]
+  }
+}

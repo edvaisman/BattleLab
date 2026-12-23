@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "rows": 480,
+      "file": "released-1.jsonl.gz",
+      "sha256": "cac2bca5039041ae9c421716d0efecfd403d21a1f8e95084319aff59b43c53b7"
+    },
+    {
+      "rows": 480,
+      "file": "released-2.jsonl.gz",
+      "sha256": "dc960f8c918289fe8121d087285ca3bc2a514f1a0b3607b427eaf878a915d0ac"
+    },
+    {
+      "rows": 480,
+      "file": "released-3.jsonl.gz",
+      "sha256": "e967acf270b99c7f3f5ddaf5b7be6fb408ee8c322d95849645e381a3bd354980"
+    }
+  ],
+  "weights": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+  "commander": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd"
+}

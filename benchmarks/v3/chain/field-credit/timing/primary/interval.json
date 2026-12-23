@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "rows": 480,
+      "file": "interval-1.jsonl.gz",
+      "sha256": "94db82f3f0418dc4875a741354ef938886b36f3a1093d18dadf075fdb5e900b8"
+    },
+    {
+      "rows": 480,
+      "file": "interval-2.jsonl.gz",
+      "sha256": "6492e101ba049cdfed7b20fa8e29f7cb5e3e4d2a3becab8df1ee5a047ed5c2fa"
+    },
+    {
+      "rows": 480,
+      "file": "interval-3.jsonl.gz",
+      "sha256": "9cd560e3bc5c64a069ecc6572f8adf2cd77bfc509a2b3f39238254baea82807d"
+    }
+  ],
+  "weights": "e09a8f1d09ae33c93f36a62abcf0db2562469ab1543d6ad35b1e41a0cf624869",
+  "commander": "e09a8f1d09ae33c93f36a62abcf0db2562469ab1543d6ad35b1e41a0cf624869"
+}

@@ -1,5 +1,63 @@
 # BattleLab handover
 
+### 23 December · A repeat can matter even after 25 seconds
+
+[4,096 endings](benchmarks/v3/chain/field-credit/timing/repeat/README.md) reproduced the planned controls on the update-100 decision pair. On Four Bells, skipping the first repeat of Press gained 11 wins in 512 starts. The 95% interval crossed zero. The net result was +16 against scripted play and −5 against the current neural rival. Two opposite outcomes without new dispatches suggest measuring whether the existing objective position is productive before changing the plan. Keep the released policies unchanged.
+
+### 23 December · Separate policy sizes and clocks
+
+[The repeated study](benchmarks/v3/chain/field-credit/scale-study/README.md) uses the actual two-level game learner with the three widths from Neon's imitation work. The initial clock controls matched across 48 games. The previous rollout matched the study's small adapter on eight separate games. All four scheduled arms have now passed their first update in block zero. The five full blocks, independent index pin, held-out native and shared-General games and unseen layouts remain outstanding. Keep weights and the width adapter out of the browser.
+
+### 23 December · Repeated self-play at three widths
+
+The [self-play size test](benchmarks/v3/chain/field-credit/scale-study/plan.md) fixes five matched training blocks, a timing control, 96,000 training games and 28,320 separate evaluation games. Neon's policy sizes are the link to the earlier imitation work. We will test commanders under their own General and the released one. No production changes.
+
+## Full-trajectory General adviser · 23 December 2026
+
+[Method, safeguards and reproduction](benchmarks/v3/chain/field-credit/general/README.md). Implemented the recurrent General size comparison, full-menu branches, paired game controls, clean-room TypeScript inference and a separate sealed score. Every width and control trained in the plumbing pilot on 12 unrelated examples. These examples establish compatibility only. Training, selection and evaluation have separate schedules. Do not touch the owner game or supervised model selection during collection.
+
+## Reward timing at both levels · 23 December 2026
+
+[7,200 matched games](benchmarks/v3/chain/field-credit/timing/README.md). One new pair trained from scratch with correct reward boundaries scored 51.08% against the same opponents as 54.72% with the older rule. Crossed teams point to the General's near-constant Press on Four Bells as a candidate for a direct test. Retain the released pair and the corrected training boundary.
+
+## Learned General forecasts · 23 December 2026
+
+[Prospective comparison](benchmarks/v3/chain/field-credit/general/plan.md). Teach a recurrent General from its own observations and past orders, then measure actual commander execution, opposing replies and official endings. Use widths 64, 224 and 576 with controls. Keep separate from the mission forecaster, partner tests and historical reproduction. The [repeat intervention](tools/command-chain/repeat/study.py) is collecting the independent Four Bells cases and two transfer maps.
+
+## The General's repeated Press · 23 December 2026
+
+[Run four ways from the same decision](benchmarks/v3/chain/field-credit/timing/repeat/plan.md) before inferring why the fresh pair orders so much more work on Four Bells. Both neural levels and the rival stay frozen. This experiment has its own seeds starting at 59,000,000.
+
+## Original simulation recovered · 23 December 2026
+
+Use [this procedure](benchmarks/v3/chain/field-credit/timing/historical/README.md) to reproduce the selected pair. Today's engine changed 32 endings and three winners in the original first batch. The 148bf00 pilot reproduced all 48 matches and the exact first optimizer output. A separate passive recorder then verified both reward clocks. Check the first 100 archived records and live export before drawing any conclusions from the role swaps. Leave both training studies separate.
+
+## Exact reward comparison · 23 December 2026
+
+[Reconstruct the released pair](benchmarks/v3/chain/field-credit/timing/historical/plan.md) on the first 4,800 games of its archived training run. Verify the raw and exported control weights before testing the corrected pair. Keep the primary timing test on fresh training worlds separate.
+
+## Market District follow-up · 23 December 2026
+
+[One early commander substitution](benchmarks/v3/chain/field-credit/forecast/README.md#what-the-first-change-cost-on-market-district) explains nine of eleven net losses and 2,429 of 2,498 extra casualties against Fair. The first fresh seed gives examples in both directions. Keep the selected forecast out of ordinary play.
+
+## Tested first orders · 23 December 2026
+
+[Every legal alternative](benchmarks/v3/chain/field-credit/opening/README.md#results-on-768-fresh-seeds) at the first commander disagreement was played to the end. Pairing beat the script 197 to 139 wins against Fair on Salt Plain in 256 starts. The earlier advantage for the script on North Market did not reproduce. Retain both seats in future tests. On that field, the scripted change gained control time yet cost wins. Keep these results separate from forecast fitting.
+
+## New commander comparisons · 23 December 2026
+
+[The first forecast lost eleven net games](benchmarks/v3/chain/field-credit/forecast/README.md#transfer-to-six-other-matchups) in 96 Market District starts. Its first change was always Sweep to Combine. Keep the estimator offline.
+
+The [12,160-game comparison](benchmarks/v3/chain/field-credit/training-balance/README.md#fresh-games) found a −0.70 percentage point difference for varying seats and opponents during practice under decision-timed rewards. The interval includes gains and losses. Keep the current pair.
+
+The [disputed order experiment](benchmarks/v3/chain/field-credit/opening/README.md) tests Gemini Neon's small-field findings under three rivals. It replays every legal choice for one commander. The [formation forecast](benchmarks/v3/chain/field-credit/missions/plan.md) must be frozen independently before scoring those choices. No change to ordinary play.
+
+## Field commander training · 22 December 2026
+
+[Read the matched experiment](benchmarks/v3/chain/field-credit/README.md) and the [two decisions with opposite effects](benchmarks/v3/chain/field-credit/dev/examples.json). Only the commander’s last two layers changed. The candidate won 767 of 1,440 new games against 772 for the existing pair. The current trained commander scored 10.42 percentage points above a scripted commander under the same General. Most of that advantage comes from Salt Plain. Keep the released team in play.
+
+The [Ridge retest](benchmarks/v3/chain/field-credit/confirmation/plan.md) is a separately specified follow-up. The [timing comparison](benchmarks/v3/chain/field-credit/timing/plan.md) retrains both levels and keeps the original interval calculation available as a control. The [duty study](benchmarks/v3/chain/field-credit/duty/report.json) changes one General decision and measures the physical response. All three run outside the game. No weight promotion or changes to the live engine or saves.
+
 ## Deploy together and compare archer orders · 22 December 2026
 
 [Open setup](https://battlelab-v3-playtest.edvaisman.chatgpt.site/?setup). Select **Deploy** and **Multi-select**. Pick friendly formations on the map or in the list, drag or rotate them together, then apply. The live map and **Inspect** show what an archer commander ordered, what the troops did, how many arrows remain and how many people are inside the objective.

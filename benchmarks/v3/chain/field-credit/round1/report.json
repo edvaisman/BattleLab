@@ -1,0 +1,381 @@
+{
+  "train": 1301,
+  "validation": 250,
+  "history": [
+    {
+      "epoch": 0,
+      "train": 0.01172440537544274,
+      "validation": 0.0015977068190812784,
+      "kl": 0.0,
+      "changed": 0,
+      "greedy_advantage": 0.0
+    },
+    {
+      "epoch": 1,
+      "train": 0.015382050170757146,
+      "validation": 0.003336716127532292,
+      "kl": 0.030327802335424807,
+      "changed": 25,
+      "greedy_advantage": 0.0045493750000000005
+    },
+    {
+      "epoch": 2,
+      "train": 0.01734736277684179,
+      "validation": 0.0030072767934502965,
+      "kl": 0.053456265968803235,
+      "changed": 33,
+      "greedy_advantage": 0.00589729166666667
+    },
+    {
+      "epoch": 3,
+      "train": 0.01886535684705112,
+      "validation": 0.0024554050012022552,
+      "kl": 0.06716938295056428,
+      "changed": 45,
+      "greedy_advantage": 0.0008246875000000032
+    },
+    {
+      "epoch": 4,
+      "train": 0.020586414161612658,
+      "validation": 0.0011523654309752458,
+      "kl": 0.08330340492864173,
+      "changed": 44,
+      "greedy_advantage": 0.0013558333333333365
+    },
+    {
+      "epoch": 5,
+      "train": 0.022234490216824495,
+      "validation": 0.0005173703431938864,
+      "kl": 0.12286966942326152,
+      "changed": 54,
+      "greedy_advantage": 0.0016159375000000056
+    },
+    {
+      "epoch": 6,
+      "train": 0.023235352510816067,
+      "validation": 0.0005249576392043069,
+      "kl": 0.14419810407775407,
+      "changed": 55,
+      "greedy_advantage": 0.0012594791666666713
+    },
+    {
+      "epoch": 7,
+      "train": 0.024388210560148983,
+      "validation": -0.00022137562394997933,
+      "kl": 0.1623758783273298,
+      "changed": 60,
+      "greedy_advantage": 0.006382812500000002
+    },
+    {
+      "epoch": 8,
+      "train": 0.025306591657494368,
+      "validation": -0.0011145505411262508,
+      "kl": 0.18332588201579933,
+      "changed": 58,
+      "greedy_advantage": 0.006788750000000004
+    },
+    {
+      "epoch": 9,
+      "train": 0.02616715970449674,
+      "validation": -0.0012467620375602628,
+      "kl": 0.19911483697416077,
+      "changed": 61,
+      "greedy_advantage": 0.00675041666666667
+    },
+    {
+      "epoch": 10,
+      "train": 0.026757481148352337,
+      "validation": -2.9396331199359694e-05,
+      "kl": 0.2173571353043281,
+      "changed": 66,
+      "greedy_advantage": 0.006100520833333336
+    },
+    {
+      "epoch": 11,
+      "train": 0.027686887972097597,
+      "validation": -0.001376286820115165,
+      "kl": 0.2499558526294976,
+      "changed": 66,
+      "greedy_advantage": 0.00624104166666667
+    },
+    {
+      "epoch": 12,
+      "train": 0.028584167610219573,
+      "validation": -0.0010660468657419711,
+      "kl": 0.2625108571369449,
+      "changed": 66,
+      "greedy_advantage": 0.006158958333333337
+    },
+    {
+      "epoch": 13,
+      "train": 0.029199759988420188,
+      "validation": -0.00015872078964910318,
+      "kl": 0.26214401765110457,
+      "changed": 67,
+      "greedy_advantage": 0.006706250000000002
+    },
+    {
+      "epoch": 14,
+      "train": 0.029944625474114698,
+      "validation": -0.0009271213450011653,
+      "kl": 0.26256828903304247,
+      "changed": 65,
+      "greedy_advantage": 0.006430312500000003
+    },
+    {
+      "epoch": 15,
+      "train": 0.030388976631666075,
+      "validation": 0.0002651917029043256,
+      "kl": 0.26454336996562744,
+      "changed": 68,
+      "greedy_advantage": 0.006706250000000002
+    },
+    {
+      "epoch": 16,
+      "train": 0.031119332398991676,
+      "validation": -0.0006017285832945145,
+      "kl": 0.2813365002489206,
+      "changed": 68,
+      "greedy_advantage": 0.006706250000000002
+    },
+    {
+      "epoch": 17,
+      "train": 0.03167535772393711,
+      "validation": -0.0005562151323578906,
+      "kl": 0.2816655819278333,
+      "changed": 66,
+      "greedy_advantage": 0.0067646875000000025
+    },
+    {
+      "epoch": 18,
+      "train": 0.032294144978945005,
+      "validation": 0.00025576840396848244,
+      "kl": 0.29524748630990094,
+      "changed": 69,
+      "greedy_advantage": 0.006833333333333335
+    },
+    {
+      "epoch": 19,
+      "train": 0.032845137643262176,
+      "validation": 4.1350005375334396e-05,
+      "kl": 0.3068692583110232,
+      "changed": 69,
+      "greedy_advantage": 0.0067883333333333355
+    },
+    {
+      "epoch": 20,
+      "train": 0.033240863147317674,
+      "validation": -0.0001967185579771731,
+      "kl": 0.2991352203970231,
+      "changed": 67,
+      "greedy_advantage": 0.006846770833333336
+    },
+    {
+      "epoch": 21,
+      "train": 0.03373105724062385,
+      "validation": 0.0007200056327004285,
+      "kl": 0.3047746052299491,
+      "changed": 68,
+      "greedy_advantage": 0.0067883333333333355
+    },
+    {
+      "epoch": 22,
+      "train": 0.03423545401081626,
+      "validation": 0.00029485628257188725,
+      "kl": 0.3239303467116258,
+      "changed": 70,
+      "greedy_advantage": 0.0067883333333333355
+    },
+    {
+      "epoch": 23,
+      "train": 0.03465055877534204,
+      "validation": 0.0008195743056136368,
+      "kl": 0.32397174932415057,
+      "changed": 70,
+      "greedy_advantage": 0.0067883333333333355
+    },
+    {
+      "epoch": 24,
+      "train": 0.03499776686480177,
+      "validation": 0.001397242164551517,
+      "kl": 0.32872865360030085,
+      "changed": 69,
+      "greedy_advantage": 0.006833333333333335
+    }
+  ],
+  "selected": {
+    "epoch": 1,
+    "train": 0.015382050170757146,
+    "validation": 0.003336716127532292,
+    "kl": 0.030327802335424807,
+    "changed": 25,
+    "greedy_advantage": 0.0045493750000000005
+  },
+  "seed": 372,
+  "ledger": [
+    {
+      "round": 1,
+      "source": "2c6ea1df59ce1f4fe5e8bdd0042277c5872f47d100d0181f336f881376d912fd",
+      "data": "f6840e61c1a7df204b4e80342d41310dd92fd7692810c16c7cf303f87f5269bb",
+      "parity": {
+        "decisions": 1551,
+        "scores": 4657,
+        "states": 37224,
+        "seats": [
+          766,
+          785
+        ],
+        "repeated": 1240,
+        "ties": 0,
+        "before_rounding": {
+          "score_error": 4.615637722915622e-06,
+          "state_error": 4.99982503732177e-07,
+          "different_picks": 0
+        },
+        "exact_after_rounding": true
+      },
+      "counts": {
+        "total": {
+          "starts": 1776,
+          "finishes": 6433,
+          "null_repeats": 1551,
+          "alternatives": 3106,
+          "menus_with_reversal": 296,
+          "changed_orders": 3106,
+          "changed_motion": 2041,
+          "better_result": 231,
+          "worse_result": 236,
+          "ineligible": 225
+        },
+        "neon_north_market_peer_40v40": {
+          "starts": 576,
+          "finishes": 1935,
+          "null_repeats": 486,
+          "alternatives": 873,
+          "menus_with_reversal": 80,
+          "changed_orders": 873,
+          "changed_motion": 596,
+          "better_result": 58,
+          "worse_result": 76,
+          "ineligible": 90
+        },
+        "self": {
+          "starts": 576,
+          "finishes": 2046,
+          "null_repeats": 492,
+          "alternatives": 978,
+          "menus_with_reversal": 91,
+          "changed_orders": 978,
+          "changed_motion": 590,
+          "better_result": 63,
+          "worse_result": 74,
+          "ineligible": 84
+        },
+        "command-rules": {
+          "starts": 576,
+          "finishes": 2097,
+          "null_repeats": 517,
+          "alternatives": 1004,
+          "menus_with_reversal": 87,
+          "changed_orders": 1004,
+          "changed_motion": 676,
+          "better_result": 67,
+          "worse_result": 70,
+          "ineligible": 59
+        },
+        "fair": {
+          "starts": 608,
+          "finishes": 2212,
+          "null_repeats": 526,
+          "alternatives": 1078,
+          "menus_with_reversal": 107,
+          "changed_orders": 1078,
+          "changed_motion": 732,
+          "better_result": 89,
+          "worse_result": 84,
+          "ineligible": 82
+        },
+        "neon_salt_plain_standard": {
+          "starts": 576,
+          "finishes": 2126,
+          "ineligible": 83,
+          "null_repeats": 493,
+          "alternatives": 1057,
+          "menus_with_reversal": 113,
+          "changed_orders": 1057,
+          "changed_motion": 872,
+          "better_result": 99,
+          "worse_result": 85
+        },
+        "neon_four_bells_standard": {
+          "starts": 576,
+          "finishes": 2130,
+          "null_repeats": 524,
+          "alternatives": 1030,
+          "menus_with_reversal": 74,
+          "changed_orders": 1030,
+          "changed_motion": 438,
+          "better_result": 50,
+          "worse_result": 45,
+          "ineligible": 52
+        },
+        "v3_district": {
+          "starts": 32,
+          "finishes": 164,
+          "null_repeats": 32,
+          "alternatives": 100,
+          "menus_with_reversal": 18,
+          "changed_orders": 100,
+          "changed_motion": 92,
+          "better_result": 12,
+          "worse_result": 22
+        },
+        "v3_contested_ridge": {
+          "starts": 8,
+          "finishes": 36,
+          "null_repeats": 8,
+          "alternatives": 20,
+          "menus_with_reversal": 5,
+          "changed_orders": 20,
+          "changed_motion": 20,
+          "better_result": 5,
+          "worse_result": 3
+        },
+        "daring-v1": {
+          "starts": 8,
+          "finishes": 36,
+          "null_repeats": 8,
+          "alternatives": 20,
+          "menus_with_reversal": 5,
+          "changed_orders": 20,
+          "changed_motion": 20,
+          "better_result": 5,
+          "worse_result": 3
+        },
+        "v4_wooded_valley": {
+          "starts": 8,
+          "finishes": 42,
+          "null_repeats": 8,
+          "alternatives": 26,
+          "menus_with_reversal": 6,
+          "changed_orders": 26,
+          "changed_motion": 23,
+          "better_result": 7,
+          "worse_result": 5
+        },
+        "balanced-v1": {
+          "starts": 8,
+          "finishes": 42,
+          "null_repeats": 8,
+          "alternatives": 26,
+          "menus_with_reversal": 6,
+          "changed_orders": 26,
+          "changed_motion": 23,
+          "better_result": 7,
+          "worse_result": 5
+        }
+      }
+    }
+  ],
+  "output": "a1cb4a75a7ea723b7b69d8d0cd7c094bb5e75184ac2554f2ca6960e5fe2c80d8"
+}

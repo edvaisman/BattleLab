@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "rows": 480,
+      "file": "switchGeneral-1.jsonl.gz",
+      "sha256": "132963e16a7dc23869965c1ee05e6c3a43d92b285a20d97dbca07f17046942fc"
+    },
+    {
+      "rows": 480,
+      "file": "switchGeneral-2.jsonl.gz",
+      "sha256": "2b147953c5a0d44ebb66fe521f7282259612b85488b10ad94ca7098e5b834b7c"
+    },
+    {
+      "rows": 480,
+      "file": "switchGeneral-3.jsonl.gz",
+      "sha256": "f6ecf6ed6d9759213b062950359133de56126afe1d25badf7efe039cd764cfd5"
+    }
+  ],
+  "weights": "49c8aeb753d9cdc2ca73db8607b5e39d23c6da781d5599673425e21d3bf72f1c",
+  "commander": "e09a8f1d09ae33c93f36a62abcf0db2562469ab1543d6ad35b1e41a0cf624869"
+}
