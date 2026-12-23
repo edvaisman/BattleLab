@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## The General's repeated Press · 23 December 2026
+
+[Run four ways from the same decision](benchmarks/v3/chain/field-credit/timing/repeat/plan.md) before inferring why the fresh pair orders so much more work on Four Bells. Both neural levels and the rival stay frozen. This experiment has its own seeds starting at 59,000,000.
+
 ## Original simulation recovered · 23 December 2026
 
 Use [this procedure](benchmarks/v3/chain/field-credit/timing/historical/README.md) to reproduce the selected pair. Today's engine changed 32 endings and three winners in the original first batch. The 148bf00 pilot reproduced all 48 matches and the exact first optimizer output. A separate passive recorder then verified both reward clocks. Check the first 100 archived records and live export before drawing any conclusions from the role swaps. Leave both training studies separate.

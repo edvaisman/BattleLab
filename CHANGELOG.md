@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Registered an offline test of the first repeated General advance and two alternative orders. The live policies stay unchanged.
+
 - Verified the first 48 historical training games on their original engine. Added the archived ledger, checks for changed inputs and a separate four-team evaluation schedule.
 
 - Added an independent reconstruction of the selected self-play run, with pinned intermediate checks and a test of corrected reward timing on the original training scenarios.
