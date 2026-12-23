@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+* Added the offline [two-level size experiment](benchmarks/v3/chain/field-credit/scale-study/README.md), including independent memory per command, checked restart, replay controls and paired comparisons across training starts and battle worlds.
+
 * Fixed the [comparison of three recurrent policy sizes](benchmarks/v3/chain/field-credit/scale-study/plan.md) before training both levels in self-play. Each map receives both forced and free openings.
 
 - Added an offline recurrent General adviser with 57,416 to 3,170,888 parameters, a separate inference implementation, matched option replays, memory controls and outcome verification.

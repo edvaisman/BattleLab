@@ -1,5 +1,9 @@
 # BattleLab handover
 
+### 23 December · Separate policy sizes and clocks
+
+[The repeated study](benchmarks/v3/chain/field-credit/scale-study/README.md) uses the actual two-level game learner with the three widths from Neon's imitation work. The initial clock controls matched across 48 games. The previous rollout matched the study's small adapter on eight separate games. All four scheduled arms have now passed their first update in block zero. The five full blocks, independent index pin, held-out native and shared-General games and unseen layouts remain outstanding. Keep weights and the width adapter out of the browser.
+
 ### 23 December · Repeated self-play at three widths
 
 The [self-play size test](benchmarks/v3/chain/field-credit/scale-study/plan.md) fixes five matched training blocks, a timing control, 96,000 training games and 28,320 separate evaluation games. Neon's policy sizes are the link to the earlier imitation work. We will test commanders under their own General and the released one. No production changes.

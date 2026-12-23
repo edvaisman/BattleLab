@@ -11,12 +11,13 @@ import { TeamCredit } from './feedback.js';
 import { handoff } from './duel.js';
 import { scripted, type Council } from '../../packages/simulation-core/src/v3/chain/review.js';
 import { observe } from '../../packages/simulation-core/src/v3/chain/features.js';
-import {
-  initial,
-  infer,
-  parseBundle,
-  type Bundle,
-} from '../../packages/simulation-core/src/v3/chain/network.js';
+import * as released from '../../packages/simulation-core/src/v3/chain/network.js';
+import { actor } from './scale_study/actor.js';
+
+type Bundle = released.Bundle;
+const argv = process.argv.slice(2);
+assert(!argv.length || (argv.length === 2 && argv[0] === '--scale'));
+const { initial, infer, parseBundle } = argv.length ? actor(argv[1]) : released;
 
 interface Transition {
   tick: number;
