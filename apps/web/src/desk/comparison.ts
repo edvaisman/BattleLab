@@ -1,6 +1,7 @@
 /** Worker-private evidence. The only way out is through close() at an
  * official ending. Neither the policies nor a restored live turn can see it. */
 import { differences, type Consultation } from './reconsider.js';
+import type { Chronicle } from './memory.js';
 import type { Picks } from './plans.js';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 import { check, type Setup } from './rules.js';
@@ -55,6 +56,7 @@ export type Complete = {
   movie: Replay;
   samples: Sample[];
   consultations: Map<number, Consultation>;
+  history?: Chronicle;
   choices: Picks;
 };
 

@@ -1,0 +1,1442 @@
+{
+  "setup": {
+    "field": "v4_wooded_valley",
+    "side": 1,
+    "start": 720,
+    "seed": 19010002,
+    "rival": "balanced-v1"
+  },
+  "job": {
+    "order": 820,
+    "focus": 0,
+    "tick": 1920,
+    "slot": 0,
+    "unit": 13,
+    "replace": "spread"
+  },
+  "movement": null,
+  "people": null,
+  "control": null,
+  "reply": null,
+  "own": null,
+  "original": {
+    "replace": false,
+    "prefix": "78f8e3a403e22f29",
+    "vote": {
+      "tick": 1920,
+      "prior": "303ee7e4a62ee13f",
+      "vote": 0,
+      "empty": 1
+    },
+    "initial": [
+      {
+        "id": "continue",
+        "focus": -1,
+        "accepted": []
+      },
+      {
+        "id": "protect",
+        "focus": 0,
+        "accepted": [
+          {
+            "unit": 13,
+            "slot": 0,
+            "method": "cover",
+            "task": "support",
+            "partner": -1,
+            "x": -32.53333333333334,
+            "z": -48.64
+          }
+        ]
+      }
+    ],
+    "reassigned": 2320,
+    "until": 400,
+    "travel": 13.967,
+    "nearest": 22.76,
+    "inside": 55486,
+    "marks": [
+      {
+        "tick": 1919,
+        "at": 1520,
+        "x": -38.164,
+        "z": -26.576,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -28.16
+        ],
+        "distance": 5.849,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 148,
+        "alive": 148,
+        "routing": false,
+        "action": {
+          "spent": 1286,
+          "blocks": 0,
+          "contacts": 11,
+          "taken": 268.934558370839,
+          "damage": 17298.017093971466,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          914,
+          0
+        ]
+      },
+      {
+        "tick": 1920,
+        "at": 1920,
+        "x": -38.172,
+        "z": -26.589,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 22.76,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 148,
+        "alive": 148,
+        "routing": false,
+        "action": {
+          "spent": 1287,
+          "blocks": 0,
+          "contacts": 11,
+          "taken": 268.934558370839,
+          "damage": 17377.315237029452,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          915,
+          0
+        ]
+      },
+      {
+        "tick": 1925,
+        "at": 1920,
+        "x": -38.104,
+        "z": -26.425,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 22.903,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 148,
+        "alive": 148,
+        "routing": false,
+        "action": {
+          "spent": 1293,
+          "blocks": 0,
+          "contacts": 15,
+          "taken": 367.18283611795175,
+          "damage": 17754.80611653515,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          920,
+          0
+        ]
+      },
+      {
+        "tick": 1945,
+        "at": 1920,
+        "x": -37.504,
+        "z": -24.388,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 24.756,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 148,
+        "alive": 148,
+        "routing": false,
+        "action": {
+          "spent": 1300,
+          "blocks": 0,
+          "contacts": 16,
+          "taken": 391.1402179883874,
+          "damage": 18311.709576966117,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          940,
+          0
+        ]
+      },
+      {
+        "tick": 2020,
+        "at": 1920,
+        "x": -37.896,
+        "z": -25.038,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 24.203,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 144,
+        "alive": 144,
+        "routing": false,
+        "action": {
+          "spent": 1480,
+          "blocks": 0,
+          "contacts": 31,
+          "taken": 758.2374556168265,
+          "damage": 20717.60042127869,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          1015,
+          0
+        ]
+      },
+      {
+        "tick": 2120,
+        "at": 1920,
+        "x": -37.008,
+        "z": -21.938,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 27.074,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 138,
+        "alive": 138,
+        "routing": false,
+        "action": {
+          "spent": 1663,
+          "blocks": 0,
+          "contacts": 66,
+          "taken": 1603.2375368864639,
+          "damage": 24151.89021753077,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          1115,
+          0
+        ]
+      },
+      {
+        "tick": 2220,
+        "at": 1920,
+        "x": -37.107,
+        "z": -22.571,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 26.467,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 133,
+        "alive": 133,
+        "routing": false,
+        "action": {
+          "spent": 1838,
+          "blocks": 0,
+          "contacts": 87,
+          "taken": 2076.1654895284896,
+          "damage": 27659.362610933043,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          1215,
+          0
+        ]
+      },
+      {
+        "tick": 2319,
+        "at": 1920,
+        "x": -36.97,
+        "z": -21.189,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 27.808,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 1959,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 29350.91840793726,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2320,
+        "at": 2320,
+        "x": -36.942,
+        "z": -21.058,
+        "task": "support",
+        "method": "cover",
+        "partner": 10,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 27.932,
+        "intent": "join",
+        "why": "Keep a working gap behind Indigo Left Spears",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 1967,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 29369.451475400085,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2420,
+        "at": 2320,
+        "x": -38.478,
+        "z": -25.975,
+        "task": "support",
+        "method": "cover",
+        "partner": 10,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 23.432,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2074,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 30933.536597098784,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 266
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2520,
+        "at": 2320,
+        "x": -38.722,
+        "z": -22.101,
+        "task": "support",
+        "method": "cover",
+        "partner": 10,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 27.251,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2169,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 32258.278366559913,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 281
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2620,
+        "at": 2320,
+        "x": -37.433,
+        "z": -21.039,
+        "task": "support",
+        "method": "cover",
+        "partner": 10,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 28.032,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2237,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 33140.96242854621,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 281
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2720,
+        "at": 2720,
+        "x": -35.004,
+        "z": -22.248,
+        "task": "support",
+        "method": "cover",
+        "partner": 10,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 26.436,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2277,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 33746.993733103634,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 299
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2820,
+        "at": 2720,
+        "x": -34.137,
+        "z": -21.321,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 27.327,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2297,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 34160.224975687495,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 312
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2920,
+        "at": 2720,
+        "x": -34.155,
+        "z": -21.339,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 27.309,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2304,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 34345.78821546808,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 312
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 3020,
+        "at": 2720,
+        "x": -33.987,
+        "z": -27.475,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 21.17,
+        "intent": "join",
+        "why": "Stock exhausted · clear space for the active group",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2305,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 34362.05691576205,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 312
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 3120,
+        "at": 3120,
+        "x": -33.728,
+        "z": -39.323,
+        "task": "secure",
+        "method": "anchor",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -32
+        ],
+        "distance": 7.42,
+        "intent": "join",
+        "why": "Stock exhausted · clear space for the active group",
+        "inside": 130,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2305,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 34362.05691576205,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 312
+        },
+        "control": [
+          1256,
+          98
+        ]
+      }
+    ],
+    "intervals": [
+      {
+        "tick": 1920,
+        "end": 2319,
+        "at": 1920,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position"
+      },
+      {
+        "tick": 2320,
+        "end": 2363,
+        "at": 2320,
+        "intent": "join",
+        "why": "Keep a working gap behind Indigo Left Spears"
+      },
+      {
+        "tick": 2364,
+        "end": 2443,
+        "at": 2320,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears"
+      },
+      {
+        "tick": 2444,
+        "end": 2483,
+        "at": 2320,
+        "intent": "join",
+        "why": "Keep a working gap behind Indigo Left Spears"
+      },
+      {
+        "tick": 2484,
+        "end": 2719,
+        "at": 2320,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears"
+      },
+      {
+        "tick": 2720,
+        "end": 2811,
+        "at": 2720,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears"
+      },
+      {
+        "tick": 2812,
+        "end": 2963,
+        "at": 2720,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position"
+      },
+      {
+        "tick": 2964,
+        "end": 3119,
+        "at": 2720,
+        "intent": "join",
+        "why": "Stock exhausted · clear space for the active group"
+      },
+      {
+        "tick": 3120,
+        "end": 3120,
+        "at": 3120,
+        "intent": "join",
+        "why": "Stock exhausted · clear space for the active group"
+      }
+    ],
+    "ending": {
+      "tick": 7206,
+      "reason": "control-target",
+      "winner": 0,
+      "own": 2313,
+      "other": 2400,
+      "withdrawn": 0,
+      "otherWithdrawn": 21,
+      "losses": 973,
+      "otherLosses": 870
+    }
+  },
+  "alternative": {
+    "replace": true,
+    "prefix": "78f8e3a403e22f29",
+    "vote": {
+      "tick": 1920,
+      "prior": "303ee7e4a62ee13f",
+      "vote": 0,
+      "empty": 1
+    },
+    "initial": [
+      {
+        "id": "continue",
+        "focus": -1,
+        "accepted": []
+      },
+      {
+        "id": "protect",
+        "focus": 0,
+        "accepted": [
+          {
+            "unit": 13,
+            "slot": 0,
+            "method": "cover",
+            "task": "support",
+            "partner": -1,
+            "x": -33.49333333333334,
+            "z": -48.64
+          }
+        ]
+      }
+    ],
+    "reassigned": 2320,
+    "until": 400,
+    "travel": 13.967,
+    "nearest": 22.542,
+    "inside": 55486,
+    "marks": [
+      {
+        "tick": 1919,
+        "at": 1520,
+        "x": -38.164,
+        "z": -26.576,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -28.16
+        ],
+        "distance": 5.849,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 148,
+        "alive": 148,
+        "routing": false,
+        "action": {
+          "spent": 1286,
+          "blocks": 0,
+          "contacts": 11,
+          "taken": 268.934558370839,
+          "damage": 17298.017093971466,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          914,
+          0
+        ]
+      },
+      {
+        "tick": 1920,
+        "at": 1920,
+        "x": -38.172,
+        "z": -26.589,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 22.542,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 148,
+        "alive": 148,
+        "routing": false,
+        "action": {
+          "spent": 1287,
+          "blocks": 0,
+          "contacts": 11,
+          "taken": 268.934558370839,
+          "damage": 17377.315237029452,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          915,
+          0
+        ]
+      },
+      {
+        "tick": 1925,
+        "at": 1920,
+        "x": -38.104,
+        "z": -26.425,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 22.688,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 148,
+        "alive": 148,
+        "routing": false,
+        "action": {
+          "spent": 1293,
+          "blocks": 0,
+          "contacts": 15,
+          "taken": 367.18283611795175,
+          "damage": 17754.80611653515,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          920,
+          0
+        ]
+      },
+      {
+        "tick": 1945,
+        "at": 1920,
+        "x": -37.504,
+        "z": -24.388,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 24.581,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 148,
+        "alive": 148,
+        "routing": false,
+        "action": {
+          "spent": 1300,
+          "blocks": 0,
+          "contacts": 16,
+          "taken": 391.1402179883874,
+          "damage": 18311.709576966117,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          940,
+          0
+        ]
+      },
+      {
+        "tick": 2020,
+        "at": 1920,
+        "x": -37.896,
+        "z": -25.038,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 24.009,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 144,
+        "alive": 144,
+        "routing": false,
+        "action": {
+          "spent": 1480,
+          "blocks": 0,
+          "contacts": 31,
+          "taken": 758.2374556168265,
+          "damage": 20717.60042127869,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          1015,
+          0
+        ]
+      },
+      {
+        "tick": 2120,
+        "at": 1920,
+        "x": -37.008,
+        "z": -21.938,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 26.932,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 138,
+        "alive": 138,
+        "routing": false,
+        "action": {
+          "spent": 1663,
+          "blocks": 0,
+          "contacts": 66,
+          "taken": 1603.2375368864639,
+          "damage": 24151.89021753077,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          1115,
+          0
+        ]
+      },
+      {
+        "tick": 2220,
+        "at": 1920,
+        "x": -37.107,
+        "z": -22.571,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 26.318,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 133,
+        "alive": 133,
+        "routing": false,
+        "action": {
+          "spent": 1838,
+          "blocks": 0,
+          "contacts": 87,
+          "taken": 2076.1654895284896,
+          "damage": 27659.362610933043,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          1215,
+          0
+        ]
+      },
+      {
+        "tick": 2319,
+        "at": 1920,
+        "x": -36.97,
+        "z": -21.189,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 27.671,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 1959,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 29350.91840793726,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2320,
+        "at": 2320,
+        "x": -36.942,
+        "z": -21.058,
+        "task": "support",
+        "method": "cover",
+        "partner": 10,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 27.932,
+        "intent": "join",
+        "why": "Keep a working gap behind Indigo Left Spears",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 1967,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 29369.451475400085,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 265
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2420,
+        "at": 2320,
+        "x": -38.478,
+        "z": -25.975,
+        "task": "support",
+        "method": "cover",
+        "partner": 10,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 23.432,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2074,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 30933.536597098784,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 266
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2520,
+        "at": 2320,
+        "x": -38.722,
+        "z": -22.101,
+        "task": "support",
+        "method": "cover",
+        "partner": 10,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 27.251,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2169,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 32258.278366559913,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 281
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2620,
+        "at": 2320,
+        "x": -37.433,
+        "z": -21.039,
+        "task": "support",
+        "method": "cover",
+        "partner": 10,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -48.64
+        ],
+        "distance": 28.032,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2237,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 33140.96242854621,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 281
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2720,
+        "at": 2720,
+        "x": -35.004,
+        "z": -22.248,
+        "task": "support",
+        "method": "cover",
+        "partner": 10,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 26.436,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2277,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 33746.993733103634,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 299
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2820,
+        "at": 2720,
+        "x": -34.137,
+        "z": -21.321,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 27.327,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2297,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 34160.224975687495,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 312
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 2920,
+        "at": 2720,
+        "x": -34.155,
+        "z": -21.339,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 27.309,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2304,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 34345.78821546808,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 312
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 3020,
+        "at": 2720,
+        "x": -33.987,
+        "z": -27.475,
+        "task": "support",
+        "method": "cover",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -33.493,
+          -48.64
+        ],
+        "distance": 21.17,
+        "intent": "join",
+        "why": "Stock exhausted · clear space for the active group",
+        "inside": 132,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2305,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 34362.05691576205,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 312
+        },
+        "control": [
+          1256,
+          0
+        ]
+      },
+      {
+        "tick": 3120,
+        "at": 3120,
+        "x": -33.728,
+        "z": -39.323,
+        "task": "secure",
+        "method": "anchor",
+        "partner": -1,
+        "slot": 0,
+        "goal": [
+          -32.533,
+          -32
+        ],
+        "distance": 7.42,
+        "intent": "join",
+        "why": "Stock exhausted · clear space for the active group",
+        "inside": 130,
+        "alive": 132,
+        "routing": false,
+        "action": {
+          "spent": 2305,
+          "blocks": 0,
+          "contacts": 90,
+          "taken": 2151.8176634415336,
+          "damage": 34362.05691576205,
+          "deflected": 0,
+          "harrying": 0,
+          "braced": 0,
+          "supported": 312
+        },
+        "control": [
+          1256,
+          98
+        ]
+      }
+    ],
+    "intervals": [
+      {
+        "tick": 1920,
+        "end": 2319,
+        "at": 1920,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position"
+      },
+      {
+        "tick": 2320,
+        "end": 2363,
+        "at": 2320,
+        "intent": "join",
+        "why": "Keep a working gap behind Indigo Left Spears"
+      },
+      {
+        "tick": 2364,
+        "end": 2443,
+        "at": 2320,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears"
+      },
+      {
+        "tick": 2444,
+        "end": 2483,
+        "at": 2320,
+        "intent": "join",
+        "why": "Keep a working gap behind Indigo Left Spears"
+      },
+      {
+        "tick": 2484,
+        "end": 2719,
+        "at": 2320,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears"
+      },
+      {
+        "tick": 2720,
+        "end": 2811,
+        "at": 2720,
+        "intent": "relay",
+        "why": "Support the line beside Indigo Left Spears"
+      },
+      {
+        "tick": 2812,
+        "end": 2963,
+        "at": 2720,
+        "intent": "relay",
+        "why": "Use a clear line to an observed position"
+      },
+      {
+        "tick": 2964,
+        "end": 3119,
+        "at": 2720,
+        "intent": "join",
+        "why": "Stock exhausted · clear space for the active group"
+      },
+      {
+        "tick": 3120,
+        "end": 3120,
+        "at": 3120,
+        "intent": "join",
+        "why": "Stock exhausted · clear space for the active group"
+      }
+    ],
+    "ending": {
+      "tick": 7206,
+      "reason": "control-target",
+      "winner": 0,
+      "own": 2313,
+      "other": 2400,
+      "withdrawn": 0,
+      "otherWithdrawn": 21,
+      "losses": 973,
+      "otherLosses": 870
+    }
+  }
+}

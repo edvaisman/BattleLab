@@ -124,7 +124,7 @@ export function finalPanel(s: State) {
   if (s.trial && c) {
     return `<div class="brief results testing">
      <div class="top"><span class="kicker">Changed decision</span><span>${exact(s.trial.moment.tick)}</span></div>
-     <h2>Testing one reply</h2>
+     <h2>${s.trial.recall ? 'Testing one choice from memory' : 'Testing one reply'}</h2>
      <p class="decision-line">${description(s.trial)}</p>
      <p class="muted">Both battles start with ${title(m.directive, m.focus)} at ${exact(m.frames[0].tick)}. Only the choice at ${exact(s.trial.moment.tick)} was overridden.</p>
      <div class="attempts">${line(m, side, false, true)}${line(c.previous, side, true, true)}</div>
@@ -134,6 +134,7 @@ export function finalPanel(s: State) {
   }
   const changed = c ? r.losses - c.previous.result.losses : 0;
   const actions = `<div class="actions">${s.moments?.length ? '<button id="test-decision" type="button" class="gold" data-act="test-decision">Test a reply →</button>' : ''}
+ ${s.recollections?.length ? '<button type="button" id="test-memory" data-act="test-memory">What did memory change?</button>' : ''}
  <button type="button" ${s.moments?.length ? '' : 'class="gold"'} data-act="undo" id="another">Try another order</button>
  ${!m.auto && !c?.previous.auto ? '<button type="button" data-act="baseline" id="base">Compare with trained plan</button>' : ''}
  </div>`;

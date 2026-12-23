@@ -12,8 +12,19 @@ import { draft, recommendation, type Picks } from './plans.js';
 import { accepted, finish, follow, picture, review, type Debrief, type Ending } from './report.js';
 
 import { RecordGame, compare, type Comparison, type Replay, type Complete } from './comparison.js';
-import { confirm, investigate, selected, type Trial, type Selection, type Moment } from './reconsider.js';
+import {
+  confirm,
+  investigate,
+  selected,
+  memoryOrders,
+  memoryTrial,
+  type MemoryOrder,
+  type Trial,
+  type Selection,
+  type Moment,
+} from './reconsider.js';
 
+import { DecisionLog } from './memory.js';
 import { ActivityLog, type Matched } from './activity.js';
 import { Watch, inspectStanding, type Instruction, type Standing } from './standing.js';
 type Snapshot = ReturnType<BattleSimulation['captureSnapshot']>;
@@ -28,6 +39,7 @@ type Playback = {
   movie: Replay;
   comparison?: Comparison;
   moments?: Moment[];
+  recollections?: MemoryOrder[];
   trial?: Trial;
   standing?: Standing;
   activity?: Matched[];
@@ -58,6 +70,7 @@ export class Exercise {
   private readonly names: string[];
   private readonly types: string[];
   private record?: RecordGame;
+  private readonly decisions = new DecisionLog();
   private completed?: Playback;
   // Complete histories and pre-review inputs stay here. The main thread
   // only sees evidence for completed attempts, never a reusable board.
@@ -94,6 +107,7 @@ export class Exercise {
         const ours = b.v.side === this.setup.side;
         if (ours && this.capture) this.request ??= b;
         let vote = ours ? recommendation(args, this.active ?? auto).pick : enemy.pick(...args);
+        if (!this.fork && (ours || this.setup.rival === 'neural-v2')) this.decisions.add(args, vote);
         const standing = this.fork?.watch;
         if (standing && ours) {
           vote = standing.decide(b, slot, args[4], vote);
@@ -193,6 +207,7 @@ export class Exercise {
     check(version === this.version && !this.replaying && this.prior.length);
     const saved = this.prior.pop()!;
     this.w.restoreSnapshot(saved.before);
+    this.decisions.rewind(saved.board.v.tick);
     this.stop = saved;
     this.last = saved.previous;
     this.completed = undefined;
@@ -255,6 +270,7 @@ export class Exercise {
         const board: Board | undefined = this.request;
         if (board) {
           w.restoreSnapshot(before);
+          this.decisions.rewind(next);
           this.stop = { board, before, choices: new Map(), previous: this.last };
           return;
         }
@@ -309,8 +325,10 @@ export class Exercise {
     this.seek(advance === 'end' ? Infinity : view.tick + advance);
     if (w.winnerArmyId >= 0) {
       const complete = this.record.close(w, this.names, this.types, plan, this.last);
+      if (!this.fork) complete.history = this.decisions.snapshot();
       this.sources = { now: complete, then: from.attempt };
       this.completed = { movie: complete.movie };
+      if (!this.fork) this.completed.recollections = memoryOrders(complete, this.setup);
       if (from.attempt) {
         const comparison = compare(complete, from.attempt, this.setup.side);
         this.completed.comparison = comparison;
@@ -324,9 +342,12 @@ export class Exercise {
 
   // Reuse the exact pre-player review in a separate world. The player's
   // decision is repeated, then just one later vote may change.
-  testReply(version: number, pick: Selection) {
+  testReply(version: number, pick: Selection | { recollection: number }) {
     check(version === this.version && !this.replaying && this.completed && this.sources && this.prior.length);
-    const trial = selected(this.completed.moments, pick);
+    const trial =
+      'recollection' in pick
+        ? memoryTrial(this.sources.now, this.completed.recollections, this.setup.side, pick.recollection)
+        : selected(this.completed.moments, pick);
     const source = trial.moment.previous ? this.sources.then : this.sources.now;
     const point = this.prior.at(-1)!;
     check(
@@ -407,7 +428,7 @@ export type Command =
   | { type: 'plan'; version: number; slot: number; index: number }
   | { type: 'undo' | 'reset' | 'baseline' | 'return'; version: number }
   | { type: 'standing'; version: number; rule: Instruction }
-  | { type: 'test'; version: number; pick: Selection }
+  | { type: 'test'; version: number; pick: Selection | { recollection: number } }
   | { type: 'issue'; version: number; advance: Duration };
 export type Result =
   | { type: 'state'; state: State }

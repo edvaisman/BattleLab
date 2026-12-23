@@ -11,7 +11,10 @@ function verify(s: State) {
     !raw.includes('consultations') &&
       !raw.includes('"memory":') &&
       !raw.includes('"board":') &&
-      !raw.includes('"prior":'),
+      !raw.includes('"prior":') &&
+      !raw.includes('"history":') &&
+      !raw.includes('"input":') &&
+      !raw.includes('"logits":'),
   );
   return structuredClone(s);
 }
@@ -41,6 +44,18 @@ const brace = find(1520, -1, 'continue');
 const spread = find(1520, 1, 'spread');
 const s = result.moments[skip.moment];
 const b = result.moments[brace.moment];
+const rec = b.tests.find((t) => typeof t.signal === 'object' && t.signal.slot === 1)?.recall;
+assert(rec && rec.actions.length === 4);
+assert.deepEqual(rec, {
+  actions: Array.from({ length: 4 }, () => ({ id: 'combine', focus: -1 })),
+  previous: [20, 820, 1020, 1420],
+  stable: 1,
+  choices: [
+    { from: 0, to: 0, choice: { id: 'spread', focus: -1 } },
+    { from: 1, to: 4, choice: { id: 'near', focus: -1 } },
+  ],
+});
+assert(!s.tests.some((t) => t.recall));
 assert.deepEqual(
   s.original.map((o) => o.unit),
   [17],

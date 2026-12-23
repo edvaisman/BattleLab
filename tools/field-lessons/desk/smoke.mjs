@@ -64,7 +64,7 @@ async function run(browser, name) {
     const overflow = await page.evaluate(() =>
       [
         ...document.querySelectorAll(
-          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow,.change-order,.reply-lab,.probe,#watch,#standing-preview,.mail-log,.standing-work,.troop-report,.troop-report table,.troop-report th,.troop-report td,.activity-actions',
+          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow,.change-order,.reply-lab,.probe,#watch,#standing-preview,.mail-log,.standing-work,.troop-report,.troop-report table,.troop-report th,.troop-report td,.activity-actions,.remember,.remember table,.remember th,.remember td,#which-memory',
         ),
       ]
         .filter((e) => e.clientWidth > 0 && e.scrollWidth - e.clientWidth > 1)
@@ -115,6 +115,27 @@ async function run(browser, name) {
       const matching = center + ' button[data-act="match"]';
       await visible(matching);
       assert.match(await page.textContent(matching), /Spread out/);
+      await page.locator(matching).scrollIntoViewIfNeeded();
+      const memory = center + ' .remember';
+      await visible(memory);
+      assert.match(await page.textContent(memory), /last decision at 1:11/);
+      assert.deepEqual(await page.locator(memory + ' .recent tbody td').allTextContents(), [
+        'Spread out',
+        'Hold near edge',
+      ]);
+      await select(memory + ' summary');
+      assert.deepEqual(await page.locator(memory + ' details tbody th').allTextContents(), [
+        '0:01',
+        '0:41',
+        '0:51',
+        '1:11',
+      ]);
+      assert.deepEqual(
+        await page.locator(memory + ' details tbody td').allTextContents(),
+        Array(4).fill('Combine arms'),
+      );
+      await layouts('history');
+      await select(memory + ' summary');
       await page.locator(matching).scrollIntoViewIfNeeded();
       await layouts('center');
       await select(matching);
@@ -253,17 +274,65 @@ async function run(browser, name) {
       console.log(name, 'verified standing order', right ? 'right' : 'any');
       return;
     }
-    if (args.includes('--balanced')) {
+    if (args.includes('--balanced') || args.includes('--memory')) {
       await page.goto(
         base + 'desk.html?field=v3_contested_ridge&side=0&start=920&seed=19000000&rival=balanced-v1',
       );
       await visible('#battle:not([hidden]) #army-4[aria-pressed=true]');
+      assert.equal(await page.locator('#test-memory,.remember,.reply-lab').count(), 0);
       await select('#army-5');
       await visible('#army-5[aria-pressed=true]');
       await page.selectOption('#advance', 'end');
       await select('#send');
       await visible('#battle:not([hidden]) #base');
       assert.match(await page.textContent('.scores'), /1,043 casualties/);
+      if (args.includes('--memory')) {
+        assert.equal(await page.locator('#test-decision').count(), 0);
+        await select('#test-memory');
+        await visible('dialog[open] #which-memory');
+        const options = await page.locator('#which-memory option').allTextContents();
+        assert.equal(options.length, 8);
+        const idx = options.indexOf('1:11 · Center commander');
+        assert(idx >= 0);
+        if (options.length > 1) await page.selectOption('#which-memory', String((idx + 1) % options.length));
+        await page.selectOption('#which-memory', String(idx));
+        await visible('#run-memory');
+        assert.match(await page.textContent('#run-memory'), /Combine arms/);
+        assert.match(await page.textContent('.remember'), /last decision at 0:51/);
+        assert.deepEqual(await page.locator('.remember .recent tbody td').allTextContents(), [
+          'Combine arms',
+          'Hold near edge',
+        ]);
+        await layouts('one-choice');
+        await select('.remember summary');
+        assert.deepEqual(await page.locator('.remember details tbody th').allTextContents(), [
+          '0:01',
+          '0:41',
+          '0:51',
+        ]);
+        assert.deepEqual(
+          await page.locator('.remember details tbody td').allTextContents(),
+          Array(3).fill('Combine arms'),
+        );
+        await layouts('one-history');
+        await select('#run-memory');
+        await visible('#battle:not([hidden]) #restore-pair');
+        assert.match(await page.textContent('#attempt-0'), /120–105/);
+        assert.match(await page.textContent('#attempt-1'), /87–120/);
+        assert.match(await page.textContent('#mapclock'), /1:11/);
+        assert.match(await page.textContent('.testing'), /213 fewer casualties and 93 fewer withdrawals/);
+        assert.equal(await page.locator('#test-memory').count(), 0);
+        await layouts('one-result');
+        await select('#restore-pair');
+        await visible('#battle:not([hidden]) #test-memory');
+        assert.match(await page.textContent('.scores'), /1,043 casualties/);
+        await select('#undo');
+        await visible('#battle:not([hidden]) #army-5[aria-pressed=true]');
+        assert.equal(await page.locator('#test-memory,.remember,.reply-lab').count(), 0);
+        await checked();
+        console.log(name, 'verified one-battle memory, replay and undo');
+        return;
+      }
       await select('#base');
       await visible('#battle:not([hidden]) #test-decision');
       await experiment(true);

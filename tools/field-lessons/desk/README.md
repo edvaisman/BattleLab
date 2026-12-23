@@ -1,5 +1,7 @@
 # Field command
 
+[What did memory change?](memory.md) Finish once, try a different choice at a later command review and see what happened to the troops. Includes a Ridge reversal and a Valley case with the same ending.
+
 In the private playtest choose **Take command of 1,500 troops**. Direct entry is `desk.html`. Inspect the report, pick the General’s order and open any of the three commanders. The star marks the trained choice at each level. Changing the General rebuilds the commander menus and clears local overrides. You can delegate all three or specify a tactic wherever there is a choice. Dashed arrows mark proposed destinations. A leader line joins a displaced counter to its true location.
 
 [Set a standing order](standing.md) before sending. Ask the General to respond once to a new report. Play to the end twice and switch between what happened with and without the instruction. Return to your original pause to keep playing.

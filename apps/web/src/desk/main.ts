@@ -21,7 +21,7 @@ import { heading, inspection, panel, reviewDetails, reports, score, tag } from '
 import { title } from './presentation.js';
 import { planner, preview as watchPreview, suggestion } from './standing-panel.js';
 import { instruction, type Instruction } from './standing.js';
-import { lab, turn, preview } from './reply-panel.js';
+import { lab, turn, preview, memoryLab, memoryPanel } from './reply-panel.js';
 import { below, finalPanel, transport, inspectMovie, movieReport, notes } from './aftermath.js';
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -398,6 +398,7 @@ function help() {
  <li><b>Inspect a commander.</b> Gold outlines show who answers to them. Pick a legal tactic if there’s a choice, or trust the commander. Dashed arrows show new goals. Actual paths may differ.</li>
  <li><b>Send orders.</b> Your decision applies once. The trained team handles intervening reviews. Choose 5, 15 or 30 seconds to pause at the next available decision, or finish the battle.</li>
  <li><b>Set a standing order.</b> Test one response to a future report. For example, tell the General to reinforce a command that reports pressure. Both runs use your current plan. Select either replay to see the difference, then return to your turn.</li>
+ <li><b>Look back at memory.</b> After a battle, choose What did memory change? when available. Compare the latest run to one in which a leader makes the choice suggested by a fresh copy of its network.</li>
  <li><b>Compare two endings.</b> Finish, choose Try another order and finish from the same position. You can see both armies in the replay. Undo remembers four decisions during this visit.</li>
  <li><b>Test a reply.</b> After both endings, revisit the first different enemy orders or your first change after that. If a leader had a choice, try another option. You can also check which reports and memories affected that one review.</li></ol>
  <p>Lead inside the circle by more than 10% with enough troops present. The minimum changes as armies shrink. Each second of control earns one point. Partial seconds carry over. Whole points decide the winner at time.</p>
@@ -450,6 +451,16 @@ document.addEventListener('click', (e) => {
     case 'standing-plan':
       standBy(s);
       break;
+    case 'test-memory':
+      if (s.recollections?.length) modal('What did memory change?', memoryLab(s));
+      break;
+    case 'run-memory': {
+      const recollection = Number(el<HTMLSelectElement>('which-memory').value);
+      if (!dialog.open || !s.recollections?.[recollection]) break;
+      dialog.close();
+      request({ type: 'test', version, pick: { recollection } });
+      break;
+    }
     case 'test-decision':
       if (s.moments?.length) modal('Test a reply', lab(s, 0));
       break;
@@ -567,6 +578,9 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const node = e.target as HTMLSelectElement;
   if (!s || busy) return;
+  if (node.id === 'which-memory' && s.recollections?.[Number(node.value)]) {
+    set('memory-lab', memoryPanel(s, Number(node.value)));
+  }
   if (node.id === 'which-turn' && s.moments) {
     set('turn-lab', turn(s, Number(node.value)));
     dialog.scrollTop = 0;

@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Test a commander's memory after one battle · 23 December 2026
+
+[Try two examples](tools/field-lessons/desk/memory.md). Against Balanced on the Ridge, send Reinforce right at 0:46. At the end select **What did memory change?**, choose the center at 1:11 and try Combine arms. One fewer new order to the Reserve Spears changes a loss into a win. In Wooded Valley the left commander needs four earlier observations to restore its original choice, yet the alternative has the same measured physical result. The [reproduction files](benchmarks/v3/standing-orders/memory/README.md) are separate from the standing-order sample. Neither the training weights nor the field rules changed.
+
 ## Formation activity after a standing order · 23 December 2026
 
 [Field command](https://battlelab-v3-playtest.edvaisman.chatgpt.site/desk.html) can now compare what the same formation did during the same time on both orders. The earlier interruption sets the cutoff. [Ten legal choices](benchmarks/v3/standing-orders/examples/README.md) at 0:51 against Daring include a win with a wider brace and a loss with a sweep after reinforcement. Against Balanced, the mounted archers fired 303 shots after the transfer but none near a linked partner under pressure. The other run had 51 supporting shots. Both games were lost. These are selected examples, separate from the [64-start test](benchmarks/v3/standing-orders/plan.md).
