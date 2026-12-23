@@ -2,7 +2,7 @@
 import type { Matched } from './activity.js';
 import type { Replay } from './comparison.js';
 import { code, plur, tag } from './presentation.js';
-import { differences } from './reconsider.js';
+import { differences } from './order-difference.js';
 import type { Standing } from './standing.js';
 
 type Span = Pick<Matched, 'unit' | 'start' | 'ticks'>;

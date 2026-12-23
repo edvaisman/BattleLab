@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Keep replay comparisons separate from inference · 23 December 2026
+
+During packaging, the new display accidentally pulled in the controller and policy code through the offline decision comparator. The pure order comparison now lives in its own module. The browser smoke test checks for a second download. Continue to use the same Worker policy, saved inputs and replay evidence.
+
 ## Let a command act with the troops it has · 23 December 2026
 
 [Try three examples](benchmarks/v3/standing-orders/local/examples.md). In Field command, set a standing reinforcement order and opt into using local troops. The General first considers every matching reinforcement. If none is available it may order the reporting sector to Press or Protect. Commanders still choose their own tactics. An independent agreement uses the instruction as well. There is no second order when help becomes available later.

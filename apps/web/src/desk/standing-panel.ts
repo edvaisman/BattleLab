@@ -1,7 +1,7 @@
 import type { Replay } from './comparison.js';
 import { code, tag, title, plur, number, event, order } from './presentation.js';
 import { exact, front } from './rules.js';
-import { differences } from './reconsider.js';
+import { differences } from './order-difference.js';
 import { triggers, replies, sectors, windows, type Standing, type Instruction } from './standing.js';
 
 export const suggestion: Instruction = { trigger: 'pressure', sector: -1, reply: 'reinforce', seconds: 60 };

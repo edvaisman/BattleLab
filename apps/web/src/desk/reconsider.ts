@@ -1,5 +1,7 @@
 /** A second look at one decision after both battles have ended.
  * Each policy call is confined to its own review and private memory. */
+import { changed, differences, type Change } from './order-difference.js';
+export { changed, differences, sameOrder } from './order-difference.js';
 import type { ArmyId } from '@battlelab/scenario-schema';
 import { policyFor } from '../../../../packages/simulation-core/src/v3/chain/controller.js';
 import {
@@ -16,7 +18,6 @@ export type Consultation = { board: Board; prior?: CommandState };
 export type Option = { id: string; focus: number };
 type Vote = { slot: number; options: Option[]; normal: number; after?: number[] };
 export type Substitution = { slot: number; index: number };
-type Change = { before: Work[]; after: Work[] };
 type Signal = 'sighting' | 'dispatches' | 'reports' | 'general' | 'commanders' | number | { slot: number };
 type Test = { signal: Signal; choice: boolean; changes: Change; match?: number; recall?: Recall };
 export type Alternative = Substitution & {
@@ -36,23 +37,6 @@ export type Moment = {
 export type Trial = { moment: Moment; alternative: Alternative; recall?: Recall };
 export type MemoryOrder = { tick: number; alternative: Alternative; recall: Recall };
 export type Selection = { moment: number; alternative: number };
-
-export function sameOrder(x: Work, y: Work) {
-  return (
-    x.unit === y.unit &&
-    x.slot === y.slot &&
-    x.task === y.task &&
-    x.method === y.method &&
-    x.partner === y.partner &&
-    x.x === y.x &&
-    x.z === y.z
-  );
-}
-export function differences(before: Work[], after: Work[]): Change {
-  const changed = (a: Work[], b: Work[]) => a.filter((x) => !b.some((y) => sameOrder(x, y)));
-  return { before: changed(before, after), after: changed(after, before) };
-}
-export const changed = (d: Change) => d.before.length + d.after.length > 0;
 
 function read({ board, prior }: Consultation, brain: Council, replace?: Substitution) {
   const votes: Vote[] = [];

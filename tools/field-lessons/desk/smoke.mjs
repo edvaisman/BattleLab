@@ -41,6 +41,8 @@ async function run(browser, name) {
     if (m.type() === 'error') console.log(m.text().slice(0, 260));
   });
   page.on('request', (req) => {
+    if (/\/assets\/(?:controller|command-policies)-[^/]+\.js$/.test(req.url()))
+      issues.push('The replay display loaded a second copy of the policies');
     if (!req.url().startsWith(origin + '/') && !/^(blob:|data:)/.test(req.url()))
       issues.push('External request');
   });
