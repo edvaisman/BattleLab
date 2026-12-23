@@ -28,7 +28,13 @@ export const canAccumulate = (kind: Mission['kind']) => kind === 'control' || ki
 export const controlTarget = (kind: Mission['kind'], seconds: number) =>
   Math.min(120, seconds) * (kind === 'plazas' ? 4 : 1);
 
-export function controlRule(m: Pick<Mission, 'kind' | 'sustain'>) {
+export function controlRule(m: Pick<Mission, 'kind' | 'sustain' | 'supply' | 'convoyMission'>) {
+  if (m.convoyMission) {
+    const c = m.convoyMission;
+    return 'Get ' + c.requiredClearedGroups + ' supply columns across the river. Keep the rear guard on the near bank for ' +
+      c.rearGuardHoldMinTicks / 20 + ' seconds after they cross. Then get a majority of each surviving group past the exit. Raiders win on delay or interception.';
+  }
+  if (m.supply) return 'Hold your depot and any front to earn 50% more points. Center pays most first, both flanks at 60s, center again at 120s. First to ' + m.sustain + ' wins. At time, the higher score wins.';
   const award = m.kind === 'plazas' ? 'Each square earns its side 1 point per second.' : 'Control the circle to earn 1 point per second.';
   return award + ' First to ' + m.sustain + ' wins. At time, the higher score wins.';
 }

@@ -12,7 +12,7 @@ import {
 import type { Board, CommandState } from '../../../../packages/simulation-core/src/v3/chain/types.js';
 import type { Work, Complete, Comparison } from './comparison.js';
 import { candidates, recall, type Chronicle, type Recall } from './memory.js';
-import { check, type Setup } from './rules.js';
+import { check, learned, type Setup } from './rules.js';
 
 export type Consultation = { board: Board; prior?: CommandState };
 export type Option = { id: string; focus: number };
@@ -114,8 +114,9 @@ export function reconsider(
 ): Moment {
   const { board: b, prior } = input;
   const { tick, side } = b.v;
-  const neural = side === setup.side || setup.rival === 'neural-v2';
-  const brain = policyFor(side === setup.side ? 'neural-v2' : setup.rival);
+  const mode = side === setup.side ? (setup.team ?? 'neural-v2') : setup.rival;
+  const neural = learned(mode);
+  const brain = policyFor(mode);
   check(b.v.vision === 'fair-reports' && (!neural || brain !== scripted));
   const original = read(input, brain);
   check(

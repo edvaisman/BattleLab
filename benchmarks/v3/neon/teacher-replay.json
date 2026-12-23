@@ -1,0 +1,31 @@
+{
+  "panel": "reference",
+  "games": 360,
+  "rows": 15267,
+  "groups": 4,
+  "options": 9,
+  "sequences": 2615,
+  "splits": [
+    10816,
+    2295,
+    2156
+  ],
+  "skippedIntervals": 6923,
+  "unfilteredPaths": 2640,
+  "unfilteredActions": 15292,
+  "unfilteredChangedCredits": 8478,
+  "changedCreditsRetainedAfterRounding": 8484,
+  "unfilteredPathsWithDifferentTotals": 0,
+  "maxCreditSumError": 2.220446049250313e-16,
+  "locksRequested": 75,
+  "locksAccepted": 74,
+  "locksReleased": 65,
+  "maps": {
+    "neon_four_bells_standard": 7809,
+    "neon_long_orchard_wooded": 3824,
+    "neon_salt_plain_standard": 3634
+  },
+  "checkedColumns": 26,
+  "referenceSHA256": "9dce1a51d9d73d194d135ecfbccd987e278e1332a0aee3817c05c7d1a5bddc8a",
+  "outputSHA256": "aefd17e08e06f18c5778f10577f1513b587ceb72d2771f091c6e315c50c911e2"
+}

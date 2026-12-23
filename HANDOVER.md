@@ -1,5 +1,69 @@
 # BattleLab handover
 
+## Who answers the call? · 23 December 2026
+
+[Spears or cavalry? and The second call](benchmarks/v3/neon/helpers.md) use `?fieldcall=riders` and `?fieldcall=gallop`. Play to the pause, choose who should respond and continue. Replay with the other formation, then delegate. These are the current Supply Lines profiles and ordinary player orders. Both sides have 1,500 people. No rule, weights or replay version changed.
+
+At 59.55 seconds in the first encounter, 76 of 100 riders have already crossed into the center although their own assigned post is the west. The first count after dispatch is 78. Giving the new order credit for this movement would teach a bad lesson. The field map records the actual count independently when the loss signal is issued. The replay timeline skips a movement claim on the first count even when a resumed game lacks the earlier measurement. Survivor totals cover both candidate formations and the player’s whole army. Compare at a common time as well as at victory.
+
+The earlier e097b53 build passed 1,002 of 1,003 tests in the initial run. The duplicate replay check in `neon-chain-delegation` hit its 60-second limit during concurrent browser tests. All three tests in that file passed on their own without edits. Keep [Neon and Helium's connected rescue mission](https://github.com/edvaisman/BattleLab/issues/163) on 4597e50. Their deputy should be able to decline a wasteful intervention. Test against the same friendly group under delegation before attributing costs to a new order.
+
+## One order to send help · 23 December 2026
+
+[Help at the center and The price of help](benchmarks/v3/neon/standing.md) use `?fieldcall=signal` and `?fieldcall=cost`. Give one conditional order or send the spears immediately. Replay with **Delegate**. The same transfer wins one game and loses the other. The second center gains just 0.40 seconds at a cost of 32.35 seconds of western control. A deputy choosing whom to send should first estimate which post will lose cover. The player owns that decision here. The field comparisons use existing profiles, with no model promotion.
+
+The earlier private release at `f94a43c` passed 992 tests in 202 files. An independent repeat of its 656-game run matched all seven files. Keep the rescue operation on [the combined development branch](https://github.com/edvaisman/BattleLab/issues/163) pending its connected mission and controls. No need to rebase that work for the standalone player order.
+
+## More command comparisons · 23 December 2026
+
+Private playtest 40 is live from `f94a43c`. Its 309 files include all earlier published versions. The [larger network comparisons](benchmarks/v3/neon/learning-updates.md) and [reinforcement checks](benchmarks/v3/neon/relief.md) are offline. The largest model lost its early lead on the multi-post field. A one-time transfer when the center suffered losses improved five results and cost one on 16 new assignments. Keep the loss as a test case. Both studies use the existing legal order path.
+
+## Live neural comparison · 23 December 2026
+
+The [Long Orchard](benchmarks/v3/neon/orchard.md) uses the command hierarchy, dated requests, live headquarters view and ordinary replay. Try `?fieldcall=orchard`, `?fieldcall=thicket` and `?fieldcall=grove`. The new option in both selectors is **Neon self-play**. The model is the [first of three extended rounds](tools/v4-s3-t10/README.md) and keeps its own saved identity. The earlier defaults remain. The next useful improvement is to recognize when a formation can act on an assignment. The same sweep reached movement after 13.15 seconds or 1.65 seconds, with opposite consequences.
+
+The previous published source at `327b0be` passed 979 tests in 200 files. The Build IV rescue work stays separate pending a connected demonstration on the operation branch.
+
+## Self-play and exploration · 23 December 2026
+
+Private Sites version 39 is live from `327b0be` with the [western post exercises](benchmarks/v3/neon/west.md). All 18 packaged browser flows passed. The later [self-play experiment](tools/v4-s3-t10/README.md) stays offline. The original 230 games reproduce all five files. A second 230-game run matches the probability of the exploratory actions that were actually played. The apparent extra win on the original twelve test assignments did not repeat on the 28 new assignments. View the controls with `python3 -B tools/neon/experience_report.py`.
+
+[Build IV](https://github.com/edvaisman/BattleLab/issues/163) uses [a separate working branch](https://github.com/edvaisman/BattleLab/tree/4597e50fd4ec96760b9542f9d4e8843af0b31740) for the optional operation modules. Its shell, player authority and mission outcomes still need end-to-end proof. The experimental branch is outside the published playtest.
+
+## The western post · 23 December 2026
+
+[Start here](benchmarks/v3/neon/west.md). Enter via setup or `?fieldcall=west`. On this start giving either order alone wins and giving both loses. Also try `?fieldcall=relief`, `?fieldcall=reserve` and `?fieldcall=depot`. These are live player decisions, with fixed public objectives and normal command restrictions. The eight links and all earlier calls remain supported by the game and packager. The 12 new comparisons expose how long an assigned formation will keep fighting under a direct order. Evaluate when to offer command back before changing any default.
+
+## Movement recovery · 23 December 2026
+
+The clean build found a regression in the offline bridge experiment. Its in-memory snapshot can carry an opt-in movement configuration that the original map never declared. Restore that state after validation, including when the receiving world is new. A player save still has to match the map's declared traffic rules. [Movement round trips](tests/v4-movement.test.ts) and [25 corruption checks](tests/v4-snapshot-integrity.test.ts) exercise this distinction.
+
+## A second request · 23 December 2026
+
+Start at [the refusal exercise](benchmarks/v3/neon/decisions.md#a-second-request) on `?fieldcall=wait`. The center declines at 0:56. Only a second player action can request the new archer placement for 1:01. The saved tape contains ticks 1120 and 1121. Check with `node --import tsx tools/neon/second-request.ts` and `node tools/neon/smoke.mjs --call-only --wait --compare-call --chromium`. Do not retry automatically. In the 16 new center trials one win was gained and two were lost after further requests. This exercise is a selected example from those trials.
+
+## Interrupted battles · 23 December 2026
+
+Neon Build II delivery 21 supplied the [adversarial checks](tools/v4-s2-l13/redteam_audit.ts). The integration also [tries 23 corruptions of an older save](tests/v4-snapshot-integrity.test.ts) while a more recent convoy is live, checks its digest after each rejection and replays the undamaged save. Snapshot storage checks apply to timeline restore. Continue using resumeMission for an external mission checkpoint and its separate command, convoy and traffic validations. Collision storage now belongs to each world. Keep the original distance arithmetic for replay compatibility.
+
+## Command handback and withdrawal tests · 23 December 2026
+
+[Commander School](benchmarks/v3/neon/school.md) reproduced all 24 supplied games. In 112 fresh pairs every released group returned to command at the next review, yet only 37 were at their post as their side led, down from 52. Retain the default. [The 16 declined center requests](benchmarks/v3/neon/decisions.md#the-missing-center-order) divide into ten recent assignments and six cases where only the archers were available under protection orders. Let the player decide whether to ask again. On [six more convoy starts](benchmarks/v3/neon/crossing.md#six-more-grand-convoys), signal timing helped in both directions but neither saved 68702103.
+
+## V4 preview · One decision, two endings · 23 December 2026
+
+[Three live decisions, evidence and replay instructions](benchmarks/v3/neon/decisions.md). Start with the eastern line, then try the center. The first order wins a losing game. The second loses a winning one. Never label a decision a win based on the two-minute score.
+
+[Selectable mixed neural teams](tools/neon/README.md#changing-who-gives-the-orders). Original HQ with 113K field commanders won 15 of 16 new Supply Lines games against Balanced, the reverse assignment one. Keep the default and the wider transfer checks separate. Neon owns the combined operation under #162. Preserve this review path and player priority as the authority boundary for field orders.
+
+## V4 preview · The Last Crossing · 23 December 2026
+
+[Launch instructions, rules, exact orders and both outcomes](benchmarks/v3/neon/crossing.md). The default preview opens the 300-person convoy. Choose Grand for 3,000. Open the comparison under the map to replay the same opening. The command worker receives the same dated orders as the replay. Old setups keep their rules. New fields are opt-in. Use #160 for integration, #159 and #161 for deliveries, and #162 for the integrated operation. Keep private release ownership with Astra.
+
+Try the slower grand convoy in [the map guide](benchmarks/v3/neon/crossing.md#give-the-order-yourself). Select the rear guard and send it west after cover. Both headquarters views use delayed reports. The spectator camera remains available. Mobile browsers should show one army and the last delivered contact, without leaking the other side through the picker or camera outline. Both Compact Town maps now start clear of obstacles. The new links carry `layout=town-v2`. Leave original links and recorded deployments unchanged.
+
+[Neural experiments and reproduction](tools/neon/README.md). Three selectable students on the normal delayed reports. Preserve the original pair. The first 128 Supply Lines games point to the General as the larger problem on this objective. The extra capacity, new command logic and operations work is still under test.
+
 ## One commander, same transfer · 23 December 2026
 
 [Two playable Ridge examples and independent traces](benchmarks/v3/standing-orders/receiver/README.md). When a standing order transfers a formation, a player can try another legal tactic at the receiving command. Keep both existing movies and open one more ending on demand. The Worker compares the same observations, accepted transfer, commanders, memory update and simultaneous enemy decisions. The presentation compares both assignments with the distance to the same original point. A closer post can explain an arrival. No changes to the ordinary game, training or saves.

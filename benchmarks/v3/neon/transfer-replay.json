@@ -1,0 +1,31 @@
+{
+  "panel": "transfer",
+  "games": 60,
+  "rows": 9842,
+  "groups": 10,
+  "options": 23,
+  "sequences": 516,
+  "splits": [
+    6585,
+    1725,
+    1532
+  ],
+  "skippedIntervals": 3531,
+  "unfilteredPaths": 516,
+  "unfilteredActions": 9842,
+  "unfilteredChangedCredits": 8295,
+  "changedCreditsRetainedAfterRounding": 8294,
+  "unfilteredPathsWithDifferentTotals": 0,
+  "maxCreditSumError": 2.220446049250313e-16,
+  "locksRequested": 20,
+  "locksAccepted": 20,
+  "locksReleased": 20,
+  "maps": {
+    "v4_paired_ridge": 2629,
+    "v4_paired_crossing": 707,
+    "v4_paired_steppe": 2704,
+    "v4_paired_valley": 2378,
+    "v4_supply_lines": 1424
+  },
+  "outputSHA256": "4aaa4f2b8997fc1f4fc24f6e6bd305238050c2427fb9d5f2ca7a34250fe45577"
+}

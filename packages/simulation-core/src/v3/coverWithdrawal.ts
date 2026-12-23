@@ -1,3 +1,4 @@
+import { evaluate18ArcRetreat } from '../v4/movement/safeRetreat.js';
 import { SurfaceType } from '@battlelab/terrain';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState as Group } from '../types.js';
@@ -22,6 +23,10 @@ export function retreatCoverTarget(
   f: Group,
   normal: number,
 ): { x: number; z: number; covered: boolean } | null {
+  if (w.v4Movement?.config.enabled) {
+    const pick = evaluate18ArcRetreat(w, f, normal, w.v4Movement.config, w.v4Movement);
+    return pick ? { x: pick.x, z: pick.z, covered: pick.covered } : null;
+  }
   const x = f.centroidX,
     z = f.centroidZ,
     t = w.terrain;

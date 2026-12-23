@@ -106,7 +106,12 @@ export class BattlefieldTerrain {
   private readonly riverAmp: number;
 
   readonly blocks: Block[];
-  constructor(config: TerrainConfig, district = false, expanded = false, readonly streets?: 'regular') {
+  constructor(
+    config: TerrainConfig,
+    district = false,
+    expanded = false,
+    readonly streets?: 'regular',
+  ) {
     this.blocks = district ? districtBlocks(expanded, streets) : [];
     this.config = { ...config };
     const dims = BATTLEFIELD_DIMENSIONS[config.size];
@@ -132,7 +137,8 @@ export class BattlefieldTerrain {
     this.forestCover = new Float32Array(this.forestCols * this.forestRows);
 
     const rng = new TerrainRng(config.seed * 7919 + 17);
-    this.riverPhase = rng.range(0, Math.PI * 2);
+    const rotated = this.config.layout === 'rotation-v1';
+    this.riverPhase = rotated ? 0 : rng.range(0, Math.PI * 2);
     this.riverAmp = Math.min(26, this.depth * 0.055);
     this.hasRiver = config.preset === 'river_crossing' || config.riverWidth > 0.05;
     this.riverHalfWidth = this.hasRiver ? 8 + Math.max(0.25, config.riverWidth) * 14 : 0;
@@ -152,6 +158,7 @@ export class BattlefieldTerrain {
   }
 
   getRiverCenterZ(x: number): number {
+    if (this.config.layout === 'rotation-v1') return 0;
     return (
       (this.enclosure ? this.riverHalfWidth + this.riverAmp * 1.25 + 4 : 0) +
       Math.sin((x / this.width) * Math.PI * 2.2 + this.riverPhase) * this.riverAmp +
@@ -178,9 +185,12 @@ export class BattlefieldTerrain {
 
   private sampleAnalyticHeightAndSurface(x: number, z: number): { h: number; surface: SurfaceType } {
     const seed = this.config.seed;
-    const hillScale = 0.35 + this.config.hillHeight * 1.4;
-    let h = fbm2D(x * 0.0045, z * 0.0045, seed, 4) * 5.0 * hillScale;
-    h += fbm2D(x * 0.015, z * 0.015, seed + 31, 3) * 1.15 * hillScale;
+    const rotated = this.config.layout === 'rotation-v1';
+    const hillScale = rotated && this.config.hillHeight === 0 ? 0 : 0.35 + this.config.hillHeight * 1.4;
+    const nx = rotated ? Math.abs(x) : x;
+    const nz = rotated ? Math.abs(z) : z;
+    let h = fbm2D(nx * 0.0045, nz * 0.0045, seed, 4) * 5.0 * hillScale;
+    h += fbm2D(nx * 0.015, nz * 0.015, seed + 31, 3) * 1.15 * hillScale;
     let surface: SurfaceType = SurfaceType.GRASS;
 
     if (this.config.preset === 'open_plains') {
@@ -192,15 +202,23 @@ export class BattlefieldTerrain {
       }
     } else if (this.config.preset === 'rolling_hills') {
       // Two commanding tactical ridges separated by a central valley
-      const northRidge = Math.exp(-Math.pow((z + 82) / 56, 2)) * 16.5 * hillScale;
-      const southRidge = Math.exp(-Math.pow((z - 86) / 60, 2)) * 14.5 * hillScale;
-      const westKnoll = Math.exp(-(Math.pow((x + 110) / 58, 2) + Math.pow(z / 68, 2))) * 11 * hillScale;
-      const eastKnoll =
-        Math.exp(-(Math.pow((x - 115) / 58, 2) + Math.pow((z + 10) / 68, 2))) * 10 * hillScale;
-      h += northRidge + southRidge + westKnoll + eastKnoll;
+      if (rotated) {
+        const northRidge = Math.exp(-Math.pow((z + 84) / 58, 2)) * 15.5 * hillScale;
+        const southRidge = Math.exp(-Math.pow((z - 84) / 58, 2)) * 15.5 * hillScale;
+        const westKnoll = Math.exp(-(Math.pow((x + 112.5) / 58, 2) + Math.pow(z / 68, 2))) * 10.5 * hillScale;
+        const eastKnoll = Math.exp(-(Math.pow((x - 112.5) / 58, 2) + Math.pow(z / 68, 2))) * 10.5 * hillScale;
+        h += northRidge + southRidge + westKnoll + eastKnoll;
+      } else {
+        const northRidge = Math.exp(-Math.pow((z + 82) / 56, 2)) * 16.5 * hillScale;
+        const southRidge = Math.exp(-Math.pow((z - 86) / 60, 2)) * 14.5 * hillScale;
+        const westKnoll = Math.exp(-(Math.pow((x + 110) / 58, 2) + Math.pow(z / 68, 2))) * 11 * hillScale;
+        const eastKnoll =
+          Math.exp(-(Math.pow((x - 115) / 58, 2) + Math.pow((z + 10) / 68, 2))) * 10 * hillScale;
+        h += northRidge + southRidge + westKnoll + eastKnoll;
+      }
     } else if (this.config.preset === 'forested_valley') {
       // Winding road down center (x near 0), forested ridges rising steeply on both flanks
-      const roadX = Math.sin(z * 0.014 + seed * 0.1) * 14;
+      const roadX = rotated ? 0 : Math.sin(z * 0.014 + seed * 0.1) * 14;
       const dx = Math.abs(x - roadX);
       const valleyWall = Math.min(1, Math.max(0, (dx - 24) / 85));
       h += valleyWall * valleyWall * 22 * hillScale;
@@ -281,7 +299,7 @@ export class BattlefieldTerrain {
 
     if (surface === SurfaceType.GRASS) {
       if (h > 13.5) surface = SurfaceType.ROCK;
-      else if (Math.abs(fbm2D(x * 0.024, z * 0.024, seed + 503, 2)) > 0.48) surface = SurfaceType.DIRT;
+      else if (Math.abs(fbm2D(nx * 0.024, nz * 0.024, seed + 503, 2)) > 0.48) surface = SurfaceType.DIRT;
     }
 
     return { h, surface };
@@ -364,8 +382,43 @@ export class BattlefieldTerrain {
   }
 
   private populateVegetationAndRocks(rng: TerrainRng): void {
+    const rotated = this.config.layout === 'rotation-v1';
     const density = this.config.forestDensity;
     const maxTrees = Math.floor(((this.width * this.depth) / 420) * density);
+
+    const splatTree = (tx: number, tz: number) => {
+      // Splat cover onto fast 4m forest density lookup grid
+      const fc = rotated
+        ? pairedCell(tx, this.forestCols, this.forestGridCell)
+        : Math.floor((tx + this.halfW) / this.forestGridCell);
+      const fr = rotated
+        ? pairedCell(tz, this.forestRows, this.forestGridCell)
+        : Math.floor((tz + this.halfD) / this.forestGridCell);
+      for (let dz = -1; dz <= 1; dz++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const nc = fc + dx;
+          const nr = fr + dz;
+          if (nc >= 0 && nc < this.forestCols && nr >= 0 && nr < this.forestRows) {
+            const idx = nr * this.forestCols + nc;
+            const add = dx === 0 && dz === 0 ? 0.55 : 0.25;
+            this.forestCover[idx] = Math.min(1, this.forestCover[idx] + add);
+          }
+        }
+      }
+      // Tint ground surface under groves
+      const gc = rotated
+        ? pairedCell(tx, this.cols, this.cellSize)
+        : Math.round((tx + this.halfW) / this.cellSize);
+      const gr = rotated
+        ? pairedCell(tz, this.rows, this.cellSize)
+        : Math.round((tz + this.halfD) / this.cellSize);
+      if (gc >= 0 && gc < this.cols && gr >= 0 && gr < this.rows) {
+        const sIdx = gr * this.cols + gc;
+        if (this.surfaces[sIdx] === SurfaceType.GRASS) {
+          this.surfaces[sIdx] = SurfaceType.FOREST_FLOOR;
+        }
+      }
+    };
 
     for (let i = 0; i < maxTrees * 2.2 && this.trees.length < maxTrees; i++) {
       const x = rng.range(-this.halfW + 14, this.halfW - 14);
@@ -381,9 +434,11 @@ export class BattlefieldTerrain {
       }
 
       // Keep center battlefield clearer on non-forest presets while clustering woods organically
-      const groveNoise = fbm2D(x * 0.014, z * 0.014, this.config.seed + 811, 3);
+      const gx = rotated ? Math.abs(x) : x;
+      const gz = rotated ? Math.abs(z) : z;
+      const groveNoise = fbm2D(gx * 0.014, gz * 0.014, this.config.seed + 811, 3);
       if (this.config.preset === 'forested_valley') {
-        const roadX = Math.sin(z * 0.014 + this.config.seed * 0.1) * 14;
+        const roadX = rotated ? 0 : Math.sin(z * 0.014 + this.config.seed * 0.1) * 14;
         if (Math.abs(x - roadX) < 19) continue;
         if (groveNoise < -0.25) continue;
       } else {
@@ -399,38 +454,23 @@ export class BattlefieldTerrain {
       const height = rng.range(6.0, 12.5);
       const canopyRadius = rng.range(2.6, 4.6);
       const variant = rng.next() < 0.55 ? 0 : rng.next() < 0.75 ? 1 : 2;
-      this.trees.push({
-        x,
-        y,
-        z,
-        trunkRadius: rng.range(0.32, 0.55),
-        height,
-        canopyRadius,
-        variant,
-      });
+      const trunkRadius = rng.range(0.32, 0.55);
 
-      // Splat cover onto fast 4m forest density lookup grid
-      const fc = Math.floor((x + this.halfW) / this.forestGridCell);
-      const fr = Math.floor((z + this.halfD) / this.forestGridCell);
-      for (let dz = -1; dz <= 1; dz++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const nc = fc + dx;
-          const nr = fr + dz;
-          if (nc >= 0 && nc < this.forestCols && nr >= 0 && nr < this.forestRows) {
-            const idx = nr * this.forestCols + nc;
-            const add = dx === 0 && dz === 0 ? 0.55 : 0.25;
-            this.forestCover[idx] = Math.min(1, this.forestCover[idx] + add);
-          }
-        }
-      }
-      // Tint ground surface under groves
-      const gc = Math.round((x + this.halfW) / this.cellSize);
-      const gr = Math.round((z + this.halfD) / this.cellSize);
-      if (gc >= 0 && gc < this.cols && gr >= 0 && gr < this.rows) {
-        const sIdx = gr * this.cols + gc;
-        if (this.surfaces[sIdx] === SurfaceType.GRASS) {
-          this.surfaces[sIdx] = SurfaceType.FOREST_FLOOR;
-        }
+      const pair = rotated && (x !== 0 || z !== 0);
+      if (pair && this.trees.length + 2 > maxTrees) break;
+      this.trees.push({ x, y, z, trunkRadius, height, canopyRadius, variant });
+      splatTree(x, z);
+      if (pair) {
+        this.trees.push({
+          x: -x,
+          y: this.getHeight(-x, -z),
+          z: -z,
+          trunkRadius,
+          height,
+          canopyRadius,
+          variant,
+        });
+        splatTree(-x, -z);
       }
     }
 
@@ -450,15 +490,30 @@ export class BattlefieldTerrain {
       if (this.enclosure && (this.insideFort(x, z) || this.nearWall(x, z, 6))) continue;
       const slope = this.getSlopeMagnitude(x, z);
       if (slope < 0.08 && Math.hypot(x, z) < this.halfW * 0.55) continue;
+      const scaleX = rng.range(1.2, 3.8);
+      const scaleY = rng.range(0.7, 2.4);
+      const scaleZ = rng.range(1.2, 3.6);
+      const rotY = rng.range(0, Math.PI * 2);
       this.rocks.push({
         x,
         y: this.getHeight(x, z),
         z,
-        scaleX: rng.range(1.2, 3.8),
-        scaleY: rng.range(0.7, 2.4),
-        scaleZ: rng.range(1.2, 3.6),
-        rotY: rng.range(0, Math.PI * 2),
+        scaleX,
+        scaleY,
+        scaleZ,
+        rotY,
       });
+      if (rotated && (Math.abs(x) > 1e-6 || Math.abs(z) > 1e-6)) {
+        this.rocks.push({
+          x: -x,
+          y: this.getHeight(-x, -z),
+          z: -z,
+          scaleX,
+          scaleY,
+          scaleZ,
+          rotY: (rotY + Math.PI) % (Math.PI * 2),
+        });
+      }
     }
   }
 
@@ -482,12 +537,22 @@ export class BattlefieldTerrain {
   }
 
   getSurfaceAt(x: number, z: number): SurfaceType {
+    if (this.config.layout === 'rotation-v1') {
+      const c = pairedCell(x, this.cols, this.cellSize);
+      const r = pairedCell(z, this.rows, this.cellSize);
+      return this.surfaces[r * this.cols + c] as SurfaceType;
+    }
     const c = Math.max(0, Math.min(this.cols - 1, Math.round((x + this.halfW) / this.cellSize)));
     const r = Math.max(0, Math.min(this.rows - 1, Math.round((z + this.halfD) / this.cellSize)));
     return this.surfaces[r * this.cols + c] as SurfaceType;
   }
 
   getForestCover(x: number, z: number): number {
+    if (this.config.layout === 'rotation-v1') {
+      const c = pairedCell(x, this.forestCols, this.forestGridCell);
+      const r = pairedCell(z, this.forestRows, this.forestGridCell);
+      return this.forestCover[r * this.forestCols + c];
+    }
     const c = Math.max(0, Math.min(this.forestCols - 1, Math.floor((x + this.halfW) / this.forestGridCell)));
     const r = Math.max(0, Math.min(this.forestRows - 1, Math.floor((z + this.halfD) / this.forestGridCell)));
     return this.forestCover[r * this.forestCols + c];
@@ -601,12 +666,17 @@ export class BattlefieldTerrain {
     // The regular district is an open plain with identical walkable cells
     // across its centre. Break equal-cost path ties in the same local frame
     // for both approaches. Never reflect paths over asymmetric obstacles.
-    if (this.streets && this.blocks.length && !this.hasRiver && !this.hasFortifications &&
-        (fromZ < 0 || (fromZ === 0 && toZ < 0))) {
+    if (
+      this.streets &&
+      this.blocks.length &&
+      !this.hasRiver &&
+      !this.hasFortifications &&
+      (fromZ < 0 || (fromZ === 0 && toZ < 0))
+    ) {
       const path = grid.trace(this.cellIndex(fromX, -fromZ), this.cellIndex(toX, -toZ), budget);
       for (let i = 0; i < path.length; i++) {
         const cell = path[i];
-        path[i] = cell % this.cols + (this.rows - 1 - Math.floor(cell / this.cols)) * this.cols;
+        path[i] = (cell % this.cols) + (this.rows - 1 - Math.floor(cell / this.cols)) * this.cols;
       }
       return path;
     }
@@ -646,6 +716,23 @@ export class BattlefieldTerrain {
     prevZ: number,
     prevX = x,
     continuous = false,
+  ): TerrainCollisionResult {
+    return this.resolveObstaclesInto(x, z, radius, prevZ, prevX, continuous, {
+      x: 0,
+      z: 0,
+      hitObstacle: false,
+    });
+  }
+
+  /** Allocation-free variant of resolveObstacles for hot simulation loops. */
+  resolveObstaclesInto(
+    x: number,
+    z: number,
+    radius: number,
+    prevZ: number,
+    prevX: number,
+    continuous: boolean,
+    out: TerrainCollisionResult,
   ): TerrainCollisionResult {
     const margin = 8 + radius;
     let nx = Math.max(-this.halfW + margin, Math.min(this.halfW - margin, x));
@@ -717,7 +804,10 @@ export class BattlefieldTerrain {
       }
     }
 
-    return { x: nx, z: nz, hitObstacle };
+    out.x = nx;
+    out.z = nz;
+    out.hitObstacle = hitObstacle;
+    return out;
   }
 
   cloneFortificationHp(): Float64Array {
@@ -740,4 +830,11 @@ export class BattlefieldTerrain {
 function smoothBlend(t: number): number {
   const c = Math.max(0, Math.min(1, t));
   return c * c * (3 - 2 * c);
+}
+
+// Neon's paired field uses odd grids with a sample at the origin. Round
+// ties away from the origin on both axes (JS rounds -0.5 towards zero).
+function pairedCell(x: number, count: number, size: number) {
+  const cell = (count - 1) / 2 + Math.sign(x) * Math.floor(Math.abs(x) / size + 0.5);
+  return Math.max(0, Math.min(count - 1, cell));
 }

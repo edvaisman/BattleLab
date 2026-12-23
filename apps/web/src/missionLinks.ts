@@ -1,9 +1,13 @@
 import {
   createMission,
+  setConvoyOpening,
+  originalTown,
   getPresetById,
   missionVariant,
   COMMAND_STYLES,
   GENERAL_MODES,
+  FIELD_RULES,
+  isNeonTeam,
   isProfile,
   isProfileRules,
   PROFILE_RULES,
@@ -90,6 +94,11 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
       throw new Error('This starting layout requires current command rules');
     prepareStartingSpace(game);
   }
+  const challenge = url.searchParams.get('crossing');
+  if (challenge !== null) {
+    if(!game) throw new Error('A convoy challenge needs a mission');
+    setConvoyOpening(game,challenge);
+  }
   const field = url.searchParams.get('field');
   if (field !== null) {
     if (game?.mission?.engine !== 'command-v1' || !isProfileRules(field)) throw new Error('Unknown field rules');
@@ -102,6 +111,8 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
   if (game?.mission?.engine !== 'command-v1' || parts.length !== 2 || !valid(parts[0]) || !valid(parts[1]))
     throw new Error('Expected two general modes for a command game');
   game.mission.generals = [parts[0], parts[1]];
+  if (parts.some(isNeonTeam) && (field !== FIELD_RULES || game.mission.commandRules !== FIELD_RULES))
+    throw new Error('A Neon link needs its original field rules');
   if (parts.some(isProfile)) game.mission.commandRules ??= PROFILE_RULES;
   return game;
 }
@@ -113,6 +124,13 @@ function readReference(url: URL, defaultMission: boolean): ScenarioV1 | undefine
   if (profileBoards.some(b=>b.id===id)) {
     const seed=q.has('seed') ? Number(q.get('seed')) : undefined;
     if(seed!==undefined&&(!Number.isSafeInteger(seed)||seed<0||seed>2147483647)) throw new Error('Invalid seed');
+    const town = originalTown(id,seed);
+    if (q.get('layout') === 'town-v2' && !town) throw Error('Town deployment requires Compact Town');
+    if (town && q.get('layout') !== 'town-v2') {
+      const original = validateScenario(town);
+      if (!original.ok || !original.value) throw Error('Invalid original deployment');
+      return original.value;
+    }
     return profileGame(id,seed);
   }
   if (!isMissionId(id) && id !== 'siege_10k') {
@@ -240,6 +258,20 @@ export function presetLink(base: string, s: ScenarioV1) {
     root.searchParams.set('mission',s.id);
     root.searchParams.set('seed',String(s.seed));
     if(modes)root.searchParams.set('generals',modes.join('.'));
+    if (s.id==='v4_compact_town' || s.id==='v4_compact_town_assault') {
+      root.searchParams.set('layout','town-v2');
+      if(matches())return root.href;
+      root.searchParams.delete('layout');
+    }
+    if(s.mission?.convoyMission && s.mission.orders.length){
+      // A compact link is safe only if it reproduces the entire order tape.
+      const candidates = s.id==='v4_convoy_live_1500' ? ['guard-hq','guard-east','guard-west','signal-east','signal-west','signal-bridge'] : ['bridge','east'];
+      for(const opening of candidates){
+        root.searchParams.set('crossing',opening);
+        if(matches())return root.href;
+      }
+      return null;
+    }
     return matches() ? root.href : null;
   }
   if (extra) {

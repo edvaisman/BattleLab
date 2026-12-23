@@ -1,4 +1,4 @@
-import { generalPreferences } from '@battlelab/scenario-schema';
+import { generalPreferences, SUPPLY_PHASES, supplyPhase } from '@battlelab/scenario-schema';
 import { tacticsFor } from './commander.js';
 import { distance2 } from '../numeric.js';
 import { active, arrivalWindow, canTransfer, free, label, postFor } from './board.js';
@@ -149,7 +149,15 @@ export function staffPlans(b: Board, transfer: (u: Formation, to: number) => Tra
     const exposed = !supported && (attention || underFire);
     const peril = underFire || engaged || exposed;
     const pressure = (attention ? 14 : 0) + (peril ? 16 : 0) + (report ? 8 : 0);
-    const serious = !!peril || urgent || blocked || atRisk;
+    // Supply values are public. Reward a reachable change of front, and
+    // account for the loss of the home connection. Keep every legal choice
+    // available to the trained actors, even a speculative depot raid.
+    const phase = SUPPLY_PHASES[supplyPhase(v.tick)];
+    const anchor = v.supply && slot === 3 + v.side;
+    const forward = v.supply && slot < 3;
+    const priority = forward && phase.weights[slot] >= 12;
+    const change = v.supply && v.tick - phase.from < 100;
+    const serious = !!peril || urgent || blocked || atRisk || !!(priority && change);
     const event = serious || !!report || attention || opening;
     // A new sight or loss does not by itself warrant sending the same
     // formation back and forth. Once the line is engaged, reverse its
@@ -198,11 +206,24 @@ export function staffPlans(b: Board, transfer: (u: Formation, to: number) => Tra
                     ? 'thin line'
                     : 'clear approach';
     const offer = (id: DirectivePlan['id'], goal: string, score: number, orders: Transfer[] = []) => {
+      const signal = v.supply ? phase.name + ' · ' + phase.weights[slot] / 10 + ' pts/s · ' : '';
+      let value = 0;
+      if (v.supply) {
+        if (orders.length) {
+          const eta = Math.max(...orders.map(o => travel(b, units.find(u => u.index === o.unit)!, slot).ticks));
+          const target = SUPPLY_PHASES[supplyPhase(v.tick + eta)].weights[slot];
+          if (anchor) value = team.length === 0 ? 62 : zone.leader === 'other' ? 25 : -48;
+          else if (!forward) value = v.own.claims >= 2 && zone.leader === 'other' ? -16 : -100;
+          else value = (target - 12) * 5 + (zone.leader === 'own' ? -16 : 0) - (opening ? 24 : 0);
+        } else if (anchor) value = id === 'protect' ? 18 : -30;
+        else if (priority && id === (zone.leader === 'own' ? 'protect' : 'press'))
+          value = change ? 40 : 13;
+      }
       plans.push({
         id,
         focus: slot,
-        goal: name + ' · ' + goal + ' · ' + why,
-        score: Math.round(score * 100) / 100,
+        goal: name + ' · ' + signal + goal + ' · ' + why,
+        score: Math.round((score + value) * 100) / 100,
         transfers: orders,
         ...(report && { report }),
       });

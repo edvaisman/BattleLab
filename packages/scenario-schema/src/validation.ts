@@ -8,8 +8,9 @@ import {
   supportsModel,
 } from './catalog.js';
 import { isCapability, capabilityCheck, compatibleRevision, type Capability } from './capabilities.js';
+import { validConvoy } from './v4/convoyValidation.js';
 import { canAccumulate } from './missions.js';
-import { DIRECTIVES, GENERAL_MODES, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
+import { isReinforcement, supportsReinforcement, acceptsFieldRequests, isFieldRequest, requestReview, isCoverOrder, isCrossingOrder, DIRECTIVES, GENERAL_MODES, FIELD_RULES, isNeonTeam, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
 import type {
   ArmyConfig,
   Commanders,
@@ -108,9 +109,15 @@ function option<const T extends string>(
   return allowed[0];
 }
 
+const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/;
+
 function asString(v: unknown, maxLen: number, path: string, errors: string[]): string {
   if (typeof v !== 'string' || v.trim().length === 0) {
     errors.push(`"${path}" must be a non-empty string`);
+    return '';
+  }
+  if (CONTROL_CHAR_RE.test(v)) {
+    errors.push(`"${path}" must not contain control characters`);
     return '';
   }
   if (v.length > maxLen) {
@@ -137,6 +144,7 @@ const SCENARIO_KEYS = new Set([
 ]);
 
 const TERRAIN_KEYS = new Set([
+  'layout',
   'preset',
   'size',
   'seed',
@@ -249,7 +257,13 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
     if (!VALID_SIZES.has(size)) {
       errors.push(`Invalid terrain size "${describe(size)}"`);
     }
+    if (input.terrain.layout !== undefined &&
+        (input.terrain.layout !== 'rotation-v1' || (size !== 'large' && size !== 'medium') || preset === 'hilltop_fortress' ||
+          Number(input.terrain.fortificationStrength) > 0.1)) {
+      errors.push('Rotated layouts require a medium or large field without fortifications');
+    }
     terrain = {
+      ...(input.terrain.layout === 'rotation-v1' && { layout: 'rotation-v1' as const }),
       preset: hasKey(TERRAIN_PRESET_LABELS, preset) ? preset : 'open_plains',
       size: VALID_SIZES.has(size) ? size : 'medium',
       seed: asInteger(input.terrain.seed, 0, 2_147_483_647, 'terrain.seed', errors),
@@ -529,6 +543,9 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         'kind',
         'seconds',
         'scoring',
+        'supply',
+        'traffic',
+        'convoyMission',
         'sustain',
         'x',
         'z',
@@ -548,6 +565,8 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       errors.push('Unknown command rules or missing command engine');
     if (Array.isArray(m.generals) && m.generals.some(isProfile) && !isProfileRules(m.commandRules))
       errors.push('These General profiles require versioned command field rules');
+    if (Array.isArray(m.generals) && m.generals.some(isNeonTeam) && m.commandRules !== FIELD_RULES)
+      errors.push('Neon requires field rules ' + FIELD_RULES);
     if (m.generals !== undefined) {
       if (m.engine !== 'command-v1') errors.push('Army generals require command rules');
       if (
@@ -650,8 +669,10 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       ),
       seconds,
       ...(m.scoring === 'cumulative' || m.scoring === 'continuous' ? { scoring: m.scoring } : {}),
+      ...(m.supply === 'lines-v1' ? { supply: m.supply } : {}),
+      ...(m.traffic === 'columns-v1' ? { traffic: m.traffic } : {}),
       sustain: asInteger(
-        m.sustain, 1, m.scoring === 'cumulative' && m.kind === 'plazas' ? 4 * seconds : seconds,
+        m.sustain, 1, m.scoring === 'cumulative' && (m.kind === 'plazas' || m.supply === 'lines-v1') ? 4 * seconds : seconds,
         'mission.sustain', errors,
       ),
       x: asFiniteNumber(m.x, -halfW + radius, halfW - radius, 'mission.x', errors),
@@ -669,6 +690,38 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       ...(m.expanded === undefined ? {} : { expanded: m.expanded === true }),
       orders,
     };
+    if (m.convoyMission !== undefined) {
+      if (validConvoy(m.convoyMission, mission, formations, halfW, halfD)) {
+        mission.convoyMission = structuredClone(m.convoyMission);
+      } else errors.push('Invalid convoy, roster, corridor or deadline');
+    }
+    for (const o of orders) if (isFieldRequest(o.order)) {
+      const unit = formations.find(f => f.id === o.group);
+      if (!unit || !acceptsFieldRequests(mission, unit.armyId) ||
+          o.tick <= 20 || requestReview(o.tick) > mission.seconds * 20)
+        errors.push('A commander request needs an active field team and an upcoming review');
+    }
+    for (const [i, o] of orders.entries()) if (isReinforcement(o.order)) {
+      if (!supportsReinforcement(mission) || o.tick >= mission.seconds * 20)
+        errors.push('Reinforcements require current Supply Lines rules and time to respond');
+      if (orders.slice(0, i).some(p => p.tick === o.tick && p.group === o.group))
+        errors.push('A new reinforcement plan cannot overtake another order at the same tick');
+    }
+    if (orders.some(o => isCoverOrder(o.order) &&
+        (!mission.traffic || !mission.convoyMission?.rearGuardGroupIds.includes(o.group))))
+      errors.push('An after-cover route needs an assigned convoy rear guard');
+    if (!mission.traffic && orders.some(o => isCrossingOrder(o.order)))
+      errors.push('Crossing orders require a river traffic mission');
+    if (m.traffic !== undefined && (m.traffic !== 'columns-v1' || mission.engine !== 'command-v1' ||
+        terrain.preset !== 'river_crossing' || terrain.fortificationStrength > 0.1 || mission.district))
+      errors.push('Column traffic requires a command mission on an unfortified river');
+    if (m.supply !== undefined && (
+      mission.supply !== 'lines-v1' || mission.kind !== 'control' || mission.district ||
+      mission.scoring !== 'cumulative' || mission.engine !== 'command-v1' ||
+      mission.x !== 0 || mission.z !== 0 || mission.radius !== 42 || terrain.size !== 'large'
+    )) errors.push('Supply Lines requires cumulative command control on a large open field centered at 0, 0 with a radius of 42');
+    if (!mission.supply && orders.some(o => o.order.startsWith('supply-')))
+      errors.push('Supply orders require Supply Lines');
     if (m.scoring !== undefined && (!mission.scoring || !canAccumulate(mission.kind) || !mission.engine))
       errors.push('Select a supported scoring rule for a command game with a circle or four squares');
     if (

@@ -48,7 +48,7 @@ export interface OpenControlComparisonPair {
  */
 export function createOpenControlPair(scenario: ScenarioV1): OpenControlComparisonPair {
   const m = scenario.mission;
-  if (!m || m.kind === 'occupation' || m.kind === 'plazas' ||
+  if (!m || m.supply || m.kind === 'occupation' || m.kind === 'plazas' ||
       scenario.terrain.preset !== 'open_plains' || scenario.terrain.size === 'small' ||
       scenario.terrain.riverWidth > .05 || scenario.terrain.fortificationStrength > .1)
     throw new Error('An open comparison needs an objective that works on both maps.');

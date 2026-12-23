@@ -1,3 +1,5 @@
+import { describeCall } from '../../command/reinforcement.js';
+import { isReinforcement, FIELD_REQUESTS, fieldRequest, isNeonTeam, neonTeamLabels } from '@battlelab/scenario-schema';
 import {
   intentLabel,
   labels as INTENT_LABELS,
@@ -42,6 +44,21 @@ const DIRECTIVE_LABELS: Record<string, string> = {
   'plaza-b': 'Square B',
   'plaza-c': 'Square C',
   'plaza-d': 'Square D',
+  'cross-west': 'Cross via west ford',
+  'cross-bridge': 'Cross via bridge',
+  'cross-east': 'Cross via east ford',
+  'after-cover-west': 'After cover, take the west ford',
+  'after-cover-bridge': 'After cover, take the bridge',
+  'after-cover-east': 'After cover, take the east ford',
+  ...Object.fromEntries(FIELD_REQUESTS.map(o=>[o,'Commander · '+fieldRequest[o].label])),
+  'reinforce-west': 'Help west on losses',
+  'reinforce-center': 'Help center on losses',
+  'reinforce-east': 'Help east on losses',
+  'supply-west': 'West',
+  'supply-center': 'Center',
+  'supply-east': 'East',
+  'supply-south': 'South depot',
+  'supply-north': 'North depot',
 };
 
 const SOURCE_LABELS: Record<OrderBookmarkSource, string> = {
@@ -126,6 +143,9 @@ function deliveries<T extends RuntimeEvidence>(
   }
   for (let i = 0; i < tape.length; i++) {
     const o = tape[i];
+    // A standing instruction has its own dated evidence. It must never
+    // consume a same-tick manual order entry intended for a different row.
+    if (isReinforcement(o.order)) continue;
     batches.get(key(o.tick, o.group, o.order === 'release'))?.ids.push(i);
   }
   const matched = new Map<number, T>();
@@ -809,6 +829,7 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
   });
 
   const matches = deliveries(m.spec.orders, runtimeEntries);
+  const dispatchTime = new Map<string, number>();
   // 1. Authoritative accepted tape (mission.spec.orders)
   for (const { ord, idx, seq } of tapeEntriesWithSeq) {
     const f = groupByIdOrIndex(sim, ord.group);
@@ -820,6 +841,9 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
     const tapeKey = `${ord.tick}:seq${seq}:${ord.group}:${ord.order}`;
     const orderLabel = formatHumanOrderName(ord.order, { town, deathmatch });
 
+    const plan = idx < s.delivered && isReinforcement(ord.order)
+      ? s.reinforcements?.find(r => r.source === idx && r.unit === groupIndex && r.at <= sim.tick)
+      : undefined;
     const matchedEntry = matches.get(idx);
     if (matchedEntry) consumedEntryKeys.add(matchedEntry.key);
     // Match 1-to-1 FIFO receipt if present
@@ -831,7 +855,7 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
         r.groupId === ord.group &&
         r.order === ord.order &&
         r.effectiveTick === ord.tick &&
-        (r.status !== 'rejected' || matchedEntry?.kind === 'reject')
+        (r.status !== 'rejected' || matchedEntry?.kind === 'reject' || plan?.status === 'refused' || plan?.status === 'expired')
       ) {
         matchedReceiptIdx = rIdx;
         consumedReceipts.add(rIdx);
@@ -853,7 +877,17 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
     const rejectedByReceipt = matchedReceipt?.status === 'rejected';
     const rejectedByObs = obsConf?.status === 'rejected';
 
-    if (idx < s.delivered && (rejectedByEntry || rejectedByReceipt || rejectedByObs)) {
+    if (plan && f) {
+      const pending = plan.status === 'waiting' || plan.status === 'called';
+      status = pending ? 'scheduled' : plan.sent || plan.status === 'covered' ? 'applied' : 'rejected';
+      statusLabel = {
+        waiting: 'Waiting for losses', called: 'Help requested', sent: 'Sent',
+        arrived: plan.signal && plan.at === plan.signal.tick + 1 ? 'In place on first count' : 'Half arrived',
+        covered: 'Already there', refused: 'Unavailable', interrupted: 'Interrupted', cancelled: 'Cancelled',
+        expired: 'Battle ended',
+      }[plan.status];
+      sourceDetail = describeCall(sim, f.armyId, plan);
+    } else if (idx < s.delivered && (rejectedByEntry || rejectedByReceipt || rejectedByObs)) {
       status = 'rejected';
       statusLabel = 'Rejected';
       reason =
@@ -929,8 +963,13 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
       }
     }
 
-    let physicalTick = obsConf?.physicalTick;
-    let physicalSummary = obsConf?.physicalSummary;
+    // Use the observed arrival threshold. An assignment or normal movement
+    // under the commander while waiting is not evidence of reinforcement.
+    const laterArrival = plan?.status === 'arrived' && plan.signal && plan.at > plan.signal.tick + 1;
+    const physicalTick = laterArrival ? plan.at : plan ? undefined : obsConf?.physicalTick;
+    const physicalSummary = laterArrival
+      ? plan.inside + ' of ' + plan.sent + ' at the post'
+      : plan ? undefined : obsConf?.physicalSummary;
     if (physicalTick !== undefined && physicalTick < window.firstTick) {
       winAvail.unavailableMoments.push({
         moment: 'physical',
@@ -940,6 +979,7 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
     }
 
     const id = `ord:tape:${ord.tick}:seq${seq}:${side}:${ord.group}:${ord.order}`;
+    if (plan?.sent && plan.signal) dispatchTime.set(id, plan.signal.tick + 1);
     const issuedTick = matchedReceipt?.issuedTick ?? Math.max(0, ord.tick - 1);
     const summaryParts = [orderLabel, statusLabel];
     if (reason) summaryParts.push(reason);
@@ -1091,7 +1131,7 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
       orderLabel,
       issuerLabel,
       source: 'chain',
-      sourceLabel: rec.mode === 'neural-v2' ? 'Trained team' : SOURCE_LABELS.chain,
+      sourceLabel: isNeonTeam(rec.mode) ? neonTeamLabels[rec.mode] : rec.mode === 'neural-v2' ? 'Trained team' : SOURCE_LABELS.chain,
       sourceDetail,
       status,
       statusLabel,
@@ -1316,12 +1356,16 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
   // A group can receive multiple commands before the next rendered frame.
   // A later movement belongs only to the most recent confirmed assignment.
   // End that observation window before clipping history for display.
+  // A standing order is recorded when requested, but it only takes
+  // control on dispatch. Earlier commander actions belong to that commander.
+  const activeAt = (b: OrderBookmark) => dispatchTime.get(b.id) ?? b.tick;
   const confirmed = bookmarks.filter(
-    (b) => b.status === 'applied' && (b.source === 'chain' || b.source === 'tape'),
+    (b) => b.status === 'applied' && (b.source === 'chain' || b.source === 'tape') &&
+      (!isReinforcement(b.orderCode) || dispatchTime.has(b.id)),
   );
   confirmed.sort(
     (a, b) =>
-      b.tick - a.tick ||
+      activeAt(b) - activeAt(a) ||
       Number(b.source === 'tape') - Number(a.source === 'tape') ||
       b.sequenceIndex - a.sequenceIndex,
   );
@@ -1335,7 +1379,7 @@ export function buildOrderBookmarks(opts: OrderBookmarkBuildOptions): OrderBookm
       delete b.physicalSummary;
       delete b.physicalTick;
     }
-    next.set(b.groupIndex, b.tick);
+    next.set(b.groupIndex, activeAt(b));
   }
   const compareBookmarks = (a: OrderBookmark, b: OrderBookmark): number =>
     a.tick - b.tick ||

@@ -4,6 +4,7 @@ import { controlRule, type ArmyId, type GeneralMode, type ScenarioV1 } from '@ba
 import {
   boards,
   firstBoard,
+  supplyPreview,
   boardTemplate,
   catalog,
   loadGame,
@@ -113,7 +114,7 @@ export class Launcher {
     private launch: (game: ScenarioV1, action: 'go' | 'edit' | 'load', role: PlayControlMode, showMap: boolean) => void,
     download: (filename: string, body: string, mime: string) => void,
   ) {
-    if (fieldRelease) document.title = 'BattleLab · Valley and Steppe';
+    if (fieldRelease) document.title = supplyPreview ? 'BattleLab · V4 preview' : 'BattleLab · Valley and Steppe';
     this.dialog.id = 'battle-launcher';
     this.dialog.innerHTML = markup;
     document.body.append(this.dialog);
@@ -146,11 +147,32 @@ export class Launcher {
     }
     if (import.meta.env?.VITE_COMMAND_DESK === '1') {
       const link = document.createElement('a');
+      const supply = document.createElement('a');
+      supply.id = 'launch-supply';
+      supply.href = './supply.html';
+      supply.textContent = 'Supply Lines · Choose the next order';
+      if (supplyPreview) node('title').textContent = 'V4 preview';
+      supply.style.cssText = 'display:block;color:#ffdb93;font-size:14px;font-weight:650;padding:6px 0;text-underline-offset:3px';
       link.id = 'launch-desk';
       link.href = './desk.html';
       link.textContent = 'Take command of 1,500 troops';
       link.style.cssText = 'display:block;color:#ffdb93;font-size:14px;font-weight:650;padding:6px 0;text-underline-offset:3px';
-      node('rule').after(link);
+      const call = document.createElement('a');
+      call.id = 'launch-fieldcall';
+      call.href = './?fieldcall=signal';
+      call.textContent = 'Live decision · Help at the center';
+      call.style.cssText = supply.style.cssText;
+      const orchard = document.createElement('a');
+      orchard.id = 'launch-orchard';
+      orchard.href = './?fieldcall=orchard';
+      orchard.textContent = 'Self-play · The Long Orchard';
+      orchard.style.cssText = supply.style.cssText;
+      const riders = document.createElement('a');
+      riders.id = 'launch-riders';
+      riders.href = './?fieldcall=riders';
+      riders.textContent = 'Live decision · Spears or cavalry?';
+      riders.style.cssText = supply.style.cssText;
+      node('rule').after(riders, call, orchard, supply, link);
     }
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;

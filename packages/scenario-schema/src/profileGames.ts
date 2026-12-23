@@ -1,3 +1,7 @@
+import { convoyLive150, convoyLive1500 } from './v4/convoyLive.js';
+import { theaters } from './v4/theaters.js';
+import { supplyLines } from './supplyLines.js';
+import { pairedField, pairedFields } from './pairedFields.js';
 import { PROFILE_RULES } from './types.js';
 import { validateScenario } from './validation.js';
 import { createMission } from './missions.js';
@@ -54,9 +58,30 @@ export const profileBoards = [
     detail: 'Open plains · 3,000',
     scenario: 'Steppe control',
   },
+  {
+    id: 'v4_supply_lines',
+    name: 'Supply Lines',
+    detail: 'Two depots and three fronts · 3,000',
+    scenario: 'Supply Lines',
+  },
+  { id: 'v4_convoy_live_150', name: 'The Last Crossing', detail: 'River convoy · 300', scenario: 'Escort the convoy' },
+  { id: 'v4_convoy_live_1500', name: 'The Last Crossing · Grand', detail: 'River convoy · 3,000', scenario: 'Escort the convoy' },
+  ...theaters.map(({ id, name, detail, scenario }) => ({ id, name, detail, scenario })),
+  ...Object.entries(pairedFields).map(([id, name]) => ({
+    id,
+    name,
+    detail: 'Rotated terrain and armies · 3,000',
+    scenario: 'Matched field',
+  })),
 ] as const;
 function authored(id: string, seed?: number) {
   switch (id) {
+    case 'v4_convoy_live_150':
+      return convoyLive150(seed);
+    case 'v4_convoy_live_1500':
+      return convoyLive1500(seed);
+    case 'v4_supply_lines':
+      return supplyLines(seed);
     case 'v4_wooded_valley':
       return woodedValley(seed);
     case 'v4_open_steppe':
@@ -70,7 +95,7 @@ function authored(id: string, seed?: number) {
     case 'v3_banner_1000':
       return atTheBanner(1000, seed);
   }
-  return undefined;
+  return theaters.find((t) => t.id === id)?.author(seed) ?? pairedField(id, seed);
 }
 
 /** Keep the launcher, headless fixtures and direct links on one portable representation. */

@@ -1,4 +1,8 @@
-import { tracksFormationProgress, usesArmyOrder } from '@battlelab/scenario-schema';
+import { handleReinforcement, respondToCalls } from './reinforcement.js';
+import { coverInstruction, isFieldRequest, isCoverOrder, isCrossingOrder, tracksFormationProgress, usesArmyOrder } from '@battlelab/scenario-schema';
+import { getActiveYield } from '../v4/movement/bridgeTraffic.js';
+import { selectV4Crossing } from '../v4/movement/routePlanner.js';
+import { detectSilentStall, evaluate18ArcRetreat } from '../v4/movement/safeRetreat.js';
 import { reviewMovement } from './movementReview.js';
 import { dressFront } from './line.js';
 import { chainMode } from './chain/types.js';
@@ -13,7 +17,7 @@ import { recoveryHeading } from './alignment.js';
 import { isCavalryCanterAllowed } from './cavalryCycle.js';
 import { squareAmount } from './shape.js';
 import { distance2, heading } from './numeric.js';
-import { PLAZA_ORDERS, UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
+import { PLAZA_ORDERS, SUPPLY_ORDERS, SUPPLY_POSTS, UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import {
   LifecycleState,
@@ -36,7 +40,7 @@ import { record, type Company, type MissionState } from './state.js';
 import { observe, occupant, report } from './knowledge.js';
 import { request, review } from './schedule.js';
 import { exitBounds, inZone, plazaX, withdrawAt, wardNames } from './objective.js';
-import { beginBreakOrWithdraw, minRallyPeople, rallyEnabled, stepRally } from './rally.js';
+import { isRecoveringOrReforming, beginBreakOrWithdraw, minRallyPeople, rallyEnabled, stepRally } from './rally.js';
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 const distance = (f: Group, x: number, z: number) => distance2(x - f.centroidX, z - f.centroidZ);
@@ -265,25 +269,27 @@ function issue(
 }
 function post(w: BattleSimulation, s: MissionState, f: Group, destination: number) {
   const g = s.groups[f.index];
-  if (destination < 0 || (destination === g.post && !s.score.zones[destination].ward)) return;
+  if (!s.score.zones[destination] ||
+      (destination === g.post && !s.score.zones[destination].ward && !s.score.supply)) return;
   g.post = destination;
   g.assignedAt = w.tick;
   g.reassignments++;
   const sector = s.score.zones[destination];
-  if (sector.ward) {
+  const site = s.score.supply ? SUPPLY_POSTS[destination].name : undefined;
+  if (sector.ward || site) {
     g.goalX = sector.x;
     g.goalZ = sector.z;
-  } else g.goalX = plazaX[destination] + (((f.contest?.ordinal ?? f.index) % 3) - 1) * 6;
+  } else g.goalX = (plazaX[destination] ?? sector.x) + (((f.contest?.ordinal ?? f.index) % 3) - 1) * 6;
   if (g.field) {
     g.field.order = {
       ...g.field.order,
       x: g.goalX,
       z: g.goalZ,
       tick: w.tick,
-      reason: sector.ward
+      reason: site ? 'Player assigned ' + site : sector.ward
         ? 'Player assigned ' + wardNames[destination]
         : 'Player assigned square ' + 'ABCD'[destination],
-      ...(sector.ward ? { task: 'secure' as const, partner: -1 } : {}),
+      ...(sector.ward || site ? { task: 'secure' as const, partner: -1 } : {}),
     };
     g.field.leg = null;
   }
@@ -295,7 +301,7 @@ function post(w: BattleSimulation, s: MissionState, f: Group, destination: numbe
     w.tick,
     f.index,
     'order',
-    sector.ward ? 'Reassigned to ' + wardNames[destination] : 'Reassigned to square ' + 'ABCD'[destination],
+    site ? 'Reassigned to ' + site : sector.ward ? 'Reassigned to ' + wardNames[destination] : 'Reassigned to square ' + 'ABCD'[destination],
   );
 }
 function general(w: BattleSimulation, s: MissionState) {
@@ -362,6 +368,36 @@ function general(w: BattleSimulation, s: MissionState) {
   }
 }
 
+/** All route choices, including a standing order that just came due,
+ * go through normal acceptance, lock, coordination and path cleanup. */
+function deliver(w: BattleSimulation, m: Mission, s: MissionState, f: Group, order: Directive, tick: number) {
+  const g = s.groups[f.index];
+  const p = player(order, tick);
+  if (p) {
+    const destination = m.supply
+      ? SUPPLY_ORDERS.findIndex((o) => o === order)
+      : PLAZA_ORDERS.findIndex((o) => o === order);
+    if (f.aliveCount && !f.isRouting) post(w, s, f, destination);
+    if (m.kind === 'occupation' && destination >= 0) p.reason = 'Player selected ' + wardNames[destination];
+    issue(w, s, f, view(w, f, g, m), p, 'player');
+    if (m.traffic && isCrossingOrder(order) && g.since === w.tick && g.lock === 'join' && !f.isRouting) {
+      g.lock = order;
+      // A new route can replace an approach. Never pivot the rear
+      // files of a formation already passing through the water.
+      const r = f.movement;
+      if (!r.gateSide || Math.min(Math.abs(f.anchorZ - r.gateZ), Math.abs(f.centroidZ - r.gateZ)) >
+          w.terrain.riverHalfWidth + 6 + f.depth / 2) r.gateSide = r.gateHalf = 0;
+      r.trace = [];
+      r.traceTick = -1;
+    }
+  } else if (g.intent !== 'leave') {
+    g.lock = null;
+    g.until = w.tick;
+    record(s, w.tick, f.index, 'order', 'Local control restored');
+    request(s.queue, f.index, w.tick);
+  }
+}
+
 export function direct(w: BattleSimulation, m: Mission, s: MissionState, council: Council) {
   if (!s.command) general(w, s);
   // External commands are never coalesced. Apply every command before ordinary reviews.
@@ -369,18 +405,24 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     const cmd = m.orders[s.delivered++],
       f = w.formations.find((f) => f.id === cmd.group);
     if (!f) throw new Error('Missing group in accepted mission order');
-    const g = s.groups[f.index];
-    const p = player(cmd.order, cmd.tick);
-    if (p) {
-      const destination = PLAZA_ORDERS.findIndex((o) => o === cmd.order);
-      if (f.aliveCount && !f.isRouting) post(w, s, f, destination);
-      if (m.kind === 'occupation' && destination >= 0) p.reason = 'Player selected ' + wardNames[destination];
-      issue(w, s, f, view(w, f, g, m), p, 'player');
-    } else if (g.intent !== 'leave') {
-      g.lock = null;
-      g.until = w.tick;
-      record(s, w.tick, f.index, 'order', 'Local control restored');
-      request(s.queue, f.index, w.tick);
+    if (handleReinforcement(w, s, f.index, cmd.order, s.delivered - 1)) continue;
+    if (!isCoverOrder(cmd.order) && !isFieldRequest(cmd.order)) deliver(w, m, s, f, cmd.order, cmd.tick);
+  }
+  // The call rests on last tick's friendly report. A newer manual order
+  // already cancelled it. No retry after a refusal.
+  if (s.reinforcements) respondToCalls(w, s, (index, order) => deliver(w, m, s, w.formations[index], order, w.tick));
+  const signal = w.convoy?.current;
+  if (signal?.phase === 'WITHDRAW_EVAC' && w.tick === signal.phaseChangedTick + 1 && m.convoyMission) {
+    for (const id of m.convoyMission.rearGuardGroupIds) {
+      const order = coverInstruction(m, id, s.delivered, w.tick);
+      if (!order) continue;
+      const f = w.formations.find(unit => unit.id === id)!;
+      const g = s.groups[f.index];
+      if (g.lock || !f.aliveCount || f.isRouting || isRecoveringOrReforming(g)) {
+        record(s, w.tick, f.index, 'reject', 'Rear guard unavailable when cover ended');
+        continue;
+      }
+      deliver(w, m, s, f, order, w.tick);
     }
   }
   stepRally(w, m, s);
@@ -532,6 +574,17 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   const dir = f.armyId === 0 ? 1 : -1;
   let x = g.goalX,
     z = g.goalZ;
+  const chosen = isCrossingOrder(g.lock) && order === 'join' ? assignedBridge(w, g) : undefined;
+  if (chosen) {
+    // A route order includes the destination. It never alters the post
+    // retained by the commander for a later hand-back.
+    const c = w.convoy?.config;
+    const bank = Math.sign(g.homeZ - t.getRiverCenterZ(g.homeX)) || dir;
+    x = c && f.armyId === c.escortArmyId
+      ? c.corridor.x + clamp(chosen.x - c.corridor.x, -c.corridor.halfWidth * 0.76, c.corridor.halfWidth * 0.76)
+      : chosen.x;
+    z = c && f.armyId === c.escortArmyId ? c.evacLineZ - 22 : t.getRiverCenterZ(x) - bank * (t.riverHalfWidth + 36);
+  }
   const outside = t.enclosure && f.centroidZ > t.fortLineZ;
   const hasGate = t.enclosure && t.fortifications.some((b) => b.face === 'front' && b.breached);
   const court = !!t.enclosure && w.scenario.mission!.kind === 'hold';
@@ -541,6 +594,19 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   const quiet = order === 'hold' || order === 'wait' || order === 'reform';
   const leg = !g.lock && !f.isRouting && g.field?.leg?.intent === order ? g.field.leg : null;
   const onStrip = f.index === s.stripGroup && !g.lock && !f.isRouting;
+  const traffic =
+    !g.lock && w.v4Movement?.config.enabled && t.hasRiver && !t.hasFortifications && !t.enclosure
+      ? w.v4Movement
+      : undefined;
+  const threat = contact?.seen ? { x: contact.x, z: contact.z } : null;
+  const needsLane = (tx: number, tz: number) => {
+    const a = f.anchorZ - t.getRiverCenterZ(f.anchorX),
+      b = tz - t.getRiverCenterZ(tx),
+      half = t.riverHalfWidth + 6;
+    return !!route.gateSide || a * b < 0 || (Math.abs(b) < half && Math.abs(a) > half);
+  };
+  if (traffic && !quiet && (order === 'join' || order === 'contest') && needsLane(x, z))
+    selectV4Crossing(w, f, x, z, traffic, threat);
   const front = !onStrip && (order === 'join' || order === 'contest') ? preceding(w, s, f) : undefined;
   const before = g.preceding;
   g.preceding = front?.index ?? -1;
@@ -702,7 +768,7 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     order !== 'return'
   ) {
     const sector = s.score.zones[g.post];
-    if (!inZone(sector, x, z)) {
+    if (!sector || !inZone(sector, x, z)) {
       x = g.goalX;
       z = g.goalZ;
     }
@@ -714,9 +780,53 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     (order === 'contest' || order === 'circle' || order === 'commit' || order === 'prepare')
   ) {
     const zone = s.score.zones[g.post];
-    if (distance2(x - zone.x, z - zone.z) > zone.radius + 12) {
+    if (!zone || distance2(x - zone.x, z - zone.z) > zone.radius + 12) {
       x = g.goalX;
       z = g.goalZ;
+    }
+  }
+  if (traffic) {
+    const mobile =
+      !quiet &&
+      !front &&
+      !close &&
+      !g.lock &&
+      !f.isRouting &&
+      order !== 'leave' &&
+      order !== 'return' &&
+      !f.engagedCount;
+    const halt = mobile && needsLane(x, z) ? getActiveYield(w, f, traffic) : null;
+    if (halt) {
+      x = halt.holdX;
+      z = halt.holdZ;
+      route.phase = 'waiting';
+      // A queued column should actually step aside instead of proceeding
+      // through a stale entry reservation.
+      if (Math.abs(f.anchorZ - halt.crossing.z) > t.riverHalfWidth + 6 + f.depth / 2) route.gateSide = 0;
+    }
+    const stall = detectSilentStall(
+      w,
+      f,
+      traffic,
+      mobile && (distance2(x - f.anchorX, z - f.anchorZ) > 2 || !!halt),
+    );
+    if (stall.stalled) {
+      if (stall.recommendedAction === 'yield-release') {
+        delete traffic.yields[f.index];
+        traffic.metrics.queueReleases++;
+      } else if (stall.recommendedAction === 'replan-alternate') {
+        delete traffic.crossings[f.index];
+        if (Math.abs(f.anchorZ - t.getRiverCenterZ(f.anchorX)) > t.riverHalfWidth + 6 + f.depth / 2)
+          route.gateSide = 0;
+        route.traceTick = -1;
+      } else if (!route.gateSide) {
+        const pick = evaluate18ArcRetreat(w, f, f.facing + Math.PI, traffic.config, traffic);
+        if (pick) {
+          x = pick.x;
+          z = pick.z;
+          route.traceTick = -1;
+        }
+      }
     }
   }
   const margin = Math.min(t.halfW * 0.4, Math.max(14, distance2(f.width, f.depth) * 0.48 + 8));
@@ -746,7 +856,14 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
         route.gateSide = 0;
         record(s, w.tick, f.index, 'gate', 'Following the new route. The old one is closing.');
       }
-      move.route(f, x, z, w.formations, retiring ? 4 : -1, assignedBridge(w, g)?.x);
+      const crossing = traffic && needsLane(x, z);
+      const lane = crossing ? selectV4Crossing(w, f, x, z, traffic, threat) : assignedBridge(w, g);
+      const closed = chosen && w.v4Movement?.damagedCrossings.includes(chosen.id) && !route.gateSide;
+      if ((crossing && !lane) || closed) {
+        route.nextX = f.anchorX;
+        route.nextZ = f.anchorZ;
+        route.phase = 'blocked';
+      } else move.route(f, x, z, w.formations, retiring ? 4 : -1, lane?.x);
       const pass = g.field?.passage;
       if (
         leg &&

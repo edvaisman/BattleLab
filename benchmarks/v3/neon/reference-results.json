@@ -1,0 +1,832 @@
+{
+  "r4t1": {
+    "starts": 4,
+    "games": 64,
+    "candidates": {
+      "distilled_110k_v2": {
+        "games": 16,
+        "wins": 7,
+        "draws": 0,
+        "losses": 9,
+        "margin": -8.5,
+        "orders": 66.625,
+        "transfers": 2.063,
+        "byOpponent": {
+          "command-rules": {
+            "games": 8,
+            "wins": 3,
+            "draws": 0,
+            "losses": 5,
+            "margin": -29.375,
+            "orders": 64,
+            "transfers": 2.125
+          },
+          "neural-v2": {
+            "games": 8,
+            "wins": 4,
+            "draws": 0,
+            "losses": 4,
+            "margin": 12.375,
+            "orders": 69.25,
+            "transfers": 2
+          }
+        },
+        "bySeat": {
+          "0": {
+            "games": 8,
+            "wins": 3,
+            "draws": 0,
+            "losses": 5,
+            "margin": -27.25,
+            "orders": 69.625,
+            "transfers": 2
+          },
+          "1": {
+            "games": 8,
+            "wins": 4,
+            "draws": 0,
+            "losses": 4,
+            "margin": 10.25,
+            "orders": 63.625,
+            "transfers": 2.125
+          }
+        },
+        "byMap": {
+          "v3_contested_ridge": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": -8,
+            "orders": 77.75,
+            "transfers": 2
+          },
+          "v3_mixed_crossing": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": 13.25,
+            "orders": 14.5,
+            "transfers": 2
+          },
+          "v4_wooded_valley": {
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "losses": 3,
+            "margin": -26,
+            "orders": 87.25,
+            "transfers": 2
+          },
+          "v4_open_steppe": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": -13.25,
+            "orders": 87,
+            "transfers": 2.25
+          }
+        },
+        "ahead": 2,
+        "behind": 3,
+        "betterStarts": 0,
+        "tiedStarts": 3,
+        "worseStarts": 1
+      },
+      "distilled_45k_v2": {
+        "games": 16,
+        "wins": 8,
+        "draws": 0,
+        "losses": 8,
+        "margin": -8.625,
+        "orders": 68.25,
+        "transfers": 2,
+        "byOpponent": {
+          "command-rules": {
+            "games": 8,
+            "wins": 4,
+            "draws": 0,
+            "losses": 4,
+            "margin": -9.125,
+            "orders": 63.625,
+            "transfers": 2
+          },
+          "neural-v2": {
+            "games": 8,
+            "wins": 4,
+            "draws": 0,
+            "losses": 4,
+            "margin": -8.125,
+            "orders": 72.875,
+            "transfers": 2
+          }
+        },
+        "bySeat": {
+          "0": {
+            "games": 8,
+            "wins": 3,
+            "draws": 0,
+            "losses": 5,
+            "margin": -36.25,
+            "orders": 68,
+            "transfers": 2
+          },
+          "1": {
+            "games": 8,
+            "wins": 5,
+            "draws": 0,
+            "losses": 3,
+            "margin": 19,
+            "orders": 68.5,
+            "transfers": 2
+          }
+        },
+        "byMap": {
+          "v3_contested_ridge": {
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "losses": 1,
+            "margin": 19.75,
+            "orders": 85.5,
+            "transfers": 2
+          },
+          "v3_mixed_crossing": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": 13.25,
+            "orders": 14.25,
+            "transfers": 2
+          },
+          "v4_wooded_valley": {
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "losses": 1,
+            "margin": 25,
+            "orders": 93.75,
+            "transfers": 2
+          },
+          "v4_open_steppe": {
+            "games": 4,
+            "wins": 0,
+            "draws": 0,
+            "losses": 4,
+            "margin": -92.5,
+            "orders": 79.5,
+            "transfers": 2
+          }
+        },
+        "ahead": 2,
+        "behind": 2,
+        "betterStarts": 2,
+        "tiedStarts": 1,
+        "worseStarts": 1
+      },
+      "distilled_from_233k_46k": {
+        "games": 16,
+        "wins": 11,
+        "draws": 0,
+        "losses": 5,
+        "margin": 21.5,
+        "orders": 65.438,
+        "transfers": 2.75,
+        "byOpponent": {
+          "command-rules": {
+            "games": 8,
+            "wins": 5,
+            "draws": 0,
+            "losses": 3,
+            "margin": -8.375,
+            "orders": 65.25,
+            "transfers": 2.5
+          },
+          "neural-v2": {
+            "games": 8,
+            "wins": 6,
+            "draws": 0,
+            "losses": 2,
+            "margin": 51.375,
+            "orders": 65.625,
+            "transfers": 3
+          }
+        },
+        "bySeat": {
+          "0": {
+            "games": 8,
+            "wins": 5,
+            "draws": 0,
+            "losses": 3,
+            "margin": 16,
+            "orders": 65.875,
+            "transfers": 3
+          },
+          "1": {
+            "games": 8,
+            "wins": 6,
+            "draws": 0,
+            "losses": 2,
+            "margin": 27,
+            "orders": 65,
+            "transfers": 2.5
+          }
+        },
+        "byMap": {
+          "v3_contested_ridge": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": 4.5,
+            "orders": 76.75,
+            "transfers": 2.5
+          },
+          "v3_mixed_crossing": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": 8.5,
+            "orders": 12.75,
+            "transfers": 2.25
+          },
+          "v4_wooded_valley": {
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "losses": 1,
+            "margin": 24,
+            "orders": 82,
+            "transfers": 3.5
+          },
+          "v4_open_steppe": {
+            "games": 4,
+            "wins": 4,
+            "draws": 0,
+            "losses": 0,
+            "margin": 49,
+            "orders": 90.25,
+            "transfers": 2.75
+          }
+        },
+        "ahead": 6,
+        "behind": 3,
+        "betterStarts": 2,
+        "tiedStarts": 2,
+        "worseStarts": 0
+      },
+      "baseline_neural_v2": {
+        "games": 16,
+        "wins": 8,
+        "draws": 0,
+        "losses": 8,
+        "margin": 0.5,
+        "orders": 61.5,
+        "transfers": 2,
+        "byOpponent": {
+          "command-rules": {
+            "games": 8,
+            "wins": 4,
+            "draws": 0,
+            "losses": 4,
+            "margin": 1,
+            "orders": 59.875,
+            "transfers": 2
+          },
+          "neural-v2": {
+            "games": 8,
+            "wins": 4,
+            "draws": 0,
+            "losses": 4,
+            "margin": 0,
+            "orders": 63.125,
+            "transfers": 2
+          }
+        },
+        "bySeat": {
+          "0": {
+            "games": 8,
+            "wins": 3,
+            "draws": 0,
+            "losses": 5,
+            "margin": -20,
+            "orders": 63.5,
+            "transfers": 2
+          },
+          "1": {
+            "games": 8,
+            "wins": 5,
+            "draws": 0,
+            "losses": 3,
+            "margin": 21,
+            "orders": 59.5,
+            "transfers": 2
+          }
+        },
+        "byMap": {
+          "v3_contested_ridge": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": 13.25,
+            "orders": 75.5,
+            "transfers": 2
+          },
+          "v3_mixed_crossing": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": 13.75,
+            "orders": 14.5,
+            "transfers": 2
+          },
+          "v4_wooded_valley": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": -0.25,
+            "orders": 88,
+            "transfers": 2
+          },
+          "v4_open_steppe": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": -24.75,
+            "orders": 68,
+            "transfers": 2
+          }
+        },
+        "ahead": 0,
+        "behind": 0,
+        "betterStarts": 0,
+        "tiedStarts": 4,
+        "worseStarts": 0
+      }
+    }
+  },
+  "r3t3": {
+    "starts": 6,
+    "games": 96,
+    "mixedOnly": {
+      "tiny_46k": {
+        "games": 16,
+        "wins": 6,
+        "draws": 0,
+        "losses": 10,
+        "margin": -29.813,
+        "orders": 57.813,
+        "transfers": 2.75
+      },
+      "distilled_from_233k_46k": {
+        "games": 16,
+        "wins": 11,
+        "draws": 0,
+        "losses": 5,
+        "margin": 10.875,
+        "orders": 66.188,
+        "transfers": 2.625
+      },
+      "med_233k": {
+        "games": 16,
+        "wins": 7,
+        "draws": 0,
+        "losses": 9,
+        "margin": -17,
+        "orders": 57.813,
+        "transfers": 2.375
+      },
+      "baseline_neural_v2": {
+        "games": 16,
+        "wins": 9,
+        "draws": 0,
+        "losses": 7,
+        "margin": -10.375,
+        "orders": 56.688,
+        "transfers": 2.125
+      }
+    },
+    "candidates": {
+      "tiny_46k": {
+        "games": 24,
+        "wins": 10,
+        "draws": 0,
+        "losses": 14,
+        "orders": 41.75,
+        "transfers": 1.875,
+        "byOpponent": {
+          "command-rules": {
+            "games": 12,
+            "wins": 5,
+            "draws": 0,
+            "losses": 7,
+            "orders": 41.417,
+            "transfers": 1.583
+          },
+          "neural-v2": {
+            "games": 12,
+            "wins": 5,
+            "draws": 0,
+            "losses": 7,
+            "orders": 42.083,
+            "transfers": 2.167
+          }
+        },
+        "bySeat": {
+          "0": {
+            "games": 12,
+            "wins": 8,
+            "draws": 0,
+            "losses": 4,
+            "orders": 43.083,
+            "transfers": 1.917
+          },
+          "1": {
+            "games": 12,
+            "wins": 2,
+            "draws": 0,
+            "losses": 10,
+            "orders": 40.417,
+            "transfers": 1.833
+          }
+        },
+        "byMap": {
+          "v3_contested_ridge": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": -22,
+            "orders": 71.75,
+            "transfers": 2.5
+          },
+          "v3_mixed_crossing": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": 9.5,
+            "orders": 13.25,
+            "transfers": 2
+          },
+          "v3_banner_250": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "orders": 11.75,
+            "transfers": 0.25
+          },
+          "v3_banner_1000": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "orders": 7.5,
+            "transfers": 0
+          },
+          "v4_wooded_valley": {
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "losses": 3,
+            "margin": -48,
+            "orders": 76.25,
+            "transfers": 3.5
+          },
+          "v4_open_steppe": {
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "losses": 3,
+            "margin": -58.75,
+            "orders": 70,
+            "transfers": 3
+          }
+        },
+        "ahead": 0,
+        "behind": 3,
+        "betterStarts": 0,
+        "tiedStarts": 4,
+        "worseStarts": 2
+      },
+      "distilled_from_233k_46k": {
+        "games": 24,
+        "wins": 15,
+        "draws": 0,
+        "losses": 9,
+        "orders": 47.75,
+        "transfers": 1.792,
+        "byOpponent": {
+          "command-rules": {
+            "games": 12,
+            "wins": 8,
+            "draws": 0,
+            "losses": 4,
+            "orders": 48.583,
+            "transfers": 1.667
+          },
+          "neural-v2": {
+            "games": 12,
+            "wins": 7,
+            "draws": 0,
+            "losses": 5,
+            "orders": 46.917,
+            "transfers": 1.917
+          }
+        },
+        "bySeat": {
+          "0": {
+            "games": 12,
+            "wins": 9,
+            "draws": 0,
+            "losses": 3,
+            "orders": 52.25,
+            "transfers": 1.75
+          },
+          "1": {
+            "games": 12,
+            "wins": 6,
+            "draws": 0,
+            "losses": 6,
+            "orders": 43.25,
+            "transfers": 1.833
+          }
+        },
+        "byMap": {
+          "v3_contested_ridge": {
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "losses": 1,
+            "margin": 14.75,
+            "orders": 88,
+            "transfers": 3.25
+          },
+          "v3_mixed_crossing": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": 9.5,
+            "orders": 13.25,
+            "transfers": 2
+          },
+          "v3_banner_250": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "orders": 12,
+            "transfers": 0.25
+          },
+          "v3_banner_1000": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "orders": 9.75,
+            "transfers": 0
+          },
+          "v4_wooded_valley": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": -27.25,
+            "orders": 76.25,
+            "transfers": 2
+          },
+          "v4_open_steppe": {
+            "games": 4,
+            "wins": 4,
+            "draws": 0,
+            "losses": 0,
+            "margin": 46.5,
+            "orders": 87.25,
+            "transfers": 3.25
+          }
+        },
+        "ahead": 4,
+        "behind": 2,
+        "betterStarts": 2,
+        "tiedStarts": 2,
+        "worseStarts": 2
+      },
+      "med_233k": {
+        "games": 24,
+        "wins": 11,
+        "draws": 0,
+        "losses": 13,
+        "orders": 42.542,
+        "transfers": 1.625,
+        "byOpponent": {
+          "command-rules": {
+            "games": 12,
+            "wins": 6,
+            "draws": 0,
+            "losses": 6,
+            "orders": 39.917,
+            "transfers": 1.417
+          },
+          "neural-v2": {
+            "games": 12,
+            "wins": 5,
+            "draws": 0,
+            "losses": 7,
+            "orders": 45.167,
+            "transfers": 1.833
+          }
+        },
+        "bySeat": {
+          "0": {
+            "games": 12,
+            "wins": 7,
+            "draws": 0,
+            "losses": 5,
+            "orders": 47.083,
+            "transfers": 1.417
+          },
+          "1": {
+            "games": 12,
+            "wins": 4,
+            "draws": 0,
+            "losses": 8,
+            "orders": 38,
+            "transfers": 1.833
+          }
+        },
+        "byMap": {
+          "v3_contested_ridge": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": -0.25,
+            "orders": 65.5,
+            "transfers": 3
+          },
+          "v3_mixed_crossing": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": 11,
+            "orders": 14,
+            "transfers": 2.25
+          },
+          "v3_banner_250": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "orders": 13.75,
+            "transfers": 0.25
+          },
+          "v3_banner_1000": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "orders": 10.25,
+            "transfers": 0
+          },
+          "v4_wooded_valley": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": -34.75,
+            "orders": 78.75,
+            "transfers": 2.25
+          },
+          "v4_open_steppe": {
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "losses": 3,
+            "margin": -44,
+            "orders": 73,
+            "transfers": 2
+          }
+        },
+        "ahead": 1,
+        "behind": 3,
+        "betterStarts": 0,
+        "tiedStarts": 4,
+        "worseStarts": 2
+      },
+      "baseline_neural_v2": {
+        "games": 24,
+        "wins": 13,
+        "draws": 0,
+        "losses": 11,
+        "orders": 42.167,
+        "transfers": 1.417,
+        "byOpponent": {
+          "command-rules": {
+            "games": 12,
+            "wins": 7,
+            "draws": 0,
+            "losses": 5,
+            "orders": 40.583,
+            "transfers": 1.333
+          },
+          "neural-v2": {
+            "games": 12,
+            "wins": 6,
+            "draws": 0,
+            "losses": 6,
+            "orders": 43.75,
+            "transfers": 1.5
+          }
+        },
+        "bySeat": {
+          "0": {
+            "games": 12,
+            "wins": 9,
+            "draws": 0,
+            "losses": 3,
+            "orders": 44.5,
+            "transfers": 1.333
+          },
+          "1": {
+            "games": 12,
+            "wins": 4,
+            "draws": 0,
+            "losses": 8,
+            "orders": 39.833,
+            "transfers": 1.5
+          }
+        },
+        "byMap": {
+          "v3_contested_ridge": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "margin": -26.5,
+            "orders": 76,
+            "transfers": 2
+          },
+          "v3_mixed_crossing": {
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "losses": 1,
+            "margin": 24.25,
+            "orders": 16.25,
+            "transfers": 2
+          },
+          "v3_banner_250": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "orders": 17,
+            "transfers": 0
+          },
+          "v3_banner_1000": {
+            "games": 4,
+            "wins": 2,
+            "draws": 0,
+            "losses": 2,
+            "orders": 9.25,
+            "transfers": 0
+          },
+          "v4_wooded_valley": {
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "losses": 1,
+            "margin": 20.75,
+            "orders": 77.25,
+            "transfers": 2.5
+          },
+          "v4_open_steppe": {
+            "games": 4,
+            "wins": 1,
+            "draws": 0,
+            "losses": 3,
+            "margin": -60,
+            "orders": 57.25,
+            "transfers": 2
+          }
+        },
+        "ahead": 0,
+        "behind": 0,
+        "betterStarts": 0,
+        "tiedStarts": 6,
+        "worseStarts": 0
+      }
+    }
+  }
+}

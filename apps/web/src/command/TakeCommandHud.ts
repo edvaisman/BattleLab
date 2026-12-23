@@ -1,5 +1,5 @@
-import { chainLabel, sectorName } from './commandTree.js';
-import { PLAZA_ORDERS, type Directive, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { chainLabel, sectorName, planSummary } from './commandTree.js';
+import { REINFORCE_ORDERS, isReinforcement, fieldRequest, isFieldRequest, CROSSINGS, COVER_ROUTE, isCoverOrder, isCrossingOrder, PLAZA_ORDERS, SUPPLY_ORDERS, SUPPLY_POSTS, type Directive, type ScenarioV1 } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 import type { BatchMember, CommandNotice } from '../playback.js';
 import type { ContinuityUiState } from '../continuity/index.js';
@@ -33,6 +33,12 @@ const modes: PlayControlMode[] = ['watch', 'play-0', 'play-1'];
 const sideMode = (side?: number | null) => modes[side == null ? 0 : side + 1];
 const orderName = (code: Directive, town: boolean) => {
   if (code in labels) return labels[code as keyof typeof labels];
+  if (isReinforcement(code)) return 'On losses · ' + SUPPLY_POSTS[REINFORCE_ORDERS.indexOf(code)].name;
+  if (isFieldRequest(code)) return 'Commander · ' + fieldRequest[code].label;
+  if (isCoverOrder(code)) return 'After cover · ' + CROSSINGS[COVER_ROUTE[code]].label;
+  if (isCrossingOrder(code)) return 'Cross via ' + CROSSINGS[code].label;
+  const post = SUPPLY_ORDERS.findIndex(o => o === code);
+  if (post >= 0) return 'To ' + SUPPLY_POSTS[post].name;
   const index = PLAZA_ORDERS.indexOf(code as (typeof PLAZA_ORDERS)[number]);
   return town ? ['Northwest', 'Northeast', 'Southwest', 'Southeast'][index] : 'Square ' + 'ABCD'[index];
 };
@@ -87,7 +93,7 @@ export class TakeCommandHud {
       (i) => this.choose(i),
       (post) => {
         if (!this.active) return;
-        select('order').value = PLAZA_ORDERS[post];
+        select('order').value = this.sim.mission!.spec.supply ? SUPPLY_ORDERS[post] : PLAZA_ORDERS[post];
         this.preview();
       },
     );
@@ -364,7 +370,10 @@ export class TakeCommandHud {
         : eligible.length === 1
           ? eligible[0].groupName + ' · ' + eligible[0].reason
           : eligible.length + ' selected · ' + eligible.map((r) => r.groupName).join(', ');
-    text('preview', info);
+    text('preview', isReinforcement(order) && eligible.length ?
+      'Stay under command until another group defending this post has lost 20%. Then move there once under your orders. Hand back to cancel. ' + info :
+      isFieldRequest(order) && eligible.length ?
+      'One review only. The commander may decline. ' + info : info);
   }
 
   private issue() {
@@ -672,12 +681,7 @@ export class TakeCommandHud {
       if (mode(i) === 'neural-v1') return plans?.[i].neuralFallback ? 'Fair fallback' : 'Neural v1 · Reports only';
       return mode(i) === 'full-board' ? 'Full board' : mode(i) === 'fair' ? 'Reports only' : 'Local';
     };
-    const names = sim.scenario.armies;
-    const plan = (i: number) => label(i) + (plans?.[i].reviewCount ? ' · ' + plans[i].goal : '');
-    text(
-      'plans',
-      side === null ? 'A · ' + plan(0) + '\nB · ' + plan(1) : names[1 - side].name + ' · ' + plan(1 - side),
-    );
+    text('plans', planSummary(sim, side, label));
     const picker = select('roster');
     const chain = side === null ? undefined : plans?.[side].chain;
     picker.hidden = !chain;
@@ -697,7 +701,7 @@ export class TakeCommandHud {
         }));
       }
     }
-    if (!this.canvas.hidden) this.map.paint(sim, this.focused);
+    if (!this.canvas.hidden) this.map.paint(sim, this.focused, side);
     for (const [index, badge] of this.badges) {
       const f = sim.formations[index];
       const selected = ctrl.selectedIds.has(f.id);

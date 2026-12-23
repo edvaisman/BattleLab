@@ -396,6 +396,8 @@
         <div class="victory-kicker">SIMULATION CONCLUDED</div>
         <h2 id="victory-title">Victory</h2>
         <p id="victory-summary" class="muted"></p>
+        <p id="decision-results" hidden></p>
+        <button id="decision-retry" type="button" class="brass-btn" hidden>Replay the same decision</button>
         <div class="btn-row-center">
           <button id="victory-replay-btn" class="brass-btn" type="button">Reset &amp; Re-run</button>
           <button id="victory-review-btn" class="ghost-btn" type="button" hidden>Review timeline</button>
@@ -447,16 +449,101 @@
         </header>
         <div class="live-map-clock">
           <div><div id="live-map-readout"></div><div id="live-map-sides" hidden></div></div>
+          <select id="live-map-lens" aria-label="Map perspective" hidden>
+            <option value="all">All units</option><option value="0">● HQ</option><option value="1">◆ HQ</option>
+          </select>
           <select id="live-map-speed" aria-label="Battle speed"></select>
         </div>
+        <div id="live-map-intel" hidden></div>
         <div id="live-map-stage"></div>
         <section>
+          <aside id="decision-panel" aria-label="Field decision" hidden>
+            <strong id="decision-title"></strong>
+            <p id="decision-question"></p>
+            <div>
+              <button type="button" id="decision-run" class="brass-btn" hidden>Play to the decision</button>
+              <button type="button" id="decision-issue" class="brass-btn" hidden>Send request</button>
+              <button type="button" id="decision-order-a" class="brass-btn" hidden>Cavalry west</button>
+              <button type="button" id="decision-order-b" class="brass-btn" hidden>Cavalry center</button>
+              <button type="button" id="decision-order-c" class="brass-btn" hidden>Spears center</button>
+              <button type="button" id="decision-keep" class="ghost-btn" hidden>Let them decide</button>
+            </div>
+            <p id="decision-reply" role="status"></p>
+            <details><summary>Start a different decision</summary>
+              <nav aria-label="Start another battle">
+                <a href="./?fieldcall=riders">Spears or cavalry?</a>
+                <a href="./?fieldcall=gallop">The second call</a>
+                <a href="./?fieldcall=signal">Help at the center</a>
+                <a href="./?fieldcall=cost">The price of help</a>
+                <a href="./?fieldcall=orchard">The Long Orchard</a>
+                <a href="./?fieldcall=thicket">A second orchard</a>
+                <a href="./?fieldcall=grove">Original commander</a>
+                <a href="./?fieldcall=edge">Eastern line</a>
+                <a href="./?fieldcall=link">Center archers</a>
+                <a href="./?fieldcall=wing">Open wing</a>
+                <a href="./?fieldcall=wait">A second request</a>
+                <a href="./?fieldcall=west">The western post</a>
+                <a href="./?fieldcall=relief">Hold the line</a>
+                <a href="./?fieldcall=reserve">Cavalry in reserve</a>
+                <a href="./?fieldcall=depot">Back to the depot</a>
+              </nav>
+            </details>
+          </aside>
+          <aside id="live-map-convoy" aria-label="Convoy progress" hidden>
+            <div class="crossing-stage"><strong data-field="stage"></strong><span data-field="remaining"></span></div>
+            <ol><li>Cross <b data-field="count"></b></li><li>Cover <b data-field="cover"></b></li><li>Exit <b data-field="exit"></b></li></ol>
+            <p data-field="task"></p>
+            <details data-fork="grand" hidden><summary>Choose the rear guard’s route</summary>
+              <p>Five groups take the fords. Leave the guard to HQ or send it across at 3:01.</p>
+              <nav aria-label="Restart the grand convoy">
+                <a href="?mission=v4_convoy_live_1500&amp;seed=80000001&amp;crossing=guard-hq&amp;view=map">HQ</a>
+                <a href="?mission=v4_convoy_live_1500&amp;seed=80000001&amp;crossing=guard-west&amp;view=map">West ford</a>
+                <a href="?mission=v4_convoy_live_1500&amp;seed=80000001&amp;crossing=guard-east&amp;view=map">East ford</a>
+              </nav>
+              <p>Try a slower crossing. Send the guard west at 3:01 or have it wait until the last column clears and cover is complete.</p>
+              <nav aria-label="Compare the timing of the west route">
+                <a href="?mission=v4_convoy_live_1500&amp;seed=68702000&amp;crossing=guard-west&amp;view=map">West at 3:01</a>
+                <a href="?mission=v4_convoy_live_1500&amp;seed=68702000&amp;crossing=signal-west&amp;view=map">West after cover</a>
+                <a href="?mission=v4_convoy_live_1500&amp;seed=68702000&amp;crossing=guard-hq&amp;view=map">Give the order</a>
+              </nav>
+            </details>
+            <details data-fork="quick"><summary>Replay the 300-person challenge</summary>
+              <p>Restart with the same armies and seed. At 2.05 seconds, let HQ choose Column 3’s route or give one order.</p>
+              <nav aria-label="Restart the convoy">
+                <a href="?mission=v4_convoy_live_150&amp;seed=80000000&amp;view=map">Leave it to HQ</a>
+                <a href="?mission=v4_convoy_live_150&amp;seed=80000000&amp;crossing=bridge&amp;view=map">Bridge</a>
+                <a href="?mission=v4_convoy_live_150&amp;seed=80000000&amp;crossing=east&amp;view=map">East ford</a>
+              </nav>
+            </details>
+          </aside>
+          <aside id="live-map-supply" aria-label="Supply scoring" hidden>
+            <div><strong data-field="target"></strong><span data-field="change"></span></div>
+            <div class="supply-sites" aria-label="Base points per second"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="supply-links"><span data-field="link0"></span><span data-field="link1"></span></div>
+            <small>Keep your depot and any front for 50% more points.</small>
+          </aside>
           <select id="live-map-groups" aria-label="Active group"></select>
+          <div id="live-map-river" hidden>
+            <select id="live-map-when" aria-label="When to send the rear guard across" hidden>
+              <option value="now">Take the route now</option>
+              <option value="covered">Take the route after cover</option>
+            </select>
+            <div role="group" aria-label="Order the selected formation">
+              <button type="button" class="ghost-btn" data-directive="cross-west">West ford</button>
+              <button type="button" class="ghost-btn" data-directive="cross-bridge">Bridge</button>
+              <button type="button" class="ghost-btn" data-directive="cross-east">East ford</button>
+              <button type="button" class="ghost-btn" data-directive="hold">Hold</button>
+              <button type="button" class="ghost-btn" data-directive="release">Hand back</button>
+            </div>
+            <p id="live-map-dispatch" role="status"></p>
+          </div>
           <p id="live-map-selected"></p>
+          <p id="live-map-hq-orders" hidden></p>
           <p id="live-map-orders" hidden></p>
           <div class="live-map-actions">
             <button type="button" class="brass-btn" id="live-map-follow">Follow</button>
             <button type="button" class="ghost-btn" id="live-map-inspect">Inspect</button>
+            <button type="button" class="ghost-btn" id="live-map-span" hidden>Full field</button>
             <button type="button" class="ghost-btn" id="live-map-center">Recenter</button>
           </div>
           <p id="live-map-status" role="status"></p>

@@ -1,14 +1,24 @@
 import { storageKey } from '../storageKey.js';
 import {
   DIRECTIVES,
+  REINFORCE_ORDERS,
+  supportsReinforcement,
+  FIELD_REQUESTS,
+  acceptsFieldRequests,
+  isFieldRequest,
+  requestReview,
+  CROSSING_ORDERS,
+  COVER_ORDERS,
+  isCoverOrder,
   PLAZA_ORDERS,
+  SUPPLY_ORDERS,
   parseScenarioJson,
   type ArmyId,
   type Directive,
   type RecordedDirective,
   type ScenarioV1,
 } from '@battlelab/scenario-schema';
-import { BattleSimulation } from '@battlelab/simulation-core';
+import { BattleSimulation, reinforcementBlock } from '@battlelab/simulation-core';
 import { checkpoint, validCheckpoint, type Checkpoint } from '../recovery.js';
 
 export type ReentryMode = 'checkpoint' | 'replay' | 'recording';
@@ -173,6 +183,11 @@ export class MatchContinuityAdapter {
     const supportsZones = m.kind === 'plazas' || m.kind === 'occupation';
     const legalDirectives: Directive[] = ['join', 'hold', 'return', 'leave', 'release'];
     const directiveReasons: Partial<Record<Directive, string>> = {};
+    if (m.traffic) legalDirectives.push(...CROSSING_ORDERS);
+    if (m.traffic && m.convoyMission) legalDirectives.push(...COVER_ORDERS);
+    if (m.supply) legalDirectives.push(...SUPPLY_ORDERS);
+    if (supportsReinforcement(m)) legalDirectives.push(...REINFORCE_ORDERS);
+    if (acceptsFieldRequests(m,0) || acceptsFieldRequests(m,1)) legalDirectives.push(...FIELD_REQUESTS);
     for (const p of PLAZA_ORDERS) {
       if (supportsZones) legalDirectives.push(p);
       else directiveReasons[p] = 'Unavailable: current map has no multi-zone plazas or wards';
@@ -226,14 +241,30 @@ export class MatchContinuityAdapter {
     if (f.isRouting) return 'Group is retreating or withdrawn';
     const mission = sim.mission!;
     if (mission.current.groups[f.index].rally?.phase === 'reforming') return 'Re-forming ranks';
+    if (isFieldRequest(order)) {
+      if (!acceptsFieldRequests(mission.spec, f.armyId)) return 'No field commanders on this side';
+      if (requestReview(sim.tick+1)>mission.spec.seconds*20) return 'No review left';
+      if (mission.current.groups[f.index].lock) return 'Hand back the formation first';
+      const staff = mission.current.generalDecision?.sides[f.armyId].chain?.commanders;
+      if (!staff?.some(c=>c.members.includes(f.index))) return 'Select a formation under a field commander';
+    }
+    if (isCoverOrder(order)) {
+      if (!sim.convoy?.config.rearGuardGroupIds.includes(groupId)) return 'Only the rear guard can wait for cover';
+      if (sim.convoy.current.phase === 'WITHDRAW_EVAC') return 'Cover complete. Choose a route now.';
+      if (mission.current.groups[f.index].lock) return 'Hand back command before setting a plan';
+    }
     const review = sim.tick < last;
     const orders = mission.spec.orders;
+    const planError = reinforcementBlock(mission.spec, mission.current, f, sim.tick, order,
+      review ? orders.slice(0, mission.current.delivered) : orders);
+    if (planError) return planError;
     if ((review ? mission.current.delivered : orders.length) >= 512) return 'Replay limit reached';
     if (!review) {
       for (let i = orders.length - 1; i >= 0 && orders[i].tick > sim.tick; i--) {
         const pending = orders[i];
         if (pending.tick !== sim.tick + 1 || pending.group !== groupId) continue;
         if (pending.order === 'leave') return 'Withdrawal already ordered';
+        if (isCoverOrder(order) && !isCoverOrder(pending.order)) return 'Immediate command pending';
         if (pending.order === order) return 'Duplicate order already queued for tick ' + (sim.tick + 1);
         break;
       }

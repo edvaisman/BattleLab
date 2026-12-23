@@ -1,0 +1,136 @@
+[
+  {
+    "seed": 80000001,
+    "order": "after-cover-east",
+    "armed": 41,
+    "signalTick": 3619,
+    "signal": "db7eefcf48d25c8b",
+    "fired": 3620,
+    "delivered": "a3639555c4267652",
+    "override": "hold",
+    "portable": "5e87d0c56683d8e9",
+    "direct": "3e738b58e4fc10b4",
+    "end": {
+      "winner": 0,
+      "reason": "convoy-home",
+      "tick": 7077,
+      "crossed": 3,
+      "phase": [
+        [
+          0,
+          "PHASE_CHANGE",
+          null
+        ],
+        [
+          2940,
+          "WAGON_CLEARED",
+          "side0_wagon_1"
+        ],
+        [
+          3178,
+          "WAGON_CLEARED",
+          "side0_wagon_2"
+        ],
+        [
+          3560,
+          "WAGON_CLEARED",
+          "side0_wagon_3"
+        ],
+        [
+          3560,
+          "REAR_GUARD_HOLD",
+          null
+        ],
+        [
+          3619,
+          "PHASE_CHANGE",
+          null
+        ],
+        [
+          7077,
+          "OUTCOME",
+          null
+        ]
+      ],
+      "held": 60,
+      "exit": 6,
+      "guard": [
+        126,
+        250
+      ],
+      "loss": [
+        353,
+        545
+      ],
+      "receipts": 6,
+      "hash": "5e87d0c56683d8e9"
+    }
+  },
+  {
+    "seed": 68702000,
+    "order": "after-cover-west",
+    "armed": 41,
+    "signalTick": 3642,
+    "signal": "6df47a932cad399e",
+    "fired": 3643,
+    "delivered": "0ec3ed9a6db7c4b0",
+    "override": "hold",
+    "portable": "bdafea6a203ce31e",
+    "direct": "b4d00d73c4616160",
+    "end": {
+      "winner": 0,
+      "reason": "convoy-home",
+      "tick": 7189,
+      "crossed": 3,
+      "phase": [
+        [
+          0,
+          "PHASE_CHANGE",
+          null
+        ],
+        [
+          2948,
+          "WAGON_CLEARED",
+          "side0_wagon_1"
+        ],
+        [
+          3175,
+          "WAGON_CLEARED",
+          "side0_wagon_2"
+        ],
+        [
+          3583,
+          "WAGON_CLEARED",
+          "side0_wagon_3"
+        ],
+        [
+          3583,
+          "REAR_GUARD_HOLD",
+          null
+        ],
+        [
+          3642,
+          "PHASE_CHANGE",
+          null
+        ],
+        [
+          7189,
+          "OUTCOME",
+          null
+        ]
+      ],
+      "held": 60,
+      "exit": 6,
+      "guard": [
+        139,
+        276
+      ],
+      "loss": [
+        361,
+        425
+      ],
+      "receipts": 6,
+      "hash": "bdafea6a203ce31e"
+    }
+  }
+]

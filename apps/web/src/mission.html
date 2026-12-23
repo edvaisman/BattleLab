@@ -102,6 +102,8 @@
       <button type="button" id="m-track-group">Track group</button>
       <button type="button" id="m-follow-group">Follow group</button>
     </div>
+    <p id="m-opponent" class="m-caption" hidden>Switch sides in Command to order this group. Choose Watch both to inspect both armies.</p>
+    <div id="m-group-orders">
     <p class="m-caption">Blue dots track active members. Trails sample at least four ticks apart. Gold lines link roster pairs. Cyan points toward the assigned destination. Pan to leave follow.</p>
     <p id="m-cover-result" class="m-caption" hidden></p>
     <div class="m-decision">
@@ -133,11 +135,23 @@
     <p id="m-extra"></p>
     <h3>Give an order</h3>
     <p id="m-lock"></p>
+    <p id="m-help" class="m-caption" hidden></p>
     <div id="m-orders" class="m-actions">
       <button type="button" data-order="join">Advance</button>
       <button type="button" data-order="hold">Hold here</button>
       <button type="button" data-order="return">Return</button>
       <button type="button" data-order="release">Hand back</button>
+      <button type="button" data-order="cross-west" hidden>West ford</button>
+      <button type="button" data-order="cross-bridge" hidden>Bridge</button>
+      <button type="button" data-order="cross-east" hidden>East ford</button>
+      <button type="button" data-order="supply-west" hidden>West</button>
+      <button type="button" data-order="supply-center" hidden>Center</button>
+      <button type="button" data-order="supply-east" hidden>East</button>
+      <button type="button" data-order="supply-south" hidden>South depot</button>
+      <button type="button" data-order="supply-north" hidden>North depot</button>
+      <button type="button" data-order="reinforce-west" hidden>West on losses</button>
+      <button type="button" data-order="reinforce-center" hidden>Center on losses</button>
+      <button type="button" data-order="reinforce-east" hidden>East on losses</button>
       <button type="button" data-order="plaza-a" hidden>Square A</button>
       <button type="button" data-order="plaza-b" hidden>Square B</button>
       <button type="button" data-order="plaza-c" hidden>Square C</button>
@@ -148,6 +162,7 @@
       Orders apply on the next tick. Hand back restores local decisions. A withdrawal is final. An order
       during review replaces later commands.
     </p>
+    </div>
     <div id="m-group-setup">
       <div class="m-rule-line"></div>
       <h3>Starting instructions</h3>

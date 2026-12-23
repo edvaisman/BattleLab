@@ -187,6 +187,8 @@ export interface FormationPlacement {
 }
 
 export interface TerrainConfig {
+  /** Paired ground, cover and command frontage for the explicit V4 trials. */
+  layout?: 'rotation-v1';
   preset: TerrainPreset;
   size: BattlefieldSize;
   seed: number;
@@ -229,6 +231,18 @@ export interface HistoricalNote {
 export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs' | 'variable' | 'follow';
 export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
 export type Rider = 'outrider' | 'warden';
+export const SUPPLY_ORDERS = ['supply-west','supply-center','supply-east','supply-south','supply-north'] as const;
+/** A standing order for the three contested fronts in Supply Lines.
+ * It never becomes a player lock itself. See the dated receipt. */
+export const REINFORCE_ORDERS = ['reinforce-west','reinforce-center','reinforce-east'] as const;
+export type ReinforceOrder = (typeof REINFORCE_ORDERS)[number];
+export function isReinforcement(value: unknown): value is ReinforceOrder {
+  return REINFORCE_ORDERS.some(o => o === value);
+}
+export function supportsReinforcement(m: Mission) {
+  return m.supply === 'lines-v1' && m.engine === 'command-v1' && m.commandRules === FIELD_RULES &&
+    m.scoring === 'cumulative' && !m.convoyMission;
+}
 export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
 /** Replay IDs are immutable. v1 used file-order schedules outside the Ridge,
  * v2 fixed army order, v3 fixed recovery. v4 adds movement review and relief.
@@ -299,16 +313,114 @@ export type ProfileMode = (typeof PROFILE_MODES)[number];
 export function isProfile(mode: unknown): mode is ProfileMode {
   return typeof mode === 'string' && PROFILE_MODES.some((p) => mode === p);
 }
+/** Distinct opt-in policies. Each uses the versioned neutral menu. */
+export const NEON_MODES = ['neon-45-v1', 'neon-45-v2', 'neon-113-v2'] as const;
+export type NeonMode = (typeof NEON_MODES)[number];
+export const neonLabels: Record<NeonMode,string> = {
+  'neon-45-v1': 'Neon 45K',
+  'neon-45-v2': 'Neon 45K II',
+  'neon-113-v2': 'Neon 113K',
+};
+export function isNeon(mode: unknown): mode is NeonMode {
+  return typeof mode === 'string' && NEON_MODES.some((id) => mode === id);
+}
+/** The first model sets army policy. The second serves every field commander
+ * with one private memory per slot. These two assignments are opt-in only. */
+export const MIXED_MODES = ['mix-pair-113-v1', 'mix-113-pair-v1'] as const;
+export type MixedMode = (typeof MIXED_MODES)[number];
+/** Separate identity for the first extended self-play round. The version
+ * identifies the two sets of weights, including in saved games. */
+export const SELF_PLAY = 'neon-selfplay-v1' as const;
+export type NeonTeam = NeonMode | MixedMode | typeof SELF_PLAY;
+export const neonTeamLabels: Record<NeonTeam, string> = {
+  ...neonLabels,
+  [SELF_PLAY]: 'Neon self-play',
+  'mix-pair-113-v1': 'Original HQ · 113K field',
+  'mix-113-pair-v1': '113K HQ · original field',
+};
+export function isMixed(mode: unknown): mode is MixedMode {
+  return typeof mode === 'string' && MIXED_MODES.some((id) => mode === id);
+}
+export function isNeonTeam(mode: unknown): mode is NeonTeam {
+  return mode === SELF_PLAY || isNeon(mode) || isMixed(mode);
+}
 export const GENERAL_MODES = [
-  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES,
+  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES, ...NEON_MODES, ...MIXED_MODES, SELF_PLAY,
 ] as const;
 export type GeneralMode = (typeof GENERAL_MODES)[number];
-export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS] as const;
+/** Player crossing orders are legal only on versioned river missions. */
+export const CROSSING_ORDERS = ['cross-west','cross-bridge','cross-east'] as const;
+export type CrossingOrder = (typeof CROSSING_ORDERS)[number];
+export const CROSSINGS = {
+  'cross-west': { id:'west_ford', label:'West ford' },
+  'cross-bridge': { id:'central_bridge', label:'Bridge' },
+  'cross-east': { id:'east_ford', label:'East ford' },
+} as const;
+export function isCrossingOrder(order:unknown): order is CrossingOrder {
+  return typeof order==='string' && Object.hasOwn(CROSSINGS,order);
+}
+/** Record a standing instruction on the dated player tape. It never
+ * functions as an active formation lock until the signal actually arrives. */
+export const COVER_ORDERS = ['after-cover-west','after-cover-bridge','after-cover-east'] as const;
+export type CoverOrder = (typeof COVER_ORDERS)[number];
+export const COVER_ROUTE = {
+  'after-cover-west': 'cross-west',
+  'after-cover-bridge': 'cross-bridge',
+  'after-cover-east': 'cross-east',
+} as const satisfies Record<CoverOrder,CrossingOrder>;
+export const AFTER_COVER = {
+  'cross-west':'after-cover-west',
+  'cross-bridge':'after-cover-bridge',
+  'cross-east':'after-cover-east',
+} as const satisfies Record<CrossingOrder,CoverOrder>;
+export function isCoverOrder(order:unknown): order is CoverOrder {
+  return typeof order==='string' && Object.hasOwn(COVER_ROUTE,order);
+}
+/** A single instruction for the next field review. The selected formation
+ * identifies its existing commander. No person or unit is manually locked. */
+export const FIELD_REQUESTS = ['ask-near','ask-drive','ask-combine','ask-spread','ask-rotate','ask-continue'] as const;
+export type FieldRequest = (typeof FIELD_REQUESTS)[number];
+export const fieldRequest = {
+  'ask-near': { tactic:'near', label:'Hold the near edge' },
+  'ask-drive': { tactic:'drive', label:'Press forward' },
+  'ask-combine': { tactic:'combine', label:'Coordinate by equipment' },
+  'ask-spread': { tactic:'spread', label:'Widen the line' },
+  'ask-rotate': { tactic:'rotate', label:'Arrange relief' },
+  'ask-continue': { tactic:'continue', label:'Keep the current orders' },
+} as const satisfies Record<FieldRequest,{tactic:string; label:string}>;
+export function isFieldRequest(order: unknown): order is FieldRequest {
+  return typeof order === 'string' && Object.hasOwn(fieldRequest, order);
+}
+export function acceptsFieldRequests(m: Mission, side: ArmyId) {
+  const mode = m.generals?.[side];
+  return m.engine === 'command-v1' && m.commandRules === FIELD_RULES && m.scoring === 'cumulative' &&
+    !m.convoyMission && (isProfile(mode) || isNeonTeam(mode) || mode === 'neural-v2' || mode === 'command-rules');
+}
+/** Ordinary field reassignment waits for twenty seconds from the last
+ * assignment. The initial deployment and incoming transfers are exceptions. */
+export const FIELD_ASSIGNMENT_TICKS = 400;
+/** The command system has one review five seconds after the previous one. */
+export function requestReview(deliveredTick: number) {
+  return 20 + 100 * Math.ceil((deliveredTick - 20) / 100);
+}
+export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS, ...CROSSING_ORDERS, ...COVER_ORDERS, ...FIELD_REQUESTS, ...REINFORCE_ORDERS] as const;
 export type Directive = (typeof DIRECTIVES)[number];
 export interface RecordedDirective {
   tick: number;
   group: string;
   order: Directive;
+}
+/** Only the latest delivered instruction for this guard can fire.
+ * Never inspect future orders, including future edits in a replay.
+ * A normal command on the signal tick takes priority. */
+export function coverInstruction(m: Mission, group:string, delivered:number, throughTick:number) {
+  if (!m.traffic || !m.convoyMission?.rearGuardGroupIds.includes(group)) return;
+  for (let i=Math.min(delivered,m.orders.length)-1; i>=0; --i) {
+    const o=m.orders[i];
+    if (o.tick>throughTick || o.group!==group) continue;
+    if (isCoverOrder(o.order)) return COVER_ROUTE[o.order];
+    return;
+  }
 }
 /** Optional rules revision. Absence always means the released V2.1 game. */
 export interface Mission {
@@ -328,6 +440,11 @@ export interface Mission {
   /** Two-sided contests share paired scheduling under either clock.
    * Missing means the original scheduling and continuous lead. */
   scoring?: 'cumulative' | 'continuous';
+  /** Five fixed scoring sites and a published change of rates every minute. */
+  supply?: 'lines-v1';
+  /** Ordered friendly traffic, local sight and safe retreat on physical river crossings. */
+  traffic?: 'columns-v1';
+  convoyMission?: import('./v4/convoyLive.js').ConvoyLiveMissionConfig;
   sustain: number;
   x: number;
   z: number;

@@ -105,7 +105,7 @@ export class Driver {
     this.post({ type: 'trails', enabled });
   }
   action(action: Action) {
-    this.playing = action.type === 'play';
+    if (action.type !== 'orders' || !action.keepPlaying) this.playing = action.type === 'play';
     if (action.type === 'play') this.speed = action.speed;
     if (action.type === 'seek' && this.seek !== undefined) {
       this.pendingSeek = action.tick;

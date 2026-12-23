@@ -13,11 +13,11 @@ import type {
   TacticPlan,
 } from '../../../../packages/simulation-core/src/v3/chain/types.js';
 import type { PlannedAssignment } from '../../../../packages/simulation-core/src/v3/armyGeneral.js';
-import { check, front } from './rules.js';
+import { check, front, type Coach } from './rules.js';
 
-const adviser = policyFor('neural-v2');
 export type Picks = Map<number, number>;
-export function recommendation(args: Parameters<Council['pick']>, choices: Picks) {
+export function recommendation(args: Parameters<Council['pick']>, choices: Picks, team: Coach = 'neural-v2') {
+  const adviser = policyFor(team);
   check(adviser !== scripted && args[0].v.vision === 'fair-reports', 'Trained command is unavailable.');
   const standard = adviser.pick(...args);
   const slot = args[1],
@@ -53,7 +53,12 @@ const only = <T>(option: T): Menu<T> => ({ normal: 0, index: 0, options: [option
 export type Task = ReturnType<typeof detail>;
 export type Directive = ReturnType<typeof directive>;
 
-export function draft(board: Board, prior: CommandState | undefined, choices: Picks) {
+export function draft(
+  board: Board,
+  prior: CommandState | undefined,
+  choices: Picks,
+  team: Coach = 'neural-v2',
+) {
   let general: Menu<Directive> | undefined;
   const local = new Map<number, Menu<ReturnType<typeof tactic>>>();
   const { chain, plan } = planCommand(board, prior, {
@@ -61,7 +66,7 @@ export function draft(board: Board, prior: CommandState | undefined, choices: Pi
     pick(...args) {
       const [b, slot, , , menu] = args;
       check(b === board);
-      const { normal, pick } = recommendation(args, choices);
+      const { normal, pick } = recommendation(args, choices, team);
       const index = pick.index;
       if (slot === -1) {
         check(menu.every((p) => 'transfers' in p));

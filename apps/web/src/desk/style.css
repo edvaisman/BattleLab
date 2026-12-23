@@ -299,6 +299,7 @@ main {
   margin-top: 7px;
 }
 .versus {
+  max-width: 100%;
   padding: 8px 0 3px;
   gap: 14px;
   flex: none;
@@ -307,6 +308,9 @@ main {
   gap: 7px;
   font-size: 15px;
   font-weight: 620;
+}
+.versus small::before {
+  content: '· ';
 }
 .versus small {
   font-weight: 450;
@@ -875,12 +879,21 @@ progress {
 }
 #contents form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 17px;
 }
 .formrow {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+#choose .team-choice {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 480px) {
+  #choose .map-choice {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 #contents form p {
   margin: 0;
@@ -1330,6 +1343,23 @@ progress {
   }
   #undo svg {
     display: none;
+  }
+}
+@media (max-width: 450px) {
+  .versus.with-team {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .versus.with-team > span {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 1px;
+  }
+  .versus.with-team small {
+    grid-column: 2;
+  }
+  .versus.with-team small::before {
+    content: none;
   }
 }
 @media (max-width: 380px) {

@@ -20,13 +20,16 @@ import {
   type UnitTypeId,
 } from '@battlelab/scenario-schema';
 import { blockAt, districtBlocks } from '@battlelab/terrain';
-import { fieldRelease } from './storageKey.js';
+import { archerTrial, fieldRelease } from './storageKey.js';
 import { extraGame, extraGames } from './extraGames.js';
 
 /** The short menu is deliberately independent of registry size. Every item
  * in the archive and every quick pick resolves through the same loader. */
-export const firstBoard = fieldRelease ? 'v4_wooded_valley' : 'v3_contested_ridge';
-export const quickPicks = fieldRelease
+export const supplyPreview = fieldRelease && !archerTrial && import.meta.env?.VITE_COMMAND_DESK === '1';
+export const firstBoard = supplyPreview ? 'v4_convoy_live_150' : fieldRelease ? 'v4_wooded_valley' : 'v3_contested_ridge';
+export const quickPicks = supplyPreview
+  ? (['v4_convoy_live_150','v4_convoy_live_1500','v4_supply_lines','v4_paired_ridge','v4_wooded_valley'] as const)
+  : fieldRelease
   ? (['v4_wooded_valley', 'v4_open_steppe', 'v3_contested_ridge', 'v3_mixed_crossing', 'v3_district'] as const)
   : ['v3_contested_ridge', 'v3_bellstone', 'v3_grand', 'v3_ridge', 'v3_district'] as const;
 export const catalog = [
@@ -75,7 +78,7 @@ export function loadGame(id: string) {
 /** Only fresh, symmetric control games opt into points. JSON, checkpoints,
  * authored stress runs and old reference links keep their chosen clocks. */
 export function prepareContest(m: Mission) {
-  if (m.engine !== 'command-v1' || !canAccumulate(m.kind) || m.orders.length) return;
+  if (m.convoyMission || m.supply || m.engine !== 'command-v1' || !canAccumulate(m.kind) || m.orders.length) return;
   m.scoring = 'cumulative';
   m.sustain = controlTarget(m.kind, m.seconds);
 }
@@ -244,10 +247,14 @@ export function modeOptions(board: Board, game: ScenarioV1) {
   const m = game.mission!;
   const result = new Map<GameMode, string>([
     ['deathmatch', 'None · Last side standing'],
-    ['authored', board.scenario + ' · ' + MISSION_NAMES[m.kind]],
+    ['authored', m.convoyMission ? 'Escort the convoy' : board.scenario + ' · ' + MISSION_NAMES[m.kind]],
   ]);
+  const convoy = m.convoyMission;
+  if (convoy && ![...convoy.wagonGroupIds, ...convoy.rearGuardGroupIds].every(
+    id => game.formations.some(f => f.armyId === convoy.escortArmyId && f.id === id && f.z > convoy.corridor.zMax)
+  )) result.delete('authored');
   const add = (kind: Mission['kind']) => {
-    if (kind !== m.kind) result.set(kind, MISSION_NAMES[kind]);
+    if (kind !== m.kind || (kind === 'control' && convoy)) result.set(kind, MISSION_NAMES[kind]);
   };
   if (m.district) {
     add('plazas');
@@ -300,6 +307,11 @@ export function changeSetupGoal(game: ScenarioV1, kind: Mission['kind']) {
     if (game.name === previous.name) game.name = current.name;
     if (game.description === previous.description) game.description = current.description;
   }
+  if (mission.supply && kind !== mission.kind) {
+    delete mission.supply;
+    mission.sustain = Math.min(mission.sustain, mission.seconds);
+  }
+  if (kind !== mission.kind) delete mission.convoyMission;
   mission.kind = kind;
   if (!canAccumulate(kind)) delete mission.scoring;
 }
@@ -323,6 +335,11 @@ export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV
         delete m.scoring;
         m.sustain = 20;
       }
+      if (m.supply) {
+        delete m.supply;
+        m.sustain = 20;
+      }
+      delete m.convoyMission;
       m.kind = mode;
       if (mode === 'deathmatch') Object.assign(m, { seconds: 1800, sustain: 1, x: 0, z: 0, radius: 36 });
       else if (mode === 'occupation') Object.assign(m, { seconds: 360, sustain: 60, x: 0, z: 0, radius: 60 });

@@ -1,0 +1,1154 @@
+[
+  {
+    "case": "model",
+    "mode": "neon-45-v1",
+    "side": 0,
+    "orders": [
+      19,
+      13,
+      3
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110001,
+    "generals": [
+      "neon-45-v1",
+      "balanced-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      290
+    ],
+    "remaining": [
+      1118,
+      1165
+    ],
+    "tick": 2586,
+    "connected": [
+      2027,
+      1876
+    ],
+    "digest": "68bdc2712e2a45fe"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v1",
+    "side": 0,
+    "orders": [
+      20,
+      17,
+      8
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110002,
+    "generals": [
+      "neon-45-v1",
+      "balanced-v1"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      363,
+      460
+    ],
+    "remaining": [
+      1019,
+      1083
+    ],
+    "tick": 2921,
+    "connected": [
+      2365,
+      2255
+    ],
+    "digest": "ea6f084c365d0729"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v1",
+    "side": 0,
+    "orders": [
+      18,
+      18,
+      9
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110003,
+    "generals": [
+      "neon-45-v1",
+      "balanced-v1"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      402,
+      460
+    ],
+    "remaining": [
+      1004,
+      1064
+    ],
+    "tick": 3130,
+    "connected": [
+      2576,
+      2474
+    ],
+    "digest": "acd622cb0e03eef1"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v1",
+    "side": 0,
+    "orders": [
+      19,
+      15,
+      4
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110004,
+    "generals": [
+      "neon-45-v1",
+      "balanced-v1"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      353,
+      460
+    ],
+    "remaining": [
+      1048,
+      1203
+    ],
+    "tick": 2786,
+    "connected": [
+      2232,
+      2069
+    ],
+    "digest": "47c3a956aacd15d2"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v1",
+    "side": 1,
+    "orders": [
+      21,
+      13,
+      9
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110001,
+    "generals": [
+      "balanced-v1",
+      "neon-45-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      402
+    ],
+    "remaining": [
+      1082,
+      877
+    ],
+    "tick": 3042,
+    "connected": [
+      2480,
+      2512
+    ],
+    "digest": "24a782f575557924"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v1",
+    "side": 1,
+    "orders": [
+      18,
+      15,
+      1
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110002,
+    "generals": [
+      "balanced-v1",
+      "neon-45-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      185
+    ],
+    "remaining": [
+      1256,
+      1116
+    ],
+    "tick": 2565,
+    "connected": [
+      2008,
+      988
+    ],
+    "digest": "ce1ccbf82dea0482"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v1",
+    "side": 1,
+    "orders": [
+      20,
+      17,
+      2
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110003,
+    "generals": [
+      "balanced-v1",
+      "neon-45-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      329
+    ],
+    "remaining": [
+      1250,
+      1077
+    ],
+    "tick": 2634,
+    "connected": [
+      2056,
+      2104
+    ],
+    "digest": "4a5e98250821469f"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v1",
+    "side": 1,
+    "orders": [
+      18,
+      11,
+      10
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110004,
+    "generals": [
+      "balanced-v1",
+      "neon-45-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      321
+    ],
+    "remaining": [
+      1122,
+      911
+    ],
+    "tick": 3077,
+    "connected": [
+      2510,
+      1881
+    ],
+    "digest": "e2b6fcd2b09b9cbe"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v2",
+    "side": 0,
+    "orders": [
+      8,
+      1,
+      0
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110001,
+    "generals": [
+      "neon-45-v2",
+      "balanced-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      237
+    ],
+    "remaining": [
+      1043,
+      919
+    ],
+    "tick": 2725,
+    "connected": [
+      2137,
+      1482
+    ],
+    "digest": "ef913f33b574c979"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v2",
+    "side": 0,
+    "orders": [
+      9,
+      2,
+      4
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110002,
+    "generals": [
+      "neon-45-v2",
+      "balanced-v1"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      296,
+      460
+    ],
+    "remaining": [
+      1005,
+      983
+    ],
+    "tick": 2899,
+    "connected": [
+      1708,
+      2361
+    ],
+    "digest": "f21fe7faac30cea0"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v2",
+    "side": 0,
+    "orders": [
+      11,
+      4,
+      0
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110003,
+    "generals": [
+      "neon-45-v2",
+      "balanced-v1"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      442,
+      460
+    ],
+    "remaining": [
+      959,
+      976
+    ],
+    "tick": 3093,
+    "connected": [
+      2537,
+      2564
+    ],
+    "digest": "a57dc3f42683dbeb"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v2",
+    "side": 0,
+    "orders": [
+      9,
+      2,
+      6
+    ],
+    "transfers": [
+      2,
+      0,
+      1
+    ],
+    "seed": 67110004,
+    "generals": [
+      "neon-45-v2",
+      "balanced-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      444
+    ],
+    "remaining": [
+      977,
+      912
+    ],
+    "tick": 3125,
+    "connected": [
+      2569,
+      2431
+    ],
+    "digest": "24621c9d6dd8ef22"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v2",
+    "side": 1,
+    "orders": [
+      11,
+      3,
+      0
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110001,
+    "generals": [
+      "balanced-v1",
+      "neon-45-v2"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      224,
+      460
+    ],
+    "remaining": [
+      1074,
+      987
+    ],
+    "tick": 2591,
+    "connected": [
+      1433,
+      2062
+    ],
+    "digest": "12af58fd34e23875"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v2",
+    "side": 1,
+    "orders": [
+      10,
+      3,
+      0
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110002,
+    "generals": [
+      "balanced-v1",
+      "neon-45-v2"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      264,
+      460
+    ],
+    "remaining": [
+      956,
+      963
+    ],
+    "tick": 3028,
+    "connected": [
+      1320,
+      2501
+    ],
+    "digest": "3dba0c8f4f54ca57"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v2",
+    "side": 1,
+    "orders": [
+      10,
+      5,
+      0
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110003,
+    "generals": [
+      "balanced-v1",
+      "neon-45-v2"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      190,
+      460
+    ],
+    "remaining": [
+      1059,
+      1090
+    ],
+    "tick": 2512,
+    "connected": [
+      1018,
+      1984
+    ],
+    "digest": "dc89a4b7d30d5312"
+  },
+  {
+    "case": "model",
+    "mode": "neon-45-v2",
+    "side": 1,
+    "orders": [
+      11,
+      2,
+      0
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110004,
+    "generals": [
+      "balanced-v1",
+      "neon-45-v2"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      199,
+      460
+    ],
+    "remaining": [
+      993,
+      1055
+    ],
+    "tick": 2629,
+    "connected": [
+      1103,
+      2101
+    ],
+    "digest": "eb8ea9a0b236cd2a"
+  },
+  {
+    "case": "model",
+    "mode": "neon-113-v2",
+    "side": 0,
+    "orders": [
+      21,
+      13,
+      7
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110001,
+    "generals": [
+      "neon-113-v2",
+      "balanced-v1"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      409,
+      460
+    ],
+    "remaining": [
+      935,
+      1007
+    ],
+    "tick": 3003,
+    "connected": [
+      2435,
+      2310
+    ],
+    "digest": "afc1f66ce505a680"
+  },
+  {
+    "case": "model",
+    "mode": "neon-113-v2",
+    "side": 0,
+    "orders": [
+      21,
+      14,
+      4
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110002,
+    "generals": [
+      "neon-113-v2",
+      "balanced-v1"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      340,
+      460
+    ],
+    "remaining": [
+      1124,
+      1271
+    ],
+    "tick": 2717,
+    "connected": [
+      2149,
+      2076
+    ],
+    "digest": "909c6052f0c287cd"
+  },
+  {
+    "case": "model",
+    "mode": "neon-113-v2",
+    "side": 0,
+    "orders": [
+      21,
+      15,
+      5
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110003,
+    "generals": [
+      "neon-113-v2",
+      "balanced-v1"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      296,
+      460
+    ],
+    "remaining": [
+      1106,
+      1230
+    ],
+    "tick": 2847,
+    "connected": [
+      1705,
+      2222
+    ],
+    "digest": "5302df2eaf7dcbe5"
+  },
+  {
+    "case": "model",
+    "mode": "neon-113-v2",
+    "side": 0,
+    "orders": [
+      21,
+      14,
+      5
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110004,
+    "generals": [
+      "neon-113-v2",
+      "balanced-v1"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      365,
+      460
+    ],
+    "remaining": [
+      1005,
+      1219
+    ],
+    "tick": 2887,
+    "connected": [
+      2321,
+      2266
+    ],
+    "digest": "fd2178b7ebde5193"
+  },
+  {
+    "case": "model",
+    "mode": "neon-113-v2",
+    "side": 1,
+    "orders": [
+      19,
+      13,
+      3
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110001,
+    "generals": [
+      "balanced-v1",
+      "neon-113-v2"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      332
+    ],
+    "remaining": [
+      1237,
+      1012
+    ],
+    "tick": 2681,
+    "connected": [
+      2120,
+      2075
+    ],
+    "digest": "7121806f97439c17"
+  },
+  {
+    "case": "model",
+    "mode": "neon-113-v2",
+    "side": 1,
+    "orders": [
+      21,
+      13,
+      4
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110002,
+    "generals": [
+      "balanced-v1",
+      "neon-113-v2"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      374
+    ],
+    "remaining": [
+      1174,
+      1017
+    ],
+    "tick": 2927,
+    "connected": [
+      2370,
+      2389
+    ],
+    "digest": "633d221382429606"
+  },
+  {
+    "case": "model",
+    "mode": "neon-113-v2",
+    "side": 1,
+    "orders": [
+      21,
+      12,
+      4
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110003,
+    "generals": [
+      "balanced-v1",
+      "neon-113-v2"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      341
+    ],
+    "remaining": [
+      1153,
+      1023
+    ],
+    "tick": 2738,
+    "connected": [
+      2160,
+      2199
+    ],
+    "digest": "85a6bf888a48bc31"
+  },
+  {
+    "case": "model",
+    "mode": "neon-113-v2",
+    "side": 1,
+    "orders": [
+      20,
+      12,
+      2
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110004,
+    "generals": [
+      "balanced-v1",
+      "neon-113-v2"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      333
+    ],
+    "remaining": [
+      1253,
+      1087
+    ],
+    "tick": 2675,
+    "connected": [
+      2108,
+      2134
+    ],
+    "digest": "7c72dce0f58bac95"
+  },
+  {
+    "case": "model",
+    "mode": "neural-v2",
+    "side": 0,
+    "orders": [
+      17,
+      15,
+      7
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110001,
+    "generals": [
+      "neural-v2",
+      "balanced-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      388
+    ],
+    "remaining": [
+      1102,
+      1004
+    ],
+    "tick": 3006,
+    "connected": [
+      2205,
+      2315
+    ],
+    "digest": "966d8f5227cc2f17"
+  },
+  {
+    "case": "model",
+    "mode": "neural-v2",
+    "side": 0,
+    "orders": [
+      17,
+      14,
+      8
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110002,
+    "generals": [
+      "neural-v2",
+      "balanced-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      415
+    ],
+    "remaining": [
+      942,
+      1023
+    ],
+    "tick": 2934,
+    "connected": [
+      2378,
+      2396
+    ],
+    "digest": "e92c03b426a8a499"
+  },
+  {
+    "case": "model",
+    "mode": "neural-v2",
+    "side": 0,
+    "orders": [
+      16,
+      16,
+      6
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110003,
+    "generals": [
+      "neural-v2",
+      "balanced-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      387
+    ],
+    "remaining": [
+      1009,
+      961
+    ],
+    "tick": 2922,
+    "connected": [
+      2366,
+      2232
+    ],
+    "digest": "7da0887a59e62a67"
+  },
+  {
+    "case": "model",
+    "mode": "neural-v2",
+    "side": 0,
+    "orders": [
+      18,
+      17,
+      7
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110004,
+    "generals": [
+      "neural-v2",
+      "balanced-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      411
+    ],
+    "remaining": [
+      1076,
+      964
+    ],
+    "tick": 2895,
+    "connected": [
+      2339,
+      2361
+    ],
+    "digest": "ff8555f935515595"
+  },
+  {
+    "case": "model",
+    "mode": "neural-v2",
+    "side": 1,
+    "orders": [
+      19,
+      14,
+      8
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110001,
+    "generals": [
+      "balanced-v1",
+      "neural-v2"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      388,
+      460
+    ],
+    "remaining": [
+      1070,
+      962
+    ],
+    "tick": 2934,
+    "connected": [
+      2174,
+      2406
+    ],
+    "digest": "0a9a3c4987dcff0b"
+  },
+  {
+    "case": "model",
+    "mode": "neural-v2",
+    "side": 1,
+    "orders": [
+      18,
+      14,
+      6
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110002,
+    "generals": [
+      "balanced-v1",
+      "neural-v2"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      376,
+      460
+    ],
+    "remaining": [
+      952,
+      1021
+    ],
+    "tick": 2865,
+    "connected": [
+      2215,
+      2337
+    ],
+    "digest": "425b1a82b642dcec"
+  },
+  {
+    "case": "model",
+    "mode": "neural-v2",
+    "side": 1,
+    "orders": [
+      18,
+      17,
+      2
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110003,
+    "generals": [
+      "balanced-v1",
+      "neural-v2"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      240,
+      460
+    ],
+    "remaining": [
+      1093,
+      1185
+    ],
+    "tick": 2599,
+    "connected": [
+      1282,
+      2071
+    ],
+    "digest": "929b3b4e201c471b"
+  },
+  {
+    "case": "model",
+    "mode": "neural-v2",
+    "side": 1,
+    "orders": [
+      20,
+      17,
+      4
+    ],
+    "transfers": [
+      2,
+      0,
+      0
+    ],
+    "seed": 67110004,
+    "generals": [
+      "balanced-v1",
+      "neural-v2"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      352,
+      460
+    ],
+    "remaining": [
+      987,
+      1036
+    ],
+    "tick": 2798,
+    "connected": [
+      2153,
+      2270
+    ],
+    "digest": "4bf7870ef7c16fdd"
+  }
+]

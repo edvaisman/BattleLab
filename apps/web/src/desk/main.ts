@@ -9,6 +9,7 @@ import {
   fromLink,
   valid,
   rivals,
+  teams,
   sides,
   pauses,
   url,
@@ -347,11 +348,13 @@ function setupPanel() {
   modal(
     'New battle',
     `<form id="choose">
- <label>Battlefield<select name="field">${options(fields, settings.field)}</select></label>
- <div class="formrow"><label>Your army<select name="side">${options({ 0: sides[0], 1: sides[1] }, settings.side)}</select></label>
+ <div class="formrow map-choice"><label>Battlefield<select name="field">${options(fields, settings.field)}</select></label>
+ <label>Your army<select name="side">${options({ 0: sides[0], 1: sides[1] }, settings.side)}</select></label></div>
+ <div class="formrow team-choice"><label>Your command team<select name="team">${options(teams, settings.team ?? 'neural-v2')}</select></label>
  <label>Rival General<select name="rival">${options(rivals, settings.rival)}</select></label></div>
  <div class="formrow"><label>Take over at<select name="start">${options(Object.fromEntries(pauses.map((t) => [t, time(t)])), settings.start)}</select></label>
  <label>Seed<input name="seed" type="number" inputmode="numeric" required step="1" min="1" max="2147483647" value="${settings.seed}"/></label></div>
+ <p class="muted">★ HQ sets the plan. Field commanders choose how to carry it out. Original uses the trained pair. Neon self-play practiced against itself and other teams. The 45K and 113K teams learned by imitation. K means a thousand parameters.</p>
  <p class="muted">Taking over pauses at the first available decision from that time. A new battle clears your attempts here. It leaves launcher saves untouched.</p>
  <div class="actions"><button type="submit" class="gold">Start battle</button><button type="button" data-act="first">Ridge vs Daring</button><button type="button" data-act="balanced">Ridge vs Balanced</button></div>
  </form>`,
@@ -364,6 +367,7 @@ function setupPanel() {
       side: Number(d.get('side')),
       seed: Number(d.get('seed')),
       rival: d.get('rival'),
+      team: d.get('team'),
       start: Number(d.get('start')),
     } as Setup);
     dialog.close();
@@ -405,7 +409,7 @@ function standBy(state: State) {
 function help() {
   modal(
     'How to play',
-    `<p>Take over the trained General at a single decision. Your army has three commanders and ten formations. The map is paused until you send orders.</p>
+    `<p>Choose a command team for either army in New battle. Each trained General and commander remembers its own observations. Take over your General at a single decision. Your army has three commanders and ten formations. The map is paused until you send orders.</p>
  <ol><li><b>Read the report.</b> The diamond is an old sighting. Your rival’s live positions stay hidden. Select any numbered formation to inspect it.</li>
  <li><b>Choose an order.</b> ★ marks the trained recommendation. Changing your order rebuilds all three plans. A commander may keep existing assignments.</li>
  <li><b>Inspect a commander.</b> Gold outlines show who answers to them. Pick a legal tactic if there’s a choice, or trust the commander. Dashed arrows show new goals. Actual paths may differ.</li>

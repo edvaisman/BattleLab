@@ -20,7 +20,7 @@ export default defineConfig({
     // Keep immutable setup data and the graphics runtime cacheable across UI updates.
     rollupOptions: {
       ...(process.env.VITE_COMMAND_DESK === '1'
-        ? { input: { index: path.resolve(__dirname, 'index.html'), desk: path.resolve(__dirname, 'desk.html') } }
+        ? { input: { index: path.resolve(__dirname, 'index.html'), desk: path.resolve(__dirname, 'desk.html'), supply: path.resolve(__dirname, 'supply.html') } }
         : {}),
       output: {
         manualChunks(id) {

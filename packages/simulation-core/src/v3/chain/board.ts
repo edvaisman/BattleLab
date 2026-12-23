@@ -1,4 +1,4 @@
-import { UNIT_CATALOG, isProfile, revisedProfileField } from '@battlelab/scenario-schema';
+import { SUPPLY_POSTS, UNIT_CATALOG, isNeonTeam, isProfile, revisedProfileField } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../../BattleSimulation.js';
 import { ready } from '../assignment.js';
 import type { GeneralView } from '../generalView.js';
@@ -20,7 +20,7 @@ export function chainBoard(
   // Match the profile sampler in tools/command-chain/rollout.ts. The neutral
   // profile builds the shared menu. The trained team ranks it with its own
   // networks. Untagged command trial replays must keep their original menu.
-  const mode = selected === 'neural-v2' && revision ? 'balanced-v1' : selected;
+  const mode = (selected === 'neural-v2' || isNeonTeam(selected)) && revision ? 'balanced-v1' : selected;
   const own = v.groups.filter((g) => g.relation === 'own');
   // Stable posts on multi-objective maps. Otherwise use the original frontage
   // to form a few independent commands. Losses never renumber a command.
@@ -29,7 +29,21 @@ export function chainBoard(
   const order = [...own].sort(
     (a, b) => s.groups[a.index].homeX - s.groups[b.index].homeX || a.index - b.index,
   );
-  const ranks = new Map(order.map((g, i) => [g.index, Math.floor((i * sectors) / order.length)]));
+  const rotated = w.scenario.terrain.layout === 'rotation-v1';
+  // On a three-sector matched field, don't let an odd division of the
+  // roster assign the right archer to the center and the left one to a wing.
+  const flank = (x: number) => (Math.abs(x) < 1e-6 ? 1 : x < 0 ? 0 : 2);
+  const rangedFront =
+    rotated &&
+    !multiple &&
+    sectors === 3 &&
+    new Set(order.map((g) => flank(s.groups[g.index].homeX))).size === 3;
+  const ranks = new Map(
+    order.map((g, i) => [
+      g.index,
+      rangedFront ? flank(s.groups[g.index].homeX) : Math.floor((i * sectors) / order.length),
+    ]),
+  );
   const priorSlots = new Map(prior?.commanders.flatMap((c) => c.members.map((i) => [i, c.slot] as const)));
   const units: Formation[] = own.map((u) => {
     const f = w.formations[u.index],
@@ -78,6 +92,7 @@ export function chainBoard(
   });
   const movable = ['plazas', 'control', 'hold', 'occupation', 'deathmatch'].includes(v.kind);
   const board: Board = { v, units, sectors, multiple, movable };
+  if (rotated) board.rotated = true;
   if (isProfile(mode)) {
     board.profile = mode;
     if (revisedProfileField(revision)) board.fieldRevision = revision;
@@ -126,6 +141,7 @@ export function canTransfer(u: Formation) {
 
 export const postFor = (b: Board, slot: number) => (b.multiple ? slot : 0);
 export function label(b: Board, slot: number) {
+  if (b.v.supply) return SUPPLY_POSTS[slot].name;
   if (b.multiple) return (b.v.kind === 'occupation' ? 'Ward ' : 'Square ') + String.fromCharCode(65 + slot);
   return b.sectors === 1 ? 'Main body' : slot === 0 ? 'Left' : slot === b.sectors - 1 ? 'Right' : 'Center';
 }

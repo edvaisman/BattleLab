@@ -22,6 +22,9 @@ import {
 } from './presentation.js';
 
 const causes: Record<string, string> = {
+  'convoy-home': 'Escort evacuated',
+  'convoy-lost': 'Convoy intercepted',
+  'convoy-time': 'Road cut off',
   'control-target': 'Target reached',
   'control-time': 'Time expired',
   'level-time': 'Level at time',

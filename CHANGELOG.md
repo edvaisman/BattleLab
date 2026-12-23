@@ -2,6 +2,76 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 private playtest · Spears or cavalry?
+
+- Choose who answers the center in [two 3,000-person battles](benchmarks/v3/neon/helpers.md). Follow your chosen unit, compare winners and check the survivors of both formations even if you leave the decision to the commander.
+- See how many people were already at the post when the call arrived. The first count after orders no longer appears as evidence that an order moved the group.
+- Compare 16 paired assignments and 36 alternatives from four saved positions. The field report checks 48 replays at a shared time and again at each finish.
+
+## V4 private playtest · Help at the center
+
+- In Supply Lines, give a formation one order to reinforce the west, center or east on friendly losses. Leave it with its commander until the call. See dispatch, arrival, interruption or refusal in the order review.
+- Play [two starts](benchmarks/v3/neon/standing.md) with the same teams and opposite consequences. Compare control of the west and center through the earlier finish. The new choices use the existing combat and scoring rules.
+- A clean repeat of the 656-game self-play study reproduced all three model files and four records. The optional team and the default remain unchanged.
+
+## V4 experiments · Larger teams and relief
+
+- Compare the two-million-parameter models, separately trained roles, opening decisions, memory and public scoring rules on matched boards. [Results](benchmarks/v3/neon/learning-updates.md).
+- Compare the cost of holding, handing back and sending relief in Supply Lines. Include failed handovers and the post that loses support. [Results](benchmarks/v3/neon/relief.md).
+
+## V4 private playtest · The Long Orchard
+
+- Try the first extended [Neon self-play team](tools/v4-s3-t10/README.md) in the live game or Field command. The saved team identifies the new weights. The current trained team stays in place.
+- [Replay one decision](benchmarks/v3/neon/orchard.md) with either command team. Compare a second start where the same instruction backfires. The map shows the order and the current action separately and numbers your formations.
+- The offline schedule contains 656 training and evaluation games plus 134 orchard games, with checks for refused orders, replay and movement.
+
+## V4 experiments · Live self-play
+
+- Reproduce the [General and commander learning experiment](tools/v4-s3-t10/README.md), add optional training that matches exploratory choices, and verify 728 games against a fixed opponent. The player defaults stay the same.
+
+## V4 private playtest · The western post
+
+- Play four [live Supply Lines decisions](benchmarks/v3/neon/west.md). Send the cavalry and spears independently, compare an immediate charge to a delayed one, or take the spears back to the depot. Keep control or return the formation to its commander at the second pause.
+- Focus on all five public posts during these exercises. Use **Full field** to see the whole map. Preserve the normal headquarters information limits, order queue and export format.
+- Integrate Neon's 15 counterplay comparisons and verify 94 additional games through the player controls.
+
+## V4 movement recovery
+
+- Restore offline crossing experiments with their own route settings and reject invalid queue entries before changing the battle. Keep player saves bound to the selected map's rules.
+
+## V4 private playtest · A second request
+
+- Play a [fourth field decision](benchmarks/v3/neon/decisions.md#a-second-request). When the center commander declines, decide whether to ask again. Compare scores and the remaining spears. Both requests are ordinary recorded player orders.
+- Explain recent orders, existing cover and new assignments in the Command panel and decision guide from the player's own command records. Avoid attributing an old refusal to a later review.
+
+## V4 recovery checks
+
+- Verify the shape and contents of simulation buffers before restoring a saved battle. Reject corrupt formation data, impossible time steps and control characters in setup names and identifiers.
+- Reuse collision result storage for each simulation while preserving the original movement calculations.
+
+## V4 experiments · Handing command back
+
+- Compare the [Commander School model](benchmarks/v3/neon/school.md) with the live team and scripted officers after a real player hold.
+- Recheck each field decision on eight new starts from both sides. Record why the commander could decline, and the outcomes after a new request.
+- Check the rear guard's withdrawal signal on six more starts and replay two standing orders with player override controls.
+
+## V4 private playtest · One decision, two endings
+
+- [Choose one field order](benchmarks/v3/neon/decisions.md) in three real battles. Compare both scores and the surviving soldiers in the selected formation after a second run.
+- Ask an active commander to hold closer, press, combine, spread, arrange relief or continue at the next review. Direct player orders have priority. The request and response survive replay and recovery.
+- Pair the original General with Neon's 113K commanders or give the 113K General the original commanders. Both are experimental choices.
+- Fix the large black triangle that could cover the field on returning from Supply Lines. The renderer now has space for all five flags.
+
+## V4 private playtest · The Last Crossing
+
+- Choose an army headquarters on the expanded map. See where the last enemy contact was reported, how long it took to arrive and which orders the troops accepted.
+- Give the rear guard a [route to take after cover ends](benchmarks/v3/neon/crossing.md#give-the-order-yourself). Try the same crossing at a fixed time, change the order while waiting, or hand the formation back.
+- Set both Compact Town armies clear of buildings and one another. Old links still replay their original deployments.
+
+- [Guide the supplies across a defended river](benchmarks/v3/neon/crossing.md), cover the near bank and get the survivors out. Try an alternate ford from the same opening with 300 or 3,000 people.
+- Give a crossing, hold or handback order directly on the map. The player can follow individual routes and replay what actually happened.
+- Compare three [Neon command teams](tools/neon/README.md), rotate the value of linked positions in Supply Lines and compare matched terrain.
+
 ## V3 browser playtest · Unreleased
 
 - [Try a different tactic](benchmarks/v3/standing-orders/receiver/README.md) after a commander receives reinforcements. Follow the actual formation and compare both endings with the General's transfer held fixed. Return to the previous comparison or the live turn.

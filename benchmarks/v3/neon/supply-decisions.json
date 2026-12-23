@@ -1,0 +1,751 @@
+[
+  {
+    "case": "authored",
+    "seed": 67110000,
+    "generals": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      439
+    ],
+    "remaining": [
+      878,
+      921
+    ],
+    "tick": 3474,
+    "connected": [
+      2915,
+      2777
+    ],
+    "digest": "208869e90230a62c",
+    "reviews": [
+      {
+        "tick": 20,
+        "phase": 0,
+        "rates": [
+          0.8,
+          0.8
+        ],
+        "held": [
+          -1,
+          -1,
+          -1,
+          0,
+          1
+        ],
+        "points": [
+          0,
+          0
+        ],
+        "red": {
+          "id": "press",
+          "focus": "Center",
+          "local": [
+            "sweep",
+            "drive",
+            "sweep",
+            "continue",
+            "continue"
+          ],
+          "transfers": [],
+          "accepted": [
+            {
+              "unit": "side0_6",
+              "post": "West",
+              "method": "screen",
+              "task": "wing",
+              "x": -128.56,
+              "z": 5.040000000000001,
+              "partner": 0
+            },
+            {
+              "unit": "side0_8",
+              "post": "West",
+              "method": "sweep",
+              "task": "wing",
+              "x": -106,
+              "z": -2.88,
+              "partner": 0
+            },
+            {
+              "unit": "side0_2",
+              "post": "Center",
+              "method": "push",
+              "task": "secure",
+              "x": -6.72,
+              "z": -10.5,
+              "partner": -1
+            },
+            {
+              "unit": "side0_5",
+              "post": "Center",
+              "method": "cover",
+              "task": "support",
+              "x": 6.72,
+              "z": -0.4200000000000004,
+              "partner": 1
+            },
+            {
+              "unit": "side0_7",
+              "post": "East",
+              "method": "screen",
+              "task": "wing",
+              "x": 122.92,
+              "z": 5.040000000000001,
+              "partner": 2
+            }
+          ]
+        },
+        "blue": {
+          "id": "press",
+          "focus": "Center",
+          "local": [
+            "sweep",
+            "drive",
+            "sweep",
+            "continue",
+            "continue"
+          ],
+          "transfers": [],
+          "accepted": [
+            {
+              "unit": "side1_7",
+              "post": "West",
+              "method": "screen",
+              "task": "wing",
+              "x": -122.92,
+              "z": -5.040000000000001,
+              "partner": 12
+            },
+            {
+              "unit": "side1_2",
+              "post": "Center",
+              "method": "push",
+              "task": "secure",
+              "x": 6.72,
+              "z": 10.5,
+              "partner": -1
+            },
+            {
+              "unit": "side1_5",
+              "post": "Center",
+              "method": "cover",
+              "task": "support",
+              "x": -6.72,
+              "z": 0.4200000000000004,
+              "partner": 11
+            },
+            {
+              "unit": "side1_6",
+              "post": "East",
+              "method": "screen",
+              "task": "wing",
+              "x": 128.56,
+              "z": -5.040000000000001,
+              "partner": 10
+            },
+            {
+              "unit": "side1_8",
+              "post": "East",
+              "method": "sweep",
+              "task": "wing",
+              "x": 106,
+              "z": 2.88,
+              "partner": 10
+            }
+          ]
+        }
+      },
+      {
+        "tick": 1220,
+        "phase": 1,
+        "rates": [
+          4.65,
+          3.3
+        ],
+        "held": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "points": [
+          118,
+          104
+        ],
+        "red": {
+          "id": "press",
+          "focus": "East",
+          "local": [
+            "sweep",
+            "continue",
+            "drive",
+            "continue",
+            "continue"
+          ],
+          "transfers": [],
+          "accepted": [
+            {
+              "unit": "side0_6",
+              "post": "West",
+              "method": "screen",
+              "task": "wing",
+              "x": -131.38,
+              "z": 5.040000000000001,
+              "partner": 0
+            },
+            {
+              "unit": "side0_7",
+              "post": "East",
+              "method": "screen",
+              "task": "wing",
+              "x": 127.12,
+              "z": -1.44,
+              "partner": 2
+            }
+          ]
+        },
+        "blue": {
+          "id": "press",
+          "focus": "East",
+          "local": [
+            "continue",
+            "continue",
+            "drive",
+            "continue",
+            "continue"
+          ],
+          "transfers": [],
+          "accepted": [
+            {
+              "unit": "side1_1",
+              "post": "East",
+              "method": "push",
+              "task": "secure",
+              "x": 98.32,
+              "z": 9,
+              "partner": -1
+            },
+            {
+              "unit": "side1_6",
+              "post": "East",
+              "method": "screen",
+              "task": "wing",
+              "x": 127.12,
+              "z": 1.44,
+              "partner": 10
+            }
+          ]
+        }
+      },
+      {
+        "tick": 2420,
+        "phase": 2,
+        "rates": [
+          2.55,
+          2.55
+        ],
+        "held": [
+          0,
+          -1,
+          1,
+          0,
+          1
+        ],
+        "points": [
+          327,
+          304
+        ],
+        "red": {
+          "id": "press",
+          "focus": "Center",
+          "source": [
+            2320,
+            2340,
+            "losses"
+          ],
+          "local": [
+            "continue",
+            "drive",
+            "continue",
+            "continue",
+            "continue"
+          ],
+          "transfers": [],
+          "accepted": [
+            {
+              "unit": "side0_2",
+              "post": "Center",
+              "method": "push",
+              "task": "secure",
+              "x": -6.72,
+              "z": -10.5,
+              "partner": -1
+            },
+            {
+              "unit": "side0_5",
+              "post": "Center",
+              "method": "cover",
+              "task": "support",
+              "x": 6.72,
+              "z": -0.4200000000000004,
+              "partner": 1
+            }
+          ]
+        },
+        "blue": {
+          "id": "protect",
+          "focus": "West",
+          "source": [
+            2360,
+            2380,
+            "losses"
+          ],
+          "local": [
+            "near",
+            "continue",
+            "continue",
+            "continue",
+            "continue"
+          ],
+          "transfers": [],
+          "accepted": [
+            {
+              "unit": "side1_7",
+              "post": "West",
+              "method": "screen",
+              "task": "wing",
+              "x": -128.68,
+              "z": -15.12,
+              "partner": 12
+            },
+            {
+              "unit": "side1_9",
+              "post": "West",
+              "method": "brace",
+              "task": "secure",
+              "x": -88.18,
+              "z": -15.12,
+              "partner": -1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "case": "resume",
+    "at": 1220,
+    "side": -1,
+    "prefix": "81be71ab0dbc230f",
+    "seed": 67110000,
+    "generals": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      439
+    ],
+    "remaining": [
+      878,
+      921
+    ],
+    "tick": 3474,
+    "connected": [
+      2915,
+      2777
+    ],
+    "digest": "208869e90230a62c"
+  },
+  {
+    "case": "continue",
+    "at": 1220,
+    "side": 0,
+    "prefix": "81be71ab0dbc230f",
+    "replacement": {
+      "id": "continue",
+      "focus": "all",
+      "local": [
+        "sweep",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "transfers": [],
+      "accepted": [
+        {
+          "unit": "side0_6",
+          "post": "West",
+          "method": "screen",
+          "task": "wing",
+          "x": -131.38,
+          "z": 5.040000000000001,
+          "partner": 0
+        }
+      ]
+    },
+    "effects": {
+      "motion": [
+        1225,
+        "side0_7",
+        144.00409031918176,
+        59.31533048529374,
+        143.86805227179278,
+        59.24784186513801
+      ],
+      "people": [
+        1235,
+        "side0_7",
+        95,
+        94
+      ],
+      "claims": [
+        1449,
+        [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "points": [
+        1449,
+        [
+          2971,
+          2855
+        ],
+        [
+          2971,
+          2853
+        ]
+      ]
+    },
+    "seed": 67110000,
+    "generals": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      454
+    ],
+    "remaining": [
+      866,
+      842
+    ],
+    "tick": 3427,
+    "connected": [
+      2435,
+      2782
+    ],
+    "digest": "efea63ed3221dd01"
+  },
+  {
+    "case": "continue",
+    "at": 1220,
+    "side": 1,
+    "prefix": "81be71ab0dbc230f",
+    "replacement": {
+      "id": "continue",
+      "focus": "all",
+      "local": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "transfers": [],
+      "accepted": []
+    },
+    "effects": {
+      "motion": [
+        1225,
+        "side1_1",
+        92.72722225189209,
+        -2.1758056119829416,
+        92.71351184844971,
+        -2.1637949922680857
+      ],
+      "people": [
+        1230,
+        "side1_6",
+        98,
+        97
+      ],
+      "claims": [
+        2565,
+        [
+          0,
+          -1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          -1,
+          -1,
+          0,
+          1
+        ]
+      ],
+      "points": [
+        2565,
+        [
+          6918,
+          6459
+        ],
+        [
+          6918,
+          6457
+        ]
+      ]
+    },
+    "seed": 67110000,
+    "generals": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "winner": 1,
+    "end": "control-time",
+    "points": [
+      409,
+      435
+    ],
+    "remaining": [
+      841,
+      894
+    ],
+    "tick": 3600,
+    "connected": [
+      2355,
+      2677
+    ],
+    "digest": "5b4d3be426bc0179"
+  },
+  {
+    "case": "resume",
+    "at": 2420,
+    "side": -1,
+    "prefix": "306c3850db104310",
+    "seed": 67110000,
+    "generals": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      439
+    ],
+    "remaining": [
+      878,
+      921
+    ],
+    "tick": 3474,
+    "connected": [
+      2915,
+      2777
+    ],
+    "digest": "208869e90230a62c"
+  },
+  {
+    "case": "continue",
+    "at": 2420,
+    "side": 0,
+    "prefix": "306c3850db104310",
+    "replacement": {
+      "id": "continue",
+      "focus": "all",
+      "local": [
+        "continue",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "transfers": [],
+      "accepted": []
+    },
+    "effects": {
+      "motion": [
+        2425,
+        "side0_5",
+        6.921836667774636,
+        14.82328298356798,
+        7.025163405517369,
+        14.617896645157426
+      ],
+      "people": [
+        2432,
+        "side0_5",
+        81,
+        80
+      ],
+      "claims": [
+        2876,
+        [
+          0,
+          -1,
+          -1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1,
+          0,
+          1
+        ]
+      ],
+      "points": [
+        2876,
+        [
+          7712,
+          7094
+        ],
+        [
+          7714,
+          7094
+        ]
+      ]
+    },
+    "seed": 67110000,
+    "generals": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "winner": 0,
+    "end": "control-target",
+    "points": [
+      460,
+      395
+    ],
+    "remaining": [
+      912,
+      942
+    ],
+    "tick": 3270,
+    "connected": [
+      2729,
+      2559
+    ],
+    "digest": "9bd7fd3ffffd3943"
+  },
+  {
+    "case": "continue",
+    "at": 2420,
+    "side": 1,
+    "prefix": "306c3850db104310",
+    "replacement": {
+      "id": "continue",
+      "focus": "all",
+      "local": [
+        "sweep",
+        "continue",
+        "continue",
+        "continue",
+        "continue"
+      ],
+      "transfers": [],
+      "accepted": [
+        {
+          "unit": "side1_7",
+          "post": "West",
+          "method": "screen",
+          "task": "wing",
+          "x": -131.38,
+          "z": -5.040000000000001,
+          "partner": 12
+        }
+      ]
+    },
+    "effects": {
+      "motion": [
+        2430,
+        "side1_9",
+        -73.75570409774781,
+        -25.140864000320434,
+        -73.73569261550904,
+        -25.163473076820374
+      ],
+      "people": [
+        2448,
+        "side0_1",
+        179,
+        178
+      ],
+      "claims": [
+        2703,
+        [
+          0,
+          -1,
+          1,
+          0,
+          1
+        ],
+        [
+          -1,
+          -1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "points": [
+        2703,
+        [
+          7270,
+          6811
+        ],
+        [
+          7268,
+          6811
+        ]
+      ]
+    },
+    "seed": 67110000,
+    "generals": [
+      "daring-v1",
+      "disciplined-v1"
+    ],
+    "winner": 1,
+    "end": "control-target",
+    "points": [
+      412,
+      460
+    ],
+    "remaining": [
+      833,
+      900
+    ],
+    "tick": 3560,
+    "connected": [
+      2405,
+      2781
+    ],
+    "digest": "c0ab08407294f9cf"
+  }
+]

@@ -1,11 +1,18 @@
 import {
+  isFieldRequest,
+  isReinforcement,
+  requestReview,
   PLAZA_ORDERS,
+  SUPPLY_ORDERS,
+  SUPPLY_POSTS,
   type ArmyId,
   type Directive,
   type RecordedDirective,
   type ScenarioV1,
 } from '@battlelab/scenario-schema';
 import { MatchContinuityAdapter, MAX_RETAINED_BRANCHES } from '../continuity/index.js';
+import { describeCall } from './reinforcement.js';
+import { describeReply } from './fieldReply.js';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 
 export type PlayControlMode = 'watch' | 'play-0' | 'play-1';
@@ -364,11 +371,48 @@ export class TakeCommandController {
       const f = sim.formations[rec.groupIndex];
       const g = s.groups[rec.groupIndex];
 
-      const matchesLock =
-        g.lock === rec.order ||
-        (rec.order.startsWith('plaza-') &&
-          g.lock === 'join' &&
-          g.post === PLAZA_ORDERS.indexOf(rec.order as (typeof PLAZA_ORDERS)[number]));
+      if (isReinforcement(rec.order)) {
+        if (sim.tick < rec.effectiveTick) continue;
+        const r = s.reinforcements?.find((item) => {
+          const source = m.spec.orders[item.source];
+          return item.unit === f.index && source?.tick === rec.effectiveTick && source.order === rec.order;
+        });
+        if (!r) {
+          rec.status = 'rejected';
+          rec.resolvedTick = sim.tick;
+          rec.reason = 'No record of this plan';
+          continue;
+        }
+        rec.reason = describeCall(sim, f.armyId, r);
+        if (r.status === 'waiting' || r.status === 'called' || r.status === 'sent') {
+          rec.status = r.status === 'sent' ? 'accepted' : 'pending';
+        } else {
+          rec.resolvedTick = r.at;
+          rec.status = r.status === 'arrived' || r.status === 'covered' ? 'achieved' :
+            r.status === 'cancelled' || r.status === 'interrupted' ? 'superseded' : 'rejected';
+        }
+        continue;
+      }
+      if (isFieldRequest(rec.order)) {
+        const review = requestReview(rec.effectiveTick);
+        const received = s.fieldOrders?.slice().reverse().find(r=>r.unit===f.index && r.tick===review && r.request===rec.order);
+        if (received) {
+          rec.status = received.status==='accepted'?'achieved':received.status==='superseded'?'superseded':'rejected';
+          rec.resolvedTick = review;
+          rec.reason = describeReply(sim, f.armyId, received);
+        } else if (sim.tick>=review || sim.winnerArmyId>=0) {
+          rec.status = 'rejected';
+          rec.resolvedTick = sim.tick;
+          rec.reason = 'No commander receipt available';
+        } else if (sim.tick >= rec.effectiveTick) {
+          rec.reason = 'Awaiting commander review at tick ' + review;
+        }
+        continue;
+      }
+      const targetPost = s.score.supply
+        ? SUPPLY_ORDERS.findIndex(o => o === rec.order)
+        : PLAZA_ORDERS.findIndex(o => o === rec.order);
+      const matchesLock = g.lock === rec.order || (targetPost >= 0 && g.lock === 'join' && g.post === targetPost);
       if (rec.status === 'pending' && sim.tick >= rec.effectiveTick) {
         if (rec.order === 'release') {
           if (g.lock === null) {
@@ -397,8 +441,7 @@ export class TakeCommandController {
           rec.status = 'superseded';
           rec.resolvedTick = sim.tick;
           rec.reason = 'Control changed by tick ' + sim.tick;
-        } else if (rec.order.startsWith('plaza-')) {
-          const targetPost = PLAZA_ORDERS.indexOf(rec.order as (typeof PLAZA_ORDERS)[number]);
+        } else if (targetPost >= 0) {
           const zone = s.score.zones[targetPost];
           if (
             zone &&
@@ -408,7 +451,8 @@ export class TakeCommandController {
             rec.status = 'achieved';
             rec.resolvedTick = sim.tick;
             rec.reason =
-              'Reached ' + (zone.ward ? 'ward ' : 'square ') + 'ABCD'[targetPost] + ' at tick ' + sim.tick;
+              'Reached ' + (s.score.supply ? SUPPLY_POSTS[targetPost].name :
+                (zone.ward ? 'ward ' : 'square ') + 'ABCD'[targetPost]) + ' at tick ' + sim.tick;
           }
         } else if (rec.order === 'return') {
           if (Math.hypot(f.centroidX - g.homeX, f.centroidZ - g.homeZ) <= 14) {
