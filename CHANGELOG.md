@@ -4,6 +4,10 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V4 private playtest · The Last Crossing
 
+- Choose an army headquarters on the expanded map. See where the last enemy contact was reported, how long it took to arrive and which orders the troops accepted.
+- Give the rear guard a [route to take after cover ends](benchmarks/v3/neon/crossing.md#give-the-order-yourself). Try the same crossing at a fixed time, change the order while waiting, or hand the formation back.
+- Set both Compact Town armies clear of buildings and one another. Old links still replay their original deployments.
+
 - [Guide the supplies across a defended river](benchmarks/v3/neon/crossing.md), cover the near bank and get the survivors out. Try an alternate ford from the same opening with 300 or 3,000 people.
 - Give a crossing, hold or handback order directly on the map. The player can follow individual routes and replay what actually happened.
 - Compare three [Neon command teams](tools/neon/README.md), rotate the value of linked positions in Supply Lines and compare matched terrain.

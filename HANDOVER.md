@@ -2,7 +2,9 @@
 
 ## V4 preview · The Last Crossing · 23 December 2026
 
-[Launch instructions, rules, exact orders and both outcomes](benchmarks/v3/neon/crossing.md). The default preview opens the 300-person convoy. Choose Grand for 3,000. Open the comparison under the map to replay the same opening. The command worker receives the same dated orders as the replay. Old setups keep their rules. New fields are opt-in. Use #160 for integration, #159 and #161 for deliveries. Keep private release ownership with Astra.
+[Launch instructions, rules, exact orders and both outcomes](benchmarks/v3/neon/crossing.md). The default preview opens the 300-person convoy. Choose Grand for 3,000. Open the comparison under the map to replay the same opening. The command worker receives the same dated orders as the replay. Old setups keep their rules. New fields are opt-in. Use #160 for integration, #159 and #161 for deliveries, and #162 for the integrated operation. Keep private release ownership with Astra.
+
+Try the slower grand convoy in [the map guide](benchmarks/v3/neon/crossing.md#give-the-order-yourself). Select the rear guard and send it west after cover. Both headquarters views use delayed reports. The spectator camera remains available. Mobile browsers should show one army and the last delivered contact, without leaking the other side through the picker or camera outline. Both Compact Town maps now start clear of obstacles. The new links carry `layout=town-v2`. Leave original links and recorded deployments unchanged.
 
 [Neural experiments and reproduction](tools/neon/README.md). Three selectable students on the normal delayed reports. Preserve the original pair. The first 128 Supply Lines games point to the General as the larger problem on this objective. The extra capacity, new command logic and operations work is still under test.
 

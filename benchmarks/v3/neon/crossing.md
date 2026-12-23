@@ -14,8 +14,32 @@ Launch from the build root. These links use the ordinary worker, terrain, moveme
 | 3,000 | `?mission=v4_convoy_live_1500&seed=80000001&crossing=guard-hq&view=map` | Five opening routes, leave the guard to HQ or give it an order |
 | 3,000 | `?mission=v4_convoy_live_1500&seed=80000001&crossing=guard-east&view=map` | Same five routes, then send the guard east at 181s |
 | 3,000 | `?mission=v4_convoy_live_1500&seed=80000001&crossing=guard-west&view=map` | Same five routes, then send it west at 181s |
+| 3,000 | `?mission=v4_convoy_live_1500&seed=68702000&crossing=guard-hq&view=map&hq=0` | Take the escort's seat and give the guard its own plan |
+| 3,000 | `?mission=v4_convoy_live_1500&seed=68702000&crossing=guard-west&view=map&hq=0` | Same route at the old time |
+| 3,000 | `?mission=v4_convoy_live_1500&seed=68702000&crossing=signal-west&view=map&hq=0` | West as soon as the three seconds of cover are complete |
+| 3,000 | `?mission=v4_convoy_live_1500&seed=80000001&crossing=signal-east&view=map&hq=0` | East on that same signal, different battle |
+
+## Give the order yourself
+
+Start the slower crossing with `guard-hq`. On the expanded map choose **Escort HQ**, **Rear Guard**, **Take the route after cover**, then **West ford**. Resume and watch the three columns. The guard keeps its ordinary assignment while waiting. Change the route, use **Hold** or choose **Hand back** to cancel it. If the guard is already under direct orders, hand it back first. On a phone you can scroll the map panel for the full report and controls. The speed selector goes up to 4×.
+
+The two headquarters views show friendly positions and the most recent delivered sighting. The ring marks uncertainty around the reported location. The time of observation, delivery and age tell you how stale the information is. The army's order and the selected commander's task appear below the live map when available. Set `hq=1` for the raiders. Switching to **All units** or leaving the expanded map restores spectator information. This is a learning aid on the map, with no secrecy guarantee outside it.
 
 The replays contain ordinary dated orders. The game reevaluates each order as it arrives, including the orders you add. A future order is still due after a manual change. To play freely, use a setup without a scheduled order for that formation. Scrubbing backwards and branching replaces future orders. A route order asks for a crossing, preserving an ongoing transit through the water.
+
+## Give a condition instead of a time
+
+The same west order produced two different endings on 68702000. With the fixed clock the rear guard received its route at 181s while it was still covering the convoy. At the deadline only 73 of 259 surviving guards had made it out. A standing order armed at 2.05s let them finish their duty. The route order arrived at 182.15s, 1.15 seconds later than the fixed order. The escort won at 359.45s, just 0.55s before the deadline. At that instant 139 of 276 guards were across, a majority by one person. Waiting and taking the east ford on this start still failed.
+
+In the [first five starts](guard-times.jsonl), 80000001 favored east, 68702000 favored waiting and going west, two others failed in both directions, and 68702002 lost a required group before this decision. This tests the timing of a player's plan. It does not establish that either ford is generally stronger.
+
+The player tape records the plan once. A real withdrawal signal makes the latest uncancelled plan due at the next simulation tick. An intervening player order takes priority. A dead, retreating, locked or recovering formation cannot silently receive a route. The [two successful replays](standing.json) match the physical results of an immediate order issued at the actual signal. Their final hashes differ from the direct-order runs because the histories differ. From the start and across both saved boundaries, identical histories reproduce identical hashes. A separate same-tick hold took precedence.
+
+```sh
+node --import tsx tools/neon/guard-signal.ts > guard-times.jsonl
+node --import tsx tools/neon/standing.ts guard-times.jsonl 0
+node --import tsx tools/neon/standing.ts guard-times.jsonl 1
+```
 
 ## What changes the outcome
 

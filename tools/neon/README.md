@@ -132,3 +132,27 @@ Run `node --import tsx tools/neon/responsibility.ts` and `python3 -B tools/neon/
 | Neon 113K | Neon 113K | 3 |
 
 The army-level policy is a priority for this map. Treat the three extra wins for the mixed team as a hypothesis. Neither neural input explicitly represents all time-varying post values or the connected supply bonus. This comparison cannot establish whether adding those inputs will help. The 48 fine-tuning reference games can be checked with `python3 -B tools/neon/qualify.py finetune`.
+
+### A single replacement at the first review
+
+[Opening experiment](../../benchmarks/v3/neon/openings-runs.jsonl.gz). Run `python3 -B tools/neon/qualify.py openings` to check the paired jobs and summarize them. There are 64 pairs, 128 full games on the same 16 starts as the level swap. Each team's first General choice is replaced with the other team's pick from the same legal list. Its own first recurrent state is retained. Subsequent commander and General decisions remain free. The harness checks the pre-decision state, opposing pick, memory and all final outcomes of the 64 unmodified games against the level swap.
+
+| Team vs Balanced | Own opening | Other opening | Change in mean score margin | Seconds leading center, own → other |
+|---|---:|---:|---:|---:|
+| Neon 113K | 3/32 | 31/32 | +192.34 | 1.41 → 58.36 |
+| Original neural pair | 28/32 | 0/32 | −190.38 | 55.65 → 1.44 |
+
+On 67110001, side 0, Neon normally deploys two reserves to the center and east sectors. The alternative sends them together toward the far depot. Formation 5 moves differently first, at tick 25. The opponent holds the east flag at tick 532 in the baseline. In the alternative it is still unclaimed. The baseline loses 409–460. The alternative wins 460–308. Neither reserve actually occupies the far depot during that victory. One enters the center at 71.5 seconds, the other at 87.2. An order's named goal is a poor proxy for its effect. Changing that one menu choice also changes assignments and commander responses, so these outcomes do not isolate the route or prove that targeting the far depot is generally useful.
+
+### Generalization and credit
+
+The [60-game transfer set](../../benchmarks/v3/neon/transfer-replay.json) contains 9,842 actual choices from 516 separate command streams on five different boards. All 20 manual holds and releases were accepted. Moving the pre-review reward to the preceding decision changes 8,295 raw credits and 8,294 at stored precision. The total of each stream is unchanged to numerical precision. These models learned by imitation. Reevaluating their decisions cannot establish how they would learn from corrected rewards.
+
+| Model | General agreement | With General memory reset | Commander agreement | With commander memory reset |
+|---|---:|---:|---:|---:|
+| 44,595 shared | 33.32% | 44.82% | 60.37% | 57.73% |
+| 233,525 shared | 20.00% | 45.88% | 60.11% | 56.68% |
+| 2,019,243 shared | 20.57% | 42.78% | 62.68% | 56.34% |
+| Two 233,525 specialists | 44.88% | 48.45% | 56.07% | 49.98% |
+
+The [quantized model comparison](../../benchmarks/v3/neon/learning.json) reuses the real, legally observed decisions from the separate evaluation panel. All 5,096 General and 4,746 commander decisions are included. Here agreement means copying the recorded action. Better agreement with a reset does not prove better play. The repeated pattern in both roles motivates the independent closed-loop memory experiment.
