@@ -1,0 +1,254 @@
+/** Local command exercise. This adapter owns a separate simulation. The
+ * ordinary player, replay controller, game saves and command budgets are
+ * untouched. No command outside the selected hierarchy is accepted. */
+import { FIELD_RULES } from '@battlelab/scenario-schema';
+import { BattleSimulation } from '@battlelab/simulation-core';
+import { policyFor } from '../../../../packages/simulation-core/src/v3/chain/controller.js';
+import type { Council } from '../../../../packages/simulation-core/src/v3/chain/review.js';
+import type { Board } from '../../../../packages/simulation-core/src/v3/chain/types.js';
+import { loadGame } from '../battleSetup.js';
+import { check, valid, type Duration, type Setup } from './rules.js';
+import { draft, recommendation, type Picks } from './plans.js';
+import { accepted, finish, follow, picture, review, type Debrief, type Ending } from './report.js';
+
+import { RecordGame, compare, type Comparison, type Replay } from './comparison.js';
+
+type Snapshot = ReturnType<BattleSimulation['captureSnapshot']>;
+type Stop = {
+  before: Snapshot;
+  board: Board;
+  choices: Picks;
+  previous?: Debrief;
+  attempt?: ReturnType<RecordGame['close']>;
+};
+type Progress = (tick: number, from: number, target: number) => void;
+const isReview = (tick: number) => tick % 100 === 20;
+
+export function field(s: Setup) {
+  valid(s);
+  const game = loadGame(s.field);
+  check(game?.mission?.engine === 'command-v1' && game.mission.scoring === 'cumulative');
+  check(
+    game.formations.length === 20 &&
+      game.armies.length === 2 &&
+      [0, 1].every(
+        (side) => game.formations.reduce((n, f) => n + (f.armyId === side ? f.count : 0), 0) === 1500,
+      ),
+  );
+  game.seed = s.seed;
+  game.mission.commandRules = FIELD_RULES;
+  game.mission.generals = s.side ? [s.rival, 'neural-v2'] : ['neural-v2', s.rival];
+  return game;
+}
+export class Exercise {
+  readonly setup: Setup;
+  private readonly w: BattleSimulation;
+  private readonly names: string[];
+  private readonly types: string[];
+  private record?: RecordGame;
+  private completed?: { movie: Replay; comparison?: Comparison };
+  private stop?: Stop;
+  private prior: Stop[] = [];
+  private last?: Debrief;
+  private active?: Picks;
+  private capture = false;
+  private request?: Board;
+  private version = 0;
+  private readonly limit: number;
+  constructor(
+    s: Setup,
+    private readonly progress?: Progress,
+  ) {
+    this.setup = valid(s);
+    const game = field(this.setup);
+    this.limit = game.mission!.seconds * 20;
+    this.types = game.formations.map((f) => f.rider ?? f.unitType);
+    this.names = game.formations.map((f) => f.name.replace(/^(Vermilion|Indigo) /, ''));
+    const enemy = policyFor(this.setup.rival);
+    const auto: Picks = new Map();
+    const policy: Council = {
+      fingerprint: 'command-desk-v1',
+      pick: (...args) => {
+        const [b] = args;
+        this.record?.consult(b);
+        if (b.v.side !== this.setup.side) return enemy.pick(...args);
+        check(b.v.vision === 'fair-reports' && b.fieldRevision === FIELD_RULES);
+        if (this.capture) this.request ??= b;
+        return recommendation(args, this.active ?? auto).pick;
+      },
+    };
+    this.w = new BattleSimulation(game, false, undefined, undefined, policy);
+    this.seek(this.setup.start);
+  }
+
+  private preview() {
+    check(this.stop);
+    const chain = this.w.mission!.current.generalDecision?.sides[this.setup.side].chain;
+    const b = this.stop.board;
+    check(b.v.tick === this.w.tick + 1);
+    return { view: picture(b, this.names), plan: draft(b, chain, this.stop.choices) };
+  }
+
+  state() {
+    const w = this.w;
+    const end: Ending | undefined = w.winnerArmyId >= 0 ? finish(w, this.setup.side) : undefined;
+    return {
+      version: this.version,
+      setup: { ...this.setup },
+      remainingUndo: this.prior.length,
+      last: this.last,
+      retry: !!this.stop?.attempt,
+      ...(end && this.completed ? this.completed : {}),
+      end,
+      live: !end ? this.preview() : undefined,
+    };
+  }
+
+  choose(version: number, slot: number, index: number) {
+    check(version === this.version && this.stop && Number.isInteger(slot) && slot >= -1 && slot < 3);
+    const plan = this.preview().plan;
+    const current = slot < 0 ? plan.army : plan.commanders[slot];
+    check(Number.isInteger(index) && index >= 0 && index < current.options.length);
+    if (index === current.index) return this.state();
+    const copy = slot === -1 ? new Map<number, number>() : new Map(this.stop.choices);
+    if (index === current.normal) copy.delete(slot);
+    else copy.set(slot, index);
+    this.stop.choices = copy;
+    this.version++;
+    return this.state();
+  }
+
+  reset(version: number) {
+    check(version === this.version && this.stop);
+    this.stop.choices = new Map();
+    this.version++;
+    return this.state();
+  }
+
+  undo(version: number) {
+    check(version === this.version && this.prior.length);
+    const saved = this.prior.pop()!;
+    this.w.restoreSnapshot(saved.before);
+    this.stop = saved;
+    this.last = saved.previous;
+    this.completed = undefined;
+    this.version++;
+    return this.state();
+  }
+
+  private counts(): [number, number] {
+    const a = this.setup.side;
+    const pts = this.w.mission!.current.score.controlTicks!;
+    return [pts[a], pts[1 - a]];
+  }
+
+  private sample(last: Debrief) {
+    const w = this.w;
+    this.record?.observe(w);
+    follow(w, last.moves);
+    last.end = w.tick;
+    last.after = this.counts();
+    // A short trail of actual friendly centroids. No hidden contacts.
+    if (w.tick % 20 === 0 && w.tick <= last.tick + 600)
+      last.paths.push(
+        w.formations
+          .filter((f) => f.armyId === this.setup.side && f.aliveCount > 0)
+          .map((f) => ({ unit: f.index, x: f.centroidX, z: f.centroidZ, at: w.tick })),
+      );
+  }
+
+  private seek(target: number) {
+    const w = this.w;
+    this.stop = undefined;
+    const from = w.tick;
+    while (w.winnerArmyId < 0) {
+      check(w.tick < this.limit, 'The battle clock ended without an official result.');
+      const next = w.tick + 1;
+      if (next >= target && isReview(next)) {
+        // Get the detached observation at the exact decision boundary.
+        // Reports due on this tick have arrived. Neither army has issued
+        // its orders yet. No prediction or result of this step is shown.
+        const before = w.captureSnapshot();
+        this.request = undefined;
+        this.capture = true;
+        try {
+          w.step();
+        } finally {
+          this.capture = false;
+        }
+        const board: Board | undefined = this.request;
+        if (board) {
+          w.restoreSnapshot(before);
+          this.stop = { board, before, choices: new Map(), previous: this.last };
+          return;
+        }
+        // No votes at either echelon. Keep this ordinary forced review.
+      } else w.step();
+      if (this.last) {
+        if (isReview(w.tick)) this.last.reviews.push(review(w, this.setup.side));
+        this.sample(this.last);
+      }
+      if (w.tick % 100 === 0) this.progress?.(w.tick, from, Math.min(this.limit, target));
+    }
+  }
+
+  issue(version: number, advance: Duration) {
+    check(version === this.version && this.stop && [100, 300, 600, 'end'].includes(advance));
+    const w = this.w;
+    const { view, plan } = this.preview();
+    const a = plan.army.options[plan.army.index];
+    const before = this.counts(),
+      from = this.stop;
+    this.record = new RecordGame(view.tick, this.setup.side);
+    this.active = from.choices;
+    try {
+      w.step();
+    } finally {
+      this.active = undefined;
+    }
+    const proof = review(w, this.setup.side);
+    const moves = accepted(w, view, plan, proof);
+    this.prior.push(from);
+    if (this.prior.length > 4) this.prior.shift();
+    this.last = {
+      tick: view.tick,
+      end: view.tick,
+      choice: a.id,
+      focus: a.focus,
+      area: view.zone,
+      target: view.target,
+      goal: a.goal,
+      commanderChanges: plan.commanders.filter((c) => c.normal !== c.index).length,
+      automatic: !from.choices.size,
+      before,
+      after: this.counts(),
+      moves,
+      reviews: [proof],
+      paths: [],
+    };
+    this.sample(this.last);
+    this.version++;
+    this.seek(advance === 'end' ? Infinity : view.tick + advance);
+    if (w.winnerArmyId >= 0) {
+      const complete = this.record.close(w, this.names, this.types, plan, this.last);
+      this.completed = {
+        movie: complete.movie,
+        comparison: from.attempt ? compare(complete, from.attempt, this.setup.side) : undefined,
+      };
+      from.attempt = complete;
+    }
+    this.record = undefined;
+    return this.state();
+  }
+}
+
+export type State = ReturnType<Exercise['state']>;
+export type Command =
+  | { type: 'start'; setup: Setup }
+  | { type: 'plan'; version: number; slot: number; index: number }
+  | { type: 'undo' | 'reset' | 'baseline'; version: number }
+  | { type: 'issue'; version: number; advance: Duration };
+export type Result =
+  | { type: 'state'; state: State }
+  | { type: 'loading'; tick: number; from: number; target: number }
+  | { type: 'failed'; message: string };

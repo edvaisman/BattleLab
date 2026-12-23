@@ -19,6 +19,9 @@ export default defineConfig({
     sourcemap: true,
     // Keep immutable setup data and the graphics runtime cacheable across UI updates.
     rollupOptions: {
+      ...(process.env.VITE_COMMAND_DESK === '1'
+        ? { input: { index: path.resolve(__dirname, 'index.html'), desk: path.resolve(__dirname, 'desk.html') } }
+        : {}),
       output: {
         manualChunks(id) {
           if (id.endsWith('/v3/chain/weights.json')) return 'command-policies';

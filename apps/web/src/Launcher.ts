@@ -144,6 +144,14 @@ export class Launcher {
       link.style.cssText = 'display:block;color:#edc988;font-size:13px;padding:6px 0;text-underline-offset:3px';
       node('rule').after(link);
     }
+    if (import.meta.env?.VITE_COMMAND_DESK === '1') {
+      const link = document.createElement('a');
+      link.id = 'launch-desk';
+      link.href = './desk.html';
+      link.textContent = 'Take command of 1,500 troops';
+      link.style.cssText = 'display:block;color:#ffdb93;font-size:14px;font-weight:650;padding:6px 0;text-underline-offset:3px';
+      node('rule').after(link);
+    }
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;
     const list = fieldRelease

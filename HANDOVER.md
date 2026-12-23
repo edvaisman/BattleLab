@@ -1,5 +1,13 @@
 # BattleLab handover
 
+## Take command at a real review · 22 December 2026
+
+Open **Take command of 1,500 troops** in the owner build, or use `desk.html`. At 0:46 choose **Reinforce right**, leave the three commander plans intact, select **Finish battle** and send. Compare with the trained plan. Try the same approach against Balanced. [How to play and verify](tools/field-lessons/desk/README.md).
+
+On the Ridge, seed 19000000, reinforcement changes three accepted assignments. Daring first issues different work at 1:11 and loses 100–120. The deployed plan loses 0–120 to Daring. Against Balanced both plans lose. Reinforcing costs Vermilion 430 more casualties and 93 more withdrawals. The change affects several jobs, including a cavalry push. Use the pair to test when shifting infantry helps.
+
+This is an opt-in local exercise using the existing policies and worker simulation. Normal saves, replays, rules, equipment and weights are unchanged. Completing two attempts from the same review reveals the opposing work in each. A fresh battle starts with reports only. See #105 for the Neon Team 3 research context.
+
 ## Seven orders to try · 22 December 2026
 
 Open **Try the command challenge** in the owner playtest or go to `challenge.html`. Pick a General's directive or a field commander's response, then compare both endings. Follow a formation from an accepted order to its movement. **Play the original** starts the ordinary game for six challenges. The late switch at 3:01 is an explicitly recorded experiment.
