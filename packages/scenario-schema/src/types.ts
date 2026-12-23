@@ -232,6 +232,17 @@ export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs' | 'varia
 export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
 export type Rider = 'outrider' | 'warden';
 export const SUPPLY_ORDERS = ['supply-west','supply-center','supply-east','supply-south','supply-north'] as const;
+/** A standing order for the three contested fronts in Supply Lines.
+ * It never becomes a player lock itself. See the dated receipt. */
+export const REINFORCE_ORDERS = ['reinforce-west','reinforce-center','reinforce-east'] as const;
+export type ReinforceOrder = (typeof REINFORCE_ORDERS)[number];
+export function isReinforcement(value: unknown): value is ReinforceOrder {
+  return REINFORCE_ORDERS.some(o => o === value);
+}
+export function supportsReinforcement(m: Mission) {
+  return m.supply === 'lines-v1' && m.engine === 'command-v1' && m.commandRules === FIELD_RULES &&
+    m.scoring === 'cumulative' && !m.convoyMission;
+}
 export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
 /** Replay IDs are immutable. v1 used file-order schedules outside the Ridge,
  * v2 fixed army order, v3 fixed recovery. v4 adds movement review and relief.
@@ -392,7 +403,7 @@ export const FIELD_ASSIGNMENT_TICKS = 400;
 export function requestReview(deliveredTick: number) {
   return 20 + 100 * Math.ceil((deliveredTick - 20) / 100);
 }
-export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS, ...CROSSING_ORDERS, ...COVER_ORDERS, ...FIELD_REQUESTS] as const;
+export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS, ...CROSSING_ORDERS, ...COVER_ORDERS, ...FIELD_REQUESTS, ...REINFORCE_ORDERS] as const;
 export type Directive = (typeof DIRECTIVES)[number];
 export interface RecordedDirective {
   tick: number;

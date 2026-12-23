@@ -2,7 +2,8 @@ import { fieldRequest } from '@battlelab/scenario-schema';
 import { controlPoints, type BattleSimulation } from '@battlelab/simulation-core';
 import type { Driver } from '../driver.js';
 import { commandTime, describeReply } from '../command/fieldReply.js';
-import { isDirect, decision, type DecisionId, type DirectId } from './fieldGames.js';
+import { comparePosts } from './postControl.js';
+import { isDirect, isHelp, decision, type DecisionId, type DirectId } from './fieldGames.js';
 import { directStep, directStop, directResult } from './directStep.js';
 import { fieldStep, orchardStatus } from './fieldStep.js';
 
@@ -21,6 +22,7 @@ export class FieldDecision {
   private sending = false;
   private message = '';
   private runs = new Map<string, string>();
+  private posts = new Map<string, Uint8Array>();
   constructor(
     private driver: Driver,
     private playing: () => boolean,
@@ -105,6 +107,7 @@ export class FieldDecision {
     const choosing = step.choosing && !this.playing();
     set('title', decision(key).name + ' · ' + commandTime(step.time));
     set('question', step.question);
+    set('run', 'Play to the decision');
     button('run').hidden = !step.early || this.playing();
     button('issue').hidden = true;
     button('keep').hidden = !choosing;
@@ -134,7 +137,10 @@ export class FieldDecision {
     set('reply', this.message || blocked || step.advice);
   }
   activate(key: DecisionId, world: BattleSimulation) {
-    if (this.key !== key) this.runs.clear();
+    if (this.key !== key) {
+      this.runs.clear();
+      this.posts.clear();
+    }
     this.battle = world;
     this.key = key;
     this.message = '';
@@ -256,7 +262,15 @@ export class FieldDecision {
   private finishRun(world: BattleSimulation, name: string, remaining: string) {
     const score = controlPoints(world.mission!.current.score.controlTicks!).join('–');
     this.runs.set(name, score + '\n' + remaining);
-    set('results', [...this.runs].map(([name, score]) => name + ' · ' + score).join('\n\n'));
+    const lines = [...this.runs].map(([name, score]) => name + ' · ' + score);
+    if (this.key && isHelp(this.key)) {
+      const observed = this.driver.metrics?.postControl;
+      if (observed?.length === world.tick) this.posts.set(name, observed);
+      else this.posts.delete(name);
+      const change = comparePosts(this.posts);
+      if (change) lines.push(change);
+    }
+    set('results', lines.join('\n\n'));
     el('results').hidden = false;
     button('retry').hidden = false;
   }

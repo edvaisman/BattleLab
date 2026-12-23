@@ -1,3 +1,4 @@
+import { handleReinforcement, respondToCalls } from './reinforcement.js';
 import { coverInstruction, isFieldRequest, isCoverOrder, isCrossingOrder, tracksFormationProgress, usesArmyOrder } from '@battlelab/scenario-schema';
 import { getActiveYield } from '../v4/movement/bridgeTraffic.js';
 import { selectV4Crossing } from '../v4/movement/routePlanner.js';
@@ -404,10 +405,12 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     const cmd = m.orders[s.delivered++],
       f = w.formations.find((f) => f.id === cmd.group);
     if (!f) throw new Error('Missing group in accepted mission order');
+    if (handleReinforcement(w, s, f.index, cmd.order, s.delivered - 1)) continue;
     if (!isCoverOrder(cmd.order) && !isFieldRequest(cmd.order)) deliver(w, m, s, f, cmd.order, cmd.tick);
   }
-  // The signal is public at the end of the previous completed tick.
-  // A newer manual command cancels the plan. No retry after a refusal.
+  // The call rests on last tick's friendly report. A newer manual order
+  // already cancelled it. No retry after a refusal.
+  if (s.reinforcements) respondToCalls(w, s, (index, order) => deliver(w, m, s, w.formations[index], order, w.tick));
   const signal = w.convoy?.current;
   if (signal?.phase === 'WITHDRAW_EVAC' && w.tick === signal.phaseChangedTick + 1 && m.convoyMission) {
     for (const id of m.convoyMission.rearGuardGroupIds) {

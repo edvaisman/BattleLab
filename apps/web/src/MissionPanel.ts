@@ -9,11 +9,14 @@ import {
   unitCommand,
 } from './command/commandTree.js';
 import type { CommandReceipt } from './command/TakeCommandController.js';
+import { describeCall } from './command/reinforcement.js';
 import { rallyReport, standingSummary } from './rallyReport.js';
 import { createOpenControlPair } from '@battlelab/renderer';
 import { changeSetupGoal, currentRulesCopy, prepareContest } from './battleSetup.js';
 import {
   DRILLS,
+  supportsReinforcement,
+  isReinforcement,
   SUPPLY_PHASES,
   SUPPLY_POSTS,
   RULES_REVISION,
@@ -1203,7 +1206,15 @@ export class MissionPanel {
           : 'Under local control.',
     );
     const review = w.tick < this.driver.history.last;
+    const canPlan = supportsReinforcement(m.spec);
+    node('help').hidden = !canPlan;
+    if (canPlan) {
+      const lastPlan = state.reinforcements?.slice().reverse().find(r => r.unit === f.index);
+      const report = lastPlan ? describeCall(w, f.armyId, lastPlan) + ' ' : '';
+      say('help', report + 'On losses sends this group when a defender at the chosen post loses 20%. Hand back to cancel.');
+    }
     this.dialog.querySelectorAll<HTMLButtonElement>('[data-order]').forEach((b) => {
+      if (isReinforcement(b.dataset.order)) b.hidden = !canPlan;
       if (b.dataset.order!.startsWith('cross-')) b.hidden = !m.spec.traffic;
       if (b.dataset.order!.startsWith('supply-')) b.hidden = !m.spec.supply;
       if (b.dataset.order!.startsWith('plaza-')) {

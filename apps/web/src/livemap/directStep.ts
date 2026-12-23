@@ -1,7 +1,16 @@
 import type { Directive } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 import { commandTime } from '../command/fieldReply.js';
-import { isWest, timingGames, type DirectId, type TimingId } from './fieldGames.js';
+import { describeCall } from '../command/reinforcement.js';
+import {
+  isWest,
+  helpGames,
+  isHelp,
+  type HelpId,
+  timingGames,
+  type DirectId,
+  type TimingId,
+} from './fieldGames.js';
 import { options, westChoices, westResult, westStep, westTick } from './west.js';
 
 type Action = { group: string; order: Directive; label: string; selected: boolean; available: boolean };
@@ -34,10 +43,76 @@ function timing(world: BattleSimulation, key: TimingId) {
   const stop = t < tick ? tick : opted && t < next ? next : undefined;
   return { plan, unit, initial, after, due, stop, ordered, intervened };
 }
+function situation(world: BattleSimulation, key: HelpId) {
+  const { group, tick } = helpGames[key],
+    t = world.tick;
+  const unit = world.formations.find((f) => f.id === group)!;
+  const s = world.mission!.current;
+  const orders = world.mission!.spec.orders;
+  const queued = orders.filter((o) => o.tick === t + 1 && o.group === group).at(-1)?.order;
+  const r = s.reinforcements
+    ?.slice()
+    .reverse()
+    .find((r) => r.unit === unit.index && r.post === 1 && r.at <= t);
+  return { group, tick, unit, orders, queued, r };
+}
+
+/** Waiting is a player contingency. It doesn't freeze the unit or send a
+ * second manual order. A pause before dispatch lets the player override it. */
+function helpStep(world: BattleSimulation, key: HelpId): Step {
+  const { group, tick, unit, queued, r } = situation(world, key);
+  const early = world.tick < tick,
+    first = world.tick === tick;
+  const pending = r?.status === 'waiting' || r?.status === 'called';
+  const choosing = (first || pending) && world.winnerArmyId < 0;
+  const menu = first
+    ? ([
+        { order: 'reinforce-center', label: 'Wait for losses' },
+        { order: 'supply-center', label: 'Send now' },
+      ] as const)
+    : ([
+        { order: 'release', label: 'Cancel plan' },
+        { order: 'supply-center', label: 'Send now' },
+      ] as const);
+  const advice =
+    queued === 'release'
+      ? 'Cancellation queued. The commander keeps control.'
+      : queued === 'reinforce-center'
+        ? 'Plan queued. The commander stays in charge until a call.'
+        : queued === 'supply-center'
+          ? 'Order queued. The spears will go directly to the center.'
+          : r
+            ? describeCall(world, 0, r)
+            : early
+              ? '1,500 on each side. The clock will pause at 0:26.'
+              : first
+                ? 'Wait for the call, send help now or let the commander decide.'
+                : world.mission!.current.groups[unit.index].lock
+                  ? 'Watch the two posts and the score.'
+                  : 'The commander controls the spears.';
+  return {
+    time: tick,
+    stop: early ? tick : undefined,
+    early,
+    choosing,
+    question:
+      early || first
+        ? 'Divert west spears if a center group loses 20%?'
+        : pending
+          ? 'You can change the plan while paused.'
+          : 'Watch the west and the center.',
+    advice,
+    proceed: queued || !first ? 'Continue' : 'Delegate',
+    actions: menu.map((c) => ({ ...c, group, selected: queued === c.order, available: choosing && !queued })),
+  };
+}
+
 export function directStop(world: BattleSimulation, key: DirectId) {
+  if (isHelp(key)) return world.tick < helpGames[key].tick ? helpGames[key].tick : undefined;
   return isWest(key) ? (world.tick < westTick ? westTick : undefined) : timing(world, key).stop;
 }
 export function directStep(world: BattleSimulation, key: DirectId): Step {
+  if (isHelp(key)) return helpStep(world, key);
   if (isWest(key)) {
     const s = westStep(world);
     return {
@@ -112,6 +187,27 @@ export function directStep(world: BattleSimulation, key: DirectId): Step {
   };
 }
 export function directResult(world: BattleSimulation, key: DirectId) {
+  if (isHelp(key)) {
+    const { group, tick, unit, orders, r } = situation(world, key);
+    const only =
+      orders.length === 1 && orders[0].group === group && orders[0].tick === tick + 1
+        ? orders[0].order
+        : undefined;
+    const title = !orders.length
+      ? 'Delegated'
+      : only === 'reinforce-center'
+        ? 'Wait for losses'
+        : only === 'supply-center'
+          ? 'Send now'
+          : orders.length === 2 &&
+              r?.status === 'cancelled' &&
+              orders[1].group === group &&
+              orders[1].order === 'release'
+            ? 'Plan cancelled'
+            : 'Other orders';
+    const remaining = 'Spears · ' + unit.aliveCount + ' of ' + unit.initialCount + ' left';
+    return { title, remaining: r ? remaining + '\n' + describeCall(world, 0, r) : remaining };
+  }
   if (isWest(key)) return westResult(world);
   const { plan, unit, initial, ordered } = timing(world, key);
   const all = world.mission!.spec.orders;

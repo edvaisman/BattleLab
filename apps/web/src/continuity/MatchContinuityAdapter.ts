@@ -1,6 +1,8 @@
 import { storageKey } from '../storageKey.js';
 import {
   DIRECTIVES,
+  REINFORCE_ORDERS,
+  supportsReinforcement,
   FIELD_REQUESTS,
   acceptsFieldRequests,
   isFieldRequest,
@@ -16,7 +18,7 @@ import {
   type RecordedDirective,
   type ScenarioV1,
 } from '@battlelab/scenario-schema';
-import { BattleSimulation } from '@battlelab/simulation-core';
+import { BattleSimulation, reinforcementBlock } from '@battlelab/simulation-core';
 import { checkpoint, validCheckpoint, type Checkpoint } from '../recovery.js';
 
 export type ReentryMode = 'checkpoint' | 'replay' | 'recording';
@@ -184,6 +186,7 @@ export class MatchContinuityAdapter {
     if (m.traffic) legalDirectives.push(...CROSSING_ORDERS);
     if (m.traffic && m.convoyMission) legalDirectives.push(...COVER_ORDERS);
     if (m.supply) legalDirectives.push(...SUPPLY_ORDERS);
+    if (supportsReinforcement(m)) legalDirectives.push(...REINFORCE_ORDERS);
     if (acceptsFieldRequests(m,0) || acceptsFieldRequests(m,1)) legalDirectives.push(...FIELD_REQUESTS);
     for (const p of PLAZA_ORDERS) {
       if (supportsZones) legalDirectives.push(p);
@@ -252,6 +255,9 @@ export class MatchContinuityAdapter {
     }
     const review = sim.tick < last;
     const orders = mission.spec.orders;
+    const planError = reinforcementBlock(mission.spec, mission.current, f, sim.tick, order,
+      review ? orders.slice(0, mission.current.delivered) : orders);
+    if (planError) return planError;
     if ((review ? mission.current.delivered : orders.length) >= 512) return 'Replay limit reached';
     if (!review) {
       for (let i = orders.length - 1; i >= 0 && orders[i].tick > sim.tick; i--) {

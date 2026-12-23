@@ -308,6 +308,7 @@ export type MissionState = ReturnType<typeof initialState> & {
   generalDecision?: import('./armyGeneral.js').GeneralDecisionState;
   rallyCounts?: import('./rally.js').RallyCounts;
   fieldOrders?: import('./chain/requests.js').FieldReceipt[];
+  reinforcements?: import('./reinforcement.js').Reinforcement[];
 };
 
 export function record(s: MissionState, tick: number, group: number, kind: Entry['kind'], text: string) {

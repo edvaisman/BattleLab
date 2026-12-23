@@ -1,3 +1,4 @@
+import { observeReinforcements, reinforcementBlock } from './reinforcement.js';
 import { recordPressEntry } from './emptyQuiverClear.js';
 import { retireLostPartners } from './chain/coordination.js';
 import { sine, cosine } from './numeric.js';
@@ -208,6 +209,7 @@ export class MissionRules {
       isRecoveringOrReforming(this.current.groups[index]) ||
       !DIRECTIVES.includes(order) ||
       (isCrossingOrder(order) && !this.spec.traffic) ||
+      reinforcementBlock(this.spec, this.current, f, w.tick, order, orders) ||
       (isFieldRequest(order) && (!acceptsFieldRequests(this.spec, f.armyId) ||
         requestReview(w.tick + 1) > this.spec.seconds * 20 ||
         !!this.current.groups[index].lock ||
@@ -494,6 +496,7 @@ export class MissionRules {
     // have one result, settled from the people who actually crossed.
     if (w.convoy) w.convoy.step(w);
     else scoreTick(score, m, s.initial, w.tick);
+    if (s.reinforcements) observeReinforcements(w, s);
     if (score.leader !== old) {
       const description = score.leader < 0
         ? score.controlTicks ? 'Equal scoring rates' : 'No clear lead'

@@ -59,6 +59,146 @@ async function run(browser, kind) {
     assert(await p.locator(sel).evaluate((el) => el.scrollWidth <= el.clientWidth + 2), 'Overflow in ' + sel);
   p.setDefaultTimeout(120000);
   try {
+    if (requested.has('--signal-only') || requested.has('--signal')) {
+      const local = requested.has('--local'),
+        cost = requested.has('--cost');
+      const key = cost ? 'cost' : 'signal';
+      const compare = requested.has('--finish-signal');
+      p.setDefaultTimeout(300000);
+      const reach = async () => {
+        await ready('#live-map-dialog[open] #decision-run');
+        await p.waitForFunction(
+          (type) => document.querySelector('#perf-backend')?.textContent === type,
+          local ? 'Local' : 'Worker',
+        );
+        assert.equal(await p.inputValue('#live-map-lens'), '0');
+        assert.equal(await p.textContent('#decision-run'), 'Play to the decision');
+        await p.selectOption('#live-map-speed', '4');
+        await click('#decision-run');
+        await ready('#decision-order-a:not(:disabled)');
+        await p.waitForFunction(() => document.querySelector('#live-map-play')?.textContent === 'Resume');
+        assert.match(await p.textContent('#decision-title'), /0:26/);
+        assert.equal(await p.textContent('#decision-order-a'), 'Wait for losses');
+        assert.equal(await p.textContent('#decision-order-b'), 'Send now');
+        assert.equal(await p.textContent('#decision-keep'), 'Delegate');
+        assert.match(await p.textContent('#decision-question'), /20%/);
+      };
+      await p.goto(base + '?fieldcall=' + key + (local ? '&local' : ''));
+      await reach();
+      await fits('#decision-panel');
+      await p.locator('#live-map-dialog').evaluate((d) => (d.scrollTop = 0));
+      await shot(key + '-choose');
+      if (phone)
+        for (const id of ['order-a', 'order-b', 'keep']) {
+          assert(
+            await p
+              .locator('#decision-' + id)
+              .evaluate(
+                (b) => b.getBoundingClientRect().bottom <= b.closest('dialog').getBoundingClientRect().bottom,
+              ),
+            id + ' below fold',
+          );
+        }
+      await p.selectOption('#live-map-lens', '1');
+      await p.waitForSelector('#decision-panel', { state: 'hidden' });
+      await p.selectOption('#live-map-lens', '0');
+      await click('#decision-order-a');
+      await p.waitForFunction(() =>
+        /Plan queued/.test(document.querySelector('#decision-reply')?.textContent),
+      );
+      assert.equal(await p.textContent('#decision-keep'), 'Continue');
+      assert(await p.isDisabled('#decision-order-b'));
+      await click('#decision-keep');
+      await p.waitForFunction(() =>
+        /Waiting for a group/.test(document.querySelector('#decision-reply')?.textContent),
+      );
+      if (compare) {
+        await p.waitForFunction(() =>
+          /sent. Watching for arrivals/.test(document.querySelector('#decision-reply')?.textContent),
+        );
+        assert.match(
+          await p.textContent('#decision-reply'),
+          cost ? /0:57.35 · 160 of 200.*200 sent/ : /0:56.85 · 159 of 200.*200 sent/,
+        );
+        await shot(key + '-sent');
+        await p.waitForFunction(() =>
+          /reached the post/.test(document.querySelector('#decision-reply')?.textContent),
+        );
+        await shot(key + '-arrived');
+        await ready('#decision-retry');
+        const plan = cost ? /Wait for losses · 426–460/ : /Wait for losses · 460–404/;
+        assert.match(await p.textContent('#decision-results'), plan);
+        await click('#decision-retry');
+        await reach();
+        await click('#decision-keep');
+        await ready('#decision-retry');
+        const result = await p.textContent('#decision-results');
+        assert.match(result, plan);
+        assert.match(result, cost ? /Delegated · 460–381/ : /Delegated · 410–460/);
+        assert.match(result, /101 of 200 reached the post/);
+        assert(
+          result.includes(
+            cost
+              ? 'Waiting vs delegating through 2:32.05\nTime held · West −32.35s · Center +0.4s'
+              : 'Waiting vs delegating through 2:39.30\nTime held · West +5.4s · Center +38.45s',
+          ),
+          result,
+        );
+        await fits('#decision-results');
+        await shot(key + '-compare');
+      } else {
+        await click('#live-map-play');
+        await ready('#decision-order-a:not(:disabled)');
+        assert.equal(await p.textContent('#decision-order-a'), 'Cancel plan');
+        const cancel = requested.has('--cancel-plan');
+        if (cancel) {
+          await click('#decision-order-a');
+          await p.waitForFunction(() =>
+            /Cancellation queued/.test(document.querySelector('#decision-reply')?.textContent),
+          );
+          await click('#decision-keep');
+          await p.waitForFunction(() =>
+            /Plan cancelled/.test(document.querySelector('#decision-reply')?.textContent),
+          );
+          await click('#live-map-play');
+        }
+        await click('#live-map-close');
+        await click('#mission-open');
+        await click('[data-page=replay]');
+        await click('#m-export');
+        const saved = JSON.parse(await p.inputValue('#m-payload'));
+        await click('[data-page=groups]');
+        await p.selectOption('#m-group', '8');
+        await ready('#m-help');
+        assert.match(await p.textContent('#m-help'), cancel ? /cancelled/ : /Waiting for a group/);
+        assert.equal(await p.locator('#m-orders [data-order^="reinforce-"]:visible').count(), 3);
+        assert.equal(await p.isDisabled('#m-orders [data-order="reinforce-center"]'), !cancel);
+        assert.equal(saved.seed, cost ? 68940003 : 68940002);
+        assert.deepEqual(saved.mission.generals, ['balanced-v1', 'disciplined-v1']);
+        assert.equal(saved.mission.orders.length, cancel ? 2 : 1);
+        assert.deepEqual(saved.mission.orders[0], { tick: 521, group: 'side0_9', order: 'reinforce-center' });
+        if (cancel) {
+          assert.equal(saved.mission.orders[1].order, 'release');
+          assert(saved.mission.orders[1].tick > 521 && saved.mission.orders[1].tick < 1137);
+        }
+      }
+      console.log(
+        kind,
+        local ? 'Local' : 'Worker',
+        key,
+        compare
+          ? 'call, dispatch, arrival and both endings'
+          : requested.has('--cancel-plan')
+            ? 'cancellation and replay'
+            : 'one standing order and replay',
+        'verified',
+      );
+      if (requested.has('--signal-only')) {
+        assert.deepEqual(errors, []);
+        return;
+      }
+      p.setDefaultTimeout(120000);
+    }
     if (requested.has('--orchard-only') || requested.has('--orchard')) {
       const local = requested.has('--local');
       const original = requested.has('--grove');
@@ -706,7 +846,8 @@ async function run(browser, kind) {
       await ready('#battle-launcher[open]');
       assert.equal(await p.inputValue('#launch-map'), 'v4_convoy_live_150');
       assert.equal(await p.getAttribute('#launch-supply', 'href'), './supply.html');
-      assert.equal(await p.getAttribute('#launch-fieldcall', 'href'), './?fieldcall=orchard');
+      assert.equal(await p.getAttribute('#launch-fieldcall', 'href'), './?fieldcall=signal');
+      assert.equal(await p.getAttribute('#launch-orchard', 'href'), './?fieldcall=orchard');
       assert.equal(await p.inputValue('#launch-mode'), 'authored');
       await shot('first');
       await p.selectOption('#launch-map', 'v3_contested_ridge');
@@ -789,6 +930,9 @@ async function run(browser, kind) {
       await p.locator('#cmd-groups button').first().click();
       const commands = await p.locator('#cmd-order option[value^="supply-"]').count();
       assert.equal(commands, 5);
+      assert.equal(await p.locator('#cmd-order option[value^="reinforce-"]').count(), 3);
+      await p.selectOption('#cmd-order', 'reinforce-east');
+      await p.waitForFunction(() => document.querySelector('#cmd-preview')?.textContent.includes('20%'));
       await click('#cmd-map-toggle');
       await p.selectOption('#cmd-order', 'supply-north');
       await fits('#take-command-hud');

@@ -159,10 +159,15 @@ export class Launcher {
       link.style.cssText = 'display:block;color:#ffdb93;font-size:14px;font-weight:650;padding:6px 0;text-underline-offset:3px';
       const call = document.createElement('a');
       call.id = 'launch-fieldcall';
-      call.href = './?fieldcall=orchard';
-      call.textContent = 'Live decision · The Long Orchard';
+      call.href = './?fieldcall=signal';
+      call.textContent = 'Live decision · Help at the center';
       call.style.cssText = supply.style.cssText;
-      node('rule').after(call, supply, link);
+      const orchard = document.createElement('a');
+      orchard.id = 'launch-orchard';
+      orchard.href = './?fieldcall=orchard';
+      orchard.textContent = 'Self-play · The Long Orchard';
+      orchard.style.cssText = supply.style.cssText;
+      node('rule').after(call, orchard, supply, link);
     }
     this.map = new SetupMap(node<HTMLCanvasElement>('map-view'));
     this.more = node('more').innerHTML;

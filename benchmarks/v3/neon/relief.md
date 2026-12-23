@@ -2,6 +2,8 @@
 
 [Supply Lines](west.md) has five scoring posts. Pulling the center spears out saves people and can lose the battle. Sending support without tying down the first group worked better on these starts. All comparisons here use the ordinary player queue, the public clock and friendly reports. They are offline tests. The player still decides.
 
+[Play the follow-up](standing.md) to set a single conditional order, compare it to leaving command alone, and see how much control each post gained or lost.
+
 ## Give the first group back
 
 Six starts (68930000–68930005), each played from both sides. Balanced faces Daring or Disciplined. The player orders the center spears to the middle post at 26 seconds. A later release hands control back to the commander. It doesn't order a retreat.

@@ -151,12 +151,25 @@ export const timingGames = {
   },
 } as const;
 export type TimingId = keyof typeof timingGames;
-export type DirectId = WestGameId | TimingId;
+const center = {
+  id: 'v4_supply_lines',
+  teams: ['balanced-v1', 'disciplined-v1'],
+  group: 'side0_9',
+  tick: 520,
+} as const;
+export const helpGames = {
+  signal: { ...center, name: 'Help at the center', seed: 68940002 },
+  cost: { ...center, name: 'The price of help', seed: 68940003 },
+} as const;
+export type HelpId = keyof typeof helpGames;
+export type DirectId = WestGameId | TimingId | HelpId;
 export type DecisionId = FieldGameId | DirectId;
 export const isTimed = (key: DecisionId): key is TimingId => Object.hasOwn(timingGames, key);
-export const isDirect = (key: DecisionId): key is DirectId => isTimed(key) || isWest(key);
+export const isHelp = (key: DecisionId): key is HelpId => Object.hasOwn(helpGames, key);
+export const isDirect = (key: DecisionId): key is DirectId => isTimed(key) || isWest(key) || isHelp(key);
 export const isWest = (key: DecisionId): key is WestGameId => Object.hasOwn(westGames, key);
 export function decision(key: DecisionId) {
+  if (isHelp(key)) return helpGames[key];
   return isTimed(key) ? timingGames[key] : isWest(key) ? westGames[key] : fieldGames[key];
 }
 export function readFieldGame(value: string | null): DecisionId | undefined {
@@ -164,6 +177,7 @@ export function readFieldGame(value: string | null): DecisionId | undefined {
   if (
     !Object.hasOwn(fieldGames, value) &&
     !Object.hasOwn(westGames, value) &&
+    !Object.hasOwn(helpGames, value) &&
     !Object.hasOwn(timingGames, value)
   )
     throw Error('Unknown field decision');

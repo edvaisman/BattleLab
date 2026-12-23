@@ -2,6 +2,12 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 private playtest · Help at the center
+
+- In Supply Lines, give a formation one order to reinforce the west, center or east on friendly losses. Leave it with its commander until the call. See dispatch, arrival, interruption or refusal in the order review.
+- Play [two starts](benchmarks/v3/neon/standing.md) with the same teams and opposite consequences. Compare control of the west and center through the earlier finish. The new choices use the existing combat and scoring rules.
+- A clean repeat of the 656-game self-play study reproduced all three model files and four records. The optional team and the default remain unchanged.
+
 ## V4 experiments · Larger teams and relief
 
 - Compare the two-million-parameter models, separately trained roles, opening decisions, memory and public scoring rules on matched boards. [Results](benchmarks/v3/neon/learning-updates.md).

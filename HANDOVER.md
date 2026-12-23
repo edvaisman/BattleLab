@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## One order to send help · 23 December 2026
+
+[Help at the center and The price of help](benchmarks/v3/neon/standing.md) use `?fieldcall=signal` and `?fieldcall=cost`. Give one conditional order or send the spears immediately. Replay with **Delegate**. The same transfer wins one game and loses the other. The second center gains just 0.40 seconds at a cost of 32.35 seconds of western control. A deputy choosing whom to send should first estimate which post will lose cover. The player owns that decision here. The field comparisons use existing profiles, with no model promotion.
+
+The earlier private release at `f94a43c` passed 992 tests in 202 files. An independent repeat of its 656-game run matched all seven files. Keep the rescue operation on [the combined development branch](https://github.com/edvaisman/BattleLab/issues/163) pending its connected mission and controls. No need to rebase that work for the standalone player order.
+
 ## More command comparisons · 23 December 2026
 
 Private playtest 40 is live from `f94a43c`. Its 309 files include all earlier published versions. The [larger network comparisons](benchmarks/v3/neon/learning-updates.md) and [reinforcement checks](benchmarks/v3/neon/relief.md) are offline. The largest model lost its early lead on the multi-post field. A one-time transfer when the center suffered losses improved five results and cost one on 16 new assignments. Keep the loss as a test case. Both studies use the existing legal order path.

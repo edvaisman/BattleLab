@@ -1,0 +1,518 @@
+[
+  {
+    "key": "signal",
+    "seed": 68940002,
+    "root": "6435032519e5cef7",
+    "results": [
+      {
+        "arm": "delegate",
+        "tick": 3401,
+        "winner": 1,
+        "points": [
+          410,
+          460
+        ],
+        "tape": [],
+        "events": []
+      },
+      {
+        "arm": "early",
+        "tick": 3155,
+        "winner": 1,
+        "points": [
+          385,
+          460
+        ],
+        "tape": [
+          {
+            "tick": 521,
+            "group": "side0_9",
+            "order": "supply-center"
+          }
+        ],
+        "events": []
+      },
+      {
+        "arm": "standing",
+        "tick": 3186,
+        "winner": 0,
+        "points": [
+          460,
+          404
+        ],
+        "tape": [
+          {
+            "tick": 521,
+            "group": "side0_9",
+            "order": "reinforce-center"
+          }
+        ],
+        "events": [
+          {
+            "source": 0,
+            "unit": 8,
+            "post": 1,
+            "status": "waiting",
+            "at": 521
+          },
+          {
+            "source": 0,
+            "unit": 8,
+            "post": 1,
+            "status": "called",
+            "at": 1137,
+            "signal": {
+              "tick": 1137,
+              "unit": 1,
+              "left": 159,
+              "inside": 159
+            }
+          },
+          {
+            "source": 0,
+            "unit": 8,
+            "post": 1,
+            "status": "sent",
+            "at": 1138,
+            "signal": {
+              "tick": 1137,
+              "unit": 1,
+              "left": 159,
+              "inside": 159
+            },
+            "sent": 200
+          },
+          {
+            "source": 0,
+            "unit": 8,
+            "post": 1,
+            "status": "arrived",
+            "at": 1903,
+            "signal": {
+              "tick": 1137,
+              "unit": 1,
+              "left": 159,
+              "inside": 159
+            },
+            "sent": 200,
+            "inside": 101
+          }
+        ]
+      }
+    ],
+    "differences": [
+      {
+        "arm": "early",
+        "through": 3155,
+        "firstMotion": 530,
+        "firstPost": [
+          1580,
+          1777,
+          2194,
+          null,
+          null
+        ],
+        "team": [
+          {
+            "heldSeconds": [
+              -23.55,
+              42,
+              0,
+              0,
+              0
+            ],
+            "points": [
+              -56.52,
+              68.355,
+              0,
+              4.08,
+              0
+            ]
+          },
+          {
+            "heldSeconds": [
+              -2.5,
+              -7.3,
+              11.65,
+              0,
+              0
+            ],
+            "points": [
+              -6.0375,
+              -9.855,
+              25.4475,
+              0,
+              1.5
+            ]
+          }
+        ],
+        "margin": [
+          -50.4825,
+          78.21,
+          -25.4475,
+          4.08,
+          -1.5
+        ],
+        "byPhase": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -50.4,
+            51.57,
+            -19.92,
+            0.75,
+            -1.485
+          ],
+          [
+            -0.0825,
+            26.64,
+            -5.5275,
+            3.33,
+            -0.015
+          ]
+        ],
+        "net": 4.86
+      },
+      {
+        "arm": "standing",
+        "through": 3186,
+        "firstMotion": 1145,
+        "firstPost": [
+          1927,
+          1844,
+          2194,
+          null,
+          null
+        ],
+        "team": [
+          {
+            "heldSeconds": [
+              5.4,
+              38.45,
+              1.75,
+              0,
+              0
+            ],
+            "points": [
+              12.96,
+              63.5625,
+              2.8875,
+              6,
+              0
+            ]
+          },
+          {
+            "heldSeconds": [
+              -6.2,
+              -7.3,
+              -12.85,
+              0,
+              0
+            ],
+            "points": [
+              -12.7425,
+              -9.855,
+              -21.2025,
+              0,
+              -1.86
+            ]
+          }
+        ],
+        "margin": [
+          25.7025,
+          73.4175,
+          24.09,
+          6,
+          1.86
+        ],
+        "byPhase": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            21,
+            46.7775,
+            0,
+            2.67,
+            1.005
+          ],
+          [
+            4.7025,
+            26.64,
+            24.09,
+            3.33,
+            0.855
+          ]
+        ],
+        "net": 131.07
+      }
+    ]
+  },
+  {
+    "key": "cost",
+    "seed": 68940003,
+    "root": "90e33a3a0b2f4104",
+    "results": [
+      {
+        "arm": "delegate",
+        "tick": 3041,
+        "winner": 0,
+        "points": [
+          460,
+          381
+        ],
+        "tape": [],
+        "events": []
+      },
+      {
+        "arm": "early",
+        "tick": 3040,
+        "winner": 1,
+        "points": [
+          391,
+          460
+        ],
+        "tape": [
+          {
+            "tick": 521,
+            "group": "side0_9",
+            "order": "supply-center"
+          }
+        ],
+        "events": []
+      },
+      {
+        "arm": "standing",
+        "tick": 3167,
+        "winner": 1,
+        "points": [
+          426,
+          460
+        ],
+        "tape": [
+          {
+            "tick": 521,
+            "group": "side0_9",
+            "order": "reinforce-center"
+          }
+        ],
+        "events": [
+          {
+            "source": 0,
+            "unit": 8,
+            "post": 1,
+            "status": "waiting",
+            "at": 521
+          },
+          {
+            "source": 0,
+            "unit": 8,
+            "post": 1,
+            "status": "called",
+            "at": 1147,
+            "signal": {
+              "tick": 1147,
+              "unit": 1,
+              "left": 160,
+              "inside": 160
+            }
+          },
+          {
+            "source": 0,
+            "unit": 8,
+            "post": 1,
+            "status": "sent",
+            "at": 1148,
+            "signal": {
+              "tick": 1147,
+              "unit": 1,
+              "left": 160,
+              "inside": 160
+            },
+            "sent": 200
+          },
+          {
+            "source": 0,
+            "unit": 8,
+            "post": 1,
+            "status": "arrived",
+            "at": 1906,
+            "signal": {
+              "tick": 1147,
+              "unit": 1,
+              "left": 160,
+              "inside": 160
+            },
+            "sent": 200,
+            "inside": 101
+          }
+        ]
+      }
+    ],
+    "differences": [
+      {
+        "arm": "early",
+        "through": 3040,
+        "firstMotion": 530,
+        "firstPost": [
+          1411,
+          1204,
+          null,
+          null,
+          null
+        ],
+        "team": [
+          {
+            "heldSeconds": [
+              -37.8,
+              0.5,
+              0,
+              0,
+              0
+            ],
+            "points": [
+              -68.595,
+              0.675,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "heldSeconds": [
+              42.95,
+              0,
+              0,
+              0,
+              0
+            ],
+            "points": [
+              79.0425,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "margin": [
+          -147.6375,
+          0.675,
+          0,
+          0,
+          0
+        ],
+        "byPhase": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -46.08,
+            0.675,
+            0,
+            0,
+            0
+          ],
+          [
+            -101.5575,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "net": -146.9625
+      },
+      {
+        "arm": "standing",
+        "through": 3041,
+        "firstMotion": 1155,
+        "firstPost": [
+          2055,
+          1842,
+          null,
+          null,
+          null
+        ],
+        "team": [
+          {
+            "heldSeconds": [
+              -32.35,
+              0.4,
+              0,
+              0,
+              0
+            ],
+            "points": [
+              -55.515,
+              0.54,
+              0,
+              0.12,
+              0
+            ]
+          },
+          {
+            "heldSeconds": [
+              31.8,
+              0,
+              0,
+              0,
+              0
+            ],
+            "points": [
+              52.47,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "margin": [
+          -107.985,
+          0.54,
+          0,
+          0.12,
+          0
+        ],
+        "byPhase": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            -6.84,
+            0.54,
+            0,
+            0.12,
+            0
+          ],
+          [
+            -101.145,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "net": -107.325
+      }
+    ]
+  }
+]
