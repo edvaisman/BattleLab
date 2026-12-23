@@ -52,9 +52,23 @@ Replaying all 3,840 eligible opening votes showed that the model agreed with the
 | Wooded Valley | Balanced | 16 | 11 | 11 | 0 / 0 | 1 | 0 |
 | Mixed Crossing | Disciplined | 16 | 8 | 8 | 0 / 0 | 0 | 0 |
 
-On Market District **all 173 interventions chose Combine**. Every first intervention replaced Sweep. In 95 starts that occurred at 26 seconds under Protect. In one it occurred at 41 seconds under Continue. There were 51 starts with a single change and 45 with further changes. Replaying all 96 from the same opening with just the first substitution will separate those effects. The [transfer results](transfer/result.json) include both seats, every official ending and model usage. No experimental prediction changes ordinary play.
+On Market District **all 173 interventions chose Combine**. Every first intervention replaced Sweep. In 95 starts that occurred at 26 seconds under Protect. In one it occurred at 41 seconds under Continue. There were 51 starts with a single change and 45 with further changes. We replayed all 96 from the same opening with only the first substitution. The [transfer results](transfer/result.json) include both seats, every official ending and model usage. No experimental prediction changes ordinary play.
 
 The [next experiment](../missions/plan.md) removes the proposed tactic name, joins each proposed order to its actual recipient, predicts what happens over five and thirty seconds, and allows only one intervention per army per thirty seconds.
+
+## What the first change cost on Market District
+
+[All 96 starts](district/result.json) against Fair used the same opening reserve handoff. Holding the first change fixed and letting the ordinary team resume separated its effect from later substitutions. The first change cost **nine net wins**. The commander changed an accepted order history on every start. In the 51 starts without a second change, both intervention runs matched exactly on gameplay.
+
+| Decisions overridden | Won / lost | Seat 0 / 1 wins | Gains / losses vs prior row | Additional casualties vs prior row | Mean change in control margin |
+|---|---|---|---|---:|---:|
+| None | 72 / 24 | 34 / 38 | — | — | — |
+| First only | 63 / 33 | 26 / 37 | 7 / 16 | +2,429 | −55.84 s |
+| All | 61 / 35 | 25 / 36 | 1 / 3 | +69 | −1.23 s |
+
+The first change cost 9.38 percentage points [−18.75, −1.04]. The remaining changes together cost 2.08 [−6.25, +2.08]. These descriptive 95% intervals resample the 48 seeds as pairs. We chose the question after seeing this field in the transfer test. The estimates are conditional on this forecast, its threshold and these starts.
+
+On **53,032,000** both seats had the first commander switch from Sweep to Combine at 26 seconds. Seat 0 turned a win into a loss with 734 casualties instead of 549. Seat 1 turned a loss into a win with 757 instead of 799. Later changes kept those results. This evidence argues against a blanket instruction to pair up. The [formation study](../missions/plan.md) gives the model the actual work assigned to each formation and tests it on new starts.
 
 ## Reproduce
 
@@ -65,8 +79,9 @@ export PYTHONPATH=tools/command-chain OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python -m forecast.source
 python -m forecast.score /tmp/battlelab-forecast
 python -m forecast.play
+python -m forecast.district
 node --import tsx tools/command-chain/forecast/opening.ts
 python -m unittest forecast.test_forecast
 ```
 
-To refit every model and replay from scratch use `python -m forecast.train /tmp/battlelab-forecast`, then `python -m forecast.score /tmp/battlelab-forecast --archive` and `python -m forecast.play --run /tmp/battlelab-forecast --workers 3`. The machine-readable evidence includes [selection](selection.json), [checkpoint](checkpoint.json) and [retrospective scores](scores.json). Changing the numerical environment can change the fit.
+To refit every model and replay from scratch use `python -m forecast.train /tmp/battlelab-forecast`, then `python -m forecast.score /tmp/battlelab-forecast --archive`, `python -m forecast.play --run /tmp/battlelab-forecast --workers 3` and `python -m forecast.district --run /tmp/battlelab-forecast/district --workers 2`. The machine-readable evidence includes [selection](selection.json), [checkpoint](checkpoint.json) and [retrospective scores](scores.json). Changing the numerical environment can change the fit.

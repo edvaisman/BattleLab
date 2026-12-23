@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Isolated the first commander forecast change in all 96 Market District starts. Recorded its effects on control, casualties and results.
+
 - Recorded 6,590 first-order options from 768 fresh seeds. [See the separate results for each opponent and side](benchmarks/v3/chain/field-credit/opening/README.md#results-on-768-fresh-seeds).
 
 - Added an offline test of every legal order at the first commander disagreement. It compares accepted work, movement, casualties, withdrawals and final results against three opponents on both sides.

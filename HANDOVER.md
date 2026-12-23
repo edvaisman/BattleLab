@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Market District follow-up · 23 December 2026
+
+[One early commander substitution](benchmarks/v3/chain/field-credit/forecast/README.md#what-the-first-change-cost-on-market-district) explains nine of eleven net losses and 2,429 of 2,498 extra casualties against Fair. The first fresh seed gives examples in both directions. Keep the selected forecast out of ordinary play.
+
 ## Tested first orders · 23 December 2026
 
 [Every legal alternative](benchmarks/v3/chain/field-credit/opening/README.md#results-on-768-fresh-seeds) at the first commander disagreement was played to the end. Pairing beat the script 197 to 139 wins against Fair on Salt Plain in 256 starts. The earlier advantage for the script on North Market did not reproduce. Retain both seats in future tests. On that field, the scripted change gained control time yet cost wins. Keep these results separate from forecast fitting.
