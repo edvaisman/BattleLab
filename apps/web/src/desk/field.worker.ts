@@ -16,6 +16,8 @@ self.onmessage = ({ data }: { data: Command }) => {
     if (!game) throw Error('Begin a new exercise.');
     if (data.type === 'plan')
       send({ type: 'state', state: game.choose(data.version, data.slot, data.index) });
+    else if (data.type === 'tactic') send({ type: 'state', state: game.tryTactic(data.version, data.index) });
+    else if (data.type === 'pair') send({ type: 'state', state: game.restorePair(data.version) });
     else if (data.type === 'standing') send({ type: 'state', state: game.standing(data.version, data.rule) });
     else if (data.type === 'issue') send({ type: 'state', state: game.issue(data.version, data.advance) });
     else if (data.type === 'reset') send({ type: 'state', state: game.reset(data.version) });
@@ -28,7 +30,10 @@ self.onmessage = ({ data }: { data: Command }) => {
     } else if (data.type === 'undo') send({ type: 'state', state: game.undo(data.version) });
     else throw Error('Unknown order.');
   } catch {
-    if ((data.type === 'test' || data.type === 'standing') && game) {
+    if (
+      (data.type === 'test' || data.type === 'standing' || data.type === 'tactic' || data.type === 'pair') &&
+      game
+    ) {
       send({
         type: 'test-failed',
         message:

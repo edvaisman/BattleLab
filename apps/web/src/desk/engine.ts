@@ -26,6 +26,7 @@ import {
 
 import { DecisionLog } from './memory.js';
 import { ActivityLog, type Matched } from './activity.js';
+import { ReceivingVote, type ReceivingMenu } from './receiver.js';
 import { Watch, inspectStanding, type Instruction, type Standing } from './standing.js';
 type Snapshot = ReturnType<BattleSimulation['captureSnapshot']>;
 type Stop = {
@@ -42,9 +43,11 @@ type Playback = {
   recollections?: MemoryOrder[];
   trial?: Trial;
   standing?: Standing;
+  receiver?: ReceivingMenu;
   activity?: Matched[];
 };
-type Fork = { from: Stop; test?: Trial; watch?: Watch; activity?: ActivityLog };
+type Run = { watch: Watch; activity: ActivityLog; done: Complete; ending: string };
+type Fork = { from: Stop; test?: Trial; watch?: Watch; activity?: ActivityLog; receiver?: ReceivingVote };
 type Progress = (tick: number, from: number, target: number, battle?: 1 | 2) => void;
 const isReview = (tick: number) => tick % 100 === 20;
 
@@ -76,6 +79,7 @@ export class Exercise {
   // only sees evidence for completed attempts, never a reusable board.
   private sources?: { now: Complete; then?: Complete };
   private replaying?: Playback;
+  private delivery?: { original: Playback; conditional: Run; probe: ReceivingVote };
   private changed = 0;
   private stop?: Stop;
   private prior: Stop[] = [];
@@ -111,12 +115,16 @@ export class Exercise {
         const standing = this.fork?.watch;
         if (standing && ours) {
           vote = standing.decide(b, slot, args[4], vote);
+          const receiving = this.fork?.receiver;
+          if (receiving) vote = receiving.decide(args, vote, standing);
           if (slot === -1 && standing.receipt.order?.tick === b.v.tick) {
             const board = structuredClone(b);
             const prior = structuredClone(this.w.mission!.current.generalDecision!.sides[b.v.side].chain);
+            const choices = new Map([[-1, vote.index]]);
+            receiving?.plan(choices, standing);
             this.pendingOrder = {
               view: picture(board, this.names),
-              plan: draft(board, prior, new Map([[-1, vote.index]])),
+              plan: draft(board, prior, choices),
             };
           }
         }
@@ -232,6 +240,10 @@ export class Exercise {
         check(this.pendingOrder);
         const { view, plan } = this.pendingOrder;
         watch.execution = accepted(w, view, plan, review(w, this.setup.side));
+        this.fork?.receiver?.confirm(
+          w.mission!.current.generalDecision!.sides[this.setup.side].chain!,
+          watch,
+        );
         this.pendingOrder = undefined;
       }
       follow(w, watch.execution);
@@ -372,32 +384,27 @@ export class Exercise {
 
   // Play both arms in their own simulation. No rehearsal results or
   // hidden information enter the policy, the untouched stop or a later turn.
-  standing(version: number, rule: Instruction) {
-    check(version === this.version && !this.fork && !this.replaying && this.stop);
-    const point = this.stop;
-    const start = point.board.v.tick;
-    const play = (apply: boolean) => {
-      const watch = new Watch(rule, start, this.setup.side, apply);
-      const activity = new ActivityLog();
-      const branch = new Exercise(
-        this.setup,
-        (tick, from, target) => this.progress?.(tick, from, target, apply ? 2 : 1),
-        {
-          from: {
-            before: point.before,
-            board: structuredClone(point.board),
-            choices: new Map(point.choices),
-          },
-          watch,
-          activity,
-        },
-      );
-      branch.issue(0, 'end');
-      check(branch.sources);
-      return { watch, activity, done: branch.sources.now, ending: branch.w.getStateDigest() };
-    };
-    const standard = play(false),
-      conditional = play(true);
+  private playOrder(point: Stop, rule: Instruction, apply: boolean, receiver?: ReceivingVote) {
+    const watch = new Watch(rule, point.board.v.tick, this.setup.side, apply);
+    const activity = new ActivityLog();
+    const branch = new Exercise(
+      this.setup,
+      (tick, from, target) =>
+        this.progress?.(tick, from, target, receiver?.trial ? undefined : apply ? 2 : 1),
+      {
+        from: { before: point.before, board: structuredClone(point.board), choices: new Map(point.choices) },
+        watch,
+        activity,
+        receiver,
+      },
+    );
+    branch.issue(0, 'end');
+    check(branch.sources);
+    return { watch, activity, done: branch.sources.now, ending: branch.w.getStateDigest() };
+  }
+
+  private matched(standard: Run, conditional: Run, probe: ReceivingVote): Playback {
+    const receiving = !!probe.trial;
     const comparison = compare(conditional.done, standard.done, this.setup.side);
     const standing = inspectStanding(
       standard.watch,
@@ -405,11 +412,49 @@ export class Exercise {
       conditional.done,
       standard.done,
       comparison,
+      receiving,
     );
-    if (!standing.order?.changed) check(standard.ending === conditional.ending);
+    if (!receiving && !standing.order?.changed) check(standard.ending === conditional.ending);
     if (comparison.counter?.tick === comparison.own?.tick) delete comparison.counter;
-    const activity = conditional.activity.compare(standard.activity, standing);
-    this.replaying = { movie: conditional.done.movie, comparison, standing, activity };
+    const activity = conditional.activity.compare(standard.activity, standing, receiving);
+    const receiver = probe.validate(standing);
+    return {
+      movie: conditional.done.movie,
+      comparison,
+      standing,
+      activity,
+      ...(receiver ? { receiver } : {}),
+    };
+  }
+
+  standing(version: number, rule: Instruction) {
+    check(version === this.version && !this.fork && !this.replaying && this.stop);
+    const point = this.stop,
+      probe = new ReceivingVote();
+    const standard = this.playOrder(point, rule, false),
+      conditional = this.playOrder(point, rule, true, probe);
+    const original = this.matched(standard, conditional, probe);
+    this.delivery = original.receiver ? { original, conditional, probe } : undefined;
+    this.replaying = original;
+    this.version++;
+    return this.state();
+  }
+  // The original player turn is never stepped. Keep the exact first comparison
+  // in the Worker so testing a tactic needs only one additional full ending.
+  tryTactic(version: number, index: number) {
+    const stored = this.delivery;
+    check(
+      version === this.version && this.stop && !this.fork && stored && this.replaying === stored.original,
+    );
+    const vote = new ReceivingVote({ source: stored.probe, index });
+    const changed = this.playOrder(this.stop, stored.conditional.watch.receipt.rule, true, vote);
+    this.replaying = this.matched(stored.conditional, changed, vote);
+    this.version++;
+    return this.state();
+  }
+  restorePair(version: number) {
+    check(version === this.version && this.delivery && this.replaying?.receiver?.selected !== undefined);
+    this.replaying = this.delivery.original;
     this.version++;
     return this.state();
   }
@@ -417,6 +462,7 @@ export class Exercise {
   original(version: number) {
     check(version === this.version && this.replaying);
     this.replaying = undefined;
+    this.delivery = undefined;
     this.version++;
     return this.state();
   }
@@ -427,6 +473,8 @@ export type Command =
   | { type: 'start'; setup: Setup }
   | { type: 'plan'; version: number; slot: number; index: number }
   | { type: 'undo' | 'reset' | 'baseline' | 'return'; version: number }
+  | { type: 'tactic'; version: number; index: number }
+  | { type: 'pair'; version: number }
   | { type: 'standing'; version: number; rule: Instruction }
   | { type: 'test'; version: number; pick: Selection | { recollection: number } }
   | { type: 'issue'; version: number; advance: Duration };

@@ -1,3 +1,4 @@
+import { commandNotes, commandReport } from './receiver-panel.js';
 import { impact, impactReport } from './standing-impact.js';
 import { troopReport, troopNotes } from './activity-panel.js';
 import { standingReport, receipt, runDown, pathNotes } from './standing-panel.js';
@@ -112,11 +113,22 @@ export function finalPanel(s: State) {
     c = s.comparison;
   if (!m)
     return '<div class="brief"><h2>Battle complete</h2><p>There were no more decisions for your command. Try an earlier start.</p><button data-act="new" class="gold">New battle</button></div>';
+  if (s.standing && c && s.receiver?.selected !== undefined) {
+    return `<div class="brief results testing receiving-result">
+      ${commandReport(commandNotes(s.receiver, s.standing, m, c.previous, s.activity))}
+      <div class="attempts">${line(m, side, false, true)}${line(c.previous, side, true, true)}</div>
+      <div class="actions"><button type="button" class="gold" id="back-to-pair" data-act="pair">Back to standing order</button>
+      <button type="button" data-act="return">Return to ${exact(s.standing.start)} →</button></div>
+      ${runDown(s.standing, true)}
+      ${troopReport(s.activity, m, s.standing, true)}
+      ${changes(m, c, side, true)}
+      <button data-act="share" class="text" id="share">Save commander notes ↓</button></div>`;
+  }
   if (s.standing && c) {
     return `<div class="brief results testing">
       ${standingReport(s.standing, m, c.previous)}
       <div class="attempts">${line(m, side, false, 'standing')}${line(c.previous, side, true, 'standing')}</div>
-      <div class="actions"><button class="gold" id="restore-orders" data-act="return">Return to ${exact(s.standing.start)} →</button></div>
+      <div class="actions">${s.receiver ? '<button class="gold" id="commander-lab" data-act="commander-lab" aria-haspopup="dialog">Try a different tactic →</button>' : ''}<button class="${s.receiver ? '' : 'gold'}" id="restore-orders" data-act="return">Return to ${exact(s.standing.start)} →</button></div>
       ${impactReport(impact(s.standing, m, c.previous, s.activity))}
       ${runDown(s.standing)}
       ${troopReport(s.activity, m, s.standing)}
@@ -166,6 +178,11 @@ export function movieReport(s: State, m: Replay) {
     own = s.setup.side;
   if (s.standing) {
     const current = m === s.movie;
+    if (s.receiver?.selected !== undefined) {
+      const menu = s.receiver;
+      return `<p>${current ? 'Test' : 'Original'} · ${tactic(menu.options[current ? s.receiver.selected : menu.normal].id)} · ${status(a.winner, own)} at ${exact(a.tick)}</p>
+       <button id="switch-attempt" class="text" data-act="toggle-attempt">${current ? 'Show original' : 'Show test'} →</button>`;
+    }
     return `<p>${current ? 'With' : 'Without'} standing order · ${status(a.winner, own)} at ${exact(a.tick)}</p>
       <button id="switch-attempt" class="text" data-act="toggle-attempt">${current ? 'Show without' : 'Show with'} order →</button>`;
   }
@@ -207,19 +224,30 @@ export function below(s: State, r = s.last) {
 
 /** Portable human-readable receipts. This is not a loadable game save. */
 export function notes(s: State) {
+  const test = s.receiver?.selected !== undefined;
   const lines = [
     'BattleLab · Field command',
     JSON.stringify(s.setup),
     'Scores are whole seconds. One second is 20 simulation ticks.',
-    ...(s.standing && s.movie ? ['Standing order', ...receipt(s.standing, s.movie).lines] : []),
+    ...(test && s.receiver && s.standing && s.movie && s.comparison
+      ? [
+          'One commander tactic',
+          ...commandNotes(s.receiver, s.standing, s.movie, s.comparison.previous, s.activity),
+        ]
+      : s.standing && s.movie
+        ? ['Standing order', ...receipt(s.standing, s.movie).lines]
+        : []),
     ...(s.standing && s.movie && s.comparison
       ? impact(s.standing, s.movie, s.comparison.previous, s.activity)
       : []),
     ...(s.trial ? ['Replay of one decision', description(s.trial), 'All later decisions are free.'] : []),
   ];
   for (const [which, m] of [
-    [s.standing ? 'With standing order' : s.trial ? 'Test' : 'Latest', s.movie],
-    [s.standing ? 'Without standing order' : s.trial ? 'Original' : 'Previous', s.comparison?.previous],
+    [test ? 'Test tactic' : s.standing ? 'With standing order' : s.trial ? 'Test' : 'Latest', s.movie],
+    [
+      test ? 'Original tactic' : s.standing ? 'Without standing order' : s.trial ? 'Original' : 'Previous',
+      s.comparison?.previous,
+    ],
   ] as const) {
     if (!m) continue;
     const r = m.result;
@@ -270,7 +298,7 @@ export function notes(s: State) {
       }
     }
   }
-  if (s.movie && s.standing) lines.push(...troopNotes(s.activity, s.movie, s.standing));
+  if (s.movie && s.standing) lines.push(...troopNotes(s.activity, s.movie, s.standing, test));
   if (s.comparison) {
     const c = s.comparison;
     lines.push(

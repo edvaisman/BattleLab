@@ -1646,6 +1646,37 @@ details[open] > summary.probe em::after {
   }
 }
 
+.commander-lab .tactic-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 9px 0;
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+}
+.tactic-pick small,
+.commander-lab > small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 430;
+  line-height: 1.4;
+}
+.tactic-pick small {
+  margin-top: 4px;
+}
+.tactic-pick > span:last-child {
+  color: var(--gold);
+  font-size: 18px;
+}
+.tactic-pick:hover {
+  background: #2a463d;
+}
+.commander-lab > small {
+  margin-top: 14px;
+}
 .order-impact {
   margin: 12px 0;
   padding-bottom: 6px;

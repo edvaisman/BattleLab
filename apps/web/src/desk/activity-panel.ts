@@ -52,21 +52,30 @@ function values(a: Matched, s: Standing) {
   for (const k of timeRows(a)) rows.push([labels[k], sec(total(now, k)), sec(total(then, k))]);
   return rows;
 }
-function ending(a: Matched) {
+function ending(a: Matched, testing: boolean) {
   const i = a.stop[0] === 'paired' ? 1 : 0;
   const why = a.stop[i];
   const which =
-    a.stop[0] === a.stop[1] ? 'both runs' : i ? 'the run without the order' : 'the run with the order';
+    a.stop[0] === a.stop[1]
+      ? 'both runs'
+      : testing
+        ? i
+          ? 'the original'
+          : 'the test'
+        : i
+          ? 'the run without the order'
+          : 'the run with the order';
   if (why === 'limit') return 'The full 20 seconds elapsed.';
   if (why === 'ending') return 'The battle ended in ' + which + '.';
   return (
     (why === 'unavailable' ? 'The formation became unavailable in ' : 'A new order arrived in ') + which + '.'
   );
 }
-function unitReport(a: Matched, m: Replay, s: Standing) {
+function unitReport(a: Matched, m: Replay, s: Standing, testing: boolean) {
+  const labels = testing ? ['Test', 'Original'] : ['With', 'Without'];
   const g = m.groups[a.unit];
   const header = `<h4>${code(a.unit)} · ${tag(g.name)}</h4><span class="formation-role">${role(g.kind)} · ${number(a.now.from)} on field at ${exact(a.start)}</span>`;
-  if (!a.ticks) return `<section>${header}<p>No shared time on the task. ${ending(a)}</p></section>`;
+  if (!a.ticks) return `<section>${header}<p>No shared time on the task. ${ending(a, testing)}</p></section>`;
   const help =
     a.now.fired || a.then.fired
       ? '<p>Support shots target an area near a linked formation under pressure. They can miss.</p>'
@@ -74,22 +83,25 @@ function unitReport(a: Matched, m: Replay, s: Standing) {
   const name = tag(g.name);
   return `<section data-troops="${a.unit}">
     ${header}
-    <table><caption>Same ${sec(a.ticks)} in each battle</caption><thead><tr><th scope="col">${exact(a.start)} onward</th><th scope="col">With</th><th scope="col">Without</th></tr></thead>
+    <table><caption>Same ${sec(a.ticks)} in each battle</caption><thead><tr><th scope="col">${exact(a.start)} onward</th><th scope="col">${labels[0]}</th><th scope="col">${labels[1]}</th></tr></thead>
     <tbody>${values(a, s)
       .map(([k, x, y]) => `<tr><th scope="row">${k}</th><td>${x}</td><td>${y}</td></tr>`)
       .join('')}</tbody></table>
-    <div class="activity-actions">${['With', 'Without'].map((t, i) => `<button type="button" data-act="activity" data-earlier="${i}" data-id="${a.unit}" aria-label="Watch ${name} ${t.toLowerCase()} standing order from ${exact(a.start)}">${t} order →</button>`).join('')}</div>
-    <p>${ending(a)}</p>${help}</section>`;
+    <div class="activity-actions">${labels.map((t, i) => `<button type="button" data-act="activity" data-earlier="${i}" data-id="${a.unit}" aria-label="Watch ${name} ${testing ? 'in the ' + t.toLowerCase() : t.toLowerCase() + ' standing order'} from ${exact(a.start)}">${t} ${testing ? 'tactic' : 'order'} →</button>`).join('')}</div>
+    <p>${ending(a, testing)}</p>${help}</section>`;
 }
-export function troopReport(activity: Matched[] | undefined, m: Replay, s: Standing) {
+export function troopReport(activity: Matched[] | undefined, m: Replay, s: Standing, testing = false) {
   if (!activity?.length) return '';
   return `<details class="troop-report"><summary>What did the troops do?</summary><p>Follow the same formation in both battles. Compare up to 20 seconds, stopping when either assignment ends. A formation can fight or hold ground on the way.</p>
- ${activity.map((a) => unitReport(a, m, s)).join('')}
+ ${activity.map((a) => unitReport(a, m, s, testing)).join('')}
  <p>Distance follows the formation center. A dash means no new order. The last rows show time spent on each action. Average presence in the circle alone does not earn points.</p></details>`;
 }
-export function troopNotes(activity: Matched[] | undefined, m: Replay, s: Standing) {
+export function troopNotes(activity: Matched[] | undefined, m: Replay, s: Standing, testing = false) {
   if (!activity?.length) return [];
-  const lines = ['', 'Formation activity · with order / without order'];
+  const lines = [
+    '',
+    testing ? 'Formation activity · test / original' : 'Formation activity · with order / without order',
+  ];
   for (const a of activity) {
     lines.push(
       '',
@@ -101,7 +113,7 @@ export function troopNotes(activity: Matched[] | undefined, m: Replay, s: Standi
         ' · ' +
         sec(a.ticks) +
         ' compared',
-      ending(a),
+      ending(a, testing),
     );
     if (a.ticks) for (const [label, x, y] of values(a, s)) lines.push(label + ' · ' + x + ' / ' + y);
   }

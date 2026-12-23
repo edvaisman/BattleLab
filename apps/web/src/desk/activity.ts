@@ -33,6 +33,7 @@ export type Activity = {
   blocked: number;
   travel: number;
   nearest?: number;
+  originalPost?: number;
   sequence: Line[];
 };
 type Reason = 'paired' | 'reassigned' | 'unavailable' | 'ending' | 'limit';
@@ -147,8 +148,8 @@ export class ActivityLog {
     if (w.tick >= order + horizon) return;
     for (const [i, samples] of this.units) samples.push(read(w, i));
   }
-  compare(previous: ActivityLog, s: Standing) {
-    if (!s.order?.changed) return [];
+  compare(previous: ActivityLog, s: Standing, receiving = false) {
+    if (!s.order || (!receiving && !s.order.changed)) return [];
     const units = new Set([
       ...s.order.transfers.map((t) => t.unit),
       ...s.assigned.map((t) => t.unit),
@@ -170,6 +171,12 @@ export class ActivityLog {
         result.ticks,
         s.ordinary.find((m) => m.unit === unit),
       );
+      if (receiving)
+        result.now.originalPost = nearest(
+          a,
+          result.ticks,
+          s.ordinary.find((m) => m.unit === unit),
+        );
       return result;
     });
   }

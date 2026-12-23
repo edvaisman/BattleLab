@@ -66,7 +66,7 @@ async function run(browser, name) {
     const overflow = await page.evaluate(() =>
       [
         ...document.querySelectorAll(
-          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow,.change-order,.reply-lab,.probe,#watch,#local-option,#local-option span,#standing-preview,.mail-log,.order-impact,.standing-work,.troop-report,.troop-report table,.troop-report th,.troop-report td,.activity-actions,.remember,.remember table,.remember th,.remember td,#which-memory',
+          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow,.change-order,.reply-lab,.probe,#watch,#local-option,#local-option span,#standing-preview,.mail-log,.order-impact,.receiving-result,.commander-lab,.tactic-pick,.standing-work,.troop-report,.troop-report table,.troop-report th,.troop-report td,.activity-actions,.remember,.remember table,.remember th,.remember td,#which-memory',
         ),
       ]
         .filter((e) => e.clientWidth > 0 && e.scrollWidth - e.clientWidth > 1)
@@ -224,6 +224,7 @@ async function run(browser, name) {
       await select('#run-standing');
       await visible('#battle:not([hidden]) #restore-orders');
       assert(await page.locator('#undo').isDisabled());
+      assert.equal(await page.locator('#commander-lab').count(), 0);
       const links = await page.textContent('.mail-log');
       assert.match(links, /No transfer was available/);
       if (agree) {
@@ -271,6 +272,81 @@ async function run(browser, name) {
       assert.deepEqual(await page.locator('#battle [aria-pressed=true]').allTextContents(), planBefore);
       await checked();
       console.log(name, 'verified local permission', agree ? 'agreement' : 'new orders');
+      return;
+    }
+    if (args.includes('--commander')) {
+      const inspect = async (selector, expected) => assert.match(await page.textContent(selector), expected);
+      await page.goto(
+        base + 'desk.html?field=v3_contested_ridge&side=0&start=920&seed=56000000&rival=daring-v1',
+      );
+      const ready = '#battle:not([hidden]) ';
+      const choices = () => page.locator('#battle [aria-pressed=true]').allTextContents();
+      const scores = () => page.locator('.attempt').allTextContents();
+      await visible(ready + '#standing-plan');
+      const start = await choices();
+      await select('#standing-plan');
+      await select('#run-standing');
+      await visible(ready + '#commander-lab');
+      const keep = await scores();
+      assert.match(keep[0], /Defeat · 111–120/);
+      assert.match(keep[1], /Defeat · 33–120/);
+      await inspect('.mail-log', /Center Spears/);
+      await layouts('transfer');
+      await select('#commander-lab');
+      await visible('#try-deploy');
+      assert.equal(await page.locator('.tactic-pick').count(), 4);
+      await inspect('.commander-lab', /Combine arms/);
+      await inspect('.commander-lab', /Center Spears.*32\.6 m to the original post/);
+      await inspect('#try-deploy', /Place arrivals/);
+      assert.equal(await page.locator('#try-combine').count(), 0);
+      await layouts('commander');
+      await select('dialog [data-act=close]');
+      assert.deepEqual(await scores(), keep);
+      await select('#commander-lab');
+      await select('#try-deploy');
+      await visible(ready + '#back-to-pair');
+      assert(await page.locator('#undo').isDisabled());
+      assert.equal(await page.locator('#commander-lab').count(), 0);
+      await inspect('#mapclock', /0:51/);
+      await inspect('#attempt-0', /Victory · 120–93/);
+      await inspect('#attempt-1', /Defeat · 111–120/);
+      await inspect('.receiving-result', /136 fewer casualties/);
+      await inspect('.mail-log', /14\.6 m in the test, 32\.6 m in the original/);
+      await inspect('.mail-log', /29\.3 m in the test and 30\.6 m in the original/);
+      await select('.troop-report summary');
+      const table = await page.locator('[data-troops="1"] table').innerText();
+      assert.match(table, /Test\s*Original/);
+      assert.match(table, /Hits blunted\s*0\s*258/);
+      await layouts('tactic-result');
+      for (const earlier of [1, 0]) {
+        await select('[data-troops="1"] button[data-earlier="' + earlier + '"]');
+        await inspect('#legend', earlier ? /Original · Combine arms/ : /Test · Place arrivals/);
+        assert.equal(await page.inputValue('#inspect'), '1');
+      }
+      await select('.standing-work summary');
+      await select('.standing-work [data-earlier="0"][data-id="1"]');
+      await inspect('#clock', /0:52/);
+      await select('#switch-attempt');
+      await inspect('#legend', /Original · Combine arms/);
+      const [dl] = await Promise.all([page.waitForEvent('download'), select('#share')]);
+      const saved = await readFile(await dl.path(), 'utf8');
+      assert.match(saved, /Test tactic/);
+      assert.match(saved, /Original tactic/);
+      assert.match(saved, /29\.3 m in the test/);
+      assert.doesNotMatch(saved, /Without standing order|without the order/);
+      await select('#back-to-pair');
+      await visible(ready + '#commander-lab');
+      assert.deepEqual(await scores(), keep);
+      await inspect('#legend', /With standing order/);
+      await select('#restore-orders');
+      await visible(ready + '#standing-plan');
+      assert.deepEqual(await choices(), start);
+      assert.equal(
+        await page.locator('.attempt,.testing,.troop-report,#commander-lab,#back-to-pair').count(),
+        0,
+      );
+      await checked();
+      console.log(name, 'verified a single receiving tactic and restored both comparisons and the live turn');
       return;
     }
     if (args.includes('--standing') || args.includes('--right')) {

@@ -20,6 +20,7 @@ import {
 import { heading, inspection, panel, reviewDetails, reports, score, tag } from './presentation.js';
 import { title } from './presentation.js';
 import { planner, preview as watchPreview, suggestion } from './standing-panel.js';
+import { commanderLab } from './receiver-panel.js';
 import { instruction, type Instruction } from './standing.js';
 import { lab, turn, preview, memoryLab, memoryPanel } from './reply-panel.js';
 import { below, finalPanel, transport, inspectMovie, movieReport, notes } from './aftermath.js';
@@ -240,21 +241,25 @@ function request(cmd: Command, restore = '') {
     meter.removeAttribute('value');
     say(
       'activity',
-      cmd.type === 'standing'
-        ? 'Playing two battles'
-        : cmd.type === 'test'
-          ? 'Replaying one decision'
-          : cmd.type === 'return'
-            ? s?.standing
-              ? 'Returning to your orders'
-              : 'Restoring both attempts'
-            : cmd.type === 'start'
-              ? fields[settings.field]
-              : cmd.type === 'undo'
-                ? 'Returning to your order'
-                : cmd.type === 'baseline'
-                  ? 'Trying the trained plan'
-                  : 'Orders sent',
+      cmd.type === 'tactic'
+        ? 'Testing one commander tactic'
+        : cmd.type === 'pair'
+          ? 'Restoring the standing order'
+          : cmd.type === 'standing'
+            ? 'Playing two battles'
+            : cmd.type === 'test'
+              ? 'Replaying one decision'
+              : cmd.type === 'return'
+                ? s?.standing
+                  ? 'Returning to your orders'
+                  : 'Restoring both attempts'
+                : cmd.type === 'start'
+                  ? fields[settings.field]
+                  : cmd.type === 'undo'
+                    ? 'Returning to your order'
+                    : cmd.type === 'baseline'
+                      ? 'Trying the trained plan'
+                      : 'Orders sent',
     );
     say(
       'detail',
@@ -405,7 +410,7 @@ function help() {
  <li><b>Choose an order.</b> ★ marks the trained recommendation. Changing your order rebuilds all three plans. A commander may keep existing assignments.</li>
  <li><b>Inspect a commander.</b> Gold outlines show who answers to them. Pick a legal tactic if there’s a choice, or trust the commander. Dashed arrows show new goals. Actual paths may differ.</li>
  <li><b>Send orders.</b> Your decision applies once. The trained team handles intervening reviews. Choose 5, 15 or 30 seconds to pause at the next available decision, or finish the battle.</li>
- <li><b>Set a standing order.</b> Test one response to a future report. For example, tell the General to reinforce a command that reports pressure. You can allow a local defense or counterattack if no transfer is possible. Both runs use your current plan. Select either replay to see the difference, then return to your turn.</li>
+ <li><b>Set a standing order.</b> Test one response to a future report. For example, tell the General to reinforce a command that reports pressure. You can allow a local defense or counterattack if no transfer is possible. When help changes hands, try another legal tactic for its new commander if one is available. Both runs use your current plan. Select either replay to see the difference, then return to your turn.</li>
  <li><b>Look back at memory.</b> After a battle, choose What did memory change? when available. Compare the latest run to one in which a leader makes the choice suggested by a fresh copy of its network.</li>
  <li><b>Compare two endings.</b> Finish, choose Try another order and finish from the same position. You can see both armies in the replay. Undo remembers four decisions during this visit.</li>
  <li><b>Test a reply.</b> After both endings, revisit the first different enemy orders or your first change after that. If a leader had a choice, try another option. You can also check which reports and memories affected that one review.</li></ol>
@@ -456,6 +461,19 @@ document.addEventListener('click', (e) => {
   if (busy || !s) return;
   const version = s.version;
   switch (action) {
+    case 'commander-lab':
+      if (s.movie && s.standing && s.receiver && s.receiver.selected === undefined)
+        modal('Try a different tactic', commanderLab(s.receiver, s.movie, s.standing));
+      break;
+    case 'tactic':
+      if (s.receiver && s.receiver.selected === undefined) {
+        dialog.close();
+        request({ type: 'tactic', version, index: id });
+      }
+      break;
+    case 'pair':
+      request({ type: 'pair', version });
+      break;
     case 'standing-plan':
       standBy(s);
       break;

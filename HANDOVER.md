@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## One commander, same transfer · 23 December 2026
+
+[Two playable Ridge examples and independent traces](benchmarks/v3/standing-orders/receiver/README.md). When a standing order transfers a formation, a player can try another legal tactic at the receiving command. Keep both existing movies and open one more ending on demand. The Worker compares the same observations, accepted transfer, commanders, memory update and simultaneous enemy decisions. The presentation compares both assignments with the distance to the same original point. A closer post can explain an arrival. No changes to the ordinary game, training or saves.
+
 ## Separate the two archer orders · 23 December 2026
 
 [All four combinations](benchmarks/v3/standing-orders/local/archers.md) are legal. Either right post won under Protect left and lost under Press center. The Right Archers followed the same moving partner despite a 28.8 m target change. The first movement and ammunition differences are in the Left Archers. The issue time, 96 cm lateral change, command and downstream decisions are still coupled. The same four endings and all event comparisons repeated from tick 1219. The private playtest source stays at 75f823a.

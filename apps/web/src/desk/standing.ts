@@ -196,7 +196,14 @@ export class Watch {
     return vote;
   }
 }
-export function inspectStanding(off: Watch, on: Watch, a: Complete, b: Complete, diff: Comparison): Standing {
+export function inspectStanding(
+  off: Watch,
+  on: Watch,
+  a: Complete,
+  b: Complete,
+  diff: Comparison,
+  receiving = false,
+): Standing {
   const log = on.receipt,
     side = on.side;
   check(
@@ -214,7 +221,8 @@ export function inspectStanding(off: Watch, on: Watch, a: Complete, b: Complete,
       x.movie.orders[i].filter((t) => t.tick < limit || (t.tick === limit && i !== side));
     check(JSON.stringify(same(a)) === JSON.stringify(same(b)));
   }
-  if (!log.order?.changed) {
+  if (receiving) check(log.order?.transfers.length && log.rule.reply === 'reinforce');
+  if (!receiving && !log.order?.changed) {
     check(
       !diff.own &&
         !diff.rival &&
@@ -239,7 +247,7 @@ export function inspectStanding(off: Watch, on: Watch, a: Complete, b: Complete,
       const proof = x.movie.report.reviews.find((t) => t.tick === when);
       check(council && orders && proof);
       const option = log.order!;
-      const override = watch === on;
+      const override = receiving || watch === on;
       if (option.local)
         check(
           log.rule.fallback === 'local' &&

@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- [Try a different tactic](benchmarks/v3/standing-orders/receiver/README.md) after a commander receives reinforcements. Follow the actual formation and compare both endings with the General's transfer held fixed. Return to the previous comparison or the live turn.
+
 - [Crossed both legal archer posts with the two General decisions](benchmarks/v3/standing-orders/local/archers.md) in the new owner example and traced the first changes in individual motion, ammunition and health. Offline only.
 
 - Kept the Field command screen's comparison of accepted orders independent of the policy loader. An automated browser check now flags a second policy download.

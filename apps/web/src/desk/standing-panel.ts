@@ -152,7 +152,7 @@ export function pathNotes(l: Standing, withOrder: boolean) {
       ' m closest.',
   );
 }
-export function runDown(l: Standing) {
+export function runDown(l: Standing, testing = false) {
   if (!l.order || (!l.execution.length && !l.ordinary.length)) return '';
   const detail = (previous: boolean) => {
     const tracks = previous ? l.ordinary : l.execution;
@@ -162,7 +162,7 @@ export function runDown(l: Standing) {
         return `<button class="track-order" type="button" data-act="track" data-id="${x.unit}" data-earlier="${Number(previous)}"><span><b>${tag(x.name)} · ${order(x.method)}</b><small>${event(x)} · nearest ${x.closest.toFixed(1)} m</small></span><span>${exact(when)} →</span></button>`;
       })
       .join('');
-    return `<h4>${previous ? 'Without' : 'With'} order</h4>${choices || '<p>No new assignment.</p>'}`;
+    return `<h4>${testing ? (previous ? 'Original tactic' : 'Test tactic') : previous ? 'Without order' : 'With order'}</h4>${choices || '<p>No new assignment.</p>'}`;
   };
   return `<details class="standing-work"><summary>Did the formations get there?</summary><p>Follow an order on the replay. Arrival means passing within 12 m before a new order or retreat. Ground still has to be held.</p>${detail(false)}${detail(true)}</details>`;
 }
