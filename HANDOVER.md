@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Learned General forecasts · 23 December 2026
+
+[Prospective comparison](benchmarks/v3/chain/field-credit/general/plan.md). Teach a recurrent General from its own observations and past orders, then measure actual commander execution, opposing replies and official endings. Use widths 64, 224 and 576 with controls. Keep separate from the mission forecaster, partner tests and historical reproduction. The [repeat intervention](tools/command-chain/repeat/study.py) is collecting the independent Four Bells cases and two transfer maps.
+
 ## The General's repeated Press · 23 December 2026
 
 [Run four ways from the same decision](benchmarks/v3/chain/field-credit/timing/repeat/plan.md) before inferring why the fresh pair orders so much more work on Four Bells. Both neural levels and the rival stay frozen. This experiment has its own seeds starting at 59,000,000.

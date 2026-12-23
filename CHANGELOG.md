@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added frozen-policy repeat controls and defined the next General study with time-ordered inputs, multi-step predictions and matched full battles.
+
 - Registered an offline test of the first repeated General advance and two alternative orders. The live policies stay unchanged.
 
 - Verified the first 48 historical training games on their original engine. Added the archived ledger, checks for changed inputs and a separate four-team evaluation schedule.
