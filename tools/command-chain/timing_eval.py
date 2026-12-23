@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from functools import partial
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -26,8 +27,18 @@ SCHEDULE = {
 }
 
 
-def jobs(stage):
-    step, start, blocks, names = SCHEDULE[stage]
+@dataclass(frozen=True)
+class Study:
+    protocol: Path
+    schedule: dict
+    first: int
+
+
+FRESH = Study(PROTOCOL, SCHEDULE, 9_200_000)
+
+
+def jobs(stage,study=FRESH):
+    step, start, blocks, names = study.schedule[stage]
     for k, (board,rival,n) in enumerate(blocks):
         for j in range(n):
             for seat in (0,1):
@@ -61,14 +72,14 @@ def model(root,role,step):
     return f
 
 
-def run_team(root,stage,name,workers):
-    step, _, _, names = SCHEDULE[stage]
+def run_team(root,stage,name,workers,study=FRESH):
+    step, _, _, names = study.schedule[stage]
     require(name in names,'Wrong arm')
     members=[model(root,x,step) for x in SWAPS[name]]
     g,c=members
     fn=partial(verify_job,commander=checksum(c),team=name)
     path=root/stage/name
-    trials=list(jobs(stage))
+    trials=list(jobs(stage,study))
     collect(path,trials,g,workers,script='timing-worker',check=fn,args=(str(c),name))
     rows=list(read(path,trials,checksum(g),fn))
     for f,role in zip(members,SWAPS[name]):
@@ -101,16 +112,16 @@ def compare(left,right):
                 opening=sum(a['first']!=b['first'] for a,b in zip(left,right))), pairs
 
 
-def analyse(stage,groups):
-    _, _, blocks, names = SCHEDULE[stage]
-    total=list(jobs(stage))
+def analyse(stage,groups,study=FRESH):
+    _, _, blocks, names = study.schedule[stage]
+    total=list(jobs(stage,study))
     require(tuple(groups)==names and all(len(rows)==len(total) for rows in groups.values()),'Incomplete stage')
     for rows in groups.values():
         for i,(row,job) in enumerate(zip(rows,total)):
             require(all(row[k]==v for k,v in job.items()),'Wrong schedule')
             if job['id']==DISTRICT:
                 require(row['common']==rows[i//2*2]['common'],'Different District release')
-            if row['team']=='released' and job['rival']=='neural-v2' and i%2:
+            if row['weights']==PIN and row['commander']==PIN and job['rival']=='neural-v2' and i%2:
                 prior=rows[i-1]
                 require(row['base']['digest']==prior['base']['digest'] and
                         row['base']['score']+prior['base']['score']==1 and
@@ -144,28 +155,28 @@ def analyse(stage,groups):
     return out
 
 
-def archive(root,stage,groups):
-    folder=PROTOCOL/stage
+def archive(root,stage,groups,study=FRESH):
+    folder=study.protocol/stage
     for team,rows in groups.items():
         parts=[lines(folder/f'{team}-{1+i//480}.jsonl.gz',rows[i:i+480]) for i in range(0,len(rows),480)]
         seal(folder/f'{team}.json',dict(files=parts,weights=rows[0]['weights'],commander=rows[0]['commander']))
-    seal(folder/'result.json',analyse(stage,groups))
+    seal(folder/'result.json',analyse(stage,groups,study))
 
 
-def validate(stage, pins):
-    step,_,_,names=SCHEDULE[stage]
+def validate(stage, pins,study=FRESH):
+    step,_,_,names=study.schedule[stage]
     groups={}
     for team in names:
-        folder=PROTOCOL/stage
+        folder=study.protocol/stage
         ref=get(folder/f'{team}.json')
         g,c=[pins[(step,x)]for x in SWAPS[team]]
         require(ref['weights']==g and ref['commander']==c,'Source changed')
         rows=unpack(folder,ref['files'])
-        for job,row in zip(jobs(stage),rows,strict=True):
+        for job,row in zip(jobs(stage,study),rows,strict=True):
             verify_job(job,row,g,c,team)
         groups[team]=rows
-    answer=analyse(stage,groups)
-    require(answer==get(PROTOCOL/stage/'result.json'),'Comparison changed')
+    answer=analyse(stage,groups,study)
+    require(answer==get(study.protocol/stage/'result.json'),'Comparison changed')
     print(stage,answer['paired'],flush=True)
     return groups
 
@@ -179,20 +190,21 @@ def early_pins(stage):
             (PROTOCOL/f'{mode}-{step}.json.gz').read_bytes())).hexdigest() for mode in MODES}
 
 
-def validate_training():
+def validate_training(study=FRESH):
     import gzip
-    proof=get(PROTOCOL/'fits.json')
-    a=get(PROTOCOL/'boundaries.json')
+    require(checksum(RELEASED)==PIN,'Live weights changed')
+    proof=get(study.protocol/'fits.json')
+    a=get(study.protocol/'boundaries.json')
     require(a['total']['games']==48 and len(a['games'])==48,'Missing audit')
     pins={(step,'released'):PIN for step in (20,40,100)}
     for mode in MODES:
         item=proof[mode]
-        data=unpack(PROTOCOL,[item['log']])
+        data=unpack(study.protocol,[item['log']])
         require(len(data)==100 and data[0]['matches']==[r['outcome']for r in a['games']], 'Different games')
         prev=a['raw']
         config=item['config']
         require(config.get('feedback','interval')==mode and config['seed']==241 and
-                config['first']==9_200_000 and config['batch']==48 and config['epochs']==5 and
+                config['first']==study.first and config['batch']==48 and config['epochs']==5 and
                 config['lr']==.003 and config['curriculum']=='mixed','Wrong curriculum')
         for i,r in enumerate(data):
             require(r['step']==i+1 and r['before']==prev and len(r['matches'])==48 and
@@ -202,12 +214,12 @@ def validate_training():
                         for k,v in r['choices'].items() if k.startswith(level+'/')),'Bad decisions')
             for j,(board,seed,tick,winner,reason,forced) in enumerate(r['matches'],i*48):
                 sched=config['schedule']
-                require(seed==9_200_000+j and board==sched[j%len(sched)] and tick>0 and
+                require(seed==study.first+j and board==sched[j%len(sched)] and tick>0 and
                         bool(reason) and winner in (0,1,2) and forced==((j+j//len(sched))%3==0),'Bad game')
             prev=r['after']
             if i+1 in (20,40,100):
                 frozen=item[str(i+1)]
-                data0=gzip.decompress((PROTOCOL/f'{mode}-{i+1}.json.gz').read_bytes())
+                data0=gzip.decompress((study.protocol/f'{mode}-{i+1}.json.gz').read_bytes())
                 pin=sha256(data0).hexdigest()
                 require(pin==frozen['frozen'] and prev==frozen['after'] and frozen['games']==48*(i+1),
                         'Bad checkpoint')
@@ -217,22 +229,22 @@ def validate_training():
     return pins
 
 
-def archive_training(root):
+def archive_training(root,study=FRESH):
     import gzip
     proof={}
     for mode in MODES:
         rows=[json.loads(line)for line in (root/mode/'progress.jsonl').read_text().splitlines()]
         cfg=get(root/mode/'config.json')
-        proof[mode]=dict(config=cfg,log=lines(PROTOCOL/f'{mode}-fit.jsonl.gz',rows))
+        proof[mode]=dict(config=cfg,log=lines(study.protocol/f'{mode}-fit.jsonl.gz',rows))
         for step in (20,40,100):
             data=model(root,mode,step).read_bytes()
             record=proof[mode][str(step)]=get(root/f'checked-{step}.json')[mode]
             require(sha256(data).hexdigest()==record['frozen'],'Hash mismatch')
             payload=bytearray(gzip.compress(data,mtime=0))
             payload[9]=255
-            save(PROTOCOL/f'{mode}-{step}.json.gz',bytes(payload))
-    seal(PROTOCOL/'fits.json',proof)
-    validate_training()
+            save(study.protocol/f'{mode}-{step}.json.gz',bytes(payload))
+    seal(study.protocol/'fits.json',proof)
+    validate_training(study)
 
 
 if __name__=='__main__':

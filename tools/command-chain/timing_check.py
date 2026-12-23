@@ -91,7 +91,7 @@ def compare(games):
                 outcome=[game[k] for k in ('id', 'seed', 'ticks', 'winner', 'reason', 'sameOpening')])
 
 
-def audit(folder, origin=FIRST):
+def audit(folder, origin=FIRST, runtime=None):
     actor = initial()
     sets = []
     for mode in MODES:
@@ -100,7 +100,7 @@ def audit(folder, origin=FIRST):
         sets.extend(batches(args, 0, actor, MIXED))
     results = []
     with subprocess.Popen(['node', '--import', 'tsx', 'tools/command-chain/rollout.ts'],
-                          text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as p:
+                          text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=runtime) as p:
         try:
             for pair in zip(*sets, strict=True):
                 games = rollout(p, [dict(**g, auditTiming=True) for g in pair])

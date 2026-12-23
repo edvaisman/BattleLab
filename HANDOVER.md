@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Original simulation recovered · 23 December 2026
+
+Use [this procedure](benchmarks/v3/chain/field-credit/timing/historical/README.md) to reproduce the selected pair. Today's engine changed 32 endings and three winners in the original first batch. The 148bf00 pilot reproduced all 48 matches and the exact first optimizer output. A separate passive recorder then verified both reward clocks. Check the first 100 archived records and live export before drawing any conclusions from the role swaps. Leave both training studies separate.
+
 ## Exact reward comparison · 23 December 2026
 
 [Reconstruct the released pair](benchmarks/v3/chain/field-credit/timing/historical/plan.md) on the first 4,800 games of its archived training run. Verify the raw and exported control weights before testing the corrected pair. Keep the primary timing test on fresh training worlds separate.

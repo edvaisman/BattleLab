@@ -7,6 +7,7 @@ reference is read-only and the two training jobs resume independently.
 from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
+import subprocess
 
 from freeze import frozen
 from field_credit import PIN, RELEASED, checksum
@@ -72,9 +73,52 @@ def checked(root):
     print("Historical team reproduced. Both exports and optimizer histories verified.")
 
 
+ARCHIVE = "148bf0083ca67bfa6da9fb119190dec32c81f16b"
+
+
+def prepare(root, engine):
+    """Stage the two clocks separately from the read-only historical application."""
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=engine, text=True).strip()
+
+    require(
+        git("rev-parse", "HEAD") == ARCHIVE and not git("status", "--porcelain"),
+        "Need a clean 148bf00 checkout",
+    )
+    runtime = root / "engine"
+    output = runtime / "tools" / "command-chain"
+    output.mkdir(parents=True, exist_ok=True)
+    for name in ("node_modules", "apps", "packages", "tsconfig.json", "package.json"):
+        src = engine / name
+        target = runtime / name
+        if not target.exists():
+            target.symlink_to(src, target_is_directory=src.is_dir())
+        require(
+            src.exists() and target.is_symlink() and target.resolve() == src.resolve(),
+            "Unexpected engine layout",
+        )
+    for src, dst in [("historical-rollout.ts", "rollout.ts"), ("feedback.ts", "feedback.ts")]:
+        data = Path(__file__).with_name(src).read_bytes()
+        path = output / dst
+        if not path.exists():
+            with path.open("xb") as file:
+                file.write(data)
+        require(
+            not path.is_symlink() and path.read_bytes() == data, "Changed worker during reconstruction"
+        )
+    return runtime
+
+
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("--out", required=True, type=Path)
+    p.add_argument(
+        "--engine",
+        required=True,
+        type=Path,
+        help="Clean original training checkout with installed dependencies",
+    )
     p.add_argument("--workers", type=int, default=2)
     p.add_argument(
         "--stage", nargs="+", choices=["audit", "fit", "check"], default=["audit", "fit", "check"]
@@ -82,10 +126,12 @@ if __name__ == "__main__":
     cfg = p.parse_args()
     if cfg.workers < 1:
         p.error("Use a positive rollout worker count per run")
+    cfg.out = cfg.out.resolve()
+    runtime = prepare(cfg.out, cfg.engine.resolve())
     for stage in cfg.stage:
         if stage == "audit":
-            audit(cfg.out, FIRST)
+            audit(cfg.out, FIRST, runtime)
         if stage == "fit":
-            train(cfg.out, cfg.workers, FIRST, checkpoint)
+            train(cfg.out, cfg.workers, FIRST, checkpoint, runtime)
         if stage == "check":
             checked(cfg.out)

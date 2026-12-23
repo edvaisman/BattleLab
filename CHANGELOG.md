@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Verified the first 48 historical training games on their original engine. Added the archived ledger, checks for changed inputs and a separate four-team evaluation schedule.
+
 - Added an independent reconstruction of the selected self-play run, with pinned intermediate checks and a test of corrected reward timing on the original training scenarios.
 
 - Isolated the first commander forecast change in all 96 Market District starts. Recorded its effects on control, casualties and results.

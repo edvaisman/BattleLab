@@ -1,0 +1,54 @@
+{
+  "engine": "148bf0083ca67bfa6da9fb119190dec32c81f16b",
+  "counts": {
+    "games": 48,
+    "different": 32,
+    "tick": 32,
+    "result": 3,
+    "reason": 2
+  },
+  "results": [
+    {
+      "id": "neon_long_orchard_clearing",
+      "seed": 4000004,
+      "historical": [
+        2203,
+        0,
+        "alone"
+      ],
+      "current": [
+        1993,
+        1,
+        "alone"
+      ]
+    },
+    {
+      "id": "v3_bellstone",
+      "seed": 4000011,
+      "historical": [
+        7179,
+        0,
+        "occupation"
+      ],
+      "current": [
+        7200,
+        1,
+        "denied"
+      ]
+    },
+    {
+      "id": "neon_salt_plain_standard",
+      "seed": 4000022,
+      "historical": [
+        2154,
+        1,
+        "alone"
+      ],
+      "current": [
+        2074,
+        0,
+        "alone"
+      ]
+    }
+  ]
+}

@@ -58,7 +58,7 @@ def verify_pair(root, step, origin=FIRST):
     return result
 
 
-def train(root, workers, origin=FIRST, check_pair=None):
+def train(root, workers, origin=FIRST, check_pair=None, runtime=None):
     torch.set_num_threads(1)
     audit = json.loads((root/'boundaries.json').read_bytes())
     if (audit['initial'] != INITIAL or audit['raw'] != RAW or audit['total']['games'] != BATCH
@@ -70,13 +70,13 @@ def train(root, workers, origin=FIRST, check_pair=None):
         resume = (path/'latest.pt').is_file()
         if resume and torch.load(path/'latest.pt', map_location='cpu', weights_only=True)['step'] >= step:
             return
-        cmd = [sys.executable, 'tools/command-chain/learn.py', '--out', str(path), '--feedback', mode,
+        cmd = [sys.executable, str(Path(__file__).resolve().with_name('learn.py')), '--out', str(path), '--feedback', mode,
                '--first', str(origin), '--seed', str(SEED), '--batch', str(BATCH), '--epochs', '5',
                '--lr', '0.003', '--steps', str(step), '--workers', str(workers), '--curriculum', 'mixed']
         if resume:
             cmd.append('--resume')
         with (root/(mode+'.log')).open('a') as log:
-            subprocess.run(cmd, stdout=log, check=True)
+            subprocess.run(cmd, stdout=log, check=True, cwd=runtime)
 
     with ThreadPoolExecutor(2) as pool:
         for step in (1, 20, 40, 100):
