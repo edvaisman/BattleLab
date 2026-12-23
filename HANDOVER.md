@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Giving a local response when no transfer is legal · 23 December 2026
+
+[Prospective backup-order test](benchmarks/v3/standing-orders/local/plan.md). The first 44 earlier games had pressure reports in every game but just 15 legal reinforcement responses. Compare the existing instruction with an explicit opt-in allowing the trained General to answer with existing forces. Keep transfers first, commanders autonomous and the default unchanged.
+
 ## Follow the archers on the Ridge · 23 December 2026
 
 [Play the paired examples](benchmarks/v3/standing-orders/archers/examples.md). A post shift of 96 cm changes a real supporting position behind the Left Spears on Ridge and has no visible effect in a Valley example without a partner. The example checks match the decision receipts in #151. The new field trials record first movement legs, anchors, firing, people, orders, control and endings. The owner site remains at e5638ee.
