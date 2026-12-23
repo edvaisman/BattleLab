@@ -1,0 +1,367 @@
+/** Detached only. Count returns and adoptions independently. Continue watching
+ * recovery after the engine has accepted the local movement leg. */
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { createInterface } from 'node:readline';
+import { BattleSimulation, digestState } from '@battlelab/simulation-core';
+import { FIELD_RULES, type ArmyId } from '@battlelab/scenario-schema';
+import { loadGame } from '../../../apps/web/src/battleSetup.js';
+import {
+  getT1Diag,
+  resetT1Diag,
+  setT1Sides,
+  type BrainKind,
+  type T1SideConfig,
+} from '../../../packages/simulation-core/src/v3/t1Harness.js';
+import * as v1 from '../../../packages/simulation-core/src/v3/unitBrain.js';
+import * as v2 from '../../../packages/simulation-core/src/v3/unitBrainV2.js';
+import { setTeamOneProbe } from '../../../packages/simulation-core/src/v3/tactics.js';
+import { frozen } from '../model.js';
+
+type Mode = Parameters<typeof setTeamOneProbe>[0];
+type Job = {
+  kind: BrainKind;
+  board: string;
+  seed: number;
+  neuralSide: ArmyId;
+  generalMode: 'fair' | 'neural-v2';
+  mode: Mode;
+  hold?: boolean;
+};
+const weights = frozen('formation') as v1.UnitBrainModel;
+const recurrent = frozen('recurrent') as v2.UnitBrainV2Model;
+
+const unitStats = () => ({
+  proposed: 0,
+  inferred: 0,
+  rejected: 0,
+  stayed: 0,
+  switched: 0,
+  observerWrite: 0,
+  course: 0,
+  station: 0,
+  note: 0,
+  disagreement: 0,
+  replacement: 0,
+  adoptedReplacement: 0,
+  switchedReplacement: 0,
+  continuedReplacement: 0,
+  withdrawals: 0,
+});
+const recovery = () => ({
+  starts: 0,
+  completed: 0,
+  unavailable: 0,
+  abandoned: 0,
+  censored: 0,
+  energy: 0,
+  stress: 0,
+  distance: 0,
+  moved: 0,
+  moreEnergy: 0,
+  lessStress: 0,
+});
+function perform(job: Job) {
+  const { board, kind, seed, neuralSide: n, generalMode, mode } = job;
+  const s = (1 - n) as ArmyId;
+  const g = loadGame(board);
+  assert(g?.mission && FIELD_RULES === 'profiles-v8' && g.mission.engine === 'command-v1');
+  g.seed = seed;
+  g.mission.commandRules = FIELD_RULES;
+  g.mission.generals = [generalMode, generalMode];
+  const index = n ? 10 : 0;
+  if (job.hold) {
+    const group = g.formations[index].id;
+    assert(!g.mission.orders.length);
+    g.mission.orders = [
+      { tick: 61, group, order: 'hold' },
+      { tick: 181, group, order: 'release' },
+    ];
+  }
+  const stock: T1SideConfig = { kind: 'stock' };
+  const user: T1SideConfig =
+    kind === 'stock'
+      ? stock
+      : kind === 'v2'
+        ? { kind, v2Model: recurrent }
+        : { kind, v1Model: weights, minHoldTicks: 40 };
+  resetT1Diag();
+  v1.resetInferenceStats();
+  v2.resetInferenceStats();
+  setT1Sides(n === 0 ? user : stock, n === 1 ? user : stock, true);
+  const seen = [unitStats(), unitStats()],
+    outcome = recovery();
+  const pending = new Map<number, string>(),
+    patched = new Set<number>();
+  const path = new Map<number, { tick: number; x: number; z: number; energy: number; stress: number }>();
+  const accepted: unknown[] = [];
+  const samples = createHash('sha256');
+  const firstChange: Record<string, { tick: number; unit: string; intent: string }> = {};
+  const trace: {
+    tick: number;
+    unit: string;
+    original: string;
+    stamina: number;
+    stress: number;
+    role: string;
+    prior: string;
+  }[] = [];
+  let held = 0,
+    released = 0;
+  const onReview = () => {
+    for (const side of [0, 1] as const) {
+      const state = w.mission!.current;
+      const a = state.generalDecision!.sides[side];
+      assert(a.vision === 'fair-reports' && !a.neuralFallback && a.mode === generalMode);
+      for (const r of a.recipients) {
+        if (!r.accepted) continue;
+        const j = r.groupIndex,
+          u = state.groups[j],
+          o = u.field!.order;
+        assert(!u.lock && w.formations[j].armyId === side && u.assignedAt === w.tick);
+        if (a.chain) assert(o.issuer && a.chain.commanders[o.issuer.slot].members.includes(j));
+        if (side === n) accepted.push([w.tick, j, r.post, r.task, u.goalX, u.goalZ, o.method, o.partner]);
+      }
+    }
+  };
+  const w = new BattleSimulation(g, false, undefined, undefined, undefined, onReview);
+  assert.equal(w.formations[index].armyId, n);
+  const previous = new Array<string>(w.formations.length).fill('');
+  const last = new Array<number>(w.formations.length).fill(-9999);
+  const flips = [0, 0],
+    rapid = [0, 0];
+  const groups = w.mission!.current.groups;
+  setTeamOneProbe(mode, (action, j, tick, detail) => {
+    const f = w.formations[j],
+      u = groups[j],
+      rec = seen[f.armyId];
+    assert(!u.lock);
+    if (action === 'proposed') {
+      assert(!pending.has(j));
+      pending.set(j, detail);
+      rec.proposed++;
+    } else if (action === 'inferred') {
+      assert(f.armyId === n && kind !== 'stock');
+      rec.inferred++;
+    } else if (
+      action === 'observerWrite' ||
+      action === 'course' ||
+      action === 'station' ||
+      action === 'note'
+    ) {
+      rec[action]++;
+      if (!firstChange[action]) firstChange[action] = { tick, unit: f.id, intent: detail };
+    } else if (action === 'disagreement') {
+      rec.disagreement++;
+      if (trace.length < 4)
+        trace.push({
+          tick,
+          unit: f.id,
+          original: detail,
+          role: f.unitType,
+          stress: u.field!.stress,
+          stamina: f.avgStamina,
+          prior: u.intent,
+        });
+    } else if (action === 'replacement') {
+      rec.replacement++;
+      assert(mode === 'recover' && f.armyId === n);
+      patched.add(j);
+    } else {
+      assert(pending.get(j) === detail);
+      pending.delete(j);
+      assert(action === 'rejected' || action === 'stayed' || action === 'switched');
+      rec[action]++;
+      if (action === 'switched' && detail === 'recover') rec.withdrawals++;
+      if (patched.delete(j)) {
+        assert(detail === 'recover');
+        if (action !== 'rejected') {
+          rec.adoptedReplacement++;
+          if (action === 'switched') rec.switchedReplacement++;
+          else rec.continuedReplacement++;
+        }
+      }
+    }
+  });
+  try {
+    while (w.winnerArmyId < 0 && w.tick < g.mission.seconds * 20) {
+      w.step();
+      assert(w.mission!.current.groups === groups && !pending.size && !patched.size);
+      if (job.hold) {
+        if (w.tick >= 61 && w.tick < 181) {
+          assert(groups[index].lock === 'hold');
+          held++;
+        }
+        if (w.tick === 181) {
+          assert(!groups[index].lock);
+          released++;
+        }
+      }
+      for (const f of w.formations) {
+        const j = f.index,
+          side = f.armyId,
+          unit = groups[j],
+          state = unit.field!;
+        const valid = f.aliveCount > 0 && !f.isRouting;
+        const cur = unit.intent,
+          prev = previous[j];
+        const event = path.get(j);
+        if (event) {
+          if (!valid || unit.lock || !unit.released) outcome.unavailable++;
+          else if (cur !== 'recover') outcome.abandoned++;
+          else if (w.tick - event.tick === 60) {
+            outcome.completed++;
+            outcome.energy += f.avgStamina - event.energy;
+            outcome.stress += state.stress - event.stress;
+            const dist = Math.hypot(f.centroidX - event.x, f.centroidZ - event.z);
+            outcome.distance += dist;
+            outcome.moved += Number(dist > 0.001);
+            outcome.moreEnergy += Number(f.avgStamina > event.energy);
+            outcome.lessStress += Number(state.stress < event.stress);
+          } else continue;
+          path.delete(j);
+        }
+        if (!valid) continue;
+        if (side === n && cur === 'recover' && prev !== cur && !unit.lock && unit.released) {
+          path.set(j, {
+            x: f.centroidX,
+            z: f.centroidZ,
+            tick: w.tick,
+            energy: f.avgStamina,
+            stress: state.stress,
+          });
+          outcome.starts++;
+        }
+        if ((prev === 'guard' && cur === 'contest') || (prev === 'contest' && cur === 'guard')) {
+          flips[side]++;
+          if (w.tick - last[j] <= 65) rapid[side]++;
+          last[j] = w.tick;
+        }
+        previous[j] = cur;
+      }
+      if (w.tick % 5 === 0 || w.winnerArmyId >= 0) {
+        samples.update(
+          JSON.stringify([
+            w.tick,
+            w.mission!.current.score.controlTicks,
+            w.formations.map((f) => [
+              f.centroidX,
+              f.centroidZ,
+              f.avgStamina,
+              f.aliveCount,
+              f.isRouting,
+              groups[f.index].intent,
+              groups[f.index].field!.stress,
+            ]),
+          ]),
+        );
+      }
+    }
+    if (job.hold) assert(held === 120 && released === 1);
+    const diag = getT1Diag();
+    for (const i of [0, 1]) {
+      const a = seen[i];
+      assert(a.proposed === a.stayed + a.switched + a.rejected && a.proposed >= diag.ordersProposed[i]);
+      assert(
+        a.stayed + a.switched === diag.ordersAccepted[i] && diag.ordersAccepted[i] === diag.ordersExecuted[i],
+      );
+      assert(!diag.lockOverrides[i] && !diag.expiryViolations[i]);
+    }
+    assert(seen[n].inferred === diag.calls && seen[n].disagreement === diag.ignoredWithdraw);
+    outcome.censored = path.size;
+    assert(outcome.starts === outcome.completed + outcome.abandoned + outcome.unavailable + outcome.censored);
+    const alive = [0, 0],
+      start = [0, 0];
+    for (const f of w.formations) {
+      alive[f.armyId] += f.aliveCount;
+      start[f.armyId] += f.initialCount;
+    }
+    const end = w.mission!.current.score,
+      score = end.controlTicks!;
+    assert(w.winnerArmyId >= 0 && end.reason && start[n] === 1500 && start[s] === 1500);
+    const winner = w.winnerArmyId,
+      loss = start[n] - alive[n],
+      kills = start[s] - alive[s];
+    const legacy = {
+      kind,
+      generalMode,
+      rules: g.mission.commandRules,
+      board,
+      seed,
+      neuralSide: n,
+      minHoldTicks: kind === 'v1_minhold' ? 40 : null,
+      outcome: winner === 2 ? 'draw' : winner === n ? 'neural' : 'stock',
+      winnerArmyId: winner,
+      ticks: w.tick,
+      digest: w.getStateDigest(),
+      aliveN: alive[n],
+      aliveS: alive[s],
+      initN: start[n],
+      initS: start[s],
+      survivalDelta: Number((alive[n] / start[n] - alive[s] / start[s]).toFixed(6)),
+      killsN: kills,
+      lossesN: loss,
+      kdRatio: Number((loss ? kills / loss : kills).toFixed(4)),
+      ptsN: score[n],
+      ptsS: score[s],
+      thrashTotalN: flips[n],
+      thrashTotalS: flips[s],
+      thrashRapid65N: rapid[n],
+      thrashRapid65S: rapid[s],
+      brainCalls: diag.calls,
+      illegalAvoided: (kind === 'v2' ? v2 : v1).getInferenceStats().illegalAvoided,
+      overrides: diag.overrides,
+      minHoldSuppressed: diag.minHoldSuppressed,
+      ordersProposedN: diag.ordersProposed[n],
+      ordersAcceptedN: diag.ordersAccepted[n],
+      ordersExecutedN: diag.ordersExecuted[n],
+      ordersProposedS: diag.ordersProposed[s],
+      ordersAcceptedS: diag.ordersAccepted[s],
+      ordersExecutedS: diag.ordersExecuted[s],
+      lockChecksN: diag.lockChecks[n],
+      lockChecksS: diag.lockChecks[s],
+      lockOverridesN: diag.lockOverrides[n],
+      lockOverridesS: diag.lockOverrides[s],
+      expiryViolationsN: diag.expiryViolations[n],
+      expiryViolationsS: diag.expiryViolations[s],
+      stockCalls: diag.stockCalls,
+      stockRelief: diag.stockRelief,
+      ignoredRelief: diag.ignoredRelief,
+      taskRelieve: diag.taskRelieve,
+      ignoredTaskRelieve: diag.ignoredTaskRelieve,
+      stockCharge: diag.stockCharge,
+      ignoredCharge: diag.ignoredCharge,
+      stockWithdraw: diag.stockWithdraw,
+      ignoredWithdraw: diag.ignoredWithdraw,
+    };
+    // Team 1's original census is the sum of formation counters.
+    // Count each person's status independently at the terminal tick.
+    const armies = w.getArmySummaries();
+    const count = (side: ArmyId) => {
+      const { alive, withdrawn, casualties } = armies[side];
+      assert(alive + casualties === 1500 && alive >= withdrawn);
+      return { present: alive - withdrawn, withdrawn, casualties };
+    };
+    return {
+      job,
+      legacy,
+      census: { own: count(n), other: count(s) },
+      reason: end.reason,
+      accepted: accepted.length,
+      orders: digestState(accepted),
+      physical: samples.digest('hex'),
+      candidate: seen[n],
+      rival: seen[s],
+      recovery: outcome,
+      held,
+      released,
+      trace,
+      firstChange,
+    };
+  } finally {
+    setTeamOneProbe('submitted');
+    setT1Sides(stock, stock, false);
+  }
+}
+for await (const line of createInterface({ input: process.stdin }))
+  console.log(JSON.stringify(perform(JSON.parse(line))));

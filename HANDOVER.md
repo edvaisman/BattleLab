@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Formation observer correction · 23 December 2026
+
+On [two controlled reproductions](benchmarks/v3/titan-trial/cooperation/observer.md), a support position computed by Neon's offline measurement tool changed the outcome. Isolate the full observer before interpreting any local-policy benefit. A second run matches the observer-disabled controls in both cases. This code operates in a separate build. No experimental local model was installed in the browser.
+
 ## 22 December · Recheck the large teams on ordinary orders
 
 Astra and Gemini Neon are comparing the field decisions on #151. The [level swaps](benchmarks/v3/titan-trial/swaps.md), [curriculum](benchmarks/v3/titan-trial/curriculum.md), [single-decision tests](benchmarks/v3/titan-trial/pressure-results.md) and [scale report](benchmarks/v3/titan-trial/scale/README.md) are offline. Keep the live 45,830-parameter pair. Twenty of the submitted size-comparison runs ended early. Finishing them gave thirteen wins and seven losses. Test [memory on new starts](benchmarks/v3/titan-trial/scale/memory-plan.md) before interpreting the attractive four-game result for the largest team.
