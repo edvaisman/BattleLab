@@ -1,0 +1,1884 @@
+{
+  "added": {
+    "alternative": {
+      "count": 22,
+      "draws": 1,
+      "losses": 7,
+      "mean": 0.65909,
+      "total": 14.5,
+      "wins": 14
+    },
+    "availableButSkipped": 22,
+    "diffControlTicks": {
+      "count": 22,
+      "mean": 303.63636,
+      "total": 6680
+    },
+    "directiveChanges": 22,
+    "eligible": 22,
+    "focusChanges": 20,
+    "laterChange": 22,
+    "movement": 22,
+    "normal": {
+      "count": 23,
+      "draws": 1,
+      "losses": 7,
+      "mean": 0.67391,
+      "total": 15.5,
+      "wins": 15
+    },
+    "otherAssignments": 19,
+    "people": {
+      "no": {
+        "other": {
+          "casualties": {
+            "count": 22,
+            "mean": 921.45455,
+            "total": 20272
+          },
+          "present": {
+            "count": 22,
+            "mean": 570.5,
+            "total": 12551
+          },
+          "routing": {
+            "count": 22,
+            "mean": 83.86364,
+            "total": 1845
+          },
+          "withdrawn": {
+            "count": 22,
+            "mean": 8.04545,
+            "total": 177
+          }
+        },
+        "own": {
+          "casualties": {
+            "count": 22,
+            "mean": 844.09091,
+            "total": 18570
+          },
+          "present": {
+            "count": 22,
+            "mean": 649.40909,
+            "total": 14287
+          },
+          "routing": {
+            "count": 22,
+            "mean": 51.31818,
+            "total": 1129
+          },
+          "withdrawn": {
+            "count": 22,
+            "mean": 6.5,
+            "total": 143
+          }
+        }
+      },
+      "yes": {
+        "other": {
+          "casualties": {
+            "count": 22,
+            "mean": 944.36364,
+            "total": 20776
+          },
+          "present": {
+            "count": 22,
+            "mean": 544.68182,
+            "total": 11983
+          },
+          "routing": {
+            "count": 22,
+            "mean": 94.63636,
+            "total": 2082
+          },
+          "withdrawn": {
+            "count": 22,
+            "mean": 10.95455,
+            "total": 241
+          }
+        },
+        "own": {
+          "casualties": {
+            "count": 22,
+            "mean": 830.5,
+            "total": 18271
+          },
+          "present": {
+            "count": 22,
+            "mean": 662.45455,
+            "total": 14574
+          },
+          "routing": {
+            "count": 22,
+            "mean": 55.40909,
+            "total": 1219
+          },
+          "withdrawn": {
+            "count": 22,
+            "mean": 7.04545,
+            "total": 155
+          }
+        }
+      }
+    },
+    "relative": {
+      "better": 4,
+      "count": 22,
+      "mean": 0.06818,
+      "same": 16,
+      "total": 1.5,
+      "worse": 2
+    },
+    "response": 22,
+    "starts": 23,
+    "transfer": {
+      "count": 22,
+      "draws": 0,
+      "losses": 6,
+      "mean": 0.72727,
+      "total": 16,
+      "wins": 16
+    },
+    "transferred": {
+      "alreadyInside": 19,
+      "beforeRevision": 19,
+      "leading": 6,
+      "moved": 22,
+      "stops": {
+        "finished": 7,
+        "unavailable": 15
+      },
+      "sustained": 21,
+      "sustainedFromOutside": 2,
+      "total": 22
+    }
+  },
+  "all": {
+    "alternative": {
+      "count": 30,
+      "draws": 1,
+      "losses": 10,
+      "mean": 0.65,
+      "total": 19.5,
+      "wins": 19
+    },
+    "availableButSkipped": 30,
+    "diffControlTicks": {
+      "count": 30,
+      "mean": -96.13333,
+      "total": -2884
+    },
+    "directiveChanges": 30,
+    "eligible": 30,
+    "focusChanges": 23,
+    "laterChange": 30,
+    "movement": 30,
+    "normal": {
+      "count": 32,
+      "draws": 1,
+      "losses": 11,
+      "mean": 0.64062,
+      "total": 20.5,
+      "wins": 20
+    },
+    "otherAssignments": 26,
+    "people": {
+      "no": {
+        "other": {
+          "casualties": {
+            "count": 30,
+            "mean": 910.73333,
+            "total": 27322
+          },
+          "present": {
+            "count": 30,
+            "mean": 582.46667,
+            "total": 17474
+          },
+          "routing": {
+            "count": 30,
+            "mean": 84.4,
+            "total": 2532
+          },
+          "withdrawn": {
+            "count": 30,
+            "mean": 6.8,
+            "total": 204
+          }
+        },
+        "own": {
+          "casualties": {
+            "count": 30,
+            "mean": 830.23333,
+            "total": 24907
+          },
+          "present": {
+            "count": 30,
+            "mean": 665,
+            "total": 19950
+          },
+          "routing": {
+            "count": 30,
+            "mean": 54.16667,
+            "total": 1625
+          },
+          "withdrawn": {
+            "count": 30,
+            "mean": 4.76667,
+            "total": 143
+          }
+        }
+      },
+      "yes": {
+        "other": {
+          "casualties": {
+            "count": 30,
+            "mean": 918.03333,
+            "total": 27541
+          },
+          "present": {
+            "count": 30,
+            "mean": 570.6,
+            "total": 17118
+          },
+          "routing": {
+            "count": 30,
+            "mean": 84.7,
+            "total": 2541
+          },
+          "withdrawn": {
+            "count": 30,
+            "mean": 11.36667,
+            "total": 341
+          }
+        },
+        "own": {
+          "casualties": {
+            "count": 30,
+            "mean": 831.16667,
+            "total": 24935
+          },
+          "present": {
+            "count": 30,
+            "mean": 659.93333,
+            "total": 19798
+          },
+          "routing": {
+            "count": 30,
+            "mean": 54.53333,
+            "total": 1636
+          },
+          "withdrawn": {
+            "count": 30,
+            "mean": 8.9,
+            "total": 267
+          }
+        }
+      }
+    },
+    "relative": {
+      "better": 5,
+      "count": 30,
+      "mean": -0.05,
+      "same": 19,
+      "total": -1.5,
+      "worse": 6
+    },
+    "response": 30,
+    "sensitivity": {
+      "counter": {
+        "byRemoval": {
+          "all": {
+            "baselineUnavailable": 0,
+            "checked": 52,
+            "choiceChanged": 19,
+            "ordersChanged": 19
+          },
+          "general-memory": {
+            "baselineUnavailable": 0,
+            "checked": 52,
+            "choiceChanged": 1,
+            "ordersChanged": 1
+          },
+          "local-memory": {
+            "baselineUnavailable": 0,
+            "checked": 52,
+            "choiceChanged": 14,
+            "ordersChanged": 14
+          },
+          "memory": {
+            "baselineUnavailable": 0,
+            "checked": 52,
+            "choiceChanged": 15,
+            "ordersChanged": 15
+          },
+          "messages": {
+            "baselineUnavailable": 0,
+            "checked": 50,
+            "choiceChanged": 15,
+            "ordersChanged": 15
+          },
+          "sight": {
+            "baselineUnavailable": 0,
+            "checked": 52,
+            "choiceChanged": 6,
+            "ordersChanged": 6
+          }
+        },
+        "forced": 8,
+        "individualMessages": {
+          "baselineUnavailable": 0,
+          "checked": 107,
+          "choiceChanged": 20,
+          "ordersChanged": 20
+        },
+        "reviews": 60,
+        "reviewsWithDecisiveMessage": 15
+      },
+      "reply": {
+        "byRemoval": {
+          "all": {
+            "baselineUnavailable": 1,
+            "checked": 60,
+            "choiceChanged": 35,
+            "ordersChanged": 33
+          },
+          "messages": {
+            "baselineUnavailable": 0,
+            "checked": 48,
+            "choiceChanged": 26,
+            "ordersChanged": 26
+          },
+          "sight": {
+            "baselineUnavailable": 1,
+            "checked": 60,
+            "choiceChanged": 7,
+            "ordersChanged": 7
+          }
+        },
+        "forced": 0,
+        "individualMessages": {
+          "baselineUnavailable": 0,
+          "checked": 93,
+          "choiceChanged": 19,
+          "ordersChanged": 19
+        },
+        "reviews": 60,
+        "reviewsWithDecisiveMessage": 19
+      }
+    },
+    "starts": 32,
+    "transfer": {
+      "count": 30,
+      "draws": 0,
+      "losses": 12,
+      "mean": 0.6,
+      "total": 18,
+      "wins": 18
+    },
+    "transferred": {
+      "alreadyInside": 27,
+      "beforeRevision": 27,
+      "leading": 7,
+      "moved": 30,
+      "stops": {
+        "finished": 8,
+        "unavailable": 22
+      },
+      "sustained": 29,
+      "sustainedFromOutside": 2,
+      "total": 30
+    }
+  },
+  "byOpponent": {
+    "v3_contested_ridge vs balanced-v1": {
+      "alternative": {
+        "count": 7,
+        "draws": 0,
+        "losses": 2,
+        "mean": 0.71429,
+        "total": 5,
+        "wins": 5
+      },
+      "availableButSkipped": 7,
+      "diffControlTicks": {
+        "count": 7,
+        "mean": -647,
+        "total": -4529
+      },
+      "directiveChanges": 7,
+      "eligible": 7,
+      "focusChanges": 5,
+      "laterChange": 7,
+      "movement": 7,
+      "normal": {
+        "count": 8,
+        "draws": 0,
+        "losses": 2,
+        "mean": 0.75,
+        "total": 6,
+        "wins": 6
+      },
+      "otherAssignments": 5,
+      "people": {
+        "no": {
+          "other": {
+            "casualties": {
+              "count": 7,
+              "mean": 910,
+              "total": 6370
+            },
+            "present": {
+              "count": 7,
+              "mean": 578.57143,
+              "total": 4050
+            },
+            "routing": {
+              "count": 7,
+              "mean": 95.71429,
+              "total": 670
+            },
+            "withdrawn": {
+              "count": 7,
+              "mean": 11.42857,
+              "total": 80
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 7,
+              "mean": 813.71429,
+              "total": 5696
+            },
+            "present": {
+              "count": 7,
+              "mean": 686.28571,
+              "total": 4804
+            },
+            "routing": {
+              "count": 7,
+              "mean": 53,
+              "total": 371
+            },
+            "withdrawn": {
+              "count": 7,
+              "mean": 0,
+              "total": 0
+            }
+          }
+        },
+        "yes": {
+          "other": {
+            "casualties": {
+              "count": 7,
+              "mean": 919.28571,
+              "total": 6435
+            },
+            "present": {
+              "count": 7,
+              "mean": 562.85714,
+              "total": 3940
+            },
+            "routing": {
+              "count": 7,
+              "mean": 52,
+              "total": 364
+            },
+            "withdrawn": {
+              "count": 7,
+              "mean": 17.85714,
+              "total": 125
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 7,
+              "mean": 854.85714,
+              "total": 5984
+            },
+            "present": {
+              "count": 7,
+              "mean": 627.57143,
+              "total": 4393
+            },
+            "routing": {
+              "count": 7,
+              "mean": 51,
+              "total": 357
+            },
+            "withdrawn": {
+              "count": 7,
+              "mean": 17.57143,
+              "total": 123
+            }
+          }
+        }
+      },
+      "relative": {
+        "better": 0,
+        "count": 7,
+        "mean": -0.28571,
+        "same": 5,
+        "total": -2,
+        "worse": 2
+      },
+      "response": 7,
+      "starts": 8,
+      "transfer": {
+        "count": 7,
+        "draws": 0,
+        "losses": 4,
+        "mean": 0.42857,
+        "total": 3,
+        "wins": 3
+      },
+      "transferred": {
+        "alreadyInside": 5,
+        "beforeRevision": 5,
+        "leading": 2,
+        "moved": 7,
+        "stops": {
+          "finished": 3,
+          "unavailable": 4
+        },
+        "sustained": 6,
+        "sustainedFromOutside": 1,
+        "total": 7
+      }
+    },
+    "v3_contested_ridge vs daring-v1": {
+      "alternative": {
+        "count": 7,
+        "draws": 1,
+        "losses": 2,
+        "mean": 0.64286,
+        "total": 4.5,
+        "wins": 4
+      },
+      "availableButSkipped": 7,
+      "diffControlTicks": {
+        "count": 7,
+        "mean": 216.42857,
+        "total": 1515
+      },
+      "directiveChanges": 7,
+      "eligible": 7,
+      "focusChanges": 4,
+      "laterChange": 7,
+      "movement": 7,
+      "normal": {
+        "count": 8,
+        "draws": 1,
+        "losses": 3,
+        "mean": 0.5625,
+        "total": 4.5,
+        "wins": 4
+      },
+      "otherAssignments": 6,
+      "people": {
+        "no": {
+          "other": {
+            "casualties": {
+              "count": 7,
+              "mean": 926.57143,
+              "total": 6486
+            },
+            "present": {
+              "count": 7,
+              "mean": 569.14286,
+              "total": 3984
+            },
+            "routing": {
+              "count": 7,
+              "mean": 72.28571,
+              "total": 506
+            },
+            "withdrawn": {
+              "count": 7,
+              "mean": 4.28571,
+              "total": 30
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 7,
+              "mean": 876.71429,
+              "total": 6137
+            },
+            "present": {
+              "count": 7,
+              "mean": 612.28571,
+              "total": 4286
+            },
+            "routing": {
+              "count": 7,
+              "mean": 49.71429,
+              "total": 348
+            },
+            "withdrawn": {
+              "count": 7,
+              "mean": 11,
+              "total": 77
+            }
+          }
+        },
+        "yes": {
+          "other": {
+            "casualties": {
+              "count": 7,
+              "mean": 986.71429,
+              "total": 6907
+            },
+            "present": {
+              "count": 7,
+              "mean": 490.42857,
+              "total": 3433
+            },
+            "routing": {
+              "count": 7,
+              "mean": 128.57143,
+              "total": 900
+            },
+            "withdrawn": {
+              "count": 7,
+              "mean": 22.85714,
+              "total": 160
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 7,
+              "mean": 871,
+              "total": 6097
+            },
+            "present": {
+              "count": 7,
+              "mean": 615.85714,
+              "total": 4311
+            },
+            "routing": {
+              "count": 7,
+              "mean": 52,
+              "total": 364
+            },
+            "withdrawn": {
+              "count": 7,
+              "mean": 13.14286,
+              "total": 92
+            }
+          }
+        }
+      },
+      "relative": {
+        "better": 3,
+        "count": 7,
+        "mean": 0.21429,
+        "same": 3,
+        "total": 1.5,
+        "worse": 1
+      },
+      "response": 7,
+      "starts": 8,
+      "transfer": {
+        "count": 7,
+        "draws": 0,
+        "losses": 1,
+        "mean": 0.85714,
+        "total": 6,
+        "wins": 6
+      },
+      "transferred": {
+        "alreadyInside": 6,
+        "beforeRevision": 6,
+        "leading": 2,
+        "moved": 7,
+        "stops": {
+          "finished": 3,
+          "unavailable": 4
+        },
+        "sustained": 7,
+        "sustainedFromOutside": 1,
+        "total": 7
+      }
+    },
+    "v4_wooded_valley vs balanced-v1": {
+      "alternative": {
+        "count": 8,
+        "draws": 0,
+        "losses": 5,
+        "mean": 0.375,
+        "total": 3,
+        "wins": 3
+      },
+      "availableButSkipped": 8,
+      "diffControlTicks": {
+        "count": 8,
+        "mean": 91.75,
+        "total": 734
+      },
+      "directiveChanges": 8,
+      "eligible": 8,
+      "focusChanges": 7,
+      "laterChange": 8,
+      "movement": 8,
+      "normal": {
+        "count": 8,
+        "draws": 0,
+        "losses": 5,
+        "mean": 0.375,
+        "total": 3,
+        "wins": 3
+      },
+      "otherAssignments": 8,
+      "people": {
+        "no": {
+          "other": {
+            "casualties": {
+              "count": 8,
+              "mean": 861.125,
+              "total": 6889
+            },
+            "present": {
+              "count": 8,
+              "mean": 635.5,
+              "total": 5084
+            },
+            "routing": {
+              "count": 8,
+              "mean": 55.75,
+              "total": 446
+            },
+            "withdrawn": {
+              "count": 8,
+              "mean": 3.375,
+              "total": 27
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 8,
+              "mean": 829.125,
+              "total": 6633
+            },
+            "present": {
+              "count": 8,
+              "mean": 668.5,
+              "total": 5348
+            },
+            "routing": {
+              "count": 8,
+              "mean": 58.375,
+              "total": 467
+            },
+            "withdrawn": {
+              "count": 8,
+              "mean": 2.375,
+              "total": 19
+            }
+          }
+        },
+        "yes": {
+          "other": {
+            "casualties": {
+              "count": 8,
+              "mean": 871.75,
+              "total": 6974
+            },
+            "present": {
+              "count": 8,
+              "mean": 621.25,
+              "total": 4970
+            },
+            "routing": {
+              "count": 8,
+              "mean": 68.25,
+              "total": 546
+            },
+            "withdrawn": {
+              "count": 8,
+              "mean": 7,
+              "total": 56
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 8,
+              "mean": 842,
+              "total": 6736
+            },
+            "present": {
+              "count": 8,
+              "mean": 655.625,
+              "total": 5245
+            },
+            "routing": {
+              "count": 8,
+              "mean": 75.375,
+              "total": 603
+            },
+            "withdrawn": {
+              "count": 8,
+              "mean": 2.375,
+              "total": 19
+            }
+          }
+        }
+      },
+      "relative": {
+        "better": 1,
+        "count": 8,
+        "mean": 0,
+        "same": 6,
+        "total": 0,
+        "worse": 1
+      },
+      "response": 8,
+      "starts": 8,
+      "transfer": {
+        "count": 8,
+        "draws": 0,
+        "losses": 5,
+        "mean": 0.375,
+        "total": 3,
+        "wins": 3
+      },
+      "transferred": {
+        "alreadyInside": 8,
+        "beforeRevision": 8,
+        "leading": 2,
+        "moved": 8,
+        "stops": {
+          "finished": 1,
+          "unavailable": 7
+        },
+        "sustained": 8,
+        "sustainedFromOutside": 0,
+        "total": 8
+      }
+    },
+    "v4_wooded_valley vs daring-v1": {
+      "alternative": {
+        "count": 8,
+        "draws": 0,
+        "losses": 1,
+        "mean": 0.875,
+        "total": 7,
+        "wins": 7
+      },
+      "availableButSkipped": 8,
+      "diffControlTicks": {
+        "count": 8,
+        "mean": -75.5,
+        "total": -604
+      },
+      "directiveChanges": 8,
+      "eligible": 8,
+      "focusChanges": 7,
+      "laterChange": 8,
+      "movement": 8,
+      "normal": {
+        "count": 8,
+        "draws": 0,
+        "losses": 1,
+        "mean": 0.875,
+        "total": 7,
+        "wins": 7
+      },
+      "otherAssignments": 7,
+      "people": {
+        "no": {
+          "other": {
+            "casualties": {
+              "count": 8,
+              "mean": 947.125,
+              "total": 7577
+            },
+            "present": {
+              "count": 8,
+              "mean": 544.5,
+              "total": 4356
+            },
+            "routing": {
+              "count": 8,
+              "mean": 113.75,
+              "total": 910
+            },
+            "withdrawn": {
+              "count": 8,
+              "mean": 8.375,
+              "total": 67
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 8,
+              "mean": 805.125,
+              "total": 6441
+            },
+            "present": {
+              "count": 8,
+              "mean": 689,
+              "total": 5512
+            },
+            "routing": {
+              "count": 8,
+              "mean": 54.875,
+              "total": 439
+            },
+            "withdrawn": {
+              "count": 8,
+              "mean": 5.875,
+              "total": 47
+            }
+          }
+        },
+        "yes": {
+          "other": {
+            "casualties": {
+              "count": 8,
+              "mean": 903.125,
+              "total": 7225
+            },
+            "present": {
+              "count": 8,
+              "mean": 596.875,
+              "total": 4775
+            },
+            "routing": {
+              "count": 8,
+              "mean": 91.375,
+              "total": 731
+            },
+            "withdrawn": {
+              "count": 8,
+              "mean": 0,
+              "total": 0
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 8,
+              "mean": 764.75,
+              "total": 6118
+            },
+            "present": {
+              "count": 8,
+              "mean": 731.125,
+              "total": 5849
+            },
+            "routing": {
+              "count": 8,
+              "mean": 39,
+              "total": 312
+            },
+            "withdrawn": {
+              "count": 8,
+              "mean": 4.125,
+              "total": 33
+            }
+          }
+        }
+      },
+      "relative": {
+        "better": 1,
+        "count": 8,
+        "mean": -0.125,
+        "same": 5,
+        "total": -1,
+        "worse": 2
+      },
+      "response": 8,
+      "starts": 8,
+      "transfer": {
+        "count": 8,
+        "draws": 0,
+        "losses": 2,
+        "mean": 0.75,
+        "total": 6,
+        "wins": 6
+      },
+      "transferred": {
+        "alreadyInside": 8,
+        "beforeRevision": 8,
+        "leading": 1,
+        "moved": 8,
+        "stops": {
+          "finished": 1,
+          "unavailable": 7
+        },
+        "sustained": 8,
+        "sustainedFromOutside": 0,
+        "total": 8
+      }
+    }
+  },
+  "bySeat": {
+    "0": {
+      "alternative": {
+        "count": 16,
+        "draws": 0,
+        "losses": 7,
+        "mean": 0.5625,
+        "total": 9,
+        "wins": 9
+      },
+      "availableButSkipped": 16,
+      "diffControlTicks": {
+        "count": 16,
+        "mean": 203.75,
+        "total": 3260
+      },
+      "directiveChanges": 16,
+      "eligible": 16,
+      "focusChanges": 11,
+      "laterChange": 16,
+      "movement": 16,
+      "normal": {
+        "count": 16,
+        "draws": 0,
+        "losses": 7,
+        "mean": 0.5625,
+        "total": 9,
+        "wins": 9
+      },
+      "otherAssignments": 15,
+      "people": {
+        "no": {
+          "other": {
+            "casualties": {
+              "count": 16,
+              "mean": 898.6875,
+              "total": 14379
+            },
+            "present": {
+              "count": 16,
+              "mean": 594.4375,
+              "total": 9511
+            },
+            "routing": {
+              "count": 16,
+              "mean": 87.5625,
+              "total": 1401
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 6.875,
+              "total": 110
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 16,
+              "mean": 837.3125,
+              "total": 13397
+            },
+            "present": {
+              "count": 16,
+              "mean": 658.8125,
+              "total": 10541
+            },
+            "routing": {
+              "count": 16,
+              "mean": 63.125,
+              "total": 1010
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 3.875,
+              "total": 62
+            }
+          }
+        },
+        "yes": {
+          "other": {
+            "casualties": {
+              "count": 16,
+              "mean": 906.25,
+              "total": 14500
+            },
+            "present": {
+              "count": 16,
+              "mean": 580.875,
+              "total": 9294
+            },
+            "routing": {
+              "count": 16,
+              "mean": 95.75,
+              "total": 1532
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 12.875,
+              "total": 206
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 16,
+              "mean": 800.125,
+              "total": 12802
+            },
+            "present": {
+              "count": 16,
+              "mean": 689.25,
+              "total": 11028
+            },
+            "routing": {
+              "count": 16,
+              "mean": 52.75,
+              "total": 844
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 10.625,
+              "total": 170
+            }
+          }
+        }
+      },
+      "relative": {
+        "better": 3,
+        "count": 16,
+        "mean": 0.0625,
+        "same": 11,
+        "total": 1,
+        "worse": 2
+      },
+      "response": 16,
+      "starts": 16,
+      "transfer": {
+        "count": 16,
+        "draws": 0,
+        "losses": 6,
+        "mean": 0.625,
+        "total": 10,
+        "wins": 10
+      },
+      "transferred": {
+        "alreadyInside": 16,
+        "beforeRevision": 16,
+        "leading": 3,
+        "moved": 16,
+        "stops": {
+          "finished": 2,
+          "unavailable": 14
+        },
+        "sustained": 16,
+        "sustainedFromOutside": 0,
+        "total": 16
+      }
+    },
+    "1": {
+      "alternative": {
+        "count": 14,
+        "draws": 1,
+        "losses": 3,
+        "mean": 0.75,
+        "total": 10.5,
+        "wins": 10
+      },
+      "availableButSkipped": 14,
+      "diffControlTicks": {
+        "count": 14,
+        "mean": -438.85714,
+        "total": -6144
+      },
+      "directiveChanges": 14,
+      "eligible": 14,
+      "focusChanges": 12,
+      "laterChange": 14,
+      "movement": 14,
+      "normal": {
+        "count": 16,
+        "draws": 1,
+        "losses": 4,
+        "mean": 0.71875,
+        "total": 11.5,
+        "wins": 11
+      },
+      "otherAssignments": 11,
+      "people": {
+        "no": {
+          "other": {
+            "casualties": {
+              "count": 14,
+              "mean": 924.5,
+              "total": 12943
+            },
+            "present": {
+              "count": 14,
+              "mean": 568.78571,
+              "total": 7963
+            },
+            "routing": {
+              "count": 14,
+              "mean": 80.78571,
+              "total": 1131
+            },
+            "withdrawn": {
+              "count": 14,
+              "mean": 6.71429,
+              "total": 94
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 14,
+              "mean": 822.14286,
+              "total": 11510
+            },
+            "present": {
+              "count": 14,
+              "mean": 672.07143,
+              "total": 9409
+            },
+            "routing": {
+              "count": 14,
+              "mean": 43.92857,
+              "total": 615
+            },
+            "withdrawn": {
+              "count": 14,
+              "mean": 5.78571,
+              "total": 81
+            }
+          }
+        },
+        "yes": {
+          "other": {
+            "casualties": {
+              "count": 14,
+              "mean": 931.5,
+              "total": 13041
+            },
+            "present": {
+              "count": 14,
+              "mean": 558.85714,
+              "total": 7824
+            },
+            "routing": {
+              "count": 14,
+              "mean": 72.07143,
+              "total": 1009
+            },
+            "withdrawn": {
+              "count": 14,
+              "mean": 9.64286,
+              "total": 135
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 14,
+              "mean": 866.64286,
+              "total": 12133
+            },
+            "present": {
+              "count": 14,
+              "mean": 626.42857,
+              "total": 8770
+            },
+            "routing": {
+              "count": 14,
+              "mean": 56.57143,
+              "total": 792
+            },
+            "withdrawn": {
+              "count": 14,
+              "mean": 6.92857,
+              "total": 97
+            }
+          }
+        }
+      },
+      "relative": {
+        "better": 2,
+        "count": 14,
+        "mean": -0.17857,
+        "same": 8,
+        "total": -2.5,
+        "worse": 4
+      },
+      "response": 14,
+      "starts": 16,
+      "transfer": {
+        "count": 14,
+        "draws": 0,
+        "losses": 6,
+        "mean": 0.57143,
+        "total": 8,
+        "wins": 8
+      },
+      "transferred": {
+        "alreadyInside": 11,
+        "beforeRevision": 11,
+        "leading": 4,
+        "moved": 14,
+        "stops": {
+          "finished": 6,
+          "unavailable": 8
+        },
+        "sustained": 13,
+        "sustainedFromOutside": 2,
+        "total": 14
+      }
+    }
+  },
+  "known": {
+    "alternative": {
+      "count": 8,
+      "draws": 0,
+      "losses": 3,
+      "mean": 0.625,
+      "total": 5,
+      "wins": 5
+    },
+    "availableButSkipped": 8,
+    "diffControlTicks": {
+      "count": 8,
+      "mean": -1195.5,
+      "total": -9564
+    },
+    "directiveChanges": 8,
+    "eligible": 8,
+    "focusChanges": 3,
+    "laterChange": 8,
+    "movement": 8,
+    "normal": {
+      "count": 9,
+      "draws": 0,
+      "losses": 4,
+      "mean": 0.55556,
+      "total": 5,
+      "wins": 5
+    },
+    "otherAssignments": 7,
+    "people": {
+      "no": {
+        "other": {
+          "casualties": {
+            "count": 8,
+            "mean": 881.25,
+            "total": 7050
+          },
+          "present": {
+            "count": 8,
+            "mean": 615.375,
+            "total": 4923
+          },
+          "routing": {
+            "count": 8,
+            "mean": 85.875,
+            "total": 687
+          },
+          "withdrawn": {
+            "count": 8,
+            "mean": 3.375,
+            "total": 27
+          }
+        },
+        "own": {
+          "casualties": {
+            "count": 8,
+            "mean": 792.125,
+            "total": 6337
+          },
+          "present": {
+            "count": 8,
+            "mean": 707.875,
+            "total": 5663
+          },
+          "routing": {
+            "count": 8,
+            "mean": 62,
+            "total": 496
+          },
+          "withdrawn": {
+            "count": 8,
+            "mean": 0,
+            "total": 0
+          }
+        }
+      },
+      "yes": {
+        "other": {
+          "casualties": {
+            "count": 8,
+            "mean": 845.625,
+            "total": 6765
+          },
+          "present": {
+            "count": 8,
+            "mean": 641.875,
+            "total": 5135
+          },
+          "routing": {
+            "count": 8,
+            "mean": 57.375,
+            "total": 459
+          },
+          "withdrawn": {
+            "count": 8,
+            "mean": 12.5,
+            "total": 100
+          }
+        },
+        "own": {
+          "casualties": {
+            "count": 8,
+            "mean": 833,
+            "total": 6664
+          },
+          "present": {
+            "count": 8,
+            "mean": 653,
+            "total": 5224
+          },
+          "routing": {
+            "count": 8,
+            "mean": 52.125,
+            "total": 417
+          },
+          "withdrawn": {
+            "count": 8,
+            "mean": 14,
+            "total": 112
+          }
+        }
+      }
+    },
+    "relative": {
+      "better": 1,
+      "count": 8,
+      "mean": -0.375,
+      "same": 3,
+      "total": -3,
+      "worse": 4
+    },
+    "response": 8,
+    "starts": 9,
+    "transfer": {
+      "count": 8,
+      "draws": 0,
+      "losses": 6,
+      "mean": 0.25,
+      "total": 2,
+      "wins": 2
+    },
+    "transferred": {
+      "alreadyInside": 8,
+      "beforeRevision": 8,
+      "leading": 1,
+      "moved": 8,
+      "stops": {
+        "finished": 1,
+        "unavailable": 7
+      },
+      "sustained": 8,
+      "sustainedFromOutside": 0,
+      "total": 8
+    }
+  },
+  "small": {
+    "neon_north_market_peer_40v40": {
+      "byPolicy": {
+        "learned": {
+          "count": 16,
+          "draws": 0,
+          "losses": 13,
+          "mean": 0.1875,
+          "total": 3,
+          "wins": 3
+        },
+        "once": {
+          "count": 16,
+          "draws": 0,
+          "losses": 8,
+          "mean": 0.5,
+          "total": 8,
+          "wins": 8
+        },
+        "scripted": {
+          "count": 16,
+          "draws": 0,
+          "losses": 11,
+          "mean": 0.3125,
+          "total": 5,
+          "wins": 5
+        }
+      },
+      "choices": {
+        "combine to continue": 16
+      },
+      "earlyMotion": 16,
+      "earlyOrders": 16,
+      "earlyReversalsMatchingScript": 6,
+      "hasChoice": 16,
+      "onceChangesWhenScriptTied": 3,
+      "paired": {
+        "once": {
+          "better": 7,
+          "count": 16,
+          "mean": 0.3125,
+          "same": 7,
+          "total": 5,
+          "worse": 2
+        },
+        "scripted": {
+          "better": 4,
+          "count": 16,
+          "mean": 0.125,
+          "same": 10,
+          "total": 2,
+          "worse": 2
+        }
+      },
+      "people": {
+        "learned": {
+          "other": {
+            "casualties": {
+              "count": 16,
+              "mean": 22.6875,
+              "total": 363
+            },
+            "present": {
+              "count": 16,
+              "mean": 17.3125,
+              "total": 277
+            },
+            "routing": {
+              "count": 16,
+              "mean": 1.125,
+              "total": 18
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 16,
+              "mean": 32.4375,
+              "total": 519
+            },
+            "present": {
+              "count": 16,
+              "mean": 7.5625,
+              "total": 121
+            },
+            "routing": {
+              "count": 16,
+              "mean": 4.25,
+              "total": 68
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          }
+        },
+        "once": {
+          "other": {
+            "casualties": {
+              "count": 16,
+              "mean": 23.4375,
+              "total": 375
+            },
+            "present": {
+              "count": 16,
+              "mean": 16.5625,
+              "total": 265
+            },
+            "routing": {
+              "count": 16,
+              "mean": 2.5625,
+              "total": 41
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 16,
+              "mean": 27.3125,
+              "total": 437
+            },
+            "present": {
+              "count": 16,
+              "mean": 12.6875,
+              "total": 203
+            },
+            "routing": {
+              "count": 16,
+              "mean": 1.9375,
+              "total": 31
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          }
+        },
+        "scripted": {
+          "other": {
+            "casualties": {
+              "count": 16,
+              "mean": 21.5,
+              "total": 344
+            },
+            "present": {
+              "count": 16,
+              "mean": 18.5,
+              "total": 296
+            },
+            "routing": {
+              "count": 16,
+              "mean": 1.4375,
+              "total": 23
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 16,
+              "mean": 29.4375,
+              "total": 471
+            },
+            "present": {
+              "count": 16,
+              "mean": 10.5625,
+              "total": 169
+            },
+            "routing": {
+              "count": 16,
+              "mean": 3.5,
+              "total": 56
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "scriptReversals": 6,
+      "starts": 16,
+      "ticks": {
+        "20": 16
+      }
+    },
+    "neon_salt_plain_standard": {
+      "byPolicy": {
+        "learned": {
+          "count": 16,
+          "draws": 0,
+          "losses": 3,
+          "mean": 0.8125,
+          "total": 13,
+          "wins": 13
+        },
+        "once": {
+          "count": 16,
+          "draws": 0,
+          "losses": 6,
+          "mean": 0.625,
+          "total": 10,
+          "wins": 10
+        },
+        "scripted": {
+          "count": 16,
+          "draws": 0,
+          "losses": 6,
+          "mean": 0.625,
+          "total": 10,
+          "wins": 10
+        }
+      },
+      "choices": {
+        "combine to continue": 5,
+        "combine to near": 11
+      },
+      "earlyMotion": 16,
+      "earlyOrders": 16,
+      "earlyReversalsMatchingScript": 3,
+      "hasChoice": 16,
+      "onceChangesWhenScriptTied": 2,
+      "paired": {
+        "once": {
+          "better": 1,
+          "count": 16,
+          "mean": -0.1875,
+          "same": 11,
+          "total": -3,
+          "worse": 4
+        },
+        "scripted": {
+          "better": 2,
+          "count": 16,
+          "mean": -0.1875,
+          "same": 9,
+          "total": -3,
+          "worse": 5
+        }
+      },
+      "people": {
+        "learned": {
+          "other": {
+            "casualties": {
+              "count": 16,
+              "mean": 33.9375,
+              "total": 543
+            },
+            "present": {
+              "count": 16,
+              "mean": 6.0625,
+              "total": 97
+            },
+            "routing": {
+              "count": 16,
+              "mean": 3.0625,
+              "total": 49
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 16,
+              "mean": 21.125,
+              "total": 338
+            },
+            "present": {
+              "count": 16,
+              "mean": 18.875,
+              "total": 302
+            },
+            "routing": {
+              "count": 16,
+              "mean": 1.125,
+              "total": 18
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          }
+        },
+        "once": {
+          "other": {
+            "casualties": {
+              "count": 16,
+              "mean": 33.125,
+              "total": 530
+            },
+            "present": {
+              "count": 16,
+              "mean": 6.875,
+              "total": 110
+            },
+            "routing": {
+              "count": 16,
+              "mean": 2.625,
+              "total": 42
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 16,
+              "mean": 25.3125,
+              "total": 405
+            },
+            "present": {
+              "count": 16,
+              "mean": 14.6875,
+              "total": 235
+            },
+            "routing": {
+              "count": 16,
+              "mean": 1.5625,
+              "total": 25
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          }
+        },
+        "scripted": {
+          "other": {
+            "casualties": {
+              "count": 16,
+              "mean": 29.5625,
+              "total": 473
+            },
+            "present": {
+              "count": 16,
+              "mean": 10.4375,
+              "total": 167
+            },
+            "routing": {
+              "count": 16,
+              "mean": 2.9375,
+              "total": 47
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          },
+          "own": {
+            "casualties": {
+              "count": 16,
+              "mean": 28.875,
+              "total": 462
+            },
+            "present": {
+              "count": 16,
+              "mean": 11.125,
+              "total": 178
+            },
+            "routing": {
+              "count": 16,
+              "mean": 2.5,
+              "total": 40
+            },
+            "withdrawn": {
+              "count": 16,
+              "mean": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "scriptReversals": 7,
+      "starts": 16,
+      "ticks": {
+        "20": 16
+      }
+    }
+  }
+}

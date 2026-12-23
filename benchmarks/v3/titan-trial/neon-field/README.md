@@ -52,3 +52,7 @@ python3 -B tools/titan-trial/neon-field/games.py
 python3 -B tools/titan-trial/neon-field/test_field.py
 python3 -B tools/titan-trial/neon-field/games.py --run /tmp/battlelab-team3 --workers 2
 ```
+
+## After the first change
+
+The [measurement report](observations.md) covers inputs and actual orders. In 52 later friendly reviews with alternatives, clearing private commander memory changed 14 sets of formation assignments. Clearing the General's memory changed one. See the [separate order test](memory-plan.md) for how to measure their usefulness.
