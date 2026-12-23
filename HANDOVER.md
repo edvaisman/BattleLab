@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Tested first orders · 23 December 2026
+
+[Every legal alternative](benchmarks/v3/chain/field-credit/opening/README.md#results-on-768-fresh-seeds) at the first commander disagreement was played to the end. Pairing beat the script 197 to 139 wins against Fair on Salt Plain in 256 starts. The earlier advantage for the script on North Market did not reproduce. Retain both seats in future tests. On that field, the scripted change gained control time yet cost wins. Keep these results separate from forecast fitting.
+
 ## New commander comparisons · 23 December 2026
 
 [The first forecast lost eleven net games](benchmarks/v3/chain/field-credit/forecast/README.md#transfer-to-six-other-matchups) in 96 Market District starts. Its first change was always Sweep to Combine. Keep the estimator offline.

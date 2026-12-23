@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Recorded 6,590 first-order options from 768 fresh seeds. [See the separate results for each opponent and side](benchmarks/v3/chain/field-credit/opening/README.md#results-on-768-fresh-seeds).
+
 - Added an offline test of every legal order at the first commander disagreement. It compares accepted work, movement, casualties, withdrawals and final results against three opponents on both sides.
 
 - Train the commander's final layers from complete alternatives at one review. Verify 19,207 training finishes, the selected checkpoint, 4,320 held-out games and 800 transfer games. [Review both beneficial and harmful changes](benchmarks/v3/chain/field-credit/README.md).
