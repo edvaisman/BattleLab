@@ -39,6 +39,21 @@ Replaying all 3,840 eligible opening votes showed that the model agreed with the
 
 [Inspecting the four changed input columns](primary/opening.json) shows why the model kept doing this. The two tactic indicators and two execution-method indicators were the only differences. Its estimated advantage averaged 0.050657, barely above threshold. Swapping only the tactic indicators reversed the preference every time. Averaging the effect of removing feature groups in every order assigned 0.029457 to tactic, 0.021200 to method and zero to other features. These artificial inputs measure sensitivity inside the predictor. The battle branches used real orders.
 
+## Transfer to six other matchups
+
+**The forecast lost eleven net games on Market District.** In 400 paired starts it won 285 times against 296 for the original commander. All 25 changed outcomes came from just two matchups. These transfer matches were held apart from the main test. The larger battles each have just eight pairs of seats, with few opportunities for this estimator to intervene.
+
+| Field | Opponent | Starts | Original wins | Forecast wins | Gained / lost | Orders changed in | Change in own casualties |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mirrored Four Bells | Scripted hierarchy | 128 | 72 | 72 | 2 / 2 | 128 | +24 |
+| Wooded Long Orchard | Scripted hierarchy | 128 | 124 | 124 | 0 / 0 | 0 | 0 |
+| Market District | Fair | 96 | 72 | 61 | 5 / 16 | 96 | +2,498 |
+| Contested Ridge | Daring | 16 | 9 | 9 | 0 / 0 | 1 | +6 |
+| Wooded Valley | Balanced | 16 | 11 | 11 | 0 / 0 | 1 | 0 |
+| Mixed Crossing | Disciplined | 16 | 8 | 8 | 0 / 0 | 0 | 0 |
+
+On Market District **all 173 interventions chose Combine**. Every first intervention replaced Sweep. In 95 starts that occurred at 26 seconds under Protect. In one it occurred at 41 seconds under Continue. There were 51 starts with a single change and 45 with further changes. Replaying all 96 from the same opening with just the first substitution will separate those effects. The [transfer results](transfer/result.json) include both seats, every official ending and model usage. No experimental prediction changes ordinary play.
+
 The [next experiment](../missions/plan.md) removes the proposed tactic name, joins each proposed order to its actual recipient, predicts what happens over five and thirty seconds, and allows only one intervention per army per thirty seconds.
 
 ## Reproduce
@@ -49,7 +64,7 @@ Run from the repository root with project dependencies installed, Python 3.12.14
 export PYTHONPATH=tools/command-chain OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python -m forecast.source
 python -m forecast.score /tmp/battlelab-forecast
-python -m forecast.play --stage primary
+python -m forecast.play
 node --import tsx tools/command-chain/forecast/opening.ts
 python -m unittest forecast.test_forecast
 ```

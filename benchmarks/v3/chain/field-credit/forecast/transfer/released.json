@@ -1,0 +1,12 @@
+[
+  {
+    "rows": 320,
+    "file": "released-1.jsonl.gz",
+    "sha256": "c1dbbe42e0eacb6845f902ab7508e44fc8499277d9b6deac07b8e483f41485a3"
+  },
+  {
+    "rows": 80,
+    "file": "released-2.jsonl.gz",
+    "sha256": "52f972a22679b04f084758610759232d41166086c01693ac8a4fb2b4cac753f3"
+  }
+]
