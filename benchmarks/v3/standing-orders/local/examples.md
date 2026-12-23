@@ -11,6 +11,8 @@ In this [private field exercise](https://battlelab-v3-playtest.edvaisman.chatgpt
 
 The score displays whole seconds. The two runs change one General decision and allow both armies to react from then on. They do not isolate either archer order, and matching markers do not prove the individual soldiers did identical things. Neither side gets the comparison while playing.
 
+[Separate the two archer orders](archers.md). The center commander can choose either right post under both General decisions. We tested all four combinations through the end of the battle.
+
 ## Other checks
 
 Try [the other seat against Daring](https://battlelab-v3-playtest.edvaisman.chatgpt.site/desk.html?field=v3_contested_ridge&side=1&start=920&seed=56000000&rival=daring-v1). Both Press and Protect are legal. The General already chose Protect left at 0:56. The instruction is used once, and the accepted work, final state and 120–38 victory are identical. From [the first seat](https://battlelab-v3-playtest.edvaisman.chatgpt.site/desk.html?field=v3_contested_ridge&side=0&start=920&seed=56000000&rival=daring-v1), real help is available. Both versions send Center Spears to the left at 0:51.

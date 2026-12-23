@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- [Crossed both legal archer posts with the two General decisions](benchmarks/v3/standing-orders/local/archers.md) in the new owner example and traced the first changes in individual motion, ammunition and health. Offline only.
+
 - Kept the Field command screen's comparison of accepted orders independent of the policy loader. An automated browser check now flags a second policy download.
 
 - Added **Use local troops if help is unavailable** to standing reinforcement orders in Field command. Compare a single legal local decision with the original plan. Check whether the destination, formation movement or another command's orders actually changed. Includes [three replayable examples](benchmarks/v3/standing-orders/local/examples.md).

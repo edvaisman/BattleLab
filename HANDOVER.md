@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Separate the two archer orders · 23 December 2026
+
+[All four combinations](benchmarks/v3/standing-orders/local/archers.md) are legal. Either right post won under Protect left and lost under Press center. The Right Archers followed the same moving partner despite a 28.8 m target change. The first movement and ammunition differences are in the Left Archers. The issue time, 96 cm lateral change, command and downstream decisions are still coupled. The same four endings and all event comparisons repeated from tick 1219. The private playtest source stays at 75f823a.
+
 ## Keep replay comparisons separate from inference · 23 December 2026
 
 During packaging, the new display accidentally pulled in the controller and policy code through the offline decision comparator. The pure order comparison now lives in its own module. The browser smoke test checks for a second download. Continue to use the same Worker policy, saved inputs and replay evidence.
