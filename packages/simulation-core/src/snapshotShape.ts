@@ -1,6 +1,7 @@
 /** Preflight for both timeline restores and externally resumed missions.
  * Validate storage before touching the world. Command authority and mission
  * semantics are checked separately in resumeMission. */
+import { validTrafficState } from './v4/movement/checkpoint.js';
 import type { BattleSimulation } from './BattleSimulation.js';
 import { LifecycleState, unpackLifecycle, type SimSnapshot } from './types.js';
 
@@ -171,10 +172,6 @@ export function checkSnapshotShape(w: BattleSimulation, s: SimSnapshot) {
         );
     }
   } else check(!s.mission && !s.missionFlags, 'unexpected mission');
-  check(
-    !!s.v4Movement === !!w.v4Movement?.config.enabled &&
-      (!s.v4Movement || s.v4Movement.config?.enabled === true),
-    'traffic state',
-  );
+  check(validTrafficState(w, s), 'traffic state');
   check(!!s.convoy === !!w.convoy, 'convoy state');
 }

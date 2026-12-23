@@ -219,6 +219,34 @@ describe('V4 Movement, Bridge Traffic & Formation Physics (Team 1)', () => {
     }).not.toThrow();
   });
 
+  it('replays an offline movement opt-in without importing the extra rules in a player save', () => {
+    const s = makeRiverScenario(70000008);
+    const run = new BattleSimulation(s, false);
+    const before = run.captureSnapshot();
+    enableV4Movement(run, { silentStallTicks: 47, bridgeTrafficEnabled: false });
+    for (let tick = 0; tick < 40; tick++) run.step();
+    const snapshot = structuredClone(run.captureSnapshot());
+    const replay = new BattleSimulation(s, false);
+    const original = replay.getStateDigest();
+    expect(() => replay.resumeMission(snapshot)).toThrow();
+    expect(replay.getStateDigest()).toBe(original);
+    const broken = structuredClone(snapshot);
+    broken.v4Movement!.config.congestionWeight = NaN;
+    expect(() => replay.restoreSnapshot(broken)).toThrow(/traffic/);
+    expect(replay.getStateDigest()).toBe(original);
+    replay.restoreSnapshot(snapshot);
+    expect(replay.getStateDigest()).toBe(run.getStateDigest());
+    expect(replay.v4Movement!.config.silentStallTicks).toBe(47);
+    for (let tick = 0; tick < 32; tick++) {
+      run.step();
+      replay.step();
+    }
+    expect(replay.getStateDigest()).toBe(run.getStateDigest());
+    replay.restoreSnapshot(before);
+    expect(replay.getStateDigest()).toBe(original);
+    expect(isV4MovementEnabled(replay)).toBe(false);
+  });
+
   it('preserves bit-exact save/resume digest with V4 movement active', () => {
     const s = makeRiverScenario(70000007);
     const full = new BattleSimulation(s, false);

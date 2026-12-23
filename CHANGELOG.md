@@ -2,6 +2,10 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 movement recovery
+
+- Restore offline crossing experiments with their own route settings and reject invalid queue entries before changing the battle. Keep player saves bound to the selected map's rules.
+
 ## V4 private playtest · A second request
 
 - Play a [fourth field decision](benchmarks/v3/neon/decisions.md#a-second-request). When the center commander declines, decide whether to ask again. Compare scores and the remaining spears. Both requests are ordinary recorded player orders.

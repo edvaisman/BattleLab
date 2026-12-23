@@ -71,6 +71,12 @@ describe('Interruption recovery on a live crossing', () => {
       'invalid roster count': (s) => {
         s.formations[0].aliveCount = -1;
       },
+      'changed crossing limit': (s) => {
+        s.v4Movement!.config.maxYieldTicks++;
+      },
+      'invented lane': (s) => {
+        s.v4Movement!.queues['ghost'] = [0];
+      },
       'missing movement': (s) => {
         delete s.v4Movement;
       },

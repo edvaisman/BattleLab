@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Movement recovery · 23 December 2026
+
+The clean build found a regression in the offline bridge experiment. Its in-memory snapshot can carry an opt-in movement configuration that the original map never declared. Restore that state after validation, including when the receiving world is new. A player save still has to match the map's declared traffic rules. [Movement round trips](tests/v4-movement.test.ts) and [25 corruption checks](tests/v4-snapshot-integrity.test.ts) exercise this distinction.
+
 ## A second request · 23 December 2026
 
 Start at [the refusal exercise](benchmarks/v3/neon/decisions.md#a-second-request) on `?fieldcall=wait`. The center declines at 0:56. Only a second player action can request the new archer placement for 1:01. The saved tape contains ticks 1120 and 1121. Check with `node --import tsx tools/neon/second-request.ts` and `node tools/neon/smoke.mjs --call-only --wait --compare-call --chromium`. Do not retry automatically. In the 16 new center trials one win was gained and two were lost after further requests. This exercise is a selected example from those trials.

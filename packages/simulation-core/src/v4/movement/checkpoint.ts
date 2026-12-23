@@ -46,23 +46,41 @@ export function compatibleTraffic(w: BattleSimulation, snap: SimSnapshot) {
     }
   }
   if (!w.scenario.mission?.traffic) return s === undefined;
+  return validTrafficState(w, snap);
+}
+
+/** In-memory replays can include an explicitly enabled experiment even on a
+ * legacy map. An external save still needs the setup's exact, declared rules
+ * in compatibleTraffic above. Both routes must validate the payload. */
+export function validTrafficState(w: BattleSimulation, snap: SimSnapshot) {
+  const s = snap.v4Movement;
+  const declared = !!w.scenario.mission?.traffic;
+  if (!s) return !declared && s === undefined;
+  const defaults = { ...DEFAULT_V4_MOVEMENT_CONFIG, enabled: true };
+  const cfg = s.config;
   if (
-    !s ||
-    s.lastTrafficTick !== (snap.tick || -1) ||
+    !keys(cfg, defaults) ||
+    cfg.enabled !== true ||
+    Object.entries(defaults).some(([key, expected]) => {
+      const actual = cfg[key as keyof typeof cfg];
+      if (declared) return actual !== expected;
+      if (typeof expected === 'boolean') return typeof actual !== 'boolean';
+      return typeof actual !== 'number' || !Number.isFinite(actual) || actual < 0;
+    }) ||
+    ![cfg.retreatArcs, cfg.maxYieldTicks, cfg.silentStallTicks, cfg.crossingCommitTicks].every(count)
+  )
+    return false;
+  if (
+    (declared
+      ? s.lastTrafficTick !== (snap.tick || -1)
+      : s.lastTrafficTick !== -1 && (!count(s.lastTrafficTick) || s.lastTrafficTick > snap.tick)) ||
     !record(s.queues) ||
     !record(s.yields) ||
     !record(s.stalls) ||
     !record(s.crossings)
   )
     return false;
-  const cfg = { ...DEFAULT_V4_MOVEMENT_CONFIG, enabled: true };
-  if (
-    !keys(s.config, cfg) ||
-    Object.entries(cfg).some(([k, v]) => s.config[k as keyof typeof cfg] !== v) ||
-    !keys(s.metrics, createV4MovementMetrics()) ||
-    !Object.values(s.metrics).every(count)
-  )
-    return false;
+  if (!keys(s.metrics, createV4MovementMetrics()) || !Object.values(s.metrics).every(count)) return false;
   const valid = (i: number) => count(i) && i < w.formations.length;
   const lane = (id: string) => w.terrain.crossings.some((c) => c.id === id);
   const past = (t: number) => count(t) && t <= snap.tick;
