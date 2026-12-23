@@ -2,6 +2,7 @@
  * casualties, prior sightings, commander memory, motion and guard progress.
  * Also play each published demonstration uninterrupted from portable JSON. */
 import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
 import { BattleSimulation, digestState } from '@battlelab/simulation-core';
 import {
   profileGame,
@@ -13,7 +14,7 @@ import {
 function tick(w: BattleSimulation, until = w.mission!.spec.seconds * 20) {
   while (w.tick < until && w.winnerArmyId < 0) w.step();
 }
-function detail(w: BattleSimulation) {
+export function detail(w: BattleSimulation) {
   const c = w.convoy!.current;
   const g = c.groups[w.scenario.formations.findIndex((f) => f.id === 'side0_rearguard')];
   assert.equal(c.phase, 'COMPLETE');
@@ -74,10 +75,12 @@ export function compare(grand: boolean, seed: number, replay: boolean) {
   });
   return { grand, seed, fork, prefix, replay, results };
 }
-const [mode = 'quick', start = '0', stop = '0'] = process.argv.slice(2);
-assert.ok(['quick', 'grand'].includes(mode));
-const grand = mode === 'grand';
-for (let n = Number(start); n <= Number(stop); n++) {
-  const seed = n === 0 ? (grand ? 80000001 : 80000000) : (grand ? 68702000 : 68701000) + n - 1;
-  console.log(JSON.stringify(compare(grand, seed, n === 0)));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [mode = 'quick', start = '0', stop = '0'] = process.argv.slice(2);
+  assert.ok(['quick', 'grand'].includes(mode));
+  const grand = mode === 'grand';
+  for (let n = Number(start); n <= Number(stop); n++) {
+    const seed = n === 0 ? (grand ? 80000001 : 80000000) : (grand ? 68702000 : 68701000) + n - 1;
+    console.log(JSON.stringify(compare(grand, seed, n === 0)));
+  }
 }

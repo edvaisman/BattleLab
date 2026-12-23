@@ -1,4 +1,4 @@
-import { isCrossingOrder, tracksFormationProgress, usesArmyOrder } from '@battlelab/scenario-schema';
+import { coverInstruction, isCoverOrder, isCrossingOrder, tracksFormationProgress, usesArmyOrder } from '@battlelab/scenario-schema';
 import { getActiveYield } from '../v4/movement/bridgeTraffic.js';
 import { selectV4Crossing } from '../v4/movement/routePlanner.js';
 import { detectSilentStall, evaluate18ArcRetreat } from '../v4/movement/safeRetreat.js';
@@ -39,7 +39,7 @@ import { record, type Company, type MissionState } from './state.js';
 import { observe, occupant, report } from './knowledge.js';
 import { request, review } from './schedule.js';
 import { exitBounds, inZone, plazaX, withdrawAt, wardNames } from './objective.js';
-import { beginBreakOrWithdraw, minRallyPeople, rallyEnabled, stepRally } from './rally.js';
+import { isRecoveringOrReforming, beginBreakOrWithdraw, minRallyPeople, rallyEnabled, stepRally } from './rally.js';
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 const distance = (f: Group, x: number, z: number) => distance2(x - f.centroidX, z - f.centroidZ);
@@ -367,6 +367,36 @@ function general(w: BattleSimulation, s: MissionState) {
   }
 }
 
+/** All route choices, including a standing order that just came due,
+ * go through normal acceptance, lock, coordination and path cleanup. */
+function deliver(w: BattleSimulation, m: Mission, s: MissionState, f: Group, order: Directive, tick: number) {
+  const g = s.groups[f.index];
+  const p = player(order, tick);
+  if (p) {
+    const destination = m.supply
+      ? SUPPLY_ORDERS.findIndex((o) => o === order)
+      : PLAZA_ORDERS.findIndex((o) => o === order);
+    if (f.aliveCount && !f.isRouting) post(w, s, f, destination);
+    if (m.kind === 'occupation' && destination >= 0) p.reason = 'Player selected ' + wardNames[destination];
+    issue(w, s, f, view(w, f, g, m), p, 'player');
+    if (m.traffic && isCrossingOrder(order) && g.since === w.tick && g.lock === 'join' && !f.isRouting) {
+      g.lock = order;
+      // A new route can replace an approach. Never pivot the rear
+      // files of a formation already passing through the water.
+      const r = f.movement;
+      if (!r.gateSide || Math.min(Math.abs(f.anchorZ - r.gateZ), Math.abs(f.centroidZ - r.gateZ)) >
+          w.terrain.riverHalfWidth + 6 + f.depth / 2) r.gateSide = r.gateHalf = 0;
+      r.trace = [];
+      r.traceTick = -1;
+    }
+  } else if (g.intent !== 'leave') {
+    g.lock = null;
+    g.until = w.tick;
+    record(s, w.tick, f.index, 'order', 'Local control restored');
+    request(s.queue, f.index, w.tick);
+  }
+}
+
 export function direct(w: BattleSimulation, m: Mission, s: MissionState, council: Council) {
   if (!s.command) general(w, s);
   // External commands are never coalesced. Apply every command before ordinary reviews.
@@ -374,30 +404,22 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     const cmd = m.orders[s.delivered++],
       f = w.formations.find((f) => f.id === cmd.group);
     if (!f) throw new Error('Missing group in accepted mission order');
-    const g = s.groups[f.index];
-    const p = player(cmd.order, cmd.tick);
-    if (p) {
-      const destination = m.supply
-        ? SUPPLY_ORDERS.findIndex((o) => o === cmd.order)
-        : PLAZA_ORDERS.findIndex((o) => o === cmd.order);
-      if (f.aliveCount && !f.isRouting) post(w, s, f, destination);
-      if (m.kind === 'occupation' && destination >= 0) p.reason = 'Player selected ' + wardNames[destination];
-      issue(w, s, f, view(w, f, g, m), p, 'player');
-      if (m.traffic && isCrossingOrder(cmd.order) && g.since === w.tick && g.lock === 'join' && !f.isRouting) {
-        g.lock = cmd.order;
-        // A new route can replace an approach. Never pivot the rear
-        // files of a formation already passing through the water.
-        const r = f.movement;
-        if (!r.gateSide || Math.min(Math.abs(f.anchorZ - r.gateZ), Math.abs(f.centroidZ - r.gateZ)) >
-            w.terrain.riverHalfWidth + 6 + f.depth / 2) r.gateSide = r.gateHalf = 0;
-        r.trace = [];
-        r.traceTick = -1;
+    if (!isCoverOrder(cmd.order)) deliver(w, m, s, f, cmd.order, cmd.tick);
+  }
+  // The signal is public at the end of the previous completed tick.
+  // A newer manual command cancels the plan. No retry after a refusal.
+  const signal = w.convoy?.current;
+  if (signal?.phase === 'WITHDRAW_EVAC' && w.tick === signal.phaseChangedTick + 1 && m.convoyMission) {
+    for (const id of m.convoyMission.rearGuardGroupIds) {
+      const order = coverInstruction(m, id, s.delivered, w.tick);
+      if (!order) continue;
+      const f = w.formations.find(unit => unit.id === id)!;
+      const g = s.groups[f.index];
+      if (g.lock || !f.aliveCount || f.isRouting || isRecoveringOrReforming(g)) {
+        record(s, w.tick, f.index, 'reject', 'Rear guard unavailable when cover ended');
+        continue;
       }
-    } else if (g.intent !== 'leave') {
-      g.lock = null;
-      g.until = w.tick;
-      record(s, w.tick, f.index, 'order', 'Local control restored');
-      request(s.queue, f.index, w.tick);
+      deliver(w, m, s, f, order, w.tick);
     }
   }
   stepRally(w, m, s);

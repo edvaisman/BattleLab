@@ -239,7 +239,7 @@ export class LiveMapController {
             x: z.x,
             z: z.z,
             radius: z.radius,
-            contested: z.inside[0] > 0 && z.inside[1] > 0,
+            contested: visibleSide === 'all' && z.inside[0] > 0 && z.inside[1] > 0,
             leader: z.leader,
           });
         });
@@ -257,9 +257,8 @@ export class LiveMapController {
     const groups: LiveMapGroupMarker[] = [];
     let hasRally = false;
     for (const f of sim.formations) {
+      if (visibleSide !== 'all' && f.armyId !== visibleSide) continue;
       if (f.aliveCount <= 0) continue;
-      const isOwn = visibleSide === 'all' || f.armyId === visibleSide;
-      if (!isOwn) continue;
 
       const g = m?.current.groups[f.index];
       const phase = g?.rally?.phase;
@@ -294,7 +293,8 @@ export class LiveMapController {
     legend.push({ symbol: '▱', label: 'Formation and facing' });
     if (sim.tick > 0) legend.push({ symbol: '┄', label: 'Next waypoint' });
     if (objectives.some((o) => o.contested)) legend.push({ symbol: '◌', label: 'Both sides present' });
-    if (this.viewFootprint) legend.push({ symbol: '⛶', label: 'Camera view at ground level' });
+    if (visibleSide !== 'all') legend.push({ symbol:'?', label:'Reported contact · the dotted circle grows as the report ages and expires after six seconds.' });
+    if (visibleSide === 'all' && this.viewFootprint) legend.push({ symbol: '⛶', label: 'Camera view at ground level' });
 
     return {
       tick: sim.tick,
@@ -302,7 +302,7 @@ export class LiveMapController {
       objectives,
       groups,
       legend,
-      viewFootprint: this.viewFootprint ? { ...this.viewFootprint } : null,
+      viewFootprint: visibleSide === 'all' && this.viewFootprint ? { ...this.viewFootprint } : null,
       selectedGroupIndex: groups.some((g) => g.index === this.selectedGroupIndex)
         ? this.selectedGroupIndex
         : null,

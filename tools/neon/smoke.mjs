@@ -47,6 +47,68 @@ async function run(browser, kind) {
     assert(await p.locator(sel).evaluate((el) => el.scrollWidth <= el.clientWidth + 2), 'Overflow in ' + sel);
   p.setDefaultTimeout(120000);
   try {
+    if (requested.has('--hq-only') || requested.has('--hq')) {
+      const local = requested.has('--local');
+      const suffix = local ? '&local' : '';
+      const view = '#live-map-lens',
+        groups = '#live-map-groups';
+      const verify = async (side) => {
+        await p.waitForFunction((s) => {
+          const box = document.querySelector('#live-map-lens');
+          const options = Array.from(document.querySelectorAll('#live-map-groups option'));
+          return (
+            box?.value === s &&
+            options.length === 5 &&
+            options.every((o) => o.textContent.startsWith(s === '0' ? '●' : '◆')) &&
+            document.querySelector('#live-map-readout').textContent.includes('friendly on map')
+          );
+        }, side);
+        await fits('#live-map-dialog');
+        await fits('#live-map-intel');
+      };
+      await p.goto(
+        base + '?mission=v4_convoy_live_150&seed=80000000&view=map&hq=0&group=side1_raider_west' + suffix,
+      );
+      await ready('#live-map-dialog[open] #live-map-intel:not([hidden])');
+      await verify('0');
+      assert.match(await p.textContent('#live-map-intel'), /No current sighting/);
+      assert.equal(await p.inputValue(groups), '0');
+      await shot('hq');
+      await p.selectOption(view, '1');
+      await verify('1');
+      assert(!(await p.isVisible('#live-map-convoy ol')));
+      assert(!(await p.isVisible('#live-map-convoy [data-fork]')));
+      assert.doesNotMatch(await p.textContent('#live-map-selected'), /Supply Column/);
+      await shot('hq-other');
+      await p.selectOption(view, 'all');
+      await p.waitForFunction(() => document.querySelectorAll('#live-map-groups option').length === 10);
+      assert(!(await p.isVisible('#live-map-intel')));
+      await p.selectOption(view, '0');
+      await verify('0');
+      await p.selectOption('#live-map-speed', '4');
+      await click('#live-map-play');
+      await p.waitForFunction(() => document.querySelector('#live-map-intel')?.dataset.present === 'true');
+      assert.match(await p.textContent('#live-map-intel'), /delivered/);
+      await click('#live-map-play');
+      await shot('hq-sighting');
+      assert.match(await p.textContent('#live-map-hq-orders'), /in reserve/);
+      await p.goto(base + '?mission=v4_supply_lines&seed=67110000&view=map&hq=1' + suffix);
+      await ready('#live-map-intel:not([hidden])');
+      assert.equal(await p.locator(groups + ' option').count(), 10);
+      await fits('#live-map-dialog');
+      await shot('hq-supplies');
+      await p.goto(base + '?mission=v3_contested_ridge&view=map&hq=1' + suffix);
+      await ready('#live-map-dialog[open]');
+      assert(!(await p.isVisible(view)));
+      assert(!(await p.isVisible('#live-map-intel')));
+      assert.deepEqual(errors, []);
+      console.log(
+        kind,
+        local ? 'Local' : 'Worker',
+        'HQ own units, no pending contact, both sides, delayed live report, army orders, observer and legacy map verified',
+      );
+      if (requested.has('--hq-only')) return;
+    }
     if (requested.has('--convoy') || requested.has('--convoy-only')) {
       const local = requested.has('--local');
       const path =
@@ -90,12 +152,40 @@ async function run(browser, kind) {
       await click('#live-map-play');
       await shot('convoy-east');
       await p.goto(
-        base + '?mission=v4_convoy_live_1500&view=map&seed=80000001&crossing=guard-east' + (local ? '&local' : ''),
+        base +
+          '?mission=v4_convoy_live_1500&view=map&seed=80000001&crossing=guard-east' +
+          (local ? '&local' : ''),
       );
       await ready('#live-map-convoy:not([hidden])');
       await fits('#live-map-river');
       await matching('East ford · due at 181.00s');
       await shot('grand-convoy');
+      const plan = base + '?mission=v4_convoy_live_1500&view=map&seed=68702000&hq=0' + (local ? '&local' : '');
+      await p.goto(plan + '&crossing=guard-hq');
+      await ready('#live-map-when:not([hidden])');
+      await p.selectOption('#live-map-when','covered');
+      await submit('cross-west');
+      await matching('After cover · West ford · plan arrives');
+      await click('#live-map-play');
+      await matching('Waiting for cover · West ford');
+      await click('#live-map-play');
+      await fits('#live-map-river');
+      await shot('guard-wait');
+      await submit('release');
+      await matching('Hand back · due');
+      await click('#live-map-play');
+      await matching('local control');
+      await click('#live-map-play');
+      await p.selectOption('#live-map-groups','0');
+      await p.waitForFunction(() => document.querySelector('#live-map-when').hidden &&
+        document.querySelector('#live-map-selected').textContent.includes('Supply Column 1'));
+      await p.goto(plan + '&crossing=signal-west');
+      await ready('#live-map-when:not([hidden])');
+      await matching('After cover · West ford · plan arrives at 2.05s');
+      assert.equal(await p.inputValue('#live-map-when'),'covered');
+      await click('#live-map-play');
+      await matching('Waiting for cover · West ford');
+      await click('#live-map-play');
       await p.goto(base + '?mission=v3_contested_ridge&view=map');
       await ready('#live-map-dialog[open]');
       assert(!(await p.isVisible('#live-map-river')));
@@ -104,7 +194,7 @@ async function run(browser, kind) {
       console.log(
         kind,
         local ? 'Local' : 'Worker',
-        'Convoy routes, timely delivery, hold, release, replay and legacy controls verified',
+        'Convoy routes, hold, release, after-cover orders, cancellation, replay and legacy controls verified',
       );
       if (requested.has('--convoy-only')) return;
     }

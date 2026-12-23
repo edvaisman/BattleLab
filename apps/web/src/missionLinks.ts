@@ -1,6 +1,7 @@
 import {
   createMission,
   setConvoyOpening,
+  originalTown,
   getPresetById,
   missionVariant,
   COMMAND_STYLES,
@@ -123,6 +124,13 @@ function readReference(url: URL, defaultMission: boolean): ScenarioV1 | undefine
   if (profileBoards.some(b=>b.id===id)) {
     const seed=q.has('seed') ? Number(q.get('seed')) : undefined;
     if(seed!==undefined&&(!Number.isSafeInteger(seed)||seed<0||seed>2147483647)) throw new Error('Invalid seed');
+    const town = originalTown(id,seed);
+    if (q.get('layout') === 'town-v2' && !town) throw Error('Town deployment requires Compact Town');
+    if (town && q.get('layout') !== 'town-v2') {
+      const original = validateScenario(town);
+      if (!original.ok || !original.value) throw Error('Invalid original deployment');
+      return original.value;
+    }
     return profileGame(id,seed);
   }
   if (!isMissionId(id) && id !== 'siege_10k') {
@@ -250,9 +258,14 @@ export function presetLink(base: string, s: ScenarioV1) {
     root.searchParams.set('mission',s.id);
     root.searchParams.set('seed',String(s.seed));
     if(modes)root.searchParams.set('generals',modes.join('.'));
+    if (s.id==='v4_compact_town' || s.id==='v4_compact_town_assault') {
+      root.searchParams.set('layout','town-v2');
+      if(matches())return root.href;
+      root.searchParams.delete('layout');
+    }
     if(s.mission?.convoyMission && s.mission.orders.length){
       // A compact link is safe only if it reproduces the entire order tape.
-      const candidates = s.id==='v4_convoy_live_1500' ? ['guard-hq','guard-east','guard-west'] : ['bridge','east'];
+      const candidates = s.id==='v4_convoy_live_1500' ? ['guard-hq','guard-east','guard-west','signal-east','signal-west','signal-bridge'] : ['bridge','east'];
       for(const opening of candidates){
         root.searchParams.set('crossing',opening);
         if(matches())return root.href;

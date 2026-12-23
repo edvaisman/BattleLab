@@ -24,6 +24,9 @@ describe('The Last Crossing | player and replay contract', () => {
       [standard, 'guard-hq', 5],
       [standard, 'guard-west', 6],
       [standard, 'guard-east', 6],
+      [standard, 'signal-east', 6],
+      [standard, 'signal-west', 6],
+      [standard, 'signal-bridge', 6],
     ] as const) {
       const play = (await readLaunch(new URL(base + mission + '&view=map&crossing=' + opening)))!;
       expect(play.mission!.orders).toHaveLength(n);
@@ -43,6 +46,7 @@ describe('The Last Crossing | player and replay contract', () => {
     }
     for (const path of [
       brief + '&crossing=guard-west',
+      brief + '&crossing=signal-east',
       standard + '&crossing=east',
       '?mission=v4_supply_lines&crossing=east',
     ])

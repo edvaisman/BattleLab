@@ -2,6 +2,8 @@ import { storageKey } from '../storageKey.js';
 import {
   DIRECTIVES,
   CROSSING_ORDERS,
+  COVER_ORDERS,
+  isCoverOrder,
   PLAZA_ORDERS,
   SUPPLY_ORDERS,
   parseScenarioJson,
@@ -176,6 +178,7 @@ export class MatchContinuityAdapter {
     const legalDirectives: Directive[] = ['join', 'hold', 'return', 'leave', 'release'];
     const directiveReasons: Partial<Record<Directive, string>> = {};
     if (m.traffic) legalDirectives.push(...CROSSING_ORDERS);
+    if (m.traffic && m.convoyMission) legalDirectives.push(...COVER_ORDERS);
     if (m.supply) legalDirectives.push(...SUPPLY_ORDERS);
     for (const p of PLAZA_ORDERS) {
       if (supportsZones) legalDirectives.push(p);
@@ -230,6 +233,11 @@ export class MatchContinuityAdapter {
     if (f.isRouting) return 'Group is retreating or withdrawn';
     const mission = sim.mission!;
     if (mission.current.groups[f.index].rally?.phase === 'reforming') return 'Re-forming ranks';
+    if (isCoverOrder(order)) {
+      if (!sim.convoy?.config.rearGuardGroupIds.includes(groupId)) return 'Only the rear guard can wait for cover';
+      if (sim.convoy.current.phase === 'WITHDRAW_EVAC') return 'Cover complete. Choose a route now.';
+      if (mission.current.groups[f.index].lock) return 'Hand back command before setting a plan';
+    }
     const review = sim.tick < last;
     const orders = mission.spec.orders;
     if ((review ? mission.current.delivered : orders.length) >= 512) return 'Replay limit reached';
@@ -238,6 +246,7 @@ export class MatchContinuityAdapter {
         const pending = orders[i];
         if (pending.tick !== sim.tick + 1 || pending.group !== groupId) continue;
         if (pending.order === 'leave') return 'Withdrawal already ordered';
+        if (isCoverOrder(order) && !isCoverOrder(pending.order)) return 'Immediate command pending';
         if (pending.order === order) return 'Duplicate order already queued for tick ' + (sim.tick + 1);
         break;
       }

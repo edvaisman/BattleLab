@@ -87,6 +87,8 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     // Assign adjacent seat pairs together. No arm is tied to a worker.
     if (((i >> 1) + Math.floor(i / 12)) % stride !== start % stride) continue;
     const job = jobs[i];
+    // A layout correction can be replayed on just the affected field.
+    if(process.argv[6] && job.board!==process.argv[6])continue;
     const { p95ms, ...result } = playTrial({ ...job, council: models[job.candidate] });
     console.log(JSON.stringify({ i, ...result }));
   }

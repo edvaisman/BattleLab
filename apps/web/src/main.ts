@@ -128,8 +128,9 @@ class BattleLabApp {
     }
   }
 
-  openLiveMap(groupId: string | null) {
+  openLiveMap(groupId: string | null, perspective?: string | null) {
     if (!this.sim.mission || this.minimap.liveMap.isExpanded) return;
+    if (perspective === '0' || perspective === '1') this.minimap.hq.request(perspective === '0' ? 0 : 1);
     const scriptedGuard = this.sim.scenario.id === 'v4_convoy_live_1500' &&
       this.sim.mission.spec.orders.filter(o=>o.tick===41).length>=5;
     const chosen = groupId ?? (scriptedGuard
@@ -281,7 +282,7 @@ class BattleLabApp {
   private graphicsLost = false;
   private selectedFormationIndex = 0;
   private readonly riverOrders = new RiverOrders(
-    this.driver, () => this.sim, () => this.selectedFormationIndex, () => this.command.controller.controlledSide,
+    this.driver, () => this.sim, () => this.selectedFormationIndex, () => this.command.controller.controlledSide ?? this.minimap.hq.side,
   );
   private inspectedAgentId = -1;
   private victoryShown = false;
@@ -1706,9 +1707,10 @@ class BattleLabApp {
             ' · ' + supply.rate.map(r => r / 20).join(' / ') + ' pts/s'
           : points ? ' · Control ' + controlPoints(points).join('–') : '';
         el('live-map-readout').textContent = formatTime(this.sim.time) + tally + ' · ' +
-          this.minimap.drawnPeople.toLocaleString() + ' on map';
+          this.minimap.drawnPeople.toLocaleString() + (this.minimap.hq.side === null ? ' on map' : ' friendly on map');
         const orders = el('live-map-orders');
-        const status = this.panel.mapOrders(this.selectedFormationIndex);
+        const lens = this.minimap.hq.side;
+        const status = lens === null ? this.panel.mapOrders(this.selectedFormationIndex) : '';
         orders.hidden = !status;
         if (orders.textContent !== status) orders.textContent = status;
       }
@@ -1769,7 +1771,7 @@ async function launch() {
     const app = new BattleLabApp(start, warning);
     if (showSetup) app.openSetup();
     else if (!warning && url.searchParams.get('view') === 'map')
-      app.openLiveMap(url.searchParams.get('group'));
+      app.openLiveMap(url.searchParams.get('group'), url.searchParams.get('hq'));
   } catch (error) {
     console.error('BattleLab initialization failed', error);
     const message = document.createElement('section');

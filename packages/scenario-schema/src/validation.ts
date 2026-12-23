@@ -10,7 +10,7 @@ import {
 import { isCapability, capabilityCheck, compatibleRevision, type Capability } from './capabilities.js';
 import { validConvoy } from './v4/convoyValidation.js';
 import { canAccumulate } from './missions.js';
-import { isCrossingOrder, DIRECTIVES, GENERAL_MODES, FIELD_RULES, isNeon, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
+import { isCoverOrder, isCrossingOrder, DIRECTIVES, GENERAL_MODES, FIELD_RULES, isNeon, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
 import type {
   ArmyConfig,
   Commanders,
@@ -689,6 +689,9 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         mission.convoyMission = structuredClone(m.convoyMission);
       } else errors.push('Invalid convoy, roster, corridor or deadline');
     }
+    if (orders.some(o => isCoverOrder(o.order) &&
+        (!mission.traffic || !mission.convoyMission?.rearGuardGroupIds.includes(o.group))))
+      errors.push('An after-cover route needs an assigned convoy rear guard');
     if (!mission.traffic && orders.some(o => isCrossingOrder(o.order)))
       errors.push('Crossing orders require a river traffic mission');
     if (m.traffic !== undefined && (m.traffic !== 'columns-v1' || mission.engine !== 'command-v1' ||

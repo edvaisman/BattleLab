@@ -40,7 +40,7 @@ const methods = {
   cover: 'Cover',
   rest: 'Rebuild',
 };
-const duties = {
+export const duties = {
   continue: 'Keep current task',
   deploy: 'Deploy reserves',
   press: 'Advance',
@@ -49,7 +49,7 @@ const duties = {
   regroup: 'Regroup',
   search: 'Search',
 };
-const tactics = {
+export const tactics = {
   continue: 'Maintain orders',
   deploy: 'Position arrivals',
   near: 'Hold the near edge',

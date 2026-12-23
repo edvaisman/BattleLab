@@ -328,12 +328,41 @@ export const CROSSINGS = {
 export function isCrossingOrder(order:unknown): order is CrossingOrder {
   return typeof order==='string' && Object.hasOwn(CROSSINGS,order);
 }
-export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS, ...CROSSING_ORDERS] as const;
+/** Record a standing instruction on the dated player tape. It never
+ * functions as an active formation lock until the signal actually arrives. */
+export const COVER_ORDERS = ['after-cover-west','after-cover-bridge','after-cover-east'] as const;
+export type CoverOrder = (typeof COVER_ORDERS)[number];
+export const COVER_ROUTE = {
+  'after-cover-west': 'cross-west',
+  'after-cover-bridge': 'cross-bridge',
+  'after-cover-east': 'cross-east',
+} as const satisfies Record<CoverOrder,CrossingOrder>;
+export const AFTER_COVER = {
+  'cross-west':'after-cover-west',
+  'cross-bridge':'after-cover-bridge',
+  'cross-east':'after-cover-east',
+} as const satisfies Record<CrossingOrder,CoverOrder>;
+export function isCoverOrder(order:unknown): order is CoverOrder {
+  return typeof order==='string' && Object.hasOwn(COVER_ROUTE,order);
+}
+export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS, ...CROSSING_ORDERS, ...COVER_ORDERS] as const;
 export type Directive = (typeof DIRECTIVES)[number];
 export interface RecordedDirective {
   tick: number;
   group: string;
   order: Directive;
+}
+/** Only the latest delivered instruction for this guard can fire.
+ * Never inspect future orders, including future edits in a replay.
+ * A normal command on the signal tick takes priority. */
+export function coverInstruction(m: Mission, group:string, delivered:number, throughTick:number) {
+  if (!m.traffic || !m.convoyMission?.rearGuardGroupIds.includes(group)) return;
+  for (let i=Math.min(delivered,m.orders.length)-1; i>=0; --i) {
+    const o=m.orders[i];
+    if (o.tick>throughTick || o.group!==group) continue;
+    if (isCoverOrder(o.order)) return COVER_ROUTE[o.order];
+    return;
+  }
 }
 /** Optional rules revision. Absence always means the released V2.1 game. */
 export interface Mission {

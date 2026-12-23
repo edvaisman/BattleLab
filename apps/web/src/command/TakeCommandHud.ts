@@ -1,5 +1,5 @@
 import { chainLabel, sectorName, planSummary } from './commandTree.js';
-import { CROSSINGS, isCrossingOrder, PLAZA_ORDERS, SUPPLY_ORDERS, SUPPLY_POSTS, type Directive, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { CROSSINGS, COVER_ROUTE, isCoverOrder, isCrossingOrder, PLAZA_ORDERS, SUPPLY_ORDERS, SUPPLY_POSTS, type Directive, type ScenarioV1 } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 import type { BatchMember, CommandNotice } from '../playback.js';
 import type { ContinuityUiState } from '../continuity/index.js';
@@ -33,6 +33,7 @@ const modes: PlayControlMode[] = ['watch', 'play-0', 'play-1'];
 const sideMode = (side?: number | null) => modes[side == null ? 0 : side + 1];
 const orderName = (code: Directive, town: boolean) => {
   if (code in labels) return labels[code as keyof typeof labels];
+  if (isCoverOrder(code)) return 'After cover · ' + CROSSINGS[COVER_ROUTE[code]].label;
   if (isCrossingOrder(code)) return 'Cross via ' + CROSSINGS[code].label;
   const post = SUPPLY_ORDERS.findIndex(o => o === code);
   if (post >= 0) return 'To ' + SUPPLY_POSTS[post].name;

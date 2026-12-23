@@ -1,6 +1,12 @@
 import { expect, it } from 'vitest';
 import { BattleSimulation, SeededRng, SpawnRoll } from '@battlelab/simulation-core';
-import { createMission, UNIT_CATALOG, usesArmyOrder, validateScenario } from '@battlelab/scenario-schema';
+import {
+  createMission,
+  profileGame,
+  UNIT_CATALOG,
+  usesArmyOrder,
+  validateScenario,
+} from '@battlelab/scenario-schema';
 import { boards, catalog, currentRulesCopy, loadGame, newGame } from '../apps/web/src/battleSetup.js';
 import { extraGame } from '../apps/web/src/extraGames.js';
 import { presetLink, readLaunch } from '../apps/web/src/missionLinks.js';
@@ -28,8 +34,11 @@ it('starts the same game from the map or its shortcut and leaves old deployments
 });
 
 it('places every fresh catalog member at the intended spot, clear of obstacles and neighbors', () => {
-  for (const { id } of catalog) {
-    const game = loadGame(id)!;
+  const games = catalog.map(({ id }) => loadGame(id)!);
+  for (const id of ['v4_compact_town', 'v4_compact_town_assault'])
+    for (const seed of [1, 73000000, 73000001, 2147483647]) games.push(profileGame(id, seed)!);
+  for (const game of games) {
+    const id = game.id + ' @ ' + game.seed;
     if (!game.mission) continue;
     const w = new BattleSimulation(game, false),
       rng = new SeededRng(game.seed),

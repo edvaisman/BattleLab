@@ -123,6 +123,7 @@ function buildTheaterScenario(
   seed: number,
   mode: V4TheaterVariantMode,
   overrides?: Partial<{
+    originalTown: true;
     terrainSeed: number;
     hillHeight: number;
     forestDensity: number;
@@ -170,6 +171,15 @@ function buildTheaterScenario(
 
   const baseRoster = base.formations;
   const formations = isFair ? baseRoster : shiftAsymmetricAttackDefense(baseRoster, theaterId);
+  if (theaterId === 'v4_compact_town' && !overrides?.originalTown) {
+    // The last block ends at |z|=105. A full shield wall projects
+    // past its anchor by over 7 m including the seeded placement offset.
+    // Slide both armies as complete formations and retain the defender's
+    // lead in the assault layout. The reserve and archers keep their gaps.
+    const front = Math.min(...formations.map(f=>Math.abs(f.z)));
+    const setback = Math.max(0, 105 + 10 - front);
+    for (const f of formations) f.z += Math.sign(f.z) * setback;
+  }
   const seconds = overrides?.seconds ?? meta.defaultSeconds;
   const radius = overrides?.radius ?? meta.defaultRadius;
   const terrainSeed =
@@ -235,6 +245,14 @@ export function compactTown(seed = 73_000_000): ScenarioV1 {
 /** Theater 3: Compact Town Breakthrough Attack/Defense (intentional asymmetric variant). */
 export function compactTownAssault(seed = 73_000_000): ScenarioV1 {
   return buildTheaterScenario('v4_compact_town', seed, 'attack_defense_asymmetric');
+}
+
+/** Untagged links from the first preview pin the original deployment.
+ * Saved scenarios keep their own placements and bypass this constructor. */
+export function originalTown(id:string, seed=73_000_000) {
+  if(id!=='v4_compact_town' && id!=='v4_compact_town_assault')return;
+  return buildTheaterScenario('v4_compact_town',seed,
+    id==='v4_compact_town'?'fair_rot180':'attack_defense_asymmetric',{originalTown:true});
 }
 
 /**

@@ -1,4 +1,4 @@
-import { isCrossingOrder } from '@battlelab/scenario-schema';
+import { coverInstruction, isCoverOrder, isCrossingOrder } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../../BattleSimulation.js';
 import type { SimSnapshot } from '../../types.js';
 import { DEFAULT_V4_MOVEMENT_CONFIG, createV4MovementMetrics } from './types.js';
@@ -22,19 +22,25 @@ export function compatibleTraffic(w: BattleSimulation, snap: SimSnapshot) {
     const groups = snap.mission.groups;
     if (!Array.isArray(groups) || groups.length !== w.formations.length) return false;
     for (const [i, g] of groups.entries()) {
-      if (!g) return false;
+      if (!g || isCoverOrder(g.lock)) return false;
       if (!isCrossingOrder(g.lock)) continue;
+      const afterCover =
+        spec &&
+        snap.convoy?.phase === 'WITHDRAW_EVAC' &&
+        g.since === snap.convoy.phaseChangedTick + 1 &&
+        coverInstruction(spec, w.formations[i].id, snap.mission.delivered, g.since) === g.lock;
       if (
         !spec?.traffic ||
         g.intent !== 'join' ||
         g.since > snap.tick ||
-        !spec.orders.some(
-          (o, j) =>
-            j < snap.mission!.delivered &&
-            o.tick === g.since &&
-            o.group === w.formations[i].id &&
-            o.order === g.lock,
-        )
+        (!afterCover &&
+          !spec.orders.some(
+            (o, j) =>
+              j < snap.mission!.delivered &&
+              o.tick === g.since &&
+              o.group === w.formations[i].id &&
+              o.order === g.lock,
+          ))
       )
         return false;
     }

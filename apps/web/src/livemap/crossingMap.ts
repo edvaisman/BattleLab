@@ -51,7 +51,15 @@ export function crossingMap(
     line(-t.halfW, exit, t.halfW, exit, '#8df3c4', true);
     line(lo, c.zMin, hi, c.zMin, '#ffe396');
     tag(Math.max(-t.halfW + 20, (12 - X(0)) / scale), exit, 'Exit ↑', '#adf3d5', 'left');
-    tag(hi - 6 / scale, c.zMax + 13 / scale, 'Rear guard', '#ffdf90', 'right');
+    const spaceRight = ctx.canvas.clientWidth - X(hi);
+    const outside = spaceRight > 88;
+    tag(
+      hi + (outside ? 9 : -6) / scale,
+      c.zMax + Math.min(31, 13 / scale),
+      'Rear guard',
+      '#ffdf90',
+      outside ? 'left' : 'right',
+    );
   }
   for (const lane of t.crossings) {
     const name = lane.isBridge ? 'Bridge' : lane.x < 0 ? 'West ford' : 'East ford';

@@ -84,6 +84,11 @@
     "sha256": "870d9f5beb3a059e9d450c577b25d56c788af5a5055cca5a25ef87d10ca1715a",
     "bytes": 27882
   },
+  "18-neon-v4-s2-lane9-counterplay-lab-6a4031a": {
+    "archive": "18-neon-v4-s2-lane9-counterplay-lab-6a4031a.zip",
+    "sha256": "2765c8e1ade1048653314e1e1b930a674a136b4e477adc625af17b4f56643e84",
+    "bytes": 41906
+  },
   "19-neon-v4-s2-lane11-large-model-league-6a4031a": {
     "archive": "19-neon-v4-s2-lane11-large-model-league-6a4031a.zip",
     "sha256": "4a08e5c79237aece2ad609c848c4d04593c0b7a965a642e9d5f4960b85342234",
@@ -98,6 +103,16 @@
     "archive": "21-neon-v4-s2-lane13-red-team-speed-6a4031a.zip",
     "sha256": "4a1e01c04c67d7f047ef1394922315c48e94a8bae15ffabda74e22a7f45363fb",
     "bytes": 23291
+  },
+  "22-neon-v4-s2-lane2-movement-engineers-6a4031a": {
+    "archive": "22-neon-v4-s2-lane2-movement-engineers-6a4031a.zip",
+    "sha256": "0f2fe9018a9a08dfc795502059c1f687ed4571a6306992fdce356a0afc0203e2",
+    "bytes": 23312
+  },
+  "23-neon-v4-s2-lane3-mission-command-6a4031a": {
+    "archive": "23-neon-v4-s2-lane3-mission-command-6a4031a.zip",
+    "sha256": "bdec110798d364f64ccabee917671168233b9eb4a46d9739fb5169b98f31a5d8",
+    "bytes": 27179
   },
   "24-neon-v4-s2-lane4-combat-supplies-morale-6a4031a": {
     "archive": "24-neon-v4-s2-lane4-combat-supplies-morale-6a4031a.zip",

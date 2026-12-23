@@ -677,7 +677,7 @@ export function setConvoyOpening(game: ScenarioV1, challenge: string) {
     });
   } else if (
     game.id === 'v4_convoy_live_1500' &&
-    (challenge === 'guard-west' || challenge === 'guard-east' || challenge === 'guard-hq')
+    ['guard-west','guard-east','guard-hq','signal-east','signal-west','signal-bridge'].includes(challenge)
   ) {
     // A recorded intervention in the normal queue. Every player order can
     // still fail, and neither AI controller gets to inspect the future.
@@ -686,7 +686,14 @@ export function setConvoyOpening(game: ScenarioV1, challenge: string) {
       const east = group === ids[2] || group === 'side0_escort_cav';
       orders.push({ tick: 41, group, order: east ? 'cross-east' : 'cross-west' });
     }
-    if (challenge !== 'guard-hq')
+    if (challenge.startsWith('signal-'))
+      orders.push({
+        tick: 41,
+        group: game.mission.convoyMission.rearGuardGroupIds[0],
+        order: challenge === 'signal-east' ? 'after-cover-east'
+          : challenge === 'signal-west' ? 'after-cover-west' : 'after-cover-bridge',
+      });
+    else if (challenge !== 'guard-hq')
       orders.push({
         tick: 3620,
         group: 'side0_rearguard',

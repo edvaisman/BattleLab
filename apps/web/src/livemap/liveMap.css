@@ -269,6 +269,7 @@
 #live-map-convoy summary {display:flex;align-items:center;cursor:pointer;color:#eed3a0;}
 #live-map-convoy summary:before {content:'＋'; margin-right:4px;}
 #live-map-convoy details[open] summary:before {content:'−';}
+#live-map-dialog #live-map-when { margin-top:6px; color:#ffe2a5; background:#293238; border:1px solid #9e875b; border-radius:5px; }
 #live-map-river button {font-size:13px;line-height:1.18; padding-inline:4px;}
 #live-map-river button:last-child {grid-column:span 2;}
 #live-map-river button:disabled {opacity:.55;}
@@ -281,4 +282,35 @@
   #live-map-convoy { padding: 8px 9px 1px; margin-bottom: 7px; }
   #live-map-convoy ol { margin: 5px 0; }
   #live-map-convoy p { margin: 4px 0 6px; }
+}
+
+#live-map-dialog #live-map-lens {
+  width: auto;
+  max-width: min(34vw, 215px);
+  min-width: 119px;
+  flex-shrink: 0;
+  margin-left: auto;
+  border: 1px solid #607280;
+  border-radius: 6px;
+  color: #e6f2fa;
+  background-color: #1c2830;
+}
+#live-map-intel {
+  grid-column: 1 / -1;
+  border-left: 3px solid #667982;
+  font-size: 13px;
+  background: #202c33;
+  padding: 8px;
+  color: #d0d9d9;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+#live-map-intel[data-present="true"] { border-color:#ffcf74;color:#fff0cd; }
+#live-map-dialog #live-map-hq-orders {white-space:pre-line; padding:7px 9px; color:#dfebea; background:#263239; border-radius:5px; }
+#live-map-dialog [hidden], #live-map-convoy ol[hidden] { display:none; }
+@media (max-width:620px) {
+  #live-map-dialog #live-map-lens {font-size:14px;padding-inline:5px;min-width:114px;}
+  #live-map-dialog:has(#live-map-lens:not([hidden])) .live-map-clock { gap:5px; }
+  #live-map-dialog:has(#live-map-lens:not([hidden])) #live-map-sides { font-size:12px; }
+  #live-map-dialog:has(#live-map-intel:not([hidden])) #live-map-stage { height:min(77vw, calc(95dvh - 580px)); }
 }

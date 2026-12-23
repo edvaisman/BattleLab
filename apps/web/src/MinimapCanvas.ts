@@ -1,3 +1,4 @@
+import { Headquarters, drawReport } from './livemap/headquarters.js';
 import { crossingMap } from './livemap/crossingMap.js';
 import { SUPPLY_PHASES, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
@@ -30,6 +31,7 @@ export class MinimapCanvas {
   private readonly matrix = new Matrix4();
   private lastSim: BattleSimulation | null = null;
   private wide = false;
+  readonly hq = new Headquarters();
   private readonly span = document.getElementById('live-map-span');
   private zoom(sim:BattleSimulation) {
     return !this.wide && sim.convoy && this.liveMap.isExpanded ? Math.min(1.78,sim.terrain.width/432) : 1;
@@ -38,7 +40,7 @@ export class MinimapCanvas {
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
-    hooks: LiveMapHooks,
+    private readonly hooks: LiveMapHooks,
   ) {
     this.ctx = canvas.getContext('2d')!;
     this.liveMap = new LiveMapController({
@@ -72,7 +74,7 @@ export class MinimapCanvas {
         const { wx, wz } = createLiveMapProjection(width, depth, vp).screenToWorld(x, y);
         if (Math.abs(wx) <= width / 2 && Math.abs(wz) <= depth / 2) hooks.onJumpCamera?.(wx, wz);
       } else if (release) {
-        const out = this.liveMap.tapAtScreen(sim, vp, x, y, 'all', this.liveMap.isExpanded ? 16 : 8);
+        const out = this.liveMap.tapAtScreen(sim, vp, x, y, this.liveMap.isExpanded ? this.hq.side ?? 'all' : 'all', this.liveMap.isExpanded ? 16 : 8);
         this.overlay.announce(out.group, out.stackSize);
       }
     };
@@ -100,6 +102,7 @@ export class MinimapCanvas {
 
   bakeTerrain(sim: BattleSimulation): void {
     this.lastSim = sim;
+    this.hq.reset(sim);
     this.liveMap.resetViewState();
     document.getElementById('live-map-notice')!.textContent = '';
     this.drag = undefined;
@@ -182,9 +185,16 @@ export class MinimapCanvas {
       Z = (z: number) => offsetY + z * s;
     this.matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     const level = t.getHeight(0, 0);
+    const side = this.hq.update(sim, liveMap.isExpanded, controlled);
+    const permitted = this.hq.select(sim, selected);
+    if (selected !== permitted) {
+      selected = permitted;
+      if (selected >= 0) this.hooks.onSelectGroup?.(selected);
+    }
+    const report = this.hq.read(sim, selected);
     liveMap.syncSelection(selected, following);
-    liveMap.setViewFootprint(groundView(this.matrix.elements, t.halfW, t.halfD, level));
-    const snap = liveMap.buildSnapshot(sim, 'all', controlled);
+    liveMap.setViewFootprint(side === null ? groundView(this.matrix.elements, t.halfW, t.halfD, level) : null);
+    const snap = liveMap.buildSnapshot(sim, side ?? 'all', controlled);
     const large = snap.expanded;
     if (this.terrain) {
       // putImageData addresses backing pixels and ignores the CSS transform.
@@ -269,6 +279,7 @@ export class MinimapCanvas {
     for (let i = 0; i < sim.agentCount; i += stride) {
       const id = sim.identityPacked[i],
         life = unpackLifecycle(id);
+      if (side !== null && unpackArmyId(id) !== side) continue;
       if (life > LifecycleState.ROUTING || sim.mission?.carried[i]) continue;
       c.fillStyle = life === LifecycleState.ROUTING ? '#f0c869' : colors[unpackArmyId(id)];
       const x = X(sim.kinematicsA[i * 4]), y = Z(sim.kinematicsA[i * 4 + 1]);
@@ -382,6 +393,7 @@ export class MinimapCanvas {
       }
       c.restore();
     }
+    if (report) drawReport(c, report, X(report.x), Z(report.z), s);
     c.restore();
     if (large) this.overlay.render(snap);
   }
