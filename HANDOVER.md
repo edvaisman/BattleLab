@@ -1,5 +1,9 @@
 # BattleLab handover
 
+### 23 December · A repeat can matter even after 25 seconds
+
+[4,096 endings](benchmarks/v3/chain/field-credit/timing/repeat/README.md) reproduced the planned controls on the update-100 decision pair. On Four Bells, skipping the first repeat of Press gained 11 wins in 512 starts. The 95% interval crossed zero. The net result was +16 against scripted play and −5 against the current neural rival. Two opposite outcomes without new dispatches suggest measuring whether the existing objective position is productive before changing the plan. Keep the released policies unchanged.
+
 ### 23 December · Separate policy sizes and clocks
 
 [The repeated study](benchmarks/v3/chain/field-credit/scale-study/README.md) uses the actual two-level game learner with the three widths from Neon's imitation work. The initial clock controls matched across 48 games. The previous rollout matched the study's small adapter on eight separate games. All four scheduled arms have now passed their first update in block zero. The five full blocks, independent index pin, held-out native and shared-General games and unseen layouts remain outstanding. Keep weights and the width adapter out of the browser.

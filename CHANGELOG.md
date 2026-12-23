@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+* Published the [one-order timing comparison](benchmarks/v3/chain/field-credit/timing/repeat/README.md) with logs for all 1,024 starts, 48 exact duplicates and 12 original-choice controls.
+
 * Added the offline [two-level size experiment](benchmarks/v3/chain/field-credit/scale-study/README.md), including independent memory per command, checked restart, replay controls and paired comparisons across training starts and battle worlds.
 
 * Fixed the [comparison of three recurrent policy sizes](benchmarks/v3/chain/field-credit/scale-study/plan.md) before training both levels in self-play. Each map receives both forced and free openings.
