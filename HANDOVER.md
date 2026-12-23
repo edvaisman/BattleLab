@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Memory and the response · 23 December 2026
+
+[Full 60-review audit](benchmarks/v3/titan-trial/neon-field/memory-results.md) of both transfer paths. Fifteen actual choices depended on prior input. Changing just that one index improved three endings and worsened one. The four results involve commanders, including a 96 cm change to an archer post. #157 lets the owner test both directions on the same opening. Retain real recurrent updates and both types of outcome.
+
 ## Formation observer correction · 23 December 2026
 
 On [two controlled reproductions](benchmarks/v3/titan-trial/cooperation/observer.md), a support position computed by Neon's offline measurement tool changed the outcome. Isolate the full observer before interpreting any local-policy benefit. A second run matches the observer-disabled controls in both cases. This code operates in a separate build. No experimental local model was installed in the browser.

@@ -90,6 +90,7 @@ export function play(
   branch: 'transfer' | 'no-transfer' | 'stock',
   audit?: Consult,
   redirect?: Redirect,
+  observe?: (args: Parameters<Council['pick']>) => void,
 ) {
   const { map, seat, seed, rival } = job;
   const setup = loadGame(map);
@@ -106,6 +107,8 @@ export function play(
     pick(...args) {
       const [b] = args;
       assert(b.v.vision === 'fair-reports' && b.fieldRevision === FIELD_RULES);
+      // Diagnostic history stays detached from the game.
+      if (observe && b.v.side === seat) observe(structuredClone(args));
       if (at.choice && b.v.tick > at.choice.tick) {
         audit?.(b, w.mission!.current.generalDecision!.sides[b.v.side].chain);
         if (redirect) {

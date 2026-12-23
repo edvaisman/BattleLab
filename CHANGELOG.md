@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Replayed every prior input length on 97 neural choices and tested 15 changed orders through official endings. Includes playable links for both directions and separate casualty and withdrawal counts.
+
 - Reproduced a winner change caused by the experimental formation observer. Isolated its speculative movement and support decisions and added paired regression tests.
 
 - Follow the [orders behind a late attack](benchmarks/v3/titan-trial/maneuver.md). Compare Gemini Neon's [larger neural teams](benchmarks/v3/titan-trial/scale/README.md), with and without memory, to the deployed General and commanders in complete offline games.
