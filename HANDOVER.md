@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Follow the archers on the Ridge · 23 December 2026
+
+[Play the paired examples](benchmarks/v3/standing-orders/archers/examples.md). A post shift of 96 cm changes a real supporting position behind the Left Spears on Ridge and has no visible effect in a Valley example without a partner. The example checks match the decision receipts in #151. The new field trials record first movement legs, anchors, firing, people, orders, control and endings. The owner site remains at e5638ee.
+
 ## A 96 cm archer order · 23 December 2026
 
 [Prospective test](benchmarks/v3/standing-orders/archers/plan.md) of small legal changes to a foot archer assignment across 128 fresh starts. The prior Ridge and Valley examples are separate. This work leaves the private playtest at e5638ee.

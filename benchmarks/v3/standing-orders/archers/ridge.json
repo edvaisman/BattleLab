@@ -1,0 +1,1089 @@
+{
+  "job": {
+    "setup": {
+      "field": "v3_contested_ridge",
+      "seed": 19000002,
+      "side": 0,
+      "rival": "daring-v1",
+      "start": 920
+    },
+    "exact": {
+      "tick": 1720,
+      "slot": 0
+    },
+    "control": true
+  },
+  "eligible": true,
+  "control": {
+    "native": "41b0661dc1c05767",
+    "desk": "9df96af558fa79a0",
+    "fingerprints": [
+      "9b78151d1ad89335",
+      "command-rules-1"
+    ]
+  },
+  "duplicate": true,
+  "choice": {
+    "near": 0,
+    "spread": 1,
+    "unit": 3,
+    "partner": 0,
+    "post": 0,
+    "z": 48.64,
+    "x": [
+      -32.53333333333334,
+      -33.49333333333334
+    ],
+    "current": "near",
+    "tick": 1720,
+    "slot": 0,
+    "prior": "73b82a0b337f8609",
+    "normal": 0,
+    "duty": "protect",
+    "memory": 1,
+    "after": "9fa677142c0e53bd",
+    "labels": [
+      "near",
+      "spread"
+    ]
+  },
+  "near": {
+    "prefix": "84cae01129f270dd",
+    "origin": {
+      "tick": 1719,
+      "position": [
+        -33.4393,
+        37.5917
+      ],
+      "anchor": [
+        -33.4935,
+        37.4595
+      ],
+      "intent": "relay",
+      "reason": "Use a clear line to an observed position",
+      "leg": [
+        -33.4358,
+        37.5933,
+        1744
+      ],
+      "sight": [
+        -32.8811,
+        5.0801,
+        6
+      ],
+      "assigned": 1220,
+      "post": [
+        -33.4933,
+        48.64
+      ],
+      "alive": 150,
+      "shots": 1036,
+      "supported": 350,
+      "deflected": 0,
+      "taken": 0,
+      "contacts": 0,
+      "damage": 13665.791191623177,
+      "inside": 150
+    },
+    "initial": [
+      [
+        {
+          "unit": 3,
+          "slot": 0,
+          "task": "support",
+          "method": "cover",
+          "partner": 0,
+          "post": 0,
+          "x": -32.53333333333334,
+          "z": 48.64
+        }
+      ],
+      []
+    ],
+    "marks": [
+      {
+        "tick": 1720,
+        "position": [
+          -33.4416,
+          37.5889
+        ],
+        "anchor": [
+          -33.3761,
+          37.342
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears",
+        "leg": [
+          -32.5333,
+          36.4986,
+          1748
+        ],
+        "sight": [
+          -32.7615,
+          4.9652,
+          6
+        ],
+        "assigned": 1720,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1036,
+        "supported": 350,
+        "deflected": 0,
+        "taken": 0,
+        "contacts": 0,
+        "damage": 13785.785310412324,
+        "inside": 150
+      },
+      {
+        "tick": 1725,
+        "position": [
+          -33.2698,
+          37.423
+        ],
+        "anchor": [
+          -32.7917,
+          36.7572
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears",
+        "leg": [
+          -32.5333,
+          36.4986,
+          1752
+        ],
+        "sight": [
+          -28.3907,
+          5.1511,
+          7
+        ],
+        "assigned": 1720,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1038,
+        "supported": 351,
+        "deflected": 0,
+        "taken": 0,
+        "contacts": 0,
+        "damage": 13985.546195979825,
+        "inside": 150
+      },
+      {
+        "tick": 1745,
+        "position": [
+          -32.5896,
+          36.7471
+        ],
+        "anchor": [
+          -32.5627,
+          36.5279
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears",
+        "leg": [
+          -32.5333,
+          36.4986,
+          1772
+        ],
+        "sight": [
+          -28.1729,
+          4.9297,
+          7
+        ],
+        "assigned": 1720,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1058,
+        "supported": 358,
+        "deflected": 0,
+        "taken": 0,
+        "contacts": 0,
+        "damage": 14663.78168408218,
+        "inside": 150
+      },
+      {
+        "tick": 1749,
+        "position": [
+          -32.5896,
+          36.7471
+        ],
+        "anchor": [
+          -32.5627,
+          36.5279
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears",
+        "leg": [
+          -32.5333,
+          36.4986,
+          1772
+        ],
+        "sight": [
+          -28.1729,
+          4.9297,
+          7
+        ],
+        "assigned": 1720,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1070,
+        "supported": 361,
+        "deflected": 0,
+        "taken": 0,
+        "contacts": 0,
+        "damage": 14703.748106853764,
+        "inside": 150
+      },
+      {
+        "tick": 1820,
+        "position": [
+          -32.5329,
+          36.6686
+        ],
+        "anchor": [
+          -32.5627,
+          36.5279
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears",
+        "leg": [
+          -32.5333,
+          36.4986,
+          1842
+        ],
+        "sight": [
+          -28.5647,
+          5.3034,
+          7
+        ],
+        "assigned": 1720,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1209,
+        "supported": 375,
+        "deflected": 0,
+        "taken": 25.059724890667457,
+        "contacts": 1,
+        "damage": 16492.47906476709,
+        "inside": 150
+      },
+      {
+        "tick": 1920,
+        "position": [
+          -32.277,
+          37.5706
+        ],
+        "anchor": [
+          -32.2886,
+          37.6862
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -32.2792,
+          37.7082,
+          1944
+        ],
+        "sight": [
+          -37.579,
+          18.806,
+          4
+        ],
+        "assigned": 1720,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1332,
+        "supported": 375,
+        "deflected": 0,
+        "taken": 50.189650162406586,
+        "contacts": 2,
+        "damage": 18564.162333574324,
+        "inside": 149
+      },
+      {
+        "tick": 2020,
+        "position": [
+          -31.8162,
+          34.6653
+        ],
+        "anchor": [
+          -30.629,
+          30.1665
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -30.5987,
+          30.1117,
+          2044
+        ],
+        "sight": [
+          -23.0038,
+          3.0098,
+          8
+        ],
+        "assigned": 1720,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 149,
+        "shots": 1436,
+        "supported": 375,
+        "deflected": 0,
+        "taken": 173.32112685493803,
+        "contacts": 7,
+        "damage": 20483.702114277796,
+        "inside": 149
+      },
+      {
+        "tick": 2120,
+        "position": [
+          -32.7795,
+          35.4482
+        ],
+        "anchor": [
+          -32.1342,
+          33.5921
+        ],
+        "intent": "join",
+        "reason": "Keep a working gap behind Vermilion Left Spears",
+        "leg": [
+          -23.0293,
+          43.1303,
+          2148
+        ],
+        "sight": [
+          -15.0034,
+          8.7015,
+          8
+        ],
+        "assigned": 2120,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 140,
+        "shots": 1514,
+        "supported": 375,
+        "deflected": 0,
+        "taken": 1158.0759827987008,
+        "contacts": 48,
+        "damage": 22342.852498297245,
+        "inside": 140
+      },
+      {
+        "tick": 2220,
+        "position": [
+          -28.2606,
+          39.2005
+        ],
+        "anchor": [
+          -27.974,
+          39.0862
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -27.9629,
+          39.1523,
+          2244
+        ],
+        "sight": [
+          -24.0817,
+          4.2537,
+          5
+        ],
+        "assigned": 2120,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 140,
+        "shots": 1587,
+        "supported": 375,
+        "deflected": 0,
+        "taken": 1286.5940757419753,
+        "contacts": 54,
+        "damage": 23051.186268837602,
+        "inside": 140
+      },
+      {
+        "tick": 2320,
+        "position": [
+          -28.1658,
+          36.0057
+        ],
+        "anchor": [
+          -28.1046,
+          36.0655
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -28.2541,
+          36.9404,
+          2344
+        ],
+        "sight": [
+          -24.0671,
+          6.1952,
+          7
+        ],
+        "assigned": 2120,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 140,
+        "shots": 1710,
+        "supported": 375,
+        "deflected": 0,
+        "taken": 1311.1777015354323,
+        "contacts": 55,
+        "damage": 24933.687473484264,
+        "inside": 140
+      }
+    ],
+    "intervals": [
+      {
+        "tick": 1720,
+        "through": 1821,
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears"
+      },
+      {
+        "tick": 1822,
+        "through": 1893,
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position"
+      },
+      {
+        "tick": 1894,
+        "through": 1903,
+        "intent": "relay",
+        "reason": "Restore distance while in reach"
+      },
+      {
+        "tick": 1904,
+        "through": 2119,
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position"
+      },
+      {
+        "tick": 2120,
+        "through": 2191,
+        "intent": "join",
+        "reason": "Keep a working gap behind Vermilion Left Spears"
+      },
+      {
+        "tick": 2192,
+        "through": 2320,
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position"
+      }
+    ],
+    "reassigned": 2120,
+    "frameDigest": "c18c00025eb805ae",
+    "ending": {
+      "tick": 7202,
+      "reason": "control-target",
+      "winner": 0,
+      "own": 2400,
+      "other": 2117,
+      "withdrawn": 0,
+      "otherWithdrawn": 30,
+      "losses": 912,
+      "otherLosses": 1052
+    },
+    "digest": "9df96af558fa79a0"
+  },
+  "spread": {
+    "prefix": "84cae01129f270dd",
+    "origin": {
+      "tick": 1719,
+      "position": [
+        -33.4393,
+        37.5917
+      ],
+      "anchor": [
+        -33.4935,
+        37.4595
+      ],
+      "intent": "relay",
+      "reason": "Use a clear line to an observed position",
+      "leg": [
+        -33.4358,
+        37.5933,
+        1744
+      ],
+      "sight": [
+        -32.8811,
+        5.0801,
+        6
+      ],
+      "assigned": 1220,
+      "post": [
+        -33.4933,
+        48.64
+      ],
+      "alive": 150,
+      "shots": 1036,
+      "supported": 350,
+      "deflected": 0,
+      "taken": 0,
+      "contacts": 0,
+      "damage": 13665.791191623177,
+      "inside": 150
+    },
+    "initial": [
+      [
+        {
+          "unit": 3,
+          "slot": 0,
+          "task": "support",
+          "method": "cover",
+          "partner": 0,
+          "post": 0,
+          "x": -33.49333333333334,
+          "z": 48.64
+        }
+      ],
+      []
+    ],
+    "marks": [
+      {
+        "tick": 1720,
+        "position": [
+          -33.4416,
+          37.5889
+        ],
+        "anchor": [
+          -33.4935,
+          37.2934
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears",
+        "leg": [
+          -33.4933,
+          36.4986,
+          1748
+        ],
+        "sight": [
+          -32.7615,
+          4.9652,
+          6
+        ],
+        "assigned": 1720,
+        "post": [
+          -33.4933,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1036,
+        "supported": 350,
+        "deflected": 0,
+        "taken": 0,
+        "contacts": 0,
+        "damage": 13785.785310412324,
+        "inside": 150
+      },
+      {
+        "tick": 1725,
+        "position": [
+          -33.4259,
+          37.3688
+        ],
+        "anchor": [
+          -33.4934,
+          36.6287
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears",
+        "leg": [
+          -33.4933,
+          36.4986,
+          1752
+        ],
+        "sight": [
+          -28.3907,
+          5.1511,
+          7
+        ],
+        "assigned": 1720,
+        "post": [
+          -33.4933,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1040,
+        "supported": 353,
+        "deflected": 0,
+        "taken": 0,
+        "contacts": 0,
+        "damage": 13985.546195979825,
+        "inside": 150
+      },
+      {
+        "tick": 1745,
+        "position": [
+          -33.4148,
+          36.8609
+        ],
+        "anchor": [
+          -33.4934,
+          36.6287
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears",
+        "leg": [
+          -33.4933,
+          36.4986,
+          1772
+        ],
+        "sight": [
+          -28.7688,
+          4.982,
+          7
+        ],
+        "assigned": 1720,
+        "post": [
+          -33.4933,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1057,
+        "supported": 358,
+        "deflected": 0,
+        "taken": 0,
+        "contacts": 0,
+        "damage": 14720.041189997837,
+        "inside": 150
+      },
+      {
+        "tick": 1749,
+        "position": [
+          -33.4148,
+          36.8609
+        ],
+        "anchor": [
+          -33.4934,
+          36.6287
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears",
+        "leg": [
+          -33.4933,
+          36.4986,
+          1772
+        ],
+        "sight": [
+          -28.7688,
+          4.982,
+          7
+        ],
+        "assigned": 1720,
+        "post": [
+          -33.4933,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1070,
+        "supported": 359,
+        "deflected": 0,
+        "taken": 0,
+        "contacts": 0,
+        "damage": 14774.452191254222,
+        "inside": 150
+      },
+      {
+        "tick": 1820,
+        "position": [
+          -33.4787,
+          36.8296
+        ],
+        "anchor": [
+          -33.4934,
+          36.6287
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears",
+        "leg": [
+          -33.4933,
+          36.4986,
+          1842
+        ],
+        "sight": [
+          -29.2205,
+          5.2795,
+          7
+        ],
+        "assigned": 1720,
+        "post": [
+          -33.4933,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1189,
+        "supported": 376,
+        "deflected": 0,
+        "taken": 25.075385052224863,
+        "contacts": 1,
+        "damage": 16469.82683787185,
+        "inside": 150
+      },
+      {
+        "tick": 1920,
+        "position": [
+          -33.5093,
+          37.4176
+        ],
+        "anchor": [
+          -33.5789,
+          37.2903
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -33.5362,
+          37.3382,
+          1944
+        ],
+        "sight": [
+          -35.1978,
+          16.7393,
+          3
+        ],
+        "assigned": 1720,
+        "post": [
+          -33.4933,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1306,
+        "supported": 377,
+        "deflected": 0,
+        "taken": 25.075385052224863,
+        "contacts": 1,
+        "damage": 18569.39660643985,
+        "inside": 148
+      },
+      {
+        "tick": 2020,
+        "position": [
+          -33.7005,
+          37.6199
+        ],
+        "anchor": [
+          -33.7679,
+          37.4727
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -33.8554,
+          38.2095,
+          2044
+        ],
+        "sight": [
+          -24.8275,
+          5.9221,
+          6
+        ],
+        "assigned": 1720,
+        "post": [
+          -33.4933,
+          48.64
+        ],
+        "alive": 150,
+        "shots": 1414,
+        "supported": 377,
+        "deflected": 0,
+        "taken": 49.02067267376444,
+        "contacts": 2,
+        "damage": 20320.02467978206,
+        "inside": 150
+      },
+      {
+        "tick": 2120,
+        "position": [
+          -33.9779,
+          38.547
+        ],
+        "anchor": [
+          -33.7978,
+          38.4887
+        ],
+        "intent": "join",
+        "reason": "Keep a working gap behind Vermilion Left Spears",
+        "leg": [
+          -23.0293,
+          44.0303,
+          2148
+        ],
+        "sight": [
+          -26.4465,
+          6.7035,
+          6
+        ],
+        "assigned": 2120,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 149,
+        "shots": 1531,
+        "supported": 377,
+        "deflected": 0,
+        "taken": 197.82763439676035,
+        "contacts": 8,
+        "damage": 21646.004412893177,
+        "inside": 149
+      },
+      {
+        "tick": 2220,
+        "position": [
+          -25.9327,
+          43.5993
+        ],
+        "anchor": [
+          -23.04,
+          46.1642
+        ],
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears",
+        "leg": [
+          -23.0293,
+          46.1868,
+          2242
+        ],
+        "sight": [
+          -13.3595,
+          11.4037,
+          7
+        ],
+        "assigned": 2120,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 148,
+        "shots": 1563,
+        "supported": 377,
+        "deflected": 0,
+        "taken": 295.9399895046068,
+        "contacts": 12,
+        "damage": 22599.954393469558,
+        "inside": 148
+      },
+      {
+        "tick": 2320,
+        "position": [
+          -27.6308,
+          46.7287
+        ],
+        "anchor": [
+          -27.5353,
+          45.4701
+        ],
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position",
+        "leg": [
+          -26.476,
+          42.32,
+          2344
+        ],
+        "sight": [
+          -18.6128,
+          10.7783,
+          6
+        ],
+        "assigned": 2120,
+        "post": [
+          -32.5333,
+          48.64
+        ],
+        "alive": 148,
+        "shots": 1640,
+        "supported": 377,
+        "deflected": 0,
+        "taken": 369.0338516235351,
+        "contacts": 15,
+        "damage": 23654.078375598965,
+        "inside": 144
+      }
+    ],
+    "intervals": [
+      {
+        "tick": 1720,
+        "through": 1821,
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears"
+      },
+      {
+        "tick": 1822,
+        "through": 2119,
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position"
+      },
+      {
+        "tick": 2120,
+        "through": 2183,
+        "intent": "join",
+        "reason": "Keep a working gap behind Vermilion Left Spears"
+      },
+      {
+        "tick": 2184,
+        "through": 2263,
+        "intent": "relay",
+        "reason": "Support the line beside Vermilion Left Spears"
+      },
+      {
+        "tick": 2264,
+        "through": 2301,
+        "intent": "join",
+        "reason": "Keep a working gap behind Vermilion Left Spears"
+      },
+      {
+        "tick": 2302,
+        "through": 2320,
+        "intent": "relay",
+        "reason": "Use a clear line to an observed position"
+      }
+    ],
+    "reassigned": 2120,
+    "frameDigest": "8b94eef026c9f336",
+    "ending": {
+      "tick": 7534,
+      "reason": "control-target",
+      "winner": 1,
+      "own": 1238,
+      "other": 2400,
+      "withdrawn": 0,
+      "otherWithdrawn": 43,
+      "losses": 1010,
+      "otherLosses": 922
+    },
+    "digest": "2532cf7b0126f07e"
+  },
+  "effect": {
+    "until": 7202,
+    "leg": {
+      "tick": 1720,
+      "index": 1,
+      "near": -32.53333333333334,
+      "spread": -33.49333333333334
+    },
+    "anchors": {
+      "tick": 1720,
+      "index": 6,
+      "near": -33.37606830903004,
+      "spread": -33.49348961199797
+    },
+    "motion": {
+      "tick": 1725,
+      "index": 0,
+      "near": -37.732258695897045,
+      "spread": -37.732408616600964
+    },
+    "people": {
+      "tick": 1749,
+      "index": 10,
+      "near": 170,
+      "spread": 171
+    },
+    "shots": {
+      "tick": 1722,
+      "index": 3,
+      "near": 1037,
+      "spread": 1038
+    },
+    "control": {
+      "tick": 2745,
+      "index": 1,
+      "near": 1952,
+      "spread": 1951
+    },
+    "own": {
+      "tick": 2220,
+      "near": [
+        {
+          "unit": 7,
+          "slot": 0,
+          "task": "wing",
+          "method": "sweep",
+          "partner": -1,
+          "post": 0,
+          "x": -13.97333333333334,
+          "z": -5.12
+        }
+      ],
+      "spread": [
+        {
+          "unit": 8,
+          "slot": 1,
+          "task": "secure",
+          "method": "brace",
+          "partner": -1,
+          "post": 0,
+          "x": 10.026666666666666,
+          "z": 26.88
+        }
+      ]
+    },
+    "rival": {
+      "tick": 2120,
+      "near": [
+        {
+          "unit": 14,
+          "slot": 1,
+          "task": "support",
+          "method": "cover",
+          "partner": 11,
+          "post": 0,
+          "x": 0,
+          "z": -28.16
+        },
+        {
+          "unit": 16,
+          "slot": 2,
+          "task": "wing",
+          "method": "screen",
+          "partner": 12,
+          "post": 0,
+          "x": 37.973333333333336,
+          "z": -26.88
+        }
+      ],
+      "spread": [
+        {
+          "unit": 16,
+          "slot": 2,
+          "task": "wing",
+          "method": "screen",
+          "partner": 12,
+          "post": 0,
+          "x": 37.973333333333336,
+          "z": -26.88
+        }
+      ]
+    }
+  }
+}
