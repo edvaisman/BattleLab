@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Recorded all 64 paired standing-order battles and eight replay controls, with two neighboring Ridge seeds where sending help changes the winner in opposite directions. See [what the formations did](benchmarks/v3/standing-orders/README.md).
+
 * Specified how to test other legal commander responses to [the same incoming formation](benchmarks/v3/standing-orders/contact/plan.md), including movement to the original destination and action on the way.
 
 - Traced a 96 cm change of archer post through physical movement, shot timing and both endings, including a control with identical play. Added headless checks of the private replay against Daring and Balanced.

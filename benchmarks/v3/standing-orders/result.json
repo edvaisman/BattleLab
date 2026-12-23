@@ -1,0 +1,519 @@
+{
+  "all": {
+    "after": [
+      39,
+      0,
+      25
+    ],
+    "alreadyNear": 0,
+    "arrivals": 1,
+    "before": [
+      37,
+      0,
+      27
+    ],
+    "better": [
+      4,
+      28,
+      29,
+      39
+    ],
+    "blocked": 47,
+    "changed": 15,
+    "effects": {
+      "casualties": 14,
+      "motion": 14,
+      "own": 15,
+      "points": 14,
+      "present": 14,
+      "rival": 14,
+      "subsequent": 14
+    },
+    "issued": 16,
+    "maxWaitSeconds": 40.0,
+    "mean": {
+      "casualties": -4.875,
+      "marginSeconds": 5.228125,
+      "score": 0.03125,
+      "withdrawn": -1.578125
+    },
+    "missed": {
+      "ending": 1,
+      "lost": 12,
+      "replaced": 1
+    },
+    "n": 64,
+    "newArrivals": 1,
+    "originalComplied": 1,
+    "others": 14,
+    "same": 58,
+    "signaled": 62,
+    "total": {
+      "casualties": -312,
+      "marginSeconds": 334.6,
+      "score": 2.0,
+      "withdrawn": -101
+    },
+    "transferred": 15,
+    "waitedForAction": 1,
+    "worse": [
+      2,
+      14
+    ]
+  },
+  "field": {
+    "v3_contested_ridge": {
+      "after": [
+        9,
+        0,
+        7
+      ],
+      "alreadyNear": 0,
+      "arrivals": 0,
+      "before": [
+        10,
+        0,
+        6
+      ],
+      "better": [
+        4
+      ],
+      "blocked": 9,
+      "changed": 6,
+      "effects": {
+        "casualties": 6,
+        "motion": 6,
+        "own": 6,
+        "points": 6,
+        "present": 6,
+        "rival": 6,
+        "subsequent": 6
+      },
+      "issued": 7,
+      "maxWaitSeconds": 0.0,
+      "mean": {
+        "casualties": 0.1875,
+        "marginSeconds": -4.4875,
+        "score": -0.0625,
+        "withdrawn": -1.625
+      },
+      "missed": {
+        "lost": 6
+      },
+      "n": 16,
+      "newArrivals": 0,
+      "originalComplied": 1,
+      "others": 6,
+      "same": 13,
+      "signaled": 16,
+      "total": {
+        "casualties": 3,
+        "marginSeconds": -71.8,
+        "score": -1.0,
+        "withdrawn": -26
+      },
+      "transferred": 6,
+      "waitedForAction": 0,
+      "worse": [
+        2,
+        14
+      ]
+    },
+    "v3_mixed_crossing": {
+      "after": [
+        8,
+        0,
+        8
+      ],
+      "alreadyNear": 0,
+      "arrivals": 0,
+      "before": [
+        8,
+        0,
+        8
+      ],
+      "better": [],
+      "blocked": 13,
+      "changed": 1,
+      "effects": {
+        "own": 1
+      },
+      "issued": 1,
+      "maxWaitSeconds": 0.0,
+      "mean": {
+        "casualties": 0.0,
+        "marginSeconds": 0.0,
+        "score": 0.0,
+        "withdrawn": 0.0
+      },
+      "missed": {
+        "ending": 1
+      },
+      "n": 16,
+      "newArrivals": 0,
+      "originalComplied": 0,
+      "others": 0,
+      "same": 16,
+      "signaled": 14,
+      "total": {
+        "casualties": 0,
+        "marginSeconds": 0.0,
+        "score": 0.0,
+        "withdrawn": 0
+      },
+      "transferred": 1,
+      "waitedForAction": 0,
+      "worse": []
+    },
+    "v4_open_steppe": {
+      "after": [
+        11,
+        0,
+        5
+      ],
+      "alreadyNear": 0,
+      "arrivals": 1,
+      "before": [
+        10,
+        0,
+        6
+      ],
+      "better": [
+        39
+      ],
+      "blocked": 12,
+      "changed": 4,
+      "effects": {
+        "casualties": 4,
+        "motion": 4,
+        "own": 4,
+        "points": 4,
+        "present": 4,
+        "rival": 4,
+        "subsequent": 4
+      },
+      "issued": 4,
+      "maxWaitSeconds": 0.0,
+      "mean": {
+        "casualties": 3.3125,
+        "marginSeconds": 6.95,
+        "score": 0.0625,
+        "withdrawn": -2.0
+      },
+      "missed": {
+        "lost": 3
+      },
+      "n": 16,
+      "newArrivals": 1,
+      "originalComplied": 0,
+      "others": 4,
+      "same": 15,
+      "signaled": 16,
+      "total": {
+        "casualties": 53,
+        "marginSeconds": 111.2,
+        "score": 1.0,
+        "withdrawn": -32
+      },
+      "transferred": 4,
+      "waitedForAction": 0,
+      "worse": []
+    },
+    "v4_wooded_valley": {
+      "after": [
+        11,
+        0,
+        5
+      ],
+      "alreadyNear": 0,
+      "arrivals": 0,
+      "before": [
+        9,
+        0,
+        7
+      ],
+      "better": [
+        28,
+        29
+      ],
+      "blocked": 13,
+      "changed": 4,
+      "effects": {
+        "casualties": 4,
+        "motion": 4,
+        "own": 4,
+        "points": 4,
+        "present": 4,
+        "rival": 4,
+        "subsequent": 4
+      },
+      "issued": 4,
+      "maxWaitSeconds": 40.0,
+      "mean": {
+        "casualties": -23.0,
+        "marginSeconds": 18.45,
+        "score": 0.125,
+        "withdrawn": -2.6875
+      },
+      "missed": {
+        "lost": 3,
+        "replaced": 1
+      },
+      "n": 16,
+      "newArrivals": 0,
+      "originalComplied": 0,
+      "others": 4,
+      "same": 14,
+      "signaled": 16,
+      "total": {
+        "casualties": -368,
+        "marginSeconds": 295.2,
+        "score": 2.0,
+        "withdrawn": -43
+      },
+      "transferred": 4,
+      "waitedForAction": 1,
+      "worse": []
+    }
+  },
+  "interval": [
+    -0.046875,
+    0.109375
+  ],
+  "repeats": 8,
+  "rival": {
+    "balanced-v1": {
+      "after": [
+        20,
+        0,
+        12
+      ],
+      "alreadyNear": 0,
+      "arrivals": 0,
+      "before": [
+        19,
+        0,
+        13
+      ],
+      "better": [
+        28,
+        29
+      ],
+      "blocked": 24,
+      "changed": 8,
+      "effects": {
+        "casualties": 7,
+        "motion": 7,
+        "own": 8,
+        "points": 7,
+        "present": 7,
+        "rival": 7,
+        "subsequent": 7
+      },
+      "issued": 8,
+      "maxWaitSeconds": 40.0,
+      "mean": {
+        "casualties": -12.78125,
+        "marginSeconds": 3.345313,
+        "score": 0.03125,
+        "withdrawn": -1.0
+      },
+      "missed": {
+        "ending": 1,
+        "lost": 6,
+        "replaced": 1
+      },
+      "n": 32,
+      "newArrivals": 0,
+      "originalComplied": 0,
+      "others": 7,
+      "same": 29,
+      "signaled": 31,
+      "total": {
+        "casualties": -409,
+        "marginSeconds": 107.05,
+        "score": 1.0,
+        "withdrawn": -32
+      },
+      "transferred": 8,
+      "waitedForAction": 1,
+      "worse": [
+        14
+      ]
+    },
+    "daring-v1": {
+      "after": [
+        19,
+        0,
+        13
+      ],
+      "alreadyNear": 0,
+      "arrivals": 1,
+      "before": [
+        18,
+        0,
+        14
+      ],
+      "better": [
+        4,
+        39
+      ],
+      "blocked": 23,
+      "changed": 7,
+      "effects": {
+        "casualties": 7,
+        "motion": 7,
+        "own": 7,
+        "points": 7,
+        "present": 7,
+        "rival": 7,
+        "subsequent": 7
+      },
+      "issued": 8,
+      "maxWaitSeconds": 0.0,
+      "mean": {
+        "casualties": 3.03125,
+        "marginSeconds": 7.110937,
+        "score": 0.03125,
+        "withdrawn": -2.15625
+      },
+      "missed": {
+        "lost": 6
+      },
+      "n": 32,
+      "newArrivals": 1,
+      "originalComplied": 1,
+      "others": 7,
+      "same": 29,
+      "signaled": 31,
+      "total": {
+        "casualties": 97,
+        "marginSeconds": 227.55,
+        "score": 1.0,
+        "withdrawn": -69
+      },
+      "transferred": 7,
+      "waitedForAction": 0,
+      "worse": [
+        2
+      ]
+    }
+  },
+  "side": {
+    "0": {
+      "after": [
+        12,
+        0,
+        20
+      ],
+      "alreadyNear": 0,
+      "arrivals": 0,
+      "before": [
+        12,
+        0,
+        20
+      ],
+      "better": [
+        4,
+        28
+      ],
+      "blocked": 24,
+      "changed": 9,
+      "effects": {
+        "casualties": 9,
+        "motion": 9,
+        "own": 9,
+        "points": 9,
+        "present": 9,
+        "rival": 9,
+        "subsequent": 9
+      },
+      "issued": 9,
+      "maxWaitSeconds": 40.0,
+      "mean": {
+        "casualties": 1.125,
+        "marginSeconds": 1.604687,
+        "score": 0.0,
+        "withdrawn": -0.8125
+      },
+      "missed": {
+        "lost": 8,
+        "replaced": 1
+      },
+      "n": 32,
+      "newArrivals": 0,
+      "originalComplied": 0,
+      "others": 9,
+      "same": 28,
+      "signaled": 32,
+      "total": {
+        "casualties": 36,
+        "marginSeconds": 51.35,
+        "score": 0.0,
+        "withdrawn": -26
+      },
+      "transferred": 9,
+      "waitedForAction": 1,
+      "worse": [
+        2,
+        14
+      ]
+    },
+    "1": {
+      "after": [
+        27,
+        0,
+        5
+      ],
+      "alreadyNear": 0,
+      "arrivals": 1,
+      "before": [
+        25,
+        0,
+        7
+      ],
+      "better": [
+        29,
+        39
+      ],
+      "blocked": 23,
+      "changed": 6,
+      "effects": {
+        "casualties": 5,
+        "motion": 5,
+        "own": 6,
+        "points": 5,
+        "present": 5,
+        "rival": 5,
+        "subsequent": 5
+      },
+      "issued": 7,
+      "maxWaitSeconds": 0.0,
+      "mean": {
+        "casualties": -10.875,
+        "marginSeconds": 8.851562,
+        "score": 0.0625,
+        "withdrawn": -2.34375
+      },
+      "missed": {
+        "ending": 1,
+        "lost": 4
+      },
+      "n": 32,
+      "newArrivals": 1,
+      "originalComplied": 1,
+      "others": 5,
+      "same": 30,
+      "signaled": 30,
+      "total": {
+        "casualties": -348,
+        "marginSeconds": 283.25,
+        "score": 2.0,
+        "withdrawn": -75
+      },
+      "transferred": 6,
+      "waitedForAction": 0,
+      "worse": []
+    }
+  }
+}

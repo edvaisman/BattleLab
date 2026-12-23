@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Standing orders across 64 starts · 23 December 2026
+
+The [full results](benchmarks/v3/standing-orders/README.md) record 37 normal wins and 39 with the default pressure response. Four rescues, two reversals against us and 58 equal results. Only one of the 15 changed transfers got within 12 m of its destination. Distinguish the arrival, usefulness in place and effect on the rest of the army. The next comparison keeps the transfer fixed and varies the recipient commander's tactic. No runtime changes in this result.
+
 ## Receiving reinforcements · 23 December 2026
 
 The [contact follow-up](benchmarks/v3/standing-orders/contact/plan.md) asks whether an existing tactical choice could help a transferred formation reach the line. Keep the reporting General, transfer timing and simultaneous enemy work fixed. The first 55 completed starts prompted this investigation. It is exploratory.
