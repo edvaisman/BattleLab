@@ -699,7 +699,7 @@
             if (data.zones.length > 1) {
               ctx.font = 'bold 14px system-ui';
               ctx.fillStyle = '#fff9d9';
-              ctx.fillText('ABCD'[i], X(b.x) - 4, Z(b.z - b.radius) - 5);
+              ctx.fillText(data.zones.length === 5 ? ['W', 'C', 'E', 'S', 'N'][i] : 'ABCD'[i], X(b.x) - 4, Z(b.z - b.radius) - 5);
             }
           }
         }

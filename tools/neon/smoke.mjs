@@ -47,7 +47,69 @@ async function run(browser, kind) {
     assert(await p.locator(sel).evaluate((el) => el.scrollWidth <= el.clientWidth + 2), 'Overflow in ' + sel);
   p.setDefaultTimeout(120000);
   try {
-    if (!requested.has('--desk-only')) {
+    if (requested.has('--brief') || requested.has('--brief-only')) {
+      await p.goto(base + 'supply.html');
+      await ready('#situation:not([hidden])');
+      for (const width of [1280, 820, 390, 320]) {
+        await p.setViewportSize({ width, height: Math.max(844, width * 0.72) | 0 });
+        await fits('body');
+        await fits('#situation');
+        await fits('#brief');
+        await shot('brief-' + width);
+      }
+      await p.setViewportSize({ width: phone ? 390 : 1280, height: phone ? 844 : 900 });
+      await p.emulateMedia({ reducedMotion: 'reduce' });
+      for (const [key, score] of [
+        ['2420-1', '412–460'],
+        ['1220-1', '409–435'],
+        ['1220-0', '460–454'],
+        ['2420-0', '460–395'],
+      ]) {
+        await p.selectOption('#case', key);
+        await p.waitForFunction(
+          (k) => location.hash === '#' + k && !document.querySelector('#brief').hidden,
+          key,
+        );
+        assert.equal(await p.locator('#unit option').count(), 10);
+        const side = key.endsWith('-1') ? 'Indigo' : 'Vermilion';
+        for (const name of await p.locator('#unit option').allTextContents()) assert(name.startsWith(side));
+        assert.equal(await p.locator('#units g').count(), 10);
+        await click('#stay');
+        await ready('#debrief:not([hidden])');
+        assert.equal(await p.locator('#unit option').count(), 20);
+        assert.equal(await p.textContent('#keep strong'), score);
+        assert.equal(await p.textContent('#initial strong'), '460–439');
+        await click('#change');
+        const t = await p.textContent('#clock');
+        if (key === '2420-1') {
+          assert.match(await p.textContent('#detail'), /130 of 194/);
+          await shot('result');
+        }
+        await click('#initial');
+        assert.equal(await p.textContent('#clock'), t);
+        if (key === '2420-1') assert.match(await p.textContent('#detail'), /119 of 193/);
+        await click('#end');
+        assert.equal(await p.textContent('#red'), '460');
+        await click('#keep');
+        await click('#end');
+        assert.equal((await p.textContent('#red')) + '–' + (await p.textContent('#blue')), score);
+        await click('#before');
+        const start = await p.textContent('#clock');
+        await click('#play');
+        await p.waitForFunction((from) => document.querySelector('#clock').textContent !== from, start);
+        await click('#play');
+        await click('#reset');
+      }
+      console.log(
+        kind,
+        'four recorded decisions, player information, both outcomes, playback and same-time branch switch verified',
+      );
+      if (requested.has('--brief-only')) {
+        assert.deepEqual(errors, []);
+        return;
+      }
+    }
+    if (!requested.has('--desk-only') && !requested.has('--supply-only')) {
       const local = requested.has('--local');
       await p.goto(base + (local ? '?local&setup' : '?setup'));
       await ready('#battle-launcher[open]');
@@ -83,7 +145,66 @@ async function run(browser, kind) {
       assert.equal(save.mission.commandRules, 'profiles-v8');
       console.log(kind, local ? 'Local' : 'Worker', 'both armies and export verified', labels);
     }
-    if (!requested.has('--game-only')) {
+    if (!requested.has('--desk-only') && !requested.has('--game-only')) {
+      const local = requested.has('--local');
+      const url =
+        '?mission=v4_supply_lines&seed=67110000&field=profiles-v8&generals=daring-v1.disciplined-v1&view=map';
+      await p.goto(base + url + (local ? '&local' : ''));
+      await ready('#live-map-dialog[open] #live-map-sides');
+      await p.waitForFunction(
+        (type) => document.querySelector('#perf-backend')?.textContent === type,
+        local ? 'Local' : 'Worker',
+      );
+      await p.waitForFunction(() =>
+        /Opening.+pts\/s/.test(document.querySelector('#live-map-readout')?.textContent),
+      );
+      await fits('#live-map-dialog');
+      await ready('#live-map-supply:not([hidden])');
+      await fits('#live-map-supply');
+      await shot('supply-map');
+      await click('#live-map-play');
+      await p.waitForFunction(
+        () => !/^00:0[01][.]/.test(document.querySelector('#live-map-readout').textContent),
+      );
+      await click('#live-map-play');
+      assert.match(await p.textContent('#live-map-supply'), /First to 460 points/);
+      await shot('supply-started');
+      await click('#live-map-close');
+      await click('#command-open');
+      for (const side of [1, 0]) {
+        await p.selectOption('#cmd-side', 'play-' + side);
+        await p.waitForFunction(
+          (s) => document.querySelector('#cmd-plans')?.textContent?.startsWith(s),
+          side ? 'Indigo' : 'Vermilion',
+        );
+        const summary = await p.textContent('#cmd-plans');
+        assert.equal(summary.split('Opponent · ').length, 2);
+        assert(!/pts\/s|Press the|protect/i.test(summary.split('Opponent · ')[1]));
+      }
+      await ready('#cmd-groups button');
+      await p.locator('#cmd-groups button').first().click();
+      const commands = await p.locator('#cmd-order option[value^="supply-"]').count();
+      assert.equal(commands, 5);
+      await click('#cmd-map-toggle');
+      await p.selectOption('#cmd-order', 'supply-north');
+      await fits('#take-command-hud');
+      await shot('supply-orders');
+      await click('#cmd-send');
+      await p.waitForFunction(() => document.querySelector('#cmd-result')?.textContent?.length > 0);
+      await click('#command-open');
+      await click('#mission-open');
+      await click('[data-page=replay]');
+      await click('#m-export');
+      const save = JSON.parse(await p.inputValue('#m-payload'));
+      assert.equal(save.mission.supply, 'lines-v1');
+      assert.equal(save.mission.sustain, 460);
+      assert.deepEqual(
+        save.mission.orders.map((o) => o.order),
+        ['supply-north'],
+      );
+      console.log(kind, 'Supply Lines, five destinations and order export verified');
+    }
+    if (!requested.has('--game-only') && !requested.has('--supply-only')) {
       const path =
         'desk.html?field=v3_contested_ridge&side=0&start=20&seed=67000000&rival=neural-v2&team=neon-45-v1';
       await p.goto(base + path);

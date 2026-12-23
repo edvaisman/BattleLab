@@ -8,6 +8,7 @@ import { alternateSlots, squareAmount } from './v3/shape.js';
 import { FormationMovement, movementState, copyMovement } from './maneuver.js';
 import { contactRange, partnerReady } from './v3/combat.js';
 import { MissionRules } from './v3/mission.js';
+import { validSupply } from './v3/supply.js';
 import { resultText } from './v3/objective.js';
 import { digestState } from './digest.js';
 import {
@@ -388,7 +389,9 @@ export class BattleSimulation {
       snap.tick <= 0 ||
       (this.mission.spec.kind !== 'deathmatch' && snap.tick >= this.mission.spec.seconds * 20) ||
       snap.winnerArmyId !== -1 ||
-      snap.mission.delivered > this.mission.spec.orders.length
+      snap.mission.delivered > this.mission.spec.orders.length ||
+      !validSupply(snap.mission.score, this.mission.spec, snap.tick) ||
+      (this.mission.spec.supply && snap.mission.groups.some(g => !Number.isInteger(g.post) || !snap.mission!.score.zones[g.post]))
     )
       throw new Error('Incompatible mission checkpoint');
     for (const team of [0, 1] as const) {

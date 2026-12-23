@@ -1,4 +1,6 @@
+import { supplyReadout } from './livemap/supply.js';
 import { sideReport } from './rallyReport.js';
+import { SUPPLY_PHASES } from '@battlelab/scenario-schema';
 import { FormationRoster } from './FormationRoster';
 import { Sound } from './sound.js';
 import { Library } from './library.js';
@@ -110,6 +112,7 @@ class BattleLabApp {
     const pair = this.sim.scenario.mission?.generals;
     const rule = this.sim.scenario.mission?.commandRules;
     el('live-map-title').textContent =
+      this.sim.scenario.mission?.supply ? 'Supply Lines' :
       rule === ARCHER_ONCE_RULES ? 'One push' :
       rule === ARCHER_REPEAT_RULES ? 'Repeat push' :
       rule === ARCHER_HOLD_RULES ? 'Hold back' : 'Live map';
@@ -1677,10 +1680,16 @@ class BattleLabApp {
       this.minimap.render(
         this.sim, this.scenario, this.renderer.camera, this.selectedFormationIndex,
         cam.mode === 'follow' ? cam.followFormationIdx : null,
+        this.command.controller.controlledSide,
       );
       if (mapOnly) {
         const points = this.sim.mission?.current.score.controlTicks;
-        const tally = points ? ' · Control ' + controlPoints(points).join('–') : '';
+        supplyReadout(this.sim, el('live-map-supply'));
+        const supply = this.sim.mission?.current.score.supply;
+        const tally = supply && points
+          ? ' · ' + SUPPLY_PHASES[supply.phase].name + ' ' + controlPoints(points).join('–') +
+            ' · ' + supply.rate.map(r => r / 20).join(' / ') + ' pts/s'
+          : points ? ' · Control ' + controlPoints(points).join('–') : '';
         el('live-map-readout').textContent = formatTime(this.sim.time) + tally + ' · ' +
           this.minimap.drawnPeople.toLocaleString() + ' on map';
         const orders = el('live-map-orders');

@@ -1,5 +1,5 @@
 import { taskNames, wardNames, type BattleSimulation, type MissionState } from '@battlelab/simulation-core';
-import { generalLabels, isNeon, neonLabels, isProfile, DRILLS, type ArmyId } from '@battlelab/scenario-schema';
+import { SUPPLY_POSTS, generalLabels, isNeon, neonLabels, isProfile, DRILLS, type ArmyId } from '@battlelab/scenario-schema';
 import {
   ArcherOrderTracker,
   formatArcherInspectorCommand,
@@ -72,6 +72,7 @@ export function chainLabel(mode: string, fallback = false) {
 export function sectorName(sim: BattleSimulation, side: ArmyId, slot: number) {
   const { spec, current } = sim.mission!;
   const n = current.generalDecision!.sides[side].chain!.commanders.length;
+  if (spec.supply) return SUPPLY_POSTS[slot].name;
   if (current.score.zones.length > 1)
     return spec.kind === 'occupation'
       ? wardNames[slot] + ' ward'
@@ -384,11 +385,22 @@ function roster(sim: BattleSimulation, side: ArmyId, c: Chain, choose: (i: numbe
   return section;
 }
 
-export function renderTree(panel: HTMLDetailsElement, sim: BattleSimulation, choose: (i: number) => void) {
+/** A rival's public identity stays visible. Only Watch both may read both plans. */
+export function planSummary(sim: BattleSimulation, side: ArmyId | null, label: (i: number) => string) {
+  const plans = sim.mission!.current.generalDecision?.sides;
+  const ours = (i: number) => label(i) + (plans?.[i].reviewCount ? ' · ' + plans[i].goal : '');
+  if (side === null) return 'A · ' + ours(0) + '\nB · ' + ours(1);
+  return sim.scenario.armies[side].name + ' · ' + ours(side) + '\nOpponent · ' + label(1 - side);
+}
+
+export function renderTree(panel: HTMLDetailsElement, sim: BattleSimulation, choose: (i: number) => void, sideLimit: ArmyId | null = null) {
   const sides = sim.mission!.current.generalDecision?.sides;
-  panel.hidden = !sides?.some((r) => r.chain);
-  if (panel.hidden || !panel.open || !sides) return;
+  panel.hidden = !sides?.some((r,i) => r.chain && (sideLimit === null || i === sideLimit));
   const body = panel.querySelector<HTMLElement>('.chain-body')!;
+  if (panel.hidden || !panel.open || !sides) {
+    if (body?.childElementCount) body.replaceChildren();
+    return;
+  }
   const focused = body.contains(document.activeElement)
     ? (document.activeElement as HTMLElement).dataset.unit
     : undefined;
@@ -399,6 +411,7 @@ export function renderTree(panel: HTMLDetailsElement, sim: BattleSimulation, cho
     ),
   );
   for (const side of [0, 1] as const) {
+    if (sideLimit !== null && side !== sideLimit) continue;
     const c = sides[side].chain;
     if (c) body.append(roster(sim, side, c, choose));
   }

@@ -146,6 +146,12 @@ export class Launcher {
     }
     if (import.meta.env?.VITE_COMMAND_DESK === '1') {
       const link = document.createElement('a');
+      const supply = document.createElement('a');
+      supply.id = 'launch-supply';
+      supply.href = './supply.html';
+      supply.textContent = 'Supply Lines · Choose the next order';
+      supply.style.cssText = 'display:block;color:#ffdb93;font-size:14px;font-weight:650;padding:6px 0;text-underline-offset:3px';
+      node('rule').after(supply);
       link.id = 'launch-desk';
       link.href = './desk.html';
       link.textContent = 'Take command of 1,500 troops';

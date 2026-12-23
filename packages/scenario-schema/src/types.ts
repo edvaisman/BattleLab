@@ -231,6 +231,7 @@ export interface HistoricalNote {
 export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs' | 'variable' | 'follow';
 export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
 export type Rider = 'outrider' | 'warden';
+export const SUPPLY_ORDERS = ['supply-west','supply-center','supply-east','supply-south','supply-north'] as const;
 export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
 /** Replay IDs are immutable. v1 used file-order schedules outside the Ridge,
  * v2 fixed army order, v3 fixed recovery. v4 adds movement review and relief.
@@ -316,7 +317,7 @@ export const GENERAL_MODES = [
   'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES, ...NEON_MODES,
 ] as const;
 export type GeneralMode = (typeof GENERAL_MODES)[number];
-export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS] as const;
+export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS] as const;
 export type Directive = (typeof DIRECTIVES)[number];
 export interface RecordedDirective {
   tick: number;
@@ -341,6 +342,8 @@ export interface Mission {
   /** Two-sided contests share paired scheduling under either clock.
    * Missing means the original scheduling and continuous lead. */
   scoring?: 'cumulative' | 'continuous';
+  /** Five fixed scoring sites and a published change of rates every minute. */
+  supply?: 'lines-v1';
   sustain: number;
   x: number;
   z: number;

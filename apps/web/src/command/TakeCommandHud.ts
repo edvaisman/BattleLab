@@ -1,5 +1,5 @@
-import { chainLabel, sectorName } from './commandTree.js';
-import { PLAZA_ORDERS, type Directive, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { chainLabel, sectorName, planSummary } from './commandTree.js';
+import { PLAZA_ORDERS, SUPPLY_ORDERS, SUPPLY_POSTS, type Directive, type ScenarioV1 } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 import type { BatchMember, CommandNotice } from '../playback.js';
 import type { ContinuityUiState } from '../continuity/index.js';
@@ -33,6 +33,8 @@ const modes: PlayControlMode[] = ['watch', 'play-0', 'play-1'];
 const sideMode = (side?: number | null) => modes[side == null ? 0 : side + 1];
 const orderName = (code: Directive, town: boolean) => {
   if (code in labels) return labels[code as keyof typeof labels];
+  const post = SUPPLY_ORDERS.findIndex(o => o === code);
+  if (post >= 0) return 'To ' + SUPPLY_POSTS[post].name;
   const index = PLAZA_ORDERS.indexOf(code as (typeof PLAZA_ORDERS)[number]);
   return town ? ['Northwest', 'Northeast', 'Southwest', 'Southeast'][index] : 'Square ' + 'ABCD'[index];
 };
@@ -87,7 +89,7 @@ export class TakeCommandHud {
       (i) => this.choose(i),
       (post) => {
         if (!this.active) return;
-        select('order').value = PLAZA_ORDERS[post];
+        select('order').value = this.sim.mission!.spec.supply ? SUPPLY_ORDERS[post] : PLAZA_ORDERS[post];
         this.preview();
       },
     );
@@ -672,12 +674,7 @@ export class TakeCommandHud {
       if (mode(i) === 'neural-v1') return plans?.[i].neuralFallback ? 'Fair fallback' : 'Neural v1 · Reports only';
       return mode(i) === 'full-board' ? 'Full board' : mode(i) === 'fair' ? 'Reports only' : 'Local';
     };
-    const names = sim.scenario.armies;
-    const plan = (i: number) => label(i) + (plans?.[i].reviewCount ? ' · ' + plans[i].goal : '');
-    text(
-      'plans',
-      side === null ? 'A · ' + plan(0) + '\nB · ' + plan(1) : names[1 - side].name + ' · ' + plan(1 - side),
-    );
+    text('plans', planSummary(sim, side, label));
     const picker = select('roster');
     const chain = side === null ? undefined : plans?.[side].chain;
     picker.hidden = !chain;
@@ -697,7 +694,7 @@ export class TakeCommandHud {
         }));
       }
     }
-    if (!this.canvas.hidden) this.map.paint(sim, this.focused);
+    if (!this.canvas.hidden) this.map.paint(sim, this.focused, side);
     for (const [index, badge] of this.badges) {
       const f = sim.formations[index];
       const selected = ctrl.selectedIds.has(f.id);

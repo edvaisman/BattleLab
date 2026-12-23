@@ -43,6 +43,11 @@ const DIRECTIVE_LABELS: Record<string, string> = {
   'plaza-b': 'Square B',
   'plaza-c': 'Square C',
   'plaza-d': 'Square D',
+  'supply-west': 'West',
+  'supply-center': 'Center',
+  'supply-east': 'East',
+  'supply-south': 'South depot',
+  'supply-north': 'North depot',
 };
 
 const SOURCE_LABELS: Record<OrderBookmarkSource, string> = {

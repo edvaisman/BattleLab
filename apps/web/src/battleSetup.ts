@@ -75,7 +75,7 @@ export function loadGame(id: string) {
 /** Only fresh, symmetric control games opt into points. JSON, checkpoints,
  * authored stress runs and old reference links keep their chosen clocks. */
 export function prepareContest(m: Mission) {
-  if (m.engine !== 'command-v1' || !canAccumulate(m.kind) || m.orders.length) return;
+  if (m.supply || m.engine !== 'command-v1' || !canAccumulate(m.kind) || m.orders.length) return;
   m.scoring = 'cumulative';
   m.sustain = controlTarget(m.kind, m.seconds);
 }
@@ -300,6 +300,10 @@ export function changeSetupGoal(game: ScenarioV1, kind: Mission['kind']) {
     if (game.name === previous.name) game.name = current.name;
     if (game.description === previous.description) game.description = current.description;
   }
+  if (mission.supply && kind !== mission.kind) {
+    delete mission.supply;
+    mission.sustain = Math.min(mission.sustain, mission.seconds);
+  }
   mission.kind = kind;
   if (!canAccumulate(kind)) delete mission.scoring;
 }
@@ -321,6 +325,10 @@ export function newGame(board: Board, choices: Sides, mode: GameMode): ScenarioV
     if (mode !== 'authored') {
       if (m.scoring) {
         delete m.scoring;
+        m.sustain = 20;
+      }
+      if (m.supply) {
+        delete m.supply;
         m.sustain = 20;
       }
       m.kind = mode;

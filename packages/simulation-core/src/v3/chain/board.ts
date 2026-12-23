@@ -1,4 +1,4 @@
-import { UNIT_CATALOG, isNeon, isProfile, revisedProfileField } from '@battlelab/scenario-schema';
+import { SUPPLY_POSTS, UNIT_CATALOG, isNeon, isProfile, revisedProfileField } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../../BattleSimulation.js';
 import { ready } from '../assignment.js';
 import type { GeneralView } from '../generalView.js';
@@ -141,6 +141,7 @@ export function canTransfer(u: Formation) {
 
 export const postFor = (b: Board, slot: number) => (b.multiple ? slot : 0);
 export function label(b: Board, slot: number) {
+  if (b.v.supply) return SUPPLY_POSTS[slot].name;
   if (b.multiple) return (b.v.kind === 'occupation' ? 'Ward ' : 'Square ') + String.fromCharCode(65 + slot);
   return b.sectors === 1 ? 'Main body' : slot === 0 ? 'Left' : slot === b.sectors - 1 ? 'Right' : 'Center';
 }

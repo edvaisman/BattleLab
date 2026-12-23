@@ -1,3 +1,4 @@
+import { supplyLines } from './supplyLines.js';
 import { pairedField, pairedFields } from './pairedFields.js';
 import { PROFILE_RULES } from './types.js';
 import { validateScenario } from './validation.js';
@@ -55,6 +56,12 @@ export const profileBoards = [
     detail: 'Open plains · 3,000',
     scenario: 'Steppe control',
   },
+  {
+    id: 'v4_supply_lines',
+    name: 'Supply Lines',
+    detail: 'Two depots and three fronts · 3,000',
+    scenario: 'Supply Lines',
+  },
   ...Object.entries(pairedFields).map(([id, name]) => ({
     id,
     name,
@@ -64,6 +71,8 @@ export const profileBoards = [
 ] as const;
 function authored(id: string, seed?: number) {
   switch (id) {
+    case 'v4_supply_lines':
+      return supplyLines(seed);
     case 'v4_wooded_valley':
       return woodedValley(seed);
     case 'v4_open_steppe':

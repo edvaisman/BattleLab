@@ -5,6 +5,8 @@ import {
   withdrawalExits,
 } from '@battlelab/simulation-core';
 
+import { SUPPLY_POSTS, SUPPLY_PHASES } from '@battlelab/scenario-schema';
+
 /** Spectator only. Map selection never writes to the rules engine. */
 export class MissionMap {
   private destinations: Array<{ x: number; y: number; radius: number }> = [];
@@ -35,7 +37,7 @@ export class MissionMap {
       if (best >= 0) choose(best);
     };
   }
-  paint(w: BattleSimulation, selected: number) {
+  paint(w: BattleSimulation, selected: number, side: 0 | 1 | null = null) {
     const m = w.scenario.mission!,
       canvas = this.canvas,
       ctx = canvas.getContext('2d')!;
@@ -45,10 +47,10 @@ export class MissionMap {
     // overview would hide most of the courtyard inside an empty margin.
     const exits = withdrawalExits(w);
     const zones = m.kind === 'withdraw' ? [] : w.mission!.current.score.zones;
-    let x0 = zones.length ? zones[0].x - m.radius : 0,
-      x1 = zones.length ? zones.at(-1)!.x + m.radius : 0,
-      z0 = zones.length ? zones[0].z - m.radius : 0,
-      z1 = zones.length ? zones[0].z + m.radius : 0;
+    let x0 = zones.length ? Math.min(...zones.map((z) => z.x - z.radius)) : 0,
+      x1 = zones.length ? Math.max(...zones.map((z) => z.x + z.radius)) : 0,
+      z0 = zones.length ? Math.min(...zones.map((z) => z.z - z.radius)) : 0,
+      z1 = zones.length ? Math.max(...zones.map((z) => z.z + z.radius)) : 0;
     for (const e of exits) {
       x0 = Math.min(x0, e.x - e.halfX);
       x1 = Math.max(x1, e.x + e.halfX);
@@ -96,8 +98,9 @@ export class MissionMap {
       ctx.lineWidth = selected === e.group ? 4 : 2;
       ctx.strokeRect(X(e.x - e.halfX), Y(e.z - e.halfZ), 2 * e.halfX * s, 2 * e.halfZ * s);
     }
-    this.destinations = zones.length === 4 ?
-      zones.map((z) => ({ x: X(z.x), y: Y(z.z), radius: s*z.radius })) : [];
+    const supply = w.mission!.current.score.supply;
+    this.destinations =
+      zones.length === 4 || supply ? zones.map((z) => ({ x: X(z.x), y: Y(z.z), radius: s * z.radius })) : [];
     for (const [i, zone] of zones.entries()) {
       ctx.beginPath();
       const neutral = zone.ward && !zone.ward.groups.every(Boolean) ? '#879293' : '#f5cd73';
@@ -122,7 +125,7 @@ export class MissionMap {
             X(zone.x + (left ? -1 : 1) * zone.radius) + (left ? -7 : 7),
             Y(zone.z) + 6,
           );
-        } else ctx.fillText('ABCD'[i], X(zone.x), Y(zone.z - zone.radius) - 5);
+        } else if (!supply) ctx.fillText('ABCD'[i], X(zone.x), Y(zone.z - zone.radius) - 5);
         ctx.restore();
       }
     }
@@ -142,7 +145,7 @@ export class MissionMap {
           y = Y(f.centroidZ),
           r = f.index === selected ? 11 : 7;
         this.points.push({ x, y, id: f.index });
-        if (selected === f.index) {
+        if (selected === f.index && (side === null || f.armyId === side)) {
           ctx.setLineDash([7, 6]);
           ctx.beginPath();
           ctx.moveTo(x, y);
@@ -160,5 +163,80 @@ export class MissionMap {
         ctx.lineWidth = f.index === selected ? 4 : 2;
         ctx.stroke();
       }
+    if (!supply) return;
+    // Keep prices clear of the formation markers, especially the depot
+    // garrisons. Clicks still go to the physical posts, never the labels.
+    const occupied: Array<{ x: number; y: number; w: number }> = [];
+    ctx.save();
+    ctx.font = 'bold 17px system-ui';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const [i, zone] of zones.entries()) {
+      const caption = SUPPLY_POSTS[i].name.split(' ')[0] + ' ' + SUPPLY_PHASES[supply.phase].weights[i] / 10;
+      const x = X(zone.x),
+        y = Y(zone.z),
+        r = zone.radius * s;
+      const half = ctx.measureText(caption).width / 2 + 6;
+      const dir = i === 0 || i === 4 ? -1 : 1;
+      const dx = dir * (r + half + 11);
+      const dy = (i === 3 ? 1 : -1) * (r + 20);
+      const choices = [
+        [dx, 0],
+        [0, dy],
+        [0, -dy],
+        [-dx, 0],
+        [dx, dy],
+        [dx, -dy],
+        [-dx, dy],
+        [-dx, -dy],
+      ];
+      if (i === 1) choices.unshift([0, dy]);
+      // The space between two garrisons can be too narrow for a caption.
+      // Walk out toward the board margins before accepting any overlap.
+      for (let step = 24; step <= 192; step += 24) {
+        const offset = dx + dir * step;
+        for (const xOffset of [offset, -offset]) {
+          choices.push([xOffset, 0], [xOffset, dy], [xOffset, -dy]);
+        }
+      }
+      let penalty = Infinity,
+        cx = x,
+        cy = y;
+      for (const [u, v] of choices) {
+        const a = Math.min(width - half, Math.max(half, x + u)),
+          b = Math.min(height - 13, Math.max(13, y + v));
+        const overlaps = occupied.filter(
+          (t) => Math.abs(t.x - a) < half + t.w + 3 && Math.abs(t.y - b) < 26,
+        ).length;
+        const groups = this.points.filter(
+          (t) => Math.abs(t.x - a) < half + 13 && Math.abs(t.y - b) < 26,
+        ).length;
+        const posts = this.destinations.filter(
+          (t) =>
+            Math.hypot(Math.max(0, Math.abs(t.x - a) - half), Math.max(0, Math.abs(t.y - b) - 12)) <=
+            t.radius,
+        ).length;
+        const cost = overlaps * 100 + posts * 10 + groups;
+        if (cost < penalty) {
+          cx = a;
+          cy = b;
+          penalty = cost;
+        }
+        if (!cost) break;
+      }
+      occupied.push({ x: cx, y: cy, w: half });
+      const length = Math.hypot(cx - x, cy - y) || 1;
+      ctx.beginPath();
+      ctx.moveTo(x + ((cx - x) * r) / length, y + ((cy - y) * r) / length);
+      ctx.lineTo(cx, cy);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#ffe5b1';
+      ctx.stroke();
+      ctx.fillStyle = '#101f20ef';
+      ctx.fillRect(cx - half, cy - 12, 2 * half, 24);
+      ctx.fillStyle = '#fff0cd';
+      ctx.fillText(caption, cx, cy);
+    }
+    ctx.restore();
   }
 }

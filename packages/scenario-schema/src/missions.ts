@@ -28,7 +28,8 @@ export const canAccumulate = (kind: Mission['kind']) => kind === 'control' || ki
 export const controlTarget = (kind: Mission['kind'], seconds: number) =>
   Math.min(120, seconds) * (kind === 'plazas' ? 4 : 1);
 
-export function controlRule(m: Pick<Mission, 'kind' | 'sustain'>) {
+export function controlRule(m: Pick<Mission, 'kind' | 'sustain' | 'supply'>) {
+  if (m.supply) return 'Hold your depot and any front to earn 50% more points. Center pays most first, both flanks at 60s, center again at 120s. First to ' + m.sustain + ' wins. At time, the higher score wins.';
   const award = m.kind === 'plazas' ? 'Each square earns its side 1 point per second.' : 'Control the circle to earn 1 point per second.';
   return award + ' First to ' + m.sustain + ' wins. At time, the higher score wins.';
 }

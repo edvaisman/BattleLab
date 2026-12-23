@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101c1b" />
+    <title>Supply Lines · BattleLab</title>
+    <link rel="stylesheet" href="./src/supply/brief.css" />
+    <script type="module" src="./src/supply/main.ts"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap bar">
+        <a class="brand" href="./?setup"
+          ><svg viewBox="0 0 30 34" aria-hidden="true" width="25" height="29">
+            <path d="M2 2h26v18L15 32 2 20Z" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M6 10 15 6l9 4v4l-9-4-9 4Zm0 7 9-4 9 4v4l-9-4-9 4Z" fill="currentColor" /></svg
+          >BattleLab</a
+        >
+        <span>Command challenge</span>
+        <a
+          class="go"
+          id="launch"
+          href="./?mission=v4_supply_lines&amp;seed=67110000&amp;field=profiles-v8&amp;generals=daring-v1.disciplined-v1&amp;view=map"
+          >Play full battle
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16">
+            <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="2" fill="none" /></svg
+        ></a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <header class="bar">
+        <div>
+          <p class="eyebrow">Supply Lines <span>·</span> 3,000 troops</p>
+          <h1 id="question">Orders at the front</h1>
+        </div>
+        <label
+          >Decision point
+          <select id="case">
+            <option value="2420-1">2:01 · Indigo in the west</option>
+            <option value="1220-1">1:01 · Indigo in the east</option>
+            <option value="1220-0">1:01 · Vermilion in the east</option>
+            <option value="2420-0">2:01 · Vermilion at center</option>
+          </select>
+        </label>
+      </header>
+      <p id="loading" role="status">Loading recorded positions…</p>
+      <div id="situation" hidden>
+        <section class="battle" aria-label="Battle map and clock">
+          <div class="score">
+            <div class="army red"><b>● Daring</b><span id="red"></span></div>
+            <div class="time"><strong id="clock"></strong><small id="phase"></small></div>
+            <div class="army blue"><b>Disciplined ◆</b><span id="blue"></span></div>
+          </div>
+          <div class="map">
+            <svg
+              id="field"
+              viewBox="-348 -234 696 468"
+              role="img"
+              aria-labelledby="description"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title id="description">Recorded positions on Supply Lines</title>
+              <defs>
+                <pattern id="grid" patternUnits="userSpaceOnUse" width="50" height="50">
+                  <path d="M50 0H0V50" fill="none" stroke="#b9cab9" stroke-opacity=".15" />
+                </pattern>
+                <radialGradient id="paint" r=".73">
+                  <stop stop-color="#415845" />
+                  <stop offset="1" stop-color="#213931" />
+                </radialGradient>
+                <marker
+                  id="arrow"
+                  markerWidth="6"
+                  markerHeight="6"
+                  refX="5"
+                  refY="3"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M0 0 6 3 0 6 2 3Z" fill="#ffe29b" />
+                </marker>
+              </defs>
+              <rect x="-348" y="-234" width="696" height="468" fill="url(#paint)" />
+              <rect x="-348" y="-234" width="696" height="468" fill="url(#grid)" />
+              <g class="compass" transform="translate(300 -175)" fill="#ede7c9">
+                <text y="-8">N</text>
+                <path d="M0 0 8 25 0 19 -8 25Z" />
+              </g>
+              <g class="scale" transform="translate(-308 201)" fill="#ede7c9">
+                <path d="M0 -6V0H50V-6" stroke="currentColor" stroke-width="2" fill="none" />
+                <text x="25" y="-12">50 m</text>
+              </g>
+              <g id="routes"></g>
+              <g id="posts"></g>
+              <g id="units"></g>
+              <g id="focus"></g>
+            </svg>
+          </div>
+          <div id="legend"><span id="perspective"></span><span>⤏ Assigned ground</span></div>
+          <div id="scrub" hidden>
+            <div class="bar">
+              <button id="play" type="button">Play</button>
+              <input id="tick" type="range" min="0" step="1" aria-label="Recorded battle time" />
+              <button id="end" type="button">Finish</button>
+            </div>
+            <div class="moments">
+              <button id="before" type="button">The order</button
+              ><button id="moved" type="button">First movement</button
+              ><button id="change" type="button">Control changes</button>
+            </div>
+          </div>
+        </section>
+        <section class="orders" aria-label="Decision">
+          <div id="brief">
+            <p class="eyebrow" id="side"></p>
+            <h2 id="task"></h2>
+            <p id="message"></p>
+            <div id="report">
+              <b>Headquarters</b>
+              <p id="news"></p>
+            </div>
+            <p class="eyebrow">Your order</p>
+            <button class="option" id="act" type="button"><b></b><span></span></button>
+            <button class="option" id="stay" type="button">
+              <b>Keep current orders</b><span>Leave local decisions to the commanders.</span>
+            </button>
+            <p class="hint">Choose one to reveal how both battles ended.</p>
+          </div>
+          <div id="debrief" hidden>
+            <p class="eyebrow">Two recorded endings</p>
+            <h2 id="finding" tabindex="-1"></h2>
+            <div id="paths">
+              <button id="initial" type="button" aria-pressed="false"><span></span><strong></strong></button>
+              <button id="keep" type="button" aria-pressed="false"><span></span><strong></strong></button>
+            </div>
+            <p id="effect"></p>
+            <button id="reset" type="button">Choose again</button>
+          </div>
+          <div id="inspector">
+            <label>Follow a formation<select id="unit"></select></label>
+            <p id="detail"></p>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <div>
+          <b>How to win</b>
+          <p>
+            Keep your depot and at least one front to earn 50% more points. The center pays most at first,
+            then the flanks at 1:00, then the center again at 2:00. First to 460 points wins. Highest score at
+            3:00 wins if time runs out.
+          </p>
+        </div>
+        <div>
+          <b>How to read this replay</b>
+          <p>
+            Both runs start from the same saved battle. Only one General’s decision changes. All later
+            decisions play out freely. Symbols show the center of each formation. People inside each circle
+            determine control.
+          </p>
+        </div>
+      </footer>
+      <div class="fine bar">
+        <span>Seed 67110000 · Daring vs Disciplined</span><a href="./?setup">Battle setup</a
+        ><a href="./desk.html">Field command</a>
+      </div>
+    </main>
+  </body>
+</html>

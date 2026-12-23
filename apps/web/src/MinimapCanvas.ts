@@ -1,4 +1,4 @@
-import type { ScenarioV1 } from '@battlelab/scenario-schema';
+import { SUPPLY_PHASES, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
   LifecycleState,
   unpackArmyId,
@@ -149,6 +149,7 @@ export class MinimapCanvas {
     camera: PerspectiveCamera,
     selected: number,
     following: number | null,
+    controlled: 0 | 1 | null = null,
   ) {
     this.lastSim = sim;
     const { canvas, ctx: c, liveMap } = this;
@@ -172,7 +173,7 @@ export class MinimapCanvas {
     const level = t.getHeight(0, 0);
     liveMap.syncSelection(selected, following);
     liveMap.setViewFootprint(groundView(this.matrix.elements, t.halfW, t.halfD, level));
-    const snap = liveMap.buildSnapshot(sim);
+    const snap = liveMap.buildSnapshot(sim, 'all', controlled);
     const large = snap.expanded;
     if (this.terrain) {
       // putImageData addresses backing pixels and ignores the CSS transform.
@@ -204,6 +205,25 @@ export class MinimapCanvas {
       c.stroke();
     }
     const colors = scenario.armies.map((a) => a.primaryColor);
+    const supply = sim.mission?.current.score.supply;
+    if (large && supply) {
+      c.save();
+      c.setLineDash([5,4]);
+      for (const side of [0,1]) {
+        const depot = snap.objectives[3 + side];
+        if (depot.leader !== side) continue;
+        for (const front of snap.objectives.slice(0,3)) {
+          if (front.leader !== side) continue;
+          c.beginPath();
+          c.moveTo(X(depot.x), Z(depot.z));
+          c.lineTo(X(front.x), Z(front.z));
+          c.strokeStyle = side ? '#9fceff' : '#ffb69c';
+          c.lineWidth = 2;
+          c.stroke();
+        }
+      }
+      c.restore();
+    }
     for (const o of snap.objectives) {
       c.beginPath();
       if (o.kind === 'zone') c.arc(X(o.x), Z(o.z), o.radius! * s, 0, 2 * Math.PI);
@@ -310,6 +330,29 @@ export class MinimapCanvas {
         c.fillStyle = '#fff0ae';
         c.fillText('↺', x + 5, z - 5);
       }
+    }
+    if (large && supply && Math.min(w,h) >= 246) {
+      c.save();
+      const largeLabels = s >= 0.62;
+      c.font = 'bold ' + (largeLabels ? 12 : 10) + 'px system-ui';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      for (const [i,o] of snap.objectives.entries()) {
+        const label = (largeLabels ? ['West','Center','East','South depot','North depot'] :
+          ['W','C','E','South','North'])[i] + ' ' + SUPPLY_PHASES[supply.phase].weights[i] / 10;
+        const x = X(o.x), z = i >= 3 ? Z(o.z + Math.sign(o.z)*121) : Z(o.z - 56) - 5;
+        const width = c.measureText(label).width + 7;
+        if (i >= 3) {
+          c.strokeStyle = '#f8e0a9';
+          c.lineWidth = 1;
+          c.beginPath(); c.moveTo(x, Z(o.z + Math.sign(o.z)*36)); c.lineTo(x,z); c.stroke();
+        }
+        c.fillStyle = '#101b20ed';
+        c.fillRect(x - width/2,z - 9,width,18);
+        c.fillStyle = '#ffedc3';
+        c.fillText(label,x,z);
+      }
+      c.restore();
     }
     c.restore();
     if (large) this.overlay.render(snap);

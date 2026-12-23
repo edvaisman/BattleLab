@@ -44,3 +44,21 @@ The fresh schedule fixes eight starts per map (67,000,000 through 67,000,031), f
 The four matched variants adapt Neon's R4-T2 and R5-T4. A half-turn exchanges the deployment, sampled heights, river crossings, vegetation and cover. The three-sector order splits use the actual center line and rotate the lateral offsets with the formation. Each saved scenario includes the deployment and `terrain.layout = "rotation-v1"`. Original fields keep their original terrain and order assignments. No process flag changes replay geometry.
 
 Run `node --import tsx tools/neon/paired.ts` for 32 original and 32 matched Balanced mirrors plus 64 matched Neon 45K versus the trained pair, with the same seeds and sides as the fresh schedule. This changes the starting formation assignment and terrain together. Equal ground does not imply equal outcomes. Neither unit iteration order nor the random stream was paired across sides.
+
+## Supply Lines and the command challenge
+
+The five-post mission adapts Neon R2-T8 and R3-T2 to the actual engine. It counts each person in a circle instead of assigning an entire group by its center. The side needs at least 20% of the smaller remaining army divided by five, rounded up, and strictly more than 110% of the other side inside. Hold your home depot plus any forward post for a 50% bonus. One second is 20 ticks. Fractional earnings carry across ticks and changed ownership. At 60 s the flanks pay most, at 120 s the center again. First to 460 points or the higher whole score at 180 s wins. Equal visible points at time are a draw. The bonus represents a connection, with no traveling cargo.
+
+Open `?mission=v4_supply_lines&seed=67110000&field=profiles-v8&generals=daring-v1.disciplined-v1&view=map` for the live game or `supply.html#2420-1` for a recorded choice. Play either army or watch both. A player can send formations to each post, cancel, or delegate. The live map is an observer view of positions. Taking command hides opposing orders and destinations. AI receives its usual restricted reports, public claims and schedule. Only the human player may inspect both sides by switching views.
+
+The replay has two reviews for both sides. At 2:01 Disciplined, trailing 304 to 327, receives the opportunity to change the western advance after a report of losses. A protective order changes the mounted screen and braces the reserve spears. In the alternate run the General leaves the previous orders in force. The spears advance before bracing later. By tick 2703, 130 rather than 119 spears are inside West, contested control breaks the red link and the blue army eventually wins 460 to 412. The original red army won 460 to 439 with fewer people on the field. This compares one General choice, including the subsequent reactions of both armies. It does not isolate a single formation or prove a general rule about bracing.
+
+```sh
+node --import tsx tools/neon/supply.ts capture > /tmp/choices.jsonl
+node --import tsx tools/neon/supply.ts models > /tmp/supply-models.jsonl
+node --import tsx tools/neon/responsibility.ts > /tmp/levels.jsonl
+node tools/neon/smoke.mjs --supply-only
+node tools/neon/smoke.mjs --brief-only
+```
+
+Capture regenerates the lightweight [positions](../../benchmarks/v3/neon/supply-frames.json) used by the challenge and emits the [complete decision and outcome evidence](../../benchmarks/v3/neon/supply-decisions.json) as JSON lines. Each intervention resumes the same saved state, checks a second unmodified continuation and changes one legal General choice. Recorded positions use a tenth of a meter. Control and scoring use the engine's full precision. The [initial model comparison](../../benchmarks/v3/neon/supply-models.json) covers four other seeds with each side against Balanced. The larger comparison swaps only the General, only the commanders or both over 16 starts.

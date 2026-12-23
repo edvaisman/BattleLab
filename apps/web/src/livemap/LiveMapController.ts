@@ -1,3 +1,4 @@
+import { SUPPLY_POSTS, SUPPLY_PHASES } from '@battlelab/scenario-schema';
 import { withdrawalExits, type BattleSimulation } from '@battlelab/simulation-core';
 
 export interface LiveMapViewport {
@@ -192,7 +193,7 @@ export class LiveMapController {
     this.followingGroupIndex = following;
   }
 
-  buildSnapshot(sim: BattleSimulation, visibleSide: 0 | 1 | 'all' = 'all'): LiveMapSnapshot {
+  buildSnapshot(sim: BattleSimulation, visibleSide: 0 | 1 | 'all' = 'all', controlled: 0 | 1 | null = null): LiveMapSnapshot {
     const m = sim.mission;
     const mode: LiveMapSnapshot['mode'] = !m
       ? 'legacy-v2'
@@ -223,7 +224,9 @@ export class LiveMapController {
         m.current.score.zones.forEach((z, idx) => {
           objectives.push({
             kind: z.ward ? 'ward' : 'zone',
-            label: z.ward ? `Ward ${idx + 1}` : `Objective ${idx + 1}`,
+            label: m.current.score.supply
+              ? SUPPLY_POSTS[idx].name + ' ' + SUPPLY_PHASES[m.current.score.supply.phase].weights[idx] / 10 + '/s'
+              : z.ward ? `Ward ${idx + 1}` : `Objective ${idx + 1}`,
             x: z.x,
             z: z.z,
             radius: z.radius,
@@ -270,7 +273,7 @@ export class LiveMapController {
         isRouting: f.isRouting,
         ...(rallyPhase ? { rallyPhase } : {}),
         // Never leak opposing-side order destinations in a restricted view
-        ...(g && sim.tick > 0 ? { goalX: g.goalX, goalZ: g.goalZ } : {}),
+        ...(g && sim.tick > 0 && (controlled === null || controlled === f.armyId) ? { goalX: g.goalX, goalZ: g.goalZ } : {}),
       });
     }
 

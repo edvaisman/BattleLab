@@ -536,6 +536,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         'kind',
         'seconds',
         'scoring',
+        'supply',
         'sustain',
         'x',
         'z',
@@ -659,8 +660,9 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       ),
       seconds,
       ...(m.scoring === 'cumulative' || m.scoring === 'continuous' ? { scoring: m.scoring } : {}),
+      ...(m.supply === 'lines-v1' ? { supply: m.supply } : {}),
       sustain: asInteger(
-        m.sustain, 1, m.scoring === 'cumulative' && m.kind === 'plazas' ? 4 * seconds : seconds,
+        m.sustain, 1, m.scoring === 'cumulative' && (m.kind === 'plazas' || m.supply === 'lines-v1') ? 4 * seconds : seconds,
         'mission.sustain', errors,
       ),
       x: asFiniteNumber(m.x, -halfW + radius, halfW - radius, 'mission.x', errors),
@@ -678,6 +680,13 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       ...(m.expanded === undefined ? {} : { expanded: m.expanded === true }),
       orders,
     };
+    if (m.supply !== undefined && (
+      mission.supply !== 'lines-v1' || mission.kind !== 'control' || mission.district ||
+      mission.scoring !== 'cumulative' || mission.engine !== 'command-v1' ||
+      mission.x !== 0 || mission.z !== 0 || mission.radius !== 42 || terrain.size !== 'large'
+    )) errors.push('Supply Lines requires cumulative command control on a large open field centered at 0, 0 with a radius of 42');
+    if (!mission.supply && orders.some(o => o.order.startsWith('supply-')))
+      errors.push('Supply orders require Supply Lines');
     if (m.scoring !== undefined && (!mission.scoring || !canAccumulate(mission.kind) || !mission.engine))
       errors.push('Select a supported scoring rule for a command game with a circle or four squares');
     if (

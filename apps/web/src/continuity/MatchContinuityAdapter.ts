@@ -2,6 +2,7 @@ import { storageKey } from '../storageKey.js';
 import {
   DIRECTIVES,
   PLAZA_ORDERS,
+  SUPPLY_ORDERS,
   parseScenarioJson,
   type ArmyId,
   type Directive,
@@ -173,6 +174,7 @@ export class MatchContinuityAdapter {
     const supportsZones = m.kind === 'plazas' || m.kind === 'occupation';
     const legalDirectives: Directive[] = ['join', 'hold', 'return', 'leave', 'release'];
     const directiveReasons: Partial<Record<Directive, string>> = {};
+    if (m.supply) legalDirectives.push(...SUPPLY_ORDERS);
     for (const p of PLAZA_ORDERS) {
       if (supportsZones) legalDirectives.push(p);
       else directiveReasons[p] = 'Unavailable: current map has no multi-zone plazas or wards';

@@ -105,6 +105,7 @@ function readBoard(world: BattleSimulation, side: ArmyId, fair: boolean) {
     },
     remaining: mission.kind === 'deathmatch' ? 0 : mission.seconds * 20 - tick,
     requiredTicks: mission.sustain * 20,
+    ...(mission.supply && { supply: mission.supply }),
     ...(score.controlTicks ? {
       contest: {
         own: score.controlTicks[side],

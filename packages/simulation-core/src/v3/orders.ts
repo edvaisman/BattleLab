@@ -13,7 +13,7 @@ import { recoveryHeading } from './alignment.js';
 import { isCavalryCanterAllowed } from './cavalryCycle.js';
 import { squareAmount } from './shape.js';
 import { distance2, heading } from './numeric.js';
-import { PLAZA_ORDERS, UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
+import { PLAZA_ORDERS, SUPPLY_ORDERS, SUPPLY_POSTS, UNIT_CATALOG, type Mission, type Directive } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import {
   LifecycleState,
@@ -265,12 +265,14 @@ function issue(
 }
 function post(w: BattleSimulation, s: MissionState, f: Group, destination: number) {
   const g = s.groups[f.index];
-  if (destination < 0 || (destination === g.post && !s.score.zones[destination].ward)) return;
+  if (!s.score.zones[destination] ||
+      (destination === g.post && !s.score.zones[destination].ward && !s.score.supply)) return;
   g.post = destination;
   g.assignedAt = w.tick;
   g.reassignments++;
   const sector = s.score.zones[destination];
-  if (sector.ward) {
+  const site = s.score.supply ? SUPPLY_POSTS[destination].name : undefined;
+  if (sector.ward || site) {
     g.goalX = sector.x;
     g.goalZ = sector.z;
   } else g.goalX = plazaX[destination] + (((f.contest?.ordinal ?? f.index) % 3) - 1) * 6;
@@ -280,10 +282,10 @@ function post(w: BattleSimulation, s: MissionState, f: Group, destination: numbe
       x: g.goalX,
       z: g.goalZ,
       tick: w.tick,
-      reason: sector.ward
+      reason: site ? 'Player assigned ' + site : sector.ward
         ? 'Player assigned ' + wardNames[destination]
         : 'Player assigned square ' + 'ABCD'[destination],
-      ...(sector.ward ? { task: 'secure' as const, partner: -1 } : {}),
+      ...(sector.ward || site ? { task: 'secure' as const, partner: -1 } : {}),
     };
     g.field.leg = null;
   }
@@ -295,7 +297,7 @@ function post(w: BattleSimulation, s: MissionState, f: Group, destination: numbe
     w.tick,
     f.index,
     'order',
-    sector.ward ? 'Reassigned to ' + wardNames[destination] : 'Reassigned to square ' + 'ABCD'[destination],
+    site ? 'Reassigned to ' + site : sector.ward ? 'Reassigned to ' + wardNames[destination] : 'Reassigned to square ' + 'ABCD'[destination],
   );
 }
 function general(w: BattleSimulation, s: MissionState) {
@@ -372,7 +374,9 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
     const g = s.groups[f.index];
     const p = player(cmd.order, cmd.tick);
     if (p) {
-      const destination = PLAZA_ORDERS.findIndex((o) => o === cmd.order);
+      const destination = m.supply
+        ? SUPPLY_ORDERS.findIndex((o) => o === cmd.order)
+        : PLAZA_ORDERS.findIndex((o) => o === cmd.order);
       if (f.aliveCount && !f.isRouting) post(w, s, f, destination);
       if (m.kind === 'occupation' && destination >= 0) p.reason = 'Player selected ' + wardNames[destination];
       issue(w, s, f, view(w, f, g, m), p, 'player');

@@ -1,6 +1,6 @@
 import { specialist } from './roles.js';
 import { GoalEvaluator, Think } from 'yuka';
-import { type Directive, type Profile } from '@battlelab/scenario-schema';
+import { SUPPLY_ORDERS, SUPPLY_POSTS, type Directive, type Profile } from '@battlelab/scenario-schema';
 export { profile, type Profile } from '@battlelab/scenario-schema';
 export type Intent =
   | 'contest'
@@ -117,6 +117,10 @@ export function player(order: Directive, tick: number): Proposal | null {
   if (order === 'release') return null;
   if (order === 'plaza-a' || order === 'plaza-b' || order === 'plaza-c' || order === 'plaza-d')
     return { order: 'join', reason: 'Player selected square ' + order.at(-1)!.toUpperCase(), tick };
+  if (order !== 'hold' && order !== 'return' && order !== 'join' && order !== 'leave') {
+    const target = SUPPLY_ORDERS.indexOf(order);
+    return { order: 'join', reason: 'Player selected ' + SUPPLY_POSTS[target].name, tick };
+  }
   return { order, reason: 'Player order', tick };
 }
 type Rate = (o: Observation) => number;

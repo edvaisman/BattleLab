@@ -1,4 +1,6 @@
-import type { Mission } from '@battlelab/scenario-schema';
+import { SUPPLY_POSTS, type Mission } from '@battlelab/scenario-schema';
+import { settleSupply, type SupplyScore } from './supply.js';
+export { supplied } from './supply.js';
 import type { BattlefieldTerrain } from '@battlelab/terrain';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationRuntimeState } from '../types.js';
@@ -39,6 +41,7 @@ export interface Score {
   held: number;
   /** Public match clock for each side. The current streak stays independent. */
   controlTicks?: Pair;
+  supply?: SupplyScore;
   inside: Pair;
   arrived: Pair;
   present: Pair;
@@ -89,11 +92,15 @@ export function newScore(m?: Mission): Score {
     arrived: [0, 0],
     present: [0, 0],
     ...(m?.kind === 'occupation' ? { eligibleGroups: [0, 0] as Pair } : {}),
+    ...(m?.supply && {
+      supply: { phase: 0 as const, rate: [0, 0] as Pair, remainder: [0, 0] as Pair, connectedTicks: [0, 0] as Pair },
+    }),
     peak: [0, 0],
     withdrawn: [0, 0],
     claims: [0, 0],
-    zones:
-      m?.kind === 'occupation'
+    zones: m?.supply ? SUPPLY_POSTS.map(({ x, z, radius }) => ({
+      x, z, radius, inside: [0, 0] as Pair, leader: -1 as const,
+    })) : m?.kind === 'occupation'
         ? wardNames.map((_, i) => ({
             x: (i % 2 ? 1 : -1) * m.radius,
             z: (i < 2 ? -1 : 1) * m.radius,
@@ -155,7 +162,9 @@ export function controlWindow(s: Score, m: Mission, side: 0 | 1, tick: number) {
   if (!s.controlTicks) return remaining - m.sustain * 20;
   const own = s.controlTicks[side], rival = s.controlTicks[1 - side];
   const target = m.sustain * 20;
-  const rate = s.claims[1 - side], capacity = s.zones.length;
+  const rate = s.supply ? s.supply.rate[1 - side] / 20 : s.claims[1 - side];
+  // Optimistic upper bound. No supply phase ever pays more than 7.95/s.
+  const capacity = s.supply ? 159 / 20 : s.zones.length;
   const toPass = (remaining * capacity + own - rival - 20) / (capacity + rate);
   const toTarget = remaining - (target - own) / capacity;
   const rivalTarget = rate ? (target - rival) / rate : Infinity;
@@ -218,6 +227,10 @@ export function withdrawalExits(w: BattleSimulation) {
 export const withdrawAt = (m: Mission) => Math.round((m.seconds * 20) / 3);
 export function objectiveLeader(s: Score, m: Mission): Leader {
   const [a, b] = s.inside;
+  if (s.supply) {
+    const [red, blue] = s.supply.rate;
+    return red > blue ? 0 : blue > red ? 1 : -1;
+  }
   if (s.controlTicks)
     return s.claims[0] > s.claims[1] ? 0 : s.claims[1] > s.claims[0] ? 1 : -1;
   if (m.kind === 'plazas' || m.kind === 'occupation') return s.claims[0] >= 3 ? 0 : s.claims[1] >= 3 ? 1 : -1;
@@ -233,6 +246,7 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
   if (s.winner !== -1) return;
   const [a, b] = s.inside;
   updateClaims(s, m);
+  if (s.supply) settleSupply(s, tick);
   const current = objectiveLeader(s, m);
   function finish(side: 0 | 1 | 2, reason: EndReason) {
     s.winner = side;
@@ -277,8 +291,10 @@ export function scoreTick(s: Score, m: Mission, initial: Pair, tick: number) {
     // Keep fractional seconds between visits. An interruption stops earning
     // points, but it cannot erase earlier control or transfer it to a rival.
     // Credit each square and settle both clocks on the very same tick.
-    s.controlTicks[0] += s.claims[0];
-    s.controlTicks[1] += s.claims[1];
+    if (!s.supply) {
+      s.controlTicks[0] += s.claims[0];
+      s.controlTicks[1] += s.claims[1];
+    }
     const target = Math.max(...s.controlTicks) >= m.sustain * 20;
     if (!s.present[0] && !s.present[1]) return finish(2, 'disengaged');
     if (current !== -1 && !s.present[1 - current]) return finish(current, 'alone');

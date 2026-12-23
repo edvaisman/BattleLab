@@ -3,6 +3,7 @@ import { retireLostPartners } from './chain/coordination.js';
 import { sine, cosine } from './numeric.js';
 import {
   ARCHER_ONCE_RULES,
+  SUPPLY_POSTS,
   fieldProfile,
   UNIT_CATALOG,
   DIRECTIVES,
@@ -38,6 +39,7 @@ import { initializeCommand } from './commander.js';
 import { MarkerGame, VISITED, IN_RANGE } from './markers.js';
 import { direct, guide } from './orders.js';
 import { findPaths } from './paths.js';
+import { supplyPost } from './supply.js';
 import { reserveGround } from './layout.js';
 import { Passing } from './passing.js';
 import { adaptShape } from './shape.js';
@@ -78,8 +80,16 @@ function start(w: BattleSimulation, m: Mission) {
     const home = (m.scoring && Math.sign(place.z - m.z)) || (a === 0 ? 1 : -1);
     let x = m.x + lane * m.radius * 0.87,
       z = m.z + home * m.radius * (0.08 + 0.19 * row);
-    const post = m.kind === 'plazas' ? Math.floor((lane + 1) * 2) : 0;
-    if (m.kind === 'plazas') {
+    let post = m.kind === 'plazas' ? Math.floor((lane + 1) * 2) : 0;
+    if (m.supply) {
+      // Assign the near-side supporting archer to the depot. Rotate
+      // this choice too, so every opening assignment has a counterpart.
+      const depot = place.unitType === 'archers' && place.x * home < 0 && Math.abs(place.x) < 65;
+      post = depot ? 3 + a : Math.abs(place.x) < 65 ? 1 : place.x < 0 ? 0 : 2;
+      const site = SUPPLY_POSTS[post];
+      x = site.x + (place.x - site.x) * 0.15;
+      z = site.z + home * (row - 1) * 6;
+    } else if (m.kind === 'plazas') {
       x = plazaX[post] + ((own.indexOf(place) % 3) - 1) * 6;
       z = m.z + home * (row - 1) * 8;
     } else if (m.district) {
@@ -90,7 +100,7 @@ function start(w: BattleSimulation, m: Mission) {
       // and the public street grid, never the other side's starting slots.
       x = m.district ? Math.round(place.x / 60) * 60 : place.x * 0.52;
       z = -(Math.sign(place.z) || (a ? -1 : 1)) * (m.district ? 60 : 40);
-    } else if (m.kind !== 'plazas' && place.stance === 'hold' && inZone(m, place.x, place.z)) {
+    } else if (!m.supply && m.kind !== 'plazas' && place.stance === 'hold' && inZone(m, place.x, place.z)) {
       x = place.x;
       z = place.z;
     }
@@ -114,7 +124,7 @@ function start(w: BattleSimulation, m: Mission) {
     }
     return g;
   });
-  if (m.kind !== 'deathmatch') reserveGround(w, m, groups);
+  if (!m.supply && m.kind !== 'deathmatch') reserveGround(w, m, groups);
   const s: MissionState = initialState(groups, initial, m);
   if (rallyEnabled(m)) s.rallyCounts = initialRallyCounts();
   if (m.kind === 'reinforce' || m.kind === 'escort') {
@@ -192,6 +202,7 @@ export class MissionRules {
       f.isRouting ||
       isRecoveringOrReforming(this.current.groups[index]) ||
       !DIRECTIVES.includes(order) ||
+      (order.startsWith('supply-') && !this.spec.supply) ||
       (order.startsWith('plaza-') && this.spec.kind !== 'plazas' && this.spec.kind !== 'occupation') ||
       orders.some((o) => o.tick === w.tick + 1 && o.group === f.id && o.order === 'leave')
     )
@@ -394,7 +405,7 @@ export class MissionRules {
         }
         if (!score.zones.length) continue;
         if (score.controlTicks && this.carried[i]) continue;
-        const zi = wards
+        const zi = score.supply ? supplyPost(x, z) : wards
           ? wardIndex(x, z)
           : score.zones.length === 1
             ? 0
@@ -478,7 +489,7 @@ export class MissionRules {
         -1,
         'score',
         description + ' · ' +
-          (m.kind === 'occupation' || (score.controlTicks && m.kind === 'plazas') ? score.claims : score.inside).join(' / '),
+          (m.supply || m.kind === 'occupation' || (score.controlTicks && m.kind === 'plazas') ? score.claims : score.inside).join(' / '),
       );
     }
     if (score.reason) {
