@@ -41,11 +41,30 @@ All [160 reference games](../../benchmarks/v3/neon/reference-results.json) match
 
 The fresh schedule fixes eight starts per map (67,000,000 through 67,000,031), four candidates, three opponents and both seats before comparing results. It uses the normal simulation without an injected council. The old command-rules opponent uses its own earlier menu. Balanced adds a scripted control with the students' neutral menu. The released trained pair is the neural control. Two self-play rows on one start represent the same game from opposite seats. Count paired starts and inspect the map and seat splits before drawing conclusions.
 
+[768 new games](../../benchmarks/v3/neon/fresh-runs.jsonl.gz) · [Results by opponent, map and seat](../../benchmarks/v3/neon/fresh-results.json)
+
+| Team | W–D–L | Mean point margin | Ridge wins | Crossing | Valley | Steppe | Wins by side |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original trained pair | 106–0–86 | +3.79 | 26 | 23 | 31 | 26 | 45 / 61 |
+| Neon 45K | 105–0–87 | −0.31 | 21 | 23 | 26 | 35 | 45 / 60 |
+| Neon 45K II | 106–0–86 | +1.83 | 20 | 23 | 30 | 33 | 41 / 65 |
+| Neon 113K | 108–1–83 | +1.16 | 28 | 24 | 29 | 27 | 43 / 65 |
+
+Each map contributes 48 games per team. Against the same rivals from the same positions, 113K earned a better result than the original in 25 games and a worse one in 23. Across entire starts it was ahead on 12, behind on eight and level on 12. Its small lead in wins, smaller mean margin and the advantage of the second seat across all four teams give us little reason to change the default.
+
+[Training data comparison](../../benchmarks/v3/neon/filtered-runs.jsonl.gz) · `python3 -B tools/neon/qualify.py filtered`
+
+After 24 exact reproductions, the three equal-size students faced the scripted command team over 64 new games each. The full dataset produced 38 wins, omitting the asymmetric banner games produced 33, and weighting victories after that omission produced 21. Reweighting lost ground to the original 45K team on 14 of 32 starts and gained on five. This is evidence about these particular training runs. It does not isolate the effect of sampling across training seeds.
+
 ## Matched battlefields
 
 The four matched variants adapt Neon's R4-T2 and R5-T4. A half-turn exchanges the deployment, sampled heights, river crossings, vegetation and cover. The three-sector order splits use the actual center line and rotate the lateral offsets with the formation. Each saved scenario includes the deployment and `terrain.layout = "rotation-v1"`. Original fields keep their original terrain and order assignments. No process flag changes replay geometry.
 
 Run `node --import tsx tools/neon/paired.ts` for 32 original and 32 matched Balanced mirrors plus 64 matched Neon 45K versus the trained pair, with the same seeds and sides as the fresh schedule. This changes the starting formation assignment and terrain together. Equal ground does not imply equal outcomes. Neither unit iteration order nor the random stream was paired across sides.
+
+[128 matched games](../../benchmarks/v3/neon/paired-runs.jsonl.gz) · `python3 -B tools/neon/qualify.py paired`
+
+Changing the layout matters. Against the original pair, Neon 45K went from 35 wins in 64 games to 17 in 64 on the paired layouts. It lost ground on 18 of 32 starts, improved on three and tied on 11. Both seats lost wins. In Balanced mirrors the first seat went from 14 wins in 32 to 19 in 32. These data caution against carrying a result between map versions.
 
 ## Supply Lines and the command challenge
 
