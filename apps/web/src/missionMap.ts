@@ -5,6 +5,7 @@ import {
   withdrawalExits,
 } from '@battlelab/simulation-core';
 
+import { crossingMap } from './livemap/crossingMap.js';
 import { SUPPLY_POSTS, SUPPLY_PHASES } from '@battlelab/scenario-schema';
 
 /** Spectator only. Map selection never writes to the rules engine. */
@@ -46,11 +47,18 @@ export class MissionMap {
     // Fit the actual groups plus the goal at a common scale. A full-map
     // overview would hide most of the courtyard inside an empty margin.
     const exits = withdrawalExits(w);
-    const zones = m.kind === 'withdraw' ? [] : w.mission!.current.score.zones;
+    const zones = m.kind === 'withdraw' || w.convoy ? [] : w.mission!.current.score.zones;
     let x0 = zones.length ? Math.min(...zones.map((z) => z.x - z.radius)) : 0,
       x1 = zones.length ? Math.max(...zones.map((z) => z.x + z.radius)) : 0,
       z0 = zones.length ? Math.min(...zones.map((z) => z.z - z.radius)) : 0,
       z1 = zones.length ? Math.max(...zones.map((z) => z.z + z.radius)) : 0;
+    if(w.convoy) {
+      const {corridor: c,evacLineZ}=w.convoy.config;
+      x0 = Math.min(c.x - c.halfWidth, ...w.terrain.crossings.map(k=>k.x-40));
+      x1 = Math.max(c.x + c.halfWidth, ...w.terrain.crossings.map(k=>k.x+40));
+      z0 = evacLineZ - 35;
+      z1 = c.zMax + 95;
+    }
     for (const e of exits) {
       x0 = Math.min(x0, e.x - e.halfX);
       x1 = Math.max(x1, e.x + e.halfX);
@@ -98,6 +106,7 @@ export class MissionMap {
       ctx.lineWidth = selected === e.group ? 4 : 2;
       ctx.strokeRect(X(e.x - e.halfX), Y(e.z - e.halfZ), 2 * e.halfX * s, 2 * e.halfZ * s);
     }
+    crossingMap(ctx,w,X,Y,width>=440);
     const supply = w.mission!.current.score.supply;
     this.destinations =
       zones.length === 4 || supply ? zones.map((z) => ({ x: X(z.x), y: Y(z.z), radius: s * z.radius })) : [];

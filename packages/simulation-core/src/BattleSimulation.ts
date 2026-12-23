@@ -1,6 +1,8 @@
 import { chainMode } from './v3/chain/types.js';
 import { compatiblePressEntry } from './v3/emptyQuiverClear.js';
 import { compatibleCommand } from './v3/chain/checkpoint.js';
+import { LiveConvoyRules } from './v4/convoy/liveConvoyRules.js';
+import { compatibleConvoy } from './v4/convoy/checkpoint.js';
 import { compatibleTraffic } from './v4/movement/checkpoint.js';
 import { stepBridgeTraffic } from './v4/movement/bridgeTraffic.js';
 import { cloneV4MovementState, createV4MovementState, type V4MovementState } from './v4/movement/types.js';
@@ -64,6 +66,7 @@ export const DEFAULT_HISTORY_BYTES = 32 * 1024 * 1024;
 
 export class BattleSimulation {
   readonly mission?: MissionRules;
+  readonly convoy?: LiveConvoyRules;
   readonly scenario: ScenarioV1;
   readonly terrain: BattlefieldTerrain;
   readonly deployment: Deployment;
@@ -207,6 +210,7 @@ export class BattleSimulation {
     if (this.scenario.mission) this.mission = new MissionRules(this, this.scenario.mission);
     this.grid.rebuild(this.kinematicsA, this.identityPacked, this.agentCount, this.mission?.carried);
 
+    if (this.mission?.spec.convoyMission) this.convoy = new LiveConvoyRules(this, this.mission.spec.convoyMission);
     if (this.mission?.spec.traffic === 'columns-v1') this.v4Movement = createV4MovementState({ enabled: true });
     if (recordHistory) this.checkpoint();
   }
@@ -398,6 +402,7 @@ export class BattleSimulation {
       snap.mission.delivered > this.mission.spec.orders.length ||
       !validSupply(snap.mission.score, this.mission.spec, snap.tick) ||
       !compatibleTraffic(this, snap) ||
+      !compatibleConvoy(this, snap) ||
       (this.mission.spec.supply && snap.mission.groups.some(g => !Number.isInteger(g.post) || !snap.mission!.score.zones[g.post]))
     )
       throw new Error('Incompatible mission checkpoint');
@@ -2236,6 +2241,7 @@ export class BattleSimulation {
     const p4 = this.projCount * 4;
     return {
       ...(this.mission ? { mission: this.mission.snapshot(), missionFlags: this.mission.flags.slice() } : {}),
+      ...(this.convoy ? { convoy: this.convoy.snapshot() } : {}),
       ...(this.v4Movement?.config.enabled ? { v4Movement: cloneV4MovementState(this.v4Movement) } : {}),
       tick: this.tick,
       time: this.time,
@@ -2306,6 +2312,10 @@ export class BattleSimulation {
       if (!snap.mission || !snap.missionFlags || snap.missionFlags.length !== this.agentCount)
         throw new Error('Missing mission state');
       this.mission.restore(snap.mission, snap.missionFlags);
+    }
+    if (this.convoy) {
+      if (!snap.convoy) throw new Error('Missing convoy state');
+      this.convoy.restore(snap.convoy);
     }
     this.v4Movement = snap.v4Movement ? cloneV4MovementState(snap.v4Movement) : undefined;
     Object.assign(this.assumptions, snap.assumptions);

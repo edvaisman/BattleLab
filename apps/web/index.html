@@ -451,6 +451,27 @@
         </div>
         <div id="live-map-stage"></div>
         <section>
+          <aside id="live-map-convoy" aria-label="Convoy progress" hidden>
+            <div class="crossing-stage"><strong data-field="stage"></strong><span data-field="remaining"></span></div>
+            <ol><li>Cross <b data-field="count"></b></li><li>Cover <b data-field="cover"></b></li><li>Exit <b data-field="exit"></b></li></ol>
+            <p data-field="task"></p>
+            <details data-fork="grand" hidden><summary>Choose the rear guard’s route</summary>
+              <p>Replay 3,000 troops. Five groups take the fords. At 3:01, HQ chooses the rear guard’s route unless you scheduled a ford.</p>
+              <nav aria-label="Restart the grand convoy">
+                <a href="?mission=v4_convoy_live_1500&amp;seed=80000001&amp;crossing=guard-hq&amp;view=map">HQ</a>
+                <a href="?mission=v4_convoy_live_1500&amp;seed=80000001&amp;crossing=guard-west&amp;view=map">West ford</a>
+                <a href="?mission=v4_convoy_live_1500&amp;seed=80000001&amp;crossing=guard-east&amp;view=map">East ford</a>
+              </nav>
+            </details>
+            <details data-fork="quick"><summary>Replay the 300-person challenge</summary>
+              <p>Restart with the same armies and seed. At 2.05 seconds, let HQ choose Column 3’s route or give one order.</p>
+              <nav aria-label="Restart the convoy">
+                <a href="?mission=v4_convoy_live_150&amp;seed=80000000&amp;view=map">Leave it to HQ</a>
+                <a href="?mission=v4_convoy_live_150&amp;seed=80000000&amp;crossing=bridge&amp;view=map">Bridge</a>
+                <a href="?mission=v4_convoy_live_150&amp;seed=80000000&amp;crossing=east&amp;view=map">East ford</a>
+              </nav>
+            </details>
+          </aside>
           <aside id="live-map-supply" aria-label="Supply scoring" hidden>
             <div><strong data-field="target"></strong><span data-field="change"></span></div>
             <div class="supply-sites" aria-label="Base points per second"><span></span><span></span><span></span><span></span><span></span></div>
@@ -458,11 +479,22 @@
             <small>Keep your depot and any front for 50% more points.</small>
           </aside>
           <select id="live-map-groups" aria-label="Active group"></select>
+          <div id="live-map-river" hidden>
+            <div role="group" aria-label="Order the selected formation">
+              <button type="button" class="ghost-btn" data-directive="cross-west">West ford</button>
+              <button type="button" class="ghost-btn" data-directive="cross-bridge">Bridge</button>
+              <button type="button" class="ghost-btn" data-directive="cross-east">East ford</button>
+              <button type="button" class="ghost-btn" data-directive="hold">Hold</button>
+              <button type="button" class="ghost-btn" data-directive="release">Hand back</button>
+            </div>
+            <p id="live-map-dispatch" role="status"></p>
+          </div>
           <p id="live-map-selected"></p>
           <p id="live-map-orders" hidden></p>
           <div class="live-map-actions">
             <button type="button" class="brass-btn" id="live-map-follow">Follow</button>
             <button type="button" class="ghost-btn" id="live-map-inspect">Inspect</button>
+            <button type="button" class="ghost-btn" id="live-map-span" hidden>Full field</button>
             <button type="button" class="ghost-btn" id="live-map-center">Recenter</button>
           </div>
           <p id="live-map-status" role="status"></p>

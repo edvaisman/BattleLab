@@ -8,8 +8,9 @@ import {
   supportsModel,
 } from './catalog.js';
 import { isCapability, capabilityCheck, compatibleRevision, type Capability } from './capabilities.js';
+import { validConvoy } from './v4/convoyValidation.js';
 import { canAccumulate } from './missions.js';
-import { DIRECTIVES, GENERAL_MODES, FIELD_RULES, isNeon, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
+import { isCrossingOrder, DIRECTIVES, GENERAL_MODES, FIELD_RULES, isNeon, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
 import type {
   ArmyConfig,
   Commanders,
@@ -538,6 +539,7 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
         'scoring',
         'supply',
         'traffic',
+        'convoyMission',
         'sustain',
         'x',
         'z',
@@ -682,6 +684,13 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       ...(m.expanded === undefined ? {} : { expanded: m.expanded === true }),
       orders,
     };
+    if (m.convoyMission !== undefined) {
+      if (validConvoy(m.convoyMission, mission, formations, halfW, halfD)) {
+        mission.convoyMission = structuredClone(m.convoyMission);
+      } else errors.push('Invalid convoy, roster, corridor or deadline');
+    }
+    if (!mission.traffic && orders.some(o => isCrossingOrder(o.order)))
+      errors.push('Crossing orders require a river traffic mission');
     if (m.traffic !== undefined && (m.traffic !== 'columns-v1' || mission.engine !== 'command-v1' ||
         terrain.preset !== 'river_crossing' || terrain.fortificationStrength > 0.1 || mission.district))
       errors.push('Column traffic requires a command mission on an unfortified river');

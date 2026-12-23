@@ -17,3 +17,4 @@ export * from './generalProfiles.js';
 export * from './profileGames.js';
 export * from './contested.js';
 export * from './v4Scenarios.js';
+export * from './v4/convoyLive.js';

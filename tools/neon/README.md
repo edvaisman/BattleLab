@@ -1,5 +1,7 @@
 # Neon teams in the game
 
+See also [The Last Crossing](../../benchmarks/v3/neon/crossing.md) for the convoy orders, coverage boundary and alternate replays.
+
 The three opt-in teams use the same command hierarchy, field rules (profiles-v8), equipment, legal menus and delayed reports as the trained pair. Pick either army in the launcher, or open **Field command → New battle** to set your own command team and rival. A new link records both selections. Old links omit the team and keep the original trained pair.
 
 | Display | Saved ID | Training | Parameters | Memory per role |
@@ -117,3 +119,16 @@ node --import tsx tools/neon/opening.ts > "$work/openings.jsonl"
 ```
 
 The nine R2-T7 trust cases exercise lock, handback and disruption handling. Some perturbations set a condition directly to test a boundary. The outcomes of these short test cases say nothing about how often that condition occurs naturally. The trust audit also runs a negative control by removing an expected lock.
+
+## Separate the General from the commanders
+
+Run `node --import tsx tools/neon/responsibility.ts` and `python3 -B tools/neon/qualify.py levels` to generate new rows and independently summarize the [archived results](../../benchmarks/v3/neon/levels-runs.jsonl.gz). The Supply Lines schedule has 16 starts, both sides, four assignments against Balanced. The same starters are reused, so total games are not independent samples.
+
+| General | Commanders | Wins out of 32 |
+|---|---|---:|
+| Original neural pair's General | Original | 28 |
+| Original neural pair's General | Neon 113K | 31 |
+| Neon 113K | Original | 2 |
+| Neon 113K | Neon 113K | 3 |
+
+The army-level policy is a priority for this map. Treat the three extra wins for the mixed team as a hypothesis. Neither neural input explicitly represents all time-varying post values or the connected supply bonus. This comparison cannot establish whether adding those inputs will help. The 48 fine-tuning reference games can be checked with `python3 -B tools/neon/qualify.py finetune`.

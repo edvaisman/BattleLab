@@ -1,6 +1,7 @@
 import {
   BattleSimulation,
   copyOrders,
+  cloneV4MovementState,
   syncRiderFootprint,
   FIXED_DT,
   GRAVITY,
@@ -29,7 +30,7 @@ export type Action =
   | { type: 'play'; speed: number }
   | { type: 'pause' | 'step' | 'recording' }
   | { type: 'order'; index: number; order: Directive }
-  | { type: 'orders'; members: BatchMember[]; order: Directive }
+  | { type: 'orders'; members: BatchMember[]; order: Directive; keepPlaying?: true }
   | { type: 'seek'; tick: number };
 export type Command =
   | { type: 'init'; scenario: ScenarioV1; generation: number; budget: number; resume?: SimSnapshot }
@@ -52,6 +53,8 @@ export interface Frame {
   bytes: number;
   formation: SimSnapshot['formations'];
   mission?: SimSnapshot['mission'];
+  convoy?: SimSnapshot['convoy'];
+  traffic?: SimSnapshot['v4Movement'];
   tape?: Mission['orders'];
   orderAccepted?: boolean;
   notices?: CommandNotice[];
@@ -302,6 +305,8 @@ export function applyFrame(
         syncRiderFootprint(view, f, group.riding);
     }
     view.mission.current = frame.mission;
+    if (view.convoy && frame.convoy) view.convoy.current = frame.convoy;
+    if (frame.traffic) view.v4Movement = frame.traffic;
     if (frame.coverTicks) view.mission.coverTicks.set(frame.coverTicks);
     else view.mission.coverTicks.fill(-1);
     view.mission.refreshSeats();
@@ -365,6 +370,7 @@ export class Playback {
       return;
     }
     if (cmd.type !== 'init' && cmd.sequence <= this.sequence) return;
+    const continueSpeed = cmd.type === 'orders' && cmd.keepPlaying ? this.clock.speed : 0;
     this.dispose();
     this.orderAccepted = undefined;
     this.exportRequested = cmd.type === 'recording';
@@ -423,7 +429,8 @@ export class Playback {
     }
     if (advancing && cmd.type === 'step') this.step();
     if (cmd.type === 'pause' || accepted) this.saveSoon = true;
-    this.clock.set(performance.now(), cmd.type === 'play' && sim.winnerArmyId < 0 ? cmd.speed : 0);
+    const requestedSpeed = cmd.type === 'play' ? cmd.speed : continueSpeed;
+    this.clock.set(performance.now(), sim.winnerArmyId < 0 ? requestedSpeed : 0);
     this.publish();
     if (this.clock.speed) this.schedule();
   }
@@ -494,6 +501,8 @@ export class Playback {
       formation: sim.captureFormations(),
       orders: sim.scenario.commanders || sim.mission ? copyOrders(sim.orders) : undefined,
       mission: sim.mission?.snapshot(),
+      ...(sim.convoy ? { convoy: sim.convoy.snapshot() } : {}),
+      ...(sim.v4Movement?.config.enabled ? { traffic: cloneV4MovementState(sim.v4Movement) } : {}),
       tape: sim.mission && structuredClone(sim.mission.spec.orders),
       orderAccepted: this.orderAccepted,
       notices: this.notices.length ? this.notices.splice(0) : undefined,

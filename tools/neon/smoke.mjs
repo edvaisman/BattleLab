@@ -47,6 +47,67 @@ async function run(browser, kind) {
     assert(await p.locator(sel).evaluate((el) => el.scrollWidth <= el.clientWidth + 2), 'Overflow in ' + sel);
   p.setDefaultTimeout(120000);
   try {
+    if (requested.has('--convoy') || requested.has('--convoy-only')) {
+      const local = requested.has('--local');
+      const path =
+        base +
+        '?mission=v4_convoy_live_150&seed=80000000&view=map&group=side0_wagon_3' +
+        (local ? '&local' : '');
+      await p.goto(path);
+      await ready('#live-map-dialog[open] #live-map-convoy:not([hidden])');
+      await p.waitForFunction(
+        (type) => document.querySelector('#perf-backend')?.textContent === type,
+        local ? 'Local' : 'Worker',
+      );
+      await p.waitForFunction(() => document.querySelector('#live-map-groups')?.value === '2');
+      await fits('#live-map-dialog');
+      await fits('#live-map-convoy');
+      await shot('convoy');
+      const submit = (name) => click('#live-map-river [data-directive="' + name + '"]');
+      await submit('cross-bridge');
+      const matching = (text) =>
+        p.waitForFunction((t) => document.querySelector('#live-map-dispatch')?.textContent.includes(t), text);
+      await matching('due');
+      await click('#live-map-play');
+      await matching('Under orders · Bridge');
+      await click('#live-map-play');
+      assert.doesNotMatch(await p.textContent('#live-map-readout'), /Control/);
+      await shot('convoy-advance');
+      await p.selectOption('#live-map-groups', '0');
+      await matching('local control');
+      await submit('hold');
+      await matching('Hold · due');
+      await click('#live-map-play');
+      await matching('Under orders · Hold');
+      await submit('release');
+      await matching('local control');
+      await click('#live-map-play');
+      await p.goto(path + '&crossing=east');
+      await ready('#live-map-convoy:not([hidden])');
+      await matching('East ford · due at 2.05s');
+      await click('#live-map-play');
+      await matching('Under orders · East ford');
+      await click('#live-map-play');
+      await shot('convoy-east');
+      await p.goto(
+        base + '?mission=v4_convoy_live_1500&view=map&seed=80000001&crossing=guard-east' + (local ? '&local' : ''),
+      );
+      await ready('#live-map-convoy:not([hidden])');
+      await fits('#live-map-river');
+      await matching('East ford · due at 181.00s');
+      await shot('grand-convoy');
+      await p.goto(base + '?mission=v3_contested_ridge&view=map');
+      await ready('#live-map-dialog[open]');
+      assert(!(await p.isVisible('#live-map-river')));
+      assert(!(await p.isVisible('#live-map-convoy')));
+      assert.deepEqual(errors, []);
+      console.log(
+        kind,
+        local ? 'Local' : 'Worker',
+        'Convoy routes, timely delivery, hold, release, replay and legacy controls verified',
+      );
+      if (requested.has('--convoy-only')) return;
+    }
     if (requested.has('--brief') || requested.has('--brief-only')) {
       await p.goto(base + 'supply.html');
       await ready('#situation:not([hidden])');
@@ -113,7 +174,7 @@ async function run(browser, kind) {
       const local = requested.has('--local');
       await p.goto(base + (local ? '?local&setup' : '?setup'));
       await ready('#battle-launcher[open]');
-      assert.equal(await p.inputValue('#launch-map'), 'v4_supply_lines');
+      assert.equal(await p.inputValue('#launch-map'), 'v4_convoy_live_150');
       assert.equal(await p.getAttribute('#launch-supply', 'href'), './supply.html');
       assert.equal(await p.inputValue('#launch-mode'), 'authored');
       await shot('first');

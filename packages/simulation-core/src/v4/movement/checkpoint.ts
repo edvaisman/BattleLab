@@ -1,3 +1,4 @@
+import { isCrossingOrder } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../../BattleSimulation.js';
 import type { SimSnapshot } from '../../types.js';
 import { DEFAULT_V4_MOVEMENT_CONFIG, createV4MovementMetrics } from './types.js';
@@ -14,6 +15,30 @@ const keys = (a: object, b: object) =>
  * The raw in-memory restore API is also used by offline intervention tests. */
 export function compatibleTraffic(w: BattleSimulation, snap: SimSnapshot) {
   const s = snap.v4Movement;
+  // Routing or a later rejected instruction does not cancel an earlier
+  // accepted player lock. Anchor each route to its delivery tick.
+  if (snap.mission) {
+    const spec = w.scenario.mission;
+    const groups = snap.mission.groups;
+    if (!Array.isArray(groups) || groups.length !== w.formations.length) return false;
+    for (const [i, g] of groups.entries()) {
+      if (!g) return false;
+      if (!isCrossingOrder(g.lock)) continue;
+      if (
+        !spec?.traffic ||
+        g.intent !== 'join' ||
+        g.since > snap.tick ||
+        !spec.orders.some(
+          (o, j) =>
+            j < snap.mission!.delivered &&
+            o.tick === g.since &&
+            o.group === w.formations[i].id &&
+            o.order === g.lock,
+        )
+      )
+        return false;
+    }
+  }
   if (!w.scenario.mission?.traffic) return s === undefined;
   if (
     !s ||

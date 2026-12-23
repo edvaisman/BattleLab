@@ -156,6 +156,29 @@ export function planTactic(
   }
   if (g.intent === 'recover' && ongoing() && !v.urgent) return persist();
 
+  // A convoy is a standing mission, executed by the same local
+  // proposal, acceptance, route and combat pipeline as any other order.
+  // The commander can only use the public phase, its own role and post.
+  if (w.convoy && f.armyId === w.convoy.config.escortArmyId && g.released) {
+    const { config, current } = w.convoy;
+    const { corridor: c, evacLineZ } = config;
+    const role = current.groups[f.index].role;
+    const outbound = current.phase === 'WITHDRAW_EVAC';
+    if (role === 'wagon' || role === 'rearguard' || outbound) {
+      const cover = role === 'rearguard' && !outbound;
+      const offset = clamp(g.homeX - c.x, -c.halfWidth * 0.75, c.halfWidth * 0.75);
+      const tx = c.x + (cover ? offset : offset * 0.92);
+      const tz = cover ? c.zMax + 23 : evacLineZ - 18 - Math.min(f.depth / 2, 18);
+      if (distance2(x - tx, z - tz) < 5) {
+        if (cover && front && legal(o, 'guard')) return choose('guard', 'Protect the crossing', x, z);
+        return choose('hold', cover ? 'Keep the approach open' : 'Secure the evacuation line', x, z);
+      }
+      return choose('join', cover ? 'Cover the near bank' : role === 'wagon'
+        ? 'Take the supply column across' : 'Break contact and cross the evacuation line',
+        tx, tz, heading(tx - x, tz - z), 35);
+    }
+  }
+
   const localRelief = usesLocalRelief(m.commandRules);
   const shieldLine = (usesLocalDefence(m.commandRules) || isCoverWithdrawalEnabled(w)) && e.panel && !p.rider && !p.stock;
   // A relief is a handshake. Keep covering until someone actually arrives.

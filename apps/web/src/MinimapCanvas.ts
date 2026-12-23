@@ -1,3 +1,4 @@
+import { crossingMap } from './livemap/crossingMap.js';
 import { SUPPLY_PHASES, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
   LifecycleState,
@@ -28,6 +29,11 @@ export class MinimapCanvas {
   private readonly overlay: LiveMapOverlay;
   private readonly matrix = new Matrix4();
   private lastSim: BattleSimulation | null = null;
+  private wide = false;
+  private readonly span = document.getElementById('live-map-span');
+  private zoom(sim:BattleSimulation) {
+    return !this.wide && sim.convoy && this.liveMap.isExpanded ? Math.min(1.78,sim.terrain.width/432) : 1;
+  }
   private drag?: { id: number; x: number; y: number; moved: boolean };
 
   constructor(
@@ -44,6 +50,10 @@ export class MinimapCanvas {
       },
     });
     this.overlay = new LiveMapOverlay(canvas, this.liveMap, hooks);
+    if (this.span) this.span.onclick = () => {
+      this.wide = !this.wide;
+      this.span!.textContent = this.wide ? 'Focus river' : 'Full field';
+    };
 
     const handle = (event: PointerEvent, release: boolean) => {
       const sim = this.lastSim;
@@ -51,7 +61,7 @@ export class MinimapCanvas {
       if (!state || !sim || state.id !== event.pointerId) return;
       event.stopPropagation();
       const box = canvas.getBoundingClientRect();
-      const vp = { width: box.width, height: box.height, dpr: devicePixelRatio };
+      const vp = { width: box.width, height: box.height, dpr: devicePixelRatio, zoom: this.zoom(sim) };
       const x = event.clientX - box.left,
         y = event.clientY - box.top;
       if (release) this.drag = undefined;
@@ -166,7 +176,8 @@ export class MinimapCanvas {
       scale: s,
       offsetX,
       offsetY,
-    } = createLiveMapProjection(t.width, t.depth, { width: w, height: h, dpr });
+    } = createLiveMapProjection(t.width, t.depth, { width: w, height: h, dpr, zoom:this.zoom(sim) });
+    if (this.span) this.span.hidden = !sim.convoy;
     const X = (x: number) => offsetX + x * s,
       Z = (z: number) => offsetY + z * s;
     this.matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
@@ -205,6 +216,7 @@ export class MinimapCanvas {
       c.stroke();
     }
     const colors = scenario.armies.map((a) => a.primaryColor);
+    crossingMap(c,sim,X,Z,large);
     const supply = sim.mission?.current.score.supply;
     if (large && supply) {
       c.save();
@@ -224,7 +236,7 @@ export class MinimapCanvas {
       }
       c.restore();
     }
-    for (const o of snap.objectives) {
+    if (!sim.convoy) for (const o of snap.objectives) {
       c.beginPath();
       if (o.kind === 'zone') c.arc(X(o.x), Z(o.z), o.radius! * s, 0, 2 * Math.PI);
       else {
@@ -241,7 +253,7 @@ export class MinimapCanvas {
       c.setLineDash([]);
     }
     const region = snap.viewFootprint?.outline;
-    if (region?.length) {
+    if (region?.length && !(sim.convoy && large)) {
       c.beginPath();
       for (const p of region) c.lineTo(X(p.x), Z(p.z));
       c.closePath();
@@ -262,6 +274,7 @@ export class MinimapCanvas {
       const x = X(sim.kinematicsA[i * 4]), y = Z(sim.kinematicsA[i * 4 + 1]);
       if (x + 1 <= X(-t.halfW) || x - 1 >= X(t.halfW) || y + 1 <= Z(-t.halfD) || y - 1 >= Z(t.halfD))
         continue;
+      if (x+1<0 || x-1>w || y+1<0 || y-1>h) continue;
       c.fillRect(x - 1, y - 1, 2, 2);
       this.drawnPeople++;
     }
@@ -310,7 +323,10 @@ export class MinimapCanvas {
         c.stroke();
         c.setLineDash([]);
       }
-      const r = (large ? 5 : 2.2) + (active ? 1.3 : 0);
+      const convoy = large && sim.convoy?.config;
+      const cargo = convoy ? convoy.wagonGroupIds.indexOf(g.id) : -1;
+      const guard = convoy && convoy.rearGuardGroupIds.includes(g.id);
+      const r = (cargo >= 0 || guard ? 7.5 : large ? 5 : 2.2) + (active ? 1.3 : 0);
       c.beginPath();
       if (g.shapeToken === 'circle') c.arc(x, z, r, 0, 2 * Math.PI);
       else {
@@ -325,6 +341,18 @@ export class MinimapCanvas {
       c.strokeStyle = active ? '#fff7c6' : '#141917';
       c.lineWidth = active ? 2 : 1;
       c.stroke();
+      if (cargo >= 0 || guard) {
+        c.save();
+        c.lineWidth=active?2.5:1;
+        c.strokeStyle=active?'#fff7c6':'#ffcf70';
+        c.stroke();
+        c.fillStyle='#fffbe8';
+        c.textBaseline='middle';
+        c.textAlign='center';
+        c.font='bold 11px system-ui';
+        c.fillText(guard?'G':String(cargo+1),x,z+0.5);
+        c.restore();
+      }
       if (large && g.rallyPhase) {
         c.font = 'bold 15px sans-serif';
         c.fillStyle = '#fff0ae';

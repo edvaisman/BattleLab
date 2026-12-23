@@ -1,4 +1,4 @@
-import { tracksFormationProgress, usesArmyOrder } from '@battlelab/scenario-schema';
+import { isCrossingOrder, tracksFormationProgress, usesArmyOrder } from '@battlelab/scenario-schema';
 import { getActiveYield } from '../v4/movement/bridgeTraffic.js';
 import { selectV4Crossing } from '../v4/movement/routePlanner.js';
 import { detectSilentStall, evaluate18ArcRetreat } from '../v4/movement/safeRetreat.js';
@@ -383,6 +383,16 @@ export function direct(w: BattleSimulation, m: Mission, s: MissionState, council
       if (f.aliveCount && !f.isRouting) post(w, s, f, destination);
       if (m.kind === 'occupation' && destination >= 0) p.reason = 'Player selected ' + wardNames[destination];
       issue(w, s, f, view(w, f, g, m), p, 'player');
+      if (m.traffic && isCrossingOrder(cmd.order) && g.since === w.tick && g.lock === 'join' && !f.isRouting) {
+        g.lock = cmd.order;
+        // A new route can replace an approach. Never pivot the rear
+        // files of a formation already passing through the water.
+        const r = f.movement;
+        if (!r.gateSide || Math.min(Math.abs(f.anchorZ - r.gateZ), Math.abs(f.centroidZ - r.gateZ)) >
+            w.terrain.riverHalfWidth + 6 + f.depth / 2) r.gateSide = r.gateHalf = 0;
+        r.trace = [];
+        r.traceTick = -1;
+      }
     } else if (g.intent !== 'leave') {
       g.lock = null;
       g.until = w.tick;
@@ -539,6 +549,17 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
   const dir = f.armyId === 0 ? 1 : -1;
   let x = g.goalX,
     z = g.goalZ;
+  const chosen = isCrossingOrder(g.lock) && order === 'join' ? assignedBridge(w, g) : undefined;
+  if (chosen) {
+    // A route order includes the destination. It never alters the post
+    // retained by the commander for a later hand-back.
+    const c = w.convoy?.config;
+    const bank = Math.sign(g.homeZ - t.getRiverCenterZ(g.homeX)) || dir;
+    x = c && f.armyId === c.escortArmyId
+      ? c.corridor.x + clamp(chosen.x - c.corridor.x, -c.corridor.halfWidth * 0.76, c.corridor.halfWidth * 0.76)
+      : chosen.x;
+    z = c && f.armyId === c.escortArmyId ? c.evacLineZ - 22 : t.getRiverCenterZ(x) - bank * (t.riverHalfWidth + 36);
+  }
   const outside = t.enclosure && f.centroidZ > t.fortLineZ;
   const hasGate = t.enclosure && t.fortifications.some((b) => b.face === 'front' && b.breached);
   const court = !!t.enclosure && w.scenario.mission!.kind === 'hold';
@@ -812,7 +833,8 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
       }
       const crossing = traffic && needsLane(x, z);
       const lane = crossing ? selectV4Crossing(w, f, x, z, traffic, threat) : assignedBridge(w, g);
-      if (crossing && !lane) {
+      const closed = chosen && w.v4Movement?.damagedCrossings.includes(chosen.id) && !route.gateSide;
+      if ((crossing && !lane) || closed) {
         route.nextX = f.anchorX;
         route.nextZ = f.anchorZ;
         route.phase = 'blocked';

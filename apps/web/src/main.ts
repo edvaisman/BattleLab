@@ -1,3 +1,4 @@
+import { RIVER_RECEIPT, RiverOrders, convoyTally } from './livemap/convoy.js';
 import { supplyReadout } from './livemap/supply.js';
 import { sideReport } from './rallyReport.js';
 import { SUPPLY_PHASES } from '@battlelab/scenario-schema';
@@ -104,7 +105,7 @@ class BattleLabApp {
         const reserve = game.formations.find(
           (f) => f.duty === 'reserve' && (game.mission?.generals?.[f.armyId] === 'neural-v2' || isNeon(game.mission?.generals?.[f.armyId])),
         );
-        this.openLiveMap(reserve?.id ?? game.formations.find((f) => f.duty === 'reserve')?.id ?? null);
+        this.openLiveMap(game.mission?.convoyMission?.wagonGroupIds[2] ?? reserve?.id ?? game.formations.find((f) => f.duty === 'reserve')?.id ?? null);
       }
     }
   }, downloadTextFile);
@@ -112,6 +113,7 @@ class BattleLabApp {
     const pair = this.sim.scenario.mission?.generals;
     const rule = this.sim.scenario.mission?.commandRules;
     el('live-map-title').textContent =
+      this.sim.convoy ? 'The Last Crossing' :
       this.sim.scenario.mission?.supply ? 'Supply Lines' :
       rule === ARCHER_ONCE_RULES ? 'One push' :
       rule === ARCHER_REPEAT_RULES ? 'Repeat push' :
@@ -128,7 +130,12 @@ class BattleLabApp {
 
   openLiveMap(groupId: string | null) {
     if (!this.sim.mission || this.minimap.liveMap.isExpanded) return;
-    const index = this.sim.formations.findIndex((f) => f.id === groupId);
+    const scriptedGuard = this.sim.scenario.id === 'v4_convoy_live_1500' &&
+      this.sim.mission.spec.orders.filter(o=>o.tick===41).length>=5;
+    const chosen = groupId ?? (scriptedGuard
+      ? this.sim.convoy?.config.rearGuardGroupIds[0]
+      : this.sim.convoy?.config.wagonGroupIds[2]);
+    const index = this.sim.formations.findIndex((f) => f.id === chosen);
     if (index !== -1) {
       this.selectedFormationIndex = index;
       this.panel.setSelection(index);
@@ -232,6 +239,10 @@ class BattleLabApp {
       );
     },
     (notice) => {
+      if (notice.type === 'receipt' && notice.id === RIVER_RECEIPT) {
+        this.riverOrders.acknowledge(!notice.error);
+        return;
+      }
       this.command.notify(notice);
       if (notice.type === 'branch') {
         this.panel.archive(notice.branch);
@@ -269,6 +280,9 @@ class BattleLabApp {
   private editMode = true;
   private graphicsLost = false;
   private selectedFormationIndex = 0;
+  private readonly riverOrders = new RiverOrders(
+    this.driver, () => this.sim, () => this.selectedFormationIndex, () => this.command.controller.controlledSide,
+  );
   private inspectedAgentId = -1;
   private victoryShown = false;
 
@@ -1499,7 +1513,7 @@ class BattleLabApp {
           : ev.message;
         const control = this.sim.mission?.current.score.controlTicks;
         el<HTMLElement>('victory-summary').textContent =
-          (control ? 'Control points ' + controlPoints(control).join('–') + '\n' : '') +
+          (this.sim.convoy ? convoyTally(this.sim) + '\n' : control ? 'Control points ' + controlPoints(control).join('–') + '\n' : '') +
           (this.sim.mission ? ev.message + '\n' : '') +
           [a0, a1]
             .map((army) => this.scenario.armies[army.armyId].name + ' · ' + sideReport(this.sim,army))
@@ -1686,7 +1700,8 @@ class BattleLabApp {
         const points = this.sim.mission?.current.score.controlTicks;
         supplyReadout(this.sim, el('live-map-supply'));
         const supply = this.sim.mission?.current.score.supply;
-        const tally = supply && points
+        this.riverOrders.update();
+        const tally = this.sim.convoy ? '' : supply && points
           ? ' · ' + SUPPLY_PHASES[supply.phase].name + ' ' + controlPoints(points).join('–') +
             ' · ' + supply.rate.map(r => r / 20).join(' / ') + ' pts/s'
           : points ? ' · Control ' + controlPoints(points).join('–') : '';

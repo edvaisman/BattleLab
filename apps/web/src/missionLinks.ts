@@ -1,5 +1,6 @@
 import {
   createMission,
+  setConvoyOpening,
   getPresetById,
   missionVariant,
   COMMAND_STYLES,
@@ -91,6 +92,11 @@ function readPreset(url: URL, defaultMission: boolean): ScenarioV1 | undefined {
     if (game?.mission?.engine !== 'command-v1' || game.mission.revision !== RULES_REVISION)
       throw new Error('This starting layout requires current command rules');
     prepareStartingSpace(game);
+  }
+  const challenge = url.searchParams.get('crossing');
+  if (challenge !== null) {
+    if(!game) throw new Error('A convoy challenge needs a mission');
+    setConvoyOpening(game,challenge);
   }
   const field = url.searchParams.get('field');
   if (field !== null) {
@@ -244,6 +250,15 @@ export function presetLink(base: string, s: ScenarioV1) {
     root.searchParams.set('mission',s.id);
     root.searchParams.set('seed',String(s.seed));
     if(modes)root.searchParams.set('generals',modes.join('.'));
+    if(s.mission?.convoyMission && s.mission.orders.length){
+      // A compact link is safe only if it reproduces the entire order tape.
+      const candidates = s.id==='v4_convoy_live_1500' ? ['guard-hq','guard-east','guard-west'] : ['bridge','east'];
+      for(const opening of candidates){
+        root.searchParams.set('crossing',opening);
+        if(matches())return root.href;
+      }
+      return null;
+    }
     return matches() ? root.href : null;
   }
   if (extra) {

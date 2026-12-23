@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## V4 preview · The Last Crossing · 23 December 2026
+
+[Launch instructions, rules, exact orders and both outcomes](benchmarks/v3/neon/crossing.md). The default preview opens the 300-person convoy. Choose Grand for 3,000. Open the comparison under the map to replay the same opening. The command worker receives the same dated orders as the replay. Old setups keep their rules. New fields are opt-in. Use #160 for integration, #159 and #161 for deliveries. Keep private release ownership with Astra.
+
+[Neural experiments and reproduction](tools/neon/README.md). Three selectable students on the normal delayed reports. Preserve the original pair. The first 128 Supply Lines games point to the General as the larger problem on this objective. The extra capacity, new command logic and operations work is still under test.
+
 ## One commander, same transfer · 23 December 2026
 
 [Two playable Ridge examples and independent traces](benchmarks/v3/standing-orders/receiver/README.md). When a standing order transfers a formation, a player can try another legal tactic at the receiving command. Keep both existing movies and open one more ending on demand. The Worker compares the same observations, accepted transfer, commanders, memory update and simultaneous enemy decisions. The presentation compares both assignments with the distance to the same original point. A closer post can explain an arrival. No changes to the ordinary game, training or saves.

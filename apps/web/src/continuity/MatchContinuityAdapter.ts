@@ -1,6 +1,7 @@
 import { storageKey } from '../storageKey.js';
 import {
   DIRECTIVES,
+  CROSSING_ORDERS,
   PLAZA_ORDERS,
   SUPPLY_ORDERS,
   parseScenarioJson,
@@ -174,6 +175,7 @@ export class MatchContinuityAdapter {
     const supportsZones = m.kind === 'plazas' || m.kind === 'occupation';
     const legalDirectives: Directive[] = ['join', 'hold', 'return', 'leave', 'release'];
     const directiveReasons: Partial<Record<Directive, string>> = {};
+    if (m.traffic) legalDirectives.push(...CROSSING_ORDERS);
     if (m.supply) legalDirectives.push(...SUPPLY_ORDERS);
     for (const p of PLAZA_ORDERS) {
       if (supportsZones) legalDirectives.push(p);

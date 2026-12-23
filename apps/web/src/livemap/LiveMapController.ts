@@ -2,6 +2,7 @@ import { SUPPLY_POSTS, SUPPLY_PHASES } from '@battlelab/scenario-schema';
 import { withdrawalExits, type BattleSimulation } from '@battlelab/simulation-core';
 
 export interface LiveMapViewport {
+  zoom?: number;
   width: number;
   height: number;
   dpr: number;
@@ -100,7 +101,7 @@ export function createLiveMapProjection(
   const sin = Math.sin(yaw);
   const w = Math.abs(cos) * safeTW + Math.abs(sin) * safeTD;
   const h = Math.abs(sin) * safeTW + Math.abs(cos) * safeTD;
-  const scale = Math.min(safeW / w, safeH / h);
+  const scale = Math.min(safeW / w, safeH / h) * (vp.zoom ?? 1);
 
   return {
     scale,
@@ -208,7 +209,15 @@ export class LiveMapController {
     ];
 
     if (m) {
-      if (m.spec.kind === 'withdraw') {
+      if (sim.convoy) {
+        const { corridor: c, evacLineZ } = sim.convoy.config;
+        objectives.push(
+          { kind: 'exit', label: 'Supply crossing', x:c.x,z:c.zMin,halfX:c.halfWidth,halfZ:1 },
+          { kind: 'exit', label: 'Rear guard', x:c.x,z:c.zMax+31,halfX:c.halfWidth,halfZ:31 },
+          { kind: 'exit', label: 'Evacuation line', x:0,z:evacLineZ,halfX:sim.terrain.halfW,halfZ:1 },
+        );
+        legend.push({symbol:'▭', label:'Rear guard position'}, {symbol:'┄', label:'Evacuation line'});
+      } else if (m.spec.kind === 'withdraw') {
         for (const ex of withdrawalExits(sim)) {
           objectives.push({
             kind: 'exit',
@@ -273,7 +282,9 @@ export class LiveMapController {
         isRouting: f.isRouting,
         ...(rallyPhase ? { rallyPhase } : {}),
         // Never leak opposing-side order destinations in a restricted view
-        ...(g && sim.tick > 0 && (controlled === null || controlled === f.armyId) ? { goalX: g.goalX, goalZ: g.goalZ } : {}),
+        ...(g && sim.tick > 0 && (controlled === null || controlled === f.armyId) ? m?.spec.traffic
+          ? { goalX: f.movement.goalX, goalZ: f.movement.goalZ }
+          : { goalX: g.goalX, goalZ: g.goalZ } : {}),
       });
     }
 

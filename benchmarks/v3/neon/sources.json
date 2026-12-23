@@ -39,6 +39,76 @@
     "sha256": "300dda4d83713933d0f1c5959ec518152b681f08ab6fb6c0343e5c1ba6beab34",
     "bytes": 29809
   },
+  "09-neon-v4-t7b-legal-surprises-f48a7d8": {
+    "archive": "09-neon-v4-t7b-legal-surprises-f48a7d8.zip",
+    "sha256": "727723798dd7a1f32c689232f175f8fd1c4c3416613ea14e201b83f0416e7b7b",
+    "bytes": 17871
+  },
+  "10-neon-v4-t2b-t3b-live-adapters-f48a7d8": {
+    "archive": "10-neon-v4-t2b-t3b-live-adapters-f48a7d8.zip",
+    "sha256": "6322fa1c8cf88055eb09231751a8a267751602d4ec42e40434030012a90ee5f3",
+    "bytes": 21623
+  },
+  "11-neon-v4-t1b-bridge-stress-1500v1500-f48a7d8": {
+    "archive": "11-neon-v4-t1b-bridge-stress-1500v1500-f48a7d8.zip",
+    "sha256": "76e1b4c8fed379f850965d8c57150ef0ec913bc4525233095fa901825212b035",
+    "bytes": 18098
+  },
+  "12-neon-v4-t6b-10plus-collector-f48a7d8": {
+    "archive": "12-neon-v4-t6b-10plus-collector-f48a7d8.zip",
+    "sha256": "35044cf254cbd32bcf768867f1762c6722b6ce5c796efdb11d6a5711fde969f4",
+    "bytes": 41222
+  },
+  "13-neon-v4-s2-lane1-command-live-6a4031a": {
+    "archive": "13-neon-v4-s2-lane1-command-live-6a4031a.zip",
+    "sha256": "7ee3faed960e137c6f5cf2f50484e443d01429e23f66bc4f5cffd6092be4e819",
+    "bytes": 15854
+  },
+  "14-neon-v4-s2-lane10-commander-school-6a4031a": {
+    "archive": "14-neon-v4-s2-lane10-commander-school-6a4031a.zip",
+    "sha256": "58509ec67ac83abfc90d3e32d173a112fd91a513191585fbfe95dbb46b7bad9c",
+    "bytes": 159947
+  },
+  "15-neon-v4-s2-lane6-operations-campaign-6a4031a": {
+    "archive": "15-neon-v4-s2-lane6-operations-campaign-6a4031a.zip",
+    "sha256": "66091cb2508463dfc811d4bb88a51b991f3ccfa68bb31fbd6857cc6780d430d4",
+    "bytes": 26175
+  },
+  "16-neon-v4-s2-lane7-foundry-6a4031a": {
+    "archive": "16-neon-v4-s2-lane7-foundry-6a4031a.zip",
+    "sha256": "99139e30569a7867a8e2afd2f417eca387325527f3c2093cef3f7748707aaa6b",
+    "bytes": 25822
+  },
+  "17-neon-v4-s2-lane8-command-post-6a4031a": {
+    "archive": "17-neon-v4-s2-lane8-command-post-6a4031a.zip",
+    "sha256": "870d9f5beb3a059e9d450c577b25d56c788af5a5055cca5a25ef87d10ca1715a",
+    "bytes": 27882
+  },
+  "19-neon-v4-s2-lane11-large-model-league-6a4031a": {
+    "archive": "19-neon-v4-s2-lane11-large-model-league-6a4031a.zip",
+    "sha256": "4a08e5c79237aece2ad609c848c4d04593c0b7a965a642e9d5f4960b85342234",
+    "bytes": 1821460
+  },
+  "20-neon-v4-s2-lane12-belief-memory-initiative-6a4031a": {
+    "archive": "20-neon-v4-s2-lane12-belief-memory-initiative-6a4031a.zip",
+    "sha256": "98c84bd488fea5a61a3711bb1bb6ca2877ec19be1ccd893eb5d025254f62e5e1",
+    "bytes": 32323
+  },
+  "21-neon-v4-s2-lane13-red-team-speed-6a4031a": {
+    "archive": "21-neon-v4-s2-lane13-red-team-speed-6a4031a.zip",
+    "sha256": "4a1e01c04c67d7f047ef1394922315c48e94a8bae15ffabda74e22a7f45363fb",
+    "bytes": 23291
+  },
+  "24-neon-v4-s2-lane4-combat-supplies-morale-6a4031a": {
+    "archive": "24-neon-v4-s2-lane4-combat-supplies-morale-6a4031a.zip",
+    "sha256": "f161bdb0176e790ea7e29864756afccdd7a21ca28aeadf756d9f346fdfe39bc9",
+    "bytes": 23233
+  },
+  "25-neon-v4-s2-lane5-enemy-deception-6a4031a": {
+    "archive": "25-neon-v4-s2-lane5-enemy-deception-6a4031a.zip",
+    "sha256": "214dd6b53bb84a70b6d3d6f1202b7baf476a1e3857f4d00b438368ea2a8da361",
+    "bytes": 18607
+  },
   "r2-t1": {
     "archive": "neon-r2-t1-isolation-brace-42adf20.zip",
     "sha256": "20258e6201a26c600571758b7083a39bad4bdea65c6412aa0af3403efe7e126a",

@@ -1,3 +1,4 @@
+import { CROSSINGS, isCrossingOrder } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '../BattleSimulation.js';
 import type { FormationMovement } from '../maneuver.js';
 import type { Passing } from './passing.js';
@@ -10,6 +11,9 @@ import type { FormationRuntimeState as Group } from '../types.js';
 export function assignedBridge(w: BattleSimulation, c: Company) {
   const t = w.terrain;
   if (!t.hasRiver || t.enclosure || t.hasFortifications) return;
+  const manual = c.lock;
+  if (w.mission?.spec.traffic && isCrossingOrder(manual))
+    return t.crossings.find(point => point.id === CROSSINGS[manual].id);
   if (!c.lock && w.v4Movement?.config.enabled) {
     const id = w.mission!.current.groups.indexOf(c);
     const assignment = w.v4Movement.crossings[id];

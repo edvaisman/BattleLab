@@ -237,3 +237,48 @@
   #live-map-supply { margin-bottom: 8px; padding: 7px; }
   #live-map-supply .supply-sites { margin: 5px 0; }
 }
+
+#live-map-convoy {
+  background: #1b282f;
+  border: 1px solid #43515a;
+  border-radius: 9px;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#live-map-convoy .crossing-stage, #live-map-convoy nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#live-map-convoy strong, #live-map-convoy a { color: #ffdf96; }
+#live-map-convoy a { display: inline-flex; align-items:center; min-height:44px; text-underline-offset:4px; }
+#live-map-convoy ol, #live-map-river > div {
+  list-style:none; padding:0; display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  margin: 8px 0;
+}
+#live-map-convoy li { border-bottom:3px solid #52626a; padding:4px; background:#111b20; border-radius:4px; color:#cbd4d6; }
+#live-map-convoy b {display:block; color:#f3eede; font-size:12px;}
+#live-map-convoy li[data-state="current"] {border-color:#ffcf6a;color:#ffcf6a;}
+#live-map-convoy li[data-state="done"] {border-color:#79dcb1;color:#79dcb1;}
+#live-map-convoy li[data-state="failed"] {border-color:#fd957c;color:#fd957c;}
+#live-map-convoy p, #live-map-dispatch {margin:6px 0 0; color:#d6dedd; font-size:13px;line-height:1.35;}
+#live-map-convoy summary {display:flex;align-items:center;cursor:pointer;color:#eed3a0;}
+#live-map-convoy summary:before {content:'＋'; margin-right:4px;}
+#live-map-convoy details[open] summary:before {content:'−';}
+#live-map-river button {font-size:13px;line-height:1.18; padding-inline:4px;}
+#live-map-river button:last-child {grid-column:span 2;}
+#live-map-river button:disabled {opacity:.55;}
+
+@media (max-width:620px) {
+  /* Leave the route controls in reach while the map is still visible. */
+  #live-map-dialog:has(#live-map-convoy:not([hidden])) #live-map-stage {
+    height: min(79vw, calc(95dvh - 528px));
+  }
+  #live-map-convoy { padding: 8px 9px 1px; margin-bottom: 7px; }
+  #live-map-convoy ol { margin: 5px 0; }
+  #live-map-convoy p { margin: 4px 0 6px; }
+}

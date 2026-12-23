@@ -317,7 +317,18 @@ export const GENERAL_MODES = [
   'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES, ...NEON_MODES,
 ] as const;
 export type GeneralMode = (typeof GENERAL_MODES)[number];
-export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS] as const;
+/** Player crossing orders are legal only on versioned river missions. */
+export const CROSSING_ORDERS = ['cross-west','cross-bridge','cross-east'] as const;
+export type CrossingOrder = (typeof CROSSING_ORDERS)[number];
+export const CROSSINGS = {
+  'cross-west': { id:'west_ford', label:'West ford' },
+  'cross-bridge': { id:'central_bridge', label:'Bridge' },
+  'cross-east': { id:'east_ford', label:'East ford' },
+} as const;
+export function isCrossingOrder(order:unknown): order is CrossingOrder {
+  return typeof order==='string' && Object.hasOwn(CROSSINGS,order);
+}
+export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS, ...CROSSING_ORDERS] as const;
 export type Directive = (typeof DIRECTIVES)[number];
 export interface RecordedDirective {
   tick: number;
@@ -346,6 +357,7 @@ export interface Mission {
   supply?: 'lines-v1';
   /** Ordered friendly traffic, local sight and safe retreat on physical river crossings. */
   traffic?: 'columns-v1';
+  convoyMission?: import('./v4/convoyLive.js').ConvoyLiveMissionConfig;
   sustain: number;
   x: number;
   z: number;

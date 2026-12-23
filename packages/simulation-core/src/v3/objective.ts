@@ -9,6 +9,9 @@ export type Pair = [number, number];
 export type EndReason =
   | 'last-standing'
   | 'capture'
+  | 'convoy-home'
+  | 'convoy-lost'
+  | 'convoy-time'
   | 'control-target'
   | 'control-time'
   | 'level-time'
@@ -329,6 +332,9 @@ export const resultText: Record<EndReason, string> = {
   protected: 'The garrison still occupies the town and too few visiting groups remain to hold three wards.',
   occupation: 'The visitors held three town wards without opposition for the full interval.',
   capture: 'Continuous control reached the required time.',
+  'convoy-home': 'The columns crossed, the rear guard held and the survivors reached the evacuation line.',
+  'convoy-lost': 'The escort lost a required column or its rear guard.',
+  'convoy-time': 'The raiders delayed the convoy beyond its deadline.',
   'control-target': 'The winning side reached the control point target.',
   'control-time': 'The winning side earned more control points before time ran out.',
   'level-time': 'Both sides finished with the same control score.',

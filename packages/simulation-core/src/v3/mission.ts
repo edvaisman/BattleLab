@@ -7,6 +7,7 @@ import {
   fieldProfile,
   UNIT_CATALOG,
   DIRECTIVES,
+  isCrossingOrder,
   MAX_JSON_BYTES,
   type Directive,
   type Mission,
@@ -202,6 +203,7 @@ export class MissionRules {
       f.isRouting ||
       isRecoveringOrReforming(this.current.groups[index]) ||
       !DIRECTIVES.includes(order) ||
+      (isCrossingOrder(order) && !this.spec.traffic) ||
       (order.startsWith('supply-') && !this.spec.supply) ||
       (order.startsWith('plaza-') && this.spec.kind !== 'plazas' && this.spec.kind !== 'occupation') ||
       orders.some((o) => o.tick === w.tick + 1 && o.group === f.id && o.order === 'leave')
@@ -477,7 +479,10 @@ export class MissionRules {
       }
     }
     const old = score.leader;
-    scoreTick(score, m, s.initial, w.tick);
+    // The circle remains a rendezvous for existing commanders. Convoys
+    // have one result, settled from the people who actually crossed.
+    if (w.convoy) w.convoy.step(w);
+    else scoreTick(score, m, s.initial, w.tick);
     if (score.leader !== old) {
       const description = score.leader < 0
         ? score.controlTicks ? 'Equal scoring rates' : 'No clear lead'

@@ -1,3 +1,4 @@
+import { convoyLive150, convoyLive1500 } from './v4/convoyLive.js';
 import { theaters } from './v4/theaters.js';
 import { supplyLines } from './supplyLines.js';
 import { pairedField, pairedFields } from './pairedFields.js';
@@ -63,6 +64,8 @@ export const profileBoards = [
     detail: 'Two depots and three fronts · 3,000',
     scenario: 'Supply Lines',
   },
+  { id: 'v4_convoy_live_150', name: 'The Last Crossing', detail: 'River convoy · 300', scenario: 'Escort the convoy' },
+  { id: 'v4_convoy_live_1500', name: 'The Last Crossing · Grand', detail: 'River convoy · 3,000', scenario: 'Escort the convoy' },
   ...theaters.map(({ id, name, detail, scenario }) => ({ id, name, detail, scenario })),
   ...Object.entries(pairedFields).map(([id, name]) => ({
     id,
@@ -73,6 +76,10 @@ export const profileBoards = [
 ] as const;
 function authored(id: string, seed?: number) {
   switch (id) {
+    case 'v4_convoy_live_150':
+      return convoyLive150(seed);
+    case 'v4_convoy_live_1500':
+      return convoyLive1500(seed);
     case 'v4_supply_lines':
       return supplyLines(seed);
     case 'v4_wooded_valley':

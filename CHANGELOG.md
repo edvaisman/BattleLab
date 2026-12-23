@@ -2,6 +2,12 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 private playtest · The Last Crossing
+
+- [Guide the supplies across a defended river](benchmarks/v3/neon/crossing.md), cover the near bank and get the survivors out. Try an alternate ford from the same opening with 300 or 3,000 people.
+- Give a crossing, hold or handback order directly on the map. The player can follow individual routes and replay what actually happened.
+- Compare three [Neon command teams](tools/neon/README.md), rotate the value of linked positions in Supply Lines and compare matched terrain.
+
 ## V3 browser playtest · Unreleased
 
 - [Try a different tactic](benchmarks/v3/standing-orders/receiver/README.md) after a commander receives reinforcements. Follow the actual formation and compare both endings with the General's transfer held fixed. Return to the previous comparison or the live turn.

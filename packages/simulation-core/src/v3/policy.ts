@@ -1,6 +1,6 @@
 import { specialist } from './roles.js';
 import { GoalEvaluator, Think } from 'yuka';
-import { SUPPLY_ORDERS, SUPPLY_POSTS, type Directive, type Profile } from '@battlelab/scenario-schema';
+import { CROSSINGS, isCrossingOrder, SUPPLY_ORDERS, SUPPLY_POSTS, type Directive, type Profile } from '@battlelab/scenario-schema';
 export { profile, type Profile } from '@battlelab/scenario-schema';
 export type Intent =
   | 'contest'
@@ -115,6 +115,7 @@ export function legal(o: Observation, order: Intent) {
 }
 export function player(order: Directive, tick: number): Proposal | null {
   if (order === 'release') return null;
+  if (isCrossingOrder(order)) return { order: 'join', reason: 'Player chose ' + CROSSINGS[order].label, tick };
   if (order === 'plaza-a' || order === 'plaza-b' || order === 'plaza-c' || order === 'plaza-d')
     return { order: 'join', reason: 'Player selected square ' + order.at(-1)!.toUpperCase(), tick };
   if (order !== 'hold' && order !== 'return' && order !== 'join' && order !== 'leave') {

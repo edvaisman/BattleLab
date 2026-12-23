@@ -163,6 +163,7 @@ type Hooks = {
 };
 
 function explain(m: Mission, side: string[]) {
+  if (m.convoyMission) return controlRule(m);
   if (m.scoring === 'cumulative') return controlRule(m) +
     ' A lead needs over 10% more people. Neither side scores on tied ground. Equal scores at time mean a draw.' +
     ' If the other team has no one left who can return, secure an objective to win immediately.';
@@ -671,10 +672,11 @@ export class MissionPanel {
       plazas = m.kind === 'plazas',
       exiting = m.kind === 'withdraw';
     const standing = m.kind === 'deathmatch';
-    const points = s.controlTicks && controlPoints(s.controlTicks);
-    const metric = points ?? (standing ? s.present : town || plazas ? s.claims : exiting ? s.withdrawn : m.kind === 'passage' ? s.arrived : s.inside);
+    const convoy = w.convoy?.current;
+    const points = !convoy && s.controlTicks ? controlPoints(s.controlTicks) : undefined;
+    const metric = convoy ? s.present : points ?? (standing ? s.present : town || plazas ? s.claims : exiting ? s.withdrawn : m.kind === 'passage' ? s.arrived : s.inside);
     const contested = town ? s.zones.filter((z) => z.ward!.groups.every(Boolean)).length : 0;
-    const summary = points ? points.join('–') + ' pts' : standing ? standingSummary(state) : town
+    const summary = convoy ? convoy.clearedGroupIds.length + '/' + m.convoyMission!.requiredClearedGroups + ' across' : points ? points.join('–') + ' pts' : standing ? standingSummary(state) : town
       ? s.claims[0] + '/4 wards' + (s.held ? ' · ' + clock(s.held) : '')
       : m.kind === 'passage'
         ? count(s.arrived[0]) + ' / ' + count(Math.ceil(state.initial[0] / 2)) + ' reached'
@@ -689,7 +691,7 @@ export class MissionPanel {
         ? 'Draw'
         : armies[s.winner === 0 ? 0 : 1] + ' won'
       : w.tick === 0
-        ? m.supply ? 'Supply Lines' : MISSION_NAMES[m.kind]
+        ? convoy ? 'The Last Crossing' : m.supply ? 'Supply Lines' : MISSION_NAMES[m.kind]
         : standing ? summary : summary + '   ' + clock(remaining);
     const label = this.launch.querySelector('span')!;
     if (label.textContent !== compact) label.textContent = compact;
@@ -709,10 +711,10 @@ export class MissionPanel {
     if (this.section !== 'overview') return;
     this.map.paint(w, this.selected, observedSide);
     say('time', standing ? clock(w.tick) + ' elapsed' : clock(remaining) + ' left');
-    say('kind', m.supply ? 'Supply Lines' : MISSION_NAMES[m.kind]);
+    say('kind', convoy ? 'River convoy' : m.supply ? 'Supply Lines' : MISSION_NAMES[m.kind]);
     const key =
       s.requiredGroup < 0 ? '' : ' Required group · ' + this.setup.formations[s.requiredGroup].name + '.';
-    const minimum = m.supply ? ' Each site needs at least ' + count(zoneQuorum(s)) + ' active members.' : points && plazas
+    const minimum = convoy ? '' : m.supply ? ' Each site needs at least ' + count(zoneQuorum(s)) + ' active members.' : points && plazas
       ? ' Each square needs at least ' + count(zoneQuorum(s)) + ' active members for control.'
       : m.kind === 'control' || m.kind === 'hold'
         ? ' Control requires at least ' +
@@ -812,7 +814,7 @@ export class MissionPanel {
     const progress = s.leader === -1 ? lead : lead + ' leads · ' + seconds(s.held);
     say(
       'lead',
-      s.supply ? SUPPLY_PHASES[s.supply.phase].name + ' · ' +
+      convoy ? 'Active members · ' + summary : s.supply ? SUPPLY_PHASES[s.supply.phase].name + ' · ' +
         (s.reason ? 'Final score' : s.supply.rate.map(r => r / 20).join(' / ') + ' pts/s') :
       points ? (s.reason ? 'Final score' :
         (plazas ? s.claims.join('–') + ' squares' : s.inside.map(count).join('–') + ' inside') +
@@ -837,6 +839,8 @@ export class MissionPanel {
     );
     say(
       'reached',
+      convoy ? 'Cover ' + seconds(convoy.rearGuardHoldTicks) + ' · ' +
+        convoy.evacuatedGroupIds.length + ' groups at the exit' :
       s.supply ? 'Depot link · ' + [0, 1].map(side => armies[side] +
         (s.zones[3 + side].leader === side && s.zones.slice(0, 3).some(z => z.leader === side) ? ' +50%' : ' off')).join(' · ') :
       standing ? 'Started with ' + state.initial.map(count).join(' / ') : town
@@ -1200,6 +1204,7 @@ export class MissionPanel {
     );
     const review = w.tick < this.driver.history.last;
     this.dialog.querySelectorAll<HTMLButtonElement>('[data-order]').forEach((b) => {
+      if (b.dataset.order!.startsWith('cross-')) b.hidden = !m.spec.traffic;
       if (b.dataset.order!.startsWith('supply-')) b.hidden = !m.spec.supply;
       if (b.dataset.order!.startsWith('plaza-')) {
         const ward = m.spec.kind === 'occupation',
@@ -1268,25 +1273,26 @@ export class MissionPanel {
     const kind = pick('goal').value as Mission['kind'];
     const standing = kind === 'deathmatch';
     visible('limit', !standing);
-    visible('sustain', !standing && kind !== 'passage' && kind !== 'withdraw');
+    const convoy = kind === 'control' && !!this.setup.mission?.convoyMission;
+    visible('sustain', !convoy && !standing && kind !== 'passage' && kind !== 'withdraw');
     const town = kind === 'occupation',
       multi = kind === 'plazas';
     const supply = kind === 'control' && this.setup.mission?.supply;
-    if (supply) {
+    if (supply || convoy) {
       pick('scoring').value = 'cumulative';
       pick('engine').value = 'command-v1';
     }
     const exit = kind === 'withdraw';
-    visible('x', !supply && !standing && !multi && !town && !exit);
-    visible('z', !supply && !standing && !multi && !town && !exit);
-    visible('radius', !supply && !standing && !town && !exit);
+    visible('x', !convoy && !supply && !standing && !multi && !town && !exit);
+    visible('z', !convoy && !supply && !standing && !multi && !town && !exit);
+    visible('radius', !convoy && !supply && !standing && !town && !exit);
     const supportsPoints = canAccumulate(kind) && pick('engine').value === 'command-v1';
     const scoring = supportsPoints && pick('scoring').value === 'cumulative' ? 'cumulative' : undefined;
-    visible('scoring', supportsPoints && !supply);
+    visible('scoring', supportsPoints && !supply && !convoy);
     input('sustain').max = scoring && (multi || supply) ? '7200' : '1800';
     say('hold-label', scoring ? 'Points to win' : town ? 'Hold three wards · s' : 'Continuous lead · s');
     if (town || standing) pick('engine').value = 'command-v1';
-    pick('engine').disabled = !!supply || town || standing;
+    pick('engine').disabled = convoy || !!supply || town || standing;
     this.generalControls();
     input('radius').max = multi ? '24' : '110';
     if (multi && input('radius').valueAsNumber > 24) input('radius').value = '20';
@@ -1447,6 +1453,12 @@ export class MissionPanel {
       if (m.kind === 'deathmatch') {
         Object.assign(m, { engine: 'command-v1', x: 0, z: 0, radius: 36, seconds: 1800, sustain: 1 });
         if (m.requires) m.requires = m.requires.filter(k => k !== 'plazas');
+      }
+      if (m.convoyMission) {
+        m.convoyMission.maxTicks = m.seconds * 20;
+        m.sustain = Math.min(m.sustain, m.seconds);
+        m.opening = 'contest';
+        m.scoring = 'cumulative';
       }
       if (m.supply) Object.assign(m, { x: 0, z: 0, radius: 42 });
       if (m.kind === 'plazas') m.x = m.z = 0;

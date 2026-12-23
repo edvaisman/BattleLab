@@ -75,7 +75,15 @@ if (preview) {
   assert.deepEqual(reel.paths.authored.at(-1).p, [460, 439]);
   assert.deepEqual(reel.paths['2420-1'].at(-1).p, [412, 460]);
 }
-const channel = preview ? 'V4 preview · Supply Lines' : 'V3 owner playtest';
+const crossing = preview && index.includes('live-map-convoy');
+if (crossing) {
+  for (const opening of ['bridge', 'east', 'guard-hq', 'guard-west', 'guard-east'])
+    assert(index.includes('crossing=' + opening + '&amp;view=map'), 'Missing opening ' + opening);
+  const worker = readFileSync(join(target, workers[0]), 'utf8');
+  for (const token of ['cross-bridge', 'columns-v1', 'convoy-live-v1', 'convoy-home', 'convoy-lost'])
+    assert(worker.includes(token), 'Missing convoy rule ' + token);
+}
+const channel = crossing ? 'V4 preview · The Last Crossing' : preview ? 'V4 preview · Supply Lines' : 'V3 owner playtest';
 const manifest = { revision, rules: RULES_REVISION, channel, sha256 };
 writeFileSync(join(target, 'build.json'), JSON.stringify(manifest) + '\n', { flag: 'wx' });
 console.log(revision, Object.keys(sha256).length, 'files plus build.json', workers[0]);

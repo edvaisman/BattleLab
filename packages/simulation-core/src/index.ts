@@ -12,6 +12,7 @@ export * from './v3/policy.js';
 export * from './v3/state.js';
 export * from './v3/mission.js';
 export * from './v4/movement/index.js';
+export * from './v4/convoy/liveConvoyRules.js';
 export { shotWindow, partnerReady, resolveImpact } from './v3/combat.js';
 export { taskNames, type FieldEvent, type FieldGroup, type Situation } from './v3/fieldState.js';
 export { squareAmount, currentWidth } from './v3/shape.js';
