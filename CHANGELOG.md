@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Reproduced Team 5's low-ranked move in the original harness and on real neural seats. Added a receipt verifier and negative controls for the 39 discovery games.
+
 - Replayed every prior input length on 97 neural choices and tested 15 changed orders through official endings. Includes playable links for both directions and separate casualty and withdrawal counts.
 
 - Reproduced a winner change caused by the experimental formation observer. Isolated its speculative movement and support decisions and added paired regression tests.

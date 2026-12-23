@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Discovery controls for a surprise attack · 23 December 2026
+
+[What the General actually had to choose from](benchmarks/v3/titan-trial/surprise/discovery.md). Recovered all 20 Team 5 records and 19 regular-seat games. Repeated the experiment after correcting the observer's sighting order. Keep the oracle separate. The registered transfer comparison is still being checked.
+
 ## Memory and the response · 23 December 2026
 
 [Full 60-review audit](benchmarks/v3/titan-trial/neon-field/memory-results.md) of both transfer paths. Fifteen actual choices depended on prior input. Changing just that one index improved three endings and worsened one. The four results involve commanders, including a 96 cm change to an archer post. #157 lets the owner test both directions on the same opening. Retain real recurrent updates and both types of outcome.
