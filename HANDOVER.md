@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## New commander comparisons · 23 December 2026
+
+The [disputed order experiment](benchmarks/v3/chain/field-credit/opening/README.md) tests Gemini Neon's small-field findings under three rivals. It replays every legal choice for one commander. The [formation forecast](benchmarks/v3/chain/field-credit/missions/plan.md) must be frozen independently before scoring those choices. No change to ordinary play.
+
 ## Field commander training · 22 December 2026
 
 [Read the matched experiment](benchmarks/v3/chain/field-credit/README.md) and the [two decisions with opposite effects](benchmarks/v3/chain/field-credit/dev/examples.json). Only the commander’s last two layers changed. The candidate won 767 of 1,440 new games against 772 for the existing pair. The current trained commander scored 10.42 percentage points above a scripted commander under the same General. Most of that advantage comes from Salt Plain. Keep the released team in play.
