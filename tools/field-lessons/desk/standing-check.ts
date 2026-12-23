@@ -55,6 +55,46 @@ for (const [i, [setup, rule]] of cases.entries()) {
   assert(!trial.moments && !trial.trial);
   assert.deepEqual(receipt.rule, rule);
   assert.equal(receipt.start, s.live!.view.tick);
+  assert(trial.activity && !before.activity);
+  const tracks = trial.activity;
+  assert.deepEqual(
+    tracks.map((t) => t.unit),
+    [...new Set([...(act?.transfers ?? []), ...assigned, ...without].map((x) => x.unit))],
+  );
+  for (const m of tracks) {
+    for (const v of [m.now, m.then]) {
+      assert.equal(
+        v.sequence.reduce((n, a) => n + a.duration, 0),
+        m.ticks,
+      );
+      assert(v.support <= v.fired && v.meanInside >= 0 && v.secondsInside <= m.ticks / 20);
+    }
+  }
+  if (i === 0) {
+    const [spears, reserve] = tracks;
+    assert.equal(spears.ticks, 272);
+    assert.equal(spears.now.nearest?.toFixed(3), '30.516');
+    assert.equal(reserve.now.nearest, undefined);
+    assert.deepEqual(spears.stop, ['unavailable', 'paired']);
+    assert.deepEqual(
+      [spears.now.blocked, spears.now.from, spears.now.present, spears.now.secondsInside],
+      [160, 200, 129, 13.6],
+    );
+    assert.equal((spears.now.meanInside * 13.6).toFixed(2), '2460.85');
+    assert.equal(spears.now.travel.toFixed(3), '13.093');
+    assert.equal(reserve.ticks, 100);
+  } else if (i === 1) {
+    const [mounted] = tracks;
+    assert.equal(mounted.ticks, 400);
+    assert.equal(mounted.now.nearest?.toFixed(3), '87.725');
+    assert.equal(mounted.then.nearest?.toFixed(3), '43.858');
+    assert.deepEqual(
+      [mounted.now.fired, mounted.then.fired, mounted.now.support, mounted.then.support],
+      [303, 324, 0, 51],
+    );
+    assert.deepEqual(mounted.now.sequence, [{ intent: 'circle', duration: 400 }]);
+  }
+  console.log('Activity', i, JSON.stringify(tracks));
   if (i <= 1) {
     assert(act?.changed);
     const signal = act.signal;

@@ -4,7 +4,13 @@ From [Field command](README.md), choose **Set a standing order** under your curr
 
 Choose pressure, losses, either, or the latest delivered enemy sighting. Pick the left, center, right or any command. The source is the formation reporting to that command, even if it has moved across the field. The General can protect, press or reinforce that command. The window covers the next 30, 60 or 120 seconds, including the last decision at that time. The ordinary command budget, legal alternatives, dispatch delays and fog of war still apply.
 
-Choose **Compare both battles**. Select either score to switch replays. Expand **Did the formations get there?** and pick a unit to follow its order. **Return** restores the exact paused battle, including any manual choices. You can still send your original orders, undo them, or try a different condition. Save the notes before leaving the comparison.
+Choose **Compare both battles**. Select either score to switch replays. Expand **Did the formations get there?** and pick a unit to follow its order. Open **What did the troops do?** to compare the same formation over the same seconds. The arrows take you to the start of each assignment. **Return** restores the exact paused battle, including any manual choices. You can still send your original orders, undo them, or try a different condition. Save the notes before leaving the comparison.
+
+## Read the comparison
+
+Use **With order** and **Without order** on the same formation. Both windows stop just before either formation gets new orders, falls back or becomes unavailable. A battle ending or twenty seconds also ends the comparison. We measure the center's path, people on the field, average presence inside the scoring area, shots fired, supporting shots, blows softened during guard and time on each action. A supporting shot is aimed near a linked ally under pressure and may miss. **Did the formations get there?** separately follows each assignment for its own full duration. These two windows can differ.
+
+[All ten legal alternatives and four detailed replays](../../../benchmarks/v3/standing-orders/examples/README.md) include the unsuccessful sweep on the left, the successful wider brace in the center and the lost covering fire.
 
 ## Try two examples
 
@@ -26,7 +32,7 @@ Run from the repository root. Follow the [build instructions](README.md) before 
 
 ```sh
 pnpm typecheck
-pnpm exec vitest run tests/v3-standing-orders.test.ts tests/v3-field-reply.test.ts tests/v3-command-desk.test.ts
+pnpm exec vitest run tests/v3-standing-activity.test.ts tests/v3-standing-orders.test.ts tests/v3-field-reply.test.ts tests/v3-command-desk.test.ts
 node --import tsx tools/field-lessons/desk/standing-check.ts
 node tools/field-lessons/desk/smoke.mjs --standing
 node tools/field-lessons/desk/smoke.mjs --right

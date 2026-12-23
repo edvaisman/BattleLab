@@ -515,6 +515,14 @@ document.addEventListener('click', (e) => {
       revealMap();
       break;
     }
+    case 'activity': {
+      const a = s.activity?.find((x) => x.unit === id);
+      if (!a || !s.standing) break;
+      selected = id;
+      selectMovie(b.dataset.earlier === '1', a.start);
+      revealMap();
+      break;
+    }
     case 'track': {
       const earlier = b.dataset.earlier === '1';
       const x = (earlier ? s.standing?.ordinary : s.standing?.execution)?.find((t) => t.unit === id);

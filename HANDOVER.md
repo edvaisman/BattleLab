@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Formation activity after a standing order · 23 December 2026
+
+[Field command](https://battlelab-v3-playtest.edvaisman.chatgpt.site/desk.html) can now compare what the same formation did during the same time on both orders. The earlier interruption sets the cutoff. [Ten legal choices](benchmarks/v3/standing-orders/examples/README.md) at 0:51 against Daring include a win with a wider brace and a loss with a sweep after reinforcement. Against Balanced, the mounted archers fired 303 shots after the transfer but none near a linked partner under pressure. The other run had 51 supporting shots. Both games were lost. These are selected examples, separate from the [64-start test](benchmarks/v3/standing-orders/plan.md).
+
 ## Respond to a future report · 23 December 2026
 
 [Field command](https://battlelab-v3-playtest.edvaisman.chatgpt.site/desk.html) now tests [a standing order](tools/field-lessons/desk/standing.md) using the actual trained team. On Ridge choose **Set a standing order** and **Compare both battles**. A fresh report moves the Center Spears to the left. Switch between the two endings or return to the unchanged live turn. The second example shows an order that takes too long to become available. The [fresh test](benchmarks/v3/standing-orders/plan.md) is separate. This is an optional exercise, with no change to combat, networks or existing saves.

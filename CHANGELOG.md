@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Compare what each formation did with and without a standing order over the same seconds. Follow the two replays from the same point and save both measurements in the battle notes.
+
 * [Set a standing order](tools/field-lessons/desk/standing.md) in Field command. Tell the General how to respond to the next report, compare both endings and inspect whether each formation followed through.
 
 * Added **Test a reply** after two field command endings. Revisit a later decision, inspect which reports or memories changed assignments, replay one legal choice and return to the two originals. The same trained pair and five rival profiles remain available. [Try two Ridge examples](tools/field-lessons/desk/replies.md).

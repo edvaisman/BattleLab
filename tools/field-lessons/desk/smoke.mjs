@@ -64,7 +64,7 @@ async function run(browser, name) {
     const overflow = await page.evaluate(() =>
       [
         ...document.querySelectorAll(
-          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow,.change-order,.reply-lab,.probe,#watch,#standing-preview,.mail-log,.standing-work',
+          'html,body,main,.page-head,.layout,.atlas,.panel,.brief,.submit,nav,.bar,button,.attempts,#mapbar,#legend,#metrics,#inspector,footer,#options,#contents,#transport,.tabs,.tacticrow,.change-order,.reply-lab,.probe,#watch,#standing-preview,.mail-log,.standing-work,.troop-report,.troop-report table,.troop-report th,.troop-report td,.activity-actions',
         ),
       ]
         .filter((e) => e.clientWidth > 0 && e.scrollWidth - e.clientWidth > 1)
@@ -207,6 +207,23 @@ async function run(browser, name) {
       assert.match(await page.textContent('.mail-log'), right ? /Left Outriders/ : /Center Spears/);
       assert(await page.locator('#undo').isDisabled());
       await layouts('conditional-outcome');
+      await select('.troop-report summary');
+      const id = right ? '5' : '1';
+      const scope = '[data-troops="' + id + '"]';
+      const activity = await page.textContent(scope);
+      assert.match(activity, right ? /Same 20 s/ : /Same 13.6 s/);
+      assert.match(activity, right ? /Support shots\s*0\s*51/ : /Hits blunted\s*160/);
+      await layouts('actions');
+      for (const earlier of [1, 0]) {
+        await select(scope + ' button[data-earlier="' + earlier + '"]');
+        assert.match(
+          await page.textContent('#legend'),
+          earlier ? /Without standing order/ : /With standing order/,
+        );
+        assert.equal(await page.inputValue('#inspect'), id);
+        assert.match(await page.textContent('#clock'), right ? /1:26/ : /0:51/);
+      }
+      await select('.troop-report summary');
       await select('#switch-attempt');
       assert.match(await page.textContent('#legend'), /Without standing order/);
       await select('.standing-work summary');
@@ -222,10 +239,14 @@ async function run(browser, name) {
       assert.match(note, /With standing order/);
       assert.match(note, right ? /Execution at 1:26/ : /Execution at 0:51/);
       assert.match(note, /m closest/);
+      assert.match(note, right ? /Support shots · 0 \/ 51/ : /Hits blunted · 160/);
       await select('#restore-orders');
       await visible('#battle:not([hidden]) #army-4[aria-pressed=true]');
       assert.equal(await page.isVisible('#transport'), false);
-      assert.equal(await page.locator('.attempt,.pairOrders,.testing,.standing-work').count(), 0);
+      assert.equal(
+        await page.locator('.attempt,.pairOrders,.testing,.standing-work,.troop-report').count(),
+        0,
+      );
       assert.match(await page.textContent('#mapclock'), /0:46/);
       assert.equal(await page.locator('#inspect option').count(), 11);
       await checked();

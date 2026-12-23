@@ -1649,3 +1649,87 @@ details[open] > summary.probe em::after {
   margin-top: 4px;
   font-size: 13px;
 }
+
+.troop-report {
+  font-size: 14px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.troop-report summary {
+  font-size: 16px;
+  padding-block: 8px;
+  font-weight: 600;
+}
+.troop-report p,
+.troop-report .formation-role {
+  color: var(--muted);
+  line-height: 1.45;
+}
+.troop-report p {
+  margin: 7px 0;
+}
+.troop-report section {
+  border-block-start: 1px solid var(--edge);
+  margin: 16px 0;
+  padding-top: 12px;
+}
+.troop-report h4 {
+  font-size: 16px;
+  margin: 0 0 2px;
+  color: var(--gold);
+}
+.troop-report table {
+  width: 100%;
+  margin: 10px 0 14px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.troop-report caption {
+  text-align: left;
+  padding: 6px 0 8px;
+  font-weight: 600;
+}
+.troop-report tr {
+  border-block-end: 1px solid var(--line);
+}
+.troop-report th,
+.troop-report td {
+  padding: 6px 2px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.troop-report thead th {
+  color: var(--ink);
+  font-size: 13px;
+}
+.troop-report th:first-child {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 400;
+  width: 39%;
+}
+.troop-report th:nth-child(2),
+.troop-report td:nth-child(2) {
+  color: var(--gold);
+}
+.activity-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.activity-actions button {
+  font-size: 14px;
+  line-height: 1.25;
+  padding: 8px;
+  min-width: 0;
+}
+@media (max-width: 365px) {
+  .troop-report table {
+    font-size: 13px;
+  }
+  .activity-actions button {
+    font-size: 13px;
+    padding: 6px;
+  }
+}

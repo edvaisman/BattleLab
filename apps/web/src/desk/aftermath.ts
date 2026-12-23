@@ -1,3 +1,4 @@
+import { troopReport, troopNotes } from './activity-panel.js';
 import { standingReport, receipt, runDown, pathNotes } from './standing-panel.js';
 import { description, trialReport } from './reply-panel.js';
 import type { State } from './engine.js';
@@ -116,6 +117,7 @@ export function finalPanel(s: State) {
       <div class="attempts">${line(m, side, false, 'standing')}${line(c.previous, side, true, 'standing')}</div>
       <div class="actions"><button class="gold" id="restore-orders" data-act="return">Return to ${exact(s.standing.start)} →</button></div>
       ${runDown(s.standing)}
+      ${troopReport(s.activity, m, s.standing)}
       ${changes(m, c, side, 'standing')}
       <button data-act="share" class="text" id="share">Save standing order notes ↓</button></div>`;
   }
@@ -262,6 +264,7 @@ export function notes(s: State) {
       }
     }
   }
+  if (s.movie && s.standing) lines.push(...troopNotes(s.activity, s.movie, s.standing));
   if (s.comparison) {
     const c = s.comparison;
     lines.push(

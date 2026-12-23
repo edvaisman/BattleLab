@@ -14,6 +14,7 @@ import { accepted, finish, follow, picture, review, type Debrief, type Ending } 
 import { RecordGame, compare, type Comparison, type Replay, type Complete } from './comparison.js';
 import { confirm, investigate, selected, type Trial, type Selection, type Moment } from './reconsider.js';
 
+import { ActivityLog, type Matched } from './activity.js';
 import { Watch, inspectStanding, type Instruction, type Standing } from './standing.js';
 type Snapshot = ReturnType<BattleSimulation['captureSnapshot']>;
 type Stop = {
@@ -29,8 +30,9 @@ type Playback = {
   moments?: Moment[];
   trial?: Trial;
   standing?: Standing;
+  activity?: Matched[];
 };
-type Fork = { from: Stop; test?: Trial; watch?: Watch };
+type Fork = { from: Stop; test?: Trial; watch?: Watch; activity?: ActivityLog };
 type Progress = (tick: number, from: number, target: number, battle?: 1 | 2) => void;
 const isReview = (tick: number) => tick % 100 === 20;
 
@@ -209,6 +211,7 @@ export class Exercise {
     const w = this.w;
     this.record?.observe(w);
     const watch = this.fork?.watch;
+    this.fork?.activity?.record(w, this.setup.side, watch?.receipt.order?.tick);
     if (watch?.receipt.order) {
       if (watch.receipt.order.tick === w.tick) {
         check(this.pendingOrder);
@@ -354,6 +357,7 @@ export class Exercise {
     const start = point.board.v.tick;
     const play = (apply: boolean) => {
       const watch = new Watch(rule, start, this.setup.side, apply);
+      const activity = new ActivityLog();
       const branch = new Exercise(
         this.setup,
         (tick, from, target) => this.progress?.(tick, from, target, apply ? 2 : 1),
@@ -364,11 +368,12 @@ export class Exercise {
             choices: new Map(point.choices),
           },
           watch,
+          activity,
         },
       );
       branch.issue(0, 'end');
       check(branch.sources);
-      return { watch, done: branch.sources.now, ending: branch.w.getStateDigest() };
+      return { watch, activity, done: branch.sources.now, ending: branch.w.getStateDigest() };
     };
     const standard = play(false),
       conditional = play(true);
@@ -382,7 +387,8 @@ export class Exercise {
     );
     if (!standing.order?.changed) check(standard.ending === conditional.ending);
     if (comparison.counter?.tick === comparison.own?.tick) delete comparison.counter;
-    this.replaying = { movie: conditional.done.movie, comparison, standing };
+    const activity = conditional.activity.compare(standard.activity, standing);
+    this.replaying = { movie: conditional.done.movie, comparison, standing, activity };
     this.version++;
     return this.state();
   }
