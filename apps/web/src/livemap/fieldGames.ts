@@ -1,5 +1,12 @@
 /** Authored starts and a player question. No outcomes or overriding policy. */
-import { FIELD_RULES, profileGame, type GeneralMode, type FieldRequest } from '@battlelab/scenario-schema';
+import { loadGame } from '../battleSetup.js';
+import {
+  FIELD_RULES,
+  SELF_PLAY,
+  profileGame,
+  type GeneralMode,
+  type FieldRequest,
+} from '@battlelab/scenario-schema';
 
 type FieldGame = {
   name: string;
@@ -14,6 +21,36 @@ type FieldGame = {
 };
 
 export const fieldGames = {
+  orchard: {
+    name: 'The Long Orchard',
+    id: 'neon_long_orchard_wooded',
+    seed: 102960200,
+    teams: [SELF_PLAY, 'neural-v2'],
+    group: 'v_3',
+    review: 420,
+    question: 'Should the self-play commander widen the line among the trees?',
+    request: 'ask-spread',
+  },
+  thicket: {
+    name: 'A second orchard',
+    id: 'neon_long_orchard_wooded',
+    seed: 68960051,
+    teams: [SELF_PLAY, 'neural-v2'],
+    group: 'v_3',
+    review: 420,
+    question: 'Same teams, a new start. Would you ask them to widen the line here?',
+    request: 'ask-spread',
+  },
+  grove: {
+    name: 'The same orchard',
+    id: 'neon_long_orchard_wooded',
+    seed: 102960200,
+    teams: ['neural-v2', 'neural-v2'],
+    group: 'v_3',
+    review: 420,
+    question: 'Back with the original commander. Should they hold the near edge?',
+    request: 'ask-near',
+  },
   edge: {
     name: 'The eastern line',
     id: 'v4_supply_lines',
@@ -134,7 +171,8 @@ export function readFieldGame(value: string | null): DecisionId | undefined {
 }
 export function fieldScenario(key: DecisionId) {
   const { id, seed, teams } = decision(key);
-  const game = profileGame(id, seed)!;
+  const game = id === 'neon_long_orchard_wooded' ? loadGame(id)! : profileGame(id, seed)!;
+  game.seed = seed;
   game.mission!.generals = [...teams];
   game.mission!.commandRules = FIELD_RULES;
   return game;

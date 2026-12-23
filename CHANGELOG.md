@@ -2,6 +2,12 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 private playtest · The Long Orchard
+
+- Try the first extended [Neon self-play team](tools/v4-s3-t10/README.md) in the live game or Field command. The saved team identifies the new weights. The current trained team stays in place.
+- [Replay one decision](benchmarks/v3/neon/orchard.md) with either command team. Compare a second start where the same instruction backfires. The map shows the order and the current action separately and numbers your formations.
+- The offline schedule contains 656 training and evaluation games plus 134 orchard games, with checks for refused orders, replay and movement.
+
 ## V4 experiments · Live self-play
 
 - Reproduce the [General and commander learning experiment](tools/v4-s3-t10/README.md), add optional training that matches exploratory choices, and verify 728 games against a fixed opponent. The player defaults stay the same.

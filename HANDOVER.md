@@ -1,5 +1,11 @@
 # BattleLab handover
 
+## Live neural comparison · 23 December 2026
+
+The [Long Orchard](benchmarks/v3/neon/orchard.md) uses the command hierarchy, dated requests, live headquarters view and ordinary replay. Try `?fieldcall=orchard`, `?fieldcall=thicket` and `?fieldcall=grove`. The new option in both selectors is **Neon self-play**. The model is the [first of three extended rounds](tools/v4-s3-t10/README.md) and keeps its own saved identity. The earlier defaults remain. The next useful improvement is to recognize when a formation can act on an assignment. The same sweep reached movement after 13.15 seconds or 1.65 seconds, with opposite consequences.
+
+The previous published source at `327b0be` passed 979 tests in 200 files. The Build IV rescue work stays separate pending a connected demonstration on the operation branch.
+
 ## Self-play and exploration · 23 December 2026
 
 Private Sites version 39 is live from `327b0be` with the [western post exercises](benchmarks/v3/neon/west.md). All 18 packaged browser flows passed. The later [self-play experiment](tools/v4-s3-t10/README.md) stays offline. The original 230 games reproduce all five files. A second 230-game run matches the probability of the exploratory actions that were actually played. The apparent extra win on the original twelve test assignments did not repeat on the 28 new assignments. View the controls with `python3 -B tools/neon/experience_report.py`.

@@ -4,15 +4,18 @@ The separate [live self-play study](../v4-s3-t10/README.md) reproduces Neon's 45
 
 See also [The Last Crossing](../../benchmarks/v3/neon/crossing.md) for the convoy orders, coverage boundary and alternate replays.
 
-The three opt-in teams use the same command hierarchy, field rules (profiles-v8), equipment, legal menus and delayed reports as the trained pair. Pick either army in the launcher, or open **Field command → New battle** to set your own command team and rival. A new link records both selections. Old links omit the team and keep the original trained pair.
+[The Long Orchard](../../benchmarks/v3/neon/orchard.md) lets you compare the first extended self-play round to the original trained team. A single order can reverse a loss. The same order can cost you a win on another start.
+
+The opt-in teams use the same command hierarchy, field rules (profiles-v8), equipment, legal menus and delayed reports as the trained pair. Pick either army in the launcher, or open **Field command → New battle** to set your own command team and rival. A new link records both selections. Old links omit the team and keep the original trained pair.
 
 | Display | Saved ID | Training | Parameters | Memory per role |
 |---|---|---|---:|---:|
 | Neon 45K | neon-45-v1 | Imitated one 233,525-parameter teacher | 44,595 | 48 |
 | Neon 45K II | neon-45-v2 | Expanded dataset, three teachers | 44,595 | 48 |
 | Neon 113K | neon-113-v2 | Expanded dataset, three teachers | 112,723 | 80 |
+| Neon self-play | neon-selfplay-v1 | Imitation followed by live games | 45,830 | 40 General, 24 commander |
 
-The original trained pair uses separate networks. The three Neon students each have one set of weights and an input indicating who is deciding. The General and each commander keep separate, side-specific memory. These are models trained by imitation. A win does not by itself demonstrate long planning, self-play improvement or novel tactics.
+The original trained pair and the self-play pair each use separate networks. The three imitation students each have one set of weights and an input indicating who is deciding. The General and each commander keep separate, side-specific memory. These are models trained by imitation. A win does not by itself demonstrate long planning, self-play improvement or novel tactics.
 
 Neon's R2-T6, R3-T3, R3-T5, R4-T1, R4-T3 and R5-T1 are the sources. See [delivery hashes](../../benchmarks/v3/neon/sources.json). The browser bundles for the first and third models match the delivered R5-T1 and R4-T3 JSON byte for byte. The second was rebuilt the same way. All files record the input checkpoint SHA-256. The models under this tools directory are offline comparison arms.
 

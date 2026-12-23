@@ -1,6 +1,6 @@
 # The western post
 
-Open **Live decision · Cavalry at the western post** from setup or use one of the query strings below. All four exercises run Supply Lines with 1,500 troops on each side. Vermilion plays Balanced against Daring. Start with **Play to the decision**. The map opens on your army, its last delivered report and the five public scoring posts. **Full field** widens the view. **Focus posts** restores the closer view.
+Choose **Start a different decision → The western post** on the live map or use one of the query strings below. All four exercises run Supply Lines with 1,500 troops on each side. Vermilion plays Balanced against Daring. Start with **Play to the decision**. The map opens on your army, its last delivered report and the five public scoring posts. **Full field** widens the view. **Focus posts** restores the closer view.
 
 A direct order puts the formation under your control until you hand it back. The General keeps command of the others. No action is scheduled by the story. You can leave the decision alone. After the battle choose **Replay the same decision** to compare actual scores and survivors. These controlled starts are teaching examples selected for their outcomes.
 

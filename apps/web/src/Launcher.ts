@@ -159,8 +159,8 @@ export class Launcher {
       link.style.cssText = 'display:block;color:#ffdb93;font-size:14px;font-weight:650;padding:6px 0;text-underline-offset:3px';
       const call = document.createElement('a');
       call.id = 'launch-fieldcall';
-      call.href = './?fieldcall=west';
-      call.textContent = 'Live decision · Cavalry at the western post';
+      call.href = './?fieldcall=orchard';
+      call.textContent = 'Live decision · The Long Orchard';
       call.style.cssText = supply.style.cssText;
       node('rule').after(call, supply, link);
     }

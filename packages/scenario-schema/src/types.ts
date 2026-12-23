@@ -317,9 +317,13 @@ export function isNeon(mode: unknown): mode is NeonMode {
  * with one private memory per slot. These two assignments are opt-in only. */
 export const MIXED_MODES = ['mix-pair-113-v1', 'mix-113-pair-v1'] as const;
 export type MixedMode = (typeof MIXED_MODES)[number];
-export type NeonTeam = NeonMode | MixedMode;
+/** Separate identity for the first extended self-play round. The version
+ * identifies the two sets of weights, including in saved games. */
+export const SELF_PLAY = 'neon-selfplay-v1' as const;
+export type NeonTeam = NeonMode | MixedMode | typeof SELF_PLAY;
 export const neonTeamLabels: Record<NeonTeam, string> = {
   ...neonLabels,
+  [SELF_PLAY]: 'Neon self-play',
   'mix-pair-113-v1': 'Original HQ · 113K field',
   'mix-113-pair-v1': '113K HQ · original field',
 };
@@ -327,10 +331,10 @@ export function isMixed(mode: unknown): mode is MixedMode {
   return typeof mode === 'string' && MIXED_MODES.some((id) => mode === id);
 }
 export function isNeonTeam(mode: unknown): mode is NeonTeam {
-  return isNeon(mode) || isMixed(mode);
+  return mode === SELF_PLAY || isNeon(mode) || isMixed(mode);
 }
 export const GENERAL_MODES = [
-  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES, ...NEON_MODES, ...MIXED_MODES,
+  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES, ...NEON_MODES, ...MIXED_MODES, SELF_PLAY,
 ] as const;
 export type GeneralMode = (typeof GENERAL_MODES)[number];
 /** Player crossing orders are legal only on versioned river missions. */

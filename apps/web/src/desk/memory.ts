@@ -1,26 +1,27 @@
 /** Replay only the observations a single neural command actually saw.
  * The decision log lives in the exercise's worker. We never pass it to
  * the main thread or let a reconstructed state influence active play. */
-import type { ArmyId } from '@battlelab/scenario-schema';
+import { SELF_PLAY, type ArmyId } from '@battlelab/scenario-schema';
 import type { Council } from '../../../../packages/simulation-core/src/v3/chain/review.js';
 import { observe } from '../../../../packages/simulation-core/src/v3/chain/features.js';
 import { infer, initial, parseBundle } from '../../../../packages/simulation-core/src/v3/chain/network.js';
 import raw from '../../../../packages/simulation-core/src/v3/chain/weights.json';
 import type { Option } from './reconsider.js';
 import { check, type Coach } from './rules.js';
-import { modelAt } from '../../../../packages/simulation-core/src/v3/chain/controller.js';
+import { modelAt, selfPlay } from '../../../../packages/simulation-core/src/v3/chain/controller.js';
 import { neon } from '../../../../packages/simulation-core/src/v3/chain/models.js';
 
 const model = parseBundle(raw);
 type Input = Parameters<Council['pick']>;
 function actor(team: Coach, slot: number) {
   const mode = modelAt(team, slot);
-  return mode === 'neural-v2'
-    ? {
-        initial,
-        infer: (slot: number, obs: ReturnType<typeof observe>, m: number[]) => infer(model, slot, obs, m),
-      }
-    : neon[mode];
+  if (mode !== 'neural-v2' && mode !== SELF_PLAY) return neon[mode];
+  const weights = mode === SELF_PLAY ? selfPlay?.model : model;
+  if (!weights) throw Error('Self-play model unavailable');
+  return {
+    initial,
+    infer: (slot: number, obs: ReturnType<typeof observe>, m: number[]) => infer(weights, slot, obs, m),
+  };
 }
 type Decision = {
   mode: Coach;

@@ -30,7 +30,7 @@ const roleNames = {
   team: 'Fireteam',
   support: 'Support',
 };
-const methods = {
+export const methods = {
   anchor: 'Hold near edge',
   push: 'Press ahead',
   brace: 'Shield line',

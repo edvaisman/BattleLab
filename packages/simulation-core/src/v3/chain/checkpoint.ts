@@ -1,4 +1,4 @@
-import { isNeonTeam } from '@battlelab/scenario-schema';
+import { isNeonTeam, isNeon } from '@battlelab/scenario-schema';
 import { neon } from './models.js';
 import type { SideGeneralMemory } from '../armyGeneral.js';
 import type { MissionState } from '../state.js';
@@ -62,18 +62,15 @@ export function compatibleCommand(
       return false;
     if (!learned || !updates) return memory === undefined;
     if (!team) return false;
-    // Only the original pair rounds its state. Mixed teams have different
-    // memory widths and precision in the army and field slots.
+    // The original and self-play networks round each recurrent update.
+    // The imitation models have their own widths and precision.
     const actor = modelAt(team, slot);
-    const size = actor === 'neural-v2' ? width(slot) : neon[actor].width;
+    const size = isNeon(actor) ? neon[actor].width : width(slot);
     return (
       Array.isArray(memory) &&
       memory.length === size &&
       Array.from(memory).every(
-        (x) =>
-          Number.isFinite(x) &&
-          Math.abs(x) <= 1 &&
-          (actor !== 'neural-v2' || Math.round(x * 1e6) / 1e6 === x),
+        (x) => Number.isFinite(x) && Math.abs(x) <= 1 && (isNeon(actor) || Math.round(x * 1e6) / 1e6 === x),
       )
     );
   }

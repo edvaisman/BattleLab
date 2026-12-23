@@ -36,18 +36,23 @@ export class MinimapCanvas {
   private guidedSupply(sim: BattleSimulation) {
     return this.hq.isGuided && !!sim.mission?.current.score.supply;
   }
+  private guidedOrchard(sim: BattleSimulation) {
+    return this.hq.isGuided && sim.scenario.id === 'neon_long_orchard_wooded';
+  }
   private zoom(sim: BattleSimulation) {
     if (this.wide || !this.liveMap.isExpanded) return 1;
     // Fixed public field dimensions. Rendering, taps and drags use the
     // same scale. No formation positions influence the headquarters view.
+    if (this.guidedOrchard(sim)) return Math.max(1, sim.terrain.width / 184);
     if (this.guidedSupply(sim)) return Math.max(1, sim.terrain.width / 424);
     return sim.convoy ? Math.min(1.78, sim.terrain.width / 432) : 1;
   }
   private updateSpan(sim: BattleSimulation) {
     if (!this.span) return;
     const supply = this.guidedSupply(sim);
-    this.span.hidden = !sim.convoy && !supply;
-    const label = !this.wide ? 'Full field' : supply ? 'Focus posts' : 'Focus river';
+    const orchard = this.guidedOrchard(sim);
+    this.span.hidden = !sim.convoy && !supply && !orchard;
+    const label = !this.wide ? 'Full field' : orchard ? 'Focus orchard' : supply ? 'Focus posts' : 'Focus river';
     if (this.span.textContent !== label) this.span.textContent = label;
   }
   private drag?: { id: number; x: number; y: number; moved: boolean };
@@ -304,6 +309,7 @@ export class MinimapCanvas {
       c.fillRect(x - 1, y - 1, 2, 2);
       this.drawnPeople++;
     }
+    const numberGroups = large && this.guidedOrchard(sim) && !this.wide && side !== null;
     for (const g of snap.groups) {
       const x = X(g.x),
         z = Z(g.z),
@@ -352,7 +358,8 @@ export class MinimapCanvas {
       const convoy = large && sim.convoy?.config;
       const cargo = convoy ? convoy.wagonGroupIds.indexOf(g.id) : -1;
       const guard = convoy && convoy.rearGuardGroupIds.includes(g.id);
-      const r = (cargo >= 0 || guard ? 7.5 : large ? 5 : 2.2) + (active ? 1.3 : 0);
+      const marker = numberGroups && g.armyId === side ? /^[vm]_([1-4])$/.exec(g.id)?.[1] : undefined;
+      const r = (cargo >= 0 || guard || marker ? 7.5 : large ? 5 : 2.2) + (active ? 1.3 : 0);
       c.beginPath();
       if (g.shapeToken === 'circle') c.arc(x, z, r, 0, 2 * Math.PI);
       else {
@@ -367,6 +374,18 @@ export class MinimapCanvas {
       c.strokeStyle = active ? '#fff7c6' : '#141917';
       c.lineWidth = active ? 2 : 1;
       c.stroke();
+      if (marker) {
+        c.save();
+        c.textBaseline = 'middle';
+        c.textAlign = 'center';
+        c.font = 'bold 11px system-ui';
+        c.lineWidth = 2;
+        c.strokeStyle = '#201709';
+        c.strokeText(marker,x,z+.5);
+        c.fillStyle = '#fffbe8';
+        c.fillText(marker,x,z+.5);
+        c.restore();
+      }
       if (cargo >= 0 || guard) {
         c.save();
         c.lineWidth=active?2.5:1;

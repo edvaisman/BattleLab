@@ -16,9 +16,10 @@ const server = await preview({
 });
 const base = 'http://127.0.0.1:' + server.httpServer.address().port + prefix;
 const requested = new Set(process.argv.slice(2));
-const ids = ['neon-45-v1', 'neon-45-v2', 'neon-113-v2'];
+const ids = ['neon-45-v1', 'neon-45-v2', 'neon-113-v2', 'neon-selfplay-v1'];
 const mixed = ['mix-pair-113-v1', 'mix-113-pair-v1'];
 const staff = requested.has('--mixed');
+const learning = requested.has('--self-play');
 
 async function run(browser, kind) {
   const phone = kind === 'webkit';
@@ -58,6 +59,105 @@ async function run(browser, kind) {
     assert(await p.locator(sel).evaluate((el) => el.scrollWidth <= el.clientWidth + 2), 'Overflow in ' + sel);
   p.setDefaultTimeout(120000);
   try {
+    if (requested.has('--orchard-only') || requested.has('--orchard')) {
+      const local = requested.has('--local');
+      const original = requested.has('--grove');
+      const second = requested.has('--thicket');
+      const key = second ? 'thicket' : original ? 'grove' : 'orchard';
+      const playToReview = async () => {
+        await ready('#live-map-dialog[open] #decision-run');
+        await p.waitForFunction(
+          (type) => document.querySelector('#perf-backend')?.textContent === type,
+          local ? 'Local' : 'Worker',
+        );
+        assert.equal(await p.inputValue('#live-map-lens'), '0');
+        await p.selectOption('#live-map-speed', '4');
+        await click('#decision-run');
+        await ready('#decision-issue:not(:disabled)');
+        await p.waitForFunction(() => document.querySelector('#live-map-play')?.textContent === 'Resume');
+        assert.match(await p.textContent('#decision-title'), /0:21/);
+        assert.equal(
+          await p.textContent('#decision-issue'),
+          original ? 'Hold the near edge' : 'Widen the line',
+        );
+        assert.equal(await p.textContent('#decision-keep'), 'Let them decide');
+        await fits('#live-map-dialog');
+        await fits('#decision-panel');
+      };
+      await p.goto(base + '?fieldcall=' + key + (local ? '&local' : ''));
+      await playToReview();
+      assert.equal(await p.textContent('#live-map-span'), 'Full field');
+      await click('#live-map-span');
+      assert.equal(await p.textContent('#live-map-span'), 'Focus orchard');
+      await click('#live-map-span');
+      await p.locator('#live-map-dialog').evaluate((dialog) => {
+        dialog.scrollTop = 0;
+      });
+      await shot(key + '-choose');
+      await p.selectOption('#live-map-lens', '1');
+      await p.waitForSelector('#decision-panel', { state: 'hidden' });
+      await p.selectOption('#live-map-lens', '0');
+      await ready('#decision-issue:not(:disabled)');
+      await click('#decision-issue');
+      await p.waitForFunction(() => /queued/i.test(document.querySelector('#decision-reply')?.textContent));
+      await ready('#decision-run');
+      assert.equal(await p.textContent('#decision-run'), 'Resume');
+      await click('#decision-run');
+      await p.waitForFunction(() =>
+        /own choice/.test(document.querySelector('#decision-reply')?.textContent),
+      );
+      assert.match(
+        await p.textContent('#decision-reply'),
+        original ? /widen the line/ : /hold the near edge/,
+      );
+      assert.match(await p.textContent('#decision-question'), /Visitor 3.*left\s+Order · .*Now · /);
+      await shot(key + '-answer');
+      const win = second ? /78–4\s+Won · 10 of 40 left/ : /63–12\s+Won · 14 of 40 left/;
+      const loss = second ? /9–59\s+Lost · 3 of 40 left/ : /49–55\s+Lost · 4 of 40 left/;
+      await ready('#decision-retry');
+      assert.match(await p.textContent('#decision-results'), original || second ? loss : win);
+      await shot(key + '-result');
+      await click('#decision-retry');
+      await playToReview();
+      await click('#decision-keep');
+      await ready('#decision-retry');
+      const results = await p.textContent('#decision-results');
+      assert.match(results, win);
+      assert.match(results, loss);
+      assert.match(results, /Delegated/);
+      await fits('#decision-panel');
+      await shot(key + '-compared');
+      await click('#decision-retry');
+      await playToReview();
+      await click('#decision-issue');
+      await p.waitForFunction(() => /queued/i.test(document.querySelector('#decision-reply')?.textContent));
+      await click('#live-map-play');
+      await p.waitForFunction(() =>
+        /own choice/.test(document.querySelector('#decision-reply')?.textContent),
+      );
+      await click('#live-map-play');
+      await click('#live-map-close');
+      await click('#mission-open');
+      await click('[data-page=replay]');
+      await click('#m-export');
+      const saved = JSON.parse(await p.inputValue('#m-payload'));
+      assert.equal(saved.seed, second ? 68960051 : 102960200);
+      assert.deepEqual(saved.mission.generals, [original ? 'neural-v2' : 'neon-selfplay-v1', 'neural-v2']);
+      assert.equal(saved.mission.commandRules, 'profiles-v8');
+      assert.deepEqual(saved.mission.orders, [
+        { tick: 420, group: 'v_3', order: original ? 'ask-near' : 'ask-spread' },
+      ]);
+      console.log(
+        kind,
+        local ? 'Local' : 'Worker',
+        key,
+        'commander reply, two endings, survivors and replay verified',
+      );
+      if (requested.has('--orchard-only')) {
+        assert.deepEqual(errors, []);
+        return;
+      }
+    }
     if (requested.has('--timing') || requested.has('--timing-only')) {
       const key = requested.has('--depot') ? 'depot' : 'reserve',
         local = requested.has('--local');
@@ -606,14 +706,14 @@ async function run(browser, kind) {
       await ready('#battle-launcher[open]');
       assert.equal(await p.inputValue('#launch-map'), 'v4_convoy_live_150');
       assert.equal(await p.getAttribute('#launch-supply', 'href'), './supply.html');
-      assert.equal(await p.getAttribute('#launch-fieldcall', 'href'), './?fieldcall=west');
+      assert.equal(await p.getAttribute('#launch-fieldcall', 'href'), './?fieldcall=orchard');
       assert.equal(await p.inputValue('#launch-mode'), 'authored');
       await shot('first');
       await p.selectOption('#launch-map', 'v3_contested_ridge');
       await p.selectOption('#launch-mode', 'authored');
       await p.selectOption('#launch-role', 'watch');
       for (let i = 0; i < 2; i++) await options('#launch-general' + i);
-      const selection = staff ? mixed : [ids[0], ids[2]];
+      const selection = staff ? mixed : [learning ? ids[3] : ids[0], ids[2]];
       await p.selectOption('#launch-general0', selection[0]);
       await p.selectOption('#launch-general1', selection[1]);
       await click('#launch-swap');
@@ -632,7 +732,11 @@ async function run(browser, kind) {
       const labels = await p.textContent('#live-map-sides');
       assert.match(
         labels,
-        staff ? /Original HQ · 113K field.+113K HQ · original field/s : /Neon 45K.+Neon 113K/,
+        staff
+          ? /Original HQ · 113K field.+113K HQ · original field/s
+          : learning
+            ? /Neon self-play.+Neon 113K/
+            : /Neon 45K.+Neon 113K/,
       );
       await fits('#live-map-dialog');
       await shot('both');
@@ -714,7 +818,7 @@ async function run(browser, kind) {
       await ready('#choose');
       await options('[name=team]');
       await options('[name=rival]');
-      const [team, rival] = staff ? mixed : [ids[2], ids[1]];
+      const [team, rival] = staff ? mixed : [learning ? ids[3] : ids[2], ids[1]];
       await p.selectOption('[name=team]', team);
       await p.selectOption('[name=rival]', rival);
       await p.selectOption('[name=side]', '1');
@@ -724,7 +828,11 @@ async function run(browser, kind) {
       await ready('#battle:not([hidden]) #send');
       assert.match(
         await p.textContent('.versus'),
-        staff ? /Original HQ · 113K field.+113K HQ · original field/s : /Neon 113K.+Neon 45K II/s,
+        staff
+          ? /Original HQ · 113K field.+113K HQ · original field/s
+          : learning
+            ? /Neon self-play.+Neon 45K II/s
+            : /Neon 113K.+Neon 45K II/s,
       );
       assert.equal(new URL(p.url()).searchParams.get('team'), team);
       const before = await p.textContent('#mapclock');

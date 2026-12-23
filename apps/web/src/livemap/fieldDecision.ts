@@ -4,7 +4,7 @@ import type { Driver } from '../driver.js';
 import { commandTime, describeReply } from '../command/fieldReply.js';
 import { isDirect, decision, type DecisionId, type DirectId } from './fieldGames.js';
 import { directStep, directStop, directResult } from './directStep.js';
-import { fieldStep } from './fieldStep.js';
+import { fieldStep, orchardStatus } from './fieldStep.js';
 
 const slots = ['order-a', 'order-b', 'order-c'];
 const el = (id: string) => document.getElementById('decision-' + id)!;
@@ -163,6 +163,7 @@ export class FieldDecision {
     el('panel').hidden = watchOpponent;
     if (watchOpponent) {
       set('reply', '');
+      set('question', '');
       return;
     }
     if (isDirect(this.key)) return this.showDirect(world, this.key);
@@ -177,29 +178,42 @@ export class FieldDecision {
     set('title', name + ' · ' + commandTime(due));
     set(
       'question',
-      second?.status === 'accepted'
-        ? 'Watch the archers and the center post.'
-        : repeated
-          ? 'The commander has a new request for cover.'
-          : again
-            ? 'Ask again for the next review or leave the choice to the commander?'
-            : first?.status === 'refused'
-              ? 'You left the next decision to the commander.'
-              : question,
+      orchardStatus(world, this.key) ??
+        (second?.status === 'accepted'
+          ? 'Watch the archers and the center post.'
+          : repeated
+            ? 'The commander has a new request for cover.'
+            : again
+              ? 'Ask again for the next review or leave the choice to the commander?'
+              : first?.status === 'refused'
+                ? 'You left the next decision to the commander.'
+                : question),
     );
-    button('run').hidden = !early || this.playing();
+    const resume = plan.id === 'neon_long_orchard_wooded' && sent && !first && !this.sending;
+    button('run').hidden = (!early && !resume) || this.playing();
     button('issue').hidden = button('keep').hidden = !choosing;
     button('issue').disabled = this.sending || !!reason || this.driver.seeking;
     button('keep').disabled = this.sending || this.driver.seeking;
-    set('run', 'Play to the decision');
+    set('run', resume ? 'Resume' : 'Play to the decision');
     set('issue', again ? 'Ask again' : 'revisit' in plan ? 'Ask for cover' : fieldRequest[request].label);
     set('keep', again ? 'Leave it to them' : 'Let them decide');
     let guide: string;
-    if (early) guide = 'The battle will pause just before the review.';
+    const orchard = plan.id === 'neon_long_orchard_wooded';
+    if (early)
+      guide = orchard
+        ? '40 against 40. Watch Visitor 3. You get one request at 0:21.'
+        : 'The battle will pause just before the review.';
     else if (choosing && (this.message || reason)) guide = this.message || reason!;
     else if ((repeated && !second) || (sent && !first))
       guide = this.playing() ? 'Waiting for the commander.' : 'Request queued. Resume to see the reply.';
-    else if (reply) guide = describeReply(world, 0, reply);
+    else if (
+      orchard &&
+      reply?.status === 'accepted' &&
+      (reply.normal === 'near' || reply.normal === 'spread')
+    ) {
+      const intended = reply.normal === 'near' ? 'hold the near edge' : 'widen the line';
+      guide = 'Accepted for this review. The commander’s own choice was to ' + intended + '.';
+    } else if (reply) guide = describeReply(world, 0, reply);
     else if (canAsk) guide = 'Give the commander one instruction or leave the choice to them.';
     else guide = 'You left the decision to the commander.';
     set('reply', guide);
@@ -219,6 +233,20 @@ export class FieldDecision {
     else if (orders.length === 1 && first?.status === 'refused') name = 'Declined once';
     else if (orders.length === 2 && first?.status === 'refused' && second?.status === 'accepted')
       name = 'Asked again';
+    if (plan.id === 'neon_long_orchard_wooded') {
+      const army = world.formations.filter((f) => f.armyId === 0);
+      const alive = army.reduce((n, f) => n + f.aliveCount, 0);
+      const count = army.reduce((n, f) => n + f.initialCount, 0);
+      const result = world.winnerArmyId === 0 ? 'Won' : world.winnerArmyId === 1 ? 'Lost' : 'Draw';
+      const why =
+        world.mission!.current.score.reason === 'alone'
+          ? world.winnerArmyId === 0
+            ? ' · Objective secured'
+            : ' · Objective lost'
+          : '';
+      this.finishRun(world, name, result + ' · ' + alive + ' of ' + count + ' left' + why);
+      return;
+    }
     this.finishRun(
       world,
       name,

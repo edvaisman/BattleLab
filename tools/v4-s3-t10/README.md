@@ -1,6 +1,6 @@
 # Training two command levels in live battles
 
-[Neon Build III](https://github.com/edvaisman/BattleLab/issues/162), delivery 39, based on `1c587ced27ea657899011214b81c74894fd81dfc`. This experiment is offline. The original five model files and [results](RESULTS.json) are preserved. Two independent runs, one on the source engine and one on the integration engine, reproduced the original five packed files byte for byte.
+[Neon Build III](https://github.com/edvaisman/BattleLab/issues/162), delivery 39, based on `1c587ced27ea657899011214b81c74894fd81dfc`. The original experiment is offline. [The Long Orchard](../../benchmarks/v3/neon/orchard.md) makes the first round of the larger follow-up selectable. The original five model files and [results](RESULTS.json) are preserved. Two independent runs, one on the source engine and one on the integration engine, reproduced the original five packed files byte for byte.
 
 ## What learned
 
@@ -39,6 +39,34 @@ We tested fourteen team configurations in all 52 seat assignments. Totals below 
 | Corrected generation 3 with memory cleared | 8 | 6 | 12 | 2 |
 
 On the 28 fresh comparisons all fourteen configurations produced the same winner on each assignment. Comparing the two **third generations** changed eight command histories and four final troop counts. No winners changed. Memory and sampling can alter decisions here. The evidence for winning more often is weak. Further tests should vary the situations and objectives.
+
+## Three more rounds of live training
+
+[Extended run](extended.py) uses the imitation checkpoint, the signed-byte collector and the update that accounts for the sampling temperature and exploration probability. Each round collects 120 new games. Four Bells, Salt Plain, Long Orchard and Lantern Relay contribute 28 games each. The 3,000-person Supply Lines contributes eight. Opponents include the current policy, the previous trained pair, older checkpoints and a more exploratory version of the learner. Both sides contribute only in games where both use the same sampling policy. Each commander has its own memory.
+
+Four evaluations on the same nine development starts, each played in both directions, gave 7, 9, 7 and 9 wins. Selection kept the earlier checkpoint on ties. [The selection file](../../benchmarks/v3/neon/growth/selection.json) was written before the test games began. The chosen round used 1,706 General decisions and 1,504 field decisions. The entire run used 4,987 and 4,572 respectively. The two later rounds remain research files.
+
+| Version against the original trained pair | Wins out of 28 |
+|---|---:|
+| Original vs itself, scoring the designated seat | 14 |
+| Imitation starting point | 11 |
+| Earlier small round 3 with corrected sampling | 10 |
+| Selected extended round 1 | 13 |
+| Final extended round 3 | 14 |
+| Selected General, original field commanders | 14 |
+| Original General, selected field commanders | 13 |
+| Selected pair with recurrent memory cleared | 14 |
+
+Each row uses the same 14 new starts in both directions. The selected version won 3 times on side 0 and 10 on side 1. Against the original baseline 27 outcomes stayed the same and one became a loss. [Play that disagreement and its counterexample](../../benchmarks/v3/neon/orchard.md). We kept existing defaults. This experiment increases experience at the same model size. No policy updates occur in a player game.
+
+The run includes 360 collection, 72 development and 224 test games. The [verifier](verify_extended.py) checks the schedule, selection rule, training decisions, action probabilities, mode assignments and results. [The game](../../packages/simulation-core/src/v3/chain/models/round1-int8.json) and the verifier use the same selected model. Use a new output directory for training. On this machine the run took about 20 minutes.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B tools/v4-s3-t10/extended.py /tmp/battlelab-extended
+OPENBLAS_NUM_THREADS=1 python3 -B tools/v4-s3-t10/verify_extended.py /tmp/battlelab-extended
+OPENBLAS_NUM_THREADS=1 python3 -B tools/v4-s3-t10/verify_extended.py
+OPENBLAS_NUM_THREADS=1 python3 -B -m unittest discover -s tools/v4-s3-t10
+```
 
 ## Reproduce
 

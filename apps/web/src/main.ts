@@ -1563,7 +1563,7 @@ class BattleLabApp {
         el<HTMLElement>('victory-title').textContent = this.sim.mission
           ? winner === 2
             ? 'Draw'
-            : this.scenario.armies[winner === 0 ? 0 : 1].name + ' wins'
+            : this.scenario.armies[winner === 0 ? 0 : 1].name + ' won'
           : ev.message;
         const control = this.sim.mission?.current.score.controlTicks;
         el<HTMLElement>('victory-summary').textContent =
