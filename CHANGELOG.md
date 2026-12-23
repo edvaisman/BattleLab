@@ -4,6 +4,8 @@ All notable changes to BattleLab will be documented in this file.
 
 ## V3 browser playtest · Unreleased
 
+- Added an offline recurrent General adviser with 57,416 to 3,170,888 parameters, a separate inference implementation, matched option replays, memory controls and outcome verification.
+
 - Verified two 4,800-game self-play fits and the 7,200-game reward timing comparison with Generals and field commanders swapped independently. The private playtest keeps its existing team.
 
 - Added frozen-policy repeat controls and defined the next General study with time-ordered inputs, multi-step predictions and matched full battles.

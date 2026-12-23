@@ -1,5 +1,9 @@
 # BattleLab handover
 
+## Full-trajectory General adviser · 23 December 2026
+
+[Method, safeguards and reproduction](benchmarks/v3/chain/field-credit/general/README.md). Implemented the recurrent General size comparison, full-menu branches, paired game controls, clean-room TypeScript inference and a separate sealed score. Every width and control trained in the plumbing pilot on 12 unrelated examples. These examples establish compatibility only. Training, selection and evaluation have separate schedules. Do not touch the owner game or supervised model selection during collection.
+
 ## Reward timing at both levels · 23 December 2026
 
 [7,200 matched games](benchmarks/v3/chain/field-credit/timing/README.md). One new pair trained from scratch with correct reward boundaries scored 51.08% against the same opponents as 54.72% with the older rule. Crossed teams point to the General's near-constant Press on Four Bells as a candidate for a direct test. Retain the released pair and the corrected training boundary.
