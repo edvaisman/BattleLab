@@ -309,7 +309,7 @@ export function buildD125FuzzVectors(seed: number = SEED_D125_DEFAULT): D125Fuzz
 
   // 6. Router & weight-digest spoofs in checkpoint
   const badDoctrines = [
-    'theater_meta_router_v2',
+    'theater_meta_router_v3',
     'THEATER_META_ROUTER_V1',
     'theater_meta_router_v1 ',
     'meta_router',

@@ -800,9 +800,61 @@ export function resolveTheaterMetaRouter(theater: D84Theater): MetaRouterRouteSp
   return META_ROUTER_V1_TABLE[theater];
 }
 
+// ---------------------------------------------------------------------------
+// D133 — Theater-Aware Meta-Router v2 (strict 2-model router, zero rejected v1)
+//   contested_ridge -> v3 (attention_memory_v3, 495p, digest 92ebc3f5edb62f6b)
+//   river_crossing  -> v2 (attention_v2,        495p, digest 03471acd56ab9389)
+//   supply_lines    -> v2 (attention_v2,        495p, digest 03471acd56ab9389)
+// ---------------------------------------------------------------------------
+
+export type MetaRouterV2ResolvedDoctrine = 'attention_memory_v3' | 'attention_v2';
+
+export interface MetaRouterV2RouteSpec {
+  readonly theater: D84Theater;
+  readonly resolvedDoctrine: MetaRouterV2ResolvedDoctrine;
+  readonly shortTag: 'v3' | 'v2';
+  readonly label: string;
+  readonly paramCount: 495;
+  readonly weightDigest: string;
+}
+
+export const META_ROUTER_V2_TABLE: Readonly<Record<D84Theater, MetaRouterV2RouteSpec>> = {
+  contested_ridge: {
+    theater: 'contested_ridge',
+    resolvedDoctrine: 'attention_memory_v3',
+    shortTag: 'v3',
+    label: 'Attention v3 (495p)',
+    paramCount: D113_ATTENTION_V3_CHECKPOINT.paramCount,
+    weightDigest: D113_ATTENTION_V3_CHECKPOINT.weightDigest,
+  },
+  river_crossing: {
+    theater: 'river_crossing',
+    resolvedDoctrine: 'attention_v2',
+    shortTag: 'v2',
+    label: 'Attention v2 (495p)',
+    paramCount: D97_ATTENTION_V2_CHECKPOINT.paramCount,
+    weightDigest: D97_ATTENTION_V2_CHECKPOINT.weightDigest,
+  },
+  supply_lines: {
+    theater: 'supply_lines',
+    resolvedDoctrine: 'attention_v2',
+    shortTag: 'v2',
+    label: 'Attention v2 (495p)',
+    paramCount: D97_ATTENTION_V2_CHECKPOINT.paramCount,
+    weightDigest: D97_ATTENTION_V2_CHECKPOINT.weightDigest,
+  },
+};
+
+export function resolveTheaterMetaRouterV2(theater: D84Theater): MetaRouterV2RouteSpec {
+  return META_ROUTER_V2_TABLE[theater];
+}
+
 export function getDoctrineWeightDigest(doctrine: string, theater: D84Theater = 'contested_ridge'): string {
   if (doctrine === 'theater_meta_router_v1') {
     return META_ROUTER_V1_TABLE[theater].weightDigest;
+  }
+  if (doctrine === 'theater_meta_router_v2') {
+    return META_ROUTER_V2_TABLE[theater].weightDigest;
   }
   return DOCTRINE_WEIGHT_DIGESTS[doctrine] ?? 'unknown';
 }

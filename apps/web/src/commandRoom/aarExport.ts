@@ -73,6 +73,7 @@ const VALID_AI_DOCTRINES = new Set<string>([
   'attention_v2',
   'attention_memory_v3',
   'theater_meta_router_v1',
+  'theater_meta_router_v2',
 ]);
 const VALID_RESOLVED_DOCTRINES = new Set<string>([
   'scripted',
@@ -504,7 +505,7 @@ export function verifyAarJson(
   if (obj.aiDoctrine !== undefined && (typeof obj.aiDoctrine !== 'string' || !VALID_AI_DOCTRINES.has(obj.aiDoctrine))) {
     return {
       ok: false,
-      error: 'AAR bundle aiDoctrine must be "scripted", "neural_nemesis", "distilled_v3", "attention_v2", "attention_memory_v3", or "theater_meta_router_v1".',
+      error: 'AAR bundle aiDoctrine must be "scripted", "neural_nemesis", "distilled_v3", "attention_v2", "attention_memory_v3", "theater_meta_router_v1", or "theater_meta_router_v2".',
     };
   }
   if (

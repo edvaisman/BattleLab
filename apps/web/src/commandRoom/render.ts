@@ -304,7 +304,9 @@ export function renderNeuralControls(state: CommandRoomState): string {
             ? 'AI: Attention v3 495p'
             : state.aiDoctrine === 'theater_meta_router_v1'
               ? `AI: Meta-Router v1 → ${resolvedDoc}`
-              : 'AI: Scripted';
+              : state.aiDoctrine === 'theater_meta_router_v2'
+                ? `AI: Meta-Router v2 → ${resolvedDoc}`
+                : 'AI: Scripted';
   const aiTitle =
     state.aiDoctrine === 'neural_nemesis'
       ? 'Click to cycle AI doctrine (D84 attention_memory_trained v1, 495 params)'
@@ -316,33 +318,39 @@ export function renderNeuralControls(state: CommandRoomState): string {
             ? 'Click to cycle AI doctrine (D113 attention_memory_v3 live-ES, 495 params, digest 92ebc3f5edb62f6b)'
             : state.aiDoctrine === 'theater_meta_router_v1'
               ? `Click to cycle AI doctrine (D125 theater_meta_router_v1 -> ${resolvedDoc}, digest ${resolvedDigest})`
-              : 'Click to cycle AI doctrine (Scripted -> Neural Nemesis -> Distilled v3 -> Attention v2 -> Attention v3 -> Meta-Router v1)';
+              : state.aiDoctrine === 'theater_meta_router_v2'
+                ? `Click to cycle AI doctrine (D133 theater_meta_router_v2 strict 2-model -> ${resolvedDoc}, digest ${resolvedDigest})`
+                : 'Click to cycle AI doctrine (Scripted -> Neural Nemesis -> Distilled v3 -> Attention v2 -> Attention v3 -> Meta-Router v1 -> Meta-Router v2)';
   const safeSpotted =
     last && typeof last.visibleEnemyCount === 'number' && Number.isFinite(last.visibleEnemyCount)
       ? Math.max(0, Math.round(last.visibleEnemyCount))
       : 0;
   const badgeLabel =
-    state.aiDoctrine === 'theater_meta_router_v1'
+    state.aiDoctrine === 'theater_meta_router_v2'
       ? last
-        ? `Meta-Router v1 → ${resolvedDoc} [${resolvedDigest}]: ${last.action} → ${last.targetSector} (${safeSpotted} spotted)`
-        : `Meta-Router v1 Armed → ${resolvedDoc} [${resolvedDigest}]`
-      : state.aiDoctrine === 'attention_memory_v3'
+        ? `Meta-Router v2 → ${resolvedDoc} [${resolvedDigest}]: ${last.action} → ${last.targetSector} (${safeSpotted} spotted)`
+        : `Meta-Router v2 Armed → ${resolvedDoc} [${resolvedDigest}]`
+      : state.aiDoctrine === 'theater_meta_router_v1'
         ? last
-          ? `Attention v3: ${last.action} → ${last.targetSector} (${safeSpotted} spotted)`
-          : 'Attention v3 Armed · 495p Fog-Safe'
-        : state.aiDoctrine === 'attention_v2'
+          ? `Meta-Router v1 → ${resolvedDoc} [${resolvedDigest}]: ${last.action} → ${last.targetSector} (${safeSpotted} spotted)`
+          : `Meta-Router v1 Armed → ${resolvedDoc} [${resolvedDigest}]`
+        : state.aiDoctrine === 'attention_memory_v3'
           ? last
-            ? `Attention v2: ${last.action} → ${last.targetSector} (${safeSpotted} spotted)`
-            : 'Attention v2 Armed · 495p Fog-Safe'
-          : state.aiDoctrine === 'distilled_v3'
+            ? `Attention v3: ${last.action} → ${last.targetSector} (${safeSpotted} spotted)`
+            : 'Attention v3 Armed · 495p Fog-Safe'
+          : state.aiDoctrine === 'attention_v2'
             ? last
-              ? `Distilled v3: ${last.action} → ${last.targetSector} (${safeSpotted} spotted)`
-              : 'Distilled v3 Armed · 275p Fog-Safe'
-            : last
-              ? `Nemesis: ${last.action} → ${last.targetSector} (${safeSpotted} spotted)`
-              : state.aiDoctrine === 'neural_nemesis'
-                ? 'Nemesis Armed · 495p Fog-Safe'
-                : '';
+              ? `Attention v2: ${last.action} → ${last.targetSector} (${safeSpotted} spotted)`
+              : 'Attention v2 Armed · 495p Fog-Safe'
+            : state.aiDoctrine === 'distilled_v3'
+              ? last
+                ? `Distilled v3: ${last.action} → ${last.targetSector} (${safeSpotted} spotted)`
+                : 'Distilled v3 Armed · 275p Fog-Safe'
+              : last
+                ? `Nemesis: ${last.action} → ${last.targetSector} (${safeSpotted} spotted)`
+                : state.aiDoctrine === 'neural_nemesis'
+                  ? 'Nemesis Armed · 495p Fog-Safe'
+                  : '';
   return `<div class="cr-neural-bar" role="group" aria-label="Neural AI and Refusal Gate controls">
     <button type="button" id="cr-ai-toggle" class="cr-btn cr-toggle-btn${aiActive ? ' is-active' : ''}" data-action="toggle-ai" aria-pressed="${aiActive ? 'true' : 'false'}" data-doctrine="${escapeHtml(state.aiDoctrine)}" data-resolved-doctrine="${escapeHtml(resolvedDoc)}" data-weight-digest="${escapeHtml(resolvedDigest)}" title="${escapeHtml(aiTitle)}">
       ${escapeHtml(aiLabel)}
@@ -372,7 +380,9 @@ export function renderTelemetryStrip(state: CommandRoomState): string {
             ? 'Attention v3 (495p)'
             : state.aiDoctrine === 'theater_meta_router_v1'
               ? `Meta-Router v1 → ${resolvedDoc} [${resolvedDigest}]`
-              : 'Scripted (0p)';
+              : state.aiDoctrine === 'theater_meta_router_v2'
+                ? `Meta-Router v2 → ${resolvedDoc} [${resolvedDigest}]`
+                : 'Scripted (0p)';
   const rawLatency = state.lastAiDecisionLatencyMs ?? state.lastNeuralDecision?.latencyMs ?? null;
   const latencyText =
     typeof rawLatency === 'number' && Number.isFinite(rawLatency) && rawLatency >= 0
@@ -411,6 +421,53 @@ export function renderTelemetryStrip(state: CommandRoomState): string {
     <div class="cr-telemetry-item">
       <span class="cr-telemetry-label">Est. Soldiers Saved</span>
       <strong class="cr-telemetry-value">${escapeHtml(String(savedCount))}</strong>
+    </div>
+  </section>`;
+}
+
+export function renderCombinedOpsInspector(state: CommandRoomState): string {
+  const subs = state.subsystems ?? {
+    refusalGateEnabled: true,
+    medicRescueEnabled: true,
+    bridgeArbitrationEnabled: true,
+  };
+  const tel = state.combinedOpsTelemetry ?? {
+    rescuesCount: 0,
+    refusalsCount: 0,
+    deadlocksCount: 0,
+    supplyDeliveryRatio: 1,
+  };
+  const supplyPct = `${Math.round(Math.max(0, Math.min(1, tel.supplyDeliveryRatio)) * 100)}%`;
+
+  return `<section class="cr-combined-ops-inspector" id="cr-combined-ops-inspector" aria-label="Combined-Ops Subsystem Telemetry and Toggle Inspector">
+    <div class="cr-co-toggles" role="group" aria-label="Combined-Ops Subsystem Toggles">
+      <button type="button" id="cr-sub-refusal" class="cr-btn cr-toggle-btn${subs.refusalGateEnabled ? ' is-active' : ''}" data-action="toggle-subsystem" data-subsystem="refusalGateEnabled" aria-pressed="${subs.refusalGateEnabled ? 'true' : 'false'}">
+        Refusal Gate: ${subs.refusalGateEnabled ? 'ON' : 'OFF'}
+      </button>
+      <button type="button" id="cr-sub-medic" class="cr-btn cr-toggle-btn${subs.medicRescueEnabled ? ' is-active' : ''}" data-action="toggle-subsystem" data-subsystem="medicRescueEnabled" aria-pressed="${subs.medicRescueEnabled ? 'true' : 'false'}">
+        Medic Rescue: ${subs.medicRescueEnabled ? 'ON' : 'OFF'}
+      </button>
+      <button type="button" id="cr-sub-bridge" class="cr-btn cr-toggle-btn${subs.bridgeArbitrationEnabled ? ' is-active' : ''}" data-action="toggle-subsystem" data-subsystem="bridgeArbitrationEnabled" aria-pressed="${subs.bridgeArbitrationEnabled ? 'true' : 'false'}">
+        Bridge Arbitration: ${subs.bridgeArbitrationEnabled ? 'ON' : 'OFF'}
+      </button>
+    </div>
+    <div class="cr-co-readouts" role="status" aria-live="polite">
+      <div class="cr-telemetry-item">
+        <span class="cr-telemetry-label">Rescues</span>
+        <strong class="cr-telemetry-value" id="cr-co-rescues">${escapeHtml(String(tel.rescuesCount))}</strong>
+      </div>
+      <div class="cr-telemetry-item">
+        <span class="cr-telemetry-label">Refusals</span>
+        <strong class="cr-telemetry-value" id="cr-co-refusals">${escapeHtml(String(tel.refusalsCount))}</strong>
+      </div>
+      <div class="cr-telemetry-item">
+        <span class="cr-telemetry-label">Deadlocks</span>
+        <strong class="cr-telemetry-value" id="cr-co-deadlocks">${escapeHtml(String(tel.deadlocksCount))}</strong>
+      </div>
+      <div class="cr-telemetry-item">
+        <span class="cr-telemetry-label">Supply Ratio</span>
+        <strong class="cr-telemetry-value" id="cr-co-supply">${escapeHtml(supplyPct)}</strong>
+      </div>
     </div>
   </section>`;
 }
@@ -546,6 +603,7 @@ export function renderCommandRoomMarkup(
   ${renderModeSwitcher(state)}
   ${renderNeuralControls(state)}
   ${renderTelemetryStrip(state)}
+  ${renderCombinedOpsInspector(state)}
 
   <p class="cr-status" role="status" aria-live="polite">${escapeHtml(state.statusBanner)}</p>
   ${renderRefusalBadges(state, 4)}

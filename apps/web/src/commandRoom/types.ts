@@ -76,6 +76,12 @@ export const SEED_D129_SEALED_MIN = 197_850_000;
 export const SEED_D129_MAX = 197_999_999;
 export const SEED_D129_DEFAULT = 197_100_001;
 
+export const SEED_D133_MIN = 201_000_000;
+export const SEED_D133_DEV_MAX = 201_849_999;
+export const SEED_D133_SEALED_MIN = 201_850_000;
+export const SEED_D133_MAX = 201_999_999;
+export const SEED_D133_DEFAULT = 201_100_001;
+
 export const ASHFORD_ENGAGEMENT_IDS = [
   'eng-1-bridgehead',
   'eng-2-crossroads',
@@ -468,7 +474,8 @@ export type AiDoctrine =
   | 'distilled_v3'
   | 'attention_v2'
   | 'attention_memory_v3'
-  | 'theater_meta_router_v1';
+  | 'theater_meta_router_v1'
+  | 'theater_meta_router_v2';
 export type ResolvedDoctrineId =
   | 'scripted'
   | 'neural_nemesis'
@@ -675,12 +682,31 @@ export interface AarExportBundle {
   checksum: string;
 }
 
+export type CombinedOpsSubsystemKey =
+  | 'refusalGateEnabled'
+  | 'medicRescueEnabled'
+  | 'bridgeArbitrationEnabled';
+
+export interface CombinedOpsSubsystemConfig {
+  refusalGateEnabled: boolean;
+  medicRescueEnabled: boolean;
+  bridgeArbitrationEnabled: boolean;
+}
+
+export interface CombinedOpsTelemetry {
+  rescuesCount: number;
+  refusalsCount: number;
+  deadlocksCount: number;
+  supplyDeliveryRatio: number;
+}
+
 export type CheckpointCommand =
   | { tick: number; kind: 'plan'; planId: IntentPlanId }
   | { tick: number; kind: 'waypoint'; x: number; z: number }
   | { tick: number; kind: 'clear_waypoints' }
   | { tick: number; kind: 'ai_doctrine'; doctrine: AiDoctrine }
   | { tick: number; kind: 'refusal_gate'; mode: RefusalGateMode }
+  | { tick: number; kind: 'subsystem_toggle'; subsystem: CombinedOpsSubsystemKey; enabled: boolean }
   | { tick: number; kind: 'rescue_reroute' }
   | { tick: number; kind: 'puzzle_choice'; choiceId: PuzzleChoiceId }
   | { tick: number; kind: 'puzzle_reveal' };
@@ -698,6 +724,8 @@ export interface CheckpointPayload {
   resolvedDoctrine: ResolvedDoctrineId;
   resolvedWeightDigest: string;
   refusalGateMode: RefusalGateMode;
+  subsystems?: CombinedOpsSubsystemConfig;
+  initialSubsystems?: CombinedOpsSubsystemConfig;
   speed: PlaybackSpeed;
   spectator: boolean;
   spectatorUsed: boolean;
@@ -728,6 +756,8 @@ export interface CommandRoomState {
   resolvedDoctrine: ResolvedDoctrineId;
   resolvedWeightDigest: string;
   refusalGateMode: RefusalGateMode;
+  subsystems: CombinedOpsSubsystemConfig;
+  combinedOpsTelemetry: CombinedOpsTelemetry;
   refusalEvents: RefusalEventRecord[];
   lastNeuralDecision: NeuralDecisionRecord | null;
   lastAiDecisionLatencyMs: number | null;

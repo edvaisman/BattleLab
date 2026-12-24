@@ -35,11 +35,15 @@ import {
   SEED_D125_MIN,
   SEED_D129_MAX,
   SEED_D129_MIN,
+  SEED_D133_MAX,
+  SEED_D133_MIN,
   SEED_MAX,
   SEED_MIN,
   type AiDoctrine,
   type CheckpointCommand,
   type CheckpointPayload,
+  type CombinedOpsSubsystemConfig,
+  type CombinedOpsSubsystemKey,
   type CommandRoomMode,
   type IntentPlanId,
   type PlaybackSpeed,
@@ -52,6 +56,7 @@ import {
 import {
   getDoctrineWeightDigest,
   resolveTheaterMetaRouter,
+  resolveTheaterMetaRouterV2,
   type D84Theater,
 } from './neuralModels.js';
 
@@ -75,6 +80,12 @@ const VALID_AI_DOCTRINES = new Set<string>([
   'attention_v2',
   'attention_memory_v3',
   'theater_meta_router_v1',
+  'theater_meta_router_v2',
+]);
+const VALID_SUBSYSTEM_KEYS = new Set<string>([
+  'refusalGateEnabled',
+  'medicRescueEnabled',
+  'bridgeArbitrationEnabled',
 ]);
 const VALID_RESOLVED_DOCTRINES = new Set<string>([
   'scripted',
@@ -133,6 +144,36 @@ function round3(n: number): number {
   return Math.round(n * 1000) / 1000;
 }
 
+function validateSubsystemConfig(raw: unknown): CombinedOpsSubsystemConfig | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const obj = raw as Record<string, unknown>;
+  const keys = Object.keys(obj);
+  if (keys.length !== 3) return null;
+  for (const k of keys) {
+    if (!VALID_SUBSYSTEM_KEYS.has(k)) return null;
+  }
+  if (
+    typeof obj.refusalGateEnabled !== 'boolean' ||
+    typeof obj.medicRescueEnabled !== 'boolean' ||
+    typeof obj.bridgeArbitrationEnabled !== 'boolean'
+  ) {
+    return null;
+  }
+  return {
+    refusalGateEnabled: obj.refusalGateEnabled,
+    medicRescueEnabled: obj.medicRescueEnabled,
+    bridgeArbitrationEnabled: obj.bridgeArbitrationEnabled,
+  };
+}
+
+function normalizeSubsystemConfig(cfg: CombinedOpsSubsystemConfig): CombinedOpsSubsystemConfig {
+  return {
+    refusalGateEnabled: Boolean(cfg.refusalGateEnabled),
+    medicRescueEnabled: Boolean(cfg.medicRescueEnabled),
+    bridgeArbitrationEnabled: Boolean(cfg.bridgeArbitrationEnabled),
+  };
+}
+
 function normalizeCommand(cmd: CheckpointCommand): CheckpointCommand {
   const tick = Math.max(0, Math.round(cmd.tick));
   switch (cmd.kind) {
@@ -146,6 +187,8 @@ function normalizeCommand(cmd: CheckpointCommand): CheckpointCommand {
       return { tick, kind: 'ai_doctrine', doctrine: cmd.doctrine };
     case 'refusal_gate':
       return { tick, kind: 'refusal_gate', mode: cmd.mode };
+    case 'subsystem_toggle':
+      return { tick, kind: 'subsystem_toggle', subsystem: cmd.subsystem, enabled: Boolean(cmd.enabled) };
     case 'rescue_reroute':
       return { tick, kind: 'rescue_reroute' };
     case 'puzzle_choice':
@@ -200,6 +243,12 @@ function canonicalCheckpointCore(cp: Omit<CheckpointPayload, 'checksum'>): strin
   if (cp.initialIntentPlan !== undefined) {
     base.initialIntentPlan = cp.initialIntentPlan;
   }
+  if (cp.subsystems !== undefined) {
+    base.subsystems = normalizeSubsystemConfig(cp.subsystems);
+  }
+  if (cp.initialSubsystems !== undefined) {
+    base.initialSubsystems = normalizeSubsystemConfig(cp.initialSubsystems);
+  }
   return JSON.stringify(base);
 }
 
@@ -225,6 +274,8 @@ export function buildCheckpointPayload(
     resolvedDoctrine: input.resolvedDoctrine,
     resolvedWeightDigest: input.resolvedWeightDigest,
     refusalGateMode: input.refusalGateMode,
+    ...(input.subsystems !== undefined ? { subsystems: normalizeSubsystemConfig(input.subsystems) } : {}),
+    ...(input.initialSubsystems !== undefined ? { initialSubsystems: normalizeSubsystemConfig(input.initialSubsystems) } : {}),
     speed: input.speed,
     spectator: Boolean(input.spectator),
     spectatorUsed: Boolean(input.spectatorUsed),
@@ -321,6 +372,15 @@ function validateCommand(raw: unknown, maxTick: number): CheckpointCommand | nul
     case 'refusal_gate':
       if (typeof c.mode !== 'string' || !VALID_REFUSAL_GATES.has(c.mode)) return null;
       return { tick, kind: 'refusal_gate', mode: c.mode as RefusalGateMode };
+    case 'subsystem_toggle':
+      if (
+        typeof c.subsystem !== 'string' ||
+        !VALID_SUBSYSTEM_KEYS.has(c.subsystem) ||
+        typeof c.enabled !== 'boolean'
+      ) {
+        return null;
+      }
+      return { tick, kind: 'subsystem_toggle', subsystem: c.subsystem as CombinedOpsSubsystemKey, enabled: c.enabled };
     case 'rescue_reroute':
       return { tick, kind: 'rescue_reroute' };
     case 'puzzle_choice':
@@ -372,7 +432,7 @@ export function verifyCheckpointJson(
   if (typeof obj.seed !== 'number' || Object.is(obj.seed, -0) || !isAllowedSeed(obj.seed)) {
     return {
       ok: false,
-      error: `Checkpoint seed ${String(obj.seed)} is outside allowed D71 [${SEED_MIN}, ${SEED_MAX}], D78 [${SEED_D78_MIN}, ${SEED_D78_MAX}], D85 [${SEED_D85_MIN}, ${SEED_D85_MAX}], D87 [${SEED_D87_MIN}, ${SEED_D87_MAX}], D91 [${SEED_D91_MIN}, ${SEED_D91_MAX}], D94 [${SEED_D94_MIN}, ${SEED_D94_MAX}], D98 [${SEED_D98_MIN}, ${SEED_D98_MAX}], D101 [${SEED_D101_MIN}, ${SEED_D101_MAX}], D104 [${SEED_D104_MIN}, ${SEED_D104_MAX}], D108 [${SEED_D108_MIN}, ${SEED_D108_MAX}], D115 [${SEED_D115_MIN}, ${SEED_D115_MAX}], D125 [${SEED_D125_MIN}, ${SEED_D125_MAX}], or D129 [${SEED_D129_MIN}, ${SEED_D129_MAX}] range.`,
+      error: `Checkpoint seed ${String(obj.seed)} is outside allowed D71 [${SEED_MIN}, ${SEED_MAX}], D78 [${SEED_D78_MIN}, ${SEED_D78_MAX}], D85 [${SEED_D85_MIN}, ${SEED_D85_MAX}], D87 [${SEED_D87_MIN}, ${SEED_D87_MAX}], D91 [${SEED_D91_MIN}, ${SEED_D91_MAX}], D94 [${SEED_D94_MIN}, ${SEED_D94_MAX}], D98 [${SEED_D98_MIN}, ${SEED_D98_MAX}], D101 [${SEED_D101_MIN}, ${SEED_D101_MAX}], D104 [${SEED_D104_MIN}, ${SEED_D104_MAX}], D108 [${SEED_D108_MIN}, ${SEED_D108_MAX}], D115 [${SEED_D115_MIN}, ${SEED_D115_MAX}], D125 [${SEED_D125_MIN}, ${SEED_D125_MAX}], D129 [${SEED_D129_MIN}, ${SEED_D129_MAX}], or D133 [${SEED_D133_MIN}, ${SEED_D133_MAX}] range.`,
     };
   }
   const expectedPartition = classifySeedPartition(obj.seed);
@@ -413,6 +473,17 @@ export function verifyCheckpointJson(
       return {
         ok: false,
         error: `Checkpoint meta-router spoof detected (expected ${expectedRoute.resolvedDoctrine}/${expectedRoute.weightDigest} for mode ${obj.mode}).`,
+      };
+    }
+  } else if (obj.aiDoctrine === 'theater_meta_router_v2') {
+    const expectedRoute = resolveTheaterMetaRouterV2(theater);
+    if (
+      obj.resolvedDoctrine !== expectedRoute.resolvedDoctrine ||
+      obj.resolvedWeightDigest !== expectedRoute.weightDigest
+    ) {
+      return {
+        ok: false,
+        error: `Checkpoint meta-router v2 spoof detected (expected ${expectedRoute.resolvedDoctrine}/${expectedRoute.weightDigest} for mode ${obj.mode}).`,
       };
     }
   } else {
@@ -501,6 +572,22 @@ export function verifyCheckpointJson(
   if (obj.initialIntentPlan !== undefined && (typeof obj.initialIntentPlan !== 'string' || !VALID_PLANS.has(obj.initialIntentPlan))) {
     return { ok: false, error: 'Checkpoint initialIntentPlan is not recognized.' };
   }
+  let validatedSubsystems: CombinedOpsSubsystemConfig | undefined;
+  if (obj.subsystems !== undefined) {
+    const parsedSubsystems = validateSubsystemConfig(obj.subsystems);
+    if (!parsedSubsystems) {
+      return { ok: false, error: 'Checkpoint subsystems configuration is invalid or spoofed.' };
+    }
+    validatedSubsystems = parsedSubsystems;
+  }
+  let validatedInitialSubsystems: CombinedOpsSubsystemConfig | undefined;
+  if (obj.initialSubsystems !== undefined) {
+    const parsedInitSubsystems = validateSubsystemConfig(obj.initialSubsystems);
+    if (!parsedInitSubsystems) {
+      return { ok: false, error: 'Checkpoint initialSubsystems configuration is invalid or spoofed.' };
+    }
+    validatedInitialSubsystems = parsedInitSubsystems;
+  }
 
   if (!Array.isArray(obj.commandLog) || obj.commandLog.length > MAX_CHECKPOINT_COMMANDS) {
     return { ok: false, error: `Checkpoint commandLog must be an array of at most ${MAX_CHECKPOINT_COMMANDS} commands.` };
@@ -545,6 +632,8 @@ export function verifyCheckpointJson(
     resolvedDoctrine: obj.resolvedDoctrine as ResolvedDoctrineId,
     resolvedWeightDigest: obj.resolvedWeightDigest,
     refusalGateMode: obj.refusalGateMode as RefusalGateMode,
+    ...(validatedSubsystems !== undefined ? { subsystems: validatedSubsystems } : {}),
+    ...(validatedInitialSubsystems !== undefined ? { initialSubsystems: validatedInitialSubsystems } : {}),
     speed: obj.speed as PlaybackSpeed,
     spectator: obj.spectator,
     spectatorUsed: obj.spectatorUsed,

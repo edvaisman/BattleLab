@@ -133,6 +133,10 @@ describe('BattleLab D98 — Command Room v3.2 (3-Way Neural AI, Telemetry Strip 
 
     session.toggleAiDoctrine();
     st = session.getState();
+    expect(st.aiDoctrine).toBe('theater_meta_router_v2');
+
+    session.toggleAiDoctrine();
+    st = session.getState();
     expect(st.aiDoctrine).toBe('scripted');
   });
 

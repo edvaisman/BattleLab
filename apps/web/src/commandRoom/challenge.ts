@@ -51,6 +51,10 @@ import {
   SEED_D129_MAX,
   SEED_D129_MIN,
   SEED_D129_SEALED_MIN,
+  SEED_D133_DEV_MAX,
+  SEED_D133_MAX,
+  SEED_D133_MIN,
+  SEED_D133_SEALED_MIN,
   SEED_DEV_MAX,
   SEED_MAX,
   SEED_MIN,
@@ -104,7 +108,8 @@ export function isAllowedSeed(seed: number): boolean {
     (seed >= SEED_D108_MIN && seed <= SEED_D108_MAX) ||
     (seed >= SEED_D115_MIN && seed <= SEED_D115_MAX) ||
     (seed >= SEED_D125_MIN && seed <= SEED_D125_MAX) ||
-    (seed >= SEED_D129_MIN && seed <= SEED_D129_MAX)
+    (seed >= SEED_D129_MIN && seed <= SEED_D129_MAX) ||
+    (seed >= SEED_D133_MIN && seed <= SEED_D133_MAX)
   );
 }
 
@@ -141,7 +146,7 @@ export function findForbiddenOwnKey(value: unknown, path = '$'): string | null {
 export function assertSeedInRange(seed: number): number {
   if (!isAllowedSeed(seed)) {
     throw new RangeError(
-      `Seed ${String(seed)} is outside allowed D71 [${SEED_MIN}, ${SEED_MAX}], D78 [${SEED_D78_MIN}, ${SEED_D78_MAX}], D85 [${SEED_D85_MIN}, ${SEED_D85_MAX}], D87 [${SEED_D87_MIN}, ${SEED_D87_MAX}], D91 [${SEED_D91_MIN}, ${SEED_D91_MAX}], D94 [${SEED_D94_MIN}, ${SEED_D94_MAX}], D98 [${SEED_D98_MIN}, ${SEED_D98_MAX}], D101 [${SEED_D101_MIN}, ${SEED_D101_MAX}], D104 [${SEED_D104_MIN}, ${SEED_D104_MAX}], D108 [${SEED_D108_MIN}, ${SEED_D108_MAX}], D115 [${SEED_D115_MIN}, ${SEED_D115_MAX}], D125 [${SEED_D125_MIN}, ${SEED_D125_MAX}], or D129 [${SEED_D129_MIN}, ${SEED_D129_MAX}] range.`,
+      `Seed ${String(seed)} is outside allowed D71 [${SEED_MIN}, ${SEED_MAX}], D78 [${SEED_D78_MIN}, ${SEED_D78_MAX}], D85 [${SEED_D85_MIN}, ${SEED_D85_MAX}], D87 [${SEED_D87_MIN}, ${SEED_D87_MAX}], D91 [${SEED_D91_MIN}, ${SEED_D91_MAX}], D94 [${SEED_D94_MIN}, ${SEED_D94_MAX}], D98 [${SEED_D98_MIN}, ${SEED_D98_MAX}], D101 [${SEED_D101_MIN}, ${SEED_D101_MAX}], D104 [${SEED_D104_MIN}, ${SEED_D104_MAX}], D108 [${SEED_D108_MIN}, ${SEED_D108_MAX}], D115 [${SEED_D115_MIN}, ${SEED_D115_MAX}], D125 [${SEED_D125_MIN}, ${SEED_D125_MAX}], D129 [${SEED_D129_MIN}, ${SEED_D129_MAX}], or D133 [${SEED_D133_MIN}, ${SEED_D133_MAX}] range.`,
     );
   }
   return seed;
@@ -200,6 +205,10 @@ export function classifySeedPartition(seed: number): SeedPartition {
   if (seed >= SEED_D129_MIN && seed <= SEED_D129_MAX) {
     if (seed <= SEED_D129_DEV_MAX) return 'dev';
     if (seed >= SEED_D129_SEALED_MIN && seed <= SEED_D129_MAX) return 'sealed';
+  }
+  if (seed >= SEED_D133_MIN && seed <= SEED_D133_MAX) {
+    if (seed <= SEED_D133_DEV_MAX) return 'dev';
+    if (seed >= SEED_D133_SEALED_MIN && seed <= SEED_D133_MAX) return 'sealed';
   }
   throw new RangeError(`Seed ${seed} does not match dev or sealed partition.`);
 }

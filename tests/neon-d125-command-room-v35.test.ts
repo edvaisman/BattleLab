@@ -82,10 +82,10 @@ describe('BattleLab D125 — Command Room v3.5 (6-Way AI Meta-Router + Crash-Rec
     expect(camp.getState().resolvedWeightDigest).toBe('rules_baseline_0p');
   });
 
-  it('cycles all 6 AI doctrines via #cr-ai-toggle and renders v3.5 meta-router & checkpoint UI', () => {
+  it('cycles all 7 AI doctrines via #cr-ai-toggle and renders v3.5 meta-router & checkpoint UI', () => {
     const session = new CommandRoomSession({ mode: 'standard', seed: D125_DEV_SEED });
     const seen: AiDoctrine[] = [session.getState().aiDoctrine];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
       session.toggleAiDoctrine();
       seen.push(session.getState().aiDoctrine);
     }
@@ -96,6 +96,7 @@ describe('BattleLab D125 — Command Room v3.5 (6-Way AI Meta-Router + Crash-Rec
       'attention_v2',
       'attention_memory_v3',
       'theater_meta_router_v1',
+      'theater_meta_router_v2',
       'scripted',
     ]);
 

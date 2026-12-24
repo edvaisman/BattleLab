@@ -2,7 +2,8 @@ import { computeResponsiveLayout, createCanvasProjection, renderTacticalCanvas }
 import { CommandRoomSession } from './engine.js';
 import { renderCommandRoomMarkup } from './render.js';
 import {
-  SEED_D125_DEFAULT,
+  SEED_D133_DEFAULT,
+  type CombinedOpsSubsystemKey,
   type CommandRoomMode,
   type HeatmapLayer,
   type IntentPlanId,
@@ -15,7 +16,7 @@ function boot(): void {
   const root = document.getElementById('command-room-root');
   if (!root) return;
 
-  const session = new CommandRoomSession({ mode: 'standard', seed: SEED_D125_DEFAULT, missionId: 'court' });
+  const session = new CommandRoomSession({ mode: 'standard', seed: SEED_D133_DEFAULT, missionId: 'court' });
   let challengeDraft = session.exportChallenge();
   let campaignTokenDraft = session.exportCampaignForkToken();
   let aarExportDraft = '';
@@ -67,6 +68,10 @@ function boot(): void {
         render();
       } else if (action === 'toggle-gate') {
         session.toggleRefusalGateMode();
+        render();
+      } else if (action === 'toggle-subsystem') {
+        const key = target.dataset.subsystem as CombinedOpsSubsystemKey;
+        session.toggleSubsystem(key);
         render();
       } else if (action === 'speed') {
         const spd = Number(target.dataset.speed) as PlaybackSpeed;

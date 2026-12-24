@@ -190,6 +190,10 @@ describe('BattleLab D115 — Command Room v3.4 (5-Way AI with attention_memory_v
 
     session.toggleAiDoctrine();
     st = session.getState();
+    expect(st.aiDoctrine).toBe('theater_meta_router_v2');
+
+    session.toggleAiDoctrine();
+    st = session.getState();
     expect(st.aiDoctrine).toBe('scripted');
   });
 

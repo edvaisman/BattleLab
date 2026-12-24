@@ -37,6 +37,7 @@ export const D129_DOCTRINE_LABELS: Readonly<Record<AiDoctrine, string>> = {
   attention_v2: 'attention_v2',
   attention_memory_v3: 'attention_v3',
   theater_meta_router_v1: 'theater_meta_router_v1',
+  theater_meta_router_v2: 'theater_meta_router_v2',
 };
 
 export const D129_HOP_TICKS = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200] as const;
@@ -646,7 +647,7 @@ export function buildD129FuzzVectors(seed: number = SEED_D129_DEFAULT): D129Fuzz
   }
   // Bad strings in doctrine/digest fields
   const badDoctrines = [
-    'theater_meta_router_v2',
+    'theater_meta_router_v3',
     'THEATER_META_ROUTER_V1',
     'theater_meta_router_v1 ',
     'meta_router',

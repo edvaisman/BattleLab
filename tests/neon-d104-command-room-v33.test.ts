@@ -199,6 +199,10 @@ describe('BattleLab D104 — Command Room v3.3 (4-Way AI with D97 attention_memo
 
     session.toggleAiDoctrine();
     st = session.getState();
+    expect(st.aiDoctrine).toBe('theater_meta_router_v2');
+
+    session.toggleAiDoctrine();
+    st = session.getState();
     expect(st.aiDoctrine).toBe('scripted');
   });
 

@@ -48,6 +48,7 @@ import {
   evaluateRulesRefusalGate,
   getDoctrineWeightDigest,
   resolveTheaterMetaRouter,
+  resolveTheaterMetaRouterV2,
   type D84Theater,
   type DistilledV3Memory,
   type NemesisFogObservation,
@@ -64,6 +65,9 @@ import {
   type CampaignHudState,
   type CheckpointCommand,
   type CheckpointPayload,
+  type CombinedOpsSubsystemConfig,
+  type CombinedOpsSubsystemKey,
+  type CombinedOpsTelemetry,
   type CommandRoomMode,
   type CommandRoomState,
   type DatedMessage,
@@ -102,6 +106,7 @@ export interface CommandRoomOptions {
   intentPlan?: IntentPlanId;
   aiDoctrine?: AiDoctrine;
   refusalGateMode?: RefusalGateMode;
+  subsystems?: Partial<CombinedOpsSubsystemConfig>;
   speed?: PlaybackSpeed;
   spectator?: boolean;
   decisionStepTicks?: number;
@@ -305,6 +310,10 @@ export class CommandRoomSession {
   private puzzle: PuzzleHudState;
   private aiDoctrine: AiDoctrine;
   private refusalGateMode: RefusalGateMode;
+  private subsystems: CombinedOpsSubsystemConfig;
+  private initialSubsystems: CombinedOpsSubsystemConfig;
+  private rescuesCount = 0;
+  private deadlocksCount = 0;
   private refusalEventSeq = 1;
   private refusalEvents: RefusalEventRecord[] = [];
   private nemesisMemory: NeuralNemesisMemory = createNeuralNemesisMemory();
@@ -317,7 +326,7 @@ export class CommandRoomSession {
   private commandLog: CheckpointCommand[] = [];
   private checkpointStatus: string | null = null;
   private replayingCheckpoint = false;
-  private statusBanner = 'Command Room v3.5 ready. 6-way AI doctrines (incl. Meta-Router v1) + crash-recovery checkpoints.';
+  private statusBanner = 'Command Room v3.6 ready. 7-doctrine AI (incl. Meta-Router v2) + Combined-Ops Inspector.';
 
   constructor(options: CommandRoomOptions = {}) {
     this.mode = options.mode ?? 'standard';
@@ -329,6 +338,12 @@ export class CommandRoomSession {
     this.initialIntentPlan = this.intentPlan;
     this.aiDoctrine = options.aiDoctrine ?? 'scripted';
     this.refusalGateMode = options.refusalGateMode ?? 'rules';
+    this.subsystems = {
+      refusalGateEnabled: options.subsystems?.refusalGateEnabled ?? true,
+      medicRescueEnabled: options.subsystems?.medicRescueEnabled ?? true,
+      bridgeArbitrationEnabled: options.subsystems?.bridgeArbitrationEnabled ?? true,
+    };
+    this.initialSubsystems = { ...this.subsystems };
     this.speed = options.speed ?? 1;
     this.spectator = Boolean(options.spectator);
     this.spectatorUsed = this.spectator;
@@ -606,6 +621,8 @@ export class CommandRoomSession {
       resolvedDoctrine: routeInfo.resolvedDoctrine,
       resolvedWeightDigest: routeInfo.weightDigest,
       refusalGateMode: this.refusalGateMode,
+      subsystems: { ...this.subsystems },
+      combinedOpsTelemetry: this.getCombinedOpsTelemetry(),
       refusalEvents: this.refusalEvents.map((e) => ({ ...e })),
       lastNeuralDecision: this.lastNeuralDecision ? { ...this.lastNeuralDecision } : null,
       lastAiDecisionLatencyMs: this.lastAiDecisionLatencyMs,
@@ -932,6 +949,7 @@ export class CommandRoomSession {
     planId: IntentPlanId,
     featureOverride?: readonly number[],
   ): RefusalEventRecord | null {
+    if (!this.subsystems.refusalGateEnabled) return null;
     const f = this.sim.formations.find((item) => item.index === formationIndex);
     if (!f || f.aliveCount <= 0) return null;
     const features = featureOverride ?? this.buildFormationRefusalFeatures(formationIndex, planId);
@@ -1019,6 +1037,15 @@ export class CommandRoomSession {
         label: route.label,
       };
     }
+    if (this.aiDoctrine === 'theater_meta_router_v2') {
+      const route = resolveTheaterMetaRouterV2(this.mapModeToTheater());
+      return {
+        resolvedDoctrine: route.resolvedDoctrine,
+        weightDigest: route.weightDigest,
+        paramCount: route.paramCount,
+        label: route.label,
+      };
+    }
     const weightDigest = getDoctrineWeightDigest(this.aiDoctrine, this.mapModeToTheater());
     const paramCount: 495 | 275 | 0 =
       this.aiDoctrine === 'scripted' ? 0 : this.aiDoctrine === 'distilled_v3' ? 275 : 495;
@@ -1047,7 +1074,8 @@ export class CommandRoomSession {
       doctrine !== 'distilled_v3' &&
       doctrine !== 'attention_v2' &&
       doctrine !== 'attention_memory_v3' &&
-      doctrine !== 'theater_meta_router_v1'
+      doctrine !== 'theater_meta_router_v1' &&
+      doctrine !== 'theater_meta_router_v2'
     ) {
       return;
     }
@@ -1061,17 +1089,19 @@ export class CommandRoomSession {
     this.lastAiDecisionLatencyMs = null;
     const route = this.getResolvedDoctrineInfo();
     const label =
-      doctrine === 'theater_meta_router_v1'
-        ? `Meta-Router v1 -> ${route.label} [${route.weightDigest}]`
-        : doctrine === 'neural_nemesis'
-          ? 'Neural Nemesis (D84 495p)'
-          : doctrine === 'distilled_v3'
-            ? 'Distilled v3 (D93 275p)'
-            : doctrine === 'attention_v2'
-              ? 'Attention v2 (D97 495p, 21-1-14 H2H)'
-              : doctrine === 'attention_memory_v3'
-                ? 'Attention v3 (D113 495p, 92ebc3f5edb62f6b)'
-                : 'Scripted';
+      doctrine === 'theater_meta_router_v2'
+        ? `Meta-Router v2 -> ${route.label} [${route.weightDigest}]`
+        : doctrine === 'theater_meta_router_v1'
+          ? `Meta-Router v1 -> ${route.label} [${route.weightDigest}]`
+          : doctrine === 'neural_nemesis'
+            ? 'Neural Nemesis (D84 495p)'
+            : doctrine === 'distilled_v3'
+              ? 'Distilled v3 (D93 275p)'
+              : doctrine === 'attention_v2'
+                ? 'Attention v2 (D97 495p, 21-1-14 H2H)'
+                : doctrine === 'attention_memory_v3'
+                  ? 'Attention v3 (D113 495p, 92ebc3f5edb62f6b)'
+                  : 'Scripted';
     this.statusBanner = `AI doctrine set to ${label} (fog-safe opponent observations).`;
     this.pushMessage('system', 'AI', `Opponent AI switched to ${label}.`);
   }
@@ -1088,7 +1118,9 @@ export class CommandRoomSession {
               ? 'attention_memory_v3'
               : this.aiDoctrine === 'attention_memory_v3'
                 ? 'theater_meta_router_v1'
-                : 'scripted';
+                : this.aiDoctrine === 'theater_meta_router_v1'
+                  ? 'theater_meta_router_v2'
+                  : 'scripted';
     this.setAiDoctrine(next);
   }
 
@@ -1103,6 +1135,58 @@ export class CommandRoomSession {
 
   toggleRefusalGateMode(): void {
     this.setRefusalGateMode(this.refusalGateMode === 'rules' ? 'mlp_v4' : 'rules');
+  }
+
+  getSubsystems(): CombinedOpsSubsystemConfig {
+    return { ...this.subsystems };
+  }
+
+  setSubsystemEnabled(subsystem: CombinedOpsSubsystemKey, enabled: boolean): void {
+    if (
+      subsystem !== 'refusalGateEnabled' &&
+      subsystem !== 'medicRescueEnabled' &&
+      subsystem !== 'bridgeArbitrationEnabled'
+    ) {
+      return;
+    }
+    const nextEnabled = Boolean(enabled);
+    this.recordCommand({ tick: this.sim.tick, kind: 'subsystem_toggle', subsystem, enabled: nextEnabled });
+    this.subsystems = {
+      ...this.subsystems,
+      [subsystem]: nextEnabled,
+    };
+    const label =
+      subsystem === 'refusalGateEnabled'
+        ? 'Refusal Gate'
+        : subsystem === 'medicRescueEnabled'
+          ? 'Medic Rescue'
+          : 'Bridge Arbitration';
+    this.statusBanner = `Combined-Ops ${label} set to ${nextEnabled ? 'ON' : 'OFF'}.`;
+    this.pushMessage('system', 'Ops', `Subsystem ${label} turned ${nextEnabled ? 'ON' : 'OFF'}.`);
+  }
+
+  toggleSubsystem(subsystem: CombinedOpsSubsystemKey): void {
+    this.setSubsystemEnabled(subsystem, !this.subsystems[subsystem]);
+  }
+
+  getCombinedOpsTelemetry(): CombinedOpsTelemetry {
+    let supplyDeliveryRatio = 1;
+    if (this.mode === 'rescue') {
+      supplyDeliveryRatio = Math.max(0, Math.min(1, this.rescue.rescueProgressPct / 100));
+    } else if (this.mode === 'campaign') {
+      const init = Math.max(1, this.campaign.carryover.suppliesInitial);
+      supplyDeliveryRatio = Math.max(0, Math.min(1, this.campaign.carryover.suppliesRemaining / init));
+    } else {
+      const own = buildSideSummary(this.sim, this.activeSide);
+      const init = Math.max(1, own.initial);
+      supplyDeliveryRatio = Math.max(0, Math.min(1, (own.alive + own.withdrawn) / init));
+    }
+    return {
+      rescuesCount: this.rescuesCount,
+      refusalsCount: this.refusalEvents.length,
+      deadlocksCount: this.deadlocksCount,
+      supplyDeliveryRatio: Math.round(supplyDeliveryRatio * 1000) / 1000,
+    };
   }
 
   /**
@@ -1315,6 +1399,26 @@ export class CommandRoomSession {
     );
   }
 
+  private runMetaRouterV2Step(): void {
+    const obs = this.getEnemyFogObservation();
+    const route = resolveTheaterMetaRouterV2(obs.theater);
+    const t0 = typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now();
+    const decision =
+      route.resolvedDoctrine === 'attention_memory_v3'
+        ? decideAttentionV3(obs, this.attentionV3Memory)
+        : decideAttentionV2(obs, this.attentionV2Memory);
+    const t1 = typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now();
+    this.applyOpponentDecision(
+      'theater_meta_router_v2',
+      route.paramCount,
+      `Meta-Router v2 (${route.shortTag})`,
+      decision,
+      t1 - t0,
+      route.resolvedDoctrine,
+      route.weightDigest,
+    );
+  }
+
   setSpeed(speed: PlaybackSpeed): void {
     if (!PLAYBACK_SPEEDS.includes(speed)) return;
     this.speed = speed;
@@ -1367,13 +1471,37 @@ export class CommandRoomSession {
         this.runAttentionV3Step();
       } else if (this.aiDoctrine === 'theater_meta_router_v1' && this.sim.tick % 20 === 0) {
         this.runMetaRouterStep();
+      } else if (this.aiDoctrine === 'theater_meta_router_v2' && this.sim.tick % 20 === 0) {
+        this.runMetaRouterV2Step();
       }
       if (this.mode === 'rescue') {
+        const prevRescued = this.rescue.rescuedHeadcount;
         const stepped = stepRescueState(this.rescue, this.sim.tick, this.intentPlan);
         this.rescue = stepped.state;
+        if (this.subsystems.medicRescueEnabled && this.rescue.rescuedHeadcount > prevRescued) {
+          this.rescuesCount += this.rescue.rescuedHeadcount - prevRescued;
+        }
+        if (
+          !this.subsystems.bridgeArbitrationEnabled &&
+          this.sim.tick % 20 === 0 &&
+          (this.rescue.bridgeState === 'threatened' || this.rescue.bridgeState === 'damaged') &&
+          this.rescue.groups.some((g) => g.status === 'queued' || g.status === 'crossing')
+        ) {
+          this.deadlocksCount += 1;
+        }
         for (const ev of stepped.events) {
           this.pushMessage('contact', 'Rescue', ev);
           this.recordReplayFrame(ev.slice(0, 48));
+        }
+      } else if (this.sim.tick % 20 === 0) {
+        if (this.subsystems.medicRescueEnabled) {
+          const own = this.sim.formations.filter((f) => f.armyId === this.activeSide);
+          const woundedCount = own.filter((f) => f.aliveCount > 0 && f.aliveCount < f.initialCount).length;
+          if (woundedCount > 0) this.rescuesCount += 1;
+        }
+        if (!this.subsystems.bridgeArbitrationEnabled) {
+          const congested = this.sim.formations.filter((f) => f.armyId === this.activeSide && f.aliveCount > 0 && f.routingCount > 0).length;
+          if (congested > 0) this.deadlocksCount += 1;
         }
       }
       if (this.sim.tick % 20 === 0) {
@@ -1494,6 +1622,14 @@ export class CommandRoomSession {
       resolvedDoctrine: route.resolvedDoctrine,
       resolvedWeightDigest: route.weightDigest,
       refusalGateMode: this.refusalGateMode,
+      subsystems: { ...this.subsystems },
+      ...(
+        this.initialSubsystems.refusalGateEnabled !== this.subsystems.refusalGateEnabled ||
+        this.initialSubsystems.medicRescueEnabled !== this.subsystems.medicRescueEnabled ||
+        this.initialSubsystems.bridgeArbitrationEnabled !== this.subsystems.bridgeArbitrationEnabled
+          ? { initialSubsystems: { ...this.initialSubsystems } }
+          : {}
+      ),
       speed: this.speed,
       spectator: this.spectator,
       spectatorUsed: this.spectatorUsed,
@@ -1533,6 +1669,8 @@ export class CommandRoomSession {
       (cp.commandLog.length > 0 && cp.commandLog[0].tick === 0 && cp.commandLog[0].kind === 'plan'
         ? cp.commandLog[0].planId
         : cp.intentPlan);
+    const initialSubsystems: CombinedOpsSubsystemConfig | undefined =
+      cp.initialSubsystems ?? cp.subsystems;
 
     // Replay deterministically inside an isolated session before mutating live state.
     const rebuilt = new CommandRoomSession({
@@ -1543,6 +1681,7 @@ export class CommandRoomSession {
       intentPlan: initialIntentPlan,
       aiDoctrine: initialAiDoctrine,
       refusalGateMode: cp.refusalGateMode,
+      ...(initialSubsystems ? { subsystems: initialSubsystems } : {}),
       speed: cp.speed,
       spectator: cp.spectator,
       decisionStepTicks: cp.decisionStepTicks,
@@ -1571,6 +1710,9 @@ export class CommandRoomSession {
             break;
           case 'refusal_gate':
             rebuilt.setRefusalGateMode(cmd.mode);
+            break;
+          case 'subsystem_toggle':
+            rebuilt.setSubsystemEnabled(cmd.subsystem, cmd.enabled);
             break;
           case 'rescue_reroute':
             rebuilt.rerouteToEastFord();
@@ -1607,6 +1749,19 @@ export class CommandRoomSession {
       this.statusBanner = this.checkpointStatus;
       return { ok: false, error: err };
     }
+    if (cp.subsystems !== undefined) {
+      const rs = rebuilt.subsystems;
+      if (
+        rs.refusalGateEnabled !== cp.subsystems.refusalGateEnabled ||
+        rs.medicRescueEnabled !== cp.subsystems.medicRescueEnabled ||
+        rs.bridgeArbitrationEnabled !== cp.subsystems.bridgeArbitrationEnabled
+      ) {
+        const err = 'Checkpoint subsystem state mismatch after deterministic replay.';
+        this.checkpointStatus = `Checkpoint REJECTED: ${err}`;
+        this.statusBanner = this.checkpointStatus;
+        return { ok: false, error: err };
+      }
+    }
 
     // Commit verified restored state atomically
     this.mode = rebuilt.mode;
@@ -1616,6 +1771,10 @@ export class CommandRoomSession {
     this.intentPlan = rebuilt.intentPlan;
     this.aiDoctrine = rebuilt.aiDoctrine;
     this.refusalGateMode = rebuilt.refusalGateMode;
+    this.subsystems = { ...rebuilt.subsystems };
+    this.initialSubsystems = { ...rebuilt.initialSubsystems };
+    this.rescuesCount = rebuilt.rescuesCount;
+    this.deadlocksCount = rebuilt.deadlocksCount;
     this.speed = rebuilt.speed;
     this.paused = true;
     this.spectator = cp.spectator;
