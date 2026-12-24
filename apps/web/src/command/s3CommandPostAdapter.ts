@@ -18,6 +18,9 @@ import {
   deserializeFromWorker,
   formatConciseReceipt,
   HELIUM_REAL_DEVICE_CHECKLIST,
+  instantiateOneTapPlan,
+  INTENT_ONE_TAP_PLANS,
+  IntentOrderBook,
   MAX_RECEIPTS_RETAINED,
   resolveSafeGroupFocus,
   restoreWhyCheckpoint,
@@ -32,6 +35,12 @@ import {
   type DelegationMode,
   type GuidedMissionSnapshot,
   type HeliumChecklistItem,
+  type IntentCommandResult,
+  type IntentOrderPatch,
+  type IntentOrderSpec,
+  type IntentOrderView,
+  type IntentPlanId,
+  type IntentPlanTemplate,
   type LegalOverrideResult,
   type RouteWaypoint,
   type SanitizedRoute,
@@ -55,11 +64,13 @@ export class S3CommandPostAdapter {
   private readonly delegationByGroup = new Map<number, DelegationMode>();
   private readonly receipts: CommandPostReceipt[] = [];
   private readonly checkpoints = new Map<string, WhyCheckpoint>();
+  private readonly intentBook: IntentOrderBook;
   private nextReceiptId = 1;
 
   constructor(options: S3CommandPostAdapterOptions) {
     this.side = options.side;
     this.observerOptIn = options.initialObserverOptIn === true;
+    this.intentBook = new IntentOrderBook(this.side);
   }
 
   get activeSide(): ArmyId {
@@ -262,6 +273,65 @@ export class S3CommandPostAdapter {
 
   getDeviceChecklist(): readonly HeliumChecklistItem[] {
     return HELIUM_REAL_DEVICE_CHECKLIST;
+  }
+
+  /** Built-in one-tap intent order templates (Delivery 45). */
+  getIntentPlans(): readonly IntentPlanTemplate[] {
+    return INTENT_ONE_TAP_PLANS;
+  }
+
+  /** Instantiate and submit one of the three built-in one-tap intent plans. */
+  submitOneTapIntentPlan(
+    sim: BattleSimulation,
+    planId: IntentPlanId,
+    overrides: Partial<IntentOrderSpec> = {},
+  ): IntentCommandResult {
+    const spec = instantiateOneTapPlan(sim, this.side, planId, overrides);
+    if (!spec) {
+      return {
+        ok: false,
+        changed: false,
+        noOpReason: `Unable to instantiate plan '${planId}' from current friendly state.`,
+        response: null,
+        orderId: null,
+        order: null,
+        engineEvent: null,
+        reason: `No eligible friendly formation available for plan '${planId}'.`,
+      };
+    }
+    return this.intentBook.submitIntentOrder(sim, spec);
+  }
+
+  /** Submit a structured intent order backed by real engine events. */
+  submitIntentOrder(sim: BattleSimulation, spec: IntentOrderSpec): IntentCommandResult {
+    return this.intentBook.submitIntentOrder(sim, spec);
+  }
+
+  /** Amend an active intent order; returns an explicit no-op for unknown/terminal orders. */
+  amendIntentOrder(
+    sim: BattleSimulation,
+    orderId: string,
+    patch: IntentOrderPatch,
+  ): IntentCommandResult {
+    return this.intentBook.amendIntentOrder(sim, orderId, patch);
+  }
+
+  /** Cancel an active intent order and report physical cost already incurred vs stopping cleanly. */
+  cancelIntentOrder(sim: BattleSimulation, orderId: string): IntentCommandResult {
+    return this.intentBook.cancelIntentOrder(sim, orderId);
+  }
+
+  /** Refresh live progress and auto-resolve fulfilled/failed/fallback intent orders. */
+  refreshIntentOrders(sim: BattleSimulation): readonly IntentOrderView[] {
+    return this.intentBook.refresh(sim);
+  }
+
+  getIntentOrders(sim: BattleSimulation): readonly IntentOrderView[] {
+    return this.intentBook.getOrderViews(sim);
+  }
+
+  getIntentOrder(sim: BattleSimulation, orderId: string): IntentOrderView | null {
+    return this.intentBook.getOrderView(sim, orderId);
   }
 
   private recordReceipt(receipt: CommandPostReceipt): CommandPostReceipt {
