@@ -1649,6 +1649,8 @@ export class BattleSimulation {
 
       const vicForm = this.formations[unpackFormationIdx(id)];
       vicForm.deaths++;
+      if (vicForm.aliveCount > 0) vicForm.aliveCount--;
+      if (life === LifecycleState.ROUTING && vicForm.routingCount > 0) vicForm.routingCount--;
       vicForm.recentDeathsEma += 1;
 
       if (killerIdx >= 0) {
