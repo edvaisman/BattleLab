@@ -1,5 +1,6 @@
 import { chainMode } from './v3/chain/types.js';
 import { compatiblePressEntry } from './v3/emptyQuiverClear.js';
+import { compatibleReinforcements } from './v3/reinforcement.js';
 import { compatibleRequests } from './v3/chain/requests.js';
 import { compatibleCommand } from './v3/chain/checkpoint.js';
 import { LiveConvoyRules } from './v4/convoy/liveConvoyRules.js';
@@ -145,6 +146,12 @@ export class BattleSimulation {
   private readonly checkpointBytes: number[] = [];
   private retainedBytes = 0;
   private latestTick = 0;
+  /** Explicit V4 simulation for evaluations that check troop counts between
+   * reviews. Legacy and opt-in runs must not depend on whether history is on. */
+  static forV4(scenario: ScenarioV1, recordHistory = true): BattleSimulation {
+    return new BattleSimulation(scenario, recordHistory, undefined, undefined, undefined, undefined, false, true);
+  }
+
   private armyRng: [SeededRng, SeededRng] | null = null;
 
   private rngFor(armyId: number): SeededRng {
@@ -161,6 +168,8 @@ export class BattleSimulation {
     readonly afterCommandReview?: () => void,
     /** Explicit opt-in D138 symmetric execution (per-army RNG + alternating tick order). Default false preserves V2/V3 bit-for-bit. */
     readonly symmetricExecution = false,
+    /** D65 reads same-tick losses. Legacy replays sample at their original 4 Hz cadence. */
+    readonly immediateLosses = symmetricExecution,
   ) {
     if (recordHistory && (trainingSampler || commandPolicy || afterCommandReview))
       throw new Error('Offline policy sampling cannot record replays');
@@ -428,6 +437,7 @@ export class BattleSimulation {
       !compatibleTraffic(this, snap) ||
       !compatibleConvoy(this, snap) ||
       !compatibleRequests(this.mission.spec, snap.mission, snap.tick, this.formations) ||
+      !compatibleReinforcements(this.mission.spec, snap.mission, snap.tick, this.formations, snap) ||
       (this.mission.spec.supply && snap.mission.groups.some(g => !Number.isInteger(g.post) || !snap.mission!.score.zones[g.post]))
     )
       throw new Error('Incompatible mission checkpoint');
@@ -1669,8 +1679,10 @@ export class BattleSimulation {
 
       const vicForm = this.formations[unpackFormationIdx(id)];
       vicForm.deaths++;
-      if (vicForm.aliveCount > 0) vicForm.aliveCount--;
-      if (life === LifecycleState.ROUTING && vicForm.routingCount > 0) vicForm.routingCount--;
+      if (this.immediateLosses) {
+        if (vicForm.aliveCount > 0) vicForm.aliveCount--;
+        if (life === LifecycleState.ROUTING && vicForm.routingCount > 0) vicForm.routingCount--;
+      }
       vicForm.recentDeathsEma += 1;
 
       if (killerIdx >= 0) {

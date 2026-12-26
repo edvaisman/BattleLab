@@ -1,3 +1,4 @@
+import { archivedReport } from '../tools/v4-d192/archive.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -110,13 +111,8 @@ describe('Delivery 90: Long-Horizon Live BattleSimulation Neural Tournament & di
     expect(a.seat1Latency.medianMs).toBeLessThan(0.5);
   });
 
-  const d90ReportPath = path.resolve(process.cwd(), 'evidence/d90-long-horizon-benchmark-report.json');
-  it.skipIf(!fs.existsSync(d90ReportPath))(
-    'verifies D90 benchmark report invariants across all 3 theaters (dev & sealed)',
-    () => {
-      const reportPath = d90ReportPath;
-      expect(fs.existsSync(reportPath)).toBe(true);
-      const report = JSON.parse(fs.readFileSync(reportPath, 'utf8')) as D90BenchmarkReport;
+  it('verifies D90 benchmark report invariants across all 3 theaters (dev & sealed)', () => {
+    const report = archivedReport<D90BenchmarkReport>('d90-long-horizon-benchmark-report.json');
 
     expect(report.delivery).toBe('90-long-horizon-neural-sim');
     expect(report.horizonTicks).toBeGreaterThanOrEqual(1600);

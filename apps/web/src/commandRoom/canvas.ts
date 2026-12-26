@@ -1,3 +1,4 @@
+import { drawField } from './chart.js';
 import type { FogSnapshot, ObjectiveKind, ResponsiveLayoutMetrics, TacticalHeatmapGrid } from './types.js';
 import { renderHeatmapOverlay } from './heatmap.js';
 
@@ -66,7 +67,12 @@ export function createCanvasProjection(snapshot: FogSnapshot, width: number, hei
   const pad = 22;
   const spanX = Math.max(10, snapshot.worldHalfW * 2);
   const spanZ = Math.max(10, snapshot.worldHalfD * 2);
-  const scale = Math.min((width - pad * 2) / spanX, (height - pad * 2) / spanZ);
+  // Fit the opening lines on both phone and desktop. Only already visible
+  // formations may widen the view. South is positive Z in the mirrored arenas.
+  const boardW = snapshot.field ? 2 * Math.max(204, ...snapshot.units.map(u => Math.abs(u.x))) : spanX;
+  const boardH = snapshot.field ? 2 * Math.max(220, ...snapshot.units.map(u => Math.abs(u.z))) : spanZ;
+  const scale = Math.min((width - pad * 2) / boardW, (height - pad * 2) / boardH);
+  const direction = snapshot.field ? 1 : -1;
   const offsetX = width / 2;
   const offsetY = height / 2;
 
@@ -79,13 +85,13 @@ export function createCanvasProjection(snapshot: FogSnapshot, width: number, hei
     worldToCanvas(wx: number, wz: number) {
       return {
         x: offsetX + wx * scale,
-        y: offsetY - wz * scale,
+        y: offsetY + direction * wz * scale,
       };
     },
     canvasToWorld(cx: number, cy: number) {
       return {
         wx: (cx - offsetX) / scale,
-        wz: (offsetY - cy) / scale,
+        wz: direction * (cy - offsetY) / scale,
       };
     },
   };
@@ -118,8 +124,13 @@ export function renderTacticalCanvas(
   height: number,
   heatmap?: TacticalHeatmapGrid | null,
   replayLabel?: string | null,
+  elevation?: Float32Array,
 ): CanvasProjection {
   const proj = createCanvasProjection(snapshot, width, height);
+  if (snapshot.field) {
+    drawField(ctx, snapshot, proj, elevation, heatmap, replayLabel);
+    return proj;
+  }
 
   ctx.save();
   ctx.clearRect(0, 0, width, height);

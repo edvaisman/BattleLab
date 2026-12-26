@@ -1,5 +1,6 @@
 import {
   isFieldRequest,
+  isReinforcement,
   requestReview,
   PLAZA_ORDERS,
   SUPPLY_ORDERS,
@@ -10,6 +11,7 @@ import {
   type ScenarioV1,
 } from '@battlelab/scenario-schema';
 import { MatchContinuityAdapter, MAX_RETAINED_BRANCHES } from '../continuity/index.js';
+import { describeCall } from './reinforcement.js';
 import { describeReply } from './fieldReply.js';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 
@@ -369,6 +371,28 @@ export class TakeCommandController {
       const f = sim.formations[rec.groupIndex];
       const g = s.groups[rec.groupIndex];
 
+      if (isReinforcement(rec.order)) {
+        if (sim.tick < rec.effectiveTick) continue;
+        const r = s.reinforcements?.find((item) => {
+          const source = m.spec.orders[item.source];
+          return item.unit === f.index && source?.tick === rec.effectiveTick && source.order === rec.order;
+        });
+        if (!r) {
+          rec.status = 'rejected';
+          rec.resolvedTick = sim.tick;
+          rec.reason = 'No record of this plan';
+          continue;
+        }
+        rec.reason = describeCall(sim, f.armyId, r);
+        if (r.status === 'waiting' || r.status === 'called' || r.status === 'sent') {
+          rec.status = r.status === 'sent' ? 'accepted' : 'pending';
+        } else {
+          rec.resolvedTick = r.at;
+          rec.status = r.status === 'arrived' || r.status === 'covered' ? 'achieved' :
+            r.status === 'cancelled' || r.status === 'interrupted' ? 'superseded' : 'rejected';
+        }
+        continue;
+      }
       if (isFieldRequest(rec.order)) {
         const review = requestReview(rec.effectiveTick);
         const received = s.fieldOrders?.slice().reverse().find(r=>r.unit===f.index && r.tick===review && r.request===rec.order);

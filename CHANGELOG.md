@@ -2,6 +2,39 @@
 
 All notable changes to BattleLab will be documented in this file.
 
+## V4 private playtest · Command Room
+
+- Lead ten formations on Ridge, Crossing and Supply. Give one unit a separate assignment, delegate it back or try the [timed Ridge comparison](benchmarks/v4/command-room/README.md).
+- Preserve saved armies and pinned deployments through compatible setup changes. Preview conflicts and cancel without losing edits.
+- Restore strategy changes, validate scores and withdrawals, and keep the original replay rules available. Check the learned opponent at mission end as well as 80 seconds.
+
+## V4 private playtest · Spears or cavalry?
+
+- Choose who answers the center in [two 3,000-person battles](benchmarks/v3/neon/helpers.md). Follow your chosen unit, compare winners and check the survivors of both formations even if you leave the decision to the commander.
+- See how many people were already at the post when the call arrived. The first count after orders no longer appears as evidence that an order moved the group.
+- Compare 16 paired assignments and 36 alternatives from four saved positions. The field report checks 48 replays at a shared time and again at each finish.
+
+## V4 private playtest · Help at the center
+
+- In Supply Lines, give a formation one order to reinforce the west, center or east on friendly losses. Leave it with its commander until the call. See dispatch, arrival, interruption or refusal in the order review.
+- Play [two starts](benchmarks/v3/neon/standing.md) with the same teams and opposite consequences. Compare control of the west and center through the earlier finish. The new choices use the existing combat and scoring rules.
+- A clean repeat of the 656-game self-play study reproduced all three model files and four records. The optional team and the default remain unchanged.
+
+## V4 experiments · Larger teams and relief
+
+- Compare the two-million-parameter models, separately trained roles, opening decisions, memory and public scoring rules on matched boards. [Results](benchmarks/v3/neon/learning-updates.md).
+- Compare the cost of holding, handing back and sending relief in Supply Lines. Include failed handovers and the post that loses support. [Results](benchmarks/v3/neon/relief.md).
+
+## V4 private playtest · The Long Orchard
+
+- Try the first extended [Neon self-play team](tools/v4-s3-t10/README.md) in the live game or Field command. The saved team identifies the new weights. The current trained team stays in place.
+- [Replay one decision](benchmarks/v3/neon/orchard.md) with either command team. Compare a second start where the same instruction backfires. The map shows the order and the current action separately and numbers your formations.
+- The offline schedule contains 656 training and evaluation games plus 134 orchard games, with checks for refused orders, replay and movement.
+
+## V4 experiments · Live self-play
+
+- Reproduce the [General and commander learning experiment](tools/v4-s3-t10/README.md), add optional training that matches exploratory choices, and verify 728 games against a fixed opponent. The player defaults stay the same.
+
 ## V4 private playtest · The western post
 
 - Play four [live Supply Lines decisions](benchmarks/v3/neon/west.md). Send the cavalry and spears independently, compare an immediate charge to a delayed one, or take the spears back to the depot. Keep control or return the formation to its commander at the second pause.

@@ -63,7 +63,7 @@ export function runD135MirrorMatch(options: {
     options.decisionIntervalTicks ?? D135_DEFAULT_DECISION_INTERVAL_TICKS;
   const logicalTheater = resolveLogicalTheater(options.arena);
 
-  const sim = new BattleSimulation(options.scenario, false);
+  const sim = BattleSimulation.forV4(options.scenario, false);
   const rules = getD130CommanderProfile('rules_baseline');
   const memories = [createInitialMemory(), createInitialMemory()] as const;
   const rngs = [

@@ -23,7 +23,7 @@ export function buildPausedPuzzle(
   }
   setup.mission.generals = [candidate.generals[0], candidate.generals[1]];
 
-  const sim = new BattleSimulation(setup, false);
+  const sim = BattleSimulation.forV4(setup, false);
   while (sim.winnerArmyId < 0 && sim.tick < candidate.decisionTick) {
     sim.step();
   }

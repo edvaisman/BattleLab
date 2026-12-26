@@ -52,7 +52,7 @@ export function runD60ReleaseCandidateHarness(
     seedsUsed.add(spec.scenario.seed);
     const val = validateScenario(spec.scenario);
     const t0 = performance.now();
-    const sim = new BattleSimulation(spec.scenario);
+    const sim = BattleSimulation.forV4(spec.scenario);
     const launchMs = Number((performance.now() - t0).toFixed(3));
     const ts0 = performance.now();
     const ticksRun = 30;

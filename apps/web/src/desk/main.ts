@@ -354,7 +354,7 @@ function setupPanel() {
  <label>Rival General<select name="rival">${options(rivals, settings.rival)}</select></label></div>
  <div class="formrow"><label>Take over at<select name="start">${options(Object.fromEntries(pauses.map((t) => [t, time(t)])), settings.start)}</select></label>
  <label>Seed<input name="seed" type="number" inputmode="numeric" required step="1" min="1" max="2147483647" value="${settings.seed}"/></label></div>
- <p class="muted">★ HQ sets the plan. Field commanders choose how to carry it out. Original uses the trained pair. Neon teams learned by imitation. 113K means about 113,000 parameters.</p>
+ <p class="muted">★ HQ sets the plan. Field commanders choose how to carry it out. Original uses the trained pair. Neon self-play practiced against itself and other teams. The 45K and 113K teams learned by imitation. K means a thousand parameters.</p>
  <p class="muted">Taking over pauses at the first available decision from that time. A new battle clears your attempts here. It leaves launcher saves untouched.</p>
  <div class="actions"><button type="submit" class="gold">Start battle</button><button type="button" data-act="first">Ridge vs Daring</button><button type="button" data-act="balanced">Ridge vs Balanced</button></div>
  </form>`,

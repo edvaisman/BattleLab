@@ -1,0 +1,107 @@
+[
+  {
+    "delivery": 90,
+    "file": "d90-long-horizon-benchmark-report.json",
+    "bytes": 24148,
+    "sha256": "8258156ca3165b26146cc0e01aafd1de95c433240317215ff9b27c1c4e5baca9",
+    "archive": "c79c3dcf71da0dc7745e1cf191761a09261e08a0d883487f34643ca3f9a38abe"
+  },
+  {
+    "delivery": 155,
+    "file": "d155-championship-report.json",
+    "bytes": 14454,
+    "sha256": "d71470b12213fde8837a7d402f49b4aae32b62e0314149285b0d3c41abccf4c0",
+    "archive": "492652c657c0eae60ad25b9249bffad89a1929ba22788734f76d3283bd8e9bf4"
+  },
+  {
+    "delivery": 158,
+    "file": "d158-confirmation-report.json",
+    "bytes": 27973,
+    "sha256": "daefd6bdbdeda61f1d134bf28823de36b7666de5a96e8d8ab4947f6d0f94c7dc",
+    "archive": "97db63921471d9da9b28cabaeb518c94bc5c10fcec547381b5aedc26aeb7c1aa"
+  },
+  {
+    "delivery": 162,
+    "file": "d162-replication-report.json",
+    "bytes": 155414,
+    "sha256": "8baea5adccfc3971b0f36773c27f5de1f4c7e28a92b32e6d77acf3784ca12d54",
+    "archive": "68eac714323fd30f3c8d42dd9658539a39f36cf281f19d9ffbb5e3dc18337486"
+  },
+  {
+    "delivery": 165,
+    "file": "d165-elite-championship-report.json",
+    "bytes": 435336,
+    "sha256": "a1943bc3b3f36b3e232d5b34e8860b8498635661ed98d2033b8ea0fccfa34528",
+    "archive": "ac69d46b601361fc777b4acfbfbfe2e3e7a49efb4dd91fefe1dbf1f045f9b388"
+  },
+  {
+    "delivery": 167,
+    "file": "d167-router-v4v3-report.json",
+    "bytes": 157331,
+    "sha256": "f53e6966c06a4963d596f0acead3b62c5609ff3dba972bfa59e52a5e2c11ac50",
+    "archive": "1fa52b1e9b8d0e0e26e8a5be431d10780f743145a0f1bc384f49d8e37f815f10"
+  },
+  {
+    "delivery": 168,
+    "file": "d168-ridge-crown-report.json",
+    "bytes": 118229,
+    "sha256": "d111749c9ff5a5017f0983831f6015db1588388863669cdd922255d1d47d1a20",
+    "archive": "c3ed4998a99984fac5a6a999c40a382535a5fa217661519b9f06a65dec993cf8"
+  },
+  {
+    "delivery": 169,
+    "file": "d169-promotion-dossier.json",
+    "bytes": 65247,
+    "sha256": "bc0087fb6b575b31986453dfefd66bc5af73663b5e1cad152e54bfa77e7fc2ff",
+    "archive": "714ff506fdd1c6a8feec7853cbd3c37d0ed550668d624ed727f6166e8ecca73b"
+  },
+  {
+    "delivery": 170,
+    "file": "d170-division-soak-report.json",
+    "bytes": 13028,
+    "sha256": "abaa834fc603d1a71e8a195428712d558717320ce1ea95accee572e4a07f4e30",
+    "archive": "341230cf87cca3280c9ac910ffe0fab0a7220f872ba8529592769a2540f3c9a7"
+  },
+  {
+    "delivery": 174,
+    "file": "d174-division-v4v3-soak-report.json",
+    "bytes": 18347,
+    "sha256": "de37d78ae3bbcfa0eb119c8e6ef2407ef5353fccb8b867bfbdf46cbc1f1e3039",
+    "archive": "4e9e53b8afb8fce4b5d0503eb1e5821705849134b1bdad800fe807f7ce897176"
+  },
+  {
+    "delivery": 176,
+    "file": "d176-division-combat-soak-report.json",
+    "bytes": 33953,
+    "sha256": "86f54e132ba31b3fb92ca9a318533210d127ccda090591a4e90a085e828ec784",
+    "archive": "7d1709c60a0383728f3c9cf65a77baa9c9303fb41da6ea810ac87ae29191b637"
+  },
+  {
+    "delivery": 180,
+    "file": "d180-crossing-supply-combat-soak-report.json",
+    "bytes": 34729,
+    "sha256": "a7a073f7791f658b4e6ddfb1f0a82993c0c7076adbe0a6961e5dcac9c2cd0d31",
+    "archive": "5005378730bdb0904139586356d294dfdba2ad7393e8081544d0f61f5969fbf6"
+  },
+  {
+    "delivery": 184,
+    "file": "d184-marathon-4800tick-soak-report.json",
+    "bytes": 38056,
+    "sha256": "7789732ded37843c3dbcc27a4e3a9bba56cf7cd55d5a8cc45c085dcecf1944d8",
+    "archive": "2a161051f67b6760965269b20ecbac44a4c792a75c1e8eed2fe8cb6ee12ed764"
+  },
+  {
+    "delivery": 188,
+    "file": "d188-crossing-supply-marathon-soak-report.json",
+    "bytes": 67420,
+    "sha256": "fbb1946adf3dcf22b544d9d83625fc14abb416ed04c34991cc1b15812e7bc168",
+    "archive": "960808cbb7e34608d6f86b7454c9e8033a3fdb232a935012b98d61faa1949f26"
+  },
+  {
+    "delivery": 192,
+    "file": "d192-certification-dossier-v2.json",
+    "bytes": 28982,
+    "sha256": "58a88b13b3d432cd176c76a39f6030eab3ead087ad1e5c58dff97788522baaa2",
+    "archive": "6a971dac2d040aedeb58e8be1865171a868d11fac44d36d3d4db1c625d5027ca"
+  }
+]

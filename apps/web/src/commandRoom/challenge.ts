@@ -1,3 +1,5 @@
+import { parseGameJson } from './jsonInput.js';
+export { hasDuplicateJsonObjectKey } from './jsonInput.js';
 import {
   ASHFORD_ENGAGEMENT_IDS,
   COMMAND_ROOM_MODES,
@@ -99,6 +101,7 @@ import {
   SEED_MAX,
   SEED_MIN,
   SEED_SEALED_MIN,
+  AI_DOCTRINES, TRUE_SYMMETRIC_ARENA_IDS, type TrueSymmetricArenaId, type AiDoctrine,
   type CampaignTokenPayload,
   type CommandRoomMode,
   type IntentPlanId,
@@ -167,99 +170,10 @@ export function isNonNegativeSafeInteger(value: unknown): value is number {
   return (
     typeof value === 'number' &&
     Number.isFinite(value) &&
-    !Object.is(value, -0) &&
     Number.isInteger(value) &&
     Number.isSafeInteger(value) &&
-    value >= 0
+    !Object.is(value, -0) && value >= 0
   );
-}
-
-/**
- * Strictly scans a valid JSON string for duplicate object keys at any nesting level
- * (including Unicode-escaped duplicates such as `"a"` vs `"\u0061"`).
- */
-export function hasDuplicateJsonObjectKey(raw: string): boolean {
-  type Frame = { kind: 'obj'; keys: Set<string>; expectKey: boolean } | { kind: 'arr' };
-  const stack: Frame[] = [];
-  const len = raw.length;
-  let i = 0;
-  while (i < len) {
-    const ch = raw.charCodeAt(i);
-    if (ch === 0x20 || ch === 0x09 || ch === 0x0a || ch === 0x0d) {
-      i += 1;
-      continue;
-    }
-    if (ch === 0x7b) {
-      // '{'
-      stack.push({ kind: 'obj', keys: new Set<string>(), expectKey: true });
-      i += 1;
-      continue;
-    }
-    if (ch === 0x7d) {
-      // '}'
-      stack.pop();
-      i += 1;
-      continue;
-    }
-    if (ch === 0x5b) {
-      // '['
-      stack.push({ kind: 'arr' });
-      i += 1;
-      continue;
-    }
-    if (ch === 0x5d) {
-      // ']'
-      stack.pop();
-      i += 1;
-      continue;
-    }
-    if (ch === 0x2c) {
-      // ','
-      const top = stack[stack.length - 1];
-      if (top && top.kind === 'obj') top.expectKey = true;
-      i += 1;
-      continue;
-    }
-    if (ch === 0x3a) {
-      // ':'
-      const top = stack[stack.length - 1];
-      if (top && top.kind === 'obj') top.expectKey = false;
-      i += 1;
-      continue;
-    }
-    if (ch === 0x22) {
-      // '"'
-      const start = i;
-      i += 1;
-      while (i < len) {
-        const sc = raw.charCodeAt(i);
-        if (sc === 0x5c) {
-          i += 2;
-          continue;
-        }
-        if (sc === 0x22) {
-          i += 1;
-          break;
-        }
-        i += 1;
-      }
-      const top = stack[stack.length - 1];
-      if (top && top.kind === 'obj' && top.expectKey) {
-        let key: string;
-        try {
-          key = JSON.parse(raw.slice(start, i)) as string;
-        } catch {
-          return true;
-        }
-        if (top.keys.has(key)) return true;
-        top.keys.add(key);
-        top.expectKey = false;
-      }
-      continue;
-    }
-    i += 1;
-  }
-  return false;
 }
 
 export function findForbiddenOwnKey(value: unknown, path = '$'): string | null {
@@ -409,6 +323,10 @@ function roundCoord(value: number): number {
 function sanitizeModeContext(ctx?: ShareableModeContext): ShareableModeContext | undefined {
   if (!ctx) return undefined;
   const out: ShareableModeContext = {};
+  if (ctx.arena && TRUE_SYMMETRIC_ARENA_IDS.includes(ctx.arena)) out.arena = ctx.arena;
+  if (out.arena && ctx.fieldOrders) out.fieldOrders = true;
+  if (ctx.opponent && AI_DOCTRINES.includes(ctx.opponent)) out.opponent = ctx.opponent;
+  if (ctx.gate === 'rules' || ctx.gate === 'mlp_v4') out.gate = ctx.gate;
   if (ctx.puzzleId && VALID_PUZZLES.has(ctx.puzzleId)) {
     out.puzzleId = ctx.puzzleId;
   }
@@ -504,7 +422,7 @@ export function importChallengeCode(raw: string): ImportChallengeResult | Import
   if (typeof raw !== 'string') {
     return { ok: false, error: 'Challenge code must be a JSON string.' };
   }
-  if (raw.length > 8192) {
+  if (raw.length > 8192 || new TextEncoder().encode(raw).length > 8192) {
     return { ok: false, error: 'Challenge code exceeds maximum allowed length (8192 bytes).' };
   }
   const trimmed = raw.trim();
@@ -514,13 +432,9 @@ export function importChallengeCode(raw: string): ImportChallengeResult | Import
 
   let parsed: unknown;
   try {
-    parsed = JSON.parse(trimmed);
+    parsed = parseGameJson(trimmed);
   } catch {
     return { ok: false, error: 'Challenge code is not valid JSON.' };
-  }
-
-  if (hasDuplicateJsonObjectKey(trimmed)) {
-    return { ok: false, error: 'Challenge code contains duplicate JSON object keys.' };
   }
 
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -541,13 +455,13 @@ export function importChallengeCode(raw: string): ImportChallengeResult | Import
     return { ok: false, error: 'Challenge mode is not supported.' };
   }
 
-  if (typeof obj.seed !== 'number' || Object.is(obj.seed, -0) || !Number.isInteger(obj.seed)) {
+  if (typeof obj.seed !== 'number' || !Number.isInteger(obj.seed)) {
     return { ok: false, error: 'Challenge seed must be an integer.' };
   }
   if (!isAllowedSeed(obj.seed)) {
     return {
       ok: false,
-      error: `Challenge seed ${obj.seed} is outside allowed D71 [${SEED_MIN}, ${SEED_MAX}] through D190 [${SEED_D190_MIN}, ${SEED_D190_MAX}] ranges.`,
+      error: `Challenge seed ${obj.seed} is outside allowed D71 [${SEED_MIN}, ${SEED_MAX}], D78 [${SEED_D78_MIN}, ${SEED_D78_MAX}], D85 [${SEED_D85_MIN}, ${SEED_D85_MAX}], D87 [${SEED_D87_MIN}, ${SEED_D87_MAX}], D91 [${SEED_D91_MIN}, ${SEED_D91_MAX}], D94 [${SEED_D94_MIN}, ${SEED_D94_MAX}], D98 [${SEED_D98_MIN}, ${SEED_D98_MAX}], D101 [${SEED_D101_MIN}, ${SEED_D101_MAX}], D104 [${SEED_D104_MIN}, ${SEED_D104_MAX}], D108 [${SEED_D108_MIN}, ${SEED_D108_MAX}], D115 [${SEED_D115_MIN}, ${SEED_D115_MAX}], or D125 [${SEED_D125_MIN}, ${SEED_D125_MAX}] range.`,
     };
   }
 
@@ -578,19 +492,11 @@ export function importChallengeCode(raw: string): ImportChallengeResult | Import
       return { ok: false, error: 'Invalid waypoint entry in challenge code.' };
     }
     const wp = item as Record<string, unknown>;
-    if (
-      typeof wp.x !== 'number' ||
-      typeof wp.z !== 'number' ||
-      !Number.isFinite(wp.x) ||
-      !Number.isFinite(wp.z) ||
-      Object.is(wp.x, -0) ||
-      Object.is(wp.z, -0) ||
-      wp.x < -500 ||
-      wp.x > 500 ||
-      wp.z < -500 ||
-      wp.z > 500
-    ) {
-      return { ok: false, error: 'Waypoint coordinates must be finite numbers within [-500, 500].' };
+    if (typeof wp.x !== 'number' || typeof wp.z !== 'number' || !Number.isFinite(wp.x) || !Number.isFinite(wp.z)) {
+      return { ok: false, error: 'Waypoint coordinates must be finite numbers.' };
+    }
+    if (Math.abs(wp.x) > 500 || Math.abs(wp.z) > 500) {
+      return { ok: false, error: 'Waypoint outside the valid map range.' };
     }
     waypoints.push({ x: roundCoord(wp.x), z: roundCoord(wp.z) });
   }
@@ -601,7 +507,15 @@ export function importChallengeCode(raw: string): ImportChallengeResult | Import
       return { ok: false, error: 'Challenge modeContext must be an object.' };
     }
     const mc = obj.modeContext as Record<string, unknown>;
+    if ((mc.arena !== undefined && (obj.mode !== 'standard' || !TRUE_SYMMETRIC_ARENA_IDS.includes(mc.arena as TrueSymmetricArenaId))) ||
+      (mc.fieldOrders !== undefined && (mc.fieldOrders !== true || !mc.arena)) ||
+      (mc.opponent !== undefined && !AI_DOCTRINES.includes(mc.opponent as AiDoctrine)) ||
+      (mc.gate !== undefined && mc.gate !== 'rules' && mc.gate !== 'mlp_v4')) {
+      return { ok: false, error: 'Unknown battlefield or opponent.' };
+    }
     modeContext = sanitizeModeContext({
+      arena: mc.arena as TrueSymmetricArenaId | undefined, fieldOrders: mc.fieldOrders === true,
+      opponent: mc.opponent as AiDoctrine | undefined, gate: mc.gate as 'rules' | 'mlp_v4' | undefined,
       puzzleId: typeof mc.puzzleId === 'string' ? (mc.puzzleId as PuzzleId) : undefined,
       campaignDay: typeof mc.campaignDay === 'number' ? mc.campaignDay : undefined,
       engagementId: typeof mc.engagementId === 'string' ? mc.engagementId : undefined,
@@ -663,6 +577,7 @@ function canonicalCampaignTokenCore(payload: Omit<CampaignTokenPayload, 'checksu
     totalEnemyLosses: payload.totalEnemyLosses,
     consecutiveDefeats: payload.consecutiveDefeats,
     sectorControl: sortedControl,
+    ...(payload.battles ? { battles: payload.battles } : {}),
   });
 }
 
@@ -678,6 +593,7 @@ export function exportCampaignToken(input: Omit<CampaignTokenPayload, 'v' | 'kin
     day: input.day,
     currentEngagementId: input.currentEngagementId,
     completedEngagementIds: [...input.completedEngagementIds],
+    ...(input.battles ? { battles: input.battles.map(({ outcome, friendlyLosses, enemyLosses }) => ({ outcome, friendlyLosses, enemyLosses })) } : {}),
     suppliesRemaining: Math.max(0, Math.round(input.suppliesRemaining)),
     totalFriendlyLosses: Math.max(0, Math.round(input.totalFriendlyLosses)),
     totalEnemyLosses: Math.max(0, Math.round(input.totalEnemyLosses)),
@@ -697,7 +613,7 @@ export function importCampaignToken(
   if (typeof raw !== 'string') {
     return { ok: false, error: 'Campaign token must be a JSON string.' };
   }
-  if (raw.length > 8192) {
+  if (raw.length > 8192 || new TextEncoder().encode(raw).length > 8192) {
     return { ok: false, error: 'Campaign token exceeds maximum allowed length.' };
   }
   const trimmed = raw.trim();
@@ -706,12 +622,9 @@ export function importCampaignToken(
   }
   let parsed: unknown;
   try {
-    parsed = JSON.parse(trimmed);
+    parsed = parseGameJson(trimmed);
   } catch {
     return { ok: false, error: 'Campaign token is not valid JSON.' };
-  }
-  if (hasDuplicateJsonObjectKey(trimmed)) {
-    return { ok: false, error: 'Campaign token contains duplicate JSON object keys.' };
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     return { ok: false, error: 'Campaign token must be a JSON object.' };
@@ -756,6 +669,21 @@ export function importCampaignToken(
       ok: false,
       error: `Campaign token completedEngagementIds must contain at most ${MAX_COMPLETED_ENGAGEMENTS} valid Ashford Valley engagement IDs.`,
     };
+  }
+  let battles: CampaignTokenPayload['battles'];
+  if (obj.battles !== undefined) {
+    if (!Array.isArray(obj.battles) || obj.battles.length !== obj.completedEngagementIds.length) {
+      return { ok: false, error: 'Campaign history length mismatch.' };
+    }
+    battles = [];
+    for (const record of obj.battles) {
+      if (!record || !['victory', 'defeat', 'draw'].includes(record.outcome)
+        || !isNonNegativeSafeInteger(record.friendlyLosses) || !isNonNegativeSafeInteger(record.enemyLosses)
+        || record.friendlyLosses > 100000 || record.enemyLosses > 100000) {
+        return { ok: false, error: 'Invalid campaign result.' };
+      }
+      battles.push({ outcome: record.outcome, friendlyLosses: record.friendlyLosses, enemyLosses: record.enemyLosses });
+    }
   }
   if (!isNonNegativeSafeInteger(obj.suppliesRemaining)) {
     return { ok: false, error: 'Campaign token suppliesRemaining must be a finite non-negative integer.' };
@@ -804,6 +732,7 @@ export function importCampaignToken(
     day: obj.day,
     currentEngagementId: obj.currentEngagementId,
     completedEngagementIds: [...(obj.completedEngagementIds as string[])],
+    ...(battles ? { battles } : {}),
     suppliesRemaining: obj.suppliesRemaining,
     totalFriendlyLosses: obj.totalFriendlyLosses,
     totalEnemyLosses: obj.totalEnemyLosses,

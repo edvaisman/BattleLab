@@ -302,7 +302,7 @@ describe('BattleLab D104 — Command Room v3.3 (4-Way AI with D97 attention_memo
       }
 
       const md = exportAarMarkdown(st.aar, { replayFrameCount: st.replay.frameCount, heatmap: st.heatmap });
-      expect(md).toContain('Command Room v3.3');
+      expect(md).toContain('BattleLab V4 · Command Room');
       expect(md).toContain('attention_v2');
 
       const parsed = JSON.parse(json) as Record<string, unknown>;
@@ -322,7 +322,7 @@ describe('BattleLab D104 — Command Room v3.3 (4-Way AI with D97 attention_memo
 
     const htmlPath = path.resolve(process.cwd(), 'apps/web/command-room.html');
     const html = fs.readFileSync(htmlPath, 'utf8');
-    expect(html).toContain('Command Room v3.5');
+    expect(html).toContain('<title>BattleLab · V4 Command Room</title>');
 
     const crDir = path.resolve(process.cwd(), 'apps/web/src/commandRoom');
     for (const file of fs.readdirSync(crDir)) {

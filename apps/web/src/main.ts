@@ -88,8 +88,11 @@ function el<T extends HTMLElement>(id: string): T {
 
 const primary = import.meta.env.MODE === 'candidate' || import.meta.env.VITE_V3_DEFAULT === '1';
 class BattleLabApp {
+  private setupOrigin: 'boot' | 'launcher' | 'external' = 'boot';
+  private pendingFreshSetup = false;
   private readonly launcher = new Launcher((game, action, role, showMap) => {
-    this.loadScenario(game, true, undefined, undefined, role);
+    const origin = action === 'load' ? 'external' : 'launcher';
+    this.loadScenario(game, true, undefined, undefined, role, origin);
     if (action === 'edit') {
       this.setEditMode(true);
       document.querySelector<HTMLButtonElement>('[data-tab="left-formations"]')!.click();
@@ -190,7 +193,13 @@ class BattleLabApp {
     const current = structuredClone(this.scenario);
     if (current.mission && this.sim.mission)
       current.mission.orders = structuredClone(this.sim.mission.spec.orders);
-    this.launcher.open(archive, current);
+    const openMode = this.pendingFreshSetup
+      ? 'fresh'
+      : this.setupOrigin === 'launcher'
+        ? 'customize'
+        : 'preserve';
+    if (openMode === 'fresh') this.pendingFreshSetup = false;
+    this.launcher.open(archive, current, openMode);
   }
   private updateMenu() {
     const menu = el<HTMLSelectElement>('preset-select');
@@ -332,6 +341,10 @@ class BattleLabApp {
       this.loadScenario(fieldScenario(key),true);
       this.openFieldGame(key);
     },
+    (id) => {
+      const index = this.sim.formations.findIndex(f => f.id === id && f.armyId === 0);
+      if (index >= 0) this.minimap.liveMap.selectAndFollow(this.sim, index);
+    },
   );
   private readonly riverOrders = new RiverOrders(
     this.driver, () => this.sim, () => this.selectedFormationIndex, () => this.command.controller.controlledSide ?? this.minimap.hq.side,
@@ -379,7 +392,7 @@ class BattleLabApp {
       },
       seek: (tick) => this.reviewTick(tick),
       rematch: (game, role) => {
-        this.loadScenario(game, true, undefined, undefined, role);
+        this.loadScenario(game, true, undefined, undefined, role, this.setupOrigin);
         this.setEditMode(false);
         this.command.open(true);
       },
@@ -488,7 +501,7 @@ class BattleLabApp {
       this.renderer.resize(window.innerWidth, window.innerHeight);
     });
 
-    this.loadScenario(start ?? this.scenario, true);
+    this.loadScenario(start ?? this.scenario, true, undefined, undefined, 'watch', 'boot');
     if (warning) this.showToast(warning);
     requestAnimationFrame((ts) => this.loop(ts));
   }
@@ -1117,7 +1130,17 @@ class BattleLabApp {
     });
   }
 
-  private loadScenario(scenario: ScenarioV1, resetCamera: boolean, resume?: SimSnapshot, ui?: ContinuityUiState, role: PlayControlMode = 'watch'): void {
+  private loadScenario(
+    scenario: ScenarioV1,
+    resetCamera: boolean,
+    resume?: SimSnapshot,
+    ui?: ContinuityUiState,
+    role: PlayControlMode = 'watch',
+    origin: 'boot' | 'launcher' | 'external' = 'external',
+  ): void {
+    this.setupOrigin = origin;
+    if (origin === 'external') this.pendingFreshSetup = true;
+    else if (origin === 'launcher') this.pendingFreshSetup = false;
     this.briefing.reset();
     this.scenario = structuredClone(scenario);
     el<HTMLInputElement>('filter-units').value = '';
@@ -1563,7 +1586,7 @@ class BattleLabApp {
         el<HTMLElement>('victory-title').textContent = this.sim.mission
           ? winner === 2
             ? 'Draw'
-            : this.scenario.armies[winner === 0 ? 0 : 1].name + ' wins'
+            : this.scenario.armies[winner === 0 ? 0 : 1].name + ' won'
           : ev.message;
         const control = this.sim.mission?.current.score.controlTicks;
         el<HTMLElement>('victory-summary').textContent =

@@ -381,7 +381,7 @@ export function runD132AblationCampaign(config: D132CampaignConfig): D132Campaig
       day.enemyInitialCount,
       config.seed,
     );
-    const sim = new BattleSimulation(scenario);
+    const sim = BattleSimulation.forV4(scenario);
     const carrySupplyRatio = totalSupplyDelivered(supply) / Math.max(1, totalSupplySpawned(supply));
     applyDayConditioning(sim, day, config.seed, carrySupplyRatio);
 

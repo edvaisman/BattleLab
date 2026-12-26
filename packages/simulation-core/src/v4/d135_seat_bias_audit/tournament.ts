@@ -90,7 +90,7 @@ export function runD135LiveMatch(req: D135MatchRequest): D135MatchResult {
   const logicalTheater = resolveLogicalTheater(req.arena);
 
   const scenario = buildD135Scenario(req.arena, req.seed);
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
 
   const commanderIds = [req.seat0, req.seat1] as const;
   const profiles = [

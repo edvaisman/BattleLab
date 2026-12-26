@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { archivedReport } from '../tools/v4-d192/archive.js';
 import { describe, expect, it } from 'vitest';
 import { runD142V3ParityCheck } from '../packages/simulation-core/src/v4/d142_true_symmetric_trilogy_and_router_v3/audit.js';
 import {
@@ -11,25 +10,14 @@ import {
   type D169ArchivedInputs,
 } from '../packages/simulation-core/src/v4/d169_promotion_dossier/index.js';
 
-const D169_INPUTS_ROOT = resolve(process.cwd(), '../inputs');
-const HAS_D169_INPUTS = [
-  'd155/evidence/d155-championship-report.json',
-  'd158/evidence/d158-confirmation-report.json',
-  'd162/evidence/d162-replication-report.json',
-  'd165/evidence/d165-elite-championship-report.json',
-  'd167/evidence/d167-router-v4v3-report.json',
-  'd168/evidence/d168-ridge-crown-report.json',
-].every((rel) => existsSync(resolve(D169_INPUTS_ROOT, rel)));
-
 function loadInputs(): D169ArchivedInputs {
-  const readJson = <T,>(rel: string): T => JSON.parse(readFileSync(resolve(D169_INPUTS_ROOT, rel), 'utf8')) as T;
   return {
-    d155: readJson('d155/evidence/d155-championship-report.json'),
-    d158: readJson('d158/evidence/d158-confirmation-report.json'),
-    d162: readJson('d162/evidence/d162-replication-report.json'),
-    d165: readJson('d165/evidence/d165-elite-championship-report.json'),
-    d167: readJson('d167/evidence/d167-router-v4v3-report.json'),
-    d168: readJson('d168/evidence/d168-ridge-crown-report.json'),
+    d155: archivedReport('d155-championship-report.json'),
+    d158: archivedReport('d158-confirmation-report.json'),
+    d162: archivedReport('d162-replication-report.json'),
+    d165: archivedReport('d165-elite-championship-report.json'),
+    d167: archivedReport('d167-router-v4v3-report.json'),
+    d168: archivedReport('d168-ridge-crown-report.json'),
   };
 }
 
@@ -40,7 +28,7 @@ describe('D169 Astra Final Promotion Dossier', () => {
     expect(parity.digest).toBe(D169_EXPECTED_V3_PARITY_DIGEST);
   });
 
-  it.skipIf(!HAS_D169_INPUTS)('recomputes all cross-delivery sums, digests, and violations with zero discrepancies', () => {
+  it('recomputes all cross-delivery sums, digests, and violations with zero discrepancies', () => {
     const inputs = loadInputs();
     const dossier = buildD169PromotionDossier(inputs);
 
@@ -74,7 +62,7 @@ describe('D169 Astra Final Promotion Dossier', () => {
     expect(dossier.comparisons.ridgeDirectV4V3VsV4.pooled60SeedBootstrap.clusterCount).toBe(60);
   });
 
-  it.skipIf(!HAS_D169_INPUTS)('audits seed disjointness across all 6 deliveries and protected namespaces', () => {
+  it('audits seed disjointness across all 6 deliveries and protected namespaces', () => {
     const inputs = loadInputs();
     const dossier = buildD169PromotionDossier(inputs, { replicates: 200 });
     const sd = dossier.seedDisjointness;
@@ -87,7 +75,7 @@ describe('D169 Astra Final Promotion Dossier', () => {
     expect(sd.namespaceClean).toBe(true);
   });
 
-  it.skipIf(!HAS_D169_INPUTS)('is 100% deterministic across repeated builds with the same RNG seed', () => {
+  it('is 100% deterministic across repeated builds with the same RNG seed', () => {
     const inputs = loadInputs();
     const a = buildD169PromotionDossier(inputs, { replicates: 500, rngSeed: 238_999_001 });
     const b = buildD169PromotionDossier(inputs, { replicates: 500, rngSeed: 238_999_001 });

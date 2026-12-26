@@ -185,7 +185,7 @@ describe('BattleLab D91 — Command Room v3.1 (Neural Nemesis + MLP v4 Refusal G
     }
 
     const md = session.exportAarMarkdown();
-    expect(md).toContain('Command Room v3.1');
+    expect(md).toContain('BattleLab V4 · Command Room');
     expect(md).toContain('neural_nemesis');
     expect(md).toContain('mlp_v4');
 
@@ -210,7 +210,10 @@ describe('BattleLab D91 — Command Room v3.1 (Neural Nemesis + MLP v4 Refusal G
       verifyAarJson(
         exportAarJson({ ...session.getState().aar, aiDoctrine: 'scripted', refusalGateMode: 'rules' }),
       ).ok,
-    ).toBe(true);
+    ).toBe(false); // Re-signing cannot turn a neural run into a scripted one.
+    session.setAiDoctrine('scripted');
+    session.setRefusalGateMode('rules');
+    expect(verifyAarJson(session.exportAarJson()).ok).toBe(true);
   });
 
   it('renders #cr-ai-toggle and #cr-gate-toggle with 320px mobile touch targets (>= 44px)', () => {

@@ -96,7 +96,7 @@ export function runAllFailureModeProbes(baseSeed: number): FailureModeProbeResul
   {
     const t0 = performance.now();
     const seed = baseSeed + 2;
-    const sim = new BattleSimulation(buildBridgeReliefScenario(seed));
+    const sim = BattleSimulation.forV4(buildBridgeReliefScenario(seed));
     const unknownFmt = sanitizeAndValidateOrder(sim, {
       formationId: 'nonexistent_squad',
       targetX: 0,
@@ -140,7 +140,7 @@ export function runAllFailureModeProbes(baseSeed: number): FailureModeProbeResul
   {
     const t0 = performance.now();
     const seed = baseSeed + 3;
-    const sim = new BattleSimulation(buildBridgeReliefScenario(seed));
+    const sim = BattleSimulation.forV4(buildBridgeReliefScenario(seed));
     const logState = createV4LogisticsState();
     const depot = registerSupplyDepot(logState, {
       depotId: 'depot_west',
@@ -175,7 +175,7 @@ export function runAllFailureModeProbes(baseSeed: number): FailureModeProbeResul
   {
     const t0 = performance.now();
     const seed = baseSeed + 4;
-    const sim = new BattleSimulation(buildBridgeReliefScenario(seed));
+    const sim = BattleSimulation.forV4(buildBridgeReliefScenario(seed));
     const logState = createV4LogisticsState();
     logState.initialFormationAmmo = sim.formations.map(
       (_, idx) => sumFormationCarriedAmmo(sim, idx, true).total,
@@ -224,7 +224,7 @@ export function runAllFailureModeProbes(baseSeed: number): FailureModeProbeResul
   {
     const t0 = performance.now();
     const seed = baseSeed + 5;
-    const sim = new BattleSimulation(buildRidgeHoldScenario(seed));
+    const sim = BattleSimulation.forV4(buildRidgeHoldScenario(seed));
     const depState = createV4DeputiesState(true);
     const cmdr = registerCommanderMandate(sim, depState, {
       id: 'cmdr_ridge',
@@ -266,7 +266,7 @@ export function runAllFailureModeProbes(baseSeed: number): FailureModeProbeResul
   {
     const t0 = performance.now();
     const seed = baseSeed + 6;
-    const sim = new BattleSimulation(buildRidgeHoldScenario(seed));
+    const sim = BattleSimulation.forV4(buildRidgeHoldScenario(seed));
     const depState = createV4DeputiesState(true);
     const cmdrLeft = registerCommanderMandate(sim, depState, {
       id: 'cmdr_left',

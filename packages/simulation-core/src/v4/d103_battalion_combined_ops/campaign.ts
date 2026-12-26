@@ -323,7 +323,7 @@ export function runD103BattalionCampaign(rawConfig: D103CampaignConfig): D103Cam
       config.seed,
     );
     const scenario = config.useStructuredCloneHandoff ? cloneBoundary(builtScenario) : builtScenario;
-    const sim = new BattleSimulation(scenario);
+    const sim = BattleSimulation.forV4(scenario);
     const carrySupplyRatio = totalSupplyDelivered(supply) / Math.max(1, totalSupplySpawned(supply));
     applyDayConditioning(sim, day, config.seed, carrySupplyRatio, config.opponentMode);
 

@@ -94,12 +94,25 @@ function observe(w: BattleSimulation) {
 }
 type Sample = ReturnType<typeof observe>;
 
+export function scoreUnitFor(kind: string, scoring?: string): string {
+  if (scoring === 'cumulative') return 'pts';
+  if (kind === 'deathmatch') return 'active';
+  if (kind === 'occupation') return 'wards';
+  if (kind === 'plazas') return 'squares';
+  if (kind === 'withdraw') return 'exited';
+  if (kind === 'passage') return 'arrived';
+  return 'inside';
+}
+
 /** An in-memory observation segment. No actor, checkpoint, engine, raw orders or
  * RNG state can be recovered from the recording. Only the worker writes here. */
 export class Recorder {
   interval: number;
+  private readonly initialInterval: number;
   private readonly samples: Sample[] = [];
   private readonly events: Entry[] = [];
+  private droppedEvents = 0;
+  private decimations = 0;
   private last: number;
   private readonly start: number;
   constructor(w: BattleSimulation) {
@@ -111,6 +124,7 @@ export class Recorder {
       w.mission.current.groups.reduce((n, g) => n + g.crews.length, 0),
       w.mission.spec.seconds,
     );
+    this.initialInterval = this.interval;
     this.capture(w);
   }
   capture(w: BattleSimulation) {
@@ -121,7 +135,11 @@ export class Recorder {
     let i = tail.length;
     while (i > 0 && tail[i - 1].tick === w.tick) i--;
     for (; i < tail.length; i++) this.events.push({ ...tail[i] });
-    if (this.events.length > REVIEW_EVENTS) this.events.splice(0, this.events.length - REVIEW_EVENTS);
+    if (this.events.length > REVIEW_EVENTS) {
+      const overflow = this.events.length - REVIEW_EVENTS;
+      this.droppedEvents += overflow;
+      this.events.splice(0, overflow);
+    }
     if ((w.tick - this.start) % this.interval !== 0) return;
     // No time limit in last-side-standing games. Keep the opening and a
     // uniform history inside the same motion budget, even after a long run.
@@ -131,6 +149,7 @@ export class Recorder {
       (this.samples.length + 2) * this.samples[0].buffer.byteLength > MOTION_BYTES
     ) {
       this.interval *= 2;
+      this.decimations++;
       const count = Math.ceil(this.samples.length / 2);
       for (let j = 1; j < count; j++) this.samples[j] = this.samples[j * 2];
       this.samples.length = count;
@@ -150,6 +169,7 @@ export class Recorder {
       t = w.terrain;
     const frames = this.samples.filter((v) => v.tick <= w.tick);
     if (frames.at(-1)?.tick !== w.tick) frames.push(observe(w));
+    const scoring = m.spec.scoring ?? (m.spec.kind === 'deathmatch' ? 'elimination' : 'objective');
     return {
       format: 'battlelab-observation-v1' as const,
       rate: 20,
@@ -161,11 +181,14 @@ export class Recorder {
       policy: m.spec.policy,
       objective: MISSION_NAMES[m.spec.kind],
       kind: m.spec.kind,
+      scoring,
+      scoreUnit: scoreUnitFor(m.spec.kind, m.spec.scoring),
       sustain: m.spec.sustain,
       duration: m.spec.kind === 'deathmatch' ? w.tick / 20 : m.spec.seconds,
       roster: [...s.initial],
       armies: w.scenario.armies.map((a) => ({ name: a.name, color: a.primaryColor })),
       groups: w.formations.map((f) => ({
+        id: f.id,
         name: f.name,
         side: f.armyId,
         initial: f.initialCount,
@@ -189,6 +212,14 @@ export class Recorder {
       groupStride: GROUP_FIELDS,
       crewStride: CREW_FIELDS,
       intents: intents.map((k) => intentLabel(k, m.spec.kind === 'occupation', m.spec.kind === 'deathmatch')),
+      provenance: {
+        omittedBeforeStart: this.start > 0,
+        droppedEvents: this.droppedEvents,
+        decimations: this.decimations,
+        initialInterval: this.initialInterval,
+        eventLimit: REVIEW_EVENTS,
+        motionByteLimit: MOTION_BYTES,
+      },
       frames,
       events: this.events.filter((e) => e.tick <= w.tick),
     };
@@ -196,16 +227,40 @@ export class Recorder {
 }
 export type Recording = ReturnType<Recorder['export']>;
 
-/** Insert inert data into a fixed viewer. Text from the scenario is never
- * markup or a string replacement pattern. The template must come from the build. */
-export function reviewHTML(viewer: string, r: Recording) {
-  const key = '__BATTLELAB_OBSERVATION_V1__';
-  if (!viewer.includes(key)) throw Error('Review template missing its data slot');
-  const data = JSON.stringify(r, (_k, v) => (v instanceof Int32Array ? Array.from(v) : v))
+function serializeObservation(r: Recording) {
+  return JSON.stringify(r, (_k, v) => (v instanceof Int32Array ? Array.from(v) : v))
     .replaceAll('<', '\\u003c')
     .replaceAll('>', '\\u003e')
     .replaceAll('&', '\\u0026')
     .replaceAll('\u2028', '\\u2028')
     .replaceAll('\u2029', '\\u2029');
+}
+
+/** Insert inert data into a fixed viewer. Text from the scenario is never
+ * markup or a string replacement pattern. The template must come from the build. */
+export function reviewHTML(viewer: string, r: Recording) {
+  const key = '__BATTLELAB_OBSERVATION_V1__';
+  if (!viewer.includes(key)) throw Error('Review template missing its data slot');
+  const data = serializeObservation(r);
   return viewer.replace(key, () => data);
+}
+
+/** Build the portable HTML artifact and report exact UTF-8 byte counts without
+ * relying on Node-only or DOM globals. */
+export function measureRecordingArtifact(viewer: string, r: Recording) {
+  const key = '__BATTLELAB_OBSERVATION_V1__';
+  if (!viewer.includes(key)) throw Error('Review template missing its data slot');
+  const data = serializeObservation(r);
+  const html = viewer.replace(key, () => data);
+  const encoder = new TextEncoder();
+  return {
+    html,
+    htmlBytes: encoder.encode(html).byteLength,
+    jsonBytes: encoder.encode(data).byteLength,
+    frameCount: r.frames.length,
+    eventCount: r.events.length,
+    interval: r.interval,
+    start: r.start,
+    end: r.end,
+  };
 }

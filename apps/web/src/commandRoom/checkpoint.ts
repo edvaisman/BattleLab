@@ -1,15 +1,18 @@
+import { parseGameJson } from './jsonInput.js';
+import { sessionTheater } from './routing.js';
 import {
   ALLOWED_MISSIONS,
   classifySeedPartition,
   findForbiddenOwnKey,
   fnv1aHex,
-  hasDuplicateJsonObjectKey,
   hasForbiddenControlChars,
   isAllowedSeed,
   isNonNegativeSafeInteger,
 } from './challenge.js';
 import {
   COMMAND_ROOM_MODES,
+  FIELD_ORDERS,
+  type FieldOrder,
   INTENT_PLANS,
   PLAYBACK_SPEEDS,
   SEED_D78_MAX,
@@ -82,7 +85,6 @@ import {
   resolveTheaterMetaRouterV2,
   resolveTheaterMetaRouterV3Hybrid,
   resolveTheaterMetaRouterV4,
-  type D84Theater,
 } from './neuralModels.js';
 
 export const MAX_CHECKPOINT_BYTES = 131_072;
@@ -148,12 +150,6 @@ function utf8ByteLength(value: string): number {
   return UTF8_ENCODER.encode(value).byteLength;
 }
 
-function modeToTheater(mode: CommandRoomMode): D84Theater {
-  if (mode === 'rescue') return 'river_crossing';
-  if (mode === 'campaign' || mode === 'puzzle') return 'supply_lines';
-  return 'contested_ridge';
-}
-
 function isBoundedFiniteNumber(value: unknown, min: number, max: number): value is number {
   return (
     typeof value === 'number' &&
@@ -205,6 +201,8 @@ function normalizeSubsystemConfig(cfg: CombinedOpsSubsystemConfig): CombinedOpsS
 function normalizeCommand(cmd: CheckpointCommand): CheckpointCommand {
   const tick = Math.max(0, Math.round(cmd.tick));
   switch (cmd.kind) {
+    case 'field':
+      return { tick, kind: 'field', order: cmd.order, group: cmd.group };
     case 'plan':
       return { tick, kind: 'plan', planId: cmd.planId };
     case 'waypoint':
@@ -268,14 +266,13 @@ function canonicalCheckpointCore(cp: Omit<CheckpointPayload, 'checksum'>): strin
   if (cp.puzzleId !== undefined) {
     base.puzzleId = cp.puzzleId;
   }
+  if (cp.fieldOrders) base.fieldOrders = true;
+  if (cp.initialAiDoctrine !== undefined) base.initialAiDoctrine = cp.initialAiDoctrine;
+  if (cp.initialRefusalGateMode !== undefined) base.initialRefusalGateMode = cp.initialRefusalGateMode;
+  if (cp.orderedCommandCount !== undefined) base.orderedCommandCount = cp.orderedCommandCount;
+  if (cp.campaignToken !== undefined) base.campaignToken = cp.campaignToken;
   if (cp.initialIntentPlan !== undefined) {
     base.initialIntentPlan = cp.initialIntentPlan;
-  }
-  if (cp.initialAiDoctrine !== undefined) {
-    base.initialAiDoctrine = cp.initialAiDoctrine;
-  }
-  if (cp.initialRefusalGateMode !== undefined) {
-    base.initialRefusalGateMode = cp.initialRefusalGateMode;
   }
   if (cp.subsystems !== undefined) {
     base.subsystems = normalizeSubsystemConfig(cp.subsystems);
@@ -338,9 +335,12 @@ export function buildCheckpointPayload(
       z: round2(wp.z),
     })),
     ...(input.puzzleId !== undefined ? { puzzleId: input.puzzleId } : {}),
-    ...(input.initialIntentPlan !== undefined ? { initialIntentPlan: input.initialIntentPlan } : {}),
+    ...(input.fieldOrders ? { fieldOrders: true } : {}),
     ...(input.initialAiDoctrine !== undefined ? { initialAiDoctrine: input.initialAiDoctrine } : {}),
     ...(input.initialRefusalGateMode !== undefined ? { initialRefusalGateMode: input.initialRefusalGateMode } : {}),
+    ...(input.orderedCommandCount !== undefined ? { orderedCommandCount: input.orderedCommandCount } : {}),
+    ...(input.campaignToken !== undefined ? { campaignToken: input.campaignToken } : {}),
+    ...(input.initialIntentPlan !== undefined ? { initialIntentPlan: input.initialIntentPlan } : {}),
     commandLog: input.commandLog.slice(0, MAX_CHECKPOINT_COMMANDS).map(normalizeCommand),
   };
   return {
@@ -397,6 +397,9 @@ function validateCommand(raw: unknown, maxTick: number): CheckpointCommand | nul
   if (!isNonNegativeSafeInteger(c.tick) || c.tick > maxTick) return null;
   const tick = c.tick;
   switch (c.kind) {
+    case 'field':
+      if (!FIELD_ORDERS.includes(c.order as FieldOrder) || !(c.group === null || isNonNegativeSafeInteger(c.group))) return null;
+      return { tick, kind: 'field', order: c.order as FieldOrder, group: c.group };
     case 'plan':
       if (typeof c.planId !== 'string' || !VALID_PLANS.has(c.planId)) return null;
       return { tick, kind: 'plan', planId: c.planId as IntentPlanId };
@@ -453,12 +456,9 @@ export function verifyCheckpointJson(
 
   let parsed: unknown;
   try {
-    parsed = JSON.parse(trimmed);
+    parsed = parseGameJson(trimmed);
   } catch {
     return { ok: false, error: 'Checkpoint is not valid JSON.' };
-  }
-  if (hasDuplicateJsonObjectKey(trimmed)) {
-    return { ok: false, error: 'Checkpoint contains duplicate JSON object keys.' };
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     return { ok: false, error: 'Checkpoint must be a JSON object.' };
@@ -510,7 +510,7 @@ export function verifyCheckpointJson(
     return { ok: false, error: 'Checkpoint resolvedWeightDigest is invalid or unrecognized.' };
   }
   // Cross-validate (aiDoctrine, mode) -> (resolvedDoctrine, resolvedWeightDigest)
-  const theater = modeToTheater(obj.mode as CommandRoomMode);
+  const theater = sessionTheater(obj.mode as CommandRoomMode, obj.symmetricArenaId as TrueSymmetricArenaId | undefined);
   if (obj.aiDoctrine === 'theater_meta_router_v1') {
     const expectedRoute = resolveTheaterMetaRouter(theater);
     if (
@@ -618,14 +618,20 @@ export function verifyCheckpointJson(
       return { ok: false, error: 'Checkpoint puzzleId is not supported.' };
     }
   }
-  if (obj.initialIntentPlan !== undefined && (typeof obj.initialIntentPlan !== 'string' || !VALID_PLANS.has(obj.initialIntentPlan))) {
-    return { ok: false, error: 'Checkpoint initialIntentPlan is not recognized.' };
+  if (obj.fieldOrders !== undefined && (obj.fieldOrders !== true || obj.symmetricArenaMode !== true || obj.mode !== 'standard')) {
+    return { ok: false, error: 'Field orders require a mirrored battle.' };
   }
   if (obj.initialAiDoctrine !== undefined && (typeof obj.initialAiDoctrine !== 'string' || !VALID_AI_DOCTRINES.has(obj.initialAiDoctrine))) {
-    return { ok: false, error: 'Checkpoint initialAiDoctrine is not recognized.' };
+    return { ok: false, error: 'Checkpoint initial AI is not recognized.' };
   }
   if (obj.initialRefusalGateMode !== undefined && (typeof obj.initialRefusalGateMode !== 'string' || !VALID_REFUSAL_GATES.has(obj.initialRefusalGateMode))) {
-    return { ok: false, error: 'Checkpoint initialRefusalGateMode must be "rules" or "mlp_v4".' };
+    return { ok: false, error: 'Checkpoint initial refusal mode is not recognized.' };
+  }
+  if (obj.campaignToken !== undefined && (obj.mode !== 'campaign' || typeof obj.campaignToken !== 'string' || obj.campaignToken.length > 8192)) {
+    return { ok: false, error: 'Checkpoint campaign history is invalid.' };
+  }
+  if (obj.initialIntentPlan !== undefined && (typeof obj.initialIntentPlan !== 'string' || !VALID_PLANS.has(obj.initialIntentPlan))) {
+    return { ok: false, error: 'Checkpoint initialIntentPlan is not recognized.' };
   }
   let validatedSubsystems: CombinedOpsSubsystemConfig | undefined;
   if (obj.subsystems !== undefined) {
@@ -700,12 +706,17 @@ export function verifyCheckpointJson(
   if (!Array.isArray(obj.commandLog) || obj.commandLog.length > MAX_CHECKPOINT_COMMANDS) {
     return { ok: false, error: `Checkpoint commandLog must be an array of at most ${MAX_CHECKPOINT_COMMANDS} commands.` };
   }
+  // The original format rejected a second identical click while paused, even
+  // after other commands. New saves authenticate the full ordered list and length.
+  if (obj.orderedCommandCount !== undefined && (!isNonNegativeSafeInteger(obj.orderedCommandCount) || obj.orderedCommandCount !== obj.commandLog.length)) {
+    return { ok: false, error: 'The saved command count does not match the ordered command log.' };
+  }
   const commandLog: CheckpointCommand[] = [];
   let prevTick = 0;
   let seenAtTick = new Set<string>();
   for (const rawCmd of obj.commandLog) {
     const validated = validateCommand(rawCmd, obj.tick);
-    if (!validated) {
+    if (!validated || (validated.kind === 'field' && !obj.fieldOrders)) {
       return { ok: false, error: 'Checkpoint commandLog contains an invalid command.' };
     }
     if (validated.tick < prevTick) {
@@ -715,7 +726,7 @@ export function verifyCheckpointJson(
       seenAtTick = new Set<string>();
     }
     const cmdKey = JSON.stringify(validated);
-    if (seenAtTick.has(cmdKey)) {
+    if (obj.orderedCommandCount === undefined && seenAtTick.has(cmdKey)) {
       return { ok: false, error: 'Checkpoint commandLog contains a duplicate command at the same tick.' };
     }
     seenAtTick.add(cmdKey);
@@ -758,9 +769,12 @@ export function verifyCheckpointJson(
     totalCasualties: obj.totalCasualties,
     waypoints,
     ...(obj.puzzleId !== undefined ? { puzzleId: obj.puzzleId as PuzzleId } : {}),
-    ...(obj.initialIntentPlan !== undefined ? { initialIntentPlan: obj.initialIntentPlan as IntentPlanId } : {}),
+    ...(obj.fieldOrders ? { fieldOrders: true } : {}),
     ...(obj.initialAiDoctrine !== undefined ? { initialAiDoctrine: obj.initialAiDoctrine as AiDoctrine } : {}),
     ...(obj.initialRefusalGateMode !== undefined ? { initialRefusalGateMode: obj.initialRefusalGateMode as RefusalGateMode } : {}),
+    ...(obj.orderedCommandCount !== undefined ? { orderedCommandCount: obj.orderedCommandCount as number } : {}),
+    ...(obj.campaignToken !== undefined ? { campaignToken: obj.campaignToken as string } : {}),
+    ...(obj.initialIntentPlan !== undefined ? { initialIntentPlan: obj.initialIntentPlan as IntentPlanId } : {}),
     commandLog,
   };
 

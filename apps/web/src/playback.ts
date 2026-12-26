@@ -11,6 +11,7 @@ import {
   type BattleEvent,
   type SimSnapshot,
 } from '@battlelab/simulation-core';
+import { PostControl, type CallCount } from './livemap/postControl.js';
 import { BattleAnalytics, Recorder, type Recording, type TelemetrySample } from '@battlelab/analytics';
 import type { DisplayMotion } from '@battlelab/renderer';
 import type { Directive, Mission, ScenarioV1 } from '@battlelab/scenario-schema';
@@ -58,6 +59,9 @@ export interface Frame {
   tape?: Mission['orders'];
   orderAccepted?: boolean;
   reachedDecision?: boolean;
+  /** Sent only with a complete Supply Lines result. */
+  postControl?: Uint8Array;
+  callCounts?: CallCount[];
   notices?: CommandNotice[];
   recording?: Recording;
   saved?: Checkpoint;
@@ -338,6 +342,7 @@ export class Playback {
   private notices: CommandNotice[] = [];
   private orderAccepted?: boolean;
   private recorder?: Recorder;
+  private postControl?: PostControl;
   private exportRequested = false;
   private trails = false;
   private cover = false;
@@ -383,6 +388,8 @@ export class Playback {
       this.generation = cmd.generation;
       this.sim = new BattleSimulation(cmd.scenario, true, cmd.budget);
       if (cmd.resume) this.sim.resumeMission(cmd.resume);
+      this.postControl = this.sim.mission?.spec.supply && this.sim.tick === 0
+        ? new PostControl(this.sim.mission.spec.seconds) : undefined;
       this.recorder = this.sim.mission ? new Recorder(this.sim) : undefined;
       this.sequence = this.serial = this.sentTick = 0;
       this.lastSave = performance.now();
@@ -427,6 +434,7 @@ export class Playback {
       const branch = this.continuity.getArchivedBranches().at(-1);
       if (branch && branch !== prior) this.notices.unshift({type:'branch',branch});
       this.recorder?.truncate(sim.tick);
+      this.postControl?.truncate(sim.tick);
       this.analytics.truncateAfter(sim.time);
     }
     if (cmd.type === 'play') this.stopBefore = cmd.stopBefore;
@@ -442,6 +450,8 @@ export class Playback {
     const start = performance.now();
     this.sim.step();
     this.recorder?.capture(this.sim);
+    this.postControl?.capture(this.sim.tick, this.sim.mission!.current.score.zones);
+    if (this.sim.mission?.current.reinforcements) this.postControl?.onCall(this.sim);
     this.stepMs = performance.now() - start;
     if (this.sim.tick % 10 === 0) this.analytics.record(this.sim, true);
     if (this.sim.winnerArmyId >= 0 || this.sim.tick === this.stopBefore) this.clock.speed = 0;
@@ -497,6 +507,8 @@ export class Playback {
       serial: ++this.serial,
       tick: sim.tick,
       winner: sim.winnerArmyId,
+      ...(this.postControl && { callCounts: this.postControl.callCounts(sim.tick) }),
+      ...(this.postControl && sim.winnerArmyId >= 0 && { postControl: this.postControl.complete(sim.tick) }),
       ...(sim.tick === this.stopBefore && {reachedDecision:true}),
       rng: sim.rng.getState(),
       projectiles: sim.projCount,

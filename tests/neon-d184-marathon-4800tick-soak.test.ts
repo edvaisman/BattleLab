@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { archivedReport } from '../tools/v4-d192/archive.js';
 import { describe, expect, it } from 'vitest';
 import {
   assertD184Seed,
@@ -90,15 +89,7 @@ describe('Delivery 184 — 10,000-Soldier 4,800-Tick Marathon Endurance Combat S
   });
 
   it('validates the full D184 4,800-tick marathon soak report when present', () => {
-    const candidates = [
-      resolve(process.cwd(), 'evidence/d184-marathon-4800tick-soak-report.json'),
-      resolve(process.cwd(), '../evidence/d184-marathon-4800tick-soak-report.json'),
-    ];
-    const reportPath = candidates.find((p) => existsSync(p));
-    if (!reportPath) {
-      return;
-    }
-    const report = JSON.parse(readFileSync(reportPath, 'utf8')) as D184MarathonSoakReport;
+    const report = archivedReport<D184MarathonSoakReport>('d184-marathon-4800tick-soak-report.json');
     expect(report.delivery).toBe(184);
     expect(report.seedMin).toBe(D184_SEED_MIN);
     expect(report.seedMax).toBe(D184_SEED_MAX);

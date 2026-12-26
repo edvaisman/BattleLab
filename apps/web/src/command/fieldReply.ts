@@ -4,6 +4,9 @@ import { fieldMessage, type BattleSimulation, type FieldReceipt } from '@battlel
 export const commandTime = (tick: number) =>
   Math.floor(tick / 1200) + ':' + String(Math.floor(tick / 20) % 60).padStart(2, '0');
 
+export const exactCommandTime = (tick: number) =>
+  commandTime(tick) + (tick % 20 ? '.' + String((tick % 20) * 5).padStart(2, '0') : '');
+
 /** Read only the player's actual roster, dated orders and the latest review.
  * A later review must never be used to explain an earlier reply. No forecasts,
  * simulation state changes or extra fields in versioned replays. */

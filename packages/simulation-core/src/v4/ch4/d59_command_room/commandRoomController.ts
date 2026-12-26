@@ -134,7 +134,7 @@ export class CommandRoomController {
     this.viewportWidthPx = options.viewportWidthPx ?? MOBILE_320_WIDTH;
     this.viewportHeightPx = options.viewportHeightPx ?? MOBILE_320_HEIGHT;
     const scenario = buildPresetScenario(this.presetId, this.seed);
-    this.sim = new BattleSimulation(scenario, options.recordHistory ?? false);
+    this.sim = BattleSimulation.forV4(scenario, options.recordHistory ?? false);
     this.tutorial = createInitialTutorialState(options.tutorialActive ?? true);
     this.editor = createDefaultEditorConfig(this.presetId, this.seed, this.playerSide);
     this.logMessage(
@@ -717,7 +717,7 @@ export class CommandRoomController {
       return { applied: false, errors: built.validation.errors };
     }
     this.editor = nextEditor;
-    this.sim = new BattleSimulation(built.scenario, false);
+    this.sim = BattleSimulation.forV4(built.scenario, false);
     this.orders = [];
     this.inputTape = [];
     this.lifecycle = 'idle';

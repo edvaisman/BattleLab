@@ -83,7 +83,7 @@ export function runLiveMatch(req: D90MatchRequest): D90MatchResult {
   const budgetMs = req.decisionBudgetMs ?? 0.5;
 
   const scenario = buildLiveScenario(req.theater, req.seed);
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
 
   const profiles = [
     getD90CommanderProfile(req.seat0),

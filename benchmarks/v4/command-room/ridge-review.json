@@ -1,0 +1,622 @@
+[
+  {
+    "reference": true,
+    "seed": 231500001,
+    "learned": 0,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        74,
+        0
+      ],
+      "losses": [
+        222,
+        190
+      ],
+      "digest": "55846265439ac3f8",
+      "result": "win"
+    },
+    "final": {
+      "tick": 6116,
+      "controlTicks": [
+        167,
+        2400
+      ],
+      "losses": [
+        1000,
+        735
+      ],
+      "digest": "c5cb284a681163bc",
+      "result": "loss"
+    }
+  },
+  {
+    "reference": true,
+    "seed": 231500001,
+    "learned": 1,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        20,
+        409
+      ],
+      "losses": [
+        222,
+        229
+      ],
+      "digest": "689c21ab8682c82d",
+      "result": "win"
+    },
+    "final": {
+      "tick": 5208,
+      "controlTicks": [
+        20,
+        2400
+      ],
+      "losses": [
+        916,
+        708
+      ],
+      "digest": "83c1289ade1c463d",
+      "result": "win"
+    }
+  },
+  {
+    "reference": true,
+    "seed": 231500002,
+    "learned": 0,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        64,
+        0
+      ],
+      "losses": [
+        214,
+        202
+      ],
+      "digest": "f767bb88908af29a",
+      "result": "win"
+    },
+    "final": {
+      "tick": 7457,
+      "controlTicks": [
+        2400,
+        2331
+      ],
+      "losses": [
+        927,
+        1094
+      ],
+      "digest": "5bf3b1c0ecff63a6",
+      "result": "win"
+    }
+  },
+  {
+    "reference": true,
+    "seed": 231500002,
+    "learned": 1,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        0,
+        111
+      ],
+      "losses": [
+        230,
+        227
+      ],
+      "digest": "7819e0f8adbbe00e",
+      "result": "win"
+    },
+    "final": {
+      "tick": 5992,
+      "controlTicks": [
+        2400,
+        881
+      ],
+      "losses": [
+        856,
+        1082
+      ],
+      "digest": "15c43dac48fa209b",
+      "result": "loss"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426101,
+    "learned": 0,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        460,
+        0
+      ],
+      "losses": [
+        219,
+        208
+      ],
+      "digest": "abd8be9d35e0c355",
+      "result": "win"
+    },
+    "final": {
+      "tick": 4927,
+      "controlTicks": [
+        665,
+        2400
+      ],
+      "losses": [
+        875,
+        687
+      ],
+      "digest": "d15e2c9799f7680b",
+      "result": "loss"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426101,
+    "learned": 1,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        0,
+        148
+      ],
+      "losses": [
+        234,
+        187
+      ],
+      "digest": "6a5737ebcab4e719",
+      "result": "win"
+    },
+    "final": {
+      "tick": 8400,
+      "controlTicks": [
+        1222,
+        2326
+      ],
+      "losses": [
+        1024,
+        979
+      ],
+      "digest": "24575a410b9d0344",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426102,
+    "learned": 0,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        199,
+        0
+      ],
+      "losses": [
+        216,
+        242
+      ],
+      "digest": "938d990e3764ad3d",
+      "result": "win"
+    },
+    "final": {
+      "tick": 4727,
+      "controlTicks": [
+        2400,
+        0
+      ],
+      "losses": [
+        676,
+        885
+      ],
+      "digest": "83592e7b36366efe",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426102,
+    "learned": 1,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        24,
+        77
+      ],
+      "losses": [
+        204,
+        211
+      ],
+      "digest": "8c14fc1654c45131",
+      "result": "win"
+    },
+    "final": {
+      "tick": 5779,
+      "controlTicks": [
+        42,
+        2400
+      ],
+      "losses": [
+        973,
+        699
+      ],
+      "digest": "d6b170dffedfd633",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426103,
+    "learned": 0,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        188,
+        0
+      ],
+      "losses": [
+        188,
+        189
+      ],
+      "digest": "49babbfdbe7109b5",
+      "result": "win"
+    },
+    "final": {
+      "tick": 6162,
+      "controlTicks": [
+        2400,
+        748
+      ],
+      "losses": [
+        800,
+        980
+      ],
+      "digest": "f32d6c6a7e62f99f",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426103,
+    "learned": 1,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        0,
+        584
+      ],
+      "losses": [
+        237,
+        234
+      ],
+      "digest": "25c68738b971c6b5",
+      "result": "win"
+    },
+    "final": {
+      "tick": 4004,
+      "controlTicks": [
+        0,
+        2400
+      ],
+      "losses": [
+        776,
+        574
+      ],
+      "digest": "5e27e516f425f97a",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426104,
+    "learned": 0,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        487,
+        0
+      ],
+      "losses": [
+        197,
+        223
+      ],
+      "digest": "0a53bbc6edd2bedc",
+      "result": "win"
+    },
+    "final": {
+      "tick": 3567,
+      "controlTicks": [
+        2400,
+        0
+      ],
+      "losses": [
+        553,
+        717
+      ],
+      "digest": "4714b301c1fb1df0",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426104,
+    "learned": 1,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        0,
+        350
+      ],
+      "losses": [
+        189,
+        194
+      ],
+      "digest": "48835b23830737e0",
+      "result": "win"
+    },
+    "final": {
+      "tick": 3650,
+      "controlTicks": [
+        0,
+        2400
+      ],
+      "losses": [
+        636,
+        546
+      ],
+      "digest": "c00e8fc66f231621",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426105,
+    "learned": 0,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        0,
+        0
+      ],
+      "losses": [
+        200,
+        222
+      ],
+      "digest": "eb89e25a80cedae4",
+      "result": "draw"
+    },
+    "final": {
+      "tick": 7126,
+      "controlTicks": [
+        1874,
+        2400
+      ],
+      "losses": [
+        1075,
+        960
+      ],
+      "digest": "bee98b372101280e",
+      "result": "loss"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426105,
+    "learned": 1,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        0,
+        0
+      ],
+      "losses": [
+        176,
+        230
+      ],
+      "digest": "ef9a67cb6841c43a",
+      "result": "draw"
+    },
+    "final": {
+      "tick": 4456,
+      "controlTicks": [
+        0,
+        2400
+      ],
+      "losses": [
+        765,
+        618
+      ],
+      "digest": "7abbfb063aaf13b6",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426106,
+    "learned": 0,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        383,
+        0
+      ],
+      "losses": [
+        223,
+        222
+      ],
+      "digest": "3c0eaa1f665ba819",
+      "result": "win"
+    },
+    "final": {
+      "tick": 4017,
+      "controlTicks": [
+        2400,
+        0
+      ],
+      "losses": [
+        589,
+        758
+      ],
+      "digest": "857a69276824c11f",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426106,
+    "learned": 1,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        0,
+        310
+      ],
+      "losses": [
+        186,
+        200
+      ],
+      "digest": "5f136055bfbe2042",
+      "result": "win"
+    },
+    "final": {
+      "tick": 7322,
+      "controlTicks": [
+        1666,
+        2400
+      ],
+      "losses": [
+        985,
+        891
+      ],
+      "digest": "1e0b20aacb51583a",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426107,
+    "learned": 0,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        0,
+        209
+      ],
+      "losses": [
+        195,
+        197
+      ],
+      "digest": "ed2a3d7b869262eb",
+      "result": "loss"
+    },
+    "final": {
+      "tick": 6477,
+      "controlTicks": [
+        420,
+        2400
+      ],
+      "losses": [
+        1033,
+        830
+      ],
+      "digest": "400c85e85605d734",
+      "result": "loss"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426107,
+    "learned": 1,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        0,
+        126
+      ],
+      "losses": [
+        192,
+        216
+      ],
+      "digest": "3c09d4128ea5c2d1",
+      "result": "win"
+    },
+    "final": {
+      "tick": 5339,
+      "controlTicks": [
+        293,
+        2400
+      ],
+      "losses": [
+        925,
+        770
+      ],
+      "digest": "a73aa17ba722102f",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426108,
+    "learned": 0,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        19,
+        21
+      ],
+      "losses": [
+        226,
+        210
+      ],
+      "digest": "e3d2b42dbdb94b83",
+      "result": "loss"
+    },
+    "final": {
+      "tick": 6705,
+      "controlTicks": [
+        2400,
+        292
+      ],
+      "losses": [
+        888,
+        1078
+      ],
+      "digest": "6d14968fe3b59b19",
+      "result": "win"
+    }
+  },
+  {
+    "reference": false,
+    "seed": 69426108,
+    "learned": 1,
+    "short": {
+      "tick": 1600,
+      "controlTicks": [
+        0,
+        0
+      ],
+      "losses": [
+        205,
+        181
+      ],
+      "digest": "e3029b23522eb0d1",
+      "result": "draw"
+    },
+    "final": {
+      "tick": 5720,
+      "controlTicks": [
+        303,
+        2400
+      ],
+      "losses": [
+        972,
+        704
+      ],
+      "digest": "8a7ccbac8d5891f3",
+      "result": "win"
+    }
+  }
+]

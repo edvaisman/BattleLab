@@ -78,7 +78,7 @@ export function runLiveMatch(req: D88MatchRequest): D88MatchResult {
   const budgetMs = req.decisionBudgetMs ?? 0.5;
 
   const scenario = buildLiveScenario(req.theater, req.seed);
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
 
   const profiles = [
     getD88CommanderProfile(req.seat0),

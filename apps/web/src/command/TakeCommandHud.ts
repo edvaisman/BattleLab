@@ -1,5 +1,5 @@
 import { chainLabel, sectorName, planSummary } from './commandTree.js';
-import { fieldRequest, isFieldRequest, CROSSINGS, COVER_ROUTE, isCoverOrder, isCrossingOrder, PLAZA_ORDERS, SUPPLY_ORDERS, SUPPLY_POSTS, type Directive, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { REINFORCE_ORDERS, isReinforcement, fieldRequest, isFieldRequest, CROSSINGS, COVER_ROUTE, isCoverOrder, isCrossingOrder, PLAZA_ORDERS, SUPPLY_ORDERS, SUPPLY_POSTS, type Directive, type ScenarioV1 } from '@battlelab/scenario-schema';
 import type { BattleSimulation } from '@battlelab/simulation-core';
 import type { BatchMember, CommandNotice } from '../playback.js';
 import type { ContinuityUiState } from '../continuity/index.js';
@@ -33,6 +33,7 @@ const modes: PlayControlMode[] = ['watch', 'play-0', 'play-1'];
 const sideMode = (side?: number | null) => modes[side == null ? 0 : side + 1];
 const orderName = (code: Directive, town: boolean) => {
   if (code in labels) return labels[code as keyof typeof labels];
+  if (isReinforcement(code)) return 'On losses · ' + SUPPLY_POSTS[REINFORCE_ORDERS.indexOf(code)].name;
   if (isFieldRequest(code)) return 'Commander · ' + fieldRequest[code].label;
   if (isCoverOrder(code)) return 'After cover · ' + CROSSINGS[COVER_ROUTE[code]].label;
   if (isCrossingOrder(code)) return 'Cross via ' + CROSSINGS[code].label;
@@ -369,7 +370,9 @@ export class TakeCommandHud {
         : eligible.length === 1
           ? eligible[0].groupName + ' · ' + eligible[0].reason
           : eligible.length + ' selected · ' + eligible.map((r) => r.groupName).join(', ');
-    text('preview', isFieldRequest(order) && eligible.length ?
+    text('preview', isReinforcement(order) && eligible.length ?
+      'Stay under command until another group defending this post has lost 20%. Then move there once under your orders. Hand back to cancel. ' + info :
+      isFieldRequest(order) && eligible.length ?
       'One review only. The commander may decline. ' + info : info);
   }
 

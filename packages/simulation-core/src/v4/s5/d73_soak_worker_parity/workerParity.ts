@@ -31,12 +31,12 @@ export function runD73WorkerParity(options: D73WorkerParityOptions): D73WorkerPa
   const scenario = makeD73TheaterScenario(options.theater, options.agents, options.seed);
 
   // Direct in-process reference simulation
-  const direct = new BattleSimulation(scenario, false);
+  const direct = BattleSimulation.forV4(scenario, false);
 
   // Worker-side simulation initialized via structuredClone(cmd)
   const initCmd: WorkerCmd = structuredClone({ type: 'init', scenario });
   if (initCmd.type !== 'init') throw new Error('Unexpected init command type');
-  let worker = new BattleSimulation(initCmd.scenario, false);
+  let worker = BattleSimulation.forV4(initCmd.scenario, false);
 
   const recyclePool: ArrayBuffer[] = [];
   const inFlightQueue: D73WorkerFrame[] = [];
@@ -158,7 +158,7 @@ export function runD73WorkerParity(options: D73WorkerParityOptions): D73WorkerPa
         resume: clonedSnap,
       });
       if (reinitCmd.type === 'init' && reinitCmd.resume) {
-        const restored = new BattleSimulation(reinitCmd.scenario, false);
+        const restored = BattleSimulation.forV4(reinitCmd.scenario, false);
         restored.restoreSnapshot(reinitCmd.resume);
         checkpointRestoreDigestMatch =
           restored.getStateDigest() === direct.getStateDigest() &&

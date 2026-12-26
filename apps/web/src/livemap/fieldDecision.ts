@@ -2,9 +2,10 @@ import { fieldRequest } from '@battlelab/scenario-schema';
 import { controlPoints, type BattleSimulation } from '@battlelab/simulation-core';
 import type { Driver } from '../driver.js';
 import { commandTime, describeReply } from '../command/fieldReply.js';
-import { isDirect, decision, type DecisionId, type DirectId } from './fieldGames.js';
+import { comparePosts } from './postControl.js';
+import { isDirect, isHelp, decision, type DecisionId, type DirectId } from './fieldGames.js';
 import { directStep, directStop, directResult } from './directStep.js';
-import { fieldStep } from './fieldStep.js';
+import { fieldStep, orchardStatus } from './fieldStep.js';
 
 const slots = ['order-a', 'order-b', 'order-c'];
 const el = (id: string) => document.getElementById('decision-' + id)!;
@@ -21,12 +22,14 @@ export class FieldDecision {
   private sending = false;
   private message = '';
   private runs = new Map<string, string>();
+  private posts = new Map<string, Uint8Array>();
   constructor(
     private driver: Driver,
     private playing: () => boolean,
     private play: () => void,
     private lens: () => 0 | 1 | null,
     private start: (key: DecisionId) => void,
+    private focus: (groupId: string) => void,
   ) {
     button('run').onclick = () => this.play();
     button('keep').onclick = () => {
@@ -98,13 +101,15 @@ export class FieldDecision {
     this.sending = true;
     this.message = 'Sending…';
     this.update(this.battle);
+    if (isHelp(this.key)) this.focus(group);
     this.driver.action({ type: 'orders', members: [{ groupId: group, receiptId: FIELD_RECEIPT }], order });
   }
   private showDirect(world: BattleSimulation, key: DirectId) {
-    const step = directStep(world, key);
+    const step = directStep(world, key, this.driver.metrics?.callCounts);
     const choosing = step.choosing && !this.playing();
     set('title', decision(key).name + ' · ' + commandTime(step.time));
     set('question', step.question);
+    set('run', 'Play to the decision');
     button('run').hidden = !step.early || this.playing();
     button('issue').hidden = true;
     button('keep').hidden = !choosing;
@@ -134,7 +139,10 @@ export class FieldDecision {
     set('reply', this.message || blocked || step.advice);
   }
   activate(key: DecisionId, world: BattleSimulation) {
-    if (this.key !== key) this.runs.clear();
+    if (this.key !== key) {
+      this.runs.clear();
+      this.posts.clear();
+    }
     this.battle = world;
     this.key = key;
     this.message = '';
@@ -163,6 +171,7 @@ export class FieldDecision {
     el('panel').hidden = watchOpponent;
     if (watchOpponent) {
       set('reply', '');
+      set('question', '');
       return;
     }
     if (isDirect(this.key)) return this.showDirect(world, this.key);
@@ -177,29 +186,42 @@ export class FieldDecision {
     set('title', name + ' · ' + commandTime(due));
     set(
       'question',
-      second?.status === 'accepted'
-        ? 'Watch the archers and the center post.'
-        : repeated
-          ? 'The commander has a new request for cover.'
-          : again
-            ? 'Ask again for the next review or leave the choice to the commander?'
-            : first?.status === 'refused'
-              ? 'You left the next decision to the commander.'
-              : question,
+      orchardStatus(world, this.key) ??
+        (second?.status === 'accepted'
+          ? 'Watch the archers and the center post.'
+          : repeated
+            ? 'The commander has a new request for cover.'
+            : again
+              ? 'Ask again for the next review or leave the choice to the commander?'
+              : first?.status === 'refused'
+                ? 'You left the next decision to the commander.'
+                : question),
     );
-    button('run').hidden = !early || this.playing();
+    const resume = plan.id === 'neon_long_orchard_wooded' && sent && !first && !this.sending;
+    button('run').hidden = (!early && !resume) || this.playing();
     button('issue').hidden = button('keep').hidden = !choosing;
     button('issue').disabled = this.sending || !!reason || this.driver.seeking;
     button('keep').disabled = this.sending || this.driver.seeking;
-    set('run', 'Play to the decision');
+    set('run', resume ? 'Resume' : 'Play to the decision');
     set('issue', again ? 'Ask again' : 'revisit' in plan ? 'Ask for cover' : fieldRequest[request].label);
     set('keep', again ? 'Leave it to them' : 'Let them decide');
     let guide: string;
-    if (early) guide = 'The battle will pause just before the review.';
+    const orchard = plan.id === 'neon_long_orchard_wooded';
+    if (early)
+      guide = orchard
+        ? '40 against 40. Watch Visitor 3. You get one request at 0:21.'
+        : 'The battle will pause just before the review.';
     else if (choosing && (this.message || reason)) guide = this.message || reason!;
     else if ((repeated && !second) || (sent && !first))
       guide = this.playing() ? 'Waiting for the commander.' : 'Request queued. Resume to see the reply.';
-    else if (reply) guide = describeReply(world, 0, reply);
+    else if (
+      orchard &&
+      reply?.status === 'accepted' &&
+      (reply.normal === 'near' || reply.normal === 'spread')
+    ) {
+      const intended = reply.normal === 'near' ? 'hold the near edge' : 'widen the line';
+      guide = 'Accepted for this review. The commander’s own choice was to ' + intended + '.';
+    } else if (reply) guide = describeReply(world, 0, reply);
     else if (canAsk) guide = 'Give the commander one instruction or leave the choice to them.';
     else guide = 'You left the decision to the commander.';
     set('reply', guide);
@@ -207,7 +229,7 @@ export class FieldDecision {
   finish(world: BattleSimulation) {
     if (!this.key || this.battle !== world) return;
     if (isDirect(this.key)) {
-      const { title, remaining } = directResult(world, this.key);
+      const { title, remaining } = directResult(world, this.key, this.driver.metrics?.callCounts);
       this.finishRun(world, title, remaining);
       return;
     }
@@ -219,6 +241,20 @@ export class FieldDecision {
     else if (orders.length === 1 && first?.status === 'refused') name = 'Declined once';
     else if (orders.length === 2 && first?.status === 'refused' && second?.status === 'accepted')
       name = 'Asked again';
+    if (plan.id === 'neon_long_orchard_wooded') {
+      const army = world.formations.filter((f) => f.armyId === 0);
+      const alive = army.reduce((n, f) => n + f.aliveCount, 0);
+      const count = army.reduce((n, f) => n + f.initialCount, 0);
+      const result = world.winnerArmyId === 0 ? 'Won' : world.winnerArmyId === 1 ? 'Lost' : 'Draw';
+      const why =
+        world.mission!.current.score.reason === 'alone'
+          ? world.winnerArmyId === 0
+            ? ' · Objective secured'
+            : ' · Objective lost'
+          : '';
+      this.finishRun(world, name, result + ' · ' + alive + ' of ' + count + ' left' + why);
+      return;
+    }
     this.finishRun(
       world,
       name,
@@ -228,7 +264,15 @@ export class FieldDecision {
   private finishRun(world: BattleSimulation, name: string, remaining: string) {
     const score = controlPoints(world.mission!.current.score.controlTicks!).join('–');
     this.runs.set(name, score + '\n' + remaining);
-    set('results', [...this.runs].map(([name, score]) => name + ' · ' + score).join('\n\n'));
+    const lines = [...this.runs].map(([name, score]) => name + ' · ' + score);
+    if (this.key && isHelp(this.key)) {
+      const observed = this.driver.metrics?.postControl;
+      if (observed?.length === world.tick) this.posts.set(name, observed);
+      else this.posts.delete(name);
+      const change = comparePosts(this.posts);
+      if (change) lines.push(change);
+    }
+    set('results', lines.join('\n\n'));
     el('results').hidden = false;
     button('retry').hidden = false;
   }

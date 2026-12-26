@@ -134,7 +134,7 @@ function buildD62StyleOpenPlainsScenario(seed: number, totalAgents: number): Sce
 
 function runZeroViolationSoak(seed: number, agents: number, ticks: number) {
   const scenario = buildD62StyleOpenPlainsScenario(seed, agents);
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
   let violations = 0;
   let allFinite = true;
   let outOfBoundsAgents = 0;
@@ -174,7 +174,7 @@ function runZeroViolationSoak(seed: number, agents: number, ticks: number) {
   }
 
   // Determinism re-run
-  const sim2 = new BattleSimulation(buildD62StyleOpenPlainsScenario(seed, agents), false);
+  const sim2 = BattleSimulation.forV4(buildD62StyleOpenPlainsScenario(seed, agents), false);
   for (let t = 1; t <= ticks; t++) {
     sim2.step(1 / 20, false);
   }

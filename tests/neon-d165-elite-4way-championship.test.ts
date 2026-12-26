@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { archivedReport } from '../tools/v4-d192/archive.js';
 import { describe, expect, it } from 'vitest';
 import {
   computeD165ClusterBootstrap,
@@ -88,13 +87,8 @@ describe('BattleLab D165 — 12-Seed 4-Commander Elite Championship', () => {
     });
   });
 
-  const d165ReportPath = resolve('evidence/d165-elite-championship-report.json');
-  it.skipIf(!existsSync(d165ReportPath))(
-    'validates the full archived D165 report JSON, bootstrap determinism, and 60-seed pool',
-    () => {
-      const reportPath = d165ReportPath;
-      expect(existsSync(reportPath)).toBe(true);
-      const report = JSON.parse(readFileSync(reportPath, 'utf8')) as D165EliteChampionshipReport;
+  it('validates the full archived D165 report JSON, bootstrap determinism, and 60-seed pool', () => {
+    const report = archivedReport<D165EliteChampionshipReport>('d165-elite-championship-report.json');
 
     expect(report.delivery).toBe('D165');
     expect(report.symmetricExecution).toBe(true);

@@ -301,7 +301,7 @@ export function runClosedLoopEpisode(
   ticks = 400,
 ): D72EpisodeMetrics {
   const split = classifyD72Seed(seed);
-  const sim = new BattleSimulation(buildTheaterScenario(theater, seed), false);
+  const sim = BattleSimulation.forV4(buildTheaterScenario(theater, seed), false);
   const useMlp = mode === 'mlp_refusal' || mode === 'combined';
   const useForesight = mode === 'adaptive_foresight' || mode === 'combined';
 
@@ -500,8 +500,8 @@ export function verifyD72Parity(): D72ParityCheck {
   const stateHash = simV3.getStateHash();
 
   // Disabled-flag parity check: two fresh V3 default runs on D72 seed 140,000,001 must match bit-exact
-  const simA = new BattleSimulation(contestedRidge(140_000_001), false);
-  const simB = new BattleSimulation(contestedRidge(140_000_001), false);
+  const simA = BattleSimulation.forV4(contestedRidge(140_000_001), false);
+  const simB = BattleSimulation.forV4(contestedRidge(140_000_001), false);
   for (let t = 0; t < 200; t++) {
     simA.step(FIXED_DT, false);
     simB.step(FIXED_DT, false);

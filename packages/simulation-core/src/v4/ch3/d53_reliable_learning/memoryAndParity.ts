@@ -121,7 +121,7 @@ export function verifyRecurrentMemoryRecovery(
   const scenario = baseScenario ?? makeScenarioForSeed(seed, mode);
   const policy = policyFor(mode);
 
-  const world = new BattleSimulation(scenario, false);
+  const world = BattleSimulation.forV4(scenario, false);
   while (world.tick < 20) world.step();
   const reviewTickBefore = world.tick;
 
@@ -267,7 +267,7 @@ export function verifyObservationParity(
   const scenario = baseScenario ?? makeScenarioForSeed(seed, mode);
   const policy = policyFor(mode);
 
-  const world = new BattleSimulation(scenario, false);
+  const world = BattleSimulation.forV4(scenario, false);
   while (world.tick < 20) world.step();
 
   // Training path: direct in-memory view & board

@@ -341,7 +341,7 @@ export function runD79ClosedLoopEpisode(
   ticks = 400,
 ): D79EpisodeMetrics {
   const split = classifyD79Seed(seed);
-  const sim = new BattleSimulation(buildTheaterScenario(theater, seed), false);
+  const sim = BattleSimulation.forV4(buildTheaterScenario(theater, seed), false);
   const useMlp = mode === 'mlp_refusal' || mode === 'combined_v2';
   const useForesightV1 = mode === 'adaptive_foresight_v1';
   const useForesightV2 = mode === 'adaptive_foresight_v2' || mode === 'combined_v2';
@@ -610,8 +610,8 @@ export function verifyD79Parity(): D79ParityCheck {
   const digest = simV3.getStateDigest();
   const stateHash = simV3.getStateHash();
 
-  const simA = new BattleSimulation(contestedRidge(147_000_001), false);
-  const simB = new BattleSimulation(contestedRidge(147_000_001), false);
+  const simA = BattleSimulation.forV4(contestedRidge(147_000_001), false);
+  const simB = BattleSimulation.forV4(contestedRidge(147_000_001), false);
   for (let t = 0; t < 200; t++) {
     simA.step(FIXED_DT, false);
     simB.step(FIXED_DT, false);

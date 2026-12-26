@@ -4,6 +4,7 @@ import {
   isNeonTeam,
   neonTeamLabels,
   NEON_MODES,
+  SELF_PLAY,
   MIXED_MODES,
   isMixed,
   PROFILE_MODES,
@@ -30,7 +31,7 @@ export function addProfiles(select: HTMLSelectElement, compact = false) {
   trial.append(trained);
   const neon = document.createElement('optgroup');
   neon.label = 'Neon experiments · reports only';
-  for (const mode of NEON_MODES) {
+  for (const mode of [...NEON_MODES, SELF_PLAY] as const) {
     const option = new Option(neonTeamLabels[mode], mode);
     option.title = preferenceHint(mode);
     neon.append(option);
@@ -62,6 +63,8 @@ export function aliasLabel(mode: string) {
 }
 
 export function preferenceHint(mode: string) {
+  if (mode === SELF_PLAY)
+    return 'Experimental General and field commanders. Trained in live battles against themselves and other teams. 45,830 parameters, with a separate memory for each officer. Uses field rules v8.';
   if (isMixed(mode)) {
     const general = mode === 'mix-pair-113-v1' ? 'The original trained General' : 'The Neon 113K General';
     const field = mode === 'mix-pair-113-v1' ? 'Neon 113K commanders' : 'the original trained commanders';

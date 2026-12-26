@@ -268,7 +268,7 @@ describe('BattleLab D98 — Command Room v3.2 (3-Way Neural AI, Telemetry Strip 
       }
 
       const md = exportAarMarkdown(st.aar, { replayFrameCount: st.replay.frameCount, heatmap: st.heatmap });
-      expect(md).toContain('Command Room v3.2');
+      expect(md).toContain('BattleLab V4 · Command Room');
       expect(md).toContain('distilled_v3');
 
       // Tampering checksum or swapping doctrine must fail verification
@@ -291,6 +291,6 @@ describe('BattleLab D98 — Command Room v3.2 (3-Way Neural AI, Telemetry Strip 
 
     const htmlPath = path.resolve(process.cwd(), 'apps/web/command-room.html');
     const html = fs.readFileSync(htmlPath, 'utf8');
-    expect(html).toContain('Command Room v3.5');
+    expect(html).toContain('<title>BattleLab · V4 Command Room</title>');
   });
 });

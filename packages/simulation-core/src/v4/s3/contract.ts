@@ -1089,7 +1089,7 @@ export class V4S3SessionAdapter {
     if (!parsed.ok || !parsed.value) {
       throw new Error(`Invalid portable scenario JSON: ${parsed.errors?.join('; ')}`);
     }
-    const sim = new BattleSimulation(parsed.value, false);
+    const sim = BattleSimulation.forV4(parsed.value, false);
     sim.resumeMission(structuredClone(snapshot));
     const adapter = new V4S3SessionAdapter(sim, {
       controlledArmyId: options.controlledArmyId,

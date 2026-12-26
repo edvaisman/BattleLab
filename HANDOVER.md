@@ -1,5 +1,39 @@
 # BattleLab handover
 
+## V4 Command Room · 26 December 2026
+
+Start with [the Ridge decision and release checks](benchmarks/v4/command-room/README.md). The private playtest route is `command-room.html?decision=ridge`. The ordinary free-play link, old field calls and previous game rules remain available. Use the V4 build with `VITE_COMMAND_DESK=1`. Keep training and evaluation separate. The small full-length Ridge comparison finished 13–3 with all three losses in the same seat. Check the reversed outcomes before changing a default opponent.
+
+## Who answers the call? · 23 December 2026
+
+[Spears or cavalry? and The second call](benchmarks/v3/neon/helpers.md) use `?fieldcall=riders` and `?fieldcall=gallop`. Play to the pause, choose who should respond and continue. Replay with the other formation, then delegate. These are the current Supply Lines profiles and ordinary player orders. Both sides have 1,500 people. No rule, weights or replay version changed.
+
+At 59.55 seconds in the first encounter, 76 of 100 riders have already crossed into the center although their own assigned post is the west. The first count after dispatch is 78. Giving the new order credit for this movement would teach a bad lesson. The field map records the actual count independently when the loss signal is issued. The replay timeline skips a movement claim on the first count even when a resumed game lacks the earlier measurement. Survivor totals cover both candidate formations and the player’s whole army. Compare at a common time as well as at victory.
+
+The earlier e097b53 build passed 1,002 of 1,003 tests in the initial run. The duplicate replay check in `neon-chain-delegation` hit its 60-second limit during concurrent browser tests. All three tests in that file passed on their own without edits. Keep [Neon and Helium's connected rescue mission](https://github.com/edvaisman/BattleLab/issues/163) on 4597e50. Their deputy should be able to decline a wasteful intervention. Test against the same friendly group under delegation before attributing costs to a new order.
+
+## One order to send help · 23 December 2026
+
+[Help at the center and The price of help](benchmarks/v3/neon/standing.md) use `?fieldcall=signal` and `?fieldcall=cost`. Give one conditional order or send the spears immediately. Replay with **Delegate**. The same transfer wins one game and loses the other. The second center gains just 0.40 seconds at a cost of 32.35 seconds of western control. A deputy choosing whom to send should first estimate which post will lose cover. The player owns that decision here. The field comparisons use existing profiles, with no model promotion.
+
+The earlier private release at `f94a43c` passed 992 tests in 202 files. An independent repeat of its 656-game run matched all seven files. Keep the rescue operation on [the combined development branch](https://github.com/edvaisman/BattleLab/issues/163) pending its connected mission and controls. No need to rebase that work for the standalone player order.
+
+## More command comparisons · 23 December 2026
+
+Private playtest 40 is live from `f94a43c`. Its 309 files include all earlier published versions. The [larger network comparisons](benchmarks/v3/neon/learning-updates.md) and [reinforcement checks](benchmarks/v3/neon/relief.md) are offline. The largest model lost its early lead on the multi-post field. A one-time transfer when the center suffered losses improved five results and cost one on 16 new assignments. Keep the loss as a test case. Both studies use the existing legal order path.
+
+## Live neural comparison · 23 December 2026
+
+The [Long Orchard](benchmarks/v3/neon/orchard.md) uses the command hierarchy, dated requests, live headquarters view and ordinary replay. Try `?fieldcall=orchard`, `?fieldcall=thicket` and `?fieldcall=grove`. The new option in both selectors is **Neon self-play**. The model is the [first of three extended rounds](tools/v4-s3-t10/README.md) and keeps its own saved identity. The earlier defaults remain. The next useful improvement is to recognize when a formation can act on an assignment. The same sweep reached movement after 13.15 seconds or 1.65 seconds, with opposite consequences.
+
+The previous published source at `327b0be` passed 979 tests in 200 files. The Build IV rescue work stays separate pending a connected demonstration on the operation branch.
+
+## Self-play and exploration · 23 December 2026
+
+Private Sites version 39 is live from `327b0be` with the [western post exercises](benchmarks/v3/neon/west.md). All 18 packaged browser flows passed. The later [self-play experiment](tools/v4-s3-t10/README.md) stays offline. The original 230 games reproduce all five files. A second 230-game run matches the probability of the exploratory actions that were actually played. The apparent extra win on the original twelve test assignments did not repeat on the 28 new assignments. View the controls with `python3 -B tools/neon/experience_report.py`.
+
+[Build IV](https://github.com/edvaisman/BattleLab/issues/163) uses [a separate working branch](https://github.com/edvaisman/BattleLab/tree/4597e50fd4ec96760b9542f9d4e8843af0b31740) for the optional operation modules. Its shell, player authority and mission outcomes still need end-to-end proof. The experimental branch is outside the published playtest.
+
 ## The western post · 23 December 2026
 
 [Start here](benchmarks/v3/neon/west.md). Enter via setup or `?fieldcall=west`. On this start giving either order alone wins and giving both loses. Also try `?fieldcall=relief`, `?fieldcall=reserve` and `?fieldcall=depot`. These are live player decisions, with fixed public objectives and normal command restrictions. The eight links and all earlier calls remain supported by the game and packager. The 12 new comparisons expose how long an assigned formation will keep fighting under a direct order. Evaluate when to offer command back before changing any default.

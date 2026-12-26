@@ -253,7 +253,7 @@ export function runD73TheaterSoak(options: D73SoakOptions): D73SoakResult {
   const memBefore = process.memoryUsage();
   let rssPeak = memBefore.rss;
 
-  const sim = new BattleSimulation(scenario, Boolean(options.recordHistory));
+  const sim = BattleSimulation.forV4(scenario, Boolean(options.recordHistory));
   const tickMs: number[] = [];
   const samples: D73MemorySample[] = [];
   const sampleViolations: string[] = [];

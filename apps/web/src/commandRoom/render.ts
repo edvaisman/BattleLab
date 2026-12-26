@@ -1,3 +1,5 @@
+import { fieldLabels, arenaNames } from './arena.js';
+import { FIELD_ORDERS, type AiDoctrine, type FieldOrder } from './types.js';
 import {
   COMMAND_ROOM_MODES,
   D145_ARENA_SEAT_BIAS,
@@ -209,7 +211,7 @@ export function escapeHtml(raw: string): string {
 export function renderModeSwitcher(state: CommandRoomState): string {
   return `<nav class="cr-mode-bar" aria-label="Command Room mode switcher">
     ${COMMAND_ROOM_MODES.map((m) => {
-      const active = state.mode === m.id;
+      const active = !state.symmetricArenaMode && state.mode === m.id;
       return `<button type="button" class="cr-btn cr-mode-btn${active ? ' is-active' : ''}" data-action="switch-mode" data-mode="${m.id}" aria-pressed="${active ? 'true' : 'false'}" title="${escapeHtml(m.summary)}">
         <span class="cr-mode-full">${escapeHtml(m.label)}</span>
         <span class="cr-mode-short">${escapeHtml(m.shortLabel)}</span>
@@ -244,9 +246,9 @@ export function renderRescueHud(state: CommandRoomState): string {
       : r.bridgeState === 'damaged' || r.bridgeState === 'threatened'
         ? 'is-warn'
         : 'is-friendly';
-  return `<section class="cr-panel cr-mode-hud" aria-label="Bridge Rescue HUD" id="cr-rescue-hud">
+  return `<section class="cr-panel cr-mode-hud" aria-label="Bridge Rescue HUD" data-scenario="no_one_left_behind_300" id="cr-rescue-hud">
     <div class="cr-panel-head">
-      <h2>Bridge Rescue · no_one_left_behind_300</h2>
+      <h2>Bridge Rescue · Convoy drill</h2>
       <span class="cr-pill ${bridgeClass}">Bridge: ${escapeHtml(r.bridgeState.toUpperCase())} (${r.bridgeIntegrityPct}%)</span>
     </div>
     <div class="cr-kpi-row">
@@ -272,7 +274,7 @@ export function renderRescueHud(state: CommandRoomState): string {
       <button type="button" class="cr-btn cr-primary" data-action="rescue-reroute"${r.alternateRoute === 'east_ford' ? ' disabled' : ''}>
         ${r.alternateRoute === 'east_ford' ? 'East Ford Active' : 'Reroute to East Ford'}
       </button>
-      <span class="cr-pill">Deadline tick ${r.extractionDeadlineTick}</span>
+      <span class="cr-pill">Deadline ${r.extractionDeadlineTick / 20}s</span>
     </div>
   </section>`;
 }
@@ -1074,10 +1076,10 @@ export function renderAarModal(state: CommandRoomState, aarExportDraft = ''): st
       <p class="cr-muted">${escapeHtml(aar.modeSummary)}</p>
       ${renderRefusalBadges(state, 6)}
       <table class="cr-table">
-        <thead><tr><th>Side</th><th>Alive</th><th>Casualties</th><th>Morale</th><th>Cohesion</th></tr></thead>
+        <thead><tr><th>Side</th><th>On field</th><th>Withdrawn</th><th>Casualties</th><th>Morale</th><th>Cohesion</th></tr></thead>
         <tbody>
-          <tr><td>Own (Side ${own.side})</td><td>${own.alive}/${own.initial}</td><td>${own.casualties}</td><td>${own.avgMorale}</td><td>${own.avgCohesion}</td></tr>
-          <tr><td>Opp (Side ${opp.side})</td><td>${opp.alive}/${opp.initial}</td><td>${opp.casualties}</td><td>${opp.avgMorale}</td><td>${opp.avgCohesion}</td></tr>
+          <tr><td>Own (Side ${own.side})</td><td>${own.alive}/${own.initial}</td><td>${own.withdrawn}</td><td>${own.casualties}</td><td>${own.avgMorale}</td><td>${own.avgCohesion}</td></tr>
+          <tr><td>Opp (Side ${opp.side})</td><td>${opp.alive}/${opp.initial}</td><td>${opp.withdrawn}</td><td>${opp.casualties}</td><td>${opp.avgMorale}</td><td>${opp.avgCohesion}</td></tr>
         </tbody>
       </table>
       <p class="cr-muted">Tick ${aar.elapsedTicks} (${aar.elapsedSeconds.toFixed(1)}s) · Decisions: ${aar.decisionsIssued} · Spectator used: ${aar.spectatorUsed ? 'Yes' : 'No'} · Replay Frames: ${state.replay.frameCount} · Hash: <code>${escapeHtml(aar.stateHash)}</code></p>
@@ -1126,7 +1128,7 @@ export function renderChallengeDrawer(state: CommandRoomState, challengeText = '
         <h2 id="cr-challenge-title">Shareable Challenge (v2)</h2>
         <button type="button" class="cr-btn cr-close-btn" data-action="close-challenge" aria-label="Close challenge">×</button>
       </div>
-      <p class="cr-muted">Copy/paste deterministic v2 challenge JSON across all 4 modes (verified D71–D190 Command Room seed namespaces, FNV-1a verified).</p>
+      <p class="cr-muted">Challenge codes share an opening position. Use a checkpoint to resume a battle in progress.</p>
       <label class="cr-label" for="cr-challenge-io">Challenge Code</label>
       <textarea id="cr-challenge-io" class="cr-textarea" rows="5" spellcheck="false">${escapeHtml(challengeText)}</textarea>
       <div class="cr-modal-actions">
@@ -1138,6 +1140,101 @@ export function renderChallengeDrawer(state: CommandRoomState, challengeText = '
   </div>`;
 }
 
+const opponentName: Record<AiDoctrine, string> = {
+  theater_meta_router_v4: 'V4 · Map specialist',
+  scripted: 'Local commanders',
+  attention_v2: 'Attention II',
+  attention_memory_v3: 'Attention III',
+  neural_nemesis: 'Nemesis',
+  distilled_v3: 'Distilled III',
+  theater_meta_router_v1: 'Map specialist I',
+  theater_meta_router_v2: 'Map specialist II',
+  theater_meta_router_v3_hybrid: 'Map specialist III',
+};
+
+export function deskTime(seconds: number): string {
+  return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' +
+    String(Math.floor(seconds % 60)).padStart(2, '0');
+}
+
+function guidance(state: CommandRoomState): string {
+  if (!state.symmetricArenaMode) return ({
+    standard: 'Issue a plan or place a destination on the map. Your commanders act between orders.',
+    rescue: 'A timed convoy drill. Escort five groups and react to the courier before the deadline.',
+    campaign: 'Campaign exercise. Resolve each day to carry supplies, losses and territory into the next decision.',
+    puzzle: 'Choose a move, then reveal how it did in the recorded battle.',
+  })[state.mode];
+  if (state.symmetricArenaId === 'v4_true_symmetric_supply') return 'Reach 460 points. Hold your depot and a forward post for a 50% bonus.';
+  return state.symmetricArenaId === 'v4_true_symmetric_crossing'
+    ? 'Control the bridge for 120 seconds in total. Both banks have access to two fords.'
+    : 'Control the ridge for 120 seconds in total. Time already earned stays yours.';
+}
+
+export function scoreStrip(state: CommandRoomState): string {
+  const { field, tick, simTime } = state.snapshot;
+  const clock = `<time class="desk-time" data-tick="${tick}" title="Battle time">${deskTime(simTime)}</time>`;
+  if (!field) return `${clock} <span>${state.replay.scrubbing ? 'Replay' : 'Battle time'} · Tick ${tick}</span>`;
+  const measure = field.phase === undefined ? 's' : ' pts';
+  const count = (side: number) => field.score[side].toFixed(1) + measure;
+  const actor = state.activeSide, opponent = 1 - actor;
+  const bar = (side: number) => `<i><b style="width:${Math.min(100, 100 * field.score[side] / field.target)}%"></b></i>`;
+  return `<div class="score-team"><span>You</span><strong>${count(actor)}</strong>${bar(actor)}</div>
+    <div class="score-center">${clock}<small>of ${deskTime(field.limit)}</small></div>
+    <div class="score-team opposing"><strong>${count(opponent)}</strong><span>Rival</span>${bar(opponent)}</div>`;
+}
+
+function fieldOrderButton(order: FieldOrder, group: number | null, disabled: boolean, active = false): string {
+  return `<button type="button" class="cr-btn order-btn${active ? ' is-active' : ''}" data-action="field-order"
+    data-order="${order}" data-group="${group ?? 'army'}"${disabled ? ' disabled' : ''}>${fieldLabels[order]}</button>`;
+}
+
+export function orderPanel(state: CommandRoomState): string {
+  const selected = state.snapshot.units.find(u => u.index === state.selectedUnitIndex);
+  const enemy = selected && selected.side !== state.activeSide;
+  const missing = state.selectedUnitIndex !== null && !selected;
+  const group = selected?.index ?? null;
+  const busy = state.aar.outcome !== 'ongoing' || state.replay.scrubbing;
+  const header = `<div class="desk-overline">Orders ${group !== null || missing ? '<button class="desk-text-button" data-action="clear-selection">Select whole army</button>' : ''}</div>`;
+  if (enemy) return header + renderSelectedUnit(state);
+  if (missing) return header + '<p>Formation out of view. Select the army or another formation.</p>';
+  const name = selected ? selected.name.replace(/^(Vermilion|Indigo) /, '') : 'Whole army';
+  const lock = selected?.waitingOrder ?? selected?.fieldOrder;
+  const count = state.aar.sides[state.activeSide];
+  const us = state.snapshot.units.filter(u => u.side === state.activeSide);
+  const descriptor = selected
+    ? `${selected.alive} on field · ${selected.routing} routing · ${selected.inReserve ? 'Reserve' : 'Deployed'}`
+    : `${state.replay.scrubbing ? us.reduce((n, u) => n + u.alive, 0) : count.alive} on field · ${us.filter(u => u.inReserve).length} in reserve`;
+  return `${header}
+    <div class="desk-unit-name">${escapeHtml(name)}</div>
+    <div class="desk-strength">${descriptor}</div>
+    <div class="desk-orders">${(['join', 'hold', 'return', 'release'] as const)
+      .map(o => fieldOrderButton(o, group, busy, lock === o)).join('')}</div>
+    ${state.symmetricArenaId === 'v4_true_symmetric_supply' ?
+    `<div class="desk-posts" aria-label="Send to a post">${FIELD_ORDERS.slice(4).map(o => fieldOrderButton(o, group, busy, lock === o)).join('')}</div>` : ''}
+    <p class="desk-hint">${state.replay.scrubbing ? 'Return to Live to issue orders.' : selected
+     ? 'Orders apply to this formation. Delegate returns control to its commander.'
+     : 'Tap a formation on the map or in the list to give it a separate order.'}</p>`;
+}
+
+export function formationRows(state: CommandRoomState): string {
+  return state.snapshot.units.filter(u => u.side === state.activeSide).map(u => {
+    const order = u.waitingOrder ?? u.fieldOrder;
+    const current = order && FIELD_ORDERS.includes(order as FieldOrder) ? fieldLabels[order as FieldOrder] :
+      u.routing > u.alive / 2 ? 'Routing' : u.inReserve ? 'Reserve' : 'Auto';
+    return `<button type="button" class="desk-row" data-action="select-group" data-group="${u.index}" aria-pressed="${state.selectedUnitIndex === u.index}">
+      <span class="desk-num">${String(u.index % 10 + 1).padStart(2, '0')}</span>
+      <span>${escapeHtml(u.name.replace(/^(Vermilion|Indigo) /, ''))}</span>
+      <span class="desk-current">${u.waitingOrder ? '→ ' : ''}${current}</span>
+      <b>${u.alive}</b></button>`;
+  }).join('');
+}
+
+export function mapLegend(state: CommandRoomState): string {
+  const units = state.snapshot.units;
+  const enemy = units.filter(u => u.side !== state.activeSide && !u.isGhost).length;
+  const known = units.filter(u => u.isGhost).length;
+  return `<span><i></i>Your army</span><span><i></i>${enemy} enemy formations in view</span>${known ? `<span>${known} last seen</span>` : ''}`;
+}
 export function renderCommandRoomMarkup(
   state: CommandRoomState,
   challengeText = '',
@@ -1145,90 +1242,103 @@ export function renderCommandRoomMarkup(
   aarExportDraft = '',
   checkpointDraft = '',
 ): string {
-  const friendlyVisible = state.snapshot.units.filter((u) => u.side === state.activeSide).length;
-  const enemyVisible = state.snapshot.units.filter((u) => u.side !== state.activeSide && !u.isGhost).length;
-  const ghosts = state.snapshot.units.filter((u) => u.isGhost).length;
-
-  return `<header class="cr-header">
-    <div class="cr-brand">
-      <span class="cr-kicker">BattleLab · Command Room v3.16 · Post-Command Room v3.15 / Command Room v3.14 / Command Room v3.13 / Command Room v3.12 / Command Room v3.11 / Command Room v3.10 / Command Room v3.9 / Command Room v3.8 / Command Room v3.7 / Command Room v3.6 / Command Room v3.5 / Command Room v3.4 / Command Room v3.3 / Command Room v3.2 / Command Room v3.1 Hardened</span>
-      <h1>D190 Command Room v3.16 · D188 Full 3-Arena 10,000-Soldier Marathon Triad &amp; D184/D180/D174/D176 Telemetry</h1>
-    </div>
-    <div class="cr-header-meta">
-      <span class="cr-pill">Seed ${state.seed} (${state.partition})</span>
-      <span class="cr-pill">Tick ${state.snapshot.tick}</span>
-      <button type="button" class="cr-btn cr-spectator-btn${state.spectator ? ' is-active' : ''}" data-action="toggle-spectator" aria-pressed="${state.spectator ? 'true' : 'false'}">
-        Spectator: ${state.spectator ? 'ON' : 'OFF'}
-      </button>
-    </div>
+  const field = state.fieldOrders;
+  const board = state.symmetricArenaMode ? state.symmetricArenaId : state.mode;
+  const opponent = state.resolvedDoctrine === 'rules_baseline' ? 'Uses hand-written rules' :
+    state.resolvedDoctrine === 'scripted' ? 'Local commanders' :
+    'Learned opponent · ' + opponentName[state.resolvedDoctrine];
+  const options = [...Object.entries(arenaNames), ...COMMAND_ROOM_MODES.map(m => [m.id, m.label])];
+  const title = options.find(([id]) => id === board)?.[1] ?? 'Battle';
+  const rescueDone = state.mode === 'rescue' && state.aar.elapsedTicks >= state.rescue.extractionDeadlineTick;
+  const isOver = state.aar.outcome !== 'ongoing' || rescueDone;
+  const privateView = field && !state.spectator && !isOver;
+  return `<header class="desk-head">
+    <div class="desk-brand"><span class="desk-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>BattleLab <b>V4</b><small>Command Room</small></span></div>
+    <div class="desk-setting"><label for="desk-map-select">Battlefield</label>
+      <select id="desk-map-select">${options.map(([id, label]) =>
+        `<option value="${id}"${board === id ? ' selected' : ''}>${escapeHtml(label)}</option>`).join('')}</select></div>
+    <div class="desk-setting"><label for="desk-ai-select">Rival general</label>
+      <select id="desk-ai-select">${Object.entries(opponentName).map(([id, label]) =>
+        `<option value="${id}"${state.aiDoctrine === id ? ' selected' : ''}>${escapeHtml(label)}</option>`).join('')}</select></div>
+    <a href="./" class="desk-return">All battles</a>
   </header>
 
-  ${renderModeSwitcher(state)}
-  ${renderNeuralControls(state)}
-  ${renderTelemetryStrip(state)}
-  ${renderCombinedOpsInspector(state)}
-
-  <p class="cr-status" role="status" aria-live="polite">${escapeHtml(state.statusBanner)}</p>
-  ${renderRefusalBadges(state, 4)}
-
-  ${renderRescueHud(state)}
-  ${renderCampaignHud(state, campaignTokenDraft)}
-  ${renderPuzzleHud(state)}
-
-  <main class="cr-grid">
-    <section class="cr-panel cr-plans-panel" aria-label="One-tap intent plans">
-      <h2>Intent Plans</h2>
-      <div class="cr-plan-list">${renderPlanButtons(state)}</div>
-      <div class="cr-route-tools">
-        <button type="button" class="cr-btn${state.drawingRoute ? ' is-active' : ''}" data-action="toggle-draw" aria-pressed="${state.drawingRoute ? 'true' : 'false'}">
-          ${state.drawingRoute ? 'Finish Route' : 'Draw Route'}
-        </button>
-        <button type="button" class="cr-btn" data-action="clear-route">Clear Waypoints (${state.snapshot.waypoints.length})</button>
+  <div class="desk-lead">
+    <div><h1>${escapeHtml(title)}</h1><p>${guidance(state)}</p></div>
+    <span class="desk-opponent">${escapeHtml(opponent)}</span>
+  </div>
+  <main class="desk-main">
+    <section class="desk-board" aria-label="Battlefield">
+      <div class="desk-score" id="desk-score">${scoreStrip(state)}</div>
+      <div class="desk-canvas"><canvas id="cr-map" width="840" height="510" aria-label="Battlefield map. Choose a formation on the map or in the army list."></canvas></div>
+      <div class="desk-transport">
+        <button type="button" class="cr-btn cr-primary" data-action="${isOver ? 'open-aar' : 'toggle-pause'}">${isOver ? 'Result' : state.paused ? 'Play' : 'Pause'}</button>
+        <button type="button" class="cr-btn" data-action="next-decision"${isOver ? ' disabled' : ''}>+${state.decisionStepTicks / 20}s</button>
+        <div class="desk-speeds" role="group" aria-label="Playback speed">${renderSpeedControls(state)}</div>
+        <button type="button" class="cr-btn desk-reset" data-action="new-battle">Restart</button>
       </div>
-      <div class="cr-utility-tools">
-        <button type="button" class="cr-btn" data-action="open-aar">AAR Modal</button>
-        <button type="button" class="cr-btn" data-action="open-compare">Equal-Time Compare</button>
-        <button type="button" class="cr-btn" data-action="open-challenge">Share Challenge</button>
+      <div class="desk-foot"><div id="desk-legend" class="desk-legend">${mapLegend(state)}</div>
+        <button type="button" class="desk-text-button" data-action="toggle-spectator" aria-pressed="${state.spectator}">${state.spectator ? 'Return to fog' : 'Watch both sides'}</button>
       </div>
-      <details class="cr-token-details" id="cr-checkpoint-panel">
-        <summary>Crash-Recovery Checkpoint (FNV-1a)</summary>
-        <div class="cr-utility-tools">
-          <button type="button" id="cr-export-checkpoint" class="cr-btn" data-action="checkpoint-export">Export Checkpoint</button>
-          <button type="button" id="cr-import-checkpoint" class="cr-btn cr-primary" data-action="checkpoint-import">Import Checkpoint</button>
-        </div>
-        <textarea id="cr-checkpoint-io" class="cr-textarea" rows="4" spellcheck="false" aria-label="Crash-recovery checkpoint JSON">${escapeHtml(checkpointDraft)}</textarea>
-        <p id="cr-checkpoint-status" class="cr-muted" role="status" aria-live="polite">${escapeHtml(state.checkpointStatus ?? 'Ready to save or restore a verified mid-battle checkpoint.')}</p>
+      <details id="desk-replay"><summary>Replay &amp; map layers</summary>
+        <div id="desk-replay-info">${renderReplayScrubber(state)}</div>${renderHeatmapControls(state)}
       </details>
     </section>
 
-    <section class="cr-panel cr-map-panel" aria-label="Tactical map">
-      <div class="cr-transport">
-        <button type="button" class="cr-btn cr-primary" data-action="toggle-pause">${state.paused ? 'Play' : 'Pause'}</button>
-        <button type="button" class="cr-btn" data-action="next-decision">Next Decision</button>
-        <div class="cr-speed-group" role="group" aria-label="Playback speed">${renderSpeedControls(state)}</div>
-      </div>
-      ${renderHeatmapControls(state)}
-      <div class="cr-canvas-wrap">
-        <canvas id="cr-map" width="640" height="440" aria-label="2D top-down fog-safe tactical map with clickable units, heatmap overlay, and drawable waypoints"></canvas>
-      </div>
-      ${renderReplayScrubber(state)}
-      <div class="cr-legend">
-        <span>Friendly: ${friendlyVisible}</span>
-        <span>Enemy Visible: ${enemyVisible}</span>
-        <span>Ghosts: ${ghosts}</span>
-        <span>Waypoints: ${state.snapshot.waypoints.length}</span>
-      </div>
-      <div id="cr-inspector">${renderSelectedUnit(state)}</div>
-    </section>
-
-    <section class="cr-panel cr-feed-panel" aria-label="Dated message feed">
-      <h2>Dated Message Feed</h2>
-      <ol class="cr-feed">${renderMessageFeed(state)}</ol>
-    </section>
+    <aside class="desk-command">
+      ${field ? `<section id="desk-commands">${orderPanel(state)}</section>` :
+        `<section><div class="desk-overline">Army orders</div>
+          <div class="cr-plan-list">${renderPlanButtons(state)}</div>
+          <div class="cr-route-tools"><button type="button" class="cr-btn${state.drawingRoute ? ' is-active' : ''}" data-action="toggle-draw" aria-pressed="${state.drawingRoute}">${state.drawingRoute ? 'Finish Route' : 'Draw Route'}</button>
+            <button type="button" class="cr-btn" data-action="clear-route">Clear Waypoints (${state.snapshot.waypoints.length})</button></div>
+          <div id="cr-inspector">${renderSelectedUnit(state)}</div></section>`}
+      <p class="desk-status" id="desk-status" role="status" aria-live="polite">${escapeHtml(state.statusBanner)}</p>
+      ${field ? `<section class="desk-roster"><div class="desk-overline">Your formations <span>On field</span></div>
+        <div id="desk-roster">${formationRows(state)}</div></section>` : ''}
+      <div id="desk-refusals">${renderRefusalBadges(state, 4)}</div>
+      <div id="desk-rescue">${renderRescueHud(state)}</div>
+    </aside>
   </main>
 
-  ${renderSymmetryHud(state)}
+  ${renderCampaignHud(state, campaignTokenDraft)}
+  ${renderPuzzleHud(state)}
   ${renderComparisonView(state)}
+
+  <section class="desk-tools" aria-label="Battle tools">
+    <details id="cr-checkpoint-panel">
+      <summary>Save or resume</summary>
+      <p class="cr-muted">Save a copy on this device. To resume, choose your file or paste a saved battle below and select Import.</p>
+      <div class="desk-actions">
+        <button type="button" id="cr-export-checkpoint" class="cr-btn" data-action="checkpoint-export">Export Checkpoint</button>
+        <button type="button" class="cr-btn" data-action="checkpoint-download">Download</button>
+        <label class="cr-btn desk-file">Choose file<input type="file" id="desk-upload" accept=".json,application/json"></label>
+        <button type="button" id="desk-cancel-restore" class="cr-btn" data-action="cancel-restore" hidden>Cancel restore</button>
+        <button type="button" id="cr-import-checkpoint" class="cr-btn cr-primary" data-action="checkpoint-import">Import Checkpoint</button>
+      </div>
+      <textarea id="cr-checkpoint-io" class="cr-textarea" rows="4" spellcheck="false" aria-label="Saved battle JSON">${escapeHtml(checkpointDraft)}</textarea>
+      <p id="cr-checkpoint-status" class="cr-muted" role="status" aria-live="polite">${escapeHtml(state.checkpointStatus ?? 'A save contains the opening setup and every order issued so far.')}</p>
+    </details>
+    <div class="desk-actions">
+      <button type="button" class="cr-btn" data-action="open-aar">${privateView ? 'Reveal both sides &amp; view report' : 'Battle report'}</button>
+      ${!state.symmetricArenaMode ? '<button type="button" class="cr-btn" data-action="open-compare">Compare plans</button>' : ''}
+      <button type="button" class="cr-btn" data-action="open-challenge">Share opening</button>
+      <button type="button" class="cr-btn" data-action="toggle-gate">Order checks · ${state.refusalGateMode === 'rules' ? 'Rules' : 'Learned'}</button>
+    </div>
+  </section>
+
+  <details class="desk-box" id="desk-messages"><summary>Field messages</summary>
+    <ol class="cr-feed" aria-label="Dated Message Feed" id="desk-feed">${renderMessageFeed(state)}</ol>
+  </details>
+  <details class="desk-box" id="desk-research">
+    <summary>Research archive &amp; advanced settings</summary>
+    <p>Recorded tournament results and stress tests. These figures describe other runs. The 10,000-person tests ran offline. Ridge used a learned opponent in the V4 comparison. Crossing and Supply used the reference rules. Some older reports use the original promotion labels.</p>
+    <p class="cr-muted">Seed ${state.seed} (${escapeHtml(state.partition)}) · Command Room v3.16 · Earlier versions ${Array.from({length:15}, (_, i) => 'Command Room v3.' + (15 - i)).join(' / ')}</p>
+    ${renderModeSwitcher(state)}
+    ${privateView
+      ? '<p>Choose “Watch both sides” to inspect the rival general’s decisions and live statistics.</p>'
+      : renderNeuralControls(state) + renderTelemetryStrip(state) + renderCombinedOpsInspector(state) + renderSymmetryHud(state)}
+  </details>
   ${renderAarModal(state, aarExportDraft)}
   ${renderChallengeDrawer(state, challengeText)}`;
 }

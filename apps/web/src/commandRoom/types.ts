@@ -249,7 +249,13 @@ export interface Waypoint {
   label?: string;
 }
 
+export const FIELD_ORDERS = ['join', 'hold', 'return', 'release', 'supply-west', 'supply-center', 'supply-east', 'supply-south', 'supply-north'] as const;
+export type FieldOrder = typeof FIELD_ORDERS[number];
+
 export interface UnitMarker {
+  fieldOrder?: string;
+  waitingOrder?: string;
+  inReserve?: boolean;
   index: number;
   id: string;
   name: string;
@@ -292,6 +298,15 @@ export interface ObjectiveMarker {
 }
 
 export interface FogSnapshot {
+  field?: {
+    arena: TrueSymmetricArenaId;
+    score: [number, number];
+    target: number;
+    limit: number;
+    phase?: number;
+    crossings?: Array<{ x: number; z: number; width: number; length: number; isBridge: boolean }>;
+    riverHalfWidth?: number;
+  };
   mode: CommandRoomMode;
   tick: number;
   simTime: number;
@@ -431,6 +446,7 @@ export interface CampaignTokenPayload {
   day: number;
   currentEngagementId: string;
   completedEngagementIds: string[];
+  battles?: Array<{ outcome: 'victory' | 'defeat' | 'draw'; friendlyLosses: number; enemyLosses: number }>;
   suppliesRemaining: number;
   totalFriendlyLosses: number;
   totalEnemyLosses: number;
@@ -528,16 +544,18 @@ export interface PuzzleHudState {
 
 /* ── Shared AAR / Comparison / Challenge ─────────────────────────────────── */
 
-export type AiDoctrine =
-  | 'scripted'
-  | 'neural_nemesis'
-  | 'distilled_v3'
-  | 'attention_v2'
-  | 'attention_memory_v3'
-  | 'theater_meta_router_v1'
-  | 'theater_meta_router_v2'
-  | 'theater_meta_router_v3_hybrid'
-  | 'theater_meta_router_v4';
+export const AI_DOCTRINES = [
+  'scripted',
+  'neural_nemesis',
+  'distilled_v3',
+  'attention_v2',
+  'attention_memory_v3',
+  'theater_meta_router_v1',
+  'theater_meta_router_v2',
+  'theater_meta_router_v3_hybrid',
+  'theater_meta_router_v4',
+] as const;
+export type AiDoctrine = typeof AI_DOCTRINES[number];
 export type ResolvedDoctrineId =
   | 'scripted'
   | 'neural_nemesis'
@@ -579,6 +597,7 @@ export interface NeuralDecisionRecord {
 }
 
 export interface AarReport {
+  symmetricArenaId?: TrueSymmetricArenaId;
   mode: CommandRoomMode;
   seed: number;
   partition: SeedPartition;
@@ -628,6 +647,10 @@ export interface EqualTimeComparison {
 }
 
 export interface ShareableModeContext {
+  arena?: TrueSymmetricArenaId;
+  fieldOrders?: boolean;
+  opponent?: AiDoctrine;
+  gate?: RefusalGateMode;
   puzzleId?: PuzzleId;
   campaignDay?: number;
   engagementId?: string;
@@ -715,6 +738,7 @@ export interface AarExportHighlight {
 }
 
 export interface AarExportBundle {
+  symmetricArenaId?: TrueSymmetricArenaId;
   v: 1;
   kind: 'battlelab-command-room-v3-aar';
   mode: CommandRoomMode;
@@ -763,6 +787,7 @@ export interface CombinedOpsTelemetry {
 }
 
 export type CheckpointCommand =
+  | { tick: number; kind: 'field'; order: FieldOrder; group: number | null }
   | { tick: number; kind: 'plan'; planId: IntentPlanId }
   | { tick: number; kind: 'waypoint'; x: number; z: number }
   | { tick: number; kind: 'clear_waypoints' }
@@ -1709,13 +1734,17 @@ export interface CheckpointPayload {
   waypoints: Array<{ x: number; z: number }>;
   puzzleId?: PuzzleId;
   initialIntentPlan?: IntentPlanId;
+  fieldOrders?: boolean;
   initialAiDoctrine?: AiDoctrine;
   initialRefusalGateMode?: RefusalGateMode;
+  orderedCommandCount?: number;
+  campaignToken?: string;
   commandLog: CheckpointCommand[];
   checksum: string;
 }
 
 export interface CommandRoomState {
+  fieldOrders: boolean;
   mode: CommandRoomMode;
   seed: number;
   partition: SeedPartition;

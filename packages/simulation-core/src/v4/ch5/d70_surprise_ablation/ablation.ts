@@ -233,7 +233,7 @@ function runBranchFromSnapshot(
       terminal: { ...cached.terminal, label },
     };
   }
-  const sim = new BattleSimulation(structuredClone(scenario), false);
+  const sim = BattleSimulation.forV4(structuredClone(scenario), false);
   sim.restoreSnapshot(structuredClone(snapshot));
   const preDigestMatched = sim.getStateDigest() === expectedPreDigest;
 
@@ -312,7 +312,7 @@ function advanceToPauseUncached(
   fairView: ReturnType<typeof fairGeneralView>;
 } {
   const scenario = buildScenario(scenarioId, seed, generals);
-  const sim = new BattleSimulation(structuredClone(scenario), false);
+  const sim = BattleSimulation.forV4(structuredClone(scenario), false);
   while (sim.winnerArmyId < 0 && sim.tick < pauseTick) {
     sim.step();
   }
@@ -616,7 +616,7 @@ export function evaluateD70Variant(
   let reportSummary = primary.reportSummary;
 
   if (variant.reportConditioned) {
-    const simForReport = new BattleSimulation(structuredClone(primary.scenario), false);
+    const simForReport = BattleSimulation.forV4(structuredClone(primary.scenario), false);
     simForReport.restoreSnapshot(structuredClone(primary.snapshot));
     const conditioned = conditionOrdersOnFairReport(effectiveOrders, simForReport, side);
     effectiveOrders = conditioned.orders;

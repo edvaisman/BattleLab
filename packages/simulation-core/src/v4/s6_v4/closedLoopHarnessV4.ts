@@ -344,7 +344,7 @@ export function runD83ClosedLoopEpisode(
   ticks = 400,
 ): D83EpisodeMetrics {
   const split = classifyD83Seed(seed);
-  const sim = new BattleSimulation(buildTheaterScenario(theater, seed), false);
+  const sim = BattleSimulation.forV4(buildTheaterScenario(theater, seed), false);
   const useMlp = mode === 'mlp_refusal_v4' || mode === 'combined_v4';
   const useForesightV2 = mode === 'adaptive_foresight_v2' || mode === 'combined_v4';
 
@@ -597,8 +597,8 @@ export function verifyD83Parity(): D83ParityCheck {
   const digest = simV3.getStateDigest();
   const stateHash = simV3.getStateHash();
 
-  const simA = new BattleSimulation(contestedRidge(151_000_001), false);
-  const simB = new BattleSimulation(contestedRidge(151_000_001), false);
+  const simA = BattleSimulation.forV4(contestedRidge(151_000_001), false);
+  const simB = BattleSimulation.forV4(contestedRidge(151_000_001), false);
   for (let t = 0; t < 200; t++) {
     simA.step(FIXED_DT, false);
     simB.step(FIXED_DT, false);

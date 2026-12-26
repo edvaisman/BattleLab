@@ -124,7 +124,7 @@ export function runLoadBenchmark(opts: LoadBenchmarkOptions): LoadBenchmarkResul
 
   const memBefore = process.memoryUsage().heapUsed;
   const start = performance.now();
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
 
   const prevX = new Float32Array(sim.agentCount);
   const prevZ = new Float32Array(sim.agentCount);

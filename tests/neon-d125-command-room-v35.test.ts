@@ -140,7 +140,7 @@ describe('BattleLab D125 — Command Room v3.5 (6-Way AI Meta-Router + Crash-Rec
         expect(verified.bundle.resolvedWeightDigest).toBe(expectedDigest);
       }
       const md = exportAarMarkdown(session.getState().aar);
-      expect(md).toContain('Command Room v3.5');
+      expect(md).toContain('BattleLab V4 · Command Room');
       expect(md).toContain('theater_meta_router_v1');
       expect(md).toContain(expectedResolved);
       expect(md).toContain(expectedDigest);
