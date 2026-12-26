@@ -1,0 +1,28 @@
+export {
+  buildCleanScenario,
+  cancelPendingSetupChange,
+  commitDeploymentDraft,
+  confirmPendingSetupChange,
+  createSetupTransactionState,
+  defaultSelectionForBoard,
+  diffDraftAgainstBaseline,
+  requestSetupChange,
+  resetToFreshStart,
+  syncFromCustomizedScenario,
+  type DraftDiff,
+} from './transaction.js';
+export type {
+  CustomizeSyncResult,
+  EditDetailKind,
+  FormationEditSummary,
+  LostEditItem,
+  PendingSetupChange,
+  SetupChangeOutcome,
+  SetupChangeRequest,
+  SetupControlId,
+  SetupRole,
+  SetupSelection,
+  SetupTransactionHistoryEntry,
+  SetupTransactionOptions,
+  SetupTransactionState,
+} from './types.js';

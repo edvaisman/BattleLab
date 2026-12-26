@@ -1,6 +1,6 @@
 import { archerTrial, fieldRelease, matchupTrial } from './storageKey.js';
-import { addProfiles, aliasLabel, preferenceHint, setGenerals } from './profileSetup.js';
-import { controlRule, type GeneralMode, type ScenarioV1 } from '@battlelab/scenario-schema';
+import { addProfiles, aliasLabel, preferenceHint } from './profileSetup.js';
+import { controlRule, serializeScenario, type GeneralMode, type ScenarioV1 } from '@battlelab/scenario-schema';
 import {
   boards,
   firstBoard,
@@ -8,24 +8,37 @@ import {
   catalog,
   loadGame,
   modeOptions,
-  newGame,
   quickPicks,
   setupSides,
   sideCount,
   sideOptions,
   type GameMode,
-  type Sides,
 } from './battleSetup.js';
 import { SetupMap } from './setupMap.js';
-import { DeploymentEditorController, DeploymentEditorView, validateFormationPlacement } from './deployment/index.js';
+import { DeploymentEditorController, DeploymentEditorView } from './deployment/index.js';
 import { SetupShelfStore, SetupShelfView } from './shelf/index.js';
 import type { PlayControlMode } from './command/TakeCommandController.js';
+import {
+  cancelPendingSetupChange,
+  commitDeploymentDraft,
+  confirmPendingSetupChange,
+  createSetupTransactionState,
+  requestSetupChange,
+  resetToFreshStart,
+  syncFromCustomizedScenario,
+  type SetupChangeRequest,
+  type SetupControlId,
+  type SetupRole,
+  type SetupTransactionState,
+} from './setupChanges/index.js';
 import markup from './launcher.html?raw';
 import './launcher.css';
 import ferry from '../../../content/scenarios/neon-last-ferry/emblem.svg?url';
 import closing from '../../../content/scenarios/neon-closing-time/emblem.svg?url';
 import train from '../../../content/scenarios/neon-lantern-train/emblem.svg?url';
 import banner from '../../../content/scenarios/neon-missing-banner/emblem.svg?url';
+
+export type SetupOpenMode = 'preserve' | 'customize' | 'fresh';
 
 const emblems = new Map([
   ['neon_d1_last_ferry_', ferry],
@@ -85,11 +98,12 @@ function explain(game: ScenarioV1) {
 export class Launcher {
   private readonly dialog = document.createElement('dialog');
   private readonly map: SetupMap;
-  private game!: ScenarioV1;
   private readonly more: string;
   private deployView: DeploymentEditorView | null = null;
-  private selection?: { map: string; sides: Sides; mode: string };
-  private manual = new Set<number>();
+  private tx: SetupTransactionState | null = null;
+  private sideOptionsBoard = '';
+  private modeOptionsKey = '';
+  private lastFieldJson = '';
   private shelfView?: SetupShelfView;
   private current?: ScenarioV1;
   constructor(
@@ -129,34 +143,53 @@ export class Launcher {
           'Trial saves stay separate. Swap Generals to replay the same start from the other side.';
       }
     }
-    for (const side of [0,1] as const) {
-      const key='general'+side;
-      const picker=select(key);
-      addProfiles(picker,true);
-      const controls=document.createElement('optgroup');
-      controls.label='Existing controls';
-      for (const [value,title] of [['fair','Fair'],['command-rules','Commanders'],['neural-v1','Neural v1'],['legacy','Local orders'],['full-board','Full board · diagnostic']])
-        controls.append(new Option(title,value));
+    for (const side of [0, 1] as const) {
+      const key = 'general' + side;
+      const picker = select(key);
+      addProfiles(picker, true);
+      const controls = document.createElement('optgroup');
+      controls.label = 'Existing controls';
+      for (const [value, title] of [
+        ['fair', 'Fair'],
+        ['command-rules', 'Commanders'],
+        ['neural-v1', 'Neural v1'],
+        ['legacy', 'Local orders'],
+        ['full-board', 'Full board · diagnostic'],
+      ])
+        controls.append(new Option(title, value));
       picker.append(controls);
-      picker.onchange=()=>this.preview();
+      picker.onchange = () =>
+        this.applyRequest({
+          kind: 'general',
+          side,
+          general: picker.value as GeneralMode,
+          controlId: side === 0 ? 'general0' : 'general1',
+        });
     }
-    node('swap').onclick=()=>{
-      const a=select('general0'), b=select('general1');
-      [a.value,b.value]=[b.value,a.value];
-      this.preview();
+    node('swap').onclick = () => this.applyRequest({ kind: 'swap-generals', controlId: 'swap' });
+    select('role').onchange = () =>
+      this.applyRequest({ kind: 'role', role: select('role').value as SetupRole, controlId: 'role' });
+    select('map').onchange = () =>
+      this.applyRequest({ kind: 'map', map: select('map').value, controlId: 'map' });
+    for (const side of [0, 1] as const) {
+      const id = side === 0 ? 'side0' : 'side1';
+      select(id).onchange = () =>
+        this.applyRequest({ kind: 'side', side, roster: select(id).value, controlId: id });
+    }
+    select('mode').onchange = () =>
+      this.applyRequest({ kind: 'mode', mode: select('mode').value as GameMode, controlId: 'mode' });
+    node('reset').onclick = () => this.applyRequest({ kind: 'reset-sides', controlId: 'reset' });
+    node('warning-cancel').onclick = () => this.cancelWarning();
+    node('warning-confirm').onclick = () => this.confirmWarning();
+    node('more').onclick = () => {
+      this.clearPendingWarning();
+      this.view(node('archive').hidden);
     };
-    select('map').onchange = () => {
-      if (this.replaceDeployment()) this.reset();
+    node('close').onclick = () => {
+      if (this.deployView) return this.deployView.cancel();
+      this.clearPendingWarning();
+      this.dialog.close();
     };
-    for (const id of ['side0', 'side1']) select(id).onchange = () => {
-      if (this.replaceDeployment()) this.rules();
-    };
-    select('mode').onchange = () => this.preview();
-    node('reset').onclick = () => {
-      if (this.replaceDeployment()) this.reset(select('mode').value);
-    };
-    node('more').onclick = () => this.view(node('archive').hidden);
-    node('close').onclick = () => this.deployView ? this.deployView.cancel() : this.dialog.close();
     node('go').onclick = () => this.choose(this.game, 'go');
     node('custom').onclick = () => this.choose(this.game, 'edit');
     node('deploy').onclick = () => this.toggleDeploy();
@@ -177,6 +210,9 @@ export class Launcher {
       if (this.deployView) {
         event.preventDefault();
         this.deployView.cancel();
+      } else if (this.tx?.pending) {
+        event.preventDefault();
+        this.cancelWarning();
       } else if (wrap.open) {
         event.preventDefault();
         wrap.open = false;
@@ -188,8 +224,12 @@ export class Launcher {
     };
     new ResizeObserver(() => {
       if (this.deployView) this.deployView.redraw();
-      else if (this.dialog.open && this.game && !node('config').hidden) this.map.draw(this.game);
+      else if (this.dialog.open && this.tx && !node('config').hidden) this.map.draw(this.tx.draft);
     }).observe(node('map-view'));
+  }
+  private get game(): ScenarioV1 {
+    if (!this.tx) this.tx = createSetupTransactionState(firstBoard, { matchupTrial });
+    return this.tx.draft;
   }
   continueFrom(name: string, tick: number, restore: () => void) {
     const b = node<HTMLButtonElement>('continue');
@@ -199,6 +239,7 @@ export class Launcher {
     b.textContent = 'Continue · ' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
     b.setAttribute('aria-label', 'Continue ' + name + ' at tick ' + tick);
     b.onclick = () => {
+      this.clearPendingWarning();
       this.dialog.close();
       restore();
     };
@@ -206,12 +247,30 @@ export class Launcher {
   get openNow() {
     return this.dialog.open;
   }
-  open(archive = false, current?: ScenarioV1) {
+  open(archive = false, current?: ScenarioV1, openMode: SetupOpenMode = 'preserve') {
     this.current = current;
     node<HTMLInputElement>('search').value = '';
     select('section').value = '';
     this.dialog.showModal();
-    if (!this.game) this.reset();
+    if (!this.tx || openMode === 'fresh') {
+      this.tx =
+        openMode === 'fresh'
+          ? resetToFreshStart(firstBoard, { matchupTrial })
+          : createSetupTransactionState(firstBoard, { matchupTrial });
+      this.lastFieldJson = current ? serializeScenario(current) : '';
+    } else if (openMode === 'customize' && current) {
+      const currentJson = serializeScenario(current);
+      if (currentJson !== this.lastFieldJson) {
+        const res = syncFromCustomizedScenario(this.tx, current, { matchupTrial });
+        this.tx = res.synced ? res.state : resetToFreshStart(firstBoard, { matchupTrial });
+        this.lastFieldJson = currentJson;
+      } else if (this.tx.pending) {
+        this.tx = cancelPendingSetupChange(this.tx);
+      }
+    } else if (this.tx.pending) {
+      this.tx = cancelPendingSetupChange(this.tx);
+    }
+    this.syncUi();
     this.view(archive);
   }
   private view(archive: boolean) {
@@ -231,101 +290,145 @@ export class Launcher {
       select('map').focus({ preventScroll: true });
     }
   }
-  private get board() {
-    return boards.find((b) => b.id === select('map').value)!;
-  }
-  private get sides(): Sides {
-    return [select('side0').value, select('side1').value];
-  }
-  private replaceDeployment() {
-    if (this.manual.size && this.selection && !window.confirm('Replace your applied deployment with the starting positions?')) {
-      const { map, sides, mode } = this.selection;
-      select('map').value = map;
-      select('mode').value = mode;
-      select('side0').value = sides[0];
-      select('side1').value = sides[1];
-      return false;
+  private applyRequest(request: SetupChangeRequest) {
+    if (!this.tx) this.tx = createSetupTransactionState(firstBoard, { matchupTrial });
+    if (this.tx.pending) this.tx = cancelPendingSetupChange(this.tx);
+    const outcome = requestSetupChange(this.tx, request, { matchupTrial });
+    this.tx = outcome.state;
+    this.syncUi();
+    if (outcome.status === 'confirm-required' || outcome.status === 'invalid') {
+      this.dialog.scrollTop = 0;
+      node('change-warning').scrollIntoView({ block: 'nearest' });
+      node<HTMLButtonElement>('warning-cancel').focus({ preventScroll: true });
     }
-    this.manual.clear();
-    return true;
   }
-  private reset(mode?: string) {
-    const base = boardTemplate(this.board);
-    for (const side of [0, 1] as const) choices('side' + side, sideOptions(base, side));
-    node('name').textContent = this.board.name;
-    node('terrain').textContent = this.board.detail;
-    if(mode===undefined) {
-      for (const side of [0,1] as const)
-        select('general'+side).value=base.mission?.generals?.[side]??'fair';
-    }
-    if (matchupTrial && mode === undefined && this.board.id === 'v3_contested_ridge') {
-      select('general0').value = 'neural-v2';
-      select('general1').value = 'balanced-v1';
-    }
-    this.rules(mode??(base.mission?.commandRules?'authored':'deathmatch'));
+  private clearPendingWarning() {
+    if (!this.tx?.pending) return;
+    this.tx = cancelPendingSetupChange(this.tx);
+    this.renderWarning();
   }
-  private rules(mode = select('mode').value) {
-    const options = modeOptions(this.board, setupSides(this.board, this.sides));
-    choices('mode', options);
-    select('mode').value = options.has(mode as GameMode) ? mode : 'deathmatch';
-    this.preview();
+  private cancelWarning() {
+    if (!this.tx) return;
+    const controlId = this.tx.pending?.controlId;
+    this.tx = cancelPendingSetupChange(this.tx);
+    this.syncUi();
+    this.focusControl(controlId);
   }
-  private preview() {
-    const mode = select('mode').value as GameMode;
-    const game = newGame(this.board, this.sides, mode);
-    // Only this trial's fresh Ridge setup uses the frozen development start.
-    if (matchupTrial && this.board.id === 'v3_contested_ridge') game.seed = 8_952_000;
-    const a=select('general0').value as GeneralMode,b=select('general1').value as GeneralMode;
-    setGenerals(game.mission!,a,b);
-    node('approaches').hidden=!preferenceHint(a)&&!preferenceHint(b);
-    for(const side of [0,1] as const) {
-      const name=game.armies[side].name;
-      const hint=preferenceHint(side===0?a:b);
-      node('label'+side).textContent=(side===0?'A · ':'B · ')+(aliasLabel(side===0?a:b)??name);
-      node('hint'+side).textContent=hint?name+' · '+hint:'';
-      select('general'+side).title=hint;
+  private confirmWarning() {
+    if (!this.tx) return;
+    const controlId = this.tx.pending?.controlId;
+    const outcome = confirmPendingSetupChange(this.tx);
+    this.tx = outcome.state;
+    this.syncUi();
+    if (outcome.status === 'invalid') {
+      node<HTMLButtonElement>('warning-cancel').focus({ preventScroll: true });
+    } else {
+      this.focusControl(controlId);
     }
-    if (this.manual.size) {
-      // A new scoring mode can change the spawn sequence. Keep valid edits,
-      // and ask before replacing a deployment which no longer fits.
-      const next = structuredClone(game);
-      for (const i of this.manual) next.formations[i] = this.game.formations[i];
-      const editor = new DeploymentEditorController(next);
-      if ([...this.manual].every((i) =>
-        validateFormationPlacement(next, editor.getTerrain(), i, next.formations[i]).valid,
-      )) game.formations = next.formations;
-      else if (!this.replaceDeployment()) return;
+  }
+  private focusControl(controlId?: SetupControlId) {
+    const target = controlId ? node(controlId) : null;
+    if (target && !target.hidden && !('disabled' in target && (target as HTMLButtonElement).disabled)) {
+      target.focus({ preventScroll: true });
+    } else {
+      select('map').focus({ preventScroll: true });
     }
-    this.selection = { map: this.board.id, sides: this.sides, mode };
-    this.game = game;
-    node('reset').hidden = this.sides.every((key) => key === 'default');
-    for (const [i, army] of this.game.armies.entries())
+  }
+  private renderWarning() {
+    const box = node('change-warning');
+    const pending = this.tx?.pending ?? null;
+    box.hidden = !pending;
+    if (!pending) return;
+    node('warning-title').textContent = pending.title;
+    node('warning-summary').textContent = pending.summary;
+    const list = node('warning-list');
+    list.hidden = !pending.lostEdits.length;
+    list.replaceChildren(
+      ...pending.lostEdits.map((item) => {
+        const li = document.createElement('li');
+        const label = document.createElement('strong');
+        label.textContent = item.label;
+        li.append(label, document.createTextNode(' — ' + item.detail));
+        return li;
+      }),
+    );
+    const kept = node('warning-kept');
+    kept.hidden = !pending.preservedSummary;
+    kept.textContent = pending.preservedSummary ?? '';
+    const confirmBtn = node<HTMLButtonElement>('warning-confirm');
+    confirmBtn.hidden = !pending.canConfirm;
+  }
+  private syncUi() {
+    if (!this.tx) this.tx = createSetupTransactionState(firstBoard, { matchupTrial });
+    const { selection, draft } = this.tx;
+    const board = boards.find((b) => b.id === selection.map)!;
+    const base = boardTemplate(board);
+
+    select('map').value = board.id;
+    node('name').textContent = board.name;
+    node('terrain').textContent = board.detail;
+
+    if (this.sideOptionsBoard !== board.id) {
+      for (const side of [0, 1] as const) choices('side' + side, sideOptions(base, side));
+      this.sideOptionsBoard = board.id;
+    }
+    select('side0').value = selection.sides[0];
+    select('side1').value = selection.sides[1];
+
+    const modeOpts = modeOptions(board, setupSides(board, selection.sides));
+    const nextModeKey = board.id + ':' + [...modeOpts.keys()].join(',');
+    if (this.modeOptionsKey !== nextModeKey) {
+      choices('mode', modeOpts);
+      this.modeOptionsKey = nextModeKey;
+    }
+    select('mode').value = modeOpts.has(selection.mode) ? selection.mode : 'deathmatch';
+
+    const [a, b] = selection.generals;
+    select('general0').value = a;
+    select('general1').value = b;
+    select('role').value = selection.role;
+
+    node('approaches').hidden = !preferenceHint(a) && !preferenceHint(b);
+    for (const side of [0, 1] as const) {
+      const name = draft.armies[side].name;
+      const hint = preferenceHint(side === 0 ? a : b);
+      node('label' + side).textContent = (side === 0 ? 'A · ' : 'B · ') + (aliasLabel(side === 0 ? a : b) ?? name);
+      node('hint' + side).textContent = hint ? name + ' · ' + hint : '';
+      select('general' + side).title = hint;
+    }
+    node('reset').hidden = selection.sides.every((key) => key === 'default');
+    for (const [i, army] of draft.armies.entries())
       select('side' + i).parentElement!.style.setProperty('--team', army.primaryColor);
     for (const side of [0, 1] as const) {
-      const army = this.game.armies[side];
+      const army = draft.armies[side];
       select('role').options[side + 1].textContent = 'Lead ' + army.name;
     }
-    node('rule').textContent = explain(this.game);
+    node('rule').textContent = explain(draft);
     node('count').textContent =
-      count(sideCount(this.game, 0)) +
+      count(sideCount(draft, 0)) +
       ' vs ' +
-      count(sideCount(this.game, 1)) +
+      count(sideCount(draft, 1)) +
       '  ·  ' +
-      this.game.formations.length +
+      draft.formations.length +
       ' groups';
-    this.map.draw(this.game);
+    this.renderWarning();
+    if (!this.deployView && this.dialog.open && !node('config').hidden) {
+      this.map.draw(draft);
+    }
   }
   private toggleDeploy() {
     if (this.deployView) return this.deployView.cancel();
+    this.clearPendingWarning();
     const panel = node('deploy-panel');
     const canvas = node<HTMLCanvasElement>('map-view');
     const ctrl = new DeploymentEditorController(this.game, {
       onCommit: (committed) => {
-        committed.formations.forEach((f, i) => {
-          if (JSON.stringify(f) !== JSON.stringify(this.game.formations[i])) this.manual.add(i);
-        });
-        this.game = committed;
+        if (this.tx) {
+          const res = commitDeploymentDraft(this.tx, committed);
+          if (res.ok) this.tx = res.state;
+        }
         this.closeDeploy();
+        this.syncUi();
       },
       onCancel: () => this.closeDeploy(),
     });
@@ -334,7 +437,9 @@ export class Launcher {
     this.dialog.setAttribute('aria-labelledby', 'deploy-title');
     node('deploy').setAttribute('aria-expanded', 'true');
     this.deployView = new DeploymentEditorView(
-      panel, ctrl, canvas,
+      panel,
+      ctrl,
+      canvas,
       (draft, overlay) => this.map.draw(draft, overlay),
       () => window.confirm('Discard unsaved formation changes?'),
     );
@@ -355,6 +460,8 @@ export class Launcher {
 
   private choose(game: ScenarioV1, action: 'go' | 'edit' | 'load') {
     if (this.deployView) return;
+    this.clearPendingWarning();
+    this.lastFieldJson = serializeScenario(game);
     this.dialog.close();
     const role = select('role').value as PlayControlMode | 'watch-3d';
     this.launch(

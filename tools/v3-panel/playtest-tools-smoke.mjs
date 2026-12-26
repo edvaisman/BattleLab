@@ -101,11 +101,17 @@ async function deploy(p, local, capture) {
   await tap(p, '#launch-more');
   await p.selectOption('#launch-mode', 'authored');
   await p.selectOption('#launch-mode', 'deathmatch');
-  p.once('dialog', (dialog) => dialog.dismiss());
   await p.selectOption('#launch-map', { index: 0 });
+  await p.waitForSelector('#launch-change-warning:visible');
   assert.equal(await p.inputValue('#launch-map'), 'neon_salt_plain_standard');
-  p.once('dialog', (dialog) => dialog.dismiss());
+  await tap(p, '#launch-warning-cancel');
+  await p.waitForSelector('#launch-change-warning', { state: 'hidden' });
+  assert.equal(await p.inputValue('#launch-map'), 'neon_salt_plain_standard');
+  // Changing the opposing side preserves Side A's applied deployment without warning.
   await p.selectOption('#launch-side1', { index: 1 });
+  assert.equal(await p.locator('#launch-change-warning').isVisible(), false);
+  assert.notEqual(await p.inputValue('#launch-side1'), 'default');
+  await p.selectOption('#launch-side1', 'default');
   assert.equal(await p.inputValue('#launch-side1'), 'default');
   await tap(p, '#launch-deploy');
   assert.equal(await position(), resized);

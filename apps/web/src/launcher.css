@@ -749,3 +749,62 @@
  .launch-generals {gap:7px}
  #launch-approaches {margin-top:6px}
 }
+.launch-warning {
+  margin-top: 10px;
+  padding: 12px 13px;
+  border: 1px solid #d98d73;
+  border-radius: 10px;
+  background: #271c17;
+  color: #f6ebe3;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.launch-warning > strong {
+  display: block;
+  color: #ffd7c4;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.launch-warning p {
+  margin: 4px 0 0;
+  color: #e4d4ca;
+}
+.launch-warning ul {
+  margin: 7px 0 0;
+  padding-left: 18px;
+  max-height: 128px;
+  overflow-y: auto;
+  color: #f7dfd2;
+}
+.launch-warning li + li {
+  margin-top: 3px;
+}
+#launch-warning-kept {
+  color: #e8cf97;
+}
+.launch-warning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+#battle-launcher .launch-warning-actions button {
+  flex: 1 1 130px;
+  min-height: 44px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#battle-launcher #launch-warning-cancel {
+  border-color: #d9b679;
+  background: #2a2822;
+  color: #fff2d4;
+}
+#battle-launcher #launch-warning-confirm {
+  border-color: #d98d73;
+  background: #53271e;
+  color: #ffece4;
+}
+#battle-launcher #launch-warning-confirm:hover {
+  background: #673125;
+}
