@@ -49,8 +49,7 @@ describe('D192 Executive Promotion & Division-Scale Certification Dossier v2', (
     expect(sim.getStateDigest()).toBe(D192_EXPECTED_V3_PARITY_DIGEST);
   });
 
-  it('passes all >= 40 automated cross-checks with zero violations across D169-D188', () => {
-    if (!HAS_STAGED_FIXTURES) return;
+  it.skipIf(!HAS_STAGED_FIXTURES)('passes all >= 40 automated cross-checks with zero violations across D169-D188', () => {
     const dossier = buildD192CertificationDossierV2(loadInputs());
 
     expect(dossier.crossCheckCount).toBeGreaterThanOrEqual(40);
@@ -61,8 +60,7 @@ describe('D192 Executive Promotion & Division-Scale Certification Dossier v2', (
     expect(dossier.totalViolations).toEqual({ conservation: 0, trueDead: 0, fogLeak: 0, nan: 0 });
   });
 
-  it('certifies primary champion PROMOTE and shadow challenger HOLD-on-24-seeds statuses', () => {
-    if (!HAS_STAGED_FIXTURES) return;
+  it.skipIf(!HAS_STAGED_FIXTURES)('certifies primary champion PROMOTE and shadow challenger HOLD-on-24-seeds statuses', () => {
     const dossier = buildD192CertificationDossierV2(loadInputs());
 
     expect(dossier.promotionStatus.primaryChampion.status).toBe('PROMOTE');
@@ -73,8 +71,7 @@ describe('D192 Executive Promotion & Division-Scale Certification Dossier v2', (
     expect(dossier.promotionStatus.shadowChallenger.fortyEightSeedPooledP).toBeLessThan(0.05);
   });
 
-  it('verifies complete 10,000-soldier baseline, combat triad, and marathon triad metrics', () => {
-    if (!HAS_STAGED_FIXTURES) return;
+  it.skipIf(!HAS_STAGED_FIXTURES)('verifies complete 10,000-soldier baseline, combat triad, and marathon triad metrics', () => {
     const { scaleAndEnduranceCertification: se } = buildD192CertificationDossierV2(loadInputs());
 
     // Scale Baseline (D170 + D174): 14/14 checkpoints + 2/2 seat-swap symmetry = 16/16 combined
@@ -103,8 +100,7 @@ describe('D192 Executive Promotion & Division-Scale Certification Dossier v2', (
     expect(se.marathonTriad4800Tick.maxRssDeltaMb).toBeLessThanOrEqual(22.6602);
   });
 
-  it('audits seed namespace disjointness and deterministic markdown rendering', () => {
-    if (!HAS_STAGED_FIXTURES) return;
+  it.skipIf(!HAS_STAGED_FIXTURES)('audits seed namespace disjointness and deterministic markdown rendering', () => {
     const inputs = loadInputs();
     const a = buildD192CertificationDossierV2(inputs);
     const b = buildD192CertificationDossierV2(inputs);

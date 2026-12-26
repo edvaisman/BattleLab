@@ -3,6 +3,7 @@ import {
   classifySeedPartition,
   findForbiddenOwnKey,
   fnv1aHex,
+  hasDuplicateJsonObjectKey,
   hasForbiddenControlChars,
   isAllowedSeed,
   isNonNegativeSafeInteger,
@@ -270,6 +271,12 @@ function canonicalCheckpointCore(cp: Omit<CheckpointPayload, 'checksum'>): strin
   if (cp.initialIntentPlan !== undefined) {
     base.initialIntentPlan = cp.initialIntentPlan;
   }
+  if (cp.initialAiDoctrine !== undefined) {
+    base.initialAiDoctrine = cp.initialAiDoctrine;
+  }
+  if (cp.initialRefusalGateMode !== undefined) {
+    base.initialRefusalGateMode = cp.initialRefusalGateMode;
+  }
   if (cp.subsystems !== undefined) {
     base.subsystems = normalizeSubsystemConfig(cp.subsystems);
   }
@@ -332,6 +339,8 @@ export function buildCheckpointPayload(
     })),
     ...(input.puzzleId !== undefined ? { puzzleId: input.puzzleId } : {}),
     ...(input.initialIntentPlan !== undefined ? { initialIntentPlan: input.initialIntentPlan } : {}),
+    ...(input.initialAiDoctrine !== undefined ? { initialAiDoctrine: input.initialAiDoctrine } : {}),
+    ...(input.initialRefusalGateMode !== undefined ? { initialRefusalGateMode: input.initialRefusalGateMode } : {}),
     commandLog: input.commandLog.slice(0, MAX_CHECKPOINT_COMMANDS).map(normalizeCommand),
   };
   return {
@@ -447,6 +456,9 @@ export function verifyCheckpointJson(
     parsed = JSON.parse(trimmed);
   } catch {
     return { ok: false, error: 'Checkpoint is not valid JSON.' };
+  }
+  if (hasDuplicateJsonObjectKey(trimmed)) {
+    return { ok: false, error: 'Checkpoint contains duplicate JSON object keys.' };
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     return { ok: false, error: 'Checkpoint must be a JSON object.' };
@@ -609,6 +621,12 @@ export function verifyCheckpointJson(
   if (obj.initialIntentPlan !== undefined && (typeof obj.initialIntentPlan !== 'string' || !VALID_PLANS.has(obj.initialIntentPlan))) {
     return { ok: false, error: 'Checkpoint initialIntentPlan is not recognized.' };
   }
+  if (obj.initialAiDoctrine !== undefined && (typeof obj.initialAiDoctrine !== 'string' || !VALID_AI_DOCTRINES.has(obj.initialAiDoctrine))) {
+    return { ok: false, error: 'Checkpoint initialAiDoctrine is not recognized.' };
+  }
+  if (obj.initialRefusalGateMode !== undefined && (typeof obj.initialRefusalGateMode !== 'string' || !VALID_REFUSAL_GATES.has(obj.initialRefusalGateMode))) {
+    return { ok: false, error: 'Checkpoint initialRefusalGateMode must be "rules" or "mlp_v4".' };
+  }
   let validatedSubsystems: CombinedOpsSubsystemConfig | undefined;
   if (obj.subsystems !== undefined) {
     const parsedSubsystems = validateSubsystemConfig(obj.subsystems);
@@ -741,6 +759,8 @@ export function verifyCheckpointJson(
     waypoints,
     ...(obj.puzzleId !== undefined ? { puzzleId: obj.puzzleId as PuzzleId } : {}),
     ...(obj.initialIntentPlan !== undefined ? { initialIntentPlan: obj.initialIntentPlan as IntentPlanId } : {}),
+    ...(obj.initialAiDoctrine !== undefined ? { initialAiDoctrine: obj.initialAiDoctrine as AiDoctrine } : {}),
+    ...(obj.initialRefusalGateMode !== undefined ? { initialRefusalGateMode: obj.initialRefusalGateMode as RefusalGateMode } : {}),
     commandLog,
   };
 

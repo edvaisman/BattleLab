@@ -3,38 +3,28 @@ import {
   classifySeedPartition,
   findForbiddenOwnKey,
   fnv1aHex,
+  hasDuplicateJsonObjectKey,
   hasForbiddenControlChars,
   isAllowedSeed,
   isNonNegativeSafeInteger,
 } from './challenge.js';
 import { HEATMAP_LAYERS } from './heatmap.js';
 import {
+  getDoctrineWeightDigest,
+  resolveTheaterMetaRouter,
+  resolveTheaterMetaRouterV2,
+  resolveTheaterMetaRouterV3Hybrid,
+  resolveTheaterMetaRouterV4,
+  type D84Theater,
+} from './neuralModels.js';
+import {
   COMMAND_ROOM_MODES,
   INTENT_PLANS,
-  SEED_D78_MAX,
-  SEED_D78_MIN,
-  SEED_D85_MAX,
-  SEED_D85_MIN,
-  SEED_D87_MAX,
-  SEED_D87_MIN,
-  SEED_D91_MAX,
-  SEED_D91_MIN,
-  SEED_D94_MAX,
-  SEED_D94_MIN,
-  SEED_D98_MAX,
-  SEED_D98_MIN,
-  SEED_D101_MAX,
-  SEED_D101_MIN,
-  SEED_D104_MAX,
-  SEED_D104_MIN,
-  SEED_D108_MAX,
-  SEED_D108_MIN,
-  SEED_D115_MAX,
-  SEED_D115_MIN,
-  SEED_D125_MAX,
-  SEED_D125_MIN,
+  SEED_D190_MAX,
+  SEED_D190_MIN,
   SEED_MAX,
   SEED_MIN,
+  TRUE_SYMMETRIC_ARENA_IDS,
   type AarExportBundle,
   type AarExportHeatmapSummary,
   type AarExportHighlight,
@@ -95,8 +85,26 @@ const VALID_WEIGHT_DIGESTS = new Set<string>([
 ]);
 const VALID_REFUSAL_GATE_MODES = new Set<string>(['rules', 'mlp_v4']);
 
+const UTF8_ENCODER = new TextEncoder();
+
+function utf8ByteLength(value: string): number {
+  return UTF8_ENCODER.encode(value).byteLength;
+}
+
+function modeToTheater(mode: CommandRoomMode): D84Theater {
+  if (mode === 'rescue') return 'river_crossing';
+  if (mode === 'campaign' || mode === 'puzzle') return 'supply_lines';
+  return 'contested_ridge';
+}
+
 function isBoundedFiniteNumber(value: unknown, min: number, max: number): value is number {
-  return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
+  return (
+    typeof value === 'number' &&
+    Number.isFinite(value) &&
+    !Object.is(value, -0) &&
+    value >= min &&
+    value <= max
+  );
 }
 
 function escapeHtmlForMarkdown(raw: string): string {
@@ -276,7 +284,7 @@ export function exportAarMarkdown(report: AarReport, meta: AarExportMeta = {}): 
   const lines: string[] = [
     `# BattleLab Command Room v3 — After-Action Report`,
     ``,
-    `- **Desk Version**: \`Command Room v3.5 (post-Command Room v3.4 / Command Room v3.3 / Command Room v3.2 / Command Room v3.1 hardened)\``,
+    `- **Desk Version**: \`Command Room v3.16 (post-Command Room v3.5 / Command Room v3.4 / Command Room v3.3 / Command Room v3.2 / Command Room v3.1 hardened)\``,
     `- **Mode**: \`${bundle.mode}\` (${bundle.missionId})`,
     `- **Outcome**: **${bundle.outcome.toUpperCase()}**`,
     `- **Seed**: \`${bundle.seed}\` (\`${bundle.partition}\`)`,
@@ -345,6 +353,13 @@ function validateSideSummary(raw: unknown, expectedSide: 0 | 1): SideSummaryView
   ) {
     return null;
   }
+  // Conservation laws: alive + casualties + withdrawn === initial, routing <= alive
+  if (s.alive + s.casualties + s.withdrawn !== s.initial) {
+    return null;
+  }
+  if (s.routing > s.alive) {
+    return null;
+  }
   return {
     side: expectedSide,
     initial: s.initial,
@@ -364,7 +379,7 @@ export function verifyAarJson(
   if (typeof raw !== 'string') {
     return { ok: false, error: 'AAR bundle must be a JSON string.' };
   }
-  if (raw.length > MAX_AAR_EXPORT_BYTES) {
+  if (raw.length > MAX_AAR_EXPORT_BYTES || utf8ByteLength(raw) > MAX_AAR_EXPORT_BYTES) {
     return { ok: false, error: `AAR bundle exceeds maximum allowed length (${MAX_AAR_EXPORT_BYTES} bytes).` };
   }
   const trimmed = raw.trim();
@@ -377,6 +392,9 @@ export function verifyAarJson(
     parsed = JSON.parse(trimmed);
   } catch {
     return { ok: false, error: 'AAR bundle is not valid JSON.' };
+  }
+  if (hasDuplicateJsonObjectKey(trimmed)) {
+    return { ok: false, error: 'AAR bundle contains duplicate JSON object keys.' };
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     return { ok: false, error: 'AAR bundle must be a JSON object.' };
@@ -394,10 +412,10 @@ export function verifyAarJson(
   if (typeof obj.mode !== 'string' || !VALID_MODES.has(obj.mode)) {
     return { ok: false, error: 'AAR bundle mode is not supported.' };
   }
-  if (typeof obj.seed !== 'number' || !isAllowedSeed(obj.seed)) {
+  if (typeof obj.seed !== 'number' || Object.is(obj.seed, -0) || !isAllowedSeed(obj.seed)) {
     return {
       ok: false,
-      error: `AAR seed ${String(obj.seed)} is outside allowed D71 [${SEED_MIN}, ${SEED_MAX}], D78 [${SEED_D78_MIN}, ${SEED_D78_MAX}], D85 [${SEED_D85_MIN}, ${SEED_D85_MAX}], D87 [${SEED_D87_MIN}, ${SEED_D87_MAX}], D91 [${SEED_D91_MIN}, ${SEED_D91_MAX}], D94 [${SEED_D94_MIN}, ${SEED_D94_MAX}], D98 [${SEED_D98_MIN}, ${SEED_D98_MAX}], D101 [${SEED_D101_MIN}, ${SEED_D101_MAX}], D104 [${SEED_D104_MIN}, ${SEED_D104_MAX}], D108 [${SEED_D108_MIN}, ${SEED_D108_MAX}], D115 [${SEED_D115_MIN}, ${SEED_D115_MAX}], or D125 [${SEED_D125_MIN}, ${SEED_D125_MAX}] range.`,
+      error: `AAR seed ${String(obj.seed)} is outside allowed D71 [${SEED_MIN}, ${SEED_MAX}] through D190 [${SEED_D190_MIN}, ${SEED_D190_MAX}] ranges.`,
     };
   }
   const expectedPartition = classifySeedPartition(obj.seed);
@@ -467,7 +485,10 @@ export function verifyAarJson(
   const s0 = validateSideSummary(obj.sides[0], 0);
   const s1 = validateSideSummary(obj.sides[1], 1);
   if (!s0 || !s1) {
-    return { ok: false, error: 'AAR bundle side summaries contain invalid stats.' };
+    return { ok: false, error: 'AAR bundle side summaries violate conservation or contain invalid stats.' };
+  }
+  if (s0.kills > s1.initial || s1.kills > s0.initial) {
+    return { ok: false, error: 'AAR bundle kills exceed opposing initial force.' };
   }
 
   if (!Array.isArray(obj.highlights) || obj.highlights.length > MAX_HIGHLIGHTS) {
@@ -523,6 +544,41 @@ export function verifyAarJson(
       !VALID_WEIGHT_DIGESTS.has(obj.resolvedWeightDigest))
   ) {
     return { ok: false, error: 'AAR bundle resolvedWeightDigest is invalid or unrecognized.' };
+  }
+  if (
+    obj.aiDoctrine !== undefined &&
+    (obj.resolvedDoctrine !== undefined || obj.resolvedWeightDigest !== undefined)
+  ) {
+    const theater = modeToTheater(obj.mode as CommandRoomMode);
+    const matchesRoute = (expectedDoc: string, expectedDigest: string): boolean =>
+      (obj.resolvedDoctrine === undefined || obj.resolvedDoctrine === expectedDoc) &&
+      (obj.resolvedWeightDigest === undefined || obj.resolvedWeightDigest === expectedDigest);
+
+    let routeValid = false;
+    if (obj.aiDoctrine === 'theater_meta_router_v1') {
+      const r = resolveTheaterMetaRouter(theater);
+      routeValid = matchesRoute(r.resolvedDoctrine, r.weightDigest);
+    } else if (obj.aiDoctrine === 'theater_meta_router_v2') {
+      const r = resolveTheaterMetaRouterV2(theater);
+      routeValid = matchesRoute(r.resolvedDoctrine, r.weightDigest);
+    } else if (obj.aiDoctrine === 'theater_meta_router_v3_hybrid') {
+      const keys: string[] = [theater, ...TRUE_SYMMETRIC_ARENA_IDS];
+      routeValid = keys.some((k) => {
+        const r = resolveTheaterMetaRouterV3Hybrid(k);
+        return matchesRoute(r.resolvedDoctrine, r.weightDigest);
+      });
+    } else if (obj.aiDoctrine === 'theater_meta_router_v4') {
+      const keys: string[] = [theater, ...TRUE_SYMMETRIC_ARENA_IDS];
+      routeValid = keys.some((k) => {
+        const r = resolveTheaterMetaRouterV4(k);
+        return matchesRoute(r.resolvedDoctrine, r.weightDigest);
+      });
+    } else {
+      routeValid = matchesRoute(obj.aiDoctrine, getDoctrineWeightDigest(obj.aiDoctrine, theater));
+    }
+    if (!routeValid) {
+      return { ok: false, error: 'AAR bundle cross-doctrine/resolvedWeightDigest spoof detected.' };
+    }
   }
   if (
     obj.refusalGateMode !== undefined &&

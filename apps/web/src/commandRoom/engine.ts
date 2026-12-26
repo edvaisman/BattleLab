@@ -335,6 +335,8 @@ export class CommandRoomSession {
   private lastNeuralDecision: NeuralDecisionRecord | null = null;
   private lastAiDecisionLatencyMs: number | null = null;
   private initialIntentPlan: IntentPlanId;
+  private initialAiDoctrine: AiDoctrine;
+  private initialRefusalGateMode: RefusalGateMode;
   private commandLog: CheckpointCommand[] = [];
   private checkpointStatus: string | null = null;
   private replayingCheckpoint = false;
@@ -349,7 +351,9 @@ export class CommandRoomSession {
     this.intentPlan = options.intentPlan ?? 'hold-crossing';
     this.initialIntentPlan = this.intentPlan;
     this.aiDoctrine = options.aiDoctrine ?? 'scripted';
+    this.initialAiDoctrine = this.aiDoctrine;
     this.refusalGateMode = options.refusalGateMode ?? 'rules';
+    this.initialRefusalGateMode = this.refusalGateMode;
     this.subsystems = {
       refusalGateEnabled: options.subsystems?.refusalGateEnabled ?? true,
       medicRescueEnabled: options.subsystems?.medicRescueEnabled ?? true,
@@ -739,6 +743,9 @@ export class CommandRoomSession {
     this.lastNeuralDecision = null;
     this.lastAiDecisionLatencyMs = null;
     this.initialIntentPlan = this.intentPlan;
+    this.initialAiDoctrine = this.aiDoctrine;
+    this.initialRefusalGateMode = this.refusalGateMode;
+    this.initialSubsystems = { ...this.subsystems };
     this.commandLog = [];
     this.checkpointStatus = null;
     this.sim = this.createSimForSession();
@@ -767,6 +774,7 @@ export class CommandRoomSession {
     const spec = COMMAND_ROOM_MODES.find((m) => m.id === mode);
     if (!spec) return;
     this.mode = mode;
+    this.symmetricArenaMode = false;
     this.paused = true;
     this.aarOpen = false;
     this.compareOpen = false;
@@ -774,11 +782,24 @@ export class CommandRoomSession {
     this.selectedUnitIndex = null;
     this.lastKnownEnemies.clear();
     this.waypoints = [];
+    this.decisionsIssued = 0;
+    this.seat0ControlTicks = 0;
+    this.seat1ControlTicks = 0;
+    this.rescuesCount = 0;
+    this.deadlocksCount = 0;
     this.refusalEvents = [];
     this.nemesisMemory = createNeuralNemesisMemory();
+    this.attentionV2Memory = createNeuralNemesisMemory();
+    this.attentionV3Memory = createNeuralNemesisMemory();
     this.distilledV3Memory = createDistilledV3Memory();
     this.lastNeuralDecision = null;
     this.lastAiDecisionLatencyMs = null;
+    this.initialIntentPlan = this.intentPlan;
+    this.initialAiDoctrine = this.aiDoctrine;
+    this.initialRefusalGateMode = this.refusalGateMode;
+    this.initialSubsystems = { ...this.subsystems };
+    this.commandLog = [];
+    this.checkpointStatus = null;
 
     if (mode === 'campaign') {
       this.missionId = this.campaign.currentEngagement.missionId as CommandRoomMissionId;
@@ -976,6 +997,15 @@ export class CommandRoomSession {
     if (this.mode === 'rescue') return 'river_crossing';
     if (this.mode === 'campaign' || this.mode === 'puzzle') return 'supply_lines';
     return 'contested_ridge';
+  }
+
+  private resolveEffectiveTheater(): D84Theater {
+    if (this.symmetricArenaMode) {
+      if (this.symmetricArenaId === 'v4_true_symmetric_crossing') return 'river_crossing';
+      if (this.symmetricArenaId === 'v4_true_symmetric_supply') return 'supply_lines';
+      return 'contested_ridge';
+    }
+    return this.mapModeToTheater();
   }
 
   private buildFormationRefusalFeatures(
@@ -1384,7 +1414,7 @@ export class CommandRoomSession {
 
     return {
       tick: this.sim.tick,
-      theater: this.mapModeToTheater(),
+      theater: this.resolveEffectiveTheater(),
       theaterPhase,
       objectiveDelta: Math.max(-1, Math.min(1, (ownTotalAlive - (sectorStrength.left + sectorStrength.center + sectorStrength.right)) / 400)),
       ownTotalAlive,
@@ -1831,6 +1861,10 @@ export class CommandRoomSession {
       waypoints: this.waypoints.map((wp) => ({ x: wp.x, z: wp.z })),
       ...(this.mode === 'puzzle' ? { puzzleId: this.puzzle.puzzleId } : {}),
       ...(this.initialIntentPlan !== this.intentPlan ? { initialIntentPlan: this.initialIntentPlan } : {}),
+      ...(this.initialAiDoctrine !== this.aiDoctrine ? { initialAiDoctrine: this.initialAiDoctrine } : {}),
+      ...(this.initialRefusalGateMode !== this.refusalGateMode
+        ? { initialRefusalGateMode: this.initialRefusalGateMode }
+        : {}),
       commandLog: this.commandLog.map((c) => ({ ...c })),
     });
     this.checkpointStatus = `Checkpoint exported at tick ${this.sim.tick} (${json.length} bytes, hash ${this.sim.getStateHash()}).`;
@@ -1850,9 +1884,15 @@ export class CommandRoomSession {
 
     const cp = verified.payload;
     const initialAiDoctrine: AiDoctrine =
-      cp.commandLog.length > 0 && cp.commandLog[0].tick === 0 && cp.commandLog[0].kind === 'ai_doctrine'
+      cp.initialAiDoctrine ??
+      (cp.commandLog.length > 0 && cp.commandLog[0].tick === 0 && cp.commandLog[0].kind === 'ai_doctrine'
         ? cp.commandLog[0].doctrine
-        : cp.aiDoctrine;
+        : cp.aiDoctrine);
+    const initialRefusalGateMode: RefusalGateMode =
+      cp.initialRefusalGateMode ??
+      (cp.commandLog.length > 0 && cp.commandLog[0].tick === 0 && cp.commandLog[0].kind === 'refusal_gate'
+        ? cp.commandLog[0].mode
+        : cp.refusalGateMode);
     const initialIntentPlan: IntentPlanId =
       cp.initialIntentPlan ??
       (cp.commandLog.length > 0 && cp.commandLog[0].tick === 0 && cp.commandLog[0].kind === 'plan'
@@ -1869,7 +1909,7 @@ export class CommandRoomSession {
       activeSide: cp.activeSide,
       intentPlan: initialIntentPlan,
       aiDoctrine: initialAiDoctrine,
-      refusalGateMode: cp.refusalGateMode,
+      refusalGateMode: initialRefusalGateMode,
       ...(initialSubsystems ? { subsystems: initialSubsystems } : {}),
       symmetricArenaMode: cp.symmetricArenaMode ?? false,
       ...(cp.symmetricArenaId ? { symmetricArenaId: cp.symmetricArenaId } : {}),
@@ -2000,6 +2040,8 @@ export class CommandRoomSession {
     this.messageSeq = rebuilt.messageSeq;
     this.sim = rebuilt.sim;
     this.initialIntentPlan = rebuilt.initialIntentPlan;
+    this.initialAiDoctrine = rebuilt.initialAiDoctrine;
+    this.initialRefusalGateMode = rebuilt.initialRefusalGateMode;
     this.commandLog = cp.commandLog.map((c) => ({ ...c }));
     this.checkpointStatus = `Checkpoint restored bit-exact at tick ${cp.tick} (hash ${rebuiltHash}, checksum ${cp.checksum}).`;
     this.statusBanner = this.checkpointStatus;
@@ -2118,10 +2160,16 @@ export class CommandRoomSession {
     this.activeSide = p.activeSide;
     this.intentPlan = p.intentPlan;
     this.speed = p.speed;
+    this.symmetricArenaMode = false;
     this.paused = true;
     this.aarOpen = false;
     this.comparison = null;
     this.lastKnownEnemies.clear();
+    this.initialIntentPlan = this.intentPlan;
+    this.initialAiDoctrine = this.aiDoctrine;
+    this.initialRefusalGateMode = this.refusalGateMode;
+    this.initialSubsystems = { ...this.subsystems };
+    this.commandLog = [];
     this.waypoints = p.waypoints.map((wp, idx) => ({
       id: `wp-${this.waypointSeq++}`,
       x: wp.x,
@@ -2159,6 +2207,9 @@ export class CommandRoomSession {
     this.lastNeuralDecision = null;
     this.lastAiDecisionLatencyMs = null;
     this.initialIntentPlan = this.intentPlan;
+    this.initialAiDoctrine = this.aiDoctrine;
+    this.initialRefusalGateMode = this.refusalGateMode;
+    this.initialSubsystems = { ...this.subsystems };
     this.commandLog = [];
     this.checkpointStatus = null;
     this.spectatorUsed = this.spectator;

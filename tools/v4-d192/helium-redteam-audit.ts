@@ -525,7 +525,7 @@ console.log('\n=== PILLAR 2: COMMAND ROOM v3.16 ADVERSARIAL RED-TEAM ===');
 {
   const session = new CommandRoomSession({ mode: 'standard', seed: SEED_D190_DEFAULT });
   const md = session.exportAarMarkdown();
-  const staleDeskVer = md.includes('Command Room v3.5');
+  const staleDeskVer = !md.includes('Command Room v3.16');
   const drawerHtml = renderCommandRoomMarkup({ ...session.getState(), challengeOpen: true }, '');
   const staleRangeText = drawerHtml.includes('139,000,000–139,999,999 only');
   record({
@@ -534,8 +534,8 @@ console.log('\n=== PILLAR 2: COMMAND ROOM v3.16 ADVERSARIAL RED-TEAM ===');
     severity: staleDeskVer || staleRangeText ? 'LOW' : 'PASS',
     title: 'Command Room v3.16 metadata & UI copy drift audit',
     detail:
-      `exportAarMarkdown() hardcodes "Command Room v3.5"=${staleDeskVer} (aarExport.ts:279) | ` +
-      `Share Challenge modal claims "139,000,000–139,999,999 only"=${staleRangeText} (render.ts:1129) while main.ts:20 boots on SEED_D148_DEFAULT (217M) and isAllowedSeed accepts up to 259M.`,
+      `exportAarMarkdown() missing "Command Room v3.16"=${staleDeskVer} (aarExport.ts) | ` +
+      `Share Challenge modal claims "139,000,000–139,999,999 only"=${staleRangeText} (render.ts).`,
   });
 }
 

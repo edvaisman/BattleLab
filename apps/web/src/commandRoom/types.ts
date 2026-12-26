@@ -1709,6 +1709,8 @@ export interface CheckpointPayload {
   waypoints: Array<{ x: number; z: number }>;
   puzzleId?: PuzzleId;
   initialIntentPlan?: IntentPlanId;
+  initialAiDoctrine?: AiDoctrine;
+  initialRefusalGateMode?: RefusalGateMode;
   commandLog: CheckpointCommand[];
   checksum: string;
 }

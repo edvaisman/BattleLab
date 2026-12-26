@@ -167,10 +167,99 @@ export function isNonNegativeSafeInteger(value: unknown): value is number {
   return (
     typeof value === 'number' &&
     Number.isFinite(value) &&
+    !Object.is(value, -0) &&
     Number.isInteger(value) &&
     Number.isSafeInteger(value) &&
     value >= 0
   );
+}
+
+/**
+ * Strictly scans a valid JSON string for duplicate object keys at any nesting level
+ * (including Unicode-escaped duplicates such as `"a"` vs `"\u0061"`).
+ */
+export function hasDuplicateJsonObjectKey(raw: string): boolean {
+  type Frame = { kind: 'obj'; keys: Set<string>; expectKey: boolean } | { kind: 'arr' };
+  const stack: Frame[] = [];
+  const len = raw.length;
+  let i = 0;
+  while (i < len) {
+    const ch = raw.charCodeAt(i);
+    if (ch === 0x20 || ch === 0x09 || ch === 0x0a || ch === 0x0d) {
+      i += 1;
+      continue;
+    }
+    if (ch === 0x7b) {
+      // '{'
+      stack.push({ kind: 'obj', keys: new Set<string>(), expectKey: true });
+      i += 1;
+      continue;
+    }
+    if (ch === 0x7d) {
+      // '}'
+      stack.pop();
+      i += 1;
+      continue;
+    }
+    if (ch === 0x5b) {
+      // '['
+      stack.push({ kind: 'arr' });
+      i += 1;
+      continue;
+    }
+    if (ch === 0x5d) {
+      // ']'
+      stack.pop();
+      i += 1;
+      continue;
+    }
+    if (ch === 0x2c) {
+      // ','
+      const top = stack[stack.length - 1];
+      if (top && top.kind === 'obj') top.expectKey = true;
+      i += 1;
+      continue;
+    }
+    if (ch === 0x3a) {
+      // ':'
+      const top = stack[stack.length - 1];
+      if (top && top.kind === 'obj') top.expectKey = false;
+      i += 1;
+      continue;
+    }
+    if (ch === 0x22) {
+      // '"'
+      const start = i;
+      i += 1;
+      while (i < len) {
+        const sc = raw.charCodeAt(i);
+        if (sc === 0x5c) {
+          i += 2;
+          continue;
+        }
+        if (sc === 0x22) {
+          i += 1;
+          break;
+        }
+        i += 1;
+      }
+      const top = stack[stack.length - 1];
+      if (top && top.kind === 'obj' && top.expectKey) {
+        let key: string;
+        try {
+          key = JSON.parse(raw.slice(start, i)) as string;
+        } catch {
+          return true;
+        }
+        if (top.keys.has(key)) return true;
+        top.keys.add(key);
+        top.expectKey = false;
+      }
+      continue;
+    }
+    i += 1;
+  }
+  return false;
 }
 
 export function findForbiddenOwnKey(value: unknown, path = '$'): string | null {
@@ -430,6 +519,10 @@ export function importChallengeCode(raw: string): ImportChallengeResult | Import
     return { ok: false, error: 'Challenge code is not valid JSON.' };
   }
 
+  if (hasDuplicateJsonObjectKey(trimmed)) {
+    return { ok: false, error: 'Challenge code contains duplicate JSON object keys.' };
+  }
+
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     return { ok: false, error: 'Challenge code must be a JSON object.' };
   }
@@ -448,13 +541,13 @@ export function importChallengeCode(raw: string): ImportChallengeResult | Import
     return { ok: false, error: 'Challenge mode is not supported.' };
   }
 
-  if (typeof obj.seed !== 'number' || !Number.isInteger(obj.seed)) {
+  if (typeof obj.seed !== 'number' || Object.is(obj.seed, -0) || !Number.isInteger(obj.seed)) {
     return { ok: false, error: 'Challenge seed must be an integer.' };
   }
   if (!isAllowedSeed(obj.seed)) {
     return {
       ok: false,
-      error: `Challenge seed ${obj.seed} is outside allowed D71 [${SEED_MIN}, ${SEED_MAX}], D78 [${SEED_D78_MIN}, ${SEED_D78_MAX}], D85 [${SEED_D85_MIN}, ${SEED_D85_MAX}], D87 [${SEED_D87_MIN}, ${SEED_D87_MAX}], D91 [${SEED_D91_MIN}, ${SEED_D91_MAX}], D94 [${SEED_D94_MIN}, ${SEED_D94_MAX}], D98 [${SEED_D98_MIN}, ${SEED_D98_MAX}], D101 [${SEED_D101_MIN}, ${SEED_D101_MAX}], D104 [${SEED_D104_MIN}, ${SEED_D104_MAX}], D108 [${SEED_D108_MIN}, ${SEED_D108_MAX}], D115 [${SEED_D115_MIN}, ${SEED_D115_MAX}], or D125 [${SEED_D125_MIN}, ${SEED_D125_MAX}] range.`,
+      error: `Challenge seed ${obj.seed} is outside allowed D71 [${SEED_MIN}, ${SEED_MAX}] through D190 [${SEED_D190_MIN}, ${SEED_D190_MAX}] ranges.`,
     };
   }
 
@@ -485,8 +578,19 @@ export function importChallengeCode(raw: string): ImportChallengeResult | Import
       return { ok: false, error: 'Invalid waypoint entry in challenge code.' };
     }
     const wp = item as Record<string, unknown>;
-    if (typeof wp.x !== 'number' || typeof wp.z !== 'number' || !Number.isFinite(wp.x) || !Number.isFinite(wp.z)) {
-      return { ok: false, error: 'Waypoint coordinates must be finite numbers.' };
+    if (
+      typeof wp.x !== 'number' ||
+      typeof wp.z !== 'number' ||
+      !Number.isFinite(wp.x) ||
+      !Number.isFinite(wp.z) ||
+      Object.is(wp.x, -0) ||
+      Object.is(wp.z, -0) ||
+      wp.x < -500 ||
+      wp.x > 500 ||
+      wp.z < -500 ||
+      wp.z > 500
+    ) {
+      return { ok: false, error: 'Waypoint coordinates must be finite numbers within [-500, 500].' };
     }
     waypoints.push({ x: roundCoord(wp.x), z: roundCoord(wp.z) });
   }
@@ -605,6 +709,9 @@ export function importCampaignToken(
     parsed = JSON.parse(trimmed);
   } catch {
     return { ok: false, error: 'Campaign token is not valid JSON.' };
+  }
+  if (hasDuplicateJsonObjectKey(trimmed)) {
+    return { ok: false, error: 'Campaign token contains duplicate JSON object keys.' };
   }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     return { ok: false, error: 'Campaign token must be a JSON object.' };

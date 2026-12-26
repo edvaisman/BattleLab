@@ -863,7 +863,7 @@ export function renderSymmetryHud(state: CommandRoomState): string {
         <strong class="cr-telemetry-value" id="cr-d145-verdict">${D145_OVERALL_VERDICT} (${D145_SEED_COUNT} seeds / ${D145_MATCH_COUNT} matches)</strong>
       </div>
     </div>
-    <details class="cr-token-details" id="cr-d162-benchmarks" open>
+    <details class="cr-token-details" id="cr-d162-benchmarks">
       <summary>Verified D162 Pure 24-Seed Cluster-Bootstrap Scorecard (report ${D162_REPORT_DIGEST}, ${D162_SEED_COUNT} seeds / ${D162_MATCH_COUNT} H2H, ${D162_BOOTSTRAP_REPLICATES.toLocaleString('en-US')} resamples, hybridApproximationUsed=${String(D162_HYBRID_APPROXIMATION_USED)}, V3 parity ${D162_V3_PARITY_DIGEST})</summary>
       <table class="cr-table cr-sym-table" id="cr-d162-arena-breakdown">
         <thead><tr><th>Arena (n=48)</th><th>W-D-L</th><th>Score Rate</th><th>Cluster 95% CI</th><th>Elo Diff</th><th>Rules-1500 Elo</th><th>Exact p</th><th>seat0Bias (S0/S1)</th></tr></thead>
@@ -897,7 +897,7 @@ export function renderSymmetryHud(state: CommandRoomState): string {
       </table>
       <p class="cr-muted">Bootstrap: <code>${escapeHtml(D162_BOOTSTRAP_METHOD)}</code> · Cluster WR 95% CI <code>${D162_CLUSTER_BOOTSTRAP_WR_CI95}</code> · Wilson 95% CI <code>${D162_WILSON_WR_CI95}</code> · seat0Bias <code>${D162_SEAT0_BIAS}</code> <code>${D162_SEAT0_BIAS_CI95}</code> · 3-Arena 9-Doctrine Soak Audit: <code>27/27</code> (<code>235M</code>)</p>
     </details>
-    <details class="cr-token-details" id="cr-d158-benchmarks" open>
+    <details class="cr-token-details" id="cr-d158-benchmarks">
       <summary>Verified D158 24-Seed Pooled Promotion Scorecard (report ${D158_REPORT_DIGEST}, pooled ${D158_POOLED_REPORT_DIGEST}, ${D158_POOLED_TOTAL_MATCHES} live / ${D158_POOLED_SHARED_PAIR_MATCHES} shared-pair, V3 parity ${D158_POOLED_V3_PARITY_DIGEST})</summary>
       <table class="cr-table cr-sym-table">
         <thead><tr><th>#</th><th>Commander</th><th>Rules-1500 Elo (95% CI)</th><th>Mean-1500 Elo (95% CI)</th><th>WR (n=288)</th><th>W-D-L</th><th>seat0Bias</th><th>H2H vs Rules</th><th>p</th><th>Gates</th><th>Verdict</th></tr></thead>
@@ -971,7 +971,7 @@ export function renderSymmetryHud(state: CommandRoomState): string {
       </table>
       <p class="cr-muted">D155 Arena seat0Bias: ${D155_ARENA_SEAT_BIAS.map((a) => `${a.label} ${a.seat0Bias} (${a.record})`).join(' · ')}</p>
     </details>
-    <details class="cr-token-details" id="cr-d157-benchmarks" open>
+    <details class="cr-token-details" id="cr-d157-benchmarks">
       <summary>Verified D157 24-Seed Ridge Deep-Dive (report ${D157_REPORT_DIGEST}, ${D157_MATCH_COUNT} matches, seat0Bias ${D157_OVERALL_SEAT0_BIAS} / ${D157_OVERALL_SEAT_RECORD})</summary>
       <table class="cr-table cr-sym-table">
         <thead><tr><th>Matchup</th><th>W-D-L</th><th>Score %</th><th>Decisive WR</th><th>Exact p</th><th>Elo Diff</th></tr></thead>
@@ -1081,7 +1081,7 @@ export function renderAarModal(state: CommandRoomState, aarExportDraft = ''): st
         </tbody>
       </table>
       <p class="cr-muted">Tick ${aar.elapsedTicks} (${aar.elapsedSeconds.toFixed(1)}s) · Decisions: ${aar.decisionsIssued} · Spectator used: ${aar.spectatorUsed ? 'Yes' : 'No'} · Replay Frames: ${state.replay.frameCount} · Hash: <code>${escapeHtml(aar.stateHash)}</code></p>
-      <details class="cr-token-details">
+      <details class="cr-token-details" id="cr-aar-export-panel">
         <summary>Portable AAR Export &amp; FNV-1a Verifier</summary>
         <div class="cr-utility-tools">
           <button type="button" class="cr-btn" data-action="aar-export-json">Export JSON</button>
@@ -1126,7 +1126,7 @@ export function renderChallengeDrawer(state: CommandRoomState, challengeText = '
         <h2 id="cr-challenge-title">Shareable Challenge (v2)</h2>
         <button type="button" class="cr-btn cr-close-btn" data-action="close-challenge" aria-label="Close challenge">×</button>
       </div>
-      <p class="cr-muted">Copy/paste deterministic v2 challenge JSON across all 4 modes (seeds 139,000,000–139,999,999 only, FNV-1a verified).</p>
+      <p class="cr-muted">Copy/paste deterministic v2 challenge JSON across all 4 modes (verified D71–D190 Command Room seed namespaces, FNV-1a verified).</p>
       <label class="cr-label" for="cr-challenge-io">Challenge Code</label>
       <textarea id="cr-challenge-io" class="cr-textarea" rows="5" spellcheck="false">${escapeHtml(challengeText)}</textarea>
       <div class="cr-modal-actions">
@@ -1167,7 +1167,6 @@ export function renderCommandRoomMarkup(
   ${renderNeuralControls(state)}
   ${renderTelemetryStrip(state)}
   ${renderCombinedOpsInspector(state)}
-  ${renderSymmetryHud(state)}
 
   <p class="cr-status" role="status" aria-live="polite">${escapeHtml(state.statusBanner)}</p>
   ${renderRefusalBadges(state, 4)}
@@ -1228,6 +1227,7 @@ export function renderCommandRoomMarkup(
     </section>
   </main>
 
+  ${renderSymmetryHud(state)}
   ${renderComparisonView(state)}
   ${renderAarModal(state, aarExportDraft)}
   ${renderChallengeDrawer(state, challengeText)}`;

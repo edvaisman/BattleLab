@@ -2,7 +2,7 @@ import { computeResponsiveLayout, createCanvasProjection, renderTacticalCanvas }
 import { CommandRoomSession } from './engine.js';
 import { renderCommandRoomMarkup } from './render.js';
 import {
-  SEED_D148_DEFAULT,
+  SEED_D190_DEFAULT,
   type CombinedOpsSubsystemKey,
   type CommandRoomMode,
   type HeatmapLayer,
@@ -17,7 +17,7 @@ function boot(): void {
   const root = document.getElementById('command-room-root');
   if (!root) return;
 
-  const session = new CommandRoomSession({ mode: 'standard', seed: SEED_D148_DEFAULT, missionId: 'court' });
+  const session = new CommandRoomSession({ mode: 'standard', seed: SEED_D190_DEFAULT, missionId: 'court' });
   let challengeDraft = session.exportChallenge();
   let campaignTokenDraft = session.exportCampaignForkToken();
   let aarExportDraft = '';
@@ -39,6 +39,9 @@ function boot(): void {
   };
 
   const render = (): void => {
+    const openDetailsIds = Array.from(root.querySelectorAll<HTMLDetailsElement>('details[open]'))
+      .map((el) => el.id)
+      .filter((id) => id.length > 0);
     root.innerHTML = renderCommandRoomMarkup(
       session.getState(),
       challengeDraft,
@@ -46,6 +49,12 @@ function boot(): void {
       aarExportDraft,
       checkpointDraft,
     );
+    for (const id of openDetailsIds) {
+      const el = document.getElementById(id) as HTMLDetailsElement | null;
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+      }
+    }
     drawCanvas();
   };
 
