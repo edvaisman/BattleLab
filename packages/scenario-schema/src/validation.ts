@@ -10,7 +10,7 @@ import {
 import { isCapability, capabilityCheck, compatibleRevision, type Capability } from './capabilities.js';
 import { validConvoy } from './v4/convoyValidation.js';
 import { canAccumulate } from './missions.js';
-import { acceptsFieldRequests, isFieldRequest, requestReview, isCoverOrder, isCrossingOrder, DIRECTIVES, GENERAL_MODES, FIELD_RULES, isNeonTeam, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
+import { isReinforcement, supportsReinforcement, acceptsFieldRequests, isFieldRequest, requestReview, isCoverOrder, isCrossingOrder, DIRECTIVES, GENERAL_MODES, FIELD_RULES, isNeonTeam, isProfile, isProfileRules, MODEL_NAMES, type GeneralMode, type ModelId } from './types.js';
 import type {
   ArmyConfig,
   Commanders,
@@ -700,6 +700,12 @@ export function validateScenario(rawInput: unknown): ValidationResult<ScenarioV1
       if (!unit || !acceptsFieldRequests(mission, unit.armyId) ||
           o.tick <= 20 || requestReview(o.tick) > mission.seconds * 20)
         errors.push('A commander request needs an active field team and an upcoming review');
+    }
+    for (const [i, o] of orders.entries()) if (isReinforcement(o.order)) {
+      if (!supportsReinforcement(mission) || o.tick >= mission.seconds * 20)
+        errors.push('Reinforcements require current Supply Lines rules and time to respond');
+      if (orders.slice(0, i).some(p => p.tick === o.tick && p.group === o.group))
+        errors.push('A new reinforcement plan cannot overtake another order at the same tick');
     }
     if (orders.some(o => isCoverOrder(o.order) &&
         (!mission.traffic || !mission.convoyMission?.rearGuardGroupIds.includes(o.group))))

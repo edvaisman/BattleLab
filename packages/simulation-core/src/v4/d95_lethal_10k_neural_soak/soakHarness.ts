@@ -268,7 +268,7 @@ export function runD95LethalSoak(options: D95SoakOptions): D95SoakResult {
   const memBefore = process.memoryUsage();
   let rssPeak = memBefore.rss;
 
-  const sim = new BattleSimulation(scenario, Boolean(options.recordHistory));
+  const sim = BattleSimulation.forV4(scenario, Boolean(options.recordHistory));
   applyLethalStartConditioning(sim, options.theater, options.seed, profile);
 
   const tickMs: number[] = [];
@@ -349,7 +349,7 @@ export function runD95LethalSoak(options: D95SoakOptions): D95SoakResult {
     casualtyReductionPct: 0,
   };
   if (options.runControl ?? true) {
-    const ctrlSim = new BattleSimulation(scenario, false);
+    const ctrlSim = BattleSimulation.forV4(scenario, false);
     applyLethalStartConditioning(ctrlSim, options.theater, options.seed, profile);
     const ctrlStack = new D95NeuralRefusalStack({
       seed: options.seed,

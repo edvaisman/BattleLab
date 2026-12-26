@@ -24,6 +24,7 @@ function cloneUnitMarker(u: UnitMarker): UnitMarker {
     visible: u.visible,
     isGhost: u.isGhost,
     selected: u.selected,
+    ...(u.inReserve !== undefined ? { inReserve: u.inReserve, fieldOrder: u.fieldOrder, waitingOrder: u.waitingOrder } : {}),
   };
 }
 
@@ -32,6 +33,8 @@ export function cloneFogSnapshot(snapshot: FogSnapshot): FogSnapshot {
     mode: snapshot.mode,
     tick: snapshot.tick,
     simTime: snapshot.simTime,
+    ...(snapshot.field ? { field: { ...snapshot.field, score: [...snapshot.field.score] as [number, number],
+      crossings: snapshot.field.crossings?.map(c => ({ ...c })) } } : {}),
     worldHalfW: snapshot.worldHalfW,
     worldHalfD: snapshot.worldHalfD,
     activeSide: snapshot.activeSide,
@@ -52,6 +55,7 @@ export function computeFogSnapshotHash(snapshot: FogSnapshot): string {
     activeSide: snapshot.activeSide,
     fogActive: snapshot.fogActive,
     bridgeState: snapshot.bridgeState ?? null,
+    ...(snapshot.field ? { field: snapshot.field } : {}),
     units: snapshot.units
       .map((u) => ({
         i: u.index,
@@ -66,6 +70,7 @@ export function computeFogSnapshotHash(snapshot: FogSnapshot): string {
         sr: Math.round(u.sightRadius * 10) / 10,
         v: u.visible,
         g: u.isGhost,
+        ...(u.inReserve !== undefined ? { reserve: u.inReserve, order: u.fieldOrder, pending: u.waitingOrder } : {}),
       }))
       .sort((a, b) => a.i - b.i),
   });

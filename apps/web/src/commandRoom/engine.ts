@@ -1,3 +1,5 @@
+import { arenaObjectives, arenaScore, arenaOpponent, fieldLabels, arenaNames } from './arena.js';
+import { routeFor, sessionTheater } from './routing.js';
 import { createMission, type MissionId } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '@battlelab/simulation-core';
 import { buildD142ArenaScenario } from '../../../../packages/simulation-core/src/v4/d142_true_symmetric_trilogy_and_router_v3/arenas.js';
@@ -47,7 +49,6 @@ import {
   decideRulesBaseline,
   evaluateMlpRefusalGateV4,
   evaluateRulesRefusalGate,
-  getDoctrineWeightDigest,
   resolveTheaterMetaRouter,
   resolveTheaterMetaRouterV2,
   resolveTheaterMetaRouterV3Hybrid,
@@ -77,6 +78,7 @@ import {
   type DatedMessage,
   type EqualTimeComparison,
   type EqualTimeSideSnapshot,
+  FIELD_ORDERS, type FieldOrder,
   type FogSnapshot,
   type HeatmapLayer,
   type IntentPlanId,
@@ -113,6 +115,7 @@ export interface CommandRoomOptions {
   aiDoctrine?: AiDoctrine;
   refusalGateMode?: RefusalGateMode;
   subsystems?: Partial<CombinedOpsSubsystemConfig>;
+  fieldOrders?: boolean;
   symmetricArenaMode?: boolean;
   symmetricArenaId?: TrueSymmetricArenaId;
   speed?: PlaybackSpeed;
@@ -161,7 +164,9 @@ function buildSideSummary(sim: BattleSimulation, side: 0 | 1): SideSummaryView {
   return {
     side,
     initial: s.initial,
-    alive: s.alive,
+    // The engine's survivors include troops who have left the battlefield.
+    // The desk reports those separately, including in saves and replays.
+    alive: s.alive - s.withdrawn,
     casualties: s.casualties,
     routing: s.routing,
     withdrawn: s.withdrawn,
@@ -236,7 +241,7 @@ export function runEqualTimeComparison(
   const safeTicks = Math.max(10, Math.min(600, Math.floor(ticks)));
 
   const execute = (planId: IntentPlanId): EqualTimeSideSnapshot => {
-    const sim = new BattleSimulation(buildScenario(missionId, safeSeed, mode), false);
+    const sim = BattleSimulation.forV4(buildScenario(missionId, safeSeed, mode), false);
     applyPlanToSim(sim, activeSide, planId, []);
     for (let t = 0; t < safeTicks; t++) {
       if (sim.winnerArmyId >= 0) break;
@@ -273,6 +278,8 @@ export function runEqualTimeComparison(
   };
 }
 
+type RestoreResult = { ok: true; payload: CheckpointPayload } | { ok: false; error: string };
+
 export class CommandRoomSession {
   private sim: BattleSimulation;
   private mode: CommandRoomMode;
@@ -306,6 +313,8 @@ export class CommandRoomSession {
       engaged: number;
       morale: number;
       sightRadius: number;
+      width: number;
+      depth: number;
       tick: number;
     }
   >();
@@ -320,6 +329,9 @@ export class CommandRoomSession {
   private refusalGateMode: RefusalGateMode;
   private subsystems: CombinedOpsSubsystemConfig;
   private initialSubsystems: CombinedOpsSubsystemConfig;
+  private fieldOrders: boolean;
+  private fieldOpponent: ReturnType<typeof arenaOpponent>;
+  private opponentChanged = false;
   private symmetricArenaMode: boolean;
   private symmetricArenaId: TrueSymmetricArenaId;
   private seat0ControlTicks = 0;
@@ -337,10 +349,11 @@ export class CommandRoomSession {
   private initialIntentPlan: IntentPlanId;
   private initialAiDoctrine: AiDoctrine;
   private initialRefusalGateMode: RefusalGateMode;
+  private hasCampaignHistory = true;
   private commandLog: CheckpointCommand[] = [];
   private checkpointStatus: string | null = null;
   private replayingCheckpoint = false;
-  private statusBanner = 'Command Room v3.16 ready. D188 Full 3-Arena 10,000-Soldier Marathon Triad complete (Crossing tick 4,029 / 2,805 casualties / 6/6 chained / fa4659e3f9f06207; Supply tick 3,487 / 3,565 casualties / 4/4 chained / f1210317b345e817; D188 12,740 casualties & 20,619 across triad D184+D188, 16/16 chained checkpoints, 2/2 symmetry, 0 violations, RSS +15.66 MB, 12.37 ms mean tick, digest 4b1417ef3e18c821).';
+  private statusBanner = 'Ready. Issue an order or press Play to let commanders lead.';
 
   constructor(options: CommandRoomOptions = {}) {
     this.mode = options.mode ?? 'standard';
@@ -351,8 +364,8 @@ export class CommandRoomSession {
     this.intentPlan = options.intentPlan ?? 'hold-crossing';
     this.initialIntentPlan = this.intentPlan;
     this.aiDoctrine = options.aiDoctrine ?? 'scripted';
-    this.initialAiDoctrine = this.aiDoctrine;
     this.refusalGateMode = options.refusalGateMode ?? 'rules';
+    this.initialAiDoctrine = this.aiDoctrine;
     this.initialRefusalGateMode = this.refusalGateMode;
     this.subsystems = {
       refusalGateEnabled: options.subsystems?.refusalGateEnabled ?? true,
@@ -361,6 +374,8 @@ export class CommandRoomSession {
     };
     this.initialSubsystems = { ...this.subsystems };
     this.symmetricArenaMode = Boolean(options.symmetricArenaMode);
+    this.fieldOrders = this.symmetricArenaMode && this.mode === 'standard' && !!options.fieldOrders;
+    this.fieldOpponent = arenaOpponent(this.seed, this.activeSide === 0 ? 1 : 0);
     this.symmetricArenaId =
       options.symmetricArenaId && (TRUE_SYMMETRIC_ARENA_IDS as readonly string[]).includes(options.symmetricArenaId)
         ? options.symmetricArenaId
@@ -377,6 +392,8 @@ export class CommandRoomSession {
       classifySeedPartition(this.seed),
     );
 
+    if (this.mode === 'puzzle' && !options.missionId) this.missionId = this.puzzle.spec.missionId as CommandRoomMissionId;
+    this.elevation = undefined;
     this.sim = this.createSimForSession();
     this.seedInitialMessages();
     this.recordReplayFrame('Opening deployment');
@@ -388,7 +405,7 @@ export class CommandRoomSession {
       const scenario = buildD142ArenaScenario(this.symmetricArenaId, safeSeed);
       return new BattleSimulation(scenario, false, undefined, undefined, undefined, undefined, true);
     }
-    return new BattleSimulation(buildScenario(this.missionId, this.seed, this.mode), false);
+    return BattleSimulation.forV4(buildScenario(this.missionId, this.seed, this.mode), false);
   }
 
   private seedInitialMessages(): void {
@@ -422,6 +439,7 @@ export class CommandRoomSession {
   }
 
   private buildObjectives(): ObjectiveMarker[] {
+    if (this.symmetricArenaMode) return arenaObjectives(this.sim, this.symmetricArenaId);
     const dir = this.activeSide === 0 ? 1 : -1;
     const halfD = this.sim.terrain.halfD;
     if (this.mode === 'rescue') {
@@ -476,6 +494,8 @@ export class CommandRoomSession {
       const isFriendly = side === this.activeSide;
       let visible = effectiveSpectator || isFriendly;
       let isGhost = false;
+      let width = f.width;
+      let depth = f.depth;
       let x = f.centroidX;
       let z = f.centroidZ;
       let facing = f.facing;
@@ -500,7 +520,7 @@ export class CommandRoomSession {
             routing: f.routingCount,
             engaged: f.engagedCount,
             morale: liveMorale,
-            sightRadius: liveSightRadius,
+            sightRadius: liveSightRadius, width, depth,
             tick: this.sim.tick,
           });
         } else {
@@ -515,6 +535,8 @@ export class CommandRoomSession {
             engaged = known.engaged;
             morale = known.morale;
             sightRadius = known.sightRadius;
+            width = known.width;
+            depth = known.depth;
           }
         }
       }
@@ -530,8 +552,7 @@ export class CommandRoomSession {
         x,
         z,
         facing,
-        width: f.width,
-        depth: f.depth,
+        width, depth,
         alive,
         initial: f.initialCount,
         routing,
@@ -541,6 +562,12 @@ export class CommandRoomSession {
         visible,
         isGhost,
         selected: this.selectedUnitIndex === f.index,
+        ...(this.fieldOrders && side === this.activeSide && this.sim.mission ? {
+          fieldOrder: this.sim.mission.current.groups[f.index].lock ?? undefined,
+          inReserve: !this.sim.mission.current.groups[f.index].released,
+          waitingOrder: this.sim.mission.spec.orders.slice(this.sim.mission.current.delivered)
+            .filter(o => o.group === f.id && o.tick === this.sim.tick + 1).at(-1)?.order,
+        } : {}),
       });
     }
 
@@ -558,6 +585,7 @@ export class CommandRoomSession {
       mode: this.mode,
       tick: this.sim.tick,
       simTime: this.sim.time,
+      ...(this.symmetricArenaMode ? { field: arenaScore(this.sim, this.symmetricArenaId) } : {}),
       worldHalfW: this.sim.terrain.halfW,
       worldHalfD: this.sim.terrain.halfD,
       activeSide: this.activeSide,
@@ -586,6 +614,11 @@ export class CommandRoomSession {
   }
 
   private buildModeSummary(): string {
+    if (this.symmetricArenaMode) {
+      const board = arenaScore(this.sim, this.symmetricArenaId);
+      return arenaNames[this.symmetricArenaId] + ' · ' + board?.score.map(x => x.toFixed(1)).join(' – ') +
+        ' · ' + (this.fieldOrders ? 'Field orders' : 'Legacy controls');
+    }
     if (this.mode === 'rescue') {
       return `Bridge Rescue: ${this.rescue.bridgeState.toUpperCase()} (${this.rescue.bridgeIntegrityPct}%), ${this.rescue.rescuedGroups}/${this.rescue.totalGroups} groups (${this.rescue.rescuedHeadcount}/${this.rescue.totalHeadcount} rescued), route=${this.rescue.alternateRoute}, outcome=${this.rescue.outcome}.`;
     }
@@ -628,6 +661,7 @@ export class CommandRoomSession {
       sides: [s0, s1],
       highlights: this.messages.slice(0, 6),
       modeSummary: this.buildModeSummary(),
+      ...(this.symmetricArenaMode ? { symmetricArenaId: this.symmetricArenaId } : {}),
       aiDoctrine: this.aiDoctrine,
       resolvedDoctrine: routeInfo.resolvedDoctrine,
       resolvedWeightDigest: routeInfo.weightDigest,
@@ -653,6 +687,7 @@ export class CommandRoomSession {
       refusalGateMode: this.refusalGateMode,
       subsystems: { ...this.subsystems },
       combinedOpsTelemetry: this.getCombinedOpsTelemetry(),
+      fieldOrders: this.fieldOrders,
       symmetricArenaMode: this.symmetricArenaMode,
       symmetricArenaId: this.symmetricArenaId,
       symmetryTelemetry: this.getSymmetryTelemetry(),
@@ -694,6 +729,18 @@ export class CommandRoomSession {
     };
   }
 
+  /** Static terrain is public. Keep it outside the replay buffer and sample it once per map. */
+  private elevation?: Float32Array;
+  getMapElevation(): Float32Array | undefined {
+    if (!this.symmetricArenaMode) return;
+    if (!this.elevation) {
+      const t = this.sim.terrain;
+      this.elevation = Float32Array.from({ length: 193 * 193 }, (_, i) =>
+        t.getHeight((i % 193 / 96 - 1) * t.halfW, (Math.floor(i / 193) / 96 - 1) * t.halfD));
+    }
+    return this.elevation;
+  }
+
   getStateHash(): string {
     return this.sim.getStateHash();
   }
@@ -722,43 +769,26 @@ export class CommandRoomSession {
     };
   }
 
-  setSymmetricArenaMode(enabled: boolean, arenaId?: TrueSymmetricArenaId): void {
-    this.symmetricArenaMode = Boolean(enabled);
-    if (arenaId && (TRUE_SYMMETRIC_ARENA_IDS as readonly string[]).includes(arenaId)) {
-      this.symmetricArenaId = arenaId;
+  /** Keep explicit player preferences. Everything tied to a particular battle,
+   * including AI memory, fog, decisions and replay frames, begins from scratch. */
+  private restart(options: CommandRoomOptions, campaign?: CampaignHudState): void {
+    const fresh = new CommandRoomSession({
+      seed: this.seed, activeSide: this.activeSide, intentPlan: this.intentPlan,
+      aiDoctrine: this.aiDoctrine, refusalGateMode: this.refusalGateMode,
+      subsystems: this.subsystems, spectator: this.spectator, speed: this.speed,
+      decisionStepTicks: this.decisionStepTicks, puzzleId: this.puzzle.puzzleId,
+      ...options,
+    });
+    if (campaign) {
+      fresh.campaign = campaign;
+      fresh.hasCampaignHistory = this.hasCampaignHistory;
     }
-    this.seat0ControlTicks = 0;
-    this.seat1ControlTicks = 0;
-    this.paused = true;
-    this.aarOpen = false;
-    this.comparison = null;
-    this.selectedUnitIndex = null;
-    this.lastKnownEnemies.clear();
-    this.decisionsIssued = 0;
-    this.refusalEvents = [];
-    this.nemesisMemory = createNeuralNemesisMemory();
-    this.attentionV2Memory = createNeuralNemesisMemory();
-    this.attentionV3Memory = createNeuralNemesisMemory();
-    this.distilledV3Memory = createDistilledV3Memory();
-    this.lastNeuralDecision = null;
-    this.lastAiDecisionLatencyMs = null;
-    this.initialIntentPlan = this.intentPlan;
-    this.initialAiDoctrine = this.aiDoctrine;
-    this.initialRefusalGateMode = this.refusalGateMode;
-    this.initialSubsystems = { ...this.subsystems };
-    this.commandLog = [];
-    this.checkpointStatus = null;
-    this.sim = this.createSimForSession();
-    this.messages = [];
-    this.replayFrames = [];
-    this.replayIndex = null;
-    this.seedInitialMessages();
-    this.recordReplayFrame(
-      this.symmetricArenaMode ? `True-symmetric arena: ${this.symmetricArenaId}` : 'Legacy arena mode',
-    );
-    this.statusBanner = this.symmetricArenaMode
-      ? `True-Symmetric Arena Mode ON (symmetricExecution=true, arena=${this.symmetricArenaId}).`
-      : 'True-Symmetric Arena Mode OFF (legacy v3.6 behavior restored).';
+    Object.assign(this, fresh);
+  }
+
+  setSymmetricArenaMode(enabled: boolean, arenaId?: TrueSymmetricArenaId, fieldOrders = this.fieldOrders): void {
+    this.restart({ mode: 'standard', fieldOrders, symmetricArenaMode: enabled, symmetricArenaId: arenaId ?? this.symmetricArenaId });
+    this.statusBanner = enabled ? 'Mirrored armies ready. Give your first order.' : 'Standard battle ready.';
   }
 
   toggleSymmetricArenaMode(): void {
@@ -773,65 +803,18 @@ export class CommandRoomSession {
   setMode(mode: CommandRoomMode): void {
     const spec = COMMAND_ROOM_MODES.find((m) => m.id === mode);
     if (!spec) return;
-    this.mode = mode;
-    this.symmetricArenaMode = false;
-    this.paused = true;
-    this.aarOpen = false;
-    this.compareOpen = false;
-    this.comparison = null;
-    this.selectedUnitIndex = null;
-    this.lastKnownEnemies.clear();
-    this.waypoints = [];
-    this.decisionsIssued = 0;
-    this.seat0ControlTicks = 0;
-    this.seat1ControlTicks = 0;
-    this.rescuesCount = 0;
-    this.deadlocksCount = 0;
-    this.refusalEvents = [];
-    this.nemesisMemory = createNeuralNemesisMemory();
-    this.attentionV2Memory = createNeuralNemesisMemory();
-    this.attentionV3Memory = createNeuralNemesisMemory();
-    this.distilledV3Memory = createDistilledV3Memory();
-    this.lastNeuralDecision = null;
-    this.lastAiDecisionLatencyMs = null;
-    this.initialIntentPlan = this.intentPlan;
-    this.initialAiDoctrine = this.aiDoctrine;
-    this.initialRefusalGateMode = this.refusalGateMode;
-    this.initialSubsystems = { ...this.subsystems };
-    this.commandLog = [];
-    this.checkpointStatus = null;
-
-    if (mode === 'campaign') {
-      this.missionId = this.campaign.currentEngagement.missionId as CommandRoomMissionId;
-    } else if (mode === 'puzzle') {
-      this.missionId = this.puzzle.spec.missionId as CommandRoomMissionId;
-      this.puzzle = createInitialPuzzleState(this.puzzle.puzzleId, classifySeedPartition(this.seed));
-    } else {
-      this.missionId = spec.defaultMissionId as CommandRoomMissionId;
-    }
-
-    if (mode === 'rescue') {
-      this.rescue = createInitialRescueState();
-    }
-
-    this.sim = new BattleSimulation(buildScenario(this.missionId, this.seed, this.mode), false);
-    this.messages = [];
-    this.replayFrames = [];
-    this.replayIndex = null;
-    this.seedInitialMessages();
-    this.recordReplayFrame(`Mode: ${this.mode}`);
+    this.restart({ mode });
     this.statusBanner = `Switched to ${spec.label} (${this.missionId}, seed ${this.seed}).`;
   }
 
   /* ── Bridge Rescue Controls ────────────────────────────────────────────── */
 
   rerouteToEastFord(): void {
+    if (this.mode !== 'rescue' || this.rescue.alternateRoute === 'east_ford') return;
     this.recordCommand({ tick: this.sim.tick, kind: 'rescue_reroute' });
-    if (this.mode !== 'rescue') return;
-    if (this.rescue.alternateRoute === 'east_ford') return;
     this.rescue = { ...this.rescue, alternateRoute: 'east_ford' };
     this.decisionsIssued += 1;
-    this.addWaypoint(46, 4);
+    this.plotWaypoint(46, 4, false);
     this.pushMessage('order', 'Convoy HQ', 'Rerouted convoy groups to East Ford alternate crossing.');
     this.statusBanner = 'East Ford reroute ordered — convoy resuming extraction.';
   }
@@ -845,13 +828,7 @@ export class CommandRoomSession {
     const outcome: 'victory' | 'defeat' | 'draw' =
       this.sim.winnerArmyId === this.activeSide
         ? 'victory'
-        : this.sim.winnerArmyId >= 0 && this.sim.winnerArmyId !== 2
-          ? 'defeat'
-          : own.alive > enemy.alive
-            ? 'victory'
-            : own.alive < enemy.alive
-              ? 'defeat'
-              : 'draw';
+        : this.sim.winnerArmyId === 2 || this.sim.winnerArmyId < 0 ? 'draw' : 'defeat';
 
     const prevTitle = this.campaign.currentEngagement.title;
     this.campaign = advanceCampaignState(
@@ -861,12 +838,7 @@ export class CommandRoomSession {
       enemy.casualties,
       nextEngagementId,
     );
-    this.missionId = this.campaign.currentEngagement.missionId as CommandRoomMissionId;
-    this.sim = new BattleSimulation(buildScenario(this.missionId, this.seed, this.mode), false);
-    this.lastKnownEnemies.clear();
-    this.waypoints = [];
-    this.paused = true;
-    this.decisionsIssued += 1;
+    this.restart({ mode: 'campaign', missionId: this.campaign.currentEngagement.missionId as CommandRoomMissionId }, this.campaign);
     this.pushMessage(
       'outcome',
       'Theater',
@@ -883,6 +855,7 @@ export class CommandRoomSession {
       day: this.campaign.day,
       currentEngagementId: this.campaign.currentEngagement.id,
       completedEngagementIds: this.campaign.completedEngagements.map((e) => e.engagementId),
+      ...(this.hasCampaignHistory ? { battles: this.campaign.completedEngagements } : {}),
       suppliesRemaining: this.campaign.carryover.suppliesRemaining,
       totalFriendlyLosses: this.campaign.carryover.totalFriendlyLosses,
       totalEnemyLosses: this.campaign.carryover.totalEnemyLosses,
@@ -898,9 +871,33 @@ export class CommandRoomSession {
       return res;
     }
     const p = res.payload;
-    this.seed = p.seed;
-    this.mode = 'campaign';
+    if (p.battles) {
+      let campaign = createInitialCampaignState();
+      for (const [i, battle] of p.battles.entries()) {
+        if (campaign.outcome !== 'ongoing' || campaign.currentEngagement.id !== p.completedEngagementIds[i]) {
+          return { ok: false, error: 'Campaign has a broken sequence of engagements.' };
+        }
+        campaign = advanceCampaignState(campaign, battle.outcome, battle.friendlyLosses, battle.enemyLosses,
+          p.completedEngagementIds[i + 1] ?? p.currentEngagementId);
+      }
+      if (campaign.day !== p.day || campaign.currentEngagement.id !== p.currentEngagementId ||
+        campaign.carryover.suppliesRemaining !== p.suppliesRemaining ||
+        campaign.carryover.totalFriendlyLosses !== p.totalFriendlyLosses ||
+        campaign.carryover.totalEnemyLosses !== p.totalEnemyLosses ||
+        campaign.consecutiveDefeats !== p.consecutiveDefeats ||
+        campaign.sectors.some((s) => s.control !== p.sectorControl[s.id])) {
+        return { ok: false, error: 'Campaign results disagree with the recorded battles.' };
+      }
+      this.restart({ seed: p.seed, mode: 'campaign', missionId: campaign.currentEngagement.missionId as CommandRoomMissionId }, campaign);
+      this.hasCampaignHistory = true;
+      this.statusBanner = 'Campaign restored at day ' + p.day + '.';
+      return { ok: true };
+    }
+    // Legacy forks stored aggregate losses only. Never present these as
+    // complete histories, or inherit officers and routes from a previous game.
     const cur = getEngagementById(p.currentEngagementId);
+    this.restart({ mode: 'campaign', seed: p.seed, missionId: cur.missionId as CommandRoomMissionId });
+    this.hasCampaignHistory = false;
     const sectors = this.campaign.sectors.map((s) => ({
       ...s,
       control: p.sectorControl[s.id] ?? s.control,
@@ -938,9 +935,6 @@ export class CommandRoomSession {
       lossReason: 'none',
     };
     this.campaign = { ...base, stateDigest: computeCampaignDigest(base) };
-    this.missionId = cur.missionId as CommandRoomMissionId;
-    this.sim = new BattleSimulation(buildScenario(this.missionId, this.seed, this.mode), false);
-    this.paused = true;
     this.pushMessage('system', 'Campaign', `Fork token loaded: Day ${p.day}/8 (${cur.title}), supplies=${p.suppliesRemaining}.`);
     this.statusBanner = `Campaign fork loaded at Day ${p.day}/8: ${cur.title}.`;
     return { ok: true };
@@ -950,12 +944,7 @@ export class CommandRoomSession {
 
   selectPuzzle(puzzleId: PuzzleId): void {
     if (!SURPRISE_PUZZLES[puzzleId]) return;
-    this.mode = 'puzzle';
-    this.puzzle = createInitialPuzzleState(puzzleId, classifySeedPartition(this.seed));
-    this.missionId = this.puzzle.spec.missionId as CommandRoomMissionId;
-    this.sim = new BattleSimulation(buildScenario(this.missionId, this.seed, this.mode), false);
-    this.paused = true;
-    this.lastKnownEnemies.clear();
+    this.restart({ mode: 'puzzle', puzzleId });
     this.pushMessage('intel', 'Puzzle', `Loaded ${this.puzzle.spec.title} (decision tick ${this.puzzle.spec.decisionTick}).`);
     this.statusBanner = `Puzzle loaded: ${this.puzzle.spec.shortTitle}. Pick a tactical card before reveal.`;
   }
@@ -964,13 +953,14 @@ export class CommandRoomSession {
     if (this.mode !== 'puzzle') return;
     const opt = this.puzzle.spec.options.find((o) => o.id === choiceId);
     if (!opt) return;
+    this.recordCommand({ tick: this.sim.tick, kind: 'puzzle_choice', choiceId });
     this.puzzle = {
       ...this.puzzle,
       chosenOption: choiceId,
       decisionLocked: true,
       playerMatchedBestLine: choiceId === 'candidate',
     };
-    this.applyIntentPlan(opt.intentPlan);
+    this.issuePlan(opt.intentPlan, false);
     this.pushMessage('order', 'Puzzle', `Committed choice: ${opt.label}. Click "Reveal Delayed Payoff" to compare.`);
     this.statusBanner = `Choice locked: ${opt.label}. Ready for delayed-payoff reveal.`;
   }
@@ -981,6 +971,7 @@ export class CommandRoomSession {
       this.statusBanner = 'Lock a tactical card choice before revealing the delayed payoff.';
       return;
     }
+    this.recordCommand({ tick: this.sim.tick, kind: 'puzzle_reveal' });
     this.puzzle = { ...this.puzzle, continuationRevealed: true, pausedAtDecisionBeat: false };
     const bm = this.puzzle.activeBenchmark;
     this.pushMessage(
@@ -994,18 +985,7 @@ export class CommandRoomSession {
   /* ── Shared Controls ───────────────────────────────────────────────────── */
 
   private mapModeToTheater(): D84Theater {
-    if (this.mode === 'rescue') return 'river_crossing';
-    if (this.mode === 'campaign' || this.mode === 'puzzle') return 'supply_lines';
-    return 'contested_ridge';
-  }
-
-  private resolveEffectiveTheater(): D84Theater {
-    if (this.symmetricArenaMode) {
-      if (this.symmetricArenaId === 'v4_true_symmetric_crossing') return 'river_crossing';
-      if (this.symmetricArenaId === 'v4_true_symmetric_supply') return 'supply_lines';
-      return 'contested_ridge';
-    }
-    return this.mapModeToTheater();
+    return sessionTheater(this.mode, this.symmetricArenaMode ? this.symmetricArenaId : undefined);
   }
 
   private buildFormationRefusalFeatures(
@@ -1039,7 +1019,7 @@ export class CommandRoomSession {
       const dx = e.centroidX - f.centroidX;
       const dz = e.centroidZ - f.centroidZ;
       const dist = Math.hypot(dx, dz);
-      if (dist < 42) {
+      if (dist < Math.min(42, computeSightRadius(f.unitType, f.routingCount, f.aliveCount))) {
         nearbyEnemyAlive += e.aliveCount;
         if (Math.abs(dx) > Math.abs(dz)) flankThreat += e.aliveCount;
       }
@@ -1112,10 +1092,49 @@ export class CommandRoomSession {
     return rec;
   }
 
+  /** Send real directives through the mission queue. A scheduled order is not
+   * a promise of execution. The next tick still runs the normal legality check. */
+  issueFieldOrder(order: FieldOrder, group: number | null = null): boolean {
+    const m = this.sim.mission;
+    if (!m || !this.fieldOrders || !FIELD_ORDERS.includes(order) || this.sim.winnerArmyId >= 0 ||
+      (group !== null && this.sim.formations[group]?.armyId !== this.activeSide) ||
+      (order.startsWith('supply-') && !m.spec.supply)) return false;
+    const own = this.sim.formations.filter(f => f.armyId === this.activeSide && f.aliveCount > 0 &&
+      (group === null || f.index === group));
+    if (!own.length) return false;
+    const plan = order === 'return' ? 'ordered-withdrawal' : order === 'hold' ? 'hold-crossing' : 'rescue-escort';
+    let queued = 0;
+    let refused = 0;
+    for (const f of own) {
+      if (order !== 'release' && this.evaluateRefusalForFormation(f.index, plan)) {
+        refused++;
+        continue;
+      }
+      if (m.queue(this.sim, f.index, order)) queued++;
+    }
+    if (order !== 'release') this.intentPlan = plan;
+    this.decisionsIssued++;
+    this.recordCommand({ tick: this.sim.tick, kind: 'field', order, group });
+    const who = group === null ? 'Army' : own[0].name;
+    const summary = fieldLabels[order] + ' · ' + queued + ' of ' + own.length + ' queued' +
+      (refused ? ', ' + refused + ' refused' : '') + (queued ? ' for the next tick.' : '.');
+    this.pushMessage('order', who, summary);
+    this.statusBanner = who + ' · ' + summary;
+    return true;
+  }
+
   applyIntentPlan(planId: IntentPlanId): void {
+    if (this.fieldOrders) {
+      this.issueFieldOrder(planId === 'hold-crossing' ? 'hold' : planId === 'ordered-withdrawal' ? 'return' : 'join');
+      return;
+    }
+    this.issuePlan(planId, true);
+  }
+
+  private issuePlan(planId: IntentPlanId, record: boolean): void {
     const plan = INTENT_PLANS.find((p) => p.id === planId);
     if (!plan) return;
-    this.recordCommand({ tick: this.sim.tick, kind: 'plan', planId });
+    if (record) this.recordCommand({ tick: this.sim.tick, kind: 'plan', planId });
     this.intentPlan = planId;
     const count = applyPlanToSim(this.sim, this.activeSide, planId, this.waypoints);
     const friendly = this.sim.formations.filter((f) => f.armyId === this.activeSide && f.aliveCount > 0);
@@ -1156,63 +1175,9 @@ export class CommandRoomSession {
     paramCount: 495 | 275 | 0;
     label: string;
   } {
-    if (this.aiDoctrine === 'theater_meta_router_v1') {
-      const route = resolveTheaterMetaRouter(this.mapModeToTheater());
-      return {
-        resolvedDoctrine: route.resolvedDoctrine,
-        weightDigest: route.weightDigest,
-        paramCount: route.paramCount,
-        label: route.label,
-      };
-    }
-    if (this.aiDoctrine === 'theater_meta_router_v2') {
-      const route = resolveTheaterMetaRouterV2(this.mapModeToTheater());
-      return {
-        resolvedDoctrine: route.resolvedDoctrine,
-        weightDigest: route.weightDigest,
-        paramCount: route.paramCount,
-        label: route.label,
-      };
-    }
-    if (this.aiDoctrine === 'theater_meta_router_v3_hybrid') {
-      const routingKey = this.symmetricArenaMode ? this.symmetricArenaId : this.mapModeToTheater();
-      const route = resolveTheaterMetaRouterV3Hybrid(routingKey);
-      return {
-        resolvedDoctrine: route.resolvedDoctrine,
-        weightDigest: route.weightDigest,
-        paramCount: route.paramCount,
-        label: route.label,
-      };
-    }
-    if (this.aiDoctrine === 'theater_meta_router_v4') {
-      const routingKey = this.symmetricArenaMode ? this.symmetricArenaId : this.mapModeToTheater();
-      const route = resolveTheaterMetaRouterV4(routingKey);
-      return {
-        resolvedDoctrine: route.resolvedDoctrine,
-        weightDigest: route.weightDigest,
-        paramCount: route.paramCount,
-        label: route.label,
-      };
-    }
-    const weightDigest = getDoctrineWeightDigest(this.aiDoctrine, this.mapModeToTheater());
-    const paramCount: 495 | 275 | 0 =
-      this.aiDoctrine === 'scripted' ? 0 : this.aiDoctrine === 'distilled_v3' ? 275 : 495;
-    const label =
-      this.aiDoctrine === 'neural_nemesis'
-        ? 'Neural Nemesis (D84 495p)'
-        : this.aiDoctrine === 'distilled_v3'
-          ? 'Distilled v3 (D93 275p)'
-          : this.aiDoctrine === 'attention_v2'
-            ? 'Attention v2 (D97 495p)'
-            : this.aiDoctrine === 'attention_memory_v3'
-              ? 'Attention v3 (D113 495p)'
-              : 'Scripted (0p)';
-    return {
-      resolvedDoctrine: this.aiDoctrine,
-      weightDigest,
-      paramCount,
-      label,
-    };
+    const { resolvedDoctrine, weightDigest, paramCount, label } =
+      routeFor(this.aiDoctrine, this.mode, this.symmetricArenaMode ? this.symmetricArenaId : undefined);
+    return { resolvedDoctrine, weightDigest, paramCount, label };
   }
 
   setAiDoctrine(doctrine: AiDoctrine): void {
@@ -1231,6 +1196,8 @@ export class CommandRoomSession {
     }
     this.recordCommand({ tick: this.sim.tick, kind: 'ai_doctrine', doctrine });
     this.aiDoctrine = doctrine;
+    this.fieldOpponent = arenaOpponent(this.seed, this.activeSide === 0 ? 1 : 0);
+    this.opponentChanged = true;
     this.nemesisMemory = createNeuralNemesisMemory();
     this.attentionV2Memory = createNeuralNemesisMemory();
     this.attentionV3Memory = createNeuralNemesisMemory();
@@ -1414,7 +1381,7 @@ export class CommandRoomSession {
 
     return {
       tick: this.sim.tick,
-      theater: this.resolveEffectiveTheater(),
+      theater: this.mapModeToTheater(),
       theaterPhase,
       objectiveDelta: Math.max(-1, Math.min(1, (ownTotalAlive - (sectorStrength.left + sectorStrength.center + sectorStrength.right)) / 400)),
       ownTotalAlive,
@@ -1652,7 +1619,9 @@ export class CommandRoomSession {
     this.setSpectator(!this.spectator);
   }
 
-  stepTicks(ticks: number): void {
+  // A display frame can be as short as one tick. Sample the replay at
+  // fixed simulation times, reserving extra frames for explicit steps.
+  stepTicks(ticks: number, captureEndpoint = true): void {
     const count = Math.max(0, Math.floor(ticks));
     if (count > 0 && this.replayIndex !== null) {
       this.replayIndex = null;
@@ -1673,7 +1642,19 @@ export class CommandRoomSession {
       }
       if (s0NearCenter > s1NearCenter) this.seat0ControlTicks += 1;
       else if (s1NearCenter > s0NearCenter) this.seat1ControlTicks += 1;
-      if (this.aiDoctrine === 'neural_nemesis' && this.sim.tick % 20 === 0) {
+      if (this.fieldOrders) {
+        const next = this.fieldOpponent(this.sim, this.symmetricArenaId, this.aiDoctrine, this.opponentChanged);
+        this.opponentChanged = false;
+        if (next) {
+          const { route, decision, latencyMs, reports } = next;
+          this.lastAiDecisionLatencyMs = latencyMs;
+          this.lastNeuralDecision = {
+            tick: this.sim.tick, ...decision, doctrine: this.aiDoctrine, resolvedDoctrine: route.resolvedDoctrine,
+            resolvedWeightDigest: route.weightDigest, paramCount: route.paramCount,
+            visibleEnemyCount: reports, ghostCount: 0, fogSafe: true,
+          };
+        }
+      } else if (this.aiDoctrine === 'neural_nemesis' && this.sim.tick % 20 === 0) {
         this.runNeuralNemesisStep();
       } else if (this.aiDoctrine === 'distilled_v3' && this.sim.tick % 20 === 0) {
         this.runDistilledV3Step();
@@ -1722,9 +1703,12 @@ export class CommandRoomSession {
       }
       if (this.sim.tick % 20 === 0) {
         this.recordReplayFrame();
+      } else if (this.fieldOrders) {
+        // Advance contact memory on simulation ticks, independent of repaint speed.
+        this.buildFogSnapshot(false);
       }
     }
-    if (count > 0) {
+    if (count > 0 && captureEndpoint) {
       this.recordReplayFrame();
     }
     if (prevWinner < 0 && this.sim.winnerArmyId >= 0) {
@@ -1828,6 +1812,9 @@ export class CommandRoomSession {
     const route = this.getResolvedDoctrineInfo();
     const s0 = buildSideSummary(this.sim, 0);
     const s1 = buildSideSummary(this.sim, 1);
+    // Older drills retain their original checkpoint format. New field games
+    // compare the simulation snapshot instead of the shorter HUD fingerprint.
+    const fingerprint = this.fieldOrders ? this.sim.getStateDigest() : this.sim.getStateHash();
     const json = exportCheckpointJson({
       mode: this.mode,
       seed: this.seed,
@@ -1846,6 +1833,7 @@ export class CommandRoomSession {
           ? { initialSubsystems: { ...this.initialSubsystems } }
           : {}
       ),
+      ...(this.fieldOrders ? { fieldOrders: true } : {}),
       ...(this.symmetricArenaMode
         ? { symmetricArenaMode: true, symmetricArenaId: this.symmetricArenaId }
         : {}),
@@ -1856,25 +1844,33 @@ export class CommandRoomSession {
       decisionsIssued: this.decisionsIssued,
       tick: this.sim.tick,
       simTime: this.sim.time,
-      stateHash: this.sim.getStateHash(),
+      stateHash: fingerprint,
       sides: [s0, s1],
       waypoints: this.waypoints.map((wp) => ({ x: wp.x, z: wp.z })),
       ...(this.mode === 'puzzle' ? { puzzleId: this.puzzle.puzzleId } : {}),
-      ...(this.initialIntentPlan !== this.intentPlan ? { initialIntentPlan: this.initialIntentPlan } : {}),
-      ...(this.initialAiDoctrine !== this.aiDoctrine ? { initialAiDoctrine: this.initialAiDoctrine } : {}),
-      ...(this.initialRefusalGateMode !== this.refusalGateMode
-        ? { initialRefusalGateMode: this.initialRefusalGateMode }
-        : {}),
+      ...(this.mode === 'campaign' ? { campaignToken: this.exportCampaignForkToken() } : {}),
+      ...(this.commandLog.some(c => c.kind === 'ai_doctrine') ? { initialAiDoctrine: this.initialAiDoctrine } : {}),
+      ...(this.commandLog.some(c => c.kind === 'refusal_gate') ? { initialRefusalGateMode: this.initialRefusalGateMode } : {}),
+      ...(new Set(this.commandLog.map(c => JSON.stringify(c))).size !== this.commandLog.length
+        ? { orderedCommandCount: this.commandLog.length } : {}),
+      ...(this.initialIntentPlan !== this.intentPlan || this.commandLog.some(c => c.kind === 'plan' || c.kind === 'puzzle_choice' || c.kind === 'field') ? { initialIntentPlan: this.initialIntentPlan } : {}),
       commandLog: this.commandLog.map((c) => ({ ...c })),
     });
-    this.checkpointStatus = `Checkpoint exported at tick ${this.sim.tick} (${json.length} bytes, hash ${this.sim.getStateHash()}).`;
+    this.checkpointStatus = `Checkpoint exported at tick ${this.sim.tick} (${json.length} bytes, hash ${fingerprint}).`;
     this.statusBanner = this.checkpointStatus;
     return json;
   }
 
-  importCheckpoint(
-    raw: string,
-  ): { ok: true; payload: CheckpointPayload } | { ok: false; error: string } {
+  importCheckpoint(raw: string): RestoreResult {
+    const steps = this.restoreSteps(raw);
+    let next = steps.next();
+    while (!next.done) next = steps.next();
+    return next.value;
+  }
+
+  /** Let the UI yield between short bursts of replay and discard the
+   * isolated reconstruction if cancelled. Only the last step commits. */
+  *restoreSteps(raw: string): Generator<{ tick: number; total: number }, RestoreResult> {
     const verified = verifyCheckpointJson(raw);
     if (!verified.ok) {
       this.checkpointStatus = `Checkpoint REJECTED: ${verified.error}`;
@@ -1883,16 +1879,7 @@ export class CommandRoomSession {
     }
 
     const cp = verified.payload;
-    const initialAiDoctrine: AiDoctrine =
-      cp.initialAiDoctrine ??
-      (cp.commandLog.length > 0 && cp.commandLog[0].tick === 0 && cp.commandLog[0].kind === 'ai_doctrine'
-        ? cp.commandLog[0].doctrine
-        : cp.aiDoctrine);
-    const initialRefusalGateMode: RefusalGateMode =
-      cp.initialRefusalGateMode ??
-      (cp.commandLog.length > 0 && cp.commandLog[0].tick === 0 && cp.commandLog[0].kind === 'refusal_gate'
-        ? cp.commandLog[0].mode
-        : cp.refusalGateMode);
+    const initialAiDoctrine = cp.initialAiDoctrine ?? cp.aiDoctrine;
     const initialIntentPlan: IntentPlanId =
       cp.initialIntentPlan ??
       (cp.commandLog.length > 0 && cp.commandLog[0].tick === 0 && cp.commandLog[0].kind === 'plan'
@@ -1909,8 +1896,9 @@ export class CommandRoomSession {
       activeSide: cp.activeSide,
       intentPlan: initialIntentPlan,
       aiDoctrine: initialAiDoctrine,
-      refusalGateMode: initialRefusalGateMode,
+      refusalGateMode: cp.initialRefusalGateMode ?? cp.refusalGateMode,
       ...(initialSubsystems ? { subsystems: initialSubsystems } : {}),
+      fieldOrders: cp.fieldOrders,
       symmetricArenaMode: cp.symmetricArenaMode ?? false,
       ...(cp.symmetricArenaId ? { symmetricArenaId: cp.symmetricArenaId } : {}),
       speed: cp.speed,
@@ -1918,15 +1906,30 @@ export class CommandRoomSession {
       decisionStepTicks: cp.decisionStepTicks,
       puzzleId: cp.puzzleId,
     });
+    if (cp.campaignToken) {
+      const result = rebuilt.importCampaignForkToken(cp.campaignToken);
+      if (!result.ok || rebuilt.seed !== cp.seed || rebuilt.missionId !== cp.missionId) {
+        return { ok: false, error: 'Checkpoint campaign does not match this battle.' };
+      }
+    }
     rebuilt.replayingCheckpoint = true;
+    let currentTick = 0;
+    function* advance(to: number) {
+      while (currentTick < to) {
+        const count = Math.min(10, to - currentTick);
+        currentTick += count;
+        rebuilt.stepTicks(count, currentTick === to);
+        if (rebuilt.sim.tick !== currentTick) break;
+        if (currentTick < cp.tick) yield { tick: currentTick, total: cp.tick };
+      }
+    }
     try {
-      let currentTick = 0;
       for (const cmd of cp.commandLog) {
-        if (cmd.tick > currentTick) {
-          rebuilt.stepTicks(cmd.tick - currentTick);
-          currentTick = cmd.tick;
-        }
+        yield* advance(cmd.tick);
         switch (cmd.kind) {
+          case 'field':
+            if (!rebuilt.issueFieldOrder(cmd.order, cmd.group)) return { ok: false, error: 'Invalid field order in saved battle.' };
+            break;
           case 'plan':
             rebuilt.applyIntentPlan(cmd.planId);
             break;
@@ -1956,14 +1959,12 @@ export class CommandRoomSession {
             break;
         }
       }
-      if (cp.tick > currentTick) {
-        rebuilt.stepTicks(cp.tick - currentTick);
-      }
+      yield* advance(cp.tick);
     } finally {
       rebuilt.replayingCheckpoint = false;
     }
 
-    const rebuiltHash = rebuilt.sim.getStateHash();
+    const rebuiltHash = cp.fieldOrders ? rebuilt.sim.getStateDigest() : rebuilt.sim.getStateHash();
     const rebuiltRoute = rebuilt.getResolvedDoctrineInfo();
     if (rebuilt.sim.tick !== cp.tick || rebuiltHash !== cp.stateHash) {
       const err = `Checkpoint parity mismatch (expected tick=${cp.tick} hash=${cp.stateHash}, got tick=${rebuilt.sim.tick} hash=${rebuiltHash}).`;
@@ -1980,6 +1981,16 @@ export class CommandRoomSession {
       this.statusBanner = this.checkpointStatus;
       return { ok: false, error: err };
     }
+    if (rebuilt.aiDoctrine !== cp.aiDoctrine || rebuilt.refusalGateMode !== cp.refusalGateMode ||
+      rebuilt.intentPlan !== cp.intentPlan || rebuilt.symmetricArenaMode !== !!cp.symmetricArenaMode ||
+      rebuilt.decisionsIssued !== cp.decisionsIssued ||
+      Math.abs(rebuilt.sim.time - cp.simTime) > 0.001 ||
+      JSON.stringify(rebuilt.waypoints.map(({ x, z }) => ({ x, z }))) !== JSON.stringify(cp.waypoints) ||
+      cp.sides.some((side, i) => JSON.stringify(side) !== JSON.stringify(buildSideSummary(rebuilt.sim, i as 0 | 1)))) {
+      const error = 'Checkpoint orders or totals disagree with replay.';
+      this.checkpointStatus = this.statusBanner = 'Checkpoint REJECTED: ' + error;
+      return { ok: false, error };
+    }
     if (cp.subsystems !== undefined) {
       const rs = rebuilt.subsystems;
       if (
@@ -1995,53 +2006,10 @@ export class CommandRoomSession {
     }
 
     // Commit verified restored state atomically
-    this.mode = rebuilt.mode;
-    this.seed = rebuilt.seed;
-    this.missionId = rebuilt.missionId;
-    this.activeSide = rebuilt.activeSide;
-    this.intentPlan = rebuilt.intentPlan;
-    this.aiDoctrine = rebuilt.aiDoctrine;
-    this.refusalGateMode = rebuilt.refusalGateMode;
-    this.subsystems = { ...rebuilt.subsystems };
-    this.initialSubsystems = { ...rebuilt.initialSubsystems };
-    this.symmetricArenaMode = rebuilt.symmetricArenaMode;
-    this.symmetricArenaId = rebuilt.symmetricArenaId;
-    this.seat0ControlTicks = rebuilt.seat0ControlTicks;
-    this.seat1ControlTicks = rebuilt.seat1ControlTicks;
-    this.rescuesCount = rebuilt.rescuesCount;
-    this.deadlocksCount = rebuilt.deadlocksCount;
-    this.speed = rebuilt.speed;
+    Object.assign(this, rebuilt);
     this.paused = true;
-    this.spectator = cp.spectator;
-    this.spectatorUsed = cp.spectatorUsed;
-    this.decisionStepTicks = rebuilt.decisionStepTicks;
-    this.decisionsIssued = rebuilt.decisionsIssued;
-    this.selectedUnitIndex = null;
     this.aarOpen = false;
-    this.compareOpen = false;
-    this.challengeOpen = false;
-    this.waypoints = rebuilt.waypoints;
-    this.waypointSeq = rebuilt.waypointSeq;
-    this.lastKnownEnemies = rebuilt.lastKnownEnemies;
-    this.replayFrames = rebuilt.replayFrames;
-    this.replayIndex = null;
-    this.rescue = rebuilt.rescue;
-    this.campaign = rebuilt.campaign;
-    this.puzzle = rebuilt.puzzle;
-    this.refusalEvents = rebuilt.refusalEvents;
-    this.refusalEventSeq = rebuilt.refusalEventSeq;
-    this.nemesisMemory = rebuilt.nemesisMemory;
-    this.attentionV2Memory = rebuilt.attentionV2Memory;
-    this.attentionV3Memory = rebuilt.attentionV3Memory;
-    this.distilledV3Memory = rebuilt.distilledV3Memory;
-    this.lastNeuralDecision = rebuilt.lastNeuralDecision;
-    this.lastAiDecisionLatencyMs = rebuilt.lastAiDecisionLatencyMs;
-    this.messages = rebuilt.messages;
-    this.messageSeq = rebuilt.messageSeq;
-    this.sim = rebuilt.sim;
-    this.initialIntentPlan = rebuilt.initialIntentPlan;
-    this.initialAiDoctrine = rebuilt.initialAiDoctrine;
-    this.initialRefusalGateMode = rebuilt.initialRefusalGateMode;
+    this.spectatorUsed = cp.spectatorUsed;
     this.commandLog = cp.commandLog.map((c) => ({ ...c }));
     this.checkpointStatus = `Checkpoint restored bit-exact at tick ${cp.tick} (hash ${rebuiltHash}, checksum ${cp.checksum}).`;
     this.statusBanner = this.checkpointStatus;
@@ -2051,14 +2019,12 @@ export class CommandRoomSession {
   selectUnit(unitIndex: number | null): void {
     this.selectedUnitIndex = unitIndex;
     if (unitIndex === null) return;
-    const unit = this.sim.formations.find((f) => f.index === unitIndex);
-    if (unit) {
-      this.statusBanner = `Selected ${unit.name} (${unit.aliveCount}/${unit.initialCount} alive).`;
-    }
+    const unit = this.resolveActiveSnapshot().units.find(u => u.index === unitIndex);
+    if (unit) this.statusBanner = (unit.isGhost ? 'Last seen · ' : 'Selected · ') + unit.name + ' (' + unit.alive + '/' + unit.initial + ').';
   }
 
   pickUnitAtWorld(wx: number, wz: number, hitRadius = 8): UnitMarker | null {
-    const snap = this.buildFogSnapshot();
+    const snap = this.resolveActiveSnapshot();
     let best: UnitMarker | null = null;
     let bestDist = hitRadius * hitRadius;
     for (const u of snap.units) {
@@ -2082,9 +2048,13 @@ export class CommandRoomSession {
   }
 
   addWaypoint(wx: number, wz: number): Waypoint {
+    return this.plotWaypoint(wx, wz, true);
+  }
+
+  private plotWaypoint(wx: number, wz: number, record: boolean): Waypoint {
     const x = Math.round(Math.max(-this.sim.terrain.halfW + 8, Math.min(this.sim.terrain.halfW - 8, wx)) * 10) / 10;
     const z = Math.round(Math.max(-this.sim.terrain.halfD + 8, Math.min(this.sim.terrain.halfD - 8, wz)) * 10) / 10;
-    this.recordCommand({ tick: this.sim.tick, kind: 'waypoint', x, z });
+    if (record) this.recordCommand({ tick: this.sim.tick, kind: 'waypoint', x, z });
     const wp: Waypoint = { id: `wp-${this.waypointSeq++}`, x, z, label: `WP${this.waypoints.length + 1}` };
     if (this.waypoints.length >= 12) {
       this.waypoints.shift();
@@ -2136,8 +2106,9 @@ export class CommandRoomSession {
       activeSide: this.activeSide,
       speed: this.speed,
       waypoints: this.waypoints,
-      modeContext:
-        this.mode === 'puzzle'
+      modeContext: this.symmetricArenaMode
+        ? { arena: this.symmetricArenaId, fieldOrders: this.fieldOrders, opponent: this.aiDoctrine, gate: this.refusalGateMode }
+        : this.mode === 'puzzle'
           ? { puzzleId: this.puzzle.puzzleId }
           : this.mode === 'campaign'
             ? { campaignDay: this.campaign.day, engagementId: this.campaign.currentEngagement.id }
@@ -2154,81 +2125,29 @@ export class CommandRoomSession {
       return result;
     }
     const p = result.payload;
-    this.mode = p.mode;
-    this.seed = p.seed;
-    this.missionId = p.missionId as CommandRoomMissionId;
-    this.activeSide = p.activeSide;
-    this.intentPlan = p.intentPlan;
-    this.speed = p.speed;
-    this.symmetricArenaMode = false;
-    this.paused = true;
-    this.aarOpen = false;
-    this.comparison = null;
-    this.lastKnownEnemies.clear();
-    this.initialIntentPlan = this.intentPlan;
-    this.initialAiDoctrine = this.aiDoctrine;
-    this.initialRefusalGateMode = this.refusalGateMode;
-    this.initialSubsystems = { ...this.subsystems };
-    this.commandLog = [];
-    this.waypoints = p.waypoints.map((wp, idx) => ({
-      id: `wp-${this.waypointSeq++}`,
-      x: wp.x,
-      z: wp.z,
-      label: `WP${idx + 1}`,
-    }));
-    if (p.mode === 'puzzle' && p.modeContext?.puzzleId) {
-      this.puzzle = createInitialPuzzleState(p.modeContext.puzzleId, p.partition);
-    } else if (p.mode === 'rescue' && p.modeContext?.rescueAlternate) {
-      this.rescue = { ...createInitialRescueState(), alternateRoute: p.modeContext.rescueAlternate };
+    this.restart({
+      fieldOrders: p.modeContext?.fieldOrders, symmetricArenaMode: !!p.modeContext?.arena,
+      symmetricArenaId: p.modeContext?.arena, aiDoctrine: p.modeContext?.opponent ?? 'scripted',
+      refusalGateMode: p.modeContext?.gate ?? 'rules', subsystems: {},
+      mode: p.mode, seed: p.seed, missionId: p.missionId as CommandRoomMissionId,
+      activeSide: p.activeSide, intentPlan: p.intentPlan, speed: p.speed, puzzleId: p.modeContext?.puzzleId });
+    if (p.mode === 'rescue' && p.modeContext?.rescueAlternate === 'east_ford') {
+      this.rerouteToEastFord();
+      this.clearWaypoints();
     }
-    this.sim = new BattleSimulation(buildScenario(this.missionId, this.seed, this.mode), false);
-    applyPlanToSim(this.sim, this.activeSide, this.intentPlan, this.waypoints);
-    this.messages = [];
+    for (const point of p.waypoints) this.addWaypoint(point.x, point.z);
+    if (!this.fieldOrders) this.applyIntentPlan(p.intentPlan);
     this.pushMessage('system', 'Challenge', `Imported ${p.mode} seed ${this.seed} (${p.partition}), plan=${p.intentPlan}, ${this.waypoints.length} waypoints.`);
     this.statusBanner = `Challenge loaded: ${p.mode} · seed ${this.seed} (${p.partition}).`;
     return { ok: true };
   }
 
   reset(newSeed?: number): void {
-    if (newSeed !== undefined) {
-      this.seed = assertSeedInRange(newSeed);
-    }
-    this.paused = true;
-    this.aarOpen = false;
-    this.comparison = null;
-    this.selectedUnitIndex = null;
-    this.lastKnownEnemies.clear();
-    this.decisionsIssued = 0;
-    this.refusalEvents = [];
-    this.nemesisMemory = createNeuralNemesisMemory();
-    this.attentionV2Memory = createNeuralNemesisMemory();
-    this.attentionV3Memory = createNeuralNemesisMemory();
-    this.distilledV3Memory = createDistilledV3Memory();
-    this.lastNeuralDecision = null;
-    this.lastAiDecisionLatencyMs = null;
-    this.initialIntentPlan = this.intentPlan;
-    this.initialAiDoctrine = this.aiDoctrine;
-    this.initialRefusalGateMode = this.refusalGateMode;
-    this.initialSubsystems = { ...this.subsystems };
-    this.commandLog = [];
-    this.checkpointStatus = null;
-    this.spectatorUsed = this.spectator;
-    if (this.mode === 'rescue') {
-      this.rescue = createInitialRescueState();
-    } else if (this.mode === 'campaign') {
-      this.campaign = createInitialCampaignState();
-      this.missionId = this.campaign.currentEngagement.missionId as CommandRoomMissionId;
-    } else if (this.mode === 'puzzle') {
-      this.puzzle = createInitialPuzzleState(this.puzzle.puzzleId, classifySeedPartition(this.seed));
-    }
-    this.seat0ControlTicks = 0;
-    this.seat1ControlTicks = 0;
-    this.sim = this.createSimForSession();
-    this.messages = [];
-    this.replayFrames = [];
-    this.replayIndex = null;
-    this.seedInitialMessages();
-    this.recordReplayFrame('Opening deployment');
+    this.restart({
+      seed: newSeed ?? this.seed, mode: this.mode,
+      missionId: this.mode === 'campaign' ? undefined : this.missionId,
+      fieldOrders: this.fieldOrders, symmetricArenaMode: this.symmetricArenaMode, symmetricArenaId: this.symmetricArenaId,
+    });
     this.statusBanner = `Session reset on ${this.mode} · seed ${this.seed}.`;
   }
 }

@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { archivedReport } from '../tools/v4-d192/archive.js';
 import { describe, expect, it } from 'vitest';
 import { BattleSimulation } from '../packages/simulation-core/src/BattleSimulation.js';
 import { D142_TRUE_SYMMETRIC_ARENAS } from '../packages/simulation-core/src/v4/d142_true_symmetric_trilogy_and_router_v3/arenas.js';
@@ -105,11 +104,7 @@ describe('Delivery 174: 10,000-Soldier Division-Scale Router v4_v3 Soak & H2H Au
   }, 60_000);
 
   it('validates generated evidence/d174-division-v4v3-soak-report.json schema and all gates', () => {
-    const reportPath = resolve('evidence/d174-division-v4v3-soak-report.json');
-    if (!existsSync(reportPath)) {
-      return;
-    }
-    const report = JSON.parse(readFileSync(reportPath, 'utf8')) as D174DivisionSoakReport;
+    const report = archivedReport<D174DivisionSoakReport>('d174-division-v4v3-soak-report.json');
     expect(report.delivery).toBe(174);
     expect(report.challengerRouterDigest).toBe(D174_EXPECTED_ROUTER_V4_V3_DIGEST);
     expect(report.championRouterDigest).toBe(D174_EXPECTED_ROUTER_V4_DIGEST);

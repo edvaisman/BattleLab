@@ -232,6 +232,17 @@ export type Drill = 'close' | 'flexible' | 'patient' | 'bold' | 'pairs' | 'varia
 export type Duty = 'line' | 'wing' | 'reserve' | 'relief';
 export type Rider = 'outrider' | 'warden';
 export const SUPPLY_ORDERS = ['supply-west','supply-center','supply-east','supply-south','supply-north'] as const;
+/** A standing order for the three contested fronts in Supply Lines.
+ * It never becomes a player lock itself. See the dated receipt. */
+export const REINFORCE_ORDERS = ['reinforce-west','reinforce-center','reinforce-east'] as const;
+export type ReinforceOrder = (typeof REINFORCE_ORDERS)[number];
+export function isReinforcement(value: unknown): value is ReinforceOrder {
+  return REINFORCE_ORDERS.some(o => o === value);
+}
+export function supportsReinforcement(m: Mission) {
+  return m.supply === 'lines-v1' && m.engine === 'command-v1' && m.commandRules === FIELD_RULES &&
+    m.scoring === 'cumulative' && !m.convoyMission;
+}
 export const PLAZA_ORDERS = ['plaza-a', 'plaza-b', 'plaza-c', 'plaza-d'] as const;
 /** Replay IDs are immutable. v1 used file-order schedules outside the Ridge,
  * v2 fixed army order, v3 fixed recovery. v4 adds movement review and relief.
@@ -317,9 +328,13 @@ export function isNeon(mode: unknown): mode is NeonMode {
  * with one private memory per slot. These two assignments are opt-in only. */
 export const MIXED_MODES = ['mix-pair-113-v1', 'mix-113-pair-v1'] as const;
 export type MixedMode = (typeof MIXED_MODES)[number];
-export type NeonTeam = NeonMode | MixedMode;
+/** Separate identity for the first extended self-play round. The version
+ * identifies the two sets of weights, including in saved games. */
+export const SELF_PLAY = 'neon-selfplay-v1' as const;
+export type NeonTeam = NeonMode | MixedMode | typeof SELF_PLAY;
 export const neonTeamLabels: Record<NeonTeam, string> = {
   ...neonLabels,
+  [SELF_PLAY]: 'Neon self-play',
   'mix-pair-113-v1': 'Original HQ · 113K field',
   'mix-113-pair-v1': '113K HQ · original field',
 };
@@ -327,10 +342,10 @@ export function isMixed(mode: unknown): mode is MixedMode {
   return typeof mode === 'string' && MIXED_MODES.some((id) => mode === id);
 }
 export function isNeonTeam(mode: unknown): mode is NeonTeam {
-  return isNeon(mode) || isMixed(mode);
+  return mode === SELF_PLAY || isNeon(mode) || isMixed(mode);
 }
 export const GENERAL_MODES = [
-  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES, ...NEON_MODES, ...MIXED_MODES,
+  'legacy', 'full-board', 'fair', 'neural-v1', 'command-rules', 'neural-v2', ...PROFILE_MODES, ...NEON_MODES, ...MIXED_MODES, SELF_PLAY,
 ] as const;
 export type GeneralMode = (typeof GENERAL_MODES)[number];
 /** Player crossing orders are legal only on versioned river missions. */
@@ -388,7 +403,7 @@ export const FIELD_ASSIGNMENT_TICKS = 400;
 export function requestReview(deliveredTick: number) {
   return 20 + 100 * Math.ceil((deliveredTick - 20) / 100);
 }
-export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS, ...CROSSING_ORDERS, ...COVER_ORDERS, ...FIELD_REQUESTS] as const;
+export const DIRECTIVES = ['hold', 'join', 'return', 'leave', 'release', ...PLAZA_ORDERS, ...SUPPLY_ORDERS, ...CROSSING_ORDERS, ...COVER_ORDERS, ...FIELD_REQUESTS, ...REINFORCE_ORDERS] as const;
 export type Directive = (typeof DIRECTIVES)[number];
 export interface RecordedDirective {
   tick: number;

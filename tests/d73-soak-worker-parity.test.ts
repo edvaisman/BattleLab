@@ -28,7 +28,7 @@ describe('BattleLab Delivery 73: Multi-Theater 10k Soak & Web Worker Protocol Pa
   });
 
   it('D65 fix: simultaneous lethal hits and routing death conserve alive + deaths === initial', () => {
-    const sim = new BattleSimulation(makeD73TheaterScenario('open_plains', 60, 141_000_001), false);
+    const sim = BattleSimulation.forV4(makeD73TheaterScenario('open_plains', 60, 141_000_001), false);
     const applyDamage = (
       sim as unknown as {
         applyDamage: (victimIdx: number, damage: number, killerIdx: number, killerForm: unknown) => void;

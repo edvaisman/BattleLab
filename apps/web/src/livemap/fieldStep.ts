@@ -1,6 +1,34 @@
 import { requestReview } from '@battlelab/scenario-schema';
-import type { BattleSimulation } from '@battlelab/simulation-core';
+import { intentLabel, taskNames, type BattleSimulation } from '@battlelab/simulation-core';
+import { methods } from '../command/commandTree.js';
 import { fieldGames, type FieldGameId } from './fieldGames.js';
+
+/** Display the current instruction separately from the action now underway.
+ * A formation can be recovering while it has an order to sweep the wing. */
+export function orchardStatus(world: BattleSimulation, key: FieldGameId) {
+  const { id, group, review } = fieldGames[key];
+  if (id !== 'neon_long_orchard_wooded' || world.tick < review) return;
+  const unit = world.formations.find((f) => f.armyId === 0 && f.id === group);
+  if (!unit) return;
+  const g = world.mission!.current.groups[unit.index];
+  const field = g.field;
+  if (!field || g.lock) return;
+  if (!unit.aliveCount) return unit.name + ' · No survivors';
+  const { method, task } = field.order;
+  const order = method ? methods[method] : taskNames[task];
+  const now = field.leg ? intentLabel(field.leg.intent, false) : 'No active maneuver';
+  return (
+    unit.name +
+    ' · ' +
+    unit.aliveCount +
+    ' of ' +
+    unit.initialCount +
+    ' left\nOrder · ' +
+    order +
+    '   /   Now · ' +
+    now
+  );
+}
 
 /** Decide which choice to display from this battle's dated player orders.
  * A refusal never queues anything. The optional second stop is the first

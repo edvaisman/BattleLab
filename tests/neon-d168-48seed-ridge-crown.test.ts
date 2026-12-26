@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { archivedReport } from '../tools/v4-d192/archive.js';
 import { describe, expect, it } from 'vitest';
 import {
   buildD168ReportFromMatches,
@@ -17,7 +16,6 @@ import {
 } from '../packages/simulation-core/src/v4/d168_48seed_ridge_crown/index.js';
 import { runD142V3ParityCheck } from '../packages/simulation-core/src/v4/d142_true_symmetric_trilogy_and_router_v3/audit.js';
 
-const REPORT_PATH = resolve('evidence-d168/d168-ridge-crown-report.json');
 
 describe('D168 48-Seed Direct Ridge Head-to-Head Showdown', () => {
   it('uses 48 fresh sealed seeds in namespace 237M disjoint from Astra and Antigravity', () => {
@@ -38,11 +36,8 @@ describe('D168 48-Seed Direct Ridge Head-to-Head Showdown', () => {
     expect(parity.digest).toBe(D168_V3_PARITY_EXPECTED_DIGEST);
   });
 
-  const hasD168Report = existsSync(REPORT_PATH);
-
-  it.skipIf(!hasD168Report)('validates D168 report schema, 96 archived matches, routing, and 0 violations', () => {
-    expect(existsSync(REPORT_PATH)).toBe(true);
-    const report = JSON.parse(readFileSync(REPORT_PATH, 'utf8')) as D168RidgeCrownReport;
+  it('validates D168 report schema, 96 archived matches, routing, and 0 violations', () => {
+    const report = archivedReport<D168RidgeCrownReport>('d168-ridge-crown-report.json');
     expect(report.delivery).toBe('D168');
     expect(report.arena).toBe('v4_true_symmetric_ridge');
     expect(report.symmetricExecution).toBe(true);
@@ -69,8 +64,8 @@ describe('D168 48-Seed Direct Ridge Head-to-Head Showdown', () => {
     }
   });
 
-  it.skipIf(!hasD168Report)('produces deterministic pure 48-seed cluster bootstrap results with hybridApproximationUsed=false', () => {
-    const report = JSON.parse(readFileSync(REPORT_PATH, 'utf8')) as D168RidgeCrownReport;
+  it('produces deterministic pure 48-seed cluster bootstrap results with hybridApproximationUsed=false', () => {
+    const report = archivedReport<D168RidgeCrownReport>('d168-ridge-crown-report.json');
     const clusters = buildD168SeedClusters(report.matches);
     const b1 = computeD168ClusterBootstrap(
       clusters,
@@ -91,8 +86,8 @@ describe('D168 48-Seed Direct Ridge Head-to-Head Showdown', () => {
     expect(b1).toEqual(report.clusterBootstrap);
   });
 
-  it.skipIf(!hasD168Report)('recomputes exact report digest and secondary 60-seed pooled Ridge H2H totals', () => {
-    const report = JSON.parse(readFileSync(REPORT_PATH, 'utf8')) as D168RidgeCrownReport;
+  it('recomputes exact report digest and secondary 60-seed pooled Ridge H2H totals', () => {
+    const report = archivedReport<D168RidgeCrownReport>('d168-ridge-crown-report.json');
     const recomputed = buildD168ReportFromMatches(report.matches, {
       bootstrapReplicates: D168_DEFAULT_BOOTSTRAP_REPLICATES,
       bootstrapSeed: D168_BOOTSTRAP_SEED,

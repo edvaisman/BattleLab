@@ -1,6 +1,6 @@
 import { specialist } from './roles.js';
 import { GoalEvaluator, Think } from 'yuka';
-import { CROSSINGS, isFieldRequest, isCoverOrder, isCrossingOrder, SUPPLY_ORDERS, SUPPLY_POSTS, type Directive, type Profile } from '@battlelab/scenario-schema';
+import { isReinforcement, CROSSINGS, isFieldRequest, isCoverOrder, isCrossingOrder, SUPPLY_ORDERS, SUPPLY_POSTS, type Directive, type Profile } from '@battlelab/scenario-schema';
 export { profile, type Profile } from '@battlelab/scenario-schema';
 export type Intent =
   | 'contest'
@@ -115,7 +115,7 @@ export function legal(o: Observation, order: Intent) {
 }
 export function player(order: Directive, tick: number): Proposal | null {
   if (isFieldRequest(order)) throw Error('A field request belongs to a commander');
-  if (isCoverOrder(order)) throw Error('A standing instruction must first receive its signal');
+  if (isCoverOrder(order) || isReinforcement(order)) throw Error('A standing instruction must first receive its signal');
   if (order === 'release') return null;
   if (isCrossingOrder(order)) return { order: 'join', reason: 'Player chose ' + CROSSINGS[order].label, tick };
   if (order === 'plaza-a' || order === 'plaza-b' || order === 'plaza-c' || order === 'plaza-d')

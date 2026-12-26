@@ -74,7 +74,7 @@ export function runD116LiveMatch(req: D116MatchRequest): D113MatchResult {
   const budgetMs = req.decisionBudgetMs ?? 0.5;
 
   const scenario = buildLiveScenario(req.theater, req.seed);
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
 
   const profiles = [
     getD113CommanderProfile(req.seat0),

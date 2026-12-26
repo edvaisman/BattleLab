@@ -267,7 +267,7 @@ describe('BattleLab D115 — Command Room v3.4 (5-Way AI with attention_memory_v
         expect(verified.bundle.seed).toBe(seed);
       }
       const md = exportAarMarkdown(st.aar);
-      expect(md).toContain('Command Room v3.4');
+      expect(md).toContain('BattleLab V4 · Command Room');
       expect(md).toContain('attention_memory_v3');
     }
   });
@@ -295,7 +295,7 @@ describe('BattleLab D115 — Command Room v3.4 (5-Way AI with attention_memory_v
     }
     const html = readFileSync(join(process.cwd(), 'apps/web/command-room.html'), 'utf8');
     expect(html).not.toContain('process.env');
-    expect(html).toContain('Command Room v3.5');
+    expect(html).toContain('<title>BattleLab · V4 Command Room</title>');
 
     const css = readFileSync(join(dir, 'styles.css'), 'utf8');
     expect(css).toContain('min-height: 44px');

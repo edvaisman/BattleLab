@@ -238,7 +238,7 @@ export function runOppositionMatch(
 ): OppositionSeedRun {
   assertTeam12Seed(seed, split);
   const scenario = buildOppositionScenario(seed, mode, armySizePerSide);
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
   const stancesSeen = new Set<TacticalStance>();
   let side1OrdersIssued = 0;
 

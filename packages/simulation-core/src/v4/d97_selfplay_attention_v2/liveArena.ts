@@ -104,7 +104,7 @@ export function runLiveEsMatch(params: {
     params.decisionIntervalTicks ?? D97_DEFAULT_DECISION_INTERVAL_TICKS;
 
   const scenario = buildLiveScenario(params.theater, params.seed);
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
 
   const profiles = [params.seat0, params.seat1] as const;
   const memories = [createInitialMemory(), createInitialMemory()] as const;
@@ -202,7 +202,7 @@ export function runLiveMatch(req: D97MatchRequest): D97MatchResult {
   const budgetMs = req.decisionBudgetMs ?? 0.5;
 
   const scenario = buildLiveScenario(req.theater, req.seed);
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
 
   const profiles = [
     getD97CommanderProfile(req.seat0),

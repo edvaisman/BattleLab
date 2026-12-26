@@ -31,7 +31,7 @@ export function verifyLocalVsWorkerParity(
   totalTicks = 40,
 ): WorkerParityResult {
   // Local continuous baseline
-  const localSim = new BattleSimulation(scenario);
+  const localSim = BattleSimulation.forV4(scenario);
   for (let t = 0; t < totalTicks; t++) {
     localSim.step(FIXED_DT, false);
   }
@@ -40,7 +40,7 @@ export function verifyLocalVsWorkerParity(
 
   // Worker-style run: step to splitTick, serialize checkpoint via JSON + structuredClone,
   // restore into a fresh simulation instance, and finish to totalTicks.
-  const workerA = new BattleSimulation(scenario);
+  const workerA = BattleSimulation.forV4(scenario);
   for (let t = 0; t < splitTick; t++) {
     workerA.step(FIXED_DT, false);
   }
@@ -54,7 +54,7 @@ export function verifyLocalVsWorkerParity(
   const t3 = performance.now();
   const reserialized = JSON.stringify(cloned);
 
-  const workerB = new BattleSimulation(scenario);
+  const workerB = BattleSimulation.forV4(scenario);
   const restoreRes = restoreFromCheckpoint(workerB, reserialized);
   if (!restoreRes.ok) {
     throw new Error(`Worker-style restore failed: ${restoreRes.code}: ${restoreRes.reason}`);
@@ -112,14 +112,14 @@ export function verifyOldSaveCompatibility(
   totalTicks = 30,
 ): OldSaveCompatResult {
   // Run baseline continuously
-  const baselineSim = new BattleSimulation(scenario);
+  const baselineSim = BattleSimulation.forV4(scenario);
   for (let t = 0; t < totalTicks; t++) {
     baselineSim.step(FIXED_DT, false);
   }
   const baselineDigest = baselineSim.getStateDigest();
 
   // Create current valid checkpoint at splitTick and downgrade it into a legacy v3-style save
-  const midSim = new BattleSimulation(scenario);
+  const midSim = BattleSimulation.forV4(scenario);
   for (let t = 0; t < splitTick; t++) {
     midSim.step(FIXED_DT, false);
   }
@@ -162,7 +162,7 @@ export function verifyOldSaveCompatibility(
     };
   }
 
-  const repairedSim = new BattleSimulation(scenario);
+  const repairedSim = BattleSimulation.forV4(scenario);
   const restoreRes = restoreFromCheckpoint(repairedSim, migrated.migratedJson);
   if (!restoreRes.ok) {
     return {

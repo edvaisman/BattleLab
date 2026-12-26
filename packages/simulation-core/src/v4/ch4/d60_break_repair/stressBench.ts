@@ -36,7 +36,7 @@ export function runStressScenario(
 ): StressRunMetrics {
   const memBefore = getMemMB();
   const tLaunchStart = performance.now();
-  const sim = new BattleSimulation(scenario);
+  const sim = BattleSimulation.forV4(scenario);
   const launchMs = Number((performance.now() - tLaunchStart).toFixed(3));
 
   const prevX = new Float32Array(sim.agentCount);

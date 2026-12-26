@@ -136,13 +136,24 @@ async function runCommandRoomV316Smoke(browser, url) {
   try {
     await page.goto(url + 'command-room.html', { waitUntil: 'load' });
     await page.waitForSelector('#cr-map');
+    assert.equal(await page.locator('h1').innerText(), 'Contested Ridge');
+    assert.equal(await page.locator('[data-action="select-group"]').count(), 10);
+    assert.equal(await page.locator('#cr-combined-ops-inspector').count(), 0);
+    await page.click('[data-group="1"][data-action="select-group"]');
+    await page.click('[data-order="hold"]');
+    assert.match(await page.locator('#desk-status').innerText(), /1 of 1 queued/);
+    await page.click('[data-action="next-decision"]');
+    assert.equal(await page.getAttribute('.desk-time', 'data-tick'), '20');
+    await page.selectOption('#desk-map-select', 'standard');
+    await page.click('[data-action="toggle-spectator"]');
+    await page.click('#desk-research > summary');
     await page.waitForSelector('#cr-ai-toggle');
     await page.waitForSelector('#cr-combined-ops-inspector');
     await page.waitForSelector('#cr-d188-marathon-triad-badge');
 
-    // 0. Verify v3.16 title and D188/D184/D180/D169 badges
+    // 0. Verify V4 title and archived v3.16 content and D188/D184/D180/D169 badges
     const title = await page.title();
-    assert.match(title, /v3\.16/i, `Expected Command Room v3.16 title, got: ${title}`);
+    assert.match(title, /V4 Command Room/i, `Expected V4 Command Room title, got: ${title}`);
     const d188Text = (await page.textContent('#cr-d188-marathon-triad-badge')) || '';
     assert.ok(d188Text.includes('20,619'), `D188 badge missing 20,619 triad casualties: ${d188Text}`);
     assert.ok(d188Text.includes('16/16'), `D188 badge missing 16/16 chained checkpoints: ${d188Text}`);
@@ -219,7 +230,7 @@ async function runCommandRoomV316Smoke(browser, url) {
       ctrlDelta: document.querySelector('#cr-sym-ctrl-delta')?.textContent?.trim() || '',
       casDelta: document.querySelector('#cr-sym-cas-delta')?.textContent?.trim() || '',
       stripText: document.querySelector('#cr-telemetry-strip')?.textContent?.trim() || '',
-      tickPill: [...document.querySelectorAll('.cr-header-meta .cr-pill')].map((el) => el.textContent.trim()).join(' | '),
+      tickPill: 'Tick ' + document.querySelector('.desk-time')?.dataset.tick,
     }));
     assert.match(telemetry.rescues, /^\d+$/);
     assert.match(telemetry.refusals, /^\d+$/);
@@ -230,14 +241,14 @@ async function runCommandRoomV316Smoke(browser, url) {
 
     // Test real rAF Play -> Pause progression
     await page.click('[data-action="toggle-pause"]');
-    await page.waitForTimeout(350);
+    await page.waitForFunction(() => Number(document.querySelector('.desk-time')?.dataset.tick) > 40);
     await page.click('[data-action="toggle-pause"]');
     const tickAfterLive = await page.evaluate(() => {
-      const m = document.querySelector('.cr-header-meta')?.textContent?.match(/Tick (\d+)/);
-      return m ? Number(m[1]) : 0;
+      return Number(document.querySelector('.desk-time')?.dataset.tick);
     });
     assert.ok(tickAfterLive > 40, `Live Play loop did not advance ticks past 40 (got ${tickAfterLive})`);
 
+    await page.click('#desk-research > summary');
     // 6. Real Checkpoint Export -> Tamper Reject -> Mutate -> Valid Import Round-Trip
     await openCheckpointPanel(page);
     await page.click('#cr-export-checkpoint');
@@ -258,6 +269,7 @@ async function runCommandRoomV316Smoke(browser, url) {
     tampered.subsystems.medicRescueEnabled = true;
     await page.fill('#cr-checkpoint-io', JSON.stringify(tampered));
     await page.click('#cr-import-checkpoint');
+    await page.waitForSelector('#desk-cancel-restore', { state: 'hidden' });
     await openCheckpointPanel(page);
     const tamperStatus = (await page.textContent('#cr-checkpoint-status'))?.trim() || '';
     assert.match(tamperStatus, /reject|invalid|mismatch|fail|checksum/i, `Tampered checkpoint was not rejected: ${tamperStatus}`);
@@ -274,6 +286,7 @@ async function runCommandRoomV316Smoke(browser, url) {
     await openCheckpointPanel(page);
     await page.fill('#cr-checkpoint-io', exportedRaw);
     await page.click('#cr-import-checkpoint');
+    await page.waitForSelector('#desk-cancel-restore', { state: 'hidden' });
     assert.equal(await page.getAttribute('#cr-ai-toggle', 'data-doctrine'), 'theater_meta_router_v4');
     assert.equal(await page.getAttribute('#cr-sym-toggle', 'aria-pressed'), 'true');
     assert.equal((await page.textContent('#cr-sym-active-arena'))?.trim(), 'v4_true_symmetric_ridge');
@@ -281,8 +294,7 @@ async function runCommandRoomV316Smoke(browser, url) {
     assert.equal(await page.getAttribute('#cr-sub-refusal', 'aria-pressed'), 'true');
     assert.equal(await page.getAttribute('#cr-sub-bridge', 'aria-pressed'), 'true');
     const restoredTick = await page.evaluate(() => {
-      const m = document.querySelector('.cr-header-meta')?.textContent?.match(/Tick (\d+)/);
-      return m ? Number(m[1]) : -1;
+      return Number(document.querySelector('.desk-time')?.dataset.tick);
     });
     assert.equal(restoredTick, tickAfterLive, `Restored tick ${restoredTick} != exported ${tickAfterLive}`);
 

@@ -67,7 +67,7 @@ export function runD92WorkerParity(options: D92WorkerParityOptions): D92WorkerPa
   const scenario = makeD92TheaterScenario(options.theater, options.agents, options.seed);
 
   // Direct in-process reference simulation + live neural/refusal stack
-  const direct = new BattleSimulation(scenario, false);
+  const direct = BattleSimulation.forV4(scenario, false);
   const directStack = new D92NeuralRefusalStack({
     seed: options.seed,
     theater: options.theater,
@@ -78,7 +78,7 @@ export function runD92WorkerParity(options: D92WorkerParityOptions): D92WorkerPa
   // Worker-side simulation initialized via structuredClone(cmd)
   const initCmd: WorkerCmd = structuredClone({ type: 'init', scenario });
   if (initCmd.type !== 'init') throw new Error('Unexpected init command type');
-  let worker = new BattleSimulation(initCmd.scenario, false);
+  let worker = BattleSimulation.forV4(initCmd.scenario, false);
   let workerStack = new D92NeuralRefusalStack({
     seed: options.seed,
     theater: options.theater,
@@ -216,7 +216,7 @@ export function runD92WorkerParity(options: D92WorkerParityOptions): D92WorkerPa
         stackState: clonedStackState,
       });
       if (reinitCmd.type === 'init' && reinitCmd.resume && reinitCmd.stackState) {
-        const restored = new BattleSimulation(reinitCmd.scenario, false);
+        const restored = BattleSimulation.forV4(reinitCmd.scenario, false);
         restored.restoreSnapshot(reinitCmd.resume);
         const restoredStack = new D92NeuralRefusalStack({
           seed: reinitCmd.stackState.seed,

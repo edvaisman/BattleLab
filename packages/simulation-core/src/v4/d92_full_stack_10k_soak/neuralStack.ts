@@ -140,7 +140,7 @@ function actionRisk(action: D84Action, theater: D92Theater): number {
 let cachedGate: MlpRefusalGateV4 | null = null;
 export function getSharedMlpRefusalGateV4(): MlpRefusalGateV4 {
   if (!cachedGate) {
-    cachedGate = new MlpRefusalGateV4();
+    cachedGate = new MlpRefusalGateV4(151_001_000, 140, 151_002_000, 'published');
   }
   return cachedGate;
 }

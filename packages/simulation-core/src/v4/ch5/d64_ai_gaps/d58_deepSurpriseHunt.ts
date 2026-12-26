@@ -129,7 +129,7 @@ function runBranchFromSnapshot(
   shortTermTick: number,
   horizonTick: number,
 ): BranchRunResult {
-  const sim = new BattleSimulation(structuredClone(scenario), false);
+  const sim = BattleSimulation.forV4(structuredClone(scenario), false);
   sim.restoreSnapshot(structuredClone(snapshot));
   const preDigestMatched = sim.getStateDigest() === expectedPreDigest;
 
@@ -204,7 +204,7 @@ function advanceToPause(
   fogOk: boolean;
 } {
   const scenario = buildScenario(scenarioId, seed, generals);
-  const sim = new BattleSimulation(structuredClone(scenario), false);
+  const sim = BattleSimulation.forV4(structuredClone(scenario), false);
   while (sim.winnerArmyId < 0 && sim.tick < pauseTick) {
     sim.step();
   }

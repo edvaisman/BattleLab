@@ -254,7 +254,7 @@ export function buildRiverValleyCampaignProbeScenario(seed: number): ScenarioV1 
 }
 
 function createSim(scenario: ScenarioV1, enableV4: boolean): BattleSimulation {
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
   if (enableV4) {
     enableV4Movement(sim);
   }

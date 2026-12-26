@@ -92,7 +92,7 @@ export function runD95WorkerParity(options: D95WorkerParityOptions): D95WorkerPa
   const scenario = makeD95LethalScenario(options.theater, options.agents, options.seed, profile);
 
   // Direct in-process reference simulation + live neural/refusal stack
-  const direct = new BattleSimulation(scenario, false);
+  const direct = BattleSimulation.forV4(scenario, false);
   applyLethalStartConditioning(direct, options.theater, options.seed, profile);
   const directStack = new D95NeuralRefusalStack({
     seed: options.seed,
@@ -107,7 +107,7 @@ export function runD95WorkerParity(options: D95WorkerParityOptions): D95WorkerPa
   // Worker-side simulation initialized via structuredClone(cmd)
   const initCmd: WorkerCmd = structuredClone({ type: 'init', scenario });
   if (initCmd.type !== 'init') throw new Error('Unexpected init command type');
-  let worker = new BattleSimulation(initCmd.scenario, false);
+  let worker = BattleSimulation.forV4(initCmd.scenario, false);
   applyLethalStartConditioning(worker, options.theater, options.seed, profile);
   let workerStack = new D95NeuralRefusalStack({
     seed: options.seed,
@@ -249,7 +249,7 @@ export function runD95WorkerParity(options: D95WorkerParityOptions): D95WorkerPa
         stackState: clonedStackState,
       });
       if (reinitCmd.type === 'init' && reinitCmd.resume && reinitCmd.stackState) {
-        const restored = new BattleSimulation(reinitCmd.scenario, false);
+        const restored = BattleSimulation.forV4(reinitCmd.scenario, false);
         restored.restoreSnapshot(reinitCmd.resume);
         const restoredStack = new D95NeuralRefusalStack({
           seed: reinitCmd.stackState.seed,

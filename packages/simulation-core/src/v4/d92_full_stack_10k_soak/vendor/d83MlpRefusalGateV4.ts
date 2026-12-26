@@ -1,3 +1,4 @@
+import { D83_MLP_REFUSAL_V4_CHECKPOINT as published } from '../../d83Frozen.js';
 import { createHash } from 'node:crypto';
 import {
   D83_STANDARD_ACTIONS,
@@ -398,7 +399,9 @@ export class MlpRefusalGateV4 {
   readonly checkpointSha256: string;
   readonly calibration: D83CalibrationStats;
 
-  constructor(trainSeed = 151_001_000, epochs = 140, valSeed = 151_002_000) {
+  /** The train path stays available for experiments. Benchmarks use the exact
+   * frozen network, independent of the JS runtime's floating-point library. */
+  constructor(trainSeed = 151_001_000, epochs = 140, valSeed = 151_002_000, source: 'train' | 'published' = 'train') {
     assertD83Seed(trainSeed, 'dev');
     assertD83Seed(valSeed, 'dev');
     const rng = createD83Rng(trainSeed);
@@ -439,7 +442,14 @@ export class MlpRefusalGateV4 {
     const baseLr = 0.02;
     let step = 0;
 
-    for (let ep = 0; ep < epochs; ep++) {
+    if (source === 'published') {
+      if (trainSeed !== 151_001_000 || epochs !== 140 || valSeed !== 151_002_000) throw new Error('Unexpected D83 training parameters');
+      this.W1.set(published.W1);
+      this.b1.set(published.b1);
+      this.W2.set(published.W2);
+      this.b2.set(published.b2);
+    }
+    for (let ep = 0; source === 'train' && ep < epochs; ep++) {
       const lr = baseLr * (0.1 + 0.9 * Math.cos((Math.PI * 0.5 * ep) / epochs));
       for (let i = idx.length - 1; i > 0; i--) {
         const j = Math.floor(rng() * (i + 1));
@@ -605,6 +615,9 @@ export class MlpRefusalGateV4 {
     }
     hash.update(Buffer.from([this.refuseThreshold]));
     this.checkpointSha256 = hash.digest('hex');
+    if (source === 'published' && (this.checkpointSha256 !== published.checkpointSha256 || this.refuseThreshold !== published.refuseThreshold)) {
+      throw new Error('D83 model or calibration mismatch');
+    }
   }
 
   private forwardNorm(x: Float64Array): {

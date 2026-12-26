@@ -47,7 +47,7 @@ export function scheduleSizes() {
     }
   return jobs;
 }
-function loadTrials(directory: string) {
+export function loadTrials(directory: string) {
   function load(name: keyof typeof pins) {
     const data = JSON.parse(readFileSync(join(directory, name + '.json'), 'utf8'));
     return star(data, pins[name]).council;

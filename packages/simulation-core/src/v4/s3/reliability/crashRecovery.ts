@@ -258,12 +258,12 @@ export function runCrashRecoveryProbe(
   crashTick = 40,
   totalTicks = 80,
 ): CrashRecoveryProbeReport {
-  const baseline = new BattleSimulation(scenario, false);
+  const baseline = BattleSimulation.forV4(scenario, false);
   for (let i = 0; i < totalTicks; i++) baseline.step(FIXED_DT, false);
   const baselineDigest = baseline.getStateDigest();
   const baselineHash = baseline.getStateHash();
 
-  const primary = new BattleSimulation(scenario, false);
+  const primary = BattleSimulation.forV4(scenario, false);
   for (let i = 0; i < crashTick; i++) primary.step(FIXED_DT, false);
   const validRaw = serializeCheckpoint(primary);
 
@@ -283,7 +283,7 @@ export function runCrashRecoveryProbe(
   delete (missingTickObj.payload as Record<string, unknown>).tick;
   const missingTickRaw = JSON.stringify(missingTickObj);
 
-  const target = new BattleSimulation(scenario, false);
+  const target = BattleSimulation.forV4(scenario, false);
   const truncRes = restoreFromCheckpoint(target, truncatedRaw);
   const staleRes = restoreFromCheckpoint(target, staleChecksumRaw);
   const badVerRes = restoreFromCheckpoint(target, badVersionRaw);

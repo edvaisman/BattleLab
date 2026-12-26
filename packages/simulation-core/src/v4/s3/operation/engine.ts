@@ -358,7 +358,7 @@ export function executeOperationBattle(
     runOpts,
   );
 
-  const sim = new BattleSimulation(finalScenario, false);
+  const sim = BattleSimulation.forV4(finalScenario, false);
   applyCarryoverToLiveSim(sim, state, option);
 
   // Enable V4 movement physics on river-valley crossings and propagate bridge state!

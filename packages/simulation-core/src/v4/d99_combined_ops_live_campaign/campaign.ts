@@ -286,7 +286,7 @@ export function runD99CombinedOpsCampaign(config: D99CampaignConfig): D99Campaig
       day.enemyInitialCount,
       config.seed,
     );
-    const sim = new BattleSimulation(scenario);
+    const sim = BattleSimulation.forV4(scenario);
     const carrySupplyRatio = totalSupplyDelivered(supply) / Math.max(1, totalSupplySpawned(supply));
     applyDayConditioning(sim, day, config.seed, carrySupplyRatio, config.opponentMode);
 

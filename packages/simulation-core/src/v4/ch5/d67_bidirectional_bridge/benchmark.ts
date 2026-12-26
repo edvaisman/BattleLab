@@ -93,7 +93,7 @@ export function runD67SeedMode(
   ticks = 220,
 ): D67SeedRunResult {
   const scenario = createD67RiverCrossingScenario(seed, mode !== 'failure_no_ford_destroyed');
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
 
   if (mode === 'noop_control') {
     const harness = attachD67BridgeHarness(sim, {
@@ -284,7 +284,7 @@ export function runD67Benchmark(ticks = 220): D67BenchmarkReport {
   // No-op control verification against vanilla BattleSimulation.
   const controlSeed = D67_DEV_SEEDS[0];
   const noopRun = runD67SeedMode(controlSeed, 'dev', 'noop_control', ticks);
-  const vanillaSim = new BattleSimulation(createD67RiverCrossingScenario(controlSeed, true), false);
+  const vanillaSim = BattleSimulation.forV4(createD67RiverCrossingScenario(controlSeed, true), false);
   const v4ManeuverUndefinedInBase = vanillaSim.v4Maneuver === undefined;
   for (let t = 0; t < ticks; t++) vanillaSim.step();
   const digestMatchesVanilla = noopRun.stateDigest === vanillaSim.getStateDigest();

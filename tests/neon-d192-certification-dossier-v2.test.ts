@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { archivedReport } from '../tools/v4-d192/archive.js';
 import { describe, expect, it } from 'vitest';
 import { contestedRidge } from '@battlelab/scenario-schema';
 import { BattleSimulation } from '../packages/simulation-core/src/BattleSimulation.js';
@@ -18,24 +17,18 @@ import {
   type D192ArchivedInputs,
 } from '../packages/simulation-core/src/v4/d192_certification_dossier_v2/index.js';
 
-const SOURCES_ROOT = resolve(process.cwd(), '../sources');
-const HAS_STAGED_FIXTURES = existsSync(
-  resolve(SOURCES_ROOT, 'd169/evidence/d169-promotion-dossier.json'),
-);
 const V3_PARITY_SEED = 133000010;
 const V3_PARITY_TICK = 200;
 
 function loadInputs(): D192ArchivedInputs {
-  const readJson = <T,>(rel: string): T =>
-    JSON.parse(readFileSync(resolve(SOURCES_ROOT, rel), 'utf8')) as T;
   return {
-    d169: readJson('d169/evidence/d169-promotion-dossier.json'),
-    d170: readJson('d170/evidence/d170-division-soak-report.json'),
-    d174: readJson('d174/evidence/d174-division-v4v3-soak-report.json'),
-    d176: readJson('d176/evidence/d176-division-combat-soak-report.json'),
-    d180: readJson('d180/evidence/d180-crossing-supply-combat-soak-report.json'),
-    d184: readJson('d184/evidence/d184-marathon-4800tick-soak-report.json'),
-    d188: readJson('d188/evidence/d188-crossing-supply-marathon-soak-report.json'),
+    d169: archivedReport('d169-promotion-dossier.json'),
+    d170: archivedReport('d170-division-soak-report.json'),
+    d174: archivedReport('d174-division-v4v3-soak-report.json'),
+    d176: archivedReport('d176-division-combat-soak-report.json'),
+    d180: archivedReport('d180-crossing-supply-combat-soak-report.json'),
+    d184: archivedReport('d184-marathon-4800tick-soak-report.json'),
+    d188: archivedReport('d188-crossing-supply-marathon-soak-report.json'),
   };
 }
 
@@ -49,7 +42,7 @@ describe('D192 Executive Promotion & Division-Scale Certification Dossier v2', (
     expect(sim.getStateDigest()).toBe(D192_EXPECTED_V3_PARITY_DIGEST);
   });
 
-  it.skipIf(!HAS_STAGED_FIXTURES)('passes all >= 40 automated cross-checks with zero violations across D169-D188', () => {
+  it('passes all >= 40 automated cross-checks with zero violations across D169-D188', () => {
     const dossier = buildD192CertificationDossierV2(loadInputs());
 
     expect(dossier.crossCheckCount).toBeGreaterThanOrEqual(40);
@@ -60,7 +53,7 @@ describe('D192 Executive Promotion & Division-Scale Certification Dossier v2', (
     expect(dossier.totalViolations).toEqual({ conservation: 0, trueDead: 0, fogLeak: 0, nan: 0 });
   });
 
-  it.skipIf(!HAS_STAGED_FIXTURES)('certifies primary champion PROMOTE and shadow challenger HOLD-on-24-seeds statuses', () => {
+  it('certifies primary champion PROMOTE and shadow challenger HOLD-on-24-seeds statuses', () => {
     const dossier = buildD192CertificationDossierV2(loadInputs());
 
     expect(dossier.promotionStatus.primaryChampion.status).toBe('PROMOTE');
@@ -71,7 +64,7 @@ describe('D192 Executive Promotion & Division-Scale Certification Dossier v2', (
     expect(dossier.promotionStatus.shadowChallenger.fortyEightSeedPooledP).toBeLessThan(0.05);
   });
 
-  it.skipIf(!HAS_STAGED_FIXTURES)('verifies complete 10,000-soldier baseline, combat triad, and marathon triad metrics', () => {
+  it('verifies complete 10,000-soldier baseline, combat triad, and marathon triad metrics', () => {
     const { scaleAndEnduranceCertification: se } = buildD192CertificationDossierV2(loadInputs());
 
     // Scale Baseline (D170 + D174): 14/14 checkpoints + 2/2 seat-swap symmetry = 16/16 combined
@@ -100,7 +93,7 @@ describe('D192 Executive Promotion & Division-Scale Certification Dossier v2', (
     expect(se.marathonTriad4800Tick.maxRssDeltaMb).toBeLessThanOrEqual(22.6602);
   });
 
-  it.skipIf(!HAS_STAGED_FIXTURES)('audits seed namespace disjointness and deterministic markdown rendering', () => {
+  it('audits seed namespace disjointness and deterministic markdown rendering', () => {
     const inputs = loadInputs();
     const a = buildD192CertificationDossierV2(inputs);
     const b = buildD192CertificationDossierV2(inputs);

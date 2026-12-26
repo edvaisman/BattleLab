@@ -269,7 +269,7 @@ export function probeNanInfinityGuards(seed: number): RedTeamProbeResult {
     constructorThrewOnNan = true;
   }
 
-  const sim = new BattleSimulation(base, false);
+  const sim = BattleSimulation.forV4(base, false);
   for (let i = 0; i < 40; i++) sim.step(FIXED_DT, false);
   const fin = checkAgentKinematicsFiniteAndBounds(sim);
 
@@ -307,7 +307,7 @@ export function probeBoundsAndTeleport(seed: number): RedTeamProbeResult {
 
   const oobRejected = !validateScenario(oob).ok && !validateScenario(oobNeg).ok;
 
-  const sim = new BattleSimulation(base, false);
+  const sim = BattleSimulation.forV4(base, false);
   const prevX = new Float32Array(sim.agentCount);
   const prevZ = new Float32Array(sim.agentCount);
   let maxDisp = 0;
@@ -350,7 +350,7 @@ export function probeBoundsAndTeleport(seed: number): RedTeamProbeResult {
  */
 export function probeConservation(seed: number, ticks = 80): RedTeamProbeResult {
   const scenario = makeMinimalValidScenario(seed);
-  const sim = new BattleSimulation(scenario, false);
+  const sim = BattleSimulation.forV4(scenario, false);
   const prevAmmo = new Uint16Array(sim.ammo);
   let allViolations: string[] = [];
   let initialAmmo = 0;
@@ -405,9 +405,9 @@ export function probeRngIsolation(seedA: number, seedB: number): RedTeamProbeRes
     if (a !== other) prngDiverged = true;
   }
 
-  const sim1 = new BattleSimulation(makeMinimalValidScenario(seedA), false);
-  const simOther = new BattleSimulation(makeMinimalValidScenario(seedB), false);
-  const sim2 = new BattleSimulation(makeMinimalValidScenario(seedA), false);
+  const sim1 = BattleSimulation.forV4(makeMinimalValidScenario(seedA), false);
+  const simOther = BattleSimulation.forV4(makeMinimalValidScenario(seedB), false);
+  const sim2 = BattleSimulation.forV4(makeMinimalValidScenario(seedA), false);
 
   // Interleave stepping with a different-seed simulation to verify zero shared mutable state.
   for (let t = 0; t < 40; t++) {

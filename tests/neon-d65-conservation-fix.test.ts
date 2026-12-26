@@ -96,7 +96,7 @@ function makeScaledScenario(
 
 describe('Neon D65: Upstream Death & Alive-Count Conservation Fix', () => {
   it('synthetic simultaneous lethal hits count exactly 1 death and decrement aliveCount immediately', () => {
-    const sim = new BattleSimulation(makeScaledScenario(133000100, 40, 'open_plains'), false);
+    const sim = BattleSimulation.forV4(makeScaledScenario(133000100, 40, 'open_plains'), false);
     const victimIdx = 0;
     const vicForm = sim.formations[0];
     const initialAlive = vicForm.aliveCount;
@@ -121,7 +121,7 @@ describe('Neon D65: Upstream Death & Alive-Count Conservation Fix', () => {
   });
 
   it('decrements routingCount atomically when a ROUTING agent dies', () => {
-    const sim = new BattleSimulation(makeScaledScenario(133000101, 40, 'open_plains'), false);
+    const sim = BattleSimulation.forV4(makeScaledScenario(133000101, 40, 'open_plains'), false);
     const victimIdx = 0;
     const vicForm = sim.formations[0];
     sim.identityPacked[victimIdx] = withLifecycle(sim.identityPacked[victimIdx], LifecycleState.ROUTING);
@@ -151,7 +151,7 @@ describe('Neon D65: Upstream Death & Alive-Count Conservation Fix', () => {
       ['river_crossing', 300, 133850003],
     ];
     for (const [preset, agents, seed] of cases) {
-      const sim = new BattleSimulation(makeScaledScenario(seed, agents, preset), false);
+      const sim = BattleSimulation.forV4(makeScaledScenario(seed, agents, preset), false);
       for (let t = 1; t <= 400; t++) {
         sim.step(1 / 20, false);
         const audit = auditConservation(sim);

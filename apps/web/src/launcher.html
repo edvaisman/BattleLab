@@ -38,6 +38,16 @@
         <option value="play-1">Lead side B</option>
       </select>
     </div>
+    <div id="launch-change-warning" class="launch-warning" role="alert" aria-labelledby="launch-warning-title" aria-describedby="launch-warning-summary" hidden>
+      <strong id="launch-warning-title"></strong>
+      <p id="launch-warning-summary"></p>
+      <ul id="launch-warning-list"></ul>
+      <p id="launch-warning-kept" hidden></p>
+      <div class="launch-warning-actions">
+        <button type="button" id="launch-warning-cancel" aria-describedby="launch-warning-summary">Keep current setup</button>
+        <button type="button" id="launch-warning-confirm">Replace and continue</button>
+      </div>
+    </div>
     <label class="launch-line" for="launch-map"><span>01</span> Map</label>
     <select id="launch-map" aria-label="Map"></select>
     <div class="launch-line"><span>02</span> Sides <button type="button" id="launch-reset" hidden>Reset sides</button></div>

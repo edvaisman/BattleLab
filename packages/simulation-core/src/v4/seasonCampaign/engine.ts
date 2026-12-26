@@ -246,7 +246,7 @@ export function executeSeasonEngagement(
 ): ExecuteEngagementResult {
   const baseScenario = buildTheaterScenario(spec, seed);
   const scenario = applyCarryoverToScenario(baseScenario, state, spec, runOpts);
-  const sim = new BattleSimulation(scenario);
+  const sim = BattleSimulation.forV4(scenario);
 
   if (sim.terrain.hasRiver && sim.terrain.crossings.length > 0) {
     const v4State = enableV4Movement(sim);

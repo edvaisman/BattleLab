@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { archivedReport } from '../tools/v4-d192/archive.js';
 import { describe, expect, it } from 'vitest';
 import { D142_TRUE_SYMMETRIC_ARENAS } from '../packages/simulation-core/src/v4/d142_true_symmetric_trilogy_and_router_v3/arenas.js';
 import { runD142V3ParityCheck } from '../packages/simulation-core/src/v4/d142_true_symmetric_trilogy_and_router_v3/audit.js';
@@ -136,10 +135,8 @@ describe('D162 pure 24-seed cluster-bootstrap replication', () => {
     expect(res.digest).toBe(D162_V3_PARITY_EXPECTED_DIGEST);
   });
 
-  it('validates saved D162 report artifact schema and match consistency if present', () => {
-    const reportPath = resolve('artifacts/d162-replication-report.json');
-    if (!existsSync(reportPath)) return;
-    const report = JSON.parse(readFileSync(reportPath, 'utf8')) as D162ReplicationReport;
+  it('validates saved D162 report artifact schema and match consistency', () => {
+    const report = archivedReport<D162ReplicationReport>('d162-replication-report.json');
     expect(report.delivery).toBe('D162');
     expect(report.symmetricExecution).toBe(true);
     expect(report.symmetryFixesActive.d143ChainFix).toBe(true);

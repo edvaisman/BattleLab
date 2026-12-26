@@ -332,7 +332,7 @@ export function runD121Ashford8DayCampaign(rawConfig: D121CampaignConfig): D121C
       config.seed,
     );
     const scenario = config.useStructuredCloneHandoff ? cloneBoundary(builtScenario) : builtScenario;
-    const sim = new BattleSimulation(scenario);
+    const sim = BattleSimulation.forV4(scenario);
     const carrySupplyRatio = totalSupplyDelivered(supply) / Math.max(1, totalSupplySpawned(supply));
     applyDayConditioning(sim, day, config.seed, carrySupplyRatio);
 

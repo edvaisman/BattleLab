@@ -50,7 +50,7 @@ const index = readFileSync(join(target, 'index.html'), 'utf8');
 const calls = new Set();
 for (const match of index.matchAll(/(src|href)="\.\/([^"]+)"/g)) {
   const target = match[2];
-  if (match[1] === 'href' && /^\?fieldcall=(edge|link|wait|wing|west|relief|reserve|depot)$/.test(target)) {
+  if (match[1] === 'href' && /^\?fieldcall=(edge|link|wait|wing|west|relief|reserve|depot|orchard|grove|thicket|signal|cost|riders|gallop)$/.test(target)) {
     calls.add(target.slice('?fieldcall='.length));
     continue;
   }
@@ -63,6 +63,11 @@ assert(readFileSync(join(target, 'returns.html'), 'utf8').includes(expected.summ
 const preview = Boolean(sha256['supply.html']);
 if (preview) {
   assert(sha256['desk.html']);
+  assert(sha256['command-room.html']);
+  const room = readFileSync(join(target, 'command-room.html'), 'utf8');
+  assert(room.includes('command-room-root'));
+  for (const match of room.matchAll(/(?:src|href)="\.\/([^"]+)"/g))
+    assert(Object.hasOwn(sha256, match[1]), match[1]);
   const names = Object.keys(sha256);
   for (const p of [
     /^assets\/supply-frames-[\w-]+\.json$/,
@@ -93,15 +98,16 @@ if (crossing) {
 }
 const decisions = crossing && index.includes('id="decision-panel"');
 if (decisions) {
-  assert.deepEqual([...calls].sort(), ['depot', 'edge', 'link', 'relief', 'reserve', 'wait', 'west', 'wing']);
+  assert.deepEqual([...calls].sort(), ['cost', 'depot', 'edge', 'gallop', 'grove', 'link', 'orchard', 'relief', 'reserve', 'riders', 'signal', 'thicket', 'wait', 'west', 'wing']);
   const worker = readFileSync(join(target, workers[0]), 'utf8');
   for (const token of [
+    'reinforce-west', 'reinforce-center', 'reinforce-east',
     'ask-near', 'ask-combine', 'ask-continue', 'ask-rotate', 'ask-drive', 'ask-spread',
-    'mix-pair-113-v1', 'mix-113-pair-v1',
+    'mix-pair-113-v1', 'mix-113-pair-v1', 'neon-selfplay-v1',
   ]) assert(worker.includes(token), 'Missing command option ' + token);
 }
 const channel = decisions
-  ? 'V4 preview · The western post'
+  ? 'V4 preview · Command Room'
   : crossing
     ? 'V4 preview · The Last Crossing'
     : preview

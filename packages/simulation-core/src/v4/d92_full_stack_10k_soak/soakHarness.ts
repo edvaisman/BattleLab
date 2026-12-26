@@ -229,7 +229,7 @@ export function runD92FullStackSoak(options: D92SoakOptions): D92SoakResult {
   const memBefore = process.memoryUsage();
   let rssPeak = memBefore.rss;
 
-  const sim = new BattleSimulation(scenario, Boolean(options.recordHistory));
+  const sim = BattleSimulation.forV4(scenario, Boolean(options.recordHistory));
   const tickMs: number[] = [];
   const samples: D92MemorySample[] = [];
   const sampleViolations: string[] = [];
