@@ -694,7 +694,8 @@ export function guide(w: BattleSimulation, s: MissionState, move: FormationMovem
     route.phase = 'regroup';
   } else if (order === 'circle' && contact?.seen) {
     const phase = Math.floor((w.tick - g.since) / 90) + g.turn;
-    x = contact.x + (phase % 2 ? 1 : -1) * 16;
+    const xSign = w.symmetricExecution && f.armyId === 1 ? -1 : 1;
+    x = contact.x + xSign * (phase % 2 ? 1 : -1) * 16;
     z = contact.z + dir * 18;
     route.phase = 'skirmish';
   } else if (order === 'relay' || order === 'rotate') {

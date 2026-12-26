@@ -28,3 +28,49 @@ export * from './v4/s3/counterplay/index.js';
 export * from './v4/s3/contract.js';
 export * from './v4/s3/initiative/index.js';
 export * from './v4/s3/reliability/index.js';
+export * from './v4/reliefChoice/index.js';
+export * from './v4/s4/succession/index.js';
+export {
+  ALL_MOVEMENT_PRIMITIVES,
+  buildDefaultArmyUnits,
+  buildMovingArmyScenario,
+  checkLineOfSight,
+  compareMovementPrimitives,
+  computeBridgePermits,
+  computePassingLaneOffset,
+  computeStaggeredDeparture,
+  createAllEnabledPrimitives,
+  createDisabledPrimitives,
+  createEmptyDelayBreakdown,
+  diagnoseUnitDelay,
+  evaluateInfantryScreen,
+  parseDrawableRoute,
+  recordDelayEvent,
+  runMountedScoutRecon,
+  runMovingArmySimulation,
+  sampleTerrainEffects,
+  selectFormationMode,
+  shouldHoldAtRegroup,
+  tryRerouteAroundBlockage,
+  type DelayEvent,
+  type DelayEventKind,
+  type DrawableRouteInput,
+  type FormationMode,
+  type MovementPrimitive,
+  type MovingArmyConfig,
+  type MovingArmyMetrics,
+  type MovingArmyRunResult,
+  type MovingArmyUnitConfig,
+  type MovingArmyUnitState,
+  type PrimitiveComparisonRow,
+  type ScenarioKind,
+  type SightCheckResult,
+  type TerrainEffectSample,
+  type TerrainFeatureKind,
+  type TerrainZone,
+  type UnitDelayReport,
+  type UnitKind,
+  type ValidatedDrawableRoute,
+} from './v4/movingArmy/index.js';
+export * from './v4/ch4/d61_integration/index.js';
+

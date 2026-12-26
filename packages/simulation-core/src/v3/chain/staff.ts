@@ -1,7 +1,7 @@
 import { generalPreferences, SUPPLY_PHASES, supplyPhase } from '@battlelab/scenario-schema';
 import { tacticsFor } from './commander.js';
 import { distance2 } from '../numeric.js';
-import { active, arrivalWindow, canTransfer, free, label, postFor } from './board.js';
+import { active, arrivalWindow, canTransfer, free, label, mirroredSlotOrder, postFor } from './board.js';
 import type { Board, DirectivePlan, Formation, Transfer } from './types.js';
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
@@ -42,7 +42,8 @@ export function breakCommitment(
  * deliberately budgets time to turn, form up and unpack after a crossing. */
 export function travel(b: Board, u: Formation, slot: number) {
   const zone = b.v.zones[postFor(b, slot)];
-  const lateral = b.multiple ? 0 : ((slot + 0.5) / b.sectors - 0.5) * 1.36;
+  const sideSign = b.symmetricExecution && b.v.side === 1 ? -1 : 1;
+  const lateral = b.multiple ? 0 : sideSign * ((slot + 0.5) / b.sectors - 0.5) * 1.36;
   const x = zone.x + lateral * zone.radius,
     z = zone.z;
   const approach = b.multiple ? 0.74 : 0.54;
@@ -121,7 +122,7 @@ export function staffPlans(b: Board, transfer: (u: Formation, to: number) => Tra
     });
   }
 
-  for (let slot = 0; slot < sectors; slot++) {
+  for (const slot of mirroredSlotOrder(b)) {
     const team = local[slot],
       zone = v.zones[postFor(b, slot)],
       name = label(b, slot);
