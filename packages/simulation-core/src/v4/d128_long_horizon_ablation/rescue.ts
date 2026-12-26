@@ -1,0 +1,207 @@
+import type { BattleSimulation } from '../../BattleSimulation.js';
+import { LifecycleState, unpackArmyId, unpackLifecycle } from '../../types.js';
+import { consumeMedkits } from './logistics.js';
+import type {
+  D128DaySpec,
+  D128RescueEvent,
+  D128SupplyLedger,
+} from './types.js';
+
+export interface D128DownedSoldierRecord {
+  agentIndex: number;
+  downedTick: number;
+  bleedoutTicksRemaining: number;
+  stabilized: boolean;
+  evacuated: boolean;
+  kia: boolean;
+  deathCause: 'none' | 'combat_kia' | 'bleedout';
+}
+
+export interface D128RescueTickOutcome {
+  newDowns: number;
+  rescuedCount: number;
+  evacuatedCount: number;
+  /** True bleedout deaths where the soldier expired while still alive in BattleSimulation. */
+  bleedoutDeathCount: number;
+  /** Downed soldiers subsequently killed by combat (already counted in sim.deaths). */
+  combatKiaWhileDownedCount: number;
+  events: D128RescueEvent[];
+}
+
+/**
+ * Tracks downed Blue soldiers with non-overlapping death attribution.
+ * Independently toggled by `enableRescue`.
+ */
+export class D128DownedRescueController {
+  private readonly records = new Map<number, D128DownedSoldierRecord>();
+  private readonly bleedoutLimitTicks: number;
+  private readonly evacModulus: number;
+  private readonly medkitsPerRescue = 1;
+
+  constructor(bleedoutLimitTicks = 22, evacModulus = 5) {
+    this.bleedoutLimitTicks = Math.max(8, bleedoutLimitTicks);
+    this.evacModulus = Math.max(2, evacModulus);
+  }
+
+  getActiveDownCount(): number {
+    let n = 0;
+    for (const r of this.records.values()) {
+      if (!r.stabilized && !r.evacuated && !r.kia) n++;
+    }
+    return n;
+  }
+
+  /**
+   * Returns active unstabilized, unevacuated, non-KIA downed records remaining at day end,
+   * excluding any soldier who died in BattleSimulation on the final tick.
+   */
+  getNonEvacuatedWoundedAtDayEnd(sim: BattleSimulation): number {
+    let n = 0;
+    for (const r of this.records.values()) {
+      if (r.stabilized || r.evacuated || r.kia) continue;
+      const life = unpackLifecycle(sim.identityPacked[r.agentIndex]);
+      if (life > LifecycleState.ROUTING && life !== LifecycleState.WITHDRAWN) {
+        r.kia = true;
+        r.deathCause = 'combat_kia';
+        continue;
+      }
+      n++;
+    }
+    return n;
+  }
+
+  step(
+    sim: BattleSimulation,
+    day: D128DaySpec,
+    supply: D128SupplyLedger,
+    enableRescue: boolean,
+  ): D128RescueTickOutcome {
+    let newDowns = 0;
+    let rescuedCount = 0;
+    let evacuatedCount = 0;
+    let bleedoutDeathCount = 0;
+    let combatKiaWhileDownedCount = 0;
+    const events: D128RescueEvent[] = [];
+
+    for (let i = 0; i < sim.agentCount; i++) {
+      const id = sim.identityPacked[i];
+      if (unpackArmyId(id) !== 0) continue;
+      const life = unpackLifecycle(id);
+      if (life > LifecycleState.ROUTING && life !== LifecycleState.WITHDRAWN) continue;
+      const hp = sim.hp[i];
+      if (hp > 0 && hp <= 42 && !this.records.has(i)) {
+        this.records.set(i, {
+          agentIndex: i,
+          downedTick: sim.tick,
+          bleedoutTicksRemaining: this.bleedoutLimitTicks,
+          stabilized: false,
+          evacuated: false,
+          kia: false,
+          deathCause: 'none',
+        });
+        newDowns++;
+      }
+    }
+
+    const ambushTarget = sim.tick === day.dailyAmbushTick ? day.ambushDownTarget : 0;
+    if (ambushTarget > 0) {
+      let inflicted = 0;
+      for (let i = 0; i < sim.agentCount && inflicted < ambushTarget; i++) {
+        const id = sim.identityPacked[i];
+        if (unpackArmyId(id) !== 0) continue;
+        const life = unpackLifecycle(id);
+        if (life > LifecycleState.ROUTING) continue;
+        if (this.records.has(i)) continue;
+        if (sim.hp[i] > 28) {
+          sim.hp[i] = 28;
+        }
+        sim.stamina[i] = Math.min(sim.stamina[i], 0.2);
+        this.records.set(i, {
+          agentIndex: i,
+          downedTick: sim.tick,
+          bleedoutTicksRemaining: this.bleedoutLimitTicks,
+          stabilized: false,
+          evacuated: false,
+          kia: false,
+          deathCause: 'none',
+        });
+        newDowns++;
+        inflicted++;
+      }
+    }
+
+    for (const rec of this.records.values()) {
+      if (rec.stabilized || rec.evacuated || rec.kia) continue;
+      const i = rec.agentIndex;
+      const life = unpackLifecycle(sim.identityPacked[i]);
+      if (life > LifecycleState.ROUTING && life !== LifecycleState.WITHDRAWN) {
+        rec.kia = true;
+        rec.deathCause = 'combat_kia';
+        combatKiaWhileDownedCount++;
+        events.push({
+          dayNumber: day.dayNumber,
+          tick: sim.tick,
+          agentIndex: i,
+          outcome: 'combat_kia_while_downed',
+          medkitsUsed: 0,
+        });
+        continue;
+      }
+
+      if (enableRescue && sim.tick - rec.downedTick >= 3) {
+        const used = consumeMedkits(supply, this.medkitsPerRescue);
+        if (used > 0) {
+          const evacuate = day.isEvacDay && rec.agentIndex % this.evacModulus === 0;
+          if (evacuate) {
+            rec.evacuated = true;
+            evacuatedCount++;
+            sim.hp[i] = Math.min(sim.maxHp[i], Math.max(sim.hp[i], 55));
+            events.push({
+              dayNumber: day.dayNumber,
+              tick: sim.tick,
+              agentIndex: i,
+              outcome: 'evacuated',
+              medkitsUsed: used,
+            });
+          } else {
+            rec.stabilized = true;
+            rescuedCount++;
+            sim.hp[i] = Math.min(sim.maxHp[i], Math.max(sim.hp[i], 72));
+            sim.stamina[i] = Math.max(sim.stamina[i], 0.45);
+            events.push({
+              dayNumber: day.dayNumber,
+              tick: sim.tick,
+              agentIndex: i,
+              outcome: 'stabilized',
+              medkitsUsed: used,
+            });
+          }
+          continue;
+        }
+      }
+
+      rec.bleedoutTicksRemaining--;
+      if (rec.bleedoutTicksRemaining <= 0) {
+        rec.kia = true;
+        rec.deathCause = 'bleedout';
+        bleedoutDeathCount++;
+        events.push({
+          dayNumber: day.dayNumber,
+          tick: sim.tick,
+          agentIndex: i,
+          outcome: 'bleedout_kia',
+          medkitsUsed: 0,
+        });
+      }
+    }
+
+    return {
+      newDowns,
+      rescuedCount,
+      evacuatedCount,
+      bleedoutDeathCount,
+      combatKiaWhileDownedCount,
+      events,
+    };
+  }
+}

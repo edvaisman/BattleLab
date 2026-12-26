@@ -527,7 +527,7 @@ export function planTactic(
     const band = e.reach * (method === 'screen' ? 0.84 : 0.56 + 0.2 * (1 - initiative)) * behavior.spacing;
     if (p.role === 'outrider' && legal(o, 'circle') && !outside && range < e.reach * 1.45) {
       if (ongoing() && g.intent === 'circle' && range > 5) return persist();
-      const hand = (g.turn % 2 === 0 ? 1 : -1) * side;
+      const hand = (g.turn % 2 === 0 ? 1 : -1) * (w.symmetricExecution ? 1 : side);
       const lateral = method === 'screen' ? clamp(f.width * 0.75, 13, 26) : clamp(f.width * 0.5, 9, 20);
       // A moving tangent with radial correction. Re-evaluate the free side
       // from known board limits at the end of each leg.

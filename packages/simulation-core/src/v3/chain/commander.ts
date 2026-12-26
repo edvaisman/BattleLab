@@ -229,6 +229,7 @@ export function tacticsFor(
     now.some((u) => !u.heldBack && !u.inside && distance2(u.x - u.goal.x, u.z - u.goal.z) < 6);
   if (duty === 'continue' && !trouble && !initial && !now.some((u) => u.stalled) && !idleOutside)
     return planned;
+  const sideSign = b.symmetricExecution && v.side === 1 ? -1 : 1;
   const teams = now
     .filter(
       (u) =>
@@ -240,9 +241,9 @@ export function tacticsFor(
         u.energy > 0.22 &&
         u.stress < 0.42,
     )
-    .sort((a, b) => a.x - b.x || a.index - b.index);
+    .sort((p, q) => sideSign * (p.x - q.x) || p.index - q.index);
   const radius = zone.radius;
-  const mid = b.multiple ? 0 : ((slot + 0.5) / b.sectors - 0.5) * 1.36;
+  const mid = b.multiple ? 0 : sideSign * ((slot + 0.5) / b.sectors - 0.5) * 1.36;
   const width = b.multiple ? 1 : 1 / b.sectors;
   function point(u: Formation, span: number, depth: number) {
     const sideOffset = clamp(mid + width * offset(u) * span, 0.86);

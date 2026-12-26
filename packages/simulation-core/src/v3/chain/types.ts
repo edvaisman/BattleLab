@@ -74,6 +74,8 @@ export type Formation = Extract<GeneralView['groups'][number], { relation: 'own'
 };
 export interface Board {
   rotated?: true;
+  /** Opt-in D143 180-degree rotational symmetry for side-1 evaluation. Default false/unset preserves V2/V3 bit-for-bit. */
+  symmetricExecution?: true;
   /** Only this side's active, versioned General. */
   profile?: ProfileMode;
   /** Shared timing and course-change rules. Omitted on older command games. */

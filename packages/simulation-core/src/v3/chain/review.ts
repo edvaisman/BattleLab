@@ -3,7 +3,7 @@ import type { BattleSimulation } from '../../BattleSimulation.js';
 import type { CandidatePlan, GeneralRecipientRecord, SideGeneralMemory } from '../armyGeneral.js';
 import type { GeneralView } from '../generalView.js';
 import type { MissionState } from '../state.js';
-import { belongs, chainBoard, free, label, postFor } from './board.js';
+import { belongs, chainBoard, free, label, mirroredSlotOrder, postFor } from './board.js';
 import { confirmRequests, requestsAt, respond, type FieldReceipt } from './requests.js';
 import { tacticsFor } from './commander.js';
 import { directivesFor } from './general.js';
@@ -84,7 +84,7 @@ export function planCommand(
   const orders: CandidatePlan['assignments'] = [];
   const assigned = new Set<number>();
   let reformed = 0;
-  for (let slot = 0; slot < b.sectors; slot++) {
+  for (const slot of mirroredSlotOrder(b)) {
     const last = previous?.commanders[slot];
     const members = b.units.filter((u) => belongs(u, slot, changes));
     const ids = members.map((u) => u.index);
@@ -120,7 +120,7 @@ export function planCommand(
       assigned.add(unit.index);
       orders.push({ ...a, issuer: { slot, duty, tactic: choice.id }, handoff: incoming.has(unit.index) });
     }
-    commanders.push({
+    commanders[slot] = {
       slot,
       post: postFor(b, slot),
       members: ids,
@@ -130,7 +130,7 @@ export function planCommand(
       accepted: 0,
       updates: (last?.updates ?? 0) + Number(options.length > 1),
       ...local,
-    });
+    };
   }
   if (incoming.size !== d.transfers.length || d.transfers.some((t) => !assigned.has(t.unit)))
     throw Error('A transfer must have exactly one commander order');

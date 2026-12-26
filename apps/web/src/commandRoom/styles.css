@@ -1,0 +1,917 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --cr-ground: #0e1a19;
+  --cr-panel: #152725;
+  --cr-panel-alt: #1b312e;
+  --cr-edge: #364b43;
+  --cr-ink: #f5f0db;
+  --cr-muted: #adc1b7;
+  --cr-gold: #f2cb80;
+  --cr-ivory: #fff6da;
+  --cr-friendly: #6fc29e;
+  --cr-enemy: #df6e57;
+  --cr-radius: 10px;
+  --cr-touch: 44px;
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--cr-ink);
+  background: var(--cr-ground);
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 18% 12%, #2742375c, transparent 58%),
+    linear-gradient(155deg, #11201f, #0e1919 82%);
+}
+
+#command-room-root {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cr-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--cr-panel);
+  border: 1px solid var(--cr-edge);
+  border-radius: var(--cr-radius);
+}
+
+.cr-kicker {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cr-gold);
+}
+
+.cr-header h1 {
+  margin: 2px 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--cr-ivory);
+}
+
+.cr-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.cr-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--cr-panel-alt);
+  border: 1px solid var(--cr-edge);
+  color: var(--cr-muted);
+}
+
+.cr-pill.is-friendly {
+  color: var(--cr-friendly);
+  border-color: var(--cr-friendly);
+}
+
+.cr-pill.is-enemy {
+  color: var(--cr-enemy);
+  border-color: var(--cr-enemy);
+}
+
+.cr-status {
+  margin: 0;
+  padding: 8px 12px;
+  background: rgba(242, 203, 128, 0.09);
+  border: 1px solid rgba(242, 203, 128, 0.35);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--cr-ivory);
+}
+
+.cr-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.cr-panel {
+  background: var(--cr-panel);
+  border: 1px solid var(--cr-edge);
+  border-radius: var(--cr-radius);
+  padding: 12px;
+  min-width: 0;
+}
+
+.cr-panel h2 {
+  margin: 0 0 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  color: var(--cr-ivory);
+}
+
+.cr-panel-head,
+.cr-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.cr-btn {
+  min-height: var(--cr-touch);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cr-edge);
+  background: var(--cr-panel-alt);
+  color: var(--cr-ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cr-btn:hover {
+  border-color: var(--cr-gold);
+}
+
+.cr-btn:focus-visible {
+  outline: 2px solid var(--cr-gold);
+  outline-offset: 2px;
+}
+
+.cr-btn.is-active,
+.cr-btn.cr-primary {
+  background: var(--cr-gold);
+  border-color: var(--cr-gold);
+  color: #0e1a19;
+  font-weight: 600;
+}
+
+.cr-spectator-btn.is-active {
+  background: #e07a5f;
+  border-color: #e07a5f;
+  color: #0e1a19;
+}
+
+.cr-close-btn {
+  min-width: var(--cr-touch);
+  padding: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.cr-plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cr-plan-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+}
+
+.cr-plan-short {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.cr-route-tools,
+.cr-utility-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cr-transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cr-speed-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.cr-speed-btn {
+  padding: 8px 10px;
+}
+
+.cr-canvas-wrap {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--cr-edge);
+  background: #0c1716;
+}
+
+#cr-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.cr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--cr-muted);
+}
+
+.cr-unit-card {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--cr-panel-alt);
+  border: 1px solid var(--cr-edge);
+}
+
+.cr-unit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.cr-unit-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.cr-unit-stats dt {
+  color: var(--cr-muted);
+  font-size: 11px;
+}
+
+.cr-unit-stats dd {
+  margin: 0;
+}
+
+.cr-feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.cr-msg {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--cr-panel-alt);
+  border-left: 3px solid var(--cr-edge);
+}
+
+.cr-msg-order {
+  border-left-color: var(--cr-gold);
+}
+
+.cr-msg-intel {
+  border-left-color: var(--cr-friendly);
+}
+
+.cr-msg-outcome {
+  border-left-color: var(--cr-enemy);
+}
+
+.cr-msg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--cr-muted);
+}
+
+.cr-msg-text {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.cr-muted {
+  color: var(--cr-muted);
+  font-size: 13px;
+}
+
+.cr-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.cr-table th,
+.cr-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--cr-edge);
+  text-align: left;
+}
+
+.cr-table th {
+  color: var(--cr-gold);
+  font-weight: 600;
+}
+
+.cr-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 11, 10, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  z-index: 40;
+}
+
+.cr-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--cr-panel);
+  border: 1px solid var(--cr-gold);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.cr-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cr-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--cr-muted);
+}
+
+.cr-textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--cr-edge);
+  background: #0c1716;
+  color: var(--cr-ink);
+  font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cr-delta-line {
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+@media (min-width: 768px) {
+  .cr-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cr-grid {
+    grid-template-columns: minmax(240px, 1fr) minmax(380px, 1.8fr);
+  }
+
+  .cr-feed-panel {
+    grid-column: 1 / -1;
+  }
+
+  .cr-feed {
+    max-height: 280px;
+  }
+}
+
+@media (min-width: 1120px) {
+  .cr-grid {
+    grid-template-columns: 280px 1fr 310px;
+  }
+
+  .cr-feed-panel {
+    grid-column: auto;
+  }
+
+  .cr-feed {
+    max-height: 560px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Append D71 mode switcher and HUD styles */
+.cr-mode-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cr-mode-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 600;
+}
+
+.cr-mode-full {
+  display: none;
+}
+
+.cr-mode-short {
+  display: inline;
+}
+
+.cr-mode-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cr-pill.is-warn {
+  color: #f2a65a;
+  border-color: #f2a65a;
+}
+
+.cr-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cr-kpi {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--cr-panel-alt);
+  border: 1px solid var(--cr-edge);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cr-kpi span {
+  font-size: 11px;
+  color: var(--cr-muted);
+}
+
+.cr-kpi strong {
+  font-size: 14px;
+  color: var(--cr-ivory);
+}
+
+.cr-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #0c1716;
+  border: 1px solid var(--cr-edge);
+  overflow: hidden;
+}
+
+.cr-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cr-friendly), var(--cr-gold));
+  transition: width 180ms ease;
+}
+
+.cr-group-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.cr-group-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(12, 23, 22, 0.55);
+  font-size: 12px;
+}
+
+.cr-route-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cr-token-details {
+  font-size: 12px;
+  color: var(--cr-muted);
+}
+
+.cr-token-details summary {
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.cr-puzzle-prompt {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cr-ivory);
+}
+
+.cr-puzzle-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.cr-puzzle-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3px;
+}
+
+.cr-puzzle-reveal {
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(111, 194, 158, 0.08);
+  border: 1px solid rgba(111, 194, 158, 0.35);
+}
+
+@media (min-width: 768px) {
+  .cr-mode-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cr-mode-full {
+    display: inline;
+  }
+
+  .cr-mode-short {
+    display: none;
+  }
+
+  .cr-kpi-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cr-puzzle-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cr-group-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── Command Room v3: Heatmap Bar & Replay Scrubber ────────────────────── */
+
+.cr-heatmap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.cr-bar-label {
+  font-size: 0.78rem;
+  margin-right: 2px;
+}
+
+.cr-chip-btn {
+  padding: 5px 10px;
+  min-height: 34px;
+  font-size: 0.78rem;
+}
+
+.cr-replay-bar {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(173, 193, 183, 0.22);
+  border-radius: 10px;
+  background: rgba(12, 23, 22, 0.78);
+}
+
+.cr-replay-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+}
+
+.cr-replay-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.cr-slider {
+  width: 100%;
+  accent-color: #f2cb80;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .cr-chip-btn {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+}
+
+/* ── Command Room v3.1 Neural Nemesis & MLP v4 Refusal Gate ──────────────── */
+.cr-neural-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.cr-toggle-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+
+.cr-nemesis-badge {
+  border-color: #38bdf8;
+  color: #bae6fd;
+  background: rgba(14, 116, 144, 0.25);
+}
+
+.cr-refusal-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 8px;
+}
+
+.cr-refusal-badge {
+  border-color: #f59e0b;
+  color: #fde68a;
+  background: rgba(180, 83, 9, 0.28);
+  font-weight: 600;
+}
+
+/* ── Command Room v3.2 Live Neural & Refusal Telemetry Strip ─────────────── */
+.cr-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--cr-panel);
+  border: 1px solid var(--cr-edge);
+  border-radius: var(--cr-radius);
+}
+
+.cr-telemetry-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--cr-panel-alt);
+  border: 1px solid rgba(173, 193, 183, 0.2);
+  min-width: 0;
+}
+
+.cr-telemetry-label {
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--cr-muted);
+}
+
+.cr-telemetry-value {
+  font-size: 13px;
+  color: var(--cr-ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+  .cr-telemetry-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* D133 Combined-Ops Subsystem Telemetry & Toggle Inspector */
+.cr-combined-ops-inspector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.cr-co-toggles,
+.cr-co-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cr-co-readouts .cr-telemetry-item {
+  min-width: 72px;
+}
+
+/* ── v3.7 True-Symmetric Arena & Promotion Telemetry HUD ─────────────────── */
+.cr-symmetry-hud {
+  margin-bottom: 12px;
+  border-color: rgba(74, 222, 128, 0.28);
+}
+
+.cr-sym-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cr-sym-table {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 0.82rem;
+}
+
+/* ── v3.10 D158 Final PROMOTE Champion Badge ─────────────────────────────── */
+.cr-champion-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(250, 204, 21, 0.48);
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(250, 204, 21, 0.12), rgba(74, 222, 128, 0.1));
+  font-size: 0.84rem;
+}
+
+.cr-verdict-promote {
+  color: #facc15;
+  border-color: rgba(250, 204, 21, 0.55);
+}
+
+/* ── v3.11 D162 Pure 24-Seed + 48-Seed Grand-Pooled Scorecard ───────────── */
+.cr-d162-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(74, 222, 128, 0.1));
+  font-size: 0.84rem;
+}
+
+.cr-pooled-48-strip {
+  margin: 6px 0 10px;
+  padding: 8px 12px;
+  border-left: 3px solid rgba(250, 204, 21, 0.65);
+  background: rgba(15, 23, 42, 0.45);
+  border-radius: 4px;
+  font-size: 0.82rem;
+}
+
+/* ── v3.12 D169 Final Promotion Dossier & D170 Division-Scale Stress Badges ── */
+.cr-d169-dossier-badge,
+.cr-d170-division-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+}
+
+.cr-d169-dossier-badge {
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  background: linear-gradient(90deg, rgba(74, 222, 128, 0.14), rgba(56, 189, 248, 0.1));
+}
+
+.cr-d170-division-badge {
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.12), rgba(56, 189, 248, 0.08));
+}
+
+/* ── v3.13 D174 Shadow Challenger Soak & D176 Full-Engagement Combat Soak Badges ── */
+.cr-d174-challenger-soak-badge,
+.cr-d176-combat-soak-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+}
+
+.cr-d174-challenger-soak-badge {
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.1));
+}
+
+.cr-d176-combat-soak-badge {
+  border: 1px solid rgba(251, 146, 60, 0.55);
+  background: linear-gradient(90deg, rgba(251, 146, 60, 0.14), rgba(239, 68, 68, 0.1));
+}
+
+/* ── v3.14 D180 10,000-Soldier Crossing & Supply Combat Soak / 3-Arena Triad Badge ── */
+.cr-d180-triad-soak-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.14), rgba(56, 189, 248, 0.1));
+}
+
+/* ── v3.15 D184 10,000-Soldier 4,800-Tick Marathon Endurance Combat Soak Badge ── */
+.cr-d184-marathon-soak-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  border: 1px solid rgba(167, 139, 250, 0.6);
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.16), rgba(52, 211, 153, 0.1));
+}
+
+/* ── v3.16 D188 Full 3-Arena 10,000-Soldier Marathon Triad Completion Badge ── */
+.cr-d188-marathon-triad-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  border: 1px solid rgba(251, 191, 36, 0.62);
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.15), rgba(52, 211, 153, 0.12), rgba(167, 139, 250, 0.1));
+}

@@ -145,6 +145,11 @@ export class BattleSimulation {
   private readonly checkpointBytes: number[] = [];
   private retainedBytes = 0;
   private latestTick = 0;
+  private armyRng: [SeededRng, SeededRng] | null = null;
+
+  private rngFor(armyId: number): SeededRng {
+    return this.armyRng ? this.armyRng[armyId & 1] : this.rng;
+  }
 
   constructor(
     scenario: ScenarioV1,
@@ -154,6 +159,8 @@ export class BattleSimulation {
     readonly commandPolicy?: import('./v3/chain/review.js').Council,
     /** Headless diagnostics only. Called after both sides dispatch, before local responses. */
     readonly afterCommandReview?: () => void,
+    /** Explicit opt-in D138 symmetric execution (per-army RNG + alternating tick order). Default false preserves V2/V3 bit-for-bit. */
+    readonly symmetricExecution = false,
   ) {
     if (recordHistory && (trainingSampler || commandPolicy || afterCommandReview))
       throw new Error('Offline policy sampling cannot record replays');
@@ -168,6 +175,9 @@ export class BattleSimulation {
       this.scenario.mission?.streets,
     );
     this.rng = new SeededRng(this.scenario.seed);
+    if (this.symmetricExecution) {
+      this.armyRng = [new SeededRng(this.scenario.seed), new SeededRng(this.scenario.seed)];
+    }
     this.deployment = resolveDeployment(this.scenario, this.terrain);
     this.movement = new FormationMovement(this.deployment.formations, this.terrain, !!this.scenario.mission);
 
@@ -295,9 +305,10 @@ export class BattleSimulation {
         const lx = layout.localX[s];
         const lz = layout.localZ[s];
         // Rotate local (+X right, +Z forward) into world coordinates
-        roll.next(this.rng, def.attackCooldown);
-        const wx = fp.x + lx * cosF + lz * sinF + roll.dx;
-        const wz = fp.z - lx * sinF + lz * cosF + roll.dz;
+        roll.next(this.rngFor(fp.armyId), def.attackCooldown);
+        const jitterSign = this.symmetricExecution && fp.armyId === 1 ? -1 : 1;
+        const wx = fp.x + lx * cosF + lz * sinF + roll.dx * jitterSign;
+        const wz = fp.z - lx * sinF + lz * cosF + roll.dz * jitterSign;
         const resolved = this.terrain.resolveObstacles(wx, wz, def.radius, fp.z, fp.x);
         const wy = this.terrain.getHeight(resolved.x, resolved.z);
 
@@ -951,7 +962,16 @@ export class BattleSimulation {
     let lastFormation = -1,
       sinF = 0,
       cosF = 1;
-    for (let i = 0; i < count; i++) {
+    const stepCount = this.symmetricExecution ? count * 2 : count;
+    for (let iter = 0; iter < stepCount; iter++) {
+      let i = iter;
+      if (this.symmetricExecution) {
+        const pass = iter < count ? 0 : 1;
+        const rawIdx = pass === 0 ? iter : iter - count;
+        const wantedArmy = (this.tick & 1) === 1 ? pass : 1 - pass;
+        if (unpackArmyId(idArr[rawIdx]) !== wantedArmy) continue;
+        i = rawIdx;
+      }
       const id = idArr[i];
       const life = unpackLifecycle(id);
       const i4 = i * 4;
@@ -1112,7 +1132,7 @@ export class BattleSimulation {
         yaw = stepAngleToward(yaw, desiredYaw, 0.7 * dt);
         if (this.attackCooldown[i] <= 0 && this.ammo[i] > 0) {
           if (this.tryFireSiege(i, x, kinB[i4], z, armyId, fIdx, def)) {
-            this.attackCooldown[i] = def.attackCooldown * this.rng.range(0.88, 1.15);
+            this.attackCooldown[i] = def.attackCooldown * this.rngFor(armyId).range(0.88, 1.15);
             this.ammo[i]--;
             firingMissile = true;
           }
@@ -1169,7 +1189,7 @@ export class BattleSimulation {
                 const fired = this.tryFireArrow(i, x, myH, z, armyId, fIdx, enemyForm, def);
                 if (fired) {
                   const fatCd = 1 + (1 - this.stamina[i]) * 0.4;
-                  this.attackCooldown[i] = def.attackCooldown * fatCd * this.rng.range(0.85, 1.2);
+                  this.attackCooldown[i] = def.attackCooldown * fatCd * this.rngFor(armyId).range(0.85, 1.2);
                   this.ammo[i]--;
                   this.stamina[i] = Math.max(0, this.stamina[i] - 0.015 * def.fatigueRate * fatigueMult);
                   firingMissile = true;
@@ -1205,7 +1225,7 @@ export class BattleSimulation {
             if (this.attackCooldown[i] <= 0) {
               this.resolveMeleeAttack(i, tgt, def, form, tdx, tdz, tDist);
               const fatPenalty = 1 + (1 - this.stamina[i]) * 0.45;
-              this.attackCooldown[i] = def.attackCooldown * fatPenalty * this.rng.range(0.86, 1.16);
+              this.attackCooldown[i] = def.attackCooldown * fatPenalty * this.rngFor(armyId).range(0.86, 1.16);
               this.stamina[i] = Math.max(0, this.stamina[i] - 0.028 * def.fatigueRate * fatigueMult);
               this.chargeTimer[i] = 0;
             }
@@ -1579,7 +1599,7 @@ export class BattleSimulation {
         (vicDef.shieldBlock + vicTpl.defenseBonus) * (0.65 + 0.35 * this.stamina[victimIdx]),
       );
     }
-    const blocked = this.rng.next() < blockChance;
+    const blocked = this.rngFor(atkForm.armyId).next() < blockChance;
 
     // Elevation advantage
     const atkH = this.kinematicsB[attackerIdx * 4];
@@ -1616,7 +1636,7 @@ export class BattleSimulation {
     const effArmor = vicDef.armor * (1 - atkDef.armorPierce);
     const armorFactor = 18 / (18 + effArmor);
     const stamFactor = 0.72 + 0.28 * this.stamina[attackerIdx];
-    const jitter = this.rng.range(0.84, 1.16);
+    const jitter = this.rngFor(atkForm.armyId).range(0.84, 1.16);
 
     let dmg = atkDef.attack * armorFactor * elevMul * arcMul * chargeMul * roleMul * stamFactor * jitter;
     if (blocked) {
@@ -1649,6 +1669,8 @@ export class BattleSimulation {
 
       const vicForm = this.formations[unpackFormationIdx(id)];
       vicForm.deaths++;
+      if (vicForm.aliveCount > 0) vicForm.aliveCount--;
+      if (life === LifecycleState.ROUTING && vicForm.routingCount > 0) vicForm.routingCount--;
       vicForm.recentDeathsEma += 1;
 
       if (killerIdx >= 0) {
@@ -1673,8 +1695,9 @@ export class BattleSimulation {
   ): boolean {
     if (this.projCount >= MAX_PROJECTILES) return false;
     // Aim at a spread point inside the target enemy formation
-    const spreadX = this.rng.range(-enemyForm.width * 0.45, enemyForm.width * 0.45);
-    const spreadZ = this.rng.range(-enemyForm.depth * 0.45, enemyForm.depth * 0.45);
+    const spreadSign = this.symmetricExecution && armyId === 1 ? -1 : 1;
+    const spreadX = this.rngFor(armyId).range(-enemyForm.width * 0.45, enemyForm.width * 0.45) * spreadSign;
+    const spreadZ = this.rngFor(armyId).range(-enemyForm.depth * 0.45, enemyForm.depth * 0.45) * spreadSign;
     const tx = enemyForm.centroidX + spreadX;
     const tz = enemyForm.centroidZ + spreadZ;
     const ty = this.terrain.getHeight(tx, tz) + 1.1;
@@ -1739,8 +1762,8 @@ export class BattleSimulation {
             gate ??
             intact.find((w) => w.face === 'front' && w.id === 5) ??
             intact[Math.floor(intact.length / 2)];
-          tx = pick.centerX + this.rng.range(-4.5, 4.5);
-          tz = pick.centerZ + this.rng.range(-2.0, 2.0);
+          tx = pick.centerX + this.rngFor(armyId).range(-4.5, 4.5);
+          tz = pick.centerZ + this.rngFor(armyId).range(-2.0, 2.0);
           hasTarget = true;
         }
       }
@@ -1755,8 +1778,8 @@ export class BattleSimulation {
         if (ef && ef.aliveCount > 0) {
           const d = Math.hypot(ef.centroidX - sx, ef.centroidZ - sz);
           if (d >= def.projectileMinRange && d <= def.projectileRange) {
-            tx = ef.centroidX + this.rng.range(-7, 7);
-            tz = ef.centroidZ + this.rng.range(-7, 7);
+            tx = ef.centroidX + this.rngFor(armyId).range(-7, 7);
+            tz = ef.centroidZ + this.rngFor(armyId).range(-7, 7);
             hasTarget = true;
           }
         }
@@ -1967,14 +1990,14 @@ export class BattleSimulation {
           } else {
             // Forest canopy cover attenuates arrows
             const cover = this.terrain.getForestCover(x1, z1);
-            if (cover > 0.25 && this.rng.next() < cover * 0.35) {
+            if (cover > 0.25 && this.rngFor(armyId).next() < cover * 0.35) {
               this.removeProjectile(p);
               continue;
             }
             const vicDef = UNIT_BY_NUMERIC_ID[unpackUnitNumericId(this.identityPacked[hitAgent])];
             const vicForm = this.formations[unpackFormationIdx(this.identityPacked[hitAgent])];
             const vicTpl = FORMATION_TEMPLATES[vicForm.shape];
-            const blocked = this.rng.next() < Math.min(0.7, vicDef.shieldBlock + vicTpl.defenseBonus);
+            const blocked = this.rngFor(armyId).next() < Math.min(0.7, vicDef.shieldBlock + vicTpl.defenseBonus);
             const armorFactor = 16 / (16 + vicDef.armor * 0.85);
             const finalDmg = damage * armorFactor * (blocked ? 0.2 : 1.0);
             const killerForm = this.formations[formIdx] ?? null;

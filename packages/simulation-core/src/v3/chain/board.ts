@@ -26,8 +26,9 @@ export function chainBoard(
   // to form a few independent commands. Losses never renumber a command.
   const multiple = v.zones.length > 1;
   const sectors = multiple ? v.zones.length : Math.max(1, Math.min(3, Math.ceil(own.length / 3)));
+  const sideSign = w.symmetricExecution && v.side === 1 ? -1 : 1;
   const order = [...own].sort(
-    (a, b) => s.groups[a.index].homeX - s.groups[b.index].homeX || a.index - b.index,
+    (a, b) => sideSign * (s.groups[a.index].homeX - s.groups[b.index].homeX) || a.index - b.index,
   );
   const rotated = w.scenario.terrain.layout === 'rotation-v1';
   // On a three-sector matched field, don't let an odd division of the
@@ -37,11 +38,11 @@ export function chainBoard(
     rotated &&
     !multiple &&
     sectors === 3 &&
-    new Set(order.map((g) => flank(s.groups[g.index].homeX))).size === 3;
+    new Set(order.map((g) => flank(sideSign * s.groups[g.index].homeX))).size === 3;
   const ranks = new Map(
     order.map((g, i) => [
       g.index,
-      rangedFront ? flank(s.groups[g.index].homeX) : Math.floor((i * sectors) / order.length),
+      rangedFront ? flank(sideSign * s.groups[g.index].homeX) : Math.floor((i * sectors) / order.length),
     ]),
   );
   const priorSlots = new Map(prior?.commanders.flatMap((c) => c.members.map((i) => [i, c.slot] as const)));
@@ -93,6 +94,7 @@ export function chainBoard(
   const movable = ['plazas', 'control', 'hold', 'occupation', 'deathmatch'].includes(v.kind);
   const board: Board = { v, units, sectors, multiple, movable };
   if (rotated) board.rotated = true;
+  if (w.symmetricExecution) board.symmetricExecution = true;
   if (isProfile(mode)) {
     board.profile = mode;
     if (revisedProfileField(revision)) board.fieldRevision = revision;
@@ -148,4 +150,26 @@ export function label(b: Board, slot: number) {
 
 export function belongs(u: Formation, slot: number, changes: ReadonlyMap<number, number>) {
   return u.available && (changes.get(u.index) ?? (u.heldBack ? -1 : u.sector)) === slot;
+}
+
+/** Canonical sector iteration order; mirrors West<->East (and depots) for side 1
+ * only when opt-in symmetricExecution is enabled on multi-zone boards. */
+export function mirroredSlotOrder(b: Board): number[] {
+  const order = Array.from({ length: b.sectors }, (_, i) => i);
+  if (!b.symmetricExecution || b.v.side !== 1 || !b.multiple) return order;
+  return order.sort((sa, sb) => {
+    if (b.v.supply) {
+      const ra = sa < 3 ? 2 - sa : sa === 3 ? 4 : sa === 4 ? 3 : sa;
+      const rb = sb < 3 ? 2 - sb : sb === 3 ? 4 : sb === 4 ? 3 : sb;
+      return ra - rb;
+    }
+    const za = b.v.zones[postFor(b, sa)];
+    const zb = b.v.zones[postFor(b, sb)];
+    if (!za || !zb) return sa - sb;
+    const dx = -za.x - -zb.x;
+    if (Math.abs(dx) > 1e-6) return dx;
+    const dz = -za.z - -zb.z;
+    if (Math.abs(dz) > 1e-6) return dz;
+    return sa - sb;
+  });
 }
